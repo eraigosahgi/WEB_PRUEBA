@@ -6,7 +6,7 @@ var Agregar = false;
 var Editar = false;
 var Eliminar = false;
 var CodigoOportunidadesGlobal;
-var codpermiso_Oportunidades = "2710221";
+var codpermiso_Oportunidades = 2710221;
 
 Oportunidades_Storage = [];
 AlmacenOportunidades = new DevExpress.data.ArrayStore({
@@ -14,7 +14,9 @@ AlmacenOportunidades = new DevExpress.data.ArrayStore({
     data: Oportunidades_Storage
 });
 
-app.controller('ConsultaOportunidadesController', function ConsultaOportunidadesController($scope, $rootScope, $location, SrvOportunidades) {
+var bloquear_usuario = false;
+
+app.controller('ConsultaOportunidadesController', function ConsultaOportunidadesController($scope, $rootScope, $location, SrvOportunidades, SrvUsuarios) {
 
     Maestro_Oportunidades_Obtener();
 
@@ -29,14 +31,29 @@ app.controller('ConsultaOportunidadesController', function ConsultaOportunidades
                 $("#gridOportunidades").dxDataGrid("instance").refresh();
             },
         });
-        SrvOportunidades.Obtener().then(function (response) {
-            $rootScope.consultarOportunidades(response);
+
+        SrvUsuarios.ObtenerPorCodigo("").then(function (params) {
+            if (params.Datos.OtrosUsuarios) {
+                bloquear_usuario = false;
+                SrvOportunidades.Obtener().then(function (response) {
+                    $rootScope.consultarOportunidades(response);
+                });
+            } else {
+                bloquear_usuario = true;
+                SrvOportunidades.ObtenerPorUsuario().then(function (response) {
+                    $rootScope.consultarOportunidades(response);
+                });
+            }
+
         });
+
     }
 
     $scope.CodigoOportunidades;
     //Consultar Oportunidades
     $rootScope.consultarOportunidades = function (data) {
+
+        console.log(data)
 
         Agregar = data.Ingresar;
         Editar = data.Editar;
@@ -44,6 +61,7 @@ app.controller('ConsultaOportunidadesController', function ConsultaOportunidades
 
         data = data.Datos;
         Oportunidades = data;
+
         $rootScope.cargarOportunidades(Oportunidades);
         $("#gridOportunidades").dxDataGrid({
             dataSource: {
@@ -132,7 +150,7 @@ app.controller('ConsultaOportunidadesController', function ConsultaOportunidades
             columns: [
 			    {
 			        caption: "Gestión",
-			        width: "auto",
+			        width: 52,
 			        showInColumnChooser: false,
 			        allowExporting: false,
 			        cellTemplate: function (container, options) {
@@ -197,7 +215,20 @@ app.controller('ConsultaOportunidadesController', function ConsultaOportunidades
                 },
                 {
                     caption: 'Cargo',
-                    dataField: 'Cargo'
+                    dataField: 'Cargo',
+                    lookup: {
+                        dataSource: DevExpress.data.AspNet.createStore({
+                            key: 'StrIdCargo',
+                            loadUrl: `${sessionStorage.getItem("RutaServicios")}api/Cargos/ConsultarNew?valida_permiso=false`,
+                            onBeforeSend(method, ajaxOptions) {
+                                ajaxOptions.headers = {
+                                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                };
+                            },
+                        }),
+                        valueExpr: 'StrIdCargo',
+                        displayExpr: 'StrNombre',
+                    }
                 },
                 //{
                 //    caption: 'Emailcontacto',
@@ -229,7 +260,20 @@ app.controller('ConsultaOportunidadesController', function ConsultaOportunidades
                 },
                 {
                     caption: 'Pr Actual',
-                    dataField: 'PrActual'
+                    dataField: 'PrActual',
+                    lookup: {
+                        dataSource: DevExpress.data.AspNet.createStore({
+                            key: 'IdCompetidor',
+                            loadUrl: `${sessionStorage.getItem("RutaServicios")}api/Competidores/ConsultarNew?valida_permiso=false`,
+                            onBeforeSend(method, ajaxOptions) {
+                                ajaxOptions.headers = {
+                                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                };
+                            },
+                        }),
+                        valueExpr: 'IdCompetidor',
+                        displayExpr: 'StrDescripcion',
+                    }
                 },
                 {
                     caption: 'Satisfacción',
@@ -237,31 +281,113 @@ app.controller('ConsultaOportunidadesController', function ConsultaOportunidades
                 },
                 {
                     caption: 'Fuente',
-                    dataField: 'Fuente'
+                    dataField: 'Fuente',
+                    lookup: {
+                        dataSource: DevExpress.data.AspNet.createStore({
+                            key: 'IdFuente',
+                            loadUrl: `${sessionStorage.getItem("RutaServicios")}api/Fuentes/ConsultarNew?valida_permiso=false`,
+                            onBeforeSend(method, ajaxOptions) {
+                                ajaxOptions.headers = {
+                                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                };
+                            },
+                        }),
+                        valueExpr: 'IdFuente',
+                        displayExpr: 'Descripcion',
+                    }
                 },
                 {
                     caption: 'Parametro 1',
-                    dataField: 'Parametro1'
+                    dataField: 'Parametro1',
+                    lookup: {
+                        dataSource: DevExpress.data.AspNet.createStore({
+                            key: 'StrIdParametro',
+                            loadUrl: `${sessionStorage.getItem("RutaServicios")}api/TerParametro1/ObtenerLista?valida_permiso=false`,
+                            onBeforeSend(method, ajaxOptions) {
+                                ajaxOptions.headers = {
+                                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                };
+                            },
+                        }),
+                        valueExpr: 'StrIdParametro',
+                        displayExpr: 'StrDescripcion',
+                    }
                 },
                 {
                     caption: 'Parametro 2',
-                    dataField: 'Parametro2'
+                    dataField: 'Parametro2',
+                    lookup: {
+                        dataSource: DevExpress.data.AspNet.createStore({
+                            key: 'StrIdParametro',
+                            loadUrl: `${sessionStorage.getItem("RutaServicios")}api/Parametro2Terceros/ConsultarNew?valida_permiso=false`,
+                            onBeforeSend(method, ajaxOptions) {
+                                ajaxOptions.headers = {
+                                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                };
+                            },
+                        }),
+                        valueExpr: 'StrIdParametro',
+                        displayExpr: 'StrDescripcion',
+                    }
                 },
                 {
                     caption: 'Vendedor',
                     dataField: 'Vendedor',
+                    lookup: {
+                        dataSource: DevExpress.data.AspNet.createStore({
+                            key: 'StrIdVendedor',
+                            loadUrl: `${sessionStorage.getItem("RutaServicios")}api/Vendedores/ObtenerLista`,
+                            onBeforeSend(method, ajaxOptions) {
+                                ajaxOptions.headers = {
+                                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                };
+                            },
+                        }),
+                        valueExpr: 'StrIdVendedor',
+                        displayExpr: 'StrNombre',
+                    }
                 },
                 {
                     caption: 'Presupuesto',
-                    dataField: 'Presupuesto'
+                    dataField: 'Presupuesto',
+                    format: {
+                        type: "fixedPoint",
+                        precision: ptro_gen_valor_decimales
+                    },
                 },
                 {
                     caption: 'Pr Competidor',
-                    dataField: 'PrCompetidor'
+                    dataField: 'PrCompetidor',
+                    lookup: {
+                        dataSource: DevExpress.data.AspNet.createStore({
+                            key: 'IdCompetidor',
+                            loadUrl: `${sessionStorage.getItem("RutaServicios")}api/Competidores/ConsultarNew?valida_permiso=false`,
+                            onBeforeSend(method, ajaxOptions) {
+                                ajaxOptions.headers = {
+                                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                };
+                            },
+                        }),
+                        valueExpr: 'IdCompetidor',
+                        displayExpr: 'StrDescripcion',
+                    }
                 },
                 {
                     caption: 'Estado',
-                    dataField: 'Estado'
+                    dataField: 'Estado',
+                    lookup: {
+                        dataSource: DevExpress.data.AspNet.createStore({
+                            key: 'IntIdEstado',
+                            loadUrl: `${sessionStorage.getItem("RutaServicios")}api/Estados/ObtenerLista?valida_permiso=false`,
+                            onBeforeSend(method, ajaxOptions) {
+                                ajaxOptions.headers = {
+                                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                };
+                            },
+                        }),
+                        valueExpr: 'IntIdEstado',
+                        displayExpr: 'StrDescripcion',
+                    }
                 },
                 {
                     caption: 'Fecha Cierre',
@@ -271,11 +397,37 @@ app.controller('ConsultaOportunidadesController', function ConsultaOportunidades
                 },
                 {
                     caption: 'Resultado',
-                    dataField: 'Resultado'
+                    dataField: 'Resultado',
+                    lookup: {
+                        dataSource: DevExpress.data.AspNet.createStore({
+                            key: 'IdResultado',
+                            loadUrl: `${sessionStorage.getItem("RutaServicios")}api/Resultados/ConsultarNew?valida_permiso=false`,
+                            onBeforeSend(method, ajaxOptions) {
+                                ajaxOptions.headers = {
+                                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                };
+                            },
+                        }),
+                        valueExpr: 'IdResultado',
+                        displayExpr: 'StrDescripcion',
+                    }
                 },
                 {
                     caption: 'Causa',
-                    dataField: 'Causa'
+                    dataField: 'Causa',
+                    lookup: {
+                        dataSource: DevExpress.data.AspNet.createStore({
+                            key: 'StrIdCausa',
+                            loadUrl: `${sessionStorage.getItem("RutaServicios")}api/Causas/ConsultarNew`,
+                            onBeforeSend(method, ajaxOptions) {
+                                ajaxOptions.headers = {
+                                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                };
+                            },
+                        }),
+                        valueExpr: 'StrIdCausa',
+                        displayExpr: 'StrDescripcion',
+                    }
                 },
                 {
                     caption: 'Observaciones',
@@ -299,11 +451,38 @@ app.controller('ConsultaOportunidadesController', function ConsultaOportunidades
                 },
                 {
                     caption: 'Crm Parametro1',
-                    dataField: 'StrCrmParametro1'
+                    dataField: 'StrCrmParametro1',
+                    lookup: {
+                        dataSource: DevExpress.data.AspNet.createStore({
+                            key: 'StrIdParametro',
+                            loadUrl: `${sessionStorage.getItem("RutaServicios")}api/CrmParametro1/ConsultarNew?valida_permiso=false`,
+                            onBeforeSend(method, ajaxOptions) {
+                                ajaxOptions.headers = {
+                                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                };
+                            },
+                        }),
+                        valueExpr: 'StrIdParametro',
+                        displayExpr: 'StrDescripcion',
+                    }
+
                 },
                 {
                     caption: 'Crm Parametro2',
-                    dataField: 'StrCrmParametro2'
+                    dataField: 'StrCrmParametro2',
+                    lookup: {
+                        dataSource: DevExpress.data.AspNet.createStore({
+                            key: 'StrIdParametro',
+                            loadUrl: `${sessionStorage.getItem("RutaServicios")}api/CrmParametro2/ConsultarNew?valida_permiso=false`,
+                            onBeforeSend(method, ajaxOptions) {
+                                ajaxOptions.headers = {
+                                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                };
+                            },
+                        }),
+                        valueExpr: 'StrIdParametro',
+                        displayExpr: 'StrDescripcion',
+                    }
                 },
 
             ]
@@ -332,18 +511,22 @@ app.controller('ConsultaOportunidadesController', function ConsultaOportunidades
 
     //Carga los Datos al array
     $rootScope.cargarOportunidades = function (data) {
-        if (data != "") {
-            data.forEach(function (d) {
-                Oportunidades_Storage = d;
-                AlmacenOportunidades.push([{ type: "insert", data: Oportunidades_Storage }]);
-            });
+        try {
+            if (data != "" && data.lenght != 0) {
+                data.forEach(function (d) {
+                    Oportunidades_Storage = d;
+                    AlmacenOportunidades.push([{ type: "insert", data: Oportunidades_Storage }]);
+                });
+            }
+        } catch (e) {
+
         }
         //$("#gridOportunidades").dxDataGrid("instance").refresh();
     }
 });
 
 //Controlador de gestión de la Oportunidades
-app.controller('GestionOportunidadesController', function GestionOportunidadesController($scope, $rootScope, $location, SrvComboTabla, SrvListaGenerica, SrvOportunidades, SrvCitas) {
+app.controller('GestionOportunidadesController', function GestionOportunidadesController($scope, $rootScope, $location, SrvComboTabla, SrvListaGenerica, SrvOportunidades, SrvCitas, SrvUsuarios) {
 
     var Valores_Defecto = JSON.parse(sessionStorage.getItem("Valores_Defecto"));
     var Usuario_Actual = JSON.parse(sessionStorage.getItem("DatosUsuario"))[0].StrIdUsuario;
@@ -426,7 +609,7 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
 
     // Código
     $('#txtOportunidades_IdOportunidad').dxTextBox({
-        tabIndex: codpermiso_Oportunidades + '01',
+        tabIndex: codpermiso_Oportunidades + 01,
         accessKey: 'Oportunidades_IdOportunidad',
         onValueChanged: function (data) {
             // Obtener valor campo
@@ -462,7 +645,7 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
     });
 
     $('#txtOportunidades_Nombre').dxTextBox({
-        tabIndex: codpermiso_Oportunidades + '02',
+        tabIndex: codpermiso_Oportunidades + 02,
         accessKey: 'Oportunidades_Nombre',
         onValueChanged: function (data) {
             // Obtener valor campo
@@ -493,7 +676,7 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
     });
 
     $('#txtOportunidades_Direccion').dxTextBox({
-        tabIndex: codpermiso_Oportunidades + '03',
+        tabIndex: codpermiso_Oportunidades + 07,
         accessKey: 'Oportunidades_Direccion',
         onValueChanged: function (data) {
             // Obtener valor campo
@@ -502,7 +685,7 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
     });
 
     $('#txtOportunidades_Contacto').dxTextBox({
-        tabIndex: codpermiso_Oportunidades + '04',
+        tabIndex: codpermiso_Oportunidades + 11,
         accessKey: 'Oportunidades_Contacto',
         onValueChanged: function (data) {
             // Obtener valor campo
@@ -511,7 +694,7 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
     });
 
     $('#txtOportunidades_Contacto2').dxTextBox({
-        tabIndex: codpermiso_Oportunidades + '05',
+        tabIndex: codpermiso_Oportunidades + 13,
         accessKey: 'Oportunidades_Contacto2',
         onValueChanged: function (data) {
             // Obtener valor campo
@@ -521,7 +704,7 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
 
     CargarListaLookup("api/Competidores/ConsultarNew?valida_permiso=false", "txtOportunidades_PrActual", "Proveedores", "IdCompetidor", "StrDescripcion", codpermiso_Oportunidades);
     $('#txtOportunidades_PrActual').dxLookup({
-        tabIndex: codpermiso_Oportunidades + '06',
+        tabIndex: codpermiso_Oportunidades + 20,
         accessKey: 'Oportunidades_PrActual',
         dropDownOptions: {
             hideOnOutsideClick: true,
@@ -557,7 +740,7 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
 
     CargarListaLookup("api/Competidores/ConsultarNew?valida_permiso=false", "txtOportunidades_PrCompetidor", "Proveedores", "IdCompetidor", "StrDescripcion", codpermiso_Oportunidades);
     $('#txtOportunidades_PrCompetidor').dxLookup({
-        tabIndex: codpermiso_Oportunidades + '07',
+        tabIndex: codpermiso_Oportunidades + 21,
         accessKey: 'Oportunidades_PrCompetidor',
         dropDownOptions: {
             hideOnOutsideClick: true,
@@ -591,9 +774,10 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
         ]
     });
 
+
     CargarListaLookup("api/Usuarios/ConsultarActivos?valida_permiso=false", "txtOportunidades_Usuario", "Usuarios", "StrIdUsuario", "StrNombre", codpermiso_Oportunidades);
     $('#txtOportunidades_Usuario').dxLookup({
-        tabIndex: codpermiso_Oportunidades + '08',
+        tabIndex: codpermiso_Oportunidades + 16,
         accessKey: 'Oportunidades_Usuario',
         dropDownOptions: {
             hideOnOutsideClick: true,
@@ -627,9 +811,10 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
         ]
     });
 
+
     CargarListaLookup("api/Estados/ObtenerLista?valida_permiso=false", "txtOportunidades_Estado", "Estados", "IntIdEstado", "StrDescripcion", codpermiso_Oportunidades);
     $('#txtOportunidades_Estado').dxLookup({
-        tabIndex: codpermiso_Oportunidades + '09',
+        tabIndex: codpermiso_Oportunidades + 10,
         accessKey: 'Oportunidades_Estado',
         dropDownOptions: {
             hideOnOutsideClick: true,
@@ -664,7 +849,7 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
     });
 
     $('#txtOportunidades_Fecha').dxDateBox({
-        tabIndex: codpermiso_Oportunidades + '10',
+        tabIndex: codpermiso_Oportunidades + 04,
         type: "date",
         displayFormat: "yyyy-MM-dd",
         accessKey: 'Oportunidades_Fecha',
@@ -675,7 +860,7 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
     });
 
     $('#txtOportunidades_CierreEst').dxDateBox({
-        tabIndex: codpermiso_Oportunidades + '11',
+        tabIndex: codpermiso_Oportunidades + 05,
         type: "date",
         displayFormat: "yyyy-MM-dd",
         accessKey: 'Oportunidades_CierreEst',
@@ -686,7 +871,7 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
     });
 
     $('#txtOportunidades_FechaCierre').dxDateBox({
-        tabIndex: codpermiso_Oportunidades + '12',
+        tabIndex: codpermiso_Oportunidades + 06,
         type: "date",
         displayFormat: "yyyy-MM-dd",
         accessKey: 'Oportunidades_FechaCierre',
@@ -697,7 +882,7 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
     });
 
     $('#txtOportunidades_Telefono').dxTextBox({
-        tabIndex: codpermiso_Oportunidades + '13',
+        tabIndex: codpermiso_Oportunidades + 08,
         accessKey: 'Oportunidades_Telefono',
         onValueChanged: function (data) {
             // Obtener valor campo
@@ -706,7 +891,7 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
     });
 
     $('#txtOportunidades_StrCelular').dxTextBox({
-        tabIndex: codpermiso_Oportunidades + '14',
+        tabIndex: codpermiso_Oportunidades + 09,
         accessKey: 'Oportunidades_StrCelular',
         onValueChanged: function (data) {
             // Obtener valor campo
@@ -716,7 +901,7 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
 
     CargarListaLookup("api/Cargos/ConsultarNew?valida_permiso=false", "txtOportunidades_Cargo", "Cargos", "StrIdCargo", "StrNombre", codpermiso_Oportunidades);
     $('#txtOportunidades_Cargo').dxLookup({
-        tabIndex: codpermiso_Oportunidades + '15',
+        tabIndex: codpermiso_Oportunidades + 12,
         accessKey: 'Oportunidades_Cargo',
         onValueChanged: function (data) {
             // Obtener valor campo
@@ -747,7 +932,7 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
     });
 
     $('#txtOportunidades_TelContacto2').dxTextBox({
-        tabIndex: codpermiso_Oportunidades + '16',
+        tabIndex: codpermiso_Oportunidades + 14,
         accessKey: 'Oportunidades_TelContacto2',
         onValueChanged: function (data) {
             // Obtener valor campo
@@ -756,7 +941,7 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
     });
 
     //$('#txtOportunidades_Satisfaccion').dxNumberBox({ 
-    //    tabIndex: codpermiso_Oportunidades + '17',
+    //    tabIndex: codpermiso_Oportunidades + 17,
     //    accessKey: 'Oportunidades_Satisfaccion',
     //    min: 0,
     //    max: 5,
@@ -803,11 +988,12 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
                 $("#txtOportunidades_Satisfaccion .dx-slider-range.dx-slider-range-visible").css({ "background": "green", "border-color": "green" });
                 $("#txtOportunidades_Satisfaccion .dx-slider-range.dx-slider-range-visible .dx-widget.dx-slider-handle").css("background-color", "green");
             }
+
         },
     });
 
     $('#txtOportunidades_Interes').dxTextBox({
-        tabIndex: codpermiso_Oportunidades + '18',
+        tabIndex: codpermiso_Oportunidades + 18,
         accessKey: 'Oportunidades_Interes',
         onValueChanged: function (data) {
             // Obtener valor campo
@@ -816,7 +1002,7 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
     });
 
     $('#txtOportunidades_Presupuesto').dxNumberBox({
-        tabIndex: codpermiso_Oportunidades + '19',
+        tabIndex: codpermiso_Oportunidades + 19,
         accessKey: 'Oportunidades_Presupuesto',
         format: {
             type: "fixedPoint",
@@ -834,7 +1020,7 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
 
     CargarListaLookup("api/CrmParametro1/ConsultarNew?valida_permiso=false", "txtOportunidades_StrCrmParametro1", "Parametro 1 CRM", "StrIdParametro", "StrDescripcion", codpermiso_Oportunidades);
     $('#txtOportunidades_StrCrmParametro1').dxLookup({
-        tabIndex: codpermiso_Oportunidades + '20',
+        tabIndex: codpermiso_Oportunidades + 22,
         accessKey: 'Oportunidades_StrCrmParametro1',
         dropDownOptions: {
             hideOnOutsideClick: true,
@@ -870,7 +1056,7 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
 
     CargarListaLookup("api/CrmParametro2/ConsultarNew?valida_permiso=false", "txtOportunidades_StrCrmParametro2", "Parametro 2 CRM", "StrIdParametro", "StrDescripcion", codpermiso_Oportunidades);
     $('#txtOportunidades_StrCrmParametro2').dxLookup({
-        tabIndex: codpermiso_Oportunidades + '21',
+        tabIndex: codpermiso_Oportunidades + 23,
         accessKey: 'Oportunidades_StrCrmParametro2',
         dropDownOptions: {
             hideOnOutsideClick: true,
@@ -905,7 +1091,7 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
     });
 
     $('#txtOportunidades_Email').dxTextBox({
-        tabIndex: codpermiso_Oportunidades + '22',
+        tabIndex: codpermiso_Oportunidades + 03,
         accessKey: 'Oportunidades_Email',
         onValueChanged: function (data) {
             // Obtener valor campo
@@ -947,7 +1133,7 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
 
     CargarListaLookup("api/Vendedores/ObtenerListaActivos?valida_permiso=false", "txtOportunidades_Vendedor", "Vendedores", "StrIdVendedor", "StrNombre", codpermiso_Oportunidades);
     $('#txtOportunidades_Vendedor').dxLookup({
-        tabIndex: codpermiso_Oportunidades + '23',
+        tabIndex: codpermiso_Oportunidades + 15,
         accessKey: 'Oportunidades_Vendedor',
         dropDownOptions: {
             hideOnOutsideClick: true,
@@ -983,7 +1169,7 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
 
     CargarListaLookup("api/Fuentes/ConsultarNew?valida_permiso=false", "txtOportunidades_Fuente", "Fuentes", "IdFuente", "Descripcion", codpermiso_Oportunidades);
     $('#txtOportunidades_Fuente').dxLookup({
-        tabIndex: codpermiso_Oportunidades + '24',
+        tabIndex: codpermiso_Oportunidades + 26,
         accessKey: 'Oportunidades_Fuente',
         dropDownOptions: {
             hideOnOutsideClick: true,
@@ -1019,7 +1205,7 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
 
     CargarListaLookup("api/Resultados/ConsultarNew?valida_permiso=false", "txtOportunidades_Resultado", "Resultados", "IdResultado", "StrDescripcion", codpermiso_Oportunidades);
     $('#txtOportunidades_Resultado').dxLookup({
-        tabIndex: codpermiso_Oportunidades + '25',
+        tabIndex: codpermiso_Oportunidades + 28,
         accessKey: 'Oportunidades_Resultado',
         dropDownOptions: {
             hideOnOutsideClick: true,
@@ -1055,7 +1241,7 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
 
     CargarListaLookup("api/Causas/ConsultarNew?valida_permiso=false", "txtOportunidades_Causa", "Causas", "StrIdCausa", "StrDescripcion", codpermiso_Oportunidades);
     $('#txtOportunidades_Causa').dxLookup({
-        tabIndex: codpermiso_Oportunidades + '26',
+        tabIndex: codpermiso_Oportunidades + 27,
         accessKey: 'Oportunidades_Causa',
         dropDownOptions: {
             hideOnOutsideClick: true,
@@ -1091,7 +1277,7 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
 
     CargarListaLookup("api/TerParametro1/ConsultarNew?valida_permiso=false", "txtOportunidades_Parametro1", "Parametro 1 Tercero", "StrIdParametro", "StrDescripcion", codpermiso_Oportunidades);
     $('#txtOportunidades_Parametro1').dxLookup({
-        tabIndex: codpermiso_Oportunidades + '27',
+        tabIndex: codpermiso_Oportunidades + 24,
         accessKey: 'Oportunidades_Parametro1',
         dropDownOptions: {
             hideOnOutsideClick: true,
@@ -1127,7 +1313,7 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
 
     CargarListaLookup("api/Parametro2Terceros/ConsultarNew?valida_permiso=false", "txtOportunidades_Parametro2", "Parametro 2 Tercero", "StrIdParametro", "StrDescripcion", codpermiso_Oportunidades);
     $('#txtOportunidades_Parametro2').dxLookup({
-        tabIndex: codpermiso_Oportunidades + '28',
+        tabIndex: codpermiso_Oportunidades + 25,
         accessKey: 'Oportunidades_Parametro2',
         dropDownOptions: {
             hideOnOutsideClick: true,
@@ -1163,7 +1349,7 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
 
     /*
     $('#txtOportunidades_Emailcontacto').dxTextBox({
-        tabIndex: codpermiso_Oportunidades + '9',
+        tabIndex: codpermiso_Oportunidades + 9,
         accessKey: 'Oportunidades_Emailcontacto',
         onValueChanged: function (data) {
             // Obtener valor campo
@@ -1194,7 +1380,7 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
     });
 
     $('#txtOportunidades_StrTercero').dxTextBox({
-        tabIndex: codpermiso_Oportunidades + '10',
+        tabIndex: codpermiso_Oportunidades + 10,
         accessKey: 'Oportunidades_StrTercero',
         onValueChanged: function (data) {
             // Obtener valor campo
@@ -1226,13 +1412,25 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
     */
 
     $('#txtOportunidades_Observaciones').dxTextArea({
-        tabIndex: codpermiso_Oportunidades + '29',
+        tabIndex: codpermiso_Oportunidades + 17,
         height: 117,
         accessKey: 'Oportunidades_Observaciones',
         onValueChanged: function (data) {
             // Obtener valor campo
             Datos_Oportunidades_Observaciones = data.value;
         },
+        onEnterKey: function (e) {
+
+            $("#Oportunidades_Tabs_General_link").removeClass("active");
+
+            $("#Oportunidades_Tabs_Interes_link").addClass("active");
+            $("#Oportunidades_Tabs_Interes_link").click();
+
+            $("#Oportunidades_Tabs_Citas_link").removeClass("active");
+
+            $("#txtOportunidades_Interes").dxTextBox("instance").focus();
+
+        }
     }).dxValidator({
         validationGroup: ValidarGestionOportunidades,
         validationRules: [
@@ -1247,7 +1445,7 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
 
     // Botón Guardar
     $("#BtnGuardarOportunidades").dxButton({
-        tabIndex: codpermiso_Oportunidades + '30',
+        tabIndex: codpermiso_Oportunidades + 30,
         icon: 'save',
         text: "Guardar",
         type: "default",
@@ -1626,22 +1824,7 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
         }
     });
 
-    function getRandomColor() {
 
-        var r = Math.floor(Math.random() * 156) + 100;
-        var g = Math.floor(Math.random() * 156) + 100;
-        var b = Math.floor(Math.random() * 156) + 100; 
-        
-        // Convertir los valores a formato hexadecimal y asegurarse de que tengan 2 dígitos
-        var rHex = (r < 0x10 ? '0' : '') + r.toString(16);
-        var gHex = (g < 0x10 ? '0' : '') + g.toString(16);
-        var bHex = (b < 0x10 ? '0' : '') + b.toString(16);
-
-        // Construir el color en formato hexadecimal (#RRGGBB)
-        var color = "#" + rHex + gHex + bHex;
-
-        return color;
-    }
 
     //** MODAL AGRGAR CITA**//
     $('#popup_oportunidades_actualizar').dxScrollView({
@@ -1692,28 +1875,37 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
     //** FINALIZA MODAL AGREGAR CITA **//
 
     var estados_citas = [
-        { Codigo: 0 , Descripcion: "Libre", },
-        { Codigo: 1 , Descripcion: "Sin Acción", },
-        { Codigo: 2 , Descripcion: "Trabajo", },
-        { Codigo: 3 , Descripcion: "Proceso", },
-        { Codigo: 4 , Descripcion: "Confirmada", },
-        { Codigo: 5 , Descripcion: "Sin Confirmar", },
-        { Codigo: 6 , Descripcion: "Eficaz", },
-        { Codigo: 7 , Descripcion: "Cancelada", },
-        { Codigo: 8 , Descripcion: "Estado 3", },
-        { Codigo: 9 , Descripcion: "Estado 4", },
-        { Codigo: 10 , Descripcion: "Estado 5", },
+        { Codigo: 0, Descripcion: "Libre", },
+        { Codigo: 1, Descripcion: "Sin Acción", },
+        { Codigo: 2, Descripcion: "Trabajo", },
+        { Codigo: 3, Descripcion: "Proceso", },
+        { Codigo: 4, Descripcion: "Confirmada", },
+        { Codigo: 5, Descripcion: "Sin Confirmar", },
+        { Codigo: 6, Descripcion: "Eficaz", },
+        { Codigo: 7, Descripcion: "Cancelada", },
+        { Codigo: 8, Descripcion: "Estado 3", },
+        { Codigo: 9, Descripcion: "Estado 4", },
+        { Codigo: 10, Descripcion: "Estado 5", },
         { Codigo: 11, Descripcion: "No Eficaz", }
     ];
 
     function abrirModalCitasActualizar(Datos_Cita) {
+
+        Datos_Oportunidades_Citas_Usuario = Datos_Cita.text;
+        Datos_Oportunidades_Citas_Actividad = Datos_Cita.actividad;
+        Datos_Oportunidades_Citas_Estado = Datos_Cita.estado;
+        Datos_Oportunidades_Citas_FechaI = Datos_Cita.startDate;
+        Datos_Oportunidades_Citas_FechaF = Datos_Cita.endDate;
+        Datos_Oportunidades_Citas_Recordar = Datos_Cita.recordar;
+        Datos_Oportunidades_Citas_Agendar = Datos_Cita.agendar;
+        Datos_Oportunidades_Citas_Observaciones = Datos_Cita.observaciones;
 
         popup_oportunidades_actualizar.show();
 
         // Usuario
         CargarListaLookup("api/Usuarios/ConsultarActivos?valida_permiso=false", "txtOportunidades_Citas_Usuario_Act", "Usuarios", "StrIdUsuario", "StrNombre", codpermiso_Oportunidades);
         $("#txtOportunidades_Citas_Usuario_Act").dxLookup({
-            tabIndex: codpermiso_Oportunidades + '90',
+            tabIndex: codpermiso_Oportunidades + 90,
             dropDownOptions: {
                 hideOnOutsideClick: true,
                 showTitle: true,
@@ -1771,7 +1963,7 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
             displayExpr: "Descripcion",
             valueExpr: "Codigo",
             placeholder: "",
-            tabIndex: codpermiso_Oportunidades + '91',
+            tabIndex: codpermiso_Oportunidades + 92,
             dropDownOptions: {
                 hideOnOutsideClick: true,
                 showTitle: true,
@@ -1797,7 +1989,7 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
         });
 
         $('#txtOportunidades_Citas_FechaI_Act').dxDateBox({
-            tabIndex: codpermiso_Oportunidades + '92',
+            tabIndex: codpermiso_Oportunidades + 93,
             value: Datos_Cita.startDate,
             type: "datetime",
             displayFormat: "yyyy-MM-dd hh:mm a",
@@ -1808,7 +2000,7 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
         });
 
         $('#txtOportunidades_Citas_FechaF_Act').dxDateBox({
-            tabIndex: codpermiso_Oportunidades + '93',
+            tabIndex: codpermiso_Oportunidades + 94,
             value: Datos_Cita.endDate,
             type: "datetime",
             displayFormat: "yyyy-MM-dd hh:mm a",
@@ -1820,7 +2012,7 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
 
         $('.txtOportunidades_Citas_Recordar').dxCheckBox({
             text: "Recordar",
-            tabIndex: codpermiso_Oportunidades + '94',
+            tabIndex: codpermiso_Oportunidades + 95,
             value: Datos_Cita.recordar,
             onValueChanged: function (data) {
                 // Obtener valor campo
@@ -1831,7 +2023,7 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
 
         $('.txtOportunidades_Citas_Agendar').dxCheckBox({
             text: "Agendar",
-            tabIndex: codpermiso_Oportunidades + '95',
+            tabIndex: codpermiso_Oportunidades + 96,
             value: Datos_Cita.agendar,
             onValueChanged: function (data) {
                 // Obtener valor campo
@@ -1842,7 +2034,7 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
         //Citas Observaciones
         $('.txtOportunidades_Citas_Observaciones').dxTextArea({
             value: Datos_Cita.observaciones,
-            tabIndex: codpermiso_Oportunidades + '96',
+            tabIndex: codpermiso_Oportunidades + 97,
             height: 100,
             accessKey: 'Oportunidades_Citas_Observaciones',
             onValueChanged: function (data) {
@@ -1861,17 +2053,95 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
         });
 
         $("#BtnActualizarCitasOportunidades").dxButton({
-            tabIndex: codpermiso_Oportunidades + '97',
+            tabIndex: codpermiso_Oportunidades + 98,
             icon: "save",
             text: "Actualizar",
             type: "success",
+            validationGroup: ValidarCitasOportunidadesAct,
             onClick: function (e) {
-                popup_oportunidades_actualizar.hide();
+
+                // Validar campo vacío
+                if (Datos_Oportunidades_Citas_Usuario == '' || Datos_Oportunidades_Citas_Usuario == null) {
+                    $('#txtOportunidades_Citas_Usuario').dxLookup({}).dxValidator({
+                        validationGroup: ValidarCitasOportunidadesAct,
+                        //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                        validationRules: [
+                        {
+                            type: 'required',
+                            message: 'Usuario es requerido(a)'
+                        },
+                        ]
+                    });
+                }
+
+                // Validar campo vacío
+                if (Datos_Oportunidades_Citas_Actividad == '' || Datos_Oportunidades_Citas_Actividad == null) {
+                    $('#txtOportunidades_Citas_Actividad').dxLookup({}).dxValidator({
+                        validationGroup: ValidarCitasOportunidadesAct,
+                        //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                        validationRules: [
+                        {
+                            type: 'required',
+                            message: 'Actividad es requerido(a)'
+                        },
+                        ]
+                    });
+                }
+
+                // Validar campo vacío
+                if (Datos_Oportunidades_Citas_Estado == '' || Datos_Oportunidades_Citas_Estado == null) {
+                    $('#txtOportunidades_Citas_Estado').dxLookup({}).dxValidator({
+                        validationGroup: ValidarCitasOportunidadesAct,
+                        //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                        validationRules: [
+                        {
+                            type: 'required',
+                            message: 'Estado es requerido(a)'
+                        },
+                        ]
+                    });
+                }
+
+                // Validar campo vacío
+                if (Datos_Oportunidades_Citas_FechaI == '' || Datos_Oportunidades_Citas_FechaI == null) {
+                    $('#txtOportunidades_Citas_FechaI').dxDateBox({}).dxValidator({
+                        validationGroup: ValidarCitasOportunidadesAct,
+                        //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                        validationRules: [
+                        {
+                            type: 'required',
+                            message: 'Fecha Inicial es requerido(a)'
+                        },
+                        ]
+                    });
+                }
+
+                // Validar campo vacío
+                if (Datos_Oportunidades_Citas_FechaF == '' || Datos_Oportunidades_Citas_FechaF == null) {
+                    $('#txtOportunidades_Citas_FechaF').dxDateBox({}).dxValidator({
+                        validationGroup: ValidarCitasOportunidadesAct,
+                        //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                        validationRules: [
+                        {
+                            type: 'required',
+                            message: 'Fecha Final es requerido(a)'
+                        },
+                        ]
+                    });
+                }
+
+
+                var result = e.validationGroup.validate();
+                if (result.isValid) {
+                    GuardarCitaOportunidades(false, Datos_Cita.id);
+                }
+
+
             }
         });
 
         $(".BtnCancelarCitasOportunidades").dxButton({
-            tabIndex: codpermiso_Oportunidades + '98',
+            tabIndex: codpermiso_Oportunidades + 99,
             icon: "close",
             text: "Cerrar",
             type: "normal",
@@ -1879,7 +2149,13 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
                 popup_oportunidades_actualizar.hide();
             }
         });
+
+        setTimeout(function () {
+            $("#txtOportunidades_Citas_Usuario_Act").dxLookup("instance").focus();
+        }, 500);
+
     };
+
 
     function limpiarModalCitas() {
 
@@ -1914,7 +2190,7 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
         // Usuario
         CargarListaLookup("api/Usuarios/ConsultarActivos?valida_permiso=false", "txtOportunidades_Citas_Usuario", "Usuarios", "StrIdUsuario", "StrNombre", codpermiso_Oportunidades);
         $("#txtOportunidades_Citas_Usuario").dxLookup({
-            tabIndex: codpermiso_Oportunidades + '90',
+            tabIndex: codpermiso_Oportunidades + 80,
             dropDownOptions: {
                 hideOnOutsideClick: true,
                 showTitle: true,
@@ -1941,7 +2217,7 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
         CargarListaLookup("api/Actividades/ConsultarActCasos?valida_permiso=false&oportunidad=true", "txtOportunidades_Citas_Actividad", "Actividades", "StrIdActividad", "StrDescripcion", codpermiso_Oportunidades);
         $("#txtOportunidades_Citas_Actividad").dxLookup({
             loadParams: { select: "[ 'StrIdActividad', 'StrDescripcion', 'IntTipo']" },
-            tabIndex: codpermiso_Oportunidades + '91',
+            tabIndex: codpermiso_Oportunidades + 81,
             dropDownOptions: {
                 hideOnOutsideClick: true,
                 showTitle: true,
@@ -1970,7 +2246,7 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
             displayExpr: "Descripcion",
             valueExpr: "Codigo",
             placeholder: "",
-            tabIndex: codpermiso_Oportunidades + '92',
+            tabIndex: codpermiso_Oportunidades + 82,
             dropDownOptions: {
                 hideOnOutsideClick: true,
                 showTitle: true,
@@ -1992,55 +2268,66 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
                     });
                 }
             },
+            onClosed: function (e) {
+                envia_foco_al_siguiente_campo(codpermiso_Oportunidades + 82);
+            },
         });
 
         //Fecha Inicial
         $('#txtOportunidades_Citas_FechaI').dxDateBox({
-            tabIndex: codpermiso_Oportunidades + '93',
+            tabIndex: codpermiso_Oportunidades + 83,
             type: "datetime",
             displayFormat: "yyyy-MM-dd hh:mm a",
             onValueChanged: function (data) {
                 // Obtener valor campo
                 Datos_Oportunidades_Citas_FechaI = data.value;
+
+                envia_foco_al_siguiente_campo(codpermiso_Oportunidades + 83);
             },
         });
 
         //Fecha Final
         $('#txtOportunidades_Citas_FechaF').dxDateBox({
-            tabIndex: codpermiso_Oportunidades + '94',
+            tabIndex: codpermiso_Oportunidades + 84,
             type: "datetime",
             displayFormat: "yyyy-MM-dd hh:mm a",
             onValueChanged: function (data) {
                 // Obtener valor campo
                 Datos_Oportunidades_Citas_FechaF = data.value;
+
+                envia_foco_al_siguiente_campo(codpermiso_Oportunidades + 84);
             },
         });
 
         //Recordar
         $('.txtOportunidades_Citas_Recordar').dxCheckBox({
             text: "Recordar",
-            tabIndex: codpermiso_Oportunidades + '95',
+            tabIndex: codpermiso_Oportunidades + 85,
             value: false,
             onValueChanged: function (data) {
                 // Obtener valor campo
                 Datos_Oportunidades_Citas_Recordar = data.value;
+
+                envia_foco_al_siguiente_campo(codpermiso_Oportunidades + 85);
             }
         });
 
         //Agendar
         $('.txtOportunidades_Citas_Agendar').dxCheckBox({
             text: "Agendar",
-            tabIndex: codpermiso_Oportunidades + '96',
+            tabIndex: codpermiso_Oportunidades + 86,
             value: true,
             onValueChanged: function (data) {
                 // Obtener valor campo
                 Datos_Oportunidades_Citas_Agendar = data.value;
+
+                envia_foco_al_siguiente_campo(codpermiso_Oportunidades + 86);
             }
         });
 
         //Citas Observaciones
         $('.txtOportunidades_Citas_Observaciones').dxTextArea({
-            tabIndex: codpermiso_Oportunidades + '97',
+            tabIndex: codpermiso_Oportunidades + 87,
             height: 100,
             accessKey: 'Oportunidades_Citas_Observaciones',
             onValueChanged: function (data) {
@@ -2059,7 +2346,7 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
         });
 
         $("#BtnGuardarCitasOportunidades").dxButton({
-            tabIndex: codpermiso_Oportunidades + '98',
+            tabIndex: codpermiso_Oportunidades + 88,
             icon: "save",
             text: "Guardar",
             type: "success",
@@ -2135,18 +2422,17 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
                     });
                 }
 
-                
+
                 var result = e.validationGroup.validate();
-                console.log(result)
-                if (result.isValid) {                 
-                    GuardarCitaOportunidades(true);
+                if (result.isValid) {
+                    GuardarCitaOportunidades(true, "");
                 }
 
             }
         });
 
         $(".BtnCancelarCitasOportunidades").dxButton({
-            tabIndex: codpermiso_Oportunidades + '99',
+            tabIndex: codpermiso_Oportunidades + 89,
             icon: "close",
             text: "Cerrar",
             type: "normal",
@@ -2154,10 +2440,14 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
                 popup_oportunidades_agregar.hide();
             }
         });
+
+        setTimeout(function () {
+            $("#txtOportunidades_Citas_Usuario").dxLookup("instance").focus();
+        }, 500);
     };
 
     // Guardar Cita Oportunidades
-    function GuardarCitaOportunidades(Guardar_Cita) {
+    function GuardarCitaOportunidades(Guardar_Cita, Id_Cita) {
         //Nuevo
         if (Guardar_Cita) {
 
@@ -2173,8 +2463,6 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
                 StrObservaciones: Datos_Oportunidades_Citas_Observaciones
             });
 
-            console.log(ObjCitaOportunidades)
-
             SrvCitas.Guardar(ObjCitaOportunidades).then(function (data) {
                 popup_oportunidades_agregar.hide();
                 DevExpress.ui.notify("Registro almacenado correctamente.", 'success', 3000);
@@ -2183,295 +2471,39 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
             });
         } else {
 
-            var ObjOportunidades = ({
-                IdOportunidad: Datos_Oportunidades_IdOportunidad,
-                Nombre: Datos_Oportunidades_Nombre,
-                Direccion: Datos_Oportunidades_Direccion,
-                Telefono: Datos_Oportunidades_Telefono,
-                StrCelular: Datos_Oportunidades_StrCelular,
-                Email: Datos_Oportunidades_Email,
-                Contacto: Datos_Oportunidades_Contacto,
-                Cargo: Datos_Oportunidades_Cargo,
-                Emailcontacto: Datos_Oportunidades_Emailcontacto,
-                StrTercero: Datos_Oportunidades_StrTercero,
-                Usuario: Datos_Oportunidades_Usuario,
-                Interes: Datos_Oportunidades_Interes,
-                Fecha: Datos_Oportunidades_Fecha,
-                CierreEst: Datos_Oportunidades_CierreEst,
-                PrActual: Datos_Oportunidades_PrActual,
-                Satisfaccion: Datos_Oportunidades_Satisfaccion,
-                Fuente: Datos_Oportunidades_Fuente,
-                Vendedor: Datos_Oportunidades_Vendedor,
-                Parametro1: Datos_Oportunidades_Parametro1,
-                Parametro2: Datos_Oportunidades_Parametro2,
-                PrCompetidor: Datos_Oportunidades_PrCompetidor,
-                Presupuesto: Datos_Oportunidades_Presupuesto,
-                Estado: Datos_Oportunidades_Estado,
-                FechaCierre: Datos_Oportunidades_FechaCierre,
-                Resultado: Datos_Oportunidades_Resultado,
-                Causa: Datos_Oportunidades_Causa,
-                Observaciones: Datos_Oportunidades_Observaciones,
-                Contacto2: Datos_Oportunidades_Contacto2,
-                TelContacto2: Datos_Oportunidades_TelContacto2,
-                StrCrmParametro1: Datos_Oportunidades_StrCrmParametro1,
-                StrCrmParametro2: Datos_Oportunidades_StrCrmParametro2,
-
+            var ObjCitaOportunidades = ({
+                Oportunidad: Datos_Oportunidades_IdOportunidad,
+                IdCita: Id_Cita,
+                StrUsuario: Datos_Oportunidades_Citas_Usuario,
+                StrActividad: Datos_Oportunidades_Citas_Actividad,
+                IntEstado: Datos_Oportunidades_Citas_Estado,
+                DatInicio: Datos_Oportunidades_Citas_FechaI,
+                DatFinal: Datos_Oportunidades_Citas_FechaF,
+                BitRecordar: Datos_Oportunidades_Citas_Recordar,
+                BitAgendar: Datos_Oportunidades_Citas_Agendar,
+                StrObservaciones: Datos_Oportunidades_Citas_Observaciones
             });
 
-            SrvOportunidades.Editar(ObjOportunidades, CodigoOportunidadesGlobal).then(function (data) {
-                //data = data.Datos;
-              
-                //AlmacenOportunidades.push([{
-                //    type: "update",
-                //    key: CodigoOportunidadesGlobal,
-                //    data: OportunidadesActualizada
-                //}]);
+            console.log(ObjCitaOportunidades)
 
-                LoadSwalBasic('success', 'Notificación', 'Registro actualizado correctamente.', 'btn btn-success', 'Aceptar');
 
-                OportunidadesIrAConsulta();
+            SrvCitas.Editar(ObjCitaOportunidades).then(function (data) {
+                popup_oportunidades_actualizar.hide();
+                DevExpress.ui.notify("Registro actualizado correctamente.", 'success', 3000);
+                CargarGridCitas(data.Datos.Oportunidad)
             });
         }
 
     }
 
-    function pintarAgenda(Datos) {
-
-        $('#agendaOportunidades').dxScheduler({
-            timeZone: 'America/Bogota',
-            adaptivityEnabled: true,
-            dataSource: Datos,
-            resources: [{
-                allowMultiple: true,
-                fieldExpr: "text",
-                dataSource: Datos,
-                label: "Cita"
-            }],
-            views: ['agenda'],
-            currentView: 'agenda',
-            currentDate: new Date(),
-            height: 290,
-            appointmentTemplate: function (itemData, index, container) {
-
-                var $container = $(container);
-                var data = itemData.appointmentData;
-
-                var color = getRandomColor();
-
-                var html = "<div class='custom-appointment' style='padding: 5px 5px 5px 5px; display: flex'>" +
-                                "<div style='width: 30px; height: 30px; min-width: 30px; margin-right:10px; border-radius: 100%; background-color:" + color + "'></div>" +
-                                "<div>" +
-                                    "<div class='appointment-title' style='font-weight: bold;'>" + (data.text ? data.text.toUpperCase() : "") + "</div>" +
-                                    "<div class='appointment-time' style='display: flex'>" +
-                                        "<div class='appointment-time' style='display: flex;'> <p style='margin-right: 3px; font-style: italic; font-weight: bold;'>Inicio: </p>" + data.hora_inicio + " </div>" +
-                                        "<div class='appointment-time' style='display: flex;'> <p style='margin-right: 3px; margin-left: 3px; font-style: italic; font-weight: bold;'> - Fin: </p>" + data.hora_fin + "</div>" +
-                                    "</div>" +
-                                "</div>" +
-                                "<div style='margin-left:20px;'>" +
-                                    "<div class='appointment-title' style='font-weight: bold;'> Observaciones: </div>" +
-                                    "<p class='appointment-title' style='white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 900px;'>" + (data.observaciones ? data.observaciones : "") + "</p>" +
-                                "</div>" +
-                            "</div>";
-
-                $container.html(html);
-            },
-            onAppointmentDblClick: function (e) {
-            },
-            onAppointmentClick: function (e) {
-                $(e.appointmentElement).focus();
-                abrirModalCitasActualizar(e.appointmentData)
-            },
-        });
-
-        var Boton_AgregarCita = $('<div id="AgregarCita" class="dx-widget dx-button dx-button-mode-contained dx-button-success dx-button-has-text dx-button-has-icon" role="button" aria-label="Agregar" tabindex="-1"><div class="dx-button-content"><i class="dx-icon dx-icon-plus"></i><span class="dx-button-text">Agregar</span></div></div>')       
-        .appendTo($("#agendaOportunidades .dx-toolbar-after"));
-
-        Boton_AgregarCita.on("click", function () {
-            abrirModalCitas();
-        });
-
-    };
-
-    // Cargar Citas
-    function CargarGridCitas(Oportunidad) {
-
-        $.ajax({
-            type: "GET",
-            url: sessionStorage.getItem("RutaServicios") + '/api/Citas/ConsultarOportunidad?oportunidad=' + Oportunidad + '&valida_permiso=false',
-            headers:
-            {
-                'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-            },
-            success: function (data) {
-                setTimeout(function () {
-                    pintarAgenda(data.Datos);
-                }, 1500);
-            },
-        }).fail(function (response) {
-            DevExpress.ui.notify(response, 'error', 3000);
-        });
-
-
-        /*
-        $("#gridOportunidadesCitas").dxDataGrid({
-            dataSource: DevExpress.data.AspNet.createStore({
-                key: 'IdSeguridad',
-                loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Citas/ConsultarNew',
-                insertUrl: sessionStorage.getItem("RutaServicios") + 'api/Citas/Insertar?param_filtro=' + Oportunidad,
-                updateUrl: sessionStorage.getItem("RutaServicios") + 'api/Citas/ActualizarNew',
-                deleteUrl: sessionStorage.getItem("RutaServicios") + 'api/Citas/Eliminar',
-                onBeforeSend: function (method, ajaxOptions) {
-
-                    ajaxOptions.data.filter = "['Oportunidad','" + Oportunidad + "']"
-
-                    ajaxOptions.headers = {
-                        'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-                    };
-                }
-            }),
-            sorting: {
-                mode: 'multiple',
-            },
-            keyboardNavigation: {
-                enterKeyAction: 'startEdit',
-                enterKeyDirection: 'row',
-                editOnKeyPress: true,
-            },
-            //height: "187px",
-            editing: {
-                mode: "row",
-                startEditAction: 'dblClick',
-                allowUpdating: true,
-                allowAdding: true,
-                allowDeleting: true,
-                useIcons: true,
-                newRowPosition: 'last',
-                "texts": {
-                    addRow: "Agregar una fila",
-                    cancelAllChanges: "Descartar cambios",
-                    cancelRowChanges: "Cancelar",
-                    confirmDeleteMessage: "¿Está seguro que quiere eliminar este registro?",
-                    deleteRow: "Eliminar",
-                    editRow: "Editar",
-                    saveAllChanges: "Salvar cambios",
-                    saveRowChanges: "Salvar",
-                    undeleteRow: "Recuperar",
-                    validationCancelChanges: "Cancelar cambios"
-                },
-            },
-            rowAlternationEnabled: true,
-            showRowLines: true,
-            showColumnLines: true,
-            showBorders: true,
-            focusedRowEnabled: true,
-            key: ["IdCita"],
-            filterRow: {
-                visible: true,
-                //applyFilter: "auto"
-            },
-            headerFilter: {
-                visible: true
-            },
-            // Insertar
-            onRowInserting: function (e) {
-                $("#gridOportunidadesCitas").dxDataGrid({ focusedRowKey: "" });
-            },
-            onRowInserted: function (e) {
-                DevExpress.ui.notify("Registro guardado", 'success', 3000);
-            },
-            //Actualizar
-            onRowUpdated: function (e) {
-                DevExpress.ui.notify("Registro actualizado", 'success', 3000);
-            },
-            //Eliminar
-            onRowRemoved: function (e) {
-                DevExpress.ui.notify("Registro eliminado con éxito", 'success', 3000);
-            },
-            onEditorPreparing(e) {
-
-                if (e.parentType === 'dataRow' && e.dataField === "StrActividad") {
-                    $('#gridOportunidadesCitas').dxDataGrid('instance').columnOption('StrActividad', 'validationRules', [{ type: 'required', message: 'Actividad es requerida' }]);
-                }
-
-                if (e.parentType === 'dataRow' && e.dataField === "StrUsuario") {
-                    $('#gridOportunidadesCitas').dxDataGrid('instance').columnOption('StrUsuario', 'validationRules', [{ type: 'required', message: 'Usuario es requerido' }]);
-                }
-
-                if (e.parentType === 'dataRow' && e.dataField === "IntEstado") {
-                    $('#gridOportunidadesCitas').dxDataGrid('instance').columnOption('IntEstado', 'validationRules', [{ type: 'required', message: 'Estado es requerido' }]);
-                }
-
-                if (e.parentType === 'dataRow' && e.dataField === "DatInicio") {
-                    $('#gridOportunidadesCitas').dxDataGrid('instance').columnOption('DatInicio', 'validationRules', [{ type: 'required', message: 'Fecha Inicial es requerido' }]);
-                }
-
-                if (e.parentType === 'dataRow' && e.dataField === "DatFinal") {
-                    $('#gridOportunidadesCitas').dxDataGrid('instance').columnOption('DatFinal', 'validationRules', [{ type: 'required', message: 'Fecha Final es requerido' }]);
-                }
-            },
-
-            onToolbarPreparing: function (e) {
-                var dataGrid = e.component;
-
-                e.toolbarOptions.items.unshift({
-                    location: "after",
-                    widget: "dxButton",
-                    options: {
-                        icon: "refresh", elementAttr: { title: "Actualizar" },
-                        onClick: function () {
-                            $("#gridOportunidadesCitas").dxDataGrid("instance").refresh();
-                        }
-                    }
-                })
-            },
-
-            columns: [
-                {
-                    caption: 'Actividad',
-                    dataField: 'StrActividad',
-                },
-                {
-                    caption: 'Usuario',
-                    dataField: 'StrUsuario',
-                },
-                {
-                    caption: 'Fecha Inicial',
-                    dataField: 'DatInicio',
-                    dataType: 'datetime',
-                    format: "yyyy-MM-dd hh:mm a",
-                },
-                {
-                    caption: 'Fecha Final',
-                    dataField: 'DatFinal',
-                    dataType: 'datetime',
-                    format: "yyyy-MM-dd hh:mm a",
-                },
-                {
-                    caption: 'Detalle',
-                    dataField: 'StrObservaciones',
-                },
-                {
-                    caption: 'Recordar',
-                    dataField: 'BitRecordar',
-                    dataType: 'boolean',
-                    value: 0,
-                },
-                {
-                    caption: 'Agendar',
-                    dataField: 'BitAgendar',
-                    dataType: 'boolean',
-                    value: 0,
-                },
-                {
-                    caption: 'Estado',
-                    dataField: 'IntEstado',
-                },
-
-
-            ]
-        });
-        */
+    function EliminarCitaOportunidad(Id_Cita) {
+        SrvCitas.Eliminar(Id_Cita).then(function (data) {
+            CargarGridCitas(Datos_Oportunidades_IdOportunidad)
+            DevExpress.ui.notify("Registro eliminado con éxito", 'success', 3000);
+        })
     }
+
+
 
     // Guardar Oportunidades
     function GuardarOportunidades() {
@@ -2514,7 +2546,7 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
             });
 
             SrvOportunidades.Guardar(ObjOportunidades).then(function (data) {
-                pintarAgenda('');
+
                 data = data.Datos;
                 var NuevaOportunidades = [{
                     IdOportunidad: data.IdOportunidad,
@@ -2552,14 +2584,17 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
 
                 }];
 
-                CodigoOportunidadesGlobal = data.IdOportunidad;
-                $rootScope.cargarOportunidades(NuevaOportunidades);
-                FocoRegistro(data.IdOportunidad);
+                //CodigoOportunidadesGlobal = data.IdOportunidad;
+                //$rootScope.cargarOportunidades(NuevaOportunidades);
+                //FocoRegistro(data.IdOportunidad);
+
                 //$("#gridOportunidades").dxDataGrid("instance").refresh();
                 //$("#gridOportunidades").dxDataGrid("instance").focus();
 
-                OportunidadesIrAConsulta();
-                LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+                //OportunidadesIrAConsulta();
+                //LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+
+                LoadSwalConfirm('success', 'Notificación', 'Registro almacenado correctamente. <br /><br /> <b style="font-size: large;"> ¿Desea agendar una cita? </b>', 'btn btn-success', 'Aceptar', 'btn btn-light', 'Cancelar', AceptaCrearAgenda, NuevaOportunidades, CancelaCrearAgenda, NuevaOportunidades);
             }
 			, function (response) {
 			    $('#Oportunidades_IdOportunidad').focus();
@@ -2656,7 +2691,9 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
                 FocoRegistro(data.IdOportunidad);
                 //$("#gridOportunidades").dxDataGrid("instance").refresh();
                 //$("#gridOportunidades").dxDataGrid("instance").focus();
-                LoadSwalBasic('success', 'Notificación', 'Registro actualizado correctamente.', 'btn btn-success', 'Aceptar');
+
+                //LoadSwalBasic('success', 'Notificación', 'Registro actualizado correctamente.', 'btn btn-success', 'Aceptar');
+                DevExpress.ui.notify("Registro actualizado correctamente.", 'success', 3000);
 
                 OportunidadesIrAConsulta();
             }, function (response) {
@@ -2664,6 +2701,36 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
             });
         }
 
+    }
+
+    function AceptaCrearAgenda(NuevaOportunidades) {
+
+        $("#gridOportunidades").dxDataGrid("instance").refresh();
+        $rootScope.editarOportunidades(NuevaOportunidades[0]);
+
+        CodigoOportunidadesGlobal = NuevaOportunidades[0].IdOportunidad;
+        $rootScope.cargarOportunidades(NuevaOportunidades);
+        FocoRegistro(NuevaOportunidades[0].IdOportunidad);
+
+        $("#Oportunidades_Tabs_General_link").removeClass("active");
+
+        $("#Oportunidades_Tabs_Interes_link").removeClass("active");
+
+        $("#Oportunidades_Tabs_Citas_link").show();
+        $("#Oportunidades_Tabs_Citas_link").addClass("active");
+        $("#Oportunidades_Tabs_Citas_link").click();
+
+        //pintarAgenda('');
+
+    }
+
+    function CancelaCrearAgenda(NuevaOportunidades) {
+
+        CodigoOportunidadesGlobal = NuevaOportunidades[0].IdOportunidad;
+        $rootScope.cargarOportunidades(NuevaOportunidades);
+        FocoRegistro(NuevaOportunidades[0].IdOportunidad);
+
+        OportunidadesIrAConsulta();
     }
 
     function FocoRegistro(registro) {
@@ -2694,6 +2761,17 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
 
     //Editar
     $rootScope.editarOportunidades = function (data) {
+
+        $("#Oportunidades_Tabs_General_link").addClass("active");
+
+        $("#Oportunidades_Tabs_Interes_link").removeClass("active");
+
+        $("#Oportunidades_Tabs_Citas_link").show();
+        $("#Oportunidades_Tabs_Citas_link").removeClass("active");
+        $('#Oportunidades_Tabs_Citas_link').one('click', function () {
+            CargarGridCitas(data.IdOportunidad);
+        });
+
         CodigoOportunidadesGlobal = data.IdOportunidad;
         Set_Oportunidades_IdOportunidad(data.IdOportunidad, true);
         Set_Oportunidades_Empresa(data.Empresa, true);
@@ -2706,7 +2784,7 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
         Set_Oportunidades_Cargo(data.Cargo, false);
         Set_Oportunidades_Emailcontacto(data.Emailcontacto, false);
         Set_Oportunidades_StrTercero(data.StrTercero, false);
-        Set_Oportunidades_Usuario(data.Usuario, false);
+        Set_Oportunidades_Usuario(data.Usuario, bloquear_usuario);
         Set_Oportunidades_Interes(data.Interes, false);
         Set_Oportunidades_Fecha(data.Fecha, false);
         Set_Oportunidades_CierreEst(data.CierreEst, false);
@@ -2731,18 +2809,7 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
 
         Proceso = "Editar";
 
-        $('input[accesskey="Oportunidades_Nombre"]').attr('id', 'Oportunidades_Nombre');
-        $('#Oportunidades_Nombre').focus();
-
-        $("#Oportunidades_Tabs_General_link").addClass("active");
-        $("#Oportunidades_Tabs_General_link").click();
-
-        $("#Oportunidades_Tabs_Interes_link").removeClass("active");
-
-        $("#Oportunidades_Tabs_Citas_link").show();
-        $("#Oportunidades_Tabs_Citas_link").removeClass("active");
-
-        CargarGridCitas(data.IdOportunidad)
+        
 
     }
 
@@ -2760,7 +2827,7 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
         Set_Oportunidades_Cargo('0', false);
         Set_Oportunidades_Emailcontacto('', false);
         Set_Oportunidades_StrTercero('', false);
-        Set_Oportunidades_Usuario(Usuario_Actual, false);
+        Set_Oportunidades_Usuario(Usuario_Actual, bloquear_usuario);
         Set_Oportunidades_Interes('', false);
         Set_Oportunidades_Fecha('', false);
         Set_Oportunidades_CierreEst('', false);
@@ -2788,7 +2855,7 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
     }
 
     $("#BtnCancelarOportunidades").dxButton({
-        tabIndex: codpermiso_Oportunidades + '33',
+        tabIndex: codpermiso_Oportunidades + 33,
         icon: "close",
         text: "Cerrar",
         type: "normal",
@@ -2956,3 +3023,268 @@ function OportunidadesIrAGestion() {
     $("#PnlGridOportunidades").hide();
     $("#PnlGestionOportunidades").show();
 }
+
+
+
+// Cargar Citas
+function CargarGridCitas(Oportunidad) {
+
+    $.ajax({
+        type: "GET",
+        url: sessionStorage.getItem("RutaServicios") + '/api/Citas/ConsultarOportunidad?oportunidad=' + Oportunidad + '&valida_permiso=false',
+        headers:
+        {
+            'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+        },
+        success: function (data) {
+            pintarAgenda(data.Datos);           
+        },
+    }).fail(function (response) {
+        DevExpress.ui.notify(response, 'error', 3000);
+    });
+
+
+    /*
+    $("#gridOportunidadesCitas").dxDataGrid({
+        dataSource: DevExpress.data.AspNet.createStore({
+            key: 'IdSeguridad',
+            loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Citas/ConsultarNew',
+            insertUrl: sessionStorage.getItem("RutaServicios") + 'api/Citas/Insertar?param_filtro=' + Oportunidad,
+            updateUrl: sessionStorage.getItem("RutaServicios") + 'api/Citas/ActualizarNew',
+            deleteUrl: sessionStorage.getItem("RutaServicios") + 'api/Citas/Eliminar',
+            onBeforeSend: function (method, ajaxOptions) {
+
+                ajaxOptions.data.filter = "['Oportunidad','" + Oportunidad + "']"
+
+                ajaxOptions.headers = {
+                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                };
+            }
+        }),
+        sorting: {
+            mode: 'multiple',
+        },
+        keyboardNavigation: {
+            enterKeyAction: 'startEdit',
+            enterKeyDirection: 'row',
+            editOnKeyPress: true,
+        },
+        //height: "187px",
+        editing: {
+            mode: "row",
+            startEditAction: 'dblClick',
+            allowUpdating: true,
+            allowAdding: true,
+            allowDeleting: true,
+            useIcons: true,
+            newRowPosition: 'last',
+            "texts": {
+                addRow: "Agregar una fila",
+                cancelAllChanges: "Descartar cambios",
+                cancelRowChanges: "Cancelar",
+                confirmDeleteMessage: "¿Está seguro que quiere eliminar este registro?",
+                deleteRow: "Eliminar",
+                editRow: "Editar",
+                saveAllChanges: "Salvar cambios",
+                saveRowChanges: "Salvar",
+                undeleteRow: "Recuperar",
+                validationCancelChanges: "Cancelar cambios"
+            },
+        },
+        rowAlternationEnabled: true,
+        showRowLines: true,
+        showColumnLines: true,
+        showBorders: true,
+        focusedRowEnabled: true,
+        key: ["IdCita"],
+        filterRow: {
+            visible: true,
+            //applyFilter: "auto"
+        },
+        headerFilter: {
+            visible: true
+        },
+        // Insertar
+        onRowInserting: function (e) {
+            $("#gridOportunidadesCitas").dxDataGrid({ focusedRowKey: "" });
+        },
+        onRowInserted: function (e) {
+            DevExpress.ui.notify("Registro guardado", 'success', 3000);
+        },
+        //Actualizar
+        onRowUpdated: function (e) {
+            DevExpress.ui.notify("Registro actualizado", 'success', 3000);
+        },
+        //Eliminar
+        onRowRemoved: function (e) {
+            DevExpress.ui.notify("Registro eliminado con éxito", 'success', 3000);
+        },
+        onEditorPreparing(e) {
+
+            if (e.parentType === 'dataRow' && e.dataField === "StrActividad") {
+                $('#gridOportunidadesCitas').dxDataGrid('instance').columnOption('StrActividad', 'validationRules', [{ type: 'required', message: 'Actividad es requerida' }]);
+            }
+
+            if (e.parentType === 'dataRow' && e.dataField === "StrUsuario") {
+                $('#gridOportunidadesCitas').dxDataGrid('instance').columnOption('StrUsuario', 'validationRules', [{ type: 'required', message: 'Usuario es requerido' }]);
+            }
+
+            if (e.parentType === 'dataRow' && e.dataField === "IntEstado") {
+                $('#gridOportunidadesCitas').dxDataGrid('instance').columnOption('IntEstado', 'validationRules', [{ type: 'required', message: 'Estado es requerido' }]);
+            }
+
+            if (e.parentType === 'dataRow' && e.dataField === "DatInicio") {
+                $('#gridOportunidadesCitas').dxDataGrid('instance').columnOption('DatInicio', 'validationRules', [{ type: 'required', message: 'Fecha Inicial es requerido' }]);
+            }
+
+            if (e.parentType === 'dataRow' && e.dataField === "DatFinal") {
+                $('#gridOportunidadesCitas').dxDataGrid('instance').columnOption('DatFinal', 'validationRules', [{ type: 'required', message: 'Fecha Final es requerido' }]);
+            }
+        },
+
+        onToolbarPreparing: function (e) {
+            var dataGrid = e.component;
+
+            e.toolbarOptions.items.unshift({
+                location: "after",
+                widget: "dxButton",
+                options: {
+                    icon: "refresh", elementAttr: { title: "Actualizar" },
+                    onClick: function () {
+                        $("#gridOportunidadesCitas").dxDataGrid("instance").refresh();
+                    }
+                }
+            })
+        },
+
+        columns: [
+            {
+                caption: 'Actividad',
+                dataField: 'StrActividad',
+            },
+            {
+                caption: 'Usuario',
+                dataField: 'StrUsuario',
+            },
+            {
+                caption: 'Fecha Inicial',
+                dataField: 'DatInicio',
+                dataType: 'datetime',
+                format: "yyyy-MM-dd hh:mm a",
+            },
+            {
+                caption: 'Fecha Final',
+                dataField: 'DatFinal',
+                dataType: 'datetime',
+                format: "yyyy-MM-dd hh:mm a",
+            },
+            {
+                caption: 'Detalle',
+                dataField: 'StrObservaciones',
+            },
+            {
+                caption: 'Recordar',
+                dataField: 'BitRecordar',
+                dataType: 'boolean',
+                value: 0,
+            },
+            {
+                caption: 'Agendar',
+                dataField: 'BitAgendar',
+                dataType: 'boolean',
+                value: 0,
+            },
+            {
+                caption: 'Estado',
+                dataField: 'IntEstado',
+            },
+
+
+        ]
+    });
+    */
+}
+
+function getRandomColor() {
+
+    var r = Math.floor(Math.random() * 156) + 100;
+    var g = Math.floor(Math.random() * 156) + 100;
+    var b = Math.floor(Math.random() * 156) + 100;
+
+    // Convertir los valores a formato hexadecimal y asegurarse de que tengan 2 dígitos
+    var rHex = (r < 0x10 ? '0' : '') + r.toString(16);
+    var gHex = (g < 0x10 ? '0' : '') + g.toString(16);
+    var bHex = (b < 0x10 ? '0' : '') + b.toString(16);
+
+    // Construir el color en formato hexadecimal (#RRGGBB)
+    var color = "#" + rHex + gHex + bHex;
+
+    return color;
+}
+
+
+function pintarAgenda(Datos) {
+
+    $('#agendaOportunidades').dxScheduler({
+        timeZone: 'America/Bogota',
+        adaptivityEnabled: true,
+        dataSource: Datos,
+        resources: [{
+            allowMultiple: true,
+            fieldExpr: "text",
+            dataSource: Datos,
+            label: "Cita"
+        }],
+        views: ['agenda'],
+        currentView: 'agenda',
+        currentDate: new Date(),
+        height: 290,
+        appointmentTemplate: function (itemData, index, container) {
+
+            var $container = $(container);
+
+            var data = itemData.appointmentData;
+
+            var color = getRandomColor();
+
+            var html = "<div class='custom-appointment' style='padding: 5px 5px 5px 5px; display: flex; width:100%; align-items: center;'>" +
+                            "<div style='width: 30px; height: 30px; min-width: 30px; margin-right:10px; border-radius: 100%; background-color:" + color + "'></div>" +
+                            "<div>" +
+                                "<div class='appointment-title' style='font-weight: bold;'>" + (data.text ? data.text.toUpperCase() : "") + "</div>" +
+                                "<div class='appointment-time' style='display: flex'>" +
+                                    "<div class='appointment-time' style='display: flex;'> <p style='margin-right: 3px; font-style: italic; font-weight: bold;'>Inicio: </p>" + data.hora_inicio + " </div>" +
+                                    "<div class='appointment-time' style='display: flex;'> <p style='margin-right: 3px; margin-left: 3px; font-style: italic; font-weight: bold;'> - Fin: </p>" + data.hora_fin + "</div>" +
+                                "</div>" +
+                            "</div>" +
+                            "<div style='margin-left:20px;'>" +
+                                "<div class='appointment-title' style='font-weight: bold;'> Observaciones: </div>" +
+                                "<p class='appointment-title' style='white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 900px;'>" + (data.observaciones ? data.observaciones : "") + "</p>" +
+                            "</div>" +
+                            "<a class='delete-appointment-btn dx-link dx-link-delete dx-icon-trash' data-id='" + data.id + "' style='margin-left: auto; scale: 1.5;'></a>" +
+                        "</div>";
+
+
+            $container.html(html);
+
+            $container.find('.delete-appointment-btn').on('click', function (e) {
+                e.stopPropagation();
+                LoadSwalConfirm('warning', 'Proceso', '¿Desea eliminar la cita?', 'btn btn-warning', 'Aceptar', 'btn btn-light', 'Cancelar', EliminarCitaOportunidad, data.id);
+            });
+
+        },
+        onAppointmentDblClick: function (e) {
+        },
+        onAppointmentClick: function (e) {
+            $(e.appointmentElement).focus();
+            abrirModalCitasActualizar(e.appointmentData)
+        },
+    });
+
+    var Boton_AgregarCita = $('<div id="AgregarCita" class="dx-widget dx-button dx-button-mode-contained dx-button-success dx-button-has-text dx-button-has-icon" role="button" aria-label="Agregar" tabindex="-1"><div class="dx-button-content"><i class="dx-icon dx-icon-plus"></i><span class="dx-button-text">Agregar</span></div></div>')
+    .appendTo($("#agendaOportunidades .dx-toolbar-after"));
+
+    Boton_AgregarCita.on("click", function () {
+        abrirModalCitas();
+    });
+
+};

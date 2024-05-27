@@ -156,14 +156,27 @@ objeto_retorno.IdSeguridad = objeto.IdSeguridad;
 
 			return datos;
 		}
-		
-		
-		/// <summary>
-		/// Consulta Generica por devexpress de filtros y paginacion
-		/// </summary>
-		/// <param name="loadOptions"></param>
-		/// <returns>resultado</returns>
-		public LoadResult Obtener(DataSourceLoadOptions loadOptions)
+
+
+        /// <summary>
+        /// Obtiene todos los datos por usuario
+        /// </summary>
+        /// <returns>datos</returns>
+        public List<TblOportunidades> ConsultarPorUsuario(string usuario)
+        {
+            var datos = (from item in context.TblOportunidades
+                         where item.Usuario == usuario
+                         select item).ToList();
+
+            return datos;
+        }
+
+        /// <summary>
+        /// Consulta Generica por devexpress de filtros y paginacion
+        /// </summary>
+        /// <param name="loadOptions"></param>
+        /// <returns>resultado</returns>
+        public LoadResult Obtener(DataSourceLoadOptions loadOptions)
         {
             try
             {

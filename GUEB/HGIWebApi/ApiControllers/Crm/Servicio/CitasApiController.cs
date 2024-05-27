@@ -140,7 +140,7 @@ namespace HGIWebApi.ApiControllers
         #region Eliminar
         [JwtAuthentication]
         [HttpDelete]
-        public HttpResponseMessage Eliminar(FormDataCollection form, bool valida_permiso = true)
+        public HttpResponseMessage Eliminar(int codigo_ctrl, bool valida_permiso = false)
         {
             try
             {
@@ -148,9 +148,9 @@ namespace HGIWebApi.ApiControllers
 
                 Ctrl_Citas _ctrl = new Ctrl_Citas(auth);
 
-                var key = Guid.Parse(form.Get("key"));
+                TblCitas cita = _ctrl.Consultar(codigo_ctrl);
 
-                _ctrl.Eliminar(key);
+                _ctrl.Eliminar(cita);
 
                 return Request.CreateResponse(HttpStatusCode.OK);
             }

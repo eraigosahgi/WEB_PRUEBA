@@ -491,6 +491,11 @@ namespace HGIWebApi.ApiControllers
 
                 Ctrl_Usuarios _usuario = new Ctrl_Usuarios(auth);
 
+                if (string.IsNullOrEmpty(codigo_usuario))
+                {
+                    codigo_usuario = auth.App_Usuario;
+                }
+
                 TblUsuarios Usuario = _usuario.Consultar(codigo_usuario);
 
                 //Resultado de validación con permisos

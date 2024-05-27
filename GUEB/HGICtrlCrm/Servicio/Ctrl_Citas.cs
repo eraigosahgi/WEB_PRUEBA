@@ -109,25 +109,59 @@ namespace HGICtrlCrm
                 //QUITAR CAMPOS NO DESEADOS
                 objeto_retorno.IdCita = objeto.IdCita;
                 objeto_retorno.StrUsuario = objeto.StrUsuario;
-                objeto_retorno.StrTercero = objeto.StrTercero;
-                objeto_retorno.StrVinculado = objeto.StrVinculado;
                 objeto_retorno.Oportunidad = objeto.Oportunidad;
                 objeto_retorno.StrActividad = objeto.StrActividad;
-                objeto_retorno.StrParametro1 = objeto.StrParametro1;
-                objeto_retorno.IntEvento = objeto.IntEvento;
                 objeto_retorno.DatInicio = objeto.DatInicio;
                 objeto_retorno.DatFinal = objeto.DatFinal;
                 objeto_retorno.IntEstado = objeto.IntEstado;
-                objeto_retorno.IntClasificacion = objeto.IntClasificacion;
                 objeto_retorno.BitAgendar = objeto.BitAgendar;
-                objeto_retorno.BitTodoDia = objeto.BitTodoDia;
                 objeto_retorno.BitRecordar = objeto.BitRecordar;
-                objeto_retorno.BitVolverRecordar = objeto.BitVolverRecordar;
                 objeto_retorno.StrObservaciones = objeto.StrObservaciones;
-                objeto_retorno.StrUsuarioCreo = objeto.StrUsuarioCreo;
-                objeto_retorno.DatFechaCreo = objeto.DatFechaCreo;
-                objeto_retorno.StrProducto = objeto.StrProducto;
-                objeto_retorno.IdSeguridad = objeto.IdSeguridad;
+
+
+                if (objeto.StrTercero != null)
+                {
+                    objeto_retorno.StrTercero = objeto.StrTercero;
+                }
+
+                if (objeto.StrVinculado != null)
+                {
+                    objeto_retorno.StrVinculado = objeto.StrVinculado;
+                }
+
+                if (objeto.StrParametro1 != null)
+                {
+                    objeto_retorno.StrParametro1 = objeto.StrParametro1;
+                }
+
+                if (objeto.IntEvento != null)
+                {
+                    objeto_retorno.IntEvento = objeto.IntEvento;
+                }
+
+                if (objeto.IntClasificacion != null)
+                {
+                    objeto_retorno.IntClasificacion = objeto.IntClasificacion;
+                }
+
+                if (objeto.BitTodoDia != null)
+                {
+                    objeto_retorno.BitTodoDia = objeto.BitTodoDia;
+                }
+
+                if (objeto.BitVolverRecordar != null)
+                {
+                    objeto_retorno.BitVolverRecordar = objeto.BitVolverRecordar;
+                }
+
+                if (objeto.StrProducto != null)
+                {
+                    objeto_retorno.StrProducto = objeto.StrProducto;
+                }
+
+                //objeto_retorno.StrUsuarioCreo = objeto.StrUsuarioCreo;
+                //objeto_retorno.DatFechaCreo = objeto.DatFechaCreo;
+                //objeto_retorno.IdSeguridad = objeto.IdSeguridad;
 
                 objeto_retorno = this.Edit(objeto_retorno);
 
@@ -254,19 +288,18 @@ namespace HGICtrlCrm
         /// </summary>
         /// <param name="objeto">datos del objeto</param>
         /// <returns>objeto_retorno</returns>
-        public TblCitas Eliminar(Guid IdSeguridad)
+        public TblCitas Eliminar(TblCitas objeto)
         {
             TblCitas objeto_retorno = null;
 
             try
             {
 
-                objeto_retorno = Consultar(IdSeguridad);
-
-                if (objeto_retorno == null)
+                if (objeto == null)
                     throw new ApplicationException("No se encontraron datos.");
 
-                this.Delete(objeto_retorno);
+                this.Delete(objeto);
+                objeto_retorno = objeto;
             }
             catch (Exception e)
             {
