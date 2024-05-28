@@ -467,7 +467,7 @@ namespace HGICtrlGeneral
 
                 //objeto.StrCrmParametro1 = "Parametro1";
                 //objeto.StrCrmParametro2 = "Parametro2";
-                objeto.StrCrmParametro3 = "Parametro3";
+                //objeto.StrCrmParametro3 = "Parametro3";
                 //objeto.IntFecha1 = 1;
                 //objeto.IntFecha2 = 1;
                 //objeto.StrDesFecha1 = "FechaPr";
@@ -725,6 +725,7 @@ namespace HGICtrlGeneral
                     objeto_retorno.StrDesFecha2 = objeto.StrDesFecha2;
                     objeto_retorno.StrDesFecha3 = objeto.StrDesFecha3;
                     objeto_retorno.StrDesFecha4 = objeto.StrDesFecha4;
+                    objeto_retorno.StrCrmParametro3 = objeto.StrCrmParametro3;
                     objeto_retorno.StrCrmParametro4 = objeto.StrCrmParametro4;
                     objeto_retorno.IntColorEstado = objeto.IntColorEstado;
 

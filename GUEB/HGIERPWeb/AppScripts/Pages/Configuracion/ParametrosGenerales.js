@@ -147,6 +147,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
         Datos_StrDesFecha3,
         Datos_StrDesFecha4,
         Datos_StrCrmParametro4,
+        Datos_StrCrmParametro3,
         Datos_IntColorEstado;
 
     //Campos Pestaña Administrativo Happgi Plus
@@ -3710,6 +3711,26 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 }
             });
 
+            $("#TxtPrm_AdminCRM_Parametro3").dxTextBox({
+                name: "TxtPrm_AdminCRM_Parametro3",
+                accessKey: "TxtPrm_AdminCRM_Parametro3",
+                mode: "text",
+                tabIndex: 0000,
+                //width: "70%",
+                disabled: true,
+                value: datos.StrCrmParametro3,
+                onValueChanged: function (data) {
+                    Datos_StrCrmParametro3 = data.value;
+                },
+                onContentReady: function (data) {
+                    Datos_StrCrmParametro3 = datos.StrCrmParametro3;
+                }, onKeyDown: function (data) {
+                    if (data.event.key == "Enter") {
+                        TeclaEnterParametrosGenerales("TxtPrm_AdminCRM_Parametro3");
+                    }
+                }
+            });
+
             $("#TxtPrm_AdminCRM_Parametro4").dxTextBox({
                 name: "TxtPrm_AdminCRM_Parametro4",
                 accessKey: "TxtPrm_AdminCRM_Parametro4",
@@ -5071,6 +5092,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
             $("#TxtPrm_AdminCRM_DesFecha2").dxTextBox({ disabled: false });
             $("#TxtPrm_AdminCRM_DesFecha3").dxTextBox({ disabled: false });
             $("#TxtPrm_AdminCRM_DesFecha4").dxTextBox({ disabled: false });
+            $("#TxtPrm_AdminCRM_Parametro3").dxTextBox({ disabled: false });
             $("#TxtPrm_AdminCRM_Parametro4").dxTextBox({ disabled: false });
             $("#TxtPrm_AdminCrm_ColorEstado").dxSelectBox({ disabled: false });
 
@@ -5667,6 +5689,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
             $("#TxtPrm_AdminCRM_DesFecha2").dxTextBox({ disabled: true });
             $("#TxtPrm_AdminCRM_DesFecha3").dxTextBox({ disabled: true });
             $("#TxtPrm_AdminCRM_DesFecha4").dxTextBox({ disabled: true });
+            $("#TxtPrm_AdminCRM_Parametro3").dxTextBox({ disabled: true });
             $("#TxtPrm_AdminCRM_Parametro4").dxTextBox({ disabled: true });
             $("#TxtPrm_AdminCrm_ColorEstado").dxSelectBox({ disabled: true });
 
@@ -6009,6 +6032,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 StrDesFecha2: Datos_StrDesFecha2,
                 StrDesFecha3: Datos_StrDesFecha3,
                 StrDesFecha4: Datos_StrDesFecha4,
+                StrCrmParametro3: Datos_StrCrmParametro3,
                 StrCrmParametro4: Datos_StrCrmParametro4,
                 IntColorEstado: Datos_IntColorEstado,
 
@@ -6930,73 +6954,78 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                     break;
 
                 case "TxtPrm_AdminCRM_Parametro2":
-                    $("#TxtPrm_AdminCrm_MostrarTransDoc").dxCheckBox({ tabIndex: 10532804 });
+                    $("#TxtPrm_AdminCRM_Parametro3").dxTextBox({ tabIndex: 10532804 });
+                    setTimeout(function () { $('input[accesskey="TxtPrm_AdminCRM_Parametro3"]').focus(); }, intervalo_cambio);
+                    break;
+
+                case "TxtPrm_AdminCRM_Parametro3":
+                    $("#TxtPrm_AdminCrm_MostrarTransDoc").dxCheckBox({ tabIndex: 10532805 });
                     setTimeout(function () { $('input[accesskey="TxtPrm_AdminCrm_MostrarTransDoc"]').focus(); }, intervalo_cambio);
                     break;
 
                 case "TxtPrm_AdminCrm_MostrarTransDoc":
-                    $("#TxtPrm_AdminCrm_MostrarFecVen").dxCheckBox({ tabIndex: 10532805 });
+                    $("#TxtPrm_AdminCrm_MostrarFecVen").dxCheckBox({ tabIndex: 10532806 });
                     setTimeout(function () { $('input[accesskey="TxtPrm_AdminCrm_MostrarFecVen"]').focus(); }, intervalo_cambio);
                     break;
 
                 case "TxtPrm_AdminCrm_MostrarFecVen":
-                    $("#TxtPrm_AdminCrm_ModFechas").dxCheckBox({ tabIndex: 10532806 });
+                    $("#TxtPrm_AdminCrm_ModFechas").dxCheckBox({ tabIndex: 10532807 });
                     setTimeout(function () { $('input[accesskey="TxtPrm_AdminCrm_ModFechas"]').focus(); }, intervalo_cambio);
                     break;
 
                 case "TxtPrm_AdminCrm_ModFechas":
-                    $("#TxtPrm_AdminCrm_Fecha1").dxCheckBox({ tabIndex: 10532807 });
+                    $("#TxtPrm_AdminCrm_Fecha1").dxCheckBox({ tabIndex: 10532808 });
                     setTimeout(function () { $('input[accesskey="TxtPrm_AdminCrm_Fecha1"]').focus(); }, intervalo_cambio);
                     break;
 
                 case "TxtPrm_AdminCrm_Fecha1":
-                    $("#TxtPrm_AdminCRM_DesFecha1").dxTextBox({ tabIndex: 10532808 });
+                    $("#TxtPrm_AdminCRM_DesFecha1").dxTextBox({ tabIndex: 10532809 });
                     setTimeout(function () { $('input[accesskey="TxtPrm_AdminCRM_DesFecha1"]').focus(); }, intervalo_cambio);
                     break;
 
                 case "TxtPrm_AdminCRM_DesFecha1":
-                    $("#TxtPrm_AdminCrm_Fecha2").dxCheckBox({ tabIndex: 10532809 });
+                    $("#TxtPrm_AdminCrm_Fecha2").dxCheckBox({ tabIndex: 10532810 });
                     setTimeout(function () { $('input[accesskey="TxtPrm_AdminCrm_Fecha2"]').focus(); }, intervalo_cambio);
                     break;
 
                 case "TxtPrm_AdminCrm_Fecha2":
-                    $("#TxtPrm_AdminCRM_DesFecha2").dxTextBox({ tabIndex: 10532810 });
+                    $("#TxtPrm_AdminCRM_DesFecha2").dxTextBox({ tabIndex: 10532811 });
                     setTimeout(function () { $('input[accesskey="TxtPrm_AdminCRM_DesFecha2"]').focus(); }, intervalo_cambio);
                     break;
 
                 case "TxtPrm_AdminCRM_DesFecha2":
-                    $("#TxtPrm_AdminCrm_Fecha3").dxCheckBox({ tabIndex: 10532811 });
+                    $("#TxtPrm_AdminCrm_Fecha3").dxCheckBox({ tabIndex: 10532812 });
                     setTimeout(function () { $('input[accesskey="TxtPrm_AdminCrm_Fecha3"]').focus(); }, intervalo_cambio);
                     break;
 
                 case "TxtPrm_AdminCrm_Fecha3":
-                    $("#TxtPrm_AdminCRM_DesFecha3").dxTextBox({ tabIndex: 10532812 });
+                    $("#TxtPrm_AdminCRM_DesFecha3").dxTextBox({ tabIndex: 10532813 });
                     setTimeout(function () { $('input[accesskey="TxtPrm_AdminCRM_DesFecha3"]').focus(); }, intervalo_cambio);
                     break;
 
                 case "TxtPrm_AdminCRM_DesFecha3":
-                    $("#TxtPrm_AdminCrm_Fecha4").dxCheckBox({ tabIndex: 10532813 });
+                    $("#TxtPrm_AdminCrm_Fecha4").dxCheckBox({ tabIndex: 10532814 });
                     setTimeout(function () { $('input[accesskey="TxtPrm_AdminCrm_Fecha4"]').focus(); }, intervalo_cambio);
                     break;
 
                 case "TxtPrm_AdminCrm_Fecha4":
-                    $("#TxtPrm_AdminCRM_DesFecha4").dxTextBox({ tabIndex: 10532814 });
+                    $("#TxtPrm_AdminCRM_DesFecha4").dxTextBox({ tabIndex: 10532815 });
                     setTimeout(function () { $('input[accesskey="TxtPrm_AdminCRM_DesFecha4"]').focus(); }, intervalo_cambio);
                     break;
 
                 case "TxtPrm_AdminCRM_DesFecha4":
-                    $("#TxtPrm_AdminCRM_Parametro4").dxTextBox({ tabIndex: 10532815 });
+                    $("#TxtPrm_AdminCRM_Parametro4").dxTextBox({ tabIndex: 10532816 });
                     setTimeout(function () { $('input[accesskey="TxtPrm_AdminCRM_Parametro4"]').focus(); }, intervalo_cambio);
                     break;
 
                 case "TxtPrm_AdminCRM_Parametro4":
-                    $("#TxtPrm_AdminCrm_ColorEstado").dxSelectBox({ tabIndex: 10532816 });
+                    $("#TxtPrm_AdminCrm_ColorEstado").dxSelectBox({ tabIndex: 10532817 });
                     setTimeout(function () { $('input[accesskey="TxtPrm_AdminCrm_ColorEstado"]').focus(); }, intervalo_cambio);
                     break;
 
                 case "TxtPrm_AdminCrm_ColorEstado":
                     if ($rootScope.Edicion > 1) {
-                        $("#txtCRM_TblActividadDef").dxLookup({ tabIndex: 10532817 });
+                        $("#txtCRM_TblActividadDef").dxLookup({ tabIndex: 10532818 });
                         setTimeout(function () { $('#txtCRM_TblActividadDef').focus(); }, intervalo_cambio);
                     }
                     break;       
@@ -7167,6 +7196,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                         $("#TxtPrm_AdminCRM_DesFecha3").dxTextBox({ tabIndex: 0000 });
                         $("#TxtPrm_AdminCrm_Fecha4").dxCheckBox({ tabIndex: 0000 });
                         $("#TxtPrm_AdminCRM_DesFecha4").dxTextBox({ tabIndex: 0000 });
+                        $("#TxtPrm_AdminCRM_Parametro3").dxTextBox({ tabIndex: 0000 });
                         $("#TxtPrm_AdminCRM_Parametro4").dxTextBox({ tabIndex: 0000 });
                         $("#TxtPrm_AdminCrm_ColorEstado").dxSelectBox({ tabIndex: 0000 });
                         $("#TxtParametrosGenerales_ValidaCaso").dxCheckBox({ tabIndex: 10532801 });
