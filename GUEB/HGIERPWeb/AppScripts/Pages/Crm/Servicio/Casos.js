@@ -1466,11 +1466,14 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                         showColumnLines: true,
                         showBorders: true,
                         focusedRowEnabled: (limpia) ? false : true,
-                        remoteOperations: true,
+                        remoteOperations: {
+                            filtering: false,
+                            sorting: false
+                        },
                         key: "IdSeguridad",
                         filterRow: {
                             visible: true,
-                            applyFilter: "auto",
+                            //applyFilter: "auto",
                         },
                         headerFilter: {
                             visible: true
