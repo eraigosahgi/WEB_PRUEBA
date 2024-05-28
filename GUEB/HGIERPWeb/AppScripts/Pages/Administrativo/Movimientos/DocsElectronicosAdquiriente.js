@@ -13,7 +13,7 @@
 	$("#summary_DocsProcesadosAdquirienteFE").dxValidationSummary({ validationGroup: GrupoValidarCargaProcesadosAdquiriente });
 
 	//Tipo Documento Electrónico
-    SrvListaGenerica.ObtenerFiltro({
+	SrvListaGenerica.ObtenerFiltro({
 		Titulo: 'Tipo de documento electrónico',
 		Nombre: 'Documentos_Adquiriente_Tipo_Documento',
 		urlapi: '/api/DatosFijos/ConsultarTipoDocumentoElectronicoNew/',
@@ -31,7 +31,7 @@
 	});
 
 	//Transacción
-    SrvListaGenerica.ObtenerFiltro({
+	SrvListaGenerica.ObtenerFiltro({
 		Titulo: "Transacción",
 		Nombre: 'Documentos_Adquiriente_Transaccion',
 		urlapi: '/api/Transacciones/ObtenerLista?valida_permiso=false',
@@ -331,24 +331,21 @@
 				width: "auto",
 				cellTemplate: function (container, options) {
 
-					var linkAcuse = (options.data.RutaAcuse != null && options.data.RutaAcuse != "") ? '<a style="margin-left:8px; display: inline-block;"   href="' + options.data.RutaAcuse + '" target="_blank"; class="icon-file-pdf" title="ver Acuse"></a>' : ""
-					var linkXML = (options.data.RutaXML != null && options.data.RutaXML != "") ? '<a style="margin-left:8px; display: inline-block;"   href="' + options.data.RutaXML + '" target="_blank"; class="icon-file-xml" title="ver XML"></a>' : ""
+					var linkAcuse = (options.data.RutaAcuse != null && options.data.RutaAcuse != "") ? "<a style=\"margin-left:8px; display: inline-block; cursor:pointer;\" class=\"icon-file-pdf\" title=\"ver Acuse\"></a>" : "";
+					var linkXML = (options.data.RutaXML != null && options.data.RutaXML != "") ? "<a style=\"margin-left:8px; display: inline-block; cursor:pointer;\" class=\"icon-file-xml\" title=\"ver XML\"></a>" : "";
 
 					$("<div>").append(
-							$(linkAcuse).dxButton({
-								elementAttr: { title: "Vista Previa" },
-								onClick: function () {
-
-									window.open(options.data.RutaAcuse);
-
-								}
-							}).removeClass("dx-button dx-button-normal dx-widget")
+					$(linkAcuse).dxButton({
+						onClick: function () {
+							window.open(options.data.RutaAcuse);
+						}
+					}).removeClass("dx-button dx-button-normal dx-widget")
 					).append(
-							$(linkXML).dxButton({
-								onClick: function () {
-									window.open(options.data.RutaXML);
-								}
-							}).removeClass("dx-button dx-button-normal dx-widget")
+					$(linkXML).dxButton({
+						onClick: function () {
+							window.open(options.data.RutaXML);
+						}
+					}).removeClass("dx-button dx-button-normal dx-widget")
 					).append($("")).appendTo(container);
 				}
 			}
@@ -428,24 +425,21 @@
 			  	width: "auto",
 			  	cellTemplate: function (container, options) {
 
-			  		var linkAcuse = (options.data.RutaAcuse != null && options.data.RutaAcuse != "") ? '<a style="margin-left:8px; display: inline-block;"   href="' + options.data.RutaAcuse + '" target="_blank"; class="icon-file-pdf" title="ver Acuse"></a>' : ""
-			  		var linkXML = (options.data.RutaXML != null && options.data.RutaXML != "") ? '<a style="margin-left:8px; display: inline-block;"   href="' + options.data.RutaXML + '" target="_blank"; class="icon-file-xml" title="ver XML"></a>' : ""
+			  		var linkAcuse = (options.data.RutaAcuse != null && options.data.RutaAcuse != "") ? "<a style=\"margin-left:8px; display: inline-block; cursor:pointer;\" class=\"icon-file-pdf\" title=\"ver Acuse\"></a>" : "";
+					var linkXML = (options.data.RutaXML != null && options.data.RutaXML != "") ? "<a style=\"margin-left:8px; display: inline-block; cursor:pointer;\" class=\"icon-file-xml\" title=\"ver XML\"></a>" : "";
 
-			  		$("<div>").append(
-							$(linkAcuse).dxButton({
-								elementAttr: { title: "Vista Previa" },
-								onClick: function () {
-
-									window.open(options.data.RutaAcuse);
-
-								}
-							}).removeClass("dx-button dx-button-normal dx-widget")
+					$("<div>").append(
+					$(linkAcuse).dxButton({
+						onClick: function () {
+							window.open(options.data.RutaAcuse);
+						}
+					}).removeClass("dx-button dx-button-normal dx-widget")
 					).append(
-							$(linkXML).dxButton({
-								onClick: function () {
-									window.open(options.data.RutaXML);
-								}
-							}).removeClass("dx-button dx-button-normal dx-widget")
+					$(linkXML).dxButton({
+						onClick: function () {
+							window.open(options.data.RutaXML);
+						}
+					}).removeClass("dx-button dx-button-normal dx-widget")
 					).append($("")).appendTo(container);
 			  	}
 			  }

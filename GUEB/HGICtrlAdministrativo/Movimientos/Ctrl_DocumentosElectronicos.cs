@@ -661,7 +661,7 @@ namespace HGICtrlAdministrativo.Movimientos
                 proceso_admin.ConexionBD(this.autenticacion.App_Codigo, this.autenticacion.Empresa_Identificacion, this.autenticacion.App_Parametros.UsuarioCodigoEmpresa, this.autenticacion.App_Parametros.UsuarioAnyo, this.autenticacion.App_Parametros.UsuarioPeriodo, this.autenticacion.App_Usuario, this.autenticacion.BD_Servidor, this.autenticacion.BD_Nombre, this.autenticacion.BD_Usuario, this.autenticacion.BD_Clave, "1");
                 FworkHgi.Cl_Versiones.EstablecerConfiguracionRegional();
 
-                string sql_select = HGIFe.Ctrl_FacturaE.SqlConsultaDocAdquiriente(tipo_documento, fecha_inicio, fecha_fin.AddDays(1), estado);
+                string sql_select = HGIFe.Ctrl_Autorizar.SqlConsultaDocAdquiriente(tipo_documento, fecha_inicio, fecha_fin.AddDays(1), estado);
 
                 DataTable dt = new DataTable();
                 var CMD = new Cl_EjecutarSQL(1, autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, autenticacion.App_Codigo, autenticacion.App_Usuario);
