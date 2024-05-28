@@ -1480,10 +1480,11 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 	    onClosed: function (e) {
 	        var index = $("#txtTercero_Actividad_Economica").dxLookup("instance").option().tabIndex;
 
-	        if ($scope.Edicion >= 1) {
+	        if ($scope.Edicion > 1) {
 	            CambiarTabTerceros("Contactos");
 	            envia_foco_al_siguiente_campo(Number(index));
 	        } else {
+	            CambiarTabTerceros("Parametros");
 	            envia_foco_al_siguiente_campo(Number(index));
 	        }
 	    }

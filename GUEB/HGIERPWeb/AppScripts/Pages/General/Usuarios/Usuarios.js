@@ -181,6 +181,7 @@ app.controller('ConsultaUsuariosController', function ConsultaUsuariosController
                         dataField: "OtrosUsuarios",
                         width: "10%",
                         alignment: "center",
+                        visible: false,
                         cellTemplate: function (container, options) {
                             Documento_Indice++;
                             $('<div ></div>').dxCheckBox({
@@ -363,6 +364,13 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
         onValueChanged: function (data) {
             txt_hgi_usuario_clave = data.value;
         },
+        onContentReady: function (data) {
+            $('#txtUsuarios_StrClave').keydown(function (data) {
+                if (data.keyCode == 13 || data.keyCode == 113) {
+                    TeclaEnterUsuarios("txtUsuarios_StrClave");
+                }
+            });
+        },
         inputAttr: {
             id: "txtUsuarios_StrClave_cursor_",
         },
@@ -394,19 +402,35 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
 
     // Activo
     $("#txtUsuario_Activo").dxCheckBox({
+        //value: data.Datos.IntEstadoUsuario,
         tabIndex: 10511005,
         text: "Activo",
         onValueChanged: function (data) {
             txt_hgi_usuario_activo = data.value;
+        },
+        onContentReady: function (data) {
+            $('#txtUsuario_Activo').keydown(function (data) {
+                if (data.keyCode == 13 || data.keyCode == 113) {
+                    TeclaEnterUsuarios("txtUsuario_Activo");
+                }
+            });
         }
     });
 
     // Muestra Usuarios
     $("#txtUsuario_MuestraUsuarios").dxCheckBox({
+        //value: data.Datos.OtrosUsuarios,
         tabIndex: 10511006,
         text: "Muestra Usuarios",
         onValueChanged: function (data) {
             txt_hgi_usuario_MuestraUsuarios = data.value;
+        },
+        onContentReady: function (data) {
+            $('#txtUsuario_MuestraUsuarios').keydown(function (data) {
+                if (data.keyCode == 13 || data.keyCode == 113) {
+                    TeclaEnterUsuarios("txtUsuario_MuestraUsuarios");
+                }
+            });
         }
     });
 
@@ -695,6 +719,28 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
             $("#gridUsuarios").dxDataGrid("instance").focus();
         }
     });
+
+    function TeclaEnterUsuarios(campo) {
+        var intervalo_cambio = 100;
+        switch (campo) {
+
+            case "txtUsuarios_StrClave":
+                $("#txtUsuario_Activo").dxCheckBox({ tabIndex: 10511005 });
+                setTimeout(function () { $('#txtUsuario_Activo').focus(); }, intervalo_cambio);
+                break;
+
+            case "txtUsuario_Activo":
+                if ($rootScope.Edicion > 1) {
+                    setTimeout(function () { $('#txtUsuario_MuestraUsuarios').focus(); }, intervalo_cambio);
+                    break;
+                } else {
+                    $("#txtUsuario_Activo").dxCheckBox({ tabIndex: 10511006 });
+                    setTimeout(function () { $('#BtnGuardarUsuario').focus(); }, intervalo_cambio);
+                    break;
+                }
+        }
+
+    }
 
     // 
     document.addEventListener('keyup', function (evt) {
