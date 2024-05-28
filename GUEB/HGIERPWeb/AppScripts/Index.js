@@ -997,6 +997,9 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 		    case "Casos":
 		        PageInfo = { templateUrl: "../Pages/Crm/Servicio/CasosConsulta.html", tituloPagina: "Casos", rutaPagina: "Casos" };
 		        break;
+		    case "Agenda":
+		        PageInfo = { templateUrl: "../Pages/Crm/Servicio/CitasConsulta.html", tituloPagina: "Agenda", rutaPagina: "Agenda" };
+		        break;
             case "PrioridadesEventos":
 		        PageInfo = { templateUrl: "../Pages/Crm/Servicio/PrioridadesEventosConsulta.html", tituloPagina: "Prioridades", rutaPagina: "PrioridadesEventos" };
 		        break;

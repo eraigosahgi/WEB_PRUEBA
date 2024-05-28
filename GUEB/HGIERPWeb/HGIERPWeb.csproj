@@ -254,6 +254,7 @@
     <Content Include="AppScripts\Pages\Crm\Maestros\TiposEvento.js" />
     <Content Include="AppScripts\Pages\Crm\Maestros\Versiones.js" />
     <Content Include="AppScripts\Pages\Crm\Servicio\Casos.js" />
+    <Content Include="AppScripts\Pages\Crm\Servicio\Citas.js" />
     <Content Include="AppScripts\Pages\Crm\Servicio\PrioridadesEventos.js" />
     <Content Include="AppScripts\Pages\Crm\VisorGerencial\VisorGerencial.js" />
     <Content Include="AppScripts\Pages\Demo\Demo.js" />
@@ -3575,6 +3576,7 @@
     <Content Include="Views\Pages\Crm\Maestros\VersionesGestion.html" />
     <Content Include="Views\Pages\Crm\Servicio\CasosConsulta.html" />
     <Content Include="Views\Pages\Crm\Servicio\CasosGestion.html" />
+    <Content Include="Views\Pages\Crm\Servicio\CitasConsulta.html" />
     <Content Include="Views\Pages\Crm\Servicio\NuevoCaso.html" />
     <Content Include="Views\Pages\Crm\Servicio\PrioridadesEventosConsulta.html" />
     <Content Include="Views\Pages\Crm\Servicio\PrioridadesEventosGestion.html" />
@@ -3877,7 +3879,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54620</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:53526/</IISUrl>
+          <IISUrl>http://localhost:53630/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>
