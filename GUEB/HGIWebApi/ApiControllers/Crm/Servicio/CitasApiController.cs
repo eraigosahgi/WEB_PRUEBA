@@ -250,6 +250,85 @@ namespace HGIWebApi.ApiControllers
 
         [JwtAuthentication]
         [HttpGet]
+        public HttpResponseMessage ConsultarPorArea(string area, bool valida_permiso = true)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+                Ctrl_Citas _ctrl = new Ctrl_Citas(auth);
+                Ctrl_Usuarios _users = new Ctrl_Usuarios(auth);
+                Ctrl_Areas _areas = new Ctrl_Areas(auth);
+                Ctrl_AgendaEstados _estados = new Ctrl_AgendaEstados(auth);
+
+                List<TblCitas> datos = _ctrl.ConsultarPorArea(area);
+                List<TblUsuarios> users = _users.ConsultarUsuariosArea(area);
+                TblAreas info_area = _areas.Consultar(area);
+                List<TblAgendaEstados> estados = _estados.ConsultarArea(area);
+
+                object Data_Area;
+
+                Data_Area = new
+                {
+                    info_area.StrIdArea,
+                    info_area.StrDescripcion,
+                    info_area.DatHoraInicio,
+                    info_area.DatHoraFinal,
+                    info_area.IntDiasLaborales,
+                    info_area.BitRecordarCitas,
+                    info_area.IntRecordarCitasAntes,
+                    info_area.BitMostrarFotosAgenda,
+                    info_area.BitCargarFestivos,
+                    info_area.FotoArea,
+                };
+
+                object Data_Estado;
+
+                Data_Estado = estados.Select(e => new
+                {
+                    Area = e.StrIdArea,
+                    Tipo = e.IntTipo,
+                    Codigo = e.IntCodigo,
+                    Nombre = e.StrNombre,
+                    Color = "rgba(" + string.Format("{0}, {1}, {2}, {3}", System.Drawing.Color.FromArgb(e.StrValor).R, System.Drawing.Color.FromArgb(e.StrValor).G, System.Drawing.Color.FromArgb(e.StrValor).B, System.Drawing.Color.FromArgb(e.StrValor).A) + ")",
+                });
+
+                object Data_Usuarios;
+
+                Data_Usuarios = users.Select(d => new
+                {
+                    Codigo = d.StrIdUsuario,
+                    Descripcion = d.StrNombre,
+                    Color = "rgba(" + string.Format("{0}, {1}, {2}, {3}", System.Drawing.Color.FromArgb(d.ColorUsuario).R, System.Drawing.Color.FromArgb(d.ColorUsuario).G, System.Drawing.Color.FromArgb(d.ColorUsuario).B, System.Drawing.Color.FromArgb(d.ColorUsuario).A) + ")",                
+                });
+
+                object resultado;
+
+                resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    Datos_Usuarios = Data_Usuarios,
+                    Datos_Area = Data_Area,
+                    Datos_Estados = Data_Estado,
+                    Datos = Convertir(datos),
+                };
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+
+        }
+
+        [JwtAuthentication]
+        [HttpGet]
         public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = true)
         {
             try

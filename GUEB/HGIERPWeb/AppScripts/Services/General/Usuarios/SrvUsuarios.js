@@ -42,7 +42,6 @@
 	    });
 	}
 
-
 	this.ObtenerPorCodigo = function (codigo_usuario) {
 	    return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Usuarios/ConsultarPorCodigo?codigo_usuario=' + codigo_usuario).then(function (response) {
 	        return response.data;

@@ -23,18 +23,18 @@ using System.IO;
 
 namespace HGIWebApi.ApiControllers
 {
-	[Route("api/Areas/{action}")]
+    [Route("api/Areas/{action}")]
     public class AreasApiController : ApiController
     {
 
-		//VERIFICAR QUE EXISTA EL CODIGO DE PERMISO
-		//En caso de no existir crearlo con el nombre del controlador
+        //VERIFICAR QUE EXISTA EL CODIGO DE PERMISO
+        //En caso de no existir crearlo con el nombre del controlador
         private string CodigoOpcion = CodigosPermisos.CrmAreas;
 
 
         #region Insertar
         [JwtAuthentication]
-        [HttpPost]        
+        [HttpPost]
         public HttpResponseMessage Insertar(TblAreas Objeto)
         {
 
@@ -43,11 +43,11 @@ namespace HGIWebApi.ApiControllers
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
                 Ctrl_Areas _ctrl = new Ctrl_Areas(auth);
-                
+
 
                 //Guardamos registro
                 TblAreas tabla = _ctrl.Insertar(Objeto);
-               
+
                 //Generamos respuesta de la petición
                 var resultado = new
                 {
@@ -75,7 +75,7 @@ namespace HGIWebApi.ApiControllers
 
         #region Actualizar
         [JwtAuthentication]
-        [HttpPut]        
+        [HttpPut]
         public HttpResponseMessage Actualizar(TblAreas Objeto)
         {
             try
@@ -163,8 +163,8 @@ namespace HGIWebApi.ApiControllers
 
         #region Eliminar
         [JwtAuthentication]
-        [HttpDelete]        
-		//VERIFICAR EL TIPO DE VARIABLE DEL PARAMETRO
+        [HttpDelete]
+        //VERIFICAR EL TIPO DE VARIABLE DEL PARAMETRO
         public HttpResponseMessage Eliminar(string codigo_ctrl)
         {
             try
@@ -204,7 +204,7 @@ namespace HGIWebApi.ApiControllers
 
         #region Consultar
         [JwtAuthentication]
-        [HttpGet]        
+        [HttpGet]
         public HttpResponseMessage Consultar(bool valida_permiso = true)
         {
             try
@@ -215,15 +215,15 @@ namespace HGIWebApi.ApiControllers
 
                 List<TblAreas> datos = _ctrl.Consultar();
 
-				object resultado;
+                object resultado;
 
-				resultado = new
-				{
-					auth.App_Opcion_Usuario.Ingresar,
-					auth.App_Opcion_Usuario.Editar,
-					auth.App_Opcion_Usuario.Eliminar,
-					Datos = Convertir(datos)
-				};
+                resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    Datos = Convertir(datos)
+                };
 
 
                 //Respuesta exitosa
@@ -293,9 +293,9 @@ namespace HGIWebApi.ApiControllers
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
             }
         }
-     
-	 
-		[JwtAuthentication]
+
+
+        [JwtAuthentication]
         [HttpGet]
         public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, bool valida_permiso = true)
         {
@@ -311,8 +311,8 @@ namespace HGIWebApi.ApiControllers
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
             }
         }
-		#endregion
-		
+        #endregion
+
         //Convertir
         #region Convertir
 
@@ -327,16 +327,16 @@ namespace HGIWebApi.ApiControllers
             object resultado = result.Select(res => new
             {
                 res.StrIdArea,
-res.StrDescripcion,
-res.DatHoraInicio,
-res.DatHoraFinal,
-res.IntDiasLaborales,
-res.BitRecordarCitas,
-res.IntRecordarCitasAntes,
-res.BitMostrarFotosAgenda,
-res.BitCargarFestivos,
-res.FotoArea,
-res.IdSeguridad,                
+                res.StrDescripcion,
+                res.DatHoraInicio,
+                res.DatHoraFinal,
+                res.IntDiasLaborales,
+                res.BitRecordarCitas,
+                res.IntRecordarCitasAntes,
+                res.BitMostrarFotosAgenda,
+                res.BitCargarFestivos,
+                res.FotoArea,
+                res.IdSeguridad,
             });
 
             return resultado;
@@ -353,24 +353,24 @@ res.IdSeguridad,
             object resultado = new
             {
                 res.StrIdArea,
-res.StrDescripcion,
-res.DatHoraInicio,
-res.DatHoraFinal,
-res.IntDiasLaborales,
-res.BitRecordarCitas,
-res.IntRecordarCitasAntes,
-res.BitMostrarFotosAgenda,
-res.BitCargarFestivos,
-res.FotoArea,
-res.IdSeguridad,               
+                res.StrDescripcion,
+                res.DatHoraInicio,
+                res.DatHoraFinal,
+                res.IntDiasLaborales,
+                res.BitRecordarCitas,
+                res.IntRecordarCitasAntes,
+                res.BitMostrarFotosAgenda,
+                res.BitCargarFestivos,
+                res.FotoArea,
+                res.IdSeguridad,
             };
 
             return resultado;
         }
 
         #endregion
-		
-		
+
+
 
     }
 

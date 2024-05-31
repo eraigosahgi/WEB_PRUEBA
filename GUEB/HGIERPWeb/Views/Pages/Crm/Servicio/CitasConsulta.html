@@ -1,10 +1,11 @@
 ﻿<style>
-    .dx-scheduler-group-header-content {
-        width:auto;
+    .dx-scheduler-header.dx-widget .dx-toolbar.dx-widget.dx-visibility-change-handler.dx-collection .dx-toolbar-after .dx-item.dx-toolbar-item.dx-toolbar-button.dx-scheduler-view-switcher {
+        display: block !important;
+        z-index: -1 !important;
     }
 
-    .dx-scheduler-work-space-odd-cells.dx-scheduler-work-space.dx-scheduler-agenda.dx-widget.dx-visibility-change-handler.dx-scheduler-work-space-grouped.dx-scheduler-group-column-count-one .dx-scrollable-content .dx-scheduler-group-table {
-        width:auto;
+    .dx-scheduler-container .dx-scheduler-header.dx-widget .dx-toolbar.dx-widget.dx-visibility-change-handler.dx-collection .dx-toolbar-after .dx-item.dx-toolbar-item.dx-toolbar-button.dx-scheduler-view-switcher.dx-toolbar-item-auto-hide {
+        display: block !important;
     }
 </style>
 
@@ -12,6 +13,33 @@
     <div class="col-md-12">
         <div class="card" ng-app="app" ng-controller="ConsultaCitasController">
             <div class="card-body" id="PnlGridCitas">
+                <div class="row mb-1">
+                    <div class="col-md-3">
+                        <div class='dx-field'>
+                            <div class='dx-field-label'>Área:</div>
+                            <div class='dx-field-value'>
+                                <div id='txt_area_citas'></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class='dx-field'>
+                            <div class='dx-field-label'>Agrupar Por:</div>
+                            <div class='dx-field-value'>
+                                <div id='txt_agrupar_citas'></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="row flex-nowrap justify-content-end pr-2">
+                            <div id="BtnActualizarCitas"></div>
+                            <div id="BtnImprimirCitas" class="ml-2"></div>
+                        </div>
+                    </div>
+                </div>
+
                 <div id="AgendaCitas"></div>
             </div>
         </div>

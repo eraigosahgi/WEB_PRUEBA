@@ -155,6 +155,23 @@ namespace HGICtrlCrm
 
 
         /// <summary>
+        /// Obtiene datos por código
+        /// </summary>
+        /// <param name="codigo">cÃ³digo</param>
+        /// <returns>datos</returns>
+        public List<TblAgendaEstados> ConsultarArea(string codigo)
+        {
+            if (string.IsNullOrEmpty(codigo))
+                throw new ApplicationException("No se encontró el código.");
+
+            var datos = (from item in context.TblAgendaEstados
+                         where item.StrIdArea.Equals(codigo)
+                         select item).ToList();
+
+            return datos;
+        }
+
+        /// <summary>
         /// Consulta Generica por devexpress de filtros y paginacion
         /// </summary>
         /// <param name="loadOptions"></param>

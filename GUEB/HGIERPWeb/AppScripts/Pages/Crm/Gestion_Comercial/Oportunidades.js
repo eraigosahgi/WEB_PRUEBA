@@ -2134,6 +2134,12 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
                 });
 
             },
+            appointmentTooltipTemplate: function (e) {
+                e.cancel = true;
+            },
+            onAppointmentFormOpening: function (e) {
+                e.cancel = true;
+            },
             onAppointmentDblClick: function (e) {
             },
             onAppointmentClick: function (e) {
@@ -2231,6 +2237,7 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
                 showTitle: true,
             },
             showClearButton: true,
+            searchExpr: ["Codigo", "Descripcion"],
             value: Datos_Cita.estado,
             onValueChanged: function (e) {
                 // Obtener valor campo
@@ -2247,6 +2254,14 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
                         }]
                     });
                 }
+            },
+            onClosed: function (e) {
+                envia_foco_al_siguiente_campo(codpermiso_Oportunidades + 92);
+            },
+            itemTemplate: function (datos) {
+                try {
+                    return datos.Codigo + ' - ' + datos.Descripcion;
+                } catch (e) { }
             },
         });
 
@@ -2513,6 +2528,7 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
                 showTitle: true,
             },
             showClearButton: true,
+            searchExpr: ["Codigo", "Descripcion"],
             onValueChanged: function (e) {
                 // Obtener valor campo
                 Datos_Oportunidades_Citas_Estado = e.value;
@@ -2532,6 +2548,11 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
             onClosed: function (e) {
                 envia_foco_al_siguiente_campo(codpermiso_Oportunidades + 82);
             },
+            itemTemplate: function (datos) {
+            try {
+                return datos.Codigo + ' - ' + datos.Descripcion;
+            } catch (e) { }
+        },
         });
 
         //Fecha Inicial
@@ -3070,7 +3091,8 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
 
         Proceso = "Editar";
 
-        
+        $('input[accesskey="Oportunidades_Nombre"]').attr('id', 'Oportunidades_Nombre');
+        $('#Oportunidades_Nombre').focus();       
 
     }
 

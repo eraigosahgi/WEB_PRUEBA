@@ -336,6 +336,26 @@ namespace HGICtrlCrm
             return datos;
         }
 
+
+        /// <summary>
+        /// Obtiene todos los datos por oportunidad
+        /// </summary>
+        /// <returns>datos</returns>
+        public List<TblCitas> ConsultarPorArea(string area)
+        {
+            var usuarios = (from item in context.TblUsuarios
+                            where item.StrArea.Equals(area)
+                            && item.IntEstadoUsuario != 0
+                            select item).Select(x => x.StrIdUsuario).ToList();
+
+            var citas = (from cita in context.TblCitas
+                         where usuarios.Contains(cita.StrUsuario)
+                         select cita).ToList();
+
+            return citas;
+        }
+
+
         /// <summary>
         /// Consulta Generica por devexpress de filtros y paginacion
         /// </summary>

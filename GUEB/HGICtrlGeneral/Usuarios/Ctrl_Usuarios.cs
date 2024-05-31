@@ -50,6 +50,26 @@ namespace HGICtrlGeneral.Usuarios
         }
 
         /// <summary>
+        /// Obtiene la lista de usuarios registrados
+        /// </summary>
+        /// <returns></returns>
+        public List<TblUsuarios> ConsultarUsuariosArea(string area)
+        {
+            try
+            {
+                var lista_usuarios = (from item in context.TblUsuarios
+                                      where item.StrArea.Equals(area)
+                                      select item).ToList();
+
+                return lista_usuarios;
+            }
+            catch (Exception exception)
+            {
+                throw new ApplicationException(exception.Message, exception.InnerException);
+            }
+        }
+
+        /// <summary>
         /// Obtiene la lista de Usuarios registrados.
         /// </summary>
         /// <returns></returns>
