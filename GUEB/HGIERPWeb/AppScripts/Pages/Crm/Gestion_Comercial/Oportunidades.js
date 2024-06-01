@@ -2130,7 +2130,7 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
 
                 $container.find('.delete-appointment-btn').on('click', function (e) {
                     e.stopPropagation();
-                    LoadSwalConfirm('warning', 'Proceso', '¿Desea eliminar la cita?', 'btn btn-warning', 'Aceptar', 'btn btn-light', 'Cancelar', EliminarCitaOportunidad, data.id);
+                    LoadSwalConfirm('warning', 'Notificación', '¿Desea eliminar la cita?', 'btn btn-warning', 'Aceptar', 'btn btn-light', 'Cancelar', EliminarCitaOportunidad, data.id);
                 });
 
             },
@@ -2138,6 +2138,10 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
                 e.cancel = true;
             },
             onAppointmentFormOpening: function (e) {
+                e.cancel = true;
+            },
+            onAppointmentTooltipShowing: function (e) {
+                // Cancela la visualización del tooltip por defecto
                 e.cancel = true;
             },
             onAppointmentDblClick: function (e) {

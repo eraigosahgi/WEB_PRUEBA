@@ -164,20 +164,41 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
 
             },
             appointmentTooltipTemplate(e) {
-
-                console.log(e)
                 data = e.targetedAppointmentData;
 
-                var name = $("<div id='BotonEliminarCita'>").dxButton({
+                console.log(data.StrTercero)
+
+                var vendedor = $("<div id='TerceroCita'>").dxLookup({
+                    tabIndex: codpermiso_Citas + 01,
+                    value: data.StrTercero,
+                    readOnly: true,
+                    dataSource: DevExpress.data.AspNet.createStore({
+                        key: 'StrIdTercero',
+                        loadUrl: `${sessionStorage.getItem("RutaServicios")}api/Terceros/Obtener`,
+                        onBeforeSend(method, ajaxOptions) {
+                            ajaxOptions.headers = {
+                                'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                            };
+                        },
+                    }),
+                    valueExpr: 'StrIdTercero',
+                    displayExpr: 'StrNombre',
+                }).addClass('citas-custom-lookup');
+
+
+                var eliminar = $("<div id='BotonEliminarCita'>").dxButton({
                     icon: "trash",
                     type: "normal",
                     onClick: function (resp) {
                         resp.event.stopPropagation();
-                        console.log("Click eliminar", resp)
+                        $('#AgendaCitas').dxScheduler('instance').hideAppointmentTooltip();
+                        setTimeout(function () {
+                            LoadSwalConfirm('warning', 'Notificación', '¿Desea eliminar la cita?', 'btn btn-warning', 'Aceptar', 'btn btn-light', 'Cancelar', EliminarCita, data.IdCita);                       
+                        }, 200);
                     }
                 });
 
-                return $('<div>').append([name]);
+                return $('<div>').append([vendedor, eliminar]);
             },
             //onAppointmentDblClick: function (re) {
             //    console.log("dbl: ", re)
@@ -188,7 +209,7 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
         }).dxScheduler('instance');
     }
 
-    CargarListaLookup("api/Areas/ConsultarNew?valida_permiso=false", "txt_area_citas", "Áreas", "StrIdArea", "StrDescripcion", codpermiso_Oportunidades);
+    CargarListaLookup("api/Areas/ConsultarNew?valida_permiso=false", "txt_area_citas", "Áreas", "StrIdArea", "StrDescripcion", codpermiso_Citas);
     $('#txt_area_citas').dxLookup({
         tabIndex: codpermiso_Citas + 01,
         accessKey: 'Citas_Area',
@@ -202,7 +223,7 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
 
             // Validar campo vacío
             if (Datos_Citas_Areas == '' || Datos_Citas_Areas == null) {
-                $('#txtOportunidades_Estado').dxLookup({}).dxValidator({
+                $('#txt_area_citas').dxLookup({}).dxValidator({
                     validationRules: [
                     {
                         type: 'required',
@@ -244,7 +265,7 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
             Datos_Citas_Agrupar = e.value;
 
             if (Datos_Citas_Areas == '' || Datos_Citas_Areas == null) {
-                $('#txtOportunidades_Estado').dxLookup({}).dxValidator({
+                $('#txt_area_citas').dxLookup({}).dxValidator({
                     validationRules: [
                     {
                         type: 'required',
@@ -276,7 +297,7 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
         onClick: function (e) {
             // Validar campo vacío
             if (Datos_Citas_Areas == '' || Datos_Citas_Areas == null) {
-                $('#txtOportunidades_Estado').dxLookup({}).dxValidator({
+                $('#txt_area_citas').dxLookup({}).dxValidator({
                     validationRules: [
                     {
                         type: 'required',
@@ -304,6 +325,17 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
             console.log("imprime")
         }
     });
+
+
+    function EliminarCita(Id_Cita) {
+        SrvCitas.Eliminar(Id_Cita).then(function (data) {
+            SrvCitas.ObtenerPorArea(Datos_Citas_Areas).then(function (datos) {
+                $rootScope.consultarCitas(datos, Datos_Citas_Agrupar);
+                DevExpress.ui.notify("Registro eliminado con éxito", 'success', 3000);
+            });
+
+        })
+    }
 
 });
 
