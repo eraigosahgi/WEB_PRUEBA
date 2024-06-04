@@ -433,19 +433,36 @@ app.controller('GestionLineasController', function GestionLineasController($scop
 
     //Editar
     $rootScope.editarLinea = function (data, solo_ver) {
+        //Se agrega este proceso para validar si el usuario le dio ver o editar
+        if (solo_ver == undefined) {
+            solo_ver = false;
+        }
+        //Se agrega este proceso para validar si el usuario le dio ver o editar
+
         CodigoLineaGlobal = data.Linea;
-        $("#txtIdLinea").dxTextBox({ value: data.StrIdLinea });
-        $("#txtLineas_Descripcion").dxTextBox({ value: data.StrDescripcion })
-        $("#txtLineas_UVT").dxNumberBox({ value: data.IntUVT });
+        $("#txtIdLinea").dxTextBox({
+            value: data.StrIdLinea,
+            disabled: solo_ver//Se agrega este proceso para validar si el usuario le dio ver o editar
+        });
+        $("#txtLineas_Descripcion").dxTextBox({
+            value: data.StrDescripcion,
+            disabled: solo_ver//Se agrega este proceso para validar si el usuario le dio ver o editar
+        })
+        $("#txtLineas_UVT").dxNumberBox({
+            value: data.IntUVT,
+            disabled: solo_ver//Se agrega este proceso para validar si el usuario le dio ver o editar
+        });
         Proceso = "Editar";
-        //Deshabilitamos el control de cogido
+        //Deshabilitamos el control de cogido cuando se edita ya que es la clave primaria
         $("#txtIdLinea").dxTextBox({ disabled: true });
         setTimeout(function () {
             //Enviamos el foco a la descripción del registro
             $('input[name="controlDescripcion"]').focus();
         }, 500);
-        console.log("SISISISI");
-        $("#BtnGuardarLinea").dxButton({ visible: !solo_ver });
+
+        $("#BtnGuardarLinea").dxButton({
+            visible: !solo_ver//Se agrega este proceso para validar si el usuario le dio ver o editar
+        });
     }
 
     //Limpia la pantalla para crear nuevo registro
