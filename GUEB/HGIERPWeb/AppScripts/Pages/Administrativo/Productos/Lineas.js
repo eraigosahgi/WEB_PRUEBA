@@ -136,7 +136,7 @@ app.controller('ConsultaLineasController', function ConsultaLineasController($sc
 
                             $("<div style='text-align: center;'>")
                                   .append(
-                                    $("<a style='color:#bfbf47; display: inline-block; text-decoration: none;  margin-right:10px; visibility:visibility'  title='Ver' class='dx-link dx-link-edit dx-icon-info'></a>&nbsp;&nbsp; ").dxButton({
+                                    $("<a style='color:#0f0f0f; display: inline-block; text-decoration: none;  margin-right:10px; visibility:visibility'  title='Ver' class='dx-link dx-link-edit dx-icon-info'></a>&nbsp;&nbsp; ").dxButton({
                                         elementAttr: { title: "Ver" },
                                         onClick: function () {
                                             LineasIrAGestion();
