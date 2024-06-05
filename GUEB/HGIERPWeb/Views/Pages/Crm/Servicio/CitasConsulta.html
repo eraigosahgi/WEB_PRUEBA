@@ -9,10 +9,12 @@
     }
 
     .citas-custom-lookup .dx-lookup-arrow {
-    display: none; /* Oculta la flecha solo para este dxLookup específico */
+        display: none;
+        border: none;
+        border-style: hidden !important;
     }
 
-    #TerceroCita {
+    #txtCitas_Usuario, #txtCitas_FechaI, #txtCitas_FechaF, #txtCitas_Actividad, #txtCitas_Tercero, #txtCitas_Direccion, #txtCitas_Telefono, #txtCitas_Parametro3Crm, #txtCitas_Oportunidad, #txtCitas_Contacto, #txtCitas_DireccionOp, #txtCitas_TelefonoOp {
         border: none;
         border-style: hidden !important;
     }
@@ -52,5 +54,106 @@
                 <div id="AgendaCitas"></div>
             </div>
         </div>
+    </div>
+</div>
+
+
+<div id="popup_citas_tooltip">
+    <div class="popup-content">
+        <div class="row">
+            <div class="col-12" style="display: flex; justify-content:space-between">
+                <div id="BotonEditarCita"></div>
+                <div style="display: flex; justify-content: center; align-content: center">
+                    <div id="ColorEstadoCita" style="width: 10px;"></div>
+                    <div id="ColorCategoriaCita" style="width: 100px;"></div>
+                </div>
+                
+                <div style="display: flex;">
+                    <div id="BotonEliminarCita"></div>
+                    <div id="BotonCerrarCita" style="margin-left: 5px"></div>
+                </div>
+            </div>
+        </div>
+        <hr style="margin-top: 10px;" />
+        <div class="row">
+            <div class="col-12">
+                <div style="display: flex;">
+                    <div style="padding: 5px; font-weight: bold">Usuario:</div>
+                    <div id='txtCitas_Usuario' class="citas-custom-lookup"></div>
+                </div>
+
+                <div style="display: flex;">
+                    <div style="padding: 5px; font-weight: bold">Inicio:</div>
+                    <div id='txtCitas_FechaI' class="citas-custom-lookup"></div>
+                </div>
+
+                <div style="display: flex; margin-bottom: 10px;">
+                    <div style="padding: 5px; font-weight: bold">Fin:</div>
+                    <div id='txtCitas_FechaF' class="citas-custom-lookup"></div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+
+            <div class="col-md-6">
+                <h6 style="font-weight: bold">General</h6>
+                <hr style="margin-top: 10px; margin-bottom: 10px;" />
+                <div style="display: flex;">
+                    <div style="padding: 5px; font-weight: bold">Actividad:</div>
+                    <div id='txtCitas_Actividad' class="citas-custom-lookup"></div>
+                </div>
+                <div style="display: flex;">
+                    <div style="padding: 5px; font-weight: bold">Tercero:</div>
+                    <div id='txtCitas_Tercero' class="citas-custom-lookup"></div>
+                </div>
+
+                <div style="display: flex;">
+                    <div style="padding: 5px; font-weight: bold">Dirección:</div>
+                    <div id='txtCitas_Direccion' class="citas-custom-lookup"></div>
+                </div>
+
+                <div style="display: flex;">
+                    <div style="padding: 5px; font-weight: bold">Teléfono:</div>
+                    <div id='txtCitas_Telefono' class="citas-custom-lookup"></div>
+                </div>
+                <div style="display: flex; margin-bottom: 10px;">
+                    <div style="padding: 5px; font-weight: bold">Parametro 3 CRM:</div>
+                    <div id='txtCitas_Parametro3Crm' class="citas-custom-lookup"></div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <h6 style="font-weight: bold">Oportunidades</h6>
+                <hr style="margin-top: 10px; margin-bottom: 10px;" />
+                <div style="display: flex;">
+                    <div style="padding: 5px; font-weight: bold">Oportunidad:</div>
+                    <div id='txtCitas_Oportunidad' class="citas-custom-lookup"></div>
+                </div>
+                <div style="display: flex;">
+                    <div style="padding: 5px; font-weight: bold">Contacto:</div>
+                    <div id='txtCitas_Contacto' class="citas-custom-lookup"></div>
+                </div>
+
+                <div style="display: flex;">
+                    <div style="padding: 5px; font-weight: bold">Dirección:</div>
+                    <div id='txtCitas_DireccionOp' class="citas-custom-lookup"></div>
+                </div>
+                <div style="display: flex;">
+                    <div style="padding: 5px; font-weight: bold">Teléfono:</div>
+                    <div id='txtCitas_TelefonoOp' class="citas-custom-lookup"></div>
+                </div>
+
+            </div>
+
+        </div>
+        <div class="row">
+            <div class="col-12">
+                <div>
+                    <div style="padding: 5px; font-weight: bold">Observaciones:</div>
+                    <div id='txtCitas_Observaciones'></div>
+                </div>
+            </div>
+        </div>
+
     </div>
 </div>

@@ -25,7 +25,7 @@ app.service('SrvCitas', function ($http, $location, $q) {
 
     // Obtener por area
     this.ObtenerPorArea = function (area) {
-        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Citas/ConsultarPorArea?area=' + area + '&valida_permiso=false').then(function (response) {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Citas/ConsultarPorArea?area=' + area + '&valida_permiso=true').then(function (response) {
             return response.data;
         }, function (response) {
             ErrorGeneral(response.data);

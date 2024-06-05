@@ -2141,7 +2141,6 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
                 e.cancel = true;
             },
             onAppointmentTooltipShowing: function (e) {
-                // Cancela la visualización del tooltip por defecto
                 e.cancel = true;
             },
             onAppointmentDblClick: function (e) {
