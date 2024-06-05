@@ -136,7 +136,7 @@ app.controller('ConsultaLineasController', function ConsultaLineasController($sc
 
                             $("<div style='text-align: center;'>")
                                   .append(
-                                    $("<a style='color:#0f0f0f; display: inline-block; text-decoration: none;  margin-right:10px; visibility:visibility'  title='Ver' class='dx-link dx-link-edit dx-icon-info'></a>&nbsp;&nbsp; ").dxButton({
+                                    $("<a style='color:#0f0f0f; scale: 1.2; padding: 0px 10px 0px 0px; display: inline-block; text-decoration: none;  margin-right:10px; visibility:visibility'  title='Ver' class='dx-link dx-link-edit dx-icon-info'></a>&nbsp;&nbsp; ").dxButton({
                                         elementAttr: { title: "Ver" },
                                         onClick: function () {
                                             LineasIrAGestion();
@@ -151,7 +151,7 @@ app.controller('ConsultaLineasController', function ConsultaLineasController($sc
                                     }).removeClass("dx-button dx-button-normal dx-widget")
                             )
                                 .append(
-                                    $("<a style='display: inline-block; text-decoration: none;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+                                    $("<a style='display: inline-block; scale: 1.2; padding: 0px 10px 0px 0px; text-decoration: none;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
                                         elementAttr: { title: "Editar" },
                                         onClick: function () {
                                             LineasIrAGestion();
@@ -166,7 +166,7 @@ app.controller('ConsultaLineasController', function ConsultaLineasController($sc
                                     }).removeClass("dx-button dx-button-normal dx-widget")
                             )
                             .append(
-                                    $("<a style='color:red; display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
+                                    $("<a style='color:red; scale: 1.2; display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
                                         elementAttr: { title: "Eliminar" },
                                         onClick: function () {
                                             LoadSwalConfirm('error', 'Eliminar', '¿Desea eliminar el registro ' + options.data.StrIdLinea + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarLinea, options.data.StrIdLinea);
