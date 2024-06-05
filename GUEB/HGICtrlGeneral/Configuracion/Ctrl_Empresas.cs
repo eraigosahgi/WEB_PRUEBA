@@ -300,7 +300,7 @@ namespace HGICtrlGeneral
                 //objeto.StrFormatoValor = "n";
                 //objeto.StrFormatoValorD = "n";
                 //objeto.StrFormatoPorcentaje = "p";
-                objeto.StrFormatoValorContable = "n";
+                //objeto.StrFormatoValorContable = "n";
                 //objeto.StrFormatoValorN = "n";
                 //objeto.StrFormatoCantidad = "n";
                 //objeto.StrFormatoCantidadN = "n";
@@ -584,6 +584,39 @@ namespace HGICtrlGeneral
                 objeto_retorno.StrFormatoICantidad = objeto.StrFormatoICantidad;
                 objeto_retorno.StrFormatoIPrecio = objeto.StrFormatoIPrecio;
 
+                //Campos pestaña Admin/General
+                objeto_retorno.StrFormatoValor = objeto.StrFormatoValor;
+                objeto_retorno.StrFormatoValorD = objeto.StrFormatoValorD;
+                objeto_retorno.StrFormatoPrecio = objeto.StrFormatoPrecio;
+                objeto_retorno.StrFormatoCantidad = objeto.StrFormatoCantidad;
+                objeto_retorno.StrFormatoPorcentaje = objeto.StrFormatoPorcentaje;
+                objeto_retorno.IntDecimalesAdm = objeto.IntDecimalesAdm;
+                objeto_retorno.IntDecimalesAdmD = objeto.IntDecimalesAdmD;
+                objeto_retorno.IntDecimalesPrecio = objeto.IntDecimalesPrecio;
+                objeto_retorno.IntDecimalesCan = objeto.IntDecimalesCan;
+                objeto_retorno.IntDecimalesPorcentaje = objeto.IntDecimalesPorcentaje;
+                //Campos pestada Admin/Documentos
+                objeto_retorno.StrIvaGeneral = objeto.StrIvaGeneral;
+
+                #region Happgi Plus
+
+                if (autenticacion.App_Edicion_Codigo >= 1)
+                {
+                    objeto_retorno.KardexDef = objeto.KardexDef;
+                    objeto_retorno.IntProcesaPEntradas = objeto.IntProcesaPEntradas;
+                    objeto_retorno.IntSaldoCero = objeto.IntSaldoCero;
+                    objeto_retorno.IntValidaCosteoSalidas = objeto.IntValidaCosteoSalidas;
+                    objeto_retorno.IntValuacionInventario = objeto.IntValuacionInventario;
+                    objeto_retorno.IntKardexAut = objeto.IntKardexAut;
+                    objeto_retorno.IntIncluyeDescuentoEnCosto = objeto.IntIncluyeDescuentoEnCosto;
+                    objeto_retorno.IntFormaCosteo = objeto.IntFormaCosteo;
+                    objeto_retorno.IntPorUtilidadSobreVenta = objeto.IntPorUtilidadSobreVenta;
+                    //objeto_retorno.IntActualizaPrecio1 = objeto.IntActualizaPrecio1;
+                    //objeto_retorno.IntActualizaPrecioAuto = objeto.IntActualizaPrecioAuto;
+                    //objeto_retorno.IntReordenar = objeto.IntReordenar;
+                    objeto_retorno.IntMostrarBanco = objeto.IntMostrarBanco;
+                    objeto_retorno.TblFormasDePAgoDef = objeto.TblFormasDePAgoDef;
+                }
 
                 if (autenticacion.App_Edicion_Codigo > 1)
                 {
@@ -810,19 +843,19 @@ namespace HGICtrlGeneral
                 {
                     if (this.autenticacion.App_Codigo == 23)
                     {
-                        //Campos pestaña Admin/General
-                        objeto_retorno.StrFormatoValor = objeto.StrFormatoValor;
-                        objeto_retorno.StrFormatoValorD = objeto.StrFormatoValorD;
-                        objeto_retorno.StrFormatoPrecio = objeto.StrFormatoPrecio;
-                        objeto_retorno.StrFormatoCantidad = objeto.StrFormatoCantidad;
-                        objeto_retorno.StrFormatoPorcentaje = objeto.StrFormatoPorcentaje;
-                        objeto_retorno.IntDecimalesAdm = objeto.IntDecimalesAdm;
-                        objeto_retorno.IntDecimalesAdmD = objeto.IntDecimalesAdmD;
-                        objeto_retorno.IntDecimalesPrecio = objeto.IntDecimalesPrecio;
-                        objeto_retorno.IntDecimalesCan = objeto.IntDecimalesCan;
-                        objeto_retorno.IntDecimalesPorcentaje = objeto.IntDecimalesPorcentaje;
-                        //Campos pestada Admin/Documentos
-                        objeto_retorno.StrIvaGeneral = objeto.StrIvaGeneral;
+                        ////Campos pestaña Admin/General
+                        //objeto_retorno.StrFormatoValor = objeto.StrFormatoValor;
+                        //objeto_retorno.StrFormatoValorD = objeto.StrFormatoValorD;
+                        //objeto_retorno.StrFormatoPrecio = objeto.StrFormatoPrecio;
+                        //objeto_retorno.StrFormatoCantidad = objeto.StrFormatoCantidad;
+                        //objeto_retorno.StrFormatoPorcentaje = objeto.StrFormatoPorcentaje;
+                        //objeto_retorno.IntDecimalesAdm = objeto.IntDecimalesAdm;
+                        //objeto_retorno.IntDecimalesAdmD = objeto.IntDecimalesAdmD;
+                        //objeto_retorno.IntDecimalesPrecio = objeto.IntDecimalesPrecio;
+                        //objeto_retorno.IntDecimalesCan = objeto.IntDecimalesCan;
+                        //objeto_retorno.IntDecimalesPorcentaje = objeto.IntDecimalesPorcentaje;
+                        ////Campos pestada Admin/Documentos
+                        //objeto_retorno.StrIvaGeneral = objeto.StrIvaGeneral;
 
                         ////Campos pestaña Defecto
                         objeto_retorno.TblTiposDef = objeto.TblTiposDef;
@@ -848,25 +881,25 @@ namespace HGICtrlGeneral
                         objeto_retorno.IntTerCodPostalDef = objeto.IntTerCodPostalDef;
                         objeto_retorno.IntTerMailDef = objeto.IntTerMailDef;
 
-                        #region Happgi Plus
+                        //#region Happgi Plus
 
-                        if (autenticacion.App_Edicion_Codigo >= 1)
-                        {
-                            objeto_retorno.KardexDef = objeto.KardexDef;
-                            objeto_retorno.IntProcesaPEntradas = objeto.IntProcesaPEntradas;
-                            objeto_retorno.IntSaldoCero = objeto.IntSaldoCero;
-                            objeto_retorno.IntValidaCosteoSalidas = objeto.IntValidaCosteoSalidas;
-                            objeto_retorno.IntValuacionInventario = objeto.IntValuacionInventario;
-                            objeto_retorno.IntKardexAut = objeto.IntKardexAut;
-                            objeto_retorno.IntIncluyeDescuentoEnCosto = objeto.IntIncluyeDescuentoEnCosto;
-                            objeto_retorno.IntFormaCosteo = objeto.IntFormaCosteo;
-                            objeto_retorno.IntPorUtilidadSobreVenta = objeto.IntPorUtilidadSobreVenta;
-                            //objeto_retorno.IntActualizaPrecio1 = objeto.IntActualizaPrecio1;
-                            //objeto_retorno.IntActualizaPrecioAuto = objeto.IntActualizaPrecioAuto;
-                            //objeto_retorno.IntReordenar = objeto.IntReordenar;
-                            objeto_retorno.IntMostrarBanco = objeto.IntMostrarBanco;
-                            objeto_retorno.TblFormasDePAgoDef = objeto.TblFormasDePAgoDef;
-                        }
+                        //if (autenticacion.App_Edicion_Codigo >= 1)
+                        //{
+                        //    objeto_retorno.KardexDef = objeto.KardexDef;
+                        //    objeto_retorno.IntProcesaPEntradas = objeto.IntProcesaPEntradas;
+                        //    objeto_retorno.IntSaldoCero = objeto.IntSaldoCero;
+                        //    objeto_retorno.IntValidaCosteoSalidas = objeto.IntValidaCosteoSalidas;
+                        //    objeto_retorno.IntValuacionInventario = objeto.IntValuacionInventario;
+                        //    objeto_retorno.IntKardexAut = objeto.IntKardexAut;
+                        //    objeto_retorno.IntIncluyeDescuentoEnCosto = objeto.IntIncluyeDescuentoEnCosto;
+                        //    objeto_retorno.IntFormaCosteo = objeto.IntFormaCosteo;
+                        //    objeto_retorno.IntPorUtilidadSobreVenta = objeto.IntPorUtilidadSobreVenta;
+                        //    //objeto_retorno.IntActualizaPrecio1 = objeto.IntActualizaPrecio1;
+                        //    //objeto_retorno.IntActualizaPrecioAuto = objeto.IntActualizaPrecioAuto;
+                        //    //objeto_retorno.IntReordenar = objeto.IntReordenar;
+                        //    objeto_retorno.IntMostrarBanco = objeto.IntMostrarBanco;
+                        //    objeto_retorno.TblFormasDePAgoDef = objeto.TblFormasDePAgoDef;
+                        //}
                         #endregion
 
                     }
