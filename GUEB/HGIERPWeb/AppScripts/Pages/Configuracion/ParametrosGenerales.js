@@ -3924,6 +3924,9 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                     Datos_TblActividadDef = e.value;
                     TeclaEnterParametrosGenerales("txtCRM_TblActividadDef");
                 },
+                onClosed: function (e) {
+                    TeclaEnterParametrosGenerales("txtCRM_TblActividadDef");
+                },
             });
 
             Datos_TblCausasDef = datos.TblCausasDef;
@@ -7220,8 +7223,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 
                     //Campos defecto CRM
                 case "txtCRM_TblActividadDef":
-                    $("#txtCRM_TblActividadDef").dxLookup({ tabIndex: 10532891 });
-                    setTimeout(function () { $('#txtCRM_TblCausasDef').focus(); }, intervalo_cambio);
+                    envia_foco_al_siguiente_campo(10532891)
                     break;
                 case "txtCRM_TblCausasDef":
                     setTimeout(function () { $('#txtCRM_TblDiagnosticosDef').focus(); }, intervalo_cambio);
