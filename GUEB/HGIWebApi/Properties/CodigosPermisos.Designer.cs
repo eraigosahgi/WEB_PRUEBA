@@ -2329,7 +2329,7 @@ namespace HGIWebApi.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 2310123.
+        ///   Looks up a localized string similar to 2310706.
         /// </summary>
         internal static string Referencias {
             get {

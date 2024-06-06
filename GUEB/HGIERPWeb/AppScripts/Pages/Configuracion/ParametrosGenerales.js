@@ -2704,7 +2704,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
             $("#TxtParametrosGenerales_ValidaCaso").dxCheckBox({
                 text: 'Valida Vigencia Contrato',
                 value: datos.IntCasoValidaContrato,
-                tabIndex: 10532826,
+                tabIndex: 10532899,
                 disabled: true,
                 onValueChanged: function (data) {
                     if (data.value == true)
@@ -3924,9 +3924,6 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                     Datos_TblActividadDef = e.value;
                     TeclaEnterParametrosGenerales("txtCRM_TblActividadDef");
                 },
-                onClosed: function (e) {
-                    TeclaEnterParametrosGenerales("txtCRM_TblActividadDef");
-                },
             });
 
             Datos_TblCausasDef = datos.TblCausasDef;
@@ -3945,10 +3942,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 onValueChanged: function (e) {
                     Datos_TblCausasDef = e.value;
                     TeclaEnterParametrosGenerales("txtCRM_TblCausasDef");
-                },
-                onClosed: function (e) {
-                    TeclaEnterParametrosGenerales("txtCRM_TblCausasDef");
-                },
+                }
             });
 
             Datos_TblDiagnosticosDef = datos.TblDiagnosticosDef;
@@ -3967,10 +3961,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 onValueChanged: function (e) {
                     Datos_TblDiagnosticosDef = e.value;
                     TeclaEnterParametrosGenerales("txtCRM_TblDiagnosticosDef");
-                },
-                onClosed: function (e) {
-                    TeclaEnterParametrosGenerales("txtCRM_TblDiagnosticosDef");
-                },
+                }
             });
 
             Datos_TblTiposEventoDef = datos.TblTiposEventoDef;
@@ -3988,9 +3979,6 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 },
                 onValueChanged: function (e) {
                     Datos_TblTiposEventoDef = e.value;
-                    TeclaEnterParametrosGenerales("txtCRM_TblTiposEventoDef");
-                },
-                onClosed: function (e) {
                     TeclaEnterParametrosGenerales("txtCRM_TblTiposEventoDef");
                 },
             });
@@ -4011,10 +3999,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 onValueChanged: function (e) {
                     Datos_TblNivelEventoDef = e.value;
                     TeclaEnterParametrosGenerales("txtCRM_TblNivelEventoDef");
-                },
-                onClosed: function (e) {
-                    TeclaEnterParametrosGenerales("txtCRM_TblNivelEventoDef");
-                },
+                }
             });
 
             Datos_TblEstadosDef = datos.TblEstadosDef;
@@ -4033,14 +4018,11 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 onValueChanged: function (e) {
                     Datos_TblEstadosDef = e.value;
                     TeclaEnterParametrosGenerales("txtCRM_TblEstadosDef");
-                },
-                onClosed: function (e) {
-                    TeclaEnterParametrosGenerales("txtCRM_TblEstadosDef");
-                },
+                }
             });
 
             Datos_TblReferenciasDef = datos.TblReferenciasDef;
-            CargarListaLookup("/api/Referencias/ObtenerLista", "txtCRM_TblReferenciasDef", "", "StrIdReferencia", "StrDescripcion");
+            CargarListaLookup("/api/Referencias/ObtenerLista?valida_permiso=false", "txtCRM_TblReferenciasDef", "", "StrIdReferencia", "StrDescripcion");
             $("#txtCRM_TblReferenciasDef").dxLookup({
                 tabIndex: 10532897,
                 dropDownOptions: {
@@ -4055,10 +4037,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 onValueChanged: function (e) {
                     Datos_TblReferenciasDef = e.value;
                     TeclaEnterParametrosGenerales("txtCRM_TblReferenciasDef");
-                },
-                onClosed: function (e) {
-                    TeclaEnterParametrosGenerales("txtCRM_TblReferenciasDef");
-                },
+                }
             });
 
             Datos_TblEstadosCierre = datos.TblEstadosCierre;
@@ -4077,10 +4056,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 onValueChanged: function (e) {
                     Datos_TblEstadosCierre = e.value;
                     TeclaEnterParametrosGenerales("txtCRM_TblEstadosCierre");
-                },
-                onClosed: function (e) {
-                    TeclaEnterParametrosGenerales("txtCRM_TblEstadosCierre");
-                },
+                }
             });
 
             $("#PG_DireccionDef").dxTextBox({ disabled: true });
@@ -6896,7 +6872,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                         $("#TxtParametrosGenerales_UtilidadVenta").dxCheckBox({ tabIndex: 10532228 });
                         setTimeout(function () { $('input[accesskey="TxtParametrosGenerales_UtilidadVenta"]').focus(); }, intervalo_cambio);
                     } else{
-                        $("#TxtParametrosGenerales_UtilidadVenta").dxCheckBox({ tabIndex: 10532225 });
+                        $("#TxtParametrosGenerales_UtilidadVenta").dxCheckBox({ tabIndex: 10532228 });
                         setTimeout(function () { $('input[accesskey="TxtParametrosGenerales_UtilidadVenta"]').focus(); }, intervalo_cambio);
                     }
                     break;
@@ -7005,76 +6981,91 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 //    }
 
                 case "TxtPrm_AdminCRM_Parametro1":
+                    $("#TxtPrm_AdminCRM_Parametro1").dxTextBox({ tabIndex: 10532802 });     
                     $("#TxtPrm_AdminCRM_Parametro2").dxTextBox({ tabIndex: 10532803 });
                     setTimeout(function () { $('input[accesskey="TxtPrm_AdminCRM_Parametro2"]').focus(); }, intervalo_cambio);
                     break;
 
                 case "TxtPrm_AdminCRM_Parametro2":
+                    $("#TxtPrm_AdminCRM_Parametro2").dxTextBox({ tabIndex: 10532803 });
                     $("#TxtPrm_AdminCRM_Parametro3").dxTextBox({ tabIndex: 10532804 });
                     setTimeout(function () { $('input[accesskey="TxtPrm_AdminCRM_Parametro3"]').focus(); }, intervalo_cambio);
                     break;
 
                 case "TxtPrm_AdminCRM_Parametro3":
+                    $("#TxtPrm_AdminCRM_Parametro3").dxTextBox({ tabIndex: 10532804 });
                     $("#TxtPrm_AdminCrm_MostrarTransDoc").dxCheckBox({ tabIndex: 10532805 });
                     setTimeout(function () { $('input[accesskey="TxtPrm_AdminCrm_MostrarTransDoc"]').focus(); }, intervalo_cambio);
                     break;
 
                 case "TxtPrm_AdminCrm_MostrarTransDoc":
+                    $("#TxtPrm_AdminCrm_MostrarTransDoc").dxCheckBox({ tabIndex: 10532805 });
                     $("#TxtPrm_AdminCrm_MostrarFecVen").dxCheckBox({ tabIndex: 10532806 });
                     setTimeout(function () { $('input[accesskey="TxtPrm_AdminCrm_MostrarFecVen"]').focus(); }, intervalo_cambio);
                     break;
 
                 case "TxtPrm_AdminCrm_MostrarFecVen":
+                    $("#TxtPrm_AdminCrm_MostrarFecVen").dxCheckBox({ tabIndex: 10532806 });
                     $("#TxtPrm_AdminCrm_ModFechas").dxCheckBox({ tabIndex: 10532807 });
                     setTimeout(function () { $('input[accesskey="TxtPrm_AdminCrm_ModFechas"]').focus(); }, intervalo_cambio);
                     break;
 
                 case "TxtPrm_AdminCrm_ModFechas":
+                    $("#TxtPrm_AdminCrm_ModFechas").dxCheckBox({ tabIndex: 10532807 });
                     $("#TxtPrm_AdminCrm_Fecha1").dxCheckBox({ tabIndex: 10532808 });
                     setTimeout(function () { $('input[accesskey="TxtPrm_AdminCrm_Fecha1"]').focus(); }, intervalo_cambio);
                     break;
 
                 case "TxtPrm_AdminCrm_Fecha1":
+                    $("#TxtPrm_AdminCrm_Fecha1").dxCheckBox({ tabIndex: 10532808 });
                     $("#TxtPrm_AdminCRM_DesFecha1").dxTextBox({ tabIndex: 10532809 });
                     setTimeout(function () { $('input[accesskey="TxtPrm_AdminCRM_DesFecha1"]').focus(); }, intervalo_cambio);
                     break;
 
                 case "TxtPrm_AdminCRM_DesFecha1":
+                    $("#TxtPrm_AdminCRM_DesFecha1").dxTextBox({ tabIndex: 10532809 });
                     $("#TxtPrm_AdminCrm_Fecha2").dxCheckBox({ tabIndex: 10532810 });
                     setTimeout(function () { $('input[accesskey="TxtPrm_AdminCrm_Fecha2"]').focus(); }, intervalo_cambio);
                     break;
 
                 case "TxtPrm_AdminCrm_Fecha2":
+                    $("#TxtPrm_AdminCrm_Fecha2").dxCheckBox({ tabIndex: 10532810 });
                     $("#TxtPrm_AdminCRM_DesFecha2").dxTextBox({ tabIndex: 10532811 });
                     setTimeout(function () { $('input[accesskey="TxtPrm_AdminCRM_DesFecha2"]').focus(); }, intervalo_cambio);
                     break;
 
                 case "TxtPrm_AdminCRM_DesFecha2":
+                    $("#TxtPrm_AdminCRM_DesFecha2").dxTextBox({ tabIndex: 10532811 });
                     $("#TxtPrm_AdminCrm_Fecha3").dxCheckBox({ tabIndex: 10532812 });
                     setTimeout(function () { $('input[accesskey="TxtPrm_AdminCrm_Fecha3"]').focus(); }, intervalo_cambio);
                     break;
 
                 case "TxtPrm_AdminCrm_Fecha3":
+                    $("#TxtPrm_AdminCrm_Fecha3").dxCheckBox({ tabIndex: 10532812 });
                     $("#TxtPrm_AdminCRM_DesFecha3").dxTextBox({ tabIndex: 10532813 });
                     setTimeout(function () { $('input[accesskey="TxtPrm_AdminCRM_DesFecha3"]').focus(); }, intervalo_cambio);
                     break;
 
                 case "TxtPrm_AdminCRM_DesFecha3":
+                    $("#TxtPrm_AdminCRM_DesFecha3").dxTextBox({ tabIndex: 10532813 });
                     $("#TxtPrm_AdminCrm_Fecha4").dxCheckBox({ tabIndex: 10532814 });
                     setTimeout(function () { $('input[accesskey="TxtPrm_AdminCrm_Fecha4"]').focus(); }, intervalo_cambio);
                     break;
 
                 case "TxtPrm_AdminCrm_Fecha4":
+                    $("#TxtPrm_AdminCrm_Fecha4").dxCheckBox({ tabIndex: 10532814 });
                     $("#TxtPrm_AdminCRM_DesFecha4").dxTextBox({ tabIndex: 10532815 });
                     setTimeout(function () { $('input[accesskey="TxtPrm_AdminCRM_DesFecha4"]').focus(); }, intervalo_cambio);
                     break;
 
                 case "TxtPrm_AdminCRM_DesFecha4":
+                    $("#TxtPrm_AdminCRM_DesFecha4").dxTextBox({ tabIndex: 10532815 });
                     $("#TxtPrm_AdminCRM_Parametro4").dxTextBox({ tabIndex: 10532816 });
                     setTimeout(function () { $('input[accesskey="TxtPrm_AdminCRM_Parametro4"]').focus(); }, intervalo_cambio);
                     break;
 
                 case "TxtPrm_AdminCRM_Parametro4":
+                    $("#TxtPrm_AdminCRM_Parametro4").dxTextBox({ tabIndex: 10532816 });
                     $("#TxtPrm_AdminCrm_ColorEstado").dxSelectBox({ tabIndex: 10532817 });
                     setTimeout(function () { $('input[accesskey="TxtPrm_AdminCrm_ColorEstado"]').focus(); }, intervalo_cambio);
                     break;
@@ -7083,8 +7074,9 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                     if ($rootScope.Edicion > 1) {
                         $("#txtCRM_TblActividadDef").dxLookup({ tabIndex: 10532818 });
                         setTimeout(function () { $('#txtCRM_TblActividadDef').focus(); }, intervalo_cambio);
+                        break;
                     }
-                    break;       
+                           
 
                     //Campos pestaña POS/admin
                 case "TxtPrm_AdminPos_Banco":
@@ -7228,61 +7220,52 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 
                     //Campos defecto CRM
                 case "txtCRM_TblActividadDef":
-                    if ($rootScope.Edicion > 1) {
-                        envia_foco_al_siguiente_campo(10532891)
-                        break;
-                    }
-
-
+                    $("#txtCRM_TblActividadDef").dxLookup({ tabIndex: 10532891 });
+                    setTimeout(function () { $('#txtCRM_TblCausasDef').focus(); }, intervalo_cambio);
+                    break;
                 case "txtCRM_TblCausasDef":
-                    if ($rootScope.Edicion > 1) {
-                        envia_foco_al_siguiente_campo(10532892)
-                        break;
-                    }
-
+                    setTimeout(function () { $('#txtCRM_TblDiagnosticosDef').focus(); }, intervalo_cambio);
+                    break;
                 case "txtCRM_TblDiagnosticosDef":
-                    if ($rootScope.Edicion > 1) {
-                        envia_foco_al_siguiente_campo(10532893)
-                        break;
-                    }
-
+                    setTimeout(function () { $('#txtCRM_TblTiposEventoDef').focus(); }, intervalo_cambio);
+                    break;
                 case "txtCRM_TblTiposEventoDef":
-                    if ($rootScope.Edicion > 1) {
-                        envia_foco_al_siguiente_campo(10532894)
-                        break;
-                    }
-
+                    setTimeout(function () { $('#txtCRM_TblNivelEventoDef').focus(); }, intervalo_cambio);
+                    break;
                 case "txtCRM_TblNivelEventoDef":
-                    if ($rootScope.Edicion > 1) {
-                        envia_foco_al_siguiente_campo(10532895)
-                        break;
-                    }
-
+                    setTimeout(function () { $('#txtCRM_TblEstadosDef').focus(); }, intervalo_cambio);
+                    break;
                 case "txtCRM_TblEstadosDef":
-                    if ($rootScope.Edicion > 1) {
-                        envia_foco_al_siguiente_campo(10532896)
-                        break;
-                    }
-
+                    setTimeout(function () { $('#txtCRM_TblReferenciasDef').focus(); }, intervalo_cambio);
+                    break;
                 case "txtCRM_TblReferenciasDef":
-                    if ($rootScope.Edicion > 1) {
-                        envia_foco_al_siguiente_campo(10532897)
-                        break;
-                    }
-
+                    setTimeout(function () { $('#txtCRM_TblEstadosCierre').focus(); }, intervalo_cambio);
+                    break;
                 case "txtCRM_TblEstadosCierre":
-                    if ($rootScope.Edicion > 1) {
-                        $("#TxtParametrosGenerales_ValidaCaso").dxCheckBox({ tabIndex: 10532801 });
-                        setTimeout(function () { $('#TxtParametrosGenerales_ValidaCaso').focus(); }, intervalo_cambio);
-                        break;
-                    }                    
-
+                    setTimeout(function () { $('#TxtParametrosGenerales_ValidaCaso').focus(); }, intervalo_cambio);
+                    break;
                 case "TxtParametrosGenerales_ValidaCaso":
-                    if ($rootScope.Edicion > 1) {
+                    if($rootScope.Edicion > 1) {
+                        $("#TxtPrm_AdminPos_Banco").dxCheckBox({ tabIndex: 0000 });
+                        $("#TxtPrm_AdminCRM_Parametro1").dxTextBox({ tabIndex: 0000 });
+                        $("#TxtPrm_AdminCRM_Parametro2").dxTextBox({ tabIndex: 0000 });
+                        $("#TxtPrm_AdminCrm_MostrarTransDoc").dxCheckBox({ tabIndex: 0000 });
+                        $("#TxtPrm_AdminCrm_MostrarFecVen").dxCheckBox({ tabIndex: 0000 });
+                        $("#TxtPrm_AdminCrm_ModFechas").dxCheckBox({ tabIndex: 0000 });
+                        $("#TxtPrm_AdminCrm_Fecha1").dxCheckBox({ tabIndex: 0000 });
+                        $("#TxtPrm_AdminCRM_DesFecha1").dxTextBox({ tabIndex: 0000 });
+                        $("#TxtPrm_AdminCrm_Fecha2").dxCheckBox({ tabIndex: 0000 });
+                        $("#TxtPrm_AdminCRM_DesFecha2").dxTextBox({ tabIndex: 0000 });
+                        $("#TxtPrm_AdminCrm_Fecha3").dxCheckBox({ tabIndex: 0000 });
+                        $("#TxtPrm_AdminCRM_DesFecha3").dxTextBox({ tabIndex: 0000 });
+                        $("#TxtPrm_AdminCrm_Fecha4").dxCheckBox({ tabIndex: 0000 });
+                        $("#TxtPrm_AdminCRM_DesFecha4").dxTextBox({ tabIndex: 0000 });
+                        $("#TxtPrm_AdminCRM_Parametro3").dxTextBox({ tabIndex: 0000 });
+                        $("#TxtPrm_AdminCRM_Parametro4").dxTextBox({ tabIndex: 0000 });
+                        $("#TxtPrm_AdminCrm_ColorEstado").dxSelectBox({ tabIndex: 0000 });
                         $("#TxtParametrosGenerales_ValidaCaso").dxCheckBox({ tabIndex: 10532801 });
                         CambiarTab("Defecto");
-                        envia_foco_al_siguiente_campo(10532801)
-                        //setTimeout(function () { $('#txt_filtro_PG_TipoTercero').focus(); }, intervalo_cambio);
+                        setTimeout(function () { $('#txt_filtro_PG_TipoTercero').focus(); }, intervalo_cambio);
                         break;
                     }
                     
