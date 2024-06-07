@@ -139,7 +139,7 @@ namespace HGICtrlCrm
         /// <summary>
         /// Obtiene datos por código
         /// </summary>
-        /// <param name="codigo">cÃ³digo</param>
+        /// <param name="codigo">código</param>
         /// <returns>datos</returns>
         public TblAgendaEstados Consultar(string codigo)
         {

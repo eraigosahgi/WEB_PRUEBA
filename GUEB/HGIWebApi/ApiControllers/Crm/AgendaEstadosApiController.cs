@@ -58,11 +58,6 @@ namespace HGIWebApi.ApiControllers
                 //Respuesta correcta
                 return Request.CreateResponse(HttpStatusCode.OK);
             }
-            catch (ExcepcionHgi e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-            }
             catch (Exception e)
             {
                 //Aqui debemos colocar el objeto con el que se va a responder
@@ -95,11 +90,6 @@ namespace HGIWebApi.ApiControllers
                 };
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
-            }
-            catch (ExcepcionHgi e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
             }
             catch (Exception e)
             {
@@ -169,11 +159,6 @@ namespace HGIWebApi.ApiControllers
 
                 return Request.CreateResponse(HttpStatusCode.OK);
             }
-            catch (ExcepcionHgi e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-            }
             catch (Exception e)
             {
                 //Aqui debemos colocar el objeto con el que se va a responder
@@ -210,10 +195,40 @@ namespace HGIWebApi.ApiControllers
                 //Respuesta exitosa
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }
-            catch (ExcepcionHgi e)
+            catch (Exception e)
             {
                 //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+
+        }
+
+        [JwtAuthentication]
+        [HttpGet]
+        public HttpResponseMessage ConsultarPorArea(string area, bool valida_permiso = true)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+                Ctrl_AgendaEstados _ctrl = new Ctrl_AgendaEstados(auth);
+
+                List<TblAgendaEstados> datos = _ctrl.ConsultarArea(area);
+
+                object resultado;
+
+                resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    Datos = Convertir(datos)
+                };
+
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }
             catch (Exception e)
             {
@@ -277,7 +292,7 @@ namespace HGIWebApi.ApiControllers
                 res.IntTipo,
                 res.IntCodigo,
                 res.StrNombre,
-                res.StrValor,
+                StrValor = "rgba(" + string.Format("{0}, {1}, {2}, {3}", System.Drawing.Color.FromArgb(res.StrValor).R, System.Drawing.Color.FromArgb(res.StrValor).G, System.Drawing.Color.FromArgb(res.StrValor).B, System.Drawing.Color.FromArgb(res.StrValor).A) + ")",
                 res.IdSeguridad,
             });
 
@@ -298,7 +313,7 @@ namespace HGIWebApi.ApiControllers
                 res.IntTipo,
                 res.IntCodigo,
                 res.StrNombre,
-                res.StrValor,
+                StrValor = "rgba(" + string.Format("{0}, {1}, {2}, {3}", System.Drawing.Color.FromArgb(res.StrValor).R, System.Drawing.Color.FromArgb(res.StrValor).G, System.Drawing.Color.FromArgb(res.StrValor).B, System.Drawing.Color.FromArgb(res.StrValor).A) + ")",
                 res.IdSeguridad,
             };
 
