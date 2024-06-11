@@ -195,6 +195,24 @@ namespace HGICtrlAdministrativo
             return datos;
         }
 
+
+        /// <summary>
+        /// Obtiene datos por código
+        /// </summary>
+        /// <param name="codigo">cÃ³digo</param>
+        /// <returns>datos</returns>
+        public List<TblVinculados> ConsultarPorTercero(string tercero)
+        {
+            if (string.IsNullOrEmpty(tercero))
+                throw new ApplicationException("No se encontró el tercero.");
+
+            var datos = (from item in context.TblVinculados
+                         where item.StrTercero.Equals(tercero)
+                         select item).ToList();
+
+            return datos;
+        }
+
         /// <summary>
         /// Consulta Generica por devexpress de filtros y paginacion
         /// </summary>

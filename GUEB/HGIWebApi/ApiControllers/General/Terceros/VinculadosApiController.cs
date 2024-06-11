@@ -258,6 +258,47 @@ namespace HGIWebApi.ApiControllers
                 //Aqui debemos colocar el objeto con el que se va a responder
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
             }
+        }
+
+        /// <summary>
+        /// Obtener por tercero
+        /// </summary>
+        /// <param name="valida_permiso"></param>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        public HttpResponseMessage ConsultarPorTercero(string tercero, bool valida_permiso = true)
+        {
+            try
+            {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+                Ctrl_Vinculados _ctrl = new Ctrl_Vinculados(auth);
+
+                List<TblVinculados> datos = _ctrl.ConsultarPorTercero(tercero);
+
+                object resultado;
+
+                resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    Datos = Convertir(datos)
+                };
+
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
 
 
         }

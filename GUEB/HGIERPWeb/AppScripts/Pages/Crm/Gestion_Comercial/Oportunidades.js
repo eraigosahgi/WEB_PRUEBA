@@ -2769,9 +2769,6 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
                 StrObservaciones: Datos_Oportunidades_Citas_Observaciones
             });
 
-            console.log(ObjCitaOportunidades)
-
-
             SrvCitas.Editar(ObjCitaOportunidades).then(function (data) {
                 popup_oportunidades_actualizar.hide();
                 DevExpress.ui.notify("Registro actualizado correctamente.", 'success', 3000);

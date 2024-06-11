@@ -23,6 +23,16 @@ app.service('SrvVinculados', function ($http, $location, $q) {
         });
     }
 
+    // Obtener lista de Vinculados Por Tercero
+    this.ObtenerPorTercero = function (tercero) {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Vinculados/ConsultarPorTercero?tercero='+ tercero + '&valida_permiso=false').then(function (response) {
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
+
     //Insertar
     this.Guardar = function (datos) {
         return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Vinculados/Insertar/', data: datos, method: 'Post' }).then(function (response) {
