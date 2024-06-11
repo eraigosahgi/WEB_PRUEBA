@@ -341,12 +341,27 @@ namespace HGICtrlCrm
         /// Obtiene todos los datos por oportunidad
         /// </summary>
         /// <returns>datos</returns>
-        public List<TblCitas> ConsultarPorArea(string area)
+        public List<TblCitas> ConsultarPorArea(string area, short muestra_usuarios)
         {
-            var usuarios = (from item in context.TblUsuarios
+
+            List<string> usuarios;
+
+            if (muestra_usuarios == 1)
+            {
+                usuarios = (from item in context.TblUsuarios
+                                where item.StrArea.Equals(area)
+                                && item.IntEstadoUsuario != 0
+                                select item).Select(x => x.StrIdUsuario).ToList();
+            }
+            else
+            {
+                usuarios = (from item in context.TblUsuarios
                             where item.StrArea.Equals(area)
                             && item.IntEstadoUsuario != 0
+                            && item.StrIdUsuario == autenticacion.App_Usuario
                             select item).Select(x => x.StrIdUsuario).ToList();
+            }
+
 
             var citas = (from cita in context.TblCitas
                          where usuarios.Contains(cita.StrUsuario)

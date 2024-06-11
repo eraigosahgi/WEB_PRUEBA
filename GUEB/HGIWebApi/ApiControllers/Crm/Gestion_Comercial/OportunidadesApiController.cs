@@ -22,18 +22,18 @@ using HGICtrlCrm;
 
 namespace HGIWebApi.ApiControllers
 {
-	[Route("api/Oportunidades/{action}")]
+    [Route("api/Oportunidades/{action}")]
     public class OportunidadesApiController : ApiController
     {
 
-		//VERIFICAR QUE EXISTA EL CODIGO DE PERMISO
-		//En caso de no existir crearlo con el nombre del controlador
+        //VERIFICAR QUE EXISTA EL CODIGO DE PERMISO
+        //En caso de no existir crearlo con el nombre del controlador
         private string CodigoOpcion = CodigosPermisos.CrmOportunidades;
 
 
         #region Insertar
         [JwtAuthentication]
-        [HttpPost]        
+        [HttpPost]
         public HttpResponseMessage Insertar(TblOportunidades Objeto)
         {
 
@@ -42,11 +42,11 @@ namespace HGIWebApi.ApiControllers
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
                 Ctrl_Oportunidades _ctrl = new Ctrl_Oportunidades(auth);
-                
+
 
                 //Guardamos registro
                 TblOportunidades tabla = _ctrl.Insertar(Objeto);
-               
+
                 //Generamos respuesta de la petición
                 var resultado = new
                 {
@@ -69,7 +69,7 @@ namespace HGIWebApi.ApiControllers
 
         #region Actualizar
         [JwtAuthentication]
-        [HttpPut]        
+        [HttpPut]
         public HttpResponseMessage Actualizar(TblOportunidades Objeto)
         {
             try
@@ -102,8 +102,8 @@ namespace HGIWebApi.ApiControllers
 
         #region Eliminar
         [JwtAuthentication]
-        [HttpDelete]        
-		//VERIFICAR EL TIPO DE VARIABLE DEL PARAMETRO
+        [HttpDelete]
+        //VERIFICAR EL TIPO DE VARIABLE DEL PARAMETRO
         public HttpResponseMessage Eliminar(string codigo_ctrl)
         {
             try
@@ -138,7 +138,7 @@ namespace HGIWebApi.ApiControllers
 
         #region Consultar
         [JwtAuthentication]
-        [HttpGet]        
+        [HttpGet]
         public HttpResponseMessage Consultar(bool valida_permiso = true)
         {
             try
@@ -149,15 +149,15 @@ namespace HGIWebApi.ApiControllers
 
                 List<TblOportunidades> datos = _ctrl.Consultar();
 
-				object resultado;
+                object resultado;
 
-				resultado = new
-				{
-					auth.App_Opcion_Usuario.Ingresar,
-					auth.App_Opcion_Usuario.Editar,
-					auth.App_Opcion_Usuario.Eliminar,
-					Datos = Convertir(datos)
-				};
+                resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    Datos = Convertir(datos)
+                };
 
 
                 //Respuesta exitosa
@@ -223,9 +223,9 @@ namespace HGIWebApi.ApiControllers
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
             }
         }
-     
-	 
-		[JwtAuthentication]
+
+
+        [JwtAuthentication]
         [HttpGet]
         public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, bool valida_permiso = true)
         {
@@ -241,8 +241,8 @@ namespace HGIWebApi.ApiControllers
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
             }
         }
-		#endregion
-		
+        #endregion
+
         //Convertir
         #region Convertir
 
@@ -257,38 +257,38 @@ namespace HGIWebApi.ApiControllers
             object resultado = result.Select(res => new
             {
                 res.IdOportunidad,
-res.Empresa,
-res.Nombre,
-res.Direccion,
-res.Telefono,
-res.StrCelular,
-res.Email,
-res.Contacto,
-res.Cargo,
-res.Emailcontacto,
-res.StrTercero,
-res.Usuario,
-res.Interes,
-res.Fecha,
-res.CierreEst,
-res.PrActual,
-res.Satisfaccion,
-res.Fuente,
-res.Vendedor,
-res.Parametro1,
-res.Parametro2,
-res.PrCompetidor,
-res.Presupuesto,
-res.Estado,
-res.FechaCierre,
-res.Resultado,
-res.Causa,
-res.Observaciones,
-res.Contacto2,
-res.TelContacto2,
-res.StrCrmParametro1,
-res.StrCrmParametro2,
-res.IdSeguridad,                
+                res.Empresa,
+                res.Nombre,
+                res.Direccion,
+                res.Telefono,
+                res.StrCelular,
+                res.Email,
+                res.Contacto,
+                res.Cargo,
+                res.Emailcontacto,
+                res.StrTercero,
+                res.Usuario,
+                res.Interes,
+                res.Fecha,
+                res.CierreEst,
+                res.PrActual,
+                res.Satisfaccion,
+                res.Fuente,
+                res.Vendedor,
+                res.Parametro1,
+                res.Parametro2,
+                res.PrCompetidor,
+                res.Presupuesto,
+                res.Estado,
+                res.FechaCierre,
+                res.Resultado,
+                res.Causa,
+                res.Observaciones,
+                res.Contacto2,
+                res.TelContacto2,
+                res.StrCrmParametro1,
+                res.StrCrmParametro2,
+                res.IdSeguridad,
             });
 
             return resultado;
@@ -305,46 +305,46 @@ res.IdSeguridad,
             object resultado = new
             {
                 res.IdOportunidad,
-res.Empresa,
-res.Nombre,
-res.Direccion,
-res.Telefono,
-res.StrCelular,
-res.Email,
-res.Contacto,
-res.Cargo,
-res.Emailcontacto,
-res.StrTercero,
-res.Usuario,
-res.Interes,
-res.Fecha,
-res.CierreEst,
-res.PrActual,
-res.Satisfaccion,
-res.Fuente,
-res.Vendedor,
-res.Parametro1,
-res.Parametro2,
-res.PrCompetidor,
-res.Presupuesto,
-res.Estado,
-res.FechaCierre,
-res.Resultado,
-res.Causa,
-res.Observaciones,
-res.Contacto2,
-res.TelContacto2,
-res.StrCrmParametro1,
-res.StrCrmParametro2,
-res.IdSeguridad,               
+                res.Empresa,
+                res.Nombre,
+                res.Direccion,
+                res.Telefono,
+                res.StrCelular,
+                res.Email,
+                res.Contacto,
+                res.Cargo,
+                res.Emailcontacto,
+                res.StrTercero,
+                res.Usuario,
+                res.Interes,
+                res.Fecha,
+                res.CierreEst,
+                res.PrActual,
+                res.Satisfaccion,
+                res.Fuente,
+                res.Vendedor,
+                res.Parametro1,
+                res.Parametro2,
+                res.PrCompetidor,
+                res.Presupuesto,
+                res.Estado,
+                res.FechaCierre,
+                res.Resultado,
+                res.Causa,
+                res.Observaciones,
+                res.Contacto2,
+                res.TelContacto2,
+                res.StrCrmParametro1,
+                res.StrCrmParametro2,
+                res.IdSeguridad,
             };
 
             return resultado;
         }
 
         #endregion
-		
-		
+
+
 
     }
 

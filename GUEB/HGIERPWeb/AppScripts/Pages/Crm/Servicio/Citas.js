@@ -93,7 +93,7 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
             text: usuario.Descripcion,
             color: (usuario.Color != "rgba(0, 0, 0, 0)") ? usuario.Color : (generarColorClaro()),
         }));
-
+        
         $('#AgendaCitas').dxScheduler({
             timeZone: 'America/Bogota',
             dataSource: {
@@ -349,7 +349,6 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
                         }
                     },
                     onAppointmentTooltipShowing: function (e) {
-                        console.log("sss")
                         var data = e.appointments[0].appointmentData;
                     },
                 },
@@ -1000,6 +999,10 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
         Datos_Citas_HoraFNew = data.DatFinal;
         Datos_Citas_RecursoNew = data.StrUsuario;
 
+        if (!data.StrUsuario) {
+            $("#txtCitas_RecursoNew").dxValidator("instance").reset();
+        }
+
         popup_form_new.show();
 
         hora_inicio = obtenerHora(data.DatInicio, false);
@@ -1035,7 +1038,6 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
                     var lookupInstance = $("#txtCitas_TerceroNew").dxValidator("instance");
                     lookupInstance.validate();
                 }
-
 
                 var result = e.validationGroup.validate();
                 if (result.isValid) {
@@ -1114,7 +1116,6 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
                                         {
                                             caption: "Ciudad",
                                             dataField: "StrZona",
-
                                         },
                                         {
                                             caption: "Bodega",
@@ -1181,11 +1182,36 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
                                             {
                                                 caption: "Ciudad",
                                                 dataField: "StrZona",
-
+                                                lookup: {
+                                                    dataSource: DevExpress.data.AspNet.createStore({
+                                                        key: 'StrIdCiudad',
+                                                        loadUrl: `${sessionStorage.getItem("RutaServicios")}api/Ciudades/ConsultarNew`,
+                                                        onBeforeSend(method, ajaxOptions) {
+                                                            ajaxOptions.headers = {
+                                                                'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                                            };
+                                                        },
+                                                    }),
+                                                    valueExpr: 'StrIdCiudad',
+                                                    displayExpr: 'StrDescripcion',
+                                                }
                                             },
                                             {
                                                 caption: "Bodega",
                                                 dataField: "StrBodega",
+                                                lookup: {
+                                                    dataSource: DevExpress.data.AspNet.createStore({
+                                                        key: 'IntIdBodega',
+                                                        loadUrl: `${sessionStorage.getItem("RutaServicios")}api/Bodegas/ObtenerLista`,
+                                                        onBeforeSend(method, ajaxOptions) {
+                                                            ajaxOptions.headers = {
+                                                                'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                                            };
+                                                        },
+                                                    }),
+                                                    valueExpr: 'IntIdBodega',
+                                                    displayExpr: 'StrBodega',
+                                                }
                                             }
                                         ],
                                     hoverStateEnabled: false,
@@ -1343,7 +1369,7 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
         });
 
         //CRM Parametro 3
-        CargarListaLookup("api/CrmParametro3/ConsultarNew?valida_permiso=false", "txtCitas_Parametro3CrmNew", "Actividades", "StrIdParametro", "StrDescripcion", codpermiso_Citas);
+        CargarListaLookup("api/CrmParametro3/ConsultarNew?valida_permiso=false", "txtCitas_Parametro3CrmNew", "Parametro 3 Crm", "StrIdParametro", "StrDescripcion", codpermiso_Citas);
         $("#txtCitas_Parametro3CrmNew").dxLookup({
             value: '0',
             placeholder: "",
@@ -1590,7 +1616,7 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
         });
 
         //Recurso
-        CargarListaLookup("api/Usuarios/ConsultarActivos", "txtCitas_RecursoNew", "Terceros", "StrIdUsuario", "StrNombre", codpermiso_Citas);
+        CargarListaLookup("api/Usuarios/ConsultarActivos", "txtCitas_RecursoNew", "Recursos", "StrIdUsuario", "StrNombre", codpermiso_Citas);
         $("#txtCitas_RecursoNew").dxLookup({
             value: Datos_Citas_RecursoNew,
             placeholder: "",

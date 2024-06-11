@@ -512,9 +512,6 @@ namespace HGIWebApi.ApiControllers
                     Datos = Convertir(Usuario)
                 });
 
-
-
-
                 //Respuesta exitosa
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }
@@ -734,7 +731,6 @@ namespace HGIWebApi.ApiControllers
 
         }
 
-
         [JwtAuthentication]
         [HttpPut]
         [Route("api/Usuarios/DesconectarUsuario")]
@@ -764,8 +760,6 @@ namespace HGIWebApi.ApiControllers
             }
 
         }
-
-
 
         [JwtAuthentication]
         [HttpGet]
@@ -876,7 +870,6 @@ namespace HGIWebApi.ApiControllers
                 return Request.CreateResponse(HttpStatusCode.Unauthorized, excepcion.Message);
             }
         }
-
 
         class UsuariosConectados
         {

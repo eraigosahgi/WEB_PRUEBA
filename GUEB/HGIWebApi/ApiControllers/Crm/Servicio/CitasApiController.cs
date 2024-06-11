@@ -272,8 +272,35 @@ namespace HGIWebApi.ApiControllers
                 Ctrl_Areas _areas = new Ctrl_Areas(auth);
                 Ctrl_AgendaEstados _estados = new Ctrl_AgendaEstados(auth);
 
-                List<TblCitas> datos = _ctrl.ConsultarPorArea(area);
-                List<TblUsuarios> users = _users.ConsultarUsuariosArea(area);
+                var usuario = _users.ConsultarUsuarioArea(auth.App_Usuario, area);
+                short muestra_usuarios = _users.Consultar(auth.App_Usuario).OtrosUsuarios;
+
+                List<TblUsuarios> users;
+
+                if (usuario == null)
+                {
+                    if (muestra_usuarios == 0)
+                    {
+                        users = new List<TblUsuarios>();
+                    }
+                    else
+                    {
+                        users = _users.ConsultarUsuariosArea(area);
+                    }
+                }
+                else
+                {
+                    users = (muestra_usuarios == 1) ? _users.ConsultarUsuariosArea(area) : new List<TblUsuarios> { usuario };
+                }
+
+                object Data_Usuarios = users.Select(d => new
+                {
+                    Codigo = d.StrIdUsuario,
+                    Descripcion = d.StrNombre,
+                    Color = "rgba(" + string.Format("{0}, {1}, {2}, {3}", System.Drawing.Color.FromArgb(d.ColorUsuario).R, System.Drawing.Color.FromArgb(d.ColorUsuario).G, System.Drawing.Color.FromArgb(d.ColorUsuario).B, System.Drawing.Color.FromArgb(d.ColorUsuario).A) + ")",
+                });
+
+                List<TblCitas> datos = _ctrl.ConsultarPorArea(area, muestra_usuarios);
                 TblAreas info_area = _areas.Consultar(area);
                 List<TblAgendaEstados> estados = _estados.ConsultarArea(area);
 
@@ -302,15 +329,6 @@ namespace HGIWebApi.ApiControllers
                     Codigo = e.IntCodigo,
                     Nombre = e.StrNombre,
                     Color = "rgba(" + string.Format("{0}, {1}, {2}, {3}", System.Drawing.Color.FromArgb(e.StrValor).R, System.Drawing.Color.FromArgb(e.StrValor).G, System.Drawing.Color.FromArgb(e.StrValor).B, System.Drawing.Color.FromArgb(e.StrValor).A) + ")",
-                });
-
-                object Data_Usuarios;
-
-                Data_Usuarios = users.Select(d => new
-                {
-                    Codigo = d.StrIdUsuario,
-                    Descripcion = d.StrNombre,
-                    Color = "rgba(" + string.Format("{0}, {1}, {2}, {3}", System.Drawing.Color.FromArgb(d.ColorUsuario).R, System.Drawing.Color.FromArgb(d.ColorUsuario).G, System.Drawing.Color.FromArgb(d.ColorUsuario).B, System.Drawing.Color.FromArgb(d.ColorUsuario).A) + ")",                
                 });
 
                 object resultado;

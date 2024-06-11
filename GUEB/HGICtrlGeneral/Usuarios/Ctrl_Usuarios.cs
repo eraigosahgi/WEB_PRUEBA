@@ -149,6 +149,31 @@ namespace HGICtrlGeneral.Usuarios
             }
         }
 
+        /// <summary>
+        /// Obtiene la información del usuario por código
+        /// </summary>
+        /// <param name="StrIdUsuario"></param>
+        /// <returns></returns>
+        public TblUsuarios ConsultarUsuarioArea(string StrIdUsuario, string Area)
+        {
+            try
+            {
+                if (string.IsNullOrEmpty(StrIdUsuario))
+                    throw new ApplicationException("No se encontró el código.");
+
+                var lista_usuarios = (from item in context.TblUsuarios
+                                      where item.StrIdUsuario.Equals(StrIdUsuario)
+                                      && item.StrArea.Equals(Area)
+                                      select item).FirstOrDefault();
+
+                return lista_usuarios;
+            }
+            catch (Exception exception)
+            {
+                throw new ApplicationException(exception.Message, exception.InnerException);
+            }
+        }
+
 
         public TblUsuarios Consultar(Guid IdSeguridad)
         {
