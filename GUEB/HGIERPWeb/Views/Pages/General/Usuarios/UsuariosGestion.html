@@ -31,12 +31,6 @@
                         <div class="tab-pane p-0 active" id="tabs_usuario_content_General">
                             <div class="row">
                                 <div class="col-md-8">
-                                    <div class="dx-field">
-                                        <div class="dx-field-label">Vendedor</div>
-                                        <div class="dx-field-value">
-                                            <div data-hgi-combo="TxtUsuarios_Vendedor"></div>
-                                        </div>
-                                    </div>
 
                                     <div class="dx-field">
                                         <div class="dx-field-label">Correo</div>
@@ -45,10 +39,31 @@
                                         </div>
                                     </div>
 
+                                    <div class='dx-field'>
+                                        <div class='dx-field-label'>Vendedor</div>
+                                        <div class='dx-field-value'>
+                                            <div id='Usuarios_Vendedor'></div>
+                                        </div>
+                                    </div>
+
+                                    <div class='dx-field' ng-show="Edicion>1">
+                                        <div class='dx-field-label'>Area</div>
+                                        <div class='dx-field-value'>
+                                            <div id='Usuarios_Area'></div>
+                                        </div>
+                                    </div>
+
                                     <div class="dx-field">
                                         <div class="dx-field-label">Clave</div>
                                         <div class="dx-field-value">
                                             <div id="txtUsuarios_StrClave"></div>
+                                        </div>
+                                    </div>
+
+                                    <div class='dx-field' ng-show="Edicion>1">
+                                        <div class='dx-field-label'>Color</div>
+                                        <div class='dx-field-value'>
+                                            <div id='txtUsuarios_Color'></div>
                                         </div>
                                     </div>
                                 </div>

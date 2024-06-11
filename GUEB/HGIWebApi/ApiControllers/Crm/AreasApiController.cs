@@ -18,8 +18,8 @@ using System.Net.Http;
 using System.Web;
 using System.Web.Http;
 using WebApi.Jwt.Filters;
-using HGICtrlCrm;
 using System.IO;
+using HGICtrlCrm;
 
 namespace HGIWebApi.ApiControllers
 {
@@ -304,6 +304,60 @@ namespace HGIWebApi.ApiControllers
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
                 Ctrl_Areas _objeto = new Ctrl_Areas(auth);
                 var resultado = _objeto.Obtener(loadOptions);
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        /// <summary>
+		/// Método para obtener la lista de los Vendedores con paginación.
+		/// </summary>
+		/// <returns></returns>
+		[JwtAuthentication]
+        [HttpGet]
+        [Route("api/Areas/ObtenerLista")]
+        public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false)
+        {
+            try
+            {
+                //Metodo para actualizar el permiso según la aplicación
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+                HGICtrlCrm.Ctrl_Areas _areas = new HGICtrlCrm.Ctrl_Areas(auth);
+
+                var resultado = _areas.Obtener(loadOptions);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        /// <summary>
+		/// Método para obtener la lista de los Vendedores sin paginación.
+		/// </summary>
+		/// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Areas/ObtenerLista")]
+        public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions)
+        {
+            try
+            {
+                //Metodo para actualizar el permiso según la aplicación
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+
+                HGICtrlCrm.Ctrl_Areas _areas = new HGICtrlCrm.Ctrl_Areas(auth);
+
+                var resultado = _areas.Obtener(loadOptions);
+
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }
             catch (Exception ex)

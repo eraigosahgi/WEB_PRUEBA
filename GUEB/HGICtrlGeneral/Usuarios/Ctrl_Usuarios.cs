@@ -760,6 +760,8 @@ namespace HGICtrlGeneral.Usuarios
                 objeto_retorno.StrMail = objeto.StrMail;
                 objeto_retorno.StrVendedor = objeto.StrVendedor;
                 objeto_retorno.StrNombre = objeto.StrNombre;
+                objeto_retorno.StrArea = objeto.StrArea;
+                objeto_retorno.ColorUsuario = objeto.ColorUsuario;
                 objeto_retorno.IntEstadoUsuario = objeto.IntEstadoUsuario;
                 objeto_retorno.OtrosUsuarios = objeto.OtrosUsuarios;
 
@@ -1041,7 +1043,7 @@ namespace HGICtrlGeneral.Usuarios
                 objeto.IdSeguridad = Guid.NewGuid();
 
                 objeto.StrArea = (string.IsNullOrEmpty(objeto.StrArea)) ? "0" : objeto.StrArea;
-                //objeto.StrVendedor = (string.IsNullOrEmpty(objeto.StrVendedor)) ? "0" : objeto.StrVendedor;				
+                objeto.StrVendedor = (string.IsNullOrEmpty(objeto.StrVendedor)) ? "0" : objeto.StrVendedor;
                 objeto.DatUaAd = Cl_Fecha.GetFecha();
                 objeto.IntEstadoAd = 0;
                 objeto.StrEstacionAd = "0";

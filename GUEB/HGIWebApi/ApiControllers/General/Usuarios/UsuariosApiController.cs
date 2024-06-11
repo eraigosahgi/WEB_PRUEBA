@@ -9,6 +9,7 @@ using HGIWebApi.Properties;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
+using System.Drawing;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
@@ -41,10 +42,10 @@ namespace HGIWebApi.ApiControllers
                 case 26:
                     CodigoOpcion = CodigosPermisos.PosUsuarios;//Permiso POS
                     break;
-				case 27:
-					CodigoOpcion = CodigosPermisos.CrmUsuarios;//Permiso CRM
-					break;
-				default:
+                case 27:
+                    CodigoOpcion = CodigosPermisos.CrmUsuarios;//Permiso CRM
+                    break;
+                default:
                     CodigoOpcion = CodigosPermisos.Usuarios1; //Permiso administrativo
                     break;
             }
@@ -308,6 +309,7 @@ namespace HGIWebApi.ApiControllers
             }
         }
 
+        #region Consultar
         // GET: api/UsuariosApi
         [JwtAuthentication]
         [HttpGet]
@@ -338,7 +340,9 @@ namespace HGIWebApi.ApiControllers
                             Usuario.IdSeguridad,
                             Usuario.StrIdUsuario,
                             Usuario.StrNombre,
+                            Usuario.StrArea,
                             Usuario.StrClave,
+                            Color = "rgba(" + string.Format("{0}, {1}, {2}, {3}", System.Drawing.Color.FromArgb(Usuario.ColorUsuario).R, System.Drawing.Color.FromArgb(Usuario.ColorUsuario).G, System.Drawing.Color.FromArgb(Usuario.ColorUsuario).B, System.Drawing.Color.FromArgb(Usuario.ColorUsuario).A) + ")",
                             Usuario.StrMail,
                             Usuario.StrVendedor,
                             Usuario.IntEstadoUsuario,
@@ -505,17 +509,7 @@ namespace HGIWebApi.ApiControllers
                     auth.App_Opcion_Usuario.Ingresar,
                     auth.App_Opcion_Usuario.Editar,
                     auth.App_Opcion_Usuario.Eliminar,
-                    Datos = new
-                    {
-                        Usuario.IdSeguridad,
-                        Usuario.StrIdUsuario,
-                        Usuario.StrNombre,
-                        Usuario.StrClave,
-                        Usuario.StrMail,
-                        Usuario.StrVendedor,
-                        Usuario.IntEstadoUsuario,
-                        Usuario.OtrosUsuarios,
-                    }
+                    Datos = Convertir(Usuario)
                 });
 
 
@@ -537,11 +531,13 @@ namespace HGIWebApi.ApiControllers
 
 
         }
+        #endregion
 
+        #region Insertar
         [JwtAuthentication]
         [HttpPost]
         [Route("api/Usuarios/Insertar")]
-        public HttpResponseMessage Insertar(TblUsuarios TblUsuarios)
+        public HttpResponseMessage Insertar(TblUsuariosJS TblUsuarios)
         {
 
             try
@@ -552,8 +548,26 @@ namespace HGIWebApi.ApiControllers
 
                 Ctrl_Usuarios _usuario = new Ctrl_Usuarios(auth);
 
+                TblUsuarios tabla_real = new TblUsuarios();
+
+                tabla_real.IdSeguridad = TblUsuarios.IdSeguridad;
+                tabla_real.StrIdUsuario = TblUsuarios.StrIdUsuario;
+                tabla_real.StrNombre = TblUsuarios.StrNombre;
+                tabla_real.StrArea = TblUsuarios.StrArea;
+                tabla_real.StrClave = TblUsuarios.StrClave;
+                tabla_real.StrMail = TblUsuarios.StrMail;
+                tabla_real.StrVendedor = TblUsuarios.StrVendedor;
+                tabla_real.IntEstadoUsuario = (short)TblUsuarios.IntEstadoUsuario;
+                tabla_real.OtrosUsuarios = (short)TblUsuarios.OtrosUsuarios;
+
+                var color = validarColor(TblUsuarios.Color);
+                var rr = Color.FromArgb(color.R, color.G, color.B);
+                var d = rr.ToArgb();
+
+                tabla_real.ColorUsuario = d;
+
                 ////Guardamos registro
-                TblUsuarios Usuario = _usuario.Insertar(TblUsuarios);
+                TblUsuarios Usuario = _usuario.Insertar(tabla_real);
 
                 //Generamos respuesta de la petición
                 var resultado = new
@@ -561,17 +575,7 @@ namespace HGIWebApi.ApiControllers
                     auth.App_Opcion_Usuario.Ingresar,
                     auth.App_Opcion_Usuario.Editar,
                     auth.App_Opcion_Usuario.Eliminar,
-                    Datos = new
-                    {
-                        Usuario.IdSeguridad,
-                        Usuario.StrIdUsuario,
-                        Usuario.StrNombre,
-                        Usuario.StrClave,
-                        Usuario.StrMail,
-                        Usuario.StrVendedor,
-                        Usuario.IntEstadoUsuario,
-                        Usuario.OtrosUsuarios,
-                    }
+                    Datos = Convertir(Usuario)
                 };
                 //Respuesta correcta
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
@@ -585,7 +589,7 @@ namespace HGIWebApi.ApiControllers
                         return Request.CreateResponse(HttpStatusCode.InternalServerError, string.Format(" Ya existe un usuario con codigo {0} ", TblUsuarios.StrIdUsuario));
                     }
                 }
-                catch (Exception )
+                catch (Exception)
                 {
                     return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
                 }
@@ -595,11 +599,13 @@ namespace HGIWebApi.ApiControllers
             }
 
         }
+        #endregion
 
+        #region Actualizar
         [JwtAuthentication]
         [HttpPut]
         [Route("api/Usuarios/ActualizarGeneral")]
-        public HttpResponseMessage ActualizarGeneral(TblUsuarios TblUsuarios)
+        public HttpResponseMessage ActualizarGeneral(TblUsuariosJS TblUsuarios)
         {
             try
             {
@@ -609,24 +615,32 @@ namespace HGIWebApi.ApiControllers
 
                 Ctrl_Usuarios _usuario = new Ctrl_Usuarios(auth);
 
-                TblUsuarios Usuario = _usuario.ActualizarGeneral(TblUsuarios);
+                TblUsuarios tabla_real = new TblUsuarios();
+
+                tabla_real.IdSeguridad = TblUsuarios.IdSeguridad;
+                tabla_real.StrIdUsuario = TblUsuarios.StrIdUsuario;
+                tabla_real.StrNombre = TblUsuarios.StrNombre;
+                tabla_real.StrArea = TblUsuarios.StrArea;
+                tabla_real.StrClave = TblUsuarios.StrClave;
+                tabla_real.StrMail = TblUsuarios.StrMail;
+                tabla_real.StrVendedor = TblUsuarios.StrVendedor;
+                tabla_real.IntEstadoUsuario = (short)TblUsuarios.IntEstadoUsuario;
+                tabla_real.OtrosUsuarios = (short)TblUsuarios.OtrosUsuarios;
+
+                var color = validarColor(TblUsuarios.Color);
+                var rr = Color.FromArgb(color.R, color.G, color.B);
+                var d = rr.ToArgb();
+
+                tabla_real.ColorUsuario = d;
+
+                TblUsuarios Usuario = _usuario.ActualizarGeneral(tabla_real);
 
                 var resultado = new
                 {
                     auth.App_Opcion_Usuario.Ingresar,
                     auth.App_Opcion_Usuario.Editar,
                     auth.App_Opcion_Usuario.Eliminar,
-                    Datos = new
-                    {
-                        Usuario.IdSeguridad,
-                        Usuario.StrIdUsuario,
-                        Usuario.StrNombre,
-                        Usuario.StrClave,
-                        Usuario.StrMail,
-                        Usuario.StrVendedor,
-                        Usuario.IntEstadoUsuario,
-                        Usuario.OtrosUsuarios,
-                    }
+                    Datos = Convertir(Usuario)
                 };
 
 
@@ -644,8 +658,9 @@ namespace HGIWebApi.ApiControllers
             }
 
         }
+        #endregion
 
-
+        #region Eliminar
         [JwtAuthentication]
         [HttpDelete]
         [Route("api/Usuarios/Eliminar")]
@@ -670,17 +685,7 @@ namespace HGIWebApi.ApiControllers
                     auth.App_Opcion_Usuario.Ingresar,
                     auth.App_Opcion_Usuario.Editar,
                     auth.App_Opcion_Usuario.Eliminar,
-                    Datos = new
-                    {
-                        Usuario.IdSeguridad,
-                        Usuario.StrIdUsuario,
-                        Usuario.StrNombre,
-                        Usuario.StrClave,
-                        Usuario.StrMail,
-                        Usuario.StrVendedor,
-                        Usuario.IntEstadoUsuario,
-                        Usuario.OtrosUsuarios,
-                    }
+                    Datos = Convertir(Usuario)
                 };
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
@@ -697,7 +702,7 @@ namespace HGIWebApi.ApiControllers
             }
 
         }
-
+        #endregion
 
         [JwtAuthentication]
         [HttpPut]
@@ -881,9 +886,120 @@ namespace HGIWebApi.ApiControllers
         }
 
 
+        #region Convertir
 
+        /// <summary>
+        /// Crea el objeto de retorno para la API
+        /// </summary>
+        /// <param name="result">Lista de TblColores</param>
+        /// <returns>Objeto de retorno de API</returns>
+        private static object Convertir(List<TblUsuarios> result)
+        {
 
+            object resultado = result.Select(res => new
+            {
+                res.IdSeguridad,
+                res.StrIdUsuario,
+                res.StrNombre,
+                res.StrArea,
+                res.StrClave,
+                Color = "rgba(" + string.Format("{0}, {1}, {2}, {3}", System.Drawing.Color.FromArgb(res.ColorUsuario).R, System.Drawing.Color.FromArgb(res.ColorUsuario).G, System.Drawing.Color.FromArgb(res.ColorUsuario).B, System.Drawing.Color.FromArgb(res.ColorUsuario).A) + ")",
+                res.StrMail,
+                res.StrVendedor,
+                res.IntEstadoUsuario,
+                res.OtrosUsuarios,
+            });
 
+            return resultado;
+        }
+
+        /// <summary>
+        /// Crea el objeto de retorno para la API
+        /// </summary>
+        /// <param name="result">TblColores</param>
+        /// <returns>Objeto de retorno de API</returns>
+        private static object Convertir(TblUsuarios res)
+        {
+            object resultado = new
+            {
+                res.IdSeguridad,
+                res.StrIdUsuario,
+                res.StrNombre,
+                res.StrArea,
+                res.StrClave,
+                Color = "rgba(" + string.Format("{0}, {1}, {2}, {3}", System.Drawing.Color.FromArgb(res.ColorUsuario).R, System.Drawing.Color.FromArgb(res.ColorUsuario).G, System.Drawing.Color.FromArgb(res.ColorUsuario).B, System.Drawing.Color.FromArgb(res.ColorUsuario).A) + ")",
+                res.StrMail,
+                res.StrVendedor,
+                res.IntEstadoUsuario,
+                res.OtrosUsuarios,
+            };
+
+            return resultado;
+        }
+
+        #endregion
+
+        #region ConvertirColor
+        //Se crea un objeto igual al original, pero se cambia el tipo de datos del color, para que pueda recibir el codigo del color del control de colores de devextreme
+        public partial class TblUsuariosJS
+        {
+            public System.Guid IdSeguridad { get; set; }
+            public string StrIdUsuario { get; set; }
+            public string StrNombre { get; set; }
+            public string StrArea { get; set; }
+            public string StrClave { get; set; }
+            public string Color { get; set; }
+            public string StrMail { get; set; }
+            public string StrVendedor { get; set; }
+            public int IntEstadoUsuario { get; set; }
+            public int OtrosUsuarios { get; set; }
+        }
+
+        private retorno_objeto validarColor(string color)
+        {
+            retorno_objeto resultado = new retorno_objeto();
+
+            if (color.Contains("rgba"))
+            {
+                int IndexIni = color.IndexOf("(") + 1;
+                int IndexFin = color.IndexOf(")") - IndexIni;
+
+                string valoresStr = color.Substring(IndexIni, IndexFin);
+                string[] valores = valoresStr.Split(',');
+
+                resultado.R = int.Parse(valores[0]);
+                resultado.G = int.Parse(valores[1]);
+                resultado.B = int.Parse(valores[2]);
+
+            }
+            else
+            {
+                int IndexIni = color.IndexOf("R=") + 2;
+                int IndexFin = color.IndexOf(",", IndexIni) - IndexIni;
+                resultado.R = int.Parse(color.Substring(IndexIni, IndexFin));
+
+                IndexIni = color.IndexOf("G=") + 2;
+                IndexFin = color.IndexOf(",", IndexIni) - IndexIni;
+                resultado.G = int.Parse(color.Substring(IndexIni, IndexFin));
+
+                IndexIni = color.IndexOf("B=") + 2;
+                IndexFin = color.IndexOf("]", IndexIni) - IndexIni;
+                resultado.B = int.Parse(color.Substring(IndexIni, IndexFin));
+
+            }
+
+            return resultado;
+
+        }
+
+        private class retorno_objeto
+        {
+            public int R { get; set; }
+            public int G { get; set; }
+            public int B { get; set; }
+        }
+
+        #endregion
 
     }
 }
