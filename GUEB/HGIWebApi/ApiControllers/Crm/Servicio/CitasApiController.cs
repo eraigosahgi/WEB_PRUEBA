@@ -91,6 +91,17 @@ namespace HGIWebApi.ApiControllers
 
                 Ctrl_Citas _ctrl = new Ctrl_Citas(auth);
 
+                if (Objeto.BitTodoDia == true)
+                {
+                    Objeto.DatFinal = new DateTime(Objeto.DatFinal.Value.Year, Objeto.DatFinal.Value.Month, Objeto.DatFinal.Value.Day, 0, 0, 0);
+                    Objeto.DatInicio = new DateTime(Objeto.DatInicio.Value.Year, Objeto.DatInicio.Value.Month, Objeto.DatInicio.Value.Day, 0, 0, 0);
+                }
+                else
+                {
+                    Objeto.DatFinal = Objeto.DatFinal.Value.AddHours(-5);
+                    Objeto.DatInicio = Objeto.DatInicio.Value.AddHours(-5);
+                }
+
                 TblCitas tabla = _ctrl.Actualizar(Objeto);
 
                 var resultado = new

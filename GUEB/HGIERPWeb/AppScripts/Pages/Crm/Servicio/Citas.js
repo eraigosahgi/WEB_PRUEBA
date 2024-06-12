@@ -40,6 +40,23 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
     Datos_Citas_HoraFNew,
     Datos_Citas_ObservacionesNew = "";
 
+    //Variables Actualizar Form
+    var Datos_Citas_TerceroAct,
+    Datos_Citas_DependenciaAct,
+    Datos_Citas_OportunidadAct,
+    Datos_Citas_ActividadAct,
+    Datos_Citas_Parametro3CrmAct,
+    Datos_Citas_FechaIAct,
+    Datos_Citas_FechaFAct,
+    Datos_Citas_ClasificarAct,
+    Datos_Citas_EstadoAct,
+    Datos_Citas_RecursoAct,
+    Datos_Citas_AllDayAct,
+    Datos_Citas_RecordarAct,
+    Datos_Citas_HoraIAct,
+    Datos_Citas_HoraFAct,
+    Datos_Citas_ObservacionesAct;
+
     var cancela_form = false;
 
     var data_estados;
@@ -93,7 +110,7 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
             text: usuario.Descripcion,
             color: (usuario.Color != "rgba(0, 0, 0, 0)") ? usuario.Color : (generarColorClaro()),
         }));
-        
+
         $('#AgendaCitas').dxScheduler({
             timeZone: 'America/Bogota',
             dataSource: {
@@ -719,6 +736,10 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
             onClick: function (resp) {
                 popup_tooltip.hide();
                 cancela_form = false;
+                setTimeout(function () {
+                    AbrirFormAct(data)
+                }, 100);
+                
             }
         });
 
@@ -973,9 +994,10 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
         showCloseButton: false,
     }).dxPopup('instance');
 
-    function limpiarNewForm(data) {
+    function limpiarNewForm() {
 
-        $("#txtCitas_TerceroNew").dxValidator("instance").reset();
+        //$("#txtCitas_TerceroNew").dxValidator("instance").reset();
+        $('#txtCitas_TerceroNew').dxLookup({}).dxValidator({ validationRules: [] });
         $('#txtCitas_DependenciaNew').dxDropDownBox({}).dxValidator({ validationRules: [] });
         $('#txtCitas_OportunidadNew').dxLookup({}).dxValidator({ validationRules: [] });
         $('#txtCitas_ActividadNew').dxLookup({}).dxValidator({ validationRules: [] });
@@ -998,10 +1020,6 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
         Datos_Citas_HoraINew = data.DatInicio;
         Datos_Citas_HoraFNew = data.DatFinal;
         Datos_Citas_RecursoNew = data.StrUsuario;
-
-        if (!data.StrUsuario) {
-            $("#txtCitas_RecursoNew").dxValidator("instance").reset();
-        }
 
         popup_form_new.show();
 
@@ -1041,13 +1059,12 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
 
                 var result = e.validationGroup.validate();
                 if (result.isValid) {
-                    limpiarNewForm();
-                    GuardarCita(true);
+                    GuardarCita(true, "");
                 }
             }
         });
 
-        // Botón Imprimir
+        // Botón Cancelar
         $(".BtnCancelarCitas").dxButton({
             icon: "close",
             text: "Cancelar",
@@ -1063,14 +1080,18 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
         $("#txtCitas_TerceroNew").dxLookup({
             value: null,
             placeholder: "",
-            tabIndex: codpermiso_Citas + 01,
+            tabIndex: codpermiso_Citas + 20,
             dropDownOptions: {
                 hideOnOutsideClick: true,
                 showTitle: true,
             },
-            onValueChanged: function (data) {
+            onClosed: function (re) {
+                var index = Number($("#txtCitas_TerceroNew").dxLookup("instance").option().tabIndex);
+                envia_foco_al_siguiente_campo(index)
+            },
+            onValueChanged: function (res) {
                 // Obtener valor campo
-                Datos_Citas_TerceroNew = data.value;
+                Datos_Citas_TerceroNew = res.value;
 
                 // Validar si el campo está vacío
                 if (Datos_Citas_TerceroNew == undefined || Datos_Citas_TerceroNew == '') {
@@ -1138,7 +1159,6 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
 
                 } else {
                     SrvVinculados.ObtenerPorTercero(Datos_Citas_TerceroNew).then(function (data) {
-
 
                         var DependenciasTercero = function () {
                             return new DevExpress.data.CustomStore({
@@ -1253,12 +1273,17 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
         //Dependencia
         $("#txtCitas_DependenciaNew").dxDropDownBox({
             dropDownOptions: { width: 500 },
+            tabIndex: codpermiso_Citas + 21,
             valueExpr: "IntIdVinculado",
             displayExpr: "StrNombre",
             placeholder: "",
             showClearButton: true,
             deferRendering: false,
-            dataSource:"",
+            dataSource: "",
+            onClosed: function (re) {
+                var index = Number($("#txtCitas_DependenciaNew").dxDropDownBox("instance").option().tabIndex);
+                envia_foco_al_siguiente_campo(index)
+            },
             contentTemplate: function (e) {
                 $dataGrid = $("<div>").dxDataGrid({
                     dataSource: e.component.option("dataSource"),
@@ -1307,10 +1332,14 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
         $("#txtCitas_OportunidadNew").dxLookup({
             value: '0',
             placeholder: "",
-            tabIndex: codpermiso_Citas + 01,
+            tabIndex: codpermiso_Citas + 22,
             dropDownOptions: {
                 hideOnOutsideClick: true,
                 showTitle: true,
+            },
+            onClosed: function (re) {
+                var index = Number($("#txtCitas_OportunidadNew").dxLookup("instance").option().tabIndex);
+                envia_foco_al_siguiente_campo(index)
             },
             onValueChanged: function (data) {
                 // Obtener valor campo
@@ -1340,10 +1369,14 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
         $("#txtCitas_ActividadNew").dxLookup({
             value: '0',
             placeholder: "",
-            tabIndex: codpermiso_Citas + 01,
+            tabIndex: codpermiso_Citas + 23,
             dropDownOptions: {
                 hideOnOutsideClick: true,
                 showTitle: true,
+            },
+            onClosed: function (re) {
+                var index = Number($("#txtCitas_ActividadNew").dxLookup("instance").option().tabIndex);
+                envia_foco_al_siguiente_campo(index)
             },
             onValueChanged: function (data) {
                 // Obtener valor campo
@@ -1373,10 +1406,14 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
         $("#txtCitas_Parametro3CrmNew").dxLookup({
             value: '0',
             placeholder: "",
-            tabIndex: codpermiso_Citas + 01,
+            tabIndex: codpermiso_Citas + 24,
             dropDownOptions: {
                 hideOnOutsideClick: true,
                 showTitle: true,
+            },
+            onClosed: function (re) {
+                var index = Number($("#txtCitas_Parametro3CrmNew").dxLookup("instance").option().tabIndex);
+                envia_foco_al_siguiente_campo(index)
             },
             onValueChanged: function (data) {
                 // Obtener valor campo
@@ -1403,9 +1440,14 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
 
         //Fecha Inicial
         $('#txtCitas_FechaINew').dxDateBox({
+            tabIndex: codpermiso_Citas + 25,
             value: Datos_Citas_FechaINew,
             type: "date",
             displayFormat: "yyyy-MM-dd",
+            onClosed: function (re) {
+                var index = Number($("#txtCitas_FechaINew").dxDateBox("instance").option().tabIndex);
+                envia_foco_al_siguiente_campo(index)
+            },
             onValueChanged: function (data) {
 
                 // Obtener valor campo
@@ -1432,9 +1474,14 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
 
         //Fecha Final
         $('#txtCitas_FechaFNew').dxDateBox({
+            tabIndex: codpermiso_Citas + 26,
             value: Datos_Citas_FechaFNew,
             type: "date",
             displayFormat: "yyyy-MM-dd",
+            onClosed: function (re) {
+                var index = Number($("#txtCitas_FechaFNew").dxDateBox("instance").option().tabIndex);
+                envia_foco_al_siguiente_campo(index)
+            },
             onValueChanged: function (data) {
 
                 // Obtener valor campo
@@ -1460,13 +1507,18 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
         });
 
         //Categorias
+        CargarListaLookup("", "txtCitas_ClasificarNew", "Categoría", "IntCodigo", "StrNombre", codpermiso_Citas);
         $("#txtCitas_ClasificarNew").dxLookup({
             value: 0,
             placeholder: "",
-            tabIndex: codpermiso_Citas + 01,
+            tabIndex: codpermiso_Citas + 27,
             dropDownOptions: {
                 hideOnOutsideClick: true,
                 showTitle: true,
+            },
+            onClosed: function (re) {
+                var index = Number($("#txtCitas_ClasificarNew").dxLookup("instance").option().tabIndex);
+                envia_foco_al_siguiente_campo(index)
             },
             valueExpr: 'IntCodigo',
             displayExpr: 'StrNombre',
@@ -1511,17 +1563,17 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
                     lookupInstance.validate();
                 }
             },
-            fieldTemplate(item) {
-                if (!item) {
-                    return '';
-                } else {
+            //fieldTemplate(item) {
+            //    if (!item) {
+            //        return '';
+            //    } else {
 
-                    var color_c = data_estados.find(color => color.Tipo == 1 && color.Codigo == item.IntCodigo);
-                    var color_categoria = (color_c == undefined) ? ("gray") : (color_c.Color);
+            //        var color_c = data_estados.find(color => color.Tipo == 1 && color.Codigo == item.IntCodigo);
+            //        var color_categoria = (color_c == undefined) ? ("gray") : (color_c.Color);
 
-                    return `<div class='d-inline-flex justify-content-center align-items-center'><div style='height: 10px; width: 10px; line-height: 20px; background-color: ${color_categoria};'></div><div style="padding-left: 5px;"> - ${item.StrNombre}</div>`;
-                }
-            },
+            //        return `<div class='d-inline-flex justify-content-center align-items-center'><div style='height: 10px; width: 10px; line-height: 20px; background-color: ${color_categoria};'></div><div style="padding-left: 5px;"> - ${item.StrNombre}</div>`;
+            //    }
+            //},
             itemTemplate: function (template) {
 
                 var descripcion = template.StrNombre;
@@ -1538,13 +1590,18 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
         });
 
         //Estado
+        CargarListaLookup("", "txtCitas_EstadoNew", "Estado", "IntCodigo", "StrNombre", codpermiso_Citas);
         $("#txtCitas_EstadoNew").dxLookup({
             value: 0,
             placeholder: "",
-            tabIndex: codpermiso_Citas + 01,
+            tabIndex: codpermiso_Citas + 28,
             dropDownOptions: {
                 hideOnOutsideClick: true,
                 showTitle: true,
+            },
+            onClosed: function (re) {
+                var index = Number($("#txtCitas_EstadoNew").dxLookup("instance").option().tabIndex);
+                envia_foco_al_siguiente_campo(index)
             },
             valueExpr: 'IntCodigo',
             displayExpr: 'StrNombre',
@@ -1589,17 +1646,17 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
                     lookupInstance.validate();
                 }
             },
-            fieldTemplate(item) {
-                if (!item) {
-                    return '';
-                } else {
+            //fieldTemplate(item) {
+            //    if (!item) {
+            //        return '';
+            //    } else {
 
-                    var color_e = data_estados.find(color => color.Tipo == 2 && color.Codigo == item.IntCodigo);
-                    var color_estado = (color_e == undefined) ? ("gray") : (color_e.Color);
+            //        var color_e = data_estados.find(color => color.Tipo == 2 && color.Codigo == item.IntCodigo);
+            //        var color_estado = (color_e == undefined) ? ("gray") : (color_e.Color);
 
-                    return `<div class='d-inline-flex justify-content-center align-items-center'><div style='height: 10px; width: 10px; line-height: 20px; background-color: ${color_estado};'></div><div style="padding-left: 5px;"> - ${item.StrNombre}</div>`;
-                }
-            },
+            //        return `<div class='d-inline-flex justify-content-center align-items-center'><div style='height: 10px; width: 10px; line-height: 20px; background-color: ${color_estado};'></div><div style="padding-left: 5px;"> - ${item.StrNombre}</div>`;
+            //    }
+            //},
             itemTemplate: function (template) {
 
                 var descripcion = template.StrNombre;
@@ -1620,10 +1677,14 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
         $("#txtCitas_RecursoNew").dxLookup({
             value: Datos_Citas_RecursoNew,
             placeholder: "",
-            tabIndex: codpermiso_Citas + 01,
+            tabIndex: codpermiso_Citas + 29,
             dropDownOptions: {
                 hideOnOutsideClick: true,
                 showTitle: true,
+            },
+            onClosed: function (re) {
+                var index = Number($("#txtCitas_RecursoNew").dxLookup("instance").option().tabIndex);
+                envia_foco_al_siguiente_campo(index)
             },
             onValueChanged: function (data) {
                 // Obtener valor campo
@@ -1648,18 +1709,27 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
             validationGroup: ValidarCitasNew
         });
 
+        if (!data.StrUsuario) {
+            $("#txtCitas_RecursoNew").dxValidator("instance").reset();
+        }
+
         //Todo el día
         $("#txtCitas_AllDayNew").dxCheckBox({
             value: (hora_inicio == "00:00" && hora_fin == "00:00") ? true : false,
-            tabIndex: codpermiso_Citas + 01,
+            tabIndex: codpermiso_Citas + 30,
             text: 'Todo el día',
             onKeyDown: function (data) {
                 if (data.key == "Enter") {
-
+                    var index = Number($("#txtCitas_AllDayNew").dxCheckBox("instance").option().tabIndex);
+                    envia_foco_al_siguiente_campo(index)
                 }
             },
             onValueChanged: function (e) {
                 Datos_Citas_AllDayNew = e.value;
+
+                var index = Number($("#txtCitas_AllDayNew").dxCheckBox("instance").option().tabIndex);
+                envia_foco_al_siguiente_campo(index)
+
                 if (e.value) {
                     $("#New_HoraI").hide();
                     $("#New_HoraF").hide();
@@ -1714,34 +1784,62 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
         //Recordar
         $("#txtCitas_RecordarNew").dxCheckBox({
             value: false,
-            tabIndex: codpermiso_Citas + 01,
+            tabIndex: codpermiso_Citas + 31,
             text: 'Recordar',
             onKeyDown: function (data) {
                 if (data.key == "Enter") {
-
+                    if (Datos_Citas_AllDayNew) {
+                        var index = Number(codpermiso_Citas + 33);
+                        envia_foco_al_siguiente_campo(index)
+                    } else {
+                        var index = Number($("#txtCitas_RecordarNew").dxCheckBox("instance").option().tabIndex);
+                        envia_foco_al_siguiente_campo(index)
+                    }                   
                 }
             },
             onValueChanged: function (e) {
                 Datos_Citas_RecordarNew = e.value;
+
+                if (Datos_Citas_AllDayNew) {
+                    var index = Number(codpermiso_Citas + 33);
+                    envia_foco_al_siguiente_campo(index)
+                } else {
+                    var index = Number($("#txtCitas_RecordarNew").dxCheckBox("instance").option().tabIndex);
+                    envia_foco_al_siguiente_campo(index)
+                }
+                
             }
         });
 
 
         //Validacion para ocultar los campos de hora
         if (hora_inicio == "00:00" && hora_fin == "00:00") {
+
             $("#New_HoraI").hide();
             $("#New_HoraF").hide();
+
         } else {
             $("#New_HoraI").show();
             $("#New_HoraF").show();
+
+            //Fecha Final
+            $('#txtCitas_FechaFNew').dxDateBox({
+                value: Datos_Citas_FechaINew,
+                type: "date",
+            });
         }
 
         //Hora inicial
         $('#txtCitas_HoraINew').dxDateBox({
+            tabIndex: (hora_inicio == "00:00" && hora_fin == "00:00") ? -1 : (codpermiso_Citas + 32),
             visible: (hora_inicio == "00:00" && hora_fin == "00:00") ? false : true,
             value: Datos_Citas_HoraINew,
             type: "time",
             displayFormat: "HH:mm a",
+            onClosed: function (re) {
+                var index = Number($("#txtCitas_HoraINew").dxDateBox("instance").option().tabIndex);
+                envia_foco_al_siguiente_campo(index)
+            },
             onValueChanged: function (e) {
                 // Obtener valor campo
                 Datos_Citas_HoraINew = e.value;
@@ -1767,10 +1865,15 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
 
         //Hora Final
         $('#txtCitas_HoraFNew').dxDateBox({
+            tabIndex: (hora_inicio == "00:00" && hora_fin == "00:00") ? -1 : (codpermiso_Citas + 33),
             visible: (hora_inicio == "00:00" && hora_fin == "00:00") ? false : true,
             value: Datos_Citas_HoraFNew,
             type: "time",
             displayFormat: "HH:mm a",
+            onClosed: function (re) {
+                var index = Number($("#txtCitas_HoraFNew").dxDateBox("instance").option().tabIndex);
+                envia_foco_al_siguiente_campo(index);
+            },
             onValueChanged: function (e) {
                 // Obtener valor campo
                 Datos_Citas_HoraFNew = e.value;
@@ -1796,17 +1899,1015 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
 
         //Observaciones
         $('#txtCitas_ObservacionesNew').dxTextArea({
+            tabIndex: (hora_inicio == "00:00" && hora_fin == "00:00") ? (codpermiso_Citas + 32) : (codpermiso_Citas + 34),
             value: '',
             height: 110,
             onValueChanged: function (e) {
                 // Obtener valor campo
                 Datos_Citas_ObservacionesNew = e.value;
+            },
+            onFocusIn: function (e) {
+                $("#txtCitas_ObservacionesNew").dxTextArea({ tabIndex: null });
+            },
+            onFocusOut: function (e) {
+                $("#txtCitas_ObservacionesNew").dxTextArea({ tabIndex: (hora_inicio == "00:00" && hora_fin == "00:00") ? (codpermiso_Citas + 32) : (codpermiso_Citas + 34) });
             }
         });
 
+        setTimeout(function () { $('#txtCitas_TerceroNew').dxLookup('instance').focus() }, 500);
     }
 
-    function GuardarCita(nuevo) {
+    $('#popup_citas_act').dxScrollView({
+        width: '100%',
+        height: '100%',
+        showScrollbar: 'onScroll',
+        direction: 'vertical',
+    });
+
+    var popup_form_act = $('#popup_citas_act').dxPopup({
+        width: function () {
+            let width = $(window).width() * 0.8;
+            return width > 800 ? 800 : width;
+        },
+        height: 470,
+        container: '.content-wrapper',
+        showTitle: false,
+        title: 'Actualizar Cita',
+        visible: false,
+        dragEnabled: false,
+        hideOnOutsideClick: false,
+        showCloseButton: false,
+    }).dxPopup('instance');
+
+    function limpiarActForm() {
+
+        //$("#txtCitas_TerceroAct").dxValidator("instance").reset();
+        $('#txtCitas_TerceroAct').dxLookup({}).dxValidator({ validationRules: [] });
+        $('#txtCitas_DependenciaAct').dxDropDownBox({}).dxValidator({ validationRules: [] });
+        $('#txtCitas_OportunidadAct').dxLookup({}).dxValidator({ validationRules: [] });
+        $('#txtCitas_ActividadAct').dxLookup({}).dxValidator({ validationRules: [] });
+        $('#txtCitas_Parametro3CrmAct').dxLookup({}).dxValidator({ validationRules: [] });
+        $('#txtCitas_FechaIAct').dxDateBox({}).dxValidator({ validationRules: [] });
+        $('#txtCitas_FechaFAct').dxDateBox({}).dxValidator({ validationRules: [] });
+        $('#txtCitas_ClasificarAct').dxLookup({}).dxValidator({ validationRules: [] });
+        $('#txtCitas_EstadoAct').dxLookup({}).dxValidator({ validationRules: [] });
+        $('#txtCitas_RecursoAct').dxLookup({}).dxValidator({ validationRules: [] });
+        $('#txtCitas_HoraIAct').dxDateBox({}).dxValidator({ validationRules: [] });
+        $('#txtCitas_HoraFAct').dxDateBox({}).dxValidator({ validationRules: [] });
+        $('#txtCitas_ObservacionesAct').dxTextArea({}).dxValidator({ validationRules: [] });
+
+    }
+
+    function AbrirFormAct(data) {
+
+        Datos_Citas_TerceroAct = data.StrTercero;
+        Datos_Citas_DependenciaAct = data.StrVinculado;
+        Datos_Citas_OportunidadAct = data.Oportunidad;
+        Datos_Citas_ActividadAct = data.StrActividad;
+        Datos_Citas_Parametro3CrmAct = data.StrParametro1;
+        Datos_Citas_FechaIAct = data.DatInicio;
+        Datos_Citas_FechaFAct = data.DatFinal;
+        Datos_Citas_ClasificarAct = data.IntClasificacion;
+        Datos_Citas_EstadoAct = data.IntEstado;
+        Datos_Citas_RecursoAct = data.StrUsuario;
+        Datos_Citas_AllDayAct = data.BitTodoDia;
+        Datos_Citas_RecordarAct = data.BitRecordar;
+        Datos_Citas_HoraIAct = data.DatInicio;
+        Datos_Citas_HoraFAct = data.DatFinal;
+        Datos_Citas_ObservacionesAct = data.StrObservaciones;
+
+        popup_form_act.show();
+
+        hora_inicio = obtenerHora(data.DatInicio, false);
+        hora_fin = obtenerHora(data.DatFinal, false);
+
+        $("#BotonCerrarCitaAct").dxButton({
+            icon: "close",
+            type: "normal",
+            onClick: function (resp) {
+                limpiarActForm();
+                popup_form_act.hide();
+            }
+        });
+
+        // Botón Actualizar
+        $("#BtnGuardarCitasAct").dxButton({
+            icon: "save",
+            text: "Guardar",
+            type: "success",
+            validationGroup: ValidarCitasNew,
+            onClick: function (e) {
+
+                if (Datos_Citas_TerceroAct == undefined || Datos_Citas_TerceroNew == '') {
+                    // Agregar validación
+                    $("#txtCitas_TerceroAct").dxLookup({}).dxValidator({
+                        validationGroup: ValidarCitasNew,
+                        validationRules: [{
+                            type: "required",
+                            message: 'Tercero es requerido(a).'
+                        }]
+                    });
+
+                    var lookupInstance = $("#txtCitas_TerceroAct").dxValidator("instance");
+                    lookupInstance.validate();
+                }
+
+                var result = e.validationGroup.validate();
+                if (result.isValid) {
+                    GuardarCita(false, data.IdCita);
+                }
+            }
+        });
+
+        // Botón Cancelar
+        $(".BtnCancelarCitas").dxButton({
+            icon: "close",
+            text: "Cancelar",
+            type: "normal",
+            onClick: function (e) {
+                limpiarActForm();
+                popup_form_act.hide();
+            }
+        });
+
+        //Tercero
+        CargarListaLookup("api/Terceros/Obtener", "txtCitas_TerceroAct", "Terceros", "StrIdTercero", "StrNombre", codpermiso_Citas);
+        $("#txtCitas_TerceroAct").dxLookup({
+            value: data.StrTercero,
+            placeholder: "",
+            tabIndex: codpermiso_Citas + 60,
+            dropDownOptions: {
+                hideOnOutsideClick: true,
+                showTitle: true,
+            },
+            onClosed: function (re) {
+                var index = Number($("#txtCitas_TerceroAct").dxLookup("instance").option().tabIndex);
+                envia_foco_al_siguiente_campo(index)
+            },
+            onValueChanged: function (res) {
+                // Obtener valor campo
+                Datos_Citas_TerceroAct = res.value;
+
+                // Validar si el campo está vacío
+                if (Datos_Citas_TerceroAct == undefined || Datos_Citas_TerceroAct == '') {
+                    // Agregar validación
+                    $("#txtCitas_TerceroAct").dxLookup({}).dxValidator({
+                        validationGroup: ValidarCitasNew,
+                        validationRules: [{
+                            type: "required",
+                            message: 'Tercero es requerido(a).'
+                        }]
+                    });
+
+                    var lookupInstance = $("#txtCitas_TerceroAct").dxValidator("instance");
+                    lookupInstance.validate();
+
+                    $("#txtCitas_DependenciaAct").dxDropDownBox({
+                        valueExpr: "IntIdVinculado",
+                        displayExpr: "StrNombre",
+                        placeholder: "",
+                        showClearButton: true,
+                        deferRendering: false,
+                        dataSource: "",
+                        contentTemplate: function (e) {
+                            $dataGrid = $("<div>").dxDataGrid({
+                                dataSource: e.component.option("dataSource"),
+                                allowColumnResizing: true,
+                                columns:
+                                    [
+                                        {
+                                            caption: "Codigo",
+                                            dataField: "IntIdVinculado",
+                                        },
+                                        {
+                                            caption: "Descripción",
+                                            dataField: "StrNombre",
+
+                                        },
+                                        {
+                                            caption: "Dirección",
+                                            dataField: "StrDireccion",
+
+                                        },
+                                        {
+                                            caption: "Ciudad",
+                                            dataField: "StrZona",
+                                        },
+                                        {
+                                            caption: "Bodega",
+                                            dataField: "StrBodega",
+                                        }
+                                    ],
+                                hoverStateEnabled: true,
+                                paging: { enabled: true, pageSize: 10 },
+                                filterRow: { visible: true },
+                                scrolling: { mode: 'virtual' },
+                                selection: { mode: 'single' },
+                                height: '100%',
+                                showBorders: true,
+                            });
+
+                            return $dataGrid;
+                        }
+                    });
+                } else {
+                    SrvVinculados.ObtenerPorTercero(Datos_Citas_TerceroAct).then(function (resp) {
+
+                        var DependenciasTercero = function () {
+                            return new DevExpress.data.CustomStore({
+                                loadMode: "raw",
+                                key: "IntIdVinculado",
+                                load: function () {
+                                    return JSON.parse(JSON.stringify(resp.Datos));
+                                }
+                            });
+                        };
+
+                        $("#txtCitas_DependenciaAct").dxDropDownBox({
+                            value: '0',
+                            valueExpr: "IntIdVinculado",
+                            displayExpr: "StrNombre",
+                            placeholder: "",
+                            showClearButton: false,
+                            deferRendering: false,
+                            dataSource: DependenciasTercero(),
+                            contentTemplate: function (e) {
+                                var value = e.component.option("value");
+                                $dataGrid = $("<div>").dxDataGrid({
+                                    dataSource: e.component.option("dataSource"),
+                                    allowColumnResizing: true,
+                                    columns:
+                                        [
+                                            {
+                                                caption: "Codigo",
+                                                dataField: "IntIdVinculado",
+                                            },
+                                            {
+                                                caption: "Descripción",
+                                                dataField: "StrNombre",
+
+                                            },
+                                            {
+                                                caption: "Dirección",
+                                                dataField: "StrDireccion",
+
+                                            },
+                                            {
+                                                caption: "Ciudad",
+                                                dataField: "StrZona",
+                                                lookup: {
+                                                    dataSource: DevExpress.data.AspNet.createStore({
+                                                        key: 'StrIdCiudad',
+                                                        loadUrl: `${sessionStorage.getItem("RutaServicios")}api/Ciudades/ConsultarNew`,
+                                                        onBeforeSend(method, ajaxOptions) {
+                                                            ajaxOptions.headers = {
+                                                                'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                                            };
+                                                        },
+                                                    }),
+                                                    valueExpr: 'StrIdCiudad',
+                                                    displayExpr: 'StrDescripcion',
+                                                }
+                                            },
+                                            {
+                                                caption: "Bodega",
+                                                dataField: "StrBodega",
+                                                lookup: {
+                                                    dataSource: DevExpress.data.AspNet.createStore({
+                                                        key: 'IntIdBodega',
+                                                        loadUrl: `${sessionStorage.getItem("RutaServicios")}api/Bodegas/ObtenerLista`,
+                                                        onBeforeSend(method, ajaxOptions) {
+                                                            ajaxOptions.headers = {
+                                                                'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                                            };
+                                                        },
+                                                    }),
+                                                    valueExpr: 'IntIdBodega',
+                                                    displayExpr: 'StrBodega',
+                                                }
+                                            }
+                                        ],
+                                    hoverStateEnabled: false,
+                                    paging: { enabled: true, pageSize: 10 },
+                                    filterRow: { visible: true },
+                                    scrolling: { mode: 'virtual' },
+                                    selection: { mode: 'single' },
+                                    selectedRowKeys: [value],
+                                    height: '100%',
+                                    showBorders: true,
+                                    onSelectionChanged(selectedItems) {
+
+                                        const keys = selectedItems.selectedRowKeys;
+                                        const hasSelection = keys.length;
+
+                                        e.component.option('value', hasSelection ? keys[0] : null);
+                                        e.component.close();
+                                    },
+                                });
+
+                                dataGrid = $dataGrid.dxDataGrid('instance');
+
+                                e.component.on('valueChanged', function (args) {
+                                    dataGrid.selectRows(args.value, false);
+                                    e.component.close();
+                                    Datos_Citas_DependenciaAct = args.value;
+                                });
+
+                                return $dataGrid;
+                            }
+                        });
+                    });
+                }
+            },
+        }).dxValidator({
+            validationGroup: ValidarCitasNew
+        });
+
+        //Dependencia
+        SrvVinculados.ObtenerPorTercero(data.StrTercero).then(function (resp) {
+
+            var DependenciasTercero = function () {
+                return new DevExpress.data.CustomStore({
+                    loadMode: "raw",
+                    key: "IntIdVinculado",
+                    load: function () {
+                        return JSON.parse(JSON.stringify(resp.Datos));
+                    }
+                });
+            };
+
+            $("#txtCitas_DependenciaAct").dxDropDownBox({
+                dropDownOptions: { width: 500 },
+                tabIndex: codpermiso_Citas + 61,
+                value: data.StrVinculado,
+                valueExpr: "IntIdVinculado",
+                displayExpr: "StrNombre",
+                placeholder: "",
+                showClearButton: false,
+                deferRendering: false,
+                dataSource: DependenciasTercero(),
+                onClosed: function (re) {
+                    var index = Number($("#txtCitas_DependenciaAct").dxDropDownBox("instance").option().tabIndex);
+                    envia_foco_al_siguiente_campo(index)
+                },
+                contentTemplate: function (e) {
+                    var value = e.component.option("value");
+                    $dataGrid = $("<div>").dxDataGrid({
+                        dataSource: e.component.option("dataSource"),
+                        allowColumnResizing: true,
+                        columns:
+                            [
+                                {
+                                    caption: "Codigo",
+                                    dataField: "IntIdVinculado",
+                                },
+                                {
+                                    caption: "Descripción",
+                                    dataField: "StrNombre",
+
+                                },
+                                {
+                                    caption: "Dirección",
+                                    dataField: "StrDireccion",
+
+                                },
+                                {
+                                    caption: "Ciudad",
+                                    dataField: "StrZona",
+                                    lookup: {
+                                        dataSource: DevExpress.data.AspNet.createStore({
+                                            key: 'StrIdCiudad',
+                                            loadUrl: `${sessionStorage.getItem("RutaServicios")}api/Ciudades/ConsultarNew`,
+                                            onBeforeSend(method, ajaxOptions) {
+                                                ajaxOptions.headers = {
+                                                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                                };
+                                            },
+                                        }),
+                                        valueExpr: 'StrIdCiudad',
+                                        displayExpr: 'StrDescripcion',
+                                    }
+                                },
+                                {
+                                    caption: "Bodega",
+                                    dataField: "StrBodega",
+                                    lookup: {
+                                        dataSource: DevExpress.data.AspNet.createStore({
+                                            key: 'IntIdBodega',
+                                            loadUrl: `${sessionStorage.getItem("RutaServicios")}api/Bodegas/ObtenerLista`,
+                                            onBeforeSend(method, ajaxOptions) {
+                                                ajaxOptions.headers = {
+                                                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                                };
+                                            },
+                                        }),
+                                        valueExpr: 'IntIdBodega',
+                                        displayExpr: 'StrBodega',
+                                    }
+                                }
+                            ],
+                        hoverStateEnabled: false,
+                        paging: { enabled: true, pageSize: 10 },
+                        filterRow: { visible: true },
+                        scrolling: { mode: 'virtual' },
+                        selection: { mode: 'single' },
+                        selectedRowKeys: [value],
+                        height: '100%',
+                        showBorders: true,
+                        onSelectionChanged(selectedItems) {
+
+                            const keys = selectedItems.selectedRowKeys;
+                            const hasSelection = keys.length;
+
+                            e.component.option('value', hasSelection ? keys[0] : null);
+                            e.component.close();
+                        },
+                    });
+
+                    dataGrid = $dataGrid.dxDataGrid('instance');
+
+                    e.component.on('valueChanged', function (args) {
+                        dataGrid.selectRows(args.value, false);
+                        e.component.close();
+                        Datos_Citas_DependenciaAct = args.value;
+                    });
+
+                    return $dataGrid;
+                }
+            });
+        });
+
+        //Oportunidad
+        CargarListaLookup("api/Oportunidades/ConsultarNew?valida_permiso=false", "txtCitas_OportunidadAct", "Oportunidades", "IdOportunidad", "Nombre", codpermiso_Citas);
+        $("#txtCitas_OportunidadAct").dxLookup({
+            value: data.Oportunidad,
+            placeholder: "",
+            tabIndex: codpermiso_Citas + 62,
+            dropDownOptions: {
+                hideOnOutsideClick: true,
+                showTitle: true,
+            },
+            onClosed: function (re) {
+                var index = Number($("#txtCitas_OportunidadAct").dxLookup("instance").option().tabIndex);
+                envia_foco_al_siguiente_campo(index)
+            },
+            onValueChanged: function (e) {
+                // Obtener valor campo
+                Datos_Citas_OportunidadAct = e.value;
+
+                // Validar si el campo está vacío
+                if (Datos_Citas_OportunidadAct == undefined || Datos_Citas_OportunidadAct == '') {
+                    // Agregar validación
+                    $("#txtCitas_OportunidadAct").dxLookup({}).dxValidator({
+                        validationGroup: ValidarCitasNew,
+                        validationRules: [{
+                            type: "required",
+                            message: 'Oportunidad es requerido(a).'
+                        }]
+                    });
+
+                    var lookupInstance = $("#txtCitas_OportunidadAct").dxValidator("instance");
+                    lookupInstance.validate();
+                }
+            },
+        }).dxValidator({
+            validationGroup: ValidarCitasNew
+        });
+
+        //Actividad
+        CargarListaLookup("api/Actividades/ConsultarNew?valida_permiso=false", "txtCitas_ActividadAct", "Actividades", "StrIdActividad", "StrDescripcion", codpermiso_Citas);
+        $("#txtCitas_ActividadAct").dxLookup({
+            value: data.StrActividad,
+            placeholder: "",
+            tabIndex: codpermiso_Citas + 63,
+            dropDownOptions: {
+                hideOnOutsideClick: true,
+                showTitle: true,
+            },
+            onClosed: function (re) {
+                var index = Number($("#txtCitas_ActividadAct").dxLookup("instance").option().tabIndex);
+                envia_foco_al_siguiente_campo(index)
+            },
+            onValueChanged: function (e) {
+                // Obtener valor campo
+                Datos_Citas_ActividadAct = e.value;
+
+                // Validar si el campo está vacío
+                if (Datos_Citas_ActividadAct == undefined || Datos_Citas_ActividadAct == '') {
+                    // Agregar validación
+                    $("#txtCitas_ActividadAct").dxLookup({}).dxValidator({
+                        validationGroup: ValidarCitasNew,
+                        validationRules: [{
+                            type: "required",
+                            message: 'Actividad es requerido(a).'
+                        }]
+                    });
+
+                    var lookupInstance = $("#txtCitas_ActividadAct").dxValidator("instance");
+                    lookupInstance.validate();
+                }
+            },
+        }).dxValidator({
+            validationGroup: ValidarCitasNew
+        });
+
+        //CRM Parametro 3
+        CargarListaLookup("api/CrmParametro3/ConsultarNew?valida_permiso=false", "txtCitas_Parametro3CrmAct", "Parametro 3 Crm", "StrIdParametro", "StrDescripcion", codpermiso_Citas);
+        $("#txtCitas_Parametro3CrmAct").dxLookup({
+            value: data.StrParametro1,
+            placeholder: "",
+            tabIndex: codpermiso_Citas + 64,
+            dropDownOptions: {
+                hideOnOutsideClick: true,
+                showTitle: true,
+            },
+            onClosed: function (re) {
+                var index = Number($("#txtCitas_Parametro3CrmAct").dxLookup("instance").option().tabIndex);
+                envia_foco_al_siguiente_campo(index)
+            },
+            onValueChanged: function (e) {
+                // Obtener valor campo
+                Datos_Citas_Parametro3CrmAct = e.value;
+
+                // Validar si el campo está vacío
+                if (Datos_Citas_Parametro3CrmAct == undefined || Datos_Citas_Parametro3CrmAct == '') {
+                    // Agregar validación
+                    $("#txtCitas_Parametro3CrmAct").dxLookup({}).dxValidator({
+                        validationGroup: ValidarCitasNew,
+                        validationRules: [{
+                            type: "required",
+                            message: 'Parametro 3 CRM es requerido(a).'
+                        }]
+                    });
+
+                    var lookupInstance = $("#txtCitas_Parametro3CrmAct").dxValidator("instance");
+                    lookupInstance.validate();
+                }
+            },
+        }).dxValidator({
+            validationGroup: ValidarCitasNew
+        });
+
+        //Fecha Inicial
+        $('#txtCitas_FechaIAct').dxDateBox({
+            tabIndex: codpermiso_Citas + 65,
+            value: Datos_Citas_FechaIAct,
+            type: "date",
+            displayFormat: "yyyy-MM-dd",
+            onClosed: function (re) {
+                var index = Number($("#txtCitas_FechaIAct").dxDateBox("instance").option().tabIndex);
+                envia_foco_al_siguiente_campo(index)
+            },
+            onValueChanged: function (e) {
+
+                // Obtener valor campo
+                Datos_Citas_FechaIAct = e.value;
+
+                // Validar si el campo está vacío
+                if (Datos_Citas_FechaIAct == null || Datos_Citas_FechaIAct == '') {
+                    // Agregar validación
+                    $("#txtCitas_FechaIAct").dxDateBox({}).dxValidator({
+                        validationGroup: ValidarCitasNew,
+                        validationRules: [{
+                            type: "required",
+                            message: 'Fecha Inicio es requerido(a).'
+                        }]
+                    });
+
+                    var lookupInstance = $("#txtCitas_FechaIAct").dxValidator("instance");
+                    lookupInstance.validate();
+                }
+            },
+        }).dxValidator({
+            validationGroup: ValidarCitasNew
+        });
+
+        //Fecha Final
+        $('#txtCitas_FechaFAct').dxDateBox({
+            tabIndex: codpermiso_Citas + 66,
+            value: Datos_Citas_FechaFAct,
+            type: "date",
+            displayFormat: "yyyy-MM-dd",
+            onClosed: function (re) {
+                var index = Number($("#txtCitas_FechaFAct").dxDateBox("instance").option().tabIndex);
+                envia_foco_al_siguiente_campo(index)
+            },
+            onValueChanged: function (e) {
+
+                // Obtener valor campo
+                Datos_Citas_FechaFAct = e.value;
+
+                // Validar si el campo está vacío
+                if (Datos_Citas_FechaFAct == null || Datos_Citas_FechaFAct == '') {
+                    // Agregar validación
+                    $("#txtCitas_FechaFAct").dxDateBox({}).dxValidator({
+                        validationGroup: ValidarCitasNew,
+                        validationRules: [{
+                            type: "required",
+                            message: 'Fecha Fin es requerido(a).'
+                        }]
+                    });
+
+                    var lookupInstance = $("#txtCitas_FechaFAct").dxValidator("instance");
+                    lookupInstance.validate();
+                }
+            },
+        }).dxValidator({
+            validationGroup: ValidarCitasNew
+        });
+
+        //Categorias
+        CargarListaLookup("", "txtCitas_ClasificarAct", "Categorías", "IntCodigo", "StrNombre", codpermiso_Citas);
+        $("#txtCitas_ClasificarAct").dxLookup({
+            value: data.IntClasificacion,
+            placeholder: "",
+            tabIndex: codpermiso_Citas + 67,
+            dropDownOptions: {
+                hideOnOutsideClick: true,
+                showTitle: true,
+            },
+            onClosed: function (re) {
+                var index = Number($("#txtCitas_ClasificarAct").dxLookup("instance").option().tabIndex);
+                envia_foco_al_siguiente_campo(index)
+            },
+            valueExpr: 'IntCodigo',
+            displayExpr: 'StrNombre',
+            dataSource: DevExpress.data.AspNet.createStore({
+                key: 'IdSeguridad',
+                loadUrl: sessionStorage.getItem("RutaServicios") + '/api/AgendaEstados/ConsultarNew?valida_permiso=false',
+                onBeforeSend: function (method, ajaxOptions) {
+
+                    ajaxOptions.data.sort = "[{ 'selector': 'IntCodigo', 'desc': false }]";
+
+                    var filtros = [];
+
+                    filtros.push(["IntTipo", "=", 1]);
+
+                    filtros.push("and");
+
+                    filtros.push(["StrIdArea", "=", Datos_Citas_Areas]);
+
+                    ajaxOptions.data.filter = JSON.stringify(filtros);
+
+                    ajaxOptions.headers = {
+                        'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                    };
+                }
+            }),
+            onValueChanged: function (e) {
+                // Obtener valor campo
+                Datos_Citas_ClasificarAct = e.value;
+
+                // Validar si el campo está vacío
+                if (Datos_Citas_ClasificarAct == undefined || Datos_Citas_ClasificarAct == '') {
+                    // Agregar validación
+                    $("#txtCitas_ClasificarAct").dxLookup({}).dxValidator({
+                        validationGroup: ValidarCitasNew,
+                        validationRules: [{
+                            type: "required",
+                            message: 'Clasificación es requerido(a).'
+                        }]
+                    });
+
+                    var lookupInstance = $("#txtCitas_ClasificarAct").dxValidator("instance");
+                    lookupInstance.validate();
+                }
+            },
+            //fieldTemplate(item) {
+            //    if (!item) {
+            //        return '';
+            //    } else {
+
+            //        var color_c = data_estados.find(color => color.Tipo == 1 && color.Codigo == item.IntCodigo);
+            //        var color_categoria = (color_c == undefined) ? ("gray") : (color_c.Color);
+
+            //        return `<div class='d-inline-flex justify-content-center align-items-center'><div style='height: 10px; width: 10px; line-height: 20px; background-color: ${color_categoria};'></div><div style="padding-left: 5px;"> - ${item.StrNombre}</div>`;
+            //    }
+            //},
+            itemTemplate: function (template) {
+
+                var descripcion = template.StrNombre;
+                var color_c = data_estados.find(color => color.Tipo == 1 && color.Codigo == template.IntCodigo);
+                var color_categoria = (color_c == undefined) ? ("gray") : (color_c.Color);
+
+                return $("<div class='custom-field d-inline-flex justify-content-center align-items-center'>")
+                .append($("<div style='height: 20px; width: 20px; line-height: 20px; background-color:" + color_categoria + ";'></div>"))
+                .append($('<div style="padding-left: 5px;"> - ' + descripcion + '</div>'));
+
+            }
+        }).dxValidator({
+            validationGroup: ValidarCitasNew
+        });
+
+        //Estado
+        CargarListaLookup("", "txtCitas_EstadoAct", "Estados", "IntCodigo", "StrNombre", codpermiso_Citas);
+        $("#txtCitas_EstadoAct").dxLookup({
+            value: data.IntEstado,
+            placeholder: "",
+            tabIndex: codpermiso_Citas + 68,
+            dropDownOptions: {
+                hideOnOutsideClick: true,
+                showTitle: true,
+            },
+            onClosed: function (re) {
+                var index = Number($("#txtCitas_EstadoAct").dxLookup("instance").option().tabIndex);
+                envia_foco_al_siguiente_campo(index)
+            },
+            valueExpr: 'IntCodigo',
+            displayExpr: 'StrNombre',
+            dataSource: DevExpress.data.AspNet.createStore({
+                key: 'IdSeguridad',
+                loadUrl: sessionStorage.getItem("RutaServicios") + '/api/AgendaEstados/ConsultarNew?valida_permiso=false',
+                onBeforeSend: function (method, ajaxOptions) {
+
+                    ajaxOptions.data.sort = "[{ 'selector': 'IntCodigo', 'desc': false }]";
+
+                    var filtros = [];
+
+                    filtros.push(["IntTipo", "=", 2]);
+
+                    filtros.push("and");
+
+                    filtros.push(["StrIdArea", "=", Datos_Citas_Areas]);
+
+                    ajaxOptions.data.filter = JSON.stringify(filtros);
+
+                    ajaxOptions.headers = {
+                        'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                    };
+                }
+            }),
+            onValueChanged: function (e) {
+                // Obtener valor campo
+                Datos_Citas_EstadoAct = e.value;
+
+                // Validar si el campo está vacío
+                if (Datos_Citas_EstadoAct == undefined || Datos_Citas_EstadoAct == '') {
+                    // Agregar validación
+                    $("#txtCitas_EstadoAct").dxLookup({}).dxValidator({
+                        validationGroup: ValidarCitasNew,
+                        validationRules: [{
+                            type: "required",
+                            message: 'Estado es requerido(a).'
+                        }]
+                    });
+
+                    var lookupInstance = $("#txtCitas_EstadoAct").dxValidator("instance");
+                    lookupInstance.validate();
+                }
+            },
+            //fieldTemplate(item) {
+            //    if (!item) {
+            //        return '';
+            //    } else {
+
+            //        var color_e = data_estados.find(color => color.Tipo == 2 && color.Codigo == item.IntCodigo);
+            //        var color_estado = (color_e == undefined) ? ("gray") : (color_e.Color);
+
+            //        return `<div class='d-inline-flex justify-content-center align-items-center'><div style='height: 10px; width: 10px; line-height: 20px; background-color: ${color_estado};'></div><div style="padding-left: 5px;"> - ${item.StrNombre}</div>`;
+            //    }
+            //},
+            itemTemplate: function (template) {
+
+                var descripcion = template.StrNombre;
+                var color_e = data_estados.find(color => color.Tipo == 2 && color.Codigo == template.IntCodigo);
+                var color_estado = (color_e == undefined) ? ("gray") : (color_e.Color);
+
+                return $("<div class='custom-field d-inline-flex justify-content-center align-items-center'>")
+                .append($("<div style='height: 20px; width: 20px; line-height: 20px; background-color:" + color_estado + ";'></div>"))
+                .append($('<div style="padding-left: 5px;"> - ' + descripcion + '</div>'));
+
+            }
+        }).dxValidator({
+            validationGroup: ValidarCitasNew
+        });
+
+        //Recurso
+        CargarListaLookup("api/Usuarios/ConsultarActivos", "txtCitas_RecursoAct", "Recursos", "StrIdUsuario", "StrNombre", codpermiso_Citas);
+        $("#txtCitas_RecursoAct").dxLookup({
+            value: data.StrUsuario,
+            placeholder: "",
+            tabIndex: codpermiso_Citas + 69,
+            dropDownOptions: {
+                hideOnOutsideClick: true,
+                showTitle: true,
+            },
+            onClosed: function (re) {
+                var index = Number($("#txtCitas_RecursoAct").dxLookup("instance").option().tabIndex);
+                envia_foco_al_siguiente_campo(index)
+            },
+            onValueChanged: function (e) {
+                // Obtener valor campo
+                Datos_Citas_RecursoAct = e.value;
+
+                // Validar si el campo está vacío
+                if (Datos_Citas_RecursoAct == undefined || Datos_Citas_RecursoAct == '') {
+                    // Agregar validación
+                    $("#txtCitas_RecursoAct").dxLookup({}).dxValidator({
+                        validationGroup: ValidarCitasNew,
+                        validationRules: [{
+                            type: "required",
+                            message: 'Recurso es requerido(a).'
+                        }]
+                    });
+
+                    var lookupInstance = $("#txtCitas_RecursoAct").dxValidator("instance");
+                    lookupInstance.validate();
+                }
+            },
+        }).dxValidator({
+            validationGroup: ValidarCitasNew
+        });
+
+        //Todo el día
+        $("#txtCitas_AllDayAct").dxCheckBox({
+            value: data.BitTodoDia,
+            tabIndex: codpermiso_Citas + 70,
+            text: 'Todo el día',
+            onKeyDown: function (data) {
+                if (data.key == "Enter") {
+                    var index = Number($("#txtCitas_AllDayAct").dxCheckBox("instance").option().tabIndex);
+                    envia_foco_al_siguiente_campo(index)
+                }
+            },
+            onValueChanged: function (e) {
+                Datos_Citas_AllDayAct = e.value;
+
+                var index = Number($("#txtCitas_AllDayAct").dxCheckBox("instance").option().tabIndex);
+                envia_foco_al_siguiente_campo(index)
+
+                if (e.value) {
+                    $("#Act_HoraI").hide();
+                    $("#Act_HoraF").hide();
+
+                    //Hora Inicio
+                    $('#txtCitas_HoraIAct').dxDateBox({
+                        visible: false,
+                        type: "time",
+                    });
+
+                    //Hora Final
+                    $('#txtCitas_HoraFAct').dxDateBox({
+                        visible: false,
+                        type: "time",
+                    });
+
+                    //Fecha Final
+                    $('#txtCitas_FechaFAct').dxDateBox({
+                        value: new Date(Datos_Citas_FechaFAct).setDate(new Date(Datos_Citas_FechaFAct).getDate() + 1),
+                        type: "date",
+                    });
+
+                } else {
+                    $("#Act_HoraI").show();
+                    $("#Act_HoraF").show();
+
+                    //Hora Inicio
+                    $('#txtCitas_HoraIAct').dxDateBox({
+                        visible: true,
+                        value: Datos_Citas_HoraIAct,
+                        type: "time",
+                        displayFormat: "HH:mm a",
+                    });
+
+                    //Hora Final
+                    $('#txtCitas_HoraFAct').dxDateBox({
+                        visible: true,
+                        value: Datos_Citas_HoraFAct,
+                        type: "time",
+                        displayFormat: "HH:mm a",
+                    });
+
+                    //Fecha Final
+                    $('#txtCitas_FechaFAct').dxDateBox({
+                        value: Datos_Citas_FechaIAct,
+                        type: "date",
+                    });
+                }
+            }
+        });
+
+        //Recordar
+        $("#txtCitas_RecordarAct").dxCheckBox({
+            value: data.BitRecordar,
+            tabIndex: codpermiso_Citas + 71,
+            text: 'Recordar',
+            onKeyDown: function (data) {
+                if (data.key == "Enter") {
+                    if (Datos_Citas_AllDayAct) {
+                        var index = Number(codpermiso_Citas + 73);
+                        envia_foco_al_siguiente_campo(index)
+                    } else {
+                        var index = Number($("#txtCitas_RecordarAct").dxCheckBox("instance").option().tabIndex);
+                        envia_foco_al_siguiente_campo(index)
+                    }
+                }
+            },
+            onValueChanged: function (e) {
+                Datos_Citas_RecordarAct = e.value;
+
+                if (Datos_Citas_AllDayAct) {
+                    var index = Number(codpermiso_Citas + 73);
+                    envia_foco_al_siguiente_campo(index)
+                } else {
+                    var index = Number($("#txtCitas_RecordarAct").dxCheckBox("instance").option().tabIndex);
+                    envia_foco_al_siguiente_campo(index)
+                }
+            }
+        });
+
+
+        //Validacion para ocultar los campos de hora
+        if (hora_inicio == "00:00" && hora_fin == "00:00") {
+            $("#Act_HoraI").hide();
+            $("#Act_HoraF").hide();
+        } else {
+            $("#Act_HoraI").show();
+            $("#Act_HoraF").show();
+        }
+
+        //Hora inicial
+        $('#txtCitas_HoraIAct').dxDateBox({
+            visible: (hora_inicio == "00:00" && hora_fin == "00:00") ? false : true,
+            tabIndex: (hora_inicio == "00:00" && hora_fin == "00:00") ? -1 : (codpermiso_Citas + 72),
+            value: Datos_Citas_HoraIAct,
+            type: "time",
+            displayFormat: "HH:mm a",
+            onValueChanged: function (e) {
+                // Obtener valor campo
+                Datos_Citas_HoraIAct = e.value;
+
+                // Validar si el campo está vacío
+                if (Datos_Citas_HoraIAct == undefined || Datos_Citas_HoraIAct == '') {
+                    // Agregar validación
+                    $("#txtCitas_HoraIAct").dxDateBox({}).dxValidator({
+                        validationGroup: ValidarCitasNew,
+                        validationRules: [{
+                            type: "required",
+                            message: 'Hora Inicial es requerido(a).'
+                        }]
+                    });
+
+                    var lookupInstance = $("#txtCitas_HoraIAct").dxValidator("instance");
+                    lookupInstance.validate();
+                }
+            }
+        }).dxValidator({
+            validationGroup: ValidarCitasNew
+        });
+
+        //Hora Final
+        $('#txtCitas_HoraFAct').dxDateBox({
+            visible: (hora_inicio == "00:00" && hora_fin == "00:00") ? false : true,
+            tabIndex: (hora_inicio == "00:00" && hora_fin == "00:00") ? -1 : (codpermiso_Citas + 73),
+            value: Datos_Citas_HoraFAct,
+            type: "time",
+            displayFormat: "HH:mm a",
+            onValueChanged: function (e) {
+                // Obtener valor campo
+                Datos_Citas_HoraFAct = e.value;
+
+                // Validar si el campo está vacío
+                if (Datos_Citas_HoraFAct == undefined || Datos_Citas_HoraFAct == '') {
+                    // Agregar validación
+                    $("#txtCitas_HoraFAct").dxDateBox({}).dxValidator({
+                        validationGroup: ValidarCitasNew,
+                        validationRules: [{
+                            type: "required",
+                            message: 'Hora Final es requerido(a).'
+                        }]
+                    });
+
+                    var lookupInstance = $("#txtCitas_HoraFAct").dxValidator("instance");
+                    lookupInstance.validate();
+                }
+            }
+        }).dxValidator({
+            validationGroup: ValidarCitasNew
+        });
+
+        //Observaciones
+        $('#txtCitas_ObservacionesAct').dxTextArea({
+            tabIndex: (hora_inicio == "00:00" && hora_fin == "00:00") ? (codpermiso_Citas + 72) : (codpermiso_Citas + 74),
+            value: data.StrObservaciones,
+            height: 110,
+            onValueChanged: function (e) {
+                // Obtener valor campo
+                Datos_Citas_ObservacionesAct = e.value;
+            },
+            onFocusIn: function (e) {
+                $("#txtCitas_ObservacionesAct").dxTextArea({ tabIndex: null });
+            },
+            onFocusOut: function (e) {
+                $("#txtCitas_ObservacionesAct").dxTextArea({ tabIndex: (hora_inicio == "00:00" && hora_fin == "00:00") ? (codpermiso_Citas + 72) : (codpermiso_Citas + 74) });
+            }
+        });
+
+        setTimeout(function () { $('#txtCitas_TerceroAct').dxLookup('instance').focus() }, 500);
+
+    }
+
+    function GuardarCita(nuevo, IdCita) {
 
         if (nuevo) {
 
@@ -1846,8 +2947,57 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
 
             SrvCitas.Guardar(ObjNewCita).then(function (data) {
                 data = data.Datos;
+                limpiarNewForm();
                 popup_form_new.hide();
                 DevExpress.ui.notify("Registro almacenado correctamente.", 'success', 3000);
+
+                SrvCitas.ObtenerPorArea(Datos_Citas_Areas).then(function (datos) {
+                    $rootScope.consultarCitas(datos, Datos_Citas_Agrupar);
+                });
+
+            });
+        } else {
+
+            Datos_Citas_FechaIAct = new Date(Datos_Citas_FechaIAct);
+            Datos_Citas_FechaFAct = new Date(Datos_Citas_FechaFAct);
+            Datos_Citas_HoraIAct = new Date(Datos_Citas_HoraIAct);
+            Datos_Citas_HoraFAct = new Date(Datos_Citas_HoraFAct);
+
+            var ObjActCita = ({
+                IdCita: IdCita,
+                StrTercero: Datos_Citas_TerceroAct,
+                StrVinculado: Datos_Citas_DependenciaAct,
+                Oportunidad: Datos_Citas_OportunidadAct,
+                StrActividad: Datos_Citas_ActividadAct,
+                StrParametro1: Datos_Citas_Parametro3CrmAct,
+                IntClasificacion: Datos_Citas_ClasificarAct,
+                IntEstado: Datos_Citas_EstadoAct,
+                StrUsuario: Datos_Citas_RecursoAct,
+                BitTodoDia: Datos_Citas_AllDayAct,
+                BitRecordar: Datos_Citas_RecordarAct,
+                BitAgendar: true,
+                DatInicio: new Date(
+                    Datos_Citas_FechaIAct.getFullYear(),
+                    Datos_Citas_FechaIAct.getMonth(),
+                    Datos_Citas_FechaIAct.getDate(),
+                    Datos_Citas_HoraIAct.getHours(),
+                    Datos_Citas_HoraIAct.getMinutes()
+                ),
+                DatFinal: new Date(
+                    Datos_Citas_FechaFAct.getFullYear(),
+                    Datos_Citas_FechaFAct.getMonth(),
+                    Datos_Citas_FechaFAct.getDate(),
+                    Datos_Citas_HoraFAct.getHours(),
+                    Datos_Citas_HoraFAct.getMinutes()
+                ),
+                StrObservaciones: Datos_Citas_ObservacionesAct
+            });
+
+            SrvCitas.Editar(ObjActCita).then(function (resp) {
+                data = resp.Datos;
+                limpiarActForm();
+                popup_form_act.hide();
+                DevExpress.ui.notify("Registro actualizado correctamente.", 'success', 3000);
 
                 SrvCitas.ObtenerPorArea(Datos_Citas_Areas).then(function (datos) {
                     $rootScope.consultarCitas(datos, Datos_Citas_Agrupar);
