@@ -235,5 +235,48 @@ namespace HGIDataMigraciones
 
 			return sql;
 		}
+
+
+		/// <summary>
+		/// Script versión 2024.1 Rev5
+		/// Código Versión: 20241105
+		/// </summary>
+		/// <returns></returns>
+		public static string GetScript_20242105()
+		{
+			string sql = @"
+				/**************************************** VERSIÓN 2024.2 Rev5 ****************************************/
+
+				/********** CASO 765258 Nuevo Campo **********/
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'IntCostoBodega' AND TABLE_NAME = 'TblEmpresas')
+				BEGIN
+					ALTER TABLE TblEmpresas
+					ADD IntCostoBodega smallint NOT NULL default(1);
+				END
+
+
+				/********** CASO 758386 Nuevos Campos **********/
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'StrTranCostos' AND TABLE_NAME = 'TblDocumentos')
+				BEGIN
+					ALTER TABLE TblDocumentos
+					ADD StrTranCostos Varchar(50) NOT NULL default('0');
+				END
+
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'StrDocCostos' AND TABLE_NAME = 'TblDocumentos')
+				BEGIN
+					ALTER TABLE TblDocumentos
+					ADD StrDocCostos Varchar(50) NOT NULL default('0');
+				END
+				";
+
+			return sql;
+		}
+
 	}
 }

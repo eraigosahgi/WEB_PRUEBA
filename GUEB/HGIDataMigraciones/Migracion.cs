@@ -421,6 +421,33 @@ namespace HGIDataMigraciones
 			{
 				EjcutarMigracion(empresa_identificacion, string.Empty, "20242104", conexion_sql, Version);
 			}
+
+			//Version 2024.2 Rev5(20242105)
+			if (Version < 20242105)
+			{
+				string sql = Version20242100.GetScript_20242105();
+				EjcutarMigracion(empresa_identificacion, sql, "20242105", conexion_sql, Version);
+
+				sql = @"/********** CASO 758386 - Update Nuevos Campos **********/
+				/*Se Inahiblitan todos los trigger de la tabla*/
+				ALTER TABLE TblDocumentos DISABLE TRIGGER ALL;
+
+				UPDATE TblDocumentos
+				SET StrTranCostos = Doc.IntTranAux, StrDocCostos = Doc.IntDocRef
+				FROM TblDocumentos Doc
+				JOIN TblTransacciones Tr ON Doc.IntTransaccion = Tr.IntIdTransaccion
+				WHERE Tr.IntCostoXEtapas = 2;
+
+				/*Se habilitan todos los trigger de la tabla*/
+				ALTER TABLE TblDocumentos ENABLE TRIGGER ALL;";
+				EjcutarMigracion(empresa_identificacion, sql, "20242105", conexion_sql, Version);
+			}
+
+			//Version 2024.2 Rev6 (20242106)
+			if (Version < 20242106)
+			{
+				EjcutarMigracion(empresa_identificacion, string.Empty, "20242106", conexion_sql, Version);
+			}
 		}
 
 		/// <summary>
