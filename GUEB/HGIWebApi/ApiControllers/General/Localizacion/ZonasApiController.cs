@@ -27,11 +27,13 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
 
             switch (aplicacion)
             {
-
                 case 26:
                     CodigoOpcion = CodigosPermisos.PosZonas;//Permiso POS
                     break;
-                default:
+				case 27:
+					CodigoOpcion = CodigosPermisos.CrmZonas;//Permiso Crm
+					break;
+				default:
                     CodigoOpcion = CodigosPermisos.Zonas; //Permiso administrativo
                     break;
             }

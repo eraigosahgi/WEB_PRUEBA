@@ -28,11 +28,10 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
 
             switch (aplicacion)
             {
-
                 case 25:
                     CodigoOpcion = CodigosPermisos.NomSubCentrosCosto;//Permiso Nomina
                     break;
-                default:
+				default:
                     CodigoOpcion = CodigosPermisos.SubCentrosCosto; //Permiso administrativo
                     break;
             }

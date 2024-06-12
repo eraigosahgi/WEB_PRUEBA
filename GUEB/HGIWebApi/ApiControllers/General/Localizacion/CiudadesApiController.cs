@@ -28,19 +28,23 @@ namespace HGIWebApi.ApiControllers
 			int aplicacion = ValidacionesToken.ObtenerAplicacion(User);
 
 			switch (aplicacion)
-			{
-                case 26:
-                    CodigoOpcion = CodigosPermisos.PosCiudades;//Permiso POS
-                    break;
-                case 25:
+			{               
+				case 24:
+					CodigoOpcion = CodigosPermisos.ConCiudades; //Permiso Contabilidad
+					break;
+				case 25:
 					CodigoOpcion = CodigosPermisos.NomCiudades;//Permiso Nomina
+					break;
+				case 26:
+					CodigoOpcion = CodigosPermisos.PosCiudades;//Permiso POS
+					break;
+				case 27:
+					CodigoOpcion = CodigosPermisos.CrmCiudades;//Permiso CRM
 					break;
 				default:
 					CodigoOpcion = CodigosPermisos.Ciudades; //Permiso administrativo
 					break;
-				case 24:
-					CodigoOpcion = CodigosPermisos.ConCiudades; //Permiso Contabilidad
-					break;
+				
 			}
 		}
 		#endregion

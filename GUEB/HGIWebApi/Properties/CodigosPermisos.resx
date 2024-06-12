@@ -865,7 +865,7 @@
     <value>2710221</value>
   </data>
   <data name="CrmEmpresas" xml:space="preserve">
-    <value>2710141</value>
+    <value>2710161</value>
   </data>
   <data name="CrmParametros" xml:space="preserve">
     <value>2710632</value>
@@ -953,5 +953,26 @@
   </data>
   <data name="CrmTiposDocumentos" xml:space="preserve">
     <value>2710243</value>
+  </data>
+  <data name="CrmBarrios" xml:space="preserve">
+    <value>2710155</value>
+  </data>
+  <data name="CrmBodegas" xml:space="preserve">
+    <value>2710151</value>
+  </data>
+  <data name="CrmCiudades" xml:space="preserve">
+    <value>2710154</value>
+  </data>
+  <data name="CrmSectores" xml:space="preserve">
+    <value>2710156</value>
+  </data>
+  <data name="CrmSucursales" xml:space="preserve">
+    <value>2710157</value>
+  </data>
+  <data name="CrmUbicaciones" xml:space="preserve">
+    <value>2710152</value>
+  </data>
+  <data name="CrmZonas" xml:space="preserve">
+    <value>2710153</value>
   </data>
 </root>

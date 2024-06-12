@@ -33,7 +33,7 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
                 case 25:
                     CodigoOpcion =  CodigosPermisos.NomCentrosCostos;//Permiso Nomina
                     break;
-                default:
+				default:
                     CodigoOpcion = CodigosPermisos.CentrosCosto; //Permiso administrativo
                     break;
             }

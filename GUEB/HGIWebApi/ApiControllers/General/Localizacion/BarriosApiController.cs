@@ -18,16 +18,33 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
     {
         private string CodigoOpcion = CodigosPermisos.Barrios;
 
-        #region Consultar
-        // GET: api/BarriosApi
-        [JwtAuthentication]
+		private void ActualizarPermisoAplicacion()
+		{
+			int aplicacion = ValidacionesToken.ObtenerAplicacion(User);
+
+			switch (aplicacion)
+			{
+				case 27:
+					CodigoOpcion = CodigosPermisos.CrmBarrios;//Permiso CRM
+					break;
+				default:
+					CodigoOpcion = CodigosPermisos.Barrios; //Permiso administrativo
+					break;
+			}
+		}
+
+		#region Consultar
+		// GET: api/BarriosApi
+		[JwtAuthentication]
         [HttpGet]
         [Route("api/Barrios/Consultar")]
         public HttpResponseMessage Consultar(bool valida_permiso = true)
         {
             try
             {
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+				ActualizarPermisoAplicacion();
+
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
                 Ctrl_Barrios _barrio = new Ctrl_Barrios(auth);
 
@@ -88,7 +105,8 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
         {
             try
             {
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+				ActualizarPermisoAplicacion();
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
                 Ctrl_Barrios _barrio = new Ctrl_Barrios(auth);
                 var resultado = _barrio.Obtener(loadOptions);
 
@@ -111,7 +129,8 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
         {
             try
             {
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+				ActualizarPermisoAplicacion();
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
                 Ctrl_Barrios _barrio = new Ctrl_Barrios(auth);
                 var resultado = _barrio.Obtener(loadOptions);
 
@@ -133,7 +152,8 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
         {
             try
             {
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+				ActualizarPermisoAplicacion();
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
                 Ctrl_Barrios _barrio = new Ctrl_Barrios(auth);
 
@@ -177,7 +197,8 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
         {
             try
             {
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
+				ActualizarPermisoAplicacion();
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
                 Ctrl_Barrios _objeto = new Ctrl_Barrios(auth);
 
@@ -223,7 +244,8 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
         {
             try
             {
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+				ActualizarPermisoAplicacion();
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
 
                 Ctrl_Barrios _objeto = new Ctrl_Barrios(auth);
 
@@ -268,8 +290,8 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
         {
             try
             {
-
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
+				ActualizarPermisoAplicacion();
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
 
                 Ctrl_Barrios _objeto = new Ctrl_Barrios(auth);
 

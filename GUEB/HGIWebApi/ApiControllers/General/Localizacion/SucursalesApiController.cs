@@ -29,9 +29,11 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
 
 			switch (aplicacion)
 			{
-
 				case 25:
 					CodigoOpcion = CodigosPermisos.NomSucursales;//Permiso Nomina
+					break;
+				case 27:
+					CodigoOpcion = CodigosPermisos.CrmSucursales;//Permiso Crm
 					break;
 				default:
 					CodigoOpcion = CodigosPermisos.Sucursales; //Permiso administrativo

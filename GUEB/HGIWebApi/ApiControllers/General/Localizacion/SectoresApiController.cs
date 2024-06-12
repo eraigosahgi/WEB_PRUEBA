@@ -17,18 +17,32 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
     public class SectoresApiController : ApiController
     {
         private string CodigoOpcion = CodigosPermisos.Sectores;
+		private void ActualizarPermisoAplicacion()
+		{
+			int aplicacion = ValidacionesToken.ObtenerAplicacion(User);
 
+			switch (aplicacion)
+			{
+				case 27:
+					CodigoOpcion = CodigosPermisos.CrmSectores;//Permiso Crm
+					break;
+				default:
+					CodigoOpcion = CodigosPermisos.Sectores; //Permiso administrativo
+					break;
+			}
+		}
 
-        #region Consultar
-        // GET: api/SectoresApi
-        [JwtAuthentication]
+		#region Consultar
+		// GET: api/SectoresApi
+		[JwtAuthentication]
         [HttpGet]
         [Route("api/Sectores/Consultar")]
         public HttpResponseMessage Consultar(bool valida_permiso = true)
         {
             try
             {
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+				ActualizarPermisoAplicacion();
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
                 Ctrl_Sectores _Sector = new Ctrl_Sectores(auth);
 
@@ -89,7 +103,8 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
         {
             try
             {
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+				ActualizarPermisoAplicacion();
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
                 Ctrl_Sectores _Sector = new Ctrl_Sectores(auth);
                 var resultado = _Sector.Obtener(loadOptions);
 
@@ -112,7 +127,8 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
         {
             try
             {
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+				ActualizarPermisoAplicacion();
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
                 Ctrl_Sectores _Sector = new Ctrl_Sectores(auth);
                 var resultado = _Sector.Obtener(loadOptions);
 
@@ -134,7 +150,8 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
         {
             try
             {
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+				ActualizarPermisoAplicacion();
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
                 Ctrl_Sectores _Sector = new Ctrl_Sectores(auth);
 
@@ -178,7 +195,8 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
         {
             try
             {
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
+				ActualizarPermisoAplicacion();
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
                 Ctrl_Sectores _objeto = new Ctrl_Sectores(auth);
 
@@ -224,7 +242,8 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
         {
             try
             {
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+				ActualizarPermisoAplicacion();
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
 
                 Ctrl_Sectores _objeto = new Ctrl_Sectores(auth);
 
@@ -269,8 +288,8 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
         {
             try
             {
-
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
+				ActualizarPermisoAplicacion();
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
 
                 Ctrl_Sectores _objeto = new Ctrl_Sectores(auth);
 
