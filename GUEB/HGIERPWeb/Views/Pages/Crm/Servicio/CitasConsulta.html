@@ -22,7 +22,6 @@
     /*.dx-scheduler-all-day-appointment {
         height: 25px !important
     }*/
-
 </style>
 
 <div class="row">
@@ -30,7 +29,7 @@
         <div class="card" ng-app="app" ng-controller="ConsultaCitasController">
             <div class="card-body" id="PnlGridCitas">
                 <div class="row mb-1">
-                    <div class="col-md-3">
+                    <div class="col-lg-2">
                         <div class='dx-field'>
                             <div class='dx-field-label'>Área:</div>
                             <div class='dx-field-value'>
@@ -39,7 +38,7 @@
                         </div>
                     </div>
 
-                    <div class="col-md-3">
+                    <div class="col-lg-2">
                         <div class='dx-field'>
                             <div class='dx-field-label'>Agrupar Por:</div>
                             <div class='dx-field-value'>
@@ -48,7 +47,22 @@
                         </div>
                     </div>
 
-                    <div class="col-md-6">
+                    <div class="col-lg-2" style="padding-top: 4px">
+                        <div class='dx-field'>
+                            <div id='txt_miagenda_citas'></div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-3 mb-2">
+                        <div class='dx-field' id="listaUsuariosCitas">
+                            <div class='dx-field-label'>Usuarios:</div>
+                            <div class='dx-field-value'>
+                                <div id='txt_listausuarios_citas'></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-3">
                         <div class="row flex-nowrap justify-content-end pr-2">
                             <div id="BtnActualizarCitas"></div>
                             <div id="BtnImprimirCitas" class="ml-2"></div>

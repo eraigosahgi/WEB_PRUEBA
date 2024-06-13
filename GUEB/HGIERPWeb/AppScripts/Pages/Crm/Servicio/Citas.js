@@ -10,6 +10,7 @@ var codpermiso_Citas = "1";
 
 app.controller('ConsultaCitasController', function ConsultaCitasController($scope, $rootScope, $location, SrvCitas, SrvUsuarios, SrvAgendaEstados, SrvVinculados) {
 
+    const usuario_actual = JSON.parse(sessionStorage.getItem("DatosUsuario"));
 
     var ValidarCitasNew = "ValidarCitasNew";
 
@@ -58,8 +59,9 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
     Datos_Citas_ObservacionesAct;
 
     var cancela_form = false;
-
+    var usuarios_citas;
     var data_estados;
+    var usuarios_area;
 
     LimpiarAgenda();
 
@@ -84,6 +86,8 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
         });
     }
 
+    $('#txt_miagenda_citas').hide();
+    $('#listaUsuariosCitas').hide();
 
     $scope.CodigoCitas;
     //Consultar Citas
@@ -92,11 +96,39 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
         var view = $('#AgendaCitas').dxScheduler('instance').option().currentView;
         var date = $('#AgendaCitas').dxScheduler('instance').option().currentDate;
 
+        $("#txt_listausuarios_citas").dxDropDownBox("instance").option("value", []);
+
+        if ((data.Datos_Usuarios.length == 1) && (data.Datos_Usuarios[0].Codigo == usuario_actual[0].StrIdUsuario)) {
+
+            $("#txt_miagenda_citas").dxCheckBox({
+                value: true,
+                text: 'Solo mi agenda',
+                disabled: true
+            });
+
+            $('#txt_miagenda_citas').show();
+            $('#listaUsuariosCitas').hide();
+
+        } else {
+            if ((data.Datos_Usuarios.length == 0)) {
+                $('#txt_miagenda_citas').hide();
+                $('#listaUsuariosCitas').hide();
+            } else {
+                $("#txt_miagenda_citas").dxCheckBox("instance").option("value", false);
+                $('#txt_miagenda_citas').show();
+                $('#listaUsuariosCitas').show();
+            }
+
+        }
+        
+
+
         AgregarCitas = data.Ingresar;
         EditarCitas = data.Editar;
         EliminarCitas = data.Eliminar;
 
         Citas = data.Datos;
+        usuarios_area = data.Datos_Usuarios;
         data_usuarios = data.Datos_Usuarios;
         data_area = data.Datos_Area;
         data_estados = data.Datos_Estados;
@@ -105,7 +137,7 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
         hora_fin = obtenerHora(data_area.DatHoraFinal, true);
 
         // Crear una lista dinámica de usuarios a partir de las citas
-        var usuarios_citas = Array.from(data_usuarios).map(usuario => ({
+        usuarios_citas = Array.from(data_usuarios).map(usuario => ({
             id: usuario.Codigo,
             text: usuario.Descripcion,
             color: (usuario.Color != "rgba(0, 0, 0, 0)") ? usuario.Color : (generarColorClaro()),
@@ -567,7 +599,6 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
         }).dxScheduler('instance');
     }
 
-
     CargarListaLookup("api/Areas/ConsultarNew?valida_permiso=false", "txt_area_citas", "Áreas", "StrIdArea", "StrDescripcion", codpermiso_Citas);
     $('#txt_area_citas').dxLookup({
         tabIndex: codpermiso_Citas + 01,
@@ -575,6 +606,7 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
         dropDownOptions: {
             hideOnOutsideClick: true,
             showTitle: true,
+            width: '250px'
         },
         onValueChanged: function (data) {
             // Obtener valor campo
@@ -591,9 +623,113 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
                     },
                     ]
                 });
+
+                $('#txt_miagenda_citas').hide();
+                $('#listaUsuariosCitas').hide();
             } else {
+
+
                 imagen_de_carga = false;
                 SrvCitas.ObtenerPorArea(Datos_Citas_Areas).then(function (datos) {
+
+                    if ((datos.Datos_Usuarios.length == 1) && (datos.Datos_Usuarios[0].Codigo == usuario_actual[0].StrIdUsuario)) {
+
+                        $("#txt_miagenda_citas").dxCheckBox({
+                            value: true,
+                            text: 'Solo mi agenda',
+                            disabled: true
+                        });
+
+                        $('#txt_miagenda_citas').show();
+                        $('#listaUsuariosCitas').hide();
+
+                    } else {
+                        if ((datos.Datos_Usuarios.length == 0)) {
+                            $('#txt_miagenda_citas').hide();
+                            $('#listaUsuariosCitas').hide();
+                        } else {
+                            $('#txt_miagenda_citas').show();
+                            $('#listaUsuariosCitas').show();
+                        }
+
+                    }
+
+                    var dataSourceCitasUsuarios = function () {
+                        return new DevExpress.data.CustomStore({
+                            loadMode: "raw",
+                            key: "Codigo",
+                            load: function () {
+                                return JSON.parse(JSON.stringify(datos.Datos_Usuarios));
+                            }
+                        });
+                    };
+
+                    $("#txt_listausuarios_citas").dxDropDownBox({
+                        dropDownOptions: { width: 500, hideOnOutsideClick: true },
+                        valueExpr: "Codigo",
+                        displayExpr: "Descripcion",
+                        placeholder: "",
+                        showClearButton: false,
+                        dataSource: dataSourceCitasUsuarios(),
+                        contentTemplate: function (e) {
+                            var value = e.component.option("value");
+                            $dataGrid = $("<div>").dxDataGrid({
+                                dataSource: e.component.option("dataSource"),
+                                allowColumnResizing: true,
+                                columns:
+                                [{
+                                    caption: "Codigo",
+                                    dataField: "Codigo",
+
+                                },
+                                {
+                                    caption: "Descripción",
+                                    dataField: "Descripcion",
+
+                                }],
+                                hoverStateEnabled: true,
+                                paging: { enabled: true, pageSize: 10 },
+                                filterRow: { visible: true },
+                                scrolling: { mode: 'virtual' },
+                                selection: { mode: 'multiple' },
+                                selectedRowKeys: value,
+                                height: '100%',
+                                showBorders: true,
+                                onSelectionChanged(selectedItems) {
+                                    const keys = selectedItems.selectedRowKeys;
+                                    e.component.option('value', keys);
+
+                                    usuarios_citas = Array.from(selectedItems.selectedRowsData).map(usuario => ({
+                                        id: usuario.Codigo,
+                                        text: usuario.Descripcion,
+                                        color: (usuario.Color != "rgba(0, 0, 0, 0)") ? usuario.Color : (generarColorClaro()),
+                                    }));
+
+                                    // Actualizar las opciones del scheduler
+                                    $('#AgendaCitas').dxScheduler('instance').option({
+                                        resources: [{
+                                            fieldExpr: 'StrUsuario',
+                                            allowMultiple: false,
+                                            dataSource: usuarios_citas,
+                                            label: 'Usuario',
+                                            useColorAsDefault: true,
+                                        }]
+                                    });
+
+                                    $('#AgendaCitas').dxScheduler('instance').repaint()
+                                },
+                            });
+
+                            dataGrid = $dataGrid.dxDataGrid('instance');
+
+                            e.component.on('valueChanged', (args) => {
+                                dataGrid.selectRows(args.value, false);
+                            });
+
+                            return $dataGrid;
+                        }
+                    });
+
                     info_area = datos;
                     imagen_de_carga = true;
                     $rootScope.consultarCitas(datos, Datos_Citas_Agrupar);
@@ -616,6 +752,7 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
         dropDownOptions: {
             hideOnOutsideClick: true,
             showTitle: true,
+            width: '200px'
         },
         placeholder: "",
         showClearButton: false,
@@ -649,6 +786,101 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
         },
     });
 
+    $("#txt_miagenda_citas").dxCheckBox({
+        value: false,
+        text: 'Solo mi agenda',
+        onValueChanged: function (e) {
+            if (e.value) {
+                $('#listaUsuariosCitas').hide();
+
+                if (usuarios_area) {
+                    var solo_usuario = usuarios_area.find(item => item.Codigo == usuario_actual[0].StrIdUsuario);
+
+                    if (solo_usuario) {
+
+                        solo_usuario = [{
+                            id: solo_usuario.Codigo,
+                            text: solo_usuario.Descripcion,
+                            color: (solo_usuario.Color != "rgba(0, 0, 0, 0)") ? solo_usuario.Color : (generarColorClaro()),
+                        }];
+
+                        //Actualizar las opciones del scheduler
+                        $('#AgendaCitas').dxScheduler('instance').option({
+                            resources: [{
+                                fieldExpr: 'StrUsuario',
+                                allowMultiple: false,
+                                dataSource: solo_usuario,
+                                label: 'Usuario',
+                                useColorAsDefault: true,
+                            }]
+                        });
+
+                        $('#AgendaCitas').dxScheduler('instance').repaint()
+                    } else {
+                        //Actualizar las opciones del scheduler
+                        $('#AgendaCitas').dxScheduler('instance').option({
+                            resources: [{
+                                fieldExpr: 'StrUsuario',
+                                allowMultiple: false,
+                                dataSource: [],
+                                label: 'Usuario',
+                                useColorAsDefault: true,
+                            }]
+                        });
+                    }
+                }
+            } else {
+                $('#listaUsuariosCitas').show();
+
+                // Actualizar las opciones del scheduler
+                $('#AgendaCitas').dxScheduler('instance').option({
+                    resources: [{
+                        fieldExpr: 'StrUsuario',
+                        allowMultiple: false,
+                        dataSource: usuarios_citas,
+                        label: 'Usuario',
+                        useColorAsDefault: true,
+                    }]
+                });
+
+                $('#AgendaCitas').dxScheduler('instance').repaint()
+            }
+        }
+    });
+
+    $("#txt_listausuarios_citas").dxDropDownBox({
+        dropDownOptions: { width: 50, hideOnOutsideClick: true },
+        valueExpr: "Codigo",
+        displayExpr: "Descripcion",
+        placeholder: "",
+        showClearButton: false,
+        contentTemplate: function (e) {
+            $dataGrid = $("<div>").dxDataGrid({
+                allowColumnResizing: true,
+                columns:
+                [{
+                    caption: "Codigo",
+                    dataField: "Codigo",
+
+                },
+                {
+                    caption: "Descripción",
+                    dataField: "Descripcion",
+
+                }],
+                hoverStateEnabled: true,
+                paging: { enabled: true, pageSize: 10 },
+                filterRow: { visible: true },
+                scrolling: { mode: 'virtual' },
+                selection: { mode: 'multiple' },
+                height: '100%',
+                showBorders: true,
+            });
+
+            return $dataGrid;
+        }
+    });
+
     // Botón actualizar
     $("#BtnActualizarCitas").dxButton({
         icon: "refresh",
@@ -668,6 +900,7 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
                 });
             } else {
                 imagen_de_carga = false;
+
                 SrvCitas.ObtenerPorArea(Datos_Citas_Areas).then(function (datos) {
                     imagen_de_carga = true;
                     $rootScope.consultarCitas(datos, Datos_Citas_Agrupar);
@@ -681,7 +914,6 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
         icon: "print",
         text: "Imprimir",
         type: "default",
-        //validationGroup: ValidarCitasOportunidadesAct,
         onClick: function (e) {
             console.log("imprime")
         }
@@ -739,7 +971,7 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
                 setTimeout(function () {
                     AbrirFormAct(data)
                 }, 100);
-                
+
             }
         });
 
@@ -963,8 +1195,10 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
     }
 
     function EliminarCita(Id_Cita) {
+        imagen_de_carga = false;
         SrvCitas.Eliminar(Id_Cita).then(function (data) {
             SrvCitas.ObtenerPorArea(Datos_Citas_Areas).then(function (datos) {
+                imagen_de_carga = true;
                 $rootScope.consultarCitas(datos, Datos_Citas_Agrupar);
                 DevExpress.ui.notify("Registro eliminado con éxito", 'success', 3000);
             });
@@ -1158,7 +1392,9 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
 
 
                 } else {
+                    imagen_de_carga = false;
                     SrvVinculados.ObtenerPorTercero(Datos_Citas_TerceroNew).then(function (data) {
+                        imagen_de_carga = true;
 
                         var DependenciasTercero = function () {
                             return new DevExpress.data.CustomStore({
@@ -1794,7 +2030,7 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
                     } else {
                         var index = Number($("#txtCitas_RecordarNew").dxCheckBox("instance").option().tabIndex);
                         envia_foco_al_siguiente_campo(index)
-                    }                   
+                    }
                 }
             },
             onValueChanged: function (e) {
@@ -1807,7 +2043,7 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
                     var index = Number($("#txtCitas_RecordarNew").dxCheckBox("instance").option().tabIndex);
                     envia_foco_al_siguiente_campo(index)
                 }
-                
+
             }
         });
 
@@ -2111,7 +2347,9 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
                         }
                     });
                 } else {
+                    imagen_de_carga = false;
                     SrvVinculados.ObtenerPorTercero(Datos_Citas_TerceroAct).then(function (resp) {
+                        imagen_de_carga = true;
 
                         var DependenciasTercero = function () {
                             return new DevExpress.data.CustomStore({
@@ -2224,8 +2462,9 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
         });
 
         //Dependencia
+        imagen_de_carga = false;
         SrvVinculados.ObtenerPorTercero(data.StrTercero).then(function (resp) {
-
+            imagen_de_carga = true;
             var DependenciasTercero = function () {
                 return new DevExpress.data.CustomStore({
                     loadMode: "raw",
@@ -2945,6 +3184,7 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
                 StrObservaciones: Datos_Citas_ObservacionesNew
             });
 
+            imagen_de_carga = false;
             SrvCitas.Guardar(ObjNewCita).then(function (data) {
                 data = data.Datos;
                 limpiarNewForm();
@@ -2952,6 +3192,7 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
                 DevExpress.ui.notify("Registro almacenado correctamente.", 'success', 3000);
 
                 SrvCitas.ObtenerPorArea(Datos_Citas_Areas).then(function (datos) {
+                    imagen_de_carga = true;
                     $rootScope.consultarCitas(datos, Datos_Citas_Agrupar);
                 });
 
@@ -2993,6 +3234,7 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
                 StrObservaciones: Datos_Citas_ObservacionesAct
             });
 
+            imagen_de_carga = false;
             SrvCitas.Editar(ObjActCita).then(function (resp) {
                 data = resp.Datos;
                 limpiarActForm();
@@ -3000,6 +3242,7 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
                 DevExpress.ui.notify("Registro actualizado correctamente.", 'success', 3000);
 
                 SrvCitas.ObtenerPorArea(Datos_Citas_Areas).then(function (datos) {
+                    imagen_de_carga = true;
                     $rootScope.consultarCitas(datos, Datos_Citas_Agrupar);
                 });
 
