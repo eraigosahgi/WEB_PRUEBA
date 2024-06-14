@@ -13,38 +13,8 @@ namespace HGIDataMigraciones
 {
 	public class GestionPermisos
 	{
+
 		#region Permisos HGI ERP
-
-		public static DataTable ObtenerEmpresaUsuario(ObjAutenticacion auth)
-		{
-			try
-			{
-				string campo_empresa = "IntEmpresaAd";
-				if (auth.app_codigo == CodigosAplicativo.HGInetAdministrativ.GetHashCode() || auth.app_codigo == CodigosAplicativo.Happgi.GetHashCode() || auth.app_codigo == CodigosAplicativo.HappgiCRM.GetHashCode() || auth.app_codigo == CodigosAplicativo.HappgiWMS.GetHashCode())
-					campo_empresa = "IntEmpresaAd";
-				else if (auth.app_codigo == CodigosAplicativo.HGInetContable.GetHashCode() || auth.app_codigo == CodigosAplicativo.HappgiContable.GetHashCode())
-					campo_empresa = "IntEmpresaCo";
-				else if (auth.app_codigo == CodigosAplicativo.HGInetNomina.GetHashCode() || auth.app_codigo == CodigosAplicativo.HappgiNomina.GetHashCode())
-					campo_empresa = "IntEmpresaNo";
-				else if (auth.app_codigo == CodigosAplicativo.HGInetPOS.GetHashCode() || auth.app_codigo == CodigosAplicativo.HappgiPos.GetHashCode())
-					campo_empresa = "IntEmpresaPo";
-
-				string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(auth.bd_servidor, auth.bd_nombre, 1, auth.bd_usuario, auth.bd_clave, 1, auth.app_usuario);
-				int empresa_usuario = Cl_FuncionesBD.GetUsuarioCampoByte(auth.app_usuario, campo_empresa, conexion_sql);
-
-				string script = "SELECT * FROM TblEmpresas Where IntIdEmpresa=" + empresa_usuario;
-				Cl_EjecutarSQL Cmd = new Cl_EjecutarSQL(1, auth.bd_servidor, auth.bd_nombre, 1, auth.bd_usuario, auth.bd_clave, auth.app_codigo, auth.app_usuario);
-
-				DataTable dt_empresa = new DataTable();
-				dt_empresa = Cmd.SelectSqlDataSet(script, "TB1").Tables[0];
-
-				return dt_empresa;
-			}
-			catch (Exception exception)
-			{
-				throw new ApplicationException(exception.Message, exception.InnerException);
-			}
-		}
 
 		/// <summary>
 		/// Crea el script de la lista de opciones disponibles para HGI ERP - Modulo Administrativo
@@ -1869,20 +1839,20 @@ namespace HGIDataMigraciones
 				script += GestionPermisoBD(23, "2310621", "Dispersión de Fondos", "UTPagos", "Ppal", -1, "Pago Electrónicos", "231062", 1, 0, "fas fa-file-invoice-dollar", "DispersionFondosAd");
 				script += GestionPermisoBD(23, "2310622", "Recaudo Empresarial", "URecaudoEmpresarial", "Ppal", 3, "Recaudo Empresarial", "231062", 1, 0);
 				script += GestionPermisoBD(23, "2310623", "Programación Pagos", "UProgramacionPagos", "Ppal", 3, "Programación de Pagos a Proveedores", "231062", 1, 1);
-				script += GestionPermisoBD(23, "231063", "Utilidades", "UGUTilidades", "Ppal", 1, "Utilidades", "23106", 0, 1, "icon-primitive-dot");
-				script += GestionPermisoBD(23, "2310631", "Generales", "UUGenerales", "Ppal", 1, "Utilidades Generales", "231063", 1, 0, "fas fa-pencil-ruler", "UtilidadesGenerales");
+				script += GestionPermisoBD(23, "231063", "Utilidades", "UGUTilidades", "Ppal", -1, "Utilidades", "23106", 0, 1, "icon-primitive-dot");
+				script += GestionPermisoBD(23, "2310631", "Generales", "UUGenerales", "Ppal", -1, "Utilidades Generales", "231063", 1, 0, "fas fa-pencil-ruler", "UtilidadesGenerales");
 				// procesos o consultas dentro de las utilidades
 				// script += ConstruirInsert(1, "23106311", "Inventario Periodos", "UInventarioPeriodos", "", 1, "Inventario Periodos", "2310631", 1, 0)
 				// script += ConstruirInsert(1, "23106312", "Cartera Periodos", "UCarteraPeriodos", "", 1, "Cartera Periodos", "2310631", 1, 0)
 				// script += ConstruirInsert(1, "23106313", "Pedidos Periodos", "UPedidosPeriodos", "Ppal", 1, "Pedidos Periodos", "2310631", 1, 0)
 				// script += ConstruirInsert(1, "23106314", "Bodega Detalle", "UBodegaDetalle", "Ppal", 1, "Bodega Detalle", "2310631", 1, 0)
-				script += GestionPermisoBD(23, "23106315", "Crea Presentación", "UCreaPresentacion", "Ppal", 1, "Crea Presentacion", "2310631", 1, 0, "icon-primitive-dot");
+				script += GestionPermisoBD(23, "23106315", "Crea Presentación", "UCreaPresentacion", "Ppal", -1, "Crea Presentacion", "2310631", 1, 0, "icon-primitive-dot");
 				// script += ConstruirInsert(1, "23106316", "QuitarDV", "UQuitarDV", "Ppal", 1, "Cartera Periodos", "2310631", 1, 0)
 				// script += ConstruirInsert(1, "23106317", "Guardar Periodos", "UGuardarPeriodos", "Ppal", 1, "Guardar Periodos", "2310631", 1, 0)
 				// script += ConstruirInsert(1, "23106318", "Abrir Periodos", "UAbrirPeriodos", "Ppal", 1, "Abrir Periodos", "2310631", 1, 0)
 				// script += ConstruirInsert(1, "23106319", "RecalculaDV", "URecalculaDV", "Ppal", 1, "RecalculaDV", "2310631", 1, 0)
-				script += GestionPermisoBD(23, "231063110", "Quita Espacios", "UQuitaEspacios", "Ppal", 1, "Quita Espacios", "2310631", 1, 0, "icon-primitive-dot");
-				script += GestionPermisoBD(23, "231063111", "Crea Lotes", "UCreaLotes", "Ppal", 1, "Crea Lotes", "2310631", 1, 0, "icon-primitive-dot");
+				script += GestionPermisoBD(23, "231063110", "Quita Espacios", "UQuitaEspacios", "Ppal", -1, "Quita Espacios", "2310631", 1, 0, "icon-primitive-dot");
+				script += GestionPermisoBD(23, "231063111", "Crea Lotes", "UCreaLotes", "Ppal", -1, "Crea Lotes", "2310631", 1, 0, "icon-primitive-dot");
 				// script += ConstruirInsert(1, "231063112", "Abrir Cajon", "UAbrirCajon", "Ppal", 1, "AbrirCajon", "2310631", 1, 0)
 				// script += ConstruirInsert(1, "231063113", "Crea Dependencias", "UCreaDependencias", "Ppal", 1, "CreaDependencias", "2310631", 1, 0)
 				// script += ConstruirInsert(1, "231063114", "Quita Espacios Bodega", "UQuitaEspaciosBodega", "Ppal", 1, "Quita Espacios Bodega", "2310631", 1, 0)
@@ -2986,6 +2956,44 @@ namespace HGIDataMigraciones
 
 		#endregion
 
+		#region Procesos Generales
+
+		/// <summary>
+		/// Obtiene los datos de la empresa autenticada del usuario según aplicativo.
+		/// </summary>
+		/// <param name="auth"></param>
+		/// <returns></returns>
+		public static DataTable ObtenerEmpresaUsuario(ObjAutenticacion auth)
+		{
+			try
+			{
+				string campo_empresa = "IntEmpresaAd";
+				if (auth.app_codigo == CodigosAplicativo.HGInetAdministrativ.GetHashCode() || auth.app_codigo == CodigosAplicativo.Happgi.GetHashCode() || auth.app_codigo == CodigosAplicativo.HappgiCRM.GetHashCode() || auth.app_codigo == CodigosAplicativo.HappgiWMS.GetHashCode())
+					campo_empresa = "IntEmpresaAd";
+				else if (auth.app_codigo == CodigosAplicativo.HGInetContable.GetHashCode() || auth.app_codigo == CodigosAplicativo.HappgiContable.GetHashCode())
+					campo_empresa = "IntEmpresaCo";
+				else if (auth.app_codigo == CodigosAplicativo.HGInetNomina.GetHashCode() || auth.app_codigo == CodigosAplicativo.HappgiNomina.GetHashCode())
+					campo_empresa = "IntEmpresaNo";
+				else if (auth.app_codigo == CodigosAplicativo.HGInetPOS.GetHashCode() || auth.app_codigo == CodigosAplicativo.HappgiPos.GetHashCode())
+					campo_empresa = "IntEmpresaPo";
+
+				string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(auth.bd_servidor, auth.bd_nombre, 1, auth.bd_usuario, auth.bd_clave, 1, auth.app_usuario);
+				int empresa_usuario = Cl_FuncionesBD.GetUsuarioCampoByte(auth.app_usuario, campo_empresa, conexion_sql);
+
+				string script = "SELECT * FROM TblEmpresas Where IntIdEmpresa=" + empresa_usuario;
+				Cl_EjecutarSQL Cmd = new Cl_EjecutarSQL(1, auth.bd_servidor, auth.bd_nombre, 1, auth.bd_usuario, auth.bd_clave, auth.app_codigo, auth.app_usuario);
+
+				DataTable dt_empresa = new DataTable();
+				dt_empresa = Cmd.SelectSqlDataSet(script, "TB1").Tables[0];
+
+				return dt_empresa;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
 		public static string GestionPermisoBD(int Aplicacion, string IdOpcion, string Descripcion, string control, string Menu, int Edicion, string ndescripcion, string OpcionPadre, int IdImagen, int IntHabAuditoria, string StrClaseCss = null, string StrUrl = null)
 		{
 			try
@@ -3088,5 +3096,8 @@ namespace HGIDataMigraciones
 				throw new ApplicationException(exception.Message, exception.InnerException);
 			}
 		}
+		
+		#endregion
+
 	}
 }
