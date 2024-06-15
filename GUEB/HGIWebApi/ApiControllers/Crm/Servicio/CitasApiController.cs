@@ -54,7 +54,7 @@ namespace HGIWebApi.ApiControllers
                 }
 
                 Objeto.StrUsuarioCreo = auth.App_Usuario;
-         
+
 
                 //Guardamos registro
                 TblCitas tabla = _ctrl.Insertar(Objeto);
@@ -113,6 +113,42 @@ namespace HGIWebApi.ApiControllers
                 };
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+
+        [JwtAuthentication]
+        [HttpPut]
+        public HttpResponseMessage ActualizarMultiple(List<TblCitas> Objeto, bool valida_permiso = true)
+        {
+            try
+            {
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Actualizar, User);
+
+                Ctrl_Citas _ctrl = new Ctrl_Citas(auth);
+
+                foreach (var item in Objeto)
+                {
+                    if (item.BitTodoDia == true)
+                    {
+                        item.DatFinal = new DateTime(item.DatFinal.Value.Year, item.DatFinal.Value.Month, item.DatFinal.Value.Day, 0, 0, 0);
+                        item.DatInicio = new DateTime(item.DatInicio.Value.Year, item.DatInicio.Value.Month, item.DatInicio.Value.Day, 0, 0, 0);
+                    }
+                    else
+                    {
+                        item.DatFinal = item.DatFinal.Value.AddHours(-5);
+                    }
+
+                    _ctrl.Actualizar(item);
+                }
+
+                return Request.CreateResponse(HttpStatusCode.OK, true);
             }
             catch (Exception e)
             {

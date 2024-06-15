@@ -437,7 +437,7 @@ namespace HGIWebApi.ApiControllers
         [JwtAuthentication]
         [HttpGet]
         [Route("api/Usuarios/ConsultarActivos")]
-        public HttpResponseMessage ConsultarActivos(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false)
+        public HttpResponseMessage ConsultarActivos(DataSourceLoadOptions loadOptions, int skip, int take, string area = null, bool valida_permiso = false)
         {
             try
             {
@@ -445,7 +445,7 @@ namespace HGIWebApi.ApiControllers
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
                 Ctrl_Usuarios _usuario = new Ctrl_Usuarios(auth);
-                var resultado = _usuario.ObtenerActivos(loadOptions);
+                var resultado = _usuario.ObtenerActivos(loadOptions, area);
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }
@@ -462,7 +462,7 @@ namespace HGIWebApi.ApiControllers
         [JwtAuthentication]
         [HttpGet]
         [Route("api/Usuarios/ConsultarActivos")]
-        public HttpResponseMessage ConsultarActivos(DataSourceLoadOptions loadOptions)
+        public HttpResponseMessage ConsultarActivos(DataSourceLoadOptions loadOptions, string area = null)
         {
             try
             {
@@ -470,7 +470,7 @@ namespace HGIWebApi.ApiControllers
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
                 Ctrl_Usuarios _usuario = new Ctrl_Usuarios(auth);
-                var resultado = _usuario.ObtenerActivos(loadOptions);
+                var resultado = _usuario.ObtenerActivos(loadOptions, area);
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }

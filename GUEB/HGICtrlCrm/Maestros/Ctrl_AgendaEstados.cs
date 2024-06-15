@@ -197,8 +197,35 @@ namespace HGICtrlCrm
                 throw new ApplicationException(e.Message, e.InnerException);
             }
         }
-		
-		/// <summary>
+
+        /// <summary>
+        /// Consulta Generica por devexpress de filtros y paginacion
+        /// </summary>
+        /// <param name="loadOptions"></param>
+        /// <returns>resultado</returns>
+        public LoadResult ObtenerListas(DataSourceLoadOptions loadOptions, string area, int tipo)
+        {
+            try
+            {
+                LoadResult resultado = new LoadResult();
+                context.Configuration.LazyLoadingEnabled = false;
+                try
+                {
+                    resultado = DataSourceLoader.Load(context.TblAgendaEstados.Where(x => x.StrIdArea.Equals(area) && x.IntTipo == tipo), loadOptions);
+                    return resultado;
+                }
+                catch (Exception e)
+                {
+                    throw new ApplicationException(e.Message, e.InnerException);
+                }
+            }
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
+        }
+
+        /// <summary>
         /// Obtiene datos por cÃ³digo
         /// </summary>
         /// <param name="codigo">cÃ³digo</param>

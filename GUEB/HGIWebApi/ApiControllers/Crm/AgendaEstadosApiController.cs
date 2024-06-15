@@ -241,7 +241,7 @@ namespace HGIWebApi.ApiControllers
 
         [JwtAuthentication]
         [HttpGet]
-        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = true)
+        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false)
         {
             try
             {
@@ -259,13 +259,50 @@ namespace HGIWebApi.ApiControllers
 
         [JwtAuthentication]
         [HttpGet]
-        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, bool valida_permiso = true)
+        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, bool valida_permiso = false)
         {
             try
             {
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
                 Ctrl_AgendaEstados _objeto = new Ctrl_AgendaEstados(auth);
                 var resultado = _objeto.Obtener(loadOptions);
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+
+        [JwtAuthentication]
+        [HttpGet]
+        public HttpResponseMessage ConsultarListas(DataSourceLoadOptions loadOptions, int skip, int take, string area, int tipo, bool valida_permiso = false)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+                Ctrl_AgendaEstados _objeto = new Ctrl_AgendaEstados(auth);
+                var resultado = _objeto.ObtenerListas(loadOptions, area, tipo);
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+
+        [JwtAuthentication]
+        [HttpGet]
+        public HttpResponseMessage ConsultarListas(DataSourceLoadOptions loadOptions, string area, int tipo, bool valida_permiso = false)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+                Ctrl_AgendaEstados _objeto = new Ctrl_AgendaEstados(auth);
+
+                var resultado = _objeto.ObtenerListas(loadOptions, area, tipo);
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }
             catch (Exception ex)

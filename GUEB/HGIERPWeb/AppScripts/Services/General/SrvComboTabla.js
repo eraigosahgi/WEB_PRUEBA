@@ -741,3 +741,192 @@ function CargarListaLookup(url, Nombre, titulo, codigo, descripcion, index) {
 	// Retornar instancia lista
 	return listaLookup;
 }
+
+function CargarListaLookupC(url, Nombre, titulo, codigo, descripcion, index) {
+
+    // Asignar valor title label campo
+    //$('#.dx-field-label').attr('title', 'value');
+
+    if (!url) {
+        var listaLookup = $('#' + Nombre).dxLookup({
+            tabIndex: index,
+            closeOnOutsideClick: true,
+            //*****************************************************************		
+            searchMode: "contains",
+            searchExpr: [codigo, descripcion],
+            //value: (cellInfo.value == undefined) ? valor : cellInfo.value,
+            valueExpr: codigo,
+            displayExpr: descripcion,
+            showPopupTitle: false,
+            placeholder: "Seleccione  " + titulo,
+            useNativeScrolling: true,
+            cancelButtonText: "Cancelar",
+            showClearButton: true,
+            onOpened: function (e) {
+                var abriendo = true;
+
+                if (e.component._customClass == undefined) {
+                    //console.log("Va a crear evento");
+                    $("#" + e.component._popupContentId + " > div.dx-lookup-search-wrapper > div > div > div.dx-texteditor-input-container > input").keyup(function (event) {
+                        //console.log("e.component._customClass: ", e.component._customClass);
+                        if (event.char == undefined) {
+                            event.char = false;
+                        } else {
+                            event.char = abriendo;
+                        }
+
+                        if (e.component._customClass != undefined) {
+
+                            if (!event.char) {
+
+                                if (event.key == "Enter") {
+                                    var indexTransaccion = $('#' + Nombre).dxLookup("instance").option().tabIndex;
+                                    $('#' + Nombre).dxLookup("instance").close();
+                                    event.char = false;
+                                }
+                            }
+                        } else {
+                            e.component._customClass = "";
+
+                        }
+                    });
+
+                } else {
+                    e.component._customClass = undefined;
+                }
+
+            },
+            onClosed: function (e) {
+                // Obtener valor seleccionado en la lista
+                let itemSeleccionado = e.component._options._optionManager._options.value;
+
+                // Validar si seleccionaron un item de la lista
+                if (itemSeleccionado) {
+                    // Enfocar el siguiente campo
+                    envia_foco_al_siguiente_campo(e.component._options._optionManager._options.tabIndex);
+
+                    return;
+                }
+
+                // Enfocar campo actual
+                envia_foco_al_siguiente_campo(e.component._options._optionManager._options.tabIndex - 1);
+            },
+            fieldTemplate: function (datos) {
+                try {
+                    return datos[descripcion]; //datos[codigo] + ' - ' +
+                } catch (e) { }
+            },
+            dropDownOptions: {
+                title: titulo,
+            },
+            itemTemplate: function (datos) {
+                try {
+                    return datos[codigo] + ' - ' + datos[descripcion];
+                } catch (e) { }
+            },
+        });
+    } else {
+        // 'IntIdentificacion';
+        //'StrNombre';
+
+        var listaLookup = $('#' + Nombre).dxLookup({
+            tabIndex: index,
+            //*****************************************************************
+            dataSource: DevExpress.data.AspNet.createStore({
+                //key: 'IdSeguridad',
+                key: codigo,
+                loadUrl: sessionStorage.getItem("RutaServicios") + url,
+                loadParams: { select: "[ '" + codigo + "','" + descripcion + "']" },
+                //loadParams: { select: "[ 'IdSeguridad','" + codigo + "','" + descripcion + "']" },
+                onBeforeSend: function (method, ajaxOptions) {
+                    ajaxOptions.data.sort = '[{"selector":' + "'" + codigo + "'" + ',"desc":false}]'
+                    ajaxOptions.headers = {
+                        'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                    };
+                }
+            }),
+            onOpened: function (e) {
+                var abriendo = true;
+
+                if (e.component._customClass == undefined) {
+                    //console.log("Va a crear evento");
+                    $("#" + e.component._popupContentId + " > div.dx-lookup-search-wrapper > div > div > div.dx-texteditor-input-container > input").keyup(function (event) {
+                        //console.log("e.component._customClass: ", e.component._customClass);
+                        if (event.char == undefined) {
+                            event.char = false;
+                        } else {
+                            event.char = abriendo;
+                        }
+
+                        if (e.component._customClass != undefined) {
+
+                            if (!event.char) {
+
+                                if (event.key == "Enter") {
+                                    var indexTransaccion = $('#' + Nombre).dxLookup("instance").option().tabIndex;
+                                    $('#' + Nombre).dxLookup("instance").close();
+                                    event.char = false;
+                                }
+                            }
+                        } else {
+                            e.component._customClass = "";
+
+                        }
+                    });
+
+                } else {
+                    e.component._customClass = undefined;
+                }
+
+            },
+            //inputAttr: {
+            //    style: "text-align:right;",
+            //},
+            // Add propiedad ID/class solo si la validación dell focus en Config no funcionó
+            closeOnOutsideClick: true,
+            //*****************************************************************		
+            searchMode: "contains",
+            searchExpr: [codigo, descripcion],
+            //value: (cellInfo.value == undefined) ? valor : cellInfo.value,
+            valueExpr: codigo,
+            displayExpr: descripcion,
+            showPopupTitle: false,
+            placeholder: "Seleccione  " + titulo,
+            useNativeScrolling: true,
+            cancelButtonText: "Cancelar",
+            showClearButton: true,
+            onClosed: function (e) {
+                // Obtener valor seleccionado en la lista
+                let itemSeleccionado = e.component._options._optionManager._options.value;
+
+                // Validar si seleccionaron un item de la lista
+                if (itemSeleccionado) {
+                    // Enfocar el siguiente campo
+                    envia_foco_al_siguiente_campo(e.component._options._optionManager._options.tabIndex);
+
+                    return;
+                }
+
+                // Enfocar campo actual
+                envia_foco_al_siguiente_campo(e.component._options._optionManager._options.tabIndex - 1);
+            },
+            fieldTemplate: function (datos) {
+                try {
+                    return datos[descripcion]; //datos[codigo] + ' - ' +
+                } catch (e) { }
+            },
+
+            dropDownOptions: {
+                title: titulo,
+            },
+            itemTemplate: function (datos) {
+                try {
+                    return datos[codigo] + ' - ' + datos[descripcion];
+                } catch (e) { }
+            },
+        });
+    }
+
+    // Retornar instancia lista
+    return listaLookup;
+}

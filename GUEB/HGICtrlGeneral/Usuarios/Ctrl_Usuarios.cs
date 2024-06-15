@@ -59,6 +59,7 @@ namespace HGICtrlGeneral.Usuarios
             {
                 var lista_usuarios = (from item in context.TblUsuarios
                                       where item.StrArea.Equals(area)
+                                      && item.IntEstadoUsuario == 1
                                       select item).ToList();
 
                 return lista_usuarios;
@@ -101,7 +102,7 @@ namespace HGICtrlGeneral.Usuarios
         /// </summary>
         /// <param name="loadOptions"></param>
         /// <returns></returns>
-        public LoadResult ObtenerActivos(DataSourceLoadOptions loadOptions)
+        public LoadResult ObtenerActivos(DataSourceLoadOptions loadOptions, string area)
         {
             try
             {
@@ -109,8 +110,22 @@ namespace HGICtrlGeneral.Usuarios
                 context.Configuration.LazyLoadingEnabled = false;
                 try
                 {
-
-                    resultado = DataSourceLoader.Load(context.TblUsuarios.Where(x => x.IntEstadoUsuario != 0), loadOptions);
+                    if (string.IsNullOrEmpty(area))
+                    {
+                        resultado = DataSourceLoader.Load(context.TblUsuarios.Where(x => x.IntEstadoUsuario != 0), loadOptions);
+                    }
+                    else
+                    {
+                        var user = this.Consultar(autenticacion.App_Usuario);
+                        if (user.OtrosUsuarios == 1)
+                        {
+                            resultado = DataSourceLoader.Load(context.TblUsuarios.Where(x => x.IntEstadoUsuario != 0 && x.StrArea.Equals(area)), loadOptions);
+                        }
+                        else
+                        {
+                            resultado = DataSourceLoader.Load(context.TblUsuarios.Where(x => x.IntEstadoUsuario != 0 && x.StrArea.Equals(area) && x.StrIdUsuario.Equals(autenticacion.App_Usuario)), loadOptions);
+                        }
+                    }
 
                     return resultado;
                 }

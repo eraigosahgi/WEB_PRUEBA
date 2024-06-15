@@ -19,6 +19,21 @@
         border-style: hidden !important;
     }
 
+    .editor_personalizado {
+        height: 28px;
+        margin-bottom: 12px;
+    }
+
+    .dx-editor-outlined.dx-texteditor-with-label.dx-invalid .dx-texteditor-label .dx-label span::after,
+    .dx-editor-outlined.dx-texteditor-with-label .dx-texteditor-label .dx-label span,
+    .dx-editor-outlined.dx-texteditor-with-label .dx-texteditor-label .dx-label span {
+        font-size: 12px;
+        margin-top: -2px;
+        top: -2px;
+        /*font-weight: bold;*/
+        color: black;
+    }
+
     /*.dx-scheduler-all-day-appointment {
         height: 25px !important
     }*/
@@ -31,41 +46,42 @@
                 <div class="row mb-1">
                     <div class="col-lg-2">
                         <div class='dx-field'>
-                            <div class='dx-field-label'>Área:</div>
-                            <div class='dx-field-value'>
-                                <div id='txt_area_citas'></div>
-                            </div>
+                            <!--<div class='dx-field-label'>Área:</div>-->
+                            <!--<div class='dx-field-value'>-->
+                            <div class="editor_personalizado" id='txt_area_citas'></div>
+                            <!--</div>-->
                         </div>
                     </div>
 
                     <div class="col-lg-2">
                         <div class='dx-field'>
-                            <div class='dx-field-label'>Agrupar Por:</div>
-                            <div class='dx-field-value'>
-                                <div id='txt_agrupar_citas'></div>
-                            </div>
+                            <!--<div class='dx-field-label'>Agrupar Por:</div>
+                            <div class='dx-field-value'>-->
+                            <div class="editor_personalizado" id='txt_agrupar_citas'></div>
+                            <!--</div>-->
                         </div>
                     </div>
 
-                    <div class="col-lg-2" style="padding-top: 4px">
+                    <div class="col-lg-2 mb-2" style="padding-top: 4px">
                         <div class='dx-field'>
                             <div id='txt_miagenda_citas'></div>
                         </div>
                     </div>
 
-                    <div class="col-lg-3 mb-2">
+                    <div class="col-lg-2">
                         <div class='dx-field' id="listaUsuariosCitas">
-                            <div class='dx-field-label'>Usuarios:</div>
-                            <div class='dx-field-value'>
-                                <div id='txt_listausuarios_citas'></div>
-                            </div>
+                            <!--<div class='dx-field-label'>Usuarios:</div>
+                            <div class='dx-field-value'>-->
+                                <div class="editor_personalizado" id='txt_listausuarios_citas'></div>
+                            <!--</div>-->
                         </div>
                     </div>
 
-                    <div class="col-lg-3">
+                    <div class="col-lg-4 mb-2">
                         <div class="row flex-nowrap justify-content-end pr-2">
-                            <div id="BtnActualizarCitas"></div>
-                            <div id="BtnImprimirCitas" class="ml-2"></div>
+                            <div id="BtnGuardarCitas" class="ml-2"></div>
+                            <div id="BtnActualizarCitas" class="ml-2"></div>
+                            <!--<div id="BtnImprimirCitas" class="ml-2"></div>-->
                         </div>
                     </div>
                 </div>

@@ -10,6 +10,10 @@ var codpermiso_Citas = "1";
 
 app.controller('ConsultaCitasController', function ConsultaCitasController($scope, $rootScope, $location, SrvCitas, SrvUsuarios, SrvAgendaEstados, SrvVinculados) {
 
+    DevExpress.config({
+        editorStylingMode: 'outlined',
+    });
+
     const usuario_actual = JSON.parse(sessionStorage.getItem("DatosUsuario"));
 
     var ValidarCitasNew = "ValidarCitasNew";
@@ -62,6 +66,9 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
     var usuarios_citas;
     var data_estados;
     var usuarios_area;
+    var data_area;
+
+    var control_cambios = [];
 
     LimpiarAgenda();
 
@@ -71,7 +78,7 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
             dataSource: [],
             currentDate: new Date(),
             currentView: 'day',
-            height: "480px",
+            //height: "480px",
             timeZone: 'America/Bogota',
             adaptivityEnabled: false,
             showAllDayPanel: false,
@@ -88,6 +95,7 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
 
     $('#txt_miagenda_citas').hide();
     $('#listaUsuariosCitas').hide();
+    $("#BtnGuardarCitas").hide();
 
     $scope.CodigoCitas;
     //Consultar Citas
@@ -120,12 +128,16 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
             }
 
         }
-        
+
 
 
         AgregarCitas = data.Ingresar;
         EditarCitas = data.Editar;
         EliminarCitas = data.Eliminar;
+
+        if (EditarCitas) {
+            $("#BtnGuardarCitas").show();
+        }
 
         Citas = data.Datos;
         usuarios_area = data.Datos_Usuarios;
@@ -498,12 +510,13 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
             ],
             currentView: (view != null || view != '') ? view : 'day',
             currentDate: (date != null) ? date : new Date(),
-            height: "480px",
+            //height: "480px",
             scrolling: {
                 mode: 'virtual',
             },
             startDateExpr: 'DatInicio',
             endDateExpr: 'DatFinal',
+            //allDayExpr: 'BitTodoDia',
             resources: [
                 {
                     fieldExpr: 'StrUsuario',
@@ -517,8 +530,8 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
                 const name = $('<div>')
                   .addClass('name')
                   .css({ backgroundColor: cellData.color })
-                  .append($('<h6 class="mt-2 ml-1">')
-                    .text(cellData.text.toUpperCase()));
+                  .append($('<h6 class="mt-2 ml-1" style="font-weight: bold;">')
+                    .text(cellData.text));
 
                 return $('<div>').append([name]);
 
@@ -530,8 +543,38 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
                 } else {
                     e.cancel = true;
                     var data = e.appointmentData;
-
                     AbrirFormNew(data)
+                }
+            },
+            onAppointmentUpdated: function (e) {
+
+                var data = e.appointmentData;
+                var originalDate = new Date(data.DatFinal);
+
+                var IndexExiste = control_cambios.findIndex(function (item) {
+                    return item.IdCita === data.IdCita;
+                });
+
+                if (data.allDay) {
+
+                    data.BitTodoDia = true;
+                    var finalDate = new Date(data.DatFinal);
+                    finalDate.setDate(finalDate.getDate() + 1);
+                    data.DatFinal = finalDate;
+
+                    if (IndexExiste !== -1) {
+                        control_cambios[IndexExiste] = data;
+                    } else {
+                        control_cambios.push(data);
+                    }
+                } else {
+                    data.BitTodoDia = false;
+                    data.DatFinal = originalDate;
+                    if (IndexExiste !== -1) {
+                        control_cambios[IndexExiste] = data;
+                    } else {
+                        control_cambios.push(data);
+                    }
                 }
             },
             onAppointmentClick: function (e) {
@@ -599,7 +642,7 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
         }).dxScheduler('instance');
     }
 
-    CargarListaLookup("api/Areas/ConsultarNew?valida_permiso=false", "txt_area_citas", "Áreas", "StrIdArea", "StrDescripcion", codpermiso_Citas);
+    CargarListaLookupC("api/Areas/ConsultarNew?valida_permiso=false", "txt_area_citas", "Áreas", "StrIdArea", "StrDescripcion", codpermiso_Citas);
     $('#txt_area_citas').dxLookup({
         tabIndex: codpermiso_Citas + 01,
         accessKey: 'Citas_Area',
@@ -608,6 +651,8 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
             showTitle: true,
             width: '250px'
         },
+        label: 'Área',
+        labelMode: 'static',
         onValueChanged: function (data) {
             // Obtener valor campo
             Datos_Citas_Areas = data.value;
@@ -626,8 +671,15 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
 
                 $('#txt_miagenda_citas').hide();
                 $('#listaUsuariosCitas').hide();
+
+                if (EditarCitas) {
+                    $("#BtnGuardarCitas").hide();
+                }
             } else {
 
+                if (EditarCitas) {
+                    $("#BtnGuardarCitas").show();
+                }
 
                 imagen_de_carga = false;
                 SrvCitas.ObtenerPorArea(Datos_Citas_Areas).then(function (datos) {
@@ -754,6 +806,8 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
             showTitle: true,
             width: '200px'
         },
+        label: 'Agrupar',
+        labelMode: 'static',
         placeholder: "",
         showClearButton: false,
         searchExpr: ["Codigo", "Descripcion"],
@@ -854,6 +908,8 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
         displayExpr: "Descripcion",
         placeholder: "",
         showClearButton: false,
+        label: 'Recursos',
+        labelMode: 'static',
         contentTemplate: function (e) {
             $dataGrid = $("<div>").dxDataGrid({
                 allowColumnResizing: true,
@@ -881,11 +937,63 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
         }
     });
 
+
+    // Botón Guardar
+    $("#BtnGuardarCitas").dxButton({
+        icon: "save",
+        text: "Guardar",
+        type: "success",
+        onClick: function (e) {
+            console.log(control_cambios)
+
+            var control_cambios_new = [];
+
+            for (var i = 0; i < control_cambios.length; i++) {
+
+                var ObjActCita = ({
+                    IdCita: control_cambios[i].IdCita,
+                    StrTercero: control_cambios[i].StrTercero,
+                    StrVinculado: control_cambios[i].StrVinculado,
+                    Oportunidad: control_cambios[i].Oportunidad,
+                    StrActividad: control_cambios[i].StrActividad,
+                    StrParametro1: control_cambios[i].StrParametro1,
+                    IntClasificacion: control_cambios[i].IntClasificacion,
+                    IntEstado: control_cambios[i].IntEstado,
+                    StrUsuario: control_cambios[i].StrUsuario,
+                    BitTodoDia: control_cambios[i].BitTodoDia,
+                    BitRecordar: control_cambios[i].BitRecordar,
+                    BitAgendar: control_cambios[i].BitAgendar,
+                    DatInicio: control_cambios[i].DatInicio,
+                    DatFinal: control_cambios[i].DatFinal,
+                    StrObservaciones: control_cambios[i].StrObservaciones
+                });
+
+                control_cambios_new.push(ObjActCita)
+            }
+        
+            if (control_cambios.length != 0) {
+                SrvCitas.EditarMultiple(control_cambios_new).then(function (resp) {
+                    control_cambios_new = [];
+                    control_cambios = [];
+
+                    DevExpress.ui.notify("Registros actualizados con éxito", 'success', 3000);
+
+                    imagen_de_carga = false;
+                    SrvCitas.ObtenerPorArea(Datos_Citas_Areas).then(function (datos) {
+                        imagen_de_carga = true;
+                        $rootScope.consultarCitas(datos, Datos_Citas_Agrupar);
+                    });
+
+                });
+            }
+
+        }
+    });
     // Botón actualizar
     $("#BtnActualizarCitas").dxButton({
         icon: "refresh",
         text: "Actualizar",
-        type: "success",
+        type: "default",
         //validationGroup: ValidarCitasOportunidadesAct,
         onClick: function (e) {
             // Validar campo vacío
@@ -899,10 +1007,9 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
                     ]
                 });
             } else {
-                imagen_de_carga = false;
-
+                //imagen_de_carga = false;
                 SrvCitas.ObtenerPorArea(Datos_Citas_Areas).then(function (datos) {
-                    imagen_de_carga = true;
+                    //imagen_de_carga = true;
                     $rootScope.consultarCitas(datos, Datos_Citas_Agrupar);
                 });
             }
@@ -1251,12 +1358,11 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
 
         Datos_Citas_FechaINew = data.DatInicio;
         Datos_Citas_FechaFNew = data.DatFinal;
-        Datos_Citas_HoraINew = data.DatInicio;
-        Datos_Citas_HoraFNew = data.DatFinal;
+        Datos_Citas_HoraINew = new Date(data.DatInicio);
+        Datos_Citas_HoraFNew = new Date(data.DatFinal);
         Datos_Citas_RecursoNew = data.StrUsuario;
 
         popup_form_new.show();
-
         hora_inicio = obtenerHora(data.DatInicio, false);
         hora_fin = obtenerHora(data.DatFinal, false);
 
@@ -1310,7 +1416,7 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
         });
 
         //Tercero
-        CargarListaLookup("api/Terceros/Obtener", "txtCitas_TerceroNew", "Terceros", "StrIdTercero", "StrNombre", codpermiso_Citas);
+        CargarListaLookupC("api/Terceros/Obtener", "txtCitas_TerceroNew", "Terceros", "StrIdTercero", "StrNombre", codpermiso_Citas);
         $("#txtCitas_TerceroNew").dxLookup({
             value: null,
             placeholder: "",
@@ -1564,7 +1670,7 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
         });
 
         //Oportunidad
-        CargarListaLookup("api/Oportunidades/ConsultarNew?valida_permiso=false", "txtCitas_OportunidadNew", "Oportunidades", "IdOportunidad", "Nombre", codpermiso_Citas);
+        CargarListaLookupC("api/Oportunidades/ConsultarNew?valida_permiso=false", "txtCitas_OportunidadNew", "Oportunidades", "IdOportunidad", "Nombre", codpermiso_Citas);
         $("#txtCitas_OportunidadNew").dxLookup({
             value: '0',
             placeholder: "",
@@ -1601,7 +1707,7 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
         });
 
         //Actividad
-        CargarListaLookup("api/Actividades/ConsultarNew?valida_permiso=false", "txtCitas_ActividadNew", "Actividades", "StrIdActividad", "StrDescripcion", codpermiso_Citas);
+        CargarListaLookupC("api/Actividades/ConsultarNew?valida_permiso=false", "txtCitas_ActividadNew", "Actividades", "StrIdActividad", "StrDescripcion", codpermiso_Citas);
         $("#txtCitas_ActividadNew").dxLookup({
             value: '0',
             placeholder: "",
@@ -1638,7 +1744,7 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
         });
 
         //CRM Parametro 3
-        CargarListaLookup("api/CrmParametro3/ConsultarNew?valida_permiso=false", "txtCitas_Parametro3CrmNew", "Parametro 3 Crm", "StrIdParametro", "StrDescripcion", codpermiso_Citas);
+        CargarListaLookupC("api/CrmParametro3/ConsultarNew?valida_permiso=false", "txtCitas_Parametro3CrmNew", "Parametro 3 Crm", "StrIdParametro", "StrDescripcion", codpermiso_Citas);
         $("#txtCitas_Parametro3CrmNew").dxLookup({
             value: '0',
             placeholder: "",
@@ -1743,7 +1849,7 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
         });
 
         //Categorias
-        CargarListaLookup("", "txtCitas_ClasificarNew", "Categoría", "IntCodigo", "StrNombre", codpermiso_Citas);
+        CargarListaLookupC("api/AgendaEstados/ConsultarListas?area=" + Datos_Citas_Areas + "&tipo=1", "txtCitas_ClasificarNew", "Categoría", "IntCodigo", "StrNombre", codpermiso_Citas);
         $("#txtCitas_ClasificarNew").dxLookup({
             value: 0,
             placeholder: "",
@@ -1756,30 +1862,6 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
                 var index = Number($("#txtCitas_ClasificarNew").dxLookup("instance").option().tabIndex);
                 envia_foco_al_siguiente_campo(index)
             },
-            valueExpr: 'IntCodigo',
-            displayExpr: 'StrNombre',
-            dataSource: DevExpress.data.AspNet.createStore({
-                key: 'IdSeguridad',
-                loadUrl: sessionStorage.getItem("RutaServicios") + '/api/AgendaEstados/ConsultarNew?valida_permiso=false',
-                onBeforeSend: function (method, ajaxOptions) {
-
-                    ajaxOptions.data.sort = "[{ 'selector': 'IntCodigo', 'desc': false }]";
-
-                    var filtros = [];
-
-                    filtros.push(["IntTipo", "=", 1]);
-
-                    filtros.push("and");
-
-                    filtros.push(["StrIdArea", "=", Datos_Citas_Areas]);
-
-                    ajaxOptions.data.filter = JSON.stringify(filtros);
-
-                    ajaxOptions.headers = {
-                        'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-                    };
-                }
-            }),
             onValueChanged: function (data) {
                 // Obtener valor campo
                 Datos_Citas_ClasificarNew = data.value;
@@ -1826,7 +1908,7 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
         });
 
         //Estado
-        CargarListaLookup("", "txtCitas_EstadoNew", "Estado", "IntCodigo", "StrNombre", codpermiso_Citas);
+        CargarListaLookupC("api/AgendaEstados/ConsultarListas?area=" + Datos_Citas_Areas + "&tipo=2", "txtCitas_EstadoNew", "Estado", "IntCodigo", "StrNombre", codpermiso_Citas);
         $("#txtCitas_EstadoNew").dxLookup({
             value: 0,
             placeholder: "",
@@ -1839,30 +1921,6 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
                 var index = Number($("#txtCitas_EstadoNew").dxLookup("instance").option().tabIndex);
                 envia_foco_al_siguiente_campo(index)
             },
-            valueExpr: 'IntCodigo',
-            displayExpr: 'StrNombre',
-            dataSource: DevExpress.data.AspNet.createStore({
-                key: 'IdSeguridad',
-                loadUrl: sessionStorage.getItem("RutaServicios") + '/api/AgendaEstados/ConsultarNew?valida_permiso=false',
-                onBeforeSend: function (method, ajaxOptions) {
-
-                    ajaxOptions.data.sort = "[{ 'selector': 'IntCodigo', 'desc': false }]";
-
-                    var filtros = [];
-
-                    filtros.push(["IntTipo", "=", 2]);
-
-                    filtros.push("and");
-
-                    filtros.push(["StrIdArea", "=", Datos_Citas_Areas]);
-
-                    ajaxOptions.data.filter = JSON.stringify(filtros);
-
-                    ajaxOptions.headers = {
-                        'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-                    };
-                }
-            }),
             onValueChanged: function (data) {
                 // Obtener valor campo
                 Datos_Citas_EstadoNew = data.value;
@@ -1909,7 +1967,7 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
         });
 
         //Recurso
-        CargarListaLookup("api/Usuarios/ConsultarActivos", "txtCitas_RecursoNew", "Recursos", "StrIdUsuario", "StrNombre", codpermiso_Citas);
+        CargarListaLookupC("api/Usuarios/ConsultarActivos?area=" + Datos_Citas_Areas, "txtCitas_RecursoNew", "Recursos", "StrIdUsuario", "StrNombre", codpermiso_Citas);
         $("#txtCitas_RecursoNew").dxLookup({
             value: Datos_Citas_RecursoNew,
             placeholder: "",
@@ -2047,13 +2105,17 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
             }
         });
 
-
         //Validacion para ocultar los campos de hora
-        if (hora_inicio == "00:00" && hora_fin == "00:00") {
+        if ((hora_inicio == "00:00" && hora_fin == "00:00") || data.BitTodoDia == true) {
 
             $("#New_HoraI").hide();
             $("#New_HoraF").hide();
 
+            //Fecha Final
+            $('#txtCitas_FechaFNew').dxDateBox({
+                value: new Date(Datos_Citas_FechaINew).setDate(new Date(Datos_Citas_FechaINew).getDate() + 1),
+                type: "date",
+            });
         } else {
             $("#New_HoraI").show();
             $("#New_HoraF").show();
@@ -2069,8 +2131,17 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
         $('#txtCitas_HoraINew').dxDateBox({
             tabIndex: (hora_inicio == "00:00" && hora_fin == "00:00") ? -1 : (codpermiso_Citas + 32),
             visible: (hora_inicio == "00:00" && hora_fin == "00:00") ? false : true,
-            value: Datos_Citas_HoraINew,
-            type: "time",
+            value: new Date(
+                Datos_Citas_HoraINew.getFullYear(),
+                Datos_Citas_HoraINew.getMonth(),
+                Datos_Citas_HoraINew.getDate(),
+                Datos_Citas_HoraINew.getHours(),
+                Datos_Citas_HoraINew.getMinutes()
+            ),
+            interval: 15,
+            min: new Date(Datos_Citas_HoraINew.getFullYear(), Datos_Citas_HoraINew.getMonth(), Datos_Citas_HoraINew.getDate(), obtenerDate(data_area.DatHoraInicio, 4), obtenerDate(data_area.DatHoraInicio, 5)),
+            max: new Date(Datos_Citas_HoraINew.getFullYear(), Datos_Citas_HoraINew.getMonth(), Datos_Citas_HoraINew.getDate(), obtenerDate(data_area.DatHoraFinal, 4), obtenerDate(data_area.DatHoraFinal, 5)),
+            type: 'time',
             displayFormat: "HH:mm a",
             onClosed: function (re) {
                 var index = Number($("#txtCitas_HoraINew").dxDateBox("instance").option().tabIndex);
@@ -2103,7 +2174,16 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
         $('#txtCitas_HoraFNew').dxDateBox({
             tabIndex: (hora_inicio == "00:00" && hora_fin == "00:00") ? -1 : (codpermiso_Citas + 33),
             visible: (hora_inicio == "00:00" && hora_fin == "00:00") ? false : true,
-            value: Datos_Citas_HoraFNew,
+            value: new Date(
+                Datos_Citas_HoraFNew.getFullYear(),
+                Datos_Citas_HoraFNew.getMonth(),
+                Datos_Citas_HoraFNew.getDate(),
+                Datos_Citas_HoraFNew.getHours(),
+                Datos_Citas_HoraFNew.getMinutes()
+            ),
+            interval: 15,
+            min: new Date(Datos_Citas_HoraFNew.getFullYear(), Datos_Citas_HoraFNew.getMonth(), Datos_Citas_HoraFNew.getDate(), obtenerDate(data_area.DatHoraInicio, 4), obtenerDate(data_area.DatHoraInicio, 5)),
+            max: new Date(Datos_Citas_HoraFNew.getFullYear(), Datos_Citas_HoraFNew.getMonth(), Datos_Citas_HoraFNew.getDate(), obtenerDate(data_area.DatHoraFinal, 4), obtenerDate(data_area.DatHoraFinal, 5)),
             type: "time",
             displayFormat: "HH:mm a",
             onClosed: function (re) {
@@ -2208,9 +2288,11 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
         Datos_Citas_RecursoAct = data.StrUsuario;
         Datos_Citas_AllDayAct = data.BitTodoDia;
         Datos_Citas_RecordarAct = data.BitRecordar;
-        Datos_Citas_HoraIAct = data.DatInicio;
-        Datos_Citas_HoraFAct = data.DatFinal;
+        Datos_Citas_HoraIAct = new Date(data.DatInicio);
+        Datos_Citas_HoraFAct = new Date(data.DatFinal);
         Datos_Citas_ObservacionesAct = data.StrObservaciones;
+
+        console.log(data.StrUsuario)
 
         popup_form_act.show();
 
@@ -2267,7 +2349,7 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
         });
 
         //Tercero
-        CargarListaLookup("api/Terceros/Obtener", "txtCitas_TerceroAct", "Terceros", "StrIdTercero", "StrNombre", codpermiso_Citas);
+        CargarListaLookupC("api/Terceros/Obtener", "txtCitas_TerceroAct", "Terceros", "StrIdTercero", "StrNombre", codpermiso_Citas);
         $("#txtCitas_TerceroAct").dxLookup({
             value: data.StrTercero,
             placeholder: "",
@@ -2577,7 +2659,7 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
         });
 
         //Oportunidad
-        CargarListaLookup("api/Oportunidades/ConsultarNew?valida_permiso=false", "txtCitas_OportunidadAct", "Oportunidades", "IdOportunidad", "Nombre", codpermiso_Citas);
+        CargarListaLookupC("api/Oportunidades/ConsultarNew?valida_permiso=false", "txtCitas_OportunidadAct", "Oportunidades", "IdOportunidad", "Nombre", codpermiso_Citas);
         $("#txtCitas_OportunidadAct").dxLookup({
             value: data.Oportunidad,
             placeholder: "",
@@ -2614,7 +2696,7 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
         });
 
         //Actividad
-        CargarListaLookup("api/Actividades/ConsultarNew?valida_permiso=false", "txtCitas_ActividadAct", "Actividades", "StrIdActividad", "StrDescripcion", codpermiso_Citas);
+        CargarListaLookupC("api/Actividades/ConsultarNew?valida_permiso=false", "txtCitas_ActividadAct", "Actividades", "StrIdActividad", "StrDescripcion", codpermiso_Citas);
         $("#txtCitas_ActividadAct").dxLookup({
             value: data.StrActividad,
             placeholder: "",
@@ -2651,7 +2733,7 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
         });
 
         //CRM Parametro 3
-        CargarListaLookup("api/CrmParametro3/ConsultarNew?valida_permiso=false", "txtCitas_Parametro3CrmAct", "Parametro 3 Crm", "StrIdParametro", "StrDescripcion", codpermiso_Citas);
+        CargarListaLookupC("api/CrmParametro3/ConsultarNew?valida_permiso=false", "txtCitas_Parametro3CrmAct", "Parametro 3 Crm", "StrIdParametro", "StrDescripcion", codpermiso_Citas);
         $("#txtCitas_Parametro3CrmAct").dxLookup({
             value: data.StrParametro1,
             placeholder: "",
@@ -2756,7 +2838,7 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
         });
 
         //Categorias
-        CargarListaLookup("", "txtCitas_ClasificarAct", "Categorías", "IntCodigo", "StrNombre", codpermiso_Citas);
+        CargarListaLookupC("api/AgendaEstados/ConsultarListas?area=" + Datos_Citas_Areas + "&tipo=1", "txtCitas_ClasificarAct", "Categorías", "IntCodigo", "StrNombre", codpermiso_Citas);
         $("#txtCitas_ClasificarAct").dxLookup({
             value: data.IntClasificacion,
             placeholder: "",
@@ -2768,31 +2850,7 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
             onClosed: function (re) {
                 var index = Number($("#txtCitas_ClasificarAct").dxLookup("instance").option().tabIndex);
                 envia_foco_al_siguiente_campo(index)
-            },
-            valueExpr: 'IntCodigo',
-            displayExpr: 'StrNombre',
-            dataSource: DevExpress.data.AspNet.createStore({
-                key: 'IdSeguridad',
-                loadUrl: sessionStorage.getItem("RutaServicios") + '/api/AgendaEstados/ConsultarNew?valida_permiso=false',
-                onBeforeSend: function (method, ajaxOptions) {
-
-                    ajaxOptions.data.sort = "[{ 'selector': 'IntCodigo', 'desc': false }]";
-
-                    var filtros = [];
-
-                    filtros.push(["IntTipo", "=", 1]);
-
-                    filtros.push("and");
-
-                    filtros.push(["StrIdArea", "=", Datos_Citas_Areas]);
-
-                    ajaxOptions.data.filter = JSON.stringify(filtros);
-
-                    ajaxOptions.headers = {
-                        'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-                    };
-                }
-            }),
+            },      
             onValueChanged: function (e) {
                 // Obtener valor campo
                 Datos_Citas_ClasificarAct = e.value;
@@ -2812,17 +2870,6 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
                     lookupInstance.validate();
                 }
             },
-            //fieldTemplate(item) {
-            //    if (!item) {
-            //        return '';
-            //    } else {
-
-            //        var color_c = data_estados.find(color => color.Tipo == 1 && color.Codigo == item.IntCodigo);
-            //        var color_categoria = (color_c == undefined) ? ("gray") : (color_c.Color);
-
-            //        return `<div class='d-inline-flex justify-content-center align-items-center'><div style='height: 10px; width: 10px; line-height: 20px; background-color: ${color_categoria};'></div><div style="padding-left: 5px;"> - ${item.StrNombre}</div>`;
-            //    }
-            //},
             itemTemplate: function (template) {
 
                 var descripcion = template.StrNombre;
@@ -2839,7 +2886,7 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
         });
 
         //Estado
-        CargarListaLookup("", "txtCitas_EstadoAct", "Estados", "IntCodigo", "StrNombre", codpermiso_Citas);
+        CargarListaLookupC("api/AgendaEstados/ConsultarListas?area=" + Datos_Citas_Areas + "&tipo=2", "txtCitas_EstadoAct", "Estados", "IntCodigo", "StrNombre", codpermiso_Citas);
         $("#txtCitas_EstadoAct").dxLookup({
             value: data.IntEstado,
             placeholder: "",
@@ -2852,30 +2899,6 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
                 var index = Number($("#txtCitas_EstadoAct").dxLookup("instance").option().tabIndex);
                 envia_foco_al_siguiente_campo(index)
             },
-            valueExpr: 'IntCodigo',
-            displayExpr: 'StrNombre',
-            dataSource: DevExpress.data.AspNet.createStore({
-                key: 'IdSeguridad',
-                loadUrl: sessionStorage.getItem("RutaServicios") + '/api/AgendaEstados/ConsultarNew?valida_permiso=false',
-                onBeforeSend: function (method, ajaxOptions) {
-
-                    ajaxOptions.data.sort = "[{ 'selector': 'IntCodigo', 'desc': false }]";
-
-                    var filtros = [];
-
-                    filtros.push(["IntTipo", "=", 2]);
-
-                    filtros.push("and");
-
-                    filtros.push(["StrIdArea", "=", Datos_Citas_Areas]);
-
-                    ajaxOptions.data.filter = JSON.stringify(filtros);
-
-                    ajaxOptions.headers = {
-                        'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-                    };
-                }
-            }),
             onValueChanged: function (e) {
                 // Obtener valor campo
                 Datos_Citas_EstadoAct = e.value;
@@ -2895,17 +2918,6 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
                     lookupInstance.validate();
                 }
             },
-            //fieldTemplate(item) {
-            //    if (!item) {
-            //        return '';
-            //    } else {
-
-            //        var color_e = data_estados.find(color => color.Tipo == 2 && color.Codigo == item.IntCodigo);
-            //        var color_estado = (color_e == undefined) ? ("gray") : (color_e.Color);
-
-            //        return `<div class='d-inline-flex justify-content-center align-items-center'><div style='height: 10px; width: 10px; line-height: 20px; background-color: ${color_estado};'></div><div style="padding-left: 5px;"> - ${item.StrNombre}</div>`;
-            //    }
-            //},
             itemTemplate: function (template) {
 
                 var descripcion = template.StrNombre;
@@ -2922,15 +2934,29 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
         });
 
         //Recurso
-        CargarListaLookup("api/Usuarios/ConsultarActivos", "txtCitas_RecursoAct", "Recursos", "StrIdUsuario", "StrNombre", codpermiso_Citas);
+        CargarListaLookupC("api/Usuarios/ConsultarActivos?area=" + Datos_Citas_Areas, "txtCitas_RecursoAct", "Recursos", "StrIdUsuario", "StrNombre", codpermiso_Citas);
         $("#txtCitas_RecursoAct").dxLookup({
-            value: data.StrUsuario,
+            value: data.StrUsuario.toString(),
             placeholder: "",
             tabIndex: codpermiso_Citas + 69,
             dropDownOptions: {
                 hideOnOutsideClick: true,
                 showTitle: true,
             },
+            //valueExpr: 'StrIdUsuario',
+            //displayExpr: 'StrNombre',
+            //dataSource: DevExpress.data.AspNet.createStore({
+            //    key: 'StrIdUsuario',
+            //    loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Usuarios/ConsultarActivos',
+            //    onBeforeSend: function (method, ajaxOptions) {
+
+            //        ajaxOptions.data.filter = "['StrArea','" + Datos_Citas_Areas + "']";
+
+            //        ajaxOptions.headers = {
+            //            'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+            //        };
+            //    }
+            //}),
             onClosed: function (re) {
                 var index = Number($("#txtCitas_RecursoAct").dxLookup("instance").option().tabIndex);
                 envia_foco_al_siguiente_campo(index)
@@ -3055,22 +3081,56 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
             }
         });
 
-
         //Validacion para ocultar los campos de hora
-        if (hora_inicio == "00:00" && hora_fin == "00:00") {
+        if ((hora_inicio == "00:00" && hora_fin == "00:00") || data.BitTodoDia == true) {
+
             $("#Act_HoraI").hide();
             $("#Act_HoraF").hide();
+
+            //Hora Inicio
+            $('#txtCitas_HoraIAct').hide();
+
+            //Hora Final
+            $('#txtCitas_HoraFAct').hide();
+
+            //Fecha Final
+            $('#txtCitas_FechaFAct').dxDateBox({
+                value: new Date(Datos_Citas_FechaIAct).setDate(new Date(Datos_Citas_FechaIAct).getDate() + 1),
+                type: "date",
+            });
+
         } else {
             $("#Act_HoraI").show();
             $("#Act_HoraF").show();
+
+            //Hora Inicio
+            $('#txtCitas_HoraIAct').show();
+
+            //Hora Final
+            $('#txtCitas_HoraFAct').show();
+
+            //Fecha Final
+            $('#txtCitas_FechaFAct').dxDateBox({
+                value: Datos_Citas_FechaIAct,
+                type: "date",
+            });
         }
 
         //Hora inicial
         $('#txtCitas_HoraIAct').dxDateBox({
             visible: (hora_inicio == "00:00" && hora_fin == "00:00") ? false : true,
             tabIndex: (hora_inicio == "00:00" && hora_fin == "00:00") ? -1 : (codpermiso_Citas + 72),
-            value: Datos_Citas_HoraIAct,
             type: "time",
+            value: new Date(
+                Datos_Citas_HoraIAct.getFullYear(),
+                Datos_Citas_HoraIAct.getMonth(),
+                Datos_Citas_HoraIAct.getDate(),
+                Datos_Citas_HoraIAct.getHours(),
+                Datos_Citas_HoraIAct.getMinutes()
+            ),
+            interval: 15,
+            min: new Date(Datos_Citas_HoraIAct.getFullYear(), Datos_Citas_HoraIAct.getMonth(), Datos_Citas_HoraIAct.getDate(), obtenerDate(data_area.DatHoraInicio, 4), obtenerDate(data_area.DatHoraInicio, 5)),
+            max: new Date(Datos_Citas_HoraIAct.getFullYear(), Datos_Citas_HoraIAct.getMonth(), Datos_Citas_HoraIAct.getDate(), obtenerDate(data_area.DatHoraFinal, 4), obtenerDate(data_area.DatHoraFinal, 5)),
             displayFormat: "HH:mm a",
             onValueChanged: function (e) {
                 // Obtener valor campo
@@ -3099,8 +3159,17 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
         $('#txtCitas_HoraFAct').dxDateBox({
             visible: (hora_inicio == "00:00" && hora_fin == "00:00") ? false : true,
             tabIndex: (hora_inicio == "00:00" && hora_fin == "00:00") ? -1 : (codpermiso_Citas + 73),
-            value: Datos_Citas_HoraFAct,
             type: "time",
+            value: new Date(
+                Datos_Citas_HoraFAct.getFullYear(),
+                Datos_Citas_HoraFAct.getMonth(),
+                Datos_Citas_HoraFAct.getDate(),
+                Datos_Citas_HoraFAct.getHours(),
+                Datos_Citas_HoraFAct.getMinutes()
+            ),
+            interval: 15,
+            min: new Date(Datos_Citas_HoraFAct.getFullYear(), Datos_Citas_HoraFAct.getMonth(), Datos_Citas_HoraFAct.getDate(), obtenerDate(data_area.DatHoraInicio, 4), obtenerDate(data_area.DatHoraInicio, 5)),
+            max: new Date(Datos_Citas_HoraFAct.getFullYear(), Datos_Citas_HoraFAct.getMonth(), Datos_Citas_HoraFAct.getDate(), obtenerDate(data_area.DatHoraFinal, 4), obtenerDate(data_area.DatHoraFinal, 5)),
             displayFormat: "HH:mm a",
             onValueChanged: function (e) {
                 // Obtener valor campo
@@ -3276,6 +3345,33 @@ function obtenerHora(Fecha, solo_hora) {
         var resul = (hora < 10 ? '0' + hora : hora);
     } else {
         var resul = (hora < 10 ? '0' + hora : hora) + ':' + (minutos < 10 ? '0' + minutos : minutos);
+    }
+
+    return resul;
+}
+
+
+function obtenerDate(Fecha, tipo) {
+
+    var fechaObjeto = new Date(Fecha);
+    var resul;
+
+    switch (tipo) {
+        case 1:
+            resul = fechaObjeto.getFullYear();
+            break;
+        case 2:
+            resul = fechaObjeto.getMonth();
+            break;
+        case 3:
+            resul = fechaObjeto.getDate();
+            break;
+        case 4:
+            resul = fechaObjeto.getHours();
+            break;
+        case 5:
+            resul = fechaObjeto.getMinutes();
+            break;
     }
 
     return resul;

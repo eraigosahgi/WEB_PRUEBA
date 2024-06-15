@@ -53,6 +53,18 @@ app.service('SrvCitas', function ($http, $location, $q) {
         });
     }
 
+    // Actualizar Multiples Citas
+    this.EditarMultiple = function (datos) {
+        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Citas/ActualizarMultiple', data: datos, method: 'Put' }).then(function (response) {
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
+
+
+
     // Eliminar Citas
     this.Eliminar = function (datos) {
         return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Citas/Eliminar?codigo_ctrl=' + datos, method: 'DELETE' }).then(function (response) {
