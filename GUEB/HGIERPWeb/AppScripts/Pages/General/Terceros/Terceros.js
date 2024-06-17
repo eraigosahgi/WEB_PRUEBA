@@ -3608,25 +3608,54 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 	        onRowInserting: function (e) {
 	            $("#gridTercerosVinculados").dxDataGrid({ focusedRowKey: "" });
 	            DevExpress.ui.notify("Registro guardado", 'success', 3000);
+
+	            if (e.data.IntEstado != true) {
+	                e.data.IntEstado = 0;
+	            } else {
+	                e.data.IntEstado = 1;
+	            }
 	        },
 
 	        //Actualizar
 	        onRowUpdating: function (e) {
 	            DevExpress.ui.notify("Registro actualizado", 'success', 3000);
+                if (e.newData.IntEstado != undefined) {
+                        if (e.newData.IntEstado != true) {
+                            e.newData.IntEstado = 0;
+                        } else {
+                            e.newData.IntEstado = 1;
+                        }
+                    }
 	        },
 
 	        //Eliminar
 	        onRowRemoved: function (e) {
 	            DevExpress.ui.notify("Registro eliminado con éxito", 'success', 3000);
+	            var rows = $('#gridTercerosVinculados').dxDataGrid('instance').getVisibleRows();
+	            if (rows.length == 0) {
+	                $('#gridTercerosVinculados').dxDataGrid('instance').addRow();
+	            }
 	        },
 
 	        onInitNewRow: function (e) {
-	            e.data.StrBodega = "0";
-	            e.data.StrZona = txt_hgi_Ciudad;
-	            e.data.StrSector = txt_hgi_Sector;
-	            e.data.StrBarrio = txt_hgi_Barrio;
-	            e.data.StrVendedor = txt_hgi_Vendedor;
-	            e.data.IntTipoTercero = txt_hgi_TipoTercero;
+	            var rows = $('#gridTercerosVinculados').dxDataGrid('instance').getVisibleRows();
+                if (rows.length == 0) {
+                    e.data = {
+                        IntIdVinculado: 0,
+                        StrNombre: "Dependencia",
+                        StrBodega: "0",
+                        StrZona: "0",
+                        StrSector: txt_hgi_Sector,
+                        StrBarrio: txt_hgi_Barrio,
+                        StrVendedor: txt_hgi_Vendedor,
+                        IntTipoTercero: txt_hgi_TipoTercero,
+                        IntEstado: true
+                    }
+                    
+                    setTimeout(function () {
+                        $('#gridTercerosVinculados').dxDataGrid('instance').saveEditData()
+                    }, 200);
+                }
 	        },
 
 	        onToolbarPreparing: function (e) {
@@ -3748,7 +3777,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                             },
                         }),
                         valueExpr: 'IntIdBodega',
-                        displayExpr: 'IntIdBodega',
+                        displayExpr: 'StrBodega',
                         searchExpr: ['IntIdBodega', 'StrBodega']
                     },
                     validationRules: [
@@ -3781,7 +3810,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                             },
                         }),
                         valueExpr: 'StrIdZona',
-                        displayExpr: 'StrIdZona',
+                        displayExpr: 'StrDescripcion',
                         searchExpr: ['StrIdZona', 'StrDescripcion']
                     },
                     validationRules: [
@@ -3810,7 +3839,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                             },
                         }),
                         valueExpr: 'StrIdSector',
-                        displayExpr: 'StrIdSector',
+                        displayExpr: 'StrDescripcion',
                         searchExpr: ['StrIdSector', 'StrDescripcion']
                     },
                     validationRules: [
@@ -3839,7 +3868,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                             },
                         }),
                         valueExpr: 'StrIdBarrio',
-                        displayExpr: 'StrIdBarrio',
+                        displayExpr: 'StrDescripcion',
                         searchExpr: ['StrIdBarrio', 'StrDescripcion']
                     },
                     validationRules: [
@@ -3868,7 +3897,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                             },
                         }),
                         valueExpr: 'StrIdVendedor',
-                        displayExpr: 'StrIdVendedor',
+                        displayExpr: 'StrNombre',
                         searchExpr: ['StrIdVendedor', 'StrNombre']
                     },
                     validationRules: [
@@ -3926,7 +3955,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                             },
                         }),
                         valueExpr: 'IntIdTipoTercero',
-                        displayExpr: 'IntIdTipoTercero',
+                        displayExpr: 'StrDescripcion',
                         searchExpr: ['IntIdTipoTercero', 'StrDescripcion']
                     },
                     validationRules: [
@@ -3941,13 +3970,9 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                 {
                     caption: 'Estado',
                     dataField: 'IntEstado',
+                    dataType: 'boolean',
+                    value: 0,
                     width: 80,
-                    validationRules: [
-                        {
-                            type: 'required',
-                            message: 'Este campo es requerido.'
-                        }
-                    ],
                 }
 	        ]
 	    });
