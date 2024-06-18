@@ -102,11 +102,31 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
     $rootScope.consultarCitas = function (data, agrupacion) {
     
         const holidays = data.Festivos;
+        let diasSeleccionados = getSelectedDays(data.Datos_Area.IntDiasLaborales);
 
         function isHoliday(date) {
             date = new Date(date).toLocaleDateString();
             const isHoliday = holidays.some(holiday => new Date(holiday.DatFecha).toLocaleDateString() == date);
             return isHoliday;
+        }
+
+        function getSelectedDays(IntDiasLaborales) {
+            const days = [1, 2, 3, 4, 5, 6, 0];
+            let selectedDays = [];
+
+            for (let i = 0; i < days.length; i++) {
+                if (IntDiasLaborales & (1 << (i + 1))) {
+                    selectedDays.push(days[i]);
+                }
+            }
+
+            return selectedDays;
+        }
+
+
+        function isWorkday(day) {
+            const isWorkday = diasSeleccionados.some(x => x == day);
+            return !isWorkday;
         }
 
         var view = $('#AgendaCitas').dxScheduler('instance').option().currentView;
@@ -281,14 +301,29 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
                     },
                 },
                 {
-                    type: 'workWeek',
+                    type: 'week',
                     name: 'Semana Laboral',
-                    workWeek: [1, 2],
                     startDayHour: hora_inicio,
                     endDayHour: hora_fin,
                     groups: (agrupacion == 0) ? [] : ['StrUsuario'],
                     groupByDate: (agrupacion == 1) ? true : false,
                     groupOrientation: (agrupacion == 1) ? 'vertical' : 'horizontal',
+                    dataCellTemplate(itemData, itemIndex, itemElement) {
+
+                        const date = itemData.startDate;
+                        const element = $('<div />');
+                        const day = date.getDay();
+
+                        if (isHoliday(date) && data_area.BitCargarFestivos) {
+                            element.addClass('disable-date');
+                        } else {
+                            if (isWorkday(day)) {
+                                element.addClass('disable-date-work');
+                            }
+                        }
+
+                        return itemElement.append(element);
+                    },
                     appointmentTemplate: function (itemData, index, container) {
                         if (agrupacion != 2) {
                             var $container = $(container);
@@ -967,7 +1002,6 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
         text: "Guardar",
         type: "success",
         onClick: function (e) {
-            console.log(control_cambios)
 
             var control_cambios_new = [];
 
@@ -2314,8 +2348,6 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
         Datos_Citas_HoraIAct = new Date(data.DatInicio);
         Datos_Citas_HoraFAct = new Date(data.DatFinal);
         Datos_Citas_ObservacionesAct = data.StrObservaciones;
-
-        console.log(data.StrUsuario)
 
         popup_form_act.show();
 
