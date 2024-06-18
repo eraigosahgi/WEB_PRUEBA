@@ -20,6 +20,7 @@ using System.Web.Http;
 using WebApi.Jwt.Filters;
 using System.Net.Http.Formatting;
 using HGICtrlCrm;
+using HGICtrlNomina.Maestros;
 
 namespace HGIWebApi.ApiControllers
 {
@@ -318,6 +319,17 @@ namespace HGIWebApi.ApiControllers
                 Ctrl_Usuarios _users = new Ctrl_Usuarios(auth);
                 Ctrl_Areas _areas = new Ctrl_Areas(auth);
                 Ctrl_AgendaEstados _estados = new Ctrl_AgendaEstados(auth);
+                Ctrl_Festivos _festivos = new Ctrl_Festivos(auth);
+
+                List<TblFestivos> festivos = _festivos.Consultar();
+
+                object holidays;
+
+                holidays = festivos.Select(e => new
+                {
+                    e.DatFecha,
+                    e.StrDescripcion,
+                });
 
                 var usuario = _users.ConsultarUsuarioArea(auth.App_Usuario, area);
                 short muestra_usuarios = _users.Consultar(auth.App_Usuario).OtrosUsuarios;
@@ -388,6 +400,7 @@ namespace HGIWebApi.ApiControllers
                     Datos_Usuarios = Data_Usuarios,
                     Datos_Area = Data_Area,
                     Datos_Estados = Data_Estado,
+                    Festivos = holidays,
                     Datos = Convertir(datos),
                 };
 

@@ -100,6 +100,14 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
     $scope.CodigoCitas;
     //Consultar Citas
     $rootScope.consultarCitas = function (data, agrupacion) {
+    
+        const holidays = data.Festivos;
+
+        function isHoliday(date) {
+            date = new Date(date).toLocaleDateString();
+            const isHoliday = holidays.some(holiday => new Date(holiday.DatFecha).toLocaleDateString() == date);
+            return isHoliday;
+        }
 
         var view = $('#AgendaCitas').dxScheduler('instance').option().currentView;
         var date = $('#AgendaCitas').dxScheduler('instance').option().currentDate;
@@ -128,8 +136,6 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
             }
 
         }
-
-
 
         AgregarCitas = data.Ingresar;
         EditarCitas = data.Editar;
@@ -526,6 +532,22 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
                     useColorAsDefault: true,
                 },
             ],
+            dataCellTemplate(itemData, itemIndex, itemElement) {
+                const date = itemData.startDate;
+                const element = $('<div />');
+
+                if (isHoliday(date) && data_area.BitCargarFestivos) {
+                    element.addClass('disable-date');
+                }
+
+                const isMonth = this.option('currentView') === 'month';
+                if (isMonth) {
+                    element.text(date.getDate());
+                    element.addClass('dx-scheduler-date-table-cell-text');
+                }
+
+                return itemElement.append(element);
+            },
             resourceCellTemplate(cellData) {
                 const name = $('<div>')
                   .addClass('name')
@@ -641,6 +663,7 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
             },
         }).dxScheduler('instance');
     }
+
 
     CargarListaLookupC("api/Areas/ConsultarNew?valida_permiso=false", "txt_area_citas", "Áreas", "StrIdArea", "StrDescripcion", codpermiso_Citas);
     $('#txt_area_citas').dxLookup({
