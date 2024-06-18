@@ -17,15 +17,39 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 	{
 		private string CodigoOpcion = CodigosPermisos.Documentos;
 
-		// GET: api/DocumentosApi
-		[JwtAuthentication]
+        #region ActualizarPermisoAplicacion
+        /// <summary>
+        /// actualiza el permiso según la aplicación actual del Token
+        /// </summary>
+        private void ActualizarPermisoAplicacion()
+        {
+            int aplicacion = ValidacionesToken.ObtenerAplicacion(User);
+
+            switch (aplicacion)
+            {
+
+                case 26:
+                    CodigoOpcion = CodigosPermisos.PosDocumentos;//Permiso POS
+                    break;
+                default:
+                    CodigoOpcion = CodigosPermisos.Documentos; //Permiso administrativo
+                    break;
+            }
+        }
+        #endregion
+
+        // GET: api/DocumentosApi
+        [JwtAuthentication]
 		[HttpGet]
 		[Route("api/ConceptosNotasDIAN/Consultar")]
 		public HttpResponseMessage Consultar(int tipo_documento)
 		{
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
 				HGICtrlAdministrativo.Movimientos.Ctrl_ConceptosNotasDIAN _conceptos = new HGICtrlAdministrativo.Movimientos.Ctrl_ConceptosNotasDIAN(auth);
 

@@ -1261,16 +1261,19 @@ namespace HGIWebApi.ApiControllers
 					//habilita el vendedor en el documento
 					encabezado_maneja_VendedorUsuario = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntVendedorUsuario == 1) ? true : false,
 
-					//Si es una Nota habilita el campo para que ingrese la transaccion donde se hizo la Factura.
-					codigo_transaccion_aux = (transaccion.IntRevCartera == 1) || (transaccion.IntTipoDocumentoElectronico > 1 && transaccion.IntTipoDocumentoElectronico < 4 || transaccion.IntTipoDocumentoElectronico == 8) ? true : false, //(transaccion.IntTipoDocumentoElectronico > 1 && transaccion.IntTipoDocumentoElectronico < 4) ? true : false,
-																																																											  //Permite ingresar la fecha del documento en el encabezado - por defecto siempre debe mostrar la fecha actual
-					fecha_doc = true,
-					//Permite ingresar la fecha de vencimiento del documento en el encabezado - por defecto siempre debe mostrar la fecha actual
-					fecha_vence = true,
-					//Permite ingresar los dias de plazo y al digitar un valor mayor a cero afecta el valor de la fecha_vence - por defecto debe ser 0
-					plazo_doc = true,
-					//Permite ingresar un porcentaje del descuento en el encabezado que afecta cada linea del detalle - por defecto es 0
-					descuento = (transaccion.IntDescuento == 1) ? true : false,
+                    //Si es una Nota habilita el campo para que ingrese la transaccion donde se hizo la Factura.
+                    codigo_transaccion_aux = (transaccion.IntRevCartera == 1) || (transaccion.IntTipoDocumentoElectronico > 1 && transaccion.IntTipoDocumentoElectronico < 4 || transaccion.IntTipoDocumentoElectronico == 8 || transaccion.IntTipoDocumentoElectronico == 9 || transaccion.IntTipoDocumentoElectronico == 11) ? true : false,
+
+                    //Habilita Transaccion referencia
+                    transaccion_referencia = (transaccion.IntRevCartera == 1) ? true : false,
+
+                    fecha_doc = true,
+                    //Permite ingresar la fecha de vencimiento del documento en el encabezado - por defecto siempre debe mostrar la fecha actual
+                    fecha_vence = true,
+                    //Permite ingresar los dias de plazo y al digitar un valor mayor a cero afecta el valor de la fecha_vence - por defecto debe ser 0
+                    plazo_doc = true,
+                    //Permite ingresar un porcentaje del descuento en el encabezado que afecta cada linea del detalle - por defecto es 0
+                    descuento = (transaccion.IntDescuento == 1) ? true : false,
 
 					/**
                      * Datos empresa

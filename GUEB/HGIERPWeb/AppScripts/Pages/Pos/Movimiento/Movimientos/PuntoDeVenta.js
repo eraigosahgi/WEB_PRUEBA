@@ -124,6 +124,7 @@ var configuracion_transaccion_puntoventa = {
     temporal_usuario: "",
     crea_encabezado_doc: 0
 };
+
 var documento_maneja_consecutivo = false;
 var txt_hgi_Documento_Referencia1 = "";
 
@@ -1295,10 +1296,9 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
     */
 
     // Transacciones Referencia
-    /* //var listaLookupTransaccionR = CargarListaLookup("api/Transacciones/ObtenerLista?valida_permiso=false", "Documento_transaccion_ref", "Transacción de referencia", "IntIdTransaccion", "StrDescripcion", 2);
-    var listaLookupTransaccionR = CargarListaLookup("api/Transacciones/ObtenerLista?valida_permiso=false", "Documento_transaccion_ref", "Transacción de referencia", "IntIdTransaccion", "StrDescripcion", 2);
-    var listaDocumentoTransaccionR = $("#Documento_transaccion_ref").dxLookup({
-        tabIndex: 8,
+    CargarListaLookup("api/Transacciones/ObtenerLista?valida_permiso=false", "PuntoDeVenta_transaccion_ref", "Transacción de referencia", "IntIdTransaccion", "StrDescripcion", PuntoDeVenta_TabIndex);
+    var PuntoDeVenta_TransaccionR = $("#PuntoDeVenta_transaccion_ref").dxLookup({
+        //tabIndex: 8,
         dropDownOptions: {
             hideOnOutsideClick: true,
             showTitle: true,
@@ -1307,11 +1307,11 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         onValueChanged: function (e) {
             // A function that is executed after slecct is changed.
             txt_hgi_PuntoDeVenta_transaccion_ref = e.value;
-            var index = $("#Documento_transaccion_ref").dxLookup("instance").option().tabIndex;
+            var index = $("#PuntoDeVenta_transaccion_ref").dxLookup("instance").option().tabIndex;
 
             if (txt_hgi_PuntoDeVenta_transaccion_ref == undefined || txt_hgi_PuntoDeVenta_transaccion_ref == '') {
                 // Agregar validación
-                $("#Documento_transaccion_ref").dxLookup({
+                $("#PuntoDeVenta_transaccion_ref").dxLookup({
                     // ...
                     validationMessagePosition: 'right'
                 }).dxValidator({
@@ -1332,13 +1332,13 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             envia_foco_al_siguiente_campo(index);
         },
     });
-    */
+
 
     // Documento Referencia
-    /* $("#txtDocumento_Referencia").dxNumberBox({
+    $("#PuntoDeVenta_documento_ref").dxNumberBox({
         value: 0,
-        tabIndex: 9,
-        accessKey: "txtDocumento_Referencia",
+        //tabIndex: PuntoDeVenta_TabIndex + 9,
+        accessKey: "PuntoDeVenta_documento_ref",
         inputAttr: {
             style: "text-align: right;",
         },
@@ -1348,7 +1348,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         },
         onKeyDown: function (data) {
             if (data.event.key == "Enter") {
-                TeclaEnterDocumento_PuntoVenta("txtDocumento_Referencia");
+                TeclaEnterDocumento_PuntoVenta("PuntoDeVenta_documento_ref");
             }
         }
     }).dxValidator({
@@ -1371,7 +1371,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             }
         ]
     });
-    */
+    
 
     // Cartera
     $("#PuntoDeVenta_Cartera").dxCheckBox({
@@ -1921,7 +1921,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 // Agregar fila vacía al grid
                 documento_productos_PuntoVenta = detalle_en_blanco.detalles;
                 $("#PuntoDeVenta_BtnPago").dxButton({ visible: false });
-                //console.log("pasa aca 6")
             } else {
                 documento_productos_PuntoVenta = data.detalles;
             }
@@ -5283,7 +5282,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         $("#PuntoDeVenta_BtnImprimirDocumento").dxButton({ disabled: false });
         $("#PuntoDeVenta_BtnEliminarDocumento").dxButton({ disabled: false });
         $("#PuntoDeVenta_BtnDian").dxDropDownButton({ disabled: false });
-        //console.log("pasa aca 1")
         $("#PuntoDeVenta_BtnPago").dxButton({ visible: true, disabled: false });
         $("#PuntoDeVenta_BtnAjuste").dxButton({ disabled: false });
 
@@ -5306,7 +5304,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         }
 
         SrvDocumentos.ObtenerPorDocumento(txt_hgi_PuntoDeVenta_Transaccion, txt_hgi_PuntoDeVenta_Documento).then(function (data) {
-            //console.log("pasa aca 2")
             $("#PuntoDeVenta_BtnPago").dxButton({ visible: data.habilitar_btnpago, disabled: !data.habilitar_btnpago });
 
             //Se debe Validar si se va a colocar dentro del tecla enter del tercero
@@ -5680,11 +5677,10 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         $('#PuntoDeVenta_Tercero').dxLookup({ disabled: true });
         Set_PuntoDeVenta_Tercero(data.StrTercero);
 
-        $("#txtDocumento_Referencia").dxNumberBox({ value: data.IntDocRef });
+        $("#PuntoDeVenta_documento_ref").dxNumberBox({ value: data.IntDocRef });
         if (configuracion_transaccion_puntoventa.documento_referencia) {
-            $("#txtDocumento_Referencia").dxNumberBox({ disabled: !data.habilitar_documento });
+            $("#PuntoDeVenta_documento_ref").dxNumberBox({ disabled: !data.habilitar_documento });
         }
-        //mostrar_documento_referencia_PuntoVenta(!data.habilitar_documento);
 
         $("#PuntoDeVenta_txtDocumento_Fecha").dxDateBox({
             type: "date",
@@ -5693,7 +5689,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             disabled: !data.habilitar_documento
         });
 
-        Set_Documento_transaccion_ref_PuntoVenta(data.IntTranAux);
+        Set_PuntoDeVenta_transaccion_ref(data.IntTranAux);
 
         $("#PuntoDeVenta_Fecha_Vence").dxDateBox({
             type: "date",
@@ -5957,7 +5953,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             });
         }
 
-        //console.log("pasa aca 3")
         //$("#PuntoDeVenta_BtnPago").dxButton({
         //    disabled: !data.habilitar_btnpago
         //});
@@ -5989,8 +5984,8 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             $("#PuntoDeVenta_Bodega_D").dxLookup({ disabled: true });
             $("#PuntoDeVenta_Cartera").dxCheckBox({ disabled: true, tabIndex: -1 });
             $("#Documento_Pedido").dxLookup({ disabled: true });
-            $("#Documento_transaccion_ref").dxLookup({ disabled: true });
-            $("#txtDocumento_Referencia").dxNumberBox({ disabled: true });
+            $("#PuntoDeVenta_transaccion_ref").dxLookup({ disabled: true });
+            $("#PuntoDeVenta_documento_ref").dxNumberBox({ disabled: true });
             $("#Documento_CboDocumentoClase").dxLookup({ disabled: true });
             $("#PuntoDeVenta_txtDocumento_Fecha").dxDateBox({ disabled: true });
             $("#PuntoDeVenta_Fecha_Vence").dxDateBox({ disabled: true });
@@ -6003,7 +5998,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             //$("#Documento_Ccosto").dxLookup({ disabled: true });
             //$("#Documento_SubCcosto").dxLookup({ disabled: true });
             //$("#Documento_NotasDIAN").dxLookup({ disabled: true });
-            //$("#txtDocumento_Referencia1").dxTextBox({ disabled: true });
+            //$("#PuntoDeVenta_documento_ref1").dxTextBox({ disabled: true });
             //$("#Documento_Moneda").dxLookup({ disabled: true });
             //$("#Documento_Cpto_Doc_Adicional").dxLookup({ disabled: true });
             //$("#txtDocumento_Fecha1").dxDateBox({ disabled: true });
@@ -6019,8 +6014,8 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             //	Bloquear_PuntoDeVenta_Bodega_D();
             //	$("#PuntoDeVenta_Cartera").dxCheckBox({ disabled: true, tabIndex: -1 });
             //	Bloquear_Documento_Pedido_PuntoVenta();
-            //	Bloquear_Documento_transaccion_ref_PuntoVenta();
-            //  $("#txtDocumento_Referencia").dxNumberBox({ disabled: true });
+            //	Bloquear_PuntoDeVenta_transaccion_ref();
+            //  $("#PuntoDeVenta_documento_ref").dxNumberBox({ disabled: true });
             //	Bloquear_Documento_CboDocumentoClase_PuntoVenta();
             //  $("#PuntoDeVenta_txtDocumento_Fecha").dxDateBox({ disabled: true });
 
@@ -6030,7 +6025,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             //	Bloquear_Documento_Sucursal_PuntoVenta();
             //	Bloquear_Documento_Ccosto_PuntoVenta();
             //	Bloquear_Documento_SubCcosto_PuntoVenta();
-            //	$("#txtDocumento_Referencia").dxNumberBox({ disabled: true });
+            //	$("#PuntoDeVenta_documento_ref").dxNumberBox({ disabled: true });
             //	$("#txtDocumento_Referencia1").dxTextBox({ disabled: true });
             //}, 1000);
         } else {
@@ -6039,8 +6034,8 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             $("#PuntoDeVenta_Bodega").dxLookup({ disabled: false });
             $("#PuntoDeVenta_Bodega_D").dxLookup({ disabled: false });
             $("#Documento_Pedido").dxLookup({ disabled: false });
-            $("#Documento_transaccion_ref").dxLookup({ disabled: false });
-            $("#txtDocumento_Referencia").dxNumberBox({ disabled: false });
+            $("#PuntoDeVenta_transaccion_ref").dxLookup({ disabled: false });
+            $("#PuntoDeVenta_documento_ref").dxNumberBox({ disabled: false });
             $("#Documento_CboDocumentoClase").dxLookup({ disabled: false });
             $("#PuntoDeVenta_txtDocumento_Fecha").dxDateBox({ disabled: false });
             $("#PuntoDeVenta_Fecha_Vence").dxDateBox({ disabled: false });
@@ -6061,9 +6056,32 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             //$("#txtDocumento_Fecha3").dxDateBox({ disabled: false });
             //$("#txtDocumento_Fecha4").dxDateBox({ disabled: false });
 
-            //Se deben validar si realmente se deben habilitar estos campos según la configuración de la transacción                        
-            if (configuracion_transaccion_puntoventa.codigo_transaccion_aux) {
-                Desbloquear_Documento_transaccion_ref_PuntoVenta();
+            if (configuracion_transaccion_puntoventa.transaccion_referencia) {
+                if (configuracion_transaccion_puntoventa.tipo_documento == 2 || configuracion_transaccion_puntoventa.tipo_documento == 3 || configuracion_transaccion_puntoventa.tipo_documento == 8 || configuracion_transaccion_puntoventa.tipo_documento == 9 || configuracion_transaccion_puntoventa.tipo_documento == 11) {
+                    Desbloquear_PuntoDeVenta_transaccion_ref();
+                } else {
+                    Bloquear_PuntoDeVenta_transaccion_ref();
+                }
+            } else {
+                if (configuracion_transaccion_puntoventa.tipo_documento == 2 || configuracion_transaccion_puntoventa.tipo_documento == 3 || configuracion_transaccion_puntoventa.tipo_documento == 8 || configuracion_transaccion_puntoventa.tipo_documento == 9 || configuracion_transaccion_puntoventa.tipo_documento == 11) {
+                    $("#PuntoDeVenta_transaccion_ref").dxLookup({ disabled: true, visible: true });
+                } else {
+                    Bloquear_PuntoDeVenta_transaccion_ref();
+                }
+            }
+
+            if (configuracion_transaccion_puntoventa.documento_referencia) {
+                if (configuracion_transaccion_puntoventa.tipo_documento == 2 || configuracion_transaccion_puntoventa.tipo_documento == 3 || configuracion_transaccion_puntoventa.tipo_documento == 8 || configuracion_transaccion_puntoventa.tipo_documento == 9 || configuracion_transaccion_puntoventa.tipo_documento == 11) {
+                    $("#PuntoDeVenta_documento_ref").dxNumberBox({ disabled: false, visible: true });
+                } else {
+                    $("#PuntoDeVenta_documento_ref").dxNumberBox({ disabled: true, visible: false });
+                }
+            } else {
+                if (configuracion_transaccion_puntoventa.tipo_documento == 2 || configuracion_transaccion_puntoventa.tipo_documento == 3 || configuracion_transaccion_puntoventa.tipo_documento == 8 || configuracion_transaccion_puntoventa.tipo_documento == 9 || configuracion_transaccion_puntoventa.tipo_documento == 11) {
+                    $("#PuntoDeVenta_documento_ref").dxNumberBox({ disabled: true, visible: true });
+                } else {
+                    $("#PuntoDeVenta_documento_ref").dxNumberBox({ disabled: true, visible: false });
+                }
             }
 
             if (configuracion_transaccion_puntoventa.notas_dian) {
@@ -6772,7 +6790,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         $("#PuntoDeVenta_BtnImprimirDocumento").dxButton({ visible: false });
         $("#PuntoDeVenta_BtnEliminarDocumento").dxButton({ visible: false });
         $("#PuntoDeVenta_BtnDian").dxDropDownButton({ visible: false });
-        //console.log("pasa aca 4")
         $("#PuntoDeVenta_BtnPago").dxButton({ visible: false, disabled: true });
         $("#PuntoDeVenta_BtnAjuste").dxButton({ visible: false });
 
@@ -6812,10 +6829,10 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         Set_Documento_CboDocumentoClase_PuntoVenta(configuracion_transaccion_puntoventa.defecto_Clase);
         $("#PuntoDeVenta_Cartera").dxCheckBox({ value: 0 });
         Set_Documento_Pedido_PuntoVenta("");
-        $("#txtDocumento_Referencia").dxNumberBox({ value: 0 });
+        $("#PuntoDeVenta_documento_ref").dxNumberBox({ value: 0 });
         txt_hgi_DocRef = "0";
         Set_PuntoDeVenta_FormasPagoDIAN(configuracion_transaccion_puntoventa.defecto_forma_de_pago);
-        Set_Documento_transaccion_ref_PuntoVenta(configuracion_transaccion_puntoventa.defecto_transaccion);
+        Set_PuntoDeVenta_transaccion_ref(configuracion_transaccion_puntoventa.defecto_transaccion);
         $("#PuntoDeVenta_txtDocumento_Fecha").dxDateBox({ value: new Date().toDateString() });
         $("#PuntoDeVenta_Fecha_Vence").dxDateBox({ value: new Date().toDateString() });
         $("#txtDocumento_Plazo").dxNumberBox({ value: "0" });
@@ -6845,11 +6862,34 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         Desbloquear_Documento_CboDocumentoClase_PuntoVenta();
         mostrar_cartera_PuntoVenta(false);
         Desbloquear_Documento_Pedido_PuntoVenta();
-        mostrar_documento_referencia_PuntoVenta(false);
+        if (configuracion_transaccion_puntoventa.documento_referencia) {
+            if (configuracion_transaccion_puntoventa.tipo_documento == 2 || configuracion_transaccion_puntoventa.tipo_documento == 3 || configuracion_transaccion_puntoventa.tipo_documento == 8 || configuracion_transaccion_puntoventa.tipo_documento == 9 || configuracion_transaccion_puntoventa.tipo_documento == 11) {
+                $("#PuntoDeVenta_documento_ref").dxNumberBox({ disabled: false, visible: true });
+            } else {
+                $("#PuntoDeVenta_documento_ref").dxNumberBox({ disabled: true, visible: false });
+            }
+        } else {
+            if (configuracion_transaccion_puntoventa.tipo_documento == 2 || configuracion_transaccion_puntoventa.tipo_documento == 3 || configuracion_transaccion_puntoventa.tipo_documento == 8 || configuracion_transaccion_puntoventa.tipo_documento == 9 || configuracion_transaccion_puntoventa.tipo_documento == 11) {
+                $("#PuntoDeVenta_documento_ref").dxNumberBox({ disabled: true, visible: true });
+            } else {
+                $("#PuntoDeVenta_documento_ref").dxNumberBox({ disabled: true, visible: false });
+            }
+        };
         Desbloquear_PuntoDeVenta_FormasPagoDIAN();
-        Desbloquear_Documento_transaccion_ref_PuntoVenta();
+        if (configuracion_transaccion_puntoventa.transaccion_referencia) {
+            if (configuracion_transaccion_puntoventa.tipo_documento == 2 || configuracion_transaccion_puntoventa.tipo_documento == 3 || configuracion_transaccion_puntoventa.tipo_documento == 8 || configuracion_transaccion_puntoventa.tipo_documento == 9 || configuracion_transaccion_puntoventa.tipo_documento == 11) {
+                Desbloquear_PuntoDeVenta_transaccion_ref();
+            } else {
+                Bloquear_PuntoDeVenta_transaccion_ref();
+            }
+        } else {
+            if (configuracion_transaccion_puntoventa.tipo_documento == 2 || configuracion_transaccion_puntoventa.tipo_documento == 3 || configuracion_transaccion_puntoventa.tipo_documento == 8 || configuracion_transaccion_puntoventa.tipo_documento == 9 || configuracion_transaccion_puntoventa.tipo_documento == 11) {
+                $("#PuntoDeVenta_transaccion_ref").dxLookup({ disabled: true, visible: true });
+            } else {
+                Bloquear_PuntoDeVenta_transaccion_ref();
+            }
+        };
         mostrar_documento_fecha_PuntoVenta(false);
-
         mostrar_documento_fecha_vence_PuntoVenta(false);
         $("#PuntoDeVenta_Fecha_Vence").dxDateBox({ disabled: false });
         mostrar_documento_plazo_PuntoVenta(false);
@@ -7204,7 +7244,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             $("#lblPuntoDeVenta_existencia").text("Existencia ");
         }
 
-        //console.log("pasa aca 5")
         $("#PuntoDeVenta_BtnPago").dxButton({
             visible: true,
             disabled: false
@@ -7380,7 +7419,20 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 		    disabled: !datos.encabezado_totales_manuales
 		});
 
-        mostrar_documento_referencia(!datos.documento_referencia);
+        if (configuracion_transaccion_puntoventa.documento_referencia) {
+            if (configuracion_transaccion_puntoventa.tipo_documento == 2 || configuracion_transaccion_puntoventa.tipo_documento == 3 || configuracion_transaccion_puntoventa.tipo_documento == 8 || configuracion_transaccion_puntoventa.tipo_documento == 9 || configuracion_transaccion_puntoventa.tipo_documento == 11) {
+                $("#PuntoDeVenta_documento_ref").dxNumberBox({ disabled: false, visible: true });
+            } else {
+                $("#PuntoDeVenta_documento_ref").dxNumberBox({ disabled: true, visible: false });
+            }
+        } else {
+            if (configuracion_transaccion_puntoventa.tipo_documento == 2 || configuracion_transaccion_puntoventa.tipo_documento == 3 || configuracion_transaccion_puntoventa.tipo_documento == 8 || configuracion_transaccion_puntoventa.tipo_documento == 9 || configuracion_transaccion_puntoventa.tipo_documento == 11) {
+                $("#PuntoDeVenta_documento_ref").dxNumberBox({ disabled: true, visible: true });
+            } else {
+                $("#PuntoDeVenta_documento_ref").dxNumberBox({ disabled: true, visible: false });
+            }
+        }
+
 
         // Mostrar/ocultar Clase en encabezado documento según configuración de la transacción
         if (datos.encabezado_maneja_clase) {
@@ -7398,18 +7450,30 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         }
 
         // Transacción auxiliar
-        if (datos.codigo_transaccion_aux) {
-            //Por el momento, asigno la misma data de transacciones a transacción aux
-            //Actualiza_Maestro_Documento_transaccion_ref(Datos_hgi_Documento_Transaccion); // MIRAR
-            if (!datos.IntTranAux) {
-                Set_Documento_transaccion_ref_PuntoVenta(datos.defecto_transaccion);
+        if (configuracion_transaccion_puntoventa.transaccion_referencia) {
+            if (configuracion_transaccion_puntoventa.tipo_documento == 2 || configuracion_transaccion_puntoventa.tipo_documento == 3 || configuracion_transaccion_puntoventa.tipo_documento == 8 || configuracion_transaccion_puntoventa.tipo_documento == 9 || configuracion_transaccion_puntoventa.tipo_documento == 11) {
+                Desbloquear_PuntoDeVenta_transaccion_ref();
+                if (!datos.IntTranAux) {
+                    Set_PuntoDeVenta_transaccion_ref(datos.defecto_transaccion);
+                } else {
+                    Set_PuntoDeVenta_transaccion_ref(datos.IntTranAux);
+                }
             } else {
-                Set_Documento_transaccion_ref_PuntoVenta(datos.IntTranAux);
+                Bloquear_PuntoDeVenta_transaccion_ref();
+                Set_PuntoDeVenta_transaccion_ref(datos.defecto_transaccion);
             }
-            Desbloquear_Documento_transaccion_ref_PuntoVenta();
         } else {
-            Bloquear_Documento_transaccion_ref_PuntoVenta();
-            Set_Documento_transaccion_ref_PuntoVenta(datos.defecto_transaccion);
+            if (configuracion_transaccion_puntoventa.tipo_documento == 2 || configuracion_transaccion_puntoventa.tipo_documento == 3 || configuracion_transaccion_puntoventa.tipo_documento == 8 || configuracion_transaccion_puntoventa.tipo_documento == 9 || configuracion_transaccion_puntoventa.tipo_documento == 11) {
+                $("#PuntoDeVenta_transaccion_ref").dxLookup({ disabled: true, visible: true });
+                if (!datos.IntTranAux) {
+                    Set_PuntoDeVenta_transaccion_ref(datos.defecto_transaccion);
+                } else {
+                    Set_PuntoDeVenta_transaccion_ref(datos.IntTranAux);
+                }
+            } else {
+                Bloquear_PuntoDeVenta_transaccion_ref();
+                Set_PuntoDeVenta_transaccion_ref(datos.defecto_transaccion);
+            }
         }
 
         // Validar si captura cartera está activa para que cargue marcada de forma predeterminada
@@ -7623,13 +7687,13 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             //		break;
             //	}
             //	//Foco a transaccion referencia
-            //	if (configuracion_transaccion_puntoventa.codigo_transaccion_aux) {
-            //		setTimeout(function () { $('#txt_filtro_Documento_transaccion_ref').focus(); }, intervalo_cambio);
+            //	if (configuracion_transaccion_puntoventa.transaccion_referencia) {
+            //		setTimeout(function () { $('#txt_filtro_PuntoDeVenta_transaccion_ref').focus(); }, intervalo_cambio);
             //		break;
             //	}
             //	//Foco a documento referencia
             //	if (configuracion_transaccion_puntoventa.documento_referencia) {
-            //		setTimeout(function () { $('input[accesskey="txtDocumento_Referencia"]').focus(); }, intervalo_cambio);
+            //		setTimeout(function () { $('input[accesskey="PuntoDeVenta_documento_ref"]').focus(); }, intervalo_cambio);
             //		break;
             //	}
             //	//Foco a fecha documento
@@ -7673,13 +7737,13 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             //		break;
             //	}
             //	//Foco a transaccion referencia
-            //	if (configuracion_transaccion_puntoventa.codigo_transaccion_aux) {
-            //		setTimeout(function () { $('#txt_filtro_Documento_transaccion_ref').focus(); }, intervalo_cambio);
+            //	if (configuracion_transaccion_puntoventa.transaccion_referencia) {
+            //		setTimeout(function () { $('#txt_filtro_PuntoDeVenta_transaccion_ref').focus(); }, intervalo_cambio);
             //		break;
             //	}
             //	//Foco a documento referencia
             //	if (configuracion_transaccion_puntoventa.documento_referencia) {
-            //		setTimeout(function () { $('input[accesskey="txtDocumento_Referencia"]').focus(); }, intervalo_cambio);
+            //		setTimeout(function () { $('input[accesskey="PuntoDeVenta_documento_ref"]').focus(); }, intervalo_cambio);
             //		break;
             //	}
             //	//Foco a fecha documento
@@ -7718,13 +7782,13 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             //		break;
             //	}
             //	//Foco a transaccion referencia
-            //	if (configuracion_transaccion_puntoventa.codigo_transaccion_aux) {
-            //		setTimeout(function () { $('#txt_filtro_Documento_transaccion_ref').focus(); }, intervalo_cambio);
+            //	if (configuracion_transaccion_puntoventa.transaccion_referencia) {
+            //		setTimeout(function () { $('#txt_filtro_PuntoDeVenta_transaccion_ref').focus(); }, intervalo_cambio);
             //		break;
             //	}
             //	//Foco a documento referencia
             //	if (configuracion_transaccion_puntoventa.documento_referencia) {
-            //		setTimeout(function () { $('input[accesskey="txtDocumento_Referencia"]').focus(); }, intervalo_cambio);
+            //		setTimeout(function () { $('input[accesskey="PuntoDeVenta_documento_ref"]').focus(); }, intervalo_cambio);
             //		break;
             //	}
             //	//Foco a fecha documento
@@ -7755,13 +7819,13 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             //		break;
             //	}
             //	//Foco a transaccion referencia
-            //	if (configuracion_transaccion_puntoventa.codigo_transaccion_aux) {
-            //		setTimeout(function () { $('#txt_filtro_Documento_transaccion_ref').focus(); }, intervalo_cambio);
+            //	if (configuracion_transaccion_puntoventa.transaccion_referencia) {
+            //		setTimeout(function () { $('#txt_filtro_PuntoDeVenta_transaccion_ref').focus(); }, intervalo_cambio);
             //		break;
             //	}
             //	//Foco a documento referencia
             //	if (configuracion_transaccion_puntoventa.documento_referencia) {
-            //		setTimeout(function () { $('input[accesskey="txtDocumento_Referencia"]').focus(); }, intervalo_cambio);
+            //		setTimeout(function () { $('input[accesskey="PuntoDeVenta_documento_ref"]').focus(); }, intervalo_cambio);
             //		break;
             //	}
             //	//Foco a fecha documento
@@ -7788,13 +7852,13 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             //	break;
             //case "txt_filtro_Documento_Pedido":
             //	//Foco a transaccion referencia
-            //	if (configuracion_transaccion_puntoventa.codigo_transaccion_aux) {
-            //		setTimeout(function () { $('#txt_filtro_Documento_transaccion_ref').focus(); }, intervalo_cambio);
+            //	if (configuracion_transaccion_puntoventa.transaccion_referencia) {
+            //		setTimeout(function () { $('#txt_filtro_PuntoDeVenta_transaccion_ref').focus(); }, intervalo_cambio);
             //		break;
             //	}
             //	//Foco a documento referencia
             //	if (configuracion_transaccion_puntoventa.documento_referencia) {
-            //		setTimeout(function () { $('input[accesskey="txtDocumento_Referencia"]').focus(); }, intervalo_cambio);
+            //		setTimeout(function () { $('input[accesskey="PuntoDeVenta_documento_ref"]').focus(); }, intervalo_cambio);
             //		break;
             //	}
             //	//Foco a fecha documento
@@ -7819,10 +7883,10 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             //	}
 
             //	break;
-            //case "txt_filtro_Documento_transaccion_ref":
+            //case "txt_filtro_PuntoDeVenta_transaccion_ref":
             //	//Foco a documento referencia
             //	if (configuracion_transaccion_puntoventa.documento_referencia) {
-            //		setTimeout(function () { $('input[accesskey="txtDocumento_Referencia"]').focus(); }, intervalo_cambio);
+            //		setTimeout(function () { $('input[accesskey="PuntoDeVenta_documento_ref"]').focus(); }, intervalo_cambio);
             //		break;
             //	}
             //	//Foco a fecha documento
@@ -7847,7 +7911,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             //	}
 
             //	break;
-            //case "txtDocumento_Referencia":
+            //case "PuntoDeVenta_documento_ref":
             //	//Foco a fecha documento
             //	if (configuracion_transaccion_puntoventa.fecha_doc) {
             //		setTimeout(function () { $('input[accesskey="txtDocumento_Fecha"]').focus(); }, intervalo_cambio);
@@ -8553,6 +8617,18 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             index += 1;
         }
 
+        // Transacción aúxiliar
+        if (configuracion_transaccion_puntoventa.transaccion_referencia) {
+            $("#PuntoDeVenta_transaccion_ref").dxLookup({ tabIndex: index });
+            index += 1;
+        }
+
+        //Documento referencia
+        if (configuracion_transaccion_puntoventa.documento_referencia) {
+            $("#PuntoDeVenta_documento_ref").dxNumberBox({ tabIndex: index });
+            index += 1;
+        }
+
         // Botón Guardar
         $("#PuntoDeVenta_BtnGuardarDocumento").attr("tabindex", index);
     }
@@ -8665,7 +8741,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
     //Tecla Enter Transacción aux
     $scope.TeclaEnterDocumentoTransaccionAuxCtrl = function (data) {
-        TeclaEnterDocumento_PuntoVenta("txt_filtro_Documento_transaccion_ref");
+        TeclaEnterDocumento_PuntoVenta("txt_filtro_PuntoDeVenta_transaccion_ref");
     }
 
     $scope.TeclaEnterDocumentoMonedaCtrl = function (data) {
@@ -8804,7 +8880,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                     //$("#txtPuntoDeVenta_Documento").val(datos.ultimo_consecutivo + 1); //datos.ultimo_consecutivo
                     //txt_hgi_PuntoDeVenta_Documento = datos.ultimo_consecutivo + 1;
                     //}
-
+                    
                     configuracion_transaccion_puntoventa = datos;
 
                     PuntoDeVenta_LimpiarDocumento();
@@ -13755,7 +13831,7 @@ function Set_PuntoDeVenta_Bodega_D(BodegaD) {
 
 // Documento de referencia
 function mostrar_documento_referencia_PuntoVenta(habilitar_doc_referencia) {
-    $("#txtDocumento_Referencia").dxNumberBox({ disabled: habilitar_doc_referencia, visible: !habilitar_doc_referencia });
+    $("#PuntoDeVenta_documento_ref").dxNumberBox({ disabled: habilitar_doc_referencia, visible: !habilitar_doc_referencia });
 }
 
 // Fecha de vencimiento
@@ -13764,17 +13840,18 @@ function mostrar_documento_fecha_vence_PuntoVenta(mostrar_fecha_vence) {
 }
 
 // Lista Transacciones Referencia
-function Desbloquear_Documento_transaccion_ref_PuntoVenta() {
-    $("#Documento_transaccion_ref").dxLookup({ disabled: false, visible: true });
+function Desbloquear_PuntoDeVenta_transaccion_ref() {
+    $("#PuntoDeVenta_transaccion_ref").dxLookup({ disabled: false, visible: true });
 }
-function Bloquear_Documento_transaccion_ref_PuntoVenta() {
-    $("#Documento_transaccion_ref").dxLookup({ disabled: true, visible: false });
+function Bloquear_PuntoDeVenta_transaccion_ref() {
+    $("#PuntoDeVenta_transaccion_ref").dxLookup({ disabled: true, visible: false });
 }
-function Actualiza_TabIndex_Documento_transaccion_ref_PuntoVenta(index) {
-    $("#Documento_transaccion_ref").dxLookup({ tabIndex: index });
+
+function Actualiza_TabIndex_PuntoDeVenta_transaccion_ref(index) {
+    $("#PuntoDeVenta_transaccion_ref").dxLookup({ tabIndex: index });
 }
-function Set_Documento_transaccion_ref_PuntoVenta(transaccion_ref) {
-    $("#Documento_transaccion_ref").dxLookup({ value: transaccion_ref });
+function Set_PuntoDeVenta_transaccion_ref(transaccion_ref) {
+    $("#PuntoDeVenta_transaccion_ref").dxLookup({ value: transaccion_ref });
 }
 
 // Descuento
