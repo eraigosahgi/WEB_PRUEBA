@@ -1674,10 +1674,9 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
     */
 
     // Notas DIAN
-    /* //var listaLookupNotasDIAN = CargarListaLookup("api/ConceptosNotasDIAN/Consultar?valida_permiso=false", "Documento_NotasDIAN", "Notas DIAN", "IntIdCodigo", "StrDescripcion", 8);
-    var listaLookupNotasDIAN = CargarListaLookup("", "Documento_NotasDIAN", "Notas DIAN", "Codigo", "Descripcion", 8);
-    var listaDocumentoNotasDIAN = $("#Documento_NotasDIAN").dxLookup({
-        tabIndex: 19,
+    CargarListaLookup("", "PuntoDeVenta_NotasDIAN", "Notas DIAN", "Codigo", "Descripcion", PuntoDeVenta_TabIndex);
+    $("#PuntoDeVenta_NotasDIAN").dxLookup({
+        //tabIndex: 19,
         dropDownOptions: {
             hideOnOutsideClick: true,
             showTitle: true,
@@ -1686,10 +1685,10 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         onValueChanged: function (e) {
             // A function that is executed after slecct is changed.
             txt_hgi_PuntoDeVenta_NotasDIAN = e.value;
-            var index = $("#Documento_NotasDIAN").dxLookup("instance").option().tabIndex;
+            var index = $("#PuntoDeVenta_NotasDIAN").dxLookup("instance").option().tabIndex;
 
             if (txt_hgi_PuntoDeVenta_NotasDIAN == undefined || txt_hgi_PuntoDeVenta_NotasDIAN == '') {
-                listaLookupNotasDIAN.focus();
+                $("#PuntoDeVenta_NotasDIAN").dxLookup("instance").focus();
             } else {
                 $scope.TeclaEnterDocumentoNotasDIANCtrl(txt_hgi_PuntoDeVenta_NotasDIAN);
             }
@@ -1699,15 +1698,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         },
     }).dxValidator({
         validationGroup: ValidarPuntoDeVenta,
-        //validationRules: [{
-        //	type: "required",
-        //	message: "Debe seleccionar la nota DIAN",
-        //}, {
-        //	type: 'custom',
-        //	validationCallback(params) {
-        //		return ValidarReqeuridoNotasDIAN();
-        //	},
-        //}]
         validationRules: [
 		{
 		    type: 'custom',
@@ -1722,12 +1712,11 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 		}
         ]
     });
-    */
 
     ///Se hace validaciones para que las notas dian sean requeridas, solo cuando la transaccion es de tipo nota.
     function ValidarReqeuridoNotasDIAN() {
         if (configuracion_transaccion_puntoventa.notas_dian) {
-            var valor_notas_dian = $("#Documento_NotasDIAN").dxLookup("instance").option().value;
+            var valor_notas_dian = $("#PuntoDeVenta_NotasDIAN").dxLookup("instance").option().value;
             if (valor_notas_dian == '' || valor_notas_dian == null || valor_notas_dian == undefined) {
                 return true;
             } else {
@@ -5997,7 +5986,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             //$("#Documento_Sucursal").dxLookup({ disabled: true });
             //$("#Documento_Ccosto").dxLookup({ disabled: true });
             //$("#Documento_SubCcosto").dxLookup({ disabled: true });
-            //$("#Documento_NotasDIAN").dxLookup({ disabled: true });
+            $("#PuntoDeVenta_NotasDIAN").dxLookup({ disabled: true });
             //$("#PuntoDeVenta_documento_ref1").dxTextBox({ disabled: true });
             //$("#Documento_Moneda").dxLookup({ disabled: true });
             //$("#Documento_Cpto_Doc_Adicional").dxLookup({ disabled: true });
@@ -6047,7 +6036,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             //$("#Documento_Sucursal").dxLookup({ disabled: false });
             //$("#Documento_Ccosto").dxLookup({ disabled: false });
             //$("#Documento_SubCcosto").dxLookup({ disabled: false });
-            //$("#Documento_NotasDIAN").dxLookup({ disabled: false });
+            $("#PuntoDeVenta_NotasDIAN").dxLookup({ disabled: false });
             //$("#txtDocumento_Referencia1").dxTextBox({ disabled: false });
             //$("#Documento_Moneda").dxLookup({ disabled: false });
             //$("#Documento_Cpto_Doc_Adicional").dxLookup({ disabled: false });
@@ -6843,7 +6832,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         //Set_Documento_Ccosto_PuntoVenta(configuracion_transaccion_puntoventa.defecto_centro_costo);
         //Set_Documento_SubCcosto_PuntoVenta(configuracion_transaccion_puntoventa.defecto_sub_centro_costo);
         //Set_Documento_Moneda_PuntoVenta("0");
-        //Set_Documento_NotasDIAN_PuntoVenta("");
+        Set_Documento_NotasDIAN_PuntoVenta("");
         //$("#txtDocumento_Referencia1").dxTextBox({ value: "" });
         //Set_Documento_Cpto_Doc_Adicional_PuntoVenta(configuracion_transaccion_puntoventa.defecto_concepto_doc_adicional);
         //$("#txtDocumento_Fecha1").dxDateBox({ value: txt_hgi_Documento_fecha1 });
@@ -7329,7 +7318,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
     //Configura el documento habilitando y deshabilitando campos según la transacción
     function ConfiguraDocumentoTransaccion_PuntoVenta(datos) {
-        let ocultar_tab_ubicacion = true;
+        let ocultar_tab_ubicacion_puntoDeVenta = true;
 
         /*
          * Pestaña GENERAL
@@ -7500,7 +7489,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         if (datos.encabezado_maneja_sucursal) {
             Desbloquear_Documento_Sucursal_PuntoVenta();
             // Habilita pestaña
-            ocultar_tab_ubicacion = false;
+            ocultar_tab_ubicacion_puntoDeVenta = false;
         } else {
             Bloquear_Documento_Sucursal_PuntoVenta();
             Set_Documento_Sucursal_PuntoVenta(datos.defecto_sucursales);
@@ -7510,7 +7499,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         if (datos.encabezado_maneja_ccosto) {
             Desbloquear_Documento_Ccosto_PuntoVenta();
             // Habilita pestaña
-            ocultar_tab_ubicacion = false;
+            ocultar_tab_ubicacion_puntoDeVenta = false;
         } else {
             Bloquear_Documento_Ccosto_PuntoVenta();
             Set_Documento_Ccosto_PuntoVenta(datos.defecto_centro_costo);
@@ -7520,7 +7509,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         if (datos.encabezado_maneja_Subccosto) {
             Desbloquear_Documento_SubCcosto_PuntoVenta();
             // Habilita pestaña
-            ocultar_tab_ubicacion = false;
+            ocultar_tab_ubicacion_puntoDeVenta = false;
         } else {
             Bloquear_Documento_SubCcosto_PuntoVenta();
             Set_Documento_SubCcosto_PuntoVenta(datos.defecto_sub_centro_costo);
@@ -7530,24 +7519,28 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         if (datos.maneja_moneda) {
             Desbloquear_Documento_Moneda_PuntoVenta();
             // Habilita pestaña
-            ocultar_tab_ubicacion = false;
+            ocultar_tab_ubicacion_puntoDeVenta = false;
         } else {
             Bloquear_Documento_Moneda_PuntoVenta();
         }
 
+        console.log(datos)
         //Notas DIAN
         if (datos.notas_dian) {
             Desbloquear_Documento_NotasDIAN_PuntoVenta();
             // Habilita pestaña
-            ocultar_tab_ubicacion = false;
+            $("#tabs_PuntoDeVenta_Ubicacion").show();
+            console.log(datos.tipo_documento)
             SrvConceptosNotasDIAN.Obtener(datos.tipo_documento).then(function (data) {
                 Actualiza_Maestro_Documento_NotasDIAN_PuntoVenta(data);
             });
         } else {
+            console.log("entra no dian")
+            $("#tabs_PuntoDeVenta_Ubicacion").hide();
             Bloquear_Documento_NotasDIAN_PuntoVenta();
         }
 
-        $("#Documento_NotasDIAN").dxLookup({}).dxValidator({
+        $("#PuntoDeVenta_NotasDIAN").dxLookup({}).dxValidator({
             validationGroup: ValidarPuntoDeVenta,
             validationRules: [
 			    {
@@ -7576,7 +7569,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             Desbloquear_Documento_Cpto_Doc_Adicional_PuntoVenta();
 
             // Habilita pestaña
-            ocultar_tab_ubicacion = false;
+            ocultar_tab_ubicacion_puntoDeVenta = false;
         } else {
             Bloquear_Documento_Cpto_Doc_Adicional_PuntoVenta();
             Set_Documento_Cpto_Doc_Adicional_PuntoVenta(datos.defecto_doc_adicional);
@@ -7612,7 +7605,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
         if (datos.fechas_adicional) {
             // Habilita pestaña
-            ocultar_tab_ubicacion = false;
+            ocultar_tab_ubicacion_puntoDeVenta = false;
         }
 
         //Documento Referencia 1
@@ -7620,7 +7613,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         $("#txtDocumento_Referencia1").dxTextBox({ label: datos.encabezado_referencia1_texto });
         if (datos.encabezado_referencia1_maneja) {
             // Habilita pestaña
-            ocultar_tab_ubicacion = false;
+            ocultar_tab_ubicacion_puntoDeVenta = false;
         }
 
         // Cambiar nombre label parámetro1
@@ -7651,9 +7644,9 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         }
 
         // Ocultar pestaña Ubicación si la transacción no maneja ninguno de esos campos
-        if (ocultar_tab_ubicacion) {
+        if (ocultar_tab_ubicacion_puntoDeVenta) {
             // Ocultar pestaña
-            $("#tabs_documento_Ubicacion").hide();
+            $("#tabs_PuntoDeVenta_Ubicacion").hide();
 
             //PuntoDeVenta_ActivarTabGeneral();
         }
@@ -8002,7 +7995,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
                 if (configuracion_transaccion_puntoventa.notas_dian) {
                     ActivarTabUbicacion_PuntoVenta();
-                    setTimeout(function () { $('#txt_filtro_Documento_NotasDIAN').focus(); }, intervalo_cambio);
+                    setTimeout(function () { $('#txt_filtro_PuntoDeVenta_NotasDIAN').focus(); }, intervalo_cambio);
                     break;
                 }
 
@@ -8048,8 +8041,8 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             case "txt_filtro_Documento_Moneda":
                 TeclaEnterDocumentoUbicacion_PuntoVenta("txt_filtro_Documento_Moneda");
                 break;
-            case "txt_filtro_Documento_NotasDIAN":
-                TeclaEnterDocumentoUbicacion_PuntoVenta("txt_filtro_Documento_NotasDIAN");
+            case "txt_filtro_PuntoDeVenta_NotasDIAN":
+                TeclaEnterDocumentoUbicacion_PuntoVenta("txt_filtro_PuntoDeVenta_NotasDIAN");
                 break;
             case "txtDocumento_Referencia1":
                 TeclaEnterDocumentoUbicacion_PuntoVenta("txtDocumento_Referencia1");
@@ -8104,7 +8097,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                     break;
                 }
                 if (configuracion_transaccion_puntoventa.notas_dian) {
-                    setTimeout(function () { $('#txt_filtro_Documento_NotasDIAN').focus(); }, intervalo_cambio);
+                    setTimeout(function () { $('#txt_filtro_PuntoDeVenta_NotasDIAN').focus(); }, intervalo_cambio);
                     break;
                 }
 
@@ -8135,7 +8128,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                     break;
                 }
                 if (configuracion_transaccion_puntoventa.notas_dian) {
-                    setTimeout(function () { $('#txt_filtro_Documento_NotasDIAN').focus(); }, intervalo_cambio);
+                    setTimeout(function () { $('#txt_filtro_PuntoDeVenta_NotasDIAN').focus(); }, intervalo_cambio);
                     break;
                 }
 
@@ -8169,7 +8162,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                     break;
                 }
                 if (configuracion_transaccion_puntoventa.notas_dian) {
-                    setTimeout(function () { $('#txt_filtro_Documento_NotasDIAN').focus(); }, intervalo_cambio);
+                    setTimeout(function () { $('#txt_filtro_PuntoDeVenta_NotasDIAN').focus(); }, intervalo_cambio);
                     break;
                 }
 
@@ -8199,7 +8192,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                     break;
                 }
                 if (configuracion_transaccion_puntoventa.notas_dian) {
-                    setTimeout(function () { $('#txt_filtro_Documento_NotasDIAN').focus(); }, intervalo_cambio);
+                    setTimeout(function () { $('#txt_filtro_PuntoDeVenta_NotasDIAN').focus(); }, intervalo_cambio);
                     break;
                 }
 
@@ -8225,7 +8218,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 break;
             case "txt_filtro_Documento_Moneda":
                 if (configuracion_transaccion_puntoventa.notas_dian) {
-                    setTimeout(function () { $('#txt_filtro_Documento_NotasDIAN').focus(); }, intervalo_cambio);
+                    setTimeout(function () { $('#txt_filtro_PuntoDeVenta_NotasDIAN').focus(); }, intervalo_cambio);
                     break;
                 }
                 if (configuracion_transaccion_puntoventa.encabezado_referencia1_maneja) {
@@ -8247,7 +8240,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 }
                 setTimeout(function () { $('#PuntoDeVenta_BtnGuardarDocumento').focus(); }, intervalo_cambio);
                 break;
-            case "txt_filtro_Documento_NotasDIAN":
+            case "txt_filtro_PuntoDeVenta_NotasDIAN":
                 if (configuracion_transaccion_puntoventa.encabezado_referencia1_maneja) {
                     setTimeout(function () { $('#txtDocumento_Referencia1_Index').focus(); }, intervalo_cambio);
                     break;
@@ -8749,7 +8742,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
     }
 
     $scope.TeclaEnterDocumentoNotasDIANCtrl = function (data) {
-        TeclaEnterDocumento_PuntoVenta("txt_filtro_Documento_NotasDIAN");
+        TeclaEnterDocumento_PuntoVenta("txt_filtro_PuntoDeVenta_NotasDIAN");
     }
 
     $scope.TeclaEnterDocumentoFormasPagoDIANCtrl = function (data) {
@@ -13963,19 +13956,19 @@ function Set_Documento_Moneda_PuntoVenta(Moneda) {
 
 // Lista Notas DIAN
 function Desbloquear_Documento_NotasDIAN_PuntoVenta() {
-    $("#Documento_NotasDIAN").dxLookup({ disabled: false, visible: true });
+    $("#PuntoDeVenta_NotasDIAN").dxLookup({ disabled: false, visible: true });
 }
 function Bloquear_Documento_NotasDIAN_PuntoVenta() {
-    $("#Documento_NotasDIAN").dxLookup({ disabled: true, visible: false });
+    $("#PuntoDeVenta_NotasDIAN").dxLookup({ disabled: true, visible: false });
 }
 function Actualiza_TabIndex_Documento_NotasDIAN_PuntoVenta(index) {
-    $("#Documento_NotasDIAN").dxLookup({ tabIndex: index });
+    $("#PuntoDeVenta_NotasDIAN").dxLookup({ tabIndex: index });
 }
 function Set_Documento_NotasDIAN_PuntoVenta(NotasDIAN) {
-    $("#Documento_NotasDIAN").dxLookup({ value: NotasDIAN.toString() });
+    $("#PuntoDeVenta_NotasDIAN").dxLookup({ value: NotasDIAN.toString() });
 }
 function Actualiza_Maestro_Documento_NotasDIAN_PuntoVenta(listaNotasDIAN) {
-    $("#Documento_NotasDIAN").dxLookup({ dataSource: listaNotasDIAN });
+    $("#PuntoDeVenta_NotasDIAN").dxLookup({ dataSource: listaNotasDIAN });
 }
 
 // Referencia 1

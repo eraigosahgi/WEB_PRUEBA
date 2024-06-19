@@ -105,7 +105,7 @@
     #PuntoDeVenta_Tercero, #PuntoDeVenta_Bodega, #PuntoDeVenta_Parametro1, #Documento_Pedido, #PuntoDeVenta_txtDocumento_Fecha, #PuntoDeVenta_Vendedor,
     #PuntoDeVenta_Bodega_D, #PuntoDeVenta_documento_ref, #PuntoDeVenta_Fecha_Vence, #Documento_CboDocumentoClase,
     #PuntoDeVenta_FormasPagoDIAN, #txtDocumento_Plazo, #PuntoDeVenta_Cartera, #PuntoDeVenta_transaccion_ref, #PuntoDeVenta_Descuento,
-    #Documento_Sucursal, #Documento_Ccosto, #Documento_NotasDIAN, #Documento_SubCcosto, #txtDocumento_Referencia1, #Documento_Moneda,
+    #Documento_Sucursal, #Documento_Ccosto, #PuntoDeVenta_NotasDIAN, #Documento_SubCcosto, #txtDocumento_Referencia1, #Documento_Moneda,
     #Documento_Cpto_Doc_Adicional, #txtDocumento_Fecha1, #txtDocumento_Fecha2, #txtDocumento_Fecha3, #txtDocumento_Fecha4 {
         width: 33%;
         margin: 5px 10px;
@@ -347,15 +347,15 @@
                     <!-- Panel Encabezado del documento -->
                     <div class="menu dropdown-content wmin-xl- show">
                         <ul class="nav nav-tabs" style="margin-top: 5px;">
-                            <!--<li class="nav-item"><a href="!#tabs_documento_content_General" id="tabs_documento_General" class="nav-link border-left-0 active" data-toggle="tab"><i class="icon-compose mr-2"></i> General</a></li>-->
-                            <!--<li class="nav-item"><a href="!#tabs_documento_content_Ubicacion" id="tabs_documento_Ubicacion" class="nav-link border-right-0" data-toggle="tab"><i class="icon-list3 mr-2"></i> Ubicación</a></li>
-                            <li class="nav-item"><a href="!#tabs_documento_content_Anexos" id="tabs_documento_Anexos" class="nav-link border-right-0" data-toggle="tab" style="display: none;"><i class="icon-list3 mr-2"></i> Anexos</a></li>-->
+                            <li class="nav-item"><a href="!#tabs_PuntoDeVenta_content_General" id="tabs_PuntoDeVenta_General" class="nav-link border-left-0 active" data-toggle="tab"><i class="icon-compose mr-2"></i> General</a></li>
+                            <li class="nav-item"><a href="!#tabs_PuntoDeVenta_content_Ubicacion" id="tabs_PuntoDeVenta_Ubicacion" class="nav-link border-right-0" data-toggle="tab"><i class="icon-list3 mr-2"></i> Ubicación</a></li>
+                            <!--<li class="nav-item"><a href="!#tabs_PuntoDeVenta_content_Anexos" id="tabs_PuntoDeVenta_Anexos" class="nav-link border-right-0" data-toggle="tab" style="display: none;"><i class="icon-list3 mr-2"></i> Anexos</a></li>-->
                             <!--<li class="nav-item"><a href="!#Produccion" class="nav-link border-right-0" data-toggle="tab"><i class="icon-list3 mr-2"></i> Producción</a></li>-->
                         </ul>
 
                         <div class="tab-content">
                             <!-- Pestaña General -->
-                            <div class="tab-pane p-0 active" id="tabs_documento_content_General">
+                            <div class="tab-pane p-0 active" id="tabs_PuntoDeVenta_content_General">
                                 <div class="row">
                                     <div class="col-md-12">
 
@@ -398,36 +398,36 @@
                             </div>
 
                             <!-- Pestaña Ubicación -->
-                            <!--<div class="tab-pane p-0" id="tabs_documento_content_Ubicacion">
+                            <div class="tab-pane p-0" id="tabs_PuntoDeVenta_content_Ubicacion">
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <div id="Documento_Sucursal"></div>
+                                        <!--<div id="PuntoDeVenta_Sucursal"></div>
 
-                                        <div id="Documento_Ccosto"></div>
+                                        <div id="PuntoDeVenta_Ccosto"></div>
 
-                                        <div id="Documento_SubCcosto"></div>
+                                        <div id="PuntoDeVenta_SubCcosto"></div>-->
 
-                                        <div id="Documento_NotasDIAN"></div>
+                                        <div id="PuntoDeVenta_NotasDIAN"></div>
 
-                                        <div id="txtDocumento_Referencia1"></div>
+                                        <!--<div id="txtPuntoDeVenta_Referencia1"></div>
 
-                                        <div id="Documento_Moneda"></div>
+                                        <div id="PuntoDeVenta_Moneda"></div>
 
-                                        <div id="Documento_Cpto_Doc_Adicional"></div>
+                                        <div id="PuntoDeVenta_Cpto_Doc_Adicional"></div>
 
-                                        <div id="txtDocumento_Fecha1"></div>
+                                        <div id="txtPuntoDeVenta_Fecha1"></div>
 
-                                        <div id="txtDocumento_Fecha2"></div>
+                                        <div id="txtPuntoDeVenta_Fecha2"></div>
 
-                                        <div id="txtDocumento_Fecha3"></div>
+                                        <div id="txtPuntoDeVenta_Fecha3"></div>
 
-                                        <div id="txtDocumento_Fecha4"></div>
+                                        <div id="txtPuntoDeVenta_Fecha4"></div>-->
                                     </div>
                                 </div>
-                            </div>-->
+                            </div>
                             
                             <!-- Pestaña Anexos -->
-                            <div class="tab-pane p-0" id="tabs_documento_content_Anexos">
+                            <div class="tab-pane p-0" id="tabs_PuntoDeVenta_content_Anexos">
                                 <div class="dx-viewport demo-container">
                                     <div id="gridAnexos"></div>
                                 </div>

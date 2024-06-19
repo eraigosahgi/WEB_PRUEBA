@@ -1283,43 +1283,41 @@ namespace HGIWebApi.ApiControllers
 					// Label Parámetro
 					StrDocParametro1 = datos_empresa.StrDocParametro1,
 
-					//Maneja Moneda en el documento
-					maneja_moneda = (transaccion.IntManMoneda == 1) ? true : false,
-					//Permite ingresar en el encabezado el tipo de documento referencia que esta generando, no afecta la funcionalidad del documento - es para FE
-					concepto_adicional = (transaccion.IntConceptoDocAdicional == 1) ? true : false,
-					//Permite habilitar 4 Fechas en el encabezado se usan para FE - por defecto las 4 fechas deben mostrar la fecha actual
-					fechas_adicional = (transaccion.IntFechas == 1 || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.ContingenciaFactura.GetHashCode()) ? true : false,
-					//Notas DIAN
-					notas_dian = (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaDocumetoSoporte.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaCredito.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaDebito.GetHashCode()) ? true : false,
-					//Habilia las formas de pago
-					formas_pago = (transaccion.IntForPagoDIAN == 1) ? true : false,
-					//Retorna el tipo de documento electronico
-					tipo_documento = transaccion.IntTipoDocumentoElectronico,
-					//habilita la columna en el detalle del Valor unitario para mostrar el precio del producto - Por defecto Lista Precio1
-					det_mostrar_valunit = true,
-					//Permite cambiar el precio del producto en el detalle - Por defecto Lista Precio1
-					det_capturar_valor_unitario = (transaccion.IntPrecioUnitario == 1) || (transaccion.IntPrecioUnitario == 2) ? true : false,
-					//Captura el origen del precio si es producto o lote
-					det_origen_valor_unitario = transaccion.IntOrigenPrecioUnitario,
-					//Permite mostrar el valor descuento generado en el detalle segun el porcentaje ingresado en el encabezado - por defecto 0
-					det_mostrar_valordesc = (transaccion.IntDescuento == 1) ? true : false,
-					//Permite mostrar el porcentaje de descuento en el detalle segun el porcentaje ingresado en el encabezado - por defecto 0
-					det_mostrar_pordesc = (transaccion.IntDescuento == 1) ? true : false,
-					//Permite ingresar un valor de descuento en el detalle que afecta los demas calculos de la linea - por defecto 0
-					det_capturar_valordesc = (transaccion.IntCapturaDescuento == 1) ? true : false,
-					//Permite ingresar un porcentaje de descuento en el detalle que afecta los demas calculos de la linea - por defecto 0
-					det_capturar_pordesc = (transaccion.IntCapPorDescuento == 1) ? true : false,
-					det_mostrar_vrimpuesto1 = (transaccion.IntManImpuesto1 == 1) ? true : false,
-					det_mostrar_vrimpuesto2 = (transaccion.IntManImpuesto2 == 1) ? true : false,
-					det_mostrar_producto_gratis = (transaccion.IntGratis == 1) ? true : false,
-					det_asume_cantidad = (auth.App_Edicion_Codigo >= 1) ? transaccion.IntCantidadUno : 0,  // se agrega nuevo campo para POS
-																										   //det_cantidad_minima = (auth.App_Edicion_Codigo >= 1) ? transaccion.IntCantidadMinima : 0,
-					det_cantidad_minima = (auth.App_Edicion_Codigo >= 1) ? transaccion.IntCantidadMinima : 0,
-					det_valida_cantidad = ((transaccion.IntValidaCantidad == 1) && (auth.App_Edicion_Codigo >= 1)) ? true : false,
-					//Permite indicar que productos son cubiertos y se habilita siempre y cuando sea el dia que esta en tabla
-					det_producto_cubierto = dias_siniva,
-					//El costo del producto se muestra en Valor unitario solo si tiene la opcion de valor kardex sugerido o fijo y si el producto tiene costo
-					det_costo_precio_unitario = (transaccion.IntPrecioUnitario == 2 || transaccion.IntPrecioUnitario == 4) ? true : false,
+                    //Maneja Moneda en el documento
+                    maneja_moneda = (transaccion.IntManMoneda == 1) ? true : false,
+                    //Permite ingresar en el encabezado el tipo de documento referencia que esta generando, no afecta la funcionalidad del documento - es para FE
+                    concepto_adicional = (transaccion.IntConceptoDocAdicional == 1) ? true : false,
+                    //Permite habilitar 4 Fechas en el encabezado se usan para FE - por defecto las 4 fechas deben mostrar la fecha actual
+                    fechas_adicional = (transaccion.IntFechas == 1 || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.ContingenciaFactura.GetHashCode()) ? true : false,
+                    //Notas DIAN
+                    notas_dian = (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaDocumetoSoporte.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaCredito.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaDebito.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaPOSelectronico.GetHashCode()) ? true : false,
+                    //Habilia las formas de pago
+                    formas_pago = (transaccion.IntForPagoDIAN == 1) ? true : false,
+                    //Retorna el tipo de documento electronico
+                    tipo_documento = transaccion.IntTipoDocumentoElectronico,
+                    //habilita la columna en el detalle del Valor unitario para mostrar el precio del producto - Por defecto Lista Precio1
+                    det_mostrar_valunit = true,
+                    //Permite cambiar el precio del producto en el detalle - Por defecto Lista Precio1
+                    det_capturar_valor_unitario = (transaccion.IntPrecioUnitario == 1) || (transaccion.IntPrecioUnitario == 2) ? true : false,
+                    //Permite mostrar el valor descuento generado en el detalle segun el porcentaje ingresado en el encabezado - por defecto 0
+                    det_mostrar_valordesc = (transaccion.IntDescuento == 1) ? true : false,
+                    //Permite mostrar el porcentaje de descuento en el detalle segun el porcentaje ingresado en el encabezado - por defecto 0
+                    det_mostrar_pordesc = (transaccion.IntDescuento == 1) ? true : false,
+                    //Permite ingresar un valor de descuento en el detalle que afecta los demas calculos de la linea - por defecto 0
+                    det_capturar_valordesc = (transaccion.IntCapturaDescuento == 1) ? true : false,
+                    //Permite ingresar un porcentaje de descuento en el detalle que afecta los demas calculos de la linea - por defecto 0
+                    det_capturar_pordesc = (transaccion.IntCapPorDescuento == 1) ? true : false,
+                    det_mostrar_vrimpuesto1 = (transaccion.IntManImpuesto1 == 1) ? true : false,
+                    det_mostrar_vrimpuesto2 = (transaccion.IntManImpuesto2 == 1) ? true : false,
+                    det_mostrar_producto_gratis = (transaccion.IntGratis == 1) ? true : false,
+                    det_asume_cantidad = (auth.App_Edicion_Codigo >= 1) ? transaccion.IntCantidadUno : 0,  // se agrega nuevo campo para POS
+                    //det_cantidad_minima = (auth.App_Edicion_Codigo.Equals(1)) ? transaccion.IntCantidadMinima : 0,
+                    det_cantidad_minima = (auth.App_Edicion_Codigo >= 1) ? transaccion.IntCantidadMinima : 0,
+                    det_valida_cantidad = ((transaccion.IntValidaCantidad == 1) && (auth.App_Edicion_Codigo.Equals(1))) ? true : false,
+                    //Permite indicar que productos son cubiertos y se habilita siempre y cuando sea el dia que esta en tabla
+                    det_producto_cubierto = dias_siniva,
+                    //El costo del producto se muestra en Valor unitario solo si tiene la opcion de valor kardex sugerido o fijo y si el producto tiene costo
+                    det_costo_precio_unitario = (transaccion.IntPrecioUnitario == 2 || transaccion.IntPrecioUnitario == 4) ? true : false,
 
 					det_mostrar_sucursal = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntSucursalDet == 1) ? true : false,
 					det_mostrar_ccosto = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntCCostoDet == 1) ? true : false,

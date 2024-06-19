@@ -60,7 +60,13 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 					tipo_documento = TipoDocumentoElectronico.NotaCredito.GetHashCode();
 				}
 
-				List<TblConceptosNotasDIAN> conceptos = _conceptos.Consultar(tipo_documento);
+                //Validacion para Nota POS electronico
+                if (tipo_documento == TipoDocumentoElectronico.NotaPOSelectronico.GetHashCode())
+                {
+                    tipo_documento = TipoDocumentoElectronico.NotaCredito.GetHashCode();
+                }
+
+                List<TblConceptosNotasDIAN> conceptos = _conceptos.Consultar(tipo_documento);
 
 				if (conceptos == null)
 				{
