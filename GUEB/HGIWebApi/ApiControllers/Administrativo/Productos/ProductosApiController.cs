@@ -1445,6 +1445,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
                 producto.IntListaChequeo,
                 producto.IntDescuento,
                 producto.IntImpPlastico,
+                producto.IntProductoExcluido,
                 producto.IntPeso,
                 producto.IdSeguridad,
             });
@@ -1520,6 +1521,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
                 producto.StrPParametro6,
                 producto.StrConceptoPago,
                 producto.IntImpPlastico,
+                producto.IntProductoExcluido,
                 producto.IntPeso,
 
             };
