@@ -100,7 +100,7 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
     $scope.CodigoCitas;
     //Consultar Citas
     $rootScope.consultarCitas = function (data, agrupacion) {
-    
+
         const holidays = data.Festivos;
         let diasSeleccionados = getSelectedDays(data.Datos_Area.IntDiasLaborales);
 

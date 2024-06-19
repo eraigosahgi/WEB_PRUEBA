@@ -1937,6 +1937,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 store: AlmacenDocumentos,
                 reshapeOnPush: true
             },
+            height: 'auto', 
             rowAlternationEnabled: true,
             showRowLines: true,
             showColumnLines: true,
@@ -1953,7 +1954,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             paging: {
                 pageSize: 1000
             },
-
             onFocusedCellChanging: function (e) {
                 try {
                     detalle_documento_actual = e.rows[e.newRowIndex].data;
@@ -12535,7 +12535,8 @@ app.controller('PuntoDeVenta_F4ProductosController', function PuntoDeVenta_F4Pro
         if (ProductoExiste == false) {
             //Si el codigo de producto, no existe, entonces se busca en todos los codigos relacionados(EAN,Equivalente)
             SrvProductos.ConsultarProductoItem(Codigo).then(function (item) {
-                if (item == "") {
+                console.log(item)
+                if (item == "" || item.codigo_producto == "" || item.codigo_producto == null) {
                     $('#txtPuntoDeVenta_Detalle_Descripcion_' + documento_idControlProducto_PuntoVenta).text("");
                     $('#txtPuntoDeVenta_Detalle_Producto_cursor_' + documento_idControlProducto_PuntoVenta).focus();
                     DevExpress.ui.notify("Producto No Existe.", 'error', 3000);

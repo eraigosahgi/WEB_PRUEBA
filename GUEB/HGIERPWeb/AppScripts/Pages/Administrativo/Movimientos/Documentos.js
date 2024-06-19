@@ -9948,7 +9948,7 @@ app.controller('F4ProductosController', function F4ProductosController($scope, $
         if (ProductoExiste == false) {
             //Si el codigo de producto, no existe, entonces se busca en todos los codigos relacionados(EAN,Equivalente)
             SrvProductos.ConsultarProductoItem(Codigo.codigo_producto).then(function (item) {
-                if (item.codigo_producto == "" || item.codigo_producto == null) {
+                if (item == "" || item.codigo_producto == "" || item.codigo_producto == null) {
                     $('#txtDocumento_Detalle_Descripcion_' + documento_idControlProducto).text("");
                     $('#txtDocumento_Detalle_Producto_cursor_' + documento_idControlProducto).focus();
                     DevExpress.ui.notify("Producto No Existe.", 'error', 3000);

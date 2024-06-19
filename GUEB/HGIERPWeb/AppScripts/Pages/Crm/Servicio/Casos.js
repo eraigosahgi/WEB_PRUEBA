@@ -1461,6 +1461,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
 
                             }
                         }),
+                        allowColumnResizing: true,
                         rowAlternationEnabled: true,
                         showRowLines: true,
                         showColumnLines: true,
@@ -1634,7 +1635,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                             {
                                 caption: 'Prioridad',
                                 dataField: 'IntPrioridad',
-                                width: 150,
+                                width: 120,
                                 alignment: (Valores_Defecto.IntColorEstado == 2) ? 'left' : 'center',
                                 //visible: (NitEmpresa == "811021438" || NitEmpresa == "8897") ? true : false,
                                 //showInColumnChooser: (NitEmpresa == "811021438" || NitEmpresa == "8897") ? true : false,
@@ -1698,7 +1699,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                             {
                                 caption: 'Estado',
                                 dataField: 'IntEstado',
-                                width: 150,
+                                width: 120,
                                 alignment: (Valores_Defecto.IntColorEstado == 1) ? 'left' : 'center',
                                 cellTemplate: function (container, options) {
 
@@ -1777,6 +1778,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                                 dataField: 'StrTercero',
                                 dataType: 'string',
                                 alignment: 'center',
+                                width: 'auto',
                                 lookup: {
                                     dataSource: DevExpress.data.AspNet.createStore({
                                         key: 'StrIdTercero',
