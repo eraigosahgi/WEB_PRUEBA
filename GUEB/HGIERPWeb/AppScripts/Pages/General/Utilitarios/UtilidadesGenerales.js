@@ -9,7 +9,7 @@ app.controller('UtilidadesGeneralesController', function UtilidadesGeneralesCont
 	var GrupoValidar_UtilidadesGenerales = "summary_UtilidadesGenerales";
 	$("#summary_UtilidadesGenerales").dxValidationSummary({ validationGroup: GrupoValidar_UtilidadesGenerales });
 
-	SrvOpcionesPorUsuario.ConsultarPorDependencia("2310631").then(function (response) {
+	SrvUtilidadesGenerales.ObtenerProcesosUtilidad().then(function (response) {
 
 		$('#TxtUtilidadesGenerales_Utilidad').dxSelectBox({
 			placeholder: "Seleccione una Utilidad",

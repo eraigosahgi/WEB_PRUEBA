@@ -2531,12 +2531,15 @@ namespace HGIDataMigraciones
 				script += GestionPermisoBD(26, "2640542", "Archivos", "HInterfaz", "Ppal", 1, "Archivos", "264054", 1, 0, "icon-files-empty2", "Archivos");
 
 				//Utilitarios
-				//script += GestionPermisoBD(26, "26406", "Utilitarios", "Utilitarios", "Ppal", 1, "", "26", 0, 0);
-				//script += GestionPermisoBD(26, "264061", "Generales", "GGenerales", "Ppal", 1, "Generales", "26406", 0, 0);
+				script += GestionPermisoBD(26, "26406", "Utilitarios", "Utilitarios", "Ppal", 1, "", "26", 0, 0, "icon-primitive-dot");
+				script += GestionPermisoBD(26, "264061", "Generales", "GGenerales", "Ppal", 1, "Generales", "26406", 0, 0, "icon-primitive-dot");
 				//script += GestionPermisoBD(26, "2640611", "Visor Gerencial POS", "UGVisor", "Ppal", 3, "Visor Gerencial Puntos de Venta", "264061", 1, 1);
 				//script += GestionPermisoBD(26, "2640612", "Transporte Datos", "UTransporteDatos", "Ppal", 3, "Transporte de Datos", "264061", 1, 0);
 				//script += GestionPermisoBD(26, "2640613", "Activar", "UActivaDocumentos", "Ppal", 1, "Activar de Documentos", "264061", 1, 0);
-				//script += GestionPermisoBD(26, "2640614", "Generales", "UGenerales", "Ppal", 1, "Generales", "264061", 1, 0);
+				script += GestionPermisoBD(26, "2640614", "Generales", "UGenerales", "Ppal", 1, "Generales", "264061", 1, 0, "fas fa-pencil-ruler", "UtilidadesGenerales");
+				script += GestionPermisoBD(26, "26406145", "Crea Presentación", "UCreaPresentacion", "Ppal", 1, "Crea Presentacion", "2640614", 1, 0, "icon-primitive-dot");
+				script += GestionPermisoBD(26, "264061411", "Quita Espacios", "UQuitaEspacios", "Ppal", 1, "Quita Espacios", "2640614", 1, 0, "icon-primitive-dot");
+				script += GestionPermisoBD(26, "264061412", "Crea Lotes", "UCreaLotes", "Ppal", 1, "Crea Lotes", "2640614", 1, 0, "icon-primitive-dot");
 				//script += GestionPermisoBD(26, "2640615", "Asignar Precios", "UAsingnarPreciosVenta", "Ppal", 2, "Asignar Precios de Venta", "264061", 1, 0);
 				//script += GestionPermisoBD(26, "2640616", "Puntos", "UPuntos", "Ppal", 3, "parametrizacion de Puntos", "264061", 1, 0);
 				//script += GestionPermisoBD(26, "2640617", "Ofertas", "UOfertas", "Ppal", 3, "parametrizacion de Ofertas", "264061", 1, 0);
@@ -3096,7 +3099,7 @@ namespace HGIDataMigraciones
 				throw new ApplicationException(exception.Message, exception.InnerException);
 			}
 		}
-		
+
 		#endregion
 
 	}

@@ -1,5 +1,7 @@
-﻿using HGICtrlGeneral.Utilitarios;
+﻿using HGICtrlGeneral.Usuarios;
+using HGICtrlGeneral.Utilitarios;
 using HGICtrlUtilidades;
+using HGICtrlUtilidades.Objetos;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
 using HGIWebApi.Properties;
@@ -17,15 +19,55 @@ namespace HGIWebApi.ApiControllers.General.Utilitarios
 	{
 		private string CodigoOpcion = CodigosPermisos.AdmUtilidadesGenerales;
 
+		private void ActualizarPermisoAplicacion()
+		{
+			int aplicacion = ValidacionesToken.ObtenerAplicacion(User);
+
+			switch (aplicacion)
+			{
+				case 26:
+					CodigoOpcion = CodigosPermisos.PosUtilidadesGenerales;//Permiso POS
+					break;
+				default:
+					CodigoOpcion = CodigosPermisos.AdmUtilidadesGenerales; //Permiso administrativo
+					break;
+			}
+		}
 
 		#region Generales
 		[JwtAuthentication]
-		[HttpPut]
-		[Route("api/UtilidadesGenerales/UtilidadesGenerales")]
-		public HttpResponseMessage Activar(string opcion_utilidad)
+		[HttpGet]
+		[Route("api/UtilidadesGenerales/ObtenerProcesosUtilidad")]
+		public HttpResponseMessage ObtenerProcesosUtilidad()
 		{
 			try
 			{
+				ActualizarPermisoAplicacion();
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+
+				Ctrl_Permisos ctrl_permisos = new Ctrl_Permisos(auth);
+
+				List<PermisoUsuario> response = ctrl_permisos.ConsultarPorDependencia(auth.App_Usuario, CodigoOpcion.ToString());
+
+				//Respuesta correcta
+				return Request.CreateResponse(HttpStatusCode.OK, response);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
+
+		[JwtAuthentication]
+		[HttpPut]
+		[Route("api/UtilidadesGenerales/UtilidadesGenerales")]
+		public HttpResponseMessage UtilidadesGenerales(string opcion_utilidad)
+		{
+			try
+			{
+				ActualizarPermisoAplicacion();
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
 
 				Ctrl_Generales ctrl_enerales = new Ctrl_Generales(auth);
