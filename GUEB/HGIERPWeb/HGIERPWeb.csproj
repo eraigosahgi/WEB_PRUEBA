@@ -256,6 +256,7 @@
     <Content Include="AppScripts\Pages\Crm\Servicio\Casos.js" />
     <Content Include="AppScripts\Pages\Crm\Servicio\Citas.js" />
     <Content Include="AppScripts\Pages\Crm\Servicio\PrioridadesEventos.js" />
+    <Content Include="AppScripts\Pages\Crm\Servicio\ReferenciasTercero.js" />
     <Content Include="AppScripts\Pages\Crm\VisorGerencial\VisorGerencial.js" />
     <Content Include="AppScripts\Pages\Demo\Demo.js" />
     <Content Include="AppScripts\Pages\Documentacion\DocAyuda.js" />
@@ -450,6 +451,7 @@
     <Content Include="AppScripts\Services\Crm\Servicio\SrvCitas.js" />
     <Content Include="AppScripts\Services\Crm\Servicio\SrvDetalleEventos.js" />
     <Content Include="AppScripts\Services\Crm\Servicio\SrvPrioridadesEventos.js" />
+    <Content Include="AppScripts\Services\Crm\Servicio\SrvReferenciasTercero.js" />
     <Content Include="AppScripts\Services\Ecommerce\SrvDireccionesComprador.js" />
     <Content Include="AppScripts\Services\Ecommerce\SrvEcommerceComprador.js" />
     <Content Include="AppScripts\Services\Ecommerce\SrvEcommerceDoc.js" />
@@ -3580,6 +3582,8 @@
     <Content Include="Views\Pages\Crm\Servicio\NuevoCaso.html" />
     <Content Include="Views\Pages\Crm\Servicio\PrioridadesEventosConsulta.html" />
     <Content Include="Views\Pages\Crm\Servicio\PrioridadesEventosGestion.html" />
+    <Content Include="Views\Pages\Crm\Servicio\ReferenciasTerceroConsulta.html" />
+    <Content Include="Views\Pages\Crm\Servicio\ReferenciasTerceroGestion.html" />
     <Content Include="Views\Pages\Crm\VisorGerencial\VisorGerencial.html" />
     <Content Include="Views\Pages\Documentacion\DocAyuda.html" />
     <Content Include="Views\Pages\Documentacion\Documentacion.html" />
