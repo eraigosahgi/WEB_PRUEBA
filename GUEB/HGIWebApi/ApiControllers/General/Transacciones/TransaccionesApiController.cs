@@ -1299,6 +1299,8 @@ namespace HGIWebApi.ApiControllers
                     det_mostrar_valunit = true,
                     //Permite cambiar el precio del producto en el detalle - Por defecto Lista Precio1
                     det_capturar_valor_unitario = (transaccion.IntPrecioUnitario == 1) || (transaccion.IntPrecioUnitario == 2) ? true : false,
+                    //Captura el origen del precio si es producto o lote
+                    det_origen_valor_unitario = transaccion.IntOrigenPrecioUnitario,
                     //Permite mostrar el valor descuento generado en el detalle segun el porcentaje ingresado en el encabezado - por defecto 0
                     det_mostrar_valordesc = (transaccion.IntDescuento == 1) ? true : false,
                     //Permite mostrar el porcentaje de descuento en el detalle segun el porcentaje ingresado en el encabezado - por defecto 0
@@ -1313,7 +1315,7 @@ namespace HGIWebApi.ApiControllers
                     det_asume_cantidad = (auth.App_Edicion_Codigo >= 1) ? transaccion.IntCantidadUno : 0,  // se agrega nuevo campo para POS
                     //det_cantidad_minima = (auth.App_Edicion_Codigo.Equals(1)) ? transaccion.IntCantidadMinima : 0,
                     det_cantidad_minima = (auth.App_Edicion_Codigo >= 1) ? transaccion.IntCantidadMinima : 0,
-                    det_valida_cantidad = ((transaccion.IntValidaCantidad == 1) && (auth.App_Edicion_Codigo.Equals(1))) ? true : false,
+                    det_valida_cantidad = ((transaccion.IntValidaCantidad == 1) && (auth.App_Edicion_Codigo >= 1)) ? true : false,
                     //Permite indicar que productos son cubiertos y se habilita siempre y cuando sea el dia que esta en tabla
                     det_producto_cubierto = dias_siniva,
                     //El costo del producto se muestra en Valor unitario solo si tiene la opcion de valor kardex sugerido o fijo y si el producto tiene costo

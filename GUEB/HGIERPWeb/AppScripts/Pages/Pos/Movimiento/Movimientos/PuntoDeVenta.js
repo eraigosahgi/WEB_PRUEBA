@@ -933,7 +933,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 //$("#PuntoDeVenta_BtnAjuste").dxButton({ disabled: false });
 
                 ////Activamos el tab de General
-                //PuntoDeVenta_ActivarTabGeneral();            
+                PuntoDeVenta_ActivarTabGeneral();            
 
                 // Consultar documento
                 PuntoDeVenta_ConsultarDocumento(txt_hgi_PuntoDeVenta_Documento);
@@ -6771,7 +6771,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         //$("#tabs_documento_Ubicacion").show();
 
         //// Cambiar a la pestaña General
-        //PuntoDeVenta_ActivarTabGeneral();
+        PuntoDeVenta_ActivarTabGeneral();
 
         // Ocultar botones
         $("#PuntoDeVenta_BtnGuardarDocumento").dxButton({ disabled: false });
@@ -7524,18 +7524,15 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             Bloquear_Documento_Moneda_PuntoVenta();
         }
 
-        console.log(datos)
         //Notas DIAN
         if (datos.notas_dian) {
             Desbloquear_Documento_NotasDIAN_PuntoVenta();
             // Habilita pestaña
             $("#tabs_PuntoDeVenta_Ubicacion").show();
-            console.log(datos.tipo_documento)
             SrvConceptosNotasDIAN.Obtener(datos.tipo_documento).then(function (data) {
                 Actualiza_Maestro_Documento_NotasDIAN_PuntoVenta(data);
             });
         } else {
-            console.log("entra no dian")
             $("#tabs_PuntoDeVenta_Ubicacion").hide();
             Bloquear_Documento_NotasDIAN_PuntoVenta();
         }
@@ -7644,18 +7641,18 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         }
 
         // Ocultar pestaña Ubicación si la transacción no maneja ninguno de esos campos
-        if (ocultar_tab_ubicacion_puntoDeVenta) {
-            // Ocultar pestaña
-            $("#tabs_PuntoDeVenta_Ubicacion").hide();
-
-            //PuntoDeVenta_ActivarTabGeneral();
-        }
+        //if (ocultar_tab_ubicacion_puntoDeVenta) {
+        //    // Ocultar pestaña
+        //    $("#tabs_PuntoDeVenta_Ubicacion").hide();
+        //}
     }
 
     //Función para validar cual es el siguiente campo
     function TeclaEnterDocumento_PuntoVenta(campo) {
         var intervalo_cambio = 100;
         switch (campo) {
+
+            /*
             //case "txt_filtro_PuntoDeVenta_Tercero":
 
             //	if (configuracion_transaccion_puntoventa.encabezado_maneja_Vendedor) {
@@ -7958,74 +7955,87 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             //	}
 
             //	break;
-            case "txtDocumento_Plazo":
-                //Foco a Descuento
-                if (configuracion_transaccion_puntoventa.descuento) {
-                    setTimeout(function () { $('input[accesskey="PuntoDeVenta_Descuento"]').focus(); }, intervalo_cambio);
-                    break;
-                }
-                ActivarTabUbicacion_PuntoVenta();
-                TeclaEnterDocumentoUbicacion_PuntoVenta("");
-                break;
-            case "PuntoDeVenta_Descuento":
-                if (configuracion_transaccion_puntoventa.encabezado_maneja_sucursal) {
-                    ActivarTabUbicacion_PuntoVenta();
-                    setTimeout(function () { $('#txt_filtro_Documento_Sucursal').focus(); }, intervalo_cambio);
-                    break;
-                }
+            //case "txtDocumento_Plazo":
+            //    //Foco a Descuento
+            //    if (configuracion_transaccion_puntoventa.descuento) {
+            //        setTimeout(function () { $('input[accesskey="PuntoDeVenta_Descuento"]').focus(); }, intervalo_cambio);
+            //        break;
+            //    }
+            //    ActivarTabUbicacion_PuntoVenta();
+            //    TeclaEnterDocumentoUbicacion_PuntoVenta("");
+            //    break;
+            //case "PuntoDeVenta_Descuento":
+            //    if (configuracion_transaccion_puntoventa.encabezado_maneja_sucursal) {
+            //        ActivarTabUbicacion_PuntoVenta();
+            //        setTimeout(function () { $('#txt_filtro_Documento_Sucursal').focus(); }, intervalo_cambio);
+            //        break;
+            //    }
 
-                if (configuracion_transaccion_puntoventa.encabezado_maneja_ccosto) {
-                    ActivarTabUbicacion_PuntoVenta();
-                    setTimeout(function () { $('#txt_filtro_Documento_Ccosto').focus(); }, intervalo_cambio);
-                    break;
-                }
+            //    if (configuracion_transaccion_puntoventa.encabezado_maneja_ccosto) {
+            //        ActivarTabUbicacion_PuntoVenta();
+            //        setTimeout(function () { $('#txt_filtro_Documento_Ccosto').focus(); }, intervalo_cambio);
+            //        break;
+            //    }
 
-                if (configuracion_transaccion_puntoventa.encabezado_maneja_Subccosto) {
-                    ActivarTabUbicacion_PuntoVenta();
-                    setTimeout(function () { $('#txt_filtro_Documento_SubCcosto').focus(); }, intervalo_cambio);
-                    break;
-                }
+            //    if (configuracion_transaccion_puntoventa.encabezado_maneja_Subccosto) {
+            //        ActivarTabUbicacion_PuntoVenta();
+            //        setTimeout(function () { $('#txt_filtro_Documento_SubCcosto').focus(); }, intervalo_cambio);
+            //        break;
+            //    }
 
-                if (configuracion_transaccion_puntoventa.maneja_moneda) {
-                    ActivarTabUbicacion_PuntoVenta();
-                    setTimeout(function () { $('#txt_filtro_Documento_Moneda').focus(); }, intervalo_cambio);
-                    break;
-                }
+            //    if (configuracion_transaccion_puntoventa.maneja_moneda) {
+            //        ActivarTabUbicacion_PuntoVenta();
+            //        setTimeout(function () { $('#txt_filtro_Documento_Moneda').focus(); }, intervalo_cambio);
+            //        break;
+            //    }
 
 
+            //    if (configuracion_transaccion_puntoventa.notas_dian) {
+            //        ActivarTabUbicacion_PuntoVenta();
+            //        setTimeout(function () { $('#txt_filtro_PuntoDeVenta_NotasDIAN').focus(); }, intervalo_cambio);
+            //        break;
+            //    }
+
+
+            //    if (configuracion_transaccion_puntoventa.encabezado_referencia1_maneja) {
+            //        ActivarTabUbicacion_PuntoVenta();
+            //        setTimeout(function () { $('#txtDocumento_Referencia1_Index').focus(); }, intervalo_cambio);
+            //        break;
+            //    }
+
+            //    if (configuracion_transaccion_puntoventa.formas_pago) {
+            //        ActivarTabUbicacion_PuntoVenta();
+            //        setTimeout(function () { $('#txt_filtro_PuntoDeVenta_FormasPagoDIAN').focus(); }, intervalo_cambio);
+            //        break;
+            //    }
+
+            //    if (configuracion_transaccion_puntoventa.concepto_adicional) {
+            //        ActivarTabUbicacion_PuntoVenta();
+            //        setTimeout(function () { $('#txt_filtro_Documento_Cpto_Doc_Adicional').focus(); }, intervalo_cambio);
+            //        break;
+            //    }
+            //    if (configuracion_transaccion_puntoventa.fechas_adicional) {
+            //        ActivarTabUbicacion_PuntoVenta();
+            //        setTimeout(function () { $('input[accesskey="txtDocumento_Fecha1"]').focus(); }, intervalo_cambio);
+            //        break;
+            //    }
+            //    TeclaEnterDocumentoUbicacion_PuntoVenta("");
+            //    break;
+            */
+
+            case "PuntoDeVenta_documento_ref":
                 if (configuracion_transaccion_puntoventa.notas_dian) {
                     ActivarTabUbicacion_PuntoVenta();
                     setTimeout(function () { $('#txt_filtro_PuntoDeVenta_NotasDIAN').focus(); }, intervalo_cambio);
                     break;
                 }
-
-
-                if (configuracion_transaccion_puntoventa.encabezado_referencia1_maneja) {
-                    ActivarTabUbicacion_PuntoVenta();
-                    setTimeout(function () { $('#txtDocumento_Referencia1_Index').focus(); }, intervalo_cambio);
-                    break;
-                }
-
-                if (configuracion_transaccion_puntoventa.formas_pago) {
-                    ActivarTabUbicacion_PuntoVenta();
-                    setTimeout(function () { $('#txt_filtro_PuntoDeVenta_FormasPagoDIAN').focus(); }, intervalo_cambio);
-                    break;
-                }
-
-                if (configuracion_transaccion_puntoventa.concepto_adicional) {
-                    ActivarTabUbicacion_PuntoVenta();
-                    setTimeout(function () { $('#txt_filtro_Documento_Cpto_Doc_Adicional').focus(); }, intervalo_cambio);
-                    break;
-                }
-                if (configuracion_transaccion_puntoventa.fechas_adicional) {
-                    ActivarTabUbicacion_PuntoVenta();
-                    setTimeout(function () { $('input[accesskey="txtDocumento_Fecha1"]').focus(); }, intervalo_cambio);
-                    break;
-                }
+                ActivarTabUbicacion_PuntoVenta();
                 TeclaEnterDocumentoUbicacion_PuntoVenta("");
                 break;
-                //Tab Ubicación 
 
+
+
+                //Tab Ubicación 
             case "txt_filtro_Documento_Sucursal":
                 TeclaEnterDocumentoUbicacion_PuntoVenta("txt_filtro_Documento_Sucursal");
                 break;
@@ -8622,6 +8632,13 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             index += 1;
         }
 
+        //Notas Dian
+        if (configuracion_transaccion_puntoventa.notas_dian) {
+            $("#PuntoDeVenta_NotasDIAN").dxLookup({ tabIndex: index });
+            index += 1;
+        }
+
+
         // Botón Guardar
         $("#PuntoDeVenta_BtnGuardarDocumento").attr("tabindex", index);
     }
@@ -8774,20 +8791,20 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
     //Activa el tab de ubicación
     function ActivarTabUbicacion_PuntoVenta(tab) {
-        $("#tabs_documento_General").removeClass("active");
-        $("#tabs_documento_content_General").removeClass("active");
-        $("#tabs_documento_Ubicacion").addClass("active");
-        $("#tabs_documento_content_Ubicacion").addClass("active");
-        $('#tabs_documento_Ubicacion').click();
+        $("#tabs_PuntoDeVenta_General").removeClass("active");
+        $("#tabs_PuntoDeVenta_content_General").removeClass("active");
+        $("#tabs_PuntoDeVenta_Ubicacion").addClass("active");
+        $("#tabs_PuntoDeVenta_content_Ubicacion").addClass("active");
+        $('#tabs_PuntoDeVenta_Ubicacion').click();
     }
 
     //Activa el Tab General
     function PuntoDeVenta_ActivarTabGeneral(tab) {
-        $("#tabs_documento_Ubicacion").removeClass("active");
-        $("#tabs_documento_content_Ubicacion").removeClass("active");
-        $("#tabs_documento_General").addClass("active");
-        $("#tabs_documento_content_General").addClass("active");
-        $('#tabs_documento_General').click();
+        $("#tabs_PuntoDeVenta_Ubicacion").removeClass("active");
+        $("#tabs_PuntoDeVenta_content_Ubicacion").removeClass("active");
+        $("#tabs_PuntoDeVenta_General").addClass("active");
+        $("#tabs_PuntoDeVenta_content_General").addClass("active");
+        $('#tabs_PuntoDeVenta_General').click();
     }
 
     var Tecla_Enter_Transaccion = true;
