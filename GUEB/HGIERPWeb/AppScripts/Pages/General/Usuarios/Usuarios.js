@@ -445,11 +445,10 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
     $('#txtUsuarios_Color').dxColorBox({
         tabIndex: 10511006,
         accessKey: 'Colores_Color',
-        value: 'rgba(255, 255, 255, 1)',
         editAlphaChannel: true,
         onValueChanged: function (data) {
             // Obtener valor campo
-            Datos_Usuarios_Color = (data.value == "") ? "rgba(255, 255, 255, 1)" : data.value;
+            Datos_Usuarios_Color = data.value;
         },
     }).dxValidator({
         validationGroup: ValidarGestionUsuarios
@@ -763,7 +762,7 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
         $("#txtUsuarios_StrNombre").dxTextBox({ value: "" }).dxValidator({ validationRules: [] });
         $("#txtUsuarios_StrMail").dxTextBox({ value: "" }).dxValidator({ validationRules: [] });
         $("#txtUsuarios_StrClave").dxTextBox({ value: "" });
-        $("#txtUsuarios_Color").dxColorBox({ value: "" });
+        $("#txtUsuarios_Color").dxColorBox({ value: "rgba(255, 255, 255, 1)" });
         $("#txtUsuario_Activo").dxCheckBox({ value: "" });
         $("#txtUsuario_MuestraUsuarios").dxCheckBox({ value: "" });
         Set_Usuarios_StrArea('', false);
