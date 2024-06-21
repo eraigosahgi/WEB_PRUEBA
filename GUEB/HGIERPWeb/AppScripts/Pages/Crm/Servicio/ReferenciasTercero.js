@@ -16,6 +16,32 @@ AlmacenReferenciasTercero = new DevExpress.data.ArrayStore({
 
 app.controller('ConsultaReferenciasTerceroController', function ConsultaReferenciasTerceroController($scope, $rootScope, $location, SrvReferenciasTercero) {
 
+    CargarListaLookup("api/Terceros/Obtener?valida_permiso=false", "Documento_Tercero", "Terceros", "StrIdTercero", "StrNombre", codpermiso_ReferenciasTercero);
+    $("#ReferenciasTercero_Tercero").dxLookup({
+        tabIndex: codpermiso_ReferenciasTercero,
+        dropDownOptions: {
+            hideOnOutsideClick: true,
+            showTitle: true,
+        },
+        label: 'Tercero',
+        onValueChanged: function (e) {
+            // A function that is executed after slecct is changed.
+            Datos_RefTercero_Tercero = e.value;
+            var index = $("#ReferenciasTercero_Tercero").dxLookup("instance").option().tabIndex;
+
+            if (Datos_RefTercero_Tercero == undefined || Datos_RefTercero_Tercero == '') {
+                // Agregar validación
+                $("#ReferenciasTercero_Tercero").dxLookup({
+                    validationMessagePosition: 'right'
+                }).dxValidator({
+                    validationRules: [{
+                        type: "required",
+                        message: "Debe seleccionar el tercero"
+                    }]
+                });
+            }
+        },
+    });
     Maestro_ReferenciasTercero_Obtener();
 
     function Maestro_ReferenciasTercero_Obtener() {

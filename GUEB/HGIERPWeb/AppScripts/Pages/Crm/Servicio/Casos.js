@@ -1376,7 +1376,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
             SrvPrioridadesEventos.ObtenerSinPermiso().then(function (prioridades) {
                 var prioridadesData = prioridades.Datos;
 
-                SrvEstados.Obtener().then(function (estados) {
+                SrvEstados.ObtenerSinPermiso().then(function (estados) {
                     var estadosData = estados.Datos;
                     // Grid de casos
                     gridCasos = $("#gridCasos").dxDataGrid({
