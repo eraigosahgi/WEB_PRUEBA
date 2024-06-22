@@ -2,9 +2,9 @@
 //DevExpress.localization.locale(navigator.language);
 
 var ReferenciasTercero = [];
-var Agregar = false;
-var Editar = false;
-var Eliminar = false;
+var AgregarRefTercero = false;
+var EditarRefTercero = false;
+var EliminarRefTercero = false;
 var CodigoReferenciasTerceroGlobal;
 var codpermiso_ReferenciasTercero = "1";
 
@@ -16,37 +16,41 @@ AlmacenReferenciasTercero = new DevExpress.data.ArrayStore({
 
 app.controller('ConsultaReferenciasTerceroController', function ConsultaReferenciasTerceroController($scope, $rootScope, $location, SrvReferenciasTercero) {
 
-    CargarListaLookup("api/Terceros/Obtener?valida_permiso=false", "Documento_Tercero", "Terceros", "StrIdTercero", "StrNombre", codpermiso_ReferenciasTercero);
+    var Datos_RefTercero_Tercero,
+        Datos_RefTercero_Vigentes = true;
+
+    CargarListaLookup("api/Terceros/Obtener?valida_permiso=false", "ReferenciasTercero_Tercero", "Terceros", "StrIdTercero", "StrNombre", codpermiso_ReferenciasTercero);
     $("#ReferenciasTercero_Tercero").dxLookup({
-        tabIndex: codpermiso_ReferenciasTercero,
+        tabIndex: codpermiso_ReferenciasTercero + 01,
         dropDownOptions: {
             hideOnOutsideClick: true,
             showTitle: true,
         },
         label: 'Tercero',
         onValueChanged: function (e) {
-            // A function that is executed after slecct is changed.
             Datos_RefTercero_Tercero = e.value;
             var index = $("#ReferenciasTercero_Tercero").dxLookup("instance").option().tabIndex;
-
-            if (Datos_RefTercero_Tercero == undefined || Datos_RefTercero_Tercero == '') {
-                // Agregar validación
-                $("#ReferenciasTercero_Tercero").dxLookup({
-                    validationMessagePosition: 'right'
-                }).dxValidator({
-                    validationRules: [{
-                        type: "required",
-                        message: "Debe seleccionar el tercero"
-                    }]
-                });
-            }
+            Maestro_ReferenciasTercero_Obtener(Datos_RefTercero_Tercero, Datos_RefTercero_Vigentes);
         },
     });
-    Maestro_ReferenciasTercero_Obtener();
 
-    function Maestro_ReferenciasTercero_Obtener() {
+    $('#ReferenciasTercero_Vigentes').dxCheckBox({
+        tabIndex: codpermiso_ReferenciasTercero + 02,
+        value: Datos_RefTercero_Vigentes,
+        text: 'Vigentes',
+        onValueChanged: function (e) {
+            Datos_RefTercero_Vigentes = e.value;
+            Maestro_ReferenciasTercero_Obtener(Datos_RefTercero_Tercero, Datos_RefTercero_Vigentes);
 
-        $("#gridReferenciasTercero").dxDataGrid({});
+        }
+    });
+
+    Maestro_ReferenciasTercero_Obtener(Datos_RefTercero_Tercero, Datos_RefTercero_Vigentes);
+
+    function Maestro_ReferenciasTercero_Obtener(Tercero, vigentes) {
+
+        $("#gridReferenciasTercero").dxDataGrid({ });       
+
         ReferenciasTercero_Storage = [];
         AlmacenReferenciasTercero = new DevExpress.data.ArrayStore({
             key: "IdSeguridad",
@@ -55,21 +59,30 @@ app.controller('ConsultaReferenciasTerceroController', function ConsultaReferenc
                 $("#gridReferenciasTercero").dxDataGrid("instance").refresh();
             },
         });
-        SrvReferenciasTercero.Obtener().then(function (response) {
+
+        SrvReferenciasTercero.ObtenerPorTercero(Tercero, vigentes).then(function (response) {
             $rootScope.consultarReferenciasTercero(response);
         });
+
     }
 
     $scope.CodigoReferenciasTercero;
     //Consultar ReferenciasTercero
     $rootScope.consultarReferenciasTercero = function (data) {
 
-        Agregar = data.Ingresar;
-        Editar = data.Editar;
-        Eliminar = data.Eliminar;
+        if (Datos_RefTercero_Tercero == undefined || Datos_RefTercero_Tercero == '') {
+            AgregarRefTercero = false;
+            EditarRefTercero = false;
+            EliminarRefTercero = false;
+        } else {
+            AgregarRefTercero = data.Ingresar ? data.Ingresar : false;
+            EditarRefTercero = data.Editar ? data.Editar : false;
+            EliminarRefTercero = data.Eliminar ? data.Eliminar : false;
+        }
 
-        data = data.Datos;
+        data = data.Datos ? data.Datos : [];
         ReferenciasTercero = data;
+
         $rootScope.cargarReferenciasTercero(ReferenciasTercero);
         $("#gridReferenciasTercero").dxDataGrid({
             dataSource: {
@@ -119,14 +132,14 @@ app.controller('ConsultaReferenciasTerceroController', function ConsultaReferenc
                     options: {
                         icon: "refresh", elementAttr: { title: "Actualizar" },
                         onClick: function () {
-                            Maestro_ReferenciasTercero_Obtener();
+                            Maestro_ReferenciasTercero_Obtener(Datos_RefTercero_Tercero, Datos_RefTercero_Vigentes);
                         }
                     }
                 },
 				{
 				    location: "after",
 				    widget: "dxButton",
-				    visible: Agregar,
+				    visible: AgregarRefTercero,
 				    options: {
 				        icon: "add", elementAttr: { title: "Nuevo" },
 				        onClick: function () {
@@ -151,12 +164,12 @@ app.controller('ConsultaReferenciasTerceroController', function ConsultaReferenc
 			        allowExporting: false,
 			        cellTemplate: function (container, options) {
 
-			            Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
-			            Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
+			            EditarRefTercero = (EditarRefTercero == true || EditarRefTercero == "visibility") ? "visibility" : "hidden";
+			            EliminaRefTerceror = (EliminarRefTercero == true || EliminarRefTercero == "visibility") ? "visibility" : "hidden";
 
 			            $("<div>")
 						    .append(
-							    $("<a style='display: inline-block; text-decoration: none;  margin-right:10px; text-decoration: none; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+							    $("<a style='display: inline-block; text-decoration: none;  margin-right:10px; text-decoration: none; visibility:" + EditarRefTercero + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
 							        elementAttr: { title: "Editar" },
 							        onClick: function () {
 							            ReferenciasTerceroIrAGestion();
@@ -165,7 +178,7 @@ app.controller('ConsultaReferenciasTerceroController', function ConsultaReferenc
 							    }).removeClass("dx-button dx-button-normal dx-widget")
 					    )
 					    .append(
-							    $("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
+							    $("<a style='display: inline-block; text-decoration: none; visibility:" + EliminarRefTercero + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
 							        elementAttr: { title: "Eliminar" },
 							        elementAttr: { title: "Eliminar" },
 							        onClick: function () {
@@ -179,78 +192,78 @@ app.controller('ConsultaReferenciasTerceroController', function ConsultaReferenc
 			        }
 			    },
 				{
-				    caption: 'IntEmpresa',
+				    caption: 'Empresa',
 				    dataField: 'IntEmpresa'
 				},
-{
-    caption: 'StrReferencia',
-    dataField: 'StrReferencia'
-},
-{
-    caption: 'StrTercero',
-    dataField: 'StrTercero'
-},
-{
-    caption: 'DatFechaI',
-    dataField: 'DatFechaI'
-},
-{
-    caption: 'StrCodLic',
-    dataField: 'StrCodLic'
-},
-{
-    caption: 'StrProducto',
-    dataField: 'StrProducto'
-},
-{
-    caption: 'DatFechaF',
-    dataField: 'DatFechaF'
-},
-{
-    caption: 'IntDocumento',
-    dataField: 'IntDocumento'
-},
-{
-    caption: 'StrComentario',
-    dataField: 'StrComentario'
-},
-{
-    caption: 'StrEspecificaciones',
-    dataField: 'StrEspecificaciones'
-},
-{
-    caption: 'IntCantidad',
-    dataField: 'IntCantidad'
-},
-{
-    caption: 'IntMes',
-    dataField: 'IntMes'
-},
-{
-    caption: 'IntPorcentaje',
-    dataField: 'IntPorcentaje'
-},
-{
-    caption: 'IntRenovacion',
-    dataField: 'IntRenovacion'
-},
-{
-    caption: 'StrVendedor',
-    dataField: 'StrVendedor'
-},
-{
-    caption: 'IntVinculado',
-    dataField: 'IntVinculado'
-},
-{
-    caption: 'IntValorContrato',
-    dataField: 'IntValorContrato'
-},
-{
-    caption: 'StrVendedorExterno',
-    dataField: 'StrVendedorExterno'
-},
+                {
+                    caption: 'Código Licencia',
+                    dataField: 'StrCodLic'
+                },
+                {
+                    caption: 'Referencia',
+                    dataField: 'StrReferencia',
+                },
+                {
+                    caption: 'Producto',
+                    dataField: 'StrProducto'
+                },
+                {
+                    caption: 'Vendedor',
+                    dataField: 'StrVendedor'
+                },
+                {
+                    caption: 'Vendedor Externo',
+                    dataField: 'StrVendedorExterno'
+                },
+                {
+                    caption: 'Tercero',
+                    dataField: 'StrTercero'
+                },
+                {
+                    caption: 'Inicia',
+                    dataField: 'DatFechaI'
+                },              
+                {
+                    caption: 'Termina',
+                    dataField: 'DatFechaF'
+                },
+                {
+                    caption: 'Documento',
+                    dataField: 'IntDocumento'
+                },
+                {
+                    caption: 'Renovación',
+                    dataField: 'IntRenovacion'
+                },
+                {
+                    caption: 'Cantidad',
+                    dataField: 'IntCantidad'
+                },
+                {
+                    caption: 'Meses',
+                    dataField: 'IntMes'
+                },
+                {
+                    caption: 'Dependencia',
+                    dataField: 'IntVinculado'
+                },
+                //{
+                //    caption: 'StrEspecificaciones',
+                //    dataField: 'StrEspecificaciones'
+                //},
+                {
+                    caption: 'Porcentaje',
+                    dataField: 'IntPorcentaje'
+                },
+                {
+                    caption: 'Observaciones',
+                    dataField: 'StrComentario'
+                },                
 
+                //{
+                //    caption: 'IntValorContrato',
+                //    dataField: 'IntValorContrato'
+                //},
             ]
         });
     }
@@ -271,7 +284,7 @@ app.controller('ConsultaReferenciasTerceroController', function ConsultaReferenc
     $("#BtnActualizarReferenciasTercero").dxButton({
         icon: "refresh", elementAttr: { title: "Actualizar" },
         onClick: function (e) {
-            Maestro_ReferenciasTercero_Obtener();
+            Maestro_ReferenciasTercero_Obtener(Datos_RefTercero_Tercero, Datos_RefTercero_Vigentes);
         }
     });
 
@@ -283,7 +296,6 @@ app.controller('ConsultaReferenciasTerceroController', function ConsultaReferenc
                 AlmacenReferenciasTercero.push([{ type: "insert", data: ReferenciasTercero_Storage }]);
             });
         }
-        //$("#gridReferenciasTercero").dxDataGrid("instance").refresh();
     }
 });
 
@@ -291,24 +303,23 @@ app.controller('ConsultaReferenciasTerceroController', function ConsultaReferenc
 app.controller('GestionReferenciasTerceroController', function GestionReferenciasTerceroController($scope, $rootScope, $location, SrvComboTabla, SrvListaGenerica, SrvReferenciasTercero) {
 
     var Datos_ReferenciasTercero_IntEmpresa,
-Datos_ReferenciasTercero_StrReferencia,
-Datos_ReferenciasTercero_StrTercero,
-Datos_ReferenciasTercero_DatFechaI,
-Datos_ReferenciasTercero_StrCodLic,
-Datos_ReferenciasTercero_StrProducto,
-Datos_ReferenciasTercero_DatFechaF,
-Datos_ReferenciasTercero_IntDocumento,
-Datos_ReferenciasTercero_StrComentario,
-Datos_ReferenciasTercero_StrEspecificaciones,
-Datos_ReferenciasTercero_IntCantidad,
-Datos_ReferenciasTercero_IntMes,
-Datos_ReferenciasTercero_IntPorcentaje,
-Datos_ReferenciasTercero_IntRenovacion,
-Datos_ReferenciasTercero_StrVendedor,
-Datos_ReferenciasTercero_IntVinculado,
-Datos_ReferenciasTercero_IntValorContrato,
-Datos_ReferenciasTercero_StrVendedorExterno,
-
+        Datos_ReferenciasTercero_StrReferencia,
+        Datos_ReferenciasTercero_StrTercero,
+        Datos_ReferenciasTercero_DatFechaI,
+        Datos_ReferenciasTercero_StrCodLic,
+        Datos_ReferenciasTercero_StrProducto,
+        Datos_ReferenciasTercero_DatFechaF,
+        Datos_ReferenciasTercero_IntDocumento,
+        Datos_ReferenciasTercero_StrComentario,
+        Datos_ReferenciasTercero_StrEspecificaciones,
+        Datos_ReferenciasTercero_IntCantidad,
+        Datos_ReferenciasTercero_IntMes,
+        Datos_ReferenciasTercero_IntPorcentaje,
+        Datos_ReferenciasTercero_IntRenovacion,
+        Datos_ReferenciasTercero_StrVendedor,
+        Datos_ReferenciasTercero_IntVinculado,
+        Datos_ReferenciasTercero_IntValorContrato,
+        Datos_ReferenciasTercero_StrVendedorExterno,
 
 		Proceso = "Nuevo";
 
@@ -1414,7 +1425,6 @@ Datos_ReferenciasTercero_StrVendedorExterno,
     //Editar
     $rootScope.editarReferenciasTercero = function (data) {
         CodigoReferenciasTerceroGlobal = data.IdSeguridad;
-        //MODIFICAR EL SEGUNDO PARAMETRO SEGUN SEA EL CASO (BLOQUEO)
         Set_ReferenciasTercero_IntEmpresa(data.IntEmpresa, true);
         Set_ReferenciasTercero_StrReferencia(data.StrReferencia, true);
         Set_ReferenciasTercero_StrTercero(data.StrTercero, true);
@@ -1445,7 +1455,6 @@ Datos_ReferenciasTercero_StrVendedorExterno,
 
     // Función para limpiar el formulario de ReferenciasTercero
     limpiarReferenciasTercero = function () {
-        //AGREGAR EL PARAMETRO FALSE SI SE DESEA DESBLOQUEAR
         Set_ReferenciasTercero_IntEmpresa('', false);
         Set_ReferenciasTercero_StrReferencia('', false);
         Set_ReferenciasTercero_StrTercero('', false);

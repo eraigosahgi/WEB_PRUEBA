@@ -143,14 +143,42 @@ objeto_retorno.StrVendedorExterno = objeto.StrVendedorExterno;
 
 			return datos;
 		}
-		
-		
-		/// <summary>
-		/// Consulta Generica por devexpress de filtros y paginacion
-		/// </summary>
-		/// <param name="loadOptions"></param>
-		/// <returns>resultado</returns>
-		public LoadResult Obtener(DataSourceLoadOptions loadOptions)
+
+        /// <summary>
+        /// Obtiene todos los datos por tercero y empresa
+        /// </summary>
+        /// <returns>datos</returns>
+        public List<TblReferenciasTercero> ConsultarPorTercero(string tercero, bool vigentes)
+        {
+            List<TblReferenciasTercero> datos;
+            var fecha_actual = DateTime.Now;
+
+            if (vigentes)
+            {
+                datos = (from item in context.TblReferenciasTercero
+                         where item.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                         && item.StrTercero.Equals(tercero)
+                         && item.DatFechaF >= fecha_actual
+                         select item).ToList();
+            }
+            else
+            {
+                datos = (from item in context.TblReferenciasTercero
+                         where item.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                         && item.StrTercero.Equals(tercero)
+                         select item).ToList();
+            }
+
+            return datos;
+        }
+
+
+        /// <summary>
+        /// Consulta Generica por devexpress de filtros y paginacion
+        /// </summary>
+        /// <param name="loadOptions"></param>
+        /// <returns>resultado</returns>
+        public LoadResult Obtener(DataSourceLoadOptions loadOptions)
         {
             try
             {

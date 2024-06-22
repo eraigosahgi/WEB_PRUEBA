@@ -2,23 +2,15 @@
     .dx-editor-outlined.dx-texteditor-with-label.dx-invalid .dx-texteditor-label .dx-label span,
     .dx-editor-outlined.dx-texteditor-with-label .dx-texteditor-label .dx-label span,
     .dx-editor-outlined.dx-texteditor-with-label .dx-texteditor-label .dx-label span {
-        font-size: 12px;
-        margin-top: -2px;
-        top: -2px;
+        font-size: 12px !important;
+        margin-top: -2px !important;
+        top: -2px !important;
+        color: black !important;
     }
 
-    /* Estilo del label cuando el campo tiene focus */
-    .dx-editor-outlined .dx-texteditor-focus .dx-texteditor-label .dx-label span {
-        font-size: 12px;
-        margin-top: -2px;
-        top: -2px;
-    }
-
-    /* Estilo del label cuando el campo se encuentra en hover */
-    .dx-editor-outlined .dx-texteditor:hover .dx-texteditor-label .dx-label span {
-        font-size: 12px;
-        margin-top: -2px;
-        top: -2px;
+    .editor_personalizado {
+        height: 28px;
+        margin-bottom: 12px;
     }
 </style>
 
@@ -26,16 +18,21 @@
     <div class="col-md-12">
         <div class="card" ng-app="app" ng-controller="ConsultaReferenciasTerceroController">
 
-            <div class="card-header">
-                <div class="row">
-                    <div class="col-md-4">
-                        <div id="ReferenciasTercero_Tercero"></div>
+            <div id="PnlGridReferenciasTercero">
+                <div class="card-header">
+                    <div class="row">
+                        <div class="col-md-4 col-lg-3">
+                            <div class="editor_personalizado" id="ReferenciasTercero_Tercero"></div>
+                        </div>
+                        <div class="col-md-4 col-lg-3">
+                            <div id="ReferenciasTercero_Vigentes" style="padding-top: 6px"></div>
+                        </div>
                     </div>
                 </div>
-            </div>
 
-            <div class="card-body" id="PnlGridReferenciasTercero">
-                <div id="gridReferenciasTercero"></div>
+                <div class="card-body">
+                    <div id="gridReferenciasTercero"></div>
+                </div>
             </div>
 
             <div id="PnlGestionReferenciasTercero" style="display:none">

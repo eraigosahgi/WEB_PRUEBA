@@ -23,6 +23,16 @@ app.service('SrvReferenciasTercero', function ($http, $location, $q) {
         });
     }
 
+    // Obtener lista de ReferenciasTercero por Tercero
+    this.ObtenerPorTercero = function (tercero, vigentes) {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/ReferenciasTercero/ConsultarPorTercero?tercero=' + tercero + '&vigentes=' + vigentes).then(function (response) {
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
+
     //Insertar
     this.Guardar = function (datos) {
         return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/ReferenciasTercero/Insertar/', data: datos, method: 'Post' }).then(function (response) {

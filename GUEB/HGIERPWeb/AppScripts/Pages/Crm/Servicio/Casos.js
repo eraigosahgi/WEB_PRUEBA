@@ -1492,7 +1492,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                         columnChooser: {
                             enabled: true,
                             mode: "select",
-                            title: "Selector de columnas"
+                            title: "Selector de columnas",
                         },
                         onToolbarPreparing: function (e) {
                             var dataGrid = e.component;
@@ -1672,12 +1672,14 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                                 dataField: 'IntIdEvento',
                                 dataType: 'number',
                                 alignment: 'center',
+                                showInColumnChooser: false,
                             },
                             {
                                 caption: 'Tipo',
                                 dataField: 'StrTipoEvento',
                                 dataType: 'string',
                                 alignment: 'center',
+                                visible: false,
                                 lookup: {
                                     dataSource: DevExpress.data.AspNet.createStore({
                                         key: 'StrIdTipo',
@@ -1699,6 +1701,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                             {
                                 caption: 'Estado',
                                 dataField: 'IntEstado',
+                                visible: false,
                                 width: 120,
                                 alignment: (Valores_Defecto.IntColorEstado == 1) ? 'left' : 'center',
                                 cellTemplate: function (container, options) {
@@ -1731,6 +1734,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                                 caption: 'Nivel',
                                 dataField: 'IntNivel',
                                 alignment: 'center',
+                                visible: false,
                                 lookup: {
                                     dataSource: DevExpress.data.AspNet.createStore({
                                         key: 'IntIdNivel',
@@ -1750,14 +1754,14 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                                 dataField: 'IntTransaccion',
                                 alignment: 'center',
                                 visible: Valores_Defecto.IntMostrarTransDoc,
-                                showInColumnChooser: false,
+                                showInColumnChooser: Valores_Defecto.IntMostrarTransDoc,
                             },
                             {
                                 caption: 'Documento',
                                 dataField: 'IntDocumento',
                                 alignment: 'center',
                                 visible: Valores_Defecto.IntMostrarTransDoc,
-                                showInColumnChooser: false,
+                                showInColumnChooser: Valores_Defecto.IntMostrarTransDoc,
                             },
                             //{
                             //    caption: 'Fecha Vence',
@@ -1813,6 +1817,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                                 dataField: 'StrRecibio',
                                 alignment: 'center',
                                 dataType: 'string',
+                                visible: false,
                             },
                             {
                                 caption: 'Fecha',
@@ -1825,6 +1830,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                                 caption: 'Tiempo transcurrido',
                                 dataField: 'StrTiempo',
                                 alignment: 'center',
+                                visible: false,
                                 calculateDisplayValue: function (rowData) {
                                     // Obtener fechas del caso
                                     let fechaFinCaso = rowData.DatFechaCerro ? rowData.DatFechaCerro : new Date();
@@ -1861,6 +1867,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                                 dataType: 'datetime',
                                 format: "yyyy-MM-dd hh:mm a",
                                 alignment: 'center',
+                                visible: false,
                             },
                             {
                                 caption: Valores_Defecto.StrDesFecha1,
@@ -1868,7 +1875,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                                 dataType: 'datetime',
                                 format: "yyyy-MM-dd hh:mm a",
                                 visible: Valores_Defecto.IntFecha1,
-                                showInColumnChooser: false,
+                                showInColumnChooser: Valores_Defecto.IntFecha1,
                                 alignment: 'center',
                             },
                             {
@@ -1877,7 +1884,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                                 dataType: 'datetime',
                                 format: "yyyy-MM-dd hh:mm a",
                                 visible: Valores_Defecto.IntFecha2,
-                                showInColumnChooser: false,
+                                showInColumnChooser: Valores_Defecto.IntFecha2,
                                 alignment: 'center',
                             },
                             {
@@ -1886,7 +1893,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                                 dataType: 'datetime',
                                 format: "yyyy-MM-dd hh:mm a",
                                 visible: Valores_Defecto.IntFecha3,
-                                showInColumnChooser: false,
+                                showInColumnChooser: Valores_Defecto.IntFecha3,
                                 alignment: 'center',
                             },
                             {
@@ -1895,7 +1902,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                                 dataType: 'datetime',
                                 format: "yyyy-MM-dd hh:mm a",
                                 visible: Valores_Defecto.IntFecha4,
-                                showInColumnChooser: false,
+                                showInColumnChooser: Valores_Defecto.IntFecha4,
                                 alignment: 'center',
                             },
                             {
@@ -1904,12 +1911,14 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                                 dataType: 'datetime',
                                 format: "yyyy-MM-dd hh:mm a",
                                 alignment: 'center',
+                                visible: false,
                             },
                             {
                                 caption: 'Usuario asignado',
                                 dataField: 'StrUsuarioAsignado',
                                 width: 0,
                                 alignment: 'center',
+                                visible: false,
                             },
                             //{
                             //    caption: 'StrSolicito',
