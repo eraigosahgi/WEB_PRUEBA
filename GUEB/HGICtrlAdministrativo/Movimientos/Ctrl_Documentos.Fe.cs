@@ -346,7 +346,7 @@ namespace HGICtrlAdministrativo.Movimientos
 					documento_obj.TerminoPago = Convert.ToInt16(documento.StrFormaDePagoDian);
 				}
 
-
+			
 				documento_obj.DocumentoFormato = new HGInetFeAPI.ServicioFactura.Formato();
 				documento_obj.DocumentoFormato.Codigo = transaccion.IntFormatoFactura;
 				documento_obj.DocumentoFormato.CamposPredeterminados = new List<HGInetFeAPI.ServicioFactura.FormatoCampo>();
@@ -906,6 +906,17 @@ namespace HGICtrlAdministrativo.Movimientos
 					detalle_obj.DescuentoPorcentaje = decimal.Round(item.IntPorDescuento * 100, 6);
 					detalle_obj.DescuentoValor = decimal.Round(item.IntValorDescuento, 6, MidpointRounding.AwayFromZero);
 					detalle_obj.ProductoCodigoEAN = (!string.IsNullOrEmpty(item.TblProductos.Strauxiliar)) ? item.TblProductos.Strauxiliar : string.Empty;
+
+
+					//Valida si el producto está excluido
+					if (item.TblProductos.IntProductoExcluido == 1 || CalculoIva == 2)
+						CalculoIva = 2;
+					else if (detalle_obj.IvaPorcentaje == 0 || CalculoIva == 1)
+						CalculoIva = 1;
+					else
+						CalculoIva = 0;
+
+
 					detalle_obj.CalculaIVA = CalculoIva;
 
 					detalle_obj.AgrupacionCod = item.TblProductos.TblClases.StrIdClase;
