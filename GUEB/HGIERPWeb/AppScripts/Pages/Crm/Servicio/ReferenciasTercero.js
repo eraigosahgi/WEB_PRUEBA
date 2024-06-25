@@ -6,7 +6,7 @@ var AgregarRefTercero = false;
 var EditarRefTercero = false;
 var EliminarRefTercero = false;
 var CodigoReferenciasTerceroGlobal;
-var codpermiso_ReferenciasTercero = "1";
+var codpermiso_ReferenciasTercero = "10211";
 
 ReferenciasTercero_Storage = [];
 AlmacenReferenciasTercero = new DevExpress.data.ArrayStore({
@@ -14,14 +14,17 @@ AlmacenReferenciasTercero = new DevExpress.data.ArrayStore({
     data: ReferenciasTercero_Storage
 });
 
+var Datos_RefTercero_Tercero,
+    Datos_RefTercero_Vigentes;
+
 app.controller('ConsultaReferenciasTerceroController', function ConsultaReferenciasTerceroController($scope, $rootScope, $location, SrvReferenciasTercero) {
 
-    var Datos_RefTercero_Tercero,
-        Datos_RefTercero_Vigentes = true;
+    Datos_RefTercero_Tercero = "";
+    Datos_RefTercero_Vigentes = true;
 
     CargarListaLookup("api/Terceros/Obtener?valida_permiso=false", "ReferenciasTercero_Tercero", "Terceros", "StrIdTercero", "StrNombre", codpermiso_ReferenciasTercero);
     $("#ReferenciasTercero_Tercero").dxLookup({
-        tabIndex: codpermiso_ReferenciasTercero + 01,
+        tabIndex: codpermiso_ReferenciasTercero + "01",
         dropDownOptions: {
             hideOnOutsideClick: true,
             showTitle: true,
@@ -35,7 +38,7 @@ app.controller('ConsultaReferenciasTerceroController', function ConsultaReferenc
     });
 
     $('#ReferenciasTercero_Vigentes').dxCheckBox({
-        tabIndex: codpermiso_ReferenciasTercero + 02,
+        tabIndex: codpermiso_ReferenciasTercero + "02",
         value: Datos_RefTercero_Vigentes,
         text: 'Vigentes',
         onValueChanged: function (e) {
@@ -101,6 +104,7 @@ app.controller('ConsultaReferenciasTerceroController', function ConsultaReferenc
             showColumnLines: true,
             showBorders: true,
             focusedRowEnabled: true,
+            allowColumnResizing: true,
             key: ["IdSeguridad"],
             filterRow: {
                 visible: true,
@@ -183,7 +187,7 @@ app.controller('ConsultaReferenciasTerceroController', function ConsultaReferenc
 							        elementAttr: { title: "Eliminar" },
 							        onClick: function () {
 							            //Eliminar
-							            LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ' + options.data.IdSeguridad + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarReferenciasTercero, options.data.IdSeguridad);
+							            LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarReferenciasTercero, options.data.IdSeguridad);
 							        }
 							    }).removeClass("dx-button dx-button-normal dx-widget")
 					    )
@@ -193,7 +197,20 @@ app.controller('ConsultaReferenciasTerceroController', function ConsultaReferenc
 			    },
 				{
 				    caption: 'Empresa',
-				    dataField: 'IntEmpresa'
+				    dataField: 'IntEmpresa',
+				    lookup: {
+				        dataSource: DevExpress.data.AspNet.createStore({
+				            key: 'IntIdEmpresa',
+				            loadUrl: `${sessionStorage.getItem("RutaServicios")}api/Empresas/ConsultarNew`,
+				            onBeforeSend(method, ajaxOptions) {
+				                ajaxOptions.headers = {
+				                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+				                };
+				            },
+				        }),
+				        valueExpr: 'IntIdEmpresa',
+				        displayExpr: 'StrEmpresa',
+				    }
 				},
                 {
                     caption: 'Código Licencia',
@@ -202,50 +219,142 @@ app.controller('ConsultaReferenciasTerceroController', function ConsultaReferenc
                 {
                     caption: 'Referencia',
                     dataField: 'StrReferencia',
+                    lookup: {
+                        dataSource: DevExpress.data.AspNet.createStore({
+                            key: 'StrIdReferencia',
+                            loadUrl: `${sessionStorage.getItem("RutaServicios")}api/Referencias/ObtenerLista?valida_permiso=false`,
+                            onBeforeSend(method, ajaxOptions) {
+                                ajaxOptions.headers = {
+                                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                };
+                            },
+                        }),
+                        valueExpr: 'StrIdReferencia',
+                        displayExpr: 'StrDescripcion',
+                    }
                 },
                 {
                     caption: 'Producto',
-                    dataField: 'StrProducto'
+                    dataField: 'StrProducto',
+                    lookup: {
+                        dataSource: DevExpress.data.AspNet.createStore({
+                            key: 'StrIdProducto',
+                            loadUrl: `${sessionStorage.getItem("RutaServicios")}api/Productos/Obtener?valida_permiso=false`,
+                            onBeforeSend(method, ajaxOptions) {
+                                ajaxOptions.headers = {
+                                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                };
+                            },
+                        }),
+                        valueExpr: 'StrIdProducto',
+                        displayExpr: 'StrDescripcion',
+                    }
                 },
                 {
                     caption: 'Vendedor',
-                    dataField: 'StrVendedor'
+                    dataField: 'StrVendedor',
+                    lookup: {
+                        dataSource: DevExpress.data.AspNet.createStore({
+                            key: 'StrIdVendedor',
+                            loadUrl: `${sessionStorage.getItem("RutaServicios")}api/Vendedores/ObtenerListaActivos`,
+                            onBeforeSend(method, ajaxOptions) {
+                                ajaxOptions.headers = {
+                                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                };
+                            },
+                        }),
+                        valueExpr: 'StrIdVendedor',
+                        displayExpr: 'StrNombre',
+                    }
                 },
                 {
                     caption: 'Vendedor Externo',
-                    dataField: 'StrVendedorExterno'
+                    dataField: 'StrVendedorExterno',
+                    lookup: {
+                        dataSource: DevExpress.data.AspNet.createStore({
+                            key: 'StrIdTercero',
+                            loadUrl: `${sessionStorage.getItem("RutaServicios")}api/Terceros/Obtener?valida_permiso=false`,
+                            loadParams: { select: "['StrIdTercero', 'StrNombre']" },
+                            onBeforeSend(method, ajaxOptions) {
+                                ajaxOptions.headers = {
+                                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                };
+                            },
+                        }),
+                        searchMode: "contains",
+                        searchExpr: ['StrIdTercero', 'StrNombre'],
+                        valueExpr: 'StrIdTercero',
+                        displayExpr: function (item) {
+                            if (!item) {
+                                return '';
+                            }
+                            return `${item.StrIdTercero} - ${item.StrNombre}`;
+                        },
+                    },
+                    visible: false
                 },
                 {
                     caption: 'Tercero',
-                    dataField: 'StrTercero'
+                    dataField: 'StrTercero',
+                    lookup: {
+                        dataSource: DevExpress.data.AspNet.createStore({
+                            key: 'StrIdTercero',
+                            loadUrl: `${sessionStorage.getItem("RutaServicios")}api/Terceros/Obtener?valida_permiso=false`,
+                            loadParams: { select: "['StrIdTercero', 'StrNombre']" },
+                            onBeforeSend(method, ajaxOptions) {
+                                ajaxOptions.headers = {
+                                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                };
+                            },
+                        }),
+                        searchMode: "contains",
+                        searchExpr: ['StrIdTercero', 'StrNombre'],
+                        valueExpr: 'StrIdTercero',
+                        displayExpr: function (item) {
+                            if (!item) {
+                                return '';
+                            }
+                            return `${item.StrIdTercero} - ${item.StrNombre}`;
+                        },
+                    },
                 },
                 {
                     caption: 'Inicia',
-                    dataField: 'DatFechaI'
+                    dataField: 'DatFechaI',
+                    format: "yyyy-MM-dd",
+                    dataType: "date",
                 },              
                 {
                     caption: 'Termina',
-                    dataField: 'DatFechaF'
+                    dataField: 'DatFechaF',
+                    format: "yyyy-MM-dd",
+                    dataType: "date",
                 },
                 {
                     caption: 'Documento',
-                    dataField: 'IntDocumento'
+                    dataField: 'IntDocumento',
+                    visible: false
                 },
                 {
                     caption: 'Renovación',
-                    dataField: 'IntRenovacion'
+                    dataField: 'IntRenovacion',
+                    dataType: "boolean",
+                    value: false,
                 },
                 {
                     caption: 'Cantidad',
-                    dataField: 'IntCantidad'
+                    dataField: 'IntCantidad',
+                    visible: false
                 },
                 {
                     caption: 'Meses',
-                    dataField: 'IntMes'
+                    dataField: 'IntMes',
+                    visible: false
                 },
                 {
                     caption: 'Dependencia',
-                    dataField: 'IntVinculado'
+                    dataField: 'IntVinculado',
+                    visible: false
                 },
                 //{
                 //    caption: 'StrEspecificaciones',
@@ -253,11 +362,17 @@ app.controller('ConsultaReferenciasTerceroController', function ConsultaReferenc
                 //},
                 {
                     caption: 'Porcentaje',
-                    dataField: 'IntPorcentaje'
+                    dataField: 'IntPorcentaje',
+                    format: {
+                        type: "percent",
+                        precision: ptro_gen_porcentaje_decimales
+                    },
+                    visible: false
                 },
                 {
                     caption: 'Observaciones',
-                    dataField: 'StrComentario'
+                    dataField: 'StrComentario',
+                    visible: false
                 },                
 
                 //{
@@ -313,7 +428,7 @@ app.controller('GestionReferenciasTerceroController', function GestionReferencia
         Datos_ReferenciasTercero_StrComentario,
         Datos_ReferenciasTercero_StrEspecificaciones,
         Datos_ReferenciasTercero_IntCantidad,
-        Datos_ReferenciasTercero_IntMes,
+        Datos_ReferenciasTercero_IntMes = 12,
         Datos_ReferenciasTercero_IntPorcentaje,
         Datos_ReferenciasTercero_IntRenovacion,
         Datos_ReferenciasTercero_StrVendedor,
@@ -329,692 +444,345 @@ app.controller('GestionReferenciasTerceroController', function GestionReferencia
 	    validationGroup: ValidarGestionReferenciasTercero
 	});
 
-    // Código
-    $('#txtReferenciasTercero_IntEmpresa').dxTextBox({
-        tabIndex: codpermiso_ReferenciasTercero + '0',
-        accessKey: 'ReferenciasTercero_IntEmpresa',
-        onValueChanged: function (data) {
-            // Obtener valor campo
-            Datos_ReferenciasTercero_IntEmpresa = data.value;
-
-            // Validar campo vacío
-            if (Datos_ReferenciasTercero_IntEmpresa == '' || Datos_ReferenciasTercero_IntEmpresa == null) {
-                $('#txtReferenciasTercero_IntEmpresa').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionReferenciasTercero,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'IntEmpresa requerido(a)'
-                    },
-                    ]
-                });
-            }
-        },
-        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-        onFocusOut: function (data) {
-            if (Proceso == 'Nuevo') {
-                MaestroExiste_v2(AlmacenReferenciasTercero, 'IntEmpresa', data.component._changedValue, 'ReferenciasTercero');
-            }
-        }
-    }).dxValidator({
-        validationGroup: ValidarGestionReferenciasTercero,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'IntEmpresa requerido(a)'
-        },
-        ]
-    });
-
-    $('#txtReferenciasTercero_StrReferencia').dxTextBox({
-        tabIndex: codpermiso_ReferenciasTercero + '1',
-        accessKey: 'ReferenciasTercero_StrReferencia',
-        onValueChanged: function (data) {
-            // Obtener valor campo
-            Datos_ReferenciasTercero_StrReferencia = data.value;
-
-            // Validar campo vacío
-            if (Datos_ReferenciasTercero_StrReferencia == '' || Datos_ReferenciasTercero_StrReferencia == null) {
-                $('#txtReferenciasTercero_StrReferencia').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionReferenciasTercero,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'StrReferencia requerido(a)'
-                    },
-                    ]
-                });
-            }
-        },
-        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-        onFocusOut: function (data) {
-            if (Proceso == 'Nuevo') {
-                MaestroExiste_v2(AlmacenReferenciasTercero, 'StrReferencia', data.component._changedValue, 'ReferenciasTercero');
-            }
-        }
-    }).dxValidator({
-        validationGroup: ValidarGestionReferenciasTercero,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'StrReferencia requerido(a)'
-        },
-        ]
-    });
-
-    $('#txtReferenciasTercero_StrTercero').dxTextBox({
-        tabIndex: codpermiso_ReferenciasTercero + '2',
+    CargarListaLookup("api/Terceros/Obtener?valida_permiso=false", "txtReferenciasTercero_StrTercero", "Terceros", "StrIdTercero", "StrNombre", codpermiso_ReferenciasTercero);
+    $('#txtReferenciasTercero_StrTercero').dxLookup({
+        tabIndex: codpermiso_ReferenciasTercero + '03',
         accessKey: 'ReferenciasTercero_StrTercero',
+        dropDownOptions: {
+            hideOnOutsideClick: true,
+            showTitle: true,
+        },
         onValueChanged: function (data) {
             // Obtener valor campo
             Datos_ReferenciasTercero_StrTercero = data.value;
 
             // Validar campo vacío
             if (Datos_ReferenciasTercero_StrTercero == '' || Datos_ReferenciasTercero_StrTercero == null) {
-                $('#txtReferenciasTercero_StrTercero').dxTextBox({}).dxValidator({
+                $('#txtReferenciasTercero_StrTercero').dxLookup({}).dxValidator({
                     validationGroup: ValidarGestionReferenciasTercero,
                     //VERIFICAR LAS VALIDACIONES DEL CAMPO
                     validationRules: [
                     {
                         type: 'required',
-                        message: 'StrTercero requerido(a)'
+                        message: 'Tercero requerido(a)'
                     },
                     ]
                 });
             }
         },
-        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-        onFocusOut: function (data) {
-            if (Proceso == 'Nuevo') {
-                MaestroExiste_v2(AlmacenReferenciasTercero, 'StrTercero', data.component._changedValue, 'ReferenciasTercero');
-            }
+        onClosed: function (re) {
+            var index = Number($("#txtReferenciasTercero_StrTercero").dxLookup("instance").option().tabIndex);
+            envia_foco_al_siguiente_campo(index)
         }
     }).dxValidator({
         validationGroup: ValidarGestionReferenciasTercero,
         validationRules: [
         {
             type: 'required',
-            message: 'StrTercero requerido(a)'
-        },
-        ]
-    });
-
-    $('#txtReferenciasTercero_DatFechaI').dxTextBox({
-        tabIndex: codpermiso_ReferenciasTercero + '3',
-        accessKey: 'ReferenciasTercero_DatFechaI',
-        onValueChanged: function (data) {
-            // Obtener valor campo
-            Datos_ReferenciasTercero_DatFechaI = data.value;
-
-            // Validar campo vacío
-            if (Datos_ReferenciasTercero_DatFechaI == '' || Datos_ReferenciasTercero_DatFechaI == null) {
-                $('#txtReferenciasTercero_DatFechaI').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionReferenciasTercero,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'DatFechaI requerido(a)'
-                    },
-                    ]
-                });
-            }
-        },
-        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-        onFocusOut: function (data) {
-            if (Proceso == 'Nuevo') {
-                MaestroExiste_v2(AlmacenReferenciasTercero, 'DatFechaI', data.component._changedValue, 'ReferenciasTercero');
-            }
-        }
-    }).dxValidator({
-        validationGroup: ValidarGestionReferenciasTercero,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'DatFechaI requerido(a)'
+            message: 'Tercero requerido(a)'
         },
         ]
     });
 
     $('#txtReferenciasTercero_StrCodLic').dxTextBox({
-        tabIndex: codpermiso_ReferenciasTercero + '4',
+        tabIndex: codpermiso_ReferenciasTercero + '04',
         accessKey: 'ReferenciasTercero_StrCodLic',
         onValueChanged: function (data) {
             // Obtener valor campo
             Datos_ReferenciasTercero_StrCodLic = data.value;
+        },
+    });
+
+    $('#txtReferenciasTercero_IntDocumento').dxNumberBox({
+        tabIndex: codpermiso_ReferenciasTercero + '05',
+        accessKey: 'ReferenciasTercero_IntDocumento',
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_ReferenciasTercero_IntDocumento = data.value;
+        },
+    });
+
+    CargarListaLookup("api/Referencias/ObtenerLista?valida_permiso=false", "txtReferenciasTercero_StrReferencia", "Referencias", "StrIdReferencia", "StrDescripcion", codpermiso_ReferenciasTercero);
+    $('#txtReferenciasTercero_StrReferencia').dxLookup({
+        tabIndex: codpermiso_ReferenciasTercero + '06',
+        accessKey: 'ReferenciasTercero_StrReferencia',
+        dropDownOptions: {
+            hideOnOutsideClick: true,
+            showTitle: true,
+        },
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_ReferenciasTercero_StrReferencia = data.value;
 
             // Validar campo vacío
-            if (Datos_ReferenciasTercero_StrCodLic == '' || Datos_ReferenciasTercero_StrCodLic == null) {
-                $('#txtReferenciasTercero_StrCodLic').dxTextBox({}).dxValidator({
+            if (Datos_ReferenciasTercero_StrReferencia == '' || Datos_ReferenciasTercero_StrReferencia == null) {
+                $('#txtReferenciasTercero_StrReferencia').dxLookup({}).dxValidator({
                     validationGroup: ValidarGestionReferenciasTercero,
                     //VERIFICAR LAS VALIDACIONES DEL CAMPO
                     validationRules: [
                     {
                         type: 'required',
-                        message: 'StrCodLic requerido(a)'
+                        message: 'Referencia requerido(a)'
                     },
                     ]
                 });
             }
         },
-        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-        onFocusOut: function (data) {
-            if (Proceso == 'Nuevo') {
-                MaestroExiste_v2(AlmacenReferenciasTercero, 'StrCodLic', data.component._changedValue, 'ReferenciasTercero');
-            }
+        onClosed: function (re) {
+            var index = Number($("#txtReferenciasTercero_StrReferencia").dxLookup("instance").option().tabIndex);
+            envia_foco_al_siguiente_campo(index)
         }
     }).dxValidator({
         validationGroup: ValidarGestionReferenciasTercero,
         validationRules: [
         {
             type: 'required',
-            message: 'StrCodLic requerido(a)'
+            message: 'Referencia requerido(a)'
         },
         ]
     });
 
-    $('#txtReferenciasTercero_StrProducto').dxTextBox({
-        tabIndex: codpermiso_ReferenciasTercero + '5',
+    CargarListaLookup("api/Productos/Obtener?valida_permiso=false", "txtReferenciasTercero_StrProducto", "Productos", "StrIdProducto", "StrDescripcion", codpermiso_ReferenciasTercero);
+    $('#txtReferenciasTercero_StrProducto').dxLookup({
+        tabIndex: codpermiso_ReferenciasTercero + '07',
         accessKey: 'ReferenciasTercero_StrProducto',
+        dropDownOptions: {
+            hideOnOutsideClick: true,
+            showTitle: true,
+        },
         onValueChanged: function (data) {
             // Obtener valor campo
             Datos_ReferenciasTercero_StrProducto = data.value;
 
             // Validar campo vacío
             if (Datos_ReferenciasTercero_StrProducto == '' || Datos_ReferenciasTercero_StrProducto == null) {
-                $('#txtReferenciasTercero_StrProducto').dxTextBox({}).dxValidator({
+                $('#txtReferenciasTercero_StrProducto').dxLookup({}).dxValidator({
                     validationGroup: ValidarGestionReferenciasTercero,
                     //VERIFICAR LAS VALIDACIONES DEL CAMPO
                     validationRules: [
                     {
                         type: 'required',
-                        message: 'StrProducto requerido(a)'
+                        message: 'Producto requerido(a)'
                     },
                     ]
                 });
             }
         },
-        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-        onFocusOut: function (data) {
-            if (Proceso == 'Nuevo') {
-                MaestroExiste_v2(AlmacenReferenciasTercero, 'StrProducto', data.component._changedValue, 'ReferenciasTercero');
-            }
+        onClosed: function (re) {
+            var index = Number($("#txtReferenciasTercero_StrProducto").dxLookup("instance").option().tabIndex);
+            envia_foco_al_siguiente_campo(index)
         }
     }).dxValidator({
         validationGroup: ValidarGestionReferenciasTercero,
         validationRules: [
         {
             type: 'required',
-            message: 'StrProducto requerido(a)'
+            message: 'Producto requerido(a)'
         },
         ]
     });
 
-    $('#txtReferenciasTercero_DatFechaF').dxTextBox({
-        tabIndex: codpermiso_ReferenciasTercero + '6',
-        accessKey: 'ReferenciasTercero_DatFechaF',
-        onValueChanged: function (data) {
-            // Obtener valor campo
-            Datos_ReferenciasTercero_DatFechaF = data.value;
-
-            // Validar campo vacío
-            if (Datos_ReferenciasTercero_DatFechaF == '' || Datos_ReferenciasTercero_DatFechaF == null) {
-                $('#txtReferenciasTercero_DatFechaF').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionReferenciasTercero,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'DatFechaF requerido(a)'
-                    },
-                    ]
-                });
-            }
-        },
-        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-        onFocusOut: function (data) {
-            if (Proceso == 'Nuevo') {
-                MaestroExiste_v2(AlmacenReferenciasTercero, 'DatFechaF', data.component._changedValue, 'ReferenciasTercero');
-            }
-        }
-    }).dxValidator({
-        validationGroup: ValidarGestionReferenciasTercero,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'DatFechaF requerido(a)'
-        },
-        ]
-    });
-
-    $('#txtReferenciasTercero_IntDocumento').dxTextBox({
-        tabIndex: codpermiso_ReferenciasTercero + '7',
-        accessKey: 'ReferenciasTercero_IntDocumento',
-        onValueChanged: function (data) {
-            // Obtener valor campo
-            Datos_ReferenciasTercero_IntDocumento = data.value;
-
-            // Validar campo vacío
-            if (Datos_ReferenciasTercero_IntDocumento == '' || Datos_ReferenciasTercero_IntDocumento == null) {
-                $('#txtReferenciasTercero_IntDocumento').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionReferenciasTercero,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'IntDocumento requerido(a)'
-                    },
-                    ]
-                });
-            }
-        },
-        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-        onFocusOut: function (data) {
-            if (Proceso == 'Nuevo') {
-                MaestroExiste_v2(AlmacenReferenciasTercero, 'IntDocumento', data.component._changedValue, 'ReferenciasTercero');
-            }
-        }
-    }).dxValidator({
-        validationGroup: ValidarGestionReferenciasTercero,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'IntDocumento requerido(a)'
-        },
-        ]
-    });
-
-    $('#txtReferenciasTercero_StrComentario').dxTextBox({
-        tabIndex: codpermiso_ReferenciasTercero + '8',
-        accessKey: 'ReferenciasTercero_StrComentario',
-        onValueChanged: function (data) {
-            // Obtener valor campo
-            Datos_ReferenciasTercero_StrComentario = data.value;
-
-            // Validar campo vacío
-            if (Datos_ReferenciasTercero_StrComentario == '' || Datos_ReferenciasTercero_StrComentario == null) {
-                $('#txtReferenciasTercero_StrComentario').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionReferenciasTercero,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'StrComentario requerido(a)'
-                    },
-                    ]
-                });
-            }
-        },
-        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-        onFocusOut: function (data) {
-            if (Proceso == 'Nuevo') {
-                MaestroExiste_v2(AlmacenReferenciasTercero, 'StrComentario', data.component._changedValue, 'ReferenciasTercero');
-            }
-        }
-    }).dxValidator({
-        validationGroup: ValidarGestionReferenciasTercero,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'StrComentario requerido(a)'
-        },
-        ]
-    });
-
-    $('#txtReferenciasTercero_StrEspecificaciones').dxTextBox({
-        tabIndex: codpermiso_ReferenciasTercero + '9',
-        accessKey: 'ReferenciasTercero_StrEspecificaciones',
-        onValueChanged: function (data) {
-            // Obtener valor campo
-            Datos_ReferenciasTercero_StrEspecificaciones = data.value;
-
-            // Validar campo vacío
-            if (Datos_ReferenciasTercero_StrEspecificaciones == '' || Datos_ReferenciasTercero_StrEspecificaciones == null) {
-                $('#txtReferenciasTercero_StrEspecificaciones').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionReferenciasTercero,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'StrEspecificaciones requerido(a)'
-                    },
-                    ]
-                });
-            }
-        },
-        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-        onFocusOut: function (data) {
-            if (Proceso == 'Nuevo') {
-                MaestroExiste_v2(AlmacenReferenciasTercero, 'StrEspecificaciones', data.component._changedValue, 'ReferenciasTercero');
-            }
-        }
-    }).dxValidator({
-        validationGroup: ValidarGestionReferenciasTercero,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'StrEspecificaciones requerido(a)'
-        },
-        ]
-    });
-
-    $('#txtReferenciasTercero_IntCantidad').dxTextBox({
-        tabIndex: codpermiso_ReferenciasTercero + '10',
-        accessKey: 'ReferenciasTercero_IntCantidad',
-        onValueChanged: function (data) {
-            // Obtener valor campo
-            Datos_ReferenciasTercero_IntCantidad = data.value;
-
-            // Validar campo vacío
-            if (Datos_ReferenciasTercero_IntCantidad == '' || Datos_ReferenciasTercero_IntCantidad == null) {
-                $('#txtReferenciasTercero_IntCantidad').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionReferenciasTercero,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'IntCantidad requerido(a)'
-                    },
-                    ]
-                });
-            }
-        },
-        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-        onFocusOut: function (data) {
-            if (Proceso == 'Nuevo') {
-                MaestroExiste_v2(AlmacenReferenciasTercero, 'IntCantidad', data.component._changedValue, 'ReferenciasTercero');
-            }
-        }
-    }).dxValidator({
-        validationGroup: ValidarGestionReferenciasTercero,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'IntCantidad requerido(a)'
-        },
-        ]
-    });
-
-    $('#txtReferenciasTercero_IntMes').dxTextBox({
-        tabIndex: codpermiso_ReferenciasTercero + '11',
-        accessKey: 'ReferenciasTercero_IntMes',
-        onValueChanged: function (data) {
-            // Obtener valor campo
-            Datos_ReferenciasTercero_IntMes = data.value;
-
-            // Validar campo vacío
-            if (Datos_ReferenciasTercero_IntMes == '' || Datos_ReferenciasTercero_IntMes == null) {
-                $('#txtReferenciasTercero_IntMes').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionReferenciasTercero,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'IntMes requerido(a)'
-                    },
-                    ]
-                });
-            }
-        },
-        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-        onFocusOut: function (data) {
-            if (Proceso == 'Nuevo') {
-                MaestroExiste_v2(AlmacenReferenciasTercero, 'IntMes', data.component._changedValue, 'ReferenciasTercero');
-            }
-        }
-    }).dxValidator({
-        validationGroup: ValidarGestionReferenciasTercero,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'IntMes requerido(a)'
-        },
-        ]
-    });
-
-    $('#txtReferenciasTercero_IntPorcentaje').dxTextBox({
-        tabIndex: codpermiso_ReferenciasTercero + '12',
-        accessKey: 'ReferenciasTercero_IntPorcentaje',
-        onValueChanged: function (data) {
-            // Obtener valor campo
-            Datos_ReferenciasTercero_IntPorcentaje = data.value;
-
-            // Validar campo vacío
-            if (Datos_ReferenciasTercero_IntPorcentaje == '' || Datos_ReferenciasTercero_IntPorcentaje == null) {
-                $('#txtReferenciasTercero_IntPorcentaje').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionReferenciasTercero,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'IntPorcentaje requerido(a)'
-                    },
-                    ]
-                });
-            }
-        },
-        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-        onFocusOut: function (data) {
-            if (Proceso == 'Nuevo') {
-                MaestroExiste_v2(AlmacenReferenciasTercero, 'IntPorcentaje', data.component._changedValue, 'ReferenciasTercero');
-            }
-        }
-    }).dxValidator({
-        validationGroup: ValidarGestionReferenciasTercero,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'IntPorcentaje requerido(a)'
-        },
-        ]
-    });
-
-    $('#txtReferenciasTercero_IntRenovacion').dxTextBox({
-        tabIndex: codpermiso_ReferenciasTercero + '13',
-        accessKey: 'ReferenciasTercero_IntRenovacion',
-        onValueChanged: function (data) {
-            // Obtener valor campo
-            Datos_ReferenciasTercero_IntRenovacion = data.value;
-
-            // Validar campo vacío
-            if (Datos_ReferenciasTercero_IntRenovacion == '' || Datos_ReferenciasTercero_IntRenovacion == null) {
-                $('#txtReferenciasTercero_IntRenovacion').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionReferenciasTercero,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'IntRenovacion requerido(a)'
-                    },
-                    ]
-                });
-            }
-        },
-        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-        onFocusOut: function (data) {
-            if (Proceso == 'Nuevo') {
-                MaestroExiste_v2(AlmacenReferenciasTercero, 'IntRenovacion', data.component._changedValue, 'ReferenciasTercero');
-            }
-        }
-    }).dxValidator({
-        validationGroup: ValidarGestionReferenciasTercero,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'IntRenovacion requerido(a)'
-        },
-        ]
-    });
-
-    $('#txtReferenciasTercero_StrVendedor').dxTextBox({
-        tabIndex: codpermiso_ReferenciasTercero + '15',
+    CargarListaLookup("api/Vendedores/ObtenerListaActivos", "txtReferenciasTercero_StrVendedor", "Vendedores", "StrIdVendedor", "StrNombre", codpermiso_ReferenciasTercero);
+    $('#txtReferenciasTercero_StrVendedor').dxLookup({
+        tabIndex: codpermiso_ReferenciasTercero + '08',
         accessKey: 'ReferenciasTercero_StrVendedor',
+        dropDownOptions: {
+            hideOnOutsideClick: true,
+            showTitle: true,
+        },
         onValueChanged: function (data) {
             // Obtener valor campo
             Datos_ReferenciasTercero_StrVendedor = data.value;
 
             // Validar campo vacío
             if (Datos_ReferenciasTercero_StrVendedor == '' || Datos_ReferenciasTercero_StrVendedor == null) {
-                $('#txtReferenciasTercero_StrVendedor').dxTextBox({}).dxValidator({
+                $('#txtReferenciasTercero_StrVendedor').dxLookup({}).dxValidator({
                     validationGroup: ValidarGestionReferenciasTercero,
                     //VERIFICAR LAS VALIDACIONES DEL CAMPO
                     validationRules: [
                     {
                         type: 'required',
-                        message: 'StrVendedor requerido(a)'
+                        message: 'Vendedor requerido(a)'
                     },
                     ]
                 });
             }
         },
-        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-        onFocusOut: function (data) {
-            if (Proceso == 'Nuevo') {
-                MaestroExiste_v2(AlmacenReferenciasTercero, 'StrVendedor', data.component._changedValue, 'ReferenciasTercero');
-            }
+        onClosed: function (re) {
+            var index = Number($("#txtReferenciasTercero_StrVendedor").dxLookup("instance").option().tabIndex);
+            envia_foco_al_siguiente_campo(index)
         }
     }).dxValidator({
         validationGroup: ValidarGestionReferenciasTercero,
         validationRules: [
         {
             type: 'required',
-            message: 'StrVendedor requerido(a)'
+            message: 'Vendedor requerido(a)'
         },
         ]
     });
 
-    $('#txtReferenciasTercero_IntVinculado').dxTextBox({
-        tabIndex: codpermiso_ReferenciasTercero + '16',
-        accessKey: 'ReferenciasTercero_IntVinculado',
-        onValueChanged: function (data) {
-            // Obtener valor campo
-            Datos_ReferenciasTercero_IntVinculado = data.value;
-
-            // Validar campo vacío
-            if (Datos_ReferenciasTercero_IntVinculado == '' || Datos_ReferenciasTercero_IntVinculado == null) {
-                $('#txtReferenciasTercero_IntVinculado').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionReferenciasTercero,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'IntVinculado requerido(a)'
-                    },
-                    ]
-                });
-            }
-        },
-        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-        onFocusOut: function (data) {
-            if (Proceso == 'Nuevo') {
-                MaestroExiste_v2(AlmacenReferenciasTercero, 'IntVinculado', data.component._changedValue, 'ReferenciasTercero');
-            }
-        }
-    }).dxValidator({
-        validationGroup: ValidarGestionReferenciasTercero,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'IntVinculado requerido(a)'
-        },
-        ]
-    });
-
-    $('#txtReferenciasTercero_IntValorContrato').dxTextBox({
-        tabIndex: codpermiso_ReferenciasTercero + '17',
-        accessKey: 'ReferenciasTercero_IntValorContrato',
-        onValueChanged: function (data) {
-            // Obtener valor campo
-            Datos_ReferenciasTercero_IntValorContrato = data.value;
-
-            // Validar campo vacío
-            if (Datos_ReferenciasTercero_IntValorContrato == '' || Datos_ReferenciasTercero_IntValorContrato == null) {
-                $('#txtReferenciasTercero_IntValorContrato').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionReferenciasTercero,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'IntValorContrato requerido(a)'
-                    },
-                    ]
-                });
-            }
-        },
-        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-        onFocusOut: function (data) {
-            if (Proceso == 'Nuevo') {
-                MaestroExiste_v2(AlmacenReferenciasTercero, 'IntValorContrato', data.component._changedValue, 'ReferenciasTercero');
-            }
-        }
-    }).dxValidator({
-        validationGroup: ValidarGestionReferenciasTercero,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'IntValorContrato requerido(a)'
-        },
-        ]
-    });
-
-    $('#txtReferenciasTercero_StrVendedorExterno').dxTextBox({
-        tabIndex: codpermiso_ReferenciasTercero + '18',
+    CargarListaLookup("api/Terceros/Obtener?valida_permiso=false", "txtReferenciasTercero_StrVendedorExterno", "Terceros", "StrIdTercero", "StrNombre", codpermiso_ReferenciasTercero);
+    $('#txtReferenciasTercero_StrVendedorExterno').dxLookup({
+        tabIndex: codpermiso_ReferenciasTercero + '09',
         accessKey: 'ReferenciasTercero_StrVendedorExterno',
+        dropDownOptions: {
+            hideOnOutsideClick: true,
+            showTitle: true,
+        },
         onValueChanged: function (data) {
             // Obtener valor campo
             Datos_ReferenciasTercero_StrVendedorExterno = data.value;
 
             // Validar campo vacío
             if (Datos_ReferenciasTercero_StrVendedorExterno == '' || Datos_ReferenciasTercero_StrVendedorExterno == null) {
-                $('#txtReferenciasTercero_StrVendedorExterno').dxTextBox({}).dxValidator({
+                $('#txtReferenciasTercero_StrVendedorExterno').dxLookup({}).dxValidator({
                     validationGroup: ValidarGestionReferenciasTercero,
                     //VERIFICAR LAS VALIDACIONES DEL CAMPO
                     validationRules: [
                     {
                         type: 'required',
-                        message: 'StrVendedorExterno requerido(a)'
+                        message: 'Vendedor Externo requerido(a)'
                     },
                     ]
                 });
             }
         },
-        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-        onFocusOut: function (data) {
-            if (Proceso == 'Nuevo') {
-                MaestroExiste_v2(AlmacenReferenciasTercero, 'StrVendedorExterno', data.component._changedValue, 'ReferenciasTercero');
-            }
+        onClosed: function (re) {
+            var index = Number($("#txtReferenciasTercero_StrVendedorExterno").dxLookup("instance").option().tabIndex);
+            envia_foco_al_siguiente_campo(index)
         }
     }).dxValidator({
         validationGroup: ValidarGestionReferenciasTercero,
         validationRules: [
         {
             type: 'required',
-            message: 'StrVendedorExterno requerido(a)'
+            message: 'Vendedor Externo requerido(a)'
         },
         ]
     });
 
+    $('#txtReferenciasTercero_IntCantidad').dxNumberBox({
+        tabIndex: codpermiso_ReferenciasTercero + '10',
+        accessKey: 'ReferenciasTercero_IntCantidad',
+        min: 0,
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_ReferenciasTercero_IntCantidad = data.value;
+        },
+    });
 
+    $('#txtReferenciasTercero_IntPorcentaje').dxNumberBox({
+        tabIndex: codpermiso_ReferenciasTercero + '11',
+        accessKey: 'ReferenciasTercero_IntPorcentaje',
+        min: 0,
+        format: {
+            type: "percent",
+            precision: ptro_gen_porcentaje_decimales,
+        },
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_ReferenciasTercero_IntPorcentaje = data.value;
+        },
+    });
+
+    $('#txtReferenciasTercero_IntMes').dxNumberBox({
+        tabIndex: codpermiso_ReferenciasTercero + '12',
+        min: 0,
+        accessKey: 'ReferenciasTercero_IntMes',
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_ReferenciasTercero_IntMes = data.value;
+        },
+    });
+
+    $('#txtReferenciasTercero_IntRenovacion').dxCheckBox({
+        tabIndex: codpermiso_ReferenciasTercero + '13',
+        accessKey: 'ReferenciasTercero_IntRenovacion',
+        text: "Renovación",
+        value: false,
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_ReferenciasTercero_IntRenovacion = data.value;
+        },
+    });
+
+    $('#txtReferenciasTercero_DatFechaI').dxDateBox({
+        tabIndex: codpermiso_ReferenciasTercero + '14',
+        accessKey: 'ReferenciasTercero_DatFechaI',
+        dataType: "date",
+        displayFormat: "yyyy-MM-dd",
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_ReferenciasTercero_DatFechaI = data.value;
+        },
+    });
+
+    $('#txtReferenciasTercero_DatFechaF').dxDateBox({
+        tabIndex: codpermiso_ReferenciasTercero + '15',
+        accessKey: 'ReferenciasTercero_DatFechaF',
+        dataType: "date",
+        displayFormat: "yyyy-MM-dd",
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_ReferenciasTercero_DatFechaF = data.value;
+        },
+    });
+
+
+    $('#txtReferenciasTercero_StrComentario').dxTextArea({
+        tabIndex: codpermiso_ReferenciasTercero + '16',
+        accessKey: 'ReferenciasTercero_StrComentario',
+        height: 70,
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_ReferenciasTercero_StrComentario = data.value;
+
+            if (Datos_ReferenciasTercero_StrComentario != null) {
+                if (Datos_ReferenciasTercero_StrComentario.length > 50) {
+                    $('#txtReferenciasTercero_StrComentario').dxTextArea({}).dxValidator({
+                        validationGroup: ValidarGestionReferenciasTercero,
+                        //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                        validationRules: [
+                        {
+                            type: "stringLength",
+                            max: 50,
+                            message: "La observación no puede ser mayor a 50 caracteres"
+                        },
+                        ]
+                    });
+                }
+            }
+        },
+    }).dxValidator({
+        validationGroup: ValidarGestionReferenciasTercero,
+        validationRules: [
+        {
+            type: "stringLength",
+            max: 50,
+            message: "La observación no puede ser mayor a 50 caracteres"
+        }
+        ]
+    });
 
     // Botón Guardar
     $("#BtnGuardarReferenciasTercero").dxButton({
-        tabIndex: codpermiso_ReferenciasTercero + '18',
+        tabIndex: codpermiso_ReferenciasTercero + '17',
         icon: 'save',
         text: "Guardar",
         type: "default",
         validationGroup: ValidarGestionReferenciasTercero,
         onClick: function (e) {
+
             // Validar campo vacío
-            if (Datos_ReferenciasTercero_IntEmpresa == '' || Datos_ReferenciasTercero_IntEmpresa == null) {
-                $('#txtReferenciasTercero_IntEmpresa').dxTextBox({}).dxValidator({
+            if (Datos_ReferenciasTercero_StrTercero == '' || Datos_ReferenciasTercero_StrTercero == null) {
+                $('#txtReferenciasTercero_StrTercero').dxLookup({}).dxValidator({
                     validationGroup: ValidarGestionReferenciasTercero,
                     //VERIFICAR LAS VALIDACIONES DEL CAMPO
                     validationRules: [
                     {
                         type: 'required',
-                        message: 'IntEmpresa requerido(a)'
+                        message: 'Tercero requerido(a)'
                     },
                     ]
                 });
@@ -1022,55 +790,13 @@ app.controller('GestionReferenciasTerceroController', function GestionReferencia
 
             // Validar campo vacío
             if (Datos_ReferenciasTercero_StrReferencia == '' || Datos_ReferenciasTercero_StrReferencia == null) {
-                $('#txtReferenciasTercero_StrReferencia').dxTextBox({}).dxValidator({
+                $('#txtReferenciasTercero_StrReferencia').dxLookup({}).dxValidator({
                     validationGroup: ValidarGestionReferenciasTercero,
                     //VERIFICAR LAS VALIDACIONES DEL CAMPO
                     validationRules: [
                     {
                         type: 'required',
-                        message: 'StrReferencia requerido(a)'
-                    },
-                    ]
-                });
-            }
-
-            // Validar campo vacío
-            if (Datos_ReferenciasTercero_StrTercero == '' || Datos_ReferenciasTercero_StrTercero == null) {
-                $('#txtReferenciasTercero_StrTercero').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionReferenciasTercero,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'StrTercero requerido(a)'
-                    },
-                    ]
-                });
-            }
-
-            // Validar campo vacío
-            if (Datos_ReferenciasTercero_DatFechaI == '' || Datos_ReferenciasTercero_DatFechaI == null) {
-                $('#txtReferenciasTercero_DatFechaI').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionReferenciasTercero,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'DatFechaI requerido(a)'
-                    },
-                    ]
-                });
-            }
-
-            // Validar campo vacío
-            if (Datos_ReferenciasTercero_StrCodLic == '' || Datos_ReferenciasTercero_StrCodLic == null) {
-                $('#txtReferenciasTercero_StrCodLic').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionReferenciasTercero,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'StrCodLic requerido(a)'
+                        message: 'Referencia requerido(a)'
                     },
                     ]
                 });
@@ -1078,125 +804,13 @@ app.controller('GestionReferenciasTerceroController', function GestionReferencia
 
             // Validar campo vacío
             if (Datos_ReferenciasTercero_StrProducto == '' || Datos_ReferenciasTercero_StrProducto == null) {
-                $('#txtReferenciasTercero_StrProducto').dxTextBox({}).dxValidator({
+                $('#txtReferenciasTercero_StrProducto').dxLookup({}).dxValidator({
                     validationGroup: ValidarGestionReferenciasTercero,
                     //VERIFICAR LAS VALIDACIONES DEL CAMPO
                     validationRules: [
                     {
                         type: 'required',
-                        message: 'StrProducto requerido(a)'
-                    },
-                    ]
-                });
-            }
-
-            // Validar campo vacío
-            if (Datos_ReferenciasTercero_DatFechaF == '' || Datos_ReferenciasTercero_DatFechaF == null) {
-                $('#txtReferenciasTercero_DatFechaF').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionReferenciasTercero,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'DatFechaF requerido(a)'
-                    },
-                    ]
-                });
-            }
-
-            // Validar campo vacío
-            if (Datos_ReferenciasTercero_IntDocumento == '' || Datos_ReferenciasTercero_IntDocumento == null) {
-                $('#txtReferenciasTercero_IntDocumento').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionReferenciasTercero,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'IntDocumento requerido(a)'
-                    },
-                    ]
-                });
-            }
-
-            // Validar campo vacío
-            if (Datos_ReferenciasTercero_StrComentario == '' || Datos_ReferenciasTercero_StrComentario == null) {
-                $('#txtReferenciasTercero_StrComentario').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionReferenciasTercero,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'StrComentario requerido(a)'
-                    },
-                    ]
-                });
-            }
-
-            // Validar campo vacío
-            if (Datos_ReferenciasTercero_StrEspecificaciones == '' || Datos_ReferenciasTercero_StrEspecificaciones == null) {
-                $('#txtReferenciasTercero_StrEspecificaciones').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionReferenciasTercero,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'StrEspecificaciones requerido(a)'
-                    },
-                    ]
-                });
-            }
-
-            // Validar campo vacío
-            if (Datos_ReferenciasTercero_IntCantidad == '' || Datos_ReferenciasTercero_IntCantidad == null) {
-                $('#txtReferenciasTercero_IntCantidad').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionReferenciasTercero,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'IntCantidad requerido(a)'
-                    },
-                    ]
-                });
-            }
-
-            // Validar campo vacío
-            if (Datos_ReferenciasTercero_IntMes == '' || Datos_ReferenciasTercero_IntMes == null) {
-                $('#txtReferenciasTercero_IntMes').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionReferenciasTercero,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'IntMes requerido(a)'
-                    },
-                    ]
-                });
-            }
-
-            // Validar campo vacío
-            if (Datos_ReferenciasTercero_IntPorcentaje == '' || Datos_ReferenciasTercero_IntPorcentaje == null) {
-                $('#txtReferenciasTercero_IntPorcentaje').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionReferenciasTercero,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'IntPorcentaje requerido(a)'
-                    },
-                    ]
-                });
-            }
-
-            // Validar campo vacío
-            if (Datos_ReferenciasTercero_IntRenovacion == '' || Datos_ReferenciasTercero_IntRenovacion == null) {
-                $('#txtReferenciasTercero_IntRenovacion').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionReferenciasTercero,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'IntRenovacion requerido(a)'
+                        message: 'Producto requerido(a)'
                     },
                     ]
                 });
@@ -1204,41 +818,13 @@ app.controller('GestionReferenciasTerceroController', function GestionReferencia
 
             // Validar campo vacío
             if (Datos_ReferenciasTercero_StrVendedor == '' || Datos_ReferenciasTercero_StrVendedor == null) {
-                $('#txtReferenciasTercero_StrVendedor').dxTextBox({}).dxValidator({
+                $('#txtReferenciasTercero_StrVendedor').dxLookup({}).dxValidator({
                     validationGroup: ValidarGestionReferenciasTercero,
                     //VERIFICAR LAS VALIDACIONES DEL CAMPO
                     validationRules: [
                     {
                         type: 'required',
-                        message: 'StrVendedor requerido(a)'
-                    },
-                    ]
-                });
-            }
-
-            // Validar campo vacío
-            if (Datos_ReferenciasTercero_IntVinculado == '' || Datos_ReferenciasTercero_IntVinculado == null) {
-                $('#txtReferenciasTercero_IntVinculado').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionReferenciasTercero,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'IntVinculado requerido(a)'
-                    },
-                    ]
-                });
-            }
-
-            // Validar campo vacío
-            if (Datos_ReferenciasTercero_IntValorContrato == '' || Datos_ReferenciasTercero_IntValorContrato == null) {
-                $('#txtReferenciasTercero_IntValorContrato').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionReferenciasTercero,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'IntValorContrato requerido(a)'
+                        message: 'Vendedor requerido(a)'
                     },
                     ]
                 });
@@ -1246,19 +832,34 @@ app.controller('GestionReferenciasTerceroController', function GestionReferencia
 
             // Validar campo vacío
             if (Datos_ReferenciasTercero_StrVendedorExterno == '' || Datos_ReferenciasTercero_StrVendedorExterno == null) {
-                $('#txtReferenciasTercero_StrVendedorExterno').dxTextBox({}).dxValidator({
+                $('#txtReferenciasTercero_StrVendedorExterno').dxLookup({}).dxValidator({
                     validationGroup: ValidarGestionReferenciasTercero,
                     //VERIFICAR LAS VALIDACIONES DEL CAMPO
                     validationRules: [
                     {
                         type: 'required',
-                        message: 'StrVendedorExterno requerido(a)'
+                        message: 'Vendedor Externo requerido(a)'
                     },
                     ]
                 });
             }
 
-
+            // Validar longitud de campo
+            if (Datos_ReferenciasTercero_StrComentario != null) {
+                if (Datos_ReferenciasTercero_StrComentario.length > 50) {
+                    $('#txtReferenciasTercero_StrComentario').dxTextArea({}).dxValidator({
+                        validationGroup: ValidarGestionReferenciasTercero,
+                        //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                        validationRules: [
+                        {
+                            type: "stringLength",
+                            max: 50,
+                            message: "La observación no puede ser mayor a 50 caracteres"
+                        },
+                        ]
+                    });
+                }
+            }
 
             var result = e.validationGroup.validate();
             if (result.isValid) {
@@ -1355,11 +956,13 @@ app.controller('GestionReferenciasTerceroController', function GestionReferencia
                 IntVinculado: Datos_ReferenciasTercero_IntVinculado,
                 IntValorContrato: Datos_ReferenciasTercero_IntValorContrato,
                 StrVendedorExterno: Datos_ReferenciasTercero_StrVendedorExterno,
-
+                IdSeguridad: CodigoReferenciasTerceroGlobal
             });
 
             SrvReferenciasTercero.Editar(ObjReferenciasTercero, CodigoReferenciasTerceroGlobal).then(function (data) {
+
                 data = data.Datos;
+
                 var ReferenciasTerceroActualizada = {
                     IntEmpresa: data.IntEmpresa,
                     StrReferencia: data.StrReferencia,
@@ -1379,7 +982,6 @@ app.controller('GestionReferenciasTerceroController', function GestionReferencia
                     IntVinculado: data.IntVinculado,
                     IntValorContrato: data.IntValorContrato,
                     StrVendedorExterno: data.StrVendedorExterno,
-
                 };
 
                 //Si solo cambio datos de la ReferenciasTercero, entonces solo hacemos update
@@ -1417,8 +1019,8 @@ app.controller('GestionReferenciasTerceroController', function GestionReferencia
 
         Proceso = "Nuevo";
 
-        $('input[accesskey="ReferenciasTercero_IdSeguridad"]').attr('id', 'ReferenciasTercero_IdSeguridad');
-        $('#ReferenciasTercero_IdSeguridad').focus();
+        var index = Number($("#txtReferenciasTercero_StrTercero").dxLookup("instance").option().tabIndex - 1);
+        envia_foco_al_siguiente_campo(index)
 
     }
 
@@ -1426,30 +1028,29 @@ app.controller('GestionReferenciasTerceroController', function GestionReferencia
     $rootScope.editarReferenciasTercero = function (data) {
         CodigoReferenciasTerceroGlobal = data.IdSeguridad;
         Set_ReferenciasTercero_IntEmpresa(data.IntEmpresa, true);
-        Set_ReferenciasTercero_StrReferencia(data.StrReferencia, true);
+        Set_ReferenciasTercero_StrReferencia(data.StrReferencia, false);
         Set_ReferenciasTercero_StrTercero(data.StrTercero, true);
-        Set_ReferenciasTercero_DatFechaI(data.DatFechaI, true);
-        Set_ReferenciasTercero_StrCodLic(data.StrCodLic, true);
-        Set_ReferenciasTercero_StrProducto(data.StrProducto, true);
-        Set_ReferenciasTercero_DatFechaF(data.DatFechaF, true);
-        Set_ReferenciasTercero_IntDocumento(data.IntDocumento, true);
-        Set_ReferenciasTercero_StrComentario(data.StrComentario, true);
+        Set_ReferenciasTercero_DatFechaI(data.DatFechaI, false);
+        Set_ReferenciasTercero_StrCodLic(data.StrCodLic, false);
+        Set_ReferenciasTercero_StrProducto(data.StrProducto, false);
+        Set_ReferenciasTercero_DatFechaF(data.DatFechaF, false);
+        Set_ReferenciasTercero_IntDocumento(data.IntDocumento, false);
+        Set_ReferenciasTercero_StrComentario(data.StrComentario, false);
         Set_ReferenciasTercero_StrEspecificaciones(data.StrEspecificaciones, true);
-        Set_ReferenciasTercero_IntCantidad(data.IntCantidad, true);
-        Set_ReferenciasTercero_IntMes(data.IntMes, true);
-        Set_ReferenciasTercero_IntPorcentaje(data.IntPorcentaje, true);
-        Set_ReferenciasTercero_IntRenovacion(data.IntRenovacion, true);
-        Set_ReferenciasTercero_StrVendedor(data.StrVendedor, true);
+        Set_ReferenciasTercero_IntCantidad(data.IntCantidad, false);
+        Set_ReferenciasTercero_IntMes(data.IntMes, false);
+        Set_ReferenciasTercero_IntPorcentaje(data.IntPorcentaje, false);
+        Set_ReferenciasTercero_IntRenovacion(data.IntRenovacion, false);
+        Set_ReferenciasTercero_StrVendedor(data.StrVendedor, false);
         Set_ReferenciasTercero_IntVinculado(data.IntVinculado, true);
         Set_ReferenciasTercero_IntValorContrato(data.IntValorContrato, true);
-        Set_ReferenciasTercero_StrVendedorExterno(data.StrVendedorExterno, true);
+        Set_ReferenciasTercero_StrVendedorExterno(data.StrVendedorExterno, false);
 
 
         Proceso = "Editar";
 
-        //MODIFICAR "CONTROLADOR_CAMPO" por el campo siguiente que debe tener el focus al editar
-        $('input[accesskey="CONTROLADOR_CAMPO"]').attr('id', 'CONTROLADOR_CAMPO');
-        $('#CONTROLADOR_CAMPO').focus();
+        $('input[accesskey="ReferenciasTercero_StrCodLic"]').attr('id', 'ReferenciasTercero_StrCodLic');
+        $('#ReferenciasTercero_StrCodLic').focus();
 
     }
 
@@ -1457,8 +1058,8 @@ app.controller('GestionReferenciasTerceroController', function GestionReferencia
     limpiarReferenciasTercero = function () {
         Set_ReferenciasTercero_IntEmpresa('', false);
         Set_ReferenciasTercero_StrReferencia('', false);
-        Set_ReferenciasTercero_StrTercero('', false);
-        Set_ReferenciasTercero_DatFechaI('', false);
+        Set_ReferenciasTercero_StrTercero(Datos_RefTercero_Tercero, false);
+        Set_ReferenciasTercero_DatFechaI(new Date(), false);
         Set_ReferenciasTercero_StrCodLic('', false);
         Set_ReferenciasTercero_StrProducto('', false);
         Set_ReferenciasTercero_DatFechaF('', false);
@@ -1466,7 +1067,7 @@ app.controller('GestionReferenciasTerceroController', function GestionReferencia
         Set_ReferenciasTercero_StrComentario('', false);
         Set_ReferenciasTercero_StrEspecificaciones('', false);
         Set_ReferenciasTercero_IntCantidad('', false);
-        Set_ReferenciasTercero_IntMes('', false);
+        Set_ReferenciasTercero_IntMes(12, false);
         Set_ReferenciasTercero_IntPorcentaje('', false);
         Set_ReferenciasTercero_IntRenovacion('', false);
         Set_ReferenciasTercero_StrVendedor('', false);
@@ -1511,15 +1112,15 @@ function Set_ReferenciasTercero_IntEmpresa(IntEmpresa_ReferenciasTercero, deshab
 }
 
 function Set_ReferenciasTercero_StrReferencia(StrReferencia_ReferenciasTercero, deshabilitado) {
-    $('#txtReferenciasTercero_StrReferencia').dxTextBox({ value: StrReferencia_ReferenciasTercero, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+    $('#txtReferenciasTercero_StrReferencia').dxLookup({ value: StrReferencia_ReferenciasTercero, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
 function Set_ReferenciasTercero_StrTercero(StrTercero_ReferenciasTercero, deshabilitado) {
-    $('#txtReferenciasTercero_StrTercero').dxTextBox({ value: StrTercero_ReferenciasTercero, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+    $('#txtReferenciasTercero_StrTercero').dxLookup({ value: StrTercero_ReferenciasTercero, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
 function Set_ReferenciasTercero_DatFechaI(DatFechaI_ReferenciasTercero, deshabilitado) {
-    $('#txtReferenciasTercero_DatFechaI').dxTextBox({ value: DatFechaI_ReferenciasTercero, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+    $('#txtReferenciasTercero_DatFechaI').dxDateBox({ value: DatFechaI_ReferenciasTercero, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
 function Set_ReferenciasTercero_StrCodLic(StrCodLic_ReferenciasTercero, deshabilitado) {
@@ -1527,19 +1128,19 @@ function Set_ReferenciasTercero_StrCodLic(StrCodLic_ReferenciasTercero, deshabil
 }
 
 function Set_ReferenciasTercero_StrProducto(StrProducto_ReferenciasTercero, deshabilitado) {
-    $('#txtReferenciasTercero_StrProducto').dxTextBox({ value: StrProducto_ReferenciasTercero, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+    $('#txtReferenciasTercero_StrProducto').dxLookup({ value: StrProducto_ReferenciasTercero, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
 function Set_ReferenciasTercero_DatFechaF(DatFechaF_ReferenciasTercero, deshabilitado) {
-    $('#txtReferenciasTercero_DatFechaF').dxTextBox({ value: DatFechaF_ReferenciasTercero, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+    $('#txtReferenciasTercero_DatFechaF').dxDateBox({ value: DatFechaF_ReferenciasTercero, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
 function Set_ReferenciasTercero_IntDocumento(IntDocumento_ReferenciasTercero, deshabilitado) {
-    $('#txtReferenciasTercero_IntDocumento').dxTextBox({ value: IntDocumento_ReferenciasTercero, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+    $('#txtReferenciasTercero_IntDocumento').dxNumberBox({ value: IntDocumento_ReferenciasTercero, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
 function Set_ReferenciasTercero_StrComentario(StrComentario_ReferenciasTercero, deshabilitado) {
-    $('#txtReferenciasTercero_StrComentario').dxTextBox({ value: StrComentario_ReferenciasTercero, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+    $('#txtReferenciasTercero_StrComentario').dxTextArea({ value: StrComentario_ReferenciasTercero, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
 function Set_ReferenciasTercero_StrEspecificaciones(StrEspecificaciones_ReferenciasTercero, deshabilitado) {
@@ -1547,23 +1148,23 @@ function Set_ReferenciasTercero_StrEspecificaciones(StrEspecificaciones_Referenc
 }
 
 function Set_ReferenciasTercero_IntCantidad(IntCantidad_ReferenciasTercero, deshabilitado) {
-    $('#txtReferenciasTercero_IntCantidad').dxTextBox({ value: IntCantidad_ReferenciasTercero, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+    $('#txtReferenciasTercero_IntCantidad').dxNumberBox({ value: IntCantidad_ReferenciasTercero, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
 function Set_ReferenciasTercero_IntMes(IntMes_ReferenciasTercero, deshabilitado) {
-    $('#txtReferenciasTercero_IntMes').dxTextBox({ value: IntMes_ReferenciasTercero, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+    $('#txtReferenciasTercero_IntMes').dxNumberBox({ value: IntMes_ReferenciasTercero, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
 function Set_ReferenciasTercero_IntPorcentaje(IntPorcentaje_ReferenciasTercero, deshabilitado) {
-    $('#txtReferenciasTercero_IntPorcentaje').dxTextBox({ value: IntPorcentaje_ReferenciasTercero, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+    $('#txtReferenciasTercero_IntPorcentaje').dxNumberBox({ value: IntPorcentaje_ReferenciasTercero, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
 function Set_ReferenciasTercero_IntRenovacion(IntRenovacion_ReferenciasTercero, deshabilitado) {
-    $('#txtReferenciasTercero_IntRenovacion').dxTextBox({ value: IntRenovacion_ReferenciasTercero, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+    $('#txtReferenciasTercero_IntRenovacion').dxCheckBox({ value: IntRenovacion_ReferenciasTercero, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
 function Set_ReferenciasTercero_StrVendedor(StrVendedor_ReferenciasTercero, deshabilitado) {
-    $('#txtReferenciasTercero_StrVendedor').dxTextBox({ value: StrVendedor_ReferenciasTercero, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+    $('#txtReferenciasTercero_StrVendedor').dxLookup({ value: StrVendedor_ReferenciasTercero, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
 function Set_ReferenciasTercero_IntVinculado(IntVinculado_ReferenciasTercero, deshabilitado) {
@@ -1575,7 +1176,7 @@ function Set_ReferenciasTercero_IntValorContrato(IntValorContrato_ReferenciasTer
 }
 
 function Set_ReferenciasTercero_StrVendedorExterno(StrVendedorExterno_ReferenciasTercero, deshabilitado) {
-    $('#txtReferenciasTercero_StrVendedorExterno').dxTextBox({ value: StrVendedorExterno_ReferenciasTercero, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+    $('#txtReferenciasTercero_StrVendedorExterno').dxLookup({ value: StrVendedorExterno_ReferenciasTercero, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
 

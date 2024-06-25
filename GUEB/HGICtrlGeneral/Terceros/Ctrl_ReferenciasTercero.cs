@@ -16,14 +16,14 @@ using System.Threading.Tasks;
 //MODIFICAR EL NAMESPACE DEPENDIENTO DEL PROYECTO
 namespace HGICtrlAdministrativo
 {
-	public class Ctrl_ReferenciasTercero : BaseObject<TblReferenciasTercero>
-	{
+    public class Ctrl_ReferenciasTercero : BaseObject<TblReferenciasTercero>
+    {
 
-		#region Constructores 
+        #region Constructores 
 
-		public Ctrl_ReferenciasTercero(ModeloAutenticacion autenticacion) : base(autenticacion) { }
+        public Ctrl_ReferenciasTercero(ModeloAutenticacion autenticacion) : base(autenticacion) { }
 
-		#endregion
+        #endregion
 
         #region Insertar
         /// <summary>
@@ -31,25 +31,47 @@ namespace HGICtrlAdministrativo
         /// </summary>
         /// <param name="objeto">datos del objeto</param>
         /// <returns>objeto_retorno</returns>
-		public TblReferenciasTercero Insertar(TblReferenciasTercero objeto)
-		{
-			TblReferenciasTercero objeto_retorno = null;
+        public TblReferenciasTercero Insertar(TblReferenciasTercero objeto)
+        {
+            TblReferenciasTercero objeto_retorno = null;
 
-			try
-			{
-				if (objeto == null)
-					throw new ApplicationException("No se encontraron datos.");
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
 
-				objeto_retorno = this.Add(objeto);
-			}
-			catch (Exception e)
-			{
-				throw new ApplicationException(e.Message, e.InnerException);	
-			}
+                objeto.IntEmpresa = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
 
-			return objeto_retorno;
-		}
-		#endregion
+                if (objeto.DatFechaI ==  DateTime.MinValue)
+                {
+                    objeto.DatFechaI = DateTime.Now;
+                }
+
+                if (objeto.IntRenovacion == null)
+                {
+                    objeto.IntRenovacion = false;
+                }
+
+                if (objeto.IntVinculado == null)
+                {
+                    objeto.IntVinculado = "0";
+                }
+
+                if (string.IsNullOrEmpty(objeto.StrCodLic))
+                {
+                    objeto.StrCodLic = "1";
+                }
+
+                objeto_retorno = this.Add(objeto);
+            }
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
+
+            return objeto_retorno;
+        }
+        #endregion
 
         #region Actualizar
         /// <summary>
@@ -57,92 +79,130 @@ namespace HGICtrlAdministrativo
         /// </summary>
         /// <param name="objeto">datos del objeto</param>
         /// <returns>objeto_retorno</returns>
-		public TblReferenciasTercero Actualizar(TblReferenciasTercero objeto)
-		{
-			TblReferenciasTercero objeto_retorno = null;
+        public TblReferenciasTercero Actualizar(TblReferenciasTercero objeto)
+        {
+            TblReferenciasTercero objeto_retorno = null;
 
-			try
-			{
-				if (objeto == null)
-					throw new ApplicationException("No se encontraron datos.");
+            TblReferenciasTercero objeto_copia = null;
 
-				objeto_retorno = Consultar(objeto.IdSeguridad);
-				
-				if (objeto_retorno == null)
-					throw new ApplicationException("Registro No encontrado.");
-				
-				//QUITAR CAMPOS NO DESEADOS
-				objeto_retorno.IntEmpresa = objeto.IntEmpresa;
-objeto_retorno.StrReferencia = objeto.StrReferencia;
-objeto_retorno.StrTercero = objeto.StrTercero;
-objeto_retorno.DatFechaI = objeto.DatFechaI;
-objeto_retorno.StrCodLic = objeto.StrCodLic;
-objeto_retorno.StrProducto = objeto.StrProducto;
-objeto_retorno.DatFechaF = objeto.DatFechaF;
-objeto_retorno.IntDocumento = objeto.IntDocumento;
-objeto_retorno.StrComentario = objeto.StrComentario;
-objeto_retorno.StrEspecificaciones = objeto.StrEspecificaciones;
-objeto_retorno.IntCantidad = objeto.IntCantidad;
-objeto_retorno.IntMes = objeto.IntMes;
-objeto_retorno.IntPorcentaje = objeto.IntPorcentaje;
-objeto_retorno.IntRenovacion = objeto.IntRenovacion;
-objeto_retorno.IdSeguridad = objeto.IdSeguridad;
-objeto_retorno.StrVendedor = objeto.StrVendedor;
-objeto_retorno.IntVinculado = objeto.IntVinculado;
-objeto_retorno.IntValorContrato = objeto.IntValorContrato;
-objeto_retorno.StrVendedorExterno = objeto.StrVendedorExterno;
-				
-				objeto_retorno = this.Edit(objeto_retorno);
 
-			}
-			catch (Exception e)
-			{
-				throw new ApplicationException(e.Message, e.InnerException);
-			}
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
 
-			return objeto_retorno;
-		}
-		#endregion
+                objeto_retorno = Consultar(objeto.IdSeguridad);
+
+                objeto_copia = objeto_retorno;
+
+                Eliminar(objeto_copia);
+
+                if (objeto_retorno == null)
+                    throw new ApplicationException("Registro No encontrado.");
+
+                //QUITAR CAMPOS NO DESEADOS
+                objeto_retorno.IntEmpresa = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
+                objeto_retorno.StrReferencia = objeto.StrReferencia;
+                objeto_retorno.StrTercero = objeto.StrTercero;
+                if (objeto.DatFechaI == null)
+                {
+                    objeto_retorno.DatFechaI = DateTime.MinValue;
+                }
+                else
+                {
+                    objeto_retorno.DatFechaI = objeto.DatFechaI;
+                }
+                objeto_retorno.StrCodLic = objeto.StrCodLic;
+                objeto_retorno.StrProducto = objeto.StrProducto;
+                objeto_retorno.DatFechaF = objeto.DatFechaF;
+                objeto_retorno.IntDocumento = objeto.IntDocumento;
+                objeto_retorno.StrComentario = objeto.StrComentario;
+                objeto_retorno.StrEspecificaciones = objeto.StrEspecificaciones;
+                objeto_retorno.IntCantidad = objeto.IntCantidad;
+                objeto_retorno.IntMes = objeto.IntMes;
+                objeto_retorno.IntPorcentaje = objeto.IntPorcentaje;
+                if (objeto.IntRenovacion ==  null)
+                {
+                    objeto_retorno.IntRenovacion = false;
+                }
+                else
+                {
+                    objeto_retorno.IntRenovacion = objeto.IntRenovacion;
+                }
+                objeto_retorno.IdSeguridad = objeto.IdSeguridad;
+                objeto_retorno.StrVendedor = objeto.StrVendedor;
+
+                if (objeto.IntVinculado == null)
+                {
+                    objeto_retorno.IntVinculado = "0";
+                }
+                else
+                {
+                    objeto_retorno.IntVinculado = objeto.IntVinculado;
+                }
+
+                if (objeto.IntValorContrato != 0)
+                {
+                    objeto_retorno.IntValorContrato = objeto.IntValorContrato;
+                }
+                else
+                {
+                    objeto_retorno.IntValorContrato = 0;
+                }
+
+                objeto_retorno.StrVendedorExterno = objeto.StrVendedorExterno;
+
+                objeto_retorno = this.Add(objeto_retorno);
+
+            }
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
+
+            return objeto_retorno;
+        }
+        #endregion
 
         #region Eliminar
         /// <summary>
-		/// Elimina un registro en TblReferenciasTercero
-		/// </summary>
-		/// <param name="objeto">datos del objeto</param>
-		/// <returns>objeto_retorno</returns>
-		public TblReferenciasTercero Eliminar(TblReferenciasTercero objeto)
-		{
-			TblReferenciasTercero objeto_retorno = null;
+        /// Elimina un registro en TblReferenciasTercero
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <returns>objeto_retorno</returns>
+        public TblReferenciasTercero Eliminar(TblReferenciasTercero objeto)
+        {
+            TblReferenciasTercero objeto_retorno = null;
 
-			try
-			{
-				if (objeto == null)
-					throw new ApplicationException("No se encontraron datos.");
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
 
-				this.Delete(objeto);
-				objeto_retorno = objeto;
-			}
-			catch (Exception e)
-			{
-				throw new ApplicationException(e.Message, e.InnerException);
-			}
+                this.Delete(objeto);
+                objeto_retorno = objeto;
+            }
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
 
-			return objeto_retorno;
-		}
-		#endregion
+            return objeto_retorno;
+        }
+        #endregion
 
         #region Consultar
         /// <summary>
         /// Obtiene todos los datos
         /// </summary>
         /// <returns>datos</returns>
-		public List<TblReferenciasTercero> Consultar()
-		{
-			var datos = (from item in context.TblReferenciasTercero
-						 select item).ToList();
+        public List<TblReferenciasTercero> Consultar()
+        {
+            var datos = (from item in context.TblReferenciasTercero
+                         select item).ToList();
 
-			return datos;
-		}
+            return datos;
+        }
 
         /// <summary>
         /// Obtiene todos los datos por tercero y empresa
@@ -244,15 +304,15 @@ objeto_retorno.StrVendedorExterno = objeto.StrVendedorExterno;
                 throw new ApplicationException("No se encontrÃ³ el cÃ³digo.");
 
             var datos = (from item in context.TblReferenciasTercero
-						//MODIFICAR LA PRIMARY KEY SEGUN LA TABLA
+                             //MODIFICAR LA PRIMARY KEY SEGUN LA TABLA
                          where item.IdSeguridad == codigo
                          select item).FirstOrDefault();
 
             return datos;
         }
 
-		#endregion		
-	
-	}
+        #endregion
+
+    }
 }
 
