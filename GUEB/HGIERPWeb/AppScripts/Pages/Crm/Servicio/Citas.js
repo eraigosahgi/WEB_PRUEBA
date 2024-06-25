@@ -72,6 +72,11 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
 
     LimpiarAgenda();
 
+    var new_month = new Date().getMonth() +1,
+        new_year = new Date().getFullYear(),
+        prev_mes = new Date().getMonth() +1,
+        prev_año = new Date().getFullYear();
+
     function LimpiarAgenda() {
         $('#AgendaCitas').dxScheduler({
             views: ['day', 'week', 'workWeek', 'month', { type: 'timelineWeek', name: 'Linea de Tiempo' }, 'agenda'],
@@ -634,6 +639,24 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
                     }
                 }
             },
+            onOptionChanged: function (e) {
+                if (e.name == 'currentDate') {
+                    var new_fecha = new Date(e.value);
+                    new_month = new_fecha.getMonth() +1;
+                    new_year = new_fecha.getFullYear();
+
+                    var prev_fecha = new Date(e.previousValue);
+                    prev_mes = prev_fecha.getMonth() +1;
+                    prev_año = prev_fecha.getFullYear();
+                   
+                    if (new_month != prev_mes || new_year != prev_año) {
+                        SrvCitas.ObtenerPorArea(Datos_Citas_Areas, new_month, new_year).then(function (datos) {
+                            $rootScope.consultarCitas(datos, Datos_Citas_Agrupar);
+                            //$('#AgendaCitas').dxScheduler('instance').repaint()
+                        });
+                    }                
+                }
+            },
             onAppointmentClick: function (e) {
 
                 cancela_form = true;
@@ -740,7 +763,7 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
                 }
 
                 imagen_de_carga = false;
-                SrvCitas.ObtenerPorArea(Datos_Citas_Areas).then(function (datos) {
+                SrvCitas.ObtenerPorArea(Datos_Citas_Areas, new_month, new_year).then(function (datos) {
 
                     if ((datos.Datos_Usuarios.length == 1) && (datos.Datos_Usuarios[0].Codigo == usuario_actual[0].StrIdUsuario)) {
 
@@ -885,7 +908,7 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
                 });
             } else {
                 imagen_de_carga = false;
-                SrvCitas.ObtenerPorArea(Datos_Citas_Areas).then(function (datos) {
+                SrvCitas.ObtenerPorArea(Datos_Citas_Areas, new_month, new_year).then(function (datos) {
                     imagen_de_carga = true;
                     $rootScope.consultarCitas(datos, Datos_Citas_Agrupar);
                 });
@@ -1036,7 +1059,7 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
                     DevExpress.ui.notify("Registros actualizados con éxito", 'success', 3000);
 
                     imagen_de_carga = false;
-                    SrvCitas.ObtenerPorArea(Datos_Citas_Areas).then(function (datos) {
+                    SrvCitas.ObtenerPorArea(Datos_Citas_Areas, new_month, new_year).then(function (datos) {
                         imagen_de_carga = true;
                         $rootScope.consultarCitas(datos, Datos_Citas_Agrupar);
                     });
@@ -1065,7 +1088,7 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
                 });
             } else {
                 //imagen_de_carga = false;
-                SrvCitas.ObtenerPorArea(Datos_Citas_Areas).then(function (datos) {
+                SrvCitas.ObtenerPorArea(Datos_Citas_Areas, new_month, new_year).then(function (datos) {
                     //imagen_de_carga = true;
                     $rootScope.consultarCitas(datos, Datos_Citas_Agrupar);
                 });
@@ -1361,7 +1384,7 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
     function EliminarCita(Id_Cita) {
         imagen_de_carga = false;
         SrvCitas.Eliminar(Id_Cita).then(function (data) {
-            SrvCitas.ObtenerPorArea(Datos_Citas_Areas).then(function (datos) {
+            SrvCitas.ObtenerPorArea(Datos_Citas_Areas, new_month, new_year).then(function (datos) {
                 imagen_de_carga = true;
                 $rootScope.consultarCitas(datos, Datos_Citas_Agrupar);
                 DevExpress.ui.notify("Registro eliminado con éxito", 'success', 3000);
@@ -3315,7 +3338,7 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
                 popup_form_new.hide();
                 DevExpress.ui.notify("Registro almacenado correctamente.", 'success', 3000);
 
-                SrvCitas.ObtenerPorArea(Datos_Citas_Areas).then(function (datos) {
+                SrvCitas.ObtenerPorArea(Datos_Citas_Areas, new_month, new_year).then(function (datos) {
                     imagen_de_carga = true;
                     $rootScope.consultarCitas(datos, Datos_Citas_Agrupar);
                 });
@@ -3365,7 +3388,7 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
                 popup_form_act.hide();
                 DevExpress.ui.notify("Registro actualizado correctamente.", 'success', 3000);
 
-                SrvCitas.ObtenerPorArea(Datos_Citas_Areas).then(function (datos) {
+                SrvCitas.ObtenerPorArea(Datos_Citas_Areas, new_month, new_year).then(function (datos) {
                     imagen_de_carga = true;
                     $rootScope.consultarCitas(datos, Datos_Citas_Agrupar);
                 });

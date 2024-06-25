@@ -309,7 +309,7 @@ namespace HGIWebApi.ApiControllers
 
         [JwtAuthentication]
         [HttpGet]
-        public HttpResponseMessage ConsultarPorArea(string area, bool valida_permiso = true)
+        public HttpResponseMessage ConsultarPorArea(string area, int month, int year, bool valida_permiso = true)
         {
             try
             {
@@ -359,7 +359,7 @@ namespace HGIWebApi.ApiControllers
                     Color = "rgba(" + string.Format("{0}, {1}, {2}, {3}", System.Drawing.Color.FromArgb(d.ColorUsuario).R, System.Drawing.Color.FromArgb(d.ColorUsuario).G, System.Drawing.Color.FromArgb(d.ColorUsuario).B, System.Drawing.Color.FromArgb(d.ColorUsuario).A) + ")",
                 });
 
-                List<TblCitas> datos = _ctrl.ConsultarPorArea(area, muestra_usuarios);
+                List<TblCitas> datos = _ctrl.ConsultarPorArea(area, muestra_usuarios, month, year);
                 TblAreas info_area = _areas.Consultar(area);
                 List<TblAgendaEstados> estados = _estados.ConsultarArea(area);
 

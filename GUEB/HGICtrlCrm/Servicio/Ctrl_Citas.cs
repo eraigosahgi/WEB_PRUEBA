@@ -341,8 +341,10 @@ namespace HGICtrlCrm
         /// Obtiene todos los datos por oportunidad
         /// </summary>
         /// <returns>datos</returns>
-        public List<TblCitas> ConsultarPorArea(string area, short muestra_usuarios)
+        public List<TblCitas> ConsultarPorArea(string area, short muestra_usuarios, int month, int year)
         {
+
+            context.Configuration.LazyLoadingEnabled = false;
 
             List<string> usuarios;
 
@@ -362,9 +364,13 @@ namespace HGICtrlCrm
                             select item).Select(x => x.StrIdUsuario).ToList();
             }
 
+            DateTime fechaInicio = new DateTime(year, month, 1).AddMonths(-1).AddDays(-15);  // Un mes antes
+            DateTime fechaFin = new DateTime(year, month, 1).AddMonths(1).AddDays(15);  // Un mes después
 
             var citas = (from cita in context.TblCitas
                          where usuarios.Contains(cita.StrUsuario)
+                         && cita.DatInicio >= fechaInicio
+                         && cita.DatInicio <= fechaFin
                          select cita).ToList();
 
             return citas;
