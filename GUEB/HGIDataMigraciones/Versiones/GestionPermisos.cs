@@ -2535,7 +2535,7 @@ namespace HGIDataMigraciones
 				script += GestionPermisoBD(26, "264061", "Generales", "GGenerales", "Ppal", 1, "Generales", "26406", 0, 0, "icon-primitive-dot");
 				//script += GestionPermisoBD(26, "2640611", "Visor Gerencial POS", "UGVisor", "Ppal", 3, "Visor Gerencial Puntos de Venta", "264061", 1, 1);
 				//script += GestionPermisoBD(26, "2640612", "Transporte Datos", "UTransporteDatos", "Ppal", 3, "Transporte de Datos", "264061", 1, 0);
-				//script += GestionPermisoBD(26, "2640613", "Activar", "UActivaDocumentos", "Ppal", 1, "Activar de Documentos", "264061", 1, 0);
+				script += GestionPermisoBD(26, "2640613", "Activar", "UActivaDocumentos", "Ppal", 1, "Activar de Documentos", "264061", 1, 0, "icon-switch", "Activar");
 				script += GestionPermisoBD(26, "2640614", "Generales", "UGenerales", "Ppal", 1, "Generales", "264061", 1, 0, "fas fa-pencil-ruler", "UtilidadesGenerales");
 				script += GestionPermisoBD(26, "26406145", "Crea Presentación", "UCreaPresentacion", "Ppal", 1, "Crea Presentacion", "2640614", 1, 0, "icon-primitive-dot");
 				script += GestionPermisoBD(26, "264061411", "Quita Espacios", "UQuitaEspacios", "Ppal", 1, "Quita Espacios", "2640614", 1, 0, "icon-primitive-dot");
