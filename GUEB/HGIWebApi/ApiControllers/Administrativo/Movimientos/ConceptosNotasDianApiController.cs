@@ -60,6 +60,12 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 					tipo_documento = TipoDocumentoElectronico.NotaCredito.GetHashCode();
 				}
 
+                //Validacion para Nota Credito No Referenciada
+                if (tipo_documento == TipoDocumentoElectronico.NotaCreditoNoReferenciada.GetHashCode())
+                {
+                    tipo_documento = TipoDocumentoElectronico.NotaCredito.GetHashCode();
+                }
+
                 //Validacion para Nota POS electronico
                 if (tipo_documento == TipoDocumentoElectronico.NotaPOSelectronico.GetHashCode())
                 {

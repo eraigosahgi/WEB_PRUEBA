@@ -1290,7 +1290,7 @@ namespace HGIWebApi.ApiControllers
                     //Permite habilitar 4 Fechas en el encabezado se usan para FE - por defecto las 4 fechas deben mostrar la fecha actual
                     fechas_adicional = (transaccion.IntFechas == 1 || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.ContingenciaFactura.GetHashCode()) ? true : false,
                     //Notas DIAN
-                    notas_dian = (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaDocumetoSoporte.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaCredito.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaDebito.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaPOSelectronico.GetHashCode()) ? true : false,
+                    notas_dian = (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaDocumetoSoporte.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaCredito.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaDebito.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaCreditoNoReferenciada.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaPOSelectronico.GetHashCode()) ? true : false,
                     //Habilia las formas de pago
                     formas_pago = (transaccion.IntForPagoDIAN == 1) ? true : false,
                     //Retorna el tipo de documento electronico
