@@ -47,12 +47,15 @@ app.controller('UtilidadesGeneralesController', function UtilidadesGeneralesCont
 
 				switch (opcion_utilidad) {
 					case "231063110":
+					case "264061411":
 						mensaje_notificacion = "¿Desea eliminar los espacios finales al código del producto en el detalle de los documentos?";
 						break;
 					case "23106315":
+					case "26406145":
 						mensaje_notificacion = "¿Desea crear la Presentación por defecto para los productos?";
 						break;
 					case "231063111":
+					case "264061412":
 						mensaje_notificacion = "¿Desea crear el Lote por defecto para los productos?";
 						break;
 				}

@@ -27,16 +27,19 @@ namespace HGICtrlGeneral.Utilitarios
 				{
 					//Quitar Espacios
 					case "231063110":
+					case "264061411":
 						respuesta = QuitaEspacios();
 						break;
 
-					//Crear PResentaciones
+					//Crear Presentaciones
 					case "23106315":
+					case "26406145":
 						respuesta = CreaProdPresentacion();
 						break;
 
 					//Crear Lotes
 					case "231063111":
+					case "264061412":
 						respuesta = CreaProdLote();
 						break;
 				}
