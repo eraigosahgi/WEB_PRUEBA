@@ -324,6 +324,8 @@ namespace HGICtrlAdministrativo.Movimientos
 			var monto_escrito = (dynamic)null;
 			var Anexo = (dynamic)null;
 
+			TipoDocumentoElectronico tipo_doc = Cl_Enumeracion.GetEnumObjectByValue<TipoDocumentoElectronico>(transaccion.IntTipoDocumentoElectronico);
+
 			if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.Factura.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.ContingenciaFactura.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.FacturaExportacion.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.DocumentoSoporte.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.POSelectronico.GetHashCode())
 			{
 				documento_obj = new Factura();
@@ -346,7 +348,7 @@ namespace HGICtrlAdministrativo.Movimientos
 					documento_obj.TerminoPago = Convert.ToInt16(documento.StrFormaDePagoDian);
 				}
 
-			
+
 				documento_obj.DocumentoFormato = new HGInetFeAPI.ServicioFactura.Formato();
 				documento_obj.DocumentoFormato.Codigo = transaccion.IntFormatoFactura;
 				documento_obj.DocumentoFormato.CamposPredeterminados = new List<HGInetFeAPI.ServicioFactura.FormatoCampo>();
@@ -414,7 +416,21 @@ namespace HGICtrlAdministrativo.Movimientos
 				{
 					throw new ApplicationException(string.Format("No se encontro documento Referencia -  Transaccion: {0} , Documento {1}", documento.IntTranAux, documento.IntDocRef));
 				}
-				documento_obj.CufeFactura = doc_factura.StrFacturaECufe;
+
+				//Agregar validacion si es un documento no referenciado
+				if (transaccion.IntTipoDocumentoElectronico != TipoDocumentoElectronico.NotaCreditoNoReferenciada.GetHashCode())
+				{
+					documento_obj.DocumentoRef = doc_factura.IntDocRef;
+					documento_obj.CufeFactura = doc_factura.StrFacturaECufe;
+					documento_obj.PrefijoFactura = transaccion.StrPrefijo;
+				}
+				else
+				{
+					tipo_doc = Cl_Enumeracion.GetEnumObjectByValue<TipoDocumentoElectronico>(3);
+					documento_obj.TipoOperacion = 22;
+					documento_obj.FechaFinFactura = new DateTime(documento_obj.FechaFactura.Year, documento_obj.FechaFactura.Month, 1).AddMonths(1).AddDays(-1);
+				}
+
 				documento_obj.DocumentoRef = documento.IntDocRef.ToString();
 				documento_obj.FechaFactura = doc_factura.DatFecha;
 				documento_obj.Concepto = documento.IntConceptoNotasDian.ToString();
@@ -504,7 +520,7 @@ namespace HGICtrlAdministrativo.Movimientos
 			//Factura documento_obj = new Factura();
 			//documento_obj.DocumentoFormato = new HGInetFeAPI.ServicioFactura.Formato();
 
-			TipoDocumentoElectronico tipo_doc = Cl_Enumeracion.GetEnumObjectByValue<TipoDocumentoElectronico>(transaccion.IntTipoDocumentoElectronico);
+
 
 			try
 			{
