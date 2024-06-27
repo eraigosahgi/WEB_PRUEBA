@@ -338,17 +338,17 @@ namespace HGICtrlGeneral.Terceros
 
 				if (this.autenticacion.App_Codigo == 25)
 				{
-					objeto_retorno.StrNombre = objeto.StrApellido1 + " " + objeto.StrApellido2 + " " + objeto.StrNombre1 + " " + objeto.StrNombre2;
+					objeto_retorno.StrNombre = ((string.IsNullOrEmpty(objeto.StrApellido1)) ? " " : objeto.StrApellido1) + ((string.IsNullOrEmpty(objeto.StrApellido2)) ? " " : (" " + objeto.StrApellido2)) + ((string.IsNullOrEmpty(objeto.StrNombre1)) ? " " : (" " + objeto.StrNombre1)) + ((string.IsNullOrEmpty(objeto.StrNombre2)) ? " " : (" " + objeto.StrNombre2));
 
 				}
 				else
 				{
-					objeto_retorno.StrNombre = objeto.StrNombre;
-				}
+                    objeto_retorno.StrNombre = ((string.IsNullOrEmpty(objeto.StrNombre1)) ? " " : (" " + objeto.StrNombre1)) + ((string.IsNullOrEmpty(objeto.StrNombre2)) ? " " : (" " + objeto.StrNombre2)) + ((string.IsNullOrEmpty(objeto.StrApellido1)) ? " " : objeto.StrApellido1) + ((string.IsNullOrEmpty(objeto.StrApellido2)) ? " " : (" " + objeto.StrApellido2));
+                }
 
 
-				//Falta poner los campos que se actualizan
-				objeto_retorno.IntDv = objeto.IntDv;
+                //Falta poner los campos que se actualizan
+                objeto_retorno.IntDv = objeto.IntDv;
 				objeto_retorno.StrApellido1 = (string.IsNullOrEmpty(objeto.StrApellido1)) ? string.Empty : objeto.StrApellido1;
 				objeto_retorno.StrApellido2 = (string.IsNullOrEmpty(objeto.StrApellido2)) ? string.Empty : objeto.StrApellido2;
 				objeto_retorno.StrNombre1 = (string.IsNullOrEmpty(objeto.StrNombre1)) ? string.Empty : objeto.StrNombre1;
