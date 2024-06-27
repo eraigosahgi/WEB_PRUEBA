@@ -81,6 +81,7 @@ app.controller('ADRDocumentosController', function ADRDocumentosController($scop
             //   
             //},
             stateStoring: {
+                savingTimeout: 10,
                 enabled: true,
                 type: "custom",
                 customLoad: function () {
@@ -803,6 +804,7 @@ app.controller('ADRDocumentosController', function ADRDocumentosController($scop
                     //   
                     //},
                     stateStoring: {
+                        savingTimeout: 10,
                         enabled: true,
                         type: "custom",
                         customLoad: function () {
@@ -866,6 +868,15 @@ app.controller('ADRDocumentosController', function ADRDocumentosController($scop
                         allowedPageSizes: [100, 200, 1000],
                         showInfo: true
                     },
+                    //onOptionChanged: function (e) {
+
+                    //    if (e.name != "hoveredElement") {
+                    //        $('#wait').show();
+                    //        setTimeout(function () {
+                    //            $('#wait').hide();
+                    //        }, 2000);
+                    //    }
+                    //},
                     onToolbarPreparing: function (e) {
                         e.toolbarOptions.items.unshift(
                         {
@@ -1006,18 +1017,18 @@ app.controller('ADRDocumentosController', function ADRDocumentosController($scop
                 applyFilter: 'auto'
             },
             grouping: {
-                autoExpandAll: !$('#ckkcontraerresultadosADRDocumentos').dxCheckBox('instance').option('value')
+                autoExpandAll: !$('#ckkcontraerresultadosADRDocumentos').dxCheckBox('instance').option('value'),
             },
-            //onInitialized(e) {
-            //   
-            //},
             groupPanel: {
                 allowColumnDragging: true,
                 visible: true
             },
+            sorting: {
+                mode: "multiple",
+            },
             columnResizingMode: "widget",
             columnAutoWidth: true,
-            rowAlternationEnabled: true,
+            rowAlternationEnabled: false,
             showRowLines: true,
             showColumnLines: true,
             showBorders: true,
@@ -1025,6 +1036,21 @@ app.controller('ADRDocumentosController', function ADRDocumentosController($scop
             headerFilter: {
                 visible: true
             },
+            onRowPrepared: function (e) {
+                if (e.rowType === "data" || e.rowType === "group") {
+                    var clase = e.loadIndex % 2 === 0 ? "par" : "impar";
+                    e.rowElement.addClass(clase);
+                }
+            },
+            //onOptionChanged: function (e) {
+
+            //    if (e.name != "hoveredElement") {
+            //        $('#wait').show();
+            //        setTimeout(function () {
+            //            $('#wait').hide();
+            //        }, 2000);
+            //    }
+            //},
             allowColumnResizing: true,
             allowColumnReordering: true,
             scrolling: {
