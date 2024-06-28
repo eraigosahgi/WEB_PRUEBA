@@ -810,9 +810,9 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
             store: DocumentosPago_Storage,
             reshapeOnPush: true
         },
-        //paging: {
-        //    enabled: false
-        //},
+        paging: {
+            enabled: false
+        },
         onCellPrepared: function (options) {
             var fieldData = options.value,
 				fieldHtml = "";
@@ -841,11 +841,12 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 		     caption: "Seleccionar",
 		     //cssClass: "col-md-1 col-xs-2",
 		     width: 'auto',
+		     alignment: 'center',
 		     cellTemplate: function (container, options) {
 		         $('<div id="chkCartera_' + options.rowIndex + '"></div>').dxCheckBox({
 		             name: "chkCartera_" + options.rowIndex,
 		             onValueChanged: function (data) {
-		                 validarSeleccion();
+		                validarSeleccion();
 		             }
 		         })
                  .appendTo(container);
@@ -1000,11 +1001,13 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
         lista_pago_descarga.push(detalle_pago_descarga);
     }
 
+
     function validarSeleccion() {
         var data = $("#gridCartera").dxDataGrid("instance").option().dataSource;
         var total_documentos_seleccioandos = 0;
         lista_pago_descarga = [];
         for (var i = 0; i < data.length; i++) {
+            
             var valor = $("#chkCartera_" + i).dxCheckBox("instance").option().value;
             if (valor) {
                 AgregarPagosADescargar(data[i]);
@@ -1013,11 +1016,11 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
         }
 
         if (total_documentos_seleccioandos > 0) {
-            $("#gridCartera").dxDataGrid("columnOption", "Descargar", "visible", false);
             $("#Btn_Descargar_Multiples_Documentos").dxButton({ visible: true });
+            //$("#gridCartera").dxDataGrid("instance").columnOption("Descargar", "visible", false);
         } else {
             $("#Btn_Descargar_Multiples_Documentos").dxButton({ visible: false });
-            $("#gridCartera").dxDataGrid("columnOption", "Descargar", "visible", true);
+            //$("#gridCartera").dxDataGrid("instance").columnOption("Descargar", "visible", true);
         }
     }
 
