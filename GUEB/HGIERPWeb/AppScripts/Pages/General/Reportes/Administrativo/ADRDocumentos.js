@@ -77,9 +77,6 @@ app.controller('ADRDocumentosController', function ADRDocumentosController($scop
             grouping: {
                 autoExpandAll: !$('#ckkcontraerresultadosADRDocumentos').dxCheckBox('instance').option('value')
             },
-            //onInitialized(e) {
-            //   
-            //},
             stateStoring: {
                 savingTimeout: 10,
                 enabled: true,
@@ -868,15 +865,6 @@ app.controller('ADRDocumentosController', function ADRDocumentosController($scop
                         allowedPageSizes: [100, 200, 1000],
                         showInfo: true
                     },
-                    //onOptionChanged: function (e) {
-
-                    //    if (e.name != "hoveredElement") {
-                    //        $('#wait').show();
-                    //        setTimeout(function () {
-                    //            $('#wait').hide();
-                    //        }, 2000);
-                    //    }
-                    //},
                     onToolbarPreparing: function (e) {
                         e.toolbarOptions.items.unshift(
                         {
@@ -994,16 +982,11 @@ app.controller('ADRDocumentosController', function ADRDocumentosController($scop
         }
     }
 
+    let isSorted = false;
+
     function ADRDocumentos_ConsultaDatos(datos, filtros_columnas) {
 
         sessionStorage.setItem('dx-widget-gallery-data-grid-storing', filtros_columnas);
-
-        //if (filtros_columnas != null && filtros_columnas != "" && filtros_columnas != undefined) {
-        //    var cargar_columnas = JSON.parse(filtros_columnas).columns;
-        //    var cargar_pageSize = JSON.parse(filtros_columnas).pageSize;
-        //}
-
-        //console.log("Bueno: ", cargar_columnas);
 
         gridDatos = $('#ADRDocumentos_GridReportes').dxDataGrid({
 
@@ -1026,6 +1009,49 @@ app.controller('ADRDocumentosController', function ADRDocumentosController($scop
             sorting: {
                 mode: "multiple",
             },
+            onContentReady: function (e) {
+                if (!isSorted && sessionStorage.getItem('dx-widget-gallery-data-grid-storing')) {
+                    var columns_storage = JSON.parse(sessionStorage.getItem('dx-widget-gallery-data-grid-storing')).columns;
+                    const result = columns_storage.find(obj => obj.hasOwnProperty('sortOrder'));
+                    if (result) {
+                        $('#wait').show();
+
+                        $('#ADRDocumentos_GridReportes').dxDataGrid({
+                            sortByGroupSummaryInfo: [{
+                                summaryItem: result.dataField,
+                                sortOrder: result.sortOrder
+                            }]
+                        });
+
+                        isSorted = true;
+
+                        setTimeout(function () {
+                            $('#wait').hide();
+                        }, 2000)
+                    }
+                }
+            },
+            onOptionChanged: function (e) {
+                if (e.fullName.includes('.sortOrder')) {
+                    $('#wait').show();
+                    let regex = /\[(\d+)\]/;
+                    let match = regex.exec(e.fullName);
+                    let i = match[1];
+                    let columns = $("#ADRDocumentos_GridReportes").dxDataGrid('instance').option('columns');
+                    let columna = columns[i];
+
+                    $('#ADRDocumentos_GridReportes').dxDataGrid({
+                        sortByGroupSummaryInfo: [{
+                            summaryItem: columna.name,
+                            sortOrder: e.value
+                        }]
+                    });
+
+                    setTimeout(function () {
+                        $('#wait').hide();
+                    }, 2000)
+                }
+            },
             columnResizingMode: "widget",
             columnAutoWidth: true,
             rowAlternationEnabled: false,
@@ -1042,15 +1068,6 @@ app.controller('ADRDocumentosController', function ADRDocumentosController($scop
                     e.rowElement.addClass(clase);
                 }
             },
-            //onOptionChanged: function (e) {
-
-            //    if (e.name != "hoveredElement") {
-            //        $('#wait').show();
-            //        setTimeout(function () {
-            //            $('#wait').hide();
-            //        }, 2000);
-            //    }
-            //},
             allowColumnResizing: true,
             allowColumnReordering: true,
             scrolling: {
