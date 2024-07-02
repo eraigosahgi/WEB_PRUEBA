@@ -4,6 +4,7 @@ var txt_hgi_ADRDocumentos_Usuario;
 app.controller('ADRDocumentosController', function ADRDocumentosController($scope, $rootScope, $location, SrvComboTabla, SrvReportes, SrvPlantillasReportes) {
 
     $('.plantilla_existe').hide();
+    $('#ReportesDocumentosAdministrativo_BtnCrearPlantilla').hide();
 
     var ADRDocumentos_GridReportes;
 
@@ -398,6 +399,13 @@ app.controller('ADRDocumentosController', function ADRDocumentosController($scop
     });
     //Consultar lista de ADRDocumentos a los que tiene permiso	
     SrvReportes.ObtenerReportesXSubGrupo("2350011").then(function (result) {
+
+        if (result.Datos.length > 0) {
+            $('#ReportesDocumentosAdministrativo_BtnCrearPlantilla').show();
+        } else {
+            $('#ReportesDocumentosAdministrativo_BtnCrearPlantilla').hide();
+        }
+
         $('#ADRDocumentos_Lista_ADRDocumentos').dxSelectBox({
             placeholder: "Seleccione el reporte",
             dataSource: new DevExpress.data.ArrayStore({
