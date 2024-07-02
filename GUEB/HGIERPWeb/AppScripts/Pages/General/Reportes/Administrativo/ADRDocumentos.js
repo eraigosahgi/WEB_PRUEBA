@@ -4,20 +4,17 @@ var txt_hgi_ADRDocumentos_Usuario;
 app.controller('ADRDocumentosController', function ADRDocumentosController($scope, $rootScope, $location, SrvComboTabla, SrvReportes, SrvPlantillasReportes) {
 
     $('.plantilla_existe').hide();
-    $('#ReportesDocumentosAdministrativo_BtnCrearPlantilla').hide();
 
     var ADRDocumentos_GridReportes;
-
     var lista_modulos = JSON.parse(sessionStorage.getItem("ListadoModulos"));
-    if (lista_modulos != undefined || lista_modulos != null) {
 
+    if (lista_modulos != undefined || lista_modulos != null) {
         for (var i = 0; i < lista_modulos.length; i++) {
             if (lista_modulos[i].AplicacionCodigo == sessionStorage.getItem("AplicacionCodigo")) {
                 $rootScope.Edicion = lista_modulos[i].EdicionAplicativo;
                 break;
             }
         }
-
     }
 
     var seleccion;
@@ -188,16 +185,9 @@ app.controller('ADRDocumentosController', function ADRDocumentosController($scop
     var txt_hgi_Expresado_En = "Pesos";
     var combotablaGenerico;
 
-    //$('#ADRDocumentos_Lista_ADRDocumentos').dxSelectBox({
-    //    dataSource: new DevExpress.data.ArrayStore({
-    //        data: result.Datos,
-    //        key: "StrIdReporte"
-    //    }),
-    //    value: result.Datos[0].StrIdReporte,
-    //    placeholder: "",
-    //});
 
-    $('#ADRDocumentos_Lista_Plantillas').dxSelectBox({
+
+    $('#ADRDocumentos_Lista_Plantillas').dxLookup({
         label: "Plantilla",
         placeholder: "Seleccione una plantilla",
     });
@@ -345,6 +335,7 @@ app.controller('ADRDocumentosController', function ADRDocumentosController($scop
                     } catch (e) { }
 
                     var nombre_plantilla = $('#ADRDocumentos_ModalCrearPlantilla_Nombre').dxTextBox('instance').option('value');
+
                     var plantilla_usuario =
                     {
                         StrIdReporte: txt_hgi_ADRDocumentos_Reporte,
@@ -352,15 +343,16 @@ app.controller('ADRDocumentosController', function ADRDocumentosController($scop
                         StrPlantillaFiltros: filtros,
                         StrPlantillaCampos: ''
                     };
-                
+                    
                     SrvPlantillasReportes.Guardar(plantilla_usuario).then(function (result) {
+
                         $('#wait').show();
 
                         ADRDocumentos_SendStorageRequest(txt_hgi_ADRDocumentos_Reporte, txt_hgi_ADRDocumentos_Plantilla, "text", "PUT", sessionStorage.getItem('dx-widget-gallery-data-grid-storing'));
 
                         ADRDocumentos_CargarPlantillasReporte();
 
-                        $('#ADRDocumentos_Lista_Plantillas').dxSelectBox({ value: nombre_plantilla });
+                        $('#ADRDocumentos_Lista_Plantillas').dxLookup({ value: nombre_plantilla });
                         
                         //$('#ADRDocumentos_BtnGenerar').click();
                         $('#wait').hide();
@@ -401,9 +393,44 @@ app.controller('ADRDocumentosController', function ADRDocumentosController($scop
     SrvReportes.ObtenerReportesXSubGrupo("2350011").then(function (result) {
 
         if (result.Datos.length > 0) {
-            $('#ReportesDocumentosAdministrativo_BtnCrearPlantilla').show();
-        } else {
-            $('#ReportesDocumentosAdministrativo_BtnCrearPlantilla').hide();
+            $('#ADRDocumentos_Lista_Plantillas').dxLookup({
+                dropDownOptions: {
+                    hideOnOutsideClick: true,
+                    showTitle: true,
+                    titleTemplate: function (container, options) {
+                        $("<div class='dx-toolbar-items-container' style='display:flex;justify-content: space-between; height: 28px'>")
+                        .append(
+                            $("<p style='font-size:18px; padding-top: 2px;'>Plantillas</p>")
+                        )
+                        .append(
+                            $("<a style='display: inline-block; text-decoration: none; margin: 2px 0px 0px 2px;'></a>").dxButton({
+                                icon: "plus",
+                                elementAttr: { id: "ADRDocumentos_CrearPlantillaInterno" },
+                                //type: "success",
+                                hint: 'Crear Plantilla',
+                                onClick: function () {
+                                    $("#ADRDocumentos_Lista_Plantillas").dxLookup("instance").close();
+                                    abrirModal("ADRDocumentos_ModalCrearPlantilla");
+                                    setTimeout(function () {
+                                        $("#ADRDocumentos_ModalCrearPlantilla_Nombre").dxTextBox("instance").focus()
+                                    }, 200);
+                                }
+                            })
+                        )
+                        .appendTo(container);
+                    }
+                }
+            });
+        }
+        else {
+            $('#ADRDocumentos_Lista_Plantillas').dxLookup({
+                dropDownOptions: {
+                    hideOnOutsideClick: true,
+                    showTitle: true,
+                    title: 'Plantillas'
+                }
+            });
+
         }
 
         $('#ADRDocumentos_Lista_ADRDocumentos').dxSelectBox({
@@ -426,7 +453,7 @@ app.controller('ADRDocumentosController', function ADRDocumentosController($scop
                 Editar = datos_item.Editar;
                 Eliminar = datos_item.Eliminar;
                 titulo_Reporte_defecto = datos_item.StrDescripcion;
-                $('#ADRDocumentos_Lista_Plantillas').dxSelectBox({ value: '' });
+                $('#ADRDocumentos_Lista_Plantillas').dxLookup({ value: '' });
 
                 //Filtros por Fecha
                 if (datos_item.IntTipoFiltro == 0) {
@@ -540,6 +567,9 @@ app.controller('ADRDocumentosController', function ADRDocumentosController($scop
         hint: "Crear plantilla",
         onClick: function (e) {
             abrirModal("ADRDocumentos_ModalCrearPlantilla");
+            setTimeout(function () {
+                $("#ADRDocumentos_ModalCrearPlantilla_Nombre").dxTextBox("instance").focus()
+            }, 200);
         }
     });
 
@@ -548,10 +578,12 @@ app.controller('ADRDocumentosController', function ADRDocumentosController($scop
         icon: "save",
         hint: "Actualizar plantilla",
         onClick: function (e) {
+            txt_hgi_ADRDocumentos_Plantilla = $('#ADRDocumentos_Lista_Plantillas').dxLookup('instance').option('value');
+
             if (!txt_hgi_ADRDocumentos_Reporte)
                 LoadSwalBasic('error', 'Notificación', "Debe seleccionar un Reporte para guardar la plantilla.", 'btn btn-danger', 'Aceptar');
-            else if (!$('#ADRDocumentos_SlbListaPlantillas').val()) {
-                LoadSwalConfirm('error', 'Notificación', 'Debe seleccionar o digitar el nombre de plantilla para continuar.', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $('#ADRDocumentos_SlbListaPlantillas').focus(), '');
+            else if (!txt_hgi_ADRDocumentos_Plantilla) {
+                LoadSwalConfirm('error', 'Notificación', 'Debe seleccionar una plantilla para continuar.', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $('#ADRDocumentos_SlbListaPlantillas').focus(), '');
             }
             else {
 
@@ -564,7 +596,7 @@ app.controller('ADRDocumentosController', function ADRDocumentosController($scop
                 var plantilla_usuario =
 				{
 				    StrIdReporte: txt_hgi_ADRDocumentos_Reporte,
-				    StrPlantilla: $('#ADRDocumentos_SlbListaPlantillas').val(),
+				    StrPlantilla: txt_hgi_ADRDocumentos_Plantilla,
 				    StrPlantillaFiltros: filstros,
 				    StrPlantillaCampos: ''
 				};
@@ -576,7 +608,7 @@ app.controller('ADRDocumentosController', function ADRDocumentosController($scop
 
                     ADRDocumentos_CargarPlantillasReporte();
 
-                    $('#ADRDocumentos_Lista_Plantillas').dxSelectBox({ value: $('#ADRDocumentos_SlbListaPlantillas').val() });
+                    $('#ADRDocumentos_Lista_Plantillas').dxLookup({ value: txt_hgi_ADRDocumentos_Plantilla });
 
                     //$('#ADRDocumentos_BtnGenerar').click();
                     $('#wait').hide();
@@ -590,6 +622,8 @@ app.controller('ADRDocumentosController', function ADRDocumentosController($scop
         icon: "clear",
         hint: "Eliminar plantilla",
         onClick: function (e) {
+            txt_hgi_ADRDocumentos_Plantilla = $('#ADRDocumentos_Lista_Plantillas').dxLookup('instance').option('value');
+
             if (!txt_hgi_ADRDocumentos_Reporte)
                 LoadSwalBasic('error', 'Notificación', "Debe seleccionar un Reporte para eliminar la plantilla.", 'btn btn-danger', 'Aceptar');
             else if (!txt_hgi_ADRDocumentos_Plantilla)
@@ -598,7 +632,7 @@ app.controller('ADRDocumentosController', function ADRDocumentosController($scop
                 SrvPlantillasReportes.Eliminar(txt_hgi_ADRDocumentos_Reporte, txt_hgi_ADRDocumentos_Plantilla).then(function (result) {
                     Evento_ADRDocumentos_Lista_ADRDocumentos();
                     $('#ADRDocumentos_GridReportes').dxDataGrid({ dataSource: null });
-                    $('#ADRDocumentos_Lista_Plantillas').dxSelectBox({ value: '' });
+                    $('#ADRDocumentos_Lista_Plantillas').dxLookup({ value: '' });
                 });
             }
         }
@@ -609,6 +643,8 @@ app.controller('ADRDocumentosController', function ADRDocumentosController($scop
         icon: "copy",
         hint: "Copiar plantilla",
         onClick: function (e) {
+            txt_hgi_ADRDocumentos_Plantilla = $('#ADRDocumentos_Lista_Plantillas').dxLookup('instance').option('value');
+
             if (!txt_hgi_ADRDocumentos_Reporte)
                 LoadSwalBasic('error', 'Notificación', "Debe seleccionar un Reporte para copiar la plantilla.", 'btn btn-danger', 'Aceptar');
             else if (!txt_hgi_ADRDocumentos_Plantilla)
@@ -734,50 +770,47 @@ app.controller('ADRDocumentosController', function ADRDocumentosController($scop
 
         SrvPlantillasReportes.ObtenerPlantillaReportes(txt_hgi_ADRDocumentos_Reporte).then(function (result) {
 
-            $('#ADRDocumentos_Lista_Plantillas').dxSelectBox({
+            $('#ADRDocumentos_Lista_Plantillas').dxLookup({
                 placeholder: "Seleccione una plantilla",
                 dataSource: new DevExpress.data.ArrayStore({
                     data: result,
                     key: "Plantilla"
                 }),
+                dropDownOptions: {
+                    hideOnOutsideClick: true,
+                    showTitle: true,
+                },
                 displayExpr: "Plantilla",
                 valueExpr: "Plantilla",
                 acceptCustomValue: false,
-                searchEnabled: false,
+                searchEnabled: true,
                 showClearButton: true,
                 inputAttr: {
                     id: "ADRDocumentos_SlbListaPlantillas",
-                },
-                onFocusOut: function (data) {
-                    $('#ADRDocumentos_Lista_Plantillas').dxSelectBox({ placeholder: "Seleccione una plantilla" });
-                    $('#ADRDocumentos_SlbListaPlantillas').val(txt_hgi_ADRDocumentos_Plantilla);
-                },
-                onKeyUp: function (data) {
-                    txt_hgi_ADRDocumentos_Plantilla = $('#ADRDocumentos_SlbListaPlantillas').val();
                 },
                 onValueChanged: function (data) {
 
                     if (data.value != undefined && data.value != "") {
 
                         $('.plantilla_existe').show();
-                        $('#ReportesDocumentosAdministrativo_BtnCrearPlantilla').show();
+                        txt_hgi_ADRDocumentos_Plantilla = data.value;
 
-                        datos_item = data.component.option('selectedItem');
                         try {
-                            txt_hgi_ADRDocumentos_Plantilla = datos_item.Plantilla;
                             ADRDocumentos_ActivarAutoguardado();
                         } catch (e) {
 
                         }
+
                         $("#ADRDocumentos_TituloReporte").dxTextBox({ value: txt_hgi_ADRDocumentos_Plantilla });
+
+                        datos_item = data.component.option('selectedItem');
 
                         if (datos_item != null) {
                             CargarPlantillaADRDocumentos(datos_item);
                         }
+
                     } else {
                         $('.plantilla_existe').hide();
-                        $('#ReportesDocumentosAdministrativo_BtnCrearPlantilla').show();
-                        txt_hgi_ADRDocumentos_Plantilla = data.component.option('selectedItem');
                     }
                 }
             });
@@ -1020,7 +1053,7 @@ app.controller('ADRDocumentosController', function ADRDocumentosController($scop
             onContentReady: function (e) {
                 if (!isSorted && sessionStorage.getItem('dx-widget-gallery-data-grid-storing')) {
                     var columns_storage = JSON.parse(sessionStorage.getItem('dx-widget-gallery-data-grid-storing')).columns;
-                    const result = columns_storage.find(obj => obj.hasOwnProperty('sortOrder'));
+                    const result = columns_storage.find(obj => obj.hasOwnProperty('sortOrder') && !obj.hasOwnProperty('groupIndex'));
                     if (result) {
                         $('#wait').show();
 
