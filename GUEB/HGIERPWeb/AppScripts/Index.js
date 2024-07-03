@@ -476,7 +476,7 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 			case "CambioPeriodo":
 				PageInfo = { templateUrl: "../Pages/Administracion/CambioPeriodo.html", tituloPagina: "Cambio Periodo", rutaPagina: "Cambio Periodo" };
 				break;
-			case "Categorias":
+		    case "CategoriasProd":
 				PageInfo = { templateUrl: "../Pages/Administrativo/Productos/Generales/CategoriasProdConsulta.html", tituloPagina: "Categorias", rutaPagina: "Categorias" };
 				break;
 			case "Caracteristicas":

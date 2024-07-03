@@ -20,6 +20,7 @@ using System.Web.Http;
 using WebApi.Jwt.Filters;
 using HGICtrlCrm;
 using System.Net.Http.Formatting;
+using System.Drawing;
 
 namespace HGIWebApi.ApiControllers
 {
@@ -57,6 +58,61 @@ namespace HGIWebApi.ApiControllers
 
                 //Respuesta correcta
                 return Request.CreateResponse(HttpStatusCode.OK);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+        #endregion
+
+        #region Insertar Grid
+        [JwtAuthentication]
+        [HttpPost]
+        public HttpResponseMessage InsertarGrid(TblAgendaEstadosJS Objeto)
+        {
+
+            try
+            {
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+                Ctrl_AgendaEstados _ctrl = new Ctrl_AgendaEstados(auth);
+
+                TblAgendaEstados tabla_real = new TblAgendaEstados();
+
+                tabla_real.IdSeguridad = Objeto.IdSeguridad;
+                tabla_real.StrNombre = Objeto.StrNombre;
+                tabla_real.IntCodigo = (short)Objeto.IntCodigo;
+                tabla_real.IntTipo = (short)Objeto.IntTipo;
+                tabla_real.StrIdArea = Objeto.StrIdArea;
+
+                var color = validarColor(Objeto.StrValor);
+                var rr = Color.FromArgb(color.R, color.G, color.B);
+                var d = rr.ToArgb();
+
+                tabla_real.StrValor = d;
+
+                //Guardamos registro
+                TblAgendaEstados tabla = _ctrl.Insertar(tabla_real);
+
+                //Generamos respuesta de la petición
+                var resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    Datos = Convertir(tabla)
+                };
+                //Respuesta correcta
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
             }
             catch (Exception e)
             {
@@ -140,24 +196,73 @@ namespace HGIWebApi.ApiControllers
         }
         #endregion
 
+        #region Actualizar Grid
+        [JwtAuthentication]
+        [HttpPut]
+        public HttpResponseMessage ActualizarGrid(TblAgendaEstadosJS Objeto)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+
+                Ctrl_AgendaEstados _ctrl = new Ctrl_AgendaEstados(auth);
+
+                TblAgendaEstados tabla_real = new TblAgendaEstados();
+
+                tabla_real.IdSeguridad = Objeto.IdSeguridad;
+                tabla_real.StrNombre = Objeto.StrNombre;
+                tabla_real.IntCodigo = (short)Objeto.IntCodigo;
+                tabla_real.IntTipo = (short)Objeto.IntTipo;
+                tabla_real.StrIdArea = Objeto.StrIdArea;
+
+                var color = validarColor(Objeto.StrValor);
+                var rr = Color.FromArgb(color.R, color.G, color.B);
+                var d = rr.ToArgb();
+
+                tabla_real.StrValor = d;
+
+                TblAgendaEstados tabla = _ctrl.Actualizar(tabla_real);
+
+                //var resultado = new
+                //{
+                //    auth.App_Opcion_Usuario.Ingresar,
+                //    auth.App_Opcion_Usuario.Editar,
+                //    auth.App_Opcion_Usuario.Eliminar,
+                //    Datos = Convertir(tabla)
+                //};
+
+                return Request.CreateResponse(HttpStatusCode.OK, true);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+        #endregion
+
         #region Eliminar
         [JwtAuthentication]
         [HttpDelete]
         //VERIFICAR EL TIPO DE VARIABLE DEL PARAMETRO
-        public HttpResponseMessage Eliminar(FormDataCollection form)
+        public HttpResponseMessage Eliminar(Guid codigo_ctrl)
         {
             try
             {
 
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
 
                 Ctrl_AgendaEstados _ctrl = new Ctrl_AgendaEstados(auth);
 
-                var key = Guid.Parse(form.Get("key"));
+                _ctrl.Eliminar(codigo_ctrl);
 
-                _ctrl.Eliminar(key);
-
-                return Request.CreateResponse(HttpStatusCode.OK);
+                return Request.CreateResponse(HttpStatusCode.OK, true);
             }
             catch (Exception e)
             {
@@ -366,7 +471,7 @@ namespace HGIWebApi.ApiControllers
             public int IntTipo { get; set; }
             public int IntCodigo { get; set; }
             public string StrNombre { get; set; }
-            public int StrValor { get; set; }
+            public string StrValor { get; set; }
             public System.Guid IdSeguridad { get; set; }
         }
         private retorno_objeto validarColor(string color)

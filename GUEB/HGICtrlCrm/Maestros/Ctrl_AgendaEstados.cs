@@ -7,6 +7,8 @@ using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
 using System.Linq;
+using System.Drawing;
+
 
 
 //MODIFICAR EL NAMESPACE DEPENDIENTO DEL PROYECTO

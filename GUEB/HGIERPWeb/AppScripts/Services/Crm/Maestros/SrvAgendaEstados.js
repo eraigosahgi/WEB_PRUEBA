@@ -35,7 +35,7 @@ app.service('SrvAgendaEstados', function ($http, $location, $q) {
 
     //Insertar
     this.Guardar = function (datos) {
-        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/AgendaEstados/Insertar/', data: datos, method: 'Post' }).then(function (response) {
+        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/AgendaEstados/InsertarGrid/', data: datos, method: 'Post' }).then(function (response) {
             return response.data;
         }, function (response) {
             ErrorGeneral(response.data);
@@ -46,6 +46,15 @@ app.service('SrvAgendaEstados', function ($http, $location, $q) {
     // Editar AgendaEstados
     this.Editar = function (datos) {
         return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/AgendaEstados/Actualizar', data: datos, method: 'Put' }).then(function (response) {
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
+
+    this.EditarGrid = function (datos) {
+        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/AgendaEstados/ActualizarGrid', data: datos, method: 'Put' }).then(function (response) {
             return response.data;
         }, function (response) {
             ErrorGeneral(response.data);

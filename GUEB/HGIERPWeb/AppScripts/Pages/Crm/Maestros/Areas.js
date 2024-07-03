@@ -19,6 +19,20 @@ var Datos_Areas_StrIdArea,
         Datos_Areas_StrDescripcion,
         Datos_Areas_DatHoraInicio = new Date(),
         Datos_Areas_DatHoraFinal = new Date(),
+        Campo_TrabajaLunes,
+        Campo_TrabajaMartes,
+        Campo_TrabajaMiercoles,
+        Campo_TrabajaJueves,
+        Campo_TrabajaViernes,
+        Campo_TrabajaSabado,
+        Campo_TrabajaDomingo,
+        Datos_TrabajaLunes,
+        Datos_TrabajaMartes,
+        Datos_TrabajaMiercoles,
+        Datos_TrabajaJueves,
+        Datos_TrabajaViernes,
+        Datos_TrabajaSabado,
+        Datos_TrabajaDomingo,
         Datos_Areas_IntDiasLaborales,
         Datos_Areas_BitRecordarCitas,
         Datos_Areas_IntRecordarCitasAntes,
@@ -169,7 +183,7 @@ app.controller('ConsultaAreasController', function ConsultaAreasController($scop
 			    },
 				{
 				    caption: 'Código',
-                    dataType: 'string',
+				    dataType: 'string',
 				    dataField: 'StrIdArea'
 				},
                 {
@@ -251,7 +265,7 @@ app.controller('ConsultaAreasController', function ConsultaAreasController($scop
 });
 
 //Controlador de gestión de la Areas
-app.controller('GestionAreasController', function GestionAreasController($scope, $rootScope, $location, SrvComboTabla, SrvListaGenerica, SrvAreas) {
+app.controller('GestionAreasController', function GestionAreasController($scope, $rootScope, $location, SrvComboTabla, SrvListaGenerica, SrvAreas, SrvAgendaEstados) {
 
 
     function Maestro_Areas_ObtenerGestion() {
@@ -278,806 +292,1260 @@ app.controller('GestionAreasController', function GestionAreasController($scope,
 
     function ConsultarAgendaEstados(parametro_filtro) {
 
-        //Grid agenda estados clasificaciones
-        $("#gridAgendaEstadosClasificaciones").dxDataGrid({
-            dataSource: DevExpress.data.AspNet.createStore({
-                key: 'IdSeguridad',
-                loadUrl: sessionStorage.getItem("RutaServicios") + 'api/AgendaEstados/ConsultarNew',
-                insertUrl: sessionStorage.getItem("RutaServicios") + 'api/AgendaEstados/Insertar?param_filtro=' + parametro_filtro,
-                updateUrl: sessionStorage.getItem("RutaServicios") + 'api/AgendaEstados/ActualizarNew',
-                deleteUrl: sessionStorage.getItem("RutaServicios") + 'api/AgendaEstados/Eliminar',
-                onBeforeSend: function (method, ajaxOptions) {
-
-                    ajaxOptions.data.filter = "['StrIdArea','" + parametro_filtro + "']"
-
-                    ajaxOptions.headers = {
-                        'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-                    };
-                }
-            }),
-            sorting: {
-                mode: 'multiple',
-            },
-            keyboardNavigation: {
-                enterKeyAction: 'startEdit',
-                enterKeyDirection: 'row',
-                editOnKeyPress: true,
-            },
-            editing: {
-                mode: "row",
-                startEditAction: 'dblClick',
-                allowUpdating: true,
-                allowAdding: true,
-                allowDeleting: true,
-                useIcons: true,
-                newRowPosition: 'last',
-                "texts": {
-                    addRow: "Agregar una fila",
-                    cancelAllChanges: "Descartar cambios",
-                    cancelRowChanges: "Cancelar",
-                    confirmDeleteMessage: "¿Está seguro que quiere eliminar este registro?",
-                    deleteRow: "Eliminar",
-                    editRow: "Editar",
-                    saveAllChanges: "Salvar cambios",
-                    saveRowChanges: "Salvar",
-                    undeleteRow: "Recuperar",
-                    validationCancelChanges: "Cancelar cambios"
+        SrvAgendaEstados.ObtenerPorArea(parametro_filtro).then(function (res) {
+            //Grid agenda estados clasificaciones
+            $("#gridAgendaEstadosClasificaciones").dxDataGrid({
+                dataSource: res.Datos,
+                sorting: {
+                    mode: 'multiple',
                 },
-            },
-            rowAlternationEnabled: true,
-            showRowLines: true,
-            showColumnLines: true,
-            showBorders: true,
-            focusedRowEnabled: true,
-            key: ["IdSeguridad"],
-            filterRow: {
-                visible: true,
-                //applyFilter: "auto"
-            },
-            headerFilter: {
-                visible: true
-            },
-            filterValue: ["IntTipo", "=", [1]],
-            // Insertar
-            onRowInserting: function (e) {
-                $("#gridAgendaEstadosClasificaciones").dxDataGrid({ focusedRowKey: "" });
-                DevExpress.ui.notify("Registro guardado", 'success', 3000);
-            },
-
-            //Actualizar
-            onRowUpdating: function (e) {
-                DevExpress.ui.notify("Registro actualizado", 'success', 3000);
-            },
-
-            //Eliminar
-            onRowRemoved: function (e) {
-                DevExpress.ui.notify("Registro eliminado con éxito", 'success', 3000);
-            },
-
-            onToolbarPreparing: function (e) {
-                var dataGrid = e.component;
-
-                e.toolbarOptions.items.unshift({
-                    location: "after",
-                    widget: "dxButton",
-                    options: {
-                        icon: "refresh", elementAttr: { title: "Actualizar" },
-                        onClick: function () {
-                            $("#gridAgendaEstadosClasificaciones").dxDataGrid("instance").refresh();
-                        }
-                    }
-                })
-            },
-            columns: [
-                    {
-                        caption: 'Tipo',
-                        dataType: 'number',
-                        dataField: 'IntTipo',
-                        value: 1,
-                        visible: false
-                    },
-                    {
-                        caption: 'Código',
-                        dataType: 'string',
-                        dataField: 'IntCodigo',
-                    },
-                    {
-                        caption: 'Descripcion',
-                        dataType: 'string',
-                        dataField: 'StrNombre',
-                    },
-                    {
-                        caption: 'Color',
-                        dataType: 'number',
-                        dataField: 'StrValor',
-                    },
-            ]
-        });
-
-        //Grid agenda estados estado
-        $("#gridAgendaEstadosEstado").dxDataGrid({
-            dataSource: DevExpress.data.AspNet.createStore({
-                key: 'IdSeguridad',
-                loadUrl: sessionStorage.getItem("RutaServicios") + 'api/AgendaEstados/ConsultarNew',
-                insertUrl: sessionStorage.getItem("RutaServicios") + 'api/AgendaEstados/Insertar?param_filtro=' + parametro_filtro,
-                updateUrl: sessionStorage.getItem("RutaServicios") + 'api/AgendaEstados/ActualizarNew',
-                deleteUrl: sessionStorage.getItem("RutaServicios") + 'api/AgendaEstados/Eliminar',
-                onBeforeSend: function (method, ajaxOptions) {
-
-                    ajaxOptions.data.filter = "['StrIdArea','" + parametro_filtro + "']"
-
-                    ajaxOptions.headers = {
-                        'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-                    };
-                }
-            }),
-            sorting: {
-                mode: 'multiple',
-            },
-            keyboardNavigation: {
-                enterKeyAction: 'startEdit',
-                enterKeyDirection: 'row',
-                editOnKeyPress: true,
-            },
-            editing: {
-                mode: "row",
-                startEditAction: 'dblClick',
-                allowUpdating: true,
-                allowAdding: true,
-                allowDeleting: true,
-                useIcons: true,
-                newRowPosition: 'last',
-                "texts": {
-                    addRow: "Agregar una fila",
-                    cancelAllChanges: "Descartar cambios",
-                    cancelRowChanges: "Cancelar",
-                    confirmDeleteMessage: "¿Está seguro que quiere eliminar este registro?",
-                    deleteRow: "Eliminar",
-                    editRow: "Editar",
-                    saveAllChanges: "Salvar cambios",
-                    saveRowChanges: "Salvar",
-                    undeleteRow: "Recuperar",
-                    validationCancelChanges: "Cancelar cambios"
+                keyboardNavigation: {
+                    enterKeyAction: 'startEdit',
+                    enterKeyDirection: 'row',
+                    editOnKeyPress: true,
                 },
-            },
-            rowAlternationEnabled: true,
-            showRowLines: true,
-            showColumnLines: true,
-            showBorders: true,
-            focusedRowEnabled: true,
-            key: ["IdSeguridad"],
-            filterRow: {
-                visible: true,
-                //applyFilter: "auto"
-            },
-            headerFilter: {
-                visible: true
-            },
-            filterValue: ["IntTipo", "=", [2]],
-            // Insertar
-            onRowInserting: function (e) {
-                $("#gridAgendaEstadosEstado").dxDataGrid({ focusedRowKey: "" });
-                DevExpress.ui.notify("Registro guardado", 'success', 3000);
-            },
-
-            //Actualizar
-            onRowUpdating: function (e) {
-                DevExpress.ui.notify("Registro actualizado", 'success', 3000);
-            },
-
-            //Eliminar
-            onRowRemoved: function (e) {
-                DevExpress.ui.notify("Registro eliminado con éxito", 'success', 3000);
-            },
-
-            onToolbarPreparing: function (e) {
-                var dataGrid = e.component;
-
-                e.toolbarOptions.items.unshift({
-                    location: "after",
-                    widget: "dxButton",
-                    options: {
-                        icon: "refresh", elementAttr: { title: "Actualizar" },
-                        onClick: function () {
-                            $("#gridAgendaEstadosEstado").dxDataGrid("instance").refresh();
-                        }
+                editing: {
+                    mode: "row",
+                    startEditAction: 'dblClick',
+                    allowUpdating: true,
+                    allowAdding: true,
+                    allowDeleting: true,
+                    useIcons: true,
+                    newRowPosition: 'last',
+                    "texts": {
+                        addRow: "Agregar una fila",
+                        cancelAllChanges: "Descartar cambios",
+                        cancelRowChanges: "Cancelar",
+                        confirmDeleteMessage: "¿Está seguro que quiere eliminar este registro?",
+                        deleteRow: "Eliminar",
+                        editRow: "Editar",
+                        saveAllChanges: "Salvar cambios",
+                        saveRowChanges: "Salvar",
+                        undeleteRow: "Recuperar",
+                        validationCancelChanges: "Cancelar cambios"
+                    },
+                },
+                rowAlternationEnabled: true,
+                showRowLines: true,
+                showColumnLines: true,
+                showBorders: true,
+                key: ["IdSeguridad"],
+                filterRow: {
+                    visible: true,
+                    //applyFilter: "auto"
+                },
+                headerFilter: {
+                    visible: true
+                },
+                filterValue: ["IntTipo", "=", [1]],
+                // Insertar
+                onRowInserting: function (e) {
+                    console.log(e)
+                    var objInsertarClasificacion = {
+                        IntCodigo: e.data.IntCodigo,
+                        IntTipo: 1,
+                        StrIdArea: parametro_filtro,
+                        StrNombre: e.data.StrNombre ? e.data.StrNombre : "",
+                        StrValor: e.data.StrValor,
                     }
-                })
-            },
-            columns: [
-                    {
-                        caption: 'Tipo',
-                        dataType: 'number',
-                        dataField: 'IntTipo',
-                        value: 2,
-                        visible: false
-                    },
-                    {
-                        caption: 'Código',
-                        dataType: 'string',
-                        dataField: 'IntCodigo',
-                    },
-                    {
-                        caption: 'Descripcion',
-                        dataType: 'string',
-                        dataField: 'StrNombre',
-                    },
-                    {
-                        caption: 'Color',
-                        dataType: 'number',
-                        dataField: 'StrValor',
-                    },
-            ]
-        });
+                    SrvAgendaEstados.Guardar(objInsertarClasificacion).then(function (res) {
+                        DevExpress.ui.notify("Registro guardado", 'success', 3000);
+                    });
+                    $("#gridAgendaEstadosClasificaciones").dxDataGrid({ focusedRowKey: "" });
+                },
 
-    }
+                //Actualizar
+                onRowUpdating: function (e) {
+                    var objEditarClasificacion = {
+                        IdSeguridad: e.oldData.IdSeguridad,
+                        IntCodigo: e.newData.IntCodigo ? e.newData.IntCodigo : e.oldData.IntCodigo,
+                        IntTipo: e.oldData.IntTipo,
+                        StrIdArea: e.oldData.StrIdArea,
+                        StrNombre: e.newData.StrNombre ? e.newData.StrNombre : e.oldData.StrNombre,
+                        StrValor: e.newData.StrValor ? e.newData.StrValor : e.oldData.StrValor,
+                    }
+                    SrvAgendaEstados.EditarGrid(objEditarClasificacion).then(function (res) {
+                        DevExpress.ui.notify("Registro actualizado", 'success', 3000);
+                    });  
+                },
 
-    // Código
-    $('#txtAreas_StrIdArea').dxTextBox({
-        tabIndex: codpermiso_Areas + '0',
-        accessKey: 'Areas_StrIdArea',
-        onValueChanged: function (data) {
-            // Obtener valor campo
-            Datos_Areas_StrIdArea = data.value;
+                //Eliminar
+                onRowRemoved: function (e) {
+                    SrvAgendaEstados.Eliminar(e.data.IdSeguridad).then(function (res) {
+                        DevExpress.ui.notify("Registro eliminado con éxito", 'success', 3000);
+                    });
+                },
 
-            // Validar campo vacío
-            if (Datos_Areas_StrIdArea == '' || Datos_Areas_StrIdArea == null) {
-                $('#txtAreas_StrIdArea').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionAreas,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
+        onToolbarPreparing: function (e) {
+            var dataGrid = e.component;
+
+            e.toolbarOptions.items.unshift({
+                location: "after",
+                widget: "dxButton",
+                options: {
+                    icon: "refresh", elementAttr: { title: "Actualizar" },
+                    onClick: function () {
+                        $("#gridAgendaEstadosClasificaciones").dxDataGrid("instance").refresh();
+                        console.log("Actualizo")
+                    }
+                }
+            })
+        },
+        columns: [
+                {
+                    caption: 'Tipo',
+                    dataType: 'number',
+                    dataField: 'IntTipo',
+                    value: 1,
+                    visible: false
+                },
+                {
+                    caption: 'Código',
+                    dataType: 'string',
+                    dataField: 'IntCodigo',
+                    validationRules: [{
                         type: 'required',
-                        message: 'Código requerido.'
+                        message: 'Este campo es requerido',
+                    }],
+                },
+                {
+                    caption: 'Descripcion',
+                    dataType: 'string',
+                    dataField: 'StrNombre',
+                },
+                {
+                    caption: 'Color',
+                    minWidth: 220,
+                    dataField: 'StrValor',
+                    cellTemplate(container, options) {
+                        var color = options.data.StrValor;
+                        $('<div />').dxColorBox({
+                            value: color,
+                            disabled: true,
+                            editAlphaChannel: true,
+                        }).appendTo(container);
                     },
-                    {
-                        type: "stringLength",
-                        max: 50,
-                        min: 1,
-                        message: "Código permite máximo 50 caracteres."
-                    }
-                    ]
-                });
-            }
-        },
-        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-        onFocusOut: function (data) {
-            if (Proceso == 'Nuevo') {
-                MaestroExiste_v2(AlmacenAreas, 'StrIdArea', data.component._changedValue, 'Areas');
-            }
-        }
-    }).dxValidator({
-        validationGroup: ValidarGestionAreas,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'Código requerido.'
-        },
-        {
-            type: "stringLength",
-            max: 50,
-            min: 1,
-            message: "Código permite máximo 50 caracteres."
-        }
+                    validationRules: [{
+                        type: 'required',
+                        message: 'Este campo es requerido',
+                    }],
+                    //editCellTemplate(container, options) {
+                    //    var color = options.data.StrValor;
+                    //    $('<div />').dxColorBox({
+                    //        value: color,
+                    //        editAlphaChannel: true,
+                    //    }).appendTo(container);
+                    //}
+                },
         ]
     });
 
-    $('#txtAreas_StrDescripcion').dxTextBox({
-        tabIndex: codpermiso_Areas + '1',
-        accessKey: 'Areas_StrDescripcion',
-        onValueChanged: function (data) {
-            // Obtener valor campo
-            Datos_Areas_StrDescripcion = data.value;
+    //Grid agenda estados estado
+    $("#gridAgendaEstadosEstado").dxDataGrid({
+        dataSource: DevExpress.data.AspNet.createStore({
+            key: 'IdSeguridad',
+            loadUrl: sessionStorage.getItem("RutaServicios") + 'api/AgendaEstados/ConsultarNew',
+            insertUrl: sessionStorage.getItem("RutaServicios") + 'api/AgendaEstados/Insertar?param_filtro=' + parametro_filtro,
+            updateUrl: sessionStorage.getItem("RutaServicios") + 'api/AgendaEstados/ActualizarNew',
+            deleteUrl: sessionStorage.getItem("RutaServicios") + 'api/AgendaEstados/Eliminar',
+            onBeforeSend: function (method, ajaxOptions) {
 
-            // Validar campo vacío
-            if (Datos_Areas_StrDescripcion == '' || Datos_Areas_StrDescripcion == null) {
-                $('#txtAreas_StrDescripcion').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionAreas,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Descripción requerida.'
-                    },
-                    {
-                        type: "stringLength",
-                        max: 50,
-                        min: 1,
-                        message: "Descripción permite máximo 50 caracteres."
-                    }
-                    ]
-                });
-            }
-        }
-    }).dxValidator({
-        validationGroup: ValidarGestionAreas,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'Descripción requerida.'
-        },
-        {
-            type: "stringLength",
-            max: 50,
-            min: 1,
-            message: "Descripción permite máximo 50 caracteres."
-        }
-        ]
-    });
+                ajaxOptions.data.filter = "['StrIdArea','" + parametro_filtro + "']"
 
-    $('#txtAreas_IntDiasLaborales').dxNumberBox({
-        tabIndex: codpermiso_Areas + '2',
-        accessKey: 'Areas_IntDiasLaborales',
-        onValueChanged: function (data) {
-            // Obtener valor campo
-            Datos_Areas_IntDiasLaborales = data.value;
-
-            // Validar campo vacío
-            if (Datos_Areas_IntDiasLaborales == '' || Datos_Areas_IntDiasLaborales == null) {
-                $('#txtAreas_IntDiasLaborales').dxNumberBox({}).dxValidator({
-                    validationGroup: ValidarGestionAreas
-                });
-            }
-        }
-    }).dxValidator({
-        validationGroup: ValidarGestionAreas
-    });
-
-    $('#txtAreas_DatHoraInicio').dxDateBox({
-        displayFormat: "hh:mm:ss a",
-        tabIndex: codpermiso_Areas + '3',
-        type: 'time',
-        accessKey: 'Areas_DatHoraInicio',
-        onValueChanged: function (data) {
-            // Obtener valor campo
-            Datos_Areas_DatHoraInicio = data.value;
-        }
-    });
-
-    $('#txtAreas_DatHoraFinal').dxDateBox({
-        displayFormat: "hh:mm:ss a",
-        tabIndex: codpermiso_Areas + '4',
-        type: 'time',
-        accessKey: 'Areas_DatHoraFinal',
-        onValueChanged: function (data) {
-            // Obtener valor campo
-            Datos_Areas_DatHoraFinal = data.value;
-        }
-    });
-
-
-
-    $('#txtAreas_BitRecordarCitas').dxCheckBox({
-        text: "Recordar Citas",
-        tabIndex: codpermiso_Areas + '5',
-        accessKey: 'Areas_BitRecordarCitas',
-        onValueChanged: function (data) {
-            // Obtener valor campo
-            Datos_Areas_BitRecordarCitas = data.value;
-
-            // Validar campo vacío
-            if (Datos_Areas_BitRecordarCitas == '' || Datos_Areas_BitRecordarCitas == null) {
-                $('#txtAreas_BitRecordarCitas').dxCheckBox({}).dxValidator({
-                    validationGroup: ValidarGestionAreas
-                });
-            }
-        }
-    }).dxValidator({
-        validationGroup: ValidarGestionAreas
-    });
-
-    $('#txtAreas_IntRecordarCitasAntes').dxNumberBox({
-        tabIndex: codpermiso_Areas + '6',
-        accessKey: 'Areas_IntRecordarCitasAntes',
-        onValueChanged: function (data) {
-            // Obtener valor campo
-            Datos_Areas_IntRecordarCitasAntes = data.value;
-
-            // Validar campo vacío
-            if (Datos_Areas_IntRecordarCitasAntes == '' || Datos_Areas_IntRecordarCitasAntes == null) {
-                $('#txtAreas_IntRecordarCitasAntes').dxNumberBox({}).dxValidator({
-                    validationGroup: ValidarGestionAreas
-                });
-            }
-        }
-    }).dxValidator({
-        validationGroup: ValidarGestionAreas
-    });
-
-
-    $('#txtAreas_BitCargarFestivos').dxCheckBox({
-        text: "Cargar días Festivos del Calendario",
-        tabIndex: codpermiso_Areas + '7',
-        accessKey: 'Areas_BitCargarFestivos',
-        onValueChanged: function (data) {
-            // Obtener valor campo
-            Datos_Areas_BitCargarFestivos = data.value;
-
-            // Validar campo vacío
-            if (Datos_Areas_BitCargarFestivos == '' || Datos_Areas_BitCargarFestivos == null) {
-                $('#txtAreas_BitCargarFestivos').dxCheckBox({}).dxValidator({
-                    validationGroup: ValidarGestionAreas
-                });
-            }
-        }
-    }).dxValidator({
-        validationGroup: ValidarGestionAreas
-    });
-
-    $('#txtAreas_BitMostrarFotosAgenda').dxCheckBox({
-        text: "Mostrar fotos de Usuarios en Agenda",
-        tabIndex: codpermiso_Areas + '8',
-        accessKey: 'Areas_BitMostrarFotosAgenda',
-        onValueChanged: function (data) {
-            // Obtener valor campo
-            Datos_Areas_BitMostrarFotosAgenda = data.value;
-
-            // Validar campo vacío
-            if (Datos_Areas_BitMostrarFotosAgenda == '' || Datos_Areas_BitMostrarFotosAgenda == null) {
-                $('#txtAreas_BitMostrarFotosAgenda').dxCheckBox({}).dxValidator({
-                    validationGroup: ValidarGestionAreas
-                });
-            }
-        }
-    }).dxValidator({
-        validationGroup: ValidarGestionAreas
-    });
-
-    // Botón Guardar
-    $("#BtnGuardarAreas").dxButton({
-        tabIndex: codpermiso_Areas + '9',
-        icon: 'save',
-        text: "Guardar",
-        type: "default",
-        validationGroup: ValidarGestionAreas,
-        onClick: function (e) {
-            
-            // Validar campo vacío
-            if (Datos_Areas_StrIdArea == '' || Datos_Areas_StrIdArea == null) {
-                $('#txtAreas_StrIdArea').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionAreas,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Código requerido.'
-                    },
-                    {
-                        type: "stringLength",
-                        max: 50,
-                        min: 1,
-                        message: "Código permite máximo 50 caracteres."
-                    }
-                    ]
-                });
-            }
-
-            // Validar campo vacío
-            if (Datos_Areas_StrDescripcion == '' || Datos_Areas_StrDescripcion == null) {
-                $('#txtAreas_StrDescripcion').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionAreas,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Descripción requerida.'
-                    },
-                    {
-                        type: "stringLength",
-                        max: 50,
-                        min: 1,
-                        message: "Descripción permite máximo 50 caracteres."
-                    }
-                    ]
-                });
-            }
-
-            var result = e.validationGroup.validate();
-            if (result.isValid) {
-                GuardarAreas();
-            }
-        }
-    });
-
-    // Guardar Areas
-    function GuardarAreas() {
-        //Nuevo
-        if (Proceso == "Nuevo") {
-
-            if (Datos_Areas_IntDiasLaborales == "") {
-                Datos_Areas_IntDiasLaborales = 0;
-            }
-
-            if (Datos_Areas_IntRecordarCitasAntes == "") {
-                Datos_Areas_IntRecordarCitasAntes = 0;
-            }
-
-            if (Datos_Areas_BitRecordarCitas == false) {
-                Datos_Areas_BitRecordarCitas = 0;
-            } else {
-                Datos_Areas_BitRecordarCitas = 1;
-            }
-
-            if (Datos_Areas_BitCargarFestivos == false) {
-                Datos_Areas_BitCargarFestivos = 0;
-            } else {
-                Datos_Areas_BitCargarFestivos = 1;
-            }
-
-            if (Datos_Areas_BitMostrarFotosAgenda == false) {
-                Datos_Areas_BitMostrarFotosAgenda = 0;
-            } else {
-                Datos_Areas_BitMostrarFotosAgenda = 1;
-            }
-
-            Datos_Areas_DatHoraInicio.setHours(Datos_Areas_DatHoraInicio.getHours() - 5);
-
-            Datos_Areas_DatHoraFinal.setHours(Datos_Areas_DatHoraFinal.getHours() - 5);
-
-            var ObjAreas = ({
-                StrIdArea: Datos_Areas_StrIdArea,
-                StrDescripcion: Datos_Areas_StrDescripcion,
-                DatHoraInicio: Datos_Areas_DatHoraInicio,
-                DatHoraFinal: Datos_Areas_DatHoraFinal,
-                IntDiasLaborales: Datos_Areas_IntDiasLaborales,
-                BitRecordarCitas: Datos_Areas_BitRecordarCitas,
-                IntRecordarCitasAntes: Datos_Areas_IntRecordarCitasAntes,
-                BitMostrarFotosAgenda: Datos_Areas_BitMostrarFotosAgenda,
-                BitCargarFestivos: Datos_Areas_BitCargarFestivos,
-
-            });
-
-            SrvAreas.Guardar(ObjAreas).then(function (data) {
-                data = data.Datos;
-                var NuevaAreas = [{
-                    StrIdArea: data.StrIdArea,
-                    StrDescripcion: data.StrDescripcion,
-                    DatHoraInicio: data.DatHoraInicio,
-                    DatHoraFinal: data.DatHoraFinal,
-                    IntDiasLaborales: data.IntDiasLaborales,
-                    BitRecordarCitas: data.BitRecordarCitas,
-                    IntRecordarCitasAntes: data.IntRecordarCitasAntes,
-                    BitMostrarFotosAgenda: data.BitMostrarFotosAgenda,
-                    BitCargarFestivos: data.BitCargarFestivos,
-
-                }];
-
-                CodigoAreasGlobal = data.StrIdArea;
-                $rootScope.cargarAreas(NuevaAreas);
-                FocoRegistro(data.StrIdArea);
-                //$("#gridAreas").dxDataGrid("instance").refresh();
-                //$("#gridAreas").dxDataGrid("instance").focus();
-
-                AreasIrAConsulta();
-                Maestro_Areas_ObtenerGestion();
-                LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
-            }
-			, function (response) {
-			    $('#Areas_StrIdArea').focus();
-			}
-			);
-        }
-
-        //Editar
-        if (Proceso == "Editar") {
-
-            if (Datos_Areas_IntDiasLaborales == "") {
-                Datos_Areas_IntDiasLaborales = 0;
-            }
-
-            if (Datos_Areas_IntRecordarCitasAntes == "") {
-                Datos_Areas_IntRecordarCitasAntes = 0;
-            }
-
-            if (Datos_Areas_BitRecordarCitas == false) {
-                Datos_Areas_BitRecordarCitas = 0;
-            } else {
-                Datos_Areas_BitRecordarCitas = 1;
-            }
-
-            if (Datos_Areas_BitCargarFestivos == false) {
-                Datos_Areas_BitCargarFestivos = 0;
-            } else {
-                Datos_Areas_BitCargarFestivos = 1;
-            }
-
-            if (Datos_Areas_BitMostrarFotosAgenda == false) {
-                Datos_Areas_BitMostrarFotosAgenda = 0;
-            } else {
-                Datos_Areas_BitMostrarFotosAgenda = 1;
-            }
-
-            var ObjAreas = ({
-                StrIdArea: Datos_Areas_StrIdArea,
-                StrDescripcion: Datos_Areas_StrDescripcion,
-                DatHoraInicio: Datos_Areas_DatHoraInicio,
-                DatHoraFinal: Datos_Areas_DatHoraFinal,
-                IntDiasLaborales: Datos_Areas_IntDiasLaborales,
-                BitRecordarCitas: Datos_Areas_BitRecordarCitas,
-                IntRecordarCitasAntes: Datos_Areas_IntRecordarCitasAntes,
-                BitMostrarFotosAgenda: Datos_Areas_BitMostrarFotosAgenda,
-                BitCargarFestivos: Datos_Areas_BitCargarFestivos,
-                //FotoArea: Datos_Areas_FotoArea
-
-            });
-
-            SrvAreas.Editar(ObjAreas, CodigoAreasGlobal).then(function (data) {
-                data = data.Datos;
-                var AreasActualizada = {
-                    StrIdArea: data.StrIdArea,
-                    StrDescripcion: data.StrDescripcion,
-                    DatHoraInicio: data.DatHoraInicio,
-                    DatHoraFinal: data.DatHoraFinal,
-                    IntDiasLaborales: data.IntDiasLaborales,
-                    BitRecordarCitas: data.BitRecordarCitas,
-                    IntRecordarCitasAntes: data.IntRecordarCitasAntes,
-                    BitMostrarFotosAgenda: data.BitMostrarFotosAgenda,
-                    BitCargarFestivos: data.BitCargarFestivos,
-                    //FotoArea: data.FotoArea
-
+                ajaxOptions.headers = {
+                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
                 };
+            }
+        }),
+        sorting: {
+            mode: 'multiple',
+        },
+        keyboardNavigation: {
+            enterKeyAction: 'startEdit',
+            enterKeyDirection: 'row',
+            editOnKeyPress: true,
+        },
+        editing: {
+            mode: "row",
+            startEditAction: 'dblClick',
+            allowUpdating: true,
+            allowAdding: true,
+            allowDeleting: true,
+            useIcons: true,
+            newRowPosition: 'last',
+            "texts": {
+                addRow: "Agregar una fila",
+                cancelAllChanges: "Descartar cambios",
+                cancelRowChanges: "Cancelar",
+                confirmDeleteMessage: "¿Está seguro que quiere eliminar este registro?",
+                deleteRow: "Eliminar",
+                editRow: "Editar",
+                saveAllChanges: "Salvar cambios",
+                saveRowChanges: "Salvar",
+                undeleteRow: "Recuperar",
+                validationCancelChanges: "Cancelar cambios"
+            },
+        },
+        rowAlternationEnabled: true,
+        showRowLines: true,
+        showColumnLines: true,
+        showBorders: true,
+        focusedRowEnabled: true,
+        key: ["IdSeguridad"],
+        filterRow: {
+            visible: true,
+            //applyFilter: "auto"
+        },
+        headerFilter: {
+            visible: true
+        },
+        filterValue: ["IntTipo", "=", [2]],
+        // Insertar
+        onRowInserting: function (e) {
+            $("#gridAgendaEstadosEstado").dxDataGrid({ focusedRowKey: "" });
+            DevExpress.ui.notify("Registro guardado", 'success', 3000);
+        },
 
-                //Si solo cambio datos de la Areas, entonces solo hacemos update
-                AlmacenAreas.push([{
-                    type: "update",
-                    key: CodigoAreasGlobal,
-                    data: AreasActualizada
-                }]);
+        //Actualizar
+        onRowUpdating: function (e) {
+            DevExpress.ui.notify("Registro actualizado", 'success', 3000);
+        },
 
-                CodigoAreasGlobal = data.StrIdArea;
-                limpiarAreas();
-                FocoRegistro(data.StrIdArea);
-                //$("#gridAreas").dxDataGrid("instance").refresh();
-                //$("#gridAreas").dxDataGrid("instance").focus();
-                LoadSwalBasic('success', 'Notificación', 'Registro actualizado correctamente.', 'btn btn-success', 'Aceptar');
+        //Eliminar
+        onRowRemoved: function (e) {
+            DevExpress.ui.notify("Registro eliminado con éxito", 'success', 3000);
+        },
 
-                AreasIrAConsulta();
-            }, function (response) {
-                $('#Areas_StrIdArea').focus();
+        onToolbarPreparing: function (e) {
+            var dataGrid = e.component;
+
+            e.toolbarOptions.items.unshift({
+                location: "after",
+                widget: "dxButton",
+                options: {
+                    icon: "refresh", elementAttr: { title: "Actualizar" },
+                    onClick: function () {
+                        $("#gridAgendaEstadosEstado").dxDataGrid("instance").refresh();
+                    }
+                }
+            })
+        },
+        columns: [
+                {
+                    caption: 'Tipo',
+                    dataType: 'number',
+                    dataField: 'IntTipo',
+                    value: 2,
+                    visible: false
+                },
+                {
+                    caption: 'Código',
+                    dataType: 'string',
+                    dataField: 'IntCodigo',
+                },
+                {
+                    caption: 'Descripcion',
+                    dataType: 'string',
+                    dataField: 'StrNombre',
+                },
+                {
+                    caption: 'Color',
+                    minWidth: 220,
+                    dataField: 'StrValor',
+                    cellTemplate(container, options) {
+                        var color = options.data.StrValor;
+                        $('<div />').dxColorBox({
+                            value: color,
+                            disabled: true,
+                            editAlphaChannel: true,
+                        }).appendTo(container);
+                    },
+                    editCellTemplate(container, options) {
+                        var color = options.data.StrValor;
+                        $('<div />').dxColorBox({
+                            value: color,
+                            editAlphaChannel: true,
+                        }).appendTo(container);
+                    }
+                },
+        ]
+    });
+});
+}
+
+// Código
+$('#txtAreas_StrIdArea').dxTextBox({
+    tabIndex: codpermiso_Areas + '0',
+    accessKey: 'Areas_StrIdArea',
+    onValueChanged: function (data) {
+        // Obtener valor campo
+        Datos_Areas_StrIdArea = data.value;
+
+        // Validar campo vacío
+        if (Datos_Areas_StrIdArea == '' || Datos_Areas_StrIdArea == null) {
+            $('#txtAreas_StrIdArea').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionAreas,
+                //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Código requerido.'
+                },
+                {
+                    type: "stringLength",
+                    max: 50,
+                    min: 1,
+                    message: "Código permite máximo 50 caracteres."
+                }
+                ]
+            });
+        }
+    },
+    onContentReady: function (data) {
+        $('#txtAreas_StrIdArea').keydown(function (data) {
+            if (data.keyCode == 13 || data.keyCode == 113) {
+                TeclaEnterAreas("txtAreas_StrIdArea");
+            }
+        });
+    },
+    //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
+    onFocusOut: function (data) {
+        if (Proceso == 'Nuevo') {
+            MaestroExiste_v2(AlmacenAreas, 'StrIdArea', data.component._changedValue, 'Areas');
+        }
+    }
+}).dxValidator({
+    validationGroup: ValidarGestionAreas,
+    validationRules: [
+    {
+        type: 'required',
+        message: 'Código requerido.'
+    },
+    {
+        type: "stringLength",
+        max: 50,
+        min: 1,
+        message: "Código permite máximo 50 caracteres."
+    }
+    ]
+});
+
+$('#txtAreas_StrDescripcion').dxTextBox({
+    tabIndex: codpermiso_Areas + '1',
+    accessKey: 'Areas_StrDescripcion',
+    onValueChanged: function (data) {
+        // Obtener valor campo
+        Datos_Areas_StrDescripcion = data.value;
+
+        // Validar campo vacío
+        if (Datos_Areas_StrDescripcion == '' || Datos_Areas_StrDescripcion == null) {
+            $('#txtAreas_StrDescripcion').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionAreas,
+                //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Descripción requerida.'
+                },
+                {
+                    type: "stringLength",
+                    max: 50,
+                    min: 1,
+                    message: "Descripción permite máximo 50 caracteres."
+                }
+                ]
+            });
+        }
+    },
+    onContentReady: function (data) {
+        $('#txtAreas_StrDescripcion').keydown(function (data) {
+            if (data.keyCode == 13 || data.keyCode == 113) {
+                TeclaEnterAreas("txtAreas_StrDescripcion");
+            }
+        });
+    },
+}).dxValidator({
+    validationGroup: ValidarGestionAreas,
+    validationRules: [
+    {
+        type: 'required',
+        message: 'Descripción requerida.'
+    },
+    {
+        type: "stringLength",
+        max: 50,
+        min: 1,
+        message: "Descripción permite máximo 50 caracteres."
+    }
+    ]
+});
+
+$('#txtAreas_IntDiasLaborales').dxNumberBox({
+    //tabIndex: codpermiso_Areas + '2',
+    accessKey: 'Areas_IntDiasLaborales',
+    onValueChanged: function (data) {
+        // Obtener valor campo
+        Datos_Areas_IntDiasLaborales = data.value;
+
+        // Validar campo vacío
+        if (Datos_Areas_IntDiasLaborales == '' || Datos_Areas_IntDiasLaborales == null) {
+            $('#txtAreas_IntDiasLaborales').dxNumberBox({}).dxValidator({
+                validationGroup: ValidarGestionAreas
+            });
+        }
+    }
+}).dxValidator({
+    validationGroup: ValidarGestionAreas
+});
+
+$('#checkLunes').dxCheckBox({
+    tabIndex: codpermiso_Areas + '2',
+    text: "Lunes",
+    onValueChanged: function (data) {
+        Campo_TrabajaLunes = data.value;
+        if (data.value == true) {
+            Datos_TrabajaLunes = 2;
+        } else {
+            Datos_TrabajaLunes = 0;
+        }
+    },
+    onContentReady: function (data) {
+        $('#checkLunes').keydown(function (data) {
+            if (data.keyCode == 13 || data.keyCode == 113) {
+                TeclaEnterAreas("checkLunes");
+            }
+        });
+    }
+});
+
+$('#checkMartes').dxCheckBox({
+    tabIndex: codpermiso_Areas + '3',
+    value: false,
+    text: "Martes",
+    onValueChanged: function (data) {
+        Campo_TrabajaMartes = data.value;
+        if (data.value == true) {
+            Datos_TrabajaMartes = 4;
+        } else {
+            Datos_TrabajaMartes = 0;
+        }
+    },
+    onContentReady: function (data) {
+        $('#checkMartes').keydown(function (data) {
+            if (data.keyCode == 13 || data.keyCode == 113) {
+                TeclaEnterAreas("checkMartes");
+            }
+        });
+    }
+});
+
+$('#checkMiercoles').dxCheckBox({
+    tabIndex: codpermiso_Areas + '4',
+    value: false,
+    text: "Miércoles",
+    onValueChanged: function (data) {
+        Campo_TrabajaMiercoles = data.value;
+        if (data.value == true) {
+            Datos_TrabajaMiercoles = 8;
+        } else {
+            Datos_TrabajaMiercoles = 0;
+        }
+    },
+    onContentReady: function (data) {
+        $('#checkMiercoles').keydown(function (data) {
+            if (data.keyCode == 13 || data.keyCode == 113) {
+                TeclaEnterAreas("checkMiercoles");
+            }
+        });
+    }
+});
+
+$('#checkJueves').dxCheckBox({
+    tabIndex: codpermiso_Areas + '5',
+    value: false,
+    text: "Jueves",
+    onValueChanged: function (data) {
+        Campo_TrabajaJueves = data.value;
+        if (data.value == true) {
+            Datos_TrabajaJueves = 16;
+        } else {
+            Datos_TrabajaJueves = 0;
+        }
+    },
+    onContentReady: function (data) {
+        $('#checkJueves').keydown(function (data) {
+            if (data.keyCode == 13 || data.keyCode == 113) {
+                TeclaEnterAreas("checkJueves");
+            }
+        });
+    }
+});
+
+$('#checkViernes').dxCheckBox({
+    tabIndex: codpermiso_Areas + '6',
+    value: false,
+    text: "Viernes",
+    onValueChanged: function (data) {
+        Campo_TrabajaViernes = data.value;
+        if (data.value == true) {
+            Datos_TrabajaViernes = 32;
+        } else {
+            Datos_TrabajaViernes = 0;
+        }
+    },
+    onContentReady: function (data) {
+        $('#checkViernes').keydown(function (data) {
+            if (data.keyCode == 13 || data.keyCode == 113) {
+                TeclaEnterAreas("checkViernes");
+            }
+        });
+    }
+});
+
+$('#checkSabado').dxCheckBox({
+    tabIndex: codpermiso_Areas + '7',
+    value: false,
+    text: "Sábado",
+    onValueChanged: function (data) {
+        Campo_TrabajaSabado = data.value;
+        if (data.value == true) {
+            Datos_TrabajaSabado = 64;
+        } else {
+            Datos_TrabajaSabado = 0;
+        }
+    },
+    onContentReady: function (data) {
+        $('#checkSabado').keydown(function (data) {
+            if (data.keyCode == 13 || data.keyCode == 113) {
+                TeclaEnterAreas("checkSabado");
+            }
+        });
+    }
+});
+
+$('#checkDomingo').dxCheckBox({
+    tabIndex: codpermiso_Areas + '8',
+    value: false,
+    text: "Domingo",
+    onValueChanged: function (data) {
+        Campo_TrabajaDomingo = data.value;
+        if (data.value == true) {
+            Datos_TrabajaDomingo = 128;
+        } else {
+            Datos_TrabajaDomingo = 0;
+        }
+    },
+    onContentReady: function (data) {
+        $('#checkDomingo').keydown(function (data) {
+            if (data.keyCode == 13 || data.keyCode == 113) {
+                TeclaEnterAreas("checkDomingo");
+            }
+        });
+    }
+});
+
+$('#txtAreas_DatHoraInicio').dxDateBox({
+    displayFormat: "hh:mm:ss a",
+    tabIndex: codpermiso_Areas + '9',
+    type: 'time',
+    accessKey: 'Areas_DatHoraInicio',
+    onValueChanged: function (data) {
+        // Obtener valor campo
+        Datos_Areas_DatHoraInicio = data.value;
+    },
+    onContentReady: function (data) {
+        $('#txtAreas_DatHoraInicio').keydown(function (data) {
+            if (data.keyCode == 13 || data.keyCode == 113) {
+                TeclaEnterAreas("txtAreas_DatHoraInicio");
+            }
+        });
+    }
+});
+
+$('#txtAreas_DatHoraFinal').dxDateBox({
+    displayFormat: "hh:mm:ss a",
+    tabIndex: codpermiso_Areas + '10',
+    type: 'time',
+    accessKey: 'Areas_DatHoraFinal',
+    onValueChanged: function (data) {
+        // Obtener valor campo
+        Datos_Areas_DatHoraFinal = data.value;
+    },
+    onContentReady: function (data) {
+        $('#txtAreas_DatHoraFinal').keydown(function (data) {
+            if (data.keyCode == 13 || data.keyCode == 113) {
+                TeclaEnterAreas("txtAreas_DatHoraFinal");
+            }
+        });
+    }
+});
+
+
+
+$('#txtAreas_BitRecordarCitas').dxCheckBox({
+    text: "Recordar Citas",
+    tabIndex: codpermiso_Areas + '11',
+    accessKey: 'Areas_BitRecordarCitas',
+    onValueChanged: function (data) {
+        // Obtener valor campo
+        Datos_Areas_BitRecordarCitas = data.value;
+
+        // Validar campo vacío
+        if (Datos_Areas_BitRecordarCitas == '' || Datos_Areas_BitRecordarCitas == null) {
+            $('#txtAreas_BitRecordarCitas').dxCheckBox({}).dxValidator({
+                validationGroup: ValidarGestionAreas
+            });
+        }
+    },
+    onContentReady: function (data) {
+        $('#txtAreas_BitRecordarCitas').keydown(function (data) {
+            if (data.keyCode == 13 || data.keyCode == 113) {
+                TeclaEnterAreas("txtAreas_BitRecordarCitas");
+            }
+        });
+    }
+}).dxValidator({
+    validationGroup: ValidarGestionAreas
+});
+
+$('#txtAreas_IntRecordarCitasAntes').dxNumberBox({
+    tabIndex: codpermiso_Areas + '12',
+    accessKey: 'Areas_IntRecordarCitasAntes',
+    onValueChanged: function (data) {
+        // Obtener valor campo
+        Datos_Areas_IntRecordarCitasAntes = data.value;
+
+        // Validar campo vacío
+        if (Datos_Areas_IntRecordarCitasAntes == '' || Datos_Areas_IntRecordarCitasAntes == null) {
+            $('#txtAreas_IntRecordarCitasAntes').dxNumberBox({}).dxValidator({
+                validationGroup: ValidarGestionAreas
+            });
+        }
+    },
+    onContentReady: function (data) {
+        $('#txtAreas_IntRecordarCitasAntes').keydown(function (data) {
+            if (data.keyCode == 13 || data.keyCode == 113) {
+                TeclaEnterAreas("txtAreas_IntRecordarCitasAntes");
+            }
+        });
+    }
+}).dxValidator({
+    validationGroup: ValidarGestionAreas
+});
+
+
+$('#txtAreas_BitCargarFestivos').dxCheckBox({
+    text: "Cargar días Festivos del Calendario",
+    tabIndex: codpermiso_Areas + '13',
+    accessKey: 'Areas_BitCargarFestivos',
+    onValueChanged: function (data) {
+        // Obtener valor campo
+        Datos_Areas_BitCargarFestivos = data.value;
+
+        // Validar campo vacío
+        if (Datos_Areas_BitCargarFestivos == '' || Datos_Areas_BitCargarFestivos == null) {
+            $('#txtAreas_BitCargarFestivos').dxCheckBox({}).dxValidator({
+                validationGroup: ValidarGestionAreas
+            });
+        }
+    },
+    onContentReady: function (data) {
+        $('#txtAreas_BitCargarFestivos').keydown(function (data) {
+            if (data.keyCode == 13 || data.keyCode == 113) {
+                TeclaEnterAreas("txtAreas_BitCargarFestivos");
+            }
+        });
+    }
+}).dxValidator({
+    validationGroup: ValidarGestionAreas
+});
+
+$('#txtAreas_BitMostrarFotosAgenda').dxCheckBox({
+    text: "Mostrar fotos de Usuarios en Agenda",
+    tabIndex: codpermiso_Areas + '14',
+    accessKey: 'Areas_BitMostrarFotosAgenda',
+    onValueChanged: function (data) {
+        // Obtener valor campo
+        Datos_Areas_BitMostrarFotosAgenda = data.value;
+
+        // Validar campo vacío
+        if (Datos_Areas_BitMostrarFotosAgenda == '' || Datos_Areas_BitMostrarFotosAgenda == null) {
+            $('#txtAreas_BitMostrarFotosAgenda').dxCheckBox({}).dxValidator({
+                validationGroup: ValidarGestionAreas
+            });
+        }
+    },
+    onContentReady: function (data) {
+        $('#txtAreas_BitMostrarFotosAgenda').keydown(function (data) {
+            if (data.keyCode == 13 || data.keyCode == 113) {
+                TeclaEnterAreas("txtAreas_BitMostrarFotosAgenda");
+            }
+        });
+    }
+}).dxValidator({
+    validationGroup: ValidarGestionAreas
+});
+
+// Botón Guardar
+$("#BtnGuardarAreas").dxButton({
+    tabIndex: codpermiso_Areas + '15',
+    icon: 'save',
+    text: "Guardar",
+    type: "default",
+    validationGroup: ValidarGestionAreas,
+    onClick: function (e) {
+
+        // Validar campo vacío
+        if (Datos_Areas_StrIdArea == '' || Datos_Areas_StrIdArea == null) {
+            $('#txtAreas_StrIdArea').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionAreas,
+                //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Código requerido.'
+                },
+                {
+                    type: "stringLength",
+                    max: 50,
+                    min: 1,
+                    message: "Código permite máximo 50 caracteres."
+                }
+                ]
             });
         }
 
-    }
+        // Validar campo vacío
+        if (Datos_Areas_StrDescripcion == '' || Datos_Areas_StrDescripcion == null) {
+            $('#txtAreas_StrDescripcion').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionAreas,
+                //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Descripción requerida.'
+                },
+                {
+                    type: "stringLength",
+                    max: 50,
+                    min: 1,
+                    message: "Descripción permite máximo 50 caracteres."
+                }
+                ]
+            });
+        }
 
-    function FocoRegistro(registro) {
-        setTimeout(function () {
-            $("#gridAreas").dxDataGrid({ focusedRowKey: registro });
-        }, 500);
+        var result = e.validationGroup.validate();
+        if (result.isValid) {
+            GuardarAreas();
+        }
     }
+});
 
+// Guardar Areas
+function GuardarAreas() {
     //Nuevo
-    $rootScope.nuevaAreas = function () {
+    if (Proceso == "Nuevo") {
 
-        // Limpiar formulario
-        limpiarAreas();
+        if (Datos_TrabajaLunes == undefined) {
+            Datos_TrabajaLunes = 0;
+        }
 
-        Proceso = "Nuevo";
-        $('#panel_foto_area').hide();
-        $('input[accesskey="Areas_StrIdArea"]').attr('id', 'Areas_StrIdArea');
-        $('#Areas_StrIdArea').focus();
+        if (Datos_TrabajaMartes == undefined) {
+            Datos_TrabajaMartes = 0;
+        }
 
+        if (Datos_TrabajaMiercoles == undefined) {
+            Datos_TrabajaMiercoles = 0;
+        }
+
+        if (Datos_TrabajaJueves == undefined) {
+            Datos_TrabajaJueves = 0;
+        }
+
+        if (Datos_TrabajaViernes == undefined) {
+            Datos_TrabajaViernes = 0;
+        }
+
+        if (Datos_TrabajaSabado == undefined) {
+            Datos_TrabajaSabado = 0;
+        }
+
+        if (Datos_TrabajaDomingo == undefined) {
+            Datos_TrabajaDomingo = 0;
+        }
+
+        var contarDias = Datos_TrabajaLunes +
+                Datos_TrabajaMartes +
+                Datos_TrabajaMiercoles +
+                Datos_TrabajaJueves +
+                Datos_TrabajaViernes +
+                Datos_TrabajaSabado +
+                Datos_TrabajaDomingo;
+
+        if (Datos_Areas_IntDiasLaborales != contarDias && contarDias == 0) {
+
+            Datos_Areas_IntDiasLaborales = Datos_Areas_IntDiasLaborales;
+
+        } else {
+
+            Datos_Areas_IntDiasLaborales = contarDias;
+
+        }
+
+        if (Datos_Areas_IntRecordarCitasAntes == "") {
+            Datos_Areas_IntRecordarCitasAntes = 0;
+        }
+
+        if (Datos_Areas_BitRecordarCitas == false) {
+            Datos_Areas_BitRecordarCitas = 0;
+        } else {
+            Datos_Areas_BitRecordarCitas = 1;
+        }
+
+        if (Datos_Areas_BitCargarFestivos == false) {
+            Datos_Areas_BitCargarFestivos = 0;
+        } else {
+            Datos_Areas_BitCargarFestivos = 1;
+        }
+
+        if (Datos_Areas_BitMostrarFotosAgenda == false) {
+            Datos_Areas_BitMostrarFotosAgenda = 0;
+        } else {
+            Datos_Areas_BitMostrarFotosAgenda = 1;
+        }
+
+        Datos_Areas_DatHoraInicio.setHours(Datos_Areas_DatHoraInicio.getHours() - 5);
+
+        Datos_Areas_DatHoraFinal.setHours(Datos_Areas_DatHoraFinal.getHours() - 5);
+
+        var ObjAreas = ({
+            StrIdArea: Datos_Areas_StrIdArea,
+            StrDescripcion: Datos_Areas_StrDescripcion,
+            DatHoraInicio: Datos_Areas_DatHoraInicio,
+            DatHoraFinal: Datos_Areas_DatHoraFinal,
+            IntDiasLaborales: Datos_Areas_IntDiasLaborales,
+            BitRecordarCitas: Datos_Areas_BitRecordarCitas,
+            IntRecordarCitasAntes: Datos_Areas_IntRecordarCitasAntes,
+            BitMostrarFotosAgenda: Datos_Areas_BitMostrarFotosAgenda,
+            BitCargarFestivos: Datos_Areas_BitCargarFestivos,
+
+        });
+
+        SrvAreas.Guardar(ObjAreas).then(function (data) {
+            data = data.Datos;
+            var NuevaAreas = [{
+                StrIdArea: data.StrIdArea,
+                StrDescripcion: data.StrDescripcion,
+                DatHoraInicio: data.DatHoraInicio,
+                DatHoraFinal: data.DatHoraFinal,
+                IntDiasLaborales: data.IntDiasLaborales,
+                BitRecordarCitas: data.BitRecordarCitas,
+                IntRecordarCitasAntes: data.IntRecordarCitasAntes,
+                BitMostrarFotosAgenda: data.BitMostrarFotosAgenda,
+                BitCargarFestivos: data.BitCargarFestivos,
+
+            }];
+
+            CodigoAreasGlobal = data.StrIdArea;
+            $rootScope.cargarAreas(NuevaAreas);
+            FocoRegistro(data.StrIdArea);
+            //$("#gridAreas").dxDataGrid("instance").refresh();
+            //$("#gridAreas").dxDataGrid("instance").focus();
+
+            Maestro_Areas_ObtenerGestion();
+            DevExpress.ui.notify("Registro almacenado correctamente.", 'success', 3000);
+            $rootScope.editarAreas(data);
+        }
+        , function (response) {
+            $('#Areas_StrIdArea').focus();
+        }
+        );
     }
 
     //Editar
-    $rootScope.editarAreas = function (data) {
-        CodigoAreasGlobal = data.StrIdArea;
-        //MODIFICAR EL SEGUNDO PARAMETRO SEGUN SEA EL CASO (BLOQUEO)
-        Set_Areas_StrIdArea(data.StrIdArea, true);
-        Set_Areas_StrDescripcion(data.StrDescripcion, false);
-        Set_Areas_DatHoraInicio(data.DatHoraInicio, false);
-        Set_Areas_DatHoraFinal(data.DatHoraFinal, false);
-        Set_Areas_IntDiasLaborales(data.IntDiasLaborales, false);
-        Set_Areas_BitRecordarCitas(data.BitRecordarCitas, false);
-        Set_Areas_IntRecordarCitasAntes(data.IntRecordarCitasAntes, false);
-        Set_Areas_BitMostrarFotosAgenda(data.BitMostrarFotosAgenda, false);
-        Set_Areas_BitCargarFestivos(data.BitCargarFestivos, false);
-        //Set_Areas_FotoArea(data.FotoArea, false);
+    if (Proceso == "Editar") {
 
-
-        Proceso = "Editar";
-
-        //MODIFICAR "CONTROLADOR_CAMPO" por el campo siguiente que debe tener el focus al editar
-        $('input[accesskey="Areas_StrDescripcion"]').attr('id', 'Areas_StrDescripcion');
-        $('#Areas_StrDescripcion').focus();
-
-        ConsultarAgendaEstados(data.StrIdArea);
-
-        $('#panel_foto_area').show();
-        if (data.FotoArea != undefined && data.FotoArea != "") {
-            $('#foto_area').attr("src", "data:image/png;base64, " + data.FotoArea.$value);
-            $('#foto_area').show();
-            $('#foto_area_blanco').hide();
-        } else {
-            $('#foto_area').hide();
-            $('#foto_area_blanco').show();
+        if (Datos_TrabajaLunes == undefined) {
+            Datos_TrabajaLunes = 0;
         }
 
-        $("#txtAreas_FotoArea").dxFileUploader({
-            multiple: false,
-            allowedFileExtensions: ['.png', '.jpg', '.gif', '.bmp'],
-            uploadMode: "instantly",
-            selectButtonText: "Seleccione la foto del Area",
-            uploadedMessage: "Foto actualizada de manera correcta",
-            uploadUrl: sessionStorage.getItem("RutaServicios") + "/api/Areas/SubirLogo?StrIdArea=" + CodigoAreasGlobal,
-            uploadHeaders: { 'Authorization': 'Bearer ' + sessionStorage.getItem("Token") },
-            onUploaded: function (e) {
+        if (Datos_TrabajaMartes == undefined) {
+            Datos_TrabajaMartes = 0;
+        }
 
-                SrvAreas.ConsultarImagen(CodigoAreasGlobal).then(function (data) {
+        if (Datos_TrabajaMiercoles == undefined) {
+            Datos_TrabajaMiercoles = 0;
+        }
 
-                    $('#panel_foto_area').show();
-                    $('#foto_area').removeAttr("src");
-                    $('#foto_area').attr("src", "data:image/png;base64, " + data.FotoArea);
-                    if (data.FotoArea != undefined && data.FotoArea != "") {
-                        $('#foto_area').attr("src", "data:image/png;base64, " + data.FotoArea);
-                        $('#foto_area').show();
-                        $('#foto_area_blanco').hide();
-                    } else {
-                        $('#foto_area').hide();
-                        $('#foto_area_blanco').show();
-                    }
+        if (Datos_TrabajaJueves == undefined) {
+            Datos_TrabajaJueves = 0;
+        }
 
-                    SrvAreas.Obtener().then(function (data) {
-                        AlmacenAreas = new DevExpress.data.ArrayStore({
-                            key: "StrIdArea",
-                            data: data.Datos
-                        });
-                        $rootScope.consultarAreas(data);
-                    });
+        if (Datos_TrabajaViernes == undefined) {
+            Datos_TrabajaViernes = 0;
+        }
 
-                });
-            },
-            onUploadError: function (e) {
-                DevExpress.ui.notify("Error al guardar la foto, verifique la clave", 'error', 6000);
-            }
+        if (Datos_TrabajaSabado == undefined) {
+            Datos_TrabajaSabado = 0;
+        }
+
+        if (Datos_TrabajaDomingo == undefined) {
+            Datos_TrabajaDomingo = 0;
+        }
+
+        var contarDias = Datos_TrabajaLunes +
+                Datos_TrabajaMartes +
+                Datos_TrabajaMiercoles +
+                Datos_TrabajaJueves +
+                Datos_TrabajaViernes +
+                Datos_TrabajaSabado +
+                Datos_TrabajaDomingo;
+
+        if (Datos_Areas_IntDiasLaborales != contarDias && contarDias == 0) {
+
+            Datos_Areas_IntDiasLaborales = Datos_Areas_IntDiasLaborales;
+
+        } else {
+
+            Datos_Areas_IntDiasLaborales = contarDias;
+
+        }
+
+        if (Datos_Areas_IntRecordarCitasAntes == "") {
+            Datos_Areas_IntRecordarCitasAntes = 0;
+        }
+
+        if (Datos_Areas_BitRecordarCitas == false) {
+            Datos_Areas_BitRecordarCitas = 0;
+        } else {
+            Datos_Areas_BitRecordarCitas = 1;
+        }
+
+        if (Datos_Areas_BitCargarFestivos == false) {
+            Datos_Areas_BitCargarFestivos = 0;
+        } else {
+            Datos_Areas_BitCargarFestivos = 1;
+        }
+
+        if (Datos_Areas_BitMostrarFotosAgenda == false) {
+            Datos_Areas_BitMostrarFotosAgenda = 0;
+        } else {
+            Datos_Areas_BitMostrarFotosAgenda = 1;
+        }
+
+        var ObjAreas = ({
+            StrIdArea: Datos_Areas_StrIdArea,
+            StrDescripcion: Datos_Areas_StrDescripcion,
+            DatHoraInicio: Datos_Areas_DatHoraInicio,
+            DatHoraFinal: Datos_Areas_DatHoraFinal,
+            IntDiasLaborales: Datos_Areas_IntDiasLaborales,
+            BitRecordarCitas: Datos_Areas_BitRecordarCitas,
+            IntRecordarCitasAntes: Datos_Areas_IntRecordarCitasAntes,
+            BitMostrarFotosAgenda: Datos_Areas_BitMostrarFotosAgenda,
+            BitCargarFestivos: Datos_Areas_BitCargarFestivos,
+            //FotoArea: Datos_Areas_FotoArea
+
         });
 
-        $("#txtAreas_FotoArea").dxFileUploader("instance").reset();
+        SrvAreas.Editar(ObjAreas, CodigoAreasGlobal).then(function (data) {
+            data = data.Datos;
+            var AreasActualizada = {
+                StrIdArea: data.StrIdArea,
+                StrDescripcion: data.StrDescripcion,
+                DatHoraInicio: data.DatHoraInicio,
+                DatHoraFinal: data.DatHoraFinal,
+                IntDiasLaborales: data.IntDiasLaborales,
+                BitRecordarCitas: data.BitRecordarCitas,
+                IntRecordarCitasAntes: data.IntRecordarCitasAntes,
+                BitMostrarFotosAgenda: data.BitMostrarFotosAgenda,
+                BitCargarFestivos: data.BitCargarFestivos,
+                //FotoArea: data.FotoArea
 
-    }
+            };
 
-    // Función para limpiar el formulario de Areas
-    limpiarAreas = function () {
-        //AGREGAR EL PARAMETRO FALSE SI SE DESEA DESBLOQUEAR
-        Set_Areas_StrIdArea('', false);
-        Set_Areas_StrDescripcion('', false);
-        Set_Areas_DatHoraInicio(new Date("2010-01-01T00:00:00"), false);
-        Set_Areas_DatHoraFinal(new Date("2010-01-01T00:00:00"), false);
-        Set_Areas_IntDiasLaborales('', false);
-        Set_Areas_BitRecordarCitas('', false);
-        Set_Areas_IntRecordarCitasAntes('', false);
-        Set_Areas_BitMostrarFotosAgenda('', false);
-        Set_Areas_BitCargarFestivos('', false);
-       // Set_Areas_FotoArea('', false);
+            //Si solo cambio datos de la Areas, entonces solo hacemos update
+            AlmacenAreas.push([{
+                type: "update",
+                key: CodigoAreasGlobal,
+                data: AreasActualizada
+            }]);
 
+            CodigoAreasGlobal = data.StrIdArea;
+            limpiarAreas();
+            FocoRegistro(data.StrIdArea);
+            //$("#gridAreas").dxDataGrid("instance").refresh();
+            //$("#gridAreas").dxDataGrid("instance").focus();
+            LoadSwalBasic('success', 'Notificación', 'Registro actualizado correctamente.', 'btn btn-success', 'Aceptar');
 
-        Proceso = "Nuevo";
-        $('.validation-summary-errors').remove();
-    }
-
-    $("#BtnCancelarAreas").dxButton({
-        tabIndex: codpermiso_Areas + '11',
-        icon: "close",
-        text: "Cerrar",
-        type: "normal",
-        onClick: function (e) {
             AreasIrAConsulta();
+        }, function (response) {
+            $('#Areas_StrIdArea').focus();
+        });
+    }
+
+}
+
+function FocoRegistro(registro) {
+    setTimeout(function () {
+        $("#gridAreas").dxDataGrid({ focusedRowKey: registro });
+    }, 500);
+}
+
+//Nuevo
+$rootScope.nuevaAreas = function () {
+
+    // Limpiar formulario
+    limpiarAreas();
+
+    Proceso = "Nuevo";
+    $('#panel_foto_area').hide();
+    $('input[accesskey="Areas_StrIdArea"]').attr('id', 'Areas_StrIdArea');
+    $('#Areas_StrIdArea').focus();
+
+    $("#gridsInternas").hide();
+
+}
+
+//Editar
+$rootScope.editarAreas = function (data) {
+    CodigoAreasGlobal = data.StrIdArea;
+    //MODIFICAR EL SEGUNDO PARAMETRO SEGUN SEA EL CASO (BLOQUEO)
+    Set_Areas_StrIdArea(data.StrIdArea, true);
+    Set_Areas_StrDescripcion(data.StrDescripcion, false);
+    Set_Areas_DatHoraInicio(data.DatHoraInicio, false);
+    Set_Areas_DatHoraFinal(data.DatHoraFinal, false);
+    Set_Areas_IntDiasLaborales(data.IntDiasLaborales, true);
+    Set_Areas_BitRecordarCitas(data.BitRecordarCitas, false);
+    Set_Areas_IntRecordarCitasAntes(data.IntRecordarCitasAntes, false);
+    Set_Areas_BitMostrarFotosAgenda(data.BitMostrarFotosAgenda, false);
+    Set_Areas_BitCargarFestivos(data.BitCargarFestivos, false);
+    //Set_Areas_FotoArea(data.FotoArea, false);
+
+
+    Proceso = "Editar";
+
+    //MODIFICAR "CONTROLADOR_CAMPO" por el campo siguiente que debe tener el focus al editar
+    $('input[accesskey="Areas_StrDescripcion"]').attr('id', 'Areas_StrDescripcion');
+    $('#Areas_StrDescripcion').focus();
+
+    $("#gridsInternas").show();
+
+    ConsultarAgendaEstados(data.StrIdArea);
+
+    $('#panel_foto_area').show();
+    if (data.FotoArea != undefined && data.FotoArea != "") {
+        $('#foto_area').attr("src", "data:image/png;base64, " + data.FotoArea.$value);
+        $('#foto_area').show();
+        $('#foto_area_blanco').hide();
+    } else {
+        $('#foto_area').hide();
+        $('#foto_area_blanco').show();
+    }
+
+    $("#txtAreas_FotoArea").dxFileUploader({
+        multiple: false,
+        allowedFileExtensions: ['.png', '.jpg', '.gif', '.bmp'],
+        uploadMode: "instantly",
+        selectButtonText: "Seleccione la foto del Area",
+        uploadedMessage: "Foto actualizada de manera correcta",
+        uploadUrl: sessionStorage.getItem("RutaServicios") + "/api/Areas/SubirLogo?StrIdArea=" + CodigoAreasGlobal,
+        uploadHeaders: { 'Authorization': 'Bearer ' + sessionStorage.getItem("Token") },
+        onUploaded: function (e) {
+
+            SrvAreas.ConsultarImagen(CodigoAreasGlobal).then(function (data) {
+
+                $('#panel_foto_area').show();
+                $('#foto_area').removeAttr("src");
+                $('#foto_area').attr("src", "data:image/png;base64, " + data.FotoArea);
+                if (data.FotoArea != undefined && data.FotoArea != "") {
+                    $('#foto_area').attr("src", "data:image/png;base64, " + data.FotoArea);
+                    $('#foto_area').show();
+                    $('#foto_area_blanco').hide();
+                } else {
+                    $('#foto_area').hide();
+                    $('#foto_area_blanco').show();
+                }
+
+                SrvAreas.Obtener().then(function (data) {
+                    AlmacenAreas = new DevExpress.data.ArrayStore({
+                        key: "StrIdArea",
+                        data: data.Datos
+                    });
+                    $rootScope.consultarAreas(data);
+                });
+
+            });
+        },
+        onUploadError: function (e) {
+            DevExpress.ui.notify("Error al guardar la foto, verifique la clave", 'error', 6000);
         }
     });
 
-    document.addEventListener('keyup', function (evt) {
-        //Validamos tecla F2 para actualizar
-        if (evt.key == 'F2' && Editar == "visibility") {
-            //Validamos si la clave primaria del maestro esta llena
-            if (CodigoAreasGlobal != undefined && CodigoAreasGlobal != "") {
-                AlmacenAreas.byKey(CodigoAreasGlobal).done(function (data) {
-                    AreasIrAGestion();
-                    $rootScope.editarAreas(data);
-                }).fail(function (error) {
-                    console.log(error);
-                });
-            }
+    $("#txtAreas_FotoArea").dxFileUploader("instance").reset();
+
+}
+
+// Función para limpiar el formulario de Areas
+limpiarAreas = function () {
+    //AGREGAR EL PARAMETRO FALSE SI SE DESEA DESBLOQUEAR
+    Set_Areas_StrIdArea('', false);
+    Set_Areas_StrDescripcion('', false);
+    Set_Areas_DatHoraInicio(new Date("2010-01-01T00:00:00"), false);
+    Set_Areas_DatHoraFinal(new Date("2010-01-01T00:00:00"), false);
+    Set_Areas_IntDiasLaborales('', true);
+    Set_Campo_TrabajaLunes('', false);
+    Set_Campo_TrabajaMartes('', false);
+    Set_Campo_TrabajaMiercoles('', false);
+    Set_Campo_TrabajaJueves('', false);
+    Set_Campo_TrabajaViernes('', false);
+    Set_Campo_TrabajaSabado('', false);
+    Set_Campo_TrabajaDomingo('', false);
+    Set_Areas_BitRecordarCitas('', false);
+    Set_Areas_IntRecordarCitasAntes('', false);
+    Set_Areas_BitMostrarFotosAgenda('', false);
+    Set_Areas_BitCargarFestivos('', false);
+    // Set_Areas_FotoArea('', false);
+
+
+    Proceso = "Nuevo";
+    $('.validation-summary-errors').remove();
+}
+
+$("#BtnCancelarAreas").dxButton({
+    tabIndex: codpermiso_Areas + '16',
+    icon: "close",
+    text: "Cerrar",
+    type: "normal",
+    onClick: function (e) {
+        AreasIrAConsulta();
+    }
+});
+
+function TeclaEnterAreas(campo) {
+    var intervalo_cambio = 100;
+
+    switch (campo) {
+            
+        case "txtAreas_StrIdArea":
+            $("#txtAreas_StrIdArea").dxTextBox({ tabIndex: codpermiso_Areas + '0' });
+            $("#txtAreas_StrDescripcion").dxTextBox({ tabIndex: codpermiso_Areas + '1' });
+            setTimeout(function () { $('#txtAreas_StrDescripcion').focus(); }, intervalo_cambio);
+            break;
+
+        case "txtAreas_StrDescripcion":
+            $("#txtAreas_DatHoraInicio").dxDateBox({ tabIndex: 0000 });
+            $("#checkLunes").dxCheckBox({ tabIndex: codpermiso_Areas + '2' });
+            setTimeout(function () { $('#checkLunes').focus(); }, intervalo_cambio);
+            break;
+
+        case "checkLunes":
+            $("#txtAreas_DatHoraInicio").dxDateBox({ tabIndex: 0000 });
+            $("#checkMartes").dxCheckBox({ tabIndex: codpermiso_Areas + '3' });
+            setTimeout(function () { $('#checkMartes').focus(); }, intervalo_cambio);
+            break;
+
+        case "checkMartes":
+            $("#txtAreas_DatHoraFinal").dxDateBox({ tabIndex: 0000 });
+            $("#checkMiercoles").dxCheckBox({ tabIndex: codpermiso_Areas + '4' });
+            setTimeout(function () { $('#checkMiercoles').focus(); }, intervalo_cambio);
+            break;
+
+        case "checkMiercoles":
+            $("#txtAreas_BitRecordarCitas").dxCheckBox({ tabIndex: 0000 });
+            $("#checkJueves").dxCheckBox({ tabIndex: codpermiso_Areas + '5' });
+            setTimeout(function () { $('#checkJueves').focus(); }, intervalo_cambio);
+            break;
+
+        case "checkJueves":
+            $("#txtAreas_IntRecordarCitasAntes").dxNumberBox({ tabIndex: 0000 });
+            $("#checkViernes").dxCheckBox({ tabIndex: codpermiso_Areas + '6' });
+            setTimeout(function () { $('#checkViernes').focus(); }, intervalo_cambio);
+            break;
+
+        case "checkViernes":
+            $("#txtAreas_BitCargarFestivos").dxCheckBox({ tabIndex: 0000 });
+            $("#checkSabado").dxCheckBox({ tabIndex: codpermiso_Areas + '7' });
+            setTimeout(function () { $('#checkSabado').focus(); }, intervalo_cambio);
+            break;
+
+        case "checkSabado":
+            $("#txtAreas_BitMostrarFotosAgenda").dxCheckBox({ tabIndex: 0000 });
+            $("#checkDomingo").dxCheckBox({ tabIndex: codpermiso_Areas + '8' });
+            setTimeout(function () { $('#checkDomingo').focus(); }, intervalo_cambio);
+            break;
+
+        case "checkDomingo":
+            $("#txtAreas_StrIdArea").dxTextBox({ tabIndex: 0000 });
+            $("#txtAreas_StrDescripcion").dxTextBox({ tabIndex: 0000 });
+            $("#checkDomingo").dxCheckBox({ tabIndex: codpermiso_Areas + '0' });
+            $("#txtAreas_DatHoraInicio").dxDateBox({ tabIndex: codpermiso_Areas + '1' });
+            setTimeout(function () { $('#txtAreas_DatHoraInicio').focus(); }, intervalo_cambio);
+            break;
+
+        case "txtAreas_DatHoraInicio":
+            $("#checkLunes").dxCheckBox({ tabIndex: 0000 });
+            $("#txtAreas_DatHoraFinal").dxDateBox({ tabIndex: codpermiso_Areas + '2' });
+            setTimeout(function () { $('#txtAreas_DatHoraFinal').focus(); }, intervalo_cambio);
+            break;
+
+        case "txtAreas_DatHoraFinal":
+            $("#checkMartes").dxCheckBox({ tabIndex: 0000 });
+            $("#txtAreas_BitRecordarCitas").dxCheckBox({ tabIndex: codpermiso_Areas + '3' });
+            setTimeout(function () { $('#txtAreas_BitRecordarCitas').focus(); }, intervalo_cambio);
+            break;
+
+        case "txtAreas_BitRecordarCitas":
+            $("#checkMiercoles").dxCheckBox({ tabIndex: 0000 });
+            $("#txtAreas_IntRecordarCitasAntes").dxNumberBox({ tabIndex: codpermiso_Areas + '4' });
+            setTimeout(function () { $('#txtAreas_IntRecordarCitasAntes').focus(); }, intervalo_cambio);
+            break;
+
+        case "txtAreas_IntRecordarCitasAntes":
+            $("#checkJueves").dxCheckBox({ tabIndex: 0000 });
+            $("#txtAreas_BitCargarFestivos").dxCheckBox({ tabIndex: codpermiso_Areas + '5' });
+            setTimeout(function () { $('#txtAreas_BitCargarFestivos').focus(); }, intervalo_cambio);
+            break;
+
+        case "txtAreas_BitCargarFestivos":
+            $("#checkViernes").dxCheckBox({ tabIndex: 0000 });
+            $("#txtAreas_BitMostrarFotosAgenda").dxCheckBox({ tabIndex: codpermiso_Areas + '6' });
+            setTimeout(function () { $('#txtAreas_BitMostrarFotosAgenda').focus(); }, intervalo_cambio);
+            break;
+
+        case "txtAreas_BitMostrarFotosAgenda":
+            $("#checkSabado").dxCheckBox({ tabIndex: 0000 });
+            $("#BtnGuardarAreas").dxButton({ tabIndex: codpermiso_Areas + '7' });
+            setTimeout(function () { $('#BtnGuardarAreas').focus(); }, intervalo_cambio);
+            break;
+
+    }
+}
+
+document.addEventListener('keyup', function (evt) {
+    //Validamos tecla F2 para actualizar
+    if (evt.key == 'F2' && Editar == "visibility") {
+        //Validamos si la clave primaria del maestro esta llena
+        if (CodigoAreasGlobal != undefined && CodigoAreasGlobal != "") {
+            AlmacenAreas.byKey(CodigoAreasGlobal).done(function (data) {
+                AreasIrAGestion();
+                $rootScope.editarAreas(data);
+            }).fail(function (error) {
+                console.log(error);
+            });
         }
-    });
+    }
+});
+
+var colorbox = function (container, options) {
+    var color = options.data.StrValor;
+    console.log(color)
+    $('<div />').dxColorBox({
+        value: color,
+        applyValueMode: 'instantly',
+        editAlphaChannel: true,
+    }).appendTo(container);
+}
 });
 
 // Funciones para asignar valores a los campos
@@ -1099,6 +1567,34 @@ function Set_Areas_DatHoraFinal(DatHoraFinal_Areas, deshabilitado) {
 
 function Set_Areas_IntDiasLaborales(IntDiasLaborales_Areas, deshabilitado) {
     $('#txtAreas_IntDiasLaborales').dxNumberBox({ value: IntDiasLaborales_Areas, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+}
+
+function Set_Campo_TrabajaLunes(Campo_TrabajaLunes_Areas, deshabilitado) {
+    $('#checkLunes').dxCheckBox({ value: Campo_TrabajaLunes_Areas, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+}
+
+function Set_Campo_TrabajaMartes(Campo_TrabajaMartes_Areas, deshabilitado) {
+    $('#checkMartes').dxCheckBox({ value: Campo_TrabajaMartes_Areas, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+}
+
+function Set_Campo_TrabajaMiercoles(Campo_TrabajaMiercoles_Areas, deshabilitado) {
+    $('#checkMiercoles').dxCheckBox({ value: Campo_TrabajaMiercoles_Areas, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+}
+
+function Set_Campo_TrabajaJueves(Campo_TrabajaJueves_Areas, deshabilitado) {
+    $('#checkJueves').dxCheckBox({ value: Campo_TrabajaJueves_Areas, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+}
+
+function Set_Campo_TrabajaViernes(Campo_TrabajaViernes_Areas, deshabilitado) {
+    $('#checkViernes').dxCheckBox({ value: Campo_TrabajaViernes_Areas, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+}
+
+function Set_Campo_TrabajaSabado(Campo_TrabajaSabado_Areas, deshabilitado) {
+    $('#checkSabado').dxCheckBox({ value: Campo_TrabajaSabado_Areas, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+}
+
+function Set_Campo_TrabajaDomingo(Campo_TrabajaDomingo_Areas, deshabilitado) {
+    $('#checkDomingo').dxCheckBox({ value: Campo_TrabajaDomingo_Areas, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
 function Set_Areas_BitRecordarCitas(BitRecordarCitas_Areas, deshabilitado) {
