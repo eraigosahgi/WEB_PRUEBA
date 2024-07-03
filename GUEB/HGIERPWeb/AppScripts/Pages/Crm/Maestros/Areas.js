@@ -442,21 +442,7 @@ app.controller('GestionAreasController', function GestionAreasController($scope,
 
     //Grid agenda estados estado
     $("#gridAgendaEstadosEstado").dxDataGrid({
-        dataSource: DevExpress.data.AspNet.createStore({
-            key: 'IdSeguridad',
-            loadUrl: sessionStorage.getItem("RutaServicios") + 'api/AgendaEstados/ConsultarNew',
-            insertUrl: sessionStorage.getItem("RutaServicios") + 'api/AgendaEstados/Insertar?param_filtro=' + parametro_filtro,
-            updateUrl: sessionStorage.getItem("RutaServicios") + 'api/AgendaEstados/ActualizarNew',
-            deleteUrl: sessionStorage.getItem("RutaServicios") + 'api/AgendaEstados/Eliminar',
-            onBeforeSend: function (method, ajaxOptions) {
-
-                ajaxOptions.data.filter = "['StrIdArea','" + parametro_filtro + "']"
-
-                ajaxOptions.headers = {
-                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-                };
-            }
-        }),
+        dataSource: res.Datos,
         sorting: {
             mode: 'multiple',
         },
@@ -490,7 +476,6 @@ app.controller('GestionAreasController', function GestionAreasController($scope,
         showRowLines: true,
         showColumnLines: true,
         showBorders: true,
-        focusedRowEnabled: true,
         key: ["IdSeguridad"],
         filterRow: {
             visible: true,
@@ -502,18 +487,39 @@ app.controller('GestionAreasController', function GestionAreasController($scope,
         filterValue: ["IntTipo", "=", [2]],
         // Insertar
         onRowInserting: function (e) {
+            var objInsertarEstado = {
+                IntCodigo: e.data.IntCodigo,
+                IntTipo: 2,
+                StrIdArea: parametro_filtro,
+                StrNombre: e.data.StrNombre ? e.data.StrNombre : "",
+                StrValor: e.data.StrValor,
+            }
+            SrvAgendaEstados.Guardar(objInsertarEstado).then(function (res) {
+                DevExpress.ui.notify("Registro guardado", 'success', 3000);
+            });
             $("#gridAgendaEstadosEstado").dxDataGrid({ focusedRowKey: "" });
-            DevExpress.ui.notify("Registro guardado", 'success', 3000);
         },
 
         //Actualizar
         onRowUpdating: function (e) {
-            DevExpress.ui.notify("Registro actualizado", 'success', 3000);
+            var objEditarEstado = {
+                IdSeguridad: e.oldData.IdSeguridad,
+                IntCodigo: e.newData.IntCodigo ? e.newData.IntCodigo : e.oldData.IntCodigo,
+                IntTipo: e.oldData.IntTipo,
+                StrIdArea: e.oldData.StrIdArea,
+                StrNombre: e.newData.StrNombre ? e.newData.StrNombre : e.oldData.StrNombre,
+                StrValor: e.newData.StrValor ? e.newData.StrValor : e.oldData.StrValor,
+            }
+            SrvAgendaEstados.EditarGrid(objEditarEstado).then(function (res) {
+                DevExpress.ui.notify("Registro actualizado", 'success', 3000);
+            });
         },
 
         //Eliminar
         onRowRemoved: function (e) {
-            DevExpress.ui.notify("Registro eliminado con éxito", 'success', 3000);
+            SrvAgendaEstados.Eliminar(e.data.IdSeguridad).then(function (res) {
+                DevExpress.ui.notify("Registro eliminado con éxito", 'success', 3000);
+            });
         },
 
         onToolbarPreparing: function (e) {
@@ -542,6 +548,10 @@ app.controller('GestionAreasController', function GestionAreasController($scope,
                     caption: 'Código',
                     dataType: 'string',
                     dataField: 'IntCodigo',
+                    validationRules: [{
+                        type: 'required',
+                        message: 'Este campo es requerido',
+                    }],
                 },
                 {
                     caption: 'Descripcion',
@@ -560,13 +570,17 @@ app.controller('GestionAreasController', function GestionAreasController($scope,
                             editAlphaChannel: true,
                         }).appendTo(container);
                     },
-                    editCellTemplate(container, options) {
-                        var color = options.data.StrValor;
-                        $('<div />').dxColorBox({
-                            value: color,
-                            editAlphaChannel: true,
-                        }).appendTo(container);
-                    }
+                    validationRules: [{
+                        type: 'required',
+                        message: 'Este campo es requerido',
+                    }],
+                    //editCellTemplate(container, options) {
+                    //    var color = options.data.StrValor;
+                    //    $('<div />').dxColorBox({
+                    //        value: color,
+                    //        editAlphaChannel: true,
+                    //    }).appendTo(container);
+                    //}
                 },
         ]
     });
