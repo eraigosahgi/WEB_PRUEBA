@@ -1376,8 +1376,10 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 				//***En caso de que sea erp, va a mostrar la imagen del cliente
 
 				if (!happgi) {
-					try {
-						document.getElementById('cuerpoimgCliente').src = "data:image/png;base64, " + lista_empresas[0].Logo;
+				    try {
+                        if (lista_empresas[0].Logo) {
+                            document.getElementById('cuerpoimgCliente').src = "data:image/png;base64, " + lista_empresas[0].Logo;
+                        }
 					} catch (e) {
 
 					}

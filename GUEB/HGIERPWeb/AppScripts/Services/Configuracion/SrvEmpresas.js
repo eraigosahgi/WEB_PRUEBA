@@ -32,6 +32,15 @@
 		});
 	}
 
+	this.EliminarLogo = function (id_empresa) {
+	    return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Empresas/EliminarLogo?id_empresa=' + id_empresa, method: 'Put' }).then(function (response) {
+	        return response.data;
+	    }, function (response) {
+	        ErrorGeneral(response.data);
+	        return $q.reject(response.data);
+	    });
+	}
+
 
 	//Guardar empresas
 	this.Guardar = function (datos) {

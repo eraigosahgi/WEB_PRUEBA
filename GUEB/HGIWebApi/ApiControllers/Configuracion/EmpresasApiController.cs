@@ -231,9 +231,33 @@ namespace HGIWebApi.ApiControllers.Configuracion
 
 		}
 
+        [JwtAuthentication]
+        [HttpPut]
+        [Route("api/Empresas/EliminarLogo")]
+        public HttpResponseMessage EliminarLogo(int id_empresa)
+        {
+            try
+            {
 
+                ActualizarPermisoAplicacion();
 
-		[JwtAuthentication]
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+
+                HGICtrlGeneral.Ctrl_Empresas _empresa = new HGICtrlGeneral.Ctrl_Empresas(auth);
+
+                _empresa.ActualizarLogo(id_empresa, null);
+
+                return Request.CreateResponse(HttpStatusCode.OK, true);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+
+        [JwtAuthentication]
 		[HttpPost]
 		[Route("api/Empresas/SubirLogo")]
 		public HttpResponseMessage SubirLogo(int id_empresa)

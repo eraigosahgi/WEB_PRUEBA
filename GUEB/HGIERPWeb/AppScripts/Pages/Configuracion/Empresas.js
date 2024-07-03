@@ -149,7 +149,7 @@ app.controller('ConsultaEmpresasController', function ConsultaEmpresasController
 			columns: [
 			{
 				caption: "Gestión",
-				width: "auto",
+				width: 52,
 				showInColumnChooser: false,
 				cellTemplate: function (container, options) {
 
@@ -873,6 +873,27 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 			$('#imagen_empresa_blanco').show();
 		}
 
+	    //Botoón Eliminar Logo
+		$("#BtnEliminar_Logo").dxButton({
+		    icon: 'trash',
+		    type: "normal",
+		    onClick: function (e) {
+                SrvEmpresas.EliminarLogo(CodigoEmpresaGlobal).then(function (data) {
+                    $('#imagen_empresa').removeAttr("src");
+                    $('#imagen_empresa_blanco').show();
+                    $('#imagen_empresa').hide();
+
+                    SrvEmpresas.Obtener().then(function (data) {
+                        AlmacenEmpresas = new DevExpress.data.ArrayStore({
+                            key: "IntIdEmpresa",
+                            data: data.Datos
+                        });
+                        $rootScope.consultarEmpresas(data);
+                    });
+                });
+		    }
+		});
+
 		$("#logo_empresa").dxFileUploader({
 			multiple: false,
 			allowedFileExtensions: [".png"],
@@ -882,7 +903,7 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 			uploadUrl: sessionStorage.getItem("RutaServicios") + "/api/Empresas/SubirLogo?id_empresa=" + CodigoEmpresaGlobal,
 			uploadHeaders: { 'Authorization': 'Bearer ' + sessionStorage.getItem("Token") },
 			onUploaded: function (e) {
-
+              
 				SrvEmpresas.ConsultarImagen(CodigoEmpresaGlobal).then(function (data) {
 
 					$('#panel_imagen_empresa').show();
@@ -891,9 +912,11 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 					if (data.Logo != undefined && data.Logo != "") {
 						$('#imagen_empresa').attr("src", "data:image/png;base64, " + data.Logo);
 						$('#imagen_empresa').show();
+						$('#BtnEliminar_Logo').show();
 						$('#imagen_empresa_blanco').hide();
 					} else {
-						$('#imagen_empresa').hide();
+					    $('#imagen_empresa').hide();
+					    $('#BtnEliminar_Logo').hide();					    
 						$('#imagen_empresa_blanco').show();
 					}
 
