@@ -59,7 +59,7 @@ namespace HGIWebApi.ApiControllers
                 //Metodo para actualizar el permiso según la aplicación
                 ActualizarPermisoAplicacion();
 
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
                 Ctrl_Transportadores _ctrl = new Ctrl_Transportadores(auth);
 
@@ -133,7 +133,7 @@ namespace HGIWebApi.ApiControllers
                 //Metodo para actualizar el permiso según la aplicación
                 ActualizarPermisoAplicacion();
 
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
 
                 Ctrl_Transportadores _ctrl = new Ctrl_Transportadores(auth);
 

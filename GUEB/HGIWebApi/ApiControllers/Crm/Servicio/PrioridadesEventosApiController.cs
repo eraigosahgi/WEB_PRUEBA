@@ -40,7 +40,7 @@ namespace HGIWebApi.ApiControllers
             {
                 //Metodo para actualizar el permiso según la aplicación
 
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
                 Ctrl_PrioridadesEventos _ctrl = new Ctrl_PrioridadesEventos(auth);
 
@@ -143,7 +143,7 @@ namespace HGIWebApi.ApiControllers
             try
             {
 
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
 
                 Ctrl_PrioridadesEventos _ctrl = new Ctrl_PrioridadesEventos(auth);
 

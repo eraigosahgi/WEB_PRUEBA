@@ -59,7 +59,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
                 //Metodo para actualizar el permiso según la aplicación
                 ActualizarPermisoAplicacion();
 
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
                 HGICtrlAdministrativo.Productos.Ctrl_Productos _producto = new HGICtrlAdministrativo.Productos.Ctrl_Productos(auth);
 
@@ -193,7 +193,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
                 //Metodo para actualizar el permiso según la aplicación
                 ActualizarPermisoAplicacion();
 
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
 
                 HGICtrlAdministrativo.Productos.Ctrl_Productos _producto = new HGICtrlAdministrativo.Productos.Ctrl_Productos(auth);
 

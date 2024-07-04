@@ -51,7 +51,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
                 //Metodo para actualizar el permiso según la aplicación
                 ActualizarPermisoAplicacion();
 
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
                 Ctrl_ProductosClase _ProductosClase = new Ctrl_ProductosClase(auth);
 
@@ -108,7 +108,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
                 //Metodo para actualizar el permiso según la aplicación
                 ActualizarPermisoAplicacion();
 
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
 
                 Ctrl_ProductosClase _ProductosClase = new Ctrl_ProductosClase(auth);
 
@@ -164,7 +164,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
                 //Metodo para actualizar el permiso según la aplicación
                 ActualizarPermisoAplicacion();
 
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
 
                 Ctrl_ProductosClase _TblClases = new Ctrl_ProductosClase(auth);
 

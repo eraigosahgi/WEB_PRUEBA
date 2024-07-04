@@ -31,7 +31,7 @@ namespace HGIWebApi.ApiControllers
 
             try
             {
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
                 Ctrl_Competidores _ctrl = new Ctrl_Competidores(auth);
 
@@ -101,7 +101,7 @@ namespace HGIWebApi.ApiControllers
             try
             {
 
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
 
                 Ctrl_Competidores _ctrl = new Ctrl_Competidores(auth);
 

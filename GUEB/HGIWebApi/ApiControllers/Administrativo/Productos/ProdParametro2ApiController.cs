@@ -158,7 +158,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
                 //Metodo para actualizar el permiso según la aplicación
                 ActualizarPermisoAplicacion();
 
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
                 Ctrl_ProdParametro2 _ProdParametro2 = new Ctrl_ProdParametro2(auth);
 

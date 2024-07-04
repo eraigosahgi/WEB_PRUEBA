@@ -71,7 +71,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 			{
 				ActualizarPermisoAplicacion();
 
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
                 Ctrl_ProductosTercero _ctrl = new Ctrl_ProductosTercero(auth);
 
@@ -199,7 +199,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 			{
 				ActualizarPermisoAplicacion();
 
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
 
 				Ctrl_ProductosTercero _ctrl = new Ctrl_ProductosTercero(auth);
 

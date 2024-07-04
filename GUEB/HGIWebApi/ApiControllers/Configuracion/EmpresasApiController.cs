@@ -267,7 +267,7 @@ namespace HGIWebApi.ApiControllers.Configuracion
 
 				ActualizarPermisoAplicacion();
 
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
 				if (id_empresa == 0)
 				{
@@ -321,7 +321,7 @@ namespace HGIWebApi.ApiControllers.Configuracion
 			{
 				ActualizarPermisoAplicacion();
 
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
 
 				HGICtrlGeneral.Ctrl_Empresas _empresa = new HGICtrlGeneral.Ctrl_Empresas(auth);
 

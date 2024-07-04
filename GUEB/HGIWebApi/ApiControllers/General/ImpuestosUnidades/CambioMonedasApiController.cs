@@ -108,7 +108,7 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
 
             try
             {
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
                 Ctrl_MonedasCambio _ctrl = new Ctrl_MonedasCambio(auth);
 
@@ -149,7 +149,7 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
             try
             {
 
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
 
                 Ctrl_MonedasCambio _ctrl = new Ctrl_MonedasCambio(auth);
 

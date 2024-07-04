@@ -36,7 +36,7 @@ namespace HGIWebApi.ApiControllers.Crm.Gestion_Documental
 
             try
             {
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
                 Ctrl_ClasesDoc _ctrl = new Ctrl_ClasesDoc(auth);
 
@@ -116,7 +116,7 @@ namespace HGIWebApi.ApiControllers.Crm.Gestion_Documental
             try
             {
 
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
 
                 Ctrl_ClasesDoc _ctrl = new Ctrl_ClasesDoc(auth);
 

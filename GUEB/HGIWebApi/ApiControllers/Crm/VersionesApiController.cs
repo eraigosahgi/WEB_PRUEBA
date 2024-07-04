@@ -40,7 +40,7 @@ namespace HGIWebApi.ApiControllers.Crm
 
             try
             {
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
                 Ctrl_Versiones _ctrl = new Ctrl_Versiones(auth);
                 
@@ -120,7 +120,7 @@ namespace HGIWebApi.ApiControllers.Crm
             try
             {
 
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
 
                 Ctrl_Versiones _ctrl = new Ctrl_Versiones(auth);
 

@@ -127,7 +127,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 
             try
             {
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
                 Ctrl_ProdParametro4 _ProdParametro4 = new Ctrl_ProdParametro4(auth);
 

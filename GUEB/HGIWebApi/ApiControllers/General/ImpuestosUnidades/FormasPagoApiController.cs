@@ -348,7 +348,7 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
             {
                 ActualizarPermisoAplicacion();
 
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
                 HGICtrlGeneral.ImpuestosUnidades.Ctrl_FormasPago _objeto = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_FormasPago(auth);
 

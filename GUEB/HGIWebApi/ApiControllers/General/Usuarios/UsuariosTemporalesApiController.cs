@@ -83,7 +83,7 @@ namespace HGIWebApi.ApiControllers.General.Usuarios
             {
                 ActualizarPermisoAplicacion();
 
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
                 Ctrl_UsuariosTemporales _ctrl = new Ctrl_UsuariosTemporales(auth);
 
@@ -206,7 +206,7 @@ namespace HGIWebApi.ApiControllers.General.Usuarios
             {
                 ActualizarPermisoAplicacion();
 
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
 
                 Ctrl_UsuariosTemporales _ctrl = new Ctrl_UsuariosTemporales(auth);
 

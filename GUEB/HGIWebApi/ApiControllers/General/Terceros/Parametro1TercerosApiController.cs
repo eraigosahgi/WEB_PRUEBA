@@ -186,7 +186,7 @@ namespace HGIWebApi.ApiControllers.General.Terceros
                 //Metodo para actualizar el permiso según la aplicación
                 ActualizarPermisoAplicacion();
 
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
                 Ctrl_Parametro1Terceros _ctrl = new Ctrl_Parametro1Terceros(auth);
 
@@ -268,7 +268,7 @@ namespace HGIWebApi.ApiControllers.General.Terceros
                 //Metodo para actualizar el permiso según la aplicación
                 ActualizarPermisoAplicacion();
 
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
 
                 Ctrl_Parametro1Terceros _ctrl = new Ctrl_Parametro1Terceros(auth);
 
