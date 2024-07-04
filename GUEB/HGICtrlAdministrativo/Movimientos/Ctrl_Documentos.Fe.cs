@@ -926,14 +926,11 @@ namespace HGICtrlAdministrativo.Movimientos
 
 					//Valida si el producto está excluido
 					if (item.TblProductos.IntProductoExcluido == 1 || CalculoIva == 2)
-						CalculoIva = 2;
+						detalle_obj.CalculaIVA = 2;
 					else if (detalle_obj.IvaPorcentaje == 0 || CalculoIva == 1)
-						CalculoIva = 1;
+						detalle_obj.CalculaIVA = 1;
 					else
-						CalculoIva = 0;
-
-
-					detalle_obj.CalculaIVA = CalculoIva;
+						detalle_obj.CalculaIVA = 0;
 
 					detalle_obj.AgrupacionCod = item.TblProductos.TblClases.StrIdClase;
 					detalle_obj.AgrupacionDesc = item.TblProductos.TblClases.StrDescripcion;
