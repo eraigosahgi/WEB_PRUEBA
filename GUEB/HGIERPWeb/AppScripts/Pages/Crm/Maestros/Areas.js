@@ -427,6 +427,17 @@ app.controller('GestionAreasController', function GestionAreasController($scope,
                     var dataGrid = e.component;
 
                     e.toolbarOptions.items.unshift({
+                        location: 'before',
+                        template() {
+                            return $('<div style="font-size: 20px;">')
+                              .append(
+                                $('<span>')
+                                  .text('Clasificación')
+                              );
+                        },
+                    }),
+
+                    e.toolbarOptions.items.unshift({
                         location: "after",
                         widget: "dxButton",
                         options: {
@@ -593,6 +604,17 @@ app.controller('GestionAreasController', function GestionAreasController($scope,
 
                 onToolbarPreparing: function (e) {
                     var dataGrid = e.component;
+
+                    e.toolbarOptions.items.unshift({
+                        location: 'before',
+                        template() {
+                            return $('<div style="font-size: 20px;">')
+                              .append(
+                                $('<span>')
+                                  .text('Estados')
+                              );
+                        },
+                    }),
 
                     e.toolbarOptions.items.unshift({
                         location: "after",
