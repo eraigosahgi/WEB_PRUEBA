@@ -340,8 +340,40 @@ namespace HGIWebApi.ApiControllers
                 //Aqui debemos colocar el objeto con el que se va a responder
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
             }
+        }
 
 
+        [JwtAuthentication]
+        [HttpGet]
+        public HttpResponseMessage ConsultarPorAreaTipo(string area, int tipo, bool valida_permiso = true)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+                Ctrl_AgendaEstados _ctrl = new Ctrl_AgendaEstados(auth);
+
+                List<TblAgendaEstados> datos = _ctrl.ConsultarAreaTipo(area, tipo);
+
+                object resultado;
+
+                resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    Datos = Convertir(datos)
+                };
+
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
         }
 
         [JwtAuthentication]

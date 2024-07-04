@@ -23,9 +23,19 @@ app.service('SrvAgendaEstados', function ($http, $location, $q) {
         });
     }
 
-        // Obtener lista de AgendaEstados
+    // Obtener por area
     this.ObtenerPorArea = function (area) {
         return $http.get(sessionStorage.getItem("RutaServicios") + '/api/AgendaEstados/ConsultarPorArea?area='+ area +'&valida_permiso=false').then(function (response) {
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
+
+    // Obtener por area y tipo
+    this.ObtenerPorAreaTipo = function (area, tipo) {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/AgendaEstados/ConsultarPorAreaTipo?area='+ area +'&tipo=' + tipo + '&valida_permiso=false').then(function (response) {
             return response.data;
         }, function (response) {
             ErrorGeneral(response.data);

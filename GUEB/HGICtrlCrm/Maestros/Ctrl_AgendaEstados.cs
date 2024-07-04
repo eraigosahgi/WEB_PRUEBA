@@ -173,6 +173,25 @@ namespace HGICtrlCrm
             return datos;
         }
 
+
+        /// <summary>
+        /// Obtiene datos por area y tipo
+        /// </summary>
+        /// <param name="codigo">cÃ³digo</param>
+        /// <returns>datos</returns>
+        public List<TblAgendaEstados> ConsultarAreaTipo(string codigo, int tipo)
+        {
+            if (string.IsNullOrEmpty(codigo))
+                throw new ApplicationException("No se encontró el código.");
+
+            var datos = (from item in context.TblAgendaEstados
+                         where item.StrIdArea.Equals(codigo)
+                         && item.IntTipo == tipo
+                         select item).ToList();
+
+            return datos;
+        }
+
         /// <summary>
         /// Consulta Generica por devexpress de filtros y paginacion
         /// </summary>
