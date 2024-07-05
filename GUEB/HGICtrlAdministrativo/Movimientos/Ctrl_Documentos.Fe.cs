@@ -422,7 +422,16 @@ namespace HGICtrlAdministrativo.Movimientos
 				{
 					documento_obj.DocumentoRef = doc_factura.IntDocRef;
 					documento_obj.CufeFactura = doc_factura.StrFacturaECufe;
-					documento_obj.PrefijoFactura = transaccion.StrPrefijo;
+
+					if (doc_factura.TblTransacciones == null)
+					{
+						Ctrl_Transacciones ctrl_transacciones = new Ctrl_Transacciones(autenticacion);
+						TblTransacciones datos_trx_doc = ctrl_transacciones.Consultar(doc_factura.IntTransaccion);
+						documento_obj.PrefijoFactura = datos_trx_doc.StrPrefijo;
+					}
+					else
+						documento_obj.PrefijoFactura = doc_factura.TblTransacciones.StrPrefijo;
+
 				}
 				else
 				{
