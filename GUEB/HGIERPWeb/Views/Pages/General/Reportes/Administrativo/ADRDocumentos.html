@@ -3,18 +3,6 @@
         margin-top: 10px;
     }
 
-    @media only screen and (max-width: 600px) {
-        #ADRDocumentos_GridReportes {
-            margin-top: 35px;
-        }
-
-            #ADRDocumentos_GridReportes .dx-datagrid-header-panel .dx-toolbar-after .dx-item .dx-widget.dx-checkbox {
-                position: absolute;
-                top: -25px;
-                left: 47px;
-            }
-    }
-
     .editor_personalizado {
         height: 28px;
         margin-bottom: 12px;
@@ -30,7 +18,7 @@
     }
 
     .dx-datagrid .dx-row.par {
-    background-color: #f0f0f0 !important;
+        background-color: #f0f0f0 !important;
     }
 
     .dx-datagrid .dx-row.impar {
@@ -38,7 +26,19 @@
     }
 
     .dx-datagrid-content .dx-overlay-wrapper.dx-invalid-message.dx-datagrid-invalid-message .dx-overlay-content, .dx-datagrid-text-content {
-    overflow: visible !important;
+        overflow: visible !important;
+    }
+
+    #ADRDocumentos_BtnAccordion .dx-accordion-wrapper {
+        width: 100% !important;
+        border-right: solid !important;
+        border-left: solid !important;
+        border-color: gainsboro !important;    
+        border-width: 1px !important;    
+    }
+
+    .dx-accordion-item-title-caption {
+        font-size: smaller;
     }
 
 </style>
@@ -119,7 +119,7 @@
             </div>
 
             <div class="col-md-2">
-                <div style="margin-top: 5px;" class="text-right">
+                <div style="margin-top: 5px; margin-bottom: 10px" class="text-right">
                     <div id="ADRDocumentos_BtnGenerar"></div>
                 </div>
             </div>
@@ -127,21 +127,24 @@
 
         <!-- Filtro -->
         <div class="row">
-            <div class="col-md-6" id="ADRDocumentos_panelGenerar">
+            <div class="col-12">
+                <div id="ADRDocumentos_BtnAccordion">
+                    <div class="filter-container">
+                        <div id="ADRDocumentos_FilterBuilder"></div>
+                        <div class="dx-clearfix"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!--<div class="row">
+            <div class="col-12" id="ADRDocumentos_panelGenerar">
                 <div class="filter-container">
                     <div id="ADRDocumentos_FilterBuilder"></div>
                     <div class="dx-clearfix"></div>
                 </div>
-
-                <div class="col-md-6">
-                    <div class="dx-field">
-                        <div id="ckkcontraerresultadosADRDocumentos"></div>
-                    </div>
-                </div>
             </div>
-
-
-        </div>
+        </div>-->
 
         <!-- Grid reporte -->
         <div class="row">
