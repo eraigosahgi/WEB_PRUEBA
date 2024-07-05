@@ -1679,7 +1679,6 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                                 dataField: 'StrTipoEvento',
                                 dataType: 'string',
                                 alignment: 'center',
-                                visible: false,
                                 lookup: {
                                     dataSource: DevExpress.data.AspNet.createStore({
                                         key: 'StrIdTipo',
@@ -1701,7 +1700,6 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                             {
                                 caption: 'Estado',
                                 dataField: 'IntEstado',
-                                visible: false,
                                 width: 120,
                                 alignment: (Valores_Defecto.IntColorEstado == 1) ? 'left' : 'center',
                                 cellTemplate: function (container, options) {
@@ -1734,7 +1732,6 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                                 caption: 'Nivel',
                                 dataField: 'IntNivel',
                                 alignment: 'center',
-                                visible: false,
                                 lookup: {
                                     dataSource: DevExpress.data.AspNet.createStore({
                                         key: 'IntIdNivel',
