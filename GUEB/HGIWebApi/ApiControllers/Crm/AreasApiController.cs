@@ -48,6 +48,40 @@ namespace HGIWebApi.ApiControllers
                 //Guardamos registro
                 TblAreas tabla = _ctrl.Insertar(Objeto);
 
+                List<TblAgendaEstados> estados = new List<TblAgendaEstados>
+                {
+                    new TblAgendaEstados { StrIdArea = tabla.StrIdArea, IntTipo = 1, IntCodigo = 0, StrNombre = "Clasificación 0", StrValor = -12714204 },
+                    new TblAgendaEstados { StrIdArea = tabla.StrIdArea, IntTipo = 1, IntCodigo = 1, StrNombre = "Clasificación 1", StrValor = -9743392 },
+                    new TblAgendaEstados { StrIdArea = tabla.StrIdArea, IntTipo = 1, IntCodigo = 2, StrNombre = "Clasificación 2", StrValor = -8355840 },
+                    new TblAgendaEstados { StrIdArea = tabla.StrIdArea, IntTipo = 1, IntCodigo = 3, StrNombre = "Clasificación 3", StrValor = -16711809 },
+                    new TblAgendaEstados { StrIdArea = tabla.StrIdArea, IntTipo = 1, IntCodigo = 4, StrNombre = "Clasificación 4", StrValor = -16777216 },
+                    new TblAgendaEstados { StrIdArea = tabla.StrIdArea, IntTipo = 1, IntCodigo = 5, StrNombre = "Clasificación 5", StrValor = -16744448 },
+                    new TblAgendaEstados { StrIdArea = tabla.StrIdArea, IntTipo = 1, IntCodigo = 6, StrNombre = "Clasificación 6", StrValor = -256 },
+                    new TblAgendaEstados { StrIdArea = tabla.StrIdArea, IntTipo = 1, IntCodigo = 7, StrNombre = "Clasificación 7", StrValor = -3318692 },
+                    new TblAgendaEstados { StrIdArea = tabla.StrIdArea, IntTipo = 1, IntCodigo = 8, StrNombre = "Clasificación 8", StrValor = -6703919 },
+                    new TblAgendaEstados { StrIdArea = tabla.StrIdArea, IntTipo = 1, IntCodigo = 9, StrNombre = "Clasificación 9", StrValor = -12366252 },
+                    new TblAgendaEstados { StrIdArea = tabla.StrIdArea, IntTipo = 1, IntCodigo = 10, StrNombre = "Clasificación 10", StrValor = -16114131 },
+                    new TblAgendaEstados { StrIdArea = tabla.StrIdArea, IntTipo = 2, IntCodigo = 0, StrNombre = "Estado 0", StrValor = -37794 },
+                    new TblAgendaEstados { StrIdArea = tabla.StrIdArea, IntTipo = 2, IntCodigo = 1, StrNombre = "Estado 1", StrValor = -16727872 },
+                    new TblAgendaEstados { StrIdArea = tabla.StrIdArea, IntTipo = 2, IntCodigo = 2, StrNombre = "Estado 2", StrValor = -4128769 },
+                    new TblAgendaEstados { StrIdArea = tabla.StrIdArea, IntTipo = 2, IntCodigo = 3, StrNombre = "Estado 3", StrValor = -4144897 },
+                    new TblAgendaEstados { StrIdArea = tabla.StrIdArea, IntTipo = 2, IntCodigo = 4, StrNombre = "Estado 4", StrValor = -64 },
+                    new TblAgendaEstados { StrIdArea = tabla.StrIdArea, IntTipo = 2, IntCodigo = 5, StrNombre = "Estado 5", StrValor = -1 },
+                    new TblAgendaEstados { StrIdArea = tabla.StrIdArea, IntTipo = 2, IntCodigo = 6, StrNombre = "Estado 6", StrValor = -4194304 },
+                    new TblAgendaEstados { StrIdArea = tabla.StrIdArea, IntTipo = 2, IntCodigo = 7, StrNombre = "Estado 7", StrValor = -16760832 },
+                    new TblAgendaEstados { StrIdArea = tabla.StrIdArea, IntTipo = 2, IntCodigo = 8, StrNombre = "Estado 8", StrValor = -16728064 },
+                    new TblAgendaEstados { StrIdArea = tabla.StrIdArea, IntTipo = 2, IntCodigo = 9, StrNombre = "Estado 9", StrValor = -8388480 },
+                    new TblAgendaEstados { StrIdArea = tabla.StrIdArea, IntTipo = 2, IntCodigo = 10, StrNombre = "Estado 10", StrValor = -2039584 },
+
+                };
+
+                Ctrl_AgendaEstados _ctrlAgendaEstados = new Ctrl_AgendaEstados(auth);
+
+                foreach (var estado in estados)
+                {
+                    _ctrlAgendaEstados.Insertar(estado);
+                }
+
                 //Generamos respuesta de la petición
                 var resultado = new
                 {
@@ -176,8 +210,17 @@ namespace HGIWebApi.ApiControllers
 
                 TblAreas tabla = _ctrl.Consultar(codigo_ctrl);
 
-                tabla = _ctrl.Eliminar(tabla);
+                Ctrl_AgendaEstados _ctrlAgendaEstados = new Ctrl_AgendaEstados(auth);
 
+                List<TblAgendaEstados> estadosRelacionados = _ctrlAgendaEstados.ConsultarArea(tabla.StrIdArea);
+
+                foreach (var estado in estadosRelacionados)
+                {
+                    _ctrlAgendaEstados.EliminarRelacionados(estado);
+                }
+
+                tabla = _ctrl.Eliminar(tabla);
+                
                 var resultado = new
                 {
                     auth.App_Opcion_Usuario.Ingresar,

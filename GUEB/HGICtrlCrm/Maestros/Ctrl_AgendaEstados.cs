@@ -123,14 +123,41 @@ namespace HGICtrlCrm
 
 			return objeto_retorno;
 		}
-		#endregion
+        #endregion
+
+        #region Eliminar relaiconados
+        /// <summary>
+		/// Elimina un registro en TblCajas
+		/// </summary>
+		/// <param name="objeto">datos del objeto</param>
+		/// <returns>objeto_retorno</returns>
+		public TblAgendaEstados EliminarRelacionados(TblAgendaEstados objeto)
+        {
+            TblAgendaEstados objeto_retorno = null;
+
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
+
+                this.Delete(objeto);
+                objeto_retorno = objeto;
+            }
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
+
+            return objeto_retorno;
+        }
+        #endregion
 
         #region Consultar
         /// <summary>
         /// Obtiene todos los datos
         /// </summary>
         /// <returns>datos</returns>
-		public List<TblAgendaEstados> Consultar()
+        public List<TblAgendaEstados> Consultar()
 		{
 			var datos = (from item in context.TblAgendaEstados
 						 select item).ToList();
