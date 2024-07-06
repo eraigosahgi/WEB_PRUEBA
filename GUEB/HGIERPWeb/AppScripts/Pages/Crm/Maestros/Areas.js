@@ -75,6 +75,8 @@ app.controller('ConsultaAreasController', function ConsultaAreasController($scop
         });
     }
 
+    
+
     $scope.CodigoAreas;
     //Consultar Areas
     $rootScope.consultarAreas = function (data) {
@@ -374,6 +376,9 @@ app.controller('GestionAreasController', function GestionAreasController($scope,
                         validationCancelChanges: "Cancelar cambios"
                     },
                 },
+                paging: {
+                    pageSize: 11
+                },
                 rowAlternationEnabled: true,
                 showRowLines: true,
                 showColumnLines: true,
@@ -552,6 +557,9 @@ app.controller('GestionAreasController', function GestionAreasController($scope,
                         undeleteRow: "Recuperar",
                         validationCancelChanges: "Cancelar cambios"
                     },
+                },
+                paging: {
+                    pageSize: 11
                 },
                 rowAlternationEnabled: true,
                 showRowLines: true,
@@ -1417,13 +1425,69 @@ app.controller('GestionAreasController', function GestionAreasController($scope,
 
     //Editar
     $rootScope.editarAreas = function (data) {
+
+        let diasSeleccionados = getSelectedDays(data.IntDiasLaborales);
+
+        function getSelectedDays(IntDiasLaborales) {
+            const days = [1, 2, 3, 4, 5, 6, 0];
+            let selectedDays = [];
+
+            for (let i = 0; i < days.length; i++) {
+                if (IntDiasLaborales & (1 << (i + 1))) {
+                    selectedDays.push(days[i]);
+                }
+            }
+
+            if(selectedDays.includes(1)) {
+                $('#checkLunes').dxCheckBox('instance').option('value', true)
+            } else {
+                $('#checkLunes').dxCheckBox('instance').option('value', false)
+            }
+
+            if (selectedDays.includes(2)) {
+                $('#checkMartes').dxCheckBox('instance').option('value', true)
+            } else {
+                $('#checkMartes').dxCheckBox('instance').option('value', false)
+            }
+
+            if (selectedDays.includes(3)) {
+                $('#checkMiercoles').dxCheckBox('instance').option('value', true)
+            } else {
+                $('#checkMiercoles').dxCheckBox('instance').option('value', false)
+            }
+
+            if (selectedDays.includes(4)) {
+                $('#checkJueves').dxCheckBox('instance').option('value', true)
+            } else {
+                $('#checkJueves').dxCheckBox('instance').option('value', false)
+            }
+
+            if (selectedDays.includes(5)) {
+                $('#checkViernes').dxCheckBox('instance').option('value', true)
+            } else {
+                $('#checkViernes').dxCheckBox('instance').option('value', false)
+            }
+
+            if (selectedDays.includes(6)) {
+                $('#checkSabado').dxCheckBox('instance').option('value', true)
+            } else {
+                $('#checkSabado').dxCheckBox('instance').option('value', false)
+            }
+
+            if (selectedDays.includes(0)) {
+                $('#checkDomingo').dxCheckBox('instance').option('value', true)
+            } else {
+                $('#checkDomingo').dxCheckBox('instance').option('value', false)
+            }
+            return selectedDays;
+        }
+
         CodigoAreasGlobal = data.StrIdArea;
         //MODIFICAR EL SEGUNDO PARAMETRO SEGUN SEA EL CASO (BLOQUEO)
         Set_Areas_StrIdArea(data.StrIdArea, true);
         Set_Areas_StrDescripcion(data.StrDescripcion, false);
         Set_Areas_DatHoraInicio(data.DatHoraInicio, false);
         Set_Areas_DatHoraFinal(data.DatHoraFinal, false);
-        Set_Areas_IntDiasLaborales(data.IntDiasLaborales, true);
         Set_Areas_BitRecordarCitas(data.BitRecordarCitas, false);
         Set_Areas_IntRecordarCitasAntes(data.IntRecordarCitasAntes, false);
         Set_Areas_BitMostrarFotosAgenda(data.BitMostrarFotosAgenda, false);
