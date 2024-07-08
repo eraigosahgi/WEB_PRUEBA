@@ -5732,7 +5732,6 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
     //Cargar Encabezado del Pedido
     $rootScope.CargarEncabezadoPedido = function () {
-        console.log("pasa aca pedido")
         var transaccion_pedido = txt_hgi_Documento_Transaccion_Pedido;
         var documento_pedido = $('#Documento_Inicial_Pedido').dxNumberBox("instance").option().value;
         var txt_hgi_Documento = $('#txtDocumento').val();
@@ -9721,7 +9720,6 @@ app.controller('F4ProductosController', function F4ProductosController($scope, $
                 },
                 onKeyDown: function (data) {
                     if (data.event.originalEvent.key == 'Enter') {
-                        console.log(CodigoProductoGlobal)
                         Obtener_F4_Prodcuto(CodigoProductoGlobal);
                         cerrarModal('modal_F4_Productos');
 
@@ -9748,7 +9746,6 @@ app.controller('F4ProductosController', function F4ProductosController($scope, $
                     }
                 },
                 onRowDblClick: function (e) {
-                    console.log(e.key)
                     Obtener_F4_Prodcuto(e.key);
                     cerrarModal('modal_F4_Productos');
 
@@ -9789,7 +9786,6 @@ app.controller('F4ProductosController', function F4ProductosController($scope, $
     //Proceso que gestiona el producto seleccionado
     Obtener_F4_Prodcuto = function (Codigo) {
         var item = { codigo_producto: Codigo }
-        console.log(item)
         return seleccionarProducto(item);
     };
 
@@ -9851,8 +9847,6 @@ app.controller('F4ProductosController', function F4ProductosController($scope, $
                 $("#txtDocumento_Detalle_Producto_" + documento_idControlProducto).dxTextBox({ value: Datos_F4_Producto[i].Codigo });
                 $('#txtDocumento_Detalle_Descripcion_' + documento_idControlProducto).text(Datos_F4_Producto[i].Descripcion.toString());
                 $("#txtDocumento_Detalle_Cantidad_" + documento_idControlProducto).dxNumberBox({ value: configuracion_transaccion_documento.det_cantidad_minima });
-
-                console.log(Datos_F4_Producto[i].Descripcion.toString())
 
                 if (Codigo.Precio != undefined && configuracion_transaccion_documento.det_origen_valor_unitario == 3) {
                     $("#txtDocumento_Detalle_ValorUnitario_" + documento_idControlProducto).dxNumberBox({ value: Codigo.Precio });
@@ -11123,7 +11117,6 @@ function ValidarCodigo(indice) {
     var Producto = $('#txtDocumento_Detalle_Producto_cursor_' + indice).val();
     $('#txtDocumento_Detalle_Descripcion_' + indice).text("");
     if (Producto != undefined && Producto != "") {
-        console.log(Producto)
         Obtener_F4_Prodcuto(Producto);
     }
 }
