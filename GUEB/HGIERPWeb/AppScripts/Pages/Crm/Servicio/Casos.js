@@ -2428,7 +2428,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
 
     // Síntoma
     const CasosGestion_Sintoma = $("#CasosGestion_Sintoma").dxTextArea({
-        tabIndex: codpermiso_Casos + 34,
+        //tabIndex: codpermiso_Casos + 34,
         height: 80,
         maxLength: 1000,
         inputAttr: { 'aria-label': 'Síntoma' },
@@ -2967,7 +2967,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
 
     // Solución
     const CasosGestion_Solucion = $("#CasosGestion_Solucion").dxTextArea({
-        tabIndex: codpermiso_Casos + 46,
+        //tabIndex: codpermiso_Casos + 46,
         height: 80,
         maxLength: 1000,
         inputAttr: { 'aria-label': 'Solución' },
@@ -3264,7 +3264,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
 
     //Detalle
     const CasosGestion_Detalle = $("#CasosGestion_Detalle").dxTextArea({
-        tabIndex: codpermiso_Casos + 56,
+        //tabIndex: codpermiso_Casos + 56,
         height: 80,
         maxLength: 1000,
         onValueChanged(e) {
@@ -4309,7 +4309,7 @@ function CasosIrAGestion() {
     $("#Casos_Tabs_General_link").addClass("active");
     $("#Casos_Tabs_General_link").click();
 
-    //$("#Casos_Tabs_Archivos_link").hide();
+    $("#Casos_Tabs_Archivos_link").hide();
     $("#Casos_Tabs_Archivos_link").removeClass("active");
 
     //$("#Casos_Tabs_Casos_link").hide();

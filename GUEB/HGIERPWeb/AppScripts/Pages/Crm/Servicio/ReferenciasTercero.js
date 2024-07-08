@@ -63,8 +63,10 @@ app.controller('ConsultaReferenciasTerceroController', function ConsultaReferenc
             },
         });
 
+        $('#wait').show();
         SrvReferenciasTercero.ObtenerPorTercero(Tercero, vigentes).then(function (response) {
             $rootScope.consultarReferenciasTercero(response);
+            $('#wait').hide();
         });
 
     }
@@ -125,6 +127,9 @@ app.controller('ConsultaReferenciasTerceroController', function ConsultaReferenc
                 enabled: true,
                 mode: "select",
                 title: "Selector de columnas"
+            },
+            loadPanel: {
+                enabled: false,
             },
             onContentReady: function (e) { },
             onToolbarPreparing: function (e) {
