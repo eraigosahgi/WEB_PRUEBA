@@ -2678,7 +2678,7 @@ namespace HGIDataMigraciones
 				//Servicio
 				script += GestionPermisoBD(27, "27102", "Gestión", "GestionCrm", "Ppal", 3, "", "27", 0, 1, "icon-primitive-dot");
 				script += GestionPermisoBD(27, "271021", "Servicio", "CGServicio", "Ppal", 3, "Servicio", "27102", 0, 1, "icon-primitive-dot");
-				//script += GestionPermisoBD(27, "2710211", "Contratos", "USContratos", "Ppal", 3, "Contratos de Terceros", "271021", 1, 1);
+				script += GestionPermisoBD(27, "2710211", "Contratos", "USContratos", "Ppal", 3, "Contratos de Terceros", "271021", 1, 1, "icon-stack-check", "Contratos");
 				script += GestionPermisoBD(27, "2710212", "Casos", "USRegistroCaso", "Ppal", 3, "Casos o Eventos x Tercero", "271021", 1, 1, "icon-puzzle2", "Casos");
 				script += GestionPermisoBD(27, "2710213", "Agenda", "USAgenda", "Ppal", 3, "Agenda de Citas", "271021", 1, 1, "icon-calendar2", "Agenda");
 				//script += GestionPermisoBD(27, "2710214", "CDR", "USCDR", "Ppal", 3, "Call Detail Record", "271021", 1, 0);

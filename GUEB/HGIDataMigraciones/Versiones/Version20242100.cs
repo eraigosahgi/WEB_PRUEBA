@@ -278,5 +278,23 @@ namespace HGIDataMigraciones
 			return sql;
 		}
 
+
+		/// <summary>
+		/// Script versión 2024.1 Rev8
+		/// Código Versión: 20241108
+		/// </summary>
+		/// <returns></returns>
+		public static string GetScript_20241108()
+		{
+			string sql = @"
+				/**************************************** VERSIÓN 2024.2 Rev8 ****************************************/
+
+				/********** CASO 765141 Nuevo Campo **********/
+				ALTER TABLE TblOportunidades
+				ALTER COLUMN Nombre varchar(150);
+				";
+
+			return sql;
+		}
 	}
 }
