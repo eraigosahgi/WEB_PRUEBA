@@ -17,8 +17,6 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
     var Valores_Defecto = JSON.parse(sessionStorage.getItem("Valores_Defecto"));
     const usuario_actual = JSON.parse(sessionStorage.getItem("DatosUsuario"));
 
-    console.log(Valores_Defecto)
-
     if (Valores_Defecto.StrCrmParametro3 != "" && Valores_Defecto.StrCrmParametro3 != null) {
         $('#label_tooltip_param3crm').text(Valores_Defecto.StrCrmParametro3 + ":")
     } else {
