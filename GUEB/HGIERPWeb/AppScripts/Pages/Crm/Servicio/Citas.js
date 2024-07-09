@@ -14,7 +14,16 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
         editorStylingMode: 'outlined',
     });
 
+    var Valores_Defecto = JSON.parse(sessionStorage.getItem("Valores_Defecto"));
     const usuario_actual = JSON.parse(sessionStorage.getItem("DatosUsuario"));
+
+    console.log(Valores_Defecto)
+
+    if (Valores_Defecto.StrCrmParametro3 != "" && Valores_Defecto.StrCrmParametro3 != null) {
+        $('#label_tooltip_param3crm').text(Valores_Defecto.StrCrmParametro3 + ":")
+    } else {
+        $('#label_tooltip_param3crm').text("Parámetro 3:")
+    }
 
     var ValidarCitasNew = "ValidarCitasNew";
 
@@ -1405,7 +1414,7 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
             let width = $(window).width() * 0.8;
             return width > 800 ? 800 : width;
         },
-        height: 470,
+        height: 500,
         container: '.content-wrapper',
         showTitle: false,
         title: 'Nueva Cita',
@@ -1498,6 +1507,7 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
         //Tercero
         CargarListaLookupC("api/Terceros/Obtener", "txtCitas_TerceroNew", "Terceros", "StrIdTercero", "StrNombre", codpermiso_Citas);
         $("#txtCitas_TerceroNew").dxLookup({
+            label: "Tercero",
             value: null,
             placeholder: "",
             tabIndex: codpermiso_Citas + 20,
@@ -1694,6 +1704,7 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
 
         //Dependencia
         $("#txtCitas_DependenciaNew").dxDropDownBox({
+            label: "Dependencia",
             dropDownOptions: { width: 500 },
             tabIndex: codpermiso_Citas + 21,
             valueExpr: "IntIdVinculado",
@@ -1752,6 +1763,7 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
         //Oportunidad
         CargarListaLookupC("api/Oportunidades/ConsultarNew?valida_permiso=false", "txtCitas_OportunidadNew", "Oportunidades", "IdOportunidad", "Nombre", codpermiso_Citas);
         $("#txtCitas_OportunidadNew").dxLookup({
+            label: "Oportunidad",
             value: '0',
             placeholder: "",
             tabIndex: codpermiso_Citas + 22,
@@ -1789,6 +1801,7 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
         //Actividad
         CargarListaLookupC("api/Actividades/ConsultarNew?valida_permiso=false", "txtCitas_ActividadNew", "Actividades", "StrIdActividad", "StrDescripcion", codpermiso_Citas);
         $("#txtCitas_ActividadNew").dxLookup({
+            label: "Actividad",
             value: '0',
             placeholder: "",
             tabIndex: codpermiso_Citas + 23,
@@ -1826,6 +1839,7 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
         //CRM Parametro 3
         CargarListaLookupC("api/CrmParametro3/ConsultarNew?valida_permiso=false", "txtCitas_Parametro3CrmNew", "Parametro 3 Crm", "StrIdParametro", "StrDescripcion", codpermiso_Citas);
         $("#txtCitas_Parametro3CrmNew").dxLookup({
+            label: (Valores_Defecto.StrCrmParametro3 == "" || Valores_Defecto.StrCrmParametro3 == null) ? "Parámetro 3" : Valores_Defecto.StrCrmParametro3,
             value: '0',
             placeholder: "",
             tabIndex: codpermiso_Citas + 24,
@@ -1862,6 +1876,7 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
 
         //Fecha Inicial
         $('#txtCitas_FechaINew').dxDateBox({
+            label: "Fecha Inicio",
             tabIndex: codpermiso_Citas + 25,
             value: Datos_Citas_FechaINew,
             type: "date",
@@ -1896,6 +1911,7 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
 
         //Fecha Final
         $('#txtCitas_FechaFNew').dxDateBox({
+            label: "Fecha Fin",
             tabIndex: codpermiso_Citas + 26,
             value: Datos_Citas_FechaFNew,
             type: "date",
@@ -1931,6 +1947,7 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
         //Categorias
         CargarListaLookupC("api/AgendaEstados/ConsultarListas?area=" + Datos_Citas_Areas + "&tipo=1", "txtCitas_ClasificarNew", "Categoría", "IntCodigo", "StrNombre", codpermiso_Citas);
         $("#txtCitas_ClasificarNew").dxLookup({
+            label: "Clasificación",
             value: 0,
             placeholder: "",
             tabIndex: codpermiso_Citas + 27,
@@ -1990,6 +2007,7 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
         //Estado
         CargarListaLookupC("api/AgendaEstados/ConsultarListas?area=" + Datos_Citas_Areas + "&tipo=2", "txtCitas_EstadoNew", "Estado", "IntCodigo", "StrNombre", codpermiso_Citas);
         $("#txtCitas_EstadoNew").dxLookup({
+            label: "Estado",
             value: 0,
             placeholder: "",
             tabIndex: codpermiso_Citas + 28,
@@ -2049,6 +2067,7 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
         //Recurso
         CargarListaLookupC("api/Usuarios/ConsultarActivos?area=" + Datos_Citas_Areas, "txtCitas_RecursoNew", "Recursos", "StrIdUsuario", "StrNombre", codpermiso_Citas);
         $("#txtCitas_RecursoNew").dxLookup({
+            label: "Recurso",
             value: Datos_Citas_RecursoNew,
             placeholder: "",
             tabIndex: codpermiso_Citas + 29,
@@ -2209,6 +2228,7 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
 
         //Hora inicial
         $('#txtCitas_HoraINew').dxDateBox({
+            label: "Hora Inicio",
             tabIndex: (hora_inicio == "00:00" && hora_fin == "00:00") ? -1 : (codpermiso_Citas + 32),
             visible: (hora_inicio == "00:00" && hora_fin == "00:00") ? false : true,
             value: new Date(
@@ -2252,6 +2272,7 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
 
         //Hora Final
         $('#txtCitas_HoraFNew').dxDateBox({
+            label: "Hora Fin",
             tabIndex: (hora_inicio == "00:00" && hora_fin == "00:00") ? -1 : (codpermiso_Citas + 33),
             visible: (hora_inicio == "00:00" && hora_fin == "00:00") ? false : true,
             value: new Date(
@@ -2295,9 +2316,10 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
 
         //Observaciones
         $('#txtCitas_ObservacionesNew').dxTextArea({
+            label: "Observaciones",
             tabIndex: (hora_inicio == "00:00" && hora_fin == "00:00") ? (codpermiso_Citas + 32) : (codpermiso_Citas + 34),
             value: '',
-            height: 110,
+            height: 95,
             onValueChanged: function (e) {
                 // Obtener valor campo
                 Datos_Citas_ObservacionesNew = e.value;
@@ -2325,7 +2347,7 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
             let width = $(window).width() * 0.8;
             return width > 800 ? 800 : width;
         },
-        height: 470,
+        height: 500,
         container: '.content-wrapper',
         showTitle: false,
         title: 'Actualizar Cita',
@@ -2429,6 +2451,7 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
         //Tercero
         CargarListaLookupC("api/Terceros/Obtener", "txtCitas_TerceroAct", "Terceros", "StrIdTercero", "StrNombre", codpermiso_Citas);
         $("#txtCitas_TerceroAct").dxLookup({
+            label: "Tercero",
             value: data.StrTercero,
             placeholder: "",
             tabIndex: codpermiso_Citas + 60,
@@ -2636,6 +2659,7 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
             };
 
             $("#txtCitas_DependenciaAct").dxDropDownBox({
+                label: "Dependencia",
                 dropDownOptions: { width: 500 },
                 tabIndex: codpermiso_Citas + 61,
                 value: data.StrVinculado,
@@ -2739,6 +2763,7 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
         //Oportunidad
         CargarListaLookupC("api/Oportunidades/ConsultarNew?valida_permiso=false", "txtCitas_OportunidadAct", "Oportunidades", "IdOportunidad", "Nombre", codpermiso_Citas);
         $("#txtCitas_OportunidadAct").dxLookup({
+            label: "Oportunidad",
             value: data.Oportunidad,
             placeholder: "",
             tabIndex: codpermiso_Citas + 62,
@@ -2776,6 +2801,7 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
         //Actividad
         CargarListaLookupC("api/Actividades/ConsultarNew?valida_permiso=false", "txtCitas_ActividadAct", "Actividades", "StrIdActividad", "StrDescripcion", codpermiso_Citas);
         $("#txtCitas_ActividadAct").dxLookup({
+            label: "Actividad",
             value: data.StrActividad,
             placeholder: "",
             tabIndex: codpermiso_Citas + 63,
@@ -2813,6 +2839,7 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
         //CRM Parametro 3
         CargarListaLookupC("api/CrmParametro3/ConsultarNew?valida_permiso=false", "txtCitas_Parametro3CrmAct", "Parametro 3 Crm", "StrIdParametro", "StrDescripcion", codpermiso_Citas);
         $("#txtCitas_Parametro3CrmAct").dxLookup({
+            label: (Valores_Defecto.StrCrmParametro3 == "" || Valores_Defecto.StrCrmParametro3 == null) ? "Parámetro 3" : Valores_Defecto.StrCrmParametro3,
             value: data.StrParametro1,
             placeholder: "",
             tabIndex: codpermiso_Citas + 64,
@@ -2849,6 +2876,7 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
 
         //Fecha Inicial
         $('#txtCitas_FechaIAct').dxDateBox({
+            label: "Fecha Inicio",
             tabIndex: codpermiso_Citas + 65,
             value: Datos_Citas_FechaIAct,
             type: "date",
@@ -2883,6 +2911,7 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
 
         //Fecha Final
         $('#txtCitas_FechaFAct').dxDateBox({
+            label: "Fecha Fin",
             tabIndex: codpermiso_Citas + 66,
             value: Datos_Citas_FechaFAct,
             type: "date",
@@ -2918,6 +2947,7 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
         //Categorias
         CargarListaLookupC("api/AgendaEstados/ConsultarListas?area=" + Datos_Citas_Areas + "&tipo=1", "txtCitas_ClasificarAct", "Categorías", "IntCodigo", "StrNombre", codpermiso_Citas);
         $("#txtCitas_ClasificarAct").dxLookup({
+            label: "Clasificación",
             value: data.IntClasificacion,
             placeholder: "",
             tabIndex: codpermiso_Citas + 67,
@@ -2966,6 +2996,7 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
         //Estado
         CargarListaLookupC("api/AgendaEstados/ConsultarListas?area=" + Datos_Citas_Areas + "&tipo=2", "txtCitas_EstadoAct", "Estados", "IntCodigo", "StrNombre", codpermiso_Citas);
         $("#txtCitas_EstadoAct").dxLookup({
+            label: "Estado",
             value: data.IntEstado,
             placeholder: "",
             tabIndex: codpermiso_Citas + 68,
@@ -3014,6 +3045,7 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
         //Recurso
         CargarListaLookupC("api/Usuarios/ConsultarActivos?area=" + Datos_Citas_Areas, "txtCitas_RecursoAct", "Recursos", "StrIdUsuario", "StrNombre", codpermiso_Citas);
         $("#txtCitas_RecursoAct").dxLookup({
+            label: "Recurso",
             value: data.StrUsuario.toString(),
             placeholder: "",
             tabIndex: codpermiso_Citas + 69,
@@ -3196,6 +3228,7 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
 
         //Hora inicial
         $('#txtCitas_HoraIAct').dxDateBox({
+            label: "Hora Inicio",
             visible: (hora_inicio == "00:00" && hora_fin == "00:00") ? false : true,
             tabIndex: (hora_inicio == "00:00" && hora_fin == "00:00") ? -1 : (codpermiso_Citas + 72),
             type: "time",
@@ -3235,6 +3268,7 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
 
         //Hora Final
         $('#txtCitas_HoraFAct').dxDateBox({
+            label: "Hora Fin",
             visible: (hora_inicio == "00:00" && hora_fin == "00:00") ? false : true,
             tabIndex: (hora_inicio == "00:00" && hora_fin == "00:00") ? -1 : (codpermiso_Citas + 73),
             type: "time",
@@ -3274,9 +3308,10 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
 
         //Observaciones
         $('#txtCitas_ObservacionesAct').dxTextArea({
+            label: "Observaciones",
             tabIndex: (hora_inicio == "00:00" && hora_fin == "00:00") ? (codpermiso_Citas + 72) : (codpermiso_Citas + 74),
             value: data.StrObservaciones,
-            height: 110,
+            height: 95,
             onValueChanged: function (e) {
                 // Obtener valor campo
                 Datos_Citas_ObservacionesAct = e.value;

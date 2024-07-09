@@ -21,7 +21,7 @@
 
     .editor_personalizado {
         height: 28px;
-        margin-bottom: 12px;
+        margin-bottom: 10px;
     }
 
     .dx-editor-outlined.dx-texteditor-with-label.dx-invalid .dx-texteditor-label .dx-label span::after,
@@ -33,33 +33,20 @@
         color: black !important;
     }
 
-    
+
     .disable-date {
-      height: 100%;
-      width: 100%;
-      background-image:
-        repeating-linear-gradient(
-          135deg,
-          /*rgba(255, 0, 0, 0.3),
+        height: 100%;
+        width: 100%;
+        background-image: repeating-linear-gradient( 135deg,
+        /*rgba(255, 0, 0, 0.3),
           rgba(255, 0, 0, 0.3) 4px,*/
-          rgba(0, 22, 137, 0.5),
-          rgba(0, 22, 137, 0.5) 4px,
-          transparent 4px,
-          transparent 9px
-        );
+        rgba(0, 22, 137, 0.5), rgba(0, 22, 137, 0.5) 4px, transparent 4px, transparent 9px );
     }
 
     .disable-date-work {
-      height: 100%;
-      width: 100%;
-      background-image:
-        repeating-linear-gradient(
-          135deg,
-          rgba(128, 128, 128, 0.5),
-          rgba(128, 128, 128, 0.5) 4px,
-          transparent 4px,
-          transparent 9px
-        );
+        height: 100%;
+        width: 100%;
+        background-image: repeating-linear-gradient( 135deg, rgba(128, 128, 128, 0.5), rgba(128, 128, 128, 0.5) 4px, transparent 4px, transparent 9px );
     }
 
     /*.dx-scheduler-all-day-appointment {
@@ -100,7 +87,7 @@
                         <div class='dx-field' id="listaUsuariosCitas">
                             <!--<div class='dx-field-label'>Usuarios:</div>
                             <div class='dx-field-value'>-->
-                                <div class="editor_personalizado" id='txt_listausuarios_citas'></div>
+                            <div class="editor_personalizado" id='txt_listausuarios_citas'></div>
                             <!--</div>-->
                         </div>
                     </div>
@@ -180,7 +167,7 @@
                     <div id='txtCitas_Telefono' class="citas-custom-lookup"></div>
                 </div>
                 <div style="display: flex; margin-bottom: 10px;">
-                    <div style="padding: 5px; font-weight: bold">Parametro 3 CRM:</div>
+                    <div style="padding: 5px; font-weight: bold" id="label_tooltip_param3crm"></div>
                     <div id='txtCitas_Parametro3Crm' class="citas-custom-lookup"></div>
                 </div>
             </div>
@@ -233,97 +220,61 @@
             <div class="col-md-6">
 
                 <div class='dx-field'>
-                    <div class='dx-field-label'>Tercero:</div>
-                    <div class='dx-field-value'>
-                        <div id='txtCitas_TerceroNew'></div>
-                    </div>
+                    <div class="editor_personalizado" id='txtCitas_TerceroNew'></div>
                 </div>
 
                 <div class='dx-field'>
-                    <div class='dx-field-label'>Dependencia:</div>
-                    <div class='dx-field-value'>
-                        <div id='txtCitas_DependenciaNew'></div>
-                    </div>
+                    <div class="editor_personalizado" id='txtCitas_DependenciaNew'></div>
                 </div>
 
                 <div class='dx-field'>
-                    <div class='dx-field-label'>Oportunidad:</div>
-                    <div class='dx-field-value'>
-                        <div id='txtCitas_OportunidadNew'></div>
-                    </div>
+                    <div class="editor_personalizado" id='txtCitas_OportunidadNew'></div>
                 </div>
 
                 <div class='dx-field'>
-                    <div class='dx-field-label'>Actividad:</div>
-                    <div class='dx-field-value'>
-                        <div id='txtCitas_ActividadNew'></div>
-                    </div>
+                    <div class="editor_personalizado" id='txtCitas_ActividadNew'></div>
                 </div>
 
                 <div class='dx-field'>
-                    <div class='dx-field-label'>Parametro 3 CRM:</div>
-                    <div class='dx-field-value'>
-                        <div id='txtCitas_Parametro3CrmNew'></div>
-                    </div>
+                    <div class="editor_personalizado" id='txtCitas_Parametro3CrmNew'></div>
                 </div>
 
                 <div class='dx-field'>
-                    <div class='dx-field-label'>Fecha Inicio:</div>
-                    <div class='dx-field-value'>
-                        <div id='txtCitas_FechaINew'></div>
-                    </div>
+                    <div class="editor_personalizado" id='txtCitas_FechaINew'></div>
                 </div>
 
                 <div class='dx-field'>
-                    <div class='dx-field-label'>Fecha Fin:</div>
-                    <div class='dx-field-value'>
-                        <div id='txtCitas_FechaFNew'></div>
-                    </div>
+                    <div class="editor_personalizado" id='txtCitas_FechaFNew'></div>
                 </div>
             </div>
 
             <div class="col-md-6">
                 <div class='dx-field'>
-                    <div class='dx-field-label'>Clasificación:</div>
-                    <div class='dx-field-value'>
-                        <div id='txtCitas_ClasificarNew'></div>
-                    </div>
+                    <div class="editor_personalizado" id='txtCitas_ClasificarNew'></div>
                 </div>
 
                 <div class='dx-field'>
-                    <div class='dx-field-label'>Estado:</div>
-                    <div class='dx-field-value'>
-                        <div id='txtCitas_EstadoNew'></div>
-                    </div>
+                    <div class="editor_personalizado" id='txtCitas_EstadoNew'></div>
                 </div>
 
                 <div class='dx-field'>
-                    <div class='dx-field-label'>Recurso:</div>
-                    <div class='dx-field-value'>
-                        <div id='txtCitas_RecursoNew'></div>
-                    </div>
+                    <div class="editor_personalizado" id='txtCitas_RecursoNew'></div>
                 </div>
 
                 <div class='dx-field'>
-                    <div id='txtCitas_AllDayNew'></div>
+                    <div class="editor_personalizado" id='txtCitas_AllDayNew'></div>
                 </div>
 
                 <div class='dx-field'>
-                    <div id='txtCitas_RecordarNew'></div>
+                    <div class="editor_personalizado" id='txtCitas_RecordarNew'></div>
                 </div>
 
                 <div class='dx-field'>
-                    <div class='dx-field-label' id="New_HoraI">Hora Inicio:</div>
-                    <div class='dx-field-value'>
-                        <div id='txtCitas_HoraINew'></div>
-                    </div>
+                    <div class="editor_personalizado" id='txtCitas_HoraINew'></div>
                 </div>
 
                 <div class='dx-field'>
-                    <div class='dx-field-label' id="New_HoraF">Hora Fin:</div>
-                    <div class='dx-field-value'>
-                        <div id='txtCitas_HoraFNew'></div>
-                    </div>
+                    <div class="editor_personalizado" id='txtCitas_HoraFNew'></div>
                 </div>
             </div>
 
@@ -331,8 +282,7 @@
         <div class="row">
             <div class="col-12">
                 <div>
-                    <div style="padding: 5px; font-weight: bold">Observaciones:</div>
-                    <div id='txtCitas_ObservacionesNew'></div>
+                    <div class="editor_personalizado" id='txtCitas_ObservacionesNew'></div>
                 </div>
             </div>
         </div>
@@ -341,7 +291,7 @@
 
         <div class="row mt-3">
             <div class="col-12">
-                <div class="row flex-nowrap justify-content-end pr-2">
+                <div class="row flex-nowrap justify-content-end pr-2" style="margin-top: -19px;">
                     <div id="BtnGuardarCitasNew"></div>
                     <div class="BtnCancelarCitas ml-2"></div>
                 </div>
@@ -363,97 +313,61 @@
             <div class="col-md-6">
 
                 <div class='dx-field'>
-                    <div class='dx-field-label'>Tercero:</div>
-                    <div class='dx-field-value'>
-                        <div id='txtCitas_TerceroAct'></div>
-                    </div>
+                    <div class="editor_personalizado" id='txtCitas_TerceroAct'></div>
                 </div>
 
                 <div class='dx-field'>
-                    <div class='dx-field-label'>Dependencia:</div>
-                    <div class='dx-field-value'>
-                        <div id='txtCitas_DependenciaAct'></div>
-                    </div>
+                    <div class="editor_personalizado" id='txtCitas_DependenciaAct'></div>
                 </div>
 
                 <div class='dx-field'>
-                    <div class='dx-field-label'>Oportunidad:</div>
-                    <div class='dx-field-value'>
-                        <div id='txtCitas_OportunidadAct'></div>
-                    </div>
+                    <div class="editor_personalizado" id='txtCitas_OportunidadAct'></div>
                 </div>
 
                 <div class='dx-field'>
-                    <div class='dx-field-label'>Actividad:</div>
-                    <div class='dx-field-value'>
-                        <div id='txtCitas_ActividadAct'></div>
-                    </div>
+                    <div class="editor_personalizado" id='txtCitas_ActividadAct'></div>
                 </div>
 
                 <div class='dx-field'>
-                    <div class='dx-field-label'>Parametro 3 CRM:</div>
-                    <div class='dx-field-value'>
-                        <div id='txtCitas_Parametro3CrmAct'></div>
-                    </div>
+                    <div class="editor_personalizado" id='txtCitas_Parametro3CrmAct'></div>
                 </div>
 
                 <div class='dx-field'>
-                    <div class='dx-field-label'>Fecha Inicio:</div>
-                    <div class='dx-field-value'>
-                        <div id='txtCitas_FechaIAct'></div>
-                    </div>
+                    <div class="editor_personalizado" id='txtCitas_FechaIAct'></div>
                 </div>
 
                 <div class='dx-field'>
-                    <div class='dx-field-label'>Fecha Fin:</div>
-                    <div class='dx-field-value'>
-                        <div id='txtCitas_FechaFAct'></div>
-                    </div>
+                    <div class="editor_personalizado" id='txtCitas_FechaFAct'></div>
                 </div>
             </div>
 
             <div class="col-md-6">
                 <div class='dx-field'>
-                    <div class='dx-field-label'>Clasificación:</div>
-                    <div class='dx-field-value'>
-                        <div id='txtCitas_ClasificarAct'></div>
-                    </div>
+                    <div class="editor_personalizado" id='txtCitas_ClasificarAct'></div>
                 </div>
 
                 <div class='dx-field'>
-                    <div class='dx-field-label'>Estado:</div>
-                    <div class='dx-field-value'>
-                        <div id='txtCitas_EstadoAct'></div>
-                    </div>
+                    <div class="editor_personalizado" id='txtCitas_EstadoAct'></div>
                 </div>
 
                 <div class='dx-field'>
-                    <div class='dx-field-label'>Recurso:</div>
-                    <div class='dx-field-value'>
-                        <div id='txtCitas_RecursoAct'></div>
-                    </div>
+                    <div class="editor_personalizado" id='txtCitas_RecursoAct'></div>
                 </div>
 
                 <div class='dx-field'>
-                    <div id='txtCitas_AllDayAct'></div>
+                    <div class="editor_personalizado" id='txtCitas_AllDayAct'></div>
                 </div>
 
                 <div class='dx-field'>
-                    <div id='txtCitas_RecordarAct'></div>
+                    <div class="editor_personalizado" id='txtCitas_RecordarAct'></div>
                 </div>
 
                 <div class='dx-field'>
-                    <div class='dx-field-label' id="Act_HoraI">Hora Inicio:</div>
-                    <div class='dx-field-value'>
-                        <div id='txtCitas_HoraIAct'></div>
-                    </div>
+                    <div class="editor_personalizado" id='txtCitas_HoraIAct'></div>
                 </div>
 
                 <div class='dx-field'>
-                    <div class='dx-field-label' id="Act_HoraF">Hora Fin:</div>
-                    <div class='dx-field-value'>
-                        <div id='txtCitas_HoraFAct'></div>
-                    </div>
+                    <div class="editor_personalizado" id='txtCitas_HoraFAct'></div>
                 </div>
             </div>
 
@@ -461,8 +375,7 @@
         <div class="row">
             <div class="col-12">
                 <div>
-                    <div style="padding: 5px; font-weight: bold">Observaciones:</div>
-                    <div id='txtCitas_ObservacionesAct'></div>
+                    <div class="editor_personalizado" id='txtCitas_ObservacionesAct'></div>
                 </div>
             </div>
         </div>
@@ -471,7 +384,7 @@
 
         <div class="row mt-3">
             <div class="col-12">
-                <div class="row flex-nowrap justify-content-end pr-2">
+                <div class="row flex-nowrap justify-content-end pr-2" style="margin-top: -19px;">
                     <div id="BtnGuardarCitasAct"></div>
                     <div class="BtnCancelarCitas ml-2"></div>
                 </div>

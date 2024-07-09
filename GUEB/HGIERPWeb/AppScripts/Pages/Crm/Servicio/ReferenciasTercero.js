@@ -452,6 +452,7 @@ app.controller('GestionReferenciasTerceroController', function GestionReferencia
     CargarListaLookup("api/Terceros/Obtener?valida_permiso=false", "txtReferenciasTercero_StrTercero", "Terceros", "StrIdTercero", "StrNombre", codpermiso_ReferenciasTercero);
     $('#txtReferenciasTercero_StrTercero').dxLookup({
         tabIndex: codpermiso_ReferenciasTercero + '03',
+        label: 'Tercero',
         accessKey: 'ReferenciasTercero_StrTercero',
         dropDownOptions: {
             hideOnOutsideClick: true,
@@ -491,6 +492,7 @@ app.controller('GestionReferenciasTerceroController', function GestionReferencia
 
     $('#txtReferenciasTercero_StrCodLic').dxTextBox({
         tabIndex: codpermiso_ReferenciasTercero + '04',
+        label: 'Código Licencia',
         accessKey: 'ReferenciasTercero_StrCodLic',
         onValueChanged: function (data) {
             // Obtener valor campo
@@ -500,6 +502,7 @@ app.controller('GestionReferenciasTerceroController', function GestionReferencia
 
     $('#txtReferenciasTercero_IntDocumento').dxNumberBox({
         tabIndex: codpermiso_ReferenciasTercero + '05',
+        label: 'Documento',
         accessKey: 'ReferenciasTercero_IntDocumento',
         onValueChanged: function (data) {
             // Obtener valor campo
@@ -510,6 +513,7 @@ app.controller('GestionReferenciasTerceroController', function GestionReferencia
     CargarListaLookup("api/Referencias/ObtenerLista?valida_permiso=false", "txtReferenciasTercero_StrReferencia", "Referencias", "StrIdReferencia", "StrDescripcion", codpermiso_ReferenciasTercero);
     $('#txtReferenciasTercero_StrReferencia').dxLookup({
         tabIndex: codpermiso_ReferenciasTercero + '06',
+        label: 'Referencia',
         accessKey: 'ReferenciasTercero_StrReferencia',
         dropDownOptions: {
             hideOnOutsideClick: true,
@@ -550,6 +554,7 @@ app.controller('GestionReferenciasTerceroController', function GestionReferencia
     CargarListaLookup("api/Productos/Obtener?valida_permiso=false", "txtReferenciasTercero_StrProducto", "Productos", "StrIdProducto", "StrDescripcion", codpermiso_ReferenciasTercero);
     $('#txtReferenciasTercero_StrProducto').dxLookup({
         tabIndex: codpermiso_ReferenciasTercero + '07',
+        label: 'Producto',
         accessKey: 'ReferenciasTercero_StrProducto',
         dropDownOptions: {
             hideOnOutsideClick: true,
@@ -590,6 +595,7 @@ app.controller('GestionReferenciasTerceroController', function GestionReferencia
     CargarListaLookup("api/Vendedores/ObtenerListaActivos", "txtReferenciasTercero_StrVendedor", "Vendedores", "StrIdVendedor", "StrNombre", codpermiso_ReferenciasTercero);
     $('#txtReferenciasTercero_StrVendedor').dxLookup({
         tabIndex: codpermiso_ReferenciasTercero + '08',
+        label: 'Vendedor',
         accessKey: 'ReferenciasTercero_StrVendedor',
         dropDownOptions: {
             hideOnOutsideClick: true,
@@ -630,6 +636,7 @@ app.controller('GestionReferenciasTerceroController', function GestionReferencia
     CargarListaLookup("api/Terceros/Obtener?valida_permiso=false", "txtReferenciasTercero_StrVendedorExterno", "Terceros", "StrIdTercero", "StrNombre", codpermiso_ReferenciasTercero);
     $('#txtReferenciasTercero_StrVendedorExterno').dxLookup({
         tabIndex: codpermiso_ReferenciasTercero + '09',
+        label: 'Vendedor Externo',
         accessKey: 'ReferenciasTercero_StrVendedorExterno',
         dropDownOptions: {
             hideOnOutsideClick: true,
@@ -669,6 +676,7 @@ app.controller('GestionReferenciasTerceroController', function GestionReferencia
 
     $('#txtReferenciasTercero_IntCantidad').dxNumberBox({
         tabIndex: codpermiso_ReferenciasTercero + '10',
+        label: 'Cantidad',
         accessKey: 'ReferenciasTercero_IntCantidad',
         min: 0,
         onValueChanged: function (data) {
@@ -679,6 +687,7 @@ app.controller('GestionReferenciasTerceroController', function GestionReferencia
 
     $('#txtReferenciasTercero_IntPorcentaje').dxNumberBox({
         tabIndex: codpermiso_ReferenciasTercero + '11',
+        label: 'Porcentaje',
         accessKey: 'ReferenciasTercero_IntPorcentaje',
         min: 0,
         format: {
@@ -693,6 +702,7 @@ app.controller('GestionReferenciasTerceroController', function GestionReferencia
 
     $('#txtReferenciasTercero_IntMes').dxNumberBox({
         tabIndex: codpermiso_ReferenciasTercero + '12',
+        label: 'Meses',
         min: 0,
         accessKey: 'ReferenciasTercero_IntMes',
         onValueChanged: function (data) {
@@ -714,6 +724,7 @@ app.controller('GestionReferenciasTerceroController', function GestionReferencia
 
     $('#txtReferenciasTercero_DatFechaI').dxDateBox({
         tabIndex: codpermiso_ReferenciasTercero + '14',
+        label: 'Inicia',
         accessKey: 'ReferenciasTercero_DatFechaI',
         dataType: "date",
         displayFormat: "yyyy-MM-dd",
@@ -725,6 +736,7 @@ app.controller('GestionReferenciasTerceroController', function GestionReferencia
 
     $('#txtReferenciasTercero_DatFechaF').dxDateBox({
         tabIndex: codpermiso_ReferenciasTercero + '15',
+        label: 'Termina',
         accessKey: 'ReferenciasTercero_DatFechaF',
         dataType: "date",
         displayFormat: "yyyy-MM-dd",
@@ -737,6 +749,7 @@ app.controller('GestionReferenciasTerceroController', function GestionReferencia
 
     $('#txtReferenciasTercero_StrComentario').dxTextArea({
         tabIndex: codpermiso_ReferenciasTercero + '16',
+        label: 'Observaciones',
         accessKey: 'ReferenciasTercero_StrComentario',
         height: 70,
         onValueChanged: function (data) {
