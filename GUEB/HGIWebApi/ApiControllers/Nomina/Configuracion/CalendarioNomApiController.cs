@@ -1,5 +1,6 @@
 ﻿using DevExtreme.AspNet.Mvc;
 using HGICtrlNomina.Configuracion;
+using HGICtrlNomina.Maestros;
 using HGICtrlUtilidades;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
@@ -175,7 +176,8 @@ namespace HGIWebApi.ApiControllers.Nomina.Configuracion
 						Datos = datos.Select(d => new
 						{
 
-							d.IntEmpresa,
+                            IdCalendarioNom = string.Format("{0}-{1}", d.IntAno, d.IntPeriodo),
+                            d.IntEmpresa,
 							d.IntAno,
 							d.IntPeriodo,
 							d.DatFechaInicial,
@@ -187,9 +189,8 @@ namespace HGIWebApi.ApiControllers.Nomina.Configuracion
 							d.IntFestivos,
 							StrTexto1 = (!string.IsNullOrEmpty(d.StrTexto1)) ? d.StrTexto1 : "",
 							d.IntNovedadesP,
-							d.IdSeguridad
 
-						})
+                        })
 					};
 				}
 				else
@@ -386,7 +387,8 @@ namespace HGIWebApi.ApiControllers.Nomina.Configuracion
 					Datos = new
 					{
 
-						TblCalendarioNom.IntEmpresa,
+                        IdCalendarioNom = string.Format("{0}-{1}", datos.IntAno, datos.IntPeriodo),
+                        TblCalendarioNom.IntEmpresa,
 						TblCalendarioNom.IntAno,
 						TblCalendarioNom.IntPeriodo,
 						TblCalendarioNom.DatFechaInicial,
@@ -398,9 +400,8 @@ namespace HGIWebApi.ApiControllers.Nomina.Configuracion
 						TblCalendarioNom.IntFestivos,
 						StrTexto1 = (!string.IsNullOrEmpty(TblCalendarioNom.StrTexto1)) ? TblCalendarioNom.StrTexto1 : "",
 						TblCalendarioNom.IntNovedadesP,
-						TblCalendarioNom.IdSeguridad
 
-					}
+                    }
 				};
 				//Respuesta correcta
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
@@ -461,9 +462,9 @@ namespace HGIWebApi.ApiControllers.Nomina.Configuracion
 						datos.IntFestivos,
 						StrTexto1 = (!string.IsNullOrEmpty(datos.StrTexto1)) ? datos.StrTexto1 : "",
 						datos.IntNovedadesP,
-						datos.IdSeguridad
+						IdCalendarioNom = string.Format("{0}-{1}", datos.IntAno, datos.IntPeriodo),
 
-					}
+                    }
 				};
 
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
@@ -497,6 +498,15 @@ namespace HGIWebApi.ApiControllers.Nomina.Configuracion
 
 				TblCalendarioNom datos = _objeto.Consultar(IntAno, IntPeriodo);
 
+                Ctrl_Festivos _ctrlFestivos = new Ctrl_Festivos(auth);
+
+                List<TblFestivos> festivosRelacionados = _ctrlFestivos.ConsultarFestivoEntreFechas((DateTime)datos.DatFechaInicial, (DateTime)datos.DatFechaFinal);
+
+                foreach (var Festivo in festivosRelacionados)
+                {
+                    _ctrlFestivos.EliminarRelacionados(Festivo);   
+                }
+
 				datos = _objeto.Eliminar(datos);
 
 				var resultado = new
@@ -506,7 +516,9 @@ namespace HGIWebApi.ApiControllers.Nomina.Configuracion
 					auth.App_Opcion_Usuario.Eliminar,
 					Datos = new
 					{
-						datos.IntEmpresa,
+
+                        IdCalendarioNom = string.Format("{0}-{1}", datos.IntAno, datos.IntPeriodo),
+                        datos.IntEmpresa,
 						datos.IntAno,
 						datos.IntPeriodo,
 						datos.DatFechaInicial,
@@ -517,10 +529,9 @@ namespace HGIWebApi.ApiControllers.Nomina.Configuracion
 						datos.IntDias,
 						datos.IntFestivos,
 						StrTexto1 = (!string.IsNullOrEmpty(datos.StrTexto1)) ? datos.StrTexto1 : "",
-						datos.IntNovedadesP,
-						datos.IdSeguridad
+						datos.IntNovedadesP,                       
 
-					}
+                    }
 				};
 
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);

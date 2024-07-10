@@ -61,9 +61,6 @@ namespace HGICtrlGeneral.Configuracion
                     }
                 }
 
-				
-					
-
 				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
 			}
 

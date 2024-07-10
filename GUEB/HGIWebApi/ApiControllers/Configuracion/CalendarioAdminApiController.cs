@@ -1,5 +1,6 @@
 ﻿using DevExtreme.AspNet.Mvc;
 using HGICtrlGeneral.Configuracion;
+using HGICtrlNomina.Maestros;
 using HGICtrlUtilidades;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
@@ -382,10 +383,10 @@ namespace HGIWebApi.ApiControllers.Configuracion
 			}
 		}
 
-		#endregion
+        #endregion
 
-
-		[JwtAuthentication]
+        #region Insertar
+        [JwtAuthentication]
 		[HttpPost]
 		[Route("api/CalendarioAdmin/Insertar")]
 		public HttpResponseMessage Insertar(TblCalendarioAdm TblCalendarioAdm)
@@ -450,9 +451,10 @@ namespace HGIWebApi.ApiControllers.Configuracion
 			}
 
 		}
+        #endregion
 
-
-		[JwtAuthentication]
+        #region Actualizar
+        [JwtAuthentication]
 		[HttpPut]
 		[Route("api/CalendarioAdmin/Actualizar")]
 		public HttpResponseMessage Actualizar(TblCalendarioAdm TblCalendarioAdm, short anyo, short periodo)
@@ -504,9 +506,10 @@ namespace HGIWebApi.ApiControllers.Configuracion
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
 		}
+        #endregion
 
-
-		[JwtAuthentication]
+        #region Eliminar
+        [JwtAuthentication]
 		[HttpDelete]
 		[Route("api/CalendarioAdmin/Eliminar")]
 		public HttpResponseMessage Eliminar(short IntAno, short IntPeriodo)
@@ -521,7 +524,16 @@ namespace HGIWebApi.ApiControllers.Configuracion
 
 				TblCalendarioAdm datos = _objeto.Consultar(IntAno, IntPeriodo);
 
-				datos = _objeto.Eliminar(datos);
+                Ctrl_Festivos _ctrlFestivos = new Ctrl_Festivos(auth);
+
+                List<TblFestivos> festivosRelacionados = _ctrlFestivos.ConsultarFestivoEntreFechas((DateTime)datos.DatFechaInicial, (DateTime)datos.DatFechaFinal);
+
+                foreach (var Festivo in festivosRelacionados)
+                {
+                    _ctrlFestivos.EliminarRelacionados(Festivo);
+                }
+
+                datos = _objeto.Eliminar(datos);
 
 				var resultado = new
 				{
@@ -561,7 +573,7 @@ namespace HGIWebApi.ApiControllers.Configuracion
 			}
 
 		}
+        #endregion
 
-
-	}
+    }
 }

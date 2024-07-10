@@ -3,6 +3,7 @@ using HGIData.ControllerSql;
 using HGIData.Modelo;
 using System;
 using System.Collections.Generic;
+using System.Data.SqlClient;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -153,7 +154,73 @@ namespace HGICtrlNomina.Maestros
             return objeto_retorno;
         }
 
+        /// <summary>
+        /// Actualiza un registro existente en TblEventosAlerta
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <returns>objeto_retorno</returns>
+        public TblFestivos Actualizar(TblFestivos objeto)
+        {
+            TblFestivos objeto_retorno = null;
+
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
+
+                //Se crea lista de parametros
+                List<SqlParameter> sql_parametros = new List<SqlParameter>()
+                {
+                    new SqlParameter("@IdSeguridad", objeto.IdSeguridad),
+                    new SqlParameter("@DatFecha", objeto.DatFecha),
+                    new SqlParameter("@StrDescripcion", objeto.StrDescripcion),
+
+                };
+
+                string sql_script = string.Format("UPDATE TblFestivos set ")
+                + "DatFecha = @DatFecha, "
+                + "StrDescripcion = @StrDescripcion "
+                + "WHERE IdSeguridad = @IdSeguridad";
+
+                var datos = context.Database.ExecuteSqlCommand(sql_script, sql_parametros.ToArray());
+
+            }
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
+
+            return objeto_retorno;
+        }
+
         #endregion 
+
+        #region Eliminar relacionados
+        /// <summary>
+		/// Elimina un registro en TblFestivos
+		/// </summary>
+		/// <param name="objeto">datos del objeto</param>
+		/// <returns>objeto_retorno</returns>
+		public TblFestivos EliminarRelacionados(TblFestivos objeto)
+        {
+            TblFestivos objeto_retorno = null;
+
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
+
+                this.Delete(objeto);
+                objeto_retorno = objeto;
+            }
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
+
+            return objeto_retorno;
+        }
+        #endregion
 
         #region Eliminar
         /// <summary>

@@ -3,11 +3,13 @@ using HGICtrlUtilidades;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
 using HGIWebApi.Properties;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
+using System.Net.Http.Formatting;
 using System.Web.Http;
 using WebApi.Jwt.Filters;
 
@@ -16,7 +18,30 @@ namespace HGIWebApi.ApiControllers.Nomina.Configuracion
     public class FestivosApiController : ApiController
     {
 
-        private string CodigoOpcion = CodigosPermisos.CalendarioNom;
+        private string CodigoOpcion = CodigosPermisos.Calendario;
+
+        #region Actualizar Permisos
+        private void ActualizarPermisoAplicacion()
+        {
+            int aplicacion = ValidacionesToken.ObtenerAplicacion(User);
+
+            switch (aplicacion)
+            {
+                case 24:
+                    CodigoOpcion = CodigosPermisos.ConCalendario;//Permiso Contable
+                    break;
+                case 25:
+                    CodigoOpcion = CodigosPermisos.CalendarioNom;//Permiso Nómina
+                    break;
+                case 26:
+                    CodigoOpcion = CodigosPermisos.PosCalendario;//Permiso POS
+                    break;
+                default:
+                    CodigoOpcion = CodigosPermisos.Calendario; //Permiso administrativo
+                    break;
+            }
+        }
+        #endregion
 
         #region Consultar
         // GET: api/Festivo
@@ -27,6 +52,8 @@ namespace HGIWebApi.ApiControllers.Nomina.Configuracion
         {
             try
             {
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
                 Ctrl_Festivos _Festivo = new Ctrl_Festivos(auth);
@@ -87,6 +114,8 @@ namespace HGIWebApi.ApiControllers.Nomina.Configuracion
         {
             try
             {
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
 
                 Ctrl_Festivos _Festivo = new Ctrl_Festivos(auth);
@@ -98,7 +127,8 @@ namespace HGIWebApi.ApiControllers.Nomina.Configuracion
                 resultado = Festivo.Select(Festivos => new
                 {
                     Festivos.IdSeguridad,
-                    Festivos.DatFecha
+                    Festivos.DatFecha,
+                    Festivos.StrDescripcion
 
                 });
 
@@ -132,6 +162,8 @@ namespace HGIWebApi.ApiControllers.Nomina.Configuracion
         {
             try
             {
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
                 Ctrl_Festivos _Festivos = new Ctrl_Festivos(auth);
@@ -178,6 +210,8 @@ namespace HGIWebApi.ApiControllers.Nomina.Configuracion
 
             try
             {
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
                 Ctrl_Festivos _Festivos = new Ctrl_Festivos(auth);
@@ -195,12 +229,52 @@ namespace HGIWebApi.ApiControllers.Nomina.Configuracion
                     Datos = new
                     {
                         TblFestivos.IdSeguridad,
-                        TblFestivos.DatFecha
+                        TblFestivos.DatFecha,
+                        TblFestivos.StrDescripcion
 
                     }
                 };
                 //Respuesta correcta
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+
+        [JwtAuthentication]
+        [HttpPost]
+        [Route("api/Festivos/InsertarGrid")]
+        public HttpResponseMessage Insertar(FormDataCollection form)
+        {
+
+            try
+            {
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
+
+                Ctrl_Festivos _ctrl = new Ctrl_Festivos(auth);
+
+                var values = form.Get("values");
+
+                var newRegistro = new TblFestivos();
+
+                JsonConvert.PopulateObject(values, newRegistro);
+
+                //Guardamos registro
+                _ctrl.Insertar(newRegistro);
+
+                //Respuesta correcta
+                return Request.CreateResponse(HttpStatusCode.OK);
             }
             catch (ExcepcionHgi e)
             {
@@ -224,6 +298,8 @@ namespace HGIWebApi.ApiControllers.Nomina.Configuracion
         {
             try
             {
+
+                ActualizarPermisoAplicacion();
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
 
@@ -259,6 +335,48 @@ namespace HGIWebApi.ApiControllers.Nomina.Configuracion
             }
 
         }
+
+        [JwtAuthentication]
+        [HttpPut]
+        [Route("api/Festivos/ActualizarNew")]
+        public HttpResponseMessage ActualizarNew(FormDataCollection form)
+        {
+            try
+            {
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+
+                Guid key = Guid.Parse(form.Get("key"));
+                var values = form.Get("values");
+
+                Ctrl_Festivos _ctrl = new Ctrl_Festivos(auth);
+
+                var registro = _ctrl.Consultar(key);
+
+                if (registro == null)
+                {
+                    throw new ApplicationException("No se encontro registro: " + key);
+                }
+
+                JsonConvert.PopulateObject(values, registro);
+
+                _ctrl.Actualizar(registro);
+
+                return Request.CreateResponse(HttpStatusCode.OK);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
         #endregion
 
         #region Eliminar
@@ -269,6 +387,7 @@ namespace HGIWebApi.ApiControllers.Nomina.Configuracion
         {
             try
             {
+                ActualizarPermisoAplicacion();
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
 
@@ -293,6 +412,39 @@ namespace HGIWebApi.ApiControllers.Nomina.Configuracion
                 };
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+
+        [JwtAuthentication]
+        [HttpDelete]
+        [Route("api/Festivos/EliminarGrid")]
+        //VERIFICAR EL TIPO DE VARIABLE DEL PARAMETRO
+        public HttpResponseMessage EliminarGrid(FormDataCollection form)
+        {
+            try
+            {
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
+
+                Ctrl_Festivos _ctrl = new Ctrl_Festivos(auth);
+
+                var key = Guid.Parse(form.Get("key"));
+
+                _ctrl.Eliminar(key);
+
+                return Request.CreateResponse(HttpStatusCode.OK);
             }
             catch (ExcepcionHgi e)
             {

@@ -125,7 +125,7 @@ namespace HGICtrlCrm
 		}
         #endregion
 
-        #region Eliminar relaiconados
+        #region Eliminar relacionados
         /// <summary>
 		/// Elimina un registro en TblCajas
 		/// </summary>

@@ -44,7 +44,7 @@ namespace HGICtrlNomina.Configuracion
 		/// <returns>objeto</returns>
 		public List<TblCalendarioNom> Consultar(short anyo)
 		{
-			if (anyo == 0)
+			if (anyo == null || anyo == 0)
 				throw new ApplicationException("No se encontró el año.");
 
 			var datos = (from item in context.TblCalendarioNom
