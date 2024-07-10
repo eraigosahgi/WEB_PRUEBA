@@ -133,7 +133,7 @@ app.controller('POSRInventariosController', function POSRInventariosController($
             },
             pager: {
                 showPageSizeSelector: true,
-                allowedPageSizes: [100, 200, 1000],
+                allowedPageSizes: [20, 50, 100],
                 showInfo: true
             },
             onToolbarPreparing: function (e) {
@@ -717,7 +717,7 @@ app.controller('POSRInventariosController', function POSRInventariosController($
                     },
                     pager: {
                         showPageSizeSelector: true,
-                        allowedPageSizes: [100, 200, 1000],
+                        allowedPageSizes: [20, 50, 100],
                         showInfo: true
                     },
                     onToolbarPreparing: function (e) {
@@ -890,7 +890,7 @@ app.controller('POSRInventariosController', function POSRInventariosController($
             },
             pager: {
                 showPageSizeSelector: true,
-                allowedPageSizes: [100, 200, 1000],
+                allowedPageSizes: [20, 50, 100],
                 showInfo: true
             },
             onToolbarPreparing: function (e) {
