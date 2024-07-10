@@ -634,9 +634,9 @@ namespace HGIWebApi.ApiControllers.Reportes
                     FworkHgi.Cl_EjecutarSQL ctrl_datos = new FworkHgi.Cl_EjecutarSQL();
 
                     DataTable result = new DataTable();
-					ObjVariablesGlobales obj_variables_globales = null;
+                    ObjVariablesGlobales obj_variables_globales = null;
 
-					result = ctrl_datos.SelectSql(sql, ref obj_variables_globales);
+                    result = ctrl_datos.SelectSql(sql, ref obj_variables_globales);
 
                     if (visor_gerencial)
                     {
@@ -1005,6 +1005,7 @@ namespace HGIWebApi.ApiControllers.Reportes
         {
             public string type { get; set; }
             public int precision { get; set; }
+            public string format { get; set; }
         }
 
 
@@ -1567,6 +1568,7 @@ namespace HGIWebApi.ApiControllers.Reportes
                     f = new formato();
                     f.type = "date";
                     f.precision = 0;
+                    f.format = "yyyy-MM-dd";
                     return f;
 
                 default:
@@ -1730,7 +1732,7 @@ namespace HGIWebApi.ApiControllers.Reportes
                                 sortedTasks[i].IntOrden--;
                             };
                         }
-                        
+
                     }
                     else
                     {
@@ -1754,7 +1756,7 @@ namespace HGIWebApi.ApiControllers.Reportes
                     campo.IntOrden = newOrderIndex;
 
                 }
-                    ctrl.Actualizar(campo);
+                ctrl.Actualizar(campo);
                 //************************************************************************************
 
                 //Respuesta exitosa
@@ -1793,7 +1795,7 @@ namespace HGIWebApi.ApiControllers.Reportes
                     ctrl.Actualizar(item);
                     contador++;
                 }
-                
+
 
                 //Respuesta exitosa
                 return Request.CreateResponse(HttpStatusCode.OK, "");
@@ -1947,6 +1949,14 @@ namespace HGIWebApi.ApiControllers.Reportes
                     if (item.StrTipo == "price" || item.StrTipo == "currency" || item.StrTipo == "number" || item.StrTipo == "percent")
                     {
                         campo.format = ObtenerFormatoSegunTipo(item.StrTipo);
+                    }
+                    else
+                    {
+                        if (item.StrTipo == "date")
+                        {
+                            var d = ObtenerFormatoSegunTipo(item.StrTipo);
+                            campo.format = d.format;
+                        }
                     }
 
                     if (item.IntTipoCalculo > 0)
