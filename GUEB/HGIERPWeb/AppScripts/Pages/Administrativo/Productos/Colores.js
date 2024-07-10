@@ -7,7 +7,7 @@ var Editar = false;
 var Eliminar = false;
 var CodigoColoresGlobal;
 //MODIFICAR CODIGO DE PERMISO SEGUN EL CASO
-var codpermiso_Colores = "1011901";
+var codpermiso_Colores = "23101110";
 
 Colores_Storage = [];
 AlmacenColores = new DevExpress.data.ArrayStore({
@@ -121,7 +121,7 @@ app.controller('ConsultaColoresController', function ConsultaColoresController($
             columns: [
 			    {
 			        caption: "Gestión",
-			        width: 51,
+			        width: 100,
 			        showInColumnChooser: false,
 			        allowExporting: false,
 			        cellTemplate: function (container, options) {
@@ -129,9 +129,24 @@ app.controller('ConsultaColoresController', function ConsultaColoresController($
 			            Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
 			            Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
 
-			            $("<div>")
+			            $("<div style='text-align: center;'>")
+                            .append(
+                                    $("<a style='color:#0f0f0f; scale: 1.2; padding: 0px 10px 0px 0px; display: inline-block; text-decoration: none;  margin-right:10px; visibility:visibility'  title='Ver' class='dx-link dx-link-edit dx-icon-info'></a>&nbsp;&nbsp; ").dxButton({
+                                        elementAttr: { title: "Ver" },
+                                        onClick: function () {
+                                            ColoresIrAGestion();
+                                            var data = {
+                                                StrIdColor: options.data.StrIdColor,
+                                                StrDescripcion: options.data.StrDescripcion,
+                                                Color: options.data.Color,
+                                                IntOrden: options.data.IntOrden
+                                            };
+                                            $rootScope.editarColores(data, true);
+                                        }
+                                    }).removeClass("dx-button dx-button-normal dx-widget")
+                            )
 						    .append(
-							    $("<a style='display: inline-block; text-decoration: none;  margin-right:10px; text-decoration: none; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+							    $("<a style='display: inline-block; scale: 1.2; padding: 0px 10px 0px 0px; text-decoration: none;  margin-right:10px; text-decoration: none; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
 							        elementAttr: { title: "Editar" },
 							        onClick: function () {
 							            ColoresIrAGestion();
@@ -140,8 +155,7 @@ app.controller('ConsultaColoresController', function ConsultaColoresController($
 							    }).removeClass("dx-button dx-button-normal dx-widget")
 					    )
 					    .append(
-							    $("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
-							        elementAttr: { title: "Eliminar" },
+							    $("<a style='color:red; scale: 1.2; display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
 							        elementAttr: { title: "Eliminar" },
 							        onClick: function () {
 							            //Eliminar
@@ -592,13 +606,19 @@ app.controller('GestionColoresController', function GestionColoresController($sc
     }
 
     //Editar
-    $rootScope.editarColores = function (data) {
+    $rootScope.editarColores = function (data, solo_ver) {
+
+        //Se agrega este proceso para validar si el usuario le dio ver o editar
+        if (solo_ver == undefined) {
+            solo_ver = false;
+        }
+
         CodigoColoresGlobal = data.StrIdColor;
         //MODIFICAR EL SEGUNDO PARAMETRO SEGUN SEA EL CASO (BLOQUEO)
-        Set_Colores_StrIdColor(data.StrIdColor, true);
-        Set_Colores_StrDescripcion(data.StrDescripcion, false);
-        Set_Colores_Color(data.Color, false);
-        Set_Colores_IntOrden(data.IntOrden, false);
+        Set_Colores_StrIdColor(data.StrIdColor, solo_ver);
+        Set_Colores_StrDescripcion(data.StrDescripcion, solo_ver);
+        Set_Colores_Color(data.Color, solo_ver);
+        Set_Colores_IntOrden(data.IntOrden, solo_ver);
 
 
         Proceso = "Editar";
@@ -606,6 +626,10 @@ app.controller('GestionColoresController', function GestionColoresController($sc
         //MODIFICAR "CONTROLADOR_CAMPO" por el campo siguiente que debe tener el focus al editar
         $('input[accesskey="Colores_StrDescripcion"]').attr('id', 'Colores_StrDescripcion');
         $('#Colores_StrDescripcion').focus();
+
+        $("#BtnGuardarColor").dxButton({
+            visible: !solo_ver//Se agrega este proceso para validar si el usuario le dio ver o editar
+        });
 
     }
 
