@@ -52,7 +52,11 @@ app.controller('ConsultaReferenciasTerceroController', function ConsultaReferenc
 
     function Maestro_ReferenciasTercero_Obtener(Tercero, vigentes) {
 
-        $("#gridReferenciasTercero").dxDataGrid({ });       
+        $("#gridReferenciasTercero").dxDataGrid({
+            loadPanel: {
+                enabled: false,
+            },
+        });
 
         ReferenciasTercero_Storage = [];
         AlmacenReferenciasTercero = new DevExpress.data.ArrayStore({
@@ -63,10 +67,8 @@ app.controller('ConsultaReferenciasTerceroController', function ConsultaReferenc
             },
         });
 
-        $('#wait').show();
-        SrvReferenciasTercero.ObtenerPorTercero(Tercero, vigentes).then(function (response) {
+        SrvReferenciasTercero.ObtenerPorTercero(Tercero, vigentes).then(function (response) {              
             $rootScope.consultarReferenciasTercero(response);
-            $('#wait').hide();
         });
 
     }
@@ -74,6 +76,8 @@ app.controller('ConsultaReferenciasTerceroController', function ConsultaReferenc
     $scope.CodigoReferenciasTercero;
     //Consultar ReferenciasTercero
     $rootScope.consultarReferenciasTercero = function (data) {
+
+        $('#wait').show();
 
         if (Datos_RefTercero_Tercero == undefined || Datos_RefTercero_Tercero == '') {
             AgregarRefTercero = false;
@@ -131,7 +135,9 @@ app.controller('ConsultaReferenciasTerceroController', function ConsultaReferenc
             loadPanel: {
                 enabled: false,
             },
-            onContentReady: function (e) { },
+            onContentReady: function (e) {
+                $('#wait').hide();
+            },
             onToolbarPreparing: function (e) {
                 var dataGrid = e.component;
 
@@ -200,23 +206,23 @@ app.controller('ConsultaReferenciasTerceroController', function ConsultaReferenc
 						    .appendTo(container);
 			        }
 			    },
-				{
-				    caption: 'Empresa',
-				    dataField: 'IntEmpresa',
-				    lookup: {
-				        dataSource: DevExpress.data.AspNet.createStore({
-				            key: 'IntIdEmpresa',
-				            loadUrl: `${sessionStorage.getItem("RutaServicios")}api/Empresas/ConsultarNew`,
-				            onBeforeSend(method, ajaxOptions) {
-				                ajaxOptions.headers = {
-				                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-				                };
-				            },
-				        }),
-				        valueExpr: 'IntIdEmpresa',
-				        displayExpr: 'StrEmpresa',
-				    }
-				},
+				//{
+				//    caption: 'Empresa',
+				//    dataField: 'IntEmpresa',
+				//    lookup: {
+				//        dataSource: DevExpress.data.AspNet.createStore({
+				//            key: 'IntIdEmpresa',
+				//            loadUrl: `${sessionStorage.getItem("RutaServicios")}api/Empresas/ConsultarNew`,
+				//            onBeforeSend(method, ajaxOptions) {
+				//                ajaxOptions.headers = {
+				//                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+				//                };
+				//            },
+				//        }),
+				//        valueExpr: 'IntIdEmpresa',
+				//        displayExpr: 'StrEmpresa',
+				//    }
+				//},
                 {
                     caption: 'Código Licencia',
                     dataField: 'StrCodLic'
@@ -296,33 +302,32 @@ app.controller('ConsultaReferenciasTerceroController', function ConsultaReferenc
                             return `${item.StrIdTercero} - ${item.StrNombre}`;
                         },
                     },
-                    visible: false
                 },
-                {
-                    caption: 'Tercero',
-                    dataField: 'StrTercero',
-                    lookup: {
-                        dataSource: DevExpress.data.AspNet.createStore({
-                            key: 'StrIdTercero',
-                            loadUrl: `${sessionStorage.getItem("RutaServicios")}api/Terceros/Obtener?valida_permiso=false`,
-                            loadParams: { select: "['StrIdTercero', 'StrNombre']" },
-                            onBeforeSend(method, ajaxOptions) {
-                                ajaxOptions.headers = {
-                                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-                                };
-                            },
-                        }),
-                        searchMode: "contains",
-                        searchExpr: ['StrIdTercero', 'StrNombre'],
-                        valueExpr: 'StrIdTercero',
-                        displayExpr: function (item) {
-                            if (!item) {
-                                return '';
-                            }
-                            return `${item.StrIdTercero} - ${item.StrNombre}`;
-                        },
-                    },
-                },
+                //{
+                //    caption: 'Tercero',
+                //    dataField: 'StrTercero',
+                //    lookup: {
+                //        dataSource: DevExpress.data.AspNet.createStore({
+                //            key: 'StrIdTercero',
+                //            loadUrl: `${sessionStorage.getItem("RutaServicios")}api/Terceros/Obtener?valida_permiso=false`,
+                //            loadParams: { select: "['StrIdTercero', 'StrNombre']" },
+                //            onBeforeSend(method, ajaxOptions) {
+                //                ajaxOptions.headers = {
+                //                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                //                };
+                //            },
+                //        }),
+                //        searchMode: "contains",
+                //        searchExpr: ['StrIdTercero', 'StrNombre'],
+                //        valueExpr: 'StrIdTercero',
+                //        displayExpr: function (item) {
+                //            if (!item) {
+                //                return '';
+                //            }
+                //            return `${item.StrIdTercero} - ${item.StrNombre}`;
+                //        },
+                //    },
+                //},
                 {
                     caption: 'Inicia',
                     dataField: 'DatFechaI',
