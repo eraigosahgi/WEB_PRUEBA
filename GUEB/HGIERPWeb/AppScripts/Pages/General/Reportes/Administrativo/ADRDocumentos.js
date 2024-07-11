@@ -1075,6 +1075,10 @@ app.controller('ADRDocumentosController', function ADRDocumentosController($scop
         });
     }
 
+    function groupCellTemplate(element, info) {
+        element.text(info.value);
+    }
+
     function ADRDocumentos_ConsultaDatos(datos, filtros_columnas) {
 
         var expandedRowKeys = [];
@@ -1283,6 +1287,11 @@ app.controller('ADRDocumentosController', function ADRDocumentosController($scop
                 //    }
                 //},
                 )
+            },
+            customizeColumns: function (columns) {                
+                columns.forEach(function (column) {
+                    column.groupCellTemplate = groupCellTemplate;
+                });
             },
             //columns: cargar_columnas
             //*************************************
