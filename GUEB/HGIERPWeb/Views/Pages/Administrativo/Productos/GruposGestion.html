@@ -1,27 +1,40 @@
-﻿<div class="demo-container" ng-app="app" ng-controller="GestionGruposController">
+﻿<style>
+    .dx-editor-outlined.dx-texteditor-with-label.dx-invalid .dx-texteditor-label .dx-label span,
+    .dx-editor-outlined.dx-texteditor-with-label .dx-texteditor-label .dx-label span,
+    .dx-editor-outlined.dx-texteditor-with-label .dx-texteditor-label .dx-label span {
+        font-size: 12px !important;
+        margin-top: -2px !important;
+        top: -2px !important;
+        color: black !important;
+    }
+
+    .editor_personalizado {
+        height: 28px;
+        margin-bottom: 10px;
+    }
+</style>
+
+<div class="demo-container" ng-app="app" ng-controller="GestionGruposController">
 
     <form id="frmGrupos">
         <div class="card">
             <div class="dx-fieldset">
-                <div class="dx-field">
-                    <div class="dx-field-label">Código</div>
-                    <div class="dx-field-value">
-                        <div id="txtIdGrupo"></div>
-                    </div>
-                </div>
-                <div class="dx-field">
-                    <div class="dx-field-label">Descripción</div>
-                    <div class="dx-field-value">
-                        <div id="txtGrupo_Descripcion"></div>
-                    </div>
-                </div>
+                <div class="row">
 
-                <div id="summary_Grupos"></div>
-                <div class="dx-field">
-                    <div class="col-md-12 text-right" style="z-index: 9; margin-top:20px;">
+                    <div class="col-md-4">
+                        <div class="editor_personalizado" id="txtIdGrupo"></div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="editor_personalizado" id="txtGrupo_Descripcion"></div>
+                    </div>
+
+                    <div id="summary_Grupos"></div>
+                    <div class="col-md-4 text-right" style="z-index: 9; margin-top:20px; display: flex; gap: 5px; flex-wrap: wrap-reverse; justify-content: flex-end;">
                         <div id="BtnCancelarGrupos" onclick="cerrarModal('modal_Grupos');"></div>
                         <div id="BtnGuardarGrupos"></div>
                     </div>
+
                 </div>
             </div>
         </div>

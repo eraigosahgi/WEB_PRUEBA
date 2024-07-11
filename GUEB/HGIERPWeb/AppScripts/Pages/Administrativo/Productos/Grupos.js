@@ -277,6 +277,7 @@ app.controller('GestionGruposController', function GestionGruposController($scop
 
     $("#txtIdGrupo").dxTextBox({
         tabIndex: 23101120,
+        label: "Código",
         accessKey: "StrIdGrupo",
         onValueChanged: function (data) {
             DatosGrupo_StrIdGrupo = data.value;
@@ -303,6 +304,7 @@ app.controller('GestionGruposController', function GestionGruposController($scop
     $("#txtIdGrupo").focus();
     $("#txtGrupo_Descripcion").dxTextBox({
         tabIndex: 23101121,
+        label: "Descripción",
         name: "Descripcion",
         onValueChanged: function (data) {
             DatosGrupo_StrDescripcion = data.value;
