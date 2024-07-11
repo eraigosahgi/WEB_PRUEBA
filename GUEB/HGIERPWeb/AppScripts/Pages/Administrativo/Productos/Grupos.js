@@ -131,7 +131,7 @@ app.controller('ConsultaGruposController', function ConsultaGruposController($sc
                 columns: [
                 {
                     caption: "Gestión",
-                    width: "auto",
+                    width: 100,
                     showInColumnChooser: false,
                     cellTemplate: function (container, options) {
 
@@ -140,9 +140,23 @@ app.controller('ConsultaGruposController', function ConsultaGruposController($sc
                         Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
                         Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
 
-                        $("<div>")
+                        $("<div style='text-align: center;'>")
                             .append(
-                                $("<a style='display: inline-block; text-decoration: none;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+                                    $("<a style='color:#0f0f0f; scale: 1.2; padding: 0px 10px 0px 0px; display: inline-block; text-decoration: none;  margin-right:10px; visibility:visibility'  title='Ver' class='dx-link dx-link-edit dx-icon-info'></a>&nbsp;&nbsp; ").dxButton({
+                                        elementAttr: { title: "Ver" },
+                                        onClick: function () {
+                                            GruposIrAGestion();
+                                            var data =
+                                            {
+                                                StrIdGrupo: options.data.StrIdGrupo,
+                                                StrDescripcion: options.data.StrDescripcion
+                                            };
+                                            $rootScope.editarGrupo(data, true);
+                                        }
+                                    }).removeClass("dx-button dx-button-normal dx-widget")
+                            )
+                            .append(
+                                $("<a style='display: inline-block; scale: 1.2; padding: 0px 10px 0px 0px; text-decoration: none;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
                                     elementAttr: { title: "Editar" },
                                     onClick: function () {
                                         GruposIrAGestion();
@@ -157,7 +171,7 @@ app.controller('ConsultaGruposController', function ConsultaGruposController($sc
                                 }).removeClass("dx-button dx-button-normal dx-widget")
                         )
                         .append(
-                                $("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
+                                $("<a style='color:red; scale: 1.2; display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
                                     elementAttr: { title: "Eliminar" },
                                     onClick: function () {
                                         LoadSwalConfirm('error', 'Eliminar', '¿Desea eliminar el registro ' + options.data.StrIdGrupo + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarGrupo, options.data.StrIdGrupo);
@@ -173,12 +187,13 @@ app.controller('ConsultaGruposController', function ConsultaGruposController($sc
                     dataField: "StrIdGrupo",
                     caption: "Código",
                     dataType: "string",
-                    width: "20%",
+                    width: "50%",
                 },
                 {
                     caption: "Descripción",
                     dataField: "StrDescripcion",
-                    dataType: "string"
+                    dataType: "string",
+                    width: "50%",
                 }
                 ]
 
@@ -417,10 +432,14 @@ app.controller('GestionGruposController', function GestionGruposController($scop
     }
 
     //Editar
-    $rootScope.editarGrupo = function (data) {
+    $rootScope.editarGrupo = function (data, solo_ver) {
+        //Se agrega este proceso para validar si el usuario le dio ver o editar
+        if (solo_ver == undefined) {
+            solo_ver = false;
+        }
         CodigoGrupoGlobal = data.Grupo;
-        $("#txtIdGrupo").dxTextBox({ value: data.StrIdGrupo });
-        $("#txtGrupo_Descripcion").dxTextBox({ value: data.StrDescripcion });
+        $("#txtIdGrupo").dxTextBox({ value: data.StrIdGrupo, disabled: solo_ver });
+        $("#txtGrupo_Descripcion").dxTextBox({ value: data.StrDescripcion, disabled: solo_ver });
         Proceso = "Editar";
         //Deshabilitamos el control de cogido
         $("#txtIdGrupo").dxTextBox({ disabled: true });
@@ -428,6 +447,10 @@ app.controller('GestionGruposController', function GestionGruposController($scop
             //Enviamos el foco a la descripción del registro
             $('input[name="Descripcion"]').focus();
         }, 500);
+
+        $("#BtnGuardarGrupos").dxButton({
+            visible: !solo_ver//Se agrega este proceso para validar si el usuario le dio ver o editar
+        });
     }
 
     //Limpia la pantalla para crear nuevo registro
