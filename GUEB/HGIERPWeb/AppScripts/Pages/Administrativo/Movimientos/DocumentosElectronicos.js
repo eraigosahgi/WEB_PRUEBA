@@ -12,7 +12,6 @@ app.controller('DocumentosElectronicosConsultaController', function DocumentosEl
 
 
 	function cargarMensaje(data) {
-		console.log(data);
 		abrirModal("modal_Documentos_Electronico_Mensaje");
 		$("#lbl_documento_electronico_IdSeguridad").text(data.IdSeguridad);
 		$("#lbl_documento_electronico_NumeroDocumento").text(data.IntDocumento);
@@ -51,16 +50,14 @@ app.controller('DocumentosElectronicosConsultaController', function DocumentosEl
 	};
 
 
-	$scope.BtnEnvioDian = {
+	$("#BtnEnvioDian").dxButton({
 		text: "ENVIAR",
 		icon: "fieldchooser",
 		type: 'success',
 		onClick: function (e) {
 			EnviarDian();
-		}
-
-	};
-
+		},
+	});
 
 	$scope.TeclaEnterDocumentoElectronicoTransaccionesCtrl = function (codigo_transaccion) {
 		//Validamos que la transacción no este vacia para ir a buscar la configuración
@@ -77,7 +74,6 @@ app.controller('DocumentosElectronicosConsultaController', function DocumentosEl
 	//Obtener lista de documentos Pendientes por Enviar
 	function ObtenerPorTransaccion(codigo_transaccion) {
 		SrvDocumentosElectronicos.ObtenerPorTransaccion(codigo_transaccion).then(function (Documentos) {
-			console.log(Documentos);
 			//Documentos = Documentos.Datos;
 			$("#ListagridDocumentosElectronicos").dxDataGrid({
 				dataSource: Documentos,
@@ -214,7 +210,18 @@ app.controller('DocumentosElectronicosConsultaController', function DocumentosEl
 
 		if (list_doc_idSeguridad.length > 0 || list_doc_idSeguridad != undefined) {
 
+			$("#BtnEnvioDian").dxButton({
+				text: "ENVIANDO",
+				disabled: true
+			});
+
 			SrvDocumentosElectronicos.Enviar_FE(list_doc_idSeguridad, txt_hgi_Documentos_Electronicos_Transaccion).then(function (data) {
+
+				$("#BtnEnvioDian").dxButton({
+					text: "ENVIAR",
+					disabled: false
+				});
+
 				$("#ListagridDocumentosElectronicosRespuesta").dxDataGrid({
 					dataSource: data,
 					rowAlternationEnabled: true,
