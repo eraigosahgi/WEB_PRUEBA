@@ -627,7 +627,7 @@ app.controller('GestionColoresController', function GestionColoresController($sc
         $('input[accesskey="Colores_StrDescripcion"]').attr('id', 'Colores_StrDescripcion');
         $('#Colores_StrDescripcion').focus();
 
-        $("#BtnGuardarColor").dxButton({
+        $("#BtnGuardarColores").dxButton({
             visible: !solo_ver//Se agrega este proceso para validar si el usuario le dio ver o editar
         });
 

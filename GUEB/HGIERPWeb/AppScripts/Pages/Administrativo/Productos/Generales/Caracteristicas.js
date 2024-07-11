@@ -24,7 +24,7 @@ app.controller('ConsultaCaracteristicasController', function ConsultaCaracterist
         $("#gridCaracteristicas").dxDataGrid({});
         Caracteristicas_Storage = [];
         AlmacenCaracteristicas = new DevExpress.data.ArrayStore({
-            key: "StrIdCaracteristica",
+            key: "IdSeguridad",
             data: Caracteristicas_Storage,
             onPush: function (changes) {
                 $("#gridCaracteristicas").dxDataGrid("instance").refresh();
@@ -121,7 +121,7 @@ app.controller('ConsultaCaracteristicasController', function ConsultaCaracterist
             columns: [
 			    {
 			        caption: "Gestión",
-			        width: 51,
+			        width: 100,
 			        showInColumnChooser: false,
 			        allowExporting: false,
 			        cellTemplate: function (container, options) {
@@ -129,9 +129,26 @@ app.controller('ConsultaCaracteristicasController', function ConsultaCaracterist
 			            Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
 			            Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
 
-			            $("<div>")
+			            $("<div style='text-align: center;'>")
+                            .append(
+                                    $("<a style='color:#0f0f0f; scale: 1.2; padding: 0px 10px 0px 0px; display: inline-block; text-decoration: none;  margin-right:10px; visibility:visibility'  title='Ver' class='dx-link dx-link-edit dx-icon-info'></a>&nbsp;&nbsp; ").dxButton({
+                                        elementAttr: { title: "Ver" },
+                                        onClick: function () {
+                                            CaracteristicasIrAGestion();
+                                            var data =
+                                            {
+                                                StrIdCaracteristica: options.data.StrIdCaracteristica,
+                                                StrLinea: options.data.StrLinea,
+                                                IntItem: options.data.IntItem,
+                                                StrDescripcion: options.data.StrDescripcion,
+                                                IntCaracteristica: options.data.IntCaracteristica
+                                            };
+                                            $rootScope.editarCaracteristicas(data, true);
+                                        }
+                                    }).removeClass("dx-button dx-button-normal dx-widget")
+                            )
 						    .append(
-							    $("<a style='display: inline-block; text-decoration: none;  margin-right:10px; text-decoration: none; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+							    $("<a style='display: inline-block; scale: 1.2; padding: 0px 10px 0px 0px; text-decoration: none;  margin-right:10px; text-decoration: none; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
 							        elementAttr: { title: "Editar" },
 							        onClick: function () {
 							            CaracteristicasIrAGestion();
@@ -140,8 +157,7 @@ app.controller('ConsultaCaracteristicasController', function ConsultaCaracterist
 							    }).removeClass("dx-button dx-button-normal dx-widget")
 					    )
 					    .append(
-							    $("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
-							        elementAttr: { title: "Eliminar" },
+							    $("<a style='color:red; scale: 1.2; display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
 							        elementAttr: { title: "Eliminar" },
 							        onClick: function () {
 							            //Eliminar
@@ -641,7 +657,6 @@ app.controller('GestionCaracteristicasController', function GestionCaracteristic
                 //$("#gridCaracteristicas").dxDataGrid("instance").refresh();
                 //$("#gridCaracteristicas").dxDataGrid("instance").focus();
                 LoadSwalBasic('success', 'Notificación', 'Registro actualizado correctamente.', 'btn btn-success', 'Aceptar');
-
                 CaracteristicasIrAConsulta();
             }, function (response) {
                 $('#Caracteristicas_IdSeguridad').focus();
@@ -669,17 +684,25 @@ app.controller('GestionCaracteristicasController', function GestionCaracteristic
     }
 
     //Editar
-    $rootScope.editarCaracteristicas = function (data) {
+    $rootScope.editarCaracteristicas = function (data, solo_ver) {
+        //Se agrega este proceso para validar si el usuario le dio ver o editar
+        if (solo_ver == undefined) {
+            solo_ver = false;
+        }
         CodigoCaracteristicasGlobal = data.IdSeguridad;
         //MODIFICAR EL SEGUNDO PARAMETRO SEGUN SEA EL CASO (BLOQUEO)
-        Set_Caracteristicas_StrIdCaracteristica(data.StrIdCaracteristica, true);
-        Set_Caracteristicas_StrLinea(data.StrLinea, false);
-        Set_Caracteristicas_IntItem(data.IntItem, false);
-        Set_Caracteristicas_StrDescripcion(data.StrDescripcion, false);
-        Set_Caracteristicas_IntCaracteristica(data.IntCaracteristica, false);
+        Set_Caracteristicas_StrIdCaracteristica(data.StrIdCaracteristica, solo_ver);
+        Set_Caracteristicas_StrLinea(data.StrLinea, solo_ver);
+        Set_Caracteristicas_IntItem(data.IntItem, solo_ver);
+        Set_Caracteristicas_StrDescripcion(data.StrDescripcion, solo_ver);
+        Set_Caracteristicas_IntCaracteristica(data.IntCaracteristica, solo_ver);
 
 
         Proceso = "Editar";
+        
+        $("#BtnGuardarCaracteristicas").dxButton({
+            visible: !solo_ver//Se agrega este proceso para validar si el usuario le dio ver o editar
+        });
 
         //MODIFICAR "CONTROLADOR_CAMPO" por el campo siguiente que debe tener el focus al editar
         $('input[accesskey="Caracteristicas_StrDescripcion"]').attr('id', 'Caracteristicas_StrDescripcion');
