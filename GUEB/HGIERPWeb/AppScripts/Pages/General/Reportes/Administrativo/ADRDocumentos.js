@@ -1076,7 +1076,7 @@ app.controller('ADRDocumentosController', function ADRDocumentosController($scop
     }
 
     function groupCellTemplate(element, info) {
-        element.text(info.value);
+        element.text(info.text);
     }
 
     function ADRDocumentos_ConsultaDatos(datos, filtros_columnas) {
@@ -1127,9 +1127,6 @@ app.controller('ADRDocumentosController', function ADRDocumentosController($scop
 
                             setTimeout(function () {
                                 restoreExpandedRowKeys(e.component, expandedRowKeys);
-                            }, 100)
-
-                            setTimeout(function () {
                                 $('#wait').hide();
                             }, 2000)
                         }
@@ -1166,10 +1163,6 @@ app.controller('ADRDocumentosController', function ADRDocumentosController($scop
 
                     setTimeout(function () {
                         restoreExpandedRowKeys(e.component, expandedRowKeys);
-                    }, 100)
-
-
-                    setTimeout(function () {
                         $('#wait').hide();
                     }, 2000)
                 }
