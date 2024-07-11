@@ -366,7 +366,7 @@ namespace HGICtrlGeneral.Terceros
 				objeto_retorno.StrWeb = objeto.StrWeb;
 				objeto_retorno.StrFax = objeto.StrFax;
 				objeto_retorno.IntRegimen = objeto.IntRegimen;
-				objeto_retorno.StrMailFE = objeto.StrMailFE;
+				objeto_retorno.StrMailFE = (objeto.StrMailFE != null) ? objeto.StrMailFE : string.Empty;
 				objeto_retorno.StrMail = objeto.StrMail;
 				objeto_retorno.StrCodPostal = objeto.StrCodPostal;
 				objeto_retorno.IntAutoRetenedor = objeto.IntAutoRetenedor;
