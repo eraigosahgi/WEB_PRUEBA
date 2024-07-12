@@ -270,6 +270,7 @@ app.controller('GestionCaracteristicasController', function GestionCaracteristic
     // Código
     $('#txtCaracteristicas_StrIdCaracteristica').dxTextBox({
         tabIndex: codpermiso_Caracteristicas + '0',
+        label: "Código",
         accessKey: 'Caracteristicas_StrIdCaracteristica',
         onValueChanged: function (data) {
             // Obtener valor campo
@@ -319,6 +320,7 @@ app.controller('GestionCaracteristicasController', function GestionCaracteristic
 
     $('#txtCaracteristicas_StrDescripcion').dxTextBox({
         tabIndex: codpermiso_Caracteristicas + '1',
+        label: "Descripción",
         accessKey: 'Caracteristicas_StrDescripcion',
         onValueChanged: function (data) {
             // Obtener valor campo
@@ -363,6 +365,7 @@ app.controller('GestionCaracteristicasController', function GestionCaracteristic
     CargarListaLookup("/api/Lineas/ConsultarNew?valida_permiso=false", "txtCaracteristicas_StrLinea", "", "StrIdLinea", "StrDescripcion");
     $("#txtCaracteristicas_StrLinea").dxLookup({
         tabIndex: codpermiso_Caracteristicas + '2',
+        label: "Linea",
         accessKey: "txtCaracteristicas_StrLinea",
         placeholder: '',
         dropDownOptions: {
@@ -407,6 +410,7 @@ app.controller('GestionCaracteristicasController', function GestionCaracteristic
 
     $('#txtCaracteristicas_IntItem').dxTextBox({
         tabIndex: codpermiso_Caracteristicas + '3',
+        label: "Lista Chequeo",
         accessKey: 'txtCaracteristicas_IntItem',
         onValueChanged: function (data) {
             // Obtener valor campo
@@ -445,6 +449,7 @@ app.controller('GestionCaracteristicasController', function GestionCaracteristic
         valueExpr: 'ID',
         displayExpr: 'Descripcion',
         tabIndex: codpermiso_Caracteristicas + '4',
+        label: "Característica",
         accessKey: 'txtCaracteristicas_IntCaracteristica',
         onValueChanged: function (data) {
             // Obtener valor campo
@@ -700,6 +705,8 @@ app.controller('GestionCaracteristicasController', function GestionCaracteristic
 
         Proceso = "Editar";
         
+        $("#txtCaracteristicas_StrIdCaracteristica").dxTextBox({ disabled: true });
+
         $("#BtnGuardarCaracteristicas").dxButton({
             visible: !solo_ver//Se agrega este proceso para validar si el usuario le dio ver o editar
         });
