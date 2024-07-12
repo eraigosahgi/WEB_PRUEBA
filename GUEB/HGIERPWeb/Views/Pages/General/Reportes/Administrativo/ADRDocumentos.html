@@ -33,95 +33,99 @@
         width: 100% !important;
         border-right: solid !important;
         border-left: solid !important;
-        border-color: gainsboro !important;    
-        border-width: 1px !important;    
+        border-color: gainsboro !important;
+        border-width: 1px !important;
     }
 
     .dx-accordion-item-title-caption {
         font-size: smaller;
     }
-
 </style>
 <div class="card" ng-app="app" ng-controller="ADRDocumentosController" id="ADRDocumentosController">
     <div class="card-body">
         <!-- Generación de informes -->
-        <div class="row">
 
-            <div class="col-md-3 col-lg-2">
-                <div class="dx-field">
-                    <div class="editor_personalizado" id="ADRDocumentos_Lista_ADRDocumentos"></div>
-                </div>
+
+        <div class="row" style="margin-left: -5px; margin-right: -5px;">
+            <div class="col-md-6" style="padding-left: 5px; padding-right: 5px; margin-bottom: 10px;">
+                <div style="border: solid; padding: 15px 10px 5px 10px; border-width: 1px; border-color: gainsboro;">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="dx-field">
+                                <div class="editor_personalizado" id="ADRDocumentos_Lista_ADRDocumentos"></div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6" ng-show="Edicion>=1">
+                            <div class="dx-field">
+                                <div class="editor_personalizado" id="ADRDocumentos_Lista_Plantillas"></div>
+                            </div>
+
+                            <div class="dx-field">
+                                <!--<div class="dx-field-label">Gestionar plantilla</div>-->
+                                <div class="dx-field-value" style="width: 100%; margin-top: -10px; display: flex; flex-wrap: nowrap; flex-direction: row-reverse;">
+                                    <div class="plantilla_existe" id="ReportesDocumentosAdministrativo_BtnCargarPlantillaDefecto" style="margin-left: 8px;"></div>
+                                    <div class="plantilla_existe" id="ReportesDocumentosAdministrativo_BtnCopiarPlantilla" style="margin-left: 8px;"></div>
+                                    <div class="plantilla_existe" id="ReportesDocumentosAdministrativo_BtnEliminarPlantilla" style="margin-left: 8px;"></div>
+                                    <div class="plantilla_existe" id="ReportesDocumentosAdministrativo_BtnGuardarPlantilla" style="margin-left: 8px;"></div>
+                                    <div class="plantilla_existe" id="ReportesDocumentosAdministrativo_BtnCrearPlantilla" style="margin-left: 8px;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>                </div>
             </div>
+            <div class="col-md-6" style="padding-left: 5px; padding-right: 5px; margin-bottom: 10px;">
+                <div style="height:100%; border: solid; padding: 15px 10px 5px 10px; border-width: 1px; border-color: gainsboro;">
+                    <div class="row">
+                        <div class="col-sm-9">
 
-            <div class="col-md-3 col-lg-2" ng-show="Edicion>=1">
-                <div class="dx-field">
-                    <div class="editor_personalizado" id="ADRDocumentos_Lista_Plantillas"></div>
-                </div>
+                            <div class="dx-field">
+                                <div class="dx-field-value" style="float: left;">
+                                    <div id="RBFechasADRDocumentos"></div>
+                                </div>
+                            </div>
 
-                <div class="dx-field">
-                    <!--<div class="dx-field-label">Gestionar plantilla</div>-->
-                    <div class="dx-field-value" style="width: 100%; margin-top: -10px;">
-                        <div class="plantilla_existe" id="ReportesDocumentosAdministrativo_BtnCargarPlantillaDefecto" style="margin-left: 8px;"></div>
-                        <div class="plantilla_existe" id="ReportesDocumentosAdministrativo_BtnCopiarPlantilla" style="margin-left: 8px;"></div>
-                        <div class="plantilla_existe" id="ReportesDocumentosAdministrativo_BtnEliminarPlantilla" style="margin-left: 8px;"></div>
-                        <div class="plantilla_existe" id="ReportesDocumentosAdministrativo_BtnGuardarPlantilla" style="margin-left: 8px;"></div>
-                        <div class="plantilla_existe" id="ReportesDocumentosAdministrativo_BtnCrearPlantilla" style="margin-left: 8px;"></div>
-                    </div>
-                </div>
-            </div>
+                            <!-- Filtrar por fecha -->
+                            <div class="row" id="ADRDocumentos_PnlFiltroFechas" style="display: none; margin-top: 3px; margin-bottom: 5px;">
+                                <div style="display: flex; margin-left: 10px; margin-right: 10px;">
+                                    <div class="dx-field">
+                                        <div class="dx-field-value" style="width: 100%;">
+                                            <div id="ADRDocumentos_FechaDesde" style="max-width: 115px; min-width:115px"></div>
+                                        </div>
+                                    </div>
 
-            <div class="col-md-4 col-lg-6">
-                <div class="dx-field">
-                    <div class="dx-field-value" style="float: left;">
-                        <div id="RBFechasADRDocumentos"></div>
-                    </div>
-                </div>
+                                    <div class="dx-field">
+                                        <div class="dx-field-value" style="width: 100%;">
+                                            <div id="ADRDocumentos_FechaHasta" style="max-width: 115px; min-width:115px"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
 
-                <!-- Filtrar por fecha -->
-                <div class="row" id="ADRDocumentos_PnlFiltroFechas" style="display: none; margin-top: 3px; margin-bottom: 5px;">
-                    <div class="col-md-6 col-lg-4 col-xl-3">
-                        <div class="dx-field">
-                            <div class="dx-field-value" style="width: 100%;">
-                                <div id="ADRDocumentos_FechaDesde"></div>
+                            <!-- Filtrar por año -->
+                            <div class="row" id="ADRDocumentos_PnlFiltroPeriodos" style="display: none; margin-top: 3px; margin-bottom: 5px;">
+                                <div style="display: flex; margin-left: 10px; margin-right: 10px;">
+                                    <div class="dx-field">
+                                        <div class="dx-field-value" style="width: 100%;">
+                                            <div id="ADRDocumentos_AnioDesde" style="max-width: 115px; min-width:115px"></div>
+                                        </div>
+                                    </div>
+
+                                    <div class="dx-field">
+                                        <div class="dx-field-value" style="width: 100%;">
+                                            <div id="ADRDocumentos_AnioHasta" style="max-width: 115px; min-width:115px"></div>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
-                    </div>
 
-                    <div class="col-md-6 col-lg-4 col-xl-3">
-                        <div class="dx-field">
-                            <div class="dx-field-value" style="width: 100%;">
-                                <div id="ADRDocumentos_FechaHasta"></div>
+                        <div class="col-sm-3">
+                            <div style="margin-top: 5px; margin-bottom: 10px" class="text-right">
+                                <div id="ADRDocumentos_BtnGenerar"></div>
                             </div>
                         </div>
-                    </div>
-                </div>
-
-                <!-- Filtrar por año -->
-                <div class="row" id="ADRDocumentos_PnlFiltroPeriodos" style="display: none; margin-top: 3px; margin-bottom: 5px;">
-                    <div class="col-md-6 col-lg-4 col-xl-3">
-                        <div class="dx-field">
-                            <div class="dx-field-value" style="width: 100%;">
-                                <div id="ADRDocumentos_AnioDesde"></div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="col-md-6 col-lg-4 col-xl-3">
-                        <div class="dx-field">
-                            <div class="dx-field-value" style="width: 100%;">
-                                <div id="ADRDocumentos_AnioHasta"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-
-            </div>
-
-            <div class="col-md-2">
-                <div style="margin-top: 5px; margin-bottom: 10px" class="text-right">
-                    <div id="ADRDocumentos_BtnGenerar"></div>
-                </div>
+                    </div>                </div>
             </div>
         </div>
 
@@ -145,7 +149,6 @@
                 </div>
             </div>
         </div>-->
-
         <!-- Grid reporte -->
         <div class="row">
             <div class="col-md-12">
@@ -153,7 +156,6 @@
             </div>
         </div>
         <!-- Grid reporte -->
-
         <!-- Modal Crear plantilla -->
         <div id="ADRDocumentos_ModalCrearPlantilla" class="modal fade" style="display: none;">
             <div class="modal-dialog">
@@ -185,8 +187,6 @@
             </div>
         </div>
         <!--// Modal Copiar plantilla -->
-
-
         <!-- Modal Copiar plantilla -->
         <div id="ADRDocumentos_ModalCopiarPlantilla" class="modal fade" style="display: none;">
             <div class="modal-dialog">

@@ -199,7 +199,18 @@ app.controller('ConsultaReportesController', function ConsultaReportesController
                         }
                     },
                     {
-                        dataField: "Aplicacion",
+                        dataField: "StrIdReporte",
+                        caption: "Código",
+                        dataType: "string",
+                        width: "20%",
+                    },
+                    {
+                        caption: "Descripción",
+                        dataField: "StrDescripcion",
+                        dataType: "string"
+                    },
+                    {
+                        dataField: "Aplicación",
                         caption: "Aplicativo",
                         dataType: "number",
                         lookup: {
@@ -245,17 +256,6 @@ app.controller('ConsultaReportesController', function ConsultaReportesController
                             valueExpr: 'IdOpcion',
                             displayExpr: 'Descripcion'
                         },
-                    },
-                    {
-                        dataField: "StrIdReporte",
-                        caption: "Codigo",
-                        dataType: "string",
-                        width: "20%",
-                    },
-                    {
-                        caption: "Descripción",
-                        dataField: "StrDescripcion",
-                        dataType: "string"
                     },
                     {
                         caption: "Tipo de filtro",

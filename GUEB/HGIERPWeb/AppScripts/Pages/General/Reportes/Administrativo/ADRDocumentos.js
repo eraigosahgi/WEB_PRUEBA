@@ -759,7 +759,9 @@ app.controller('ADRDocumentosController', function ADRDocumentosController($scop
                             equal: "=",
                         },
                         onContentReady: function (e) {
-
+                            $('#ADRDocumentos_BtnAccordion').dxAccordion({
+                                selectedIndex: -1,
+                            });
                         },
                         maxGroupLevel: 0,
                         groupOperations: ['and'],
