@@ -1017,7 +1017,7 @@ app.controller('ADRDocumentosController', function ADRDocumentosController($scop
         stylingMode: "contained",
         text: "Generar",
         type: "success",
-        width: 120,
+        width: 92,
         onClick: function (e) {
             sessionStorage.setItem('dx-widget-gallery-data-grid-storing', '{}');
             ADRDocumentos_GenerarReporte();

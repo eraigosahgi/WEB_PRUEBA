@@ -181,6 +181,7 @@ var txtDocumento_Lista_Transacciones = "";
 var txtDocumento_Numero_Documento = "";
 var fecha_inicio = new Date().toDateString();
 var fecha_fin = new Date().toDateString();
+var txt_hgi_Filtro_Documento_Tercero = "";
 
 var prod_maneja_lote = true;
 
@@ -194,27 +195,43 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 
 	var now = new Date().toDateString();
 	sessionStorage.removeItem("DocEdit");
-	//Tercero
-	SrvListaGenerica.ObtenerFiltro({
-		Titulo: "Tercero",
-		Nombre: 'Filtro_Documento_Tercero',
-		urlapi: '/api/Terceros/Obtener?valida_permiso=false',
-		//urlapi2: '/api/Terceros/Consultar?valida_permiso=false',
-		//urlapi3: '/api/Terceros/ConsultarPorCodigo?codigo_identificacion=',
-		ValidarVacio: true,
-		index: 4,
-		LargoCodigo: 4,
-		LargoTexto: 8,
-		Campo_Codigo: "StrIdTercero",
-		Campo_Descripcion: "StrNombre",
-		Campo_Seguridad: "IdSeguridad",
-		EsFiltro: true
-	}).then(function (Datos) {
-		$scope.Filtro_Documento_Tercero = Datos;
+
+
+	CargarListaLookup("/api/Terceros/Obtener?valida_permiso=false", "Filtro_Documento_Tercero", "Tercero", "StrIdTercero", "StrNombre", 4);
+	$("#Filtro_Documento_Tercero").dxLookup({
+        label: "Tercero",
+	    tabIndex: 4,
+	    dropDownOptions: {
+	        hideOnOutsideClick: true,
+	        showTitle: true,
+	    },
+	    onValueChanged: function (e) {
+	        txt_hgi_Filtro_Documento_Tercero = e.value;
+	    },
 	});
+
+	//Tercero
+	//SrvListaGenerica.ObtenerFiltro({
+	//	Titulo: "Tercero",
+	//	Nombre: 'Filtro_Documento_Tercero',
+	//	urlapi: '/api/Terceros/Obtener?valida_permiso=false',
+	//	//urlapi2: '/api/Terceros/Consultar?valida_permiso=false',
+	//	//urlapi3: '/api/Terceros/ConsultarPorCodigo?codigo_identificacion=',
+	//	ValidarVacio: true,
+	//	index: 4,
+	//	LargoCodigo: 4,
+	//	LargoTexto: 8,
+	//	Campo_Codigo: "StrIdTercero",
+	//	Campo_Descripcion: "StrNombre",
+	//	Campo_Seguridad: "IdSeguridad",
+	//	EsFiltro: true
+	//}).then(function (Datos) {
+	//	$scope.Filtro_Documento_Tercero = Datos;
+	//});
 
 	// Fecha Inicial
 	$("#Documento_Consulta_FechaInicial").dxDateBox({
+        label: "Fecha Inicial",
 		value: now,
 		width: '100%',
 		displayFormat: "yyyy-MM-dd",
@@ -227,7 +244,8 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 
 	// Fecha Final
 	$("#Documento_Consulta_FechaFinal").dxDateBox({
-		value: now,
+	    label: "Fecha Final",
+	    value: now,
 		width: '100%',
 		displayFormat: "yyyy-MM-dd",
 		onValueChanged: function (data) {
@@ -252,7 +270,8 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 
 
 		$("#filtros_Documento_Transaccion").dxDropDownBox({
-			dropDownOptions: { width: 500 },
+		    dropDownOptions: { width: 500 },
+            label: "Transacción",
 			valueExpr: "Codigo",
 			placeholder: "Seleccione un Item",
 			displayExpr: "Descripcion",
@@ -307,15 +326,31 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 								type: "default",
 								visible: true,
 								onClick: function () {
-									$("#filtros_Documento_Transaccion").dxDropDownBox("instance").close();
-									$("#filtros_Documento_Transaccion").dxDropDownBox({
-										buttons: [{
-											options: {
-												visible: false,
-											}
-										}]
-									});
+									//$("#filtros_Documento_Transaccion").dxDropDownBox("instance").close();
+									//$("#filtros_Documento_Transaccion").dxDropDownBox({
+									//	buttons: [{
+									//		options: {
+									//			visible: false,
+									//		}
+									//	}]
+									//});
 
+
+								    var dropDownBoxInstance = $("#filtros_Documento_Transaccion").dxDropDownBox("instance");
+								    dropDownBoxInstance.close();
+
+								    // Aquí obtenemos la configuración actual de los botones
+								    var buttons = dropDownBoxInstance.option("buttons");
+
+								    // Buscamos el botón específico y actualizamos su propiedad visible
+								    buttons.forEach(function (button) {
+								        if (button.name === "btnaceptar") {
+								            button.options.visible = false;
+								        }
+								    });
+
+								    // Actualizamos la configuración de los botones
+								    dropDownBoxInstance.option("buttons", buttons);
 								}
 							}
 						}]
@@ -336,6 +371,7 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 
 
 	$("#filtros_Documento_NumeroDocumento").dxNumberBox({
+        label: "Número Documento",
 		onValueChanged: function (data) {
 			txtDocumento_Numero_Documento = data.value;
 		}
@@ -367,7 +403,8 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 		onClick: function (e) {
 			sessionStorage.removeItem("Filtro_Documentos");
 			$("#filtros_Documento_Transaccion").dxDropDownBox({ value: "" });
-			Set_Filtro_Documento_Tercero("");
+			$("#Filtro_Documento_Tercero").dxLookup({ value: "" });
+			//Set_Filtro_Documento_Tercero("");
 			txtDocumento_Lista_Transacciones = "";
 			$("#filtros_Documento_NumeroDocumento").dxNumberBox({ value: "" });
 			$("#Documento_Consulta_FechaInicial").dxDateBox({ value: new Date().toDateString() });
@@ -802,8 +839,9 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 				//Consulta la información guarda en cache
 				var datos = JSON.parse(sessionStorage.getItem("Filtro_Documentos"));
 				if (datos.tercero != "") {
-					try {
-						Set_Filtro_Documento_Tercero(datos.tercero);
+				    try {
+				        $("#Filtro_Documento_Tercero").dxLookup({ value: datos.tercero });
+						//Set_Filtro_Documento_Tercero(datos.tercero);
 					} catch (e) {
 
 					}
@@ -827,8 +865,9 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 			$("#Documento_Consulta_FechaFinal").dxDateBox({ value: new Date(datos.fecha_fin).toDateString() });
 			$("#filtros_Documento_NumeroDocumento").dxNumberBox({ value: datos.documento });
 			if (datos.tercero != "") {
-				try {
-					Set_Filtro_Documento_Tercero(datos.tercero);
+			    try {
+			        $("#Filtro_Documento_Tercero").dxLookup({ value: datos.tercero });
+					//Set_Filtro_Documento_Tercero(datos.tercero);
 				} catch (e) {
 
 				}

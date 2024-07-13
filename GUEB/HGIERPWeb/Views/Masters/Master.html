@@ -1,4 +1,19 @@
 ﻿<!DOCTYPE html>
+<style>
+    .editor_personalizado {
+        height: 28px;
+        margin-bottom: 12px;
+    }
+
+    .dx-editor-outlined.dx-texteditor-with-label.dx-invalid .dx-texteditor-label .dx-label span::after,
+    .dx-editor-outlined.dx-texteditor-with-label .dx-texteditor-label .dx-label span,
+    .dx-editor-outlined.dx-texteditor-with-label .dx-texteditor-label .dx-label span {
+        font-size: 12px !important;
+        margin-top: -2px !important;
+        top: -2px !important;
+        color: black !important;
+    }
+</style>
 <head>
     <title></title>
 
@@ -352,7 +367,6 @@
     <script src="../../AppScripts/Services/Administrativo/PropiedadHorizontal/Generales/SrvNovedadesDocumentos.js?vjs20240514"></script>
     <script src="../../AppScripts/Services/Administrativo/PropiedadHorizontal/Generales/SrvLocalesPropietarios.js?vjs20240514"></script>
     <!-- /Propiedad Horizontal -->
-
     <!-- POS -->
     <!-- Archivos -->
     <script src="../../AppScripts/Pages/Pos/Archivos/Productos/Cajas.js?vjs20240514"></script>
@@ -383,7 +397,6 @@
     <script src="../../AppScripts/Services/Pos/Movimiento/Movimientos/SrvDetalleMovCaja.js?vjs20240514"></script>
     <script src="../../AppScripts/Services/Pos/Movimiento/Movimientos/SrvDetalleMovCaja1.js?vjs20240514"></script>
     <!--// POS -->
-
     <!-- CRM -->
     <!-- Maestros -->
     <script src="../../AppScripts/Pages/Crm/Maestros/Areas.js?vjs20240514"></script>
@@ -450,13 +463,12 @@
     <script src="../../AppScripts/Pages/Crm/VisorGerencial/VisorGerencial.js?vjs20240514"></script>
     <!--// Visor Gerencial -->
     <!--/// CRM -->
-
     <!-- /Documentación -->
     <script src="../../AppScripts/Pages/Documentacion/Documentacion.js?vjs20240514"></script>
 
     <!-- Suscripción -->
     <script src="../../AppScripts/Pages/Suscripcion/PLanes.js?vjs20240514"></script>
-    <!--/ Suscripción -->                                                       
+    <!--/ Suscripción -->
     <!--<script src="https://stackpath.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js" integrity="sha384-aJ21OjlMXNL5UyIl/XNwTMqvzeRMZH2w8c5cRVpzpU8Y5bApTppSuUkhZXN0VxHd" crossorigin="anonymous"></script>-->
     <script src="../../../assets/js/bootstrap.min.js"></script>
 
@@ -652,19 +664,19 @@
         }
 
         .whats_text {
-			display: block;
+            display: block;
             top: 30%;
             left: 110%;
-			width: 60px;
-			margin-right: 10px;
-			margin-top: 7px;
+            width: 60px;
+            margin-right: 10px;
+            margin-top: 7px;
             transform: translateY(-50%);
             position: absolute;
             background-color: #fff;
-			border-radius: 20px;
-			box-shadow: 2px 2px 3px #999;
+            border-radius: 20px;
+            box-shadow: 2px 2px 3px #999;
             font-size: 12px;
-			font-family: Arial, Helvetica, sans-serif;
+            font-family: Arial, Helvetica, sans-serif;
             color: #43474e;
             line-height: 1.5;
             padding: 5px;
@@ -678,7 +690,7 @@
 
         :fullscreen{
             .floatd {
-                      display: none;      
+                      display: none;
                    }
             }
         /**
@@ -1277,9 +1289,9 @@
                 </span>
             </div>-->
 
-            </div>
-
         </div>
+
+    </div>
     </div>
     <!--/ Modal Suscripción -->
     <!-- Modal Recarga documento -->
