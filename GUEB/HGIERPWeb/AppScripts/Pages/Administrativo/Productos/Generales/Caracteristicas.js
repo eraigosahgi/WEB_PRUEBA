@@ -365,7 +365,7 @@ app.controller('GestionCaracteristicasController', function GestionCaracteristic
     CargarListaLookup("/api/Lineas/ConsultarNew?valida_permiso=false", "txtCaracteristicas_StrLinea", "", "StrIdLinea", "StrDescripcion");
     $("#txtCaracteristicas_StrLinea").dxLookup({
         tabIndex: codpermiso_Caracteristicas + '2',
-        label: "Linea",
+        label: "Línea",
         accessKey: "txtCaracteristicas_StrLinea",
         placeholder: '',
         dropDownOptions: {
@@ -729,6 +729,9 @@ app.controller('GestionCaracteristicasController', function GestionCaracteristic
 
         Proceso = "Nuevo";
         $('.validation-summary-errors').remove();
+        $("#BtnGuardarCaracteristicas").dxButton({
+            visible: true//Se agrega este proceso para validar si el usuario le dio ver o editar
+        });
     }
 
     $("#BtnCancelarCaracteristicas").dxButton({
