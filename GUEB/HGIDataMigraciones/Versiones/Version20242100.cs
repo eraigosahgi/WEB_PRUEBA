@@ -284,7 +284,7 @@ namespace HGIDataMigraciones
 		/// Código Versión: 20241108
 		/// </summary>
 		/// <returns></returns>
-		public static string GetScript_20241108()
+		public static string GetScript_20242108()
 		{
 			string sql = @"
 				/**************************************** VERSIÓN 2024.2 Rev8 ****************************************/
