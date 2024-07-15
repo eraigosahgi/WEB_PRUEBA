@@ -1,5 +1,9 @@
 ﻿<style>
-    #_GridReportes {
+    #contenedor_reportes {
+        padding: 0.20rem !important;
+    }
+
+    .GridReportes {
         margin-top: 10px;
     }
 
@@ -29,7 +33,7 @@
         overflow: visible !important;
     }
 
-    #_BtnAccordion .dx-accordion-wrapper {
+    .dx-accordion-wrapper {
         width: 100% !important;
         border-right: solid !important;
         border-left: solid !important;
@@ -40,89 +44,108 @@
     .dx-accordion-item-title-caption {
         font-size: smaller;
     }
+
+    @media (min-width: 768px) {
+        #reporte-columna-medio {
+            max-width: 250px !important;
+        }
+    }
+
 </style>
 <div class="card" ng-app="app" ng-controller="ReportesController" id="ReportesController">
     <div class="card-body" id="contenedor_reportes">
         <!-- Generación de informes -->
-        <div class="row">
-
-            <div class="col-md-3 col-lg-2">
-                <div class="dx-field">
-                    <div class="editor_personalizado" id="_rpt99_Lista"></div>
-                </div>
-            </div>
-
-            <div class="col-md-3 col-lg-2" ng-show="Edicion>=1">
-                <div class="dx-field">
-                    <div class="editor_personalizado" id="_rpt99_Lista_Plantillas"></div>
-                </div>
-
-                <div class="dx-field">
-                    <!--<div class="dx-field-label">Gestionar plantilla</div>-->
-                    <div class="dx-field-value" style="width: 100%; margin-top: -10px;">
-                        <div class="plantilla_existe" id="_rpt99_BtnCargarPlantillaDefecto" style="margin-left: 8px;"></div>
-                        <div class="plantilla_existe" id="_rpt99_BtnCopiarPlantilla" style="margin-left: 8px;"></div>
-                        <div class="plantilla_existe" id="_rpt99_BtnEliminarPlantilla" style="margin-left: 8px;"></div>
-                        <div class="plantilla_existe" id="_rpt99_BtnGuardarPlantilla" style="margin-left: 8px;"></div>
-                        <div class="plantilla_existe" id="_rpt99_BtnCrearPlantilla" style="margin-left: 8px;"></div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-md-4 col-lg-6">
-                <div class="dx-field">
-                    <div class="dx-field-value" style="float: left;">
-                        <div id="_rpt99_RBFechas"></div>
-                    </div>
-                </div>
-
-                <!-- Filtrar por fecha -->
-                <div class="row" id="_rpt99_PnlFiltroFechas" style="display: none; margin-top: 3px; margin-bottom: 5px;">
-                    <div class="col-md-6 col-lg-4 col-xl-3">
-                        <div class="dx-field">
-                            <div class="dx-field-value" style="width: 100%;">
-                                <div id="_rpt99_FechaDesde"></div>
+        <div class="row" style="margin-left: -5px; margin-right: -5px;">
+            <div class="col-md-5" style="padding-left: 5px; padding-right: 5px; margin-bottom: 5px;">
+                <div style="border: solid; padding: 10px 10px 0px 5px; border-width: 1px; border-color: gainsboro;">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="dx-field">
+                                <div class="editor_personalizado" id="_rpt99_Lista"></div>
                             </div>
                         </div>
-                    </div>
 
-                    <div class="col-md-6 col-lg-4 col-xl-3">
-                        <div class="dx-field">
-                            <div class="dx-field-value" style="width: 100%;">
-                                <div id="_rpt99_FechaHasta"></div>
+                        <div class="col-md-6" ng-show="Edicion>=1">
+                            <div class="dx-field">
+                                <div class="editor_personalizado" id="_rpt99_Lista_Plantillas"></div>
+                            </div>
+
+                            <div class="dx-field">
+                                <!--<div class="dx-field-label">Gestionar plantilla</div>-->
+                                <div class="dx-field-value" style="width: 100%; margin-top: -10px; display: flex; flex-wrap: nowrap; flex-direction: row-reverse;">
+                                    <div class="plantilla_existe" id="_rpt99_BtnCargarPlantillaDefecto" style="margin-left: 8px;"></div>
+                                    <div class="plantilla_existe" id="_rpt99_BtnCopiarPlantilla" style="margin-left: 8px;"></div>
+                                    <div class="plantilla_existe" id="_rpt99_BtnEliminarPlantilla" style="margin-left: 8px;"></div>
+                                    <div class="plantilla_existe" id="_rpt99_BtnGuardarPlantilla" style="margin-left: 8px;"></div>
+                                    <div class="plantilla_existe" id="_rpt99_BtnCrearPlantilla" style="margin-left: 8px;"></div>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
+            </div>
+            <div class="col-md-5" style="padding-left: 5px; padding-right: 5px; margin-bottom: 5px; min-width: 260px">
+                <div id="reporte-columna-medio" style="height:100%; border: solid; padding: 10px 10px 0px 5px; border-width: 1px; border-color: gainsboro;">
+                    <div class="row">
+                        <div class="col-sm-12">
 
-                <!-- Filtrar por año -->
-                <div class="row" id="_rpt99_PnlFiltroPeriodos" style="display: none; margin-top: 3px; margin-bottom: 5px;">
-                    <div class="col-md-6 col-lg-4 col-xl-3">
-                        <div class="dx-field">
-                            <div class="dx-field-value" style="width: 100%;">
-                                <div id="_rpt99_AnioDesde"></div>
+                            <div class="dx-field">
+                                <div class="dx-field-value" style="float: left;">
+                                    <div id="_rpt99_RBFechas"></div>
+                                </div>
+                            </div>
+
+                            <!-- Filtrar por fecha -->
+                            <div class="row" id="_rpt99_PnlFiltroFechas" style="display: none; margin-top: 3px; margin-bottom: 5px;">
+                                <div style="display: flex; margin-left: 10px; margin-right: 10px;">
+                                    <div class="dx-field">
+                                        <div class="dx-field-value" style="width: 100%;">
+                                            <div id="_rpt99_FechaDesde" style="max-width: 115px; min-width:115px"></div>
+                                        </div>
+                                    </div>
+
+                                    <div class="dx-field">
+                                        <div class="dx-field-value" style="width: 100%;">
+                                            <div id="_rpt99_FechaHasta" style="max-width: 115px; min-width:115px"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Filtrar por año -->
+                            <div class="row" id="_rpt99_PnlFiltroPeriodos" style="display: none; margin-top: 3px; margin-bottom: 5px;">
+                                <div style="display: flex; margin-left: 10px; margin-right: 10px;">
+                                    <div class="dx-field">
+                                        <div class="dx-field-value" style="width: 100%;">
+                                            <div id="_rpt99_AnioDesde" style="max-width: 115px; min-width:115px"></div>
+                                        </div>
+                                    </div>
+
+                                    <div class="dx-field">
+                                        <div class="dx-field-value" style="width: 100%;">
+                                            <div id="_rpt99_AnioHasta" style="max-width: 115px; min-width:115px"></div>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
-                    </div>
 
-                    <div class="col-md-6 col-lg-4 col-xl-3">
-                        <div class="dx-field">
-                            <div class="dx-field-value" style="width: 100%;">
-                                <div id="_rpt99_AnioHasta"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-2" style="padding-left: 5px; padding-right: 5px; margin-bottom: 5px;">
+                <div style="height:100%; display: flex; justify-content: flex-end; align-items: flex-end;">
+                    <div class="row">
+                        <div class="col-12">
+                            <div style="margin-top: 5px; margin-bottom: 0px" class="text-right">
+                                <div id="_rpt99_BtnGenerar"></div>
                             </div>
                         </div>
                     </div>
                 </div>
-
-
             </div>
 
-            <div class="col-md-2">
-                <div style="margin-top: 5px; margin-bottom: 10px" class="text-right">
-                    <div id="_rpt99_BtnGenerar"></div>
-                </div>
-            </div>
-        </div>
+        </div>       
 
         <!-- Filtro -->
         <div class="row">
@@ -139,7 +162,7 @@
         <!-- Grid reporte -->
         <div class="row">
             <div class="col-md-12">
-                <div id="_rpt99_GridReportes"></div>
+                <div class="GridReportes" id="_rpt99_GridReportes"></div>
             </div>
         </div>
         <!-- Grid reporte -->
@@ -149,7 +172,7 @@
                 <div class="modal-content">
                     <div id="EncabezadoModal" class="modal-header">
                         <h5 style="margin-bottom: 0;">Crear plantilla</h5>
-                        <button type="button" id="cerrrarModal" class="close" onclick="cerrarModal('_ModalCrearPlantilla');">x</button>
+                        <div id="_rpt99_cerrrarModalCrearPlantilla"></div>
                     </div>
 
                     <div class="modal-body" style="padding-top: 0;">
@@ -166,7 +189,7 @@
 
                     <div class="modal-footer">
                         <div class="col-md-12 text-right">
-                            <div id="_rpt99_BtnCancelarCrearPlantilla" onclick="cerrarModal('_ModalCrearPlantilla');"></div>
+                            <div id="_rpt99_BtnCancelarCrearPlantilla"></div>
                             <div id="_rpt99_BtnGuardarCrearPlantilla"></div>
                         </div>
                     </div>
@@ -180,7 +203,7 @@
                 <div class="modal-content">
                     <div id="EncabezadoModal" class="modal-header">
                         <h5 style="margin-bottom: 0;">Copia plantilla</h5>
-                        <button type="button" id="cerrrarModal" class="close" onclick="cerrarModal('_ModalCopiarPlantilla');">x</button>
+                        <div id="_rpt99_cerrrarModalCopiarPlantilla"></div>
                     </div>
 
                     <div class="modal-body" style="padding-top: 0;">
@@ -197,7 +220,7 @@
 
                     <div class="modal-footer">
                         <div class="col-md-12 text-right">
-                            <div id="_rpt99_BtnCancelarCopiaPlantilla" onclick="cerrarModal('_ModalCopiarPlantilla');"></div>
+                            <div id="_rpt99_BtnCancelarCopiaPlantilla"></div>
                             <div id="_rpt99_ModalCopiarPlantilla_BtnGuardarCopiaPlantilla"></div>
                         </div>
                     </div>

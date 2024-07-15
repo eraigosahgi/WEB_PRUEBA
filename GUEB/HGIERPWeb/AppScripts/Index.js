@@ -23,7 +23,7 @@ const opcionesFormatoFecha = { year: 'numeric', month: 'long', day: 'numeric' };
 
 
 //Controlador principal del route
-app.controller("indexController", function ($http, $scope, $compile, $location, $route, $rootScope, $timeout, SrvMenu, SrvComboTabla, SrvUsuarios, SrvAyuda, SrvCalendario, SrvParametrosGenerales, SrvEmpresas, SrvUsuariosPerfil, SrvCajas, SrvRegistro) {
+app.controller("indexController", function ($http, $scope, $routeParams, $compile, $location, $route, $rootScope, $timeout, SrvMenu, SrvComboTabla, SrvUsuarios, SrvAyuda, SrvCalendario, SrvParametrosGenerales, SrvEmpresas, SrvUsuariosPerfil, SrvCajas, SrvRegistro) {
 
 	var HabilitarMovCajas = false;
 
@@ -806,67 +806,102 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 				break;
 
 				//REPORTES
-			case "Reportes":
+		    case "Reportes":
+		        //$routeParams.reporte = 2350011;
 				PageInfo = { templateUrl: "../Pages/General/Reportes/Reportes.html", tituloPagina: "Reportes", rutaPagina: "Reportes" };
 				break;
 
 				//REPORTES Administrtivo
-			case "ADRDocumentos":
-				PageInfo = { templateUrl: "../Pages/General/Reportes/Administrativo/ADRDocumentos.html", tituloPagina: "Reportes Documentos Administrativo", rutaPagina: "Reportes Documentos Administrativo" };
+		    case "ADRDocumentos":
+		        $routeParams.reporte = 2350011;
+                PageInfo = { templateUrl: "../Pages/General/Reportes/Reportes.html", tituloPagina: "Reportes", rutaPagina: "Reportes" };
+				//PageInfo = { templateUrl: "../Pages/General/Reportes/Administrativo/ADRDocumentos.html", tituloPagina: "Reportes Documentos Administrativo", rutaPagina: "Reportes Documentos Administrativo" };
 				break;
 			case "ADSRCartera":
-				PageInfo = { templateUrl: "../Pages/General/Reportes/Administrativo/ADSRCartera.html", tituloPagina: "Reportes Cartera Administrativo", rutaPagina: "Reportes Cartera Administrativo" };
+            	$routeParams.reporte = 2350012;
+                PageInfo = { templateUrl: "../Pages/General/Reportes/Reportes.html", tituloPagina: "Reportes", rutaPagina: "Reportes" };
+				//PageInfo = { templateUrl: "../Pages/General/Reportes/Administrativo/ADSRCartera.html", tituloPagina: "Reportes Cartera Administrativo", rutaPagina: "Reportes Cartera Administrativo" };
 				break;
-			case "ADRInventarios":
-				PageInfo = { templateUrl: "../Pages/General/Reportes/Administrativo/ADRInventarios.html", tituloPagina: "Reportes Inventarios Administrativo", rutaPagina: "Reportes Inventarios Administrativo" };
+		    case "ADRInventarios":
+		        $routeParams.reporte = 2350013;
+		        PageInfo = { templateUrl: "../Pages/General/Reportes/Reportes.html", tituloPagina: "Reportes", rutaPagina: "Reportes" };
+				//PageInfo = { templateUrl: "../Pages/General/Reportes/Administrativo/ADRInventarios.html", tituloPagina: "Reportes Inventarios Administrativo", rutaPagina: "Reportes Inventarios Administrativo" };
 				break;
 			case "ADRPedidos":
-				PageInfo = { templateUrl: "../Pages/General/Reportes/Administrativo/ADRPedidos.html", tituloPagina: "Reportes Pedidos Administrativo", rutaPagina: "Reportes Pedidos Administrativo" };
+            	$routeParams.reporte = 2350014;
+                PageInfo = { templateUrl: "../Pages/General/Reportes/Reportes.html", tituloPagina: "Reportes", rutaPagina: "Reportes" };
+				//PageInfo = { templateUrl: "../Pages/General/Reportes/Administrativo/ADRPedidos.html", tituloPagina: "Reportes Pedidos Administrativo", rutaPagina: "Reportes Pedidos Administrativo" };
 				break;
 			case "ADRTesoreria":
-				PageInfo = { templateUrl: "../Pages/General/Reportes/Administrativo/ADRTesoreria.html", tituloPagina: "Reportes Tesoreria Administrativo", rutaPagina: "Reportes Tesoreria Administrativo" };
+            	$routeParams.reporte = 2350015;
+                PageInfo = { templateUrl: "../Pages/General/Reportes/Reportes.html", tituloPagina: "Reportes", rutaPagina: "Reportes" };
+				//PageInfo = { templateUrl: "../Pages/General/Reportes/Administrativo/ADRTesoreria.html", tituloPagina: "Reportes Tesoreria Administrativo", rutaPagina: "Reportes Tesoreria Administrativo" };
 				break;
 			case "ADRCostos":
-				PageInfo = { templateUrl: "../Pages/General/Reportes/Administrativo/ADRCostos.html", tituloPagina: "Reportes Costos Administrativo", rutaPagina: "Reportes Costos Administrativo" };
+            	$routeParams.reporte = 2350021;
+                PageInfo = { templateUrl: "../Pages/General/Reportes/Reportes.html", tituloPagina: "Reportes", rutaPagina: "Reportes" };
+				//PageInfo = { templateUrl: "../Pages/General/Reportes/Administrativo/ADRCostos.html", tituloPagina: "Reportes Costos Administrativo", rutaPagina: "Reportes Costos Administrativo" };
 				break;
 
 				//REPORTES Contable
-			case "CONRContables":
-				PageInfo = { templateUrl: "../Pages/General/Reportes/Contable/CONRContables.html", tituloPagina: "Reportes Contables Contable", rutaPagina: "Reportes Contables Contable" };
+		    case "CONRContables":
+		        $routeParams.reporte = 2450011;
+		        PageInfo = { templateUrl: "../Pages/General/Reportes/Reportes.html", tituloPagina: "Reportes", rutaPagina: "Reportes" };
+				//PageInfo = { templateUrl: "../Pages/General/Reportes/Contable/CONRContables.html", tituloPagina: "Reportes Contables Contable", rutaPagina: "Reportes Contables Contable" };
 				break;
 			case "CONRTributarios":
-				PageInfo = { templateUrl: "../Pages/General/Reportes/Contable/CONRTributarios.html", tituloPagina: "Reportes Tributarios Contable", rutaPagina: "Reportes Tributarios Contable" };
+                $routeParams.reporte = 2450012;
+                PageInfo = { templateUrl: "../Pages/General/Reportes/Reportes.html", tituloPagina: "Reportes", rutaPagina: "Reportes" };
+				//PageInfo = { templateUrl: "../Pages/General/Reportes/Contable/CONRTributarios.html", tituloPagina: "Reportes Tributarios Contable", rutaPagina: "Reportes Tributarios Contable" };
 				break;
 
 				//REPORTES Nomina
-			case "NOMRInformesNomina":
-				PageInfo = { templateUrl: "../Pages/General/Reportes/Nomina/NOMRInformesNomina.html", tituloPagina: "Reportes Informes Nomina", rutaPagina: "Reportes Informes Nomina" };
+		    case "NOMRInformesNomina":
+		        $routeParams.reporte = 2550011;
+		        PageInfo = { templateUrl: "../Pages/General/Reportes/Reportes.html", tituloPagina: "Reportes", rutaPagina: "Reportes" };
+				//PageInfo = { templateUrl: "../Pages/General/Reportes/Nomina/NOMRInformesNomina.html", tituloPagina: "Reportes Informes Nomina", rutaPagina: "Reportes Informes Nomina" };
 				break;
 			case "NOMRPlanillaPago":
-				PageInfo = { templateUrl: "../Pages/General/Reportes/Nomina/NOMRPlanillaPago.html", tituloPagina: "Reportes Plantilla Pago", rutaPagina: "Reportes Plantilla Pago" };
+                $routeParams.reporte = 2550012;
+		        PageInfo = { templateUrl: "../Pages/General/Reportes/Reportes.html", tituloPagina: "Reportes", rutaPagina: "Reportes" };
+				//PageInfo = { templateUrl: "../Pages/General/Reportes/Nomina/NOMRPlanillaPago.html", tituloPagina: "Reportes Plantilla Pago", rutaPagina: "Reportes Plantilla Pago" };
 				break;
 
 				//REPORTES POS
-			case "POSRCartera":
-				PageInfo = { templateUrl: "../Pages/General/Reportes/POS/POSRCartera.html", tituloPagina: "Reportes Cartera", rutaPagina: "Reportes Cartera" };
+		    case "POSRCartera":
+		        $routeParams.reporte = 2650024;
+		        PageInfo = { templateUrl: "../Pages/General/Reportes/Reportes.html", tituloPagina: "Reportes", rutaPagina: "Reportes" };
+				//PageInfo = { templateUrl: "../Pages/General/Reportes/POS/POSRCartera.html", tituloPagina: "Reportes Cartera", rutaPagina: "Reportes Cartera" };
 				break;
 			case "POSRCostos":
-				PageInfo = { templateUrl: "../Pages/General/Reportes/POS/POSRCostos.html", tituloPagina: "Reportes Costos", rutaPagina: "Reportes Costos" };
+            $routeParams.reporte = 2650031;
+		        PageInfo = { templateUrl: "../Pages/General/Reportes/Reportes.html", tituloPagina: "Reportes", rutaPagina: "Reportes" };
+				//PageInfo = { templateUrl: "../Pages/General/Reportes/POS/POSRCostos.html", tituloPagina: "Reportes Costos", rutaPagina: "Reportes Costos" };
 				break;
 			case "POSRDocumentos":
-				PageInfo = { templateUrl: "../Pages/General/Reportes/POS/POSRDocumentos.html", tituloPagina: "Reportes Documentos", rutaPagina: "Reportes Documentos" };
+            $routeParams.reporte = 2650021;
+		        PageInfo = { templateUrl: "../Pages/General/Reportes/Reportes.html", tituloPagina: "Reportes", rutaPagina: "Reportes" };
+				//PageInfo = { templateUrl: "../Pages/General/Reportes/POS/POSRDocumentos.html", tituloPagina: "Reportes Documentos", rutaPagina: "Reportes Documentos" };
 				break;
 			case "POSRPuntodeVenta":
-				PageInfo = { templateUrl: "../Pages/General/Reportes/POS/POSRPuntoDeVenta.html", tituloPagina: "Reportes de Punto de venta", rutaPagina: "Reportes de Punto de venta" };
+            $routeParams.reporte = 2650022;
+		        PageInfo = { templateUrl: "../Pages/General/Reportes/Reportes.html", tituloPagina: "Reportes", rutaPagina: "Reportes" };
+				//PageInfo = { templateUrl: "../Pages/General/Reportes/POS/POSRPuntoDeVenta.html", tituloPagina: "Reportes de Punto de venta", rutaPagina: "Reportes de Punto de venta" };
 				break;
 			case "POSRInventarios":
-				PageInfo = { templateUrl: "../Pages/General/Reportes/POS/POSRInventarios.html", tituloPagina: "Reportes Inventarios", rutaPagina: "Reportes Inventarios" };
+            $routeParams.reporte = 2650023;
+		        PageInfo = { templateUrl: "../Pages/General/Reportes/Reportes.html", tituloPagina: "Reportes", rutaPagina: "Reportes" };
+				//PageInfo = { templateUrl: "../Pages/General/Reportes/POS/POSRInventarios.html", tituloPagina: "Reportes Inventarios", rutaPagina: "Reportes Inventarios" };
 				break;
 			case "POSRMaestros":
-				PageInfo = { templateUrl: "../Pages/General/Reportes/POS/POSRMaestros.html", tituloPagina: "Reportes Maestros", rutaPagina: "Reportes Maestros" };
+            $routeParams.reporte = 2650011;
+		        PageInfo = { templateUrl: "../Pages/General/Reportes/Reportes.html", tituloPagina: "Reportes", rutaPagina: "Reportes" };
+				//PageInfo = { templateUrl: "../Pages/General/Reportes/POS/POSRMaestros.html", tituloPagina: "Reportes Maestros", rutaPagina: "Reportes Maestros" };
 				break;
 			case "POSRSeguridad":
-				PageInfo = { templateUrl: "../Pages/General/Reportes/POS/POSRSeguridad.html", tituloPagina: "Reportes Seguridad", rutaPagina: "Reportes Seguridad" };
+            $routeParams.reporte = 2650041;
+		        PageInfo = { templateUrl: "../Pages/General/Reportes/Reportes.html", tituloPagina: "Reportes", rutaPagina: "Reportes" };
+				//PageInfo = { templateUrl: "../Pages/General/Reportes/POS/POSRSeguridad.html", tituloPagina: "Reportes Seguridad", rutaPagina: "Reportes Seguridad" };
 				break;
 			case "ReportesConsulta":
 				PageInfo = { templateUrl: "../Pages/General/Reportes/ReportesConsulta.html", tituloPagina: "Maestro de Reportes", rutaPagina: "Reportes" };

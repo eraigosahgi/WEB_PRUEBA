@@ -2,21 +2,31 @@
 
 app.controller('ReportesController', function ReportesController($scope, $routeParams, $rootScope, $location, SrvComboTabla, SrvReportes, SrvPlantillasReportes) {
 
-    // Instanciar variables globales
-    var txt_hgi_ADRDocumentos_Usuario;
+    var reporteKey = $routeParams.reporte;
+    var variablesDinamicas = {};
 
-    console.log("parametro ", $routeParams.reporte);
+    // Instanciar variables globales
+    variablesDinamicas['txt_hgi_' + reporteKey + '_Usuario'];
+    variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla'];
+    variablesDinamicas['txt_hgi_' + reporteKey + '_Reporte'];
+    variablesDinamicas['txt_hgi_' + reporteKey + '_TituloReporte'];
+    variablesDinamicas['txt_hgi_Tipo_Fecha_Reporte_' + reporteKey] = "Periodo";
+    variablesDinamicas['txt_hgi_Fecha_Desde_Reporte_' + reporteKey] = new Date().toDateString();
+    variablesDinamicas['txt_hgi_Fecha_Hasta_Reporte_' + reporteKey] = new Date().toDateString();
+
+    var Ingresar, Editar, Eliminar, titulo_Reporte_defecto;
+
+    console.log("parametro ", reporteKey);
     $('#contenedor_reportes div[id]').each(function (index) {
         var nombre = $(this)[0].id;
         if (nombre.includes("rpt99")) {
             nombre = nombre.replace("_rpt99", "");
-            $(this).attr('id', $routeParams.reporte + nombre);
+            $(this).attr('id', reporteKey + nombre);
         }
     });
 
     $('.plantilla_existe').hide();
 
-    var ADRDocumentos_GridReportes;
     var lista_modulos = JSON.parse(sessionStorage.getItem("ListadoModulos"));
 
     if (lista_modulos != undefined || lista_modulos != null) {
@@ -33,35 +43,30 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
     var IdSeleccionado;
 
     var gridDatos,
-        datos_item,
-        txt_hgi_ADRDocumentos_Plantilla,
-        txt_hgi_ADRDocumentos_Reporte;
+        datos_item;
 
     var reporte_cambios_pendientes = false;
 
-    var txt_hgi_Fecha_Desde_Reporte_DocumentosAdministrativo = new Date().toDateString();
-    var txt_hgi_Fecha_Hasta_Reporte_DocumentosAdministrativo = new Date().toDateString();
+    let CodigoPermiso = reporteKey;
 
-    let CodigoPermiso = $routeParams.reporte;
-
-    var ADRDocumentos_ResumenValidacion = "ADRDocumentos_ResumenValidacion";
-    $("#ADRDocumentos_ResumenValidacion").dxValidationSummary(
+    variablesDinamicas[reporteKey + '_ResumenValidacion'] = reporteKey + "_ResumenValidacion";
+    $(reporteKey + "_ResumenValidacion").dxValidationSummary(
 	{
-	    validationGroup: ADRDocumentos_ResumenValidacion
+	    validationGroup: variablesDinamicas[reporteKey + '_ResumenValidacion']
 	});
 
-    var ADRDocumentos_ResumenValidacion_dos = "ADRDocumentos_ResumenValidacion_dos";
-    $("#ADRDocumentos_ResumenValidacion_dos").dxValidationSummary(
+    variablesDinamicas[reporteKey + '_ResumenValidacion_dos'] = reporteKey + "_ResumenValidacion_dos";
+    $(reporteKey + "_ResumenValidacion_dos").dxValidationSummary(
 	{
-	    validationGroup: ADRDocumentos_ResumenValidacion_dos
+	    validationGroup: variablesDinamicas[reporteKey + '_ResumenValidacion_dos']
 	});
 
-    //$("#ckkcontraerresultados" + $routeParams.reporte + "").dxCheckBox({
+    //$("#ckkcontraerresultados" + reporteKey + "").dxCheckBox({
     //    value: true,
     //    visible: false,
     //    text: 'Contraer',
     //    onValueChanged: function (data) {
-    //        $("#" + $routeParams.reporte + "_GridReportes').dxDataGrid({
+    //        $("#" + reporteKey + "_GridReportes').dxDataGrid({
     //            grouping: {
     //                autoExpandAll: !data.value
     //            }
@@ -71,9 +76,9 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
 
     generar_analytics('reporte', 'ingreso');
 
-    function LimpiarConsultaADRDocumentos() {
+    variablesDinamicas[reporteKey + '_LimpiarConsulta'] = function () {
 
-        gridDatos = $('#' + $routeParams.reporte + '_GridReportes').dxDataGrid({
+        gridDatos = $('#' + reporteKey + '_GridReportes').dxDataGrid({
 
             calculateSortValue: function (row) {
                 return row.HeadingSortValue;
@@ -84,7 +89,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                 applyFilter: 'auto'
             },
             grouping: {
-                //autoExpandAll: !$('#ckkcontraerresultados" + $routeParams.reporte + "').dxCheckBox('instance').option('value')
+                //autoExpandAll: !$('#ckkcontraerresultados" + reporteKey + "').dxCheckBox('instance').option('value')
             },
             stateStoring: {
                 savingTimeout: 10,
@@ -93,10 +98,10 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                 customLoad: function () {
                     try {
 
-                        if (sessionStorage.getItem('dx-widget-gallery-data-grid-storing') == "" || sessionStorage.getItem('dx-widget-gallery-data-grid-storing') == undefined) {
+                        if (sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing') == "" || sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing') == undefined) {
                             return '';
                         } else {
-                            return JSON.parse(sessionStorage.getItem('dx-widget-gallery-data-grid-storing'));
+                            return JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing'));
                         }
 
                     } catch (e) {
@@ -104,7 +109,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                     }
                 },
                 customSave: function (state) {
-                    sessionStorage.setItem('dx-widget-gallery-data-grid-storing', JSON.stringify(state));
+                    sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', JSON.stringify(state));
                 }
             },
             groupPanel: {
@@ -136,8 +141,8 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
             },
             "export": {
                 enabled: true,
-                fileName: "Reporte de Documentos Administrativo",
-                id: "ADRDocumentos_BtnExportar",
+                fileName: "Reporte",
+                id: reporteKey + "_BtnExportar",
                 allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel" }
             },
             //searchPanel: {
@@ -206,26 +211,19 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
 
     }
 
-    var txt_hgi_ADRDocumentos_TituloReporte;
-    var Ingresar, Editar, Eliminar, titulo_Reporte_defecto;
-    var txt_hgi_Tipo_Fecha_Reporte_Documentos = "Periodo";
-    var txt_hgi_Expresado_En = "Pesos";
-    var combotablaGenerico;
-
-
-    $('#' + $routeParams.reporte + '_Lista').dxLookup({ //Se pone con intencion que sea lookup para que pueda cargar correctamente luego y se convierta en el selectbox con la data que consulta.
+    $('#' + reporteKey + '_Lista').dxLookup({ //Se pone con intencion que sea lookup para que pueda cargar correctamente luego y se convierta en el selectbox con la data que consulta.
         label: "Reporte",
         placeholder: "Seleccione el reporte",
     });
 
-    $('#' + $routeParams.reporte + '_Lista_Plantillas').dxLookup({
+    $('#' + reporteKey + '_Lista_Plantillas').dxLookup({
         label: "Plantilla",
         placeholder: "Seleccione una plantilla",
     });
 
     // Usuario
-    CargarListaLookup("/api/Usuarios/ConsultarNew?valida_permiso=false", $routeParams.reporte + "_ModalCopiarPlantilla_Usuario", "Usuarios", "StrIdUsuario", "StrNombre", 1);
-    var ADRDocumentos_ModalCopiarPlantilla_Usuario = $("#ADRDocumentos_ModalCopiarPlantilla_Usuario").dxLookup({
+    CargarListaLookup("/api/Usuarios/ConsultarNew?valida_permiso=false", reporteKey + "_ModalCopiarPlantilla_Usuario", "Usuarios", "StrIdUsuario", "StrNombre", 1);
+    variablesDinamicas[reporteKey + '_ModalCopiarPlantilla_Usuario'] = $("#" + reporteKey + "_ModalCopiarPlantilla_Usuario").dxLookup({
         tabIndex: CodigoPermiso,
         dropDownOptions: {
             hideOnOutsideClick: true,
@@ -233,15 +231,15 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
         },
         onValueChanged: function (e) {
             // Obtener valor del campo
-            txt_hgi_ADRDocumentos_Usuario = e.value;
+            variablesDinamicas['txt_hgi_' + reporteKey + '_Usuario'] = e.value;
 
             // Obtener index campo
-            var index = $("#ADRDocumentos_ModalCopiarPlantilla_Usuario").dxLookup("instance").option().tabIndex;
+            var index = $("#" + reporteKey + "_ModalCopiarPlantilla_Usuario").dxLookup("instance").option().tabIndex;
 
             // Validar campo vacío
-            if (txt_hgi_ADRDocumentos_Usuario == '' || txt_hgi_ADRDocumentos_Usuario == null) {
-                $('#ADRDocumentos_ModalCopiarPlantilla_Usuario').dxLookup({}).dxValidator({
-                    validationGroup: ADRDocumentos_ResumenValidacion,
+            if (variablesDinamicas['txt_hgi_' + reporteKey + '_Usuario'] == '' || variablesDinamicas['txt_hgi_' + reporteKey + '_Usuario'] == null) {
+                $("#" + reporteKey + "_ModalCopiarPlantilla_Usuario").dxLookup({}).dxValidator({
+                    validationGroup: variablesDinamicas[reporteKey + '_ResumenValidacion'],
                     validationRules: [
                         {
                             type: 'required',
@@ -251,14 +249,14 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                 });
 
                 // Enfocar Usuario
-                ADRDocumentos_ModalCopiarPlantilla_Usuario.focus();
+                variablesDinamicas[reporteKey + '_ModalCopiarPlantilla_Usuario'].focus();
             } else {
                 // Enfocar botón Copiar		
-                ADRDocumentos_ModalCopiarPlantilla_BtnGuardarCopiaPlantilla.focus();
+                variablesDinamicas[reporteKey + '_ModalCopiarPlantilla_BtnGuardarCopiaPlantilla'].focus();
             }
         },
     }).dxValidator({
-        validationGroup: ADRDocumentos_ResumenValidacion,
+        validationGroup: variablesDinamicas[reporteKey + '_ResumenValidacion'],
         validationRules: [
             {
                 type: 'required',
@@ -268,54 +266,61 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
     }).dxLookup('instance');
 
     // Botón Copiar del modal Copiar plantilla
-    const ADRDocumentos_ModalCopiarPlantilla_BtnGuardarCopiaPlantilla = $("#ADRDocumentos_ModalCopiarPlantilla_BtnGuardarCopiaPlantilla").dxButton({
+    variablesDinamicas[reporteKey + '_ModalCopiarPlantilla_BtnGuardarCopiaPlantilla'] = $("#" + reporteKey + "_ModalCopiarPlantilla_BtnGuardarCopiaPlantilla").dxButton({
         tabIndex: CodigoPermiso + 1,
         icon: "copy",
         text: "Copiar",
         type: "default",
-        validationGroup: ADRDocumentos_ResumenValidacion,
+        validationGroup: variablesDinamicas[reporteKey + '_ResumenValidacion'],
         onClick: function (e) {
             // Validar si todos los campos del formulario están llenos
             var result = e.validationGroup.validate();
             if (result.isValid) {
                 // Cerrar modal Copiar plantilla
-                cerrarModal('ADRDocumentos_ModalCopiarPlantilla');
+                cerrarModal(reporteKey + '_ModalCopiarPlantilla');
 
                 // Copiar plantilla
-                SrvPlantillasReportes.CopiarPlantilla(txt_hgi_ADRDocumentos_Reporte, txt_hgi_ADRDocumentos_Plantilla, txt_hgi_ADRDocumentos_Usuario).then(function (result) {
-                    LoadSwalBasic('success', 'Notificación', "Plantilla copiada con éxito para el usuario " + txt_hgi_ADRDocumentos_Usuario, 'btn btn-success', 'Aceptar');
+                SrvPlantillasReportes.CopiarPlantilla(variablesDinamicas['txt_hgi_' + reporteKey + '_Reporte'], variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla'], variablesDinamicas['txt_hgi_' + reporteKey + '_Usuario']).then(function (result) {
+                    LoadSwalBasic('success', 'Notificación', "Plantilla copiada con éxito para el usuario " + variablesDinamicas['txt_hgi_' + reporteKey + '_Usuario'], 'btn btn-success', 'Aceptar');
                 });
             } else {
                 // Enfocar campo Usuario
-                ADRDocumentos_ModalCopiarPlantilla_Usuario.focus();
+                variablesDinamicas[reporteKey + '_ModalCopiarPlantilla_Usuario'].focus();
             }
         }
     }).dxButton('instance');
 
+    $("#" + reporteKey + "_ModalCopiarPlantilla_Usuario").dxButton({
+        icon: "close",
+        type: "normal",
+        onClick: function (e) {
+            cerrarModal(reporteKey + '_ModalCopiarPlantilla');
+        }
+    });
     // Botón Cancelar del modal Copiar plantilla
-    $("#ADRDocumentos_BtnCancelarCopiaPlantilla").dxButton({
+    $("#" + reporteKey + "_BtnCancelarCopiaPlantilla").dxButton({
         icon: "close",
         text: "Cerrar",
         type: "normal",
         onClick: function (e) {
-            cerrarModal('ADRDocumentos_ModalCopiarPlantilla');
+            cerrarModal(reporteKey + '_ModalCopiarPlantilla');
         }
     });
 
     // Nombre Plantilla
-    var ADRDocumentos_ModalCrearPlantilla_Nombre = $("#" + $routeParams.reporte + "_ModalCrearPlantilla_Nombre").dxTextBox({
+    variablesDinamicas[reporteKey + '_ModalCrearPlantilla_Nombre'] = $("#" + reporteKey + "_ModalCrearPlantilla_Nombre").dxTextBox({
         tabIndex: CodigoPermiso,
         onValueChanged: function (e) {
             // Obtener valor del campo
-            txt_hgi_ADRDocumentos_Plantilla = e.value;
+            variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla'] = e.value;
 
             // Obtener index campo
-            var index = $("#" + $routeParams.reporte + "_ModalCrearPlantilla_Nombre").dxTextBox("instance").option().tabIndex;
+            var index = $("#" + reporteKey + "_ModalCrearPlantilla_Nombre").dxTextBox("instance").option().tabIndex;
 
             // Validar campo vacío
-            if (txt_hgi_ADRDocumentos_Plantilla == '' || txt_hgi_ADRDocumentos_Plantilla == null) {
-                $("#" + $routeParams.reporte + "_ModalCrearPlantilla_Nombre").dxTextBox({}).dxValidator({
-                    validationGroup: ADRDocumentos_ResumenValidacion_dos,
+            if (variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla'] == '' || variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla'] == null) {
+                $("#" + reporteKey + "_ModalCrearPlantilla_Nombre").dxTextBox({}).dxValidator({
+                    validationGroup: variablesDinamicas[reporteKey + '_ResumenValidacion_dos'],
                     validationRules: [
                         {
                             type: 'required',
@@ -324,14 +329,14 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                     ]
                 });
 
-                ADRDocumentos_ModalCrearPlantilla_Nombre.focus();
+                variablesDinamicas[reporteKey + '_ModalCrearPlantilla_Nombre'].focus();
             } else {
                 // Enfocar botón Copiar		
-                ADRDocumentos_BtnGuardarCrearPlantilla.focus();
+                variablesDinamicas[reporteKey + '_BtnGuardarCrearPlantilla'].focus();
             }
         },
     }).dxValidator({
-        validationGroup: ADRDocumentos_ResumenValidacion_dos,
+        validationGroup: variablesDinamicas[reporteKey + '_ResumenValidacion_dos'],
         validationRules: [
             {
                 type: 'required',
@@ -341,15 +346,15 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
     }).dxTextBox('instance');
 
     // Botón Crear del modal crear plantilla
-    const ADRDocumentos_BtnGuardarCrearPlantilla = $("#ADRDocumentos_BtnGuardarCrearPlantilla").dxButton({
+    variablesDinamicas[reporteKey + '_BtnGuardarCrearPlantilla'] = $("#" + reporteKey + "_BtnGuardarCrearPlantilla").dxButton({
         tabIndex: CodigoPermiso + 1,
         icon: "save",
         text: "Crear",
         type: "default",
-        validationGroup: ADRDocumentos_ResumenValidacion_dos,
+        validationGroup: variablesDinamicas[reporteKey + '_ResumenValidacion_dos'],
         onClick: function (e) {
 
-            $("#" + $routeParams.reporte + "_ModalCrearPlantilla_Nombre").dxTextBox({}).dxValidator({
+            $("#" + reporteKey + "_ModalCrearPlantilla_Nombre").dxTextBox({}).dxValidator({
                 validationRules: [{
                     type: 'required',
                     message: 'Nombre requerido(a)'
@@ -362,14 +367,14 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                 var filtros = "";
 
                 try {
-                    filtros = JSON.stringify($("#" + $routeParams.reporte + "_FilterBuilder").dxFilterBuilder('instance').option('value'));
+                    filtros = JSON.stringify($("#" + reporteKey + "_FilterBuilder").dxFilterBuilder('instance').option('value'));
                 } catch (e) { }
 
-                var nombre_plantilla = $("#" + $routeParams.reporte + "_ModalCrearPlantilla_Nombre").dxTextBox('instance').option('value');
+                var nombre_plantilla = $("#" + reporteKey + "_ModalCrearPlantilla_Nombre").dxTextBox('instance').option('value');
 
                 var plantilla_usuario =
                 {
-                    StrIdReporte: txt_hgi_ADRDocumentos_Reporte,
+                    StrIdReporte: variablesDinamicas['txt_hgi_' + reporteKey + '_Reporte'],
                     StrPlantilla: nombre_plantilla,
                     StrPlantillaFiltros: filtros,
                     StrPlantillaCampos: ''
@@ -379,51 +384,59 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
 
                     $('#wait').show();
 
-                    ADRDocumentos_SendStorageRequest(txt_hgi_ADRDocumentos_Reporte, txt_hgi_ADRDocumentos_Plantilla, "text", "PUT", sessionStorage.getItem('dx-widget-gallery-data-grid-storing'));
+                    variablesDinamicas[reporteKey + '_SendStorageRequest'](variablesDinamicas['txt_hgi_' + reporteKey + '_Reporte'], variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla'], "text", "PUT", sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing'));
 
-                    ADRDocumentos_CargarPlantillasReporte();
+                    variablesDinamicas[reporteKey + '_CargarPlantillasReporte']();
 
-                    $("#" + $routeParams.reporte + "_Lista_Plantillas").dxLookup({ value: nombre_plantilla });
+                    $("#" + reporteKey + "_Lista_Plantillas").dxLookup({ value: nombre_plantilla });
 
                     $('#wait').hide();
 
                     // Cerrar modal Copiar plantilla
-                    cerrarModal('ADRDocumentos_ModalCrearPlantilla');
+                    cerrarModal(reporteKey + '_ModalCrearPlantilla');
 
-                    $("#" + $routeParams.reporte + "_ModalCrearPlantilla_Nombre").dxTextBox({ value: '' }).dxValidator({ validationRules: [] })
+                    $("#" + reporteKey + "_ModalCrearPlantilla_Nombre").dxTextBox({ value: '' }).dxValidator({ validationRules: [] })
 
                 });
 
             } else {
                 // Enfocar campo Usuario
-                ADRDocumentos_ModalCrearPlantilla_Nombre.focus();
+                variablesDinamicas[reporteKey + '_ModalCrearPlantilla_Nombre'].focus();
             }
         }
     }).dxButton('instance');
 
     // Botón Cancelar del modal crear plantilla
-    $("#ADRDocumentos_BtnCancelarCrearPlantilla").dxButton({
+    $("#" + reporteKey + "_cerrrarModalCrearPlantilla").dxButton({
+        icon: "close",
+        type: "normal",
+        onClick: function (e) {
+            cerrarModal(reporteKey + '_ModalCrearPlantilla');
+        }
+    });
+
+    $("#" + reporteKey + "_BtnCancelarCrearPlantilla").dxButton({
         icon: "close",
         text: "Cerrar",
         type: "normal",
         onClick: function (e) {
-            cerrarModal('ADRDocumentos_ModalCrearPlantilla');
+            cerrarModal(reporteKey + '_ModalCrearPlantilla');
         }
     });
 
-    $("#" + $routeParams.reporte + "_TituloReporte").dxTextBox({
+    $("#" + reporteKey + "_TituloReporte").dxTextBox({
         value: "",
         showClearButton: true,
         placeholder: "Nombre para guardar la plantilla",
         onValueChanged: function (data) {
-            txt_hgi_ADRDocumentos_TituloReporte = data.value;
+            variablesDinamicas['txt_hgi_' + reporteKey + '_TituloReporte'] = data.value;
         }
     });
 
-    //Consultar lista de " + $routeParams.reporte + " a los que tiene permiso	
-    SrvReportes.ObtenerReportesXSubGrupo($routeParams.reporte).then(function (result) {
+    //Consultar lista de " + reporteKey + " a los que tiene permiso	
+    SrvReportes.ObtenerReportesXSubGrupo(reporteKey).then(function (result) {
         if (result.Datos.length > 0) {
-            $('#' + $routeParams.reporte + '_Lista_Plantillas').dxLookup({
+            $('#' + reporteKey + '_Lista_Plantillas').dxLookup({
                 dropDownOptions: {
                     hideOnOutsideClick: true,
                     showTitle: true,
@@ -435,14 +448,14 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                         .append(
                             $("<a style='display: inline-block; text-decoration: none; margin: 2px 0px 0px 2px;'></a>").dxButton({
                                 icon: "plus",
-                                elementAttr: { id: "" + $routeParams.reporte + "_CrearPlantillaInterno" },
+                                elementAttr: { id: "" + reporteKey + "_CrearPlantillaInterno" },
                                 //type: "success",
                                 hint: 'Crear Plantilla',
                                 onClick: function () {
-                                    $("#" + $routeParams.reporte + "_Lista_Plantillas").dxLookup("instance").close();
-                                    abrirModal($routeParams.reporte + "_ModalCrearPlantilla");
+                                    $("#" + reporteKey + "_Lista_Plantillas").dxLookup("instance").close();
+                                    abrirModal(reporteKey + "_ModalCrearPlantilla");
                                     setTimeout(function () {
-                                        $("#" + $routeParams.reporte + "_ModalCrearPlantilla_Nombre").dxTextBox("instance").focus()
+                                        $("#" + reporteKey + "_ModalCrearPlantilla_Nombre").dxTextBox("instance").focus()
                                     }, 200);
                                 }
                             })
@@ -453,7 +466,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
             });
         }
         else {
-            $("#" + $routeParams.reporte + "_Lista_Plantillas").dxLookup({
+            $("#" + reporteKey + "_Lista_Plantillas").dxLookup({
                 dropDownOptions: {
                     hideOnOutsideClick: true,
                     showTitle: true,
@@ -463,7 +476,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
 
         }
 
-        $("#" + $routeParams.reporte + "_Lista").dxSelectBox({
+        $("#" + reporteKey + "_Lista").dxSelectBox({
             placeholder: "Seleccione el reporte",
             dataSource: new DevExpress.data.ArrayStore({
                 data: result.Datos,
@@ -475,39 +488,39 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
             value: result.Datos.length > 0 ? result.Datos[0].StrIdReporte : "",
             onSelectionChanged: function (data) {
 
-                //Reiniciamos la lista de " + $routeParams.reporte + "
-                sessionStorage.setItem('dx-widget-gallery-data-grid-storing', '{}');
+                //Reiniciamos la lista de " + reporteKey + "
+                sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', '{}');
 
-                txt_hgi_ADRDocumentos_Reporte = data.selectedItem.StrIdReporte;
+                variablesDinamicas['txt_hgi_' + reporteKey + '_Reporte'] = data.selectedItem.StrIdReporte;
                 datos_item = data.component.option('selectedItem');
                 Ingresar = datos_item.Ingresar;
                 Editar = datos_item.Editar;
                 Eliminar = datos_item.Eliminar;
                 titulo_Reporte_defecto = datos_item.StrDescripcion;
-                $("#" + $routeParams.reporte + '_Lista_Plantillas').dxLookup({ value: '' });
+                $("#" + reporteKey + '_Lista_Plantillas').dxLookup({ value: '' });
 
                 //Filtros por Fecha
                 if (datos_item.IntTipoFiltro == 0) {
                     var data_fechas = ["Periodo", "Rango", "Fecha"];
-                    $("#" + $routeParams.reporte + "_RBFechas").dxRadioGroup({
+                    $("#" + reporteKey + "_RBFechas").dxRadioGroup({
                         items: data_fechas,
                         value: data_fechas[0],
                         layout: "horizontal",
                         onValueChanged: function (data) {
-                            $("#" + $routeParams.reporte + "_PnlFiltroFechas").show();
-                            $("#" + $routeParams.reporte + "_PnlFiltroPeriodos").hide();
-                            txt_hgi_Tipo_Fecha_Reporte_Documentos = data.value;
+                            $("#" + reporteKey + "_PnlFiltroFechas").show();
+                            $("#" + reporteKey + "_PnlFiltroPeriodos").hide();
+                            variablesDinamicas['txt_hgi_Tipo_Fecha_Reporte_' + reporteKey] = data.value;
                             if (data.value == "Periodo") {
-                                $("#" + $routeParams.reporte + "_FechaDesde").dxDateBox({ visible: false });
-                                $("#" + $routeParams.reporte + "_FechaHasta").dxDateBox({ visible: false });
+                                $("#" + reporteKey + "_FechaDesde").dxDateBox({ visible: false });
+                                $("#" + reporteKey + "_FechaHasta").dxDateBox({ visible: false });
                             }
                             if (data.value == "Rango") {
-                                $("#" + $routeParams.reporte + "_FechaDesde").dxDateBox({ visible: true });
-                                $("#" + $routeParams.reporte + "_FechaHasta").dxDateBox({ visible: true });
+                                $("#" + reporteKey + "_FechaDesde").dxDateBox({ visible: true });
+                                $("#" + reporteKey + "_FechaHasta").dxDateBox({ visible: true });
                             }
                             if (data.value == "Fecha") {
-                                $("#" + $routeParams.reporte + "_FechaDesde").dxDateBox({ visible: true });
-                                $("#" + $routeParams.reporte + "_FechaHasta").dxDateBox({ visible: false });
+                                $("#" + reporteKey + "_FechaDesde").dxDateBox({ visible: true });
+                                $("#" + reporteKey + "_FechaHasta").dxDateBox({ visible: false });
                             }
                         }
                     });
@@ -526,33 +539,41 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
 
                             datos.sort((a, b) => b.Codigo - a.Codigo);
 
-                            txt_hgi_Fecha_Desde_Reporte_DocumentosAdministrativo = new Date('01-01-' + datos[0].Codigo).toDateString();
-                            txt_hgi_Fecha_Hasta_Reporte_DocumentosAdministrativo = new Date('01-01-' + datos[0].Codigo).toDateString();
+                            variablesDinamicas['txt_hgi_Fecha_Desde_Reporte_' + reporteKey] = new Date('01-01-' + datos[0].Codigo).toDateString();
+                            variablesDinamicas['txt_hgi_Fecha_Hasta_Reporte_' + reporteKey] = new Date('01-01-' + datos[0].Codigo).toDateString();
 
-                            $("#" + $routeParams.reporte + "_AnioDesde").dxLookup({
+                            $("#" + reporteKey + "_AnioDesde").dxLookup({
+                                dropDownOptions: {
+                                    hideOnOutsideClick: true,
+                                    showTitle: false,
+                                },
                                 items: datos,
                                 displayExpr: 'Descripcion',
                                 valueExpr: 'Codigo',
                                 value: datos[0].Codigo,
                                 onValueChanged: function (data) {
                                     if (data.value == "" || data.value == null) {
-                                        txt_hgi_Fecha_Desde_Reporte_DocumentosAdministrativo = null;
+                                        variablesDinamicas['txt_hgi_Fecha_Desde_Reporte_' + reporteKey] = null;
                                     } else {
-                                        txt_hgi_Fecha_Desde_Reporte_DocumentosAdministrativo = new Date('01-01-' + data.value).toDateString();
+                                        variablesDinamicas['txt_hgi_Fecha_Desde_Reporte_' + reporteKey] = new Date('01-01-' + data.value).toDateString();
                                     }
                                 }
                             });
 
-                            $("#" + $routeParams.reporte + "_AnioHasta").dxLookup({
+                            $("#" + reporteKey + "_AnioHasta").dxLookup({
+                                dropDownOptions: {
+                                    hideOnOutsideClick: true,
+                                    showTitle: false,
+                                },
                                 items: datos,
                                 displayExpr: 'Descripcion',
                                 valueExpr: 'Codigo',
                                 value: datos[0].Codigo,
                                 onValueChanged: function (data) {
                                     if (data.value == "" || data.value == null) {
-                                        txt_hgi_Fecha_Hasta_Reporte_DocumentosAdministrativo = null;
+                                        variablesDinamicas['txt_hgi_Fecha_Hasta_Reporte_' + reporteKey] = null;
                                     } else {
-                                        txt_hgi_Fecha_Hasta_Reporte_DocumentosAdministrativo = new Date('01-01-' + data.value).toDateString();
+                                        variablesDinamicas['txt_hgi_Fecha_Hasta_Reporte_' + reporteKey] = new Date('01-01-' + data.value).toDateString();
                                     }
                                 }
                             });
@@ -563,71 +584,71 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                     });
 
                     var data_fechas = ["Periodo", "Rango", "Año"];
-                    $("#" + $routeParams.reporte + "_RBFechas").dxRadioGroup({
+                    $("#" + reporteKey + "_RBFechas").dxRadioGroup({
                         items: data_fechas,
                         value: data_fechas[0],
                         layout: "horizontal",
                         onValueChanged: function (data) {
-                            $("#" + $routeParams.reporte + "_PnlFiltroFechas").hide();
-                            $("#" + $routeParams.reporte + "_PnlFiltroPeriodos").show();
-                            txt_hgi_Tipo_Fecha_Reporte_Documentos = data.value;
+                            $("#" + reporteKey + "_PnlFiltroFechas").hide();
+                            $("#" + reporteKey + "_PnlFiltroPeriodos").show();
+                            variablesDinamicas['txt_hgi_Tipo_Fecha_Reporte_' + reporteKey] = data.value;
                             if (data.value == "Periodo") {
-                                $("#" + $routeParams.reporte + "_AnioDesde").dxLookup({ visible: false });
-                                $("#" + $routeParams.reporte + "_AnioHasta").dxLookup({ visible: false });
+                                $("#" + reporteKey + "_AnioDesde").dxLookup({ visible: false });
+                                $("#" + reporteKey + "_AnioHasta").dxLookup({ visible: false });
                             }
                             if (data.value == "Rango") {
-                                $("#" + $routeParams.reporte + "_AnioDesde").dxLookup({ visible: true });
-                                $("#" + $routeParams.reporte + "_AnioHasta").dxLookup({ visible: true });
+                                $("#" + reporteKey + "_AnioDesde").dxLookup({ visible: true });
+                                $("#" + reporteKey + "_AnioHasta").dxLookup({ visible: true });
                             }
                             if (data.value == "Año") {
-                                $("#" + $routeParams.reporte + "_AnioDesde").dxLookup({ visible: true });
-                                $("#" + $routeParams.reporte + "_AnioHasta").dxLookup({ visible: false });
+                                $("#" + reporteKey + "_AnioDesde").dxLookup({ visible: true });
+                                $("#" + reporteKey + "_AnioHasta").dxLookup({ visible: false });
                             }
                         }
                     });
                 }
                 //*******************
-                Evento_ADRDocumentos_Lista_ADRDocumentos();
+                variablesDinamicas[reporteKey + '_Evento_Lista']();
             }
         })
     });
 
     // Botón Crear plantilla
-    $("#" + $routeParams.reporte + "_BtnCrearPlantilla").dxButton({
+    $("#" + reporteKey + "_BtnCrearPlantilla").dxButton({
         icon: "plus",
         hint: "Crear plantilla",
         onClick: function (e) {
-            abrirModal($routeParams.reporte + "_ModalCrearPlantilla");
+            abrirModal(reporteKey + "_ModalCrearPlantilla");
             setTimeout(function () {
-                $("#" + $routeParams.reporte + "_ModalCrearPlantilla_Nombre").dxTextBox("instance").focus()
+                $("#" + reporteKey + "_ModalCrearPlantilla_Nombre").dxTextBox("instance").focus()
             }, 200);
         }
     });
 
     // Botón Guardar plantilla
-    $("#" + $routeParams.reporte + "_BtnGuardarPlantilla").dxButton({
+    $("#" + reporteKey + "_BtnGuardarPlantilla").dxButton({
         icon: "save",
         hint: "Actualizar plantilla",
         onClick: function (e) {
-            txt_hgi_ADRDocumentos_Plantilla = $("#" + $routeParams.reporte + "_Lista_Plantillas").dxLookup('instance').option('value');
+            variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla'] = $("#" + reporteKey + "_Lista_Plantillas").dxLookup('instance').option('value');
 
-            if (!txt_hgi_ADRDocumentos_Reporte)
+            if (!variablesDinamicas['txt_hgi_' + reporteKey + '_Reporte'])
                 LoadSwalBasic('error', 'Notificación', "Debe seleccionar un Reporte para guardar la plantilla.", 'btn btn-danger', 'Aceptar');
-            else if (!txt_hgi_ADRDocumentos_Plantilla) {
-                LoadSwalConfirm('error', 'Notificación', 'Debe seleccionar una plantilla para continuar.', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $("#" + $routeParams.reporte + "_SlbListaPlantillas").focus(), '');
+            else if (!variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla']) {
+                LoadSwalConfirm('error', 'Notificación', 'Debe seleccionar una plantilla para continuar.', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $("#" + reporteKey + "_SlbListaPlantillas").focus(), '');
             }
             else {
 
                 var filstros = "";
 
                 try {
-                    filstros = JSON.stringify($("#" + $routeParams.reporte + "_FilterBuilder").dxFilterBuilder('instance').option('value'));
+                    filstros = JSON.stringify($("#" + reporteKey + "_FilterBuilder").dxFilterBuilder('instance').option('value'));
                 } catch (e) { }
 
                 var plantilla_usuario =
 				{
-				    StrIdReporte: txt_hgi_ADRDocumentos_Reporte,
-				    StrPlantilla: txt_hgi_ADRDocumentos_Plantilla,
+				    StrIdReporte: variablesDinamicas['txt_hgi_' + reporteKey + '_Reporte'],
+				    StrPlantilla: variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla'],
 				    StrPlantillaFiltros: filstros,
 				    StrPlantillaCampos: ''
 				};
@@ -635,11 +656,11 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                 SrvPlantillasReportes.Guardar(plantilla_usuario).then(function (result) {
                     $('#wait').show();
 
-                    ADRDocumentos_SendStorageRequest(txt_hgi_ADRDocumentos_Reporte, txt_hgi_ADRDocumentos_Plantilla, "text", "PUT", sessionStorage.getItem('dx-widget-gallery-data-grid-storing'));
+                    variablesDinamicas[reporteKey + '_SendStorageRequest'](variablesDinamicas['txt_hgi_' + reporteKey + '_Reporte'], variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla'], "text", "PUT", sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing'));
 
-                    ADRDocumentos_CargarPlantillasReporte();
+                    variablesDinamicas[reporteKey + '_CargarPlantillasReporte']();
 
-                    $("#" + $routeParams.reporte + "_Lista_Plantillas").dxLookup({ value: txt_hgi_ADRDocumentos_Plantilla });
+                    $("#" + reporteKey + "_Lista_Plantillas").dxLookup({ value: variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla'] });
 
                     $('#wait').hide();
                 });
@@ -648,118 +669,118 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
     });
 
     // Botón Eliminar plantilla
-    $("#" + $routeParams.reporte + "_BtnEliminarPlantilla").dxButton({
+    $("#" + reporteKey + "_BtnEliminarPlantilla").dxButton({
         icon: "clear",
         hint: "Eliminar plantilla",
         onClick: function (e) {
-            txt_hgi_ADRDocumentos_Plantilla = $("#" + $routeParams.reporte + "_Lista_Plantillas").dxLookup('instance').option('value');
+            variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla'] = $("#" + reporteKey + "_Lista_Plantillas").dxLookup('instance').option('value');
 
-            if (!txt_hgi_ADRDocumentos_Reporte)
+            if (!variablesDinamicas['txt_hgi_' + reporteKey + '_Reporte'])
                 LoadSwalBasic('error', 'Notificación', "Debe seleccionar un Reporte para eliminar la plantilla.", 'btn btn-danger', 'Aceptar');
-            else if (!txt_hgi_ADRDocumentos_Plantilla)
+            else if (!variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla'])
                 LoadSwalBasic('error', 'Notificación', "Debe seleccionar una plantilla para continuar.", 'btn btn-danger', 'Aceptar');
             else {
-                SrvPlantillasReportes.Eliminar(txt_hgi_ADRDocumentos_Reporte, txt_hgi_ADRDocumentos_Plantilla).then(function (result) {
-                    Evento_ADRDocumentos_Lista_ADRDocumentos();
-                    $("#" + $routeParams.reporte + "_GridReportes").dxDataGrid({ dataSource: null });
-                    $("#" + $routeParams.reporte + "_Lista_Plantillas").dxLookup({ value: '' });
+                SrvPlantillasReportes.Eliminar(variablesDinamicas['txt_hgi_' + reporteKey + '_Reporte'], variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla']).then(function (result) {
+                    variablesDinamicas[reporteKey + '_Evento_Lista']();
+                    $("#" + reporteKey + "_GridReportes").dxDataGrid({ dataSource: null });
+                    $("#" + reporteKey + "_Lista_Plantillas").dxLookup({ value: '' });
                 });
             }
         }
     });
 
     // Botón Copiar plantilla
-    $("#" + $routeParams.reporte + "_BtnCopiarPlantilla").dxButton({
+    $("#" + reporteKey + "_BtnCopiarPlantilla").dxButton({
         icon: "copy",
         hint: "Copiar plantilla",
         onClick: function (e) {
-            txt_hgi_ADRDocumentos_Plantilla = $("#" + $routeParams.reporte + "_Lista_Plantillas").dxLookup('instance').option('value');
+            variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla'] = $("#" + reporteKey + "_Lista_Plantillas").dxLookup('instance').option('value');
 
-            if (!txt_hgi_ADRDocumentos_Reporte)
+            if (!variablesDinamicas['txt_hgi_' + reporteKey + '_Reporte'])
                 LoadSwalBasic('error', 'Notificación', "Debe seleccionar un Reporte para copiar la plantilla.", 'btn btn-danger', 'Aceptar');
-            else if (!txt_hgi_ADRDocumentos_Plantilla)
+            else if (!variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla'])
                 LoadSwalBasic('error', 'Notificación', "Debe seleccionar una plantilla para continuar.", 'btn btn-danger', 'Aceptar');
             else {
-                abrirModal($routeParams.reporte + "_ModalCopiarPlantilla");
+                abrirModal(reporteKey + "_ModalCopiarPlantilla");
             }
         }
     });
 
     // Botón Cargar plantilla por defecto
-    $("#" + $routeParams.reporte + "_BtnCargarPlantillaDefecto").dxButton({
+    $("#" + reporteKey + "_BtnCargarPlantillaDefecto").dxButton({
         icon: "refresh",
         hint: "Cargar plantilla por defecto",
         onClick: function (e) {
-            if (!txt_hgi_ADRDocumentos_Reporte)
+            if (!variablesDinamicas['txt_hgi_' + reporteKey + '_Reporte'])
                 LoadSwalBasic('error', 'Notificación', "Debe seleccionar un Reporte para copiar la plantilla.", 'btn btn-danger', 'Aceptar');
             else {
-                Evento_ADRDocumentos_Lista_ADRDocumentos();
+                variablesDinamicas[reporteKey + '_Evento_Lista']();
             }
         }
     });
 
-    $("#" + $routeParams.reporte + "_FechaDesde").dxDateBox({
+    $("#" + reporteKey + "_FechaDesde").dxDateBox({
         type: "date",
         visible: false,
         value: new Date().toDateString(),
         displayFormat: "yyyy-MM-dd",
         onValueChanged: function (data) {
             if (data.value == "" || data.value == null) {
-                txt_hgi_Fecha_Desde_Reporte_DocumentosAdministrativo = null;
+                variablesDinamicas['txt_hgi_Fecha_Desde_Reporte_' + reporteKey] = null;
             } else {
-                txt_hgi_Fecha_Desde_Reporte_DocumentosAdministrativo = new Date(data.value).toDateString();
+                variablesDinamicas['txt_hgi_Fecha_Desde_Reporte_' + reporteKey] = new Date(data.value).toDateString();
             }
         }
 		, onKeyDown: function (data) {
 		}
     });
 
-    $("#" + $routeParams.reporte + "_FechaHasta").dxDateBox({
+    $("#" + reporteKey + "_FechaHasta").dxDateBox({
         type: "date",
         visible: false,
         value: new Date().toDateString(),
         displayFormat: "yyyy-MM-dd",
         onValueChanged: function (data) {
             if (data.value == "" || data.value == null) {
-                txt_hgi_Fecha_Hasta_Reporte_DocumentosAdministrativo = null;
+                variablesDinamicas['txt_hgi_Fecha_Hasta_Reporte_' + reporteKey] = null;
             } else {
-                txt_hgi_Fecha_Hasta_Reporte_DocumentosAdministrativo = new Date(data.value).toDateString();
+                variablesDinamicas['txt_hgi_Fecha_Hasta_Reporte_' + reporteKey] = new Date(data.value).toDateString();
             }
         },
         onKeyDown: function (data) { }
     });
 
-    $('#ADRDocumentos_BtnAccordion').dxAccordion({
+    $('#' + reporteKey + '_BtnAccordion').dxAccordion({
         items: ["Filtros de Búsqueda"],
         animationDuration: 300,
         collapsible: true,
         multiple: false,
         //selectedIndex: -1,
-        itemTemplate: $("#" + $routeParams.reporte + "_FilterBuilder").dxFilterBuilder({})
+        itemTemplate: $("#" + reporteKey + "_FilterBuilder").dxFilterBuilder({})
     });
 
-    function Evento_ADRDocumentos_Lista_ADRDocumentos() {
+    variablesDinamicas[reporteKey + '_Evento_Lista'] = function () {
 
-        $("#" + $routeParams.reporte + "_panelGenerar").show();
+        $("#" + reporteKey + "_panelGenerar").show();
 
-        LimpiarConsultaADRDocumentos();
+        variablesDinamicas[reporteKey + '_LimpiarConsulta']();
 
-        if (txt_hgi_ADRDocumentos_Reporte) {
+        if (variablesDinamicas['txt_hgi_' + reporteKey + '_Reporte']) {
             //Consultar Los filtros
             $.ajax({
-                url: sessionStorage.getItem("RutaServicios") + '/api/Reportes/ConsultarFiltros?reporte=' + txt_hgi_ADRDocumentos_Reporte, type: 'GET',
+                url: sessionStorage.getItem("RutaServicios") + '/api/Reportes/ConsultarFiltros?reporte=' + variablesDinamicas['txt_hgi_' + reporteKey + '_Reporte'], type: 'GET',
                 headers:
 				{
 				    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
 				},
                 success: function (datos) {
                     try {
-                        $("#" + $routeParams.reporte + "_FilterBuilder").dxFilterBuilder('instance').option('value', null);
+                        $("#" + reporteKey + "_FilterBuilder").dxFilterBuilder('instance').option('value', null);
                     } catch (e) { }
 
                     DevExpress.localization.locale('es');
 
-                    $("#" + $routeParams.reporte + "_FilterBuilder").dxFilterBuilder({
+                    $("#" + reporteKey + "_FilterBuilder").dxFilterBuilder({
                         fields: datos,
                         groupOperationDescriptions: {
                             and: "Donde"
@@ -768,7 +789,9 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                             equal: "=",
                         },
                         onContentReady: function (e) {
-
+                            $('#' + reporteKey + '_BtnAccordion').dxAccordion({
+                                selectedIndex: -1,
+                            });
                         },
                         maxGroupLevel: 0,
                         groupOperations: ['and'],
@@ -782,7 +805,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
             //Consultar los campos del reporte
             //Consultar Los filtros
             $.ajax({
-                url: sessionStorage.getItem("RutaServicios") + '/api/ReportesCampos/ObtenerCamposdelReporte?reporte=' + txt_hgi_ADRDocumentos_Reporte, type: 'GET',
+                url: sessionStorage.getItem("RutaServicios") + '/api/ReportesCampos/ObtenerCamposdelReporte?reporte=' + variablesDinamicas['txt_hgi_' + reporteKey + '_Reporte'], type: 'GET',
                 headers:
 				{
 				    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
@@ -791,7 +814,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
 
                     try {
                         //Se agregan los campos a la lista para seleccionar el campo por el que desean sumar en la agrupacion					
-                        $("#" + $routeParams.reporte + "_GridReportes").dxDataGrid({
+                        $("#" + reporteKey + "_GridReportes").dxDataGrid({
                             columns: datos.Lista_Columna,
                             summary: datos.summary
                         });
@@ -802,15 +825,15 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                 }
             });
 
-            ADRDocumentos_CargarPlantillasReporte();
+            variablesDinamicas[reporteKey + '_CargarPlantillasReporte']();
         }
     }
 
-    function ADRDocumentos_CargarPlantillasReporte() {
+    variablesDinamicas[reporteKey + '_CargarPlantillasReporte'] = function () {
 
-        SrvPlantillasReportes.ObtenerPlantillaReportes(txt_hgi_ADRDocumentos_Reporte).then(function (result) {
+        SrvPlantillasReportes.ObtenerPlantillaReportes(variablesDinamicas['txt_hgi_' + reporteKey + '_Reporte']).then(function (result) {
 
-            $("#" + $routeParams.reporte + "_Lista_Plantillas").dxLookup({
+            $("#" + reporteKey + "_Lista_Plantillas").dxLookup({
                 placeholder: "Seleccione una plantilla",
                 dataSource: new DevExpress.data.ArrayStore({
                     data: result,
@@ -826,27 +849,27 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                 searchEnabled: true,
                 showClearButton: true,
                 inputAttr: {
-                    id: "" + $routeParams.reporte + "_SlbListaPlantillas",
+                    id: "" + reporteKey + "_SlbListaPlantillas",
                 },
                 onValueChanged: function (data) {
 
                     if (data.value != undefined && data.value != "") {
 
                         $('.plantilla_existe').show();
-                        txt_hgi_ADRDocumentos_Plantilla = data.value;
+                        variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla'] = data.value;
 
                         try {
-                            ADRDocumentos_ActivarAutoguardado();
+                            variablesDinamicas[reporteKey + '_ActivarAutoguardado']();
                         } catch (e) {
 
                         }
 
-                        $("#" + $routeParams.reporte + "_TituloReporte").dxTextBox({ value: txt_hgi_ADRDocumentos_Plantilla });
+                        $("#" + reporteKey + "_TituloReporte").dxTextBox({ value: variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla'] });
 
                         datos_item = data.component.option('selectedItem');
 
                         if (datos_item != null) {
-                            CargarPlantillaADRDocumentos(datos_item);
+                            variablesDinamicas[reporteKey + '_CargarPlantilla'](datos_item);
                         }
 
                     } else {
@@ -855,17 +878,23 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                 }
             });
 
-            ADRDocumentos_ActivarAutoguardado();
+            variablesDinamicas[reporteKey + '_ActivarAutoguardado']();
         });
     }
 
-    function ADRDocumentos_ActivarAutoguardado() {
-        if (txt_hgi_ADRDocumentos_Plantilla != undefined) {
-            SrvPlantillasReportes.ConsultarCamposPlantilla(txt_hgi_ADRDocumentos_Reporte, txt_hgi_ADRDocumentos_Plantilla).then(function (filtros_columnas) {
-                $('#wait').hide();
-                sessionStorage.setItem('dx-widget-gallery-data-grid-storing', filtros_columnas);
+    variablesDinamicas[reporteKey + '_ActivarAutoguardado'] = function () {
+        if (variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla'] != undefined) {
 
-                gridDatos = $("#" + $routeParams.reporte + "_GridReportes").dxDataGrid({
+            console.log("autoguardado", variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla'])
+
+            SrvPlantillasReportes.ConsultarCamposPlantilla(variablesDinamicas['txt_hgi_' + reporteKey + '_Reporte'], variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla']).then(function (filtros_columnas) {
+
+                console.log(filtros_columnas)
+
+                $('#wait').hide();
+                sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', filtros_columnas);
+
+                gridDatos = $("#" + reporteKey + "_GridReportes").dxDataGrid({
 
                     calculateSortValue: function (row) {
                         return row.HeadingSortValue;
@@ -876,7 +905,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                         applyFilter: 'auto'
                     },
                     grouping: {
-                        //autoExpandAll: !$('#ckkcontraerresultados" + $routeParams.reporte + "').dxCheckBox('instance').option('value')
+                        //autoExpandAll: !$('#ckkcontraerresultados" + reporteKey + "').dxCheckBox('instance').option('value')
                     },
                     stateStoring: {
                         savingTimeout: 10,
@@ -885,10 +914,10 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                         customLoad: function () {
                             try {
 
-                                if (sessionStorage.getItem('dx-widget-gallery-data-grid-storing') == "" || sessionStorage.getItem('dx-widget-gallery-data-grid-storing') == undefined) {
+                                if (sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing') == "" || sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing') == undefined) {
                                     return '';
                                 } else {
-                                    return JSON.parse(sessionStorage.getItem('dx-widget-gallery-data-grid-storing'));
+                                    return JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing'));
                                 }
 
                             } catch (e) {
@@ -896,7 +925,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                             }
                         },
                         customSave: function (state) {
-                            sessionStorage.setItem('dx-widget-gallery-data-grid-storing', JSON.stringify(state));
+                            sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', JSON.stringify(state));
                         }
                     },
                     groupPanel: {
@@ -928,8 +957,8 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                     },
                     "export": {
                         enabled: true,
-                        fileName: "Reporte de Documentos Administrativo",
-                        id: "ADRDocumentos_BtnExportar",
+                        fileName: "Reporte",
+                        id: reporteKey + "_BtnExportar",
                         allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel" }
                     },
                     //searchPanel: {
@@ -999,7 +1028,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
         }
     }
 
-    function CargarPlantillaADRDocumentos(datos_item) {
+    variablesDinamicas[reporteKey + '_CargarPlantilla'] = function (datos_item) {
 
         try {
             var datos = JSON.parse(datos_item.StrPlantillaFiltros);
@@ -1007,11 +1036,11 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
 
         }
 
-        $("#" + $routeParams.reporte + "_FilterBuilder").dxFilterBuilder('instance').option('value', datos);
+        $("#" + reporteKey + "_FilterBuilder").dxFilterBuilder('instance').option('value', datos);
 
-        $("#" + $routeParams.reporte + "_GridReportes").dxDataGrid({ dataSource: '' });
+        $("#" + reporteKey + "_GridReportes").dxDataGrid({ dataSource: '' });
 
-        LimpiarConsultaADRDocumentos();
+        variablesDinamicas[reporteKey + '_LimpiarConsulta']();
 
         gridDatos.clearSorting();
         gridDatos.clearGrouping();
@@ -1020,21 +1049,21 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
 
     }
 
-    $("#" + $routeParams.reporte + "_BtnGenerar").dxButton({
+    $("#" + reporteKey + "_BtnGenerar").dxButton({
         stylingMode: "contained",
         text: "Generar",
         type: "success",
         width: 120,
         onClick: function (e) {
-            sessionStorage.setItem('dx-widget-gallery-data-grid-storing', '{}');
-            ADRDocumentos_GenerarReporte();
+            sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', '{}');
+            variablesDinamicas[reporteKey + '_GenerarReporte']();
         }
     });
 
-    function ADRDocumentos_GenerarReporte() {
-        if (txt_hgi_ADRDocumentos_Reporte != undefined && txt_hgi_ADRDocumentos_Reporte != "") {
-            const parametros = $("#" + $routeParams.reporte + "_FilterBuilder").dxFilterBuilder('instance').option('value');
-            var tipo_fecha = txt_hgi_Tipo_Fecha_Reporte_Documentos;
+    variablesDinamicas[reporteKey + '_GenerarReporte'] = function () {
+        if (variablesDinamicas['txt_hgi_' + reporteKey + '_Reporte'] != undefined && variablesDinamicas['txt_hgi_' + reporteKey + '_Reporte'] != "") {
+            const parametros = $("#" + reporteKey + "_FilterBuilder").dxFilterBuilder('instance').option('value');
+            var tipo_fecha = variablesDinamicas['txt_hgi_Tipo_Fecha_Reporte_' + reporteKey];
             try {
                 if (datos_item.IntTipoFiltro == 1 && tipo_fecha == "Periodo") {
                     tipo_fecha = 'AñoPeriodo';
@@ -1042,27 +1071,26 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
             } catch (e) {
 
             }
-            generar_analytics('reporte', 'generar " + $routeParams.reporte + "');
+            generar_analytics('reporte', 'generar " + reporteKey + "');
             $('#wait').show();
             $.ajax({
-                url: sessionStorage.getItem("RutaServicios") + '/api/Reportes/Consultar?parametros=' + parametros + '&tipo_fecha=' + tipo_fecha + '&fecha_desde=' + txt_hgi_Fecha_Desde_Reporte_DocumentosAdministrativo + '&fecha_hasta=' + txt_hgi_Fecha_Hasta_Reporte_DocumentosAdministrativo + "&reporte=" + txt_hgi_ADRDocumentos_Reporte, type: 'GET',
+                url: sessionStorage.getItem("RutaServicios") + '/api/Reportes/Consultar?parametros=' + parametros + '&tipo_fecha=' + tipo_fecha + '&fecha_desde=' + variablesDinamicas['txt_hgi_Fecha_Desde_Reporte_' + reporteKey] + '&fecha_hasta=' + variablesDinamicas['txt_hgi_Fecha_Hasta_Reporte_' + reporteKey] + "&reporte=" + variablesDinamicas['txt_hgi_' + reporteKey + '_Reporte'], type: 'GET',
                 headers:
 				{
 				    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
 				},
                 success: function (datos) {
 
-                    LimpiarConsultaADRDocumentos();
+                    variablesDinamicas[reporteKey + '_LimpiarConsulta']();
 
-                    if (txt_hgi_ADRDocumentos_Plantilla != "" && txt_hgi_ADRDocumentos_Plantilla != undefined) {
-                        //ADRDocumentos_CargarPlantillasReporte();
-                        SrvPlantillasReportes.ConsultarCamposPlantilla(txt_hgi_ADRDocumentos_Reporte, txt_hgi_ADRDocumentos_Plantilla).then(function (filtros_columnas) {
+                    if (variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla'] != "" && variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla'] != undefined) {
+                        SrvPlantillasReportes.ConsultarCamposPlantilla(variablesDinamicas['txt_hgi_' + reporteKey + '_Reporte'], variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla']).then(function (filtros_columnas) {
                             $('#wait').hide();
-                            ADRDocumentos_ConsultaDatos(datos, filtros_columnas);
+                            variablesDinamicas[reporteKey + '_ConsultaDatos'](datos, filtros_columnas);
                         });
                     } else {
                         $('#wait').hide();
-                        ADRDocumentos_ConsultaDatos(datos, '');
+                        variablesDinamicas[reporteKey + '_ConsultaDatos'](datos, '');
                     }
 
                 }, error: function (error) {
@@ -1088,13 +1116,13 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
         element.text(info.value);
     }
 
-    function ADRDocumentos_ConsultaDatos(datos, filtros_columnas) {
+    variablesDinamicas[reporteKey + '_ConsultaDatos'] = function (datos, filtros_columnas) {
 
         var expandedRowKeys = [];
 
-        sessionStorage.setItem('dx-widget-gallery-data-grid-storing', filtros_columnas);
+        sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', filtros_columnas);
 
-        gridDatos = $("#" + $routeParams.reporte + "_GridReportes").dxDataGrid({
+        gridDatos = $("#" + reporteKey + "_GridReportes").dxDataGrid({
 
             calculateSortValue: function (row) {
                 console.log('sorting property being checked');      ///<----- never gets printed  
@@ -1117,15 +1145,15 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
             },
             onContentReady: function (e) {
                 var columns_storage;
-                if (!isSorted && sessionStorage.getItem('dx-widget-gallery-data-grid-storing')) {
+                if (!isSorted && sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')) {
 
                     setTimeout(function () {
-                        columns_storage = JSON.parse(sessionStorage.getItem('dx-widget-gallery-data-grid-storing')).columns;
+                        columns_storage = JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')).columns;
                         const result = columns_storage.find(obj => obj.hasOwnProperty('sortOrder') && !obj.hasOwnProperty('groupIndex'));
                         if (result) {
                             $('#wait').show();
 
-                            $("#" + $routeParams.reporte + "_GridReportes").dxDataGrid({
+                            $("#" + reporteKey + "_GridReportes").dxDataGrid({
                                 sortByGroupSummaryInfo: [{
                                     summaryItem: result.dataField,
                                     sortOrder: result.sortOrder
@@ -1152,7 +1180,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                     let regex = /\[(\d+)\]/;
                     let match = regex.exec(e.fullName);
                     let i = match[1];
-                    let columns = $("#" + $routeParams.reporte + "_GridReportes").dxDataGrid('instance').option('columns');
+                    let columns = $("#" + reporteKey + "_GridReportes").dxDataGrid('instance').option('columns');
                     let columna = columns[i];
 
 
@@ -1166,7 +1194,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                         }
                     });
 
-                    $("#" + $routeParams.reporte + "_GridReportes").dxDataGrid({
+                    $("#" + reporteKey + "_GridReportes").dxDataGrid({
                         sortByGroupSummaryInfo: [{
                             summaryItem: columna.name,
                             sortOrder: e.value
@@ -1214,8 +1242,8 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
             },
             "export": {
                 enabled: true,
-                fileName: "Reporte de Documentos Administrativo",
-                id: "ADRDocumentos_BtnExportar",
+                fileName: "Reporte",
+                id: reporteKey + "_BtnExportar",
                 allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel" }
             },
             //searchPanel: {
@@ -1307,7 +1335,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
         }).dxDataGrid('instance');
     }
 
-    function ADRDocumentos_SendStorageRequest(reporte, plantilla_usuario, dataType, method, data) {
+    variablesDinamicas[reporteKey + '_SendStorageRequest'] = function (reporte, plantilla_usuario, dataType, method, data) {
         var deferred = new $.Deferred;
         var storageRequestSettings = {
             url: sessionStorage.getItem("RutaServicios") + '/api/PlantillaReportes/Storage?reporte=' + reporte + '&plantilla_usuario=' + plantilla_usuario,
@@ -1329,7 +1357,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
     }
 
     //******************************Estado del Filtro
-    function ADRDocumentos_ConsultarCamposPlantilla(reporte, plantilla_usuario, dataType, method, data) {
+    variablesDinamicas[reporteKey + '_ConsultarCamposPlantilla'] = function (reporte, plantilla_usuario, dataType, method, data) {
         var storageRequestSettings = {
             url: sessionStorage.getItem("RutaServicios") + '/api/PlantillaReportes/Storage?reporte=' + reporte + '&plantilla_usuario=' + plantilla_usuario,
             headers:
@@ -1349,7 +1377,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
         $.ajax(storageRequestSettings);
     }
 
-    function ADRDocumentos_ActualizarCamposPlantilla(reporte, plantilla_usuario, dataType, method, datos) {
+    variablesDinamicas[reporteKey + '_ActualizarCamposPlantilla'] = function (reporte, plantilla_usuario, dataType, method, datos) {
 
         var deferred = new $.Deferred;
         var storageRequestSettings = {

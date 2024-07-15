@@ -1356,11 +1356,16 @@ namespace HGIWebApi.ApiControllers.Reportes
                 //ActualizarPermisoAplicacion();
 
                 string campos = string.Empty;
-                foreach (var item in datos)
+
+                if (datos != null)
                 {
-                    var s = item;
-                    campos = s.Key;
+                    foreach (var item in datos)
+                    {
+                        var s = item;
+                        campos = s.Key;
+                    }
                 }
+
 
                 if (plantilla_usuario == null)
                 {
@@ -1376,7 +1381,14 @@ namespace HGIWebApi.ApiControllers.Reportes
 
                 plantilla = Ctrl.Consultar(reporte, plantilla_usuario, auth.App_Usuario, auth.App_Codigo);
 
-                plantilla.StrPlantillaCampos = campos;
+                if (string.IsNullOrEmpty(campos))
+                {
+                    plantilla.StrPlantillaCampos = "{}";
+                }
+                else
+                {
+                    plantilla.StrPlantillaCampos = campos;
+                }
 
                 Ctrl.Actualizar(plantilla);
 
