@@ -257,6 +257,7 @@ app.controller('GestionColoresController', function GestionColoresController($sc
     // Código
     $('#txtColores_StrIdColor').dxTextBox({
         tabIndex: codpermiso_Colores + '0',
+        label: "Código",
         accessKey: 'Colores_StrIdColor',
         onValueChanged: function (data) {
             // Obtener valor campo
@@ -306,6 +307,7 @@ app.controller('GestionColoresController', function GestionColoresController($sc
 
     $('#txtColores_StrDescripcion').dxTextBox({
         tabIndex: codpermiso_Colores + '1',
+        label: "Descripción",
         accessKey: 'Colores_StrDescripcion',
         onValueChanged: function (data) {
             // Obtener valor campo
@@ -349,6 +351,7 @@ app.controller('GestionColoresController', function GestionColoresController($sc
 
     $('#txtColores_Color').dxColorBox({
         tabIndex: codpermiso_Colores + '2',
+        label: "Color",
         accessKey: 'Colores_Color',
         value: 'rgba(255, 255, 255, 1)',
         editAlphaChannel: true,
@@ -381,6 +384,7 @@ app.controller('GestionColoresController', function GestionColoresController($sc
 
     $('#txtColores_IntOrden').dxTextBox({
         tabIndex: codpermiso_Colores + '3',
+        label: "Orden",
         accessKey: 'Colores_IntOrden',
         onValueChanged: function (data) {
             // Obtener valor campo
@@ -622,7 +626,7 @@ app.controller('GestionColoresController', function GestionColoresController($sc
 
 
         Proceso = "Editar";
-
+        $("#txtColores_StrIdColor").dxTextBox({ disabled: true });
         //MODIFICAR "CONTROLADOR_CAMPO" por el campo siguiente que debe tener el focus al editar
         $('input[accesskey="Colores_StrDescripcion"]').attr('id', 'Colores_StrDescripcion');
         $('#Colores_StrDescripcion').focus();
@@ -644,6 +648,9 @@ app.controller('GestionColoresController', function GestionColoresController($sc
 
         Proceso = "Nuevo";
         $('.validation-summary-errors').remove();
+        $("#BtnGuardarColores").dxButton({
+            visible: true//Se agrega este proceso para validar si el usuario le dio ver o editar
+        });
     }
 
     $("#BtnCancelarColores").dxButton({
