@@ -1,4 +1,10 @@
-﻿Lineas_Storage = [];
+﻿var Colores = [];
+var Agregar = false;
+var Editar = false;
+var Eliminar = false;
+var CodigoLineaGlobal;
+
+Lineas_Storage = [];
 AlmacenLineas = new DevExpress.data.ArrayStore({
     key: "StrIdLinea",
     data: Lineas_Storage
@@ -6,25 +12,35 @@ AlmacenLineas = new DevExpress.data.ArrayStore({
 //Cotrolador de Consulta de Grid
 app.controller('ConsultaLineasController', function ConsultaLineasController($scope, $rootScope, $location, SrvLineas) {
 
-    ObtenerLineas();
+    Maestro_Lineas_Obtener();
 
-    function ObtenerLineas() {
+    function Maestro_Lineas_Obtener() {
+
+        $("#gridLineas").dxDataGrid({});
         Lineas_Storage = [];
-
+        AlmacenLineas = new DevExpress.data.ArrayStore({
+            key: "StrIdLinea",
+            data: Lineas_Storage,
+            onPush: function (changes) {
+                $("#gridLineas").dxDataGrid("instance").refresh();
+            },
+        });
         SrvLineas.Obtener().then(function (response) {
+            $rootScope.consultarLineas(response);
+        });
+    }
 
-            Eliminar = response.Eliminar;
-            Agregar = response.Ingresar;
-            Editar = response.Editar
-            AlmacenLineas = new DevExpress.data.ArrayStore({
-                key: "StrIdLinea",
-                data: response.Datos,
-                onPush: function (changes) {
-                    $("#gridLineas").dxDataGrid("instance").refresh();
-                },
-            });
+    $scope.CodigoLineas;
 
-            //Cargar Grid
+    $rootScope.consultarLineas = function (data) {
+
+            Eliminar = data.Eliminar;
+            Agregar = data.Ingresar;
+            Editar = data.Editar;
+            
+            data = data.Datos;
+            Lineas = data;
+            $rootScope.cargarLineas(Lineas)
             $("#gridLineas").dxDataGrid({
                 dataSource: {
                     store: AlmacenLineas,
@@ -63,35 +79,7 @@ app.controller('ConsultaLineasController', function ConsultaLineasController($sc
                     mode: "select",
                     title: "Selector de columnas"
                 },
-                onContentReady: function (e) {
-                    $("#gridLineas").dxDataGrid({
-                        onToolbarPreparing: function (e) {
-                            e.toolbarOptions.items.unshift({
-
-                                location: "after",
-                                widget: "dxButton",
-                                options: {
-                                    icon: "refresh", elementAttr: { title: "Actualizar" },
-                                    onClick: function () {
-                                        ObtenerLineas();
-                                    }
-                                }
-                            },
-                            {
-                                location: "after",
-                                widget: "dxButton",
-                                visible: Agregar,
-                                options: {
-                                    icon: "add", elementAttr: { title: "Nuevo" },
-                                    onClick: function () {
-                                        LineasIrAGestion();
-                                        $rootScope.nuevoLinea();
-                                    }
-                                }
-                            })
-                        }
-                    });
-                },
+                onContentReady: function (e) { },
                 onToolbarPreparing: function (e) {
                     var dataGrid = e.component;
 
@@ -101,7 +89,7 @@ app.controller('ConsultaLineasController', function ConsultaLineasController($sc
                         options: {
                             icon: "refresh", elementAttr: { title: "Actualizar" },
                             onClick: function () {
-                                ObtenerLineas();
+                                Maestro_Lineas_Obtener();
                             }
                         }
                     },
@@ -190,39 +178,16 @@ app.controller('ConsultaLineasController', function ConsultaLineasController($sc
                     }
                 ],
             });
-        });
-    }
-
-    function CargarLineas(data) {
-        if (data != "") {
-            data.forEach(function (d) {
-                Lineas = d;
-                AlmacenLineas.push([{ type: "insert", data: Lineas }]);
-            });
         }
-    }
-    ////**************************************************************************
-
-    $scope.CodigoLinea;
-    //Consultar Lineas
-    $rootScope.consultarLineas = function (data) {
-        Lineas = data;
-        $rootScope.cargarLineas(Lineas);
-        $("#gridLineas").dxDataGrid({
-            dataSource: {
-                store: AlmacenLineas,
-                reshapeOnPush: true
-            }
-        });
-        $("#gridLineas").dxDataGrid("instance").refresh();
-    }
+    
     //Eliminar Linea
-    $rootScope.EliminarLinea = function (Linea) {
-        SrvLineas.Eliminar(Linea).then(function (data) {
+    $rootScope.EliminarLinea = function (Lineas) {
+        SrvLineas.Eliminar(Lineas).then(function (data) {
             AlmacenLineas.push([{
                 type: "remove",
-                key: Linea
+                key: Lineas
             }]);
+            DevExpress.ui.notify("Registro eliminado con éxito", 'success', 3000);
         });
 
         //$("#gridLineas").dxDataGrid("instance").refresh();
@@ -231,7 +196,7 @@ app.controller('ConsultaLineasController', function ConsultaLineasController($sc
     $("#BtnActualizarLinea").dxButton({
         icon: "refresh", elementAttr: { title: "Actualizar" },
         onClick: function (e) {
-            ObtenerLineas();
+            Maestro_Lineas_Obtener();
         }
     });
     //Carga los Datos al array
@@ -252,6 +217,8 @@ app.controller('GestionLineasController', function GestionLineasController($scop
     var Datos_Lineas_UVT;
     var Datos_Lineas_StrIdLinea;
     var Datos_Lineas_StrDescripcion;
+    
+    Proceso = "Nuevo";
 
     var ValidarGestionLineas = "ValidarGestionLineas";
     $("#summary_Lineas").dxValidationSummary(
@@ -261,13 +228,34 @@ app.controller('GestionLineasController', function GestionLineasController($scop
 
     $("#txtIdLinea").dxTextBox({
         tabIndex: 23101110,
+        label: "Código",
         accessKey: "StrIdLinea",
         onValueChanged: function (data) {
             Datos_Lineas_StrIdLinea = data.value;
-        }
-		, onFocusOut: function (data) {
+
+            // Validar campo vacío
+            if (Datos_Lineas_StrIdLinea == '' || Datos_Lineas_StrIdLinea == null || Datos_Lineas_StrIdLinea > 50) {
+                $('#txtIdLinea').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionLineas,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Debe indicar el código de la Línea'
+                    },
+                    {
+                        type: 'stringLength',
+                        max: 50,
+                        min: 1,
+                        message: 'El código de la Línea no puede ser mayor a 50 caracteres.'
+                    }
+                    ]
+                });
+            }
+        }, 
+            onFocusOut: function (data) {
 		    if (Proceso == "Nuevo") {
-		        MaestroExiste(AlmacenLineas, "StrIdLinea", "StrDescripcion", data.component._changedValue);
+		        MaestroExiste_v2(AlmacenLineas, "StrIdLinea", data.component._changedValue, 'Lineas');
 		    }
 		}
 
@@ -284,13 +272,33 @@ app.controller('GestionLineasController', function GestionLineasController($scop
         }]
     });
 
-    $("#txtIdLinea").focus();
     $("#txtLineas_Descripcion").dxTextBox({
         tabIndex: 23101111,
+        label: "Descripción",
         name: "controlDescripcion",
         onValueChanged: function (data) {
             Datos_Lineas_StrDescripcion = data.value;
-        }
+
+            // Validar campo vacío
+            if (Datos_Lineas_StrDescripcion == '' || Datos_Lineas_StrDescripcion == null || Datos_Lineas_StrDescripcion > 50) {
+                $('#txtLineas_Descripcion').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionLineas,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Debe indicar la descripción de la Línea'
+                    },
+                    {
+                        type: 'stringLength',
+                        max: 50,
+                        min: 1,
+                        message: 'La descripción de la Línea no puede ser mayor a 50 caracteres.'
+                    }
+                    ]
+                });
+            }
+        },
     }).dxValidator({
         validationGroup: ValidarGestionLineas,
         validationRules: [{
@@ -306,16 +314,37 @@ app.controller('GestionLineasController', function GestionLineasController($scop
 
     $("#txtLineas_UVT").dxNumberBox({
         tabIndex: 23101112,
+        label: "UVT Máximo",
         onValueChanged: function (data) {
             Datos_Lineas_UVT = data.value;
+            
+            // Validar campo vacío
+            if (Datos_Lineas_UVT == '' || Datos_Lineas_UVT == null) {
+                $('#txtLineas_UVT').dxNumberBox({}).dxValidator({
+                    validationGroup: ValidarGestionLineas,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Debe indicar el UVT Máximo.'
+                    }
+                    ]
+                });
+            }
         }
     }).dxValidator({
         validationGroup: ValidarGestionLineas,
-        validationRules: [{
+        validationRules: [
+        {
+            type: 'required',
+            message: 'Debe indicar el UVT Máximo.'
+        },
+        {
             type: "pattern",
             pattern: /^[^.,]+$/,
             message: "No se permite números decimales"
-        }]
+        }
+        ]
     });
 
     //Botón guardar
@@ -326,6 +355,61 @@ app.controller('GestionLineasController', function GestionLineasController($scop
         type: "default",
         validationGroup: ValidarGestionLineas,
         onClick: function (e) {
+            
+            // Validar campo vacío
+            if (Datos_Lineas_StrIdLinea == '' || Datos_Lineas_StrIdLinea == null || Datos_Lineas_StrIdLinea > 50) {
+                $('#txtIdLinea').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionLineas,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Debe indicar el código de la Línea'
+                    },
+                    {
+                        type: 'stringLength',
+                        max: 50,
+                        min: 1,
+                        message: 'El código de la Línea no puede ser mayor a 50 caracteres.'
+                    }
+                    ]
+                });
+            }
+
+            // Validar campo vacío
+            if (Datos_Lineas_StrDescripcion == '' || Datos_Lineas_StrDescripcion == null || Datos_Lineas_StrDescripcion > 50) {
+                $('#txtLineas_Descripcion').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionLineas,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Debe indicar la descripción de la Línea'
+                    },
+                    {
+                        type: 'stringLength',
+                        max: 50,
+                        min: 1,
+                        message: 'La descripción de la Línea no puede ser mayor a 50 caracteres.'
+                    }
+                    ]
+                });
+            }
+
+            // Validar campo vacío
+            if (Datos_Lineas_UVT == '' || Datos_Lineas_UVT == null) {
+                $('#txtLineas_UVT').dxNumberBox({}).dxValidator({
+                    validationGroup: ValidarGestionLineas,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Debe indicar el UVT Máximo.'
+                    }
+                    ]
+                });
+            }
+            
             var result = e.validationGroup.validate();
             if (result.isValid) {
                 GuardarLinea();
@@ -346,25 +430,24 @@ app.controller('GestionLineasController', function GestionLineasController($scop
 
             SrvLineas.Guardar(ObjLinea).then(function (data) {
 
-
+                data = data.Datos;
                 var NuevoLinea = [
 								{
-								    StrIdLinea: Datos_Lineas_StrIdLinea,
-								    StrDescripcion: Datos_Lineas_StrDescripcion,
-								    IntUVT: Datos_Lineas_UVT,
+								    StrIdLinea: data.StrIdLinea,
+								    StrDescripcion: data.StrDescripcion,
+								    IntUVT: data.IntUVT,
 
 								}];
-                CodigoLineaGlobal = data.Datos.StrIdLinea;
+                CodigoLineaGlobal = data.StrIdLinea;
                 $rootScope.cargarLineas(NuevoLinea);
                 //$("#gridLineas").dxDataGrid("instance").refresh();
-                FocoRegistro(data.Datos.StrIdLinea);
+                FocoRegistro(data.StrIdLinea);
                 //$("#gridLineas").dxDataGrid("instance").refresh();
                 //$("#gridLineas").dxDataGrid("instance").focus();
 
                 //Cierro la vista modal
                 //cerrarModal('modal_Lineas');
-                $("#PnlGridLineas").show();
-                $("#PnlGestionLineas").hide();
+                LineasIrAConsulta();
                 LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
             }, function (response) {
                 $('#txtStrIdLinea').focus();
@@ -381,33 +464,34 @@ app.controller('GestionLineasController', function GestionLineasController($scop
             });
 
             SrvLineas.Editar(ObjLinea, CodigoLineaGlobal).then(function (data) {
-
+                data = data.Datos;
                 var LineaActualizado =
 				{
-				    StrIdLinea: Datos_Lineas_StrIdLinea,
-				    StrDescripcion: Datos_Lineas_StrDescripcion,
-				    IntUVT: Datos_Lineas_UVT,
+				    StrIdLinea: data.StrIdLinea,
+				    StrDescripcion: data.StrDescripcion,
+				    IntUVT: data.IntUVT,
 				}
 
                 //Si solo cambio datos del Linea, entonces solo hacemos update
                 AlmacenLineas.push([{
                     type: "update",
-                    key: data.Datos.StrIdLinea,
+                    key: CodigoLineaGlobal,
                     data: LineaActualizado
                 }]);
-
+                
+                CodigoLineaGlobal = data.StrIdLinea;
                 limpiarLinea();
 
 
                 //$("#gridLineas").dxDataGrid("instance").refresh();
-                FocoRegistro(data.Datos.StrIdLinea);
+                FocoRegistro(data.StrIdLinea);
                 //$("#gridLineas").dxDataGrid("instance").focus();
 
                 //Cierro la vista modal				
                 //cerrarModal('modal_Lineas');
-                $("#PnlGridLineas").show();
-                $("#PnlGestionLineas").hide();
+                
                 LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+                LineasIrAConsulta();
             }, function (response) {
                 $('#txtStrIdLinea').focus();
             });
@@ -440,18 +524,9 @@ app.controller('GestionLineasController', function GestionLineasController($scop
         //Se agrega este proceso para validar si el usuario le dio ver o editar
 
         CodigoLineaGlobal = data.Linea;
-        $("#txtIdLinea").dxTextBox({
-            value: data.StrIdLinea,
-            disabled: solo_ver//Se agrega este proceso para validar si el usuario le dio ver o editar
-        });
-        $("#txtLineas_Descripcion").dxTextBox({
-            value: data.StrDescripcion,
-            disabled: solo_ver//Se agrega este proceso para validar si el usuario le dio ver o editar
-        })
-        $("#txtLineas_UVT").dxNumberBox({
-            value: data.IntUVT,
-            disabled: solo_ver//Se agrega este proceso para validar si el usuario le dio ver o editar
-        });
+        Set_Lineas_StrIdLinea(data.StrIdLinea, solo_ver);
+        Set_Lineas_StrDescripcion(data.StrDescripcion, solo_ver);
+        Set_Lineas_UVT(data.IntUVT, solo_ver);
         Proceso = "Editar";
         //Deshabilitamos el control de cogido cuando se edita ya que es la clave primaria
         $("#txtIdLinea").dxTextBox({ disabled: true });
@@ -467,12 +542,15 @@ app.controller('GestionLineasController', function GestionLineasController($scop
 
     //Limpia la pantalla para crear nuevo registro
     limpiarLinea = function () {
-        $("#txtIdLinea").dxTextBox({ disabled: false });
-        $("#txtIdLinea").dxTextBox({ value: "" });
-        $("#txtLineas_Descripcion").dxTextBox({ value: "" });
-        $("#txtLineas_UVT").dxNumberBox({ value: "" });
+        Set_Lineas_StrIdLinea('', false);
+        Set_Lineas_StrDescripcion('', false);
+        Set_Lineas_UVT('', false);
+
         Proceso = "Nuevo";
         $('.validation-summary-errors').remove();
+        $("#BtnGuardarLinea").dxButton({
+            visible: true//Se agrega este proceso para validar si el usuario le dio ver o editar
+        });
     }
 
     $("#BtnCancelarLinea").dxButton({
@@ -481,8 +559,7 @@ app.controller('GestionLineasController', function GestionLineasController($scop
         text: "Cerrar",
         type: "normal",
         onClick: function (e) {
-            $("#PnlGridLineas").show();
-            $("#PnlGestionLineas").hide();
+            LineasIrAConsulta();
         }
     });
 
@@ -493,8 +570,7 @@ app.controller('GestionLineasController', function GestionLineasController($scop
             if (CodigoLineaGlobal != undefined && CodigoLineaGlobal != "") {
                 AlmacenLineas.byKey(CodigoLineaGlobal).done(function (data) {
                     //abrirModal('modal_Lineas');
-                    $("#PnlGridLineas").hide();
-                    $("#PnlGestionLineas").show();
+                    LineasIrAGestion();
                     $rootScope.editarLinea(data);
                 }).fail(function (error) {
                     console.log(error);
@@ -503,6 +579,19 @@ app.controller('GestionLineasController', function GestionLineasController($scop
         }
     });
 });
+
+// Funciones para asignar valores a los campos
+function Set_Lineas_StrIdLinea(StrIdLinea_Lineas, deshabilitado) {
+    $('#txtIdLinea').dxTextBox({ value: StrIdLinea_Lineas, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+}
+
+function Set_Lineas_StrDescripcion(StrDescripcion_Lineas, deshabilitado) {
+    $('#txtLineas_Descripcion').dxTextBox({ value: StrDescripcion_Lineas, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+}
+
+function Set_Lineas_UVT(UVT_Lineas, deshabilitado) {
+    $('#txtLineas_UVT').dxNumberBox({ value: UVT_Lineas, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+}
 
 //Gestionar consulta y edición
 function LineasIrAConsulta() {

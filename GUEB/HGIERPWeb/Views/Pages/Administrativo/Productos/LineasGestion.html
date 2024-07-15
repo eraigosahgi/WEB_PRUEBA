@@ -3,31 +3,28 @@
     <form id="frmLineas">
         <div class="card">
             <div class="dx-fieldset">
-                <div class="dx-field">
-                    <div class="dx-field-label">Código</div>
-                    <div class="dx-field-value">
-                        <div id="txtIdLinea"></div>
-                    </div>
-                </div>
-                <div class="dx-field">
-                    <div class="dx-field-label">Descripción</div>
-                    <div class="dx-field-value">
-                        <div id="txtLineas_Descripcion"></div>
-                    </div>
-                </div>
+                <div class="row">
 
-                <div class="dx-field">
-                    <div class="dx-field-label">UVT Máximo</div>
-                    <div class="dx-field-value">
-                        <div id="txtLineas_UVT"></div>
+                    <div class="col-md-4">
+                        <div class="editor_personalizado" id="txtIdLinea"></div>
                     </div>
-                </div>
 
-                <div id="summary_Lineas"></div>
-                <div class="dx-field">
-                    <div class="col-md-12 text-right" style="z-index: 9; margin-top:20px;">
-                        <div id="BtnCancelarLinea" onclick="cerrarModal('modal_Lineas');"></div>
-                        <div id="BtnGuardarLinea"></div>
+                    <div class="col-md-4">
+                        <div class="editor_personalizado" id="txtLineas_Descripcion"></div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="editor_personalizado" id="txtLineas_UVT"></div>
+                        <div class="col-me-12" style="z-index: 9; display: flex; gap: 5px; flex-wrap: wrap-reverse; justify-content: flex-end;">
+                            <div id="BtnCancelarLinea" onclick="cerrarModal('modal_Lineas');"></div>
+                            <div id="BtnGuardarLinea"></div>
+                        </div>
+                    </div>
+
+                </div>
+                <div style="margin-top: 5px;" class="row">
+                    <div class="col-md-12">
+                        <div id="summary_Lineas"></div>
                     </div>
                 </div>
             </div>
