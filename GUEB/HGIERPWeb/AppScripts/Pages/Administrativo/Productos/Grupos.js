@@ -241,8 +241,8 @@ app.controller('ConsultaGruposController', function ConsultaGruposController($sc
                 type: "remove",
                 key: Grupo
             }]);
-
-            $("#gridGrupos").dxDataGrid("instance").refresh();
+            DevExpress.ui.notify("Registro eliminado con éxito", 'success', 3000);
+            //$("#gridGrupos").dxDataGrid("instance").refresh();
         });
     }
     //Boton actualizar
@@ -281,6 +281,26 @@ app.controller('GestionGruposController', function GestionGruposController($scop
         accessKey: "StrIdGrupo",
         onValueChanged: function (data) {
             DatosGrupo_StrIdGrupo = data.value;
+
+            // Validar campo vacío
+            if (DatosGrupo_StrIdGrupo == '' || DatosGrupo_StrIdGrupo == null || DatosGrupo_StrIdGrupo > 50) {
+                $('#txtIdGrupo').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionGrupos,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Debe Indicar el código del Grupo de Productos'
+                    },
+                    {
+                        type: 'stringLength',
+                        max: 50,
+                        min: 1,
+                        message: 'El código del Grupo de Productos no puede ser mayor a 50 caracteres'
+                    }
+                    ]
+                });
+            }
         }
 		, onFocusOut: function (data) {
 		    if (Proceso == "Nuevo") {
@@ -301,13 +321,32 @@ app.controller('GestionGruposController', function GestionGruposController($scop
         }]
     });
 
-    $("#txtIdGrupo").focus();
     $("#txtGrupo_Descripcion").dxTextBox({
         tabIndex: 23101121,
         label: "Descripción",
         name: "Descripcion",
         onValueChanged: function (data) {
             DatosGrupo_StrDescripcion = data.value;
+
+            // Validar campo vacío
+            if (DatosGrupo_StrDescripcion == '' || DatosGrupo_StrDescripcion == null || DatosGrupo_StrDescripcion > 50) {
+                $('#txtGrupo_Descripcion').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionGrupos,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Debe indicar la descripción del Grupo de Productos'
+                    },
+                    {
+                        type: 'stringLength',
+                        max: 50,
+                        min: 1,
+                        message: 'La descripción del Grupo de Productos no puede ser mayor a 50 caracteres'
+                    }
+                    ]
+                });
+            }
         }
     }).dxValidator({
         validationGroup: ValidarGestionGrupos,
@@ -332,6 +371,47 @@ app.controller('GestionGruposController', function GestionGruposController($scop
         type: "default",
         validationGroup: ValidarGestionGrupos,
         onClick: function (e) {
+
+            // Validar campo vacío
+            if (DatosGrupo_StrIdGrupo == '' || DatosGrupo_StrIdGrupo == null || DatosGrupo_StrIdGrupo > 50) {
+                $('#txtIdGrupo').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionGrupos,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Debe Indicar el código del Grupo de Productos'
+                    },
+                    {
+                        type: 'stringLength',
+                        max: 50,
+                        min: 1,
+                        message: 'El código del Grupo de Productos no puede ser mayor a 50 caracteres'
+                    }
+                    ]
+                });
+            }
+
+            // Validar campo vacío
+            if (DatosGrupo_StrDescripcion == '' || DatosGrupo_StrDescripcion == null || DatosGrupo_StrDescripcion > 50) {
+                $('#txtGrupo_Descripcion').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionGrupos,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Debe indicar la descripción del Grupo de Productos'
+                    },
+                    {
+                        type: 'stringLength',
+                        max: 50,
+                        min: 1,
+                        message: 'La descripción del Grupo de Productos no puede ser mayor a 50 caracteres'
+                    }
+                    ]
+                });
+            }
+
             var result = e.validationGroup.validate();
             if (result.isValid) {
                 GuardarGrupos();
@@ -440,8 +520,8 @@ app.controller('GestionGruposController', function GestionGruposController($scop
             solo_ver = false;
         }
         CodigoGrupoGlobal = data.Grupo;
-        $("#txtIdGrupo").dxTextBox({ value: data.StrIdGrupo, disabled: solo_ver });
-        $("#txtGrupo_Descripcion").dxTextBox({ value: data.StrDescripcion, disabled: solo_ver });
+        Set_Grupos_StrIdGrupo(data.StrIdGrupo, solo_ver);
+        Set_Grupos_StrDescripcion(data.StrDescripcion, solo_ver);
         Proceso = "Editar";
         //Deshabilitamos el control de cogido
         $("#txtIdGrupo").dxTextBox({ disabled: true });
@@ -457,11 +537,14 @@ app.controller('GestionGruposController', function GestionGruposController($scop
 
     //Limpia la pantalla para crear nuevo registro
     limpiarGrupo = function () {
-        $("#txtIdGrupo").dxTextBox({ disabled: false });
-        $("#txtIdGrupo").dxTextBox({ value: "" });
-        $("#txtGrupo_Descripcion").dxTextBox({ value: "" }); 
+        Set_Grupos_StrIdGrupo('', false);
+        Set_Grupos_StrDescripcion('', false);
         Proceso = "Nuevo";
         $('.validation-summary-errors').remove();
+
+        $("#BtnGuardarGrupos").dxButton({
+            visible: true//Se agrega este proceso para validar si el usuario le dio ver o editar
+        });
     }
 
     $("#BtnCancelarGrupos").dxButton({
@@ -470,8 +553,7 @@ app.controller('GestionGruposController', function GestionGruposController($scop
         text: "Cerrar",
         type: "normal",
         onClick: function (e) {
-            $("#PnlGridGrupos").show();
-            $("#PnlGestionGrupos").hide();
+            GruposIrAConsulta();
         }
     });
 
@@ -498,6 +580,15 @@ app.controller('GestionGruposController', function GestionGruposController($scop
 
 
 });
+
+// Funciones para asignar valores a los campos
+function Set_Grupos_StrIdGrupo(StrIdGrupo_Grupos, deshabilitado) {
+    $('#txtIdGrupo').dxTextBox({ value: StrIdGrupo_Grupos, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+}
+
+function Set_Grupos_StrDescripcion(StrDescripcion_Grupos, deshabilitado) {
+    $('#txtGrupo_Descripcion').dxTextBox({ value: StrDescripcion_Grupos, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+}
 
 //Gestionar consulta y edición
 function GruposIrAConsulta() {
