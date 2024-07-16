@@ -16,7 +16,6 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
 
     var Ingresar, Editar, Eliminar, titulo_Reporte_defecto;
 
-    console.log("parametro ", reporteKey);
     $('#contenedor_reportes div[id]').each(function (index) {
         var nombre = $(this)[0].id;
         if (nombre.includes("rpt99")) {
@@ -26,6 +25,8 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
     });
 
     $('.plantilla_existe').hide();
+    $("#" + reporteKey + "_columnaMedio").css("display", "none");
+    $("#" + reporteKey + "_rowAccordion").css("display", "none");
 
     var lista_modulos = JSON.parse(sessionStorage.getItem("ListadoModulos"));
 
@@ -436,6 +437,10 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
     //Consultar lista de " + reporteKey + " a los que tiene permiso	
     SrvReportes.ObtenerReportesXSubGrupo(reporteKey).then(function (result) {
         if (result.Datos.length > 0) {
+
+            $("#" + reporteKey + "_columnaMedio").css("display", "block");
+            $("#" + reporteKey + "_rowAccordion").css("display", "block");
+
             $('#' + reporteKey + '_Lista_Plantillas').dxLookup({
                 dropDownOptions: {
                     hideOnOutsideClick: true,
@@ -466,6 +471,10 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
             });
         }
         else {
+
+            $("#" + reporteKey + "_columnaMedio").css("display", "none");
+            $("#" + reporteKey + "_rowAccordion").css("display", "none");
+
             $("#" + reporteKey + "_Lista_Plantillas").dxLookup({
                 dropDownOptions: {
                     hideOnOutsideClick: true,
@@ -885,11 +894,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
     variablesDinamicas[reporteKey + '_ActivarAutoguardado'] = function () {
         if (variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla'] != undefined) {
 
-            console.log("autoguardado", variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla'])
-
             SrvPlantillasReportes.ConsultarCamposPlantilla(variablesDinamicas['txt_hgi_' + reporteKey + '_Reporte'], variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla']).then(function (filtros_columnas) {
-
-                console.log(filtros_columnas)
 
                 $('#wait').hide();
                 sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', filtros_columnas);
