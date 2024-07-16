@@ -18,12 +18,14 @@
     .totalesPagoDocumentos {
         text-align: right;
     }
+
     .DifenciaPagoDocumentos {
         text-align: right;
         /*background-color: red;
         color: white;
         padding:2px;*/
     }
+
     .ExisteDifenciaPagoDocumentos {
         text-align: right;
         font-weight: 700;
@@ -35,30 +37,33 @@
     td.centrarTextoVerticalmente {
         vertical-align: middle !important;
     }
+
     .dx-datagrid-rowsview table.dx-datagrid-table tr td.remover_padding {
         padding: 0;
     }
-    .dx-datagrid-rowsview table.dx-datagrid-table tr td.remover_padding div.dx-texteditor,
-    .dx-datagrid-rowsview table.dx-datagrid-table tr td.remover_padding div.dx-texteditor-container input {
-        /* border: none; */
-        border-radius: 0;
-        background-color: transparent;
-        border-style: none !important;
-        /*text-align: right !important;*/
-    }
+
+        .dx-datagrid-rowsview table.dx-datagrid-table tr td.remover_padding div.dx-texteditor,
+        .dx-datagrid-rowsview table.dx-datagrid-table tr td.remover_padding div.dx-texteditor-container input {
+            /* border: none; */
+            border-radius: 0;
+            background-color: transparent;
+            border-style: none !important;
+            /*text-align: right !important;*/
+        }
+
     .dx-datagrid-rowsview .dx-row-focused.dx-data-row > td:not(.dx-focused),
     .dx-datagrid-rowsview .dx-row-focused.dx-data-row > td:not(.dx-focused) .dx-texteditor-input,
     .dx-datagrid-rowsview table.dx-datagrid-table tr.dx-row-focused td.remover_padding div.dx-texteditor-container input,
     .dx-datagrid-rowsview table.dx-datagrid-table tr.dx-row-focused td.remover_padding div.dx-texteditor-container input::placeholder {
         color: #fff;
     }
+
     #gridDocumentos_DetallePago .dx-datagrid-rowsview table.dx-datagrid-table tr td table .dx-datagrid-filter-row > td .dx-texteditor-input,
     #gridDocumentos_DetallePago .dx-datagrid-rowsview table.dx-datagrid-table tr td table .dx-datagrid-filter-row > td.remover_padding div.dx-texteditor-container input,
     #gridMovimiento_Bancario .dx-datagrid-rowsview table.dx-datagrid-table tr td table .dx-datagrid-filter-row > td .dx-texteditor-input,
     #gridMovimiento_Bancario .dx-datagrid-rowsview table.dx-datagrid-table tr td table .dx-datagrid-filter-row > td.remover_padding div.dx-texteditor-container input {
         color: #000 !important;
     }
-
 </style>
 
 <div class="card" ng-app="app" ng-controller="DocumentosPagoController" id="DocumentosPagoController">
@@ -69,25 +74,19 @@
 
             <div class="col-md-3">
                 <div class="dx-field">
-                    <div class="dx-field-label">Transacción</div>
-                    <div class="dx-field-value">
-                        <div data-hgi-combo="TxtDocumentosPago_Transaccion"></div>
-                    </div>
+                    <div class="editor_personalizado" id="TxtDocumentosPago_Transaccion"></div>
                 </div>
             </div>
 
             <div class="col-md-3">
                 <div class="dx-field">
-                    <div class="dx-field-label">Fecha</div>
-                    <div class="dx-field-value">
-                        <div id="TxtDocumentosPago_Fecha"></div>
-                    </div>
+                    <div class="editor_personalizado" id="TxtDocumentosPago_Fecha"></div>
                 </div>
             </div>
 
-            <div class="col-md-3">
+            <div class="col-md-3" style="margin-bottom: 7px">
                 <div class="dx-field">
-                    <div class="dx-field-label" title="Último documento" style="width: 114px !important;">Último documento</div>
+                    <div class="dx-field-label" title="Último documento" style="width: 120px !important; padding-left: 6px;">Último documento: </div>
                     <div class="dx-field-value" style="float: left; width: auto !important;">
                         <!--<div id="txtDocumento"></div>-->
                         <label style="cursor: pointer; margin-top: 5px;" title="Copiar documento" ng-click="AsignarUltimoDocumento()" id="lbl_documento_pago_ultimo_documento"></label>
@@ -96,11 +95,7 @@
             </div>
 
             <div class="col-md-3">
-                <div class="dx-field-label">Documento</div>
-                <div class="dx-field-value">
-                    <div id="TxtDocumentosPago_Documento"></div>
-                </div>
-
+                <div class="editor_personalizado" id="TxtDocumentosPago_Documento"></div>
             </div>
 
         </div>
@@ -109,19 +104,13 @@
 
             <div class="col-md-3">
                 <div class="dx-field">
-                    <div class="dx-field-label">Tercero</div>
-                    <div class="dx-field-value">
-                        <div data-hgi-combo="TxtDocumentosPago_Tercero"></div>
-                    </div>
+                    <div class="editor_personalizado" id="TxtDocumentosPago_Tercero"></div>
                 </div>
             </div>
 
             <div class="col-md-3">
                 <div class="dx-field">
-                    <div class="dx-field-label">Fecha de pago</div>
-                    <div class="dx-field-value">
-                        <div id="TxtDocumentosPago_F_Pago"></div>
-                    </div>
+                    <div class="editor_personalizado" id="TxtDocumentosPago_F_Pago"></div>
                 </div>
             </div>
 
@@ -187,40 +176,25 @@
         <div class="row">
             <div class="col-md-3" id="PnlDescripcionDetallePago" style="display:none">
                 <div class="dx-field">
-                    <div class="dx-field-label">Concepto</div>
-                    <div class="dx-field-value">
-                        <div id="TxtDocumentosPago_Concepto"></div>
-                    </div>
+                    <div class="editor_personalizado" id="TxtDocumentosPago_Concepto"></div>
                 </div>
 
                 <div class="dx-field">
-                    <div class="dx-field-label">Cuenta</div>
-                    <div class="dx-field-value">
-                        <div id="TxtDocumentosPago_Cuenta"></div>
-                    </div>
+                    <div class="editor_personalizado" id="TxtDocumentosPago_Cuenta"></div>
                 </div>
 
                 <div class="dx-field">
-                    <div class="dx-field-label">Tercero</div>
-                    <div class="dx-field-value">
-                        <div id="TxtDocumentosPago_Terceros"></div>
-                    </div>
+                    <div class="editor_personalizado" id="TxtDocumentosPago_Terceros"></div>
                 </div>
             </div>
 
             <div class="col-md-3" id="PnlDescripcionBancoPago" style="margin-top: 34px;">
                 <div class="dx-field">
-                    <div class="dx-field-label">Forma de pago</div>
-                    <div class="dx-field-value">
-                        <div id="TxtDocumentosPago_FPago"></div>
-                    </div>
+                    <div class="editor_personalizado" id="TxtDocumentosPago_FPago"></div>
                 </div>
 
                 <div class="dx-field">
-                    <div class="dx-field-label">Banco</div>
-                    <div class="dx-field-value">
-                        <div id="TxtDocumentosPago_DescBanco"></div>
-                    </div>
+                    <div class="editor_personalizado" id="TxtDocumentosPago_DescBanco"></div>
                 </div>
             </div>
 
@@ -228,31 +202,24 @@
                 <label class="font-weight-semibold">Cuadre del documento</label>
                 <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
                 <div class="dx-field">
-                    <div class="dx-field-label">Banco</div>
-                    <div class="dx-field-value">
-                        <div id="TxtDocumentosPago_Banco"></div>
-                    </div>
+                    <div class="editor_personalizado" id="TxtDocumentosPago_Banco"></div>
                 </div>
 
                 <div class="dx-field">
-                    <div class="dx-field-label">Pago</div>
-                    <div class="dx-field-value">
-                        <div id="TxtDocumentosPago_Pago"></div>
-                    </div>
+                    <div class="editor_personalizado" id="TxtDocumentosPago_Pago"></div>
                 </div>
             </div>
 
-            <div class="col-md-2">
+            <div class="col-md-2" style="margin-top: 50px;">
                 <div class="dx-field">
-                    <div class="dx-field-label" style="width: 100% !important;margin-top: 35px;">Diferencia</div>
                 </div>
-                <div class="dx-field-value" style="float:left;width: 100% !important;">
-                    <div id="TxtDocumentosPago_Diferencia"></div>
+                <div class="dx-field">
+                    <div class="editor_personalizado" id="TxtDocumentosPago_Diferencia"></div>
                 </div>
             </div>
 
             <div class="col-md-4">
-                <div id="TxtDocumentosPago_Observaciones" style="height:72px; width:100%; margin-top:20px;"></div>
+                <div class="editor_personalizado" id="TxtDocumentosPago_Observaciones" style="height:87px; width:100%; margin-top:20px;"></div>
             </div>
         </div>
     </div>

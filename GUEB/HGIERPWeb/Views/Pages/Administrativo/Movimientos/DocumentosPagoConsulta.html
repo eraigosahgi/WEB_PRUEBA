@@ -5,56 +5,45 @@
 
 			<div id="PnlConsultaDocumentosPago">
 
-				<div class="card-header">
+				<div class="card-header" style="padding: 0px 10px 0px 10px !important;">
 
 					<div class="col-lg-12">
 
-						<div class="row">
+						<div class="row" style="margin-top: 15px">
 
-							<div class="col-md-3" style="margin-top: 1%">
-								<!--<i class="icon-file-text"></i>-->
-								<label>Transacción:</label>
-								<div id="filtros_DocumentoPago_Transaccion"></div>
+							<div class="col-md-3">
+								<div class="editor_personalizado" id="filtros_DocumentoPago_Transaccion"></div>
 							</div>
 
-							<div class="col-md-2" style="margin-top: 1%">
-								<!--<i class="icon-file-text"></i>-->
-								<label>Fecha Inicial:</label>
-								<div id="DocumentoPago_Consulta_FechaInicial"></div>
+							<div class="col-md-2">
+								<div class="editor_personalizado" id="DocumentoPago_Consulta_FechaInicial"></div>
 							</div>
 
-							<div class="col-md-2" style="margin-top: 1%">
-								<!--<i class=" icon-calendar"></i>-->
-								<label>Fecha Final:</label>
-								<div id="DocumentoPago_Consulta_FechaFinal"></div>
+							<div class="col-md-2">
+								<div class="editor_personalizado" id="DocumentoPago_Consulta_FechaFinal"></div>
 							</div>
 
-							<div class="col-md-2" style="margin-top: 1%">
-								<!--<i class="icon-files-empty"></i>-->
-								<label>Número Documento:</label>
-								<div id="filtros_DocumentoPago_NumeroDocumento"></div>
+							<div class="col-md-2">
+								<div class="editor_personalizado" id="filtros_DocumentoPago_NumeroDocumento"></div>
 							</div>
 
-							<div class="col-md-3" style="margin-top: 1%">
-								<label>Tercero:</label>
-								<div data-hgi-lista="Filtro_Documento_Pago_Tercero"></div>
+							<div class="col-md-3">
+								<div class="editor_personalizado" id="Filtro_Documento_Pago_Tercero"></div>
 							</div>
 
 						</div>
 					</div>
 				</div>
 				<div class="col-lg-12 text-right">
-					<div data-dx-button="ButtonOptionsConsultar" style="margin-right: 20px"></div>
-					<div data-dx-button="ButtonOptionsPagoLimpiarFiltro" style="margin-right: 20px"></div>				
+					<div data-dx-button="ButtonOptionsConsultar" style="margin-right: 10px"></div>
+					<div data-dx-button="ButtonOptionsPagoLimpiarFiltro" style="margin-right: 10px"></div>				
 					<br />
 				</div>
 
-				<hr />
-				<div class="card-body">
-
-					<div id="ListagridDocumentosPago"></div>
-				</div>
-
+                <hr style="margin-bottom: 0px !important; margin-top: 10px !important" />
+                <div class="card-body" style="padding-top: 10px !important">
+                    <div id="ListagridDocumentosPago"></div>
+                </div>
 
 			</div>
 			<div id="PnlGestionDocumentosPago" style="display:none">

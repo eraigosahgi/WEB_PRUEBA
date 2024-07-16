@@ -33,6 +33,16 @@
         });
     }
 
+    //Obtener Por Tipo
+    this.ObtenerPorTipo = function (tipo) {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Transacciones/ConsultarPorTipo?tipo=' + tipo + '&valida_permiso=false').then(function (response) {
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
+
     this.ObtenerCausacionesSinPermiso = function () {
         return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Transacciones/ConsultarCausaciones?valida_permiso=false').then(function (response) {
             return response.data;

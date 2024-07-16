@@ -85,28 +85,43 @@ app.controller('DocumentosPagoConsultaController', function DocumentosPagoConsul
     var txtDocumento_Numero_Documento = "";
     var fecha_inicio = new Date().toDateString();
     var fecha_fin = new Date().toDateString();
+    var txt_hgi_Filtro_Documento_Pago_Tercero = "";
 
     var now = new Date().toDateString();
 
     //Tercero
-    SrvListaGenerica.ObtenerFiltro({
-        Titulo: "Tercero",
-        Nombre: 'Filtro_Documento_Pago_Tercero',
-        urlapi: '/api/Terceros/Obtener?valida_permiso=false',
-        ValidarVacio: true,
-        index: 4,
-        LargoCodigo: 4,
-        LargoTexto: 8,
-        Campo_Codigo: "StrIdTercero",
-        Campo_Descripcion: "StrNombre",
-        Campo_Seguridad: "IdSeguridad",
-        EsFiltro: true
-    }).then(function (Datos) {
-        $scope.Filtro_Documento_Pago_Tercero = Datos;
+    CargarListaLookup("/api/Terceros/Obtener?valida_permiso=false", "Filtro_Documento_Pago_Tercero", "Tercero", "StrIdTercero", "StrNombre", 4);
+    $("#Filtro_Documento_Pago_Tercero").dxLookup({
+        label: "Tercero",
+        tabIndex: 4,
+        dropDownOptions: {
+            hideOnOutsideClick: true,
+            showTitle: true,
+        },
+        onValueChanged: function (e) {
+            txt_hgi_Filtro_Documento_Pago_Tercero = e.value;
+        },
     });
+
+    //SrvListaGenerica.ObtenerFiltro({
+    //    Titulo: "Tercero",
+    //    Nombre: 'Filtro_Documento_Pago_Tercero',
+    //    urlapi: '/api/Terceros/Obtener?valida_permiso=false',
+    //    ValidarVacio: true,
+    //    index: 4,
+    //    LargoCodigo: 4,
+    //    LargoTexto: 8,
+    //    Campo_Codigo: "StrIdTercero",
+    //    Campo_Descripcion: "StrNombre",
+    //    Campo_Seguridad: "IdSeguridad",
+    //    EsFiltro: true
+    //}).then(function (Datos) {
+    //    $scope.Filtro_Documento_Pago_Tercero = Datos;
+    //});
 
     // Fecha Inicial
     $("#DocumentoPago_Consulta_FechaInicial").dxDateBox({
+        label: "Fecha Inicial",
         value: now,
         width: '100%',
         displayFormat: "yyyy-MM-dd",
@@ -118,6 +133,7 @@ app.controller('DocumentosPagoConsultaController', function DocumentosPagoConsul
     });
 
     $("#DocumentoPago_Consulta_FechaFinal").dxDateBox({
+        label: "Fecha Final",
         value: now,
         width: '100%',
         displayFormat: "yyyy-MM-dd",
@@ -129,7 +145,7 @@ app.controller('DocumentosPagoConsultaController', function DocumentosPagoConsul
     });
 
     //Carga de transacciones
-    SrvTransacciones.ObtenerSinPermiso().then(function (datos) {
+    SrvTransacciones.ObtenerPorTipo(2).then(function (datos) {
         var DocumentosDatosTransacciones = function () {
             return new DevExpress.data.CustomStore({
                 loadMode: "raw",
@@ -143,6 +159,7 @@ app.controller('DocumentosPagoConsultaController', function DocumentosPagoConsul
 
 
         $("#filtros_DocumentoPago_Transaccion").dxDropDownBox({
+            label: "Transacción",
             dropDownOptions: { width: 500 },
             valueExpr: "Codigo",
             placeholder: "Seleccione un Item",
@@ -227,6 +244,7 @@ app.controller('DocumentosPagoConsultaController', function DocumentosPagoConsul
 
 
     $("#filtros_DocumentoPago_NumeroDocumento").dxNumberBox({
+        label: "Número Documento",
         onValueChanged: function (data) {
             txtDocumento_Numero_Documento = data.value;
         }
@@ -527,7 +545,7 @@ app.controller('DocumentosPagoConsultaController', function DocumentosPagoConsul
         tabIndex: 6,
         onClick: function (e) {
             $("#filtros_DocumentoPago_Transaccion").dxDropDownBox({ value: "" });
-            Set_Filtro_Documento_Pago_Tercero("");
+            $("#Filtro_Documento_Pago_Tercero").dxLookup({ value: "" });
             txtDocumento_Lista_Transacciones = "";
             $("#filtros_DocumentoPago_NumeroDocumento").dxNumberBox({ value: "" });
             $("#DocumentoPago_Consulta_FechaInicial").dxDateBox({ value: new Date().toDateString() });
@@ -563,6 +581,9 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 
     var now = new Date().toDateString();
 
+    var txt_hgi_DocumentosPago_Tercero = "";
+    var txt_hgi_DocumentosPago_Transaccion = "";
+
     $('#lbltituloPagina').text("Documentos de Pago");
     $('#lblRutaPagina').text("DocumentosPago");
 
@@ -578,32 +599,50 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
     });
 
     // Transacción
-    SrvListaGenerica.ObtenerFiltro({
-        Titulo: "Transacción",
-        Nombre: 'DocumentosPago_Transaccion',
-        urlapi: '/api/Transacciones/ConsultarPagosNew',
-        ValidarVacio: true,
-        index: 20000,
-        LargoCodigo: 3,
-        LargoTexto: 9,
-        Campo_Codigo: "IntIdTransaccion",
-        Campo_Descripcion: "StrDescripcion",
-        Grupo_Validacion: ValidarGestionDocumentosPago,
-        Nombre_Function: "TeclaEnterDocumentoPagosTransacciones();",
-    }).then(function (Datos) {
-        $scope.TxtDocumentosPago_Transaccion = Datos;
-        setTimeout(function () {
-            $("#txt_filtro_DocumentosPago_Transaccion").focus();
-        }, 500)
+    CargarListaLookup("/api/Transacciones/ConsultarPagosNew", "TxtDocumentosPago_Transaccion", "Transacciones", "IntIdTransaccion", "StrDescripcion", 20000);
+    $("#TxtDocumentosPago_Transaccion").dxLookup({
+        label: "Transacción",
+        tabIndex: 20000,
+        dropDownOptions: {
+            hideOnOutsideClick: true,
+            showTitle: true,
+        },
+        onValueChanged: function (e) {
+            txt_hgi_DocumentosPago_Transaccion = e.value;
+            $scope.TeclaEnterDocumentoPagosTransaccionesCtrl();
+        },
+    }).dxValidator({
+        validationGroup: ValidarGestionDocumentosPago,
+        validationRules: [
+        {
+            type: 'required',
+            message: 'El campo Transacción es requerido'
+        }]
     });
 
+    //SrvListaGenerica.ObtenerFiltro({
+    //    Titulo: "Transacción",
+    //    Nombre: 'DocumentosPago_Transaccion',
+    //    urlapi: '/api/Transacciones/ConsultarPagosNew',
+    //    ValidarVacio: true,
+    //    index: 20000,
+    //    LargoCodigo: 3,
+    //    LargoTexto: 9,
+    //    Campo_Codigo: "IntIdTransaccion",
+    //    Campo_Descripcion: "StrDescripcion",
+    //    Grupo_Validacion: ValidarGestionDocumentosPago,
+    //    Nombre_Function: "TeclaEnterDocumentoPagosTransacciones();",
+    //}).then(function (Datos) {
+    //    $scope.TxtDocumentosPago_Transaccion = Datos;
+    //    setTimeout(function () {
+    //        $("#txt_filtro_DocumentosPago_Transaccion").focus();
+    //    }, 500)
+    //});
 
 
-
-
-
-    // ?
+    // Documento
     $("#TxtDocumentosPago_Documento").dxNumberBox({
+        label: "Documento",
         tabIndex: 0,
         name: "Documento",
         inputAttr: {
@@ -617,25 +656,46 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
     });
 
     // Tercero
-    SrvListaGenerica.ObtenerFiltro({
-        Titulo: "Tercero",
-        Nombre: 'DocumentosPago_Tercero',
-        urlapi: '/api/Terceros/Obtener?valida_permiso=false',
-        //urlapi2: '/api/Terceros/Consultar?valida_permiso=false',
-        //urlapi3: '/api/Terceros/ConsultarPorCodigo?codigo_identificacion=',
-        ValidarVacio: true,
-        index: 20001,
-        LargoCodigo: 5,
-        LargoTexto: 7,
-        Campo_Codigo: "StrIdTercero",
-        Campo_Descripcion: "StrNombre",
-        Grupo_Validacion: ValidarGestionDocumentosPago
-    }).then(function (Datos) {
-        $scope.TxtDocumentosPago_Tercero = Datos;
+    CargarListaLookup("/api/Terceros/Obtener?valida_permiso=false", "TxtDocumentosPago_Tercero", "Tercero", "StrIdTercero", "StrNombre", 20001);
+    $("#TxtDocumentosPago_Tercero").dxLookup({
+        label: "Tercero",
+        tabIndex: 20001,
+	    dropDownOptions: {
+	        hideOnOutsideClick: true,
+	        showTitle: true,
+	    },
+	    onValueChanged: function (e) {
+	        txt_hgi_DocumentosPago_Tercero = e.value;
+	    },
+    }).dxValidator({
+        validationGroup: ValidarGestionDocumentosPago,
+        validationRules: [
+        {
+            type: 'required',
+            message: 'El campo Tercero es requerido'
+        }]
     });
+
+    //SrvListaGenerica.ObtenerFiltro({
+    //    Titulo: "Tercero",
+    //    Nombre: 'DocumentosPago_Tercero',
+    //    urlapi: '/api/Terceros/Obtener?valida_permiso=false',
+    //    //urlapi2: '/api/Terceros/Consultar?valida_permiso=false',
+    //    //urlapi3: '/api/Terceros/ConsultarPorCodigo?codigo_identificacion=',
+    //    ValidarVacio: true,
+    //    index: 20001,
+    //    LargoCodigo: 5,
+    //    LargoTexto: 7,
+    //    Campo_Codigo: "StrIdTercero",
+    //    Campo_Descripcion: "StrNombre",
+    //    Grupo_Validacion: ValidarGestionDocumentosPago
+    //}).then(function (Datos) {
+    //    $scope.TxtDocumentosPago_Tercero = Datos;
+    //});
 
     // Fecha
     $("#TxtDocumentosPago_Fecha").dxDateBox({
+        label: "Fecha",
         tabIndex: 20002,
         type: "date",
         displayFormat: "yyyy-MM-dd",
@@ -644,6 +704,7 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 
     // Fecha de pago
     $("#TxtDocumentosPago_F_Pago").dxDateBox({
+        label: "Fecha de pago",
         tabIndex: 20003,
         type: "date",
         displayFormat: "yyyy-MM-dd",
@@ -757,6 +818,7 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 	});
 
     $("#TxtDocumentosPago_Banco").dxNumberBox({
+        label: "Banco",
         tabIndex: 11,
         readOnly: true,
         name: "Banco",
@@ -770,6 +832,7 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
     });
 
     $("#TxtDocumentosPago_Pago").dxNumberBox({
+        label: "Pago",
         tabIndex: 9,
         readOnly: true,
         name: "Pago",
@@ -783,6 +846,7 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
     });
 
     $("#TxtDocumentosPago_Diferencia").dxNumberBox({
+        label: "Diferencia",
         readOnly: true,
         tabIndex: 10000,
         name: "Diferencia",
@@ -796,8 +860,8 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
     });
 
     $("#TxtDocumentosPago_Observaciones").dxTextArea({
+        label: "Observaciones",
         tabIndex: 12,
-        placeholder: 'Observaciones',
         name: "DocumentosPago_Observaciones",
         onValueChanged: function (data) {
             Datos_DocumentosPago_Observaciones = data.value;
@@ -1034,7 +1098,7 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
         $scope.TeclaEnterDocumentoPagosTransaccionesCtrl();
 
         if (transaccion == undefined || transaccion == "") {
-            DevExpress.ui.notify("Debe seleccionar la transaccion", 'error', 3000);
+            DevExpress.ui.notify("Debe seleccionar la transacción", 'error', 3000);
             return false;
         }
         if (documento == "") {
@@ -1054,9 +1118,8 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
         consecutivoBancoPago = 0;
         consecutivoPago = 0;
         txt_hgi_Documento_pago_idSeguridad = doc.IdSeguridad;
-        Set_DocumentosPago_Transaccion(doc.IntTipoRecibo);
-        Set_DocumentosPago_Tercero(doc.StrTercero);
-        Bloquear_DocumentosPago_Tercero();
+        $("#TxtDocumentosPago_Transaccion").dxLookup({ value: doc.IntTipoRecibo });
+        $("#TxtDocumentosPago_Tercero").dxLookup({ value: doc.StrTercero, disabled: true })
         $("#TxtDocumentosPago_Fecha").dxDateBox({ value: doc.DatFecha });
         $("#TxtDocumentosPago_F_Pago").dxDateBox({ value: doc.DatFechaPago });
         $("#TxtDocumentosPago_Documento").dxNumberBox({ value: doc.IntRecibo });
@@ -1075,14 +1138,14 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
             $("#TxtDocumentosPago_Diferencia").dxNumberBox({
                 readOnly: true,
                 inputAttr: {
-                    style: "background-color: red; color:white; text-align:right;"
+                    style: "background-color: white; color:red; text-align:right; border: 1px solid red"
                 }
             });
         } else {
             $("#TxtDocumentosPago_Diferencia").dxNumberBox({
                 readOnly: true,
                 inputAttr: {
-                    style: "background-color: white; color:black; text-align:right;"
+                    style: "background-color: white; color:black; text-align:right; border: none"
                 }
             });
 
@@ -1105,8 +1168,8 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
     // Función para limpiar datos del documento de pago
     $rootScope.LimpiarDocumentoPago = function () {
         txt_hgi_Documento_pago_idSeguridad = "";
-        Set_DocumentosPago_Transaccion("");
-        Set_DocumentosPago_Tercero("");
+        $("#TxtDocumentosPago_Transaccion").dxLookup({ value: "" });
+        $("#TxtDocumentosPago_Tercero").dxLookup({ value: "" })
         $("#TxtDocumentosPago_Fecha").dxDateBox({ value: now });
         $("#TxtDocumentosPago_F_Pago").dxDateBox({ value: now });
         $("#TxtDocumentosPago_Documento").dxNumberBox({ value: "" });
@@ -1193,7 +1256,6 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
         if (txt_hgi_DocumentosPago_Transaccion != "") {
             $("#lbl_documento_pago_ultimo_documento").text('0');
             SrvTransacciones.ConsultarConfiguracion(txt_hgi_DocumentosPago_Transaccion).then(function (datos) {
-
                 $("#lbl_documento_pago_ultimo_documento").text(datos.ultimo_consecutivo);
                 consecutivo_transaccion = datos.ultimo_consecutivo;
                 configuracion_recibo_documento_pago = datos;
@@ -2775,6 +2837,7 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 
     SrvPlanContable.ObtenerSinPermiso().then(function (data) {
         $("#TxtDocumentosPago_Cuenta").dxSelectBox({
+            label: "Cuenta",
             dataSource: new DevExpress.data.ArrayStore({
                 data: data,
                 key: "Codigo"
@@ -2789,6 +2852,7 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 
     SrvConceptosPago.ObtenerSinPermiso().then(function (data) {
         $("#TxtDocumentosPago_Concepto").dxSelectBox({
+            label: "Concepto",
             dataSource: new DevExpress.data.ArrayStore({
                 data: data,
                 key: "Codigo"
@@ -2805,6 +2869,7 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 
     SrvTerceros.ObtenerSinPermiso().then(function (data) {
         $("#TxtDocumentosPago_Terceros").dxSelectBox({
+            label: "Tercero",
             dataSource: new DevExpress.data.ArrayStore({
                 data: data,
                 key: "Codigo"
@@ -2823,6 +2888,7 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 
     SrvFormasPago.ObtenerSinPermiso().then(function (data) {
         $("#TxtDocumentosPago_FPago").dxSelectBox({
+            label: "Forma de pago",
             dataSource: new DevExpress.data.ArrayStore({
                 data: data,
                 key: "Codigo"
@@ -2838,6 +2904,7 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 
     SrvBancos.ObtenerSinPermiso().then(function (data) {
         $("#TxtDocumentosPago_DescBanco").dxSelectBox({
+            label: "Banco",
             dataSource: new DevExpress.data.ArrayStore({
                 data: data,
                 key: "Codigo"
@@ -2881,12 +2948,6 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 
 });
 
-//Tecla Enter Transacciones
-function TeclaEnterDocumentoPagosTransacciones() {
-
-    angular.element('#DocumentosPagoController').scope().TeclaEnterDocumentoPagosTransaccionesCtrl();
-}
-
 
 //Gestionar consulta y edición
 function DocumenetosPagoIrAConsulta() {
@@ -2895,7 +2956,7 @@ function DocumenetosPagoIrAConsulta() {
 }
 
 function DocumenetosPagoIrAGestion() {
-    Desbloquear_DocumentosPago_Tercero();
+    $("#TxtDocumentosPago_Tercero").dxLookup({ disabled: false })
     $("#PnlGestionDocumentosPago").show();
     $("#PnlConsultaDocumentosPago").hide();
     $("#txt_filtro_DocumentosPago_Transaccion").focus();

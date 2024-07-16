@@ -1,72 +1,59 @@
 ﻿<div class="row">
-	<div class="col-md-12">
+    <div class="col-md-12">
+
+        <div class="card" ng-app="app" ng-controller="DocumentosConsultaController">
+
+            <div id="PnlConsultaDocumentos">
+                <div class="card-header" style="padding: 0px 10px 0px 10px !important;">
+
+                    <div class="col-lg-12">
+
+                        <div class="row" style="margin-top: 15px">
+
+                            <div class="col-md-3">
+                                <div class="editor_personalizado" id="filtros_Documento_Transaccion"></div>
+                            </div>
+
+                            <div class="col-md-2">
+                                <div class="editor_personalizado" id="Documento_Consulta_FechaInicial"></div>
+                            </div>
+
+                            <div class="col-md-2">
+                                <div class="editor_personalizado" id="Documento_Consulta_FechaFinal"></div>
+                            </div>
+
+                            <div class="col-md-2">
+                                <div class="editor_personalizado" id="filtros_Documento_NumeroDocumento"></div>
+                            </div>
+
+                            <div class="col-md-3">
+                                <div class="editor_personalizado" id="Filtro_Documento_Tercero"></div>
+                            </div>
 
 
-		<div class="card" ng-app="app" ng-controller="DocumentosConsultaController">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-12 text-right">
+                    <div data-dx-button="ButtonOptionsConsultar" style="margin-right: 10px"></div>
+                    <div data-dx-button="ButtonOptionsLimpiarFiltro" style="margin-right: 10px"></div>
+                    <br />
+                </div>
 
+                <hr style="margin-bottom: 0px !important; margin-top: 10px !important" />
+                <div class="card-body" style="padding-top: 10px !important">
+                    <div id="ListagridDocumentos"></div>
+                </div>
+            </div>
 
-			<div id="PnlConsultaDocumentos">
-				<div class="card-header" style="padding: 0px 10px 0px 10px !important;">
+            <div id="PnlGestionDocumentos" style="display:none">
+                <div data-ng-include="'/Views/Pages/Administrativo/Documentos/DocumentosGestion.html'"></div>
+            </div>
 
-					<div class="col-lg-12">
-
-						<div class="row">
-
-
-							<div class="col-md-3" style="margin-top: 1%">
-								<!--<i class="icon-file-text"></i>-->
-								<!--<label>Transacción:</label>-->
-								<div class="editor_personalizado" id="filtros_Documento_Transaccion"></div>
-							</div>
-
-							<div class="col-md-2" style="margin-top: 1%">
-								<!--<i class="icon-file-text"></i>-->
-								<!--<label>Fecha Inicial:</label>-->
-								<div class="editor_personalizado" id="Documento_Consulta_FechaInicial"></div>
-							</div>
-
-							<div class="col-md-2" style="margin-top: 1%">
-								<!--<i class=" icon-calendar"></i>-->
-								<!--<label>Fecha Final:</label>-->
-								<div class="editor_personalizado" id="Documento_Consulta_FechaFinal"></div>
-							</div>
-
-
-							<div class="col-md-2" style="margin-top: 1%">
-								<!--<i class="icon-files-empty"></i>-->
-								<!--<label>Número Documento:</label>-->
-								<div class="editor_personalizado" id="filtros_Documento_NumeroDocumento"></div>
-							</div>
-
-							<div class="col-md-3" style="margin-top: 1%">
-								<!--<label>Tercero:</label>-->
-								<div class="editor_personalizado" id="Filtro_Documento_Tercero"></div>
-							</div>
-
-
-						</div>
-					</div>
-				</div>
-				<div class="col-lg-12 text-right">
-					<div data-dx-button="ButtonOptionsConsultar" style="margin-right: 10px"></div>
-					<div data-dx-button="ButtonOptionsLimpiarFiltro" style="margin-right: 10px"></div>
-					<br />
-				</div>
-
-				<hr  style="margin-bottom: 0px !important; margin-top: 10px !important"/>
-				<div class="card-body" style="padding-top: 10px !important">
-					<div id="ListagridDocumentos"></div>
-				</div>
-			</div>
-
-			<div id="PnlGestionDocumentos" style="display:none">
-				<div data-ng-include="'/Views/Pages/Administrativo/Documentos/DocumentosGestion.html'"></div>
-			</div>
-
-		</div>
+        </div>
 
 
 
-	</div>
+    </div>
 
 </div>

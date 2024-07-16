@@ -196,7 +196,7 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 	var now = new Date().toDateString();
 	sessionStorage.removeItem("DocEdit");
 
-
+    //Tercero
 	CargarListaLookup("/api/Terceros/Obtener?valida_permiso=false", "Filtro_Documento_Tercero", "Tercero", "StrIdTercero", "StrNombre", 4);
 	$("#Filtro_Documento_Tercero").dxLookup({
         label: "Tercero",
@@ -210,7 +210,6 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 	    },
 	});
 
-	//Tercero
 	//SrvListaGenerica.ObtenerFiltro({
 	//	Titulo: "Tercero",
 	//	Nombre: 'Filtro_Documento_Tercero',
@@ -256,7 +255,7 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 	});
 
 	//Carga de transacciones
-	SrvTransacciones.ObtenerSinPermiso().then(function (datos) {
+	SrvTransacciones.ObtenerPorTipo(1).then(function (datos) {
 		var DocumentosDatosTransacciones = function () {
 			return new DevExpress.data.CustomStore({
 				loadMode: "raw",
@@ -404,7 +403,6 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 			sessionStorage.removeItem("Filtro_Documentos");
 			$("#filtros_Documento_Transaccion").dxDropDownBox({ value: "" });
 			$("#Filtro_Documento_Tercero").dxLookup({ value: "" });
-			//Set_Filtro_Documento_Tercero("");
 			txtDocumento_Lista_Transacciones = "";
 			$("#filtros_Documento_NumeroDocumento").dxNumberBox({ value: "" });
 			$("#Documento_Consulta_FechaInicial").dxDateBox({ value: new Date().toDateString() });
@@ -972,11 +970,12 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	// Cargar lista Transacciones
 	var AplicacionCodigo = JSON.parse(sessionStorage.getItem("AplicacionCodigo"));
 	if (AplicacionCodigo == 26) {
-		CargarListaLookup("/api/Transacciones/ObtenerLista?valida_pv=true", "Documento_Transaccion", "Transacciones", "IntIdTransaccion", "StrDescripcion", 4000);
+		CargarListaLookup("/api/Transacciones/ObtenerLista?tipo=1&valida_pv=true", "Documento_Transaccion", "Transacciones", "IntIdTransaccion", "StrDescripcion", 4000);
 	} else {
-		CargarListaLookup("/api/Transacciones/ObtenerLista", "Documento_Transaccion", "Transacciones", "IntIdTransaccion", "StrDescripcion", 4000);
+		CargarListaLookup("/api/Transacciones/ObtenerLista?tipo=1", "Documento_Transaccion", "Transacciones", "IntIdTransaccion", "StrDescripcion", 4000);
 	}
 	$("#Documento_Transaccion").dxLookup({
+        label: "Transacciones",
 		tabIndex: 1,
 		dropDownOptions: {
 			hideOnOutsideClick: true,
@@ -1447,7 +1446,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 	// Cargar lista Transacciones Referencia
 	//var listaLookupTransaccionR = CargarListaLookup("api/Transacciones/ObtenerLista?valida_permiso=false", "Documento_transaccion_ref", "Transacción de referencia", "IntIdTransaccion", "StrDescripcion", 2);
-	var listaLookupTransaccionR = CargarListaLookup("api/Transacciones/ObtenerLista?valida_permiso=false", "Documento_transaccion_ref", "Transacción de referencia", "IntIdTransaccion", "StrDescripcion", 2);
+	var listaLookupTransaccionR = CargarListaLookup("api/Transacciones/ObtenerLista?tipo=1&valida_permiso=false", "Documento_transaccion_ref", "Transacción de referencia", "IntIdTransaccion", "StrDescripcion", 2);
 	var listaDocumentoTransaccionR = $("#Documento_transaccion_ref").dxLookup({
 		tabIndex: 8,
 		dropDownOptions: {
@@ -4356,7 +4355,9 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	}
 
 	//Campos de totales y observaciones
-	$("#txtDocumento_Observaciones").dxTextArea({
+    $("#txtDocumento_Observaciones").dxTextArea({
+        label: "Observaciones",
+        height: 100,
 		value: "",
 		onValueChanged: function (data) {
 			txt_hgi_documento_observaciones = data.value;
@@ -4397,6 +4398,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	});
 
 	$("#txtDocumento_RteFte").dxNumberBox({
+        label: "Rte Fte",
 		readOnly: true,
 		value: 0,
 		format: {
@@ -4409,6 +4411,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	});
 
 	$("#txtDocumento_RetIva").dxNumberBox({
+        label: "Ret Iva",
 		readOnly: true,
 		value: 0,
 		format: {
@@ -4421,6 +4424,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	});
 
 	$("#txtDocumento_AutReteF").dxNumberBox({
+        label: "Aut. Rete F.",
 		readOnly: true,
 		value: 0,
 		format: {
@@ -4433,6 +4437,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	});
 
 	$("#txtDocumento_RetIca").dxNumberBox({
+        label: "Ret Ica",
 		readOnly: true,
 		value: 0,
 		format: {
@@ -4445,6 +4450,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	});
 
 	$("#txtDocumento_Neto").dxNumberBox({
+        label: "Neto",
 		readOnly: true,
 		value: 0,
 		format: {
@@ -4457,6 +4463,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	});
 
 	$("#txtDocumento_Valor").dxNumberBox({
+        label: "Valor",
 		readOnly: true,
 		value: 0,
 		format: {
@@ -4469,6 +4476,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	});
 
 	$("#txt_documento_totales_Descuento").dxNumberBox({
+        label: "Descuento",
 		readOnly: true,
 		value: 0,
 		format: {
@@ -4481,6 +4489,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	});
 
 	$("#txtDocumento_SubTotal").dxNumberBox({
+        label: "Sub Total",
 		readOnly: true,
 		value: 0,
 		format: {
@@ -4493,6 +4502,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	});
 
 	$("#txtDocumento_Iva").dxNumberBox({
+        label: "Iva",
 		readOnly: true,
 		value: 0,
 		format: {
@@ -4505,6 +4515,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	});
 
 	$("#txtDocumento_ImpCon").dxNumberBox({
+        label: "Imp Con",
 		readOnly: true,
 		value: 0,
 		format: {
@@ -4517,6 +4528,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	});
 
 	$("#txtDocumento_Total").dxNumberBox({
+        label: "Total",
 		readOnly: true,
 		value: 0,
 		format: {
@@ -5682,7 +5694,6 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		// Mostrar botón Descargar pedido
 		try {
 			if (configuracion_transaccion_documento.encabezado_maneja_pedido) {
-				console.log("data.IntPedido: ", data.IntPedido);
 				if (data.IntPedido != "") {
 
 					txt_hgi_Documento_Pedido = data.IntPedido.toString();
@@ -6738,7 +6749,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		}
 
 		if (configuracion_transaccion_documento.existencia) {
-			$("#lbldocumento_existencia").text("Existencia ");
+			$("#lbldocumento_existencia").text("Existencia: ");
 		}
 	}
 
@@ -6868,8 +6879,8 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 		$("#lbldocumento_existencia").text("");
 		if (datos.existencia) {
-			$("#lbldocumento_existencia").attr('style', 'display:block');
-			$("#lbldocumento_existencia").text("Existencia");
+		    $("#lbldocumento_existencia").attr('style', 'display:block ; margin-bottom: 16px; padding-left: 7px');
+			$("#lbldocumento_existencia").text("Existencia: ");
 		} else {
 			$("#lbldocumento_existencia").attr('style', 'display:none');
 			$("#lbldocumento_existencia").text("");
@@ -8744,7 +8755,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 					$rootScope.ActualizarCantidadMaxima(index, data);
 				});
 			} else {
-				$("#lbldocumento_existencia").text("Existencia");
+				$("#lbldocumento_existencia").text("Existencia: ");
 			}
 		} else {
 			$("#lbldocumento_existencia").text("");
@@ -8904,7 +8915,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	//});
 
 	// Transacción pedido
-	CargarListaLookup("/api/Transacciones/ObtenerLista", "Documento_Transaccion_Pedido", "Transacción", "IntIdTransaccion", "StrDescripcion", 2000);
+	CargarListaLookup("/api/Transacciones/ObtenerLista?tipo=1", "Documento_Transaccion_Pedido", "Transacción", "IntIdTransaccion", "StrDescripcion", 2000);
 	$("#Documento_Transaccion_Pedido").dxLookup({
 		tabIndex: 2000,
 		dropDownOptions: {
@@ -9035,7 +9046,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 	});
 
-	CargarListaLookup("/api/Transacciones/ObtenerLista", "Documento_Transaccion_Carga", "Transacción", "IntIdTransaccion", "StrDescripcion", 2000);
+	CargarListaLookup("/api/Transacciones/ObtenerLista?tipo=1", "Documento_Transaccion_Carga", "Transacción", "IntIdTransaccion", "StrDescripcion", 2000);
 	//SrvComboTabla.ObtenerFiltro({
 	//	Titulo: "Transacción",
 	//	Nombre: 'Documento_Transaccion_Carga',

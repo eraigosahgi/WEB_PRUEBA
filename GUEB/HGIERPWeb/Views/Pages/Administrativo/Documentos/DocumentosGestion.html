@@ -28,35 +28,42 @@
     .dx-widget.dx-filemanager-breadcrumbs {
         display: none !important;
     }
+
     .dx-dialog-message {
         font-size: 14px;
     }
+
     .dx-fileuploader-input-wrapper::before {
         margin-top: -4px;
     }
+
     #formAnexosId .dx-datagrid-edit-form-item .dx-item label[for$="StrArchivo"],
     #formAnexosId .dx-datagrid-edit-form-item .dx-item label[for$="StrNombreArchivo"],
     #formAnexosId .dx-datagrid-edit-form-item #StrNombreArchivo,
     #formAnexosId .dx-datagrid-edit-form-item .dx-item label[for$="StrTipoArchivo"],
-    #formAnexosId .dx-datagrid-edit-form-item #StrTipoArchivo{
+    #formAnexosId .dx-datagrid-edit-form-item #StrTipoArchivo {
         display: none;
     }
+
     #formAnexosId .dx-datagrid-edit-form-item .dx-fileuploader-wrapper {
         padding-left: 0;
     }
+
     #formAnexosId .dx-datagrid-edit-form-item .dx-fileuploader-input-wrapper {
         border-left: 0;
     }
+
     #formAnexosId div#StrArchivo {
         margin-top: 9px;
     }
 
     /* Encabezado documento */
-    form#frmDocumento .encabezado .menu .tab-pane .col-md-12{
+    form#frmDocumento .encabezado .menu .tab-pane .col-md-12 {
         display: flex;
         flex-wrap: wrap;
         align-content: space-between;
     }
+
     #Documento_Tercero, #Documento_Bodega, #Documento_Pedido, #txtDocumento_Fecha, #Documento_Vendedor,
     #Documento_Bodega_D, #txtDocumento_Referencia, #txtDocumento_Fecha_Vence, #Documento_CboDocumentoClase,
     #Documento_FormasPagoDIAN, #txtDocumento_Plazo, #txtDocumento_Cartera, #Documento_transaccion_ref, #txtDocumento_Descuento,
@@ -67,6 +74,7 @@
         min-width: 236px;
         max-width: 300px;
     }
+
     form#frmDocumento .encabezado .dx-editor-outlined.dx-texteditor-with-label.dx-invalid .dx-texteditor-label .dx-label span,
     form#frmDocumento .encabezado .dx-editor-outlined.dx-texteditor-with-label .dx-texteditor-label .dx-label span,
     form#frmDocumento .encabezado .dx-editor-outlined.dx-texteditor-with-label .dx-texteditor-label .dx-label span {
@@ -79,32 +87,48 @@
     td.centrarTextoVerticalmente {
         vertical-align: middle !important;
     }
-    #gridDocumentos .dx-datagrid-rowsview table tr td.remover_padding{
+
+    #gridDocumentos .dx-datagrid-rowsview table tr td.remover_padding {
         padding: 0;
     }
-    #gridDocumentos .dx-datagrid-rowsview table tr td.remover_padding div.dx-texteditor,
-    #gridDocumentos .dx-datagrid-rowsview table tr td.remover_padding div.dx-texteditor-container input {
-        border: none;
-        border-radius: 0;
-        background-color: transparent;
-        border-style: none !important;
-        text-align: right !important;
-    }
+
+        #gridDocumentos .dx-datagrid-rowsview table tr td.remover_padding div.dx-texteditor,
+        #gridDocumentos .dx-datagrid-rowsview table tr td.remover_padding div.dx-texteditor-container input {
+            border: none;
+            border-radius: 0;
+            background-color: transparent;
+            border-style: none !important;
+            text-align: right !important;
+        }
+
     #gridDocumentos .dx-datagrid-rowsview .dx-row-focused.dx-data-row > td:not(.dx-focused),
     #gridDocumentos .dx-datagrid-rowsview .dx-row-focused.dx-data-row > td:not(.dx-focused) .dx-texteditor-input {
         color: #fff;
-    } 
-    
-    /* BOTONES */
-    #BtnDian {
-      border: 0;
     }
 
-    /* MODALES */    
+    /* BOTONES */
+    #BtnDian {
+        border: 0;
+    }
+
+    /* MODALES */
     #modal_Documento_Pagos .modal-dialog {
         min-width: 800px;
     }
 
+    @media (max-width: 768px) {
+        #ultimo_doc {
+            display: flex;
+            justify-content: flex-start;
+        }
+    }
+
+    @media (min-width: 769px) {
+        #ultimo_doc {
+            display: flex;
+            justify-content: center;
+        }
+    }
 </style>
 
 <div class="card" ng-app="app" ng-controller="DocumentosGestionController" id="DocumentosGestionController">
@@ -129,30 +153,29 @@
         <div class="card-body">
             <!-- Panel de selección de transacción -->
             <div class="row">
-                <div class="col-md-5">
+                <div class="col-md-4">
                     <div class="dx-field">
-                        <div class="dx-field-label">Transacciones</div>
-                        <div class="dx-field-value">
-                            <div id="Documento_Transaccion"></div>
-                        </div>
+                        <div id="Documento_Transaccion"></div>
                     </div>
                 </div>
 
-                <div class="col-md-2 offset-1">
-                    <div class="dx-field">
-                        <div class="dx-field-label" style="width: 114px !important;">Último documento</div>
-                        <div class="dx-field-value" style="width: auto !important; float: left;">
+                <div class="col-md-4" style="margin-bottom: 14px">
+                    <div id="ultimo_doc" class="dx-field">
+                        <div class="dx-field-label" style="padding-left: 6px; width: 120px !important">Último documento: </div>
+                        <div class="dx-field-value" style="float: left; width: auto !important;">
                             <label style="cursor: pointer; margin-top: 5px;" title="Copiar documento" ng-click="AsignarUltimoDocumento()" id="lbl_documento_ultimo_documento"></label>
                         </div>
                     </div>
                 </div>
 
                 <div class="col-md-4">
-                    <div class="dx-field">
-                        <div class="dx-field-label">Documento</div>
-                        <div class="dx-field-value">
-                            <input id="txtDocumento" type="number" class="form-control" style="font-weight: bold;font-size: 14Px;" />
-                        </div>
+                    <div class="dx-field" style="position: relative">
+                        <!--<div class="dx-field-label">Documento</div>
+                        <div class="dx-field-value">-->
+                        <input id="txtDocumento" type="number" class="form-control" style="font-weight: bold;font-size: 14Px;" />
+                        <label style="position: absolute; top: -9px; left: 6px; background-color: white; padding-left: 2px; padding-right: 2px">Documento</label>
+                        <!--</div>-->
+
                     </div>
                 </div>
             </div>
@@ -194,7 +217,6 @@
                 </div>
             </div>
             <!--/ Botones superior de gestión -->
-
             <!-- Enzabezado documento -->
             <div class="row encabezado">
                 <div class="col-md-12">
@@ -215,13 +237,13 @@
                                         <div id="Documento_Tercero"></div>
 
                                         <div id="Documento_Vendedor"></div>
-                                        
+
                                         <div id="Documento_Bodega"></div>
 
                                         <div id="Documento_Bodega_D"></div>
 
                                         <div id="txtDocumento_Cartera"></div>
-                                        
+
                                         <div id="Documento_Pedido"></div>
 
                                         <div id="Documento_transaccion_ref"></div>
@@ -296,9 +318,9 @@
 
             <!-- Grid documentos -->
             <div class="row">
-                <div class="col-md-12">                    
+                <div class="col-md-12">
                     <div id="panel_Documento_Detalle"></div>
-                    <div id="gridDocumentos" class="gridDocumentos"></div>                  
+                    <div id="gridDocumentos" class="gridDocumentos"></div>
                 </div>
             </div>
             <!--/ Grid documentos -->
@@ -312,58 +334,45 @@
                 </div>
             </div>
             <!--/ Lista de precio -->
-
             <!-- Panel de Totales -->
             <div class="row">
-                <div class="col-md-12">                    
+                <div class="col-md-12">
                     <div class="row">
                         <div class="col-md-4">
                             <div class="dx-field">
                                 <div>
-                                    <label id="lbldocumento_existencia" style="display:none">Existencia</label>
+                                    <label id="lbldocumento_existencia" style="display:none; margin-bottom: 16px; padding-left: 7px;">Existencia:</label>
 
                                     <div id="txtDocumento_Observaciones"></div>
                                 </div>
                             </div>
                         </div>
 
-                        <div class="col-md-4" style="margin-bottom: -35px;">
+                        <div class="col-md-4">
                             <div>
                                 <div class="dropdown-divider mb-2" style="margin-top:-1%"></div>
                                 <div>
-                                    <div id="txtDocumento_Totales_Manuales"></div>
+                                    <div class="editor_personalizado" id="txtDocumento_Totales_Manuales"></div>
                                 </div>
                             </div>
                             <div>
                                 <div class="dx-field">
-                                    <div class="dx-field-label">Rte Fte</div>
-                                    <div class="dx-field-value">
-                                        <div id="txtDocumento_RteFte"></div>
-                                    </div>
+                                    <div class="editor_personalizado" id="txtDocumento_RteFte"></div>
                                 </div>
                             </div>
                             <div>
                                 <div class="dx-field">
-                                    <div class="dx-field-label">Ret Iva</div>
-                                    <div class="dx-field-value">
-                                        <div id="txtDocumento_RetIva"></div>
-                                    </div>
+                                    <div class="editor_personalizado" id="txtDocumento_RetIva"></div>
                                 </div>
                             </div>
                             <div>
                                 <div class="dx-field">
-                                    <div class="dx-field-label">Aut. Rete F.</div>
-                                    <div class="dx-field-value">
-                                        <div id="txtDocumento_AutReteF"></div>
-                                    </div>
+                                    <div class="editor_personalizado" id="txtDocumento_AutReteF"></div>
                                 </div>
                             </div>
                             <div>
                                 <div class="dx-field">
-                                    <div class="dx-field-label">Ret Ica</div>
-                                    <div class="dx-field-value">
-                                        <div id="txtDocumento_RetIca"></div>
-                                    </div>
+                                    <div class="editor_personalizado" id="txtDocumento_RetIca"></div>
                                 </div>
                             </div>
                             <!--<div>
@@ -376,10 +385,7 @@
                             </div>-->
                             <div>
                                 <div class="dx-field">
-                                    <div class="dx-field-label">Neto</div>
-                                    <div class="dx-field-value">
-                                        <div id="txtDocumento_Neto"></div>
-                                    </div>
+                                    <div class="editor_personalizado" id="txtDocumento_Neto"></div>
                                 </div>
                             </div>
                         </div>
@@ -387,54 +393,36 @@
                         <div class="col-md-4 ">
                             <div>
                                 <div class="dx-field">
-                                    <div class="dx-field-label">Valor</div>
-                                    <div class="dx-field-value">
-                                        <div id="txtDocumento_Valor"></div>
-                                    </div>
+                                    <div class="editor_personalizado" id="txtDocumento_Valor"></div>
                                 </div>
                             </div>
                             <div>
                                 <div class="dx-field">
-                                    <div class="dx-field-label">Descuento</div>
-                                    <div class="dx-field-value">
-                                        <div id="txt_documento_totales_Descuento"></div>
-                                    </div>
+                                    <div class="editor_personalizado" id="txt_documento_totales_Descuento"></div>
                                 </div>
                             </div>
                             <div>
                                 <div class="dx-field">
-                                    <div class="dx-field-label">Sub Total</div>
-                                    <div class="dx-field-value">
-                                        <div id="txtDocumento_SubTotal"></div>
-                                    </div>
+                                    <div class="editor_personalizado" id="txtDocumento_SubTotal"></div>
                                 </div>
                             </div>
                             <div>
                                 <div class="dx-field">
-                                    <div class="dx-field-label">Iva</div>
-                                    <div class="dx-field-value">
-                                        <div id="txtDocumento_Iva"></div>
-                                    </div>
+                                    <div class="editor_personalizado" id="txtDocumento_Iva"></div>
                                 </div>
                             </div>
                             <div>
                                 <div class="dx-field">
-                                    <div class="dx-field-label">Imp Con</div>
-                                    <div class="dx-field-value">
-                                        <div id="txtDocumento_ImpCon"></div>
-                                    </div>
+                                    <div class="editor_personalizado" id="txtDocumento_ImpCon"></div>
                                 </div>
                             </div>
                             <div>
                                 <div class="dx-field">
-                                    <div class="dx-field-label">Total</div>
-                                    <div class="dx-field-value">
-                                        <div id="txtDocumento_Total"></div>
-                                    </div>
+                                    <div class="editor_personalizado" id="txtDocumento_Total"></div>
                                 </div>
                             </div>
                         </div>
-                    </div>                    
+                    </div>
                 </div>
             </div>
             <!--/ Panel de Totales -->

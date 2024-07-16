@@ -69,7 +69,7 @@ namespace HGICtrlGeneral.Configuracion
         /// <param name="transaccion_tipo_pos"></param>
         /// <returns></returns>
         /// 
-        public LoadResult Obtener(DataSourceLoadOptions loadOptions, bool valida_pv = false)
+        public LoadResult Obtener(DataSourceLoadOptions loadOptions, int tipo, bool valida_pv = false)
         {
             try
             {
@@ -83,6 +83,53 @@ namespace HGICtrlGeneral.Configuracion
                     JArray customFilterPuntoVenta = new JArray(new object[] { "IntPuntoVenta", "=", 0 });
                     combinedFilter.Add(customFilterPuntoVenta);
                 }
+
+                if (loadOptions.Filter != null)
+                {
+                    combinedFilter.Add(internalFilter);
+                    combinedFilter.Add("and");
+                }
+
+                combinedFilter.Add(customFilterEmpresa);
+
+                loadOptions.Filter = combinedFilter;
+
+                LoadResult resultado = new LoadResult();
+                context.Configuration.LazyLoadingEnabled = false;
+                try
+                {
+
+                    resultado = DataSourceLoader.Load((context.TblTransacciones).Where(x => x.IntCausacion == tipo), loadOptions);
+
+                    return resultado;
+                }
+                catch (Exception ex)
+                {
+                    throw new ApplicationException(ex.Message);
+                }
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+
+        /// <summary>
+        /// Obtiene lista de transacciones
+        /// </summary>
+        /// <param name="loadOptions"></param>
+        /// <param name="transaccion_tipo_pos"></param>
+        /// <returns></returns>
+        /// 
+        public LoadResult Obtener(DataSourceLoadOptions loadOptions)
+        {
+            try
+            {
+                // Agregar filtro empresa al loadOptions para que solo carguen las sucursales asociadas a dicha empresa
+                var internalFilter = new JArray(loadOptions.Filter);
+                JArray combinedFilter = new JArray();
+                JArray customFilterEmpresa = new JArray(new object[] { "IntEmpresa", "=", this.autenticacion.App_Parametros.UsuarioCodigoEmpresa });
 
                 if (loadOptions.Filter != null)
                 {
@@ -115,6 +162,20 @@ namespace HGICtrlGeneral.Configuracion
         }
 
         /// <summary>
+        /// Consulta todas las transacciones por tipo causacion
+        /// </summary>
+        /// <returns></returns>
+        public List<TblTransacciones> ConsultarTipo(int tipo)
+        {
+            var datos = (from item in context.TblTransacciones
+                         where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                         && item.IntCausacion == tipo
+                         select item).ToList();
+
+            return datos;
+        }
+
+        /// <summary>
         /// Consulta todas las transacciones de tipo documentos
         /// </summary>
         /// <returns></returns>
@@ -136,7 +197,7 @@ namespace HGICtrlGeneral.Configuracion
         {
             var datos = (from item in context.TblTransacciones
                          where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
-                         && !item.IntCausacion.Equals(1)
+                         && item.IntCausacion.Equals(2)
                          select item).ToList();
 
             return datos;
