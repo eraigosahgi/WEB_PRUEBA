@@ -134,16 +134,34 @@ app.controller('ConsultaClasesController', function ConsultaClasesController($sc
 				columns: [
                 {
                 	caption: "Gestión",
-                	width: "auto",
+                	width: 100,
                 	showInColumnChooser: false,
                 	cellTemplate: function (container, options) {
 
                 		Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
                 		Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
 
-                		$("<div>")
+                	    $("<div style='text-align: center;'>")
                             .append(
-                                $("<a style='display: inline-block; text-decoration: none;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+                                    $("<a style='color:#0f0f0f; scale: 1.2; padding: 0px 10px 0px 0px; display: inline-block; text-decoration: none;  margin-right:10px; visibility:visibility'  title='Ver' class='dx-link dx-link-edit dx-icon-info'></a>&nbsp;&nbsp; ").dxButton({
+                                        elementAttr: { title: "Ver" },
+                                        onClick: function () {
+                                            ClasesIrAGestion();
+                                            var data = {
+                                                StrIdClase: options.data.StrIdClase,
+                                                StrDescripcion: options.data.StrDescripcion,
+                                                StrConcepto: options.data.StrConcepto,
+                                                StrCuentaPCGA: options.data.StrCuentaPCGA,
+                                                IntTipo: options.data.IntTipo,
+                                                StrIdBanco: options.data.StrIdBanco,
+                                                StrIdBancoTCredito: options.data.StrIdBancoTCredito
+                                            };
+                                            $rootScope.editarClase(data, true);
+                                        }
+                                    }).removeClass("dx-button dx-button-normal dx-widget")
+                            )
+                            .append(
+                                $("<a style='display: inline-block; scale: 1.2; padding: 0px 10px 0px 0px; text-decoration: none;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
                                 	elementAttr: { title: "Editar" },
                                 	onClick: function () {
                                 		ClasesIrAGestion();
@@ -164,7 +182,7 @@ app.controller('ConsultaClasesController', function ConsultaClasesController($sc
                                 }).removeClass("dx-button dx-button-normal dx-widget")
                         )
                         .append(
-                                $("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
+                                $("<a style='color:red; scale: 1.2; display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
                                 	elementAttr: { title: "Eliminar" },
                                 	onClick: function () {
                                 		LoadSwalConfirm('error', 'Eliminar', '¿Desea eliminar el registro ' + options.data.StrIdClase + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarClase, options.data.StrIdClase);
@@ -206,20 +224,12 @@ app.controller('ConsultaClasesController', function ConsultaClasesController($sc
                 	}
                 },
 				{
-				    caption: "Tipo",
-				    dataField: "IntTipo",
-				    dataType: "Int",
+				    caption: 'Tipo',
+				    dataType: 'number',
+				    dataField: 'IntTipo',
 				    lookup: {
-				        dataSource: DevExpress.data.AspNet.createStore({
-				            loadUrl: sessionStorage.getItem("RutaServicios") + '/api/DatosFijos/ConsultarTipoClase/',
-				            loadParams: { select: "['Codigo','Descripcion']" },
-				            onBeforeSend: function (method, ajaxOptions) {
-				                ajaxOptions.headers = {
-				                    'Authorization': 'Bearer ' + sessionStorage.getItem("Token")
-				                };
-				            }
-				        }),
-				        valueExpr: 'Codigo',
+				        dataSource: listaTipos,
+				        valueExpr: 'ID',
 				        displayExpr: 'Descripcion'
 				    }
 				}
@@ -263,6 +273,7 @@ app.controller('ConsultaClasesController', function ConsultaClasesController($sc
 				type: "remove",
 				key: Clase
 			}]);
+			DevExpress.ui.notify("Registro eliminado con éxito", 'success', 3000);
 		});
 	}
 
@@ -306,10 +317,31 @@ app.controller('GestionClasesController', function GestionClasesController($scop
 
     // Código
 	$("#txtStrIdClase").dxTextBox({
-		tabIndex: 23101130,
+	    tabIndex: 23101130,
+        label: "Código",
 		accessKey: "StrIdClase",
 		onValueChanged: function (data) {
-			Datos_Clase_StrIdClase = data.value;
+		    Datos_Clase_StrIdClase = data.value;
+
+		    // Validar campo vacío
+		    if (Datos_Clase_StrIdClase == '' || Datos_Clase_StrIdClase == null || Datos_Clase_StrIdClase > 50) {
+		        $('#txtStrIdClase').dxTextBox({}).dxValidator({
+		            validationGroup: ValidarGestionClases,
+		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
+		            validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Debe indicar el código de la Clase'
+                    },
+                    {
+                        type: 'stringLength',
+                        max: 50,
+                        min: 1,
+                        message: 'El código de la Clase no puede ser mayor a 50 caracteres'
+                    }
+		            ]
+		        });
+		    }
 		}, onFocusOut: function (data) {
 			if (Proceso == "Nuevo") {
 				MaestroExiste(AlmacenClases, "StrIdClase", "StrDescripcion", data.component._changedValue);
@@ -330,10 +362,31 @@ app.controller('GestionClasesController', function GestionClasesController($scop
 
     // Descripción
 	$("#txtClase_Descripcion").dxTextBox({
-		tabIndex: 23101131,
+	    tabIndex: 23101131,
+	    label: "Descripción",
 		name: "controlDescripcion",
 		onValueChanged: function (data) {
-			Datos_Clase_StrDescripcion = data.value;
+		    Datos_Clase_StrDescripcion = data.value;
+
+		    // Validar campo vacío
+		    if (Datos_Clase_StrDescripcion == '' || Datos_Clase_StrDescripcion == null || Datos_Clase_StrDescripcion > 50) {
+		        $('#txtClase_Descripcion').dxTextBox({}).dxValidator({
+		            validationGroup: ValidarGestionClases,
+		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
+		            validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Debe indicar la descripción de la Clase'
+                    },
+                    {
+                        type: 'stringLength',
+                        max: 50,
+                        min: 1,
+                        message: 'La descripción de la Clase no puede ser mayor a 50 caracteres'
+                    }
+		            ]
+		        });
+		    }
 		}
 	}).dxValidator({
 		validationGroup: ValidarGestionClases,
@@ -348,20 +401,25 @@ app.controller('GestionClasesController', function GestionClasesController($scop
 		}]
 	});
 
-	// Concepto
-	SrvListaGenerica.ObtenerFiltro({
-		Titulo: "Conceptos",
-		Nombre: 'txtMaestroClases_Concepto',
-		urlapi: '/api/ConceptosPago/ConsultarNew?valida_permiso=false',
-		ValidarVacio: true,
-	    index: 23101132,
-		LargoCodigo: 4,
-		LargoTexto: 8,
-		Campo_Codigo: "StrIdConceptoPago",
-		Campo_Descripcion: "StrDescripcion",
-		Grupo_Validacion: ValidarGestionClases
-	}).then(function (Datos) {
-		$scope.txtMaestroClases_Concepto = Datos;
+	CargarListaLookup("/api/ConceptosPago/ConsultarNew?valida_permiso=false", "txtClases_StrConcepto", "", "StrIdConceptoPago", "StrDescripcion", 23101132);
+	$("#txtClases_StrConcepto").dxLookup({
+	    label: "Concepto",
+	    displayExpr: "StrDescripcion",
+	    accessKey: "txtClases_StrConcepto",
+	    placeholder: '',
+	    dropDownOptions: {
+	        hideOnOutsideClick: true,
+	        showTitle: true,
+	    },
+	    onValueChanged: function (data) {
+	        Datos_Clase_StrConcepto = data.value;
+
+	        if (Datos_Clase_StrConcepto == '' || Datos_Clase_StrConcepto == null) {
+	            $('#txtClases_StrConcepto').dxLookup({}).dxValidator({
+	                validationGroup: ValidarGestionClases
+	            });
+	        }
+	    },
 	});
 
 	// Cuenta
@@ -413,29 +471,128 @@ app.controller('GestionClasesController', function GestionClasesController($scop
 	});
 
     //Tipo
-	SrvDatosFijos.ConsultarTipoClase().then(function (Datos) {
-		//Datos_Clase_IntTipo = Datos;
-		$("#txtClase_Tipo").dxSelectBox({
-			tabIndex: 23101136,
-			dataSource: Datos,
-			displayExpr: "Descripcion",
-			valueExpr: "Codigo",
-			value: 0,
-			searchEnabled: true,
-			onValueChanged: function (data) {
-			    Datos_Clase_IntTipo = data.value;
-			}
-		});
+	//SrvDatosFijos.ConsultarTipoClase().then(function (Datos) {
+	//	//Datos_Clase_IntTipo = Datos;
+	//	$("#txtClase_Tipo").dxSelectBox({
+	//	    tabIndex: 23101133,
+	//	    dataSource: Datos,
+	//	    accessKey: "txtClase_Tipo",
+	//		displayExpr: "Descripcion",
+	//		valueExpr: "Codigo",
+	//		value: 0,
+	//		searchEnabled: true,
+	//		onValueChanged: function (data) {
+	//		    Datos_Clase_IntTipo = data.value;
+	//		},
+	//		onClosed: function (data) {
+	//		    setTimeout(function () { $('#BtnActualizarClases').focus(); }, 100);
+	//		},
+	//	});
+	//});
+
+	$('#txtClases_IntTipo').dxLookup({
+	    dropDownOptions: {
+	        showTitle: false,
+	    },
+	    items: listaTipos,
+	    placeholder: '[Vacío]',
+	    valueExpr: 'ID',
+	    displayExpr: 'Descripcion',
+	    tabIndex: 23101133,
+	    label: "Tipo",
+	    onValueChanged: function (data) {
+	        // Obtener valor campo
+	        Datos_Clase_IntTipo = data.value;
+	        // Validar campo vacío
+	        if (Datos_Clase_IntTipo == '' || Datos_Clase_IntTipo == null) {
+	            $('#txtClases_IntTipo').dxLookup({}).dxValidator({
+	                validationGroup: ValidarGestionClases,
+	                //VERIFICAR LAS VALIDACIONES DEL CAMPO
+	                validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Tipo requerido.'
+                    },
+	                ]
+	            });
+	        }
+	    },
+	    onClosed: function (data) {
+	        setTimeout(function () { $('#BtnActualizarClases').focus(); }, 100);
+	    },
+	}).dxValidator({
+	    validationGroup: ValidarGestionClases,
+	    validationRules: [
+        {
+            type: 'required',
+            message: 'Tipo requerido.'
+        },
+	    ]
 	});
 
 	//Botón guardar
 	$("#BtnActualizarClases").dxButton({
-	    tabIndex: 23101137,
+	    tabIndex: 23101134,
 		icon: 'save',
 		text: "Guardar",
 		type: "default",
 		validationGroup: ValidarGestionClases,
 		onClick: function (e) {
+
+		    // Validar campo vacío
+		    if (Datos_Clase_StrIdClase == '' || Datos_Clase_StrIdClase == null || Datos_Clase_StrIdClase > 50) {
+		        $('#txtStrIdClase').dxTextBox({}).dxValidator({
+		            validationGroup: ValidarGestionClases,
+		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
+		            validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Debe indicar el código de la Clase'
+                    },
+                    {
+                        type: 'stringLength',
+                        max: 50,
+                        min: 1,
+                        message: 'El código de la Clase no puede ser mayor a 50 caracteres'
+                    }
+		            ]
+		        });
+		    }
+
+		    // Validar campo vacío
+		    if (Datos_Clase_StrDescripcion == '' || Datos_Clase_StrDescripcion == null || Datos_Clase_StrDescripcion > 50) {
+		        $('#txtClase_Descripcion').dxTextBox({}).dxValidator({
+		            validationGroup: ValidarGestionClases,
+		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
+		            validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Debe indicar la descripción de la Clase'
+                    },
+                    {
+                        type: 'stringLength',
+                        max: 50,
+                        min: 1,
+                        message: 'La descripción de la Clase no puede ser mayor a 50 caracteres'
+                    }
+		            ]
+		        });
+		    }
+
+		    // Validar campo vacío
+		    if (Datos_Clase_IntTipo == '' || Datos_Clase_IntTipo == null) {
+		        $('#txtClases_IntTipo').dxLookup({}).dxValidator({
+		            validationGroup: ValidarGestionClases,
+		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
+		            validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Tipo requerido.'
+                    },
+		            ]
+		        });
+		    }
+
 			var result = e.validationGroup.validate();
 			if (result.isValid) {
 				GuardarClase();
@@ -444,7 +601,7 @@ app.controller('GestionClasesController', function GestionClasesController($scop
 	});
 
 	$("#BtnCancelarClases").dxButton({
-		tabIndex: 23101138,
+		tabIndex: 23101135,
 		icon: "close",
 		text: "Cerrar",
 		type: "normal",
@@ -461,7 +618,7 @@ app.controller('GestionClasesController', function GestionClasesController($scop
 
 				StrIdClase: Datos_Clase_StrIdClase,
 				StrDescripcion: Datos_Clase_StrDescripcion,
-				StrConcepto: txt_hgi_txtMaestroClases_Concepto,
+				StrConcepto: Datos_Clase_StrConcepto,
 				StrCuentaPCGA: txt_hgi_txtMaestroClases_Cuenta,
 				IntTipo: Datos_Clase_IntTipo,
 				StrIdBanco: txt_hgi_txtMaestroClases_Banco,
@@ -474,7 +631,7 @@ app.controller('GestionClasesController', function GestionClasesController($scop
 				var nuevoClase = [{
 					StrIdClase: Datos_Clase_StrIdClase,
 					StrDescripcion: Datos_Clase_StrDescripcion,
-					StrConcepto: txt_hgi_txtMaestroClases_Concepto,
+					StrConcepto: Datos_Clase_StrConcepto,
 					StrCuentaPCGA: txt_hgi_txtMaestroClases_Cuenta,
 					IntTipo: Datos_Clase_IntTipo,
 					StrIdBanco: txt_hgi_txtMaestroClases_Banco,
@@ -498,7 +655,7 @@ app.controller('GestionClasesController', function GestionClasesController($scop
 			var ObjClase = ({
 				StrIdClase: Datos_Clase_StrIdClase,
 				StrDescripcion: Datos_Clase_StrDescripcion,
-				StrConcepto: txt_hgi_txtMaestroClases_Concepto,
+				StrConcepto: Datos_Clase_StrConcepto,
 				StrCuentaPCGA: txt_hgi_txtMaestroClases_Cuenta,
 				IntTipo: Datos_Clase_IntTipo,
 				StrIdBanco: txt_hgi_txtMaestroClases_Banco,
@@ -513,7 +670,7 @@ app.controller('GestionClasesController', function GestionClasesController($scop
 				var ClaseActualizado = {
 					StrIdClase: Datos_Clase_StrIdClase,
 					StrDescripcion: Datos_Clase_StrDescripcion,
-					StrConcepto: txt_hgi_txtMaestroClases_Concepto,
+					StrConcepto: Datos_Clase_StrConcepto,
 					StrCuentaPCGA: txt_hgi_txtMaestroClases_Cuenta,
 					IntTipo: Datos_Clase_IntTipo,
 					StrIdBanco: txt_hgi_txtMaestroClases_Banco,
@@ -557,19 +714,26 @@ app.controller('GestionClasesController', function GestionClasesController($scop
 	}
 
 	//Editar
-	$rootScope.editarClase = function (data) {
-		CodigoClaseGlobal = data.Clase;
-		$("#txtStrIdClase").dxTextBox({ value: data.StrIdClase });
-		$("#txtClase_Descripcion").dxTextBox({ value: data.StrDescripcion });
-		Set_txtMaestroClases_Concepto(data.StrConcepto);
-		Set_txtMaestroClases_Cuenta(data.StrCuentaPCGA);
-		$("#txtClase_Tipo").dxSelectBox({ value: data.IntTipo });
-		Set_txtMaestroClases_Banco(data.StrIdBanco);
-		Set_txtMaestroClases_BancoTCredito(data.StrIdBancoTCredito);
+	$rootScope.editarClase = function (data, solo_ver) {
 
+	    //Se agrega este proceso para validar si el usuario le dio ver o editar
+	    if (solo_ver == undefined) {
+	        solo_ver = false;
+	    }
+
+		CodigoClaseGlobal = data.Clase;
+		Set_Clases_StrIdClase(data.StrIdClase, solo_ver);
+		Set_Clases_StrDescripcion(data.StrDescripcion, solo_ver);
+		Set_Clases_StrConcepto(data.StrConcepto, solo_ver);
+		Set_Clases_IntTipo(data.IntTipo, solo_ver);
 		Proceso = "Editar";
 		//Deshabilitamos el control de cogido
 		$("#txtStrIdClase").dxTextBox({ disabled: true });
+
+		$("#BtnActualizarClases").dxButton({
+		    visible: !solo_ver//Se agrega este proceso para validar si el usuario le dio ver o editar
+		});
+
 		setTimeout(function () {
 			//Enviamos el foco a la descripción del registro
 			$('input[name="controlDescripcion"]').focus();
@@ -577,18 +741,19 @@ app.controller('GestionClasesController', function GestionClasesController($scop
 	}
 
 	//Limpia la pantalla para crear nuevo registro
-	limpiarClase = function (data) {
-		$("#txtStrIdClase").dxTextBox({ value: "", disabled: false });
-		$("#txtClase_Descripcion").dxTextBox({ value: "" });
-		Set_txtMaestroClases_Concepto("");
-		Set_txtMaestroClases_Cuenta("");
-		$("#txtClase_Tipo").dxSelectBox({ value: false });
-		Set_txtMaestroClases_Banco("");
-		Set_txtMaestroClases_BancoTCredito("");
+	limpiarClase = function () {
+	    Set_Clases_StrIdClase('', false);
+	    Set_Clases_StrDescripcion('', false);
+	    Set_Clases_StrConcepto('', false);
+	    Set_Clases_IntTipo('', false);
 
 
 		Proceso = "Nuevo";
 		$('.validation-summary-errors').remove();
+
+		$("#BtnActualizarClases").dxButton({
+		    visible: true//Se agrega este proceso para validar si el usuario le dio ver o editar
+		});
 	}
 
 	document.addEventListener('keyup', function (evt) {
@@ -610,6 +775,34 @@ app.controller('GestionClasesController', function GestionClasesController($scop
 
 
 });
+
+// Funciones para asignar valores a los campos
+function Set_Clases_StrIdClase(StrIdClase_Clases, deshabilitado) {
+    $('#txtStrIdClase').dxTextBox({ value: StrIdClase_Clases, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+}
+
+function Set_Clases_StrDescripcion(StrDescripcion_Clases, deshabilitado) {
+    $('#txtClase_Descripcion').dxTextBox({ value: StrDescripcion_Clases, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+}
+
+function Set_Clases_StrConcepto(StrConcepto_Clases, deshabilitado) {
+    $('#txtClases_StrConcepto').dxLookup({ value: StrConcepto_Clases, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+}
+
+function Set_Clases_IntTipo(IntTipo_Clases, deshabilitado) {
+    $('#txtClases_IntTipo').dxLookup({ value: IntTipo_Clases, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+}
+
+const listaTipos = [{
+    ID: 0,
+    Descripcion: 'Comunes',
+}, {
+    ID: 1,
+    Descripcion: 'Causaciones',
+}, {
+    ID: 2   ,
+    Descripcion: 'Productos',
+}];
 
 //Gestionar consulta y edición
 function ClasesIrAConsulta() {
