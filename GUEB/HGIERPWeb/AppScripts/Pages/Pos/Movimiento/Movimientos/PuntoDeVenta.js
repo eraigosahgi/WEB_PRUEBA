@@ -12776,7 +12776,7 @@ app.controller('PuntoDeVenta_F4LotesController', function PuntoDeVenta_F4LotesCo
             SrvLotes.ObtenerExistencia(codigo_producto, Codigo).then(function (resp) {
                 if (resp == "no existe") {
                     $('#txtPuntoDeVenta_Detalle_Lote_cursor_' +documento_idControlProducto_PuntoVenta).focus();
-                    DevExpress.ui.notify("Lote no existe.", 'error', 3000);
+                    LoadSwalConfirm('warning', 'Notificacion', 'Lote no existe, ¿Desea crearlo?', 'btn btn-warning', 'Aceptar', 'btn btn-light', 'Cancelar', AbrirModalLotepuntoVenta, Codigo);
                     $('#txtPuntoDeVenta_Detalle_Lote_cursor_' +documento_idControlProducto_PuntoVenta).val("")
                     imagen_de_carga = true;
                     return false;
@@ -12803,6 +12803,133 @@ app.controller('PuntoDeVenta_F4LotesController', function PuntoDeVenta_F4LotesCo
         return true;
     }
 
+
+    function AbrirModalLotepuntoVenta(codigo_lote) {
+        var codigo_producto = $('#txtPuntoDeVenta_Detalle_Producto_cursor_' + documento_idControlProducto_PuntoVenta).val()
+        var fechafab_nuevoLote = new Date();
+        var fechavence_nuevoLote = new Date();
+
+        popup_crearlote_puntoVenta.show();
+
+        $("#Producto_NuevoLotepuntoVenta").dxTextBox({
+            label: "Producto",
+            readOnly: true,
+            value: codigo_producto
+        });
+
+        $("#Lote_NuevoLotepuntoVenta").dxTextBox({
+            label: "Lote",
+            readOnly: true,
+            value: codigo_lote
+        });
+
+        $("#FechaFab_NuevoLotepuntoVenta").dxDateBox({
+            label: "Fecha de fabricación",
+            value: fechafab_nuevoLote,
+            onValueChanged: function (e) {
+                fechafab_nuevoLote = e.value
+            }
+        });
+
+        $("#FechaVence_NuevoLotepuntoVenta").dxDateBox({
+            label: "Fecha de vencimiento",
+            value: fechavence_nuevoLote,
+            onValueChanged: function (e) {
+                fechavence_nuevoLote = e.value
+            }
+        });
+
+        $("#BtnAceptar_NuevoLotepuntoVenta").dxButton({
+            text: "Aceptar",
+            type: "success",
+            onClick: function (e) {
+
+                $("#txtPuntoDeVenta_Detalle_Lote_" + documento_idControlProducto_PuntoVenta).dxTextBox({ value: "" });
+
+                var ObjNewLote_puntoVenta = ({
+                    StrProducto: codigo_producto,
+                    StrLote: codigo_lote,
+                    DatProduccion: fechafab_nuevoLote,
+                    DatVencimiento: fechavence_nuevoLote,
+                    IntEstado: 1,
+                    IntPeso: 1,
+                });
+
+                SrvLotes.Guardar(ObjNewLote_puntoVenta).then(function (res) {
+
+                    popup_crearlote_puntoVenta.hide();
+
+                    $("#txtPuntoDeVenta_Detalle_Lote_" + documento_idControlProducto_PuntoVenta).dxTextBox({ value: res.StrLote });
+
+                    DevExpress.ui.notify("Lote creado exitosamente", 'success', 3000);
+
+                        if (configuracion_transaccion_puntoventa.det_mostrar_talla && Valores_Defecto.IntInvTalla) {
+                            setTimeout(function () { $('#txtPuntoDeVenta_Detalle_Talla_cursor_' +documento_idControlProducto_PuntoVenta).focus(); }, 200);
+                        } else if (configuracion_transaccion_puntoventa.det_mostrar_color && Valores_Defecto.IntInvColor) {
+                            setTimeout(function () { $('#txtPuntoDeVenta_Detalle_Color_cursor_' +documento_idControlProducto_PuntoVenta).focus(); }, 200);
+                        } else if (configuracion_transaccion_puntoventa.det_mostrar_serie) {
+                            setTimeout(function () { $('#txtPuntoDeVenta_Detalle_Serie_cursor_' +documento_idControlProducto_PuntoVenta).focus(); }, 200);
+                        } else if (configuracion_transaccion_puntoventa.det_mostrar_serie1) {
+                            setTimeout(function () { $('#txtPuntoDeVenta_Detalle_Serie1_cursor_' +documento_idControlProducto_PuntoVenta).focus(); }, 200);
+                        } else if (configuracion_transaccion_puntoventa.det_mostrar_serie2) {
+                            setTimeout(function () { $('#txtPuntoDeVenta_Detalle_Serie2_cursor_' +documento_idControlProducto_PuntoVenta).focus(); }, 200);
+                        } else if (configuracion_transaccion_puntoventa.det_mostrar_serie3) {
+                            setTimeout(function () { $('#txtPuntoDeVenta_Detalle_Serie3_cursor_' +documento_idControlProducto_PuntoVenta).focus(); }, 200);
+                        } else if (configuracion_transaccion_puntoventa.det_asume_cantidad != 1 && (configuracion_transaccion_puntoventa.transaccion_maneja_IntCalculoFactor != 1 && configuracion_transaccion_puntoventa.transaccion_maneja_IntCantidadxFactor != 1)) {
+                            setTimeout(function () { $('#txtPuntoDeVenta_Detalle_Cantidad_cursor_' +documento_idControlProducto_PuntoVenta).focus(); }, 200);
+                        } else if (configuracion_transaccion_puntoventa.det_mostrar_factor) {
+                            setTimeout(function () { $('#txtPuntoDeVenta_Detalle_Factor_cursor_' +documento_idControlProducto_PuntoVenta).focus(); }, 200);
+                        } else if (configuracion_transaccion_puntoventa.det_capturar_valor_unitario) {
+                            setTimeout(function () { $('#txtPuntoDeVenta_Detalle_ValorUnitario_cursor_' +documento_idControlProducto_PuntoVenta).focus(); }, 200);
+                        } else if (configuracion_transaccion_puntoventa.det_capturar_pordesc) {
+                            setTimeout(function () { $('#txtPuntoDeVenta_Detalle_Porcentaje_Des_cursor_' +documento_idControlProducto_PuntoVenta).focus(); }, 200);
+                        } else if (configuracion_transaccion_puntoventa.det_capturar_valordesc) {
+                            setTimeout(function () { $('#txtPuntoDeVenta_Detalle_VrDes_cursor_' +documento_idControlProducto_PuntoVenta).focus(); }, 200);
+                        } else if (configuracion_transaccion_puntoventa.det_mostrar_sucursal) {
+                            setTimeout(function () { $('#txt_filtro_Documento_Detalle_Sucursal_' +documento_idControlProducto_PuntoVenta).focus(); }, 200);
+                        } else if (configuracion_transaccion_puntoventa.det_mostrar_ccosto) {
+                            setTimeout(function () { $('#txt_filtro_Documento_Detalle_Ccosto_' +documento_idControlProducto_PuntoVenta).focus(); }, 200);
+                        } else if (configuracion_transaccion_puntoventa.det_mostrar_subccosto) {
+                            setTimeout(function () { $('#txt_filtro_Documento_Detalle_SubCcosto_' +documento_idControlProducto_PuntoVenta).focus(); }, 200);
+                        } else if (configuracion_transaccion_puntoventa.det_mostrar_costo && configuracion_transaccion_puntoventa.det_capturar_costo) {
+                            setTimeout(function () { $('#txtPuntoDeVenta_Detalle_VrCosto_cursor_' +documento_idControlProducto_PuntoVenta).focus(); }, 200);
+                        } else {
+                            setTimeout(function () { $('#txtPuntoDeVenta_Detalle_Boton_' +documento_idControlProducto_PuntoVenta).focus(); }, 200);
+                        }
+                });
+            }
+        });
+
+        $("#BtnCancelar_NuevoLotepuntoVenta").dxButton({
+            text: "Cancelar",
+            type: "normal",
+            onClick: function (e) {
+                popup_crearlote_puntoVenta.hide();
+                $('#txtPuntoDeVenta_Detalle_Lote_cursor_' + documento_idControlProducto_PuntoVenta).focus();
+            }
+        });
+
+        return true;
+    }
+
+    $('#popup_crearlote_puntoVenta').dxScrollView({
+        width: '100%',
+        height: '100%',
+        showScrollbar: 'onScroll',
+        direction: 'vertical',
+    });
+
+    const popup_crearlote_puntoVenta = $('#popup_crearlote_puntoVenta').dxPopup({
+        width: 500,
+        height: 270,
+        container: '.content-wrapper',
+        showTitle: true,
+        title: 'Creación de Lotes',
+        visible: false,
+        dragEnabled: false,
+        hideOnOutsideClick: false,
+        showCloseButton: true,
+    }).dxPopup('instance');
 });
 
 app.controller('PuntoDeVenta_F4TallasController', function PuntoDeVenta_F4TallasController($scope, $rootScope, $location, SrvLotes) {

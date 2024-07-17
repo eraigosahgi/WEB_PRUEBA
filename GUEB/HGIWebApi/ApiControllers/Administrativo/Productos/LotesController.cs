@@ -635,6 +635,43 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 
         }
 
+        [JwtAuthentication]
+        [HttpPost]
+        public HttpResponseMessage Insertar(TblLotes Objeto, bool valida_permiso = true)
+        {
+
+            try
+            {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Insertar, User);
+
+                Ctrl_ProductosLote _ctrl = new Ctrl_ProductosLote(auth);
+
+                //Guardamos registro
+                TblLotes tabla = _ctrl.Insertar(Objeto);
+
+                //Generamos respuesta de la petición
+                var resultado = new
+                {
+                    StrProducto = tabla.StrProducto,
+                    StrLote = tabla.StrLote,
+                    StrTalla = tabla.StrTalla,
+                    StrColor = tabla.StrColor,
+                    IdSeguridad = tabla.IdSeguridad
+                };
+                //Respuesta correcta
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+
         #endregion
 
         #region Actualizar

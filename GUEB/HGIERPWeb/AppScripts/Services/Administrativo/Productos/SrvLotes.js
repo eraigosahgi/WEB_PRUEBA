@@ -102,4 +102,14 @@ app.service('SrvLotes', function ($http, $location, $q) {
 	    });
 	}
 
+    //Insertar
+	this.Guardar = function (datos) {
+	    return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Lotes/Insertar/', data: datos, method: 'Post' }).then(function (response) {
+	        return response.data;
+	    }, function (response) {
+	        ErrorGeneral(response.data);
+	        return $q.reject(response.data);
+	    });
+	}
+
 });
