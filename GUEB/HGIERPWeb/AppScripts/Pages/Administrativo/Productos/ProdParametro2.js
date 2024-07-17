@@ -119,26 +119,42 @@ app.controller('ConsultaProdParametro2Controller', function ConsultaProdParametr
             columns: [
 			    {
 			        caption: "Gestión",
-			        width: "auto",
+			        width: 100,
 			        showInColumnChooser: false,
 			        cellTemplate: function (container, options) {
 
 			            Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
 			            Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
 
-			            $("<div>")
+			            $("<div style='text-align: center;'>")
+                            .append(
+                                    $("<a style='color:#0f0f0f; scale: 1.2; padding: 0px 10px 0px 0px; display: inline-block; text-decoration: none;  margin-right:10px; visibility:visibility'  title='Ver' class='dx-link dx-link-edit dx-icon-info'></a>&nbsp;&nbsp; ").dxButton({
+                                        elementAttr: { title: "Ver" },
+                                        onClick: function () {
+                                            ProdParametro2IrAGestion();
+                                            var data = {
+                                                StrIdPParametro: options.data.StrIdPParametro,
+                                                StrDescripcion: options.data.StrDescripcion,
+                                            };
+                                            $rootScope.editarProdParametro2(data, true);
+                                        }
+                                    }).removeClass("dx-button dx-button-normal dx-widget")
+                            )
 						    .append(
-							    $("<a style='display: inline-block; text-decoration: none;  margin-right:10px; text-decoration: none; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+							    $("<a style='display: inline-block; scale: 1.2; padding: 0px 10px 0px 0px; text-decoration: none;  margin-right:10px; text-decoration: none; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
 							        elementAttr: { title: "Editar" },
 							        onClick: function () {
 							            ProdParametro2IrAGestion();
-							            $rootScope.editarProdParametro2(options.data);
+							            var data = {
+							                StrIdPParametro: options.data.StrIdPParametro,
+							                StrDescripcion: options.data.StrDescripcion,
+							            };
+							            $rootScope.editarProdParametro2(data);
 							        }
 							    }).removeClass("dx-button dx-button-normal dx-widget")
 					    )
 					    .append(
-							    $("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
-							        elementAttr: { title: "Eliminar" },
+							    $("<a style='color:red; scale: 1.2; display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
 							        elementAttr: { title: "Eliminar" },
 							        onClick: function () {
 							            //Eliminar
@@ -213,6 +229,7 @@ app.controller('GestionProdParametro2Controller', function GestionProdParametro2
     // Código
     $("#txtProdParametro2_Id").dxTextBox({
         tabIndex: 231011711,
+        label: "Código",
         accessKey: "StrIdPParametro2",
         onValueChanged: function (data) {
             // Obtener valor campo
@@ -261,6 +278,7 @@ app.controller('GestionProdParametro2Controller', function GestionProdParametro2
     // Descripción
     $("#txtProdParametro2_Descripcion").dxTextBox({
         tabIndex: 231011712,
+        label: "Descripción",
         accessKey: "ProdParametro2_Descripcion",
         onValueChanged: function (data) {
             Datos_ProdParametro2_StrDescripcion = data.value;
@@ -438,14 +456,23 @@ app.controller('GestionProdParametro2Controller', function GestionProdParametro2
     }
 
     //Editar
-    $rootScope.editarProdParametro2 = function (data) {
+    $rootScope.editarProdParametro2 = function (data, solo_ver) {
+
+        //Se agrega este proceso para validar si el usuario le dio ver o editar
+        if (solo_ver == undefined) {
+            solo_ver = false;
+        }
+
         CodigoProdParametro2Global = data.StrIdPParametro;
 
-        Set_ProdParametro2ID(data.StrIdPParametro, true);
-        Set_ProdParametro2Descripcion(data.StrDescripcion);
+        Set_ProdParametro2ID(data.StrIdPParametro, solo_ver);
+        Set_ProdParametro2Descripcion(data.StrDescripcion, solo_ver);
 
         Proceso = "Editar";
-
+        $("#txtProdParametro2_Id").dxTextBox({ disabled: true });
+        $("#BtnGuardarProdParametro2").dxButton({
+            visible: !solo_ver//Se agrega este proceso para validar si el usuario le dio ver o editar
+        });
         $('input[accesskey="ProdParametro2_Descripcion"]').attr('id', 'ProdParametro2_Descripcion');
         $('#ProdParametro2_Descripcion').focus();
     }
@@ -453,10 +480,13 @@ app.controller('GestionProdParametro2Controller', function GestionProdParametro2
     // Función para limpiar el formulario de ProdParametro2
     limpiarProdParametro2 = function () {
         Set_ProdParametro2ID('', false);
-        Set_ProdParametro2Descripcion('');
+        Set_ProdParametro2Descripcion('', false);
 
         Proceso = "Nuevo";
         $('.validation-summary-errors').remove();
+        $("#BtnGuardarProdParametro2").dxButton({
+            visible: true//Se agrega este proceso para validar si el usuario le dio ver o editar
+        });
     }
 
     $("#BtnCancelarProdParametro2").dxButton({
@@ -464,7 +494,9 @@ app.controller('GestionProdParametro2Controller', function GestionProdParametro2
         icon: "close",
         text: "Cerrar",
         type: "normal",
-        onClick: function (e) { }
+        onClick: function (e) {
+            ProdParametro2IrAConsulta();
+        }
     });
 
     document.addEventListener('keyup', function (evt) {
@@ -487,8 +519,8 @@ app.controller('GestionProdParametro2Controller', function GestionProdParametro2
 function Set_ProdParametro2ID(id_ProdParametro2, deshabilitado) {
     $("#txtProdParametro2_Id").dxTextBox({ value: id_ProdParametro2, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
-function Set_ProdParametro2Descripcion(descripcion) {
-    $("#txtProdParametro2_Descripcion").dxTextBox({ value: descripcion }).dxValidator({ validationRules: [] });
+function Set_ProdParametro2Descripcion(descripcion, deshabilitado) {
+    $("#txtProdParametro2_Descripcion").dxTextBox({ value: descripcion, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
 // Mostrar lista de ProdParametro2

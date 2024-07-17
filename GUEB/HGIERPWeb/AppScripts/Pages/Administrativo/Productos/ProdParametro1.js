@@ -136,15 +136,29 @@ app.controller('ConsultaProdParametro1Controller', function ConsultaProdParametr
                     [
                         {
                 	        caption: "Gestión",
-                	        width: "auto",
+                	        width: 100,
                 	        showInColumnChooser: false,
                 	        cellTemplate: function (container, options) {
 
                 		        Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
                 		        Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
 
-                		        $("<div>").append(
-                                    $("<a style='display: inline-block; text-decoration: none;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+                	            $("<div style='text-align: center;'>")
+                                    .append(
+                                    $("<a style='color:#0f0f0f; scale: 1.2; padding: 0px 10px 0px 0px; display: inline-block; text-decoration: none;  margin-right:10px; visibility:visibility'  title='Ver' class='dx-link dx-link-edit dx-icon-info'></a>&nbsp;&nbsp; ").dxButton({
+                                        elementAttr: { title: "Ver" },
+                                        onClick: function () {
+                                            ProdParametro1IrAGestion();
+                                            var data = {
+                                                StrIdPParametro1: options.data.StrIdPParametro1,
+                                                StrDescripcion: options.data.StrDescripcion,
+                                            };
+                                            $rootScope.editarProdParametro1(data, true);
+                                        }
+                                    }).removeClass("dx-button dx-button-normal dx-widget")
+                            )
+                                .append(
+                                    $("<a style='display: inline-block; scale: 1.2; padding: 0px 10px 0px 0px; text-decoration: none;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
                                         elementAttr: { title: "Editar" },
                                         onClick: function () {
                                 	        ProdParametro1IrAGestion();
@@ -157,7 +171,7 @@ app.controller('ConsultaProdParametro1Controller', function ConsultaProdParametr
                                         }
                                     }).removeClass("dx-button dx-button-normal dx-widget")
                                 ).append(
-                                    $("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
+                                    $("<a style='color:red; scale: 1.2; display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
                                         elementAttr: { title: "Eliminar" },
                                         onClick: function () {
                                 	        LoadSwalConfirm('error', 'Eliminar', '¿Desea eliminar el registro ' + options.data.StrIdPParametro1 + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarProdParametro1, options.data.StrIdPParametro1);
@@ -252,6 +266,7 @@ app.controller('GestionProdParametro1Controller', function GestionProdParametro1
     // Código
 	$("#txtProdParametro1_ID").dxTextBox({
 	    tabIndex: 123101171,
+        label: "Código",
 		accessKey: "StrIdPParametro1",
 		onValueChanged: function (data) {
 		    // Obtener valor campo
@@ -300,6 +315,7 @@ app.controller('GestionProdParametro1Controller', function GestionProdParametro1
     // Descripción
     $("#txtProdParametro1_Descripcion").dxTextBox({
         tabIndex: 123101172,
+        label: "Descripción",
         accessKey: 'ProdParametro1_StrDescripcion',
         onValueChanged: function (data) {
             // Obtener valor campo
@@ -484,12 +500,22 @@ app.controller('GestionProdParametro1Controller', function GestionProdParametro1
 	}
 
 	//Editar
-	$rootScope.editarProdParametro1 = function (data) {
+	$rootScope.editarProdParametro1 = function (data, solo_ver) {
+
+	    //Se agrega este proceso para validar si el usuario le dio ver o editar
+	    if (solo_ver == undefined) {
+	        solo_ver = false;
+	    }
+
 	    CodigoProdParametro1Global = data.StrIdPParametro1;
-		Set_ProdParametro1_ID(data.StrIdPParametro1, true);
-		Set_ProdParametro1_Descripcion(data.StrDescripcion);
+		Set_ProdParametro1_ID(data.StrIdPParametro1, solo_ver);
+		Set_ProdParametro1_Descripcion(data.StrDescripcion, solo_ver);
 
         Proceso = "Editar";
+        $("#txtProdParametro1_ID").dxTextBox({ disabled: true });
+        $("#BtnGuardarProdParametro1").dxButton({
+            visible: !solo_ver//Se agrega este proceso para validar si el usuario le dio ver o editar
+        });
 
         $('input[accesskey="ProdParametro1_StrDescripcion"]').attr('id', 'ProdParametro1_StrDescripcion');
 		$('#ProdParametro1_StrDescripcion').focus();
@@ -500,10 +526,13 @@ app.controller('GestionProdParametro1Controller', function GestionProdParametro1
 	// Limpia formulario de gestión
 	limpiarProdParametro1 = function () {
 	    Set_ProdParametro1_ID('', false);
-	    Set_ProdParametro1_Descripcion('');
+	    Set_ProdParametro1_Descripcion('', false);
 
 		Proceso = "Nuevo";
 		$('.validation-summary-errors').remove();
+		$("#BtnGuardarProdParametro1").dxButton({
+		    visible: true//Se agrega este proceso para validar si el usuario le dio ver o editar
+		});
 	}
 
 	document.addEventListener('keyup', function (evt) {
@@ -527,8 +556,8 @@ app.controller('GestionProdParametro1Controller', function GestionProdParametro1
 function Set_ProdParametro1_ID(codigo, deshabilitado) {
     $("#txtProdParametro1_ID").dxTextBox({ value: codigo, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
-function Set_ProdParametro1_Descripcion(descripcion) {
-    $("#txtProdParametro1_Descripcion").dxTextBox({ value: descripcion }).dxValidator({validationRules: []});
+function Set_ProdParametro1_Descripcion(descripcion, deshabilitado) {
+    $("#txtProdParametro1_Descripcion").dxTextBox({ value: descripcion, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
 // Mostrar lista de Parámetro1
