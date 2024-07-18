@@ -121,7 +121,7 @@ app.controller('ConsultaTallasController', function ConsultaTallasController($sc
             columns: [
 			    {
 			        caption: "Gestión",
-			        width: 51,
+			        width: 100,
 			        showInColumnChooser: false,
 			        allowExporting: false,
 			        cellTemplate: function (container, options) {
@@ -129,19 +129,37 @@ app.controller('ConsultaTallasController', function ConsultaTallasController($sc
 			            Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
 			            Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
 
-			            $("<div>")
+			            $("<div style='text-align: center;'>")
+                            .append(
+                                    $("<a style='color:#0f0f0f; scale: 1.2; padding: 0px 10px 0px 0px; display: inline-block; text-decoration: none;  margin-right:10px; visibility:visibility'  title='Ver' class='dx-link dx-link-edit dx-icon-info'></a>&nbsp;&nbsp; ").dxButton({
+                                        elementAttr: { title: "Ver" },
+                                        onClick: function () {
+                                            TallasIrAGestion();
+                                            var data = {
+                                                StrIdTalla: options.data.StrIdTalla,
+                                                StrDescripcion: options.data.StrDescripcion,
+                                                IntOrden: options.data.IntOrden,
+                                            };
+                                            $rootScope.editarTallas(data, true);
+                                        }
+                                    }).removeClass("dx-button dx-button-normal dx-widget")
+                            )
 						    .append(
-							    $("<a style='display: inline-block; text-decoration: none;  margin-right:10px; text-decoration: none; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+							    $("<a style='display: inline-block; scale: 1.2; padding: 0px 10px 0px 0px; text-decoration: none;  margin-right:10px; text-decoration: none; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
 							        elementAttr: { title: "Editar" },
 							        onClick: function () {
 							            TallasIrAGestion();
-							            $rootScope.editarTallas(options.data);
+							            var data = {
+							                StrIdTalla: options.data.StrIdTalla,
+							                StrDescripcion: options.data.StrDescripcion,
+							                IntOrden: options.data.IntOrden,
+							            };
+							            $rootScope.editarTallas(data);
 							        }
 							    }).removeClass("dx-button dx-button-normal dx-widget")
 					    )
 					    .append(
-							    $("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
-							        elementAttr: { title: "Eliminar" },
+							    $("<a style='color:red; scale: 1.2; display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
 							        elementAttr: { title: "Eliminar" },
 							        onClick: function () {
 							            //Eliminar
@@ -209,8 +227,8 @@ app.controller('ConsultaTallasController', function ConsultaTallasController($sc
 app.controller('GestionTallasController', function GestionTallasController($scope, $rootScope, $location, SrvComboTabla, SrvListaGenerica, SrvTallas) {
 
     var Datos_Tallas_StrIdTalla,
-Datos_Tallas_StrDescripcion,
-Datos_Tallas_IntOrden,
+        Datos_Tallas_StrDescripcion,
+        Datos_Tallas_IntOrden,
 
 
 		Proceso = "Nuevo";
@@ -224,6 +242,7 @@ Datos_Tallas_IntOrden,
     // Código
     $('#txtTallas_StrIdTalla').dxTextBox({
         tabIndex: codpermiso_Tallas + '0',
+        label: "Código",
         accessKey: 'Tallas_StrIdTalla',
         onValueChanged: function (data) {
             // Obtener valor campo
@@ -273,6 +292,7 @@ Datos_Tallas_IntOrden,
 
     $('#txtTallas_StrDescripcion').dxTextBox({
         tabIndex: codpermiso_Tallas + '1',
+        label: "Descripción",
         accessKey: 'Tallas_StrDescripcion',
         onValueChanged: function (data) {
             // Obtener valor campo
@@ -316,6 +336,7 @@ Datos_Tallas_IntOrden,
 
     $('#txtTallas_IntOrden').dxTextBox({
         tabIndex: codpermiso_Tallas + '2',
+        label: "Orden",
         accessKey: 'Tallas_IntOrden',
         onValueChanged: function (data) {
             // Obtener valor campo
@@ -523,16 +544,25 @@ Datos_Tallas_IntOrden,
     }
 
     //Editar
-    $rootScope.editarTallas = function (data) {
+    $rootScope.editarTallas = function (data, solo_ver) {
+
+        //Se agrega este proceso para validar si el usuario le dio ver o editar
+        if (solo_ver == undefined) {
+            solo_ver = false;
+        }
+
         CodigoTallasGlobal = data.StrIdTalla;
         //MODIFICAR EL SEGUNDO PARAMETRO SEGUN SEA EL CASO (BLOQUEO)
-        Set_Tallas_StrIdTalla(data.StrIdTalla, true);
-        Set_Tallas_StrDescripcion(data.StrDescripcion, false);
-        Set_Tallas_IntOrden(data.IntOrden, false);
+        Set_Tallas_StrIdTalla(data.StrIdTalla, solo_ver);
+        Set_Tallas_StrDescripcion(data.StrDescripcion, solo_ver);
+        Set_Tallas_IntOrden(data.IntOrden, solo_ver);
 
 
         Proceso = "Editar";
-
+        $("#txtTallas_StrIdTalla").dxTextBox({ disabled: true });
+        $("#BtnGuardarTallas").dxButton({
+            visible: !solo_ver//Se agrega este proceso para validar si el usuario le dio ver o editar
+        });
         //MODIFICAR "CONTROLADOR_CAMPO" por el campo siguiente que debe tener el focus al editar
         $('input[accesskey="Tallas_StrDescripcion"]').attr('id', 'Tallas_StrDescripcion');
         $('#Tallas_StrDescripcion').focus();
@@ -549,6 +579,9 @@ Datos_Tallas_IntOrden,
 
         Proceso = "Nuevo";
         $('.validation-summary-errors').remove();
+        $("#BtnGuardarTallas").dxButton({
+            visible: true//Se agrega este proceso para validar si el usuario le dio ver o editar
+        });
     }
 
     $("#BtnCancelarTallas").dxButton({
