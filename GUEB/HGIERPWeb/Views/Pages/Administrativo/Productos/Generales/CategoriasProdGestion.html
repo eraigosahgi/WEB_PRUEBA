@@ -3,49 +3,39 @@
     <form id="frmCategoriasProd">
         <div class="card">
             <div class="dx-fieldset">
-
-                <div class='dx-field'>
-                    <div class='dx-field-label'>Codigo</div>
-                    <div class='dx-field-value'>
-                        <div id='txtCategoriasProd_StrIdCategoria'></div>
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="editor_personalizado" id="txtCategoriasProd_StrIdCategoria"></div>
+                        <div class="editor_personalizado" id="txtCategoriasProd_StrDescripcion"></div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="editor_personalizado" id="txtMaestroCategorias_CodigoPadre"></div>
+                        <div class="row columna_espacio_checks">
+                            <div class="col-md-12">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div id="txtCategoriasProd_IntEstado"></div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div id="txtCategoriasProd_IntMenu"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="row columna_espacio_general"></div>
+                        <div class="row">
+                            <div class="col-md-12" style="z-index: 9; display: flex; gap: 5px; flex-wrap: wrap-reverse; justify-content: flex-end;">
+                                <div id="BtnCancelarCategoriasProd"></div>
+                                <div id="BtnGuardarCategoriasProd"></div>
+                            </div>
+                        </div>
                     </div>
                 </div>
-
-                <div class='dx-field'>
-                    <div class='dx-field-label'>Descripcion</div>
-                    <div class='dx-field-value'>
-                        <div id='txtCategoriasProd_StrDescripcion'></div>
-                    </div>
-                </div>
-
-                <div class='dx-field'>
-                    <div class='dx-field-label'>Codigo Padre</div>
-                    <div class='dx-field-value'>
-                        <div id='txtMaestroCategorias_CodigoPadre'></div>
-                    </div>
-                </div>
-
-                <div class='dx-field'>
-                    <div class='dx-field-label'>Estado</div>
-                    <div class='dx-field-value'>
-                        <div id='txtCategoriasProd_IntEstado'></div>
-                    </div>
-                </div>
-
-                <div class='dx-field'>
-                    <div class='dx-field-label'>En Menu</div>
-                    <div class='dx-field-value'>
-                        <div id='txtCategoriasProd_IntMenu'></div>
-                    </div>
-                </div>
-
-
-                <div id="validacion_CategoriasProd"></div>
-
-                <div class="dx-field">
-                    <div class="col-md-12 text-right" style="z-index: 9; margin-top:20px;">
-                        <div id="BtnCancelarCategoriasProd"></div>
-                        <div id="BtnGuardarCategoriasProd"></div>
+                <div style="margin-top: 5px;" class="row">
+                    <div class="col-md-12">
+                        <div id="validacion_CategoriasProd"></div>
                     </div>
                 </div>
             </div>

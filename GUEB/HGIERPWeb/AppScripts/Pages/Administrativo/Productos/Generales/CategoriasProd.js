@@ -121,7 +121,7 @@ app.controller('ConsultaCategoriasProdController', function ConsultaCategoriasPr
             columns: [
 			    {
 			        caption: "Gestión",
-			        width: 51,
+			        width: 100,
 			        showInColumnChooser: false,
 			        allowExporting: false,
 			        cellTemplate: function (container, options) {
@@ -129,19 +129,43 @@ app.controller('ConsultaCategoriasProdController', function ConsultaCategoriasPr
 			            Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
 			            Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
 
-			            $("<div>")
+			            $("<div style='text-align: center;'>")
+                            .append(
+                                    $("<a style='color:#0f0f0f; scale: 1.2; padding: 0px 10px 0px 0px; display: inline-block; text-decoration: none;  margin-right:10px; visibility:visibility'  title='Ver' class='dx-link dx-link-edit dx-icon-info'></a>&nbsp;&nbsp; ").dxButton({
+                                        elementAttr: { title: "Ver" },
+                                        onClick: function () {
+                                            CategoriasProdIrAGestion();
+                                            var data =
+                                            {
+                                                StrIdCategoria: options.data.StrIdCategoria,
+                                                StrDescripcion: options.data.StrDescripcion,
+                                                StrIdCategoriaPadre: options.data.StrIdCategoriaPadre,
+                                                IntEstado: options.data.IntEstado,
+                                                IntMenu: options.data.IntMenu,
+                                            };
+                                            $rootScope.editarCategoriasProd(data, true);
+                                        }
+                                    }).removeClass("dx-button dx-button-normal dx-widget")
+                            )
 						    .append(
-							    $("<a style='display: inline-block; text-decoration: none;  margin-right:10px; text-decoration: none; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+							    $("<a style='display: inline-block; scale: 1.2; padding: 0px 10px 0px 0px; text-decoration: none;  margin-right:10px; text-decoration: none; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
 							        elementAttr: { title: "Editar" },
 							        onClick: function () {
 							            CategoriasProdIrAGestion();
+							            var data =
+                                            {
+                                                StrIdCategoria: options.data.StrIdCategoria,
+                                                StrDescripcion: options.data.StrDescripcion,
+                                                StrIdCategoriaPadre: options.data.StrIdCategoriaPadre,
+                                                IntEstado: options.data.IntEstado,
+                                                IntMenu: options.data.IntMenu,
+                                            };
 							            $rootScope.editarCategoriasProd(options.data);
 							        }
 							    }).removeClass("dx-button dx-button-normal dx-widget")
 					    )
 					    .append(
-							    $("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
-							        elementAttr: { title: "Eliminar" },
+							    $("<a style='color:red; scale: 1.2; display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
 							        elementAttr: { title: "Eliminar" },
 							        onClick: function () {
 							            //Eliminar
@@ -250,6 +274,7 @@ app.controller('GestionCategoriasProdController', function GestionCategoriasProd
     // Código
     $('#txtCategoriasProd_StrIdCategoria').dxTextBox({
         tabIndex: codpermiso_CategoriasProd + '0',
+        label: "Código",
         accessKey: 'CategoriasProd_StrIdCategoria',
         onValueChanged: function (data) {
             // Obtener valor campo
@@ -299,6 +324,7 @@ app.controller('GestionCategoriasProdController', function GestionCategoriasProd
 
     $('#txtCategoriasProd_StrDescripcion').dxTextBox({
         tabIndex: codpermiso_CategoriasProd + '1',
+        label: "Descripción",
         accessKey: 'CategoriasProd_StrDescripcion',
         onValueChanged: function (data) {
             // Obtener valor campo
@@ -343,6 +369,7 @@ app.controller('GestionCategoriasProdController', function GestionCategoriasProd
     CargarListaLookup("/api/CategoriasProd/ConsultarNew?valida_permiso=false", "txtMaestroCategorias_CodigoPadre", "", "StrIdCategoria", "StrDescripcion");
     $("#txtMaestroCategorias_CodigoPadre").dxLookup({
         tabIndex: codpermiso_CategoriasProd + '2',
+        label: "Código Padre",
         placeholder: '',
         dropDownOptions: {
             hideOnOutsideClick: true,
@@ -386,6 +413,7 @@ app.controller('GestionCategoriasProdController', function GestionCategoriasProd
 
     $('#txtCategoriasProd_IntEstado').dxCheckBox({
         tabIndex: codpermiso_CategoriasProd + '3',
+        text: "Estado",
         accessKey: 'CategoriasProd_IntEstado',
         onValueChanged: function (data) {
             // Obtener valor campo
@@ -417,6 +445,7 @@ app.controller('GestionCategoriasProdController', function GestionCategoriasProd
 
     $('#txtCategoriasProd_IntMenu').dxCheckBox({
         tabIndex: codpermiso_CategoriasProd + '4',
+        text: "En menu",
         accessKey: 'CategoriasProd_IntMenu',
         onValueChanged: function (data) {
             // Obtener valor campo
@@ -607,17 +636,29 @@ app.controller('GestionCategoriasProdController', function GestionCategoriasProd
     }
 
     //Editar
-    $rootScope.editarCategoriasProd = function (data) {
+    $rootScope.editarCategoriasProd = function (data, solo_ver) {
+
+        //Se agrega este proceso para validar si el usuario le dio ver o editar
+        if (solo_ver == undefined) {
+            solo_ver = false;
+        }
+
         CodigoCategoriasProdGlobal = data.StrIdCategoria;
         //MODIFICAR EL SEGUNDO PARAMETRO SEGUN SEA EL CASO (BLOQUEO)
-        Set_CategoriasProd_StrIdCategoria(data.StrIdCategoria, true);
-        Set_CategoriasProd_StrDescripcion(data.StrDescripcion, false);
-        Set_txtMaestroCategorias_CodigoPadre(data.StrIdCategoriaPadre, false);
-        Set_CategoriasProd_IntEstado(data.IntEstado, false);
-        Set_CategoriasProd_IntMenu(data.IntMenu, false);
+        Set_CategoriasProd_StrIdCategoria(data.StrIdCategoria, solo_ver);
+        Set_CategoriasProd_StrDescripcion(data.StrDescripcion, solo_ver);
+        Set_txtMaestroCategorias_CodigoPadre(data.StrIdCategoriaPadre, solo_ver);
+        Set_CategoriasProd_IntEstado(data.IntEstado, solo_ver);
+        Set_CategoriasProd_IntMenu(data.IntMenu, solo_ver);
 
 
         Proceso = "Editar";
+
+        $("#txtCategoriasProd_StrIdCategoria").dxTextBox({ disabled: true });
+
+        $("#BtnGuardarCategoriasProd").dxButton({
+            visible: !solo_ver//Se agrega este proceso para validar si el usuario le dio ver o editar
+        });
 
         //MODIFICAR "CONTROLADOR_CAMPO" por el campo siguiente que debe tener el focus al editar
         $('input[accesskey="CategoriasProd_StrDescripcion"]').attr('id', 'CategoriasProd_StrDescripcion');
@@ -637,6 +678,9 @@ app.controller('GestionCategoriasProdController', function GestionCategoriasProd
 
         Proceso = "Nuevo";
         $('.validation-summary-errors').remove();
+        $("#BtnGuardarCategoriasProd").dxButton({
+            visible: true//Se agrega este proceso para validar si el usuario le dio ver o editar
+        });
     }
 
     $("#BtnCancelarCategoriasProd").dxButton({
