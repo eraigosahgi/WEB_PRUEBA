@@ -1,8 +1,8 @@
 ﻿TiposTerceros_Storage = [];
 AlmacenTiposTerceros = new DevExpress.data.ArrayStore({
-	key: "IntIdTipoTercero",
+    key: "IntIdTipoTercero",
 
-	data: TiposTerceros_Storage
+    data: TiposTerceros_Storage
 });
 //Controlador de Consulta de Grid
 app.controller('ConsultaTiposTercerosController', function ConsultaTiposTercerosController($scope, $rootScope, $location, SrvTiposTerceros) {
@@ -24,179 +24,200 @@ app.controller('ConsultaTiposTercerosController', function ConsultaTiposTerceros
         mostrar_columna_dias = true;
     }
 
-	ObtenerTiposTerceros();
+    ObtenerTiposTerceros();
 
-	function ObtenerTiposTerceros() {
-		TiposTerceros_Storage = [];
+    function ObtenerTiposTerceros() {
+        TiposTerceros_Storage = [];
 
-		SrvTiposTerceros.Obtener().then(function (response) {
+        SrvTiposTerceros.Obtener().then(function (response) {
 
-			Eliminar = response.Eliminar;
-			Agregar = response.Ingresar;
-			Editar = response.Editar
-			AlmacenTiposTerceros = new DevExpress.data.ArrayStore({
-				key: "IntIdTipoTercero",
-				data: response.Datos,
-				onPush: function (changes) {
-					$("#gridTiposTerceros").dxDataGrid("instance").refresh();
-				},
-			});
+            Eliminar = response.Eliminar;
+            Agregar = response.Ingresar;
+            Editar = response.Editar
+            AlmacenTiposTerceros = new DevExpress.data.ArrayStore({
+                key: "IntIdTipoTercero",
+                data: response.Datos,
+                onPush: function (changes) {
+                    $("#gridTiposTerceros").dxDataGrid("instance").refresh();
+                },
+            });
 
-			//Cargar Grid gridTiposTerceros
-			$("#gridTiposTerceros").dxDataGrid({
-				dataSource: {
-					store: AlmacenTiposTerceros,
-					reshapeOnPush: true,
-					pushAggregationTimeout: 100,
-				},
-				"export": {
-					enabled: true,
-					fileName: "TiposTerceros",
-					id: "BtnExportar",
-					allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel" }
-				},
-				rowAlternationEnabled: true,
-				showRowLines: true,
-				showColumnLines: true,
-				showBorders: true,
-				focusedRowEnabled: true,
-				key: ["IntIdTipoTercero"],
-				filterRow: {
-					visible: true,
-					applyFilter: "auto"
-				},
-				headerFilter: {
-					visible: true
-				},
-				paging: {
-					pageSize: 20
-				},
-				pager: {
-					showPageSizeSelector: true,
-					allowedPageSizes: [15, 20, 25],
-					showInfo: true
-				},
-				columnChooser: {
-					enabled: true,
-					mode: "select",
-					title: "Selector de columnas"
-				},
-				onContentReady: function (e) {
-					$("#gridTiposTerceros").dxDataGrid({
-						onToolbarPreparing: function (e) {
-							e.toolbarOptions.items.unshift({
+            //Cargar Grid gridTiposTerceros
+            $("#gridTiposTerceros").dxDataGrid({
+                dataSource: {
+                    store: AlmacenTiposTerceros,
+                    reshapeOnPush: true,
+                    pushAggregationTimeout: 100,
+                },
+                "export": {
+                    enabled: true,
+                    fileName: "TiposTerceros",
+                    id: "BtnExportar",
+                    allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel" }
+                },
+                rowAlternationEnabled: true,
+                showRowLines: true,
+                showColumnLines: true,
+                showBorders: true,
+                focusedRowEnabled: true,
+                key: ["IntIdTipoTercero"],
+                filterRow: {
+                    visible: true,
+                    applyFilter: "auto"
+                },
+                headerFilter: {
+                    visible: true
+                },
+                paging: {
+                    pageSize: 20
+                },
+                pager: {
+                    showPageSizeSelector: true,
+                    allowedPageSizes: [15, 20, 25],
+                    showInfo: true
+                },
+                columnChooser: {
+                    enabled: true,
+                    mode: "select",
+                    title: "Selector de columnas"
+                },
+                onContentReady: function (e) {
+                    $("#gridTiposTerceros").dxDataGrid({
+                        onToolbarPreparing: function (e) {
+                            e.toolbarOptions.items.unshift({
 
-								location: "after",
-								widget: "dxButton",
-								options: {
-									icon: "refresh", elementAttr: { title: "Actualizar" },
-									onClick: function () {
-										ObtenerTiposTerceros();
-									}
-								}
-							}, {
-								location: "after",
-								widget: "dxButton",
-								visible: Agregar,
-								options: {
-									icon: "add", elementAttr: { title: "Nuevo" },
-									onClick: function () {
-										TiposTercerosIrAGestion();
-										$rootScope.nuevoTiposTerceros();
-									}
-								}
-							})
-						}
-					});
-				},
-				onToolbarPreparing: function (e) {
-					var dataGrid = e.component;
+                                location: "after",
+                                widget: "dxButton",
+                                options: {
+                                    icon: "refresh", elementAttr: { title: "Actualizar" },
+                                    onClick: function () {
+                                        ObtenerTiposTerceros();
+                                    }
+                                }
+                            }, {
+                                location: "after",
+                                widget: "dxButton",
+                                visible: Agregar,
+                                options: {
+                                    icon: "add", elementAttr: { title: "Nuevo" },
+                                    onClick: function () {
+                                        TiposTercerosIrAGestion();
+                                        $rootScope.nuevoTiposTerceros();
+                                    }
+                                }
+                            })
+                        }
+                    });
+                },
+                onToolbarPreparing: function (e) {
+                    var dataGrid = e.component;
 
-					e.toolbarOptions.items.unshift({
+                    e.toolbarOptions.items.unshift({
 
-						location: "after",
-						widget: "dxButton",
-						options: {
-							icon: "refresh", elementAttr: { title: "Actualizar" },
-							onClick: function () {
-								ObtenerTiposTerceros();
-							}
-						}
-					},
+                        location: "after",
+                        widget: "dxButton",
+                        options: {
+                            icon: "refresh", elementAttr: { title: "Actualizar" },
+                            onClick: function () {
+                                ObtenerTiposTerceros();
+                            }
+                        }
+                    },
                     {
-                    	location: "after",
-                    	widget: "dxButton",
-                    	options: {
-                    		icon: "add", elementAttr: { title: "Nuevo" },
-                    		onClick: function () {
-                    			TiposTercerosIrAGestion();
-                    			$rootscope.nuevoTiposTerceros();
-                    		}
-                    	}
+                        location: "after",
+                        widget: "dxButton",
+                        options: {
+                            icon: "add", elementAttr: { title: "Nuevo" },
+                            onClick: function () {
+                                TiposTercerosIrAGestion();
+                                $rootscope.nuevoTiposTerceros();
+                            }
+                        }
                     })
-				},
-				onFocusedRowChanged: function (e) {
-					try {
-						CodigoTiposTercerosGlobal = e.row.key;
-					} catch (e) {
-						$("#gridTiposTerceros").dxDataGrid("instance").refresh();
-					}
-				},
-				columns: [
+                },
+                onFocusedRowChanged: function (e) {
+                    try {
+                        CodigoTiposTercerosGlobal = e.row.key;
+                    } catch (e) {
+                        $("#gridTiposTerceros").dxDataGrid("instance").refresh();
+                    }
+                },
+                columns: [
                 {
-                	caption: "Gestión",
-                	width: "auto",
+                    caption: "Gestión",
+                    width: 100,
                     showInColumnChooser: false,
-                	cellTemplate: function (container, options) {
+                    cellTemplate: function (container, options) {
 
-                		Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
-                		Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
+                        Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
+                        Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
 
-                		$("<div>")
+                        $("<div style='text-align: center;'>")
                             .append(
-                                $("<a style='display: inline-block; text-decoration: none;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
-                                	elementAttr: { title: "Editar" },
-                                	onClick: function () {
-                                		TiposTercerosIrAGestion();
-                                		var data =
+                                    $("<a style='color:#0f0f0f; scale: 1.2; padding: 0px 10px 0px 0px; display: inline-block; text-decoration: none;  margin-right:10px; visibility:visibility'  title='Ver' class='dx-link dx-link-edit dx-icon-info'></a>&nbsp;&nbsp; ").dxButton({
+                                        elementAttr: { title: "Ver" },
+                                        onClick: function () {
+                                            TiposTercerosIrAGestion();
+                                            var data =
+                                            {
+                                                IntIdTipoTercero: options.data.IntIdTipoTercero,
+                                                StrDescripcion: options.data.StrDescripcion,
+                                                IntPrecio: options.data.IntPrecio,
+                                                IntDiasBloqueoCartera: options.data.IntDiasBloqueoCartera,
+                                            };
+                                            $rootScope.editarTiposTerceros(data, true);
+                                        }
+                                    }).removeClass("dx-button dx-button-normal dx-widget")
+                            )
+                            .append(
+                                $("<a style='display: inline-block; scale: 1.2; padding: 0px 10px 0px 0px; text-decoration: none;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+                                    elementAttr: { title: "Editar" },
+                                    onClick: function () {
+                                        TiposTercerosIrAGestion();
+                                        var data =
                                         {
-                                        	IntIdTipoTercero: options.data.IntIdTipoTercero,
-                                        	StrDescripcion: options.data.StrDescripcion,
-                                        	IntPrecio: options.data.IntPrecio,
-                                        	IntDiasBloqueoCartera: options.data.IntDiasBloqueoCartera,
-                                        	IdSeguridad: options.data.IdSeguridad
+                                            IntIdTipoTercero: options.data.IntIdTipoTercero,
+                                            StrDescripcion: options.data.StrDescripcion,
+                                            IntPrecio: options.data.IntPrecio,
+                                            IntDiasBloqueoCartera: options.data.IntDiasBloqueoCartera,
+                                            IdSeguridad: options.data.IdSeguridad
 
                                         };
-                                		$rootScope.editarTiposTerceros(data);
-                                	}
+                                        $rootScope.editarTiposTerceros(data);
+                                    }
                                 }).removeClass("dx-button dx-button-normal dx-widget")
                         )
                         .append(
-                                $("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
-                                	elementAttr: { title: "Eliminar" },
-                                	onClick: function () {
-                                		LoadSwalConfirm('error', 'Eliminar', '¿Desea eliminar el registro ' + options.data.IntIdTipoTercero + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarTiposTerceros, options.data.IntIdTipoTercero);
-                                	}
+                                $("<a style='color:red; scale: 1.2; display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
+                                    elementAttr: { title: "Eliminar" },
+                                    onClick: function () {
+                                        LoadSwalConfirm('error', 'Eliminar', '¿Desea eliminar el registro ' + options.data.IntIdTipoTercero + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarTiposTerceros, options.data.IntIdTipoTercero);
+                                    }
                                 }).removeClass("dx-button dx-button-normal dx-widget")
                         )
                             .append($(""))
                             .appendTo(container);
-                	}
+                    }
                 },
                 {
-                	caption: "Código",
-                	dataField: "IntIdTipoTercero",
-                	dataType: "string",
+                    caption: "Código",
+                    dataField: "IntIdTipoTercero",
+                    dataType: "string",
                 },
                 {
-                	caption: "Descripción",
-                	dataField: "StrDescripcion",
-                	dataType: "string",
+                    caption: "Descripción",
+                    dataField: "StrDescripcion",
+                    dataType: "string",
                 },
                 {
-                	caption: "Lista Precios",
-                	dataField: "IntPrecio",
-                	dataType: "int",
+                    caption: "Lista Precios",
+                    dataField: "IntPrecio",
+                    dataType: "number",
+                    lookup: {
+                        dataSource: listaPrecios,
+                        valueExpr: 'ID',
+                        displayExpr: 'ID'
+                    }
                 },
                 {
                     caption: "Dias",
@@ -205,62 +226,63 @@ app.controller('ConsultaTiposTercerosController', function ConsultaTiposTerceros
                     visible: mostrar_columna_dias,
                     showInColumnChooser: mostrar_columna_dias
                 }
-				]
-			});
-		});
+                ]
+            });
+        });
 
-	}
+    }
 
-	function CargarTiposTerceros(data) {
-		if (data != "") {
-			data.forEach(function (d) {
-				Documentos = d;
-				AlmacenTiposTerceros.push([{ type: "insert", data: Documentos }]);
-			});
-		}
-	}
+    function CargarTiposTerceros(data) {
+        if (data != "") {
+            data.forEach(function (d) {
+                Documentos = d;
+                AlmacenTiposTerceros.push([{ type: "insert", data: Documentos }]);
+            });
+        }
+    }
 
-	$scope.CodigoTiposTerceros;
-	//Consultar TiposTerceros
-	$rootScope.consultarTiposTerceros = function (data) {
-		TiposTerceros = data;
-		$rootScope.cargarTiposTerceros(TiposTerceros);
-		$("#gridTiposTerceros").dxDataGrid({
-			dataSource: {
-				store: AlmacenTiposTerceros,
-				reshapeOnPush: true
-			}
-		});
-		$("#gridTiposTerceros").dxDataGrid("instance").refresh();
+    $scope.CodigoTiposTerceros;
+    //Consultar TiposTerceros
+    $rootScope.consultarTiposTerceros = function (data) {
+        TiposTerceros = data;
+        $rootScope.cargarTiposTerceros(TiposTerceros);
+        $("#gridTiposTerceros").dxDataGrid({
+            dataSource: {
+                store: AlmacenTiposTerceros,
+                reshapeOnPush: true
+            }
+        });
+        $("#gridTiposTerceros").dxDataGrid("instance").refresh();
 
-	}
-	//Eliminar TiposTerceros
-	$rootScope.EliminarTiposTerceros = function (TiposTerceros) {
-		SrvTiposTerceros.Eliminar(TiposTerceros).then(function (dato) {
-			AlmacenTiposTerceros.push([{
-				type: "remove",
-				key: TiposTerceros
-			}]);
-		});
-	}
+    }
+    //Eliminar TiposTerceros
+    $rootScope.EliminarTiposTerceros = function (TiposTerceros) {
+        SrvTiposTerceros.Eliminar(TiposTerceros).then(function (dato) {
+            AlmacenTiposTerceros.push([{
+                type: "remove",
+                key: TiposTerceros
+            }]);
+            DevExpress.ui.notify("Registro eliminado con éxito", 'success', 3000);
+        });
+    }
 
-	//Boton actualizar
-	$("#BtnActualizarTipoTerceros").dxButton({
-		icon: "refresh", elementAttr: { title: "Actualizar" },
-		onClick: function (e) {
-			ObtenerTiposTerceros();
-		}
-	});
+    //Boton actualizar
+    $("#BtnActualizarTipoTerceros").dxButton({
+        icon: "refresh", elementAttr: { title: "Actualizar" },
+        onClick: function (e) {
+            ObtenerTiposTerceros();
+        }
+    });
 
-	//Carga los Datos al array
-	$rootScope.cargarTiposTerceros = function (data) {
-		if (data != "") {
-			data.forEach(function (d) {
-				TiposTerceros_Storage = d;
-				AlmacenTiposTerceros.push([{ type: "insert", data: TiposTerceros_Storage }]);
-			});
-		}
-	}
+    //Carga los Datos al array
+    $rootScope.cargarTiposTerceros = function (data) {
+        if (data != "") {
+            data.forEach(function (d) {
+                TiposTerceros_Storage = d;
+                AlmacenTiposTerceros.push([{ type: "insert", data: TiposTerceros_Storage }]);
+            });
+        }
+    }
 
 });
 
@@ -269,286 +291,466 @@ app.controller('GestionTiposTercerosController', function GestionTiposTercerosCo
 
     $scope.Edicion;
 
-	var
+    var
         Datos_TipoTercero_IntIdTipoTercero = 0,
         Datos_TipoTercero_StrDescripcion = "",
-        Datos_TipoTercero_IntPrecio = 0,
+        Datos_TiposTerceros_IntPrecio = 0,
         Datos_TipoTercero_IntDiasBloqueoCartera = 0,
         Datos_TipoTercero_IdSeguridad;
 
 
-	var ValidarGestionTiposTerceros = "ValidarGestionTiposTerceros";
-	$("#summary_TiposTerceros").dxValidationSummary({ validationGroup: ValidarGestionTiposTerceros });
+    var ValidarGestionTiposTerceros = "ValidarGestionTiposTerceros";
+    $("#summary_TiposTerceros").dxValidationSummary({ validationGroup: ValidarGestionTiposTerceros });
 
-	/*Campos del maestro con sus validaciones*/
-	$("#txtIntIdTipoTercero").dxTextBox({
-		tabIndex: 23101210,
-		//index: 101431000,
-		accessKey: "IntIdTipoTercero",
-		onValueChanged: function (data) {
-			Datos_TipoTercero_IntIdTipoTercero = data.value;
-		}, onFocusOut: function (data) {
-			if (Proceso == "Nuevo") {
-				MaestroExiste(AlmacenTiposTerceros, "IntIdTipoTercero", "StrDescripcion", data.component._changedValue);
-			}
-		}
-	}).dxValidator({
-		validationGroup: ValidarGestionTiposTerceros,
-		validationRules: [{
-			type: "required",
-			message: "Debe Indicar el código del Tipo de Terceros"
-		}, {
-			type: "stringLength",
-			max: 50,
-			min: 1,
-			message: "El código del Tipo de Terceros no puede ser mayor a 50 caracteres"
-		}]
-	});
+    /*Campos del maestro con sus validaciones*/
+    $("#txtIntIdTipoTercero").dxTextBox({
+        label: "Código",
+        tabIndex: 23101210,
+        //index: 101431000,
+        accessKey: "IntIdTipoTercero",
+        onValueChanged: function (data) {
+            Datos_TipoTercero_IntIdTipoTercero = data.value;
 
-
-	$("#txtTipoTerceros_Descripcion").dxTextBox({
-		tabIndex: 23101211,
-		//index: 101431001,
-		name: "Descripcion",
-		onValueChanged: function (data) {
-			Datos_TipoTercero_StrDescripcion = data.value;
-		}
-	}).dxValidator({
-		validationGroup: ValidarGestionTiposTerceros,
-		validationRules: [{
-			type: "required",
-			message: "Debe indicar la descripción del Tipo de Terceros"
-		}, {
-			type: "stringLength",
-			max: 50,
-			min: 0,
-			message: "La descripción del Tipo de Terceros no puede ser mayor a 50 caracteres"
-		}]
-	});
-
-
-	SrvDatosFijos.ConsultarTiposTerceros().then(function (Datos) {
-		//Datos_TipoTercero_IntPrecio = Datos;
-		$("#txtTipoTerceros_ListaPrecios").dxSelectBox({
-			tabIndex: 23101212,
-			//index: 101431002,
-			dataSource: Datos,
-			displayExpr: "Descripcion",
-			valueExpr: "Codigo",
-			value: 0,
-			searchEnabled: true,
-			onValueChanged: function (data) {
-				Datos_TipoTercero_IntPrecio = data.value;
-
-			}
-		});
-
-	});
+            // Validar campo vacío
+            if (Datos_TipoTercero_IntIdTipoTercero == '' || Datos_TipoTercero_IntIdTipoTercero == null) {
+                $('#txtIntIdTipoTercero').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionTiposTerceros,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Debe Indicar el código del Tipo de Terceros.'
+                    },
+                    {
+                        type: "stringLength",
+                        max: 50,
+                        min: 1,
+                        message: "El código del Tipo de Terceros no puede ser mayor a 50 caracteres."
+                    }
+                    ]
+                });
+            }
+        }, onFocusOut: function (data) {
+            if (Proceso == "Nuevo") {
+                MaestroExiste(AlmacenTiposTerceros, "IntIdTipoTercero", "StrDescripcion", data.component._changedValue);
+            }
+        }
+    }).dxValidator({
+        validationGroup: ValidarGestionTiposTerceros,
+        validationRules: [{
+            type: "required",
+            message: "Debe Indicar el código del Tipo de Terceros."
+        }, {
+            type: "stringLength",
+            max: 50,
+            min: 1,
+            message: "El código del Tipo de Terceros no puede ser mayor a 50 caracteres."
+        }]
+    });
 
 
-	$("#txtTipoTerceros_Dias").dxNumberBox({
-		tabIndex: 23101213,
-		//index: 101431003,
-		format: {
-			name: "Valor",
-			type: "decimal",
-		},
-		inputAttr: {
-			style: "text-align: right;",
-		},
-		onValueChanged: function (data) {
-			Datos_TipoTercero_IntDiasBloqueoCartera = data.value;
-		}
-	});
+    $("#txtTipoTerceros_Descripcion").dxTextBox({
+        tabIndex: 23101211,
+        label: "Descripción",
+        //index: 101431001,
+        name: "Descripcion",
+        onValueChanged: function (data) {
+            Datos_TipoTercero_StrDescripcion = data.value;
+
+            // Validar campo vacío
+            if (Datos_TipoTercero_StrDescripcion == '' || Datos_TipoTercero_StrDescripcion == null) {
+                $('#txtTipoTerceros_Descripcion').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionTiposTerceros,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Debe indicar la descripción del Tipo de Terceros.'
+                    },
+                    {
+                        type: "stringLength",
+                        max: 50,
+                        min: 1,
+                        message: "El código del Tipo de Terceros no puede ser mayor a 50 caracteres."
+                    }
+                    ]
+                });
+            }
+        }
+    }).dxValidator({
+        validationGroup: ValidarGestionTiposTerceros,
+        validationRules: [{
+            type: "required",
+            message: "Debe indicar la descripción del Tipo de Terceros."
+        }, {
+            type: "stringLength",
+            max: 50,
+            min: 0,
+            message: "La descripción del Tipo de Terceros no puede ser mayor a 50 caracteres."
+        }]
+    });
+
+
+    //SrvDatosFijos.ConsultarTiposTerceros().then(function (Datos) {
+    //	//Datos_TiposTerceros_IntPrecio = Datos;
+    //    $('#txtTiposTerceros_IntPrecio').dxLookup({
+    //		tabIndex: 23101212,
+    //		//index: 101431002,
+    //		dataSource: Datos,
+    //		displayExpr: "Descripcion",
+    //		valueExpr: "Codigo",
+    //		value: 0,
+    //		searchEnabled: true,
+    //		onValueChanged: function (data) {
+    //			Datos_TiposTerceros_IntPrecio = data.value;
+
+    //		}
+    //	});
+
+    //});
+
+    $('#txtTiposTerceros_IntPrecio').dxLookup({
+        dropDownOptions: {
+            showTitle: false,
+        },
+        items: listaPrecios,
+        placeholder: '[Vacío]',
+        valueExpr: 'ID',
+        displayExpr: 'Descripcion',
+        tabIndex: 23101212,
+        label: "Lista Precios",
+        accessKey: 'txtTiposTerceros_IntPrecio',
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_TiposTerceros_IntPrecio = data.value;
+            // Validar campo vacío
+            if (Datos_TiposTerceros_IntPrecio == '' || Datos_TiposTerceros_IntPrecio == null) {
+                $('#txtTiposTerceros_IntPrecio').dxLookup({}).dxValidator({
+                    validationGroup: ValidarGestionTiposTerceros,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Lista de precios requerida.'
+                    },
+                    ]
+                });
+            }
+        },
+        onClosed: function (data) {
+            envia_foco_al_siguiente_campo(23101212);
+        },
+    }).dxValidator({
+        validationGroup: ValidarGestionTiposTerceros,
+        validationRules: [
+        {
+            type: 'required',
+            message: 'Lista de precios requerida.'
+        },
+        ]
+    });
+
+    $("#txtTipoTerceros_Dias").dxNumberBox({
+        tabIndex: 23101213,
+        label: "Días",
+        //index: 101431003,
+        format: {
+            name: "Valor",
+            type: "decimal",
+        },
+        inputAttr: {
+            style: "text-align: right;",
+        },
+        onValueChanged: function (data) {
+            Datos_TipoTercero_IntDiasBloqueoCartera = data.value;
+        }
+    });
 
 
 
-	//Botón guardar
-	$("#BtnActualizarTipoTerceros").dxButton({
-		tabIndex: 23101214,
-		//index: 1014310014,
-		icon: 'save',
-		text: "Guardar",
-		type: "default",
-		validationGroup: ValidarGestionTiposTerceros,
-		onClick: function (e) {
-			var result = e.validationGroup.validate();
-			if (result.isValid) {
-				GuardarTiposTerceros();
-			}
-		}
-	});
+    //Botón guardar
+    $("#BtnActualizarTipoTerceros").dxButton({
+        tabIndex: 23101214,
+        //index: 1014310014,
+        icon: 'save',
+        text: "Guardar",
+        type: "default",
+        validationGroup: ValidarGestionTiposTerceros,
+        onClick: function (e) {
 
-	$("#BtnCancelarTipoTerceros").dxButton({
-		tabIndex: 23101215,
-		//index: 1014310015,
-		icon: "close",
-		text: "Cerrar",
-		type: "normal",
-		onClick: function (e) {
-			$("#PnlgridTiposTerceros").show();
-			$("#PnlGestionTiposTerceros").hide();
-		}
-	});
+            // Validar campo vacío
+            if (Datos_TipoTercero_IntIdTipoTercero == '' || Datos_TipoTercero_IntIdTipoTercero == null) {
+                $('#txtIntIdTipoTercero').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionTiposTerceros,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Debe Indicar el código del Tipo de Terceros.'
+                    },
+                    {
+                        type: "stringLength",
+                        max: 50,
+                        min: 1,
+                        message: "El código del Tipo de Terceros no puede ser mayor a 50 caracteres."
+                    }
+                    ]
+                });
+            }
 
-	//Guardar TiposTerceros
-	function GuardarTiposTerceros() {
-		//Nuevo
-		if (Proceso == "Nuevo") {
-			var ObjTiposTerceros = ({
+            // Validar campo vacío
+            if (Datos_TipoTercero_StrDescripcion == '' || Datos_TipoTercero_StrDescripcion == null) {
+                $('#txtTipoTerceros_Descripcion').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionTiposTerceros,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Debe indicar la descripción del Tipo de Terceros.'
+                    },
+                    {
+                        type: "stringLength",
+                        max: 50,
+                        min: 1,
+                        message: "El código del Tipo de Terceros no puede ser mayor a 50 caracteres."
+                    }
+                    ]
+                });
+            }
 
-				IntIdTipoTercero: Datos_TipoTercero_IntIdTipoTercero,
-				StrDescripcion: Datos_TipoTercero_StrDescripcion,
-				IntPrecio: Datos_TipoTercero_IntPrecio,
-				IntDiasBloqueoCartera: Datos_TipoTercero_IntDiasBloqueoCartera,
-				IdSeguridad: Datos_TipoTercero_IdSeguridad
+            var result = e.validationGroup.validate();
+            if (result.isValid) {
+                GuardarTiposTerceros();
+            }
+        }
+    });
 
-			});
+    $("#BtnCancelarTipoTerceros").dxButton({
+        tabIndex: 23101215,
+        //index: 1014310015,
+        icon: "close",
+        text: "Cerrar",
+        type: "normal",
+        onClick: function (e) {
+            TiposTercerosIrAConsulta();
+        }
+    });
 
-			SrvTiposTerceros.Guardar(ObjTiposTerceros).then(function (data) {
+    //Guardar TiposTerceros
+    function GuardarTiposTerceros() {
+        //Nuevo
+        if (Proceso == "Nuevo") {
+            var ObjTiposTerceros = ({
 
-				var nuevoTiposTerceros = [{
-					IntIdTipoTercero: Datos_TipoTercero_IntIdTipoTercero,
-					StrDescripcion: Datos_TipoTercero_StrDescripcion,
-					IntPrecio: Datos_TipoTercero_IntPrecio,
-					IntDiasBloqueoCartera: Datos_TipoTercero_IntDiasBloqueoCartera,
-					IdSeguridad: Datos_TipoTercero_IdSeguridad
+                IntIdTipoTercero: Datos_TipoTercero_IntIdTipoTercero,
+                StrDescripcion: Datos_TipoTercero_StrDescripcion,
+                IntPrecio: Datos_TiposTerceros_IntPrecio,
+                IntDiasBloqueoCartera: Datos_TipoTercero_IntDiasBloqueoCartera,
+                IdSeguridad: Datos_TipoTercero_IdSeguridad
 
-				}];
+            });
 
-				CodigoTiposTercerosGlobal = data.Datos.IntIdTipoTercero;
-				$rootScope.cargarTiposTerceros(nuevoTiposTerceros);
-				FocoRegistro(data.Datos.IntIdTipoTercero);
+            SrvTiposTerceros.Guardar(ObjTiposTerceros).then(function (data) {
 
-				$("#PnlgridTiposTerceros").show();
-				$("#PnlGestionTiposTerceros").hide();
-				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
-			}, function (response) {
-				$('#txtIntIdTipoTercero').focus();
-			});
-		}
-		//Editar
-		if (Proceso == "Editar") {
-            
-			var ObjTiposTerceros = ({
+                var nuevoTiposTerceros = [{
+                    IntIdTipoTercero: Datos_TipoTercero_IntIdTipoTercero,
+                    StrDescripcion: Datos_TipoTercero_StrDescripcion,
+                    IntPrecio: Datos_TiposTerceros_IntPrecio,
+                    IntDiasBloqueoCartera: Datos_TipoTercero_IntDiasBloqueoCartera,
+                    IdSeguridad: Datos_TipoTercero_IdSeguridad
 
-				IntIdTipoTercero: Datos_TipoTercero_IntIdTipoTercero,
-				StrDescripcion: Datos_TipoTercero_StrDescripcion,
-				IntPrecio: Datos_TipoTercero_IntPrecio,
-				IntDiasBloqueoCartera: Datos_TipoTercero_IntDiasBloqueoCartera,
-				IdSeguridad: Datos_TipoTercero_IdSeguridad
+                }];
 
-			});
+                CodigoTiposTercerosGlobal = data.Datos.IntIdTipoTercero;
+                $rootScope.cargarTiposTerceros(nuevoTiposTerceros);
+                FocoRegistro(data.Datos.IntIdTipoTercero);
+
+                $("#PnlgridTiposTerceros").show();
+                $("#PnlGestionTiposTerceros").hide();
+                LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+            }, function (response) {
+                $('#txtIntIdTipoTercero').focus();
+            });
+        }
+        //Editar
+        if (Proceso == "Editar") {
+
+            var ObjTiposTerceros = ({
+
+                IntIdTipoTercero: Datos_TipoTercero_IntIdTipoTercero,
+                StrDescripcion: Datos_TipoTercero_StrDescripcion,
+                IntPrecio: Datos_TiposTerceros_IntPrecio,
+                IntDiasBloqueoCartera: Datos_TipoTercero_IntDiasBloqueoCartera,
+                IdSeguridad: Datos_TipoTercero_IdSeguridad
+
+            });
 
             console.log(ObjTiposTerceros)
 
-			SrvTiposTerceros.Editar(ObjTiposTerceros, CodigoTiposTercerosGlobal).then(function (data) {
+            SrvTiposTerceros.Editar(ObjTiposTerceros, CodigoTiposTercerosGlobal).then(function (data) {
 
-				var TiposTercerosActualizado = {
-					IntIdTipoTercero: Datos_TipoTercero_IntIdTipoTercero,
-					StrDescripcion: Datos_TipoTercero_StrDescripcion,
-					IntPrecio: Datos_TipoTercero_IntPrecio,
-					IntDiasBloqueoCartera: Datos_TipoTercero_IntDiasBloqueoCartera,
-					IdSeguridad: Datos_TipoTercero_IdSeguridad
-				};
+                var TiposTercerosActualizado = {
+                    IntIdTipoTercero: Datos_TipoTercero_IntIdTipoTercero,
+                    StrDescripcion: Datos_TipoTercero_StrDescripcion,
+                    IntPrecio: Datos_TiposTerceros_IntPrecio,
+                    IntDiasBloqueoCartera: Datos_TipoTercero_IntDiasBloqueoCartera,
+                    IdSeguridad: Datos_TipoTercero_IdSeguridad
+                };
 
-				//Si solo cambio datos del TiposTerceros, entonces solo hacemos update
-				AlmacenTiposTerceros.push([{
-					type: "update",
-					key: data.Datos.IntIdTipoTercero,
-					data: TiposTercerosActualizado
-				}]);
+                //Si solo cambio datos del TiposTerceros, entonces solo hacemos update
+                AlmacenTiposTerceros.push([{
+                    type: "update",
+                    key: data.Datos.IntIdTipoTercero,
+                    data: TiposTercerosActualizado
+                }]);
 
-				LimpiarTiposTerceros();
-				FocoRegistro(data.Datos.IntIdTipoTercero);
+                LimpiarTiposTerceros();
+                FocoRegistro(data.Datos.IntIdTipoTercero);
 
-				$("#PnlgridTiposTerceros").show();
-				$("#PnlGestionTiposTerceros").hide();
-				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
-			}, function (response) {
-				$('#txtIntIdTipoTercero').focus();
-			});
-		}
-	}
-
-
-	function FocoRegistro(registro) {
-		setTimeout(function () {
-			$("#gridTiposTerceros").dxDataGrid({ focusedRowKey: registro });
-		}, 500);
-	}
-
-	//Nuevo
-	$rootScope.nuevoTiposTerceros = function () {
-		LimpiarTiposTerceros();
-		Proceso = "Nuevo";
-		$('input[accesskey="IntIdTipoTercero"]').attr('id', 'txtIntIdTipoTercerofoco');
-		setTimeout(function () {
-			$('#txtIntIdTipoTercerofoco').focus();
-		}, 500);
-	}
-
-	//Editar
-	$rootScope.editarTiposTerceros = function (data) {
-		CodigoTiposTercerosGlobal = data.IntIdTipoTercero;
-		$("#txtIntIdTipoTercero").dxTextBox({ value: data.IntIdTipoTercero });
-		$("#txtTipoTerceros_Descripcion").dxTextBox({ value: data.StrDescripcion });
-		$("#txtTipoTerceros_ListaPrecios").dxSelectBox({ value: data.IntPrecio });
-		$("#txtTipoTerceros_Dias").dxNumberBox({ value: data.IntDiasBloqueoCartera });
-
-		Proceso = "Editar";
-		//Deshabilitamos el control de cógido
-		$("#txtIntIdTipoTercero").dxTextBox({ disabled: true });
-		setTimeout(function () {
-			//Enviamos el foco a la descripción del registro
-			$('input[name="Descripcion"]').focus();
-		}, 500);
-	}
+                $("#PnlgridTiposTerceros").show();
+                $("#PnlGestionTiposTerceros").hide();
+                LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+            }, function (response) {
+                $('#txtIntIdTipoTercero').focus();
+            });
+        }
+    }
 
 
+    function FocoRegistro(registro) {
+        setTimeout(function () {
+            $("#gridTiposTerceros").dxDataGrid({ focusedRowKey: registro });
+        }, 500);
+    }
 
-	//Limpia la pantalla para crear nuevo registro
-	LimpiarTiposTerceros = function () {
-		$("#txtIntIdTipoTercero").dxTextBox({ value: "" });
-		$("#txtIntIdTipoTercero").dxTextBox({ disabled: false });
-		$("#txtTipoTerceros_Descripcion").dxTextBox({ value: false });
-		$("#txtTipoTerceros_ListaPrecios").dxSelectBox({ value: "" });
-		$("#txtTipoTerceros_Dias").dxNumberBox({ value: "" });
+    //Nuevo
+    $rootScope.nuevoTiposTerceros = function () {
+        LimpiarTiposTerceros();
+        Proceso = "Nuevo";
+        $('input[accesskey="IntIdTipoTercero"]').attr('id', 'txtIntIdTipoTercerofoco');
+        setTimeout(function () {
+            $('#txtIntIdTipoTercerofoco').focus();
+        }, 500);
+    }
 
-		Proceso = "Nuevo";
-		$('.validation-summary-errors').remove();
-	}
+    //Editar
+    $rootScope.editarTiposTerceros = function (data, solo_ver) {
 
-	document.addEventListener('keyup', function (evt) {
-		//Validamos tecla F2 para actualizar
-		if (evt.key == 'F2' && Editar == "visibility") {
-			//Validamos si la clave primaria del maestro esta llena
-			if (CodigoTiposTercerosGlobal != undefined && CodigoTiposTercerosGlobal != "") {
-				AlmacenTiposTerceros.byKey(CodigoTiposTercerosGlobal)
+        //Se agrega este proceso para validar si el usuario le dio ver o editar
+        if (solo_ver == undefined) {
+            solo_ver = false;
+        }
+
+        CodigoTiposTercerosGlobal = data.IntIdTipoTercero;
+        Set_TiposTerceros_IntIdTipoTercero(data.IntIdTipoTercero, solo_ver);
+        Set_TiposTerceros_StrDescripcion(data.StrDescripcion, solo_ver);
+        Set_TiposTerceros_IntPrecio(data.IntPrecio, solo_ver);
+        Set_TiposTerceros_IntDias(data.IntDiasBloqueoCartera, solo_ver);
+
+        Proceso = "Editar";
+        //Deshabilitamos el control de cógido
+        $("#txtIntIdTipoTercero").dxTextBox({ disabled: true });
+        $("#BtnActualizarTipoTerceros").dxButton({
+            visible: !solo_ver//Se agrega este proceso para validar si el usuario le dio ver o editar
+        });
+        setTimeout(function () {
+            //Enviamos el foco a la descripción del registro
+            $('input[name="Descripcion"]').focus();
+        }, 500);
+    }
+
+
+
+    //Limpia la pantalla para crear nuevo registro
+    LimpiarTiposTerceros = function () {
+        Set_TiposTerceros_IntIdTipoTercero('', false);
+        Set_TiposTerceros_StrDescripcion('', false);
+        Set_TiposTerceros_IntPrecio('', false);
+        Set_TiposTerceros_IntDias('', false);
+
+        Proceso = "Nuevo";
+        $('.validation-summary-errors').remove();
+        $("#BtnActualizarTipoTerceros").dxButton({
+            visible: true//Se agrega este proceso para validar si el usuario le dio ver o editar
+        });
+    }
+
+    document.addEventListener('keyup', function (evt) {
+        //Validamos tecla F2 para actualizar
+        if (evt.key == 'F2' && Editar == "visibility") {
+            //Validamos si la clave primaria del maestro esta llena
+            if (CodigoTiposTercerosGlobal != undefined && CodigoTiposTercerosGlobal != "") {
+                AlmacenTiposTerceros.byKey(CodigoTiposTercerosGlobal)
                     .done(function (data) {
-                    	//abrirModal('modal_TiposTerceros');
-                    	$("#PnlgridTiposTerceros").hide();
-                    	$("#PnlGestionTiposTerceros").show();
-                    	$rootScope.editarTiposTerceros(data);
+                        //abrirModal('modal_TiposTerceros');
+                        $("#PnlgridTiposTerceros").hide();
+                        $("#PnlGestionTiposTerceros").show();
+                        $rootScope.editarTiposTerceros(data);
                     }).fail(function (error) {
-                    	console.log(error);
+                        console.log(error);
                     });
-			}
-		}
+            }
+        }
 
-	});
+    });
 
 
 
 });
 
+// Funciones para asignar valores a los campos
+function Set_TiposTerceros_IntIdTipoTercero(IntIdTipoTercero_TiposTerceros, deshabilitado) {
+    $('#txtIntIdTipoTercero').dxTextBox({ value: IntIdTipoTercero_TiposTerceros, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+}
+
+function Set_TiposTerceros_StrDescripcion(StrDescripcion_TiposTerceros, deshabilitado) {
+    $('#txtTipoTerceros_Descripcion').dxTextBox({ value: StrDescripcion_TiposTerceros, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+}
+
+function Set_TiposTerceros_IntPrecio(IntPrecio_TiposTerceros, deshabilitado) {
+    $('#txtTiposTerceros_IntPrecio').dxLookup({ value: IntPrecio_TiposTerceros, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+}
+
+function Set_TiposTerceros_IntDias(IntDias_TiposTerceros, deshabilitado) {
+    $('#txtTipoTerceros_Dias').dxNumberBox({ value: IntDias_TiposTerceros, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+}
+
+const listaPrecios = [{
+    ID: 0,
+    Descripcion: 'Ninguno',
+}, {
+    ID: 1,
+    Descripcion: 'Precio 1',
+}, {
+    ID: 2,
+    Descripcion: 'Precio 2',
+}, {
+    ID: 3,
+    Descripcion: 'Precio 3',
+}, {
+    ID: 4,
+    Descripcion: 'Precio 4',
+}, {
+    ID: 5,
+    Descripcion: 'Precio 5',
+}, {
+    ID: 6,
+    Descripcion: 'Precio 6',
+}, {
+    ID: 7,
+    Descripcion: 'Precio 7',
+}, {
+    ID: 8,
+    Descripcion: 'Precio 8',
+}];
+
 //Gestionar consulta y edición
 function TiposTercerosIrAConsulta() {
-	$("#PnlgridTiposTerceros").show();
-	$("#PnlGestionTiposTerceros").hide();
+    $("#PnlgridTiposTerceros").show();
+    $("#PnlGestionTiposTerceros").hide();
 }
 
 function TiposTercerosIrAGestion() {
-	$("#PnlgridTiposTerceros").hide();
-	$("#PnlGestionTiposTerceros").show();
+    $("#PnlgridTiposTerceros").hide();
+    $("#PnlGestionTiposTerceros").show();
 }

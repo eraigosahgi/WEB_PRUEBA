@@ -1065,7 +1065,7 @@ app.controller("indexController", function ($http, $scope, $routeParams, $compil
 		return PageInfo;
 	};
 
-	//$rootScope.CargarTabs();
+	$rootScope.CargarTabs();
 
 	//************************************************
 	var GoogleAnalytics = 'G-8Q9FGDP5NN';
