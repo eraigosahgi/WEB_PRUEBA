@@ -354,6 +354,7 @@ app.controller('GestionReportesController', function GestionReportesController($
      */
     // Aplicativo
     $('#MaestroReportes_Aplicativo').dxLookup({
+        label: "Aplicativo",
         dataSource: new DevExpress.data.DataSource({
             store: MaestroReportes_Aplicativos,
             key: 'Aplicacion',
@@ -396,6 +397,7 @@ app.controller('GestionReportesController', function GestionReportesController($
 
     // Grupo
     $('#MaestroReportes_Grupo').dxLookup({
+        label: "Grupo",
         tabIndex: MaestroReportes_codigoPermiso + 1,
         title: 'Grupos',
         accessKey: "ReportesGrupo",
@@ -433,6 +435,7 @@ app.controller('GestionReportesController', function GestionReportesController($
 
     // Subgrupo
     $('#MaestroReportes_Subgrupo').dxLookup({
+        label: "Subgrupo",
         tabIndex: MaestroReportes_codigoPermiso + 2,
         title: 'Subgrupos',
         accessKey: "ReportesGrupo",
@@ -467,6 +470,7 @@ app.controller('GestionReportesController', function GestionReportesController($
 
     // Código
     $("#txtIdReporte").dxTextBox({
+        label: "Código",
         tabIndex: MaestroReportes_codigoPermiso + 3,
         accessKey: "StrIdReporte",
         onValueChanged: function (data) {
@@ -495,6 +499,7 @@ app.controller('GestionReportesController', function GestionReportesController($
 
     // Descripción
     $("#txtReporte_Descripcion").dxTextBox({
+        label: "Descripción",
         tabIndex: MaestroReportes_codigoPermiso + 4,
         name: "Descripcion",
         onValueChanged: function (data) {
@@ -515,6 +520,7 @@ app.controller('GestionReportesController', function GestionReportesController($
 
     // Tipo de filtro
     $('#txtReporte_Tipo_Filtro').dxLookup({
+        label: "Tipo de filtro",
         tabIndex: MaestroReportes_codigoPermiso + 5,
         items: filstrosFechas,
         displayExpr: 'DESCRIPCION',
