@@ -141,21 +141,6 @@ app.controller("indexController", function ($http, $scope, $routeParams, $compil
 	}).dxTabPanel('instance');
 	$('#TabsMenu').hide();
 
-	//$('#TabsMenu').dxSortable({
-	//	moveItemOnDrop: true,
-	//	filter: '.dx-tab',
-	//	itemOrientation: 'horizontal',
-	//	dragDirection: 'horizontal',
-	//	onReorder(e) {
-	//		const tabPanelItems = TabsMenu.option('dataSource');
-	//		const itemData = tabPanelItems.splice(e.fromIndex, 1)[0];
-	//		tabPanelItems.splice(e.toIndex, 0, itemData);
-	//		TabsMenu.option('dataSource', tabPanelItems);
-	//		TabsMenu.option('selectedIndex', e.toIndex);
-	//		sessionStorage.setItem("TabsMenu", JSON.stringify(tabPanelItems));
-	//	},
-	//});
-
 	$rootScope.ListaTabsMenu = function (permiso, titulo, ruta, elimina, Icono) {
 		var lista_tabs = [], agrega_item = true;
 
@@ -1080,7 +1065,7 @@ app.controller("indexController", function ($http, $scope, $routeParams, $compil
 		return PageInfo;
 	};
 
-	$rootScope.CargarTabs();
+	//$rootScope.CargarTabs();
 
 	//************************************************
 	var GoogleAnalytics = 'G-8Q9FGDP5NN';
