@@ -797,7 +797,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                         filterOperationDescriptions: {
                             equal: "=",
                         },
-                        onContentReady: function (e) {
+                        onInitialized: function (e) {
                             $('#' + reporteKey + '_BtnAccordion').dxAccordion({
                                 selectedIndex: -1,
                             });
