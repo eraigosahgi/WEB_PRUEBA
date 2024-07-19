@@ -344,31 +344,31 @@ app.controller("indexController", function ($http, $scope, $routeParams, $compil
 		switch (cod_app) {
 			case "23":
 				//Administración
-				lista_tabs = sessionStorage.getItem("TabsAdm");
+				sessionStorage.removeItem("TabsAdm"), agrega_item = true;
 				break;
 			case "24":
 				//Contabilidad
-				lista_tabs = sessionStorage.getItem("TabsCon");
+				sessionStorage.removeItem("TabsCon"), agrega_item = true;
 				break;
 			case "25":
 				//Nómina
-				lista_tabs = sessionStorage.getItem("TabsNom");
+				sessionStorage.removeItem("TabsNom"), agrega_item = true;
 				break;
 			case "26":
-				//POS
-				lista_tabs = sessionStorage.getItem("TabsPos");
+				//Pos
+				sessionStorage.removeItem("TabsPos"), agrega_item = true;
 				break;
 			case "27":
 				//Crm
-			    lista_tabs = sessionStorage.getItem("TabsCrm");
+				sessionStorage.removeItem("TabsCrm"), agrega_item = true;
 				break;
-            case "28":
-                //Wms
-                lista_tabs = sessionStorage.getItem("TabsWms");
-                break;
+			case "28":
+				//Wms
+				sessionStorage.removeItem("TabsWms"), agrega_item = true;
+				break;
 		}
 
-		lista_tabs = JSON.parse(lista_tabs);
+		//lista_tabs = JSON.parse(lista_tabs);
 
 		if (lista_tabs == null || lista_tabs.length == 0) {
 			$('#FondoIndex').show();
