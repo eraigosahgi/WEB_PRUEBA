@@ -1129,6 +1129,7 @@ app.controller('ConsultaWmsPedidosController', function ConsultaWmsPedidosContro
                             location: "after",
                             widget: "dxButton",
                             title: 'Exportar a Excel',
+                            cssClass: 'custom-icon-size',
                             options: {
                                 icon: "xlsxfile",
                                 title: 'Exportar a Excel',
@@ -1155,6 +1156,7 @@ app.controller('ConsultaWmsPedidosController', function ConsultaWmsPedidosContro
                         {
                             location: "after",
                             widget: "dxButton",
+                            cssClass: 'custom-icon-size',
                             options: {
                                 icon: "pdffile",
                                 title: 'Exportar a PDF',
@@ -1453,9 +1455,9 @@ app.controller('ConsultaWmsPedidosController', function ConsultaWmsPedidosContro
                 $('#WMS_pnl_ruta').show();
 
                 if (Documentos.length > 1) {
-                    LoadSwalBasic('success', 'Notificación', 'Pedidos Aprodos con éxito', 'btn btn-success', 'Aceptar');
+                    LoadSwalBasic('success', 'Notificación', 'Pedidos Aprobados con éxito', 'btn btn-success', 'Aceptar');
                 } else {
-                    LoadSwalBasic('success', 'Notificación', 'Pedido Aprodo con éxito', 'btn btn-success', 'Aceptar');
+                    LoadSwalBasic('success', 'Notificación', 'Pedido Aprobado con éxito', 'btn btn-success', 'Aceptar');
                 }
 
                 ObtenerPedidosPendientes();
