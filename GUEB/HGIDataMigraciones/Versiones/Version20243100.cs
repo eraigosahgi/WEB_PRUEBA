@@ -67,6 +67,21 @@ namespace HGIDataMigraciones
 					ALTER TABLE TblTerceros
 					ADD IntImpuestoSaludable smallint NOT NULL Default(0);
 				END
+
+
+
+				/********** Nuevos Campo **********/
+				ALTER TABLE TblCorreosEnviados
+				ALTER COLUMN StrAsunto varchar(200);
+
+
+
+				/********** CASO 769574 Nuevo Campo **********/
+				ALTER TABLE TblMovimientosCaja
+				ALTER COLUMN StrIdUsuarioA varchar(50);
+
+				ALTER TABLE TblMovimientosCaja
+				ALTER COLUMN StrIdUsuarioC varchar(50);
 				";
 
 
