@@ -2411,6 +2411,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                         item.IntBodega_Descargar = (string.IsNullOrEmpty(item.IntBodega_Descargar)) ? "0" : item.IntBodega_Descargar;
 
                         doc = _controlador.CargarPedido_Encabezado(item.IntTransaccion_Pedido, item.IntDocumento_Pedido, "13", transaccion_tipo_pedido, item.IntTransaccion_Descargar, ref doc, item.Tercero_Descargar, doc_electtronico, item.IntBodega_Descargar, ref mensaje);
+                        
                         //Consultamos el documento                    
                         tdocumento = _documento.ConsultarPorCodigo(item.IntTransaccion_Descargar, Convert.ToInt32(doc));
 
@@ -2460,7 +2461,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                 });
 
                 //Respuesta correcta
-                return Request.CreateResponse(HttpStatusCode.OK, result);
+              return Request.CreateResponse(HttpStatusCode.OK, result);
             }
             catch (Exception e)
             {
