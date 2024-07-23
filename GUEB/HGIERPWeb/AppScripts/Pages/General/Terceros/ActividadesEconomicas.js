@@ -121,16 +121,30 @@ app.controller('ConsultaActividadesEconomicasController', function ConsultaActiv
 			columns: [
 			{
 				caption: "Gestión",
-				width: "auto",
+				width: 100,
 				showInColumnChooser: false,
 				cellTemplate: function (container, options) {
 
 					Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
 					Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
 
-					$("<div>")
+				    $("<div style='text-align: center;'>")
+                        .append(
+                                    $("<a style='color:#0f0f0f; scale: 1.2; padding: 0px 10px 0px 0px; display: inline-block; text-decoration: none;  margin-right:10px; visibility:visibility'  title='Ver' class='dx-link dx-link-edit dx-icon-info'></a>&nbsp;&nbsp; ").dxButton({
+                                        elementAttr: { title: "Ver" },
+                                        onClick: function () {
+                                            ActividadEcoIrAGestion();
+                                            var data = {
+                                                IntTarifaCree: options.data.IntTarifaCree,
+                                                StrIdActividadEco: options.data.StrIdActividadEco,
+                                                StrDescripcion: options.data.StrDescripcion
+                                            };
+                                            $rootScope.editarActividadEconomica(data, true);
+                                        }
+                                    }).removeClass("dx-button dx-button-normal dx-widget")
+                            )
 						.append(
-							$("<a style='display: inline-block; text-decoration: none;  margin-right:10px; text-decoration: none; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+							$("<a style='display: inline-block; scale: 1.2; padding: 0px 10px 0px 0px; text-decoration: none;  margin-right:10px; text-decoration: none; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
 								elementAttr: { title: "Editar" },
 								onClick: function () {
 									ActividadEcoIrAGestion();
@@ -139,8 +153,7 @@ app.controller('ConsultaActividadesEconomicasController', function ConsultaActiv
 							}).removeClass("dx-button dx-button-normal dx-widget")
 					)
 					.append(
-							$("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
-								elementAttr: { title: "Eliminar" },
+							$("<a style='color:red; scale: 1.2; display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
 								elementAttr: { title: "Eliminar" },
 								onClick: function () {
 									//Eliminar
@@ -189,6 +202,7 @@ app.controller('ConsultaActividadesEconomicasController', function ConsultaActiv
 				type: "remove",
 				key: ActividadEconomica
 			}]);
+			DevExpress.ui.notify("Registro eliminado con éxito", 'success', 3000);
 		});
 	}
 	//Boton actualizar
@@ -226,10 +240,31 @@ app.controller('GestionActividadesEconomicasController', function GestionActivid
 	});
 
 	$("#txtActividadEconomica_Id").dxTextBox({
-		tabIndex: 23101270,
+	    tabIndex: 23101270,
+        label: "Código",
 		accessKey: "StrIdActividadEco",
 		onValueChanged: function (data) {
-			Datos_ActividadEconomica_StrIdActividadEco = data.value;
+		    Datos_ActividadEconomica_StrIdActividadEco = data.value;
+
+		    // Validar campo vacío
+		    if (Datos_ActividadEconomica_StrIdActividadEco == '' || Datos_ActividadEconomica_StrIdActividadEco == null || Datos_ActividadEconomica_StrIdActividadEco > 50) {
+		        $('#txtActividadEconomica_Id').dxTextBox({}).dxValidator({
+		            validationGroup: ValidarGestionActividadesEconomicas,
+		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
+		            validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Debe indicar el código.'
+                    },
+                    {
+                        type: 'stringLength',
+                        max: 50,
+                        min: 1,
+                        message: 'El código no puede ser mayor a 50 caracteres.'
+                    }
+		            ]
+		        });
+		    }
 		}, onFocusOut: function (data) {
 
 			if (Proceso == "Nuevo") {
@@ -250,27 +285,34 @@ app.controller('GestionActividadesEconomicasController', function GestionActivid
 	});
 
 	$("#txtActividadEconomica_Descripcion").dxTextBox({
-		tabIndex: 23101271,
+	    tabIndex: 23101271,
+        label: "Descripción",
 		name: "controltxtActividadEconomica_Descripcion",
 		onValueChanged: function (data) {
 			Datos_ActividadEconomica_StrDescripcion = data.value;
 		}
 	});
 
-    // Tarifa Cree
-    SrvListaGenerica.ObtenerFiltro({
-		Nombre: 'ActividadEcoTarifaCree',
-		Titulo: 'Tarifa Cree',
-		urlapi: '/api/TarifasCree/ConsultarNew?valida_permiso=false',
-		ValidarVacio: true,
-		index: 23101272,
-		LargoCodigo: 3,
-		LargoTexto: 9,
-		Campo_Codigo: "IntIdTarifaCree",
-		Campo_Descripcion: "StrDescripcion",
-	}).then(function (Datos) {
-		$scope.txtActividadEconomica_TarifaCree = Datos;
-	});
+    CargarListaLookup("/api/TarifasCree/ConsultarNew?valida_permiso=false", "txtActividadEconomica_TarifaCree", "", "IntIdTarifaCree", "StrDescripcion", 23101272);
+    $("#txtActividadEconomica_TarifaCree").dxLookup({
+        label: "Tarifa Cree",
+        displayExpr: "StrDescripcion",
+        accessKey: "txtActividadEconomica_TarifaCree",
+        placeholder: '',
+        dropDownOptions: {
+            hideOnOutsideClick: true,
+            showTitle: true,
+        },
+        onValueChanged: function (data) {
+            Datos_ActividadEconomica_IntTarifaCree = data.value;
+
+            if (Datos_ActividadEconomica_IntTarifaCree == '' || Datos_ActividadEconomica_IntTarifaCree == null) {
+                $('#txtActividadEconomica_TarifaCree').dxLookup({}).dxValidator({
+                    validationGroup: ValidarGestionActividadesEconomicas
+                });
+            }
+        },
+    });
 
 	//Botón guardar
 	$("#BtnGuardarActividadEconomica").dxButton({
@@ -280,6 +322,27 @@ app.controller('GestionActividadesEconomicasController', function GestionActivid
 		type: "default",
 		validationGroup: ValidarGestionActividadesEconomicas,
 		onClick: function (e) {
+
+		    // Validar campo vacío
+		    if (Datos_ActividadEconomica_StrIdActividadEco == '' || Datos_ActividadEconomica_StrIdActividadEco == null || Datos_ActividadEconomica_StrIdActividadEco > 50) {
+		        $('#txtActividadEconomica_Id').dxTextBox({}).dxValidator({
+		            validationGroup: ValidarGestionActividadesEconomicas,
+		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
+		            validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Debe indicar el código.'
+                    },
+                    {
+                        type: 'stringLength',
+                        max: 50,
+                        min: 1,
+                        message: 'El código no puede ser mayor a 50 caracteres.'
+                    }
+		            ]
+		        });
+		    }
+
 			var result = e.validationGroup.validate();
 			if (result.isValid) {
 				GuardarActividadEconomica();
@@ -294,7 +357,7 @@ app.controller('GestionActividadesEconomicasController', function GestionActivid
 		if (Proceso == "Nuevo") {
 
 			var ObjActividadesEconomicas = ({
-				IntTarifaCree: txt_hgi_ActividadEcoTarifaCree,
+			    IntTarifaCree: Datos_ActividadEconomica_IntTarifaCree,
 				StrIdActividadEco: Datos_ActividadEconomica_StrIdActividadEco,
 				StrDescripcion: Datos_ActividadEconomica_StrDescripcion,
 			});
@@ -322,7 +385,7 @@ app.controller('GestionActividadesEconomicasController', function GestionActivid
 		if (Proceso == "Editar") {
 
 			var ObjActividadesEconomicas = ({
-				IntTarifaCree: txt_hgi_ActividadEcoTarifaCree,
+			    IntTarifaCree: Datos_ActividadEconomica_IntTarifaCree,
 				StrIdActividadEco: Datos_ActividadEconomica_StrIdActividadEco,
 				StrDescripcion: Datos_ActividadEconomica_StrDescripcion,
 			});
@@ -376,16 +439,26 @@ app.controller('GestionActividadesEconomicasController', function GestionActivid
 	}
 
 	//Editar
-	$rootScope.editarActividadEconomica = function (data) {
+	$rootScope.editarActividadEconomica = function (data, solo_ver) {
+
+	    //Se agrega este proceso para validar si el usuario le dio ver o editar
+	    if (solo_ver == undefined) {
+	        solo_ver = false;
+	    }
+
 		CodigoActividadEconomicaGlobal = data.StrIdActividadEco;
 
-		$("#txtActividadEconomica_Id").dxTextBox({ value: data.StrIdActividadEco, disabled: true });
-		$("#txtActividadEconomica_Descripcion").dxTextBox({ value: data.StrDescripcion });
-		Set_ActividadEcoTarifaCree(data.IntTarifaCree);
+		Set_ActividadesEco_StrIdActividadEco(data.StrIdActividadEco, solo_ver);
+		$("#txtActividadEconomica_Descripcion").dxTextBox({ value: data.StrDescripcion, disabled: solo_ver });
+		$("#txtActividadEconomica_TarifaCree").dxLookup({ value: data.IntTarifaCree, disabled: solo_ver });
 
 		Proceso = "Editar";
+	    //Deshabilitamos el control de cogido
+		$("#txtActividadEconomica_Id").dxTextBox({ disabled: true });
 		//$('input[accesskey="controltxtActividadEconomica_Descripcion"]').attr('id', 'txtStrIdActividadEco');
-
+		$("#BtnGuardarActividadEconomica").dxButton({
+		    visible: !solo_ver//Se agrega este proceso para validar si el usuario le dio ver o editar
+		});
 		setTimeout(function () {
 			$('input[name="controltxtActividadEconomica_Descripcion"]').focus();
 		}, 1000);
@@ -393,20 +466,24 @@ app.controller('GestionActividadesEconomicasController', function GestionActivid
 
 	limpiarActividadEconomica = function () {
 
-		$("#txtActividadEconomica_Id").dxTextBox({ value: "", disabled: false });
-		$("#txtActividadEconomica_Descripcion").dxTextBox({ value: "" });
-		Set_ActividadEcoTarifaCree(null);
+	    Set_ActividadesEco_StrIdActividadEco('', false);
+		$("#txtActividadEconomica_Descripcion").dxTextBox({ value: "", disabled: false });
+		$("#txtActividadEconomica_TarifaCree").dxLookup({ value: "", disabled: false });
 
 		Proceso = "Nuevo";
 		$('.validation-summary-errors').remove();
+		$("#BtnGuardarActividadEconomica").dxButton({
+		    visible: true//Se agrega este proceso para validar si el usuario le dio ver o editar
+		});
 	}
 
 	$("#BtnCancelarActividadEconomica").dxButton({
-		tabIndex: 4,
+	    tabIndex: 23101274,
 		icon: "close",
 		text: "Cerrar",
 		type: "normal",
 		onClick: function (e) {
+		    ActividadEcoIrAConsulta();
 		}
 	});
 
@@ -427,6 +504,11 @@ app.controller('GestionActividadesEconomicasController', function GestionActivid
 
 
 });
+
+// Funciones para asignar valores a los campos
+function Set_ActividadesEco_StrIdActividadEco(StrIdActividadEco_ActividadesEco, deshabilitado) {
+    $('#txtActividadEconomica_Id').dxTextBox({ value: StrIdActividadEco_ActividadesEco, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+}
 
 //Gestionar consulta y edición
 function ActividadEcoIrAConsulta() {
