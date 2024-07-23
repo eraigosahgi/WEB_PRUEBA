@@ -189,6 +189,8 @@ namespace HGIWebApi.ApiControllers.General.Terceros
         {
             try
             {
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
                 Ctrl_Parentesco _ctrl = new Ctrl_Parentesco(auth);
