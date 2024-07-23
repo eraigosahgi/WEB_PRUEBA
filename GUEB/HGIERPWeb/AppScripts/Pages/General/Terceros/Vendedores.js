@@ -101,16 +101,38 @@ app.controller('ConsultaVendedoresController', function ConsultaVendedoresContro
 				columns: [
                 {
                 	caption: "Gestión",
-                	width: "auto",
+                	width: 100,
                 	showInColumnChooser: false,
                 	cellTemplate: function (container, options) {
 
                 		Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
                 		Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
 
-                		$("<div>")
+                	    $("<div style='text-align: center;'>")
                             .append(
-                                $("<a style='display: inline-block; text-decoration: none;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+                                    $("<a style='color:#0f0f0f; scale: 1.2; padding: 0px 10px 0px 0px; display: inline-block; text-decoration: none;  margin-right:10px; visibility:visibility'  title='Ver' class='dx-link dx-link-edit dx-icon-info'></a>&nbsp;&nbsp; ").dxButton({
+                                        elementAttr: { title: "Ver" },
+                                        onClick: function () {
+                                            VendedoresIrAGestion();
+                                            var data = {
+                                                StrIdVendedor: options.data.StrIdVendedor,
+                                                StrNombre: options.data.StrNombre,
+                                                StrCargo: options.data.StrCargo,
+                                                StrCedula: options.data.StrCedula,
+                                                StrSupervisor: options.data.StrSupervisor,
+                                                IntListaPrecios: options.data.IntListaPrecios,
+                                                StrReferencia: options.data.StrReferencia,
+                                                StrPwd: options.data.StrPwd,
+                                                IntEstado: options.data.IntEstado,
+                                                StrVendDato1: options.data.StrVendDato1,
+                                                StrSucursal: options.data.StrSucursal,
+                                            };
+                                            $rootScope.editarVendedores(data, true);
+                                        }
+                                    }).removeClass("dx-button dx-button-normal dx-widget")
+                            )
+                            .append(
+                                $("<a style='display: inline-block; scale: 1.2; padding: 0px 10px 0px 0px; text-decoration: none;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
                                 	elementAttr: { title: "Editar" },
                                 	onClick: function () {
                                 		VendedoresIrAGestion();
@@ -133,7 +155,7 @@ app.controller('ConsultaVendedoresController', function ConsultaVendedoresContro
                                 	}
                                 }).removeClass("dx-button dx-button-normal dx-widget")
                         ).append(
-                                $("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
+                                $("<a style='color:red; scale: 1.2; display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
                                 	elementAttr: { title: "Eliminar" },
                                 	onClick: function () {
                                 		LoadSwalConfirm('error', 'Eliminar', '¿Desea eliminar el registro ' + options.data.StrIdVendedor + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarVendedores, options.data.StrIdVendedor);
@@ -218,6 +240,7 @@ app.controller('ConsultaVendedoresController', function ConsultaVendedoresContro
 				type: "remove",
 				key: Vendedores
 			}]);
+			DevExpress.ui.notify("Registro eliminado con éxito", 'success', 3000);
 		});
 	}
 
@@ -270,10 +293,31 @@ app.controller('GestionVendedoresController', function GestionVendedoresControll
 
 	/*Campos del maestro con sus validaciones*/
 	$("#txtVendedor_Codigo").dxTextBox({
-		tabIndex: 23101230,
+	    tabIndex: 23101230,
+        label: "Código",
 		accessKey: "StrIdVendedor",
 		onValueChanged: function (data) {
-			Datos_Vendedor_StrIdVendedor = data.value;
+		    Datos_Vendedor_StrIdVendedor = data.value;
+
+		    // Validar campo vacío
+		    if (Datos_Vendedor_StrIdVendedor == '' || Datos_Vendedor_StrIdVendedor == null || Datos_Vendedor_StrIdVendedor > 50) {
+		        $('#txtVendedor_Codigo').dxTextBox({}).dxValidator({
+		            validationGroup: ValidarGestionVendedores,
+		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
+		            validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Debe Indicar el código del Vendedor.'
+                    },
+                    {
+                        type: 'stringLength',
+                        max: 50,
+                        min: 1,
+                        message: 'El código del Vendedor no puede ser mayor a 50 caracteres.'
+                    }
+		            ]
+		        });
+		    }
 		}
 		, onFocusOut: function (data) {
 			if (Proceso == "Nuevo") {
@@ -285,32 +329,53 @@ app.controller('GestionVendedoresController', function GestionVendedoresControll
 		validationGroup: ValidarGestionVendedores,
 		validationRules: [{
 			type: "required",
-			message: "Debe Indicar el código del Vendedor"
+			message: "Debe Indicar el código del Vendedor."
 		}, {
 			type: "stringLength",
 			max: 50,
 			min: 1,
-			message: "El código del Vendedor no puede ser mayor a 50 caracteres"
+			message: "El código del Vendedor no puede ser mayor a 50 caracteres."
 		}]
 	});
 
     // Nombre
 	$("#txtVendedores_Nombre").dxTextBox({
-		tabIndex: 23101231,
+	    tabIndex: 23101231,
+        label: "Nombre",
 		name: "controlNombre",
 		onValueChanged: function (data) {
-			Datos_Vendedor_StrNombre = data.value;
+		    Datos_Vendedor_StrNombre = data.value;
+
+		    // Validar campo vacío
+		    if (Datos_Vendedor_StrNombre == '' || Datos_Vendedor_StrNombre == null || Datos_Vendedor_StrNombre > 50) {
+		        $('#txtVendedores_Nombre').dxTextBox({}).dxValidator({
+		            validationGroup: ValidarGestionVendedores,
+		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
+		            validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Debe indicar el nombre del Vendedor.'
+                    },
+                    {
+                        type: 'stringLength',
+                        max: 50,
+                        min: 1,
+                        message: 'El nombre del Vendedor no puede ser mayor a 50 caracteres.'
+                    }
+		            ]
+		        });
+		    }
 		}
 	}).dxValidator({
 		validationGroup: ValidarGestionVendedores,
 		validationRules: [{
 			type: "required",
-			message: "Debe indicar el nombre del Vendedor"
+			message: "Debe indicar el nombre del Vendedor."
 		}, {
 			type: "stringLength",
 			max: 50,
-			min: 0,
-			message: "El nombre del Vendedor no puede ser mayor a 50 caracteres"
+			min: 1,
+			message: "El nombre del Vendedor no puede ser mayor a 50 caracteres."
 		}]
 	});
 
@@ -334,25 +399,30 @@ app.controller('GestionVendedoresController', function GestionVendedoresControll
 	//	$scope.txtMaestroVendedores_Cargo = Datos;
 	//});
 
-    // ReporteA
-    SrvListaGenerica.ObtenerFiltro({
-		Titulo: "ReporteA",
-		Nombre: 'txtMaestroVendedores_ReporteA',
-		urlapi: 'api/Vendedores/ObtenerLista?cuenta_movimiento=true&valida_permiso=false',
-		ValidarVacio: true,
-		index: 23101232,
-		LargoCodigo: 4,
-		LargoTexto: 8,
-		Campo_Codigo: "StrIdVendedor",
-		Campo_Descripcion: "StrNombre",
-		//Grupo_Validacion: "ValidarGestionVendedores"
-	}).then(function (Datos) {
-		$scope.txtMaestroVendedores_ReporteA = Datos;
-	});
+	CargarListaLookup("api/Vendedores/ObtenerLista?cuenta_movimiento=true&valida_permiso=false", "txtVendedores_ReporteA", "", "StrIdVendedor", "StrNombre", 23101232);
+    $("#txtVendedores_ReporteA").dxLookup({
+        label: "Reporte A",
+        displayExpr: "StrNombre",
+        accessKey: "txtVendedores_ReporteA",
+        placeholder: '',
+        dropDownOptions: {
+            hideOnOutsideClick: true,
+            showTitle: true,
+        },
+        onValueChanged: function (data) {
+            Datos_Vendedor_StrSupervisor = data.value;
+
+            if (Datos_Vendedor_StrSupervisor == '' || Datos_Vendedor_StrSupervisor == null) {
+                $('#txtVendedores_ReporteA').dxLookup({}).dxValidator({
+                    validationGroup: ValidarGestionVendedores
+                });
+            }
+        }
+    });
 
     // Lista Precios
 	$("#txtVendedores_ListaPr").dxNumberBox({
-		tabIndex: 23101233,
+		tabIndex: 0000,
 		name: "Lista Precios",
 		onValueChanged: function (data) {
 			Datos_Vendedor_IntListaPrecios = data.value;
@@ -373,7 +443,7 @@ app.controller('GestionVendedoresController', function GestionVendedoresControll
 		Nombre: 'txtMaestroVendedores_Referencia',
 		urlapi: 'api/Referencias/ObtenerLista?cuenta_movimiento=true&valida_permiso=false',
 		ValidarVacio: true,
-		index: 231012355555,
+		index: 0000,
 		LargoCodigo: 4,
 		LargoTexto: 8,
 		Campo_Codigo: "StrIdReferencia",
@@ -400,21 +470,32 @@ app.controller('GestionVendedoresController', function GestionVendedoresControll
 	//	}]
 	//});
 
-    // Sucursal
-    SrvListaGenerica.ObtenerFiltro({
-	    Titulo: "Sucursales",
-		Nombre: 'txtMaestroVendedores_Sucursal',
-		urlapi: 'api/Sucursales/ObtenerLista?cuenta_movimiento=true&valida_permiso=false',
-		ValidarVacio: true,
-		index: 23101235,
-		LargoCodigo: 4,
-		LargoTexto: 8,
-		Campo_Codigo: "StrIdSucursal",
-		Campo_Descripcion: "StrDescripcion",
-		Grupo_Validacion: "ValidarGestionVendedores"
-	}).then(function (Datos) {
-		$scope.txtMaestroVendedores_Sucursal = Datos;
-	});
+    CargarListaLookup("api/Sucursales/ObtenerLista?cuenta_movimiento=true&valida_permiso=false", "txtVendedores_Sucursal", "", "StrIdSucursal", "StrDescripcion", 23101233);
+    $("#txtVendedores_Sucursal").dxLookup({
+        label: "Sucursal",
+        displayExpr: "StrDescripcion",
+        accessKey: "txtVendedores_Sucursal",
+        placeholder: '',
+        dropDownOptions: {
+            hideOnOutsideClick: true,
+            showTitle: true,
+        },
+        onValueChanged: function (data) {
+            Datos_Vendedor_StrSucursal = data.value;
+
+            //Validar campo vacio
+            if (Datos_Vendedor_StrSucursal == '' || Datos_Vendedor_StrSucursal == null) {
+                $('#txtVendedores_Sucursal').dxLookup({}).dxValidator({
+                    validationGroup: ValidarGestionVendedores,
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Debe Indicar la sucursal del Vendedor.'
+                    }]
+                });
+            }
+        }
+    });
 
     // Clave
 	//$("#txtVendedores_Clave").dxTextBox({
@@ -435,7 +516,8 @@ app.controller('GestionVendedoresController', function GestionVendedoresControll
 
     // Estado
 	$("#txtVendedores_Activo").dxCheckBox({
-		tabIndex: 23101237,
+	    tabIndex: 23101234,
+        label: "Activo",
 		value: false,
 		text: 'Activo',
 		onValueChanged: function (data) {
@@ -447,12 +529,65 @@ app.controller('GestionVendedoresController', function GestionVendedoresControll
 
 	//Botón guardar
 	$("#BtnActualizarVendedor").dxButton({
-		tabIndex: 23101238,
+		tabIndex: 23101235,
 		icon: 'save',
 		text: "Guardar",
 		type: "default",
 		validationGroup: ValidarGestionVendedores,
 		onClick: function (e) {
+
+		    // Validar campo vacío
+		    if (Datos_Vendedor_StrIdVendedor == '' || Datos_Vendedor_StrIdVendedor == null || Datos_Vendedor_StrIdVendedor > 50) {
+		        $('#txtVendedor_Codigo').dxTextBox({}).dxValidator({
+		            validationGroup: ValidarGestionVendedores,
+		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
+		            validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Debe Indicar el código del Vendedor.'
+                    },
+                    {
+                        type: 'stringLength',
+                        max: 50,
+                        min: 1,
+                        message: 'El código del Vendedor no puede ser mayor a 50 caracteres.'
+                    }
+		            ]
+		        });
+		    }
+
+		    // Validar campo vacío
+		    if (Datos_Vendedor_StrNombre == '' || Datos_Vendedor_StrNombre == null || Datos_Vendedor_StrNombre > 50) {
+		        $('#txtVendedores_Nombre').dxTextBox({}).dxValidator({
+		            validationGroup: ValidarGestionVendedores,
+		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
+		            validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Debe indicar el nombre del Vendedor.'
+                    },
+                    {
+                        type: 'stringLength',
+                        max: 50,
+                        min: 1,
+                        message: 'El nombre del Vendedor no puede ser mayor a 50 caracteres.'
+                    }
+		            ]
+		        });
+		    }
+
+		    //Validar campo vacio
+		    if (Datos_Vendedor_StrSucursal == '' || Datos_Vendedor_StrSucursal == null) {
+		        $('#txtVendedores_Sucursal').dxLookup({}).dxValidator({
+		            validationGroup: ValidarGestionVendedores,
+		            validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Debe Indicar la sucursal del Vendedor.'
+                    }]
+		        });
+		    }
+
 			var result = e.validationGroup.validate();
 			if (result.isValid) {
 				GuardarVendedores();
@@ -461,13 +596,12 @@ app.controller('GestionVendedoresController', function GestionVendedoresControll
 	});
 
 	$("#BtnCancelarVendedor").dxButton({
-		//tabIndex: 23101241,
+		tabIndex: 23101236,
 		icon: "close",
 		text: "Cerrar",
 		type: "normal",
 		onClick: function (e) {
-			$("#PnlgridVendedores").show();
-			$("#PnlGestionVendedores").hide();
+		    VendedoresIrAConsulta();
 		}
 	});
 
@@ -489,11 +623,11 @@ app.controller('GestionVendedoresController', function GestionVendedoresControll
 				StrNombre: Datos_Vendedor_StrNombre,
 				//StrCargo: txt_hgi_txtMaestroVendedores_Cargo,
 				StrCargo: '0',
-				StrSupervisor: txt_hgi_txtMaestroVendedores_ReporteA,
+				StrSupervisor: Datos_Vendedor_StrSupervisor,
 				IntListaPrecios: Datos_Vendedor_IntListaPrecios,
 				StrReferencia: txt_hgi_txtMaestroVendedores_Referencia,
 				StrVendDato1: Datos_Vendedor_StrVendDato1,
-				StrSucursal: txt_hgi_txtMaestroVendedores_Sucursal,
+				StrSucursal: Datos_Vendedor_StrSucursal,
 				StrPwd: Datos_Vendedor_StrPwd,
 				IntEstado: Datos_Vendedor_IntEstado,
 				IdSeguridad: Datos_Vendedor_IdSeguridad
@@ -541,11 +675,11 @@ app.controller('GestionVendedoresController', function GestionVendedoresControll
 				StrNombre: Datos_Vendedor_StrNombre,
 				//StrCargo: txt_hgi_txtMaestroVendedores_Cargo,
                 StrCargo: '0',
-				StrSupervisor: txt_hgi_txtMaestroVendedores_ReporteA,
+                StrSupervisor: Datos_Vendedor_StrSupervisor,
 				IntListaPrecios: Datos_Vendedor_IntListaPrecios,
 				StrReferencia: txt_hgi_txtMaestroVendedores_Referencia,
 				StrVendDato1: Datos_Vendedor_StrVendDato1,
-				StrSucursal: txt_hgi_txtMaestroVendedores_Sucursal,
+				StrSucursal: Datos_Vendedor_StrSucursal,
 				StrPwd: Datos_Vendedor_StrPwd,
 				IntEstado: Datos_Vendedor_IntEstado,
 				IdSeguridad: Datos_Vendedor_IdSeguridad
@@ -604,23 +738,32 @@ app.controller('GestionVendedoresController', function GestionVendedoresControll
 	}
 
 	//Editar
-	$rootScope.editarVendedores = function (data) {
+	$rootScope.editarVendedores = function (data, solo_ver) {
+
+	    //Se agrega este proceso para validar si el usuario le dio ver o editar
+	    if (solo_ver == undefined) {
+	        solo_ver = false;
+	    }
+
 		CodigoVendedoresGlobal = data.StrIdVendedor;
-		$("#txtVendedor_Codigo").dxTextBox({ value: data.StrIdVendedor });
-		$("#txtVendedores_Nombre").dxTextBox({ value: data.StrNombre });
+		Set_Vendedores_StrIdVendedor(data.StrIdVendedor, solo_ver);
+		Set_Vendedores_StrNombre(data.StrNombre, solo_ver);
 		//Set_txtMaestroVendedores_Cargo(data.StrCargo);
-		Set_txtMaestroVendedores_ReporteA(data.StrSupervisor);
+		$("#txtVendedores_ReporteA").dxLookup({ value: data.StrSupervisor, disabled: solo_ver });
 		$("#txtVendedores_ListaPr").dxNumberBox({ value: data.IntListaPrecios });
 		Set_txtMaestroVendedores_Referencia(data.StrReferencia),
         //$("#txtVendedores_Dato").dxTextBox({ value: data.StrVendDato1 }),
-        Set_txtMaestroVendedores_Sucursal(data.StrSucursal),
+        Set_Vendedores_StrSucursal(data.StrSucursal, solo_ver)
         //$("#txtVendedores_Clave").dxTextBox({ value: data.StrPwd }),
-        $("#txtVendedores_Activo").dxCheckBox({ value: data.IntEstado });
+        $("#txtVendedores_Activo").dxCheckBox({ value: data.IntEstado, disabled: solo_ver });
 
 
 		Proceso = "Editar";
 		//Deshabilitamos el control de cógido
 		$("#txtVendedor_Codigo").dxTextBox({ disabled: true });
+		$("#BtnActualizarVendedor").dxButton({
+		    visible: !solo_ver//Se agrega este proceso para validar si el usuario le dio ver o editar
+		});
 		setTimeout(function () {
 			//Enviamos el foco a la descripción del registro
 			$('input[name="controlNombre"]').focus();
@@ -630,20 +773,22 @@ app.controller('GestionVendedoresController', function GestionVendedoresControll
 	//Limpia la pantalla para crear nuevo registro
 	LimpiarVendedores = function () {
 
-		$("#txtVendedor_Codigo").dxTextBox({ value: "" });
-		$("#txtVendedor_Codigo").dxTextBox({ disabled: false });
-		$("#txtVendedores_Nombre").dxTextBox({ value: "" });
+	    Set_Vendedores_StrIdVendedor('', false);
+	    Set_Vendedores_StrNombre('', false);
 		//Set_txtMaestroVendedores_Cargo("");
-		Set_txtMaestroVendedores_ReporteA("");
+		$("#txtVendedores_ReporteA").dxLookup({ value: "", disabled: false });
 		$("#txtVendedores_ListaPr").dxNumberBox({ value: "" });
 		Set_txtMaestroVendedores_Referencia(""),
         //$("#txtVendedores_Dato").dxTextBox({ value: "" }),
-        Set_txtMaestroVendedores_Sucursal(""),
+        Set_Vendedores_StrSucursal('', false)
         //$("#txtVendedores_Clave").dxTextBox({ value: "" });
-		$("#txtVendedores_Activo").dxCheckBox({ value: "" });
+		$("#txtVendedores_Activo").dxCheckBox({ value: "", disabled: false });
 
 		Proceso = "Nuevo";
 		$('.validation-summary-errors').remove();
+		$("#BtnActualizarVendedor").dxButton({
+		    visible: true//Se agrega este proceso para validar si el usuario le dio ver o editar
+		});
 	}
 
 	document.addEventListener('keyup', function (evt) {
@@ -669,7 +814,18 @@ app.controller('GestionVendedoresController', function GestionVendedoresControll
 
 });
 
+// Funciones para asignar valores a los campos
+function Set_Vendedores_StrIdVendedor(StrIdVendedor_Vendedores, deshabilitado) {
+    $('#txtVendedor_Codigo').dxTextBox({ value: StrIdVendedor_Vendedores, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+}
 
+function Set_Vendedores_StrNombre(StrNombre_Vendedores, deshabilitado) {
+    $('#txtVendedores_Nombre').dxTextBox({ value: StrNombre_Vendedores, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+}
+
+function Set_Vendedores_StrSucursal(StrSucursal_Vendedores, deshabilitado) {
+    $('#txtVendedores_Sucursal').dxLookup({ value: StrSucursal_Vendedores, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+}
 
 //Gestionar consulta y edición
 function VendedoresIrAConsulta() {
