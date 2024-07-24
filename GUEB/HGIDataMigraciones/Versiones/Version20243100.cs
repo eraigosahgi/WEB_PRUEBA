@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using static HGIDataMigraciones.Migracion;
 
 namespace HGIDataMigraciones
 {
@@ -13,7 +14,7 @@ namespace HGIDataMigraciones
 		/// Código Versión: 20241100
 		/// </summary>
 		/// <returns></returns>
-		public static string GetScript_20243100()
+		public static string GetScript_20243100(ObjAutenticacion auth)
 		{
 			string sql = @"
 				/**************************************** VERSIÓN 2024.3 ****************************************/
@@ -82,8 +83,28 @@ namespace HGIDataMigraciones
 
 				ALTER TABLE TblMovimientosCaja
 				ALTER COLUMN StrIdUsuarioC varchar(50);
-				";
 
+
+
+				/********** CASO 767951 Actualización Permisos **********/
+				UPDATE Tblopciones
+				SET Descripcion = 'Consulta Producto'
+				Where IdOpcion = '10214' or IdOpcion = '40216'
+
+
+
+				/*Se Inahiblitan todos los trigger de la tabla*/
+				ALTER TABLE TblOpciones DISABLE TRIGGER ALL;
+				"
+				+ GestionPermisos.PermisosHappgiAdministrativo(auth)
+				+ GestionPermisos.PermisosHappgiContable(auth)
+				+ GestionPermisos.PermisosHappgiNomina(auth)
+				+ GestionPermisos.PermisosHappgiPos(auth)
+				+ GestionPermisos.PermisosHappgiCRM(auth)
+				+ GestionPermisos.PermisosHappgiWMS(auth)
+
+			+ @"/*Se Inahiblitan todos los trigger de la tabla*/
+				ALTER TABLE TblOpciones ENABLE TRIGGER ALL; ";
 
 			return sql;
 		}

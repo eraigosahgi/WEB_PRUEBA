@@ -148,7 +148,7 @@ namespace HGIDataMigraciones
 				script += GestionPermisoBD(1, "102118", "Saldos Inventario", "SaldosInventario", "SaldosInventario", -1, "Saldos Inventarios", "10211", 1, 0);
 				script += GestionPermisoBD(1, "10212", "Pagos", "MPagos", "Ppal", 1, "Pago de Documentos", "1021", 1, 1);
 				script += GestionPermisoBD(1, "10213", "Causaciones", "MCausaciones", "Ppal", 1, "Causaciones", "1021", 1, 1);
-				script += GestionPermisoBD(1, "10214", "Consula de Productos", "MconsultaProducto", "Ppal", 3, "Consulta de productos", "1021", 1, 1);
+				script += GestionPermisoBD(1, "10214", "Consulta Producto", "MconsultaProducto", "Ppal", 3, "Consulta de productos", "1021", 1, 1);
 				script += GestionPermisoBD(1, "10215", "Produccion", "MProduccion", "Ppal", 3, "Produccion", "1021", 1, 1);
 				script += GestionPermisoBD(1, "1022", "Herramientas", "MHerramientas", "Ppal", 1, "Movimiento de Documentos", "102", 0, 1);
 				script += GestionPermisoBD(1, "10221", "Inventario - Toma Física", "MTomaFisica", "Ppal", 1, "Toma Física de Inventario", "1022", 1, 1);
@@ -1045,7 +1045,7 @@ namespace HGIDataMigraciones
 				script += GestionPermisoBD(4, "402143", "Abrir cajon", "CmdAbrirCajon", "AbrirCajon", 3, "Abre cajon moneder", "40214", 1, 0);
 				script += GestionPermisoBD(4, "402144", "DIAN", "BtnDIAN", "DIAN", 3, "Envia Documento A la DIAN", "40214", 1, 0);
 				script += GestionPermisoBD(4, "40215", "Pagos", "MPagos", "Ppal", 3, "Pago de Documentos", "4021", 1, 1);
-				script += GestionPermisoBD(4, "40216", "Consula de Productos", "MconsultaProducto", "Ppal", 1, "Consulta de productos", "4021", 1, 0);
+				script += GestionPermisoBD(4, "40216", "Consulta Producto", "MconsultaProducto", "Ppal", 1, "Consulta de productos", "4021", 1, 0);
 				script += GestionPermisoBD(4, "4022", "Herramientas", "GHerramientas", "Ppal", 1, "Herramientas", "402", 0, 1);
 				script += GestionPermisoBD(4, "40221", "Inventario - Toma Física", "MTomaFisica", "Ppal", 3, "Toma Física de Inventario", "4022", 1, 1);
 				script += GestionPermisoBD(4, "402211", "Toma Física", "MTomaFisica", "Ppal", 3, "Toma Física de Inventario", "40221", 1, 1);
@@ -1649,7 +1649,7 @@ namespace HGIDataMigraciones
 				script += GestionPermisoBD(23, "23102114", "DIAN", "BtnDIAN", "DIAN", -1, "Envia Documento A la DIAN", "231021", 1, 0, "icon-primitive-dot");
 				script += GestionPermisoBD(23, "23102115", "Imprimir Lote", "CmdImprimirLote", "Imprimir Lote", 2, "Imprime un rango de documentos", "231021", 1, 0);
 				script += GestionPermisoBD(23, "2310212", "Pagos", "MPagos", "Ppal", 1, "Pago de Documentos", "231021", 1, 1, "icon-credit-card", "DocumentosPago");
-				script += GestionPermisoBD(23, "2310213", "Causaciones", "MCausaciones", "Ppal", 1, "Causaciones", "231021", 1, 1, "fas fa-file-invoice-dollar", "Causaciones");
+				//script += GestionPermisoBD(23, "2310213", "Causaciones", "MCausaciones", "Ppal", 1, "Causaciones", "231021", 1, 1, "fas fa-file-invoice-dollar", "Causaciones");
 				script += GestionPermisoBD(23, "231022", "Herramientas", "MHerramientas", "Ppal", 1, "Movimiento de Documentos", "23102", 0, 1, "icon-primitive-dot");
 				script += GestionPermisoBD(23, "2310221", "Inventario - Toma Física", "MTomaFisica", "Ppal", 1, "Toma Física de Inventario", "231022", 1, 1, "fas fa-file-invoice", "TomaFisica");
 				// script += ConstruirInsert(23, "2310222", "Valor Neto Realizable", "MValorNetoR", "Ppal", 1, "Valor Neto Realizable", "231022", 1, 0)
@@ -2740,6 +2740,47 @@ namespace HGIDataMigraciones
 				throw new ApplicationException(exception.Message, exception.InnerException);
 			}
 		}
+
+		/// <summary>
+		/// Crea el script de la lista de opciones disponibles para HAPPGI - Modulo WMS
+		/// </summary>
+		/// <param name="auth">objeto con variables de autenticación</param>
+		/// <returns></returns>
+		public static string PermisosHappgiWMS(ObjAutenticacion auth)
+		{
+			try
+			{
+
+				string script = "";
+
+				script += GestionPermisoBD(0, "0", "Opciones", "Opciones", "Ppal", -1, "", "0", 0, 1);
+				script += GestionPermisoBD(28, "28", "HGIWMS", "HgiNetWms", "Ppal", -1, "", "0", 0, 1, "icon-truck");
+
+				script += GestionPermisoBD(28, "281", "WMS", "Wms", "Ppal", 2, "", "28", 0, 1, "icon-primitive-dot");
+
+				script += GestionPermisoBD(28, "28101", "Autorizar", "Wms", "Ppal", 2, "", "281", 0, 1, "icon-primitive-dot");
+				script += GestionPermisoBD(28, "281011", "GestionarDocumento", "Wms", "Ppal", 2, "", "28101", 0, 1, "icon-primitive-dot", "WmsGestionarDocumento");
+
+				script += GestionPermisoBD(28, "28102", "Recepción", "Wms", "Ppal", 2, "", "281", 0, 1, "icon-primitive-dot");
+				script += GestionPermisoBD(28, "281021", "OrdenDeCompra", "Wms", "Ppal", 2, "", "28102", 0, 1, "icon-primitive-dot", "WmsOrdenDeCompra");
+				script += GestionPermisoBD(28, "281022", "Ubicar", "Wms", "Ppal", 2, "", "28102", 0, 1, "icon-primitive-dot", "WmsUbicar");
+
+				script += GestionPermisoBD(28, "28103", "Alistamiento", "Wms", "Ppal", 2, "", "281", 0, 1, "icon-primitive-dot");
+				script += GestionPermisoBD(28, "281031", "Pedidos", "Wms", "Ppal", 2, "", "28103", 0, 1, "icon-primitive-dot", "WmsPedidos");
+				script += GestionPermisoBD(28, "281032", "Picking", "Wms", "Ppal", 2, "", "28103", 0, 1, "icon-primitive-dot", "WmsPicking");
+
+				script += GestionPermisoBD(28, "28500", "Reportes", "Reportes", "Ppal", 1, "", "28", 0, 1, "icon-primitive-dot");
+				script += GestionPermisoBD(28, "285002", "Movimientos", "Reportes", "Ppal", 1, "", "28500", 0, 1, "icon-primitive-dot");
+				script += GestionPermisoBD(28, "2850021", "Pedidos", "Reportes", "Ppal", 1, "", "285002", 0, 1, "icon-primitive-dot", "ADRDocumentos");
+
+				return script;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
 
 		#endregion
 

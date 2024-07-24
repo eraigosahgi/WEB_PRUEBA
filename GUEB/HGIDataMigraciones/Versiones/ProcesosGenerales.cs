@@ -15,6 +15,47 @@ namespace HGIDataMigraciones
 	{
 		#region Permisos Por Perfil
 
+
+		/// <summary>
+		/// INSERTA TODOS LOS PERMISOS A UN PERFIL ESPECIFICO PARA UNA APLICACIÓN
+		/// </summary>
+		/// <param name="auth"></param>
+		/// <param name="usuario_filtro"></param>
+		public static void PermisosXPerfilAdmin(ObjAutenticacion auth, int codigo_aplicacion, string perfil_filtro, bool activar_opciones = false)
+		{
+			try
+			{
+				string script = @"
+					/********** INSERTA TODOS LOS PERMISOS A LOS USUARIOS EXISTENTES **********/
+					/*Se Inahiblitan todos los trigger de la tabla*/
+					ALTER TABLE TblOpcXPerfil DISABLE TRIGGER ALL;
+
+					INSERT INTO TblOpcXPerfil(Aplicacion, Opcion, Perfil)
+					SELECT TblOpciones.Aplicacion, TblOpciones.IdOpcion, TblPerfiles.IdPerfil
+					FROM TblOpciones, TblPerfiles
+					WHERE(CAST(TblOpciones.Aplicacion as nvarchar) + '-' + CAST(TblOpciones.IdOpcion as nvarchar) + '-' + '" + perfil_filtro + "')" +
+					@"NOT IN(Select CAST(Aplicacion as nvarchar) + '-' + CAST(Opcion as nvarchar) + '-' + Perfil From TblOpcXPerfil) AND TblOpciones.Aplicacion =" + codigo_aplicacion 
+					+ Environment.NewLine;
+
+				if (activar_opciones)
+					script = script + @"UPDATE TblOpcXPerfil SET activado = 1, ingresar = 1, editar = 1, eliminar = 1, anular = 1, imprimir = 1, gestion = 1 WHERE perfil = '" + perfil_filtro + "' AND Aplicacion = " + codigo_aplicacion;
+
+
+					script = script + Environment.NewLine + @"/*Se habilitan todos los trigger de la tabla*/
+					ALTER TABLE TblOpcXPerfil ENABLE TRIGGER ALL";
+
+
+				string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(auth.bd_servidor, auth.bd_nombre, 1, auth.bd_usuario, auth.bd_clave, 1, auth.app_usuario);
+				Cl_Funciones.EjecutaInstruccion(script, 1, conexion_sql);
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
+
+
 		/// <summary>
 		/// ASIGNA UN PERMISO AL PERFIL 01 (ADMINISTRADOR)
 		/// </summary>
@@ -256,6 +297,8 @@ namespace HGIDataMigraciones
 						script = GestionPermisos.PermisosHappgiPos(auth);
 					else if (auth.app_codigo == CodigosAplicativo.HappgiCRM.GetHashCode())
 						script = GestionPermisos.PermisosHappgiCRM(auth);
+					else if (auth.app_codigo == CodigosAplicativo.HappgiWMS.GetHashCode())
+						script = GestionPermisos.PermisosHappgiWMS(auth);
 
 					if (!string.IsNullOrWhiteSpace(script))
 					{
