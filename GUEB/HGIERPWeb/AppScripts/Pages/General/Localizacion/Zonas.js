@@ -127,16 +127,29 @@ app.controller('ConsultaZonasController', function ConsultaZonasController($scop
 				columns: [
                 {
                 	caption: "Gestión",
-                	width: "auto",
+                	width: 100,
                     showInColumnChooser: false,
                 	cellTemplate: function (container, options) {
 
                 		Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
                 		Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
 
-                		$("<div>")
+                	    $("<div style='text-align: center;'>")
                             .append(
-                                $("<a style='display: inline-block; text-decoration: none;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+                                    $("<a style='color:#0f0f0f; scale: 1.2; padding: 0px 10px 0px 0px; display: inline-block; text-decoration: none;  margin-right:10px; visibility:visibility'  title='Ver' class='dx-link dx-link-edit dx-icon-info'></a>&nbsp;&nbsp; ").dxButton({
+                                        elementAttr: { title: "Ver" },
+                                        onClick: function () {
+                                            ZonasIrAGestion();
+                                            var data = {
+                                                StrIdZona: options.data.StrIdZona,
+                                                StrDescripcion: options.data.StrDescripcion,
+                                            };
+                                            $rootScope.editarZona(data, true);
+                                        }
+                                    }).removeClass("dx-button dx-button-normal dx-widget")
+                            )
+                            .append(
+                                $("<a style='display: inline-block; scale: 1.2; padding: 0px 10px 0px 0px; text-decoration: none;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
                                 	elementAttr: { title: "Editar" },
                                 	onClick: function () {
                                 		ZonasIrAGestion();
@@ -151,7 +164,7 @@ app.controller('ConsultaZonasController', function ConsultaZonasController($scop
                                 }).removeClass("dx-button dx-button-normal dx-widget")
                         )
                         .append(
-                                $("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
+                                $("<a style='color:red; scale: 1.2; display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
                                 	elementAttr: { title: "Eliminar" },
                                 	onClick: function () {
                                 		LoadSwalConfirm('error', 'Eliminar', '¿Desea eliminar el registro ' + options.data.StrIdZona + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarZona, options.data.StrIdZona);
@@ -208,6 +221,7 @@ app.controller('ConsultaZonasController', function ConsultaZonasController($scop
 				type: "remove",
 				key: Zona
 			}]);
+			DevExpress.ui.notify("Registro eliminado con éxito", 'success', 3000);
 		});
 	}
 
@@ -242,10 +256,31 @@ app.controller('GestionZonasController', function GestionZonasController($scope,
 	});
 
 	$("#txtZona_Codigo").dxTextBox({
-		tabIndex: 23101320,
+	    tabIndex: 23101320,
+        label: "Código",
 		accessKey: "StrIdZona",
 		onValueChanged: function (data) {
-			Datos_Zona_StrIdZona = data.value;
+		    Datos_Zona_StrIdZona = data.value;
+
+		    // Validar campo vacío
+		    if (Datos_Zona_StrIdZona == '' || Datos_Zona_StrIdZona == null || Datos_Zona_StrIdZona > 50) {
+		        $('#txtZona_Codigo').dxTextBox({}).dxValidator({
+		            validationGroup: ValidarGestionZonas,
+		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
+		            validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Debe Indicar el código de el Zona.'
+                    },
+                    {
+                        type: 'stringLength',
+                        max: 50,
+                        min: 1,
+                        message: 'El código de el Zona no puede ser mayor a 50 caracteres.'
+                    }
+		            ]
+		        });
+		    }
 		}, onFocusOut: function (data) {
 			if (Proceso == "Nuevo") {
 				MaestroExiste(AlmacenZonas, "StrIdZona", "StrDescripcion", data.component._changedValue);
@@ -255,32 +290,53 @@ app.controller('GestionZonasController', function GestionZonasController($scope,
 		validationGroup: ValidarGestionZonas,
 		validationRules: [{
 			type: "required",
-			message: "Debe Indicar el código de el Zona"
+			message: "Debe Indicar el código de el Zona."
 		}, {
 			type: "stringLength",
 			max: 50,
 			min: 1,
-			message: "El código de el Zona no puede ser mayor a 50 caracteres"
+			message: "El código de el Zona no puede ser mayor a 50 caracteres."
 		}]
 	});
 
 	$("#txtZona_Codigo").focus();
 	$("#txtZona_Descripcion").dxTextBox({
-		tabIndex: 23101321,
+	    tabIndex: 23101321,
+        label: "Descripción",
 		name: "controlDescripcion",
 		onValueChanged: function (data) {
-			Datos_Zona_StrDescripcion = data.value;
+		    Datos_Zona_StrDescripcion = data.value;
+
+		    // Validar campo vacío
+		    if (Datos_Zona_StrDescripcion == '' || Datos_Zona_StrDescripcion == null || Datos_Zona_StrDescripcion > 50) {
+		        $('#txtZona_Descripcion').dxTextBox({}).dxValidator({
+		            validationGroup: ValidarGestionZonas,
+		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
+		            validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Debe indicar la descripción de el Zona.'
+                    },
+                    {
+                        type: 'stringLength',
+                        max: 50,
+                        min: 1,
+                        message: 'La descripción de el Zona no puede ser mayor a 50 caracteres.'
+                    }
+		            ]
+		        });
+		    }
 		}
 	}).dxValidator({
 		validationGroup: ValidarGestionZonas,
 		validationRules: [{
 			type: "required",
-			message: "Debe indicar la descripción de el Zona"
+			message: "Debe indicar la descripción de el Zona."
 		}, {
 			type: "stringLength",
 			max: 50,
 			min: 0,
-			message: "La descripción de el Zona no puede ser mayor a 50 caracteres"
+			message: "La descripción de el Zona no puede ser mayor a 50 caracteres."
 		}]
 	});
 
@@ -292,6 +348,47 @@ app.controller('GestionZonasController', function GestionZonasController($scope,
 		type: "default",
 		validationGroup: ValidarGestionZonas,
 		onClick: function (e) {
+
+		    // Validar campo vacío
+		    if (Datos_Zona_StrIdZona == '' || Datos_Zona_StrIdZona == null || Datos_Zona_StrIdZona > 50) {
+		        $('#txtZona_Codigo').dxTextBox({}).dxValidator({
+		            validationGroup: ValidarGestionZonas,
+		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
+		            validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Debe Indicar el código de el Zona.'
+                    },
+                    {
+                        type: 'stringLength',
+                        max: 50,
+                        min: 1,
+                        message: 'El código de el Zona no puede ser mayor a 50 caracteres.'
+                    }
+		            ]
+		        });
+		    }
+
+		    // Validar campo vacío
+		    if (Datos_Zona_StrDescripcion == '' || Datos_Zona_StrDescripcion == null || Datos_Zona_StrDescripcion > 50) {
+		        $('#txtZona_Descripcion').dxTextBox({}).dxValidator({
+		            validationGroup: ValidarGestionZonas,
+		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
+		            validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Debe indicar la descripción de el Zona.'
+                    },
+                    {
+                        type: 'stringLength',
+                        max: 50,
+                        min: 1,
+                        message: 'La descripción de el Zona no puede ser mayor a 50 caracteres.'
+                    }
+		            ]
+		        });
+		    }
+
 			var result = e.validationGroup.validate();
 			if (result.isValid) {
 				GuardarZona();
@@ -307,7 +404,6 @@ app.controller('GestionZonasController', function GestionZonasController($scope,
 		type: "normal",
 		onClick: function (e) {
 			ZonasIrAConsulta();
-			$("#PnlGestionZonas").hide();
 		}
 	});
 
@@ -392,13 +488,22 @@ app.controller('GestionZonasController', function GestionZonasController($scope,
 	}
 
 	//Editar
-	$rootScope.editarZona = function (data) {
+	$rootScope.editarZona = function (data, solo_ver) {
+
+	    //Se agrega este proceso para validar si el usuario le dio ver o editar
+	    if (solo_ver == undefined) {
+	        solo_ver = false;
+	    }
+
 		CodigoZonaGlobal = data.Zona;
-		$("#txtZona_Codigo").dxTextBox({ value: data.StrIdZona });
-		$("#txtZona_Descripcion").dxTextBox({ value: data.StrDescripcion })
+		Set_Zonas_StrIdZona(data.StrIdZona, solo_ver);
+		Set_Zonas_StrDescripcion(data.StrDescripcion, solo_ver);
 		Proceso = "Editar";
 		//Deshabilitamos el control de cogido
 		$("#txtZona_Codigo").dxTextBox({ disabled: true });
+		$("#BtnActualizarZona").dxButton({
+		    visible: !solo_ver//Se agrega este proceso para validar si el usuario le dio ver o editar
+		});
 		setTimeout(function () {
 			//Enviamos el foco a la descripción del registro
 			$('input[name="controlDescripcion"]').focus();
@@ -407,11 +512,13 @@ app.controller('GestionZonasController', function GestionZonasController($scope,
 
 	//Limpia la pantalla para crear nuevo registro
 	limpiarZona = function () {
-		$("#txtZona_Codigo").dxTextBox({ disabled: false });
-		$("#txtZona_Codigo").dxTextBox({ value: "" });
-		$("#txtZona_Descripcion").dxTextBox({ value: "" });
+	    Set_Zonas_StrIdZona('', false);
+	    Set_Zonas_StrDescripcion('', false);
 		Proceso = "Nuevo";
 		$('.validation-summary-errors').remove();
+		$("#BtnActualizarZona").dxButton({
+		    visible: true//Se agrega este proceso para validar si el usuario le dio ver o editar
+		});
 	}
 
 
@@ -436,6 +543,15 @@ app.controller('GestionZonasController', function GestionZonasController($scope,
 
 
 });
+
+// Funciones para asignar valores a los campos
+function Set_Zonas_StrIdZona(StrIdZona_Zonas, deshabilitado) {
+    $('#txtZona_Codigo').dxTextBox({ value: StrIdZona_Zonas, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+}
+
+function Set_Zonas_StrDescripcion(StrDescripcion_Zonas, deshabilitado) {
+    $('#txtZona_Descripcion').dxTextBox({ value: StrDescripcion_Zonas, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+}
 
 //Gestionar consulta y edición
 function ZonasIrAConsulta() {
