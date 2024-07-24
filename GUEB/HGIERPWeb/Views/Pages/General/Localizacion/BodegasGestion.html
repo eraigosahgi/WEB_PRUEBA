@@ -3,64 +3,40 @@
     <form id="frmBodegas">
         <div class="card">
             <div class="dx-fieldset">
-                <div class="dx-field">
-                    <div class="dx-field-label">Código</div>
-                    <div class="dx-field-value">
-                        <div id="txtIdBodega"></div>
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="editor_personalizado" id="txtIdBodega" style="padding: 0px 10px 0px 10px !important"></div>
+                        <div class="editor_personalizado" id="txtBodega_Descripcion" style="padding: 0px 10px 0px 10px !important"></div>
+                        <div class="editor_personalizado" id="txtBodega_Direccion" style="padding: 0px 10px 0px 10px !important"></div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="editor_personalizado" id="txtBodega_Telefono" style="padding: 0px 10px 0px 10px !important"></div>
+                        <div class="editor_personalizado" id="txtBodega_Responsable" style="padding: 0px 10px 0px 10px !important"></div>
+                        <div class="editor_personalizado" id="txtBodega_ListaPrecios" style="padding: 0px 10px 0px 10px !important"></div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div style="-ms-flex: 0 0 40%; flex: 0 0 40%; max-width: 40%;">
+                                    <label class="font-weight-semibold">Estado</label>
+                                    <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
+                                    <div id="txtBodega_Estado"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12" style="z-index: 9; display: flex; gap: 5px; flex-wrap: wrap-reverse; justify-content: flex-end;">
+                                <div id="BtnCancelarBodega"></div>
+                                <div id="BtnActualizarBodega"></div>
+                            </div>
+                        </div>
                     </div>
                 </div>
-
-                <div class="dx-field">
-                    <div class="dx-field-label">Descripción</div>
-                    <div class="dx-field-value">
-                        <div id="txtBodega_Descripcion"></div>
+                <div style="margin-top: 5px;" class="row">
+                    <div class="col-md-12">
+                        <div id="summary_Bodegas"></div>
                     </div>
                 </div>
-
-                <div class="dx-field">
-                    <div class="dx-field-label">Dirección</div>
-                    <div class="dx-field-value">
-                        <div id="txtBodega_Direccion"></div>
-                    </div>
-                </div>
-
-                <div class="dx-field">
-                    <div class="dx-field-label">Teléfono</div>
-                    <div class="dx-field-value">
-                        <div id="txtBodega_Telefono"></div>
-                    </div>
-                </div>
-
-                <div class="dx-field">
-                    <div class="dx-field-label">Responsable</div>
-                    <div class="dx-field-value">
-                        <div id="txtBodega_Responsable"></div>
-                    </div>
-                </div>
-
-                <div class="dx-field">
-                    <div class="dx-field-label">Lista de Precios</div>
-                    <div class="dx-field-value">
-                        <div id="txtBodega_ListaPrecios"></div>
-                    </div>
-                </div>
-
-                <div class="dx-field" style="margin-top: 10px !important;">
-                    <div style="-ms-flex: 0 0 40%; flex: 0 0 40%; max-width: 40%;">
-                        <label class="font-weight-semibold">Estado</label>
-                        <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
-                        <div id="txtBodega_Estado"></div>
-                    </div>                    
-                </div>
-
-                <div id="summary_Bodegas"></div>
-                <div class="dx-field">
-                    <div class="col-md-12 text-right" style="z-index: 9; margin-top:20px;">
-                        <div id="BtnCancelarBodega" onclick="cerrarModal('modal_Bodegas');"></div>
-                        <div id="BtnActualizarBodega"></div>
-                    </div>
-                </div>
-
             </div>
 
         </div>
