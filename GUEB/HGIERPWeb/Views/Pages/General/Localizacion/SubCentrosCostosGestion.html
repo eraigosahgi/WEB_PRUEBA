@@ -3,32 +3,28 @@
     <form id="frmSubCentrosCostos">
         <div class="card">
             <div class="dx-fieldset">
-                <div class="dx-field">
-                    <div class="dx-field-label">Código</div>
-                    <div class="dx-field-value">
-                        <div id="txtSubCentroCosto_Codigo"></div>
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="editor_personalizado" id="txtSubCentroCosto_Codigo"></div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="editor_personalizado" id="txtSubCentroCosto_Descripcion"></div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="editor_personalizado" id="txtSubCentroCosto_Estado"></div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="col-md-12" style="z-index: 9; display: flex; gap: 5px; flex-wrap: wrap; justify-content: flex-end;">
+                            <div id="BtnActualizarSubCentroCosto"></div>
+                            <div id="BtnCancelarSubCentroCosto"></div>
+                        </div>
                     </div>
                 </div>
-                <div class="dx-field">
-                    <div class="dx-field-label">Descripción</div>
-                    <div class="dx-field-value">
-                        <div id="txtSubCentroCosto_Descripcion"></div>
+                <div style="margin-top: 5px;" class="row">
+                    <div class="col-md-12">
+                        <div id="summary_SubCentrosCostos"></div>
                     </div>
                 </div>
-
-                <div class="dx-field">
-                    <div id="txtSubCentroCosto_Estado"></div>
-                </div>
-
-                <div id="summary_SubCentrosCostos"></div>
-                <div class="dx-field">
-                    <div class="col-md-12 text-right" style="z-index: 9; margin-top:20px;">
-                        <div id="BtnCancelarSubCentroCosto" onclick="cerrarModal('modal_SubCentrosCostos');"></div>
-                        <div id="BtnActualizarSubCentroCosto"></div>
-                    </div>
-                </div>
-
-
             </div>
 
         </div>

@@ -127,16 +127,30 @@ app.controller('ConsultaSubCentrosCostosController', function ConsultaSubCentros
 				columns: [
                 {
                 	caption: "Gestión",
-                	width: "auto",
+                	width: 100,
                     showInColumnChooser: false,
                 	cellTemplate: function (container, options) {
 
                 		Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
                 		Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
 
-                		$("<div>")
+                	    $("<div style='text-align: center;'>")
                             .append(
-                                $("<a style='display: inline-block; text-decoration: none;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+                                    $("<a style='color:#0f0f0f; scale: 1.2; padding: 0px 10px 0px 0px; display: inline-block; text-decoration: none;  margin-right:10px; visibility:visibility'  title='Ver' class='dx-link dx-link-edit dx-icon-info'></a>&nbsp;&nbsp; ").dxButton({
+                                        elementAttr: { title: "Ver" },
+                                        onClick: function () {
+                                            SubCentrosCostosIrAGestion();
+                                            var data = {
+                                                StrIdSubCCosto: options.data.StrIdSubCCosto,
+                                                StrDescripcion: options.data.StrDescripcion,
+                                                IntEstado: options.data.IntEstado,
+                                            };
+                                            $rootScope.editarSubCentroCosto(data, true);
+                                        }
+                                    }).removeClass("dx-button dx-button-normal dx-widget")
+                            )
+                            .append(
+                                $("<a style='display: inline-block; scale: 1.2; padding: 0px 10px 0px 0px; text-decoration: none;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
                                 	elementAttr: { title: "Editar" },
                                 	onClick: function () {
                                 		SubCentrosCostosIrAGestion();
@@ -152,7 +166,7 @@ app.controller('ConsultaSubCentrosCostosController', function ConsultaSubCentros
                                 }).removeClass("dx-button dx-button-normal dx-widget")
                         )
                         .append(
-                                $("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
+                                $("<a style='color:red; scale: 1.2; display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
                                 	elementAttr: { title: "Eliminar" },
                                 	onClick: function () {
                                 		LoadSwalConfirm('error', 'Eliminar', '¿Desea eliminar el registro ' + options.data.StrIdSubCCosto + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarSubCentroCosto, options.data.StrIdSubCCosto);
@@ -214,6 +228,7 @@ app.controller('ConsultaSubCentrosCostosController', function ConsultaSubCentros
 				type: "remove",
 				key: SubCentroCosto
 			}]);
+			DevExpress.ui.notify("Registro eliminado con éxito", 'success', 3000);
 		});
 	}
 	//Boton actualizar
@@ -246,11 +261,32 @@ app.controller('GestionSubCentrosCostosController', function GestionSubCentrosCo
 	$("#summary_SubCentrosCostos").dxValidationSummary({ validationGroup: ValidarGestionSubCentrosCostos });
 
 	$("#txtSubCentroCosto_Codigo").dxTextBox({
-		tabIndex: 23101390,
+	    tabIndex: 23101390,
+        label: "Código",
 		accessKey: "StrIdSubCCosto",
 		onValueChanged: function (data) {
 		    Datos_SubCentroCosto_StrIdSubCCosto = data.value;
 		    CodigoSubCentroCostoGlobal = Datos_SubCentroCosto_StrIdSubCCosto;
+
+		    // Validar campo vacío
+		    if (Datos_SubCentroCosto_StrIdSubCCosto == '' || Datos_SubCentroCosto_StrIdSubCCosto == null || Datos_SubCentroCosto_StrIdSubCCosto > 50) {
+		        $('#txtSubCentroCosto_Codigo').dxTextBox({}).dxValidator({
+		            validationGroup: ValidarGestionSubCentrosCostos,
+		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
+		            validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Debe Indicar el código del SubCentro de Costo.'
+                    },
+                    {
+                        type: 'stringLength',
+                        max: 50,
+                        min: 1,
+                        message: 'El código del SubCentro de Costo no puede ser mayor a 50 caracteres.'
+                    }
+		            ]
+		        });
+		    }
 		},
 		onFocusOut: function (data) {
 			if (Proceso == "Nuevo") {
@@ -261,32 +297,53 @@ app.controller('GestionSubCentrosCostosController', function GestionSubCentrosCo
 		validationGroup: ValidarGestionSubCentrosCostos,
 		validationRules: [{
 			type: "required",
-			message: "Debe Indicar el código de la Centro de Costo"
+			message: "Debe Indicar el código del SubCentro de Costo."
 		}, {
 			type: "stringLength",
 			max: 50,
 			min: 1,
-			message: "El código de la Centro de Costo no puede ser mayor a 50 caracteres"
+			message: "El código del SubCentro de Costo no puede ser mayor a 50 caracteres."
 		}]
 	});
 
 	$("#txtSubCentroCosto_Codigo").focus();
 	$("#txtSubCentroCosto_Descripcion").dxTextBox({
-		tabIndex: 23101391,
+	    tabIndex: 23101391,
+        label: "Descripción",
 		name: "controlDescripcion",
 		onValueChanged: function (data) {
-			Datos_SubCentroCosto_StrDescripcion = data.value;
+		    Datos_SubCentroCosto_StrDescripcion = data.value;
+
+		    // Validar campo vacío
+		    if (Datos_SubCentroCosto_StrDescripcion == '' || Datos_SubCentroCosto_StrDescripcion == null || Datos_SubCentroCosto_StrDescripcion > 50) {
+		        $('#txtSubCentroCosto_Descripcion').dxTextBox({}).dxValidator({
+		            validationGroup: ValidarGestionSubCentrosCostos,
+		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
+		            validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Debe indicar la descripción del SubCentro de Costo.'
+                    },
+                    {
+                        type: 'stringLength',
+                        max: 50,
+                        min: 1,
+                        message: 'La descripción del SubCentro de Costo no puede ser mayor a 50 caracteres.'
+                    }
+		            ]
+		        });
+		    }
 		}
 	}).dxValidator({
 		validationGroup: ValidarGestionSubCentrosCostos,
 		validationRules: [{
 			type: "required",
-			message: "Debe indicar la descripción del SubCentro de Costo"
+			message: "Debe indicar la descripción del SubCentro de Costo."
 		}, {
 			type: "stringLength",
 			max: 50,
 			min: 0,
-			message: "La descripción del SubCentro de Costo no puede ser mayor a 50 caracteres"
+			message: "La descripción del SubCentro de Costo no puede ser mayor a 50 caracteres."
 		}]
 	});
 
@@ -312,6 +369,47 @@ app.controller('GestionSubCentrosCostosController', function GestionSubCentrosCo
 		type: "default",
 		validationGroup: ValidarGestionSubCentrosCostos,
 		onClick: function (e) {
+
+		    // Validar campo vacío
+		    if (Datos_SubCentroCosto_StrIdSubCCosto == '' || Datos_SubCentroCosto_StrIdSubCCosto == null || Datos_SubCentroCosto_StrIdSubCCosto > 50) {
+		        $('#txtSubCentroCosto_Codigo').dxTextBox({}).dxValidator({
+		            validationGroup: ValidarGestionSubCentrosCostos,
+		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
+		            validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Debe Indicar el código del SubCentro de Costo.'
+                    },
+                    {
+                        type: 'stringLength',
+                        max: 50,
+                        min: 1,
+                        message: 'El código del SubCentro de Costo no puede ser mayor a 50 caracteres.'
+                    }
+		            ]
+		        });
+		    }
+
+		    // Validar campo vacío
+		    if (Datos_SubCentroCosto_StrDescripcion == '' || Datos_SubCentroCosto_StrDescripcion == null || Datos_SubCentroCosto_StrDescripcion > 50) {
+		        $('#txtSubCentroCosto_Descripcion').dxTextBox({}).dxValidator({
+		            validationGroup: ValidarGestionSubCentrosCostos,
+		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
+		            validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Debe indicar la descripción del SubCentro de Costo.'
+                    },
+                    {
+                        type: 'stringLength',
+                        max: 50,
+                        min: 1,
+                        message: 'La descripción del SubCentro de Costo no puede ser mayor a 50 caracteres.'
+                    }
+		            ]
+		        });
+		    }
+
 			var result = e.validationGroup.validate();
 			if (result.isValid) {
 				GuardarSubCentroCosto();
@@ -327,7 +425,6 @@ app.controller('GestionSubCentrosCostosController', function GestionSubCentrosCo
 		type: "normal",
 		onClick: function (e) {
 			SubCentrosCostosIrAConsulta();
-			$("#PnlGestionSubCentrosCostos").hide();
 		}
 	});
 
@@ -423,14 +520,23 @@ app.controller('GestionSubCentrosCostosController', function GestionSubCentrosCo
 	}
 
 	//Editar
-	$rootScope.editarSubCentroCosto = function (data) {
+	$rootScope.editarSubCentroCosto = function (data, solo_ver) {
+
+	    //Se agrega este proceso para validar si el usuario le dio ver o editar
+	    if (solo_ver == undefined) {
+	        solo_ver = false;
+	    }
+
 		CodigoSubCentroCostoGlobal = data.StrIdSubCCosto;
-		$("#txtSubCentroCosto_Codigo").dxTextBox({ value: data.StrIdSubCCosto });
-		$("#txtSubCentroCosto_Descripcion").dxTextBox({ value: data.StrDescripcion })
-		$("#txtSubCentroCosto_Estado").dxCheckBox({ value: data.IntEstado });
+		Set_SubCentrosCostos_StrIdSubCCosto(data.StrIdSubCCosto, solo_ver);
+		Set_SubCentrosCostos_StrDescripcion(data.StrDescripcion, solo_ver);
+		$("#txtSubCentroCosto_Estado").dxCheckBox({ value: data.IntEstado, disabled: solo_ver });
 		Proceso = "Editar";
 		//Deshabilitamos el control de cogido
 		$("#txtSubCentroCosto_Codigo").dxTextBox({ disabled: true });
+		$("#BtnActualizarSubCentroCosto").dxButton({
+		    visible: !solo_ver//Se agrega este proceso para validar si el usuario le dio ver o editar
+		});
 		setTimeout(function () {
 			//Enviamos el foco a la descripción del registro
 			$('input[name="controlDescripcion"]').focus();
@@ -439,12 +545,14 @@ app.controller('GestionSubCentrosCostosController', function GestionSubCentrosCo
 
 	//Limpia la pantalla para crear nuevo registro
 	limpiarSubCentroCosto = function () {
-		$("#txtSubCentroCosto_Codigo").dxTextBox({ disabled: false });
-		$("#txtSubCentroCosto_Codigo").dxTextBox({ value: "" });
-		$("#txtSubCentroCosto_Descripcion").dxTextBox({ value: "" });
-		$("#txtSubCentroCosto_Estado").dxCheckBox({ value: false });
+	    Set_SubCentrosCostos_StrIdSubCCosto('', false);
+	    Set_SubCentrosCostos_StrDescripcion('', false);
+		$("#txtSubCentroCosto_Estado").dxCheckBox({ value: false, disabled: false });
 		Proceso = "Nuevo";
 		$('.validation-summary-errors').remove();
+		$("#BtnActualizarSubCentroCosto").dxButton({
+		    visible: true//Se agrega este proceso para validar si el usuario le dio ver o editar
+		});
 	}
 
 	document.addEventListener('keyup', function (evt) {
@@ -466,6 +574,15 @@ app.controller('GestionSubCentrosCostosController', function GestionSubCentrosCo
 	});
 
 });
+
+// Funciones para asignar valores a los campos
+function Set_SubCentrosCostos_StrIdSubCCosto(StrIdSubCCosto_SubCentrosCostos, deshabilitado) {
+    $('#txtSubCentroCosto_Codigo').dxTextBox({ value: StrIdSubCCosto_SubCentrosCostos, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+}
+
+function Set_SubCentrosCostos_StrDescripcion(StrDescripcion_SubCentrosCostos, deshabilitado) {
+    $('#txtSubCentroCosto_Descripcion').dxTextBox({ value: StrDescripcion_SubCentrosCostos, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+}
 
 //Gestionar consulta y edición
 function SubCentrosCostosIrAConsulta() {
