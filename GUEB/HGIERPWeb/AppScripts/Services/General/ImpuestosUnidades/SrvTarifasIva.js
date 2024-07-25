@@ -27,7 +27,6 @@
 	// Insertar
 	this.Guardar = function (datos) {
 		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/TarifasIva/Insertar/', data: datos, method: 'Post' }).then(function (response) {
-			DevExpress.ui.notify("Tarifa de IVA creada con éxito", 'success', 3000);
 			return response.data;
 		}, function (response) {
 			ErrorGeneral(response.data);
@@ -38,7 +37,6 @@
 	// Actualizar
 	this.Editar = function (datos, codigo) {
 		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/TarifasIva/Actualizar?codigo=' + codigo, data: datos, method: 'Put' }).then(function (response) {
-			DevExpress.ui.notify("Tarifa de IVA actualizada con éxito", 'success', 3000);
 			return response.data;
 		}, function (response) {
 			ErrorGeneral(response.data);
@@ -49,7 +47,6 @@
 	// Eliminar
 	this.Eliminar = function (datos) {
 		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/TarifasIva/Eliminar?codigo=' + datos, method: 'DELETE' }).then(function (response) {
-			DevExpress.ui.notify("Tarifa de IVA eliminada con éxito", 'success', 3000);
 			return response.data;
 		}, function (response) {
 			ErrorGeneral(response.data);

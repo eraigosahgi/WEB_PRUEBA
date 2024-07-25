@@ -119,25 +119,46 @@ app.controller('ConsultaTarifasIvaController', function ConsultaTarifasIvaContro
 			columns: [
 			{
 				caption: "Gestión",
-				width: "auto",
+				width: 100,
                 showInColumnChooser: false,
 				cellTemplate: function (container, options) {
 
 					Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
 					Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
 
-					$("<div>")
+				    $("<div style='text-align: center;'>")
+                        .append(
+                                    $("<a style='color:#0f0f0f; scale: 1.2; padding: 0px 10px 0px 0px; display: inline-block; text-decoration: none;  margin-right:10px; visibility:visibility'  title='Ver' class='dx-link dx-link-edit dx-icon-info'></a>&nbsp;&nbsp; ").dxButton({
+                                        elementAttr: { title: "Ver" },
+                                        onClick: function () {
+                                            TarifasIvaIrAGestion();
+                                            var data = {
+                                                IntIdIva: options.data.IntIdIva,
+                                                StrDescripcion: options.data.StrDescripcion,
+                                                intValor: options.data.intValor,
+                                                intValor2: options.data.intValor2,
+                                            };
+                                            $rootScope.editarTarifaIva(data, true);
+                                        }
+                                    }).removeClass("dx-button dx-button-normal dx-widget")
+                            )
 						.append(
-							$("<a style='display: inline-block; text-decoration: none;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+							$("<a style='display: inline-block; scale: 1.2; padding: 0px 10px 0px 0px; text-decoration: none;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
 								elementAttr: { title: "Editar" },
 								onClick: function () {
-									TarifasIvaIrAGestion();
-									$rootScope.editarTarifaIva(options.data.IntIdIva, options.data.StrDescripcion, options.data.intValor, options.data.intValor2);
+								    TarifasIvaIrAGestion();
+								    var data = {
+								        IntIdIva: options.data.IntIdIva,
+								        StrDescripcion: options.data.StrDescripcion,
+								        intValor: options.data.intValor,
+								        intValor2: options.data.intValor2,
+								    };
+									$rootScope.editarTarifaIva(data);
 								}
 							}).removeClass("dx-button dx-button-normal dx-widget")
 					)
 					.append(
-							$("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
+							$("<a style='color:red; scale: 1.2; display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
 								elementAttr: { title: "Eliminar" },
 								onClick: function () {
 									LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ' + options.data.IntIdIva + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarTarifaIva, options.data.IntIdIva);
@@ -182,6 +203,7 @@ app.controller('ConsultaTarifasIvaController', function ConsultaTarifasIvaContro
 				type: "remove",
 				key: tarifaIva
 			}]);
+			DevExpress.ui.notify("Registro eliminado con éxito", 'success', 3000);
 		});
 	}
 
@@ -217,9 +239,30 @@ app.controller('GestionTarifasIvaController', function GestionTarifasIvaControll
 	$("#txtTarifaIva_Id").dxTextBox({
 		name: "controlId",
 		tabIndex: 23101410,
+        label: "Código",
 		accessKey: "IntIdIva",
 		onValueChanged: function (data) {
 			Datos_TarifaIva_IntIdIva = data.value;
+
+            // Validar campo vacío
+			if (Datos_TarifaIva_IntIdIva == '' || Datos_TarifaIva_IntIdIva == null || Datos_TarifaIva_IntIdIva > 50) {
+			    $('#txtTarifaIva_Id').dxTextBox({}).dxValidator({
+			        validationGroup: ValidarGestionTarifasIva,
+		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
+		            validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Debe indicar el código.'
+                    },
+                    {
+                        type: 'stringLength',
+                        max: 50,
+                        min: 1,
+                        message: 'El código no puede ser mayor a 6 caracteres.'
+                    }
+		            ]
+		        });
+		    }
 		}, onFocusOut: function (data) {
 			if (Proceso == "Nuevo") {
 				MaestroExiste(AlmacenTarifasIva, "IntIdIva", "StrDescripcion", data.component._changedValue);
@@ -229,36 +272,58 @@ app.controller('GestionTarifasIvaController', function GestionTarifasIvaControll
 		validationGroup: ValidarGestionTarifasIva,
 		validationRules: [{
 			type: "required",
-			message: "Debe indicar el código"
+			message: "Debe indicar el código."
 		}, {
 			type: "stringLength",
-			max: 6,
+			max: 50,
 			min: 1,
-			message: "El código no puede ser mayor a 6 caracteres"
+			message: "El código no puede ser mayor a 6 caracteres."
 		}]
 	});
 
 	$("#txtTarifaIva_Descripcion").dxTextBox({
 		name: "controlDescripcion",
 		tabIndex: 23101411,
+        label: "Descripción",
 		onValueChanged: function (data) {
-			Datos_TarifaIva_StrDescripcion = data.value;
+		    Datos_TarifaIva_StrDescripcion = data.value;
+
+		    // Validar campo vacío
+		    if (Datos_TarifaIva_StrDescripcion == '' || Datos_TarifaIva_StrDescripcion == null || Datos_TarifaIva_StrDescripcion > 50) {
+		        $('#txtTarifaIva_Descripcion').dxTextBox({}).dxValidator({
+		            validationGroup: ValidarGestionTarifasIva,
+		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
+		            validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Debe indicar la descripción.'
+                    },
+                    {
+                        type: 'stringLength',
+                        max: 50,
+                        min: 1,
+                        message: 'La descripción no puede ser mayor a 50 caracteres.'
+                    }
+		            ]
+		        });
+		    }
 		}
 	}).dxValidator({
 		validationGroup: ValidarGestionTarifasIva,
 		validationRules: [{
 			type: "required",
-			message: "Debe indicar la descripción"
+			message: "Debe indicar la descripción."
 		}, {
 			type: "stringLength",
 			max: 50,
-			min: 0,
-			message: "La descripción no puede ser mayor a 50 caracteres"
+			min: 1,
+			message: "La descripción no puede ser mayor a 50 caracteres."
 		}]
 	});
 
 	$("#txtTarifaIva_Porcentaje").dxNumberBox({
-		tabIndex: 23101412,
+	    tabIndex: 23101412,
+        label: "Porcentaje",
 		value: 0,
 		max: 100,
 		min: 0,
@@ -272,7 +337,8 @@ app.controller('GestionTarifasIvaController', function GestionTarifasIvaControll
 	});
 
 	$("#txtTarifaIva_Porcentaje2").dxNumberBox({
-		tabIndex: 23101413,
+	    tabIndex: 23101413,
+	    label: "Porcentaje 2",
 		value: 0,
 		max: 100,
 		min: 0,
@@ -293,6 +359,47 @@ app.controller('GestionTarifasIvaController', function GestionTarifasIvaControll
 		type: "default",
 		validationGroup: ValidarGestionTarifasIva,
 		onClick: function (e) {
+
+		    // Validar campo vacío
+		    if (Datos_TarifaIva_IntIdIva == '' || Datos_TarifaIva_IntIdIva == null || Datos_TarifaIva_IntIdIva > 50) {
+		        $('#txtTarifaIva_Id').dxTextBox({}).dxValidator({
+		            validationGroup: ValidarGestionTarifasIva,
+		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
+		            validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Debe indicar el código.'
+                    },
+                    {
+                        type: 'stringLength',
+                        max: 50,
+                        min: 1,
+                        message: 'El código no puede ser mayor a 6 caracteres.'
+                    }
+		            ]
+		        });
+		    }
+
+		    // Validar campo vacío
+		    if (Datos_TarifaIva_StrDescripcion == '' || Datos_TarifaIva_StrDescripcion == null || Datos_TarifaIva_StrDescripcion > 50) {
+		        $('#txtTarifaIva_Descripcion').dxTextBox({}).dxValidator({
+		            validationGroup: ValidarGestionTarifasIva,
+		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
+		            validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Debe indicar la descripción.'
+                    },
+                    {
+                        type: 'stringLength',
+                        max: 50,
+                        min: 1,
+                        message: 'La descripción no puede ser mayor a 50 caracteres.'
+                    }
+		            ]
+		        });
+		    }
+
 			var result = e.validationGroup.validate();
 			if (result.isValid) {
 				GuardarTarifaIva();
@@ -391,11 +498,7 @@ app.controller('GestionTarifasIvaController', function GestionTarifasIvaControll
 
 	//Nuevo
 	$rootScope.nuevaTarifaIva = function () {
-		$("#txtTarifaIva_Id").dxTextBox({ disabled: false });
-		$("#txtTarifaIva_Id").dxTextBox({ value: "" });
-		$("#txtTarifaIva_Descripcion").dxTextBox({ value: "" });
-		$("#txtTarifaIva_Porcentaje").dxNumberBox({ value: "0" });
-		$("#txtTarifaIva_Porcentaje2").dxNumberBox({ value: "0" });
+	    limpiarTarifaIva();
 		Proceso = "Nuevo";
 		$('input[accesskey="IntIdIva"]').attr('id', 'txtIntIdIva');
 		setTimeout(function () {
@@ -404,30 +507,35 @@ app.controller('GestionTarifasIvaController', function GestionTarifasIvaControll
 	}
 
 	//Editar
-	$rootScope.editarTarifaIva = function (codigo, descripcion, porcentaje, porcentaje2) {
-		CodigoTarifaIvaGlobal = codigo;
-		$("#txtTarifaIva_Id").dxTextBox({ value: codigo });
-		$("#txtTarifaIva_Descripcion").dxTextBox({ value: descripcion });
-		$("#txtTarifaIva_Porcentaje").dxNumberBox({ value: porcentaje });
-		$("#txtTarifaIva_Porcentaje2").dxNumberBox({ value: porcentaje2 });
-		Proceso = "Editar";
-		$('input[accesskey="IntIdIva"]').attr('id', 'txtIntIdIva');
-		//setTimeout(function () {
-		//    $('#txtTarifaIva_Descripcion').focus();
-		//}, 100);
+	$rootScope.editarTarifaIva = function (data, solo_ver) {
 
+	    //Se agrega este proceso para validar si el usuario le dio ver o editar
+	    if (solo_ver == undefined) {
+	        solo_ver = false;
+	    }
+
+		CodigoTarifaIvaGlobal = data.IntIdIva;
+		Set_TarifasIva_IntIdIva(data.IntIdIva, solo_ver);
+		Set_TarifasIva_StrDescripcion(data.StrDescripcion, solo_ver);
+		$("#txtTarifaIva_Porcentaje").dxNumberBox({ value: data.intValor, disabled: solo_ver });
+		$("#txtTarifaIva_Porcentaje2").dxNumberBox({ value: data.intValor2, disabled: solo_ver });
+		Proceso = "Editar";
+		$("#txtTarifaIva_Id").dxTextBox({ disabled: true });
+		$("#BtnGuardarTarifaIva").dxButton({
+		    visible: !solo_ver//Se agrega este proceso para validar si el usuario le dio ver o editar
+		});
 		setTimeout(function () {
 			//Enviamos el foco a la descripción del registro
-			$('input[name="controlId"]').focus();
+		    $('input[name="controlDescripcion"]').focus();
 		}, 500);
 
 	}
 
 	limpiarTarifaIva = function () {
-		$("#txtTarifaIva_Id").dxTextBox({ value: "" });
-		$("#txtTarifaIva_Descripcion").dxTextBox({ value: "" });
-		$("#txtTarifaIva_Porcentaje").dxNumberBox({ value: "0" });
-		$("#txtTarifaIva_Porcentaje2").dxNumberBox({ value: "0" });
+	    Set_TarifasIva_IntIdIva('', false);
+	    Set_TarifasIva_StrDescripcion('', false);
+		$("#txtTarifaIva_Porcentaje").dxNumberBox({ value: "0", disabled: false });
+		$("#txtTarifaIva_Porcentaje2").dxNumberBox({ value: "0", disabled: false });
 		//setTimeout(function () {
 		//    $('#txtIntIdIva').focus();
 		//}, 500);
@@ -440,6 +548,9 @@ app.controller('GestionTarifasIvaController', function GestionTarifasIvaControll
 
 		Proceso = "Nuevo";
 		$('.validation-summary-errors').remove();
+		$("#BtnGuardarTarifaIva").dxButton({
+		    visible: true//Se agrega este proceso para validar si el usuario le dio ver o editar
+		});
 	}
 
 	$("#BtnCancelarTarifaIva").dxButton({
@@ -448,6 +559,7 @@ app.controller('GestionTarifasIvaController', function GestionTarifasIvaControll
 		text: "Cerrar",
 		type: "normal",
 		onClick: function (e) {
+		    TarifasIvaIrAConsulta();
 		}
 	});
 
@@ -459,7 +571,7 @@ app.controller('GestionTarifasIvaController', function GestionTarifasIvaControll
 				AlmacenTarifasIva.byKey(CodigoTarifaIvaGlobal)
 					.done(function (data) {
 						TarifasIvaIrAGestion();
-						$rootScope.editarTarifaIva(CodigoTarifaIvaGlobal, data.StrDescripcion, data.intValor, data.intValor2);
+						$rootScope.editarTarifaIva(data);
 					}).fail(function (error) {
 						console.log(error);
 					});
@@ -469,6 +581,14 @@ app.controller('GestionTarifasIvaController', function GestionTarifasIvaControll
 
 });
 
+// Funciones para asignar valores a los campos
+function Set_TarifasIva_IntIdIva(IntIdIva_TarifasIva, deshabilitado) {
+    $('#txtTarifaIva_Id').dxTextBox({ value: IntIdIva_TarifasIva, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+}
+
+function Set_TarifasIva_StrDescripcion(StrDescripcion_TarifasIva, deshabilitado) {
+    $('#txtTarifaIva_Descripcion').dxTextBox({ value: StrDescripcion_TarifasIva, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+}
 
 //Gestionar consulta y edición
 function TarifasIvaIrAConsulta() {
