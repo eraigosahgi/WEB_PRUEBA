@@ -410,7 +410,8 @@ namespace HGICtrlAdministrativo.Movimientos
                 //objeto.IntConceptoNotasDian = 0;
                 objeto.StrReferencia = "0";
                 objeto.IntDependenciaAux = "0";
-
+                objeto.StrTranCostos = "0";
+                objeto.StrDocCostos = "0";
 
                 Ctrl_Transacciones ctrl_T = new Ctrl_Transacciones(autenticacion);
 
