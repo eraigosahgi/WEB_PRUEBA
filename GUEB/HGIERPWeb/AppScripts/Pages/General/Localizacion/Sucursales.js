@@ -127,16 +127,30 @@ app.controller('ConsultaSucursalesController', function ConsultaSucursalesContro
 				columns: [
                 {
                 	caption: "Gestión",
-                	width: "auto",
+                	width: 100,
                 	showInColumnChooser: false,
                 	cellTemplate: function (container, options) {
 
                 		Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
                 		Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
 
-                		$("<div>")
+                	    $("<div style='text-align: center;'>")
                             .append(
-                                $("<a style='display: inline-block; text-decoration: none;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+                                    $("<a style='color:#0f0f0f; scale: 1.2; padding: 0px 10px 0px 0px; display: inline-block; text-decoration: none;  margin-right:10px; visibility:visibility'  title='Ver' class='dx-link dx-link-edit dx-icon-info'></a>&nbsp;&nbsp; ").dxButton({
+                                        elementAttr: { title: "Ver" },
+                                        onClick: function () {
+                                            SucursalesIrAGestion();
+                                            var data = {
+                                                StrIdSucursal: options.data.StrIdSucursal,
+                                                StrDescripcion: options.data.StrDescripcion,
+                                                IntEstado: options.data.IntEstado,
+                                            };
+                                            $rootScope.editarSucursal(data, true);
+                                        }
+                                    }).removeClass("dx-button dx-button-normal dx-widget")
+                            )
+                            .append(
+                                $("<a style='display: inline-block; scale: 1.2; padding: 0px 10px 0px 0px; text-decoration: none;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
                                 	elementAttr: { title: "Editar" },
                                 	onClick: function () {
                                 		SucursalesIrAGestion();
@@ -152,7 +166,7 @@ app.controller('ConsultaSucursalesController', function ConsultaSucursalesContro
                                 }).removeClass("dx-button dx-button-normal dx-widget")
                         )
                         .append(
-                                $("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
+                                $("<a style='color:red; scale: 1.2; display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
                                 	elementAttr: { title: "Eliminar" },
                                 	onClick: function () {
                                 		LoadSwalConfirm('error', 'Eliminar', '¿Desea eliminar el registro ' + options.data.StrIdSucursal + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarSucursal, options.data.StrIdSucursal);
@@ -214,6 +228,7 @@ app.controller('ConsultaSucursalesController', function ConsultaSucursalesContro
 				type: "remove",
 				key: Sucursal
 			}]);
+			DevExpress.ui.notify("Registro eliminado con éxito", 'success', 3000);
 		});
 	}
 	//Boton actualizar
@@ -246,10 +261,31 @@ app.controller('GestionSucursalesController', function GestionSucursalesControll
 	$("#summary_Sucursales").dxValidationSummary({ validationGroup: ValidarGestionSucursales });
 
 	$("#txtStrIdSucursal").dxTextBox({
-		tabIndex: 23101360,
+	    tabIndex: 23101360,
+        label: "Código",
 		accessKey: "StrIdSucursal",
 		onValueChanged: function (data) {
-			Datos_Sucursal_StrIdSucursal = data.value;
+		    Datos_Sucursal_StrIdSucursal = data.value;
+
+		    // Validar campo vacío
+		    if (Datos_Sucursal_StrIdSucursal == '' || Datos_Sucursal_StrIdSucursal == null || Datos_Sucursal_StrIdSucursal > 50) {
+		        $('#txtStrIdSucursal').dxTextBox({}).dxValidator({
+		            validationGroup: ValidarGestionSucursales,
+		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
+		            validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Debe Indicar el código de la Sucursal.'
+                    },
+                    {
+                        type: 'stringLength',
+                        max: 50,
+                        min: 1,
+                        message: 'El código de la Sucursal no puede ser mayor a 50 caracteres.'
+                    }
+		            ]
+		        });
+		    }
 		}, onFocusOut: function (data) {
 			if (Proceso == "Nuevo") {
 				MaestroExiste(AlmacenSucursales, "StrIdSucursal", "StrDescripcion", data.component._changedValue);
@@ -259,32 +295,53 @@ app.controller('GestionSucursalesController', function GestionSucursalesControll
 		validationGroup: ValidarGestionSucursales,
 		validationRules: [{
 			type: "required",
-			message: "Debe Indicar el código de la Sucursal"
+			message: "Debe Indicar el código de la Sucursal."
 		}, {
 			type: "stringLength",
 			max: 50,
 			min: 1,
-			message: "El código de la Sucursal no puede ser mayor a 50 caracteres"
+			message: "El código de la Sucursal no puede ser mayor a 50 caracteres."
 		}]
 	});
 
 	$("#txtStrIdSucursal").focus();
 	$("#txtSucursales_Descripcion").dxTextBox({
-		tabIndex: 23101361,
+	    tabIndex: 23101361,
+        label: "Descripción",
 		name: "controlDescripcion",
 		onValueChanged: function (data) {
-			Datos_Sucursal_StrDescripcion = data.value;
+		    Datos_Sucursal_StrDescripcion = data.value;
+
+		    // Validar campo vacío
+		    if (Datos_Sucursal_StrDescripcion == '' || Datos_Sucursal_StrDescripcion == null || Datos_Sucursal_StrDescripcion > 50) {
+		        $('#txtSucursales_Descripcion').dxTextBox({}).dxValidator({
+		            validationGroup: ValidarGestionSucursales,
+		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
+		            validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Debe indicar la descripción de la Sucursal.'
+                    },
+                    {
+                        type: 'stringLength',
+                        max: 50,
+                        min: 1,
+                        message: 'La descripción de la Sucursal no puede ser mayor a 50 caracteres.'
+                    }
+		            ]
+		        });
+		    }
 		}
 	}).dxValidator({
 		validationGroup: ValidarGestionSucursales,
 		validationRules: [{
 			type: "required",
-			message: "Debe indicar la descripción de la Sucursal"
+			message: "Debe indicar la descripción de la Sucursal."
 		}, {
 			type: "stringLength",
 			max: 50,
-			min: 0,
-			message: "La descripción de la Sucursal no puede ser mayor a 50 caracteres"
+			min: 1,
+			message: "La descripción de la Sucursal no puede ser mayor a 50 caracteres."
 		}]
 	});
 
@@ -310,6 +367,47 @@ app.controller('GestionSucursalesController', function GestionSucursalesControll
 		type: "default",
 		validationGroup: ValidarGestionSucursales,
 		onClick: function (e) {
+
+		    // Validar campo vacío
+		    if (Datos_Sucursal_StrIdSucursal == '' || Datos_Sucursal_StrIdSucursal == null || Datos_Sucursal_StrIdSucursal > 50) {
+		        $('#txtStrIdSucursal').dxTextBox({}).dxValidator({
+		            validationGroup: ValidarGestionSucursales,
+		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
+		            validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Debe Indicar el código de la Sucursal.'
+                    },
+                    {
+                        type: 'stringLength',
+                        max: 50,
+                        min: 1,
+                        message: 'El código de la Sucursal no puede ser mayor a 50 caracteres.'
+                    }
+		            ]
+		        });
+		    }
+
+		    // Validar campo vacío
+		    if (Datos_Sucursal_StrDescripcion == '' || Datos_Sucursal_StrDescripcion == null || Datos_Sucursal_StrDescripcion > 50) {
+		        $('#txtSucursales_Descripcion').dxTextBox({}).dxValidator({
+		            validationGroup: ValidarGestionSucursales,
+		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
+		            validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Debe indicar la descripción de la Sucursal.'
+                    },
+                    {
+                        type: 'stringLength',
+                        max: 50,
+                        min: 1,
+                        message: 'La descripción de la Sucursal no puede ser mayor a 50 caracteres.'
+                    }
+		            ]
+		        });
+		    }
+
 			var result = e.validationGroup.validate();
 			if (result.isValid) {
 				GuardarSucursal();
@@ -325,7 +423,6 @@ app.controller('GestionSucursalesController', function GestionSucursalesControll
 		type: "normal",
 		onClick: function (e) {
 			SucursalesIrAConsulta();
-			$("#PnlGestionSucursales").hide();
 		}
 	});
 
@@ -415,14 +512,23 @@ app.controller('GestionSucursalesController', function GestionSucursalesControll
 	}
 
 	//Editar
-	$rootScope.editarSucursal = function (data) {
+	$rootScope.editarSucursal = function (data, solo_ver) {
+
+	    //Se agrega este proceso para validar si el usuario le dio ver o editar
+	    if (solo_ver == undefined) {
+	        solo_ver = false;
+	    }
+
 		CodigoSucursalGlobal = data.StrIdSucursal;
-		$("#txtStrIdSucursal").dxTextBox({ value: data.StrIdSucursal });
-		$("#txtSucursales_Descripcion").dxTextBox({ value: data.StrDescripcion })
-		$("#txtSucursales_IntEstado").dxCheckBox({ value: data.IntEstado });
+		Set_Sucursales_StrIdSucursal(data.StrIdSucursal, solo_ver);
+		Set_Sucursales_StrDescripcion(data.StrDescripcion, solo_ver);
+		$("#txtSucursales_IntEstado").dxCheckBox({ value: data.IntEstado, disabled: solo_ver });
 		Proceso = "Editar";
 		//Deshabilitamos el control de cogido
 		$("#txtStrIdSucursal").dxTextBox({ disabled: true });
+		$("#BtnActualizarSucursal").dxButton({
+		    visible: !solo_ver//Se agrega este proceso para validar si el usuario le dio ver o editar
+		});
 		setTimeout(function () {
 			//Enviamos el foco a la descripción del registro
 			$('input[name="controlDescripcion"]').focus();
@@ -431,12 +537,14 @@ app.controller('GestionSucursalesController', function GestionSucursalesControll
 
 	//Limpia la pantalla para crear nuevo registro
 	limpiarSucursal = function () {
-		$("#txtStrIdSucursal").dxTextBox({ disabled: false });
-		$("#txtStrIdSucursal").dxTextBox({ value: "" });
-		$("#txtSucursales_Descripcion").dxTextBox({ value: "" });
-		$("#txtSucursales_IntEstado").dxCheckBox({ value: false });
+	    Set_Sucursales_StrIdSucursal('', false);
+	    Set_Sucursales_StrDescripcion('', false);
+		$("#txtSucursales_IntEstado").dxCheckBox({ value: false, disabled: false });
 		Proceso = "Nuevo";
 		$('.validation-summary-errors').remove();
+		$("#BtnActualizarSucursal").dxButton({
+		    visible: true//Se agrega este proceso para validar si el usuario le dio ver o editar
+		});
 	}
 
 
@@ -461,6 +569,15 @@ app.controller('GestionSucursalesController', function GestionSucursalesControll
 
 
 });
+
+// Funciones para asignar valores a los campos
+function Set_Sucursales_StrIdSucursal(StrIdSucursal_Sucursales, deshabilitado) {
+    $('#txtStrIdSucursal').dxTextBox({ value: StrIdSucursal_Sucursales, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+}
+
+function Set_Sucursales_StrDescripcion(StrDescripcion_Sucursales, deshabilitado) {
+    $('#txtSucursales_Descripcion').dxTextBox({ value: StrDescripcion_Sucursales, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+}
 
 //Gestionar consulta y edición
 function SucursalesIrAConsulta() {
