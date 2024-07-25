@@ -14,6 +14,24 @@ app.service('SrvReportes', function ($http, $location, $q) {
 		});
 	}
 
+	this.ObtenerGrupos = function (aplicativo) {
+	    return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Reportes/ConsultarGruposReportes?aplicativo=' + aplicativo).then(function (response) {
+	        return response.data;
+	    }, function (response) {
+	        ErrorGeneral(response.data);
+	        return $q.reject(response.data);
+	    });
+	}
+
+	this.ObtenerSubgrupos = function (grupo) {
+	    return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Reportes/ConsultarSubgruposReportes?grupo=' + grupo).then(function (response) {
+	        return response.data;
+	    }, function (response) {
+	        ErrorGeneral(response.data);
+	        return $q.reject(response.data);
+	    });
+	}
+
      this.ObtenerReportesXSubGrupo = function (SubGrupo) {
         return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Reportes/ConsultarReportesXSubGrupo?sub_grupo=' + SubGrupo).then(function (response) {
 			return response.data;

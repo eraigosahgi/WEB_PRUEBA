@@ -4,7 +4,9 @@ using DevExpress.DataAccess.Sql;
 using FworkHgi;
 using HGICtrlGeneral.Configuracion;
 using HGICtrlGeneral.Reportes;
+using HGICtrlGeneral.Usuarios;
 using HGICtrlUtilidades;
+using HGICtrlUtilidades.Objetos;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
 using HGIWebApi.Properties;
@@ -232,6 +234,134 @@ namespace HGIWebApi.ApiControllers.Reportes
         #endregion
 
         #region Consultar
+        /// <summary>
+        /// Consulta los grupos de reportes segun el aplicativo
+        /// </summary>
+        /// <param name="aplicativo"></param>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Reportes/ConsultarGruposReportes")]
+        public HttpResponseMessage ConsultarGruposReportes(string aplicativo)
+        {
+            try
+            {
+
+                ModeloAutenticacion auth = ObtenerModeloReportes();
+
+                Ctrl_Opciones _opciones = new Ctrl_Opciones(auth);
+
+                string padre;
+
+                switch (aplicativo)
+                {
+                    case "23":
+                        padre = "23500";
+                            break;
+                    case "24":
+                        padre = "24500";
+                        break;
+                    case "25":
+                        padre = "25500";
+                        break;
+                    case "26":
+                        padre = "26500";
+                        break;
+                    case "27":
+                        padre = "27500";
+                        break;
+                    default:
+                        padre = "";
+                        break;
+                }
+
+                var grupos = _opciones.ConsultarXPadre(padre);
+
+                ModeloAutenticacion autenticacion = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Actualizar, User);
+                Ctrl_Permisos ctrl_permisos = new Ctrl_Permisos(autenticacion);
+
+                List<TblOpciones> grupos_permiso = new List<TblOpciones>();
+
+                foreach (var item in grupos)
+                {                    
+                    List<PermisoUsuario> response = ctrl_permisos.ConsultarPorCodigoReportes(autenticacion.App_Usuario, item.IdOpcion).ToList();
+
+                    if (response[0].Activado == true)
+                    {
+                       grupos_permiso.Add(item);
+                    }
+                }
+
+                var resultado = grupos_permiso.Select(d => new
+                {
+                    d.Aplicacion,
+                    d.OpcionPadre,
+                    d.IdOpcion,
+                    d.Descripcion
+                });
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
+
+        /// <summary>
+        /// Consulta los subgrupos de reportes segun el grupo
+        /// </summary>
+        /// <param name="aplicativo"></param>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Reportes/ConsultarSubgruposReportes")]
+        public HttpResponseMessage ConsultarSubgruposReportes(string grupo)
+        {
+            try
+            {
+
+                ModeloAutenticacion auth = ObtenerModeloReportes();
+
+                Ctrl_Opciones _opciones = new Ctrl_Opciones(auth);
+
+                var subgrupos = _opciones.ConsultarXPadre(grupo);
+
+                ModeloAutenticacion autenticacion = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Actualizar, User);
+                Ctrl_Permisos ctrl_permisos = new Ctrl_Permisos(autenticacion);
+
+                List<TblOpciones> subgrupos_permiso = new List<TblOpciones>();
+
+                foreach (var item in subgrupos)
+                {
+                    List<PermisoUsuario> response = ctrl_permisos.ConsultarPorCodigoReportes(autenticacion.App_Usuario, item.IdOpcion).ToList();
+
+                    if (response[0].Activado == true)
+                    {
+                        subgrupos_permiso.Add(item);
+                    }
+                }
+
+                var resultado = subgrupos_permiso.Select(d => new
+                {
+                    d.Aplicacion,
+                    d.OpcionPadre,
+                    d.IdOpcion,
+                    d.Descripcion
+                });
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
+
         //Local
         [JwtAuthentication]
         [HttpGet]

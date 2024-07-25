@@ -291,7 +291,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
         }
     }).dxButton('instance');
 
-    $("#" + reporteKey + "_ModalCopiarPlantilla_Usuario").dxButton({
+    $("#" + reporteKey + "_cerrrarModalCopiarPlantilla").dxButton({
         icon: "close",
         type: "normal",
         onClick: function (e) {

@@ -758,7 +758,7 @@ app.controller('ADRDocumentosController', function ADRDocumentosController($scop
                         filterOperationDescriptions: {
                             equal: "=",
                         },
-                        onContentReady: function (e) {
+                        onInitialized: function (e) {
                             $('#ADRDocumentos_BtnAccordion').dxAccordion({
                                 selectedIndex: -1,
                             });
