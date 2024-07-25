@@ -147,6 +147,7 @@ namespace HGIData.Modelo
         public System.Guid IdSeguridad { get; set; }
         public string StrLineaNegocio { get; set; }
         public short IntNoBloqueaxCupo { get; set; }
+        public short IntImpuestoSaludable { get; set; }
     
         public virtual TblActividadEco TblActividadEco { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]

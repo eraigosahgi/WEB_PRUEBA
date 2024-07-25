@@ -33,6 +33,7 @@ namespace HGIData.Modelo
         public string IntVinculado { get; set; }
         public decimal IntValorContrato { get; set; }
         public string StrVendedorExterno { get; set; }
+        public int IntListaPrecio { get; set; }
     
         public virtual TblReferencias TblReferencias { get; set; }
         public virtual TblTerceros TblTerceros { get; set; }

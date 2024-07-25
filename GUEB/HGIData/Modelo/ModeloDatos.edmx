@@ -1278,7 +1278,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
           <Property Name="IntEnvio" Type="int" Nullable="false" />
           <Property Name="StrTercero" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="StrMail" Type="varchar" MaxLength="200" Nullable="false" />
-          <Property Name="StrAsunto" Type="varchar" MaxLength="50" />
+          <Property Name="StrAsunto" Type="varchar" MaxLength="200" />
           <Property Name="StrAdjunto" Type="varchar" MaxLength="2000" />
           <Property Name="StrEstacion" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="IntAplicativo" Type="int" Nullable="false" />
@@ -1528,6 +1528,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
           <Property Name="IntNaturaleza" Type="int" Nullable="false" />
           <Property Name="StrDetalle" Type="varchar" MaxLength="500" />
           <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
+          <Property Name="IntVrRIca" Type="numeric" Precision="17" Scale="5" Nullable="false" />
         </EntityType>
         <EntityType Name="TblDetalleEventos">
           <Key>
@@ -1975,6 +1976,8 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
           <Property Name="IntSincronizado" Type="smallint" Nullable="false" />
           <Property Name="StrMsjSincronizado" Type="varchar(max)" />
           <Property Name="IntDependenciaAux" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="StrTranCostos" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="StrDocCostos" Type="varchar" MaxLength="50" Nullable="false" />
         </EntityType>
         <EntityType Name="TblDocumentosAdquiriente">
           <Key>
@@ -3013,6 +3016,8 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
           <Property Name="IntMesesEliminacionAu" Type="smallint" Nullable="false" />
           <Property Name="IntCostoSaldoNegativo" Type="bit" Nullable="false" />
           <Property Name="TblCptoCambioMonedaCred" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="IntCostoBodega" Type="smallint" Nullable="false" />
+          <Property Name="IntReteIcaDetalle" Type="smallint" Nullable="false" />
         </EntityType>
         <EntityType Name="TblEmpresasCamposFormato">
           <Key>
@@ -4535,9 +4540,9 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
           <Property Name="IntIdRegistroCaja" Type="int" Nullable="false" />
           <Property Name="StrIdCaja" Type="varchar" MaxLength="50" />
           <Property Name="DatFechaA" Type="datetime" />
-          <Property Name="StrIdUsuarioA" Type="varchar" MaxLength="15" />
+          <Property Name="StrIdUsuarioA" Type="varchar" MaxLength="50" />
           <Property Name="DatFechaC" Type="datetime" />
-          <Property Name="StrIdUsuarioC" Type="varchar" MaxLength="15" />
+          <Property Name="StrIdUsuarioC" Type="varchar" MaxLength="50" />
           <Property Name="IntBase" Type="numeric" Precision="17" Scale="5" Nullable="false" />
           <Property Name="IntVentas" Type="numeric" Precision="17" Scale="5" Nullable="false" />
           <Property Name="IntRecaudos" Type="numeric" Precision="17" Scale="5" Nullable="false" />
@@ -5026,7 +5031,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
           </Key>
           <Property Name="IdOportunidad" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="Empresa" Type="int" />
-          <Property Name="Nombre" Type="varchar" MaxLength="50" />
+          <Property Name="Nombre" Type="varchar" MaxLength="150" />
           <Property Name="Direccion" Type="varchar" MaxLength="100" />
           <Property Name="Telefono" Type="varchar" MaxLength="50" />
           <Property Name="StrCelular" Type="varchar" MaxLength="50" />
@@ -6679,6 +6684,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
           <Property Name="IntVinculado" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="IntValorContrato" Type="numeric" Precision="17" Scale="5" Nullable="false" />
           <Property Name="StrVendedorExterno" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="IntListaPrecio" Type="int" Nullable="false" />
         </EntityType>
         <EntityType Name="TblReferenciaTipoEvento">
           <Key>
@@ -7326,6 +7332,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
           <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
           <Property Name="StrLineaNegocio" Type="varchar" MaxLength="50" />
           <Property Name="IntNoBloqueaxCupo" Type="smallint" Nullable="false" />
+          <Property Name="IntImpuestoSaludable" Type="smallint" Nullable="false" />
         </EntityType>
         <EntityType Name="TblTercerosXEmpresa">
           <Key>
@@ -8009,6 +8016,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
           <Property Name="IntOpcionImpresion" Type="int" Nullable="false" />
           <Property Name="IntValidaPrecioMaximo" Type="smallint" Nullable="false" />
           <Property Name="IntListaPreciosMaximo" Type="smallint" Nullable="false" />
+          <Property Name="StrTerceroAuxDef" Type="varchar" MaxLength="50" Nullable="false" />
         </EntityType>
         <EntityType Name="TblTransaccionesCaja">
           <Key>
@@ -15142,6 +15150,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <EntitySet Name="TblBancos" EntityType="Modelo.TblBancos" />
           <EntitySet Name="TblBarrios" EntityType="Modelo.TblBarrios" />
           <EntitySet Name="TblBodegas" EntityType="Modelo.TblBodegas" />
+          <EntitySet Name="TblCajas" EntityType="Modelo.TblCajas" />
           <EntitySet Name="TblCalendarioAdm" EntityType="Modelo.TblCalendarioAdm" />
           <EntitySet Name="TblCalendarioEstado" EntityType="Modelo.TblCalendarioEstado" />
           <EntitySet Name="TblCalendarioNom" EntityType="Modelo.TblCalendarioNom" />
@@ -15505,6 +15514,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <EntitySet Name="TblTiposInterfazNom" EntityType="Modelo.TblTiposInterfazNom" />
           <EntitySet Name="TblTiposRecibo" EntityType="Modelo.TblTiposRecibo" />
           <EntitySet Name="TblTiposTercero" EntityType="Modelo.TblTiposTercero" />
+          <EntitySet Name="TblTransacciones" EntityType="Modelo.TblTransacciones" />
           <EntitySet Name="TblTransaccionesCaja" EntityType="Modelo.TblTransaccionesCaja" />
           <EntitySet Name="TblTransaccionesPuntosColombia" EntityType="Modelo.TblTransaccionesPuntosColombia" />
           <EntitySet Name="TblTransaccionesRestriccion" EntityType="Modelo.TblTransaccionesRestriccion" />
@@ -15658,6 +15668,10 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <AssociationSet Name="FK_TblMaximoMinimo_TblBodegas" Association="Modelo.FK_TblMaximoMinimo_TblBodegas">
             <End Role="TblBodegas" EntitySet="TblBodegas" />
             <End Role="TblMaximoMinimo" EntitySet="TblMaximoMinimo" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TblMovimientosCaja_TblCajas" Association="Modelo.FK_TblMovimientosCaja_TblCajas">
+            <End Role="TblCajas" EntitySet="TblCajas" />
+            <End Role="TblMovimientosCaja" EntitySet="TblMovimientosCaja" />
           </AssociationSet>
           <AssociationSet Name="FK_TblConDocumentos_TblCalendarioAdm" Association="Modelo.FK_TblConDocumentos_TblCalendarioAdm">
             <End Role="TblCalendarioAdm" EntitySet="TblCalendarioAdm" />
@@ -16083,6 +16097,10 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
             <End Role="TblTerceros" EntitySet="TblTerceros" />
             <End Role="TblDocPagos" EntitySet="TblDocPagos" />
           </AssociationSet>
+          <AssociationSet Name="FK_TblDocPagos_TblTransacciones" Association="Modelo.FK_TblDocPagos_TblTransacciones">
+            <End Role="TblTransacciones" EntitySet="TblTransacciones" />
+            <End Role="TblDocPagos" EntitySet="TblDocPagos" />
+          </AssociationSet>
           <AssociationSet Name="FK_TblDocPagos_TblVendedores" Association="Modelo.FK_TblDocPagos_TblVendedores">
             <End Role="TblVendedores" EntitySet="TblVendedores" />
             <End Role="TblDocPagos" EntitySet="TblDocPagos" />
@@ -16137,6 +16155,10 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           </AssociationSet>
           <AssociationSet Name="FK_TblDocumentos_TblTiposEvento" Association="Modelo.FK_TblDocumentos_TblTiposEvento">
             <End Role="TblTiposEvento" EntitySet="TblTiposEvento" />
+            <End Role="TblDocumentos" EntitySet="TblDocumentos" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TblDocumentos_TblTransacciones" Association="Modelo.FK_TblDocumentos_TblTransacciones">
+            <End Role="TblTransacciones" EntitySet="TblTransacciones" />
             <End Role="TblDocumentos" EntitySet="TblDocumentos" />
           </AssociationSet>
           <AssociationSet Name="FK_TblDocumentos_TblTransportadores" Association="Modelo.FK_TblDocumentos_TblTransportadores">
@@ -16427,6 +16449,10 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
             <End Role="TblFormasdePago" EntitySet="TblFormasdePago" />
             <End Role="TblForPagos" EntitySet="TblForPagos" />
           </AssociationSet>
+          <AssociationSet Name="FK_TblFormatosTransaccion_TblTransacciones" Association="Modelo.FK_TblFormatosTransaccion_TblTransacciones">
+            <End Role="TblTransacciones" EntitySet="TblTransacciones" />
+            <End Role="TblFormatosTransaccion" EntitySet="TblFormatosTransaccion" />
+          </AssociationSet>
           <AssociationSet Name="FK_TblOportunidadesEntradas_TblFuentes" Association="Modelo.FK_TblOportunidadesEntradas_TblFuentes">
             <End Role="TblFuentes" EntitySet="TblFuentes" />
             <End Role="TblOportunidadesEntradas" EntitySet="TblOportunidadesEntradas" />
@@ -16559,6 +16585,10 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
             <End Role="TblVendedores" EntitySet="TblVendedores" />
             <End Role="TblParametrosComisiones" EntitySet="TblParametrosComisiones" />
           </AssociationSet>
+          <AssociationSet Name="FK_TblParametrosContabilidadAdm_TblTransacciones" Association="Modelo.FK_TblParametrosContabilidadAdm_TblTransacciones">
+            <End Role="TblTransacciones" EntitySet="TblTransacciones" />
+            <End Role="TblParametrosContabilidadAdm" EntitySet="TblParametrosContabilidadAdm" />
+          </AssociationSet>
           <AssociationSet Name="FK_TblParametrosCorreo_TblTiposCorreo" Association="Modelo.FK_TblParametrosCorreo_TblTiposCorreo">
             <End Role="TblTiposCorreo" EntitySet="TblTiposCorreo" />
             <End Role="TblParametrosCorreo" EntitySet="TblParametrosCorreo" />
@@ -16651,6 +16681,10 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
             <End Role="TblPuesto" EntitySet="TblPuesto" />
             <End Role="TblTurnoLaboradoPeriodo" EntitySet="TblTurnoLaboradoPeriodo" />
           </AssociationSet>
+          <AssociationSet Name="FK_TblRecaudos_TblTransacciones" Association="Modelo.FK_TblRecaudos_TblTransacciones">
+            <End Role="TblTransacciones" EntitySet="TblTransacciones" />
+            <End Role="TblRecaudos" EntitySet="TblRecaudos" />
+          </AssociationSet>
           <AssociationSet Name="FK_TblReferencias_TblReferenciaLinea" Association="Modelo.FK_TblReferencias_TblReferenciaLinea">
             <End Role="TblReferenciaLinea" EntitySet="TblReferenciaLinea" />
             <End Role="TblReferencias" EntitySet="TblReferencias" />
@@ -16674,6 +16708,14 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <AssociationSet Name="FK_TblResponsabilidadesTerceros_TblTerceros" Association="Modelo.FK_TblResponsabilidadesTerceros_TblTerceros">
             <End Role="TblTerceros" EntitySet="TblTerceros" />
             <End Role="TblResponsabilidadesTerceros" EntitySet="TblResponsabilidadesTerceros" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TblRetRegimen_TblTransacciones" Association="Modelo.FK_TblRetRegimen_TblTransacciones">
+            <End Role="TblTransacciones" EntitySet="TblTransacciones" />
+            <End Role="TblRetRegimen" EntitySet="TblRetRegimen" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TblSaldoPedidos_TblTransacciones" Association="Modelo.FK_TblSaldoPedidos_TblTransacciones">
+            <End Role="TblTransacciones" EntitySet="TblTransacciones" />
+            <End Role="TblSaldoPedidos" EntitySet="TblSaldoPedidos" />
           </AssociationSet>
           <AssociationSet Name="FK_TblTerceros_TblSectores" Association="Modelo.FK_TblTerceros_TblSectores">
             <End Role="TblSectores" EntitySet="TblSectores" />
@@ -16723,6 +16765,18 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
             <End Role="TblTiposAnalisis" EntitySet="TblTiposAnalisis" />
             <End Role="TblTiposCalificacionAnalisis" EntitySet="TblTiposCalificacionAnalisis" />
           </AssociationSet>
+          <AssociationSet Name="FK_TblTransaccionesCaja_TblTransacciones" Association="Modelo.FK_TblTransaccionesCaja_TblTransacciones">
+            <End Role="TblTransacciones" EntitySet="TblTransacciones" />
+            <End Role="TblTransaccionesCaja" EntitySet="TblTransaccionesCaja" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TblTransaccionesRestriccion_TblTransacciones" Association="Modelo.FK_TblTransaccionesRestriccion_TblTransacciones">
+            <End Role="TblTransacciones" EntitySet="TblTransacciones" />
+            <End Role="TblTransaccionesRestriccion" EntitySet="TblTransaccionesRestriccion" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TblTransaccionUsuario_TblTransacciones" Association="Modelo.FK_TblTransaccionUsuario_TblTransacciones">
+            <End Role="TblTransacciones" EntitySet="TblTransacciones" />
+            <End Role="TblTransaccionUsuario" EntitySet="TblTransaccionUsuario" />
+          </AssociationSet>
           <AssociationSet Name="FK_TblUsuariosCaja_TblUsuarios" Association="Modelo.FK_TblUsuariosCaja_TblUsuarios">
             <End Role="TblUsuarios" EntitySet="TblUsuarios" />
             <End Role="TblUsuariosCaja" EntitySet="TblUsuariosCaja" />
@@ -16756,52 +16810,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
             <End Role="TblVinculados" EntitySet="TblVinculados" />
           </AssociationSet>
           <EntitySet Name="QrySaldoPedidos" EntityType="Modelo.QrySaldoPedidos" />
-          <EntitySet Name="TblCajas" EntityType="Modelo.TblCajas" />
-          <EntitySet Name="TblTransacciones" EntityType="Modelo.TblTransacciones" />
-          <AssociationSet Name="FK_TblMovimientosCaja_TblCajas" Association="Modelo.FK_TblMovimientosCaja_TblCajas">
-            <End Role="TblCajas" EntitySet="TblCajas" />
-            <End Role="TblMovimientosCaja" EntitySet="TblMovimientosCaja" />
-          </AssociationSet>
-          <AssociationSet Name="FK_TblDocPagos_TblTransacciones" Association="Modelo.FK_TblDocPagos_TblTransacciones">
-            <End Role="TblTransacciones" EntitySet="TblTransacciones" />
-            <End Role="TblDocPagos" EntitySet="TblDocPagos" />
-          </AssociationSet>
-          <AssociationSet Name="FK_TblDocumentos_TblTransacciones" Association="Modelo.FK_TblDocumentos_TblTransacciones">
-            <End Role="TblTransacciones" EntitySet="TblTransacciones" />
-            <End Role="TblDocumentos" EntitySet="TblDocumentos" />
-          </AssociationSet>
-          <AssociationSet Name="FK_TblFormatosTransaccion_TblTransacciones" Association="Modelo.FK_TblFormatosTransaccion_TblTransacciones">
-            <End Role="TblTransacciones" EntitySet="TblTransacciones" />
-            <End Role="TblFormatosTransaccion" EntitySet="TblFormatosTransaccion" />
-          </AssociationSet>
-          <AssociationSet Name="FK_TblParametrosContabilidadAdm_TblTransacciones" Association="Modelo.FK_TblParametrosContabilidadAdm_TblTransacciones">
-            <End Role="TblTransacciones" EntitySet="TblTransacciones" />
-            <End Role="TblParametrosContabilidadAdm" EntitySet="TblParametrosContabilidadAdm" />
-          </AssociationSet>
-          <AssociationSet Name="FK_TblRecaudos_TblTransacciones" Association="Modelo.FK_TblRecaudos_TblTransacciones">
-            <End Role="TblTransacciones" EntitySet="TblTransacciones" />
-            <End Role="TblRecaudos" EntitySet="TblRecaudos" />
-          </AssociationSet>
-          <AssociationSet Name="FK_TblRetRegimen_TblTransacciones" Association="Modelo.FK_TblRetRegimen_TblTransacciones">
-            <End Role="TblTransacciones" EntitySet="TblTransacciones" />
-            <End Role="TblRetRegimen" EntitySet="TblRetRegimen" />
-          </AssociationSet>
-          <AssociationSet Name="FK_TblSaldoPedidos_TblTransacciones" Association="Modelo.FK_TblSaldoPedidos_TblTransacciones">
-            <End Role="TblTransacciones" EntitySet="TblTransacciones" />
-            <End Role="TblSaldoPedidos" EntitySet="TblSaldoPedidos" />
-          </AssociationSet>
-          <AssociationSet Name="FK_TblTransaccionesCaja_TblTransacciones" Association="Modelo.FK_TblTransaccionesCaja_TblTransacciones">
-            <End Role="TblTransacciones" EntitySet="TblTransacciones" />
-            <End Role="TblTransaccionesCaja" EntitySet="TblTransaccionesCaja" />
-          </AssociationSet>
-          <AssociationSet Name="FK_TblTransaccionesRestriccion_TblTransacciones" Association="Modelo.FK_TblTransaccionesRestriccion_TblTransacciones">
-            <End Role="TblTransacciones" EntitySet="TblTransacciones" />
-            <End Role="TblTransaccionesRestriccion" EntitySet="TblTransaccionesRestriccion" />
-          </AssociationSet>
-          <AssociationSet Name="FK_TblTransaccionUsuario_TblTransacciones" Association="Modelo.FK_TblTransaccionUsuario_TblTransacciones">
-            <End Role="TblTransacciones" EntitySet="TblTransacciones" />
-            <End Role="TblTransaccionUsuario" EntitySet="TblTransaccionUsuario" />
-          </AssociationSet>
           </EntityContainer>
         <ComplexType Name="uspGetEmployeesTest2_Result">
           <Property Type="String" Name="strpapellido" Nullable="true" MaxLength="50" />
@@ -17330,6 +17338,37 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <NavigationProperty Name="TblDocumentos" Relationship="Modelo.FK_TblDocumentos_TblBodegas" FromRole="TblBodegas" ToRole="TblDocumentos" />
           <NavigationProperty Name="TblFisico" Relationship="Modelo.FK_TblFisico_TblBodegas" FromRole="TblBodegas" ToRole="TblFisico" />
           <NavigationProperty Name="TblMaximoMinimo" Relationship="Modelo.FK_TblMaximoMinimo_TblBodegas" FromRole="TblBodegas" ToRole="TblMaximoMinimo" />
+        </EntityType>
+        <EntityType Name="TblCajas">
+          <Key>
+            <PropertyRef Name="StrIdCaja" />
+          </Key>
+          <Property Name="StrIdCaja" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrDescripcion" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntActiva" Type="Boolean" />
+          <Property Name="IntEstado" Type="Boolean" />
+          <Property Name="IntActivaTope" Type="Boolean" />
+          <Property Name="IntValorTope" Type="Decimal" Nullable="false" Precision="18" Scale="0" />
+          <Property Name="IntBase" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
+          <Property Name="IntVentas" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
+          <Property Name="IntRecaudos" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
+          <Property Name="IntRetiros" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
+          <Property Name="IntSaldo" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
+          <Property Name="DatFechaA" Type="DateTime" Precision="3" />
+          <Property Name="StrIdUsuarioA" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="DatFechaC" Type="DateTime" Precision="3" />
+          <Property Name="StrIdUsuarioC" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntEstado2" Type="Boolean" />
+          <Property Name="StrIdUsuarioO" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Intturno" Type="Int32" />
+          <Property Name="DatFechaO" Type="DateTime" Precision="3" />
+          <Property Name="IntPermiteCierreSaldo" Type="Int16" Nullable="false" />
+          <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
+          <Property Name="IntTopeRetiro" Type="Decimal" Nullable="false" Precision="18" Scale="0" />
+          <Property Name="StrPlacaCaja" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrUbicacionCaja" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrTipoCaja" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="TblMovimientosCaja" Relationship="Modelo.FK_TblMovimientosCaja_TblCajas" FromRole="TblCajas" ToRole="TblMovimientosCaja" />
         </EntityType>
         <EntityType Name="TblCalendarioAdm">
           <Key>
@@ -18218,7 +18257,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <Property Name="IntEnvio" Type="Int32" Nullable="false" />
           <Property Name="StrTercero" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="StrMail" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="false" />
-          <Property Name="StrAsunto" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrAsunto" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
           <Property Name="StrAdjunto" Type="String" MaxLength="2000" FixedLength="false" Unicode="false" />
           <Property Name="StrEstacion" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="IntAplicativo" Type="Int32" Nullable="false" />
@@ -18485,6 +18524,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <Property Name="IntNaturaleza" Type="Int32" Nullable="false" />
           <Property Name="StrDetalle" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
           <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
+          <Property Name="IntVrRIca" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
           <NavigationProperty Name="TblCCosto" Relationship="Modelo.FK_TblDetalleDocumentosGastos_TblCCosto" FromRole="TblDetalleDocumentosGastos" ToRole="TblCCosto" />
           <NavigationProperty Name="TblDocumentos" Relationship="Modelo.FK_TblDetalleDocumentosGastos_TblDocumentos" FromRole="TblDetalleDocumentosGastos" ToRole="TblDocumentos" />
           <NavigationProperty Name="TblPlanContableNIIF" Relationship="Modelo.FK_TblDetalleDocumentosGastos_TblPlanContableNIIF" FromRole="TblDetalleDocumentosGastos" ToRole="TblPlanContableNIIF" />
@@ -18835,9 +18875,9 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <NavigationProperty Name="TblDetallePagos" Relationship="Modelo.FK_TblDetallePagos_TblDocPagos" FromRole="TblDocPagos" ToRole="TblDetallePagos" />
           <NavigationProperty Name="TblDocParametro1" Relationship="Modelo.FK_TblDocPagos_TblDocParametro1" FromRole="TblDocPagos" ToRole="TblDocParametro1" />
           <NavigationProperty Name="TblTerceros" Relationship="Modelo.FK_TblDocPagos_TblTerceros" FromRole="TblDocPagos" ToRole="TblTerceros" />
+          <NavigationProperty Name="TblTransacciones" Relationship="Modelo.FK_TblDocPagos_TblTransacciones" FromRole="TblDocPagos" ToRole="TblTransacciones" />
           <NavigationProperty Name="TblVendedores" Relationship="Modelo.FK_TblDocPagos_TblVendedores" FromRole="TblDocPagos" ToRole="TblVendedores" />
           <NavigationProperty Name="TblForPagos" Relationship="Modelo.FK_TblForPagos_TblDocPagos" FromRole="TblDocPagos" ToRole="TblForPagos" />
-          <NavigationProperty Name="TblTransacciones" Relationship="Modelo.FK_TblDocPagos_TblTransacciones" FromRole="TblDocPagos" ToRole="TblTransacciones" />
         </EntityType>
         <EntityType Name="TblDocParametro1">
           <Key>
@@ -18967,6 +19007,8 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <Property Name="IntSincronizado" Type="Int16" Nullable="false" />
           <Property Name="StrMsjSincronizado" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
           <Property Name="IntDependenciaAux" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrTranCostos" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrDocCostos" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
           <NavigationProperty Name="TblBodegas" Relationship="Modelo.FK_TblDocumentos_TblBodegas" FromRole="TblDocumentos" ToRole="TblBodegas" />
           <NavigationProperty Name="TblCalendarioAdm" Relationship="Modelo.FK_TblDocumentos_TblCalendarioAdm" FromRole="TblDocumentos" ToRole="TblCalendarioAdm" />
           <NavigationProperty Name="TblCartera" Relationship="Modelo.FK_TblCartera_TblDocumentos" FromRole="TblDocumentos" ToRole="TblCartera" />
@@ -18988,6 +19030,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <NavigationProperty Name="TblSucursales" Relationship="Modelo.FK_TblDocumentos_TblSucursales" FromRole="TblDocumentos" ToRole="TblSucursales" />
           <NavigationProperty Name="TblTerceros" Relationship="Modelo.FK_TblDocumentos_TblTerceros" FromRole="TblDocumentos" ToRole="TblTerceros" />
           <NavigationProperty Name="TblTiposEvento" Relationship="Modelo.FK_TblDocumentos_TblTiposEvento" FromRole="TblDocumentos" ToRole="TblTiposEvento" />
+          <NavigationProperty Name="TblTransacciones" Relationship="Modelo.FK_TblDocumentos_TblTransacciones" FromRole="TblDocumentos" ToRole="TblTransacciones" />
           <NavigationProperty Name="TblTransportadores" Relationship="Modelo.FK_TblDocumentos_TblTransportadores" FromRole="TblDocumentos" ToRole="TblTransportadores" />
           <NavigationProperty Name="TblVendedores" Relationship="Modelo.FK_TblDocumentos_TblVendedores" FromRole="TblDocumentos" ToRole="TblVendedores" />
           <NavigationProperty Name="TblDocumentosAdquiriente" Relationship="Modelo.FK_TblDocumentosAdquiriente_TblDocumentos" FromRole="TblDocumentos" ToRole="TblDocumentosAdquiriente" />
@@ -18995,7 +19038,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <NavigationProperty Name="TblDocumentosPago" Relationship="Modelo.FK_TblDocumentosPago_TblDocumentos" FromRole="TblDocumentos" ToRole="TblDocumentosPago" />
           <NavigationProperty Name="TblExtensionesDian" Relationship="Modelo.FK_TblExtensionesDian_TblDocumentos" FromRole="TblDocumentos" ToRole="TblExtensionesDian" />
           <NavigationProperty Name="TblFacturaE" Relationship="Modelo.FK_TblFacturaE_TblDocumentos" FromRole="TblDocumentos" ToRole="TblFacturaE" />
-          <NavigationProperty Name="TblTransacciones" Relationship="Modelo.FK_TblDocumentos_TblTransacciones" FromRole="TblDocumentos" ToRole="TblTransacciones" />
         </EntityType>
         <EntityType Name="TblDocumentosAdquiriente">
           <Key>
@@ -20074,6 +20116,9 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <Property Name="bitEliminaAuditoria" Type="Boolean" Nullable="false" />
           <Property Name="IntMesesEliminacionAu" Type="Int16" Nullable="false" />
           <Property Name="IntCostoSaldoNegativo" Type="Boolean" Nullable="false" />
+          <Property Name="TblCptoCambioMonedaCred" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntCostoBodega" Type="Int16" Nullable="false" />
+          <Property Name="IntReteIcaDetalle" Type="Int16" Nullable="false" />
           <NavigationProperty Name="TblEmpresasCamposFormato" Relationship="Modelo.FK_TblEmpresasCamposFormato_TblEmpresas" FromRole="TblEmpresas" ToRole="TblEmpresasCamposFormato" />
           <NavigationProperty Name="TblFisico" Relationship="Modelo.FK_TblFisico_TblEmpresas" FromRole="TblEmpresas" ToRole="TblFisico" />
           <NavigationProperty Name="TblParametrosContraseña" Relationship="Modelo.FK_TblParametrosContraseña_TblEmpresas" FromRole="TblEmpresas" ToRole="TblParametrosContraseña" />
@@ -20082,7 +20127,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <NavigationProperty Name="TblRetRegimen" Relationship="Modelo.FK_TblRetRegimen_TblEmpresas" FromRole="TblEmpresas" ToRole="TblRetRegimen" />
           <NavigationProperty Name="TblSaldosBancos" Relationship="Modelo.FK_TblSaldosBancos_TblEmpresas" FromRole="TblEmpresas" ToRole="TblSaldosBancos" />
           <NavigationProperty Name="TblVariablesDetalle" Relationship="Modelo.FK_TblVariablesDetalle_TblEmpresas" FromRole="TblEmpresas" ToRole="TblVariablesDetalle" />
-          <Property Name="TblCptoCambioMonedaCred" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
         </EntityType>
         <EntityType Name="TblEmpresasCamposFormato">
           <Key>
@@ -21702,9 +21746,9 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <Property Name="IntIdRegistroCaja" Type="Int32" Nullable="false" />
           <Property Name="StrIdCaja" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="DatFechaA" Type="DateTime" Precision="3" />
-          <Property Name="StrIdUsuarioA" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="StrIdUsuarioA" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="DatFechaC" Type="DateTime" Precision="3" />
-          <Property Name="StrIdUsuarioC" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="StrIdUsuarioC" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="IntBase" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
           <Property Name="IntVentas" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
           <Property Name="IntRecaudos" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
@@ -21712,8 +21756,8 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <Property Name="IntSaldo" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
           <Property Name="IntEstado" Type="Boolean" />
           <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
-          <NavigationProperty Name="TblDetalleMovCaja" Relationship="Modelo.FK_TblDetalleMovCaja_TblMovimientosCaja" FromRole="TblMovimientosCaja" ToRole="TblDetalleMovCaja" />
           <NavigationProperty Name="TblCajas" Relationship="Modelo.FK_TblMovimientosCaja_TblCajas" FromRole="TblMovimientosCaja" ToRole="TblCajas" />
+          <NavigationProperty Name="TblDetalleMovCaja" Relationship="Modelo.FK_TblDetalleMovCaja_TblMovimientosCaja" FromRole="TblMovimientosCaja" ToRole="TblDetalleMovCaja" />
         </EntityType>
         <EntityType Name="TblNetos">
           <Key>
@@ -22217,7 +22261,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           </Key>
           <Property Name="IdOportunidad" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="Empresa" Type="Int32" />
-          <Property Name="Nombre" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Nombre" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
           <Property Name="Direccion" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
           <Property Name="Telefono" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="StrCelular" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
@@ -23973,6 +24017,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <Property Name="IntVinculado" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="IntValorContrato" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
           <Property Name="StrVendedorExterno" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntListaPrecio" Type="Int32" Nullable="false" />
           <NavigationProperty Name="TblReferencias" Relationship="Modelo.FK_TblReferenciasTercero_TblReferencias" FromRole="TblReferenciasTercero" ToRole="TblReferencias" />
           <NavigationProperty Name="TblTerceros" Relationship="Modelo.FK_TblReferenciasTercero_TblTerceros" FromRole="TblReferenciasTercero" ToRole="TblTerceros" />
         </EntityType>
@@ -24662,6 +24707,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
           <Property Name="StrLineaNegocio" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="IntNoBloqueaxCupo" Type="Int16" Nullable="false" />
+          <Property Name="IntImpuestoSaludable" Type="Int16" Nullable="false" />
           <NavigationProperty Name="TblActividadEco" Relationship="Modelo.FK_TblTerceros_TblActividadEco" FromRole="TblTerceros" ToRole="TblActividadEco" />
           <NavigationProperty Name="TblActividadEcoTercero" Relationship="Modelo.FK_TblActividadEcoTercero_TblTerceros" FromRole="TblTerceros" ToRole="TblActividadEcoTercero" />
           <NavigationProperty Name="TblAplicativosServidores" Relationship="Modelo.FK_TblAplicativosServidores_TblTerceros" FromRole="TblTerceros" ToRole="TblAplicativosServidores" />
@@ -25038,6 +25084,375 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
           <NavigationProperty Name="TblTerceros" Relationship="Modelo.FK_TblTerceros_TblTiposTercero" FromRole="TblTiposTercero" ToRole="TblTerceros" />
         </EntityType>
+        <EntityType Name="TblTransacciones">
+          <Key>
+            <PropertyRef Name="IntEmpresa" />
+            <PropertyRef Name="IntIdTransaccion" />
+          </Key>
+          <Property Name="IntEmpresa" Type="Int16" Nullable="false" />
+          <Property Name="IntIdTransaccion" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrDescripcion" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntTipoTransaccion" Type="Int16" Nullable="false" />
+          <Property Name="IntOperacionDoc" Type="Int32" Nullable="false" />
+          <Property Name="IntFacturaE" Type="Int16" Nullable="false" />
+          <Property Name="IntFactura" Type="Int16" Nullable="false" />
+          <Property Name="IntPuntoVenta" Type="Int16" Nullable="false" />
+          <Property Name="IntTipoDocumentoElectronico" Type="Int16" Nullable="false" />
+          <Property Name="IntPagoF3" Type="Int16" Nullable="false" />
+          <Property Name="IntIva" Type="Int32" Nullable="false" />
+          <Property Name="IntIvaIncluido" Type="Int16" Nullable="false" />
+          <Property Name="IntIvaMonofasico" Type="Int16" Nullable="false" />
+          <Property Name="IntManImpuesto1" Type="Int16" Nullable="false" />
+          <Property Name="IntBaseReteFteXTercero" Type="Int16" Nullable="false" />
+          <Property Name="IntBaseReteIvaXTercero" Type="Int16" Nullable="false" />
+          <Property Name="IntBaseReteCreeAIU" Type="Int16" Nullable="false" />
+          <Property Name="IntActividadCreetercero" Type="Int16" Nullable="false" />
+          <Property Name="IntPrecioUnitario" Type="Int16" Nullable="false" />
+          <Property Name="IntCxC" Type="Int16" Nullable="false" />
+          <Property Name="IntCxP" Type="Int16" Nullable="false" />
+          <Property Name="IntRevCartera" Type="Int16" Nullable="false" />
+          <Property Name="IntCarteraOtroPeriodo" Type="Int16" Nullable="false" />
+          <Property Name="IntSoloNeto" Type="Int32" Nullable="false" />
+          <Property Name="IntManCuotas" Type="Int16" Nullable="false" />
+          <Property Name="IntIntervaloCuotas" Type="Int16" Nullable="false" />
+          <Property Name="IntManInteres" Type="Int32" Nullable="false" />
+          <Property Name="IntCapPorIntereses" Type="Int32" Nullable="false" />
+          <Property Name="IntCapCartera" Type="Int16" Nullable="false" />
+          <Property Name="IntDefaultCartera" Type="Int16" Nullable="false" />
+          <Property Name="IntDctoRef" Type="Int16" Nullable="false" />
+          <Property Name="IntValidaDocRef" Type="Int16" Nullable="false" />
+          <Property Name="IntBodega" Type="Int16" Nullable="false" />
+          <Property Name="IntBodegaDestino" Type="Int16" Nullable="false" />
+          <Property Name="IntBodegaAux" Type="Int16" Nullable="false" />
+          <Property Name="IntVendedor" Type="Int16" Nullable="false" />
+          <Property Name="IntVendedorUsuario" Type="Int16" Nullable="false" />
+          <Property Name="IntPedido" Type="Int32" Nullable="false" />
+          <Property Name="IntGestionPedidos" Type="Int32" Nullable="false" />
+          <Property Name="IntVinculado" Type="Int16" Nullable="false" />
+          <Property Name="IntImagenes" Type="Int16" Nullable="false" />
+          <Property Name="IntCasos" Type="Int16" />
+          <Property Name="IntResumen" Type="Int16" Nullable="false" />
+          <Property Name="IntValidaEstado" Type="Int16" Nullable="false" />
+          <Property Name="IntImpresionLote" Type="Int16" Nullable="false" />
+          <Property Name="IntEmailAuto" Type="Int16" Nullable="false" />
+          <Property Name="IntEmailDependencia" Type="Int16" Nullable="false" />
+          <Property Name="IntParametro1" Type="Int16" />
+          <Property Name="IntOpControlReferencia" Type="Int16" />
+          <Property Name="IntControlReferencia" Type="Int32" Nullable="false" />
+          <Property Name="IntPagos" Type="Int16" />
+          <Property Name="IntForPagoDIAN" Type="Int16" />
+          <Property Name="IntConceptoDocAdicional" Type="Int16" />
+          <Property Name="IntGratis" Type="Int16" />
+          <Property Name="IntVlrBaseImpto" Type="Int16" />
+          <Property Name="IntTalla" Type="Int16" />
+          <Property Name="IntColor" Type="Int16" />
+          <Property Name="IntLote" Type="Int16" />
+          <Property Name="IntManReferencia" Type="Int16" Nullable="false" />
+          <Property Name="StrTextoReferencia" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntValReferencia" Type="Int16" Nullable="false" />
+          <Property Name="IntCapturaTotal" Type="Int16" Nullable="false" />
+          <Property Name="IntAjuste" Type="Int16" Nullable="false" />
+          <Property Name="IntAjusteValor" Type="Int16" Nullable="false" />
+          <Property Name="IntDescuento" Type="Int16" Nullable="false" />
+          <Property Name="IntCampoProdDet" Type="Int16" Nullable="false" />
+          <Property Name="IntBaseImptoDet" Type="Int16" Nullable="false" />
+          <Property Name="IntCapturaDescuento" Type="Int16" Nullable="false" />
+          <Property Name="IntCapPorDescuento" Type="Int16" Nullable="false" />
+          <Property Name="IntDescuentoPrioridad1" Type="Int16" Nullable="false" />
+          <Property Name="IntDescuentoPrioridad2" Type="Int16" Nullable="false" />
+          <Property Name="IntDescuentoPrioridad3" Type="Int16" Nullable="false" />
+          <Property Name="IntDescMaxPrioridad1" Type="Int16" Nullable="false" />
+          <Property Name="IntDescMaxPrioridad2" Type="Int16" Nullable="false" />
+          <Property Name="IntDescMaxPrioridad3" Type="Int16" Nullable="false" />
+          <Property Name="IntDescMaxPrioridad4" Type="Int16" Nullable="false" />
+          <Property Name="IntDescuentoAplicacion" Type="Int16" Nullable="false" />
+          <Property Name="IntValidaPorDescuento" Type="Int16" Nullable="false" />
+          <Property Name="IntDescuentoFin" Type="Int16" Nullable="false" />
+          <Property Name="IntDescuentoFinProd" Type="Int16" />
+          <Property Name="IntTipoCosteo" Type="Int16" Nullable="false" />
+          <Property Name="IntMuestraCosto" Type="Int16" Nullable="false" />
+          <Property Name="IntMuestraExistencias" Type="Int16" Nullable="false" />
+          <Property Name="IntCapturaCosto" Type="Int16" Nullable="false" />
+          <Property Name="IntIvaenCosto" Type="Int16" Nullable="false" />
+          <Property Name="IntMuestra" Type="Int16" Nullable="false" />
+          <Property Name="StrPrefijo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrResolucion" Type="String" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Name="DatFechaAprob" Type="DateTime" Precision="3" />
+          <Property Name="DatFechaResol" Type="DateTime" Precision="3" />
+          <Property Name="DatFechaIniResol" Type="DateTime" Precision="3" />
+          <Property Name="IntDocI" Type="Int32" Nullable="false" />
+          <Property Name="IntDocF" Type="Int32" Nullable="false" />
+          <Property Name="StrNumResolucion" Type="String" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Name="StrIdSetDian" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrClaveTecnicaDIAN" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+          <Property Name="IntControlRangos" Type="Int16" Nullable="false" />
+          <Property Name="IntAvisoRango" Type="Int32" Nullable="false" />
+          <Property Name="IntAvisoRangoDias" Type="Int32" Nullable="false" />
+          <Property Name="IntMandatario" Type="Int16" Nullable="false" />
+          <Property Name="IntManejaAnexos" Type="Int16" Nullable="false" />
+          <Property Name="IntVersionFe" Type="Int16" Nullable="false" />
+          <Property Name="IntEstadoFacturaE" Type="Int16" Nullable="false" />
+          <Property Name="IntDocRefDian" Type="Int16" />
+          <Property Name="InDespatchReference" Type="Int16" />
+          <Property Name="IntAdditionalReference" Type="Int16" />
+          <Property Name="IntFechaAdditionalReference" Type="Int16" />
+          <Property Name="IntReceiptDocument" Type="Int16" />
+          <Property Name="IntAgrupaDetalle" Type="Int16" Nullable="false" />
+          <Property Name="StrObservaciones" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="IntObservacionTercero" Type="Int32" Nullable="false" />
+          <Property Name="IntManConsecutivo" Type="Int16" Nullable="false" />
+          <Property Name="IntControlCambios" Type="Int16" Nullable="false" />
+          <Property Name="IntManLista" Type="Int16" Nullable="false" />
+          <Property Name="IntCantidadUno" Type="Int16" Nullable="false" />
+          <Property Name="IntCantidadMinima" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
+          <Property Name="IntMuestraCantidad" Type="Int16" Nullable="false" />
+          <Property Name="IntManFactor" Type="Int16" Nullable="false" />
+          <Property Name="IntCalculoFactor" Type="Int16" Nullable="false" />
+          <Property Name="StrFactorTexto" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntNoCantidadFactor" Type="Int16" Nullable="false" />
+          <Property Name="IntFactorFactor" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
+          <Property Name="IntTotalCantidadXFactor" Type="Int16" Nullable="false" />
+          <Property Name="IntValidaCantidadFactor" Type="Int16" Nullable="false" />
+          <Property Name="IntAsignaFactor" Type="Int32" Nullable="false" />
+          <Property Name="IntControlExistencias" Type="Int32" Nullable="false" />
+          <Property Name="IntManEvento" Type="Int16" Nullable="false" />
+          <Property Name="IntManSerie" Type="Int16" Nullable="false" />
+          <Property Name="IntIncrementaSerie" Type="Int16" Nullable="false" />
+          <Property Name="IntManSerie1" Type="Int16" Nullable="false" />
+          <Property Name="IntManSerie2" Type="Int16" Nullable="false" />
+          <Property Name="IntManSerie3" Type="Int16" Nullable="false" />
+          <Property Name="IntManDocRefD" Type="Int16" Nullable="false" />
+          <Property Name="IntManEnsamble" Type="Int16" Nullable="false" />
+          <Property Name="IntTrEnsamble" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntTipoEnsamble" Type="Int16" Nullable="false" />
+          <Property Name="IntEnsamblexBodega" Type="Int16" Nullable="false" />
+          <Property Name="IntManMenudeo" Type="Int16" Nullable="false" />
+          <Property Name="IntPermiteAjuste" Type="Int16" Nullable="false" />
+          <Property Name="IntTransaccionPedido" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntTipoComprobante" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntVisible" Type="Int16" Nullable="false" />
+          <Property Name="IntProductoProduccion" Type="Int16" Nullable="false" />
+          <Property Name="IntCantidadProduccion" Type="Int32" Nullable="false" />
+          <Property Name="IntVrUnitarioProduccion" Type="Int32" Nullable="false" />
+          <Property Name="IntPermitePago" Type="Int16" Nullable="false" />
+          <Property Name="IntTipoReciboPago" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrConceptoPago" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrTipoCarteraDiferencia" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntBloqueaPagoNoTercero" Type="Int16" Nullable="false" />
+          <Property Name="IntIncluyeProductoEnsamble" Type="Int16" Nullable="false" />
+          <Property Name="IntActualizaIvaIncluido" Type="Int16" Nullable="false" />
+          <Property Name="IntActualizaConsecutivo" Type="Int32" Nullable="false" />
+          <Property Name="IntPlazoDoc" Type="Int32" Nullable="false" />
+          <Property Name="IntTotalesManual" Type="Int16" Nullable="false" />
+          <Property Name="IntTipoPedido" Type="Int16" Nullable="false" />
+          <Property Name="IntCausacion" Type="Int16" Nullable="false" />
+          <Property Name="IntTerceroRfcia" Type="Int16" Nullable="false" />
+          <Property Name="StrNombreTerceroRef" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrTipoTerceroRef" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntBasesTerceroReferencia" Type="Int16" Nullable="false" />
+          <Property Name="IntGenDocumento" Type="Int16" Nullable="false" />
+          <Property Name="IntGenDocumentoCar" Type="Int16" Nullable="false" />
+          <Property Name="IntTransaccionGenDocumento" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntPorcentajeGen" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
+          <Property Name="IntDocumentoAuxTerceroAux" Type="Int32" Nullable="false" />
+          <Property Name="StrMonedaDocAux" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntFecha1" Type="Int16" Nullable="false" />
+          <Property Name="IntFecha2" Type="Int16" Nullable="false" />
+          <Property Name="IntFormatoFecha" Type="Int32" Nullable="false" />
+          <Property Name="IntManReferencia2" Type="Int16" Nullable="false" />
+          <Property Name="StrTextoReferencia2" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntManReferencia3" Type="Int16" Nullable="false" />
+          <Property Name="StrTextoReferencia3" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntReferenciaDatosLote" Type="Int16" Nullable="false" />
+          <Property Name="IntSmartPdfAdjunto" Type="Int16" Nullable="false" />
+          <Property Name="StrCampania" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntFletes" Type="Int16" Nullable="false" />
+          <Property Name="IntFleteNoBases" Type="Int16" Nullable="false" />
+          <Property Name="IntFleteXCiudad" Type="Int16" Nullable="false" />
+          <Property Name="IntManejaPuntos" Type="Int16" Nullable="false" />
+          <Property Name="DatVencePuntos" Type="DateTime" Precision="0" />
+          <Property Name="IntMuestraTexto1" Type="Int32" Nullable="false" />
+          <Property Name="IntAnchoRef1" Type="Int16" Nullable="false" />
+          <Property Name="IntUtilidad" Type="Int32" Nullable="false" />
+          <Property Name="IntCapturaEncabezado" Type="Int16" Nullable="false" />
+          <Property Name="IntManClase" Type="Int16" Nullable="false" />
+          <Property Name="IntLocalEnc" Type="Int16" Nullable="false" />
+          <Property Name="IntInicial" Type="Int32" Nullable="false" />
+          <Property Name="StrBodegaDef" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrBodegaDDef" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrTerceroDef" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrClaseDef" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrFPAnticiposDef" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrCCostoDef" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrSubCCostoDef" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrSucursalesDef" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrTransaccionDef" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrFormaDePagoDef" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrConceptoDocAdicionalDef" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrTipoCarteraDef" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntFinal" Type="Int32" Nullable="false" />
+          <Property Name="IntDiferencia" Type="Int32" Nullable="false" />
+          <Property Name="IntValidaPrecio1" Type="Int16" Nullable="false" />
+          <Property Name="IntManSucursal" Type="Int16" Nullable="false" />
+          <Property Name="IntManCCosto" Type="Int16" Nullable="false" />
+          <Property Name="IntManSubCCosto" Type="Int16" Nullable="false" />
+          <Property Name="IntContFecha" Type="Int16" Nullable="false" />
+          <Property Name="IntFechas" Type="Int16" Nullable="false" />
+          <Property Name="StrFecha1" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrFecha2" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrFecha3" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrFecha4" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrFechaDif" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntBloqueaPrecioMenorCosto" Type="Int16" Nullable="false" />
+          <Property Name="IntListaPreciosMinimo" Type="Int16" Nullable="false" />
+          <Property Name="IntCantidadHoras" Type="Int16" Nullable="false" />
+          <Property Name="IntTipoEvento" Type="Int16" Nullable="false" />
+          <Property Name="IntMoneda" Type="Int16" Nullable="false" />
+          <Property Name="IntCargarF8" Type="Int16" Nullable="false" />
+          <Property Name="IntCCostoDet" Type="Int16" Nullable="false" />
+          <Property Name="IntImportar" Type="Int16" Nullable="false" />
+          <Property Name="IntCostoAlImportar" Type="Int16" Nullable="false" />
+          <Property Name="IntManMoneda" Type="Int16" Nullable="false" />
+          <Property Name="IntSucursalDet" Type="Int16" Nullable="false" />
+          <Property Name="IntSubCCostoDet" Type="Int16" Nullable="false" />
+          <Property Name="IntVendedorDet" Type="Int16" Nullable="false" />
+          <Property Name="IntTerceroDet" Type="Int16" Nullable="false" />
+          <Property Name="IntVinculadoDet" Type="Int16" Nullable="false" />
+          <Property Name="IntAlfaRef2" Type="Int16" Nullable="false" />
+          <Property Name="IntAlfaRef3" Type="Int16" Nullable="false" />
+          <Property Name="IntCuadre" Type="Int32" Nullable="false" />
+          <Property Name="IntValParametro1" Type="Int16" Nullable="false" />
+          <Property Name="IntValParametro2" Type="Int16" Nullable="false" />
+          <Property Name="IntValParametro3" Type="Int16" Nullable="false" />
+          <Property Name="IntValParametro4" Type="Int16" Nullable="false" />
+          <Property Name="StrValParametro1" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrValParametro2" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrValParametro3" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrValParametro4" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntPorValParametro1" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
+          <Property Name="IntPorValParametro2" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
+          <Property Name="IntPorValParametro3" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
+          <Property Name="IntPorValParametro4" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
+          <Property Name="IntAplicaValParametro1" Type="Int16" />
+          <Property Name="IntAplicaValParametro2" Type="Int16" />
+          <Property Name="IntAplicaValParametro3" Type="Int16" />
+          <Property Name="IntAplicaValParametro4" Type="Int16" />
+          <Property Name="StrDescDianVal1" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrDescDianVal2" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrDescDianVal3" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrDescDianVal4" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntEditableValor1" Type="Int16" />
+          <Property Name="IntEditableValor2" Type="Int16" />
+          <Property Name="IntEditableValor3" Type="Int16" />
+          <Property Name="IntEditableValor4" Type="Int16" />
+          <Property Name="IntPorOrigen1" Type="Int32" Nullable="false" />
+          <Property Name="IntPorMaximo" Type="Int32" Nullable="false" />
+          <Property Name="IntSumValaTotal" Type="Int16" Nullable="false" />
+          <Property Name="IntAfectaCosto" Type="Int16" Nullable="false" />
+          <Property Name="IntControlFechaLote" Type="Int16" Nullable="false" />
+          <Property Name="IntMensajeMAx" Type="Int16" Nullable="false" />
+          <Property Name="IntMensajeMin" Type="Int16" Nullable="false" />
+          <Property Name="IntBloqueoFecha" Type="Int16" Nullable="false" />
+          <Property Name="IntControlPeriodo" Type="Int16" Nullable="false" />
+          <Property Name="IntBodegaDet" Type="Int16" Nullable="false" />
+          <Property Name="IntFormaPagoCap" Type="Int16" Nullable="false" />
+          <Property Name="IntManReferencia1" Type="Int16" Nullable="false" />
+          <Property Name="StrTextoReferencia1" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntAlfaRef1" Type="Int16" Nullable="false" />
+          <Property Name="IntCargaDescripcion1" Type="Int16" Nullable="false" />
+          <Property Name="IntFormatoFactura" Type="Int32" Nullable="false" />
+          <Property Name="IntFormato1" Type="Int16" Nullable="false" />
+          <Property Name="IntFormato2" Type="Int16" Nullable="false" />
+          <Property Name="IntImprimeCant0" Type="Int16" Nullable="false" />
+          <Property Name="StrPagoAbr" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="IntTipoPago" Type="Int32" Nullable="false" />
+          <Property Name="IntNit" Type="Int16" Nullable="false" />
+          <Property Name="IntTercero2Detalle" Type="Int16" Nullable="false" />
+          <Property Name="IntDetalle" Type="Int16" Nullable="false" />
+          <Property Name="IntMuestraCxcYCxp" Type="Int16" Nullable="false" />
+          <Property Name="IntMonedaPago" Type="Int16" Nullable="false" />
+          <Property Name="IntManCartera" Type="Int16" Nullable="false" />
+          <Property Name="IntBase" Type="Int16" Nullable="false" />
+          <Property Name="IntCuenta" Type="Int16" Nullable="false" />
+          <Property Name="IntComision" Type="Int16" Nullable="false" />
+          <Property Name="IntTerceroDefecto" Type="Int16" Nullable="false" />
+          <Property Name="IntAccion" Type="Int32" Nullable="false" />
+          <Property Name="IntTipoReciboAux" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntCambiar" Type="Int16" Nullable="false" />
+          <Property Name="IntBeneficiario" Type="Int16" Nullable="false" />
+          <Property Name="IntOrigenConceptoPago" Type="Int16" Nullable="false" />
+          <Property Name="IntDocRefF9" Type="Int16" Nullable="false" />
+          <Property Name="StrComprobante" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntCostoAgregado" Type="Int16" Nullable="false" />
+          <Property Name="IntValidaCantidad" Type="Int32" Nullable="false" />
+          <Property Name="IntUndMedida" Type="Int32" Nullable="false" />
+          <Property Name="IntCambiaVrUnitario" Type="Int16" />
+          <Property Name="IntRegrabaDoc" Type="Int16" />
+          <Property Name="IntValidaCosto" Type="Int32" Nullable="false" />
+          <Property Name="IntDecimalesDet" Type="Int16" Nullable="false" />
+          <Property Name="IntDecimalesCartera" Type="Int16" Nullable="false" />
+          <Property Name="IntDecimalesTotales" Type="Int16" Nullable="false" />
+          <Property Name="IntActPosVenta" Type="Int16" Nullable="false" />
+          <Property Name="IntManPresupuesto" Type="Int32" />
+          <Property Name="IntEstado" Type="Int16" Nullable="false" />
+          <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
+          <Property Name="IntPermitePedidoCero" Type="Int16" Nullable="false" />
+          <Property Name="IntBtnTerminar" Type="Int16" Nullable="false" />
+          <Property Name="IntManUbicacion" Type="Int16" Nullable="false" />
+          <Property Name="IntValorPagoPasarela" Type="Int16" Nullable="false" />
+          <Property Name="IntAccionGestionPedido" Type="Int16" Nullable="false" />
+          <Property Name="IntExtensionDIAN" Type="Int16" Nullable="false" />
+          <Property Name="IntCostoAValidar" Type="Int16" Nullable="false" />
+          <Property Name="IntCostoXEtapas" Type="Int16" Nullable="false" />
+          <Property Name="IntOrigenPrecioUnitario" Type="Int16" Nullable="false" />
+          <Property Name="StrTextoFormatoMovil" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="IntPosicionTextoFormatoMovil" Type="Boolean" Nullable="false" />
+          <Property Name="IntFormatoMovil" Type="Int16" Nullable="false" />
+          <Property Name="IntEnvioGratis" Type="Boolean" Nullable="false" />
+          <Property Name="IntPagoContraEntrega" Type="Boolean" Nullable="false" />
+          <Property Name="IntRecoleccionTienda" Type="Boolean" Nullable="false" />
+          <Property Name="IntPaqueteTienda" Type="Boolean" Nullable="false" />
+          <Property Name="IntManejaEnvio" Type="Boolean" Nullable="false" />
+          <Property Name="IntPlazoDesFinanciero" Type="Int16" Nullable="false" />
+          <Property Name="IntFormaPagoDian" Type="Int16" Nullable="false" />
+          <Property Name="IntSincronizaWS" Type="Boolean" Nullable="false" />
+          <Property Name="IntAlertaAnexos" Type="Int16" Nullable="false" />
+          <Property Name="IntEditAlertaCasos" Type="Int16" Nullable="false" />
+          <Property Name="IntEdadxFechaPago" Type="Int16" Nullable="false" />
+          <Property Name="IntActivoFijo" Type="Boolean" Nullable="false" />
+          <Property Name="IntControlUVT" Type="Int32" Nullable="false" />
+          <Property Name="IntAlertaDiferenciaPrecio" Type="Int16" Nullable="false" />
+          <Property Name="IntDependenciaTerceroAux" Type="Int16" Nullable="false" />
+          <Property Name="IntVendedorPorCaja" Type="Boolean" Nullable="false" />
+          <Property Name="IntCreaEncabezadoDoc" Type="Int16" Nullable="false" />
+          <Property Name="IntCantidadxFactor" Type="Int16" Nullable="false" />
+          <Property Name="IntImpPlastico" Type="Int16" Nullable="false" />
+          <Property Name="IntIngresoTicket" Type="Int16" Nullable="false" />
+          <Property Name="IntGestionPagos" Type="Int16" Nullable="false" />
+          <Property Name="IntControlDiasCartera" Type="Int16" Nullable="false" />
+          <Property Name="IntDiasBloqueoCartera" Type="Int16" Nullable="false" />
+          <Property Name="IntDiasXDependencia" Type="Int16" Nullable="false" />
+          <Property Name="IntLotexVencimiento" Type="Int16" Nullable="false" />
+          <Property Name="InrNoPermite0" Type="Int16" Nullable="false" />
+          <Property Name="IntManImpuesto2" Type="Int16" Nullable="false" />
+          <Property Name="IntNoPermite0" Type="Int16" Nullable="false" />
+          <Property Name="IntImpuesto2Costo" Type="Boolean" Nullable="false" />
+          <Property Name="IntOpcionEnvioDianPos" Type="Int32" Nullable="false" />
+          <Property Name="IntOpcionImpresion" Type="Int32" Nullable="false" />
+          <Property Name="IntValidaPrecioMaximo" Type="Int16" Nullable="false" />
+          <Property Name="IntListaPreciosMaximo" Type="Int16" Nullable="false" />
+          <Property Name="StrTerceroAuxDef" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="TblDocPagos" Relationship="Modelo.FK_TblDocPagos_TblTransacciones" FromRole="TblTransacciones" ToRole="TblDocPagos" />
+          <NavigationProperty Name="TblDocumentos" Relationship="Modelo.FK_TblDocumentos_TblTransacciones" FromRole="TblTransacciones" ToRole="TblDocumentos" />
+          <NavigationProperty Name="TblFormatosTransaccion" Relationship="Modelo.FK_TblFormatosTransaccion_TblTransacciones" FromRole="TblTransacciones" ToRole="TblFormatosTransaccion" />
+          <NavigationProperty Name="TblParametrosContabilidadAdm" Relationship="Modelo.FK_TblParametrosContabilidadAdm_TblTransacciones" FromRole="TblTransacciones" ToRole="TblParametrosContabilidadAdm" />
+          <NavigationProperty Name="TblRecaudos" Relationship="Modelo.FK_TblRecaudos_TblTransacciones" FromRole="TblTransacciones" ToRole="TblRecaudos" />
+          <NavigationProperty Name="TblRetRegimen" Relationship="Modelo.FK_TblRetRegimen_TblTransacciones" FromRole="TblTransacciones" ToRole="TblRetRegimen" />
+          <NavigationProperty Name="TblSaldoPedidos" Relationship="Modelo.FK_TblSaldoPedidos_TblTransacciones" FromRole="TblTransacciones" ToRole="TblSaldoPedidos" />
+          <NavigationProperty Name="TblTransaccionesCaja" Relationship="Modelo.FK_TblTransaccionesCaja_TblTransacciones" FromRole="TblTransacciones" ToRole="TblTransaccionesCaja" />
+          <NavigationProperty Name="TblTransaccionesRestriccion" Relationship="Modelo.FK_TblTransaccionesRestriccion_TblTransacciones" FromRole="TblTransacciones" ToRole="TblTransaccionesRestriccion" />
+          <NavigationProperty Name="TblTransaccionUsuario" Relationship="Modelo.FK_TblTransaccionUsuario_TblTransacciones" FromRole="TblTransacciones" ToRole="TblTransaccionUsuario" />
+        </EntityType>
         <EntityType Name="TblTransaccionesCaja">
           <Key>
             <PropertyRef Name="IntEmpresa" />
@@ -25366,6 +25781,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <Property Name="StrPinEstacionNo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="StrPinEstacionPo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="StrUsuarioDesconecta" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntUltAppAuth" Type="Int16" />
           <NavigationProperty Name="TblCitas" Relationship="Modelo.FK_TblCitas_TblUsuarios" FromRole="TblUsuarios" ToRole="TblCitas" />
           <NavigationProperty Name="TblEncCabeza" Relationship="Modelo.FK_TblEncCabeza_TblUsuarios" FromRole="TblUsuarios" ToRole="TblEncCabeza" />
           <NavigationProperty Name="TblHistoricoClics" Relationship="Modelo.FK_TblHistoricoClics_TblUsuarios" FromRole="TblUsuarios" ToRole="TblHistoricoClics" />
@@ -25375,7 +25791,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <NavigationProperty Name="TblUsuariosMesas" Relationship="Modelo.FK_TblUsuariosMesas_TblUsuarios" FromRole="TblUsuarios" ToRole="TblUsuariosMesas" />
           <NavigationProperty Name="TblUsuariosTemporales" Relationship="Modelo.FK_TblUsuariosTemporales_TblUsuarios" FromRole="TblUsuarios" ToRole="TblUsuariosTemporales" />
           <NavigationProperty Name="TblUsuariosXPerfil" Relationship="Modelo.FK_TblUsuariosXPerfil_TblUsuarios" FromRole="TblUsuarios" ToRole="TblUsuariosXPerfil" />
-          <Property Name="IntUltAppAuth" Type="Int16" />
         </EntityType>
         <EntityType Name="TblUsuariosCaja">
           <Key>
@@ -26471,6 +26886,18 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
             </Principal>
             <Dependent Role="TblMaximoMinimo">
               <PropertyRef Name="IntBodega" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TblMovimientosCaja_TblCajas">
+          <End Type="Modelo.TblCajas" Role="TblCajas" Multiplicity="0..1" />
+          <End Type="Modelo.TblMovimientosCaja" Role="TblMovimientosCaja" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TblCajas">
+              <PropertyRef Name="StrIdCaja" />
+            </Principal>
+            <Dependent Role="TblMovimientosCaja">
+              <PropertyRef Name="StrIdCaja" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -27942,6 +28369,20 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_TblDocPagos_TblTransacciones">
+          <End Type="Modelo.TblTransacciones" Role="TblTransacciones" Multiplicity="1" />
+          <End Type="Modelo.TblDocPagos" Role="TblDocPagos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TblTransacciones">
+              <PropertyRef Name="IntEmpresa" />
+              <PropertyRef Name="IntIdTransaccion" />
+            </Principal>
+            <Dependent Role="TblDocPagos">
+              <PropertyRef Name="IntEmpresa" />
+              <PropertyRef Name="IntTipoRecibo" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_TblDocPagos_TblVendedores">
           <End Type="Modelo.TblVendedores" Role="TblVendedores" Multiplicity="1" />
           <End Type="Modelo.TblDocPagos" Role="TblDocPagos" Multiplicity="*" />
@@ -28117,6 +28558,20 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
             </Principal>
             <Dependent Role="TblDocumentos">
               <PropertyRef Name="StrTipoEvento" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TblDocumentos_TblTransacciones">
+          <End Type="Modelo.TblTransacciones" Role="TblTransacciones" Multiplicity="1" />
+          <End Type="Modelo.TblDocumentos" Role="TblDocumentos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TblTransacciones">
+              <PropertyRef Name="IntEmpresa" />
+              <PropertyRef Name="IntIdTransaccion" />
+            </Principal>
+            <Dependent Role="TblDocumentos">
+              <PropertyRef Name="IntEmpresa" />
+              <PropertyRef Name="IntTransaccion" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -29062,6 +29517,22 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_TblFormatosTransaccion_TblTransacciones">
+          <End Type="Modelo.TblTransacciones" Role="TblTransacciones" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="Modelo.TblFormatosTransaccion" Role="TblFormatosTransaccion" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TblTransacciones">
+              <PropertyRef Name="IntEmpresa" />
+              <PropertyRef Name="IntIdTransaccion" />
+            </Principal>
+            <Dependent Role="TblFormatosTransaccion">
+              <PropertyRef Name="IntEmpresa" />
+              <PropertyRef Name="StrTransaccion" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_TblOportunidadesEntradas_TblFuentes">
           <End Type="Modelo.TblFuentes" Role="TblFuentes" Multiplicity="0..1" />
           <End Type="Modelo.TblOportunidadesEntradas" Role="TblOportunidadesEntradas" Multiplicity="*" />
@@ -29488,6 +29959,22 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_TblParametrosContabilidadAdm_TblTransacciones">
+          <End Type="Modelo.TblTransacciones" Role="TblTransacciones" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="Modelo.TblParametrosContabilidadAdm" Role="TblParametrosContabilidadAdm" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TblTransacciones">
+              <PropertyRef Name="IntEmpresa" />
+              <PropertyRef Name="IntIdTransaccion" />
+            </Principal>
+            <Dependent Role="TblParametrosContabilidadAdm">
+              <PropertyRef Name="IntEmpresa" />
+              <PropertyRef Name="IntTransaccion" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_TblParametrosCorreo_TblTiposCorreo">
           <End Type="Modelo.TblTiposCorreo" Role="TblTiposCorreo" Multiplicity="1" />
           <End Type="Modelo.TblParametrosCorreo" Role="TblParametrosCorreo" Multiplicity="*" />
@@ -29788,6 +30275,20 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_TblRecaudos_TblTransacciones">
+          <End Type="Modelo.TblTransacciones" Role="TblTransacciones" Multiplicity="0..1" />
+          <End Type="Modelo.TblRecaudos" Role="TblRecaudos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TblTransacciones">
+              <PropertyRef Name="IntEmpresa" />
+              <PropertyRef Name="IntIdTransaccion" />
+            </Principal>
+            <Dependent Role="TblRecaudos">
+              <PropertyRef Name="IntEmpresa" />
+              <PropertyRef Name="IntTransaccion" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_TblReferencias_TblReferenciaLinea">
           <End Type="Modelo.TblReferenciaLinea" Role="TblReferenciaLinea" Multiplicity="0..1" />
           <End Type="Modelo.TblReferencias" Role="TblReferencias" Multiplicity="*" />
@@ -29863,6 +30364,36 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
             </Principal>
             <Dependent Role="TblResponsabilidadesTerceros">
               <PropertyRef Name="StrTercero" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TblRetRegimen_TblTransacciones">
+          <End Type="Modelo.TblTransacciones" Role="TblTransacciones" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="Modelo.TblRetRegimen" Role="TblRetRegimen" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TblTransacciones">
+              <PropertyRef Name="IntEmpresa" />
+              <PropertyRef Name="IntIdTransaccion" />
+            </Principal>
+            <Dependent Role="TblRetRegimen">
+              <PropertyRef Name="IntEmpresa" />
+              <PropertyRef Name="IntTransaccion" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TblSaldoPedidos_TblTransacciones">
+          <End Type="Modelo.TblTransacciones" Role="TblTransacciones" Multiplicity="1" />
+          <End Type="Modelo.TblSaldoPedidos" Role="TblSaldoPedidos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TblTransacciones">
+              <PropertyRef Name="IntEmpresa" />
+              <PropertyRef Name="IntIdTransaccion" />
+            </Principal>
+            <Dependent Role="TblSaldoPedidos">
+              <PropertyRef Name="IntEmpresa" />
+              <PropertyRef Name="IntTransaccion" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -30020,6 +30551,54 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_TblTransaccionesCaja_TblTransacciones">
+          <End Type="Modelo.TblTransacciones" Role="TblTransacciones" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="Modelo.TblTransaccionesCaja" Role="TblTransaccionesCaja" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TblTransacciones">
+              <PropertyRef Name="IntEmpresa" />
+              <PropertyRef Name="IntIdTransaccion" />
+            </Principal>
+            <Dependent Role="TblTransaccionesCaja">
+              <PropertyRef Name="IntEmpresa" />
+              <PropertyRef Name="IntIdTransaccion" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TblTransaccionesRestriccion_TblTransacciones">
+          <End Type="Modelo.TblTransacciones" Role="TblTransacciones" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="Modelo.TblTransaccionesRestriccion" Role="TblTransaccionesRestriccion" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TblTransacciones">
+              <PropertyRef Name="IntEmpresa" />
+              <PropertyRef Name="IntIdTransaccion" />
+            </Principal>
+            <Dependent Role="TblTransaccionesRestriccion">
+              <PropertyRef Name="IntEmpresa" />
+              <PropertyRef Name="StrTransaccion" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TblTransaccionUsuario_TblTransacciones">
+          <End Type="Modelo.TblTransacciones" Role="TblTransacciones" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="Modelo.TblTransaccionUsuario" Role="TblTransaccionUsuario" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TblTransacciones">
+              <PropertyRef Name="IntEmpresa" />
+              <PropertyRef Name="IntIdTransaccion" />
+            </Principal>
+            <Dependent Role="TblTransaccionUsuario">
+              <PropertyRef Name="IntEmpresa" />
+              <PropertyRef Name="IntTransaccion" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_TblUsuariosCaja_TblUsuarios">
           <End Type="Modelo.TblUsuarios" Role="TblUsuarios" Multiplicity="1">
             <OnDelete Action="Cascade" />
@@ -30171,569 +30750,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <Property Name="IntCancelado" Type="Decimal" Precision="38" Scale="8" />
           <Property Name="IntSaldoFinal" Type="Decimal" Precision="38" Scale="5" />
         </EntityType>
-        <EntityType Name="TblCajas">
-          <Key>
-            <PropertyRef Name="StrIdCaja" />
-          </Key>
-          <Property Name="StrIdCaja" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrDescripcion" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="IntActiva" Type="Boolean" />
-          <Property Name="IntEstado" Type="Boolean" />
-          <Property Name="IntActivaTope" Type="Boolean" />
-          <Property Name="IntValorTope" Type="Decimal" Nullable="false" Precision="18" Scale="0" />
-          <Property Name="IntBase" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
-          <Property Name="IntVentas" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
-          <Property Name="IntRecaudos" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
-          <Property Name="IntRetiros" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
-          <Property Name="IntSaldo" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
-          <Property Name="DatFechaA" Type="DateTime" Precision="3" />
-          <Property Name="StrIdUsuarioA" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="DatFechaC" Type="DateTime" Precision="3" />
-          <Property Name="StrIdUsuarioC" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="IntEstado2" Type="Boolean" />
-          <Property Name="StrIdUsuarioO" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="Intturno" Type="Int32" />
-          <Property Name="DatFechaO" Type="DateTime" Precision="3" />
-          <Property Name="IntPermiteCierreSaldo" Type="Int16" Nullable="false" />
-          <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
-          <Property Name="IntTopeRetiro" Type="Decimal" Nullable="false" Precision="18" Scale="0" />
-          <Property Name="StrPlacaCaja" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrUbicacionCaja" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrTipoCaja" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <NavigationProperty Name="TblMovimientosCaja" Relationship="Modelo.FK_TblMovimientosCaja_TblCajas" FromRole="TblCajas" ToRole="TblMovimientosCaja" />
-        </EntityType>
-        <EntityType Name="TblTransacciones">
-          <Key>
-            <PropertyRef Name="IntEmpresa" />
-            <PropertyRef Name="IntIdTransaccion" />
-          </Key>
-          <Property Name="IntEmpresa" Type="Int16" Nullable="false" />
-          <Property Name="IntIdTransaccion" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrDescripcion" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="IntTipoTransaccion" Type="Int16" Nullable="false" />
-          <Property Name="IntOperacionDoc" Type="Int32" Nullable="false" />
-          <Property Name="IntFacturaE" Type="Int16" Nullable="false" />
-          <Property Name="IntFactura" Type="Int16" Nullable="false" />
-          <Property Name="IntPuntoVenta" Type="Int16" Nullable="false" />
-          <Property Name="IntTipoDocumentoElectronico" Type="Int16" Nullable="false" />
-          <Property Name="IntPagoF3" Type="Int16" Nullable="false" />
-          <Property Name="IntIva" Type="Int32" Nullable="false" />
-          <Property Name="IntIvaIncluido" Type="Int16" Nullable="false" />
-          <Property Name="IntIvaMonofasico" Type="Int16" Nullable="false" />
-          <Property Name="IntManImpuesto1" Type="Int16" Nullable="false" />
-          <Property Name="IntBaseReteFteXTercero" Type="Int16" Nullable="false" />
-          <Property Name="IntBaseReteIvaXTercero" Type="Int16" Nullable="false" />
-          <Property Name="IntBaseReteCreeAIU" Type="Int16" Nullable="false" />
-          <Property Name="IntActividadCreetercero" Type="Int16" Nullable="false" />
-          <Property Name="IntPrecioUnitario" Type="Int16" Nullable="false" />
-          <Property Name="IntCxC" Type="Int16" Nullable="false" />
-          <Property Name="IntCxP" Type="Int16" Nullable="false" />
-          <Property Name="IntRevCartera" Type="Int16" Nullable="false" />
-          <Property Name="IntCarteraOtroPeriodo" Type="Int16" Nullable="false" />
-          <Property Name="IntSoloNeto" Type="Int32" Nullable="false" />
-          <Property Name="IntManCuotas" Type="Int16" Nullable="false" />
-          <Property Name="IntIntervaloCuotas" Type="Int16" Nullable="false" />
-          <Property Name="IntManInteres" Type="Int32" Nullable="false" />
-          <Property Name="IntCapPorIntereses" Type="Int32" Nullable="false" />
-          <Property Name="IntCapCartera" Type="Int16" Nullable="false" />
-          <Property Name="IntDefaultCartera" Type="Int16" Nullable="false" />
-          <Property Name="IntDctoRef" Type="Int16" Nullable="false" />
-          <Property Name="IntValidaDocRef" Type="Int16" Nullable="false" />
-          <Property Name="IntBodega" Type="Int16" Nullable="false" />
-          <Property Name="IntBodegaDestino" Type="Int16" Nullable="false" />
-          <Property Name="IntBodegaAux" Type="Int16" Nullable="false" />
-          <Property Name="IntVendedor" Type="Int16" Nullable="false" />
-          <Property Name="IntVendedorUsuario" Type="Int16" Nullable="false" />
-          <Property Name="IntPedido" Type="Int32" Nullable="false" />
-          <Property Name="IntGestionPedidos" Type="Int32" Nullable="false" />
-          <Property Name="IntVinculado" Type="Int16" Nullable="false" />
-          <Property Name="IntImagenes" Type="Int16" Nullable="false" />
-          <Property Name="IntCasos" Type="Int16" />
-          <Property Name="IntResumen" Type="Int16" Nullable="false" />
-          <Property Name="IntValidaEstado" Type="Int16" Nullable="false" />
-          <Property Name="IntImpresionLote" Type="Int16" Nullable="false" />
-          <Property Name="IntEmailAuto" Type="Int16" Nullable="false" />
-          <Property Name="IntEmailDependencia" Type="Int16" Nullable="false" />
-          <Property Name="IntParametro1" Type="Int16" />
-          <Property Name="IntOpControlReferencia" Type="Int16" />
-          <Property Name="IntControlReferencia" Type="Int32" Nullable="false" />
-          <Property Name="IntPagos" Type="Int16" />
-          <Property Name="IntForPagoDIAN" Type="Int16" />
-          <Property Name="IntConceptoDocAdicional" Type="Int16" />
-          <Property Name="IntGratis" Type="Int16" />
-          <Property Name="IntVlrBaseImpto" Type="Int16" />
-          <Property Name="IntTalla" Type="Int16" />
-          <Property Name="IntColor" Type="Int16" />
-          <Property Name="IntLote" Type="Int16" />
-          <Property Name="IntManReferencia" Type="Int16" Nullable="false" />
-          <Property Name="StrTextoReferencia" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="IntValReferencia" Type="Int16" Nullable="false" />
-          <Property Name="IntCapturaTotal" Type="Int16" Nullable="false" />
-          <Property Name="IntAjuste" Type="Int16" Nullable="false" />
-          <Property Name="IntAjusteValor" Type="Int16" Nullable="false" />
-          <Property Name="IntDescuento" Type="Int16" Nullable="false" />
-          <Property Name="IntCampoProdDet" Type="Int16" Nullable="false" />
-          <Property Name="IntBaseImptoDet" Type="Int16" Nullable="false" />
-          <Property Name="IntCapturaDescuento" Type="Int16" Nullable="false" />
-          <Property Name="IntCapPorDescuento" Type="Int16" Nullable="false" />
-          <Property Name="IntDescuentoPrioridad1" Type="Int16" Nullable="false" />
-          <Property Name="IntDescuentoPrioridad2" Type="Int16" Nullable="false" />
-          <Property Name="IntDescuentoPrioridad3" Type="Int16" Nullable="false" />
-          <Property Name="IntDescMaxPrioridad1" Type="Int16" Nullable="false" />
-          <Property Name="IntDescMaxPrioridad2" Type="Int16" Nullable="false" />
-          <Property Name="IntDescMaxPrioridad3" Type="Int16" Nullable="false" />
-          <Property Name="IntDescMaxPrioridad4" Type="Int16" Nullable="false" />
-          <Property Name="IntDescuentoAplicacion" Type="Int16" Nullable="false" />
-          <Property Name="IntValidaPorDescuento" Type="Int16" Nullable="false" />
-          <Property Name="IntDescuentoFin" Type="Int16" Nullable="false" />
-          <Property Name="IntDescuentoFinProd" Type="Int16" />
-          <Property Name="IntTipoCosteo" Type="Int16" Nullable="false" />
-          <Property Name="IntMuestraCosto" Type="Int16" Nullable="false" />
-          <Property Name="IntMuestraExistencias" Type="Int16" Nullable="false" />
-          <Property Name="IntCapturaCosto" Type="Int16" Nullable="false" />
-          <Property Name="IntIvaenCosto" Type="Int16" Nullable="false" />
-          <Property Name="IntMuestra" Type="Int16" Nullable="false" />
-          <Property Name="StrPrefijo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrResolucion" Type="String" MaxLength="80" FixedLength="false" Unicode="false" />
-          <Property Name="DatFechaAprob" Type="DateTime" Precision="3" />
-          <Property Name="DatFechaResol" Type="DateTime" Precision="3" />
-          <Property Name="DatFechaIniResol" Type="DateTime" Precision="3" />
-          <Property Name="IntDocI" Type="Int32" Nullable="false" />
-          <Property Name="IntDocF" Type="Int32" Nullable="false" />
-          <Property Name="StrNumResolucion" Type="String" MaxLength="80" FixedLength="false" Unicode="false" />
-          <Property Name="StrIdSetDian" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrClaveTecnicaDIAN" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
-          <Property Name="IntControlRangos" Type="Int16" Nullable="false" />
-          <Property Name="IntAvisoRango" Type="Int32" Nullable="false" />
-          <Property Name="IntAvisoRangoDias" Type="Int32" Nullable="false" />
-          <Property Name="IntMandatario" Type="Int16" Nullable="false" />
-          <Property Name="IntManejaAnexos" Type="Int16" Nullable="false" />
-          <Property Name="IntVersionFe" Type="Int16" Nullable="false" />
-          <Property Name="IntEstadoFacturaE" Type="Int16" Nullable="false" />
-          <Property Name="IntDocRefDian" Type="Int16" />
-          <Property Name="InDespatchReference" Type="Int16" />
-          <Property Name="IntAdditionalReference" Type="Int16" />
-          <Property Name="IntFechaAdditionalReference" Type="Int16" />
-          <Property Name="IntReceiptDocument" Type="Int16" />
-          <Property Name="IntAgrupaDetalle" Type="Int16" Nullable="false" />
-          <Property Name="StrObservaciones" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
-          <Property Name="IntObservacionTercero" Type="Int32" Nullable="false" />
-          <Property Name="IntManConsecutivo" Type="Int16" Nullable="false" />
-          <Property Name="IntControlCambios" Type="Int16" Nullable="false" />
-          <Property Name="IntManLista" Type="Int16" Nullable="false" />
-          <Property Name="IntCantidadUno" Type="Int16" Nullable="false" />
-          <Property Name="IntCantidadMinima" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
-          <Property Name="IntMuestraCantidad" Type="Int16" Nullable="false" />
-          <Property Name="IntManFactor" Type="Int16" Nullable="false" />
-          <Property Name="IntCalculoFactor" Type="Int16" Nullable="false" />
-          <Property Name="StrFactorTexto" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="IntNoCantidadFactor" Type="Int16" Nullable="false" />
-          <Property Name="IntFactorFactor" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
-          <Property Name="IntTotalCantidadXFactor" Type="Int16" Nullable="false" />
-          <Property Name="IntValidaCantidadFactor" Type="Int16" Nullable="false" />
-          <Property Name="IntAsignaFactor" Type="Int32" Nullable="false" />
-          <Property Name="IntControlExistencias" Type="Int32" Nullable="false" />
-          <Property Name="IntManEvento" Type="Int16" Nullable="false" />
-          <Property Name="IntManSerie" Type="Int16" Nullable="false" />
-          <Property Name="IntIncrementaSerie" Type="Int16" Nullable="false" />
-          <Property Name="IntManSerie1" Type="Int16" Nullable="false" />
-          <Property Name="IntManSerie2" Type="Int16" Nullable="false" />
-          <Property Name="IntManSerie3" Type="Int16" Nullable="false" />
-          <Property Name="IntManDocRefD" Type="Int16" Nullable="false" />
-          <Property Name="IntManEnsamble" Type="Int16" Nullable="false" />
-          <Property Name="IntTrEnsamble" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="IntTipoEnsamble" Type="Int16" Nullable="false" />
-          <Property Name="IntEnsamblexBodega" Type="Int16" Nullable="false" />
-          <Property Name="IntManMenudeo" Type="Int16" Nullable="false" />
-          <Property Name="IntPermiteAjuste" Type="Int16" Nullable="false" />
-          <Property Name="IntTransaccionPedido" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="IntTipoComprobante" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="IntVisible" Type="Int16" Nullable="false" />
-          <Property Name="IntProductoProduccion" Type="Int16" Nullable="false" />
-          <Property Name="IntCantidadProduccion" Type="Int32" Nullable="false" />
-          <Property Name="IntVrUnitarioProduccion" Type="Int32" Nullable="false" />
-          <Property Name="IntPermitePago" Type="Int16" Nullable="false" />
-          <Property Name="IntTipoReciboPago" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrConceptoPago" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrTipoCarteraDiferencia" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="IntBloqueaPagoNoTercero" Type="Int16" Nullable="false" />
-          <Property Name="IntIncluyeProductoEnsamble" Type="Int16" Nullable="false" />
-          <Property Name="IntActualizaIvaIncluido" Type="Int16" Nullable="false" />
-          <Property Name="IntActualizaConsecutivo" Type="Int32" Nullable="false" />
-          <Property Name="IntPlazoDoc" Type="Int32" Nullable="false" />
-          <Property Name="IntTotalesManual" Type="Int16" Nullable="false" />
-          <Property Name="IntTipoPedido" Type="Int16" Nullable="false" />
-          <Property Name="IntCausacion" Type="Int16" Nullable="false" />
-          <Property Name="IntTerceroRfcia" Type="Int16" Nullable="false" />
-          <Property Name="StrNombreTerceroRef" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrTipoTerceroRef" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="IntBasesTerceroReferencia" Type="Int16" Nullable="false" />
-          <Property Name="IntGenDocumento" Type="Int16" Nullable="false" />
-          <Property Name="IntGenDocumentoCar" Type="Int16" Nullable="false" />
-          <Property Name="IntTransaccionGenDocumento" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="IntPorcentajeGen" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
-          <Property Name="IntDocumentoAuxTerceroAux" Type="Int32" Nullable="false" />
-          <Property Name="StrMonedaDocAux" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="IntFecha1" Type="Int16" Nullable="false" />
-          <Property Name="IntFecha2" Type="Int16" Nullable="false" />
-          <Property Name="IntFormatoFecha" Type="Int32" Nullable="false" />
-          <Property Name="IntManReferencia2" Type="Int16" Nullable="false" />
-          <Property Name="StrTextoReferencia2" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="IntManReferencia3" Type="Int16" Nullable="false" />
-          <Property Name="StrTextoReferencia3" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="IntReferenciaDatosLote" Type="Int16" Nullable="false" />
-          <Property Name="IntSmartPdfAdjunto" Type="Int16" Nullable="false" />
-          <Property Name="StrCampania" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="IntFletes" Type="Int16" Nullable="false" />
-          <Property Name="IntFleteNoBases" Type="Int16" Nullable="false" />
-          <Property Name="IntFleteXCiudad" Type="Int16" Nullable="false" />
-          <Property Name="IntManejaPuntos" Type="Int16" Nullable="false" />
-          <Property Name="DatVencePuntos" Type="DateTime" Precision="0" />
-          <Property Name="IntMuestraTexto1" Type="Int32" Nullable="false" />
-          <Property Name="IntAnchoRef1" Type="Int16" Nullable="false" />
-          <Property Name="IntUtilidad" Type="Int32" Nullable="false" />
-          <Property Name="IntCapturaEncabezado" Type="Int16" Nullable="false" />
-          <Property Name="IntManClase" Type="Int16" Nullable="false" />
-          <Property Name="IntLocalEnc" Type="Int16" Nullable="false" />
-          <Property Name="IntInicial" Type="Int32" Nullable="false" />
-          <Property Name="StrBodegaDef" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrBodegaDDef" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrTerceroDef" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrClaseDef" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrFPAnticiposDef" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrCCostoDef" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrSubCCostoDef" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrSucursalesDef" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrTransaccionDef" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrFormaDePagoDef" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrConceptoDocAdicionalDef" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrTipoCarteraDef" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="IntFinal" Type="Int32" Nullable="false" />
-          <Property Name="IntDiferencia" Type="Int32" Nullable="false" />
-          <Property Name="IntValidaPrecio1" Type="Int16" Nullable="false" />
-          <Property Name="IntManSucursal" Type="Int16" Nullable="false" />
-          <Property Name="IntManCCosto" Type="Int16" Nullable="false" />
-          <Property Name="IntManSubCCosto" Type="Int16" Nullable="false" />
-          <Property Name="IntContFecha" Type="Int16" Nullable="false" />
-          <Property Name="IntFechas" Type="Int16" Nullable="false" />
-          <Property Name="StrFecha1" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrFecha2" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrFecha3" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrFecha4" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrFechaDif" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="IntBloqueaPrecioMenorCosto" Type="Int16" Nullable="false" />
-          <Property Name="IntListaPreciosMinimo" Type="Int16" Nullable="false" />
-          <Property Name="IntCantidadHoras" Type="Int16" Nullable="false" />
-          <Property Name="IntTipoEvento" Type="Int16" Nullable="false" />
-          <Property Name="IntMoneda" Type="Int16" Nullable="false" />
-          <Property Name="IntCargarF8" Type="Int16" Nullable="false" />
-          <Property Name="IntCCostoDet" Type="Int16" Nullable="false" />
-          <Property Name="IntImportar" Type="Int16" Nullable="false" />
-          <Property Name="IntCostoAlImportar" Type="Int16" Nullable="false" />
-          <Property Name="IntManMoneda" Type="Int16" Nullable="false" />
-          <Property Name="IntSucursalDet" Type="Int16" Nullable="false" />
-          <Property Name="IntSubCCostoDet" Type="Int16" Nullable="false" />
-          <Property Name="IntVendedorDet" Type="Int16" Nullable="false" />
-          <Property Name="IntTerceroDet" Type="Int16" Nullable="false" />
-          <Property Name="IntVinculadoDet" Type="Int16" Nullable="false" />
-          <Property Name="IntAlfaRef2" Type="Int16" Nullable="false" />
-          <Property Name="IntAlfaRef3" Type="Int16" Nullable="false" />
-          <Property Name="IntCuadre" Type="Int32" Nullable="false" />
-          <Property Name="IntValParametro1" Type="Int16" Nullable="false" />
-          <Property Name="IntValParametro2" Type="Int16" Nullable="false" />
-          <Property Name="IntValParametro3" Type="Int16" Nullable="false" />
-          <Property Name="IntValParametro4" Type="Int16" Nullable="false" />
-          <Property Name="StrValParametro1" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrValParametro2" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrValParametro3" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrValParametro4" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="IntPorValParametro1" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
-          <Property Name="IntPorValParametro2" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
-          <Property Name="IntPorValParametro3" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
-          <Property Name="IntPorValParametro4" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
-          <Property Name="IntAplicaValParametro1" Type="Int16" />
-          <Property Name="IntAplicaValParametro2" Type="Int16" />
-          <Property Name="IntAplicaValParametro3" Type="Int16" />
-          <Property Name="IntAplicaValParametro4" Type="Int16" />
-          <Property Name="StrDescDianVal1" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrDescDianVal2" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrDescDianVal3" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrDescDianVal4" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="IntEditableValor1" Type="Int16" />
-          <Property Name="IntEditableValor2" Type="Int16" />
-          <Property Name="IntEditableValor3" Type="Int16" />
-          <Property Name="IntEditableValor4" Type="Int16" />
-          <Property Name="IntPorOrigen1" Type="Int32" Nullable="false" />
-          <Property Name="IntPorMaximo" Type="Int32" Nullable="false" />
-          <Property Name="IntSumValaTotal" Type="Int16" Nullable="false" />
-          <Property Name="IntAfectaCosto" Type="Int16" Nullable="false" />
-          <Property Name="IntControlFechaLote" Type="Int16" Nullable="false" />
-          <Property Name="IntMensajeMAx" Type="Int16" Nullable="false" />
-          <Property Name="IntMensajeMin" Type="Int16" Nullable="false" />
-          <Property Name="IntBloqueoFecha" Type="Int16" Nullable="false" />
-          <Property Name="IntControlPeriodo" Type="Int16" Nullable="false" />
-          <Property Name="IntBodegaDet" Type="Int16" Nullable="false" />
-          <Property Name="IntFormaPagoCap" Type="Int16" Nullable="false" />
-          <Property Name="IntManReferencia1" Type="Int16" Nullable="false" />
-          <Property Name="StrTextoReferencia1" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="IntAlfaRef1" Type="Int16" Nullable="false" />
-          <Property Name="IntCargaDescripcion1" Type="Int16" Nullable="false" />
-          <Property Name="IntFormatoFactura" Type="Int32" Nullable="false" />
-          <Property Name="IntFormato1" Type="Int16" Nullable="false" />
-          <Property Name="IntFormato2" Type="Int16" Nullable="false" />
-          <Property Name="IntImprimeCant0" Type="Int16" Nullable="false" />
-          <Property Name="StrPagoAbr" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
-          <Property Name="IntTipoPago" Type="Int32" Nullable="false" />
-          <Property Name="IntNit" Type="Int16" Nullable="false" />
-          <Property Name="IntTercero2Detalle" Type="Int16" Nullable="false" />
-          <Property Name="IntDetalle" Type="Int16" Nullable="false" />
-          <Property Name="IntMuestraCxcYCxp" Type="Int16" Nullable="false" />
-          <Property Name="IntMonedaPago" Type="Int16" Nullable="false" />
-          <Property Name="IntManCartera" Type="Int16" Nullable="false" />
-          <Property Name="IntBase" Type="Int16" Nullable="false" />
-          <Property Name="IntCuenta" Type="Int16" Nullable="false" />
-          <Property Name="IntComision" Type="Int16" Nullable="false" />
-          <Property Name="IntTerceroDefecto" Type="Int16" Nullable="false" />
-          <Property Name="IntAccion" Type="Int32" Nullable="false" />
-          <Property Name="IntTipoReciboAux" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="IntCambiar" Type="Int16" Nullable="false" />
-          <Property Name="IntBeneficiario" Type="Int16" Nullable="false" />
-          <Property Name="IntOrigenConceptoPago" Type="Int16" Nullable="false" />
-          <Property Name="IntDocRefF9" Type="Int16" Nullable="false" />
-          <Property Name="StrComprobante" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="IntCostoAgregado" Type="Int16" Nullable="false" />
-          <Property Name="IntValidaCantidad" Type="Int32" Nullable="false" />
-          <Property Name="IntUndMedida" Type="Int32" Nullable="false" />
-          <Property Name="IntCambiaVrUnitario" Type="Int16" />
-          <Property Name="IntRegrabaDoc" Type="Int16" />
-          <Property Name="IntValidaCosto" Type="Int32" Nullable="false" />
-          <Property Name="IntDecimalesDet" Type="Int16" Nullable="false" />
-          <Property Name="IntDecimalesCartera" Type="Int16" Nullable="false" />
-          <Property Name="IntDecimalesTotales" Type="Int16" Nullable="false" />
-          <Property Name="IntActPosVenta" Type="Int16" Nullable="false" />
-          <Property Name="IntManPresupuesto" Type="Int32" />
-          <Property Name="IntEstado" Type="Int16" Nullable="false" />
-          <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
-          <Property Name="IntPermitePedidoCero" Type="Int16" Nullable="false" />
-          <Property Name="IntBtnTerminar" Type="Int16" Nullable="false" />
-          <Property Name="IntManUbicacion" Type="Int16" Nullable="false" />
-          <Property Name="IntValorPagoPasarela" Type="Int16" Nullable="false" />
-          <Property Name="IntAccionGestionPedido" Type="Int16" Nullable="false" />
-          <Property Name="IntExtensionDIAN" Type="Int16" Nullable="false" />
-          <Property Name="IntCostoAValidar" Type="Int16" Nullable="false" />
-          <Property Name="IntCostoXEtapas" Type="Int16" Nullable="false" />
-          <Property Name="IntOrigenPrecioUnitario" Type="Int16" Nullable="false" />
-          <Property Name="StrTextoFormatoMovil" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
-          <Property Name="IntPosicionTextoFormatoMovil" Type="Boolean" Nullable="false" />
-          <Property Name="IntFormatoMovil" Type="Int16" Nullable="false" />
-          <Property Name="IntEnvioGratis" Type="Boolean" Nullable="false" />
-          <Property Name="IntPagoContraEntrega" Type="Boolean" Nullable="false" />
-          <Property Name="IntRecoleccionTienda" Type="Boolean" Nullable="false" />
-          <Property Name="IntPaqueteTienda" Type="Boolean" Nullable="false" />
-          <Property Name="IntManejaEnvio" Type="Boolean" Nullable="false" />
-          <Property Name="IntPlazoDesFinanciero" Type="Int16" Nullable="false" />
-          <Property Name="IntFormaPagoDian" Type="Int16" Nullable="false" />
-          <Property Name="IntSincronizaWS" Type="Boolean" Nullable="false" />
-          <Property Name="IntAlertaAnexos" Type="Int16" Nullable="false" />
-          <Property Name="IntEditAlertaCasos" Type="Int16" Nullable="false" />
-          <Property Name="IntEdadxFechaPago" Type="Int16" Nullable="false" />
-          <Property Name="IntActivoFijo" Type="Boolean" Nullable="false" />
-          <Property Name="IntControlUVT" Type="Int32" Nullable="false" />
-          <Property Name="IntAlertaDiferenciaPrecio" Type="Int16" Nullable="false" />
-          <Property Name="IntDependenciaTerceroAux" Type="Int16" Nullable="false" />
-          <Property Name="IntVendedorPorCaja" Type="Boolean" Nullable="false" />
-          <Property Name="IntCreaEncabezadoDoc" Type="Int16" Nullable="false" />
-          <Property Name="IntCantidadxFactor" Type="Int16" Nullable="false" />
-          <Property Name="IntImpPlastico" Type="Int16" Nullable="false" />
-          <Property Name="IntIngresoTicket" Type="Int16" Nullable="false" />
-          <Property Name="IntGestionPagos" Type="Int16" Nullable="false" />
-          <Property Name="IntControlDiasCartera" Type="Int16" Nullable="false" />
-          <Property Name="IntDiasBloqueoCartera" Type="Int16" Nullable="false" />
-          <Property Name="IntDiasXDependencia" Type="Int16" Nullable="false" />
-          <Property Name="IntLotexVencimiento" Type="Int16" Nullable="false" />
-          <Property Name="InrNoPermite0" Type="Int16" Nullable="false" />
-          <Property Name="IntManImpuesto2" Type="Int16" Nullable="false" />
-          <Property Name="IntNoPermite0" Type="Int16" Nullable="false" />
-          <Property Name="IntImpuesto2Costo" Type="Boolean" Nullable="false" />
-          <NavigationProperty Name="TblDocPagos" Relationship="Modelo.FK_TblDocPagos_TblTransacciones" FromRole="TblTransacciones" ToRole="TblDocPagos" />
-          <NavigationProperty Name="TblDocumentos" Relationship="Modelo.FK_TblDocumentos_TblTransacciones" FromRole="TblTransacciones" ToRole="TblDocumentos" />
-          <NavigationProperty Name="TblFormatosTransaccion" Relationship="Modelo.FK_TblFormatosTransaccion_TblTransacciones" FromRole="TblTransacciones" ToRole="TblFormatosTransaccion" />
-          <NavigationProperty Name="TblParametrosContabilidadAdm" Relationship="Modelo.FK_TblParametrosContabilidadAdm_TblTransacciones" FromRole="TblTransacciones" ToRole="TblParametrosContabilidadAdm" />
-          <NavigationProperty Name="TblRecaudos" Relationship="Modelo.FK_TblRecaudos_TblTransacciones" FromRole="TblTransacciones" ToRole="TblRecaudos" />
-          <NavigationProperty Name="TblRetRegimen" Relationship="Modelo.FK_TblRetRegimen_TblTransacciones" FromRole="TblTransacciones" ToRole="TblRetRegimen" />
-          <NavigationProperty Name="TblSaldoPedidos" Relationship="Modelo.FK_TblSaldoPedidos_TblTransacciones" FromRole="TblTransacciones" ToRole="TblSaldoPedidos" />
-          <NavigationProperty Name="TblTransaccionesCaja" Relationship="Modelo.FK_TblTransaccionesCaja_TblTransacciones" FromRole="TblTransacciones" ToRole="TblTransaccionesCaja" />
-          <NavigationProperty Name="TblTransaccionesRestriccion" Relationship="Modelo.FK_TblTransaccionesRestriccion_TblTransacciones" FromRole="TblTransacciones" ToRole="TblTransaccionesRestriccion" />
-          <NavigationProperty Name="TblTransaccionUsuario" Relationship="Modelo.FK_TblTransaccionUsuario_TblTransacciones" FromRole="TblTransacciones" ToRole="TblTransaccionUsuario" />
-          <Property Name="IntOpcionEnvioDianPos" Type="Int32" Nullable="false" />
-          <Property Name="IntOpcionImpresion" Type="Int32" Nullable="false" />
-          <Property Name="IntValidaPrecioMaximo" Type="Int16" Nullable="false" />
-          <Property Name="IntListaPreciosMaximo" Type="Int16" Nullable="false" />
-        </EntityType>
-        <Association Name="FK_TblMovimientosCaja_TblCajas">
-          <End Type="Modelo.TblCajas" Role="TblCajas" Multiplicity="0..1" />
-          <End Type="Modelo.TblMovimientosCaja" Role="TblMovimientosCaja" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="TblCajas">
-              <PropertyRef Name="StrIdCaja" />
-            </Principal>
-            <Dependent Role="TblMovimientosCaja">
-              <PropertyRef Name="StrIdCaja" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_TblDocPagos_TblTransacciones">
-          <End Type="Modelo.TblTransacciones" Role="TblTransacciones" Multiplicity="1" />
-          <End Type="Modelo.TblDocPagos" Role="TblDocPagos" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="TblTransacciones">
-              <PropertyRef Name="IntEmpresa" />
-              <PropertyRef Name="IntIdTransaccion" />
-            </Principal>
-            <Dependent Role="TblDocPagos">
-              <PropertyRef Name="IntEmpresa" />
-              <PropertyRef Name="IntTipoRecibo" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_TblDocumentos_TblTransacciones">
-          <End Type="Modelo.TblTransacciones" Role="TblTransacciones" Multiplicity="1" />
-          <End Type="Modelo.TblDocumentos" Role="TblDocumentos" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="TblTransacciones">
-              <PropertyRef Name="IntEmpresa" />
-              <PropertyRef Name="IntIdTransaccion" />
-            </Principal>
-            <Dependent Role="TblDocumentos">
-              <PropertyRef Name="IntEmpresa" />
-              <PropertyRef Name="IntTransaccion" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_TblFormatosTransaccion_TblTransacciones">
-          <End Type="Modelo.TblTransacciones" Role="TblTransacciones" Multiplicity="1">
-            <OnDelete Action="Cascade" />
-          </End>
-          <End Type="Modelo.TblFormatosTransaccion" Role="TblFormatosTransaccion" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="TblTransacciones">
-              <PropertyRef Name="IntEmpresa" />
-              <PropertyRef Name="IntIdTransaccion" />
-            </Principal>
-            <Dependent Role="TblFormatosTransaccion">
-              <PropertyRef Name="IntEmpresa" />
-              <PropertyRef Name="StrTransaccion" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_TblParametrosContabilidadAdm_TblTransacciones">
-          <End Type="Modelo.TblTransacciones" Role="TblTransacciones" Multiplicity="1">
-            <OnDelete Action="Cascade" />
-          </End>
-          <End Type="Modelo.TblParametrosContabilidadAdm" Role="TblParametrosContabilidadAdm" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="TblTransacciones">
-              <PropertyRef Name="IntEmpresa" />
-              <PropertyRef Name="IntIdTransaccion" />
-            </Principal>
-            <Dependent Role="TblParametrosContabilidadAdm">
-              <PropertyRef Name="IntEmpresa" />
-              <PropertyRef Name="IntTransaccion" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_TblRecaudos_TblTransacciones">
-          <End Type="Modelo.TblTransacciones" Role="TblTransacciones" Multiplicity="0..1" />
-          <End Type="Modelo.TblRecaudos" Role="TblRecaudos" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="TblTransacciones">
-              <PropertyRef Name="IntEmpresa" />
-              <PropertyRef Name="IntIdTransaccion" />
-            </Principal>
-            <Dependent Role="TblRecaudos">
-              <PropertyRef Name="IntEmpresa" />
-              <PropertyRef Name="IntTransaccion" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_TblRetRegimen_TblTransacciones">
-          <End Type="Modelo.TblTransacciones" Role="TblTransacciones" Multiplicity="1">
-            <OnDelete Action="Cascade" />
-          </End>
-          <End Type="Modelo.TblRetRegimen" Role="TblRetRegimen" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="TblTransacciones">
-              <PropertyRef Name="IntEmpresa" />
-              <PropertyRef Name="IntIdTransaccion" />
-            </Principal>
-            <Dependent Role="TblRetRegimen">
-              <PropertyRef Name="IntEmpresa" />
-              <PropertyRef Name="IntTransaccion" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_TblSaldoPedidos_TblTransacciones">
-          <End Type="Modelo.TblTransacciones" Role="TblTransacciones" Multiplicity="1" />
-          <End Type="Modelo.TblSaldoPedidos" Role="TblSaldoPedidos" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="TblTransacciones">
-              <PropertyRef Name="IntEmpresa" />
-              <PropertyRef Name="IntIdTransaccion" />
-            </Principal>
-            <Dependent Role="TblSaldoPedidos">
-              <PropertyRef Name="IntEmpresa" />
-              <PropertyRef Name="IntTransaccion" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_TblTransaccionesCaja_TblTransacciones">
-          <End Type="Modelo.TblTransacciones" Role="TblTransacciones" Multiplicity="1">
-            <OnDelete Action="Cascade" />
-          </End>
-          <End Type="Modelo.TblTransaccionesCaja" Role="TblTransaccionesCaja" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="TblTransacciones">
-              <PropertyRef Name="IntEmpresa" />
-              <PropertyRef Name="IntIdTransaccion" />
-            </Principal>
-            <Dependent Role="TblTransaccionesCaja">
-              <PropertyRef Name="IntEmpresa" />
-              <PropertyRef Name="IntIdTransaccion" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_TblTransaccionesRestriccion_TblTransacciones">
-          <End Type="Modelo.TblTransacciones" Role="TblTransacciones" Multiplicity="1">
-            <OnDelete Action="Cascade" />
-          </End>
-          <End Type="Modelo.TblTransaccionesRestriccion" Role="TblTransaccionesRestriccion" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="TblTransacciones">
-              <PropertyRef Name="IntEmpresa" />
-              <PropertyRef Name="IntIdTransaccion" />
-            </Principal>
-            <Dependent Role="TblTransaccionesRestriccion">
-              <PropertyRef Name="IntEmpresa" />
-              <PropertyRef Name="StrTransaccion" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_TblTransaccionUsuario_TblTransacciones">
-          <End Type="Modelo.TblTransacciones" Role="TblTransacciones" Multiplicity="1">
-            <OnDelete Action="Cascade" />
-          </End>
-          <End Type="Modelo.TblTransaccionUsuario" Role="TblTransaccionUsuario" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="TblTransacciones">
-              <PropertyRef Name="IntEmpresa" />
-              <PropertyRef Name="IntIdTransaccion" />
-            </Principal>
-            <Dependent Role="TblTransaccionUsuario">
-              <PropertyRef Name="IntEmpresa" />
-              <PropertyRef Name="IntTransaccion" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -31257,6 +31273,37 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
                 <ScalarProperty Name="StrDireccion" ColumnName="StrDireccion" />
                 <ScalarProperty Name="StrBodega" ColumnName="StrBodega" />
                 <ScalarProperty Name="IntIdBodega" ColumnName="IntIdBodega" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TblCajas">
+            <EntityTypeMapping TypeName="Modelo.TblCajas">
+              <MappingFragment StoreEntitySet="TblCajas">
+                <ScalarProperty Name="StrTipoCaja" ColumnName="StrTipoCaja" />
+                <ScalarProperty Name="StrUbicacionCaja" ColumnName="StrUbicacionCaja" />
+                <ScalarProperty Name="StrPlacaCaja" ColumnName="StrPlacaCaja" />
+                <ScalarProperty Name="IntTopeRetiro" ColumnName="IntTopeRetiro" />
+                <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
+                <ScalarProperty Name="IntPermiteCierreSaldo" ColumnName="IntPermiteCierreSaldo" />
+                <ScalarProperty Name="DatFechaO" ColumnName="DatFechaO" />
+                <ScalarProperty Name="Intturno" ColumnName="Intturno" />
+                <ScalarProperty Name="StrIdUsuarioO" ColumnName="StrIdUsuarioO" />
+                <ScalarProperty Name="IntEstado2" ColumnName="IntEstado2" />
+                <ScalarProperty Name="StrIdUsuarioC" ColumnName="StrIdUsuarioC" />
+                <ScalarProperty Name="DatFechaC" ColumnName="DatFechaC" />
+                <ScalarProperty Name="StrIdUsuarioA" ColumnName="StrIdUsuarioA" />
+                <ScalarProperty Name="DatFechaA" ColumnName="DatFechaA" />
+                <ScalarProperty Name="IntSaldo" ColumnName="IntSaldo" />
+                <ScalarProperty Name="IntRetiros" ColumnName="IntRetiros" />
+                <ScalarProperty Name="IntRecaudos" ColumnName="IntRecaudos" />
+                <ScalarProperty Name="IntVentas" ColumnName="IntVentas" />
+                <ScalarProperty Name="IntBase" ColumnName="IntBase" />
+                <ScalarProperty Name="IntValorTope" ColumnName="IntValorTope" />
+                <ScalarProperty Name="IntActivaTope" ColumnName="IntActivaTope" />
+                <ScalarProperty Name="IntEstado" ColumnName="IntEstado" />
+                <ScalarProperty Name="IntActiva" ColumnName="IntActiva" />
+                <ScalarProperty Name="StrDescripcion" ColumnName="StrDescripcion" />
+                <ScalarProperty Name="StrIdCaja" ColumnName="StrIdCaja" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
@@ -32256,6 +32303,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <EntitySetMapping Name="TblDetalleDocumentosGastos">
             <EntityTypeMapping TypeName="Modelo.TblDetalleDocumentosGastos">
               <MappingFragment StoreEntitySet="TblDetalleDocumentosGastos">
+                <ScalarProperty Name="IntVrRIca" ColumnName="IntVrRIca" />
                 <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
                 <ScalarProperty Name="StrDetalle" ColumnName="StrDetalle" />
                 <ScalarProperty Name="IntNaturaleza" ColumnName="IntNaturaleza" />
@@ -32602,6 +32650,8 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <EntitySetMapping Name="TblDocumentos">
             <EntityTypeMapping TypeName="Modelo.TblDocumentos">
               <MappingFragment StoreEntitySet="TblDocumentos">
+                <ScalarProperty Name="StrDocCostos" ColumnName="StrDocCostos" />
+                <ScalarProperty Name="StrTranCostos" ColumnName="StrTranCostos" />
                 <ScalarProperty Name="IntDependenciaAux" ColumnName="IntDependenciaAux" />
                 <ScalarProperty Name="StrMsjSincronizado" ColumnName="StrMsjSincronizado" />
                 <ScalarProperty Name="IntSincronizado" ColumnName="IntSincronizado" />
@@ -33109,6 +33159,8 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <EntitySetMapping Name="TblEmpresas">
             <EntityTypeMapping TypeName="Modelo.TblEmpresas">
               <MappingFragment StoreEntitySet="TblEmpresas">
+                <ScalarProperty Name="IntReteIcaDetalle" ColumnName="IntReteIcaDetalle" />
+                <ScalarProperty Name="IntCostoBodega" ColumnName="IntCostoBodega" />
                 <ScalarProperty Name="TblCptoCambioMonedaCred" ColumnName="TblCptoCambioMonedaCred" />
                 <ScalarProperty Name="IntCostoSaldoNegativo" ColumnName="IntCostoSaldoNegativo" />
                 <ScalarProperty Name="IntMesesEliminacionAu" ColumnName="IntMesesEliminacionAu" />
@@ -37281,6 +37333,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <EntitySetMapping Name="TblReferenciasTercero">
             <EntityTypeMapping TypeName="Modelo.TblReferenciasTercero">
               <MappingFragment StoreEntitySet="TblReferenciasTercero">
+                <ScalarProperty Name="IntListaPrecio" ColumnName="IntListaPrecio" />
                 <ScalarProperty Name="StrVendedorExterno" ColumnName="StrVendedorExterno" />
                 <ScalarProperty Name="IntValorContrato" ColumnName="IntValorContrato" />
                 <ScalarProperty Name="IntVinculado" ColumnName="IntVinculado" />
@@ -37840,6 +37893,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <EntitySetMapping Name="TblTerceros">
             <EntityTypeMapping TypeName="Modelo.TblTerceros">
               <MappingFragment StoreEntitySet="TblTerceros">
+                <ScalarProperty Name="IntImpuestoSaludable" ColumnName="IntImpuestoSaludable" />
                 <ScalarProperty Name="IntNoBloqueaxCupo" ColumnName="IntNoBloqueaxCupo" />
                 <ScalarProperty Name="StrLineaNegocio" ColumnName="StrLineaNegocio" />
                 <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
@@ -38270,6 +38324,365 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
                 <ScalarProperty Name="IntPrecio" ColumnName="IntPrecio" />
                 <ScalarProperty Name="StrDescripcion" ColumnName="StrDescripcion" />
                 <ScalarProperty Name="IntIdTipoTercero" ColumnName="IntIdTipoTercero" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TblTransacciones">
+            <EntityTypeMapping TypeName="Modelo.TblTransacciones">
+              <MappingFragment StoreEntitySet="TblTransacciones">
+                <ScalarProperty Name="StrTerceroAuxDef" ColumnName="StrTerceroAuxDef" />
+                <ScalarProperty Name="IntListaPreciosMaximo" ColumnName="IntListaPreciosMaximo" />
+                <ScalarProperty Name="IntValidaPrecioMaximo" ColumnName="IntValidaPrecioMaximo" />
+                <ScalarProperty Name="IntOpcionImpresion" ColumnName="IntOpcionImpresion" />
+                <ScalarProperty Name="IntOpcionEnvioDianPos" ColumnName="IntOpcionEnvioDianPos" />
+                <ScalarProperty Name="IntImpuesto2Costo" ColumnName="IntImpuesto2Costo" />
+                <ScalarProperty Name="IntNoPermite0" ColumnName="IntNoPermite0" />
+                <ScalarProperty Name="IntManImpuesto2" ColumnName="IntManImpuesto2" />
+                <ScalarProperty Name="InrNoPermite0" ColumnName="InrNoPermite0" />
+                <ScalarProperty Name="IntLotexVencimiento" ColumnName="IntLotexVencimiento" />
+                <ScalarProperty Name="IntDiasXDependencia" ColumnName="IntDiasXDependencia" />
+                <ScalarProperty Name="IntDiasBloqueoCartera" ColumnName="IntDiasBloqueoCartera" />
+                <ScalarProperty Name="IntControlDiasCartera" ColumnName="IntControlDiasCartera" />
+                <ScalarProperty Name="IntGestionPagos" ColumnName="IntGestionPagos" />
+                <ScalarProperty Name="IntIngresoTicket" ColumnName="IntIngresoTicket" />
+                <ScalarProperty Name="IntImpPlastico" ColumnName="IntImpPlastico" />
+                <ScalarProperty Name="IntCantidadxFactor" ColumnName="IntCantidadxFactor" />
+                <ScalarProperty Name="IntCreaEncabezadoDoc" ColumnName="IntCreaEncabezadoDoc" />
+                <ScalarProperty Name="IntVendedorPorCaja" ColumnName="IntVendedorPorCaja" />
+                <ScalarProperty Name="IntDependenciaTerceroAux" ColumnName="IntDependenciaTerceroAux" />
+                <ScalarProperty Name="IntAlertaDiferenciaPrecio" ColumnName="IntAlertaDiferenciaPrecio" />
+                <ScalarProperty Name="IntControlUVT" ColumnName="IntControlUVT" />
+                <ScalarProperty Name="IntActivoFijo" ColumnName="IntActivoFijo" />
+                <ScalarProperty Name="IntEdadxFechaPago" ColumnName="IntEdadxFechaPago" />
+                <ScalarProperty Name="IntEditAlertaCasos" ColumnName="IntEditAlertaCasos" />
+                <ScalarProperty Name="IntAlertaAnexos" ColumnName="IntAlertaAnexos" />
+                <ScalarProperty Name="IntSincronizaWS" ColumnName="IntSincronizaWS" />
+                <ScalarProperty Name="IntFormaPagoDian" ColumnName="IntFormaPagoDian" />
+                <ScalarProperty Name="IntPlazoDesFinanciero" ColumnName="IntPlazoDesFinanciero" />
+                <ScalarProperty Name="IntManejaEnvio" ColumnName="IntManejaEnvio" />
+                <ScalarProperty Name="IntPaqueteTienda" ColumnName="IntPaqueteTienda" />
+                <ScalarProperty Name="IntRecoleccionTienda" ColumnName="IntRecoleccionTienda" />
+                <ScalarProperty Name="IntPagoContraEntrega" ColumnName="IntPagoContraEntrega" />
+                <ScalarProperty Name="IntEnvioGratis" ColumnName="IntEnvioGratis" />
+                <ScalarProperty Name="IntFormatoMovil" ColumnName="IntFormatoMovil" />
+                <ScalarProperty Name="IntPosicionTextoFormatoMovil" ColumnName="IntPosicionTextoFormatoMovil" />
+                <ScalarProperty Name="StrTextoFormatoMovil" ColumnName="StrTextoFormatoMovil" />
+                <ScalarProperty Name="IntOrigenPrecioUnitario" ColumnName="IntOrigenPrecioUnitario" />
+                <ScalarProperty Name="IntCostoXEtapas" ColumnName="IntCostoXEtapas" />
+                <ScalarProperty Name="IntCostoAValidar" ColumnName="IntCostoAValidar" />
+                <ScalarProperty Name="IntExtensionDIAN" ColumnName="IntExtensionDIAN" />
+                <ScalarProperty Name="IntAccionGestionPedido" ColumnName="IntAccionGestionPedido" />
+                <ScalarProperty Name="IntValorPagoPasarela" ColumnName="IntValorPagoPasarela" />
+                <ScalarProperty Name="IntManUbicacion" ColumnName="IntManUbicacion" />
+                <ScalarProperty Name="IntBtnTerminar" ColumnName="IntBtnTerminar" />
+                <ScalarProperty Name="IntPermitePedidoCero" ColumnName="IntPermitePedidoCero" />
+                <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
+                <ScalarProperty Name="IntEstado" ColumnName="IntEstado" />
+                <ScalarProperty Name="IntManPresupuesto" ColumnName="IntManPresupuesto" />
+                <ScalarProperty Name="IntActPosVenta" ColumnName="IntActPosVenta" />
+                <ScalarProperty Name="IntDecimalesTotales" ColumnName="IntDecimalesTotales" />
+                <ScalarProperty Name="IntDecimalesCartera" ColumnName="IntDecimalesCartera" />
+                <ScalarProperty Name="IntDecimalesDet" ColumnName="IntDecimalesDet" />
+                <ScalarProperty Name="IntValidaCosto" ColumnName="IntValidaCosto" />
+                <ScalarProperty Name="IntRegrabaDoc" ColumnName="IntRegrabaDoc" />
+                <ScalarProperty Name="IntCambiaVrUnitario" ColumnName="IntCambiaVrUnitario" />
+                <ScalarProperty Name="IntUndMedida" ColumnName="IntUndMedida" />
+                <ScalarProperty Name="IntValidaCantidad" ColumnName="IntValidaCantidad" />
+                <ScalarProperty Name="IntCostoAgregado" ColumnName="IntCostoAgregado" />
+                <ScalarProperty Name="StrComprobante" ColumnName="StrComprobante" />
+                <ScalarProperty Name="IntDocRefF9" ColumnName="IntDocRefF9" />
+                <ScalarProperty Name="IntOrigenConceptoPago" ColumnName="IntOrigenConceptoPago" />
+                <ScalarProperty Name="IntBeneficiario" ColumnName="IntBeneficiario" />
+                <ScalarProperty Name="IntCambiar" ColumnName="IntCambiar" />
+                <ScalarProperty Name="IntTipoReciboAux" ColumnName="IntTipoReciboAux" />
+                <ScalarProperty Name="IntAccion" ColumnName="IntAccion" />
+                <ScalarProperty Name="IntTerceroDefecto" ColumnName="IntTerceroDefecto" />
+                <ScalarProperty Name="IntComision" ColumnName="IntComision" />
+                <ScalarProperty Name="IntCuenta" ColumnName="IntCuenta" />
+                <ScalarProperty Name="IntBase" ColumnName="IntBase" />
+                <ScalarProperty Name="IntManCartera" ColumnName="IntManCartera" />
+                <ScalarProperty Name="IntMonedaPago" ColumnName="IntMonedaPago" />
+                <ScalarProperty Name="IntMuestraCxcYCxp" ColumnName="IntMuestraCxcYCxp" />
+                <ScalarProperty Name="IntDetalle" ColumnName="IntDetalle" />
+                <ScalarProperty Name="IntTercero2Detalle" ColumnName="IntTercero2Detalle" />
+                <ScalarProperty Name="IntNit" ColumnName="IntNit" />
+                <ScalarProperty Name="IntTipoPago" ColumnName="IntTipoPago" />
+                <ScalarProperty Name="StrPagoAbr" ColumnName="StrPagoAbr" />
+                <ScalarProperty Name="IntImprimeCant0" ColumnName="IntImprimeCant0" />
+                <ScalarProperty Name="IntFormato2" ColumnName="IntFormato2" />
+                <ScalarProperty Name="IntFormato1" ColumnName="IntFormato1" />
+                <ScalarProperty Name="IntFormatoFactura" ColumnName="IntFormatoFactura" />
+                <ScalarProperty Name="IntCargaDescripcion1" ColumnName="IntCargaDescripcion1" />
+                <ScalarProperty Name="IntAlfaRef1" ColumnName="IntAlfaRef1" />
+                <ScalarProperty Name="StrTextoReferencia1" ColumnName="StrTextoReferencia1" />
+                <ScalarProperty Name="IntManReferencia1" ColumnName="IntManReferencia1" />
+                <ScalarProperty Name="IntFormaPagoCap" ColumnName="IntFormaPagoCap" />
+                <ScalarProperty Name="IntBodegaDet" ColumnName="IntBodegaDet" />
+                <ScalarProperty Name="IntControlPeriodo" ColumnName="IntControlPeriodo" />
+                <ScalarProperty Name="IntBloqueoFecha" ColumnName="IntBloqueoFecha" />
+                <ScalarProperty Name="IntMensajeMin" ColumnName="IntMensajeMin" />
+                <ScalarProperty Name="IntMensajeMAx" ColumnName="IntMensajeMAx" />
+                <ScalarProperty Name="IntControlFechaLote" ColumnName="IntControlFechaLote" />
+                <ScalarProperty Name="IntAfectaCosto" ColumnName="IntAfectaCosto" />
+                <ScalarProperty Name="IntSumValaTotal" ColumnName="IntSumValaTotal" />
+                <ScalarProperty Name="IntPorMaximo" ColumnName="IntPorMaximo" />
+                <ScalarProperty Name="IntPorOrigen1" ColumnName="IntPorOrigen1" />
+                <ScalarProperty Name="IntEditableValor4" ColumnName="IntEditableValor4" />
+                <ScalarProperty Name="IntEditableValor3" ColumnName="IntEditableValor3" />
+                <ScalarProperty Name="IntEditableValor2" ColumnName="IntEditableValor2" />
+                <ScalarProperty Name="IntEditableValor1" ColumnName="IntEditableValor1" />
+                <ScalarProperty Name="StrDescDianVal4" ColumnName="StrDescDianVal4" />
+                <ScalarProperty Name="StrDescDianVal3" ColumnName="StrDescDianVal3" />
+                <ScalarProperty Name="StrDescDianVal2" ColumnName="StrDescDianVal2" />
+                <ScalarProperty Name="StrDescDianVal1" ColumnName="StrDescDianVal1" />
+                <ScalarProperty Name="IntAplicaValParametro4" ColumnName="IntAplicaValParametro4" />
+                <ScalarProperty Name="IntAplicaValParametro3" ColumnName="IntAplicaValParametro3" />
+                <ScalarProperty Name="IntAplicaValParametro2" ColumnName="IntAplicaValParametro2" />
+                <ScalarProperty Name="IntAplicaValParametro1" ColumnName="IntAplicaValParametro1" />
+                <ScalarProperty Name="IntPorValParametro4" ColumnName="IntPorValParametro4" />
+                <ScalarProperty Name="IntPorValParametro3" ColumnName="IntPorValParametro3" />
+                <ScalarProperty Name="IntPorValParametro2" ColumnName="IntPorValParametro2" />
+                <ScalarProperty Name="IntPorValParametro1" ColumnName="IntPorValParametro1" />
+                <ScalarProperty Name="StrValParametro4" ColumnName="StrValParametro4" />
+                <ScalarProperty Name="StrValParametro3" ColumnName="StrValParametro3" />
+                <ScalarProperty Name="StrValParametro2" ColumnName="StrValParametro2" />
+                <ScalarProperty Name="StrValParametro1" ColumnName="StrValParametro1" />
+                <ScalarProperty Name="IntValParametro4" ColumnName="IntValParametro4" />
+                <ScalarProperty Name="IntValParametro3" ColumnName="IntValParametro3" />
+                <ScalarProperty Name="IntValParametro2" ColumnName="IntValParametro2" />
+                <ScalarProperty Name="IntValParametro1" ColumnName="IntValParametro1" />
+                <ScalarProperty Name="IntCuadre" ColumnName="IntCuadre" />
+                <ScalarProperty Name="IntAlfaRef3" ColumnName="IntAlfaRef3" />
+                <ScalarProperty Name="IntAlfaRef2" ColumnName="IntAlfaRef2" />
+                <ScalarProperty Name="IntVinculadoDet" ColumnName="IntVinculadoDet" />
+                <ScalarProperty Name="IntTerceroDet" ColumnName="IntTerceroDet" />
+                <ScalarProperty Name="IntVendedorDet" ColumnName="IntVendedorDet" />
+                <ScalarProperty Name="IntSubCCostoDet" ColumnName="IntSubCCostoDet" />
+                <ScalarProperty Name="IntSucursalDet" ColumnName="IntSucursalDet" />
+                <ScalarProperty Name="IntManMoneda" ColumnName="IntManMoneda" />
+                <ScalarProperty Name="IntCostoAlImportar" ColumnName="IntCostoAlImportar" />
+                <ScalarProperty Name="IntImportar" ColumnName="IntImportar" />
+                <ScalarProperty Name="IntCCostoDet" ColumnName="IntCCostoDet" />
+                <ScalarProperty Name="IntCargarF8" ColumnName="IntCargarF8" />
+                <ScalarProperty Name="IntMoneda" ColumnName="IntMoneda" />
+                <ScalarProperty Name="IntTipoEvento" ColumnName="IntTipoEvento" />
+                <ScalarProperty Name="IntCantidadHoras" ColumnName="IntCantidadHoras" />
+                <ScalarProperty Name="IntListaPreciosMinimo" ColumnName="IntListaPreciosMinimo" />
+                <ScalarProperty Name="IntBloqueaPrecioMenorCosto" ColumnName="IntBloqueaPrecioMenorCosto" />
+                <ScalarProperty Name="StrFechaDif" ColumnName="StrFechaDif" />
+                <ScalarProperty Name="StrFecha4" ColumnName="StrFecha4" />
+                <ScalarProperty Name="StrFecha3" ColumnName="StrFecha3" />
+                <ScalarProperty Name="StrFecha2" ColumnName="StrFecha2" />
+                <ScalarProperty Name="StrFecha1" ColumnName="StrFecha1" />
+                <ScalarProperty Name="IntFechas" ColumnName="IntFechas" />
+                <ScalarProperty Name="IntContFecha" ColumnName="IntContFecha" />
+                <ScalarProperty Name="IntManSubCCosto" ColumnName="IntManSubCCosto" />
+                <ScalarProperty Name="IntManCCosto" ColumnName="IntManCCosto" />
+                <ScalarProperty Name="IntManSucursal" ColumnName="IntManSucursal" />
+                <ScalarProperty Name="IntValidaPrecio1" ColumnName="IntValidaPrecio1" />
+                <ScalarProperty Name="IntDiferencia" ColumnName="IntDiferencia" />
+                <ScalarProperty Name="IntFinal" ColumnName="IntFinal" />
+                <ScalarProperty Name="StrTipoCarteraDef" ColumnName="StrTipoCarteraDef" />
+                <ScalarProperty Name="StrConceptoDocAdicionalDef" ColumnName="StrConceptoDocAdicionalDef" />
+                <ScalarProperty Name="StrFormaDePagoDef" ColumnName="StrFormaDePagoDef" />
+                <ScalarProperty Name="StrTransaccionDef" ColumnName="StrTransaccionDef" />
+                <ScalarProperty Name="StrSucursalesDef" ColumnName="StrSucursalesDef" />
+                <ScalarProperty Name="StrSubCCostoDef" ColumnName="StrSubCCostoDef" />
+                <ScalarProperty Name="StrCCostoDef" ColumnName="StrCCostoDef" />
+                <ScalarProperty Name="StrFPAnticiposDef" ColumnName="StrFPAnticiposDef" />
+                <ScalarProperty Name="StrClaseDef" ColumnName="StrClaseDef" />
+                <ScalarProperty Name="StrTerceroDef" ColumnName="StrTerceroDef" />
+                <ScalarProperty Name="StrBodegaDDef" ColumnName="StrBodegaDDef" />
+                <ScalarProperty Name="StrBodegaDef" ColumnName="StrBodegaDef" />
+                <ScalarProperty Name="IntInicial" ColumnName="IntInicial" />
+                <ScalarProperty Name="IntLocalEnc" ColumnName="IntLocalEnc" />
+                <ScalarProperty Name="IntManClase" ColumnName="IntManClase" />
+                <ScalarProperty Name="IntCapturaEncabezado" ColumnName="IntCapturaEncabezado" />
+                <ScalarProperty Name="IntUtilidad" ColumnName="IntUtilidad" />
+                <ScalarProperty Name="IntAnchoRef1" ColumnName="IntAnchoRef1" />
+                <ScalarProperty Name="IntMuestraTexto1" ColumnName="IntMuestraTexto1" />
+                <ScalarProperty Name="DatVencePuntos" ColumnName="DatVencePuntos" />
+                <ScalarProperty Name="IntManejaPuntos" ColumnName="IntManejaPuntos" />
+                <ScalarProperty Name="IntFleteXCiudad" ColumnName="IntFleteXCiudad" />
+                <ScalarProperty Name="IntFleteNoBases" ColumnName="IntFleteNoBases" />
+                <ScalarProperty Name="IntFletes" ColumnName="IntFletes" />
+                <ScalarProperty Name="StrCampania" ColumnName="StrCampania" />
+                <ScalarProperty Name="IntSmartPdfAdjunto" ColumnName="IntSmartPdfAdjunto" />
+                <ScalarProperty Name="IntReferenciaDatosLote" ColumnName="IntReferenciaDatosLote" />
+                <ScalarProperty Name="StrTextoReferencia3" ColumnName="StrTextoReferencia3" />
+                <ScalarProperty Name="IntManReferencia3" ColumnName="IntManReferencia3" />
+                <ScalarProperty Name="StrTextoReferencia2" ColumnName="StrTextoReferencia2" />
+                <ScalarProperty Name="IntManReferencia2" ColumnName="IntManReferencia2" />
+                <ScalarProperty Name="IntFormatoFecha" ColumnName="IntFormatoFecha" />
+                <ScalarProperty Name="IntFecha2" ColumnName="IntFecha2" />
+                <ScalarProperty Name="IntFecha1" ColumnName="IntFecha1" />
+                <ScalarProperty Name="StrMonedaDocAux" ColumnName="StrMonedaDocAux" />
+                <ScalarProperty Name="IntDocumentoAuxTerceroAux" ColumnName="IntDocumentoAuxTerceroAux" />
+                <ScalarProperty Name="IntPorcentajeGen" ColumnName="IntPorcentajeGen" />
+                <ScalarProperty Name="IntTransaccionGenDocumento" ColumnName="IntTransaccionGenDocumento" />
+                <ScalarProperty Name="IntGenDocumentoCar" ColumnName="IntGenDocumentoCar" />
+                <ScalarProperty Name="IntGenDocumento" ColumnName="IntGenDocumento" />
+                <ScalarProperty Name="IntBasesTerceroReferencia" ColumnName="IntBasesTerceroReferencia" />
+                <ScalarProperty Name="StrTipoTerceroRef" ColumnName="StrTipoTerceroRef" />
+                <ScalarProperty Name="StrNombreTerceroRef" ColumnName="StrNombreTerceroRef" />
+                <ScalarProperty Name="IntTerceroRfcia" ColumnName="IntTerceroRfcia" />
+                <ScalarProperty Name="IntCausacion" ColumnName="IntCausacion" />
+                <ScalarProperty Name="IntTipoPedido" ColumnName="IntTipoPedido" />
+                <ScalarProperty Name="IntTotalesManual" ColumnName="IntTotalesManual" />
+                <ScalarProperty Name="IntPlazoDoc" ColumnName="IntPlazoDoc" />
+                <ScalarProperty Name="IntActualizaConsecutivo" ColumnName="IntActualizaConsecutivo" />
+                <ScalarProperty Name="IntActualizaIvaIncluido" ColumnName="IntActualizaIvaIncluido" />
+                <ScalarProperty Name="IntIncluyeProductoEnsamble" ColumnName="IntIncluyeProductoEnsamble" />
+                <ScalarProperty Name="IntBloqueaPagoNoTercero" ColumnName="IntBloqueaPagoNoTercero" />
+                <ScalarProperty Name="StrTipoCarteraDiferencia" ColumnName="StrTipoCarteraDiferencia" />
+                <ScalarProperty Name="StrConceptoPago" ColumnName="StrConceptoPago" />
+                <ScalarProperty Name="IntTipoReciboPago" ColumnName="IntTipoReciboPago" />
+                <ScalarProperty Name="IntPermitePago" ColumnName="IntPermitePago" />
+                <ScalarProperty Name="IntVrUnitarioProduccion" ColumnName="IntVrUnitarioProduccion" />
+                <ScalarProperty Name="IntCantidadProduccion" ColumnName="IntCantidadProduccion" />
+                <ScalarProperty Name="IntProductoProduccion" ColumnName="IntProductoProduccion" />
+                <ScalarProperty Name="IntVisible" ColumnName="IntVisible" />
+                <ScalarProperty Name="IntTipoComprobante" ColumnName="IntTipoComprobante" />
+                <ScalarProperty Name="IntTransaccionPedido" ColumnName="IntTransaccionPedido" />
+                <ScalarProperty Name="IntPermiteAjuste" ColumnName="IntPermiteAjuste" />
+                <ScalarProperty Name="IntManMenudeo" ColumnName="IntManMenudeo" />
+                <ScalarProperty Name="IntEnsamblexBodega" ColumnName="IntEnsamblexBodega" />
+                <ScalarProperty Name="IntTipoEnsamble" ColumnName="IntTipoEnsamble" />
+                <ScalarProperty Name="IntTrEnsamble" ColumnName="IntTrEnsamble" />
+                <ScalarProperty Name="IntManEnsamble" ColumnName="IntManEnsamble" />
+                <ScalarProperty Name="IntManDocRefD" ColumnName="IntManDocRefD" />
+                <ScalarProperty Name="IntManSerie3" ColumnName="IntManSerie3" />
+                <ScalarProperty Name="IntManSerie2" ColumnName="IntManSerie2" />
+                <ScalarProperty Name="IntManSerie1" ColumnName="IntManSerie1" />
+                <ScalarProperty Name="IntIncrementaSerie" ColumnName="IntIncrementaSerie" />
+                <ScalarProperty Name="IntManSerie" ColumnName="IntManSerie" />
+                <ScalarProperty Name="IntManEvento" ColumnName="IntManEvento" />
+                <ScalarProperty Name="IntControlExistencias" ColumnName="IntControlExistencias" />
+                <ScalarProperty Name="IntAsignaFactor" ColumnName="IntAsignaFactor" />
+                <ScalarProperty Name="IntValidaCantidadFactor" ColumnName="IntValidaCantidadFactor" />
+                <ScalarProperty Name="IntTotalCantidadXFactor" ColumnName="IntTotalCantidadXFactor" />
+                <ScalarProperty Name="IntFactorFactor" ColumnName="IntFactorFactor" />
+                <ScalarProperty Name="IntNoCantidadFactor" ColumnName="IntNoCantidadFactor" />
+                <ScalarProperty Name="StrFactorTexto" ColumnName="StrFactorTexto" />
+                <ScalarProperty Name="IntCalculoFactor" ColumnName="IntCalculoFactor" />
+                <ScalarProperty Name="IntManFactor" ColumnName="IntManFactor" />
+                <ScalarProperty Name="IntMuestraCantidad" ColumnName="IntMuestraCantidad" />
+                <ScalarProperty Name="IntCantidadMinima" ColumnName="IntCantidadMinima" />
+                <ScalarProperty Name="IntCantidadUno" ColumnName="IntCantidadUno" />
+                <ScalarProperty Name="IntManLista" ColumnName="IntManLista" />
+                <ScalarProperty Name="IntControlCambios" ColumnName="IntControlCambios" />
+                <ScalarProperty Name="IntManConsecutivo" ColumnName="IntManConsecutivo" />
+                <ScalarProperty Name="IntObservacionTercero" ColumnName="IntObservacionTercero" />
+                <ScalarProperty Name="StrObservaciones" ColumnName="StrObservaciones" />
+                <ScalarProperty Name="IntAgrupaDetalle" ColumnName="IntAgrupaDetalle" />
+                <ScalarProperty Name="IntReceiptDocument" ColumnName="IntReceiptDocument" />
+                <ScalarProperty Name="IntFechaAdditionalReference" ColumnName="IntFechaAdditionalReference" />
+                <ScalarProperty Name="IntAdditionalReference" ColumnName="IntAdditionalReference" />
+                <ScalarProperty Name="InDespatchReference" ColumnName="InDespatchReference" />
+                <ScalarProperty Name="IntDocRefDian" ColumnName="IntDocRefDian" />
+                <ScalarProperty Name="IntEstadoFacturaE" ColumnName="IntEstadoFacturaE" />
+                <ScalarProperty Name="IntVersionFe" ColumnName="IntVersionFe" />
+                <ScalarProperty Name="IntManejaAnexos" ColumnName="IntManejaAnexos" />
+                <ScalarProperty Name="IntMandatario" ColumnName="IntMandatario" />
+                <ScalarProperty Name="IntAvisoRangoDias" ColumnName="IntAvisoRangoDias" />
+                <ScalarProperty Name="IntAvisoRango" ColumnName="IntAvisoRango" />
+                <ScalarProperty Name="IntControlRangos" ColumnName="IntControlRangos" />
+                <ScalarProperty Name="StrClaveTecnicaDIAN" ColumnName="StrClaveTecnicaDIAN" />
+                <ScalarProperty Name="StrIdSetDian" ColumnName="StrIdSetDian" />
+                <ScalarProperty Name="StrNumResolucion" ColumnName="StrNumResolucion" />
+                <ScalarProperty Name="IntDocF" ColumnName="IntDocF" />
+                <ScalarProperty Name="IntDocI" ColumnName="IntDocI" />
+                <ScalarProperty Name="DatFechaIniResol" ColumnName="DatFechaIniResol" />
+                <ScalarProperty Name="DatFechaResol" ColumnName="DatFechaResol" />
+                <ScalarProperty Name="DatFechaAprob" ColumnName="DatFechaAprob" />
+                <ScalarProperty Name="StrResolucion" ColumnName="StrResolucion" />
+                <ScalarProperty Name="StrPrefijo" ColumnName="StrPrefijo" />
+                <ScalarProperty Name="IntMuestra" ColumnName="IntMuestra" />
+                <ScalarProperty Name="IntIvaenCosto" ColumnName="IntIvaenCosto" />
+                <ScalarProperty Name="IntCapturaCosto" ColumnName="IntCapturaCosto" />
+                <ScalarProperty Name="IntMuestraExistencias" ColumnName="IntMuestraExistencias" />
+                <ScalarProperty Name="IntMuestraCosto" ColumnName="IntMuestraCosto" />
+                <ScalarProperty Name="IntTipoCosteo" ColumnName="IntTipoCosteo" />
+                <ScalarProperty Name="IntDescuentoFinProd" ColumnName="IntDescuentoFinProd" />
+                <ScalarProperty Name="IntDescuentoFin" ColumnName="IntDescuentoFin" />
+                <ScalarProperty Name="IntValidaPorDescuento" ColumnName="IntValidaPorDescuento" />
+                <ScalarProperty Name="IntDescuentoAplicacion" ColumnName="IntDescuentoAplicacion" />
+                <ScalarProperty Name="IntDescMaxPrioridad4" ColumnName="IntDescMaxPrioridad4" />
+                <ScalarProperty Name="IntDescMaxPrioridad3" ColumnName="IntDescMaxPrioridad3" />
+                <ScalarProperty Name="IntDescMaxPrioridad2" ColumnName="IntDescMaxPrioridad2" />
+                <ScalarProperty Name="IntDescMaxPrioridad1" ColumnName="IntDescMaxPrioridad1" />
+                <ScalarProperty Name="IntDescuentoPrioridad3" ColumnName="IntDescuentoPrioridad3" />
+                <ScalarProperty Name="IntDescuentoPrioridad2" ColumnName="IntDescuentoPrioridad2" />
+                <ScalarProperty Name="IntDescuentoPrioridad1" ColumnName="IntDescuentoPrioridad1" />
+                <ScalarProperty Name="IntCapPorDescuento" ColumnName="IntCapPorDescuento" />
+                <ScalarProperty Name="IntCapturaDescuento" ColumnName="IntCapturaDescuento" />
+                <ScalarProperty Name="IntBaseImptoDet" ColumnName="IntBaseImptoDet" />
+                <ScalarProperty Name="IntCampoProdDet" ColumnName="IntCampoProdDet" />
+                <ScalarProperty Name="IntDescuento" ColumnName="IntDescuento" />
+                <ScalarProperty Name="IntAjusteValor" ColumnName="IntAjusteValor" />
+                <ScalarProperty Name="IntAjuste" ColumnName="IntAjuste" />
+                <ScalarProperty Name="IntCapturaTotal" ColumnName="IntCapturaTotal" />
+                <ScalarProperty Name="IntValReferencia" ColumnName="IntValReferencia" />
+                <ScalarProperty Name="StrTextoReferencia" ColumnName="StrTextoReferencia" />
+                <ScalarProperty Name="IntManReferencia" ColumnName="IntManReferencia" />
+                <ScalarProperty Name="IntLote" ColumnName="IntLote" />
+                <ScalarProperty Name="IntColor" ColumnName="IntColor" />
+                <ScalarProperty Name="IntTalla" ColumnName="IntTalla" />
+                <ScalarProperty Name="IntVlrBaseImpto" ColumnName="IntVlrBaseImpto" />
+                <ScalarProperty Name="IntGratis" ColumnName="IntGratis" />
+                <ScalarProperty Name="IntConceptoDocAdicional" ColumnName="IntConceptoDocAdicional" />
+                <ScalarProperty Name="IntForPagoDIAN" ColumnName="IntForPagoDIAN" />
+                <ScalarProperty Name="IntPagos" ColumnName="IntPagos" />
+                <ScalarProperty Name="IntControlReferencia" ColumnName="IntControlReferencia" />
+                <ScalarProperty Name="IntOpControlReferencia" ColumnName="IntOpControlReferencia" />
+                <ScalarProperty Name="IntParametro1" ColumnName="IntParametro1" />
+                <ScalarProperty Name="IntEmailDependencia" ColumnName="IntEmailDependencia" />
+                <ScalarProperty Name="IntEmailAuto" ColumnName="IntEmailAuto" />
+                <ScalarProperty Name="IntImpresionLote" ColumnName="IntImpresionLote" />
+                <ScalarProperty Name="IntValidaEstado" ColumnName="IntValidaEstado" />
+                <ScalarProperty Name="IntResumen" ColumnName="IntResumen" />
+                <ScalarProperty Name="IntCasos" ColumnName="IntCasos" />
+                <ScalarProperty Name="IntImagenes" ColumnName="IntImagenes" />
+                <ScalarProperty Name="IntVinculado" ColumnName="IntVinculado" />
+                <ScalarProperty Name="IntGestionPedidos" ColumnName="IntGestionPedidos" />
+                <ScalarProperty Name="IntPedido" ColumnName="IntPedido" />
+                <ScalarProperty Name="IntVendedorUsuario" ColumnName="IntVendedorUsuario" />
+                <ScalarProperty Name="IntVendedor" ColumnName="IntVendedor" />
+                <ScalarProperty Name="IntBodegaAux" ColumnName="IntBodegaAux" />
+                <ScalarProperty Name="IntBodegaDestino" ColumnName="IntBodegaDestino" />
+                <ScalarProperty Name="IntBodega" ColumnName="IntBodega" />
+                <ScalarProperty Name="IntValidaDocRef" ColumnName="IntValidaDocRef" />
+                <ScalarProperty Name="IntDctoRef" ColumnName="IntDctoRef" />
+                <ScalarProperty Name="IntDefaultCartera" ColumnName="IntDefaultCartera" />
+                <ScalarProperty Name="IntCapCartera" ColumnName="IntCapCartera" />
+                <ScalarProperty Name="IntCapPorIntereses" ColumnName="IntCapPorIntereses" />
+                <ScalarProperty Name="IntManInteres" ColumnName="IntManInteres" />
+                <ScalarProperty Name="IntIntervaloCuotas" ColumnName="IntIntervaloCuotas" />
+                <ScalarProperty Name="IntManCuotas" ColumnName="IntManCuotas" />
+                <ScalarProperty Name="IntSoloNeto" ColumnName="IntSoloNeto" />
+                <ScalarProperty Name="IntCarteraOtroPeriodo" ColumnName="IntCarteraOtroPeriodo" />
+                <ScalarProperty Name="IntRevCartera" ColumnName="IntRevCartera" />
+                <ScalarProperty Name="IntCxP" ColumnName="IntCxP" />
+                <ScalarProperty Name="IntCxC" ColumnName="IntCxC" />
+                <ScalarProperty Name="IntPrecioUnitario" ColumnName="IntPrecioUnitario" />
+                <ScalarProperty Name="IntActividadCreetercero" ColumnName="IntActividadCreetercero" />
+                <ScalarProperty Name="IntBaseReteCreeAIU" ColumnName="IntBaseReteCreeAIU" />
+                <ScalarProperty Name="IntBaseReteIvaXTercero" ColumnName="IntBaseReteIvaXTercero" />
+                <ScalarProperty Name="IntBaseReteFteXTercero" ColumnName="IntBaseReteFteXTercero" />
+                <ScalarProperty Name="IntManImpuesto1" ColumnName="IntManImpuesto1" />
+                <ScalarProperty Name="IntIvaMonofasico" ColumnName="IntIvaMonofasico" />
+                <ScalarProperty Name="IntIvaIncluido" ColumnName="IntIvaIncluido" />
+                <ScalarProperty Name="IntIva" ColumnName="IntIva" />
+                <ScalarProperty Name="IntPagoF3" ColumnName="IntPagoF3" />
+                <ScalarProperty Name="IntTipoDocumentoElectronico" ColumnName="IntTipoDocumentoElectronico" />
+                <ScalarProperty Name="IntPuntoVenta" ColumnName="IntPuntoVenta" />
+                <ScalarProperty Name="IntFactura" ColumnName="IntFactura" />
+                <ScalarProperty Name="IntFacturaE" ColumnName="IntFacturaE" />
+                <ScalarProperty Name="IntOperacionDoc" ColumnName="IntOperacionDoc" />
+                <ScalarProperty Name="IntTipoTransaccion" ColumnName="IntTipoTransaccion" />
+                <ScalarProperty Name="StrDescripcion" ColumnName="StrDescripcion" />
+                <ScalarProperty Name="IntIdTransaccion" ColumnName="IntIdTransaccion" />
+                <ScalarProperty Name="IntEmpresa" ColumnName="IntEmpresa" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
@@ -39313,395 +39726,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
                 <ScalarProperty Name="IntPeriodo" ColumnName="IntPeriodo" />
                 <ScalarProperty Name="IntAno" ColumnName="IntAno" />
                 <ScalarProperty Name="intEmpresa" ColumnName="intEmpresa" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="TblCajas">
-            <EntityTypeMapping TypeName="Modelo.TblCajas">
-              <MappingFragment StoreEntitySet="TblCajas">
-                <ScalarProperty Name="StrTipoCaja" ColumnName="StrTipoCaja" />
-                <ScalarProperty Name="StrUbicacionCaja" ColumnName="StrUbicacionCaja" />
-                <ScalarProperty Name="StrPlacaCaja" ColumnName="StrPlacaCaja" />
-                <ScalarProperty Name="IntTopeRetiro" ColumnName="IntTopeRetiro" />
-                <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
-                <ScalarProperty Name="IntPermiteCierreSaldo" ColumnName="IntPermiteCierreSaldo" />
-                <ScalarProperty Name="DatFechaO" ColumnName="DatFechaO" />
-                <ScalarProperty Name="Intturno" ColumnName="Intturno" />
-                <ScalarProperty Name="StrIdUsuarioO" ColumnName="StrIdUsuarioO" />
-                <ScalarProperty Name="IntEstado2" ColumnName="IntEstado2" />
-                <ScalarProperty Name="StrIdUsuarioC" ColumnName="StrIdUsuarioC" />
-                <ScalarProperty Name="DatFechaC" ColumnName="DatFechaC" />
-                <ScalarProperty Name="StrIdUsuarioA" ColumnName="StrIdUsuarioA" />
-                <ScalarProperty Name="DatFechaA" ColumnName="DatFechaA" />
-                <ScalarProperty Name="IntSaldo" ColumnName="IntSaldo" />
-                <ScalarProperty Name="IntRetiros" ColumnName="IntRetiros" />
-                <ScalarProperty Name="IntRecaudos" ColumnName="IntRecaudos" />
-                <ScalarProperty Name="IntVentas" ColumnName="IntVentas" />
-                <ScalarProperty Name="IntBase" ColumnName="IntBase" />
-                <ScalarProperty Name="IntValorTope" ColumnName="IntValorTope" />
-                <ScalarProperty Name="IntActivaTope" ColumnName="IntActivaTope" />
-                <ScalarProperty Name="IntEstado" ColumnName="IntEstado" />
-                <ScalarProperty Name="IntActiva" ColumnName="IntActiva" />
-                <ScalarProperty Name="StrDescripcion" ColumnName="StrDescripcion" />
-                <ScalarProperty Name="StrIdCaja" ColumnName="StrIdCaja" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="TblTransacciones">
-            <EntityTypeMapping TypeName="Modelo.TblTransacciones">
-              <MappingFragment StoreEntitySet="TblTransacciones">
-                <ScalarProperty Name="IntListaPreciosMaximo" ColumnName="IntListaPreciosMaximo" />
-                <ScalarProperty Name="IntValidaPrecioMaximo" ColumnName="IntValidaPrecioMaximo" />
-                <ScalarProperty Name="IntOpcionImpresion" ColumnName="IntOpcionImpresion" />
-                <ScalarProperty Name="IntOpcionEnvioDianPos" ColumnName="IntOpcionEnvioDianPos" />
-                <ScalarProperty Name="IntImpuesto2Costo" ColumnName="IntImpuesto2Costo" />
-                <ScalarProperty Name="IntNoPermite0" ColumnName="IntNoPermite0" />
-                <ScalarProperty Name="IntManImpuesto2" ColumnName="IntManImpuesto2" />
-                <ScalarProperty Name="InrNoPermite0" ColumnName="InrNoPermite0" />
-                <ScalarProperty Name="IntLotexVencimiento" ColumnName="IntLotexVencimiento" />
-                <ScalarProperty Name="IntDiasXDependencia" ColumnName="IntDiasXDependencia" />
-                <ScalarProperty Name="IntDiasBloqueoCartera" ColumnName="IntDiasBloqueoCartera" />
-                <ScalarProperty Name="IntControlDiasCartera" ColumnName="IntControlDiasCartera" />
-                <ScalarProperty Name="IntGestionPagos" ColumnName="IntGestionPagos" />
-                <ScalarProperty Name="IntIngresoTicket" ColumnName="IntIngresoTicket" />
-                <ScalarProperty Name="IntImpPlastico" ColumnName="IntImpPlastico" />
-                <ScalarProperty Name="IntCantidadxFactor" ColumnName="IntCantidadxFactor" />
-                <ScalarProperty Name="IntCreaEncabezadoDoc" ColumnName="IntCreaEncabezadoDoc" />
-                <ScalarProperty Name="IntVendedorPorCaja" ColumnName="IntVendedorPorCaja" />
-                <ScalarProperty Name="IntDependenciaTerceroAux" ColumnName="IntDependenciaTerceroAux" />
-                <ScalarProperty Name="IntAlertaDiferenciaPrecio" ColumnName="IntAlertaDiferenciaPrecio" />
-                <ScalarProperty Name="IntControlUVT" ColumnName="IntControlUVT" />
-                <ScalarProperty Name="IntActivoFijo" ColumnName="IntActivoFijo" />
-                <ScalarProperty Name="IntEdadxFechaPago" ColumnName="IntEdadxFechaPago" />
-                <ScalarProperty Name="IntEditAlertaCasos" ColumnName="IntEditAlertaCasos" />
-                <ScalarProperty Name="IntAlertaAnexos" ColumnName="IntAlertaAnexos" />
-                <ScalarProperty Name="IntSincronizaWS" ColumnName="IntSincronizaWS" />
-                <ScalarProperty Name="IntFormaPagoDian" ColumnName="IntFormaPagoDian" />
-                <ScalarProperty Name="IntPlazoDesFinanciero" ColumnName="IntPlazoDesFinanciero" />
-                <ScalarProperty Name="IntManejaEnvio" ColumnName="IntManejaEnvio" />
-                <ScalarProperty Name="IntPaqueteTienda" ColumnName="IntPaqueteTienda" />
-                <ScalarProperty Name="IntRecoleccionTienda" ColumnName="IntRecoleccionTienda" />
-                <ScalarProperty Name="IntPagoContraEntrega" ColumnName="IntPagoContraEntrega" />
-                <ScalarProperty Name="IntEnvioGratis" ColumnName="IntEnvioGratis" />
-                <ScalarProperty Name="IntFormatoMovil" ColumnName="IntFormatoMovil" />
-                <ScalarProperty Name="IntPosicionTextoFormatoMovil" ColumnName="IntPosicionTextoFormatoMovil" />
-                <ScalarProperty Name="StrTextoFormatoMovil" ColumnName="StrTextoFormatoMovil" />
-                <ScalarProperty Name="IntOrigenPrecioUnitario" ColumnName="IntOrigenPrecioUnitario" />
-                <ScalarProperty Name="IntCostoXEtapas" ColumnName="IntCostoXEtapas" />
-                <ScalarProperty Name="IntCostoAValidar" ColumnName="IntCostoAValidar" />
-                <ScalarProperty Name="IntExtensionDIAN" ColumnName="IntExtensionDIAN" />
-                <ScalarProperty Name="IntAccionGestionPedido" ColumnName="IntAccionGestionPedido" />
-                <ScalarProperty Name="IntValorPagoPasarela" ColumnName="IntValorPagoPasarela" />
-                <ScalarProperty Name="IntManUbicacion" ColumnName="IntManUbicacion" />
-                <ScalarProperty Name="IntBtnTerminar" ColumnName="IntBtnTerminar" />
-                <ScalarProperty Name="IntPermitePedidoCero" ColumnName="IntPermitePedidoCero" />
-                <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
-                <ScalarProperty Name="IntEstado" ColumnName="IntEstado" />
-                <ScalarProperty Name="IntManPresupuesto" ColumnName="IntManPresupuesto" />
-                <ScalarProperty Name="IntActPosVenta" ColumnName="IntActPosVenta" />
-                <ScalarProperty Name="IntDecimalesTotales" ColumnName="IntDecimalesTotales" />
-                <ScalarProperty Name="IntDecimalesCartera" ColumnName="IntDecimalesCartera" />
-                <ScalarProperty Name="IntDecimalesDet" ColumnName="IntDecimalesDet" />
-                <ScalarProperty Name="IntValidaCosto" ColumnName="IntValidaCosto" />
-                <ScalarProperty Name="IntRegrabaDoc" ColumnName="IntRegrabaDoc" />
-                <ScalarProperty Name="IntCambiaVrUnitario" ColumnName="IntCambiaVrUnitario" />
-                <ScalarProperty Name="IntUndMedida" ColumnName="IntUndMedida" />
-                <ScalarProperty Name="IntValidaCantidad" ColumnName="IntValidaCantidad" />
-                <ScalarProperty Name="IntCostoAgregado" ColumnName="IntCostoAgregado" />
-                <ScalarProperty Name="StrComprobante" ColumnName="StrComprobante" />
-                <ScalarProperty Name="IntDocRefF9" ColumnName="IntDocRefF9" />
-                <ScalarProperty Name="IntOrigenConceptoPago" ColumnName="IntOrigenConceptoPago" />
-                <ScalarProperty Name="IntBeneficiario" ColumnName="IntBeneficiario" />
-                <ScalarProperty Name="IntCambiar" ColumnName="IntCambiar" />
-                <ScalarProperty Name="IntTipoReciboAux" ColumnName="IntTipoReciboAux" />
-                <ScalarProperty Name="IntAccion" ColumnName="IntAccion" />
-                <ScalarProperty Name="IntTerceroDefecto" ColumnName="IntTerceroDefecto" />
-                <ScalarProperty Name="IntComision" ColumnName="IntComision" />
-                <ScalarProperty Name="IntCuenta" ColumnName="IntCuenta" />
-                <ScalarProperty Name="IntBase" ColumnName="IntBase" />
-                <ScalarProperty Name="IntManCartera" ColumnName="IntManCartera" />
-                <ScalarProperty Name="IntMonedaPago" ColumnName="IntMonedaPago" />
-                <ScalarProperty Name="IntMuestraCxcYCxp" ColumnName="IntMuestraCxcYCxp" />
-                <ScalarProperty Name="IntDetalle" ColumnName="IntDetalle" />
-                <ScalarProperty Name="IntTercero2Detalle" ColumnName="IntTercero2Detalle" />
-                <ScalarProperty Name="IntNit" ColumnName="IntNit" />
-                <ScalarProperty Name="IntTipoPago" ColumnName="IntTipoPago" />
-                <ScalarProperty Name="StrPagoAbr" ColumnName="StrPagoAbr" />
-                <ScalarProperty Name="IntImprimeCant0" ColumnName="IntImprimeCant0" />
-                <ScalarProperty Name="IntFormato2" ColumnName="IntFormato2" />
-                <ScalarProperty Name="IntFormato1" ColumnName="IntFormato1" />
-                <ScalarProperty Name="IntFormatoFactura" ColumnName="IntFormatoFactura" />
-                <ScalarProperty Name="IntCargaDescripcion1" ColumnName="IntCargaDescripcion1" />
-                <ScalarProperty Name="IntAlfaRef1" ColumnName="IntAlfaRef1" />
-                <ScalarProperty Name="StrTextoReferencia1" ColumnName="StrTextoReferencia1" />
-                <ScalarProperty Name="IntManReferencia1" ColumnName="IntManReferencia1" />
-                <ScalarProperty Name="IntFormaPagoCap" ColumnName="IntFormaPagoCap" />
-                <ScalarProperty Name="IntBodegaDet" ColumnName="IntBodegaDet" />
-                <ScalarProperty Name="IntControlPeriodo" ColumnName="IntControlPeriodo" />
-                <ScalarProperty Name="IntBloqueoFecha" ColumnName="IntBloqueoFecha" />
-                <ScalarProperty Name="IntMensajeMin" ColumnName="IntMensajeMin" />
-                <ScalarProperty Name="IntMensajeMAx" ColumnName="IntMensajeMAx" />
-                <ScalarProperty Name="IntControlFechaLote" ColumnName="IntControlFechaLote" />
-                <ScalarProperty Name="IntAfectaCosto" ColumnName="IntAfectaCosto" />
-                <ScalarProperty Name="IntSumValaTotal" ColumnName="IntSumValaTotal" />
-                <ScalarProperty Name="IntPorMaximo" ColumnName="IntPorMaximo" />
-                <ScalarProperty Name="IntPorOrigen1" ColumnName="IntPorOrigen1" />
-                <ScalarProperty Name="IntEditableValor4" ColumnName="IntEditableValor4" />
-                <ScalarProperty Name="IntEditableValor3" ColumnName="IntEditableValor3" />
-                <ScalarProperty Name="IntEditableValor2" ColumnName="IntEditableValor2" />
-                <ScalarProperty Name="IntEditableValor1" ColumnName="IntEditableValor1" />
-                <ScalarProperty Name="StrDescDianVal4" ColumnName="StrDescDianVal4" />
-                <ScalarProperty Name="StrDescDianVal3" ColumnName="StrDescDianVal3" />
-                <ScalarProperty Name="StrDescDianVal2" ColumnName="StrDescDianVal2" />
-                <ScalarProperty Name="StrDescDianVal1" ColumnName="StrDescDianVal1" />
-                <ScalarProperty Name="IntAplicaValParametro4" ColumnName="IntAplicaValParametro4" />
-                <ScalarProperty Name="IntAplicaValParametro3" ColumnName="IntAplicaValParametro3" />
-                <ScalarProperty Name="IntAplicaValParametro2" ColumnName="IntAplicaValParametro2" />
-                <ScalarProperty Name="IntAplicaValParametro1" ColumnName="IntAplicaValParametro1" />
-                <ScalarProperty Name="IntPorValParametro4" ColumnName="IntPorValParametro4" />
-                <ScalarProperty Name="IntPorValParametro3" ColumnName="IntPorValParametro3" />
-                <ScalarProperty Name="IntPorValParametro2" ColumnName="IntPorValParametro2" />
-                <ScalarProperty Name="IntPorValParametro1" ColumnName="IntPorValParametro1" />
-                <ScalarProperty Name="StrValParametro4" ColumnName="StrValParametro4" />
-                <ScalarProperty Name="StrValParametro3" ColumnName="StrValParametro3" />
-                <ScalarProperty Name="StrValParametro2" ColumnName="StrValParametro2" />
-                <ScalarProperty Name="StrValParametro1" ColumnName="StrValParametro1" />
-                <ScalarProperty Name="IntValParametro4" ColumnName="IntValParametro4" />
-                <ScalarProperty Name="IntValParametro3" ColumnName="IntValParametro3" />
-                <ScalarProperty Name="IntValParametro2" ColumnName="IntValParametro2" />
-                <ScalarProperty Name="IntValParametro1" ColumnName="IntValParametro1" />
-                <ScalarProperty Name="IntCuadre" ColumnName="IntCuadre" />
-                <ScalarProperty Name="IntAlfaRef3" ColumnName="IntAlfaRef3" />
-                <ScalarProperty Name="IntAlfaRef2" ColumnName="IntAlfaRef2" />
-                <ScalarProperty Name="IntVinculadoDet" ColumnName="IntVinculadoDet" />
-                <ScalarProperty Name="IntTerceroDet" ColumnName="IntTerceroDet" />
-                <ScalarProperty Name="IntVendedorDet" ColumnName="IntVendedorDet" />
-                <ScalarProperty Name="IntSubCCostoDet" ColumnName="IntSubCCostoDet" />
-                <ScalarProperty Name="IntSucursalDet" ColumnName="IntSucursalDet" />
-                <ScalarProperty Name="IntManMoneda" ColumnName="IntManMoneda" />
-                <ScalarProperty Name="IntCostoAlImportar" ColumnName="IntCostoAlImportar" />
-                <ScalarProperty Name="IntImportar" ColumnName="IntImportar" />
-                <ScalarProperty Name="IntCCostoDet" ColumnName="IntCCostoDet" />
-                <ScalarProperty Name="IntCargarF8" ColumnName="IntCargarF8" />
-                <ScalarProperty Name="IntMoneda" ColumnName="IntMoneda" />
-                <ScalarProperty Name="IntTipoEvento" ColumnName="IntTipoEvento" />
-                <ScalarProperty Name="IntCantidadHoras" ColumnName="IntCantidadHoras" />
-                <ScalarProperty Name="IntListaPreciosMinimo" ColumnName="IntListaPreciosMinimo" />
-                <ScalarProperty Name="IntBloqueaPrecioMenorCosto" ColumnName="IntBloqueaPrecioMenorCosto" />
-                <ScalarProperty Name="StrFechaDif" ColumnName="StrFechaDif" />
-                <ScalarProperty Name="StrFecha4" ColumnName="StrFecha4" />
-                <ScalarProperty Name="StrFecha3" ColumnName="StrFecha3" />
-                <ScalarProperty Name="StrFecha2" ColumnName="StrFecha2" />
-                <ScalarProperty Name="StrFecha1" ColumnName="StrFecha1" />
-                <ScalarProperty Name="IntFechas" ColumnName="IntFechas" />
-                <ScalarProperty Name="IntContFecha" ColumnName="IntContFecha" />
-                <ScalarProperty Name="IntManSubCCosto" ColumnName="IntManSubCCosto" />
-                <ScalarProperty Name="IntManCCosto" ColumnName="IntManCCosto" />
-                <ScalarProperty Name="IntManSucursal" ColumnName="IntManSucursal" />
-                <ScalarProperty Name="IntValidaPrecio1" ColumnName="IntValidaPrecio1" />
-                <ScalarProperty Name="IntDiferencia" ColumnName="IntDiferencia" />
-                <ScalarProperty Name="IntFinal" ColumnName="IntFinal" />
-                <ScalarProperty Name="StrTipoCarteraDef" ColumnName="StrTipoCarteraDef" />
-                <ScalarProperty Name="StrConceptoDocAdicionalDef" ColumnName="StrConceptoDocAdicionalDef" />
-                <ScalarProperty Name="StrFormaDePagoDef" ColumnName="StrFormaDePagoDef" />
-                <ScalarProperty Name="StrTransaccionDef" ColumnName="StrTransaccionDef" />
-                <ScalarProperty Name="StrSucursalesDef" ColumnName="StrSucursalesDef" />
-                <ScalarProperty Name="StrSubCCostoDef" ColumnName="StrSubCCostoDef" />
-                <ScalarProperty Name="StrCCostoDef" ColumnName="StrCCostoDef" />
-                <ScalarProperty Name="StrFPAnticiposDef" ColumnName="StrFPAnticiposDef" />
-                <ScalarProperty Name="StrClaseDef" ColumnName="StrClaseDef" />
-                <ScalarProperty Name="StrTerceroDef" ColumnName="StrTerceroDef" />
-                <ScalarProperty Name="StrBodegaDDef" ColumnName="StrBodegaDDef" />
-                <ScalarProperty Name="StrBodegaDef" ColumnName="StrBodegaDef" />
-                <ScalarProperty Name="IntInicial" ColumnName="IntInicial" />
-                <ScalarProperty Name="IntLocalEnc" ColumnName="IntLocalEnc" />
-                <ScalarProperty Name="IntManClase" ColumnName="IntManClase" />
-                <ScalarProperty Name="IntCapturaEncabezado" ColumnName="IntCapturaEncabezado" />
-                <ScalarProperty Name="IntUtilidad" ColumnName="IntUtilidad" />
-                <ScalarProperty Name="IntAnchoRef1" ColumnName="IntAnchoRef1" />
-                <ScalarProperty Name="IntMuestraTexto1" ColumnName="IntMuestraTexto1" />
-                <ScalarProperty Name="DatVencePuntos" ColumnName="DatVencePuntos" />
-                <ScalarProperty Name="IntManejaPuntos" ColumnName="IntManejaPuntos" />
-                <ScalarProperty Name="IntFleteXCiudad" ColumnName="IntFleteXCiudad" />
-                <ScalarProperty Name="IntFleteNoBases" ColumnName="IntFleteNoBases" />
-                <ScalarProperty Name="IntFletes" ColumnName="IntFletes" />
-                <ScalarProperty Name="StrCampania" ColumnName="StrCampania" />
-                <ScalarProperty Name="IntSmartPdfAdjunto" ColumnName="IntSmartPdfAdjunto" />
-                <ScalarProperty Name="IntReferenciaDatosLote" ColumnName="IntReferenciaDatosLote" />
-                <ScalarProperty Name="StrTextoReferencia3" ColumnName="StrTextoReferencia3" />
-                <ScalarProperty Name="IntManReferencia3" ColumnName="IntManReferencia3" />
-                <ScalarProperty Name="StrTextoReferencia2" ColumnName="StrTextoReferencia2" />
-                <ScalarProperty Name="IntManReferencia2" ColumnName="IntManReferencia2" />
-                <ScalarProperty Name="IntFormatoFecha" ColumnName="IntFormatoFecha" />
-                <ScalarProperty Name="IntFecha2" ColumnName="IntFecha2" />
-                <ScalarProperty Name="IntFecha1" ColumnName="IntFecha1" />
-                <ScalarProperty Name="StrMonedaDocAux" ColumnName="StrMonedaDocAux" />
-                <ScalarProperty Name="IntDocumentoAuxTerceroAux" ColumnName="IntDocumentoAuxTerceroAux" />
-                <ScalarProperty Name="IntPorcentajeGen" ColumnName="IntPorcentajeGen" />
-                <ScalarProperty Name="IntTransaccionGenDocumento" ColumnName="IntTransaccionGenDocumento" />
-                <ScalarProperty Name="IntGenDocumentoCar" ColumnName="IntGenDocumentoCar" />
-                <ScalarProperty Name="IntGenDocumento" ColumnName="IntGenDocumento" />
-                <ScalarProperty Name="IntBasesTerceroReferencia" ColumnName="IntBasesTerceroReferencia" />
-                <ScalarProperty Name="StrTipoTerceroRef" ColumnName="StrTipoTerceroRef" />
-                <ScalarProperty Name="StrNombreTerceroRef" ColumnName="StrNombreTerceroRef" />
-                <ScalarProperty Name="IntTerceroRfcia" ColumnName="IntTerceroRfcia" />
-                <ScalarProperty Name="IntCausacion" ColumnName="IntCausacion" />
-                <ScalarProperty Name="IntTipoPedido" ColumnName="IntTipoPedido" />
-                <ScalarProperty Name="IntTotalesManual" ColumnName="IntTotalesManual" />
-                <ScalarProperty Name="IntPlazoDoc" ColumnName="IntPlazoDoc" />
-                <ScalarProperty Name="IntActualizaConsecutivo" ColumnName="IntActualizaConsecutivo" />
-                <ScalarProperty Name="IntActualizaIvaIncluido" ColumnName="IntActualizaIvaIncluido" />
-                <ScalarProperty Name="IntIncluyeProductoEnsamble" ColumnName="IntIncluyeProductoEnsamble" />
-                <ScalarProperty Name="IntBloqueaPagoNoTercero" ColumnName="IntBloqueaPagoNoTercero" />
-                <ScalarProperty Name="StrTipoCarteraDiferencia" ColumnName="StrTipoCarteraDiferencia" />
-                <ScalarProperty Name="StrConceptoPago" ColumnName="StrConceptoPago" />
-                <ScalarProperty Name="IntTipoReciboPago" ColumnName="IntTipoReciboPago" />
-                <ScalarProperty Name="IntPermitePago" ColumnName="IntPermitePago" />
-                <ScalarProperty Name="IntVrUnitarioProduccion" ColumnName="IntVrUnitarioProduccion" />
-                <ScalarProperty Name="IntCantidadProduccion" ColumnName="IntCantidadProduccion" />
-                <ScalarProperty Name="IntProductoProduccion" ColumnName="IntProductoProduccion" />
-                <ScalarProperty Name="IntVisible" ColumnName="IntVisible" />
-                <ScalarProperty Name="IntTipoComprobante" ColumnName="IntTipoComprobante" />
-                <ScalarProperty Name="IntTransaccionPedido" ColumnName="IntTransaccionPedido" />
-                <ScalarProperty Name="IntPermiteAjuste" ColumnName="IntPermiteAjuste" />
-                <ScalarProperty Name="IntManMenudeo" ColumnName="IntManMenudeo" />
-                <ScalarProperty Name="IntEnsamblexBodega" ColumnName="IntEnsamblexBodega" />
-                <ScalarProperty Name="IntTipoEnsamble" ColumnName="IntTipoEnsamble" />
-                <ScalarProperty Name="IntTrEnsamble" ColumnName="IntTrEnsamble" />
-                <ScalarProperty Name="IntManEnsamble" ColumnName="IntManEnsamble" />
-                <ScalarProperty Name="IntManDocRefD" ColumnName="IntManDocRefD" />
-                <ScalarProperty Name="IntManSerie3" ColumnName="IntManSerie3" />
-                <ScalarProperty Name="IntManSerie2" ColumnName="IntManSerie2" />
-                <ScalarProperty Name="IntManSerie1" ColumnName="IntManSerie1" />
-                <ScalarProperty Name="IntIncrementaSerie" ColumnName="IntIncrementaSerie" />
-                <ScalarProperty Name="IntManSerie" ColumnName="IntManSerie" />
-                <ScalarProperty Name="IntManEvento" ColumnName="IntManEvento" />
-                <ScalarProperty Name="IntControlExistencias" ColumnName="IntControlExistencias" />
-                <ScalarProperty Name="IntAsignaFactor" ColumnName="IntAsignaFactor" />
-                <ScalarProperty Name="IntValidaCantidadFactor" ColumnName="IntValidaCantidadFactor" />
-                <ScalarProperty Name="IntTotalCantidadXFactor" ColumnName="IntTotalCantidadXFactor" />
-                <ScalarProperty Name="IntFactorFactor" ColumnName="IntFactorFactor" />
-                <ScalarProperty Name="IntNoCantidadFactor" ColumnName="IntNoCantidadFactor" />
-                <ScalarProperty Name="StrFactorTexto" ColumnName="StrFactorTexto" />
-                <ScalarProperty Name="IntCalculoFactor" ColumnName="IntCalculoFactor" />
-                <ScalarProperty Name="IntManFactor" ColumnName="IntManFactor" />
-                <ScalarProperty Name="IntMuestraCantidad" ColumnName="IntMuestraCantidad" />
-                <ScalarProperty Name="IntCantidadMinima" ColumnName="IntCantidadMinima" />
-                <ScalarProperty Name="IntCantidadUno" ColumnName="IntCantidadUno" />
-                <ScalarProperty Name="IntManLista" ColumnName="IntManLista" />
-                <ScalarProperty Name="IntControlCambios" ColumnName="IntControlCambios" />
-                <ScalarProperty Name="IntManConsecutivo" ColumnName="IntManConsecutivo" />
-                <ScalarProperty Name="IntObservacionTercero" ColumnName="IntObservacionTercero" />
-                <ScalarProperty Name="StrObservaciones" ColumnName="StrObservaciones" />
-                <ScalarProperty Name="IntAgrupaDetalle" ColumnName="IntAgrupaDetalle" />
-                <ScalarProperty Name="IntReceiptDocument" ColumnName="IntReceiptDocument" />
-                <ScalarProperty Name="IntFechaAdditionalReference" ColumnName="IntFechaAdditionalReference" />
-                <ScalarProperty Name="IntAdditionalReference" ColumnName="IntAdditionalReference" />
-                <ScalarProperty Name="InDespatchReference" ColumnName="InDespatchReference" />
-                <ScalarProperty Name="IntDocRefDian" ColumnName="IntDocRefDian" />
-                <ScalarProperty Name="IntEstadoFacturaE" ColumnName="IntEstadoFacturaE" />
-                <ScalarProperty Name="IntVersionFe" ColumnName="IntVersionFe" />
-                <ScalarProperty Name="IntManejaAnexos" ColumnName="IntManejaAnexos" />
-                <ScalarProperty Name="IntMandatario" ColumnName="IntMandatario" />
-                <ScalarProperty Name="IntAvisoRangoDias" ColumnName="IntAvisoRangoDias" />
-                <ScalarProperty Name="IntAvisoRango" ColumnName="IntAvisoRango" />
-                <ScalarProperty Name="IntControlRangos" ColumnName="IntControlRangos" />
-                <ScalarProperty Name="StrClaveTecnicaDIAN" ColumnName="StrClaveTecnicaDIAN" />
-                <ScalarProperty Name="StrIdSetDian" ColumnName="StrIdSetDian" />
-                <ScalarProperty Name="StrNumResolucion" ColumnName="StrNumResolucion" />
-                <ScalarProperty Name="IntDocF" ColumnName="IntDocF" />
-                <ScalarProperty Name="IntDocI" ColumnName="IntDocI" />
-                <ScalarProperty Name="DatFechaIniResol" ColumnName="DatFechaIniResol" />
-                <ScalarProperty Name="DatFechaResol" ColumnName="DatFechaResol" />
-                <ScalarProperty Name="DatFechaAprob" ColumnName="DatFechaAprob" />
-                <ScalarProperty Name="StrResolucion" ColumnName="StrResolucion" />
-                <ScalarProperty Name="StrPrefijo" ColumnName="StrPrefijo" />
-                <ScalarProperty Name="IntMuestra" ColumnName="IntMuestra" />
-                <ScalarProperty Name="IntIvaenCosto" ColumnName="IntIvaenCosto" />
-                <ScalarProperty Name="IntCapturaCosto" ColumnName="IntCapturaCosto" />
-                <ScalarProperty Name="IntMuestraExistencias" ColumnName="IntMuestraExistencias" />
-                <ScalarProperty Name="IntMuestraCosto" ColumnName="IntMuestraCosto" />
-                <ScalarProperty Name="IntTipoCosteo" ColumnName="IntTipoCosteo" />
-                <ScalarProperty Name="IntDescuentoFinProd" ColumnName="IntDescuentoFinProd" />
-                <ScalarProperty Name="IntDescuentoFin" ColumnName="IntDescuentoFin" />
-                <ScalarProperty Name="IntValidaPorDescuento" ColumnName="IntValidaPorDescuento" />
-                <ScalarProperty Name="IntDescuentoAplicacion" ColumnName="IntDescuentoAplicacion" />
-                <ScalarProperty Name="IntDescMaxPrioridad4" ColumnName="IntDescMaxPrioridad4" />
-                <ScalarProperty Name="IntDescMaxPrioridad3" ColumnName="IntDescMaxPrioridad3" />
-                <ScalarProperty Name="IntDescMaxPrioridad2" ColumnName="IntDescMaxPrioridad2" />
-                <ScalarProperty Name="IntDescMaxPrioridad1" ColumnName="IntDescMaxPrioridad1" />
-                <ScalarProperty Name="IntDescuentoPrioridad3" ColumnName="IntDescuentoPrioridad3" />
-                <ScalarProperty Name="IntDescuentoPrioridad2" ColumnName="IntDescuentoPrioridad2" />
-                <ScalarProperty Name="IntDescuentoPrioridad1" ColumnName="IntDescuentoPrioridad1" />
-                <ScalarProperty Name="IntCapPorDescuento" ColumnName="IntCapPorDescuento" />
-                <ScalarProperty Name="IntCapturaDescuento" ColumnName="IntCapturaDescuento" />
-                <ScalarProperty Name="IntBaseImptoDet" ColumnName="IntBaseImptoDet" />
-                <ScalarProperty Name="IntCampoProdDet" ColumnName="IntCampoProdDet" />
-                <ScalarProperty Name="IntDescuento" ColumnName="IntDescuento" />
-                <ScalarProperty Name="IntAjusteValor" ColumnName="IntAjusteValor" />
-                <ScalarProperty Name="IntAjuste" ColumnName="IntAjuste" />
-                <ScalarProperty Name="IntCapturaTotal" ColumnName="IntCapturaTotal" />
-                <ScalarProperty Name="IntValReferencia" ColumnName="IntValReferencia" />
-                <ScalarProperty Name="StrTextoReferencia" ColumnName="StrTextoReferencia" />
-                <ScalarProperty Name="IntManReferencia" ColumnName="IntManReferencia" />
-                <ScalarProperty Name="IntLote" ColumnName="IntLote" />
-                <ScalarProperty Name="IntColor" ColumnName="IntColor" />
-                <ScalarProperty Name="IntTalla" ColumnName="IntTalla" />
-                <ScalarProperty Name="IntVlrBaseImpto" ColumnName="IntVlrBaseImpto" />
-                <ScalarProperty Name="IntGratis" ColumnName="IntGratis" />
-                <ScalarProperty Name="IntConceptoDocAdicional" ColumnName="IntConceptoDocAdicional" />
-                <ScalarProperty Name="IntForPagoDIAN" ColumnName="IntForPagoDIAN" />
-                <ScalarProperty Name="IntPagos" ColumnName="IntPagos" />
-                <ScalarProperty Name="IntControlReferencia" ColumnName="IntControlReferencia" />
-                <ScalarProperty Name="IntOpControlReferencia" ColumnName="IntOpControlReferencia" />
-                <ScalarProperty Name="IntParametro1" ColumnName="IntParametro1" />
-                <ScalarProperty Name="IntEmailDependencia" ColumnName="IntEmailDependencia" />
-                <ScalarProperty Name="IntEmailAuto" ColumnName="IntEmailAuto" />
-                <ScalarProperty Name="IntImpresionLote" ColumnName="IntImpresionLote" />
-                <ScalarProperty Name="IntValidaEstado" ColumnName="IntValidaEstado" />
-                <ScalarProperty Name="IntResumen" ColumnName="IntResumen" />
-                <ScalarProperty Name="IntCasos" ColumnName="IntCasos" />
-                <ScalarProperty Name="IntImagenes" ColumnName="IntImagenes" />
-                <ScalarProperty Name="IntVinculado" ColumnName="IntVinculado" />
-                <ScalarProperty Name="IntGestionPedidos" ColumnName="IntGestionPedidos" />
-                <ScalarProperty Name="IntPedido" ColumnName="IntPedido" />
-                <ScalarProperty Name="IntVendedorUsuario" ColumnName="IntVendedorUsuario" />
-                <ScalarProperty Name="IntVendedor" ColumnName="IntVendedor" />
-                <ScalarProperty Name="IntBodegaAux" ColumnName="IntBodegaAux" />
-                <ScalarProperty Name="IntBodegaDestino" ColumnName="IntBodegaDestino" />
-                <ScalarProperty Name="IntBodega" ColumnName="IntBodega" />
-                <ScalarProperty Name="IntValidaDocRef" ColumnName="IntValidaDocRef" />
-                <ScalarProperty Name="IntDctoRef" ColumnName="IntDctoRef" />
-                <ScalarProperty Name="IntDefaultCartera" ColumnName="IntDefaultCartera" />
-                <ScalarProperty Name="IntCapCartera" ColumnName="IntCapCartera" />
-                <ScalarProperty Name="IntCapPorIntereses" ColumnName="IntCapPorIntereses" />
-                <ScalarProperty Name="IntManInteres" ColumnName="IntManInteres" />
-                <ScalarProperty Name="IntIntervaloCuotas" ColumnName="IntIntervaloCuotas" />
-                <ScalarProperty Name="IntManCuotas" ColumnName="IntManCuotas" />
-                <ScalarProperty Name="IntSoloNeto" ColumnName="IntSoloNeto" />
-                <ScalarProperty Name="IntCarteraOtroPeriodo" ColumnName="IntCarteraOtroPeriodo" />
-                <ScalarProperty Name="IntRevCartera" ColumnName="IntRevCartera" />
-                <ScalarProperty Name="IntCxP" ColumnName="IntCxP" />
-                <ScalarProperty Name="IntCxC" ColumnName="IntCxC" />
-                <ScalarProperty Name="IntPrecioUnitario" ColumnName="IntPrecioUnitario" />
-                <ScalarProperty Name="IntActividadCreetercero" ColumnName="IntActividadCreetercero" />
-                <ScalarProperty Name="IntBaseReteCreeAIU" ColumnName="IntBaseReteCreeAIU" />
-                <ScalarProperty Name="IntBaseReteIvaXTercero" ColumnName="IntBaseReteIvaXTercero" />
-                <ScalarProperty Name="IntBaseReteFteXTercero" ColumnName="IntBaseReteFteXTercero" />
-                <ScalarProperty Name="IntManImpuesto1" ColumnName="IntManImpuesto1" />
-                <ScalarProperty Name="IntIvaMonofasico" ColumnName="IntIvaMonofasico" />
-                <ScalarProperty Name="IntIvaIncluido" ColumnName="IntIvaIncluido" />
-                <ScalarProperty Name="IntIva" ColumnName="IntIva" />
-                <ScalarProperty Name="IntPagoF3" ColumnName="IntPagoF3" />
-                <ScalarProperty Name="IntTipoDocumentoElectronico" ColumnName="IntTipoDocumentoElectronico" />
-                <ScalarProperty Name="IntPuntoVenta" ColumnName="IntPuntoVenta" />
-                <ScalarProperty Name="IntFactura" ColumnName="IntFactura" />
-                <ScalarProperty Name="IntFacturaE" ColumnName="IntFacturaE" />
-                <ScalarProperty Name="IntOperacionDoc" ColumnName="IntOperacionDoc" />
-                <ScalarProperty Name="IntTipoTransaccion" ColumnName="IntTipoTransaccion" />
-                <ScalarProperty Name="StrDescripcion" ColumnName="StrDescripcion" />
-                <ScalarProperty Name="IntIdTransaccion" ColumnName="IntIdTransaccion" />
-                <ScalarProperty Name="IntEmpresa" ColumnName="IntEmpresa" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

@@ -664,6 +664,8 @@ namespace HGIData.Modelo
         public short IntMesesEliminacionAu { get; set; }
         public bool IntCostoSaldoNegativo { get; set; }
         public string TblCptoCambioMonedaCred { get; set; }
+        public short IntCostoBodega { get; set; }
+        public short IntReteIcaDetalle { get; set; }
     
         public virtual TblEmpresasCamposFormato TblEmpresasCamposFormato { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]

@@ -39,6 +39,7 @@ namespace HGIData.Modelo
         public int IntNaturaleza { get; set; }
         public string StrDetalle { get; set; }
         public System.Guid IdSeguridad { get; set; }
+        public decimal IntVrRIca { get; set; }
     
         public virtual TblCCosto TblCCosto { get; set; }
         public virtual TblDocumentos TblDocumentos { get; set; }
