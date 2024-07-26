@@ -129,16 +129,38 @@ app.controller('ConsultaConceptosPagoController', function ConsultaConceptosPago
 				columns: [
                 {
                 	caption: "Gestión",
-                	width: "auto",
+                	width: 100,
                     showInColumnChooser: false,
                 	cellTemplate: function (container, options) {
 
                 		Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
                 		Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
 
-                		$("<div>")
+                	    $("<div style='text-align: center;'>")
                             .append(
-                                $("<a style='display: inline-block; text-decoration: none;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+                                    $("<a style='color:#0f0f0f; scale: 1.2; padding: 0px 10px 0px 0px; display: inline-block; text-decoration: none;  margin-right:10px; visibility:visibility'  title='Ver' class='dx-link dx-link-edit dx-icon-info'></a>&nbsp;&nbsp; ").dxButton({
+                                        elementAttr: { title: "Ver" },
+                                        onClick: function () {
+                                            ConceptosPagoIrAGestion();
+                                            var data = {
+                                                StrIdConceptoPago: options.data.StrIdConceptoPago,
+                                                StrDescripcion: options.data.StrDescripcion,
+                                                IntTipoConcepto: options.data.IntTipoConcepto,
+                                                StrCuentaNIIF: options.data.StrCuentaNIIF,
+                                                StrCuentaPCGA: options.data.StrCuentaPCGA,
+                                                IntValor: options.data.IntValor,
+                                                IntCartera: options.data.IntCartera,
+                                                IntActualizaValor: options.data.IntActualizaValor,
+                                                IntValidasaldocartera: options.data.IntValidasaldocartera,
+                                                IntOperacion: options.data.IntOperacion,
+                                                IntComision: options.data.IntComision,
+                                            };
+                                            $rootScope.editarConceptosPago(data, true);
+                                        }
+                                    }).removeClass("dx-button dx-button-normal dx-widget")
+                            )
+                            .append(
+                                $("<a style='display: inline-block; scale: 1.2; padding: 0px 10px 0px 0px; text-decoration: none;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
                                 	elementAttr: { title: "Editar" },
                                 	onClick: function () {
                                 		ConceptosPagoIrAGestion();
@@ -161,7 +183,7 @@ app.controller('ConsultaConceptosPagoController', function ConsultaConceptosPago
                                 }).removeClass("dx-button dx-button-normal dx-widget")
                         )
                         .append(
-                                $("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
+                                $("<a style='color:red; scale: 1.2; display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
                                 	elementAttr: { title: "Eliminar" },
                                 	onClick: function () {
                                 		LoadSwalConfirm('error', 'Eliminar', '¿Desea eliminar el registro ' + options.data.StrIdConceptoPago + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarConceptosPago, options.data.StrIdConceptoPago);
@@ -187,17 +209,9 @@ app.controller('ConsultaConceptosPagoController', function ConsultaConceptosPago
                 	dataType: "int",
                 	width: "20%",
                 	lookup: {
-                	    dataSource: DevExpress.data.AspNet.createStore({
-                	        loadUrl: sessionStorage.getItem("RutaServicios") + '/api/DatosFijos/TipoConceptoPago/',
-                	        loadParams: { select: "['Codigo','Descripcion']" },
-                	        onBeforeSend: function (method, ajaxOptions) {
-                	            ajaxOptions.headers = {
-                	                'Authorization': 'Bearer ' + sessionStorage.getItem("Token")
-                	            };
-                	        }
-                	    }),
-                	    valueExpr: 'Codigo',
-                	    displayExpr: 'Descripcion'
+                	    dataSource: listaTiposCP,
+                	    valueExpr: 'ID',
+                	    displayExpr: 'ID'
                 	}
                 }, {
                 	caption: "Valor",
@@ -249,6 +263,7 @@ app.controller('ConsultaConceptosPagoController', function ConsultaConceptosPago
 				type: "remove",
 				key: ConceptosPago
 			}]);
+			DevExpress.ui.notify("Registro eliminado con éxito", 'success', 3000);
 		});
 	}
 
@@ -294,11 +309,31 @@ app.controller('GestionConceptosPagoController', function GestionConceptosPagoCo
 
 	/*Campos del maestro con sus validaciones*/
 	$("#txtStrIdConceptoPago").dxTextBox({
-		tabIndex: 23101440,
-		//index: 101431000,
+	    tabIndex: 23101440,
+        label: "Código",
 		accessKey: "StrIdConceptoPago",
 		onValueChanged: function (data) {
 			Datos_ConceptoPago_StrIdConceptoPago = data.value;
+
+		    // Validar campo vacío
+			if (Datos_ConceptoPago_StrIdConceptoPago == '' || Datos_ConceptoPago_StrIdConceptoPago == null || Datos_ConceptoPago_StrIdConceptoPago > 50) {
+			    $('#txtStrIdConceptoPago').dxTextBox({}).dxValidator({
+			        validationGroup: ValidarGestionConceptosPago,
+			        //VERIFICAR LAS VALIDACIONES DEL CAMPO
+			        validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Debe Indicar el código de Conceptos de Pago.'
+                    },
+                    {
+                        type: 'stringLength',
+                        max: 50,
+                        min: 1,
+                        message: 'El código de Conceptos de Pago no puede ser mayor a 50 caracteres.'
+                    }
+			        ]
+			    });
+			}
 		}, onFocusOut: function (data) {
 			if (Proceso == "Nuevo") {
 				MaestroExiste(AlmacenConceptosPago, "StrIdConceptoPago", "StrDescripcion", data.component._changedValue);
@@ -308,57 +343,88 @@ app.controller('GestionConceptosPagoController', function GestionConceptosPagoCo
 		validationGroup: ValidarGestionConceptosPago,
 		validationRules: [{
 			type: "required",
-			message: "Debe Indicar el código del Conceptos de Pago"
+			message: "Debe Indicar el código de Conceptos de Pago."
 		}, {
 			type: "stringLength",
 			max: 50,
 			min: 1,
-			message: "El código del Conceptos de Pago no puede ser mayor a 50 caracteres"
+			message: "El código de Conceptos de Pago no puede ser mayor a 50 caracteres."
 		}]
 	});
 
     // Descripción
 	$("#txtConceptoPago_Descripcion").dxTextBox({
-		tabIndex: 23101441,
-		//index: 101431001,
+	    tabIndex: 23101441,
+        label: "Descripción",
 		name: "Descripcion",
 		onValueChanged: function (data) {
-			Datos_ConceptoPago_StrDescripcion = data.value;
+		    Datos_ConceptoPago_StrDescripcion = data.value;
+
+		    // Validar campo vacío
+		    if (Datos_ConceptoPago_StrDescripcion == '' || Datos_ConceptoPago_StrDescripcion == null || Datos_ConceptoPago_StrDescripcion > 50) {
+		        $('#txtConceptoPago_Descripcion').dxTextBox({}).dxValidator({
+		            validationGroup: ValidarGestionConceptosPago,
+		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
+		            validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Debe indicar la descripción de Conceptos de Pago.'
+                    },
+                    {
+                        type: 'stringLength',
+                        max: 50,
+                        min: 1,
+                        message: 'La descripción de Conceptos de Pago no puede ser mayor a 50 caracteres.'
+                    }
+		            ]
+		        });
+		    }
 		}
 	}).dxValidator({
 		validationGroup: ValidarGestionConceptosPago,
 		validationRules: [{
 			type: "required",
-			message: "Debe indicar la descripción del Conceptos de Pago"
+			message: "Debe indicar la descripción del Conceptos de Pago."
 		}, {
 			type: "stringLength",
 			max: 50,
 			min: 0,
-			message: "La descripción del Conceptos de Pago no puede ser mayor a 50 caracteres"
+			message: "La descripción del Conceptos de Pago no puede ser mayor a 50 caracteres."
 		}]
 	});
 
-    // Tipo
-	SrvDatosFijos.ConsultarTipoConceptoPago().then(function (Datos) {
-		Datos_ConceptoPago_IntTipoConcepto = Datos;
-		$("#txtConceptoPago_Tipo").dxSelectBox({
-			tabIndex: 23101442,
-			//index: 101431002,
-			dataSource: Datos,
-			displayExpr: "Descripcion",
-			valueExpr: "Codigo",
-			value: 0,
-			searchEnabled: true,
-			onValueChanged: function (data) {
-				Datos_ConceptoPago_IntTipoConcepto = data.value;
-			}
-		});
+    $('#txtConceptoPago_Tipo').dxLookup({
+	    dropDownOptions: {
+	        showTitle: false,
+	    },
+	    items: listaTiposCP,
+	    placeholder: '[Vacío]',
+	    valueExpr: 'ID',
+	    displayExpr: 'Descripcion',
+	    tabIndex: 23101442,
+	    label: "Tipo",
+	    accessKey: 'txtConceptoPago_Tipo',
+	    onValueChanged: function (data) {
+	        // Obtener valor campo
+	        Datos_ConceptoPago_IntTipoConcepto = data.value;
+	        // Validar campo vacío
+	        if (Datos_ConceptoPago_IntTipoConcepto == '' || Datos_ConceptoPago_IntTipoConcepto == null) {
+	            $('#txtConceptoPago_Tipo').dxLookup({}).dxValidator({
+	                validationGroup: ValidarGestionConceptosPago
+	            });
+	        }
+	    },
+	    onClosed: function (data) {
+	        envia_foco_al_siguiente_campo(23101442);
+	    },
+	}).dxValidator({
+	    validationGroup: ValidarGestionConceptosPago
 	});
 
     // Valor
 	$("#txtConceptoPago_Valor").dxNumberBox({
-		tabIndex: 23101443,
-		//index: 101431003,
+	    tabIndex: 23101443,
+        label: "Valor",
 		format: {
 		    type: "fixedPoint",
 		    precision: ptro_gen_valor_decimales
@@ -371,41 +437,102 @@ app.controller('GestionConceptosPagoController', function GestionConceptosPagoCo
 		}
 	});
 
-    // Cuenta PCGA
-    SrvListaGenerica.ObtenerFiltro({
-		Titulo: "Cuenta PCGA",
-		Nombre: 'txtMaestroConceptosPago_CuentaPCGA',
-		urlapi: '/api/PlanContable/ConsultarPCGANew?cuenta_movimiento=true&valida_permiso=false',
-		ValidarVacio: true,
-		index: 23101444,
-		LargoCodigo: 4,
-		LargoTexto: 8,
-		Campo_Codigo: "IdCuenta",
-		Campo_Descripcion: "Descripcion",
-		Grupo_Validacion: "ValidarGestionConceptosPago"
-	}).then(function (Datos) {
-		$scope.txtMaestroConceptosPago_CuentaPCGA = Datos;
-	});
+    CargarListaLookup("/api/PlanContable/ConsultarPCGANew?cuenta_movimiento=true&valida_permiso=false", "txtMaestroConceptosPago_CuentaPCGA", "", "IdCuenta", "Descripcion");
+    $("#txtMaestroConceptosPago_CuentaPCGA").dxLookup({
+        tabIndex: 23101444,
+        label: "Cuenta PCGA",
+        accessKey: "txtMaestroConceptosPago_CuentaPCGA",
+        placeholder: '',
+        dropDownOptions: {
+            hideOnOutsideClick: true,
+            showTitle: true,
+        },
+        onValueChanged: function (data) {
+            Datos_ConceptoPago_StrCuentaPCGA = data.value;
 
-    // Cuenta NIIF
-    SrvListaGenerica.ObtenerFiltro({
-		Titulo: "Cuenta NIIF",
-		Nombre: 'txtMaestroConceptosPago_CuentaNIIF',
-		urlapi: '/api/PlanContable/ConsultarNIIFNew?cuenta_movimiento=true&valida_permiso=false',
-		ValidarVacio: true,
-		index: 23101445,
-		LargoCodigo: 4,
-		LargoTexto: 8,
-		Campo_Codigo: "IdCuenta",
-		Campo_Descripcion: "Descripcion",
-		Grupo_Validacion: "ValidarGestionConceptosPago"
-	}).then(function (Datos) {
-		$scope.txtMaestroConceptosPago_CuentaNIIF = Datos;
-	});
+            //Validar campo vacio
+            if (Datos_ConceptoPago_StrCuentaPCGA == '' || Datos_ConceptoPago_StrCuentaPCGA == null || Datos_ConceptoPago_StrCuentaPCGA > 50) {
+                $('#txtMaestroConceptosPago_CuentaPCGA').dxLookup({}).dxValidator({
+                    validationGroup: ValidarGestionConceptosPago,
+                    validationRules: [{
+                        type: "required",
+                        message: "Cuenta PCGA requerida."
+                    },
+                    {
+                        type: "stringLength",
+                        max: 50,
+                        min: 1,
+                        message: "Cuenta PCGA permite máximo 50 caracteres."
+                    }]
+                });
+            }
+        },
+        onClosed: function (data) {
+            envia_foco_al_siguiente_campo(23101444);
+        },
+    }).dxValidator({
+        validationGroup: ValidarGestionConceptosPago,
+        validationRules: [{
+            type: "required",
+            message: "Cuenta PCGA requerida."
+        },
+                    {
+                        type: "stringLength",
+                        max: 50,
+                        min: 1,
+                        message: "Cuenta PCGA permite máximo 50 caracteres."
+                    }]
+    });
+
+    CargarListaLookup("/api/PlanContable/ConsultarNIIFNew?cuenta_movimiento=true&valida_permiso=false", "txtMaestroConceptosPago_CuentaNIIF", "", "IdCuenta", "Descripcion");
+    $("#txtMaestroConceptosPago_CuentaNIIF").dxLookup({
+        tabIndex: 23101445,
+        label: "Cuenta NIIF",
+        accessKey: "txtMaestroConceptosPago_CuentaNIIF",
+        placeholder: '',
+        dropDownOptions: {
+            hideOnOutsideClick: true,
+            showTitle: true,
+        },
+        onValueChanged: function (data) {
+            Datos_ConceptoPago_StrCuentaNIIF = data.value;
+
+            //Validar campo vacio
+            if (Datos_ConceptoPago_StrCuentaNIIF == '' || Datos_ConceptoPago_StrCuentaNIIF == null || Datos_ConceptoPago_StrCuentaNIIF > 50) {
+                $('#txtMaestroConceptosPago_CuentaNIIF').dxLookup({}).dxValidator({
+                    validationGroup: ValidarGestionConceptosPago,
+                    validationRules: [{
+	                    type: "required",
+	                    message: "Cuenta NIIF requerida."
+	                },
+                    {
+                        type: "stringLength",
+                        max: 50,
+                        min: 1,
+                        message: "Cuenta NIIF permite máximo 50 caracteres."
+                    }]
+                });
+            }
+        },
+        onClosed: function (data) {
+            envia_foco_al_siguiente_campo(23101445);
+        },
+    }).dxValidator({
+        validationGroup: ValidarGestionConceptosPago,
+        validationRules: [{
+            type: "required",
+            message: "Cuenta NIIF requerida."
+        },
+                    {
+                        type: "stringLength",
+                        max: 50,
+                        min: 1,
+                        message: "Cuenta NIIF permite máximo 50 caracteres."
+                    }]
+    });
 
 	$("#txtConceptosPago_IntCartera").dxCheckBox({
 		tabIndex: 23101446,
-		//index: 101431006,
 		text: 'Actualiza Cartera',
 		onValueChanged: function (data) {
 			if (data.value == true)
@@ -418,7 +545,6 @@ app.controller('GestionConceptosPagoController', function GestionConceptosPagoCo
 
 	$("#txtConceptosPago_ActualizaValor").dxCheckBox({
 		tabIndex: 23101447,
-		//index: 101431007,
 		text: 'Actualiza Valor',
 		onValueChanged: function (data) {
 			if (data.value == true)
@@ -431,7 +557,6 @@ app.controller('GestionConceptosPagoController', function GestionConceptosPagoCo
 
 	$("#txtConceptosPago_ValidaSaldoCartera").dxCheckBox({
 		tabIndex: 23101448,
-		//index: 101431008,
 		text: 'Valida Saldo Cartera',
 		onValueChanged: function (data) {
 			if (data.value == true)
@@ -443,8 +568,7 @@ app.controller('GestionConceptosPagoController', function GestionConceptosPagoCo
 	});
 
 	$("#txtConceptoPago_Comision").dxRadioGroup({
-		tabIndex: 23101449,
-		//index: 101431009,
+		tabIndex: 00000,
 		items: datos_IntComision,
 		layout: "vertical",
 		displayExpr: "Descripcion",
@@ -466,8 +590,7 @@ app.controller('GestionConceptosPagoController', function GestionConceptosPagoCo
 	});
 
 	$("#txtConceptoPago_Operacion").dxRadioGroup({
-		tabIndex: 231014410,
-		//index: 1014310010,
+	    tabIndex: 23101449,
 		items: datos_IntOperacion,
 		layout: "vertical",
 		displayExpr: "Descripcion",
@@ -490,13 +613,87 @@ app.controller('GestionConceptosPagoController', function GestionConceptosPagoCo
 
 	//Botón guardar
 	$("#BtnActualizarConceptosPago").dxButton({
-		tabIndex: 231014411,
-		//index: 1014310011,
+		tabIndex: 231014410,
 		icon: 'save',
 		text: "Guardar",
 		type: "default",
 		validationGroup: ValidarGestionConceptosPago,
 		onClick: function (e) {
+
+		    // Validar campo vacío
+		    if (Datos_ConceptoPago_StrIdConceptoPago == '' || Datos_ConceptoPago_StrIdConceptoPago == null || Datos_ConceptoPago_StrIdConceptoPago > 50) {
+		        $('#txtStrIdConceptoPago').dxTextBox({}).dxValidator({
+		            validationGroup: ValidarGestionConceptosPago,
+		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
+		            validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Debe Indicar el código de Conceptos de Pago.'
+                    },
+                    {
+                        type: 'stringLength',
+                        max: 50,
+                        min: 1,
+                        message: 'El código de Conceptos de Pago no puede ser mayor a 50 caracteres.'
+                    }
+		            ]
+		        });
+		    }
+
+		    // Validar campo vacío
+		    if (Datos_ConceptoPago_StrDescripcion == '' || Datos_ConceptoPago_StrDescripcion == null || Datos_ConceptoPago_StrDescripcion > 50) {
+		        $('#txtConceptoPago_Descripcion').dxTextBox({}).dxValidator({
+		            validationGroup: ValidarGestionConceptosPago,
+		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
+		            validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Debe indicar la descripción de Conceptos de Pago.'
+                    },
+                    {
+                        type: 'stringLength',
+                        max: 50,
+                        min: 1,
+                        message: 'La descripción de Conceptos de Pago no puede ser mayor a 50 caracteres.'
+                    }
+		            ]
+		        });
+		    }
+
+		    //Validar campo vacio
+		    if (Datos_ConceptoPago_StrCuentaPCGA == '' || Datos_ConceptoPago_StrCuentaPCGA == null || Datos_ConceptoPago_StrCuentaPCGA > 50) {
+		        $('#txtMaestroConceptosPago_CuentaPCGA').dxLookup({}).dxValidator({
+		            validationGroup: ValidarGestionConceptosPago,
+		            validationRules: [{
+		                type: "required",
+		                message: "Cuenta PCGA requerida."
+		            },
+                    {
+                        type: "stringLength",
+                        max: 50,
+                        min: 1,
+                        message: "Cuenta PCGA permite máximo 50 caracteres."
+                    }]
+		        });
+		    }
+
+		    //Validar campo vacio
+		    if (Datos_ConceptoPago_StrCuentaNIIF == '' || Datos_ConceptoPago_StrCuentaNIIF == null || Datos_ConceptoPago_StrCuentaNIIF > 50) {
+		        $('#txtMaestroConceptosPago_CuentaNIIF').dxLookup({}).dxValidator({
+		            validationGroup: ValidarGestionConceptosPago,
+		            validationRules: [{
+		                type: "required",
+		                message: "Cuenta NIIF requerida."
+		            },
+                    {
+                        type: "stringLength",
+                        max: 50,
+                        min: 1,
+                        message: "Cuenta NIIF permite máximo 50 caracteres."
+                    }]
+		        });
+		    }
+
 			var result = e.validationGroup.validate();
 			if (result.isValid) {
 				GuardarConceptosPago();
@@ -505,14 +702,12 @@ app.controller('GestionConceptosPagoController', function GestionConceptosPagoCo
 	});
 
 	$("#BtnCancelarConceptosPago").dxButton({
-		tabIndex: 231014412,
-		//index: 1014310012,
+		tabIndex: 231014411,
 		icon: "close",
 		text: "Cerrar",
 		type: "normal",
 		onClick: function (e) {
 			ConceptosPagoIrAConsulta();
-			$("#PnlGestionConceptosPago").hide();
 		}
 	});
 
@@ -525,8 +720,8 @@ app.controller('GestionConceptosPagoController', function GestionConceptosPagoCo
 				StrIdConceptoPago: Datos_ConceptoPago_StrIdConceptoPago,
 				StrDescripcion: Datos_ConceptoPago_StrDescripcion,
 				IntTipoConcepto: Datos_ConceptoPago_IntTipoConcepto,
-				StrCuentaNIIF: txt_hgi_txtMaestroConceptosPago_CuentaNIIF,
-				StrCuentaPCGA: txt_hgi_txtMaestroConceptosPago_CuentaPCGA,
+				StrCuentaNIIF: Datos_ConceptoPago_StrCuentaNIIF,
+				StrCuentaPCGA: Datos_ConceptoPago_StrCuentaPCGA,
 				IntValor: Datos_ConceptoPago_IntValor,
 				IntCartera: Datos_ConceptoPago_IntCartera,
 				IntActualizaValor: Datos_ConceptoPago_IntActualizaValor,
@@ -542,8 +737,8 @@ app.controller('GestionConceptosPagoController', function GestionConceptosPagoCo
 					StrIdConceptoPago: Datos_ConceptoPago_StrIdConceptoPago,
 					StrDescripcion: Datos_ConceptoPago_StrDescripcion,
 					IntTipoConcepto: Datos_ConceptoPago_IntTipoConcepto,
-					StrCuentaNIIF: txt_hgi_txtMaestroConceptosPago_CuentaNIIF,
-					StrCuentaPCGA: txt_hgi_txtMaestroConceptosPago_CuentaPCGA,
+					StrCuentaNIIF: Datos_ConceptoPago_StrCuentaNIIF,
+					StrCuentaPCGA: Datos_ConceptoPago_StrCuentaPCGA,
 					IntValor: Datos_ConceptoPago_IntValor,
 					IntCartera: Datos_ConceptoPago_IntCartera,
 					IntActualizaValor: Datos_ConceptoPago_IntActualizaValor,
@@ -571,8 +766,8 @@ app.controller('GestionConceptosPagoController', function GestionConceptosPagoCo
 				StrIdConceptoPago: Datos_ConceptoPago_StrIdConceptoPago,
 				StrDescripcion: Datos_ConceptoPago_StrDescripcion,
 				IntTipoConcepto: Datos_ConceptoPago_IntTipoConcepto,
-				StrCuentaNIIF: txt_hgi_txtMaestroConceptosPago_CuentaNIIF,
-				StrCuentaPCGA: txt_hgi_txtMaestroConceptosPago_CuentaPCGA,
+				StrCuentaNIIF: Datos_ConceptoPago_StrCuentaNIIF,
+				StrCuentaPCGA: Datos_ConceptoPago_StrCuentaPCGA,
 				IntValor: Datos_ConceptoPago_IntValor,
 				IntCartera: Datos_ConceptoPago_IntCartera,
 				IntActualizaValor: Datos_ConceptoPago_IntActualizaValor,
@@ -588,8 +783,8 @@ app.controller('GestionConceptosPagoController', function GestionConceptosPagoCo
 					StrIdConceptoPago: Datos_ConceptoPago_StrIdConceptoPago,
 					StrDescripcion: Datos_ConceptoPago_StrDescripcion,
 					IntTipoConcepto: Datos_ConceptoPago_IntTipoConcepto,
-					StrCuentaNIIF: txt_hgi_txtMaestroConceptosPago_CuentaNIIF,
-					StrCuentaPCGA: txt_hgi_txtMaestroConceptosPago_CuentaPCGA,
+					StrCuentaNIIF: Datos_ConceptoPago_StrCuentaNIIF,
+					StrCuentaPCGA: Datos_ConceptoPago_StrCuentaPCGA,
 					IntValor: Datos_ConceptoPago_IntValor,
 					IntCartera: Datos_ConceptoPago_IntCartera,
 					IntActualizaValor: Datos_ConceptoPago_IntActualizaValor,
@@ -637,29 +832,38 @@ app.controller('GestionConceptosPagoController', function GestionConceptosPagoCo
 	}
 
 	//Editar
-	$rootScope.editarConceptosPago = function (data) {
+	$rootScope.editarConceptosPago = function (data, solo_ver) {
+
+	    //Se agrega este proceso para validar si el usuario le dio ver o editar
+	    if (solo_ver == undefined) {
+	        solo_ver = false;
+	    }
+
 		CodigoConceptosPagoGlobal = data.StrIdConceptoPago;
-		$("#txtStrIdConceptoPago").dxTextBox({ value: data.StrIdConceptoPago });
-		$("#txtConceptoPago_Descripcion").dxTextBox({ value: data.StrDescripcion });
-		$("#txtConceptoPago_Tipo").dxSelectBox({ value: data.IntTipoConcepto });
-		$("#txtConceptoPago_Valor").dxNumberBox({ value: data.IntValor });
-		Set_txtMaestroConceptosPago_CuentaNIIF(data.StrCuentaNIIF);
-		Set_txtMaestroConceptosPago_CuentaPCGA(data.StrCuentaPCGA);
-		$("#txtConceptosPago_IntCartera").dxCheckBox({ value: data.IntCartera });
-		$("#txtConceptosPago_ActualizaValor").dxCheckBox({ value: data.IntActualizaValor });
-		$("#txtConceptosPago_ValidaSaldoCartera").dxCheckBox({ value: data.IntValidasaldocartera });
+		Set_ConceptosPago_StrIdConceptoPago(data.StrIdConceptoPago, solo_ver);
+        Set_ConceptosPago_StrDescripcion(data.StrDescripcion, solo_ver)
+		$("#txtConceptoPago_Tipo").dxLookup({ value: data.IntTipoConcepto, disabled: solo_ver });
+		$("#txtConceptoPago_Valor").dxNumberBox({ value: data.IntValor, disabled:solo_ver });
+		Set_ConceptosPago_StrCuentaPCGA(data.StrCuentaPCGA, solo_ver);
+		Set_ConceptosPago_StrCuentaNIIF(data.StrCuentaNIIF, solo_ver);
+		$("#txtConceptosPago_IntCartera").dxCheckBox({ value: data.IntCartera, disabled: solo_ver });
+		$("#txtConceptosPago_ActualizaValor").dxCheckBox({ value: data.IntActualizaValor, disabled: solo_ver });
+		$("#txtConceptosPago_ValidaSaldoCartera").dxCheckBox({ value: data.IntValidasaldocartera, disabled: solo_ver });
 
 		try {
 			//$("#txtConceptoPago_Comision").dxRadioGroup({ value: Datos_ConceptoPago_IntComision[SeleccionarItem(Datos_ConceptoPago_IntComision, data.IntComision)].Codigo });
 			//$("#txtConceptoPago_Operacion").dxRadioGroup({ value: Datos_ConceptoPago_IntOperacion[SeleccionarItem(Datos_ConceptoPago_IntOperacion, data.IntOperacion)].Codigo });
 			$("#txtConceptoPago_Comision").dxRadioGroup({ value: data.IntComision });
-			$("#txtConceptoPago_Operacion").dxRadioGroup({ value: data.IntOperacion });
+			$("#txtConceptoPago_Operacion").dxRadioGroup({ value: data.IntOperacion, disabled: solo_ver });
 		} catch (e) {
 
 		}
 		Proceso = "Editar";
 		//Deshabilitamos el control de cógido
 		$("#txtStrIdConceptoPago").dxTextBox({ disabled: true });
+		$("#BtnActualizarConceptosPago").dxButton({
+		    visible: !solo_ver//Se agrega este proceso para validar si el usuario le dio ver o editar
+		});
 		setTimeout(function () {
 			//Enviamos el foco a la descripción del registro
 			$('input[name="Descripcion"]').focus();
@@ -670,22 +874,24 @@ app.controller('GestionConceptosPagoController', function GestionConceptosPagoCo
 
 	//Limpia la pantalla para crear nuevo registro
 	LimpiarConceptosPago = function () {
-		$("#txtStrIdConceptoPago").dxTextBox({ value: "" });
-		$("#txtStrIdConceptoPago").dxTextBox({ disabled: false });
-		$("#txtConceptoPago_Tipo").dxSelectBox({ value: false });
-		$("#txtConceptoPago_Descripcion").dxTextBox({ value: "" });
-		$("#txtConceptoPago_Valor").dxNumberBox({ value: "" });
-		Set_txtMaestroConceptosPago_CuentaNIIF("");
-		Set_txtMaestroConceptosPago_CuentaPCGA("");
-		$("#txtConceptosPago_IntCartera").dxCheckBox({ value: false });
-		$("#txtConceptosPago_ActualizaValor").dxCheckBox({ value: false });
-		$("#txtConceptosPago_ValidaSaldoCartera").dxCheckBox({ value: false });
+	    Set_ConceptosPago_StrIdConceptoPago('', false);
+	    Set_ConceptosPago_StrDescripcion('', false)
+	    $("#txtConceptoPago_Tipo").dxLookup({ value: "", disabled: false });
+	    $("#txtConceptoPago_Valor").dxNumberBox({ value: "", disabled: false });
+	    Set_ConceptosPago_StrCuentaPCGA('', false);
+	    Set_ConceptosPago_StrCuentaNIIF('', false);
+	    $("#txtConceptosPago_IntCartera").dxCheckBox({ value: "", disabled: false });
+	    $("#txtConceptosPago_ActualizaValor").dxCheckBox({ value: "", disabled: false });
+	    $("#txtConceptosPago_ValidaSaldoCartera").dxCheckBox({ value: "", disabled: false });
 		$("#txtConceptoPago_Comision").dxRadioGroup({ value: false });
-		$("#txtConceptoPago_Operacion").dxRadioGroup({ value: false });
+		$("#txtConceptoPago_Operacion").dxRadioGroup({ value: false, disabled: false });
 
 
 		Proceso = "Nuevo";
 		$('.validation-summary-errors').remove();
+		$("#BtnActualizarConceptosPago").dxButton({
+		    visible: true//Se agrega este proceso para validar si el usuario le dio ver o editar
+		});
 	}
 
 
@@ -721,6 +927,51 @@ var datos_IntOperacion = [
 { Codigo: 2, Descripcion: 'Ninguna', },
 ];
 
+const listaTiposCP = [{
+    ID: 1,
+    Descripcion: 'Pago',
+}, {
+    ID: 2,
+    Descripcion: 'ReteIva',
+}, {
+    ID: 3,
+    Descripcion: 'ReteFte',
+}, {
+    ID: 4,
+    Descripcion: 'Nota',
+}, {
+    ID: 5,
+    Descripcion: 'Descuento',
+}, {
+    ID: 6,
+    Descripcion: 'Otro',
+}, {
+    ID: 7,
+    Descripcion: 'Deducción',
+}, {
+    ID: 8,
+    Descripcion: 'Anticipos',
+}, {
+    ID: 9,
+    Descripcion: 'Retenido',
+}];
+
+// Funciones para asignar valores a los campos
+function Set_ConceptosPago_StrIdConceptoPago(StrIdConceptoPago_ConceptosPago, deshabilitado) {
+    $('#txtStrIdConceptoPago').dxTextBox({ value: StrIdConceptoPago_ConceptosPago, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+}
+
+function Set_ConceptosPago_StrDescripcion(StrDescripcion_ConceptosPago, deshabilitado) {
+    $('#txtConceptoPago_Descripcion').dxTextBox({ value: StrDescripcion_ConceptosPago, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+}
+
+function Set_ConceptosPago_StrCuentaPCGA(StrCuentaPCGA_ConceptosPago, deshabilitado) {
+    $('#txtMaestroConceptosPago_CuentaPCGA').dxLookup({ value: StrCuentaPCGA_ConceptosPago, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+}
+
+function Set_ConceptosPago_StrCuentaNIIF(StrCuentaNIIF_ConceptosPago, deshabilitado) {
+    $('#txtMaestroConceptosPago_CuentaNIIF').dxLookup({ value: StrCuentaNIIF_ConceptosPago, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+}
 
 //Gestionar consulta y edición
 function ConceptosPagoIrAConsulta() {

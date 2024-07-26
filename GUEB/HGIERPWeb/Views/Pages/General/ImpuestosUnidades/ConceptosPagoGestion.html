@@ -3,83 +3,45 @@
     <form id="frmConceptoPago">
         <div class="card">
             <div class="dx-fieldset">
-                <div class="dx-field">
-                    <div class="dx-field-label">Código</div>
-                    <div class="dx-field-value">
-                        <div id="txtStrIdConceptoPago"></div>
-                    </div>
-                </div>
-
-                <div class="dx-field">
-                    <div class="dx-field-label">Descripción</div>
-                    <div class="dx-field-value">
-                        <div id="txtConceptoPago_Descripcion"></div>
-                    </div>
-                </div>
-
-                <div class="dx-field">
-                    <div class="dx-field-label">Tipo</div>
-                    <div class="dx-field-value">
-                        <!--<div data-hgi-combo="txtMaestroConceptosPago_Tipo"></div>-->
-                        <div id="txtConceptoPago_Tipo"></div>
-                    </div>
-                </div>
-
-                <div class="dx-field">
-                    <div class="dx-field-label">Valor</div>
-                    <div class="dx-field-value">
-                        <div id="txtConceptoPago_Valor"></div>
-                    </div>
-                </div>
-
-                <div class="dx-field">
-                    <div class="dx-field-label">Cuenta PCGA</div>
-                    <div class="dx-field-value">
-                        <div data-hgi-combo="txtMaestroConceptosPago_CuentaPCGA"></div>
-                    </div>
-                 </div>
-
-                <div class="dx-field">
-                    <div class="dx-field-label">Cuenta NIIF</div>
-                    <div class="dx-field-value">
-                        <div data-hgi-combo="txtMaestroConceptosPago_CuentaNIIF"></div>
-                    </div>
-                </div>
-
-                <div class="dx-field">
-                    <div id="txtConceptosPago_IntCartera"></div>
-                </div>
-
-                <div class="dx-field">
-                    <div id="txtConceptosPago_ActualizaValor"></div>
-                </div>
-
-                <div class="dx-field">
-                    <div id="txtConceptosPago_ValidaSaldoCartera"></div>
-                </div>
-
-                <div class="row" style="margin-top: 2%; " >
-                    <div class="col-md-3" style="display:none;">
-                        <label class="font-weight-semibold">Comisiones</label>
-                        <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
-                        <div id="txtConceptoPago_Comision"></div>
-                    </div>
-
+                <div class="row">
                     <div class="col-md-3">
-                        <label class="font-weight-semibold">Cuadre/Dcto</label>
-                        <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
-                        <div id="txtConceptoPago_Operacion"></div>
+                        <div class="editor_personalizado" id="txtStrIdConceptoPago" style="padding: 0px 10px 0px 10px !important"></div>
+                        <div class="editor_personalizado" id="txtConceptoPago_Descripcion" style="padding: 0px 10px 0px 10px !important"></div>
+                        <div class="editor_personalizado" id="txtConceptoPago_Tipo" style="padding: 0px 10px 0px 10px !important"></div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="editor_personalizado" id="txtConceptoPago_Valor" style="padding: 0px 10px 0px 10px !important"></div>
+                        <div class="editor_personalizado" id="txtMaestroConceptosPago_CuentaPCGA" style="padding: 0px 10px 0px 10px !important"></div>
+                        <div class="editor_personalizado" id="txtMaestroConceptosPago_CuentaNIIF" style="padding: 0px 10px 0px 10px !important"></div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="editor_personalizado" id="txtConceptosPago_IntCartera"></div>
+                        <div class="editor_personalizado" id="txtConceptosPago_ActualizaValor"></div>
+                        <div class="editor_personalizado" id="txtConceptosPago_ValidaSaldoCartera"></div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div style="-ms-flex: 0 0 40%; flex: 0 0 40%; max-width: 40%;">
+                                    <label class="font-weight-semibold">Cuadre/Dcto</label>
+                                    <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
+                                    <div id="txtConceptoPago_Operacion"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12" style="z-index: 9; display: flex; gap: 5px; flex-wrap: wrap-reverse; justify-content: flex-end;">
+                                <div id="BtnCancelarConceptosPago"></div>
+                                <div id="BtnActualizarConceptosPago"></div>
+                            </div>
+                        </div>
                     </div>
                 </div>
-
-				<div id="summary_ConceptosPago"></div>
-				<div class="dx-field">
-					<div class="col-md-12 text-right" style="z-index: 9; margin-top:20px;">
-						<div id="BtnCancelarConceptosPago" onclick="cerrarModal('modal_ConceptosPago');"></div>
-						<div id="BtnActualizarConceptosPago"></div>
-					</div>
-				</div>
-
+                <div style="margin-top: 5px;" class="row">
+                    <div class="col-md-12">
+                        <div id="summary_ConceptosPago"></div>
+                    </div>
+                </div>
             </div>
         </div>
     </form>
