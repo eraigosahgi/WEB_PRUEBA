@@ -128,15 +128,30 @@ app.controller('ConsultaEntidadesFinancierasController', function ConsultaEntida
 				columns: [
                 {
                 	caption: "Gestión",
-                	width: "auto",
+                	width: 100,
                 	cellTemplate: function (container, options) {
 
                 		Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
                 		Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
 
-                		$("<div>")
+                	    $("<div style='text-align: center;'>")
                             .append(
-                                $("<a style='display: inline-block; text-decoration: none;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+                                    $("<a style='color:#0f0f0f; scale: 1.2; padding: 0px 10px 0px 0px; display: inline-block; text-decoration: none;  margin-right:10px; visibility:visibility'  title='Ver' class='dx-link dx-link-edit dx-icon-info'></a>&nbsp;&nbsp; ").dxButton({
+                                        elementAttr: { title: "Ver" },
+                                        onClick: function () {
+                                            EntidadesFinancierasIrAGestion();
+                                            var data = {
+                                                StrIdEntidad: options.data.StrIdEntidad,
+                                                StrDescripcion: options.data.StrDescripcion,
+                                                StrCodigoAch: options.data.StrCodigoAch,
+                                                StrCodigoAch1: options.data.StrCodigoAch1,
+                                            };
+                                            $rootScope.editarEntidadesFinancieras(data, true);
+                                        }
+                                    }).removeClass("dx-button dx-button-normal dx-widget")
+                            )
+                            .append(
+                                $("<a style='display: inline-block; scale: 1.2; padding: 0px 10px 0px 0px; text-decoration: none;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
                                 	elementAttr: { title: "Editar" },
                                 	onClick: function () {
                                 		EntidadesFinancierasIrAGestion();
@@ -154,7 +169,7 @@ app.controller('ConsultaEntidadesFinancierasController', function ConsultaEntida
                                 }).removeClass("dx-button dx-button-normal dx-widget")
                         )
                         .append(
-                                $("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
+                                $("<a style='color:red; scale: 1.2; display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
                                 	elementAttr: { title: "Eliminar" },
                                 	onClick: function () {
                                 		LoadSwalConfirm('error', 'Eliminar', '¿Desea eliminar el registro ' + options.data.StrIdEntidad + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarEntidadFinanciera, options.data.StrIdEntidad);
@@ -211,6 +226,7 @@ app.controller('ConsultaEntidadesFinancierasController', function ConsultaEntida
 				type: "remove",
 				key: EntidadesFinancieras
 			}]);
+            DevExpress.ui.notify("Registro eliminado con éxito", 'success', 3000);
 		});
 	}
 
@@ -249,10 +265,31 @@ app.controller('GestionEntidadesFinancierasController', function GestionEntidade
 
 
 	$("#txtIdEntidad").dxTextBox({
-		tabIndex: 23101480,
+	    tabIndex: 23101480,
+        label: "Código",
 		accessKey: "StrIdEntidad",
 		onValueChanged: function (data) {
 			Datos_EntidadFinanciera_StrIdEntidad = data.value;
+
+            // Validar campo vacío
+			if (Datos_EntidadFinanciera_StrIdEntidad == '' || Datos_EntidadFinanciera_StrIdEntidad == null || Datos_EntidadFinanciera_StrIdEntidad > 50) {
+			    $('#txtStrIdSucursaltxtIdEntidad').dxTextBox({}).dxValidator({
+		            validationGroup: ValidarGestionEntidadesFinancieras,
+		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
+		            validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Debe indicar el código de la Entidad Financiera.'
+                    },
+                    {
+                        type: 'stringLength',
+                        max: 50,
+                        min: 1,
+                        message: 'El código de la Entidad Financiera no puede ser mayor a 50 caracteres.'
+                    }
+		            ]
+		        });
+		    }
 		}, onFocusOut: function (data) {
 			console.log(Proceso);
 			if (Proceso == "Nuevo") {
@@ -264,37 +301,59 @@ app.controller('GestionEntidadesFinancierasController', function GestionEntidade
 		validationGroup: ValidarGestionEntidadesFinancieras,
 		validationRules: [{
 			type: "required",
-			message: "Debe indicar el código de la Entidad Financiera"
+			message: "Debe indicar el código de la Entidad Financiera."
 		}, {
 			type: "stringLength",
 			max: 50,
 			min: 1,
-			message: "El código de la Entidad Financiera no puede ser mayor a 50 caracteres"
+			message: "El código de la Entidad Financiera no puede ser mayor a 50 caracteres."
 		}]
 	});
 
 
 	$("#txtEntidadFinanciera_Descripcion").dxTextBox({
-		tabIndex: 23101481,
+	    tabIndex: 23101481,
+        label: "Descripción",
 		name: "controlDescripcion",
 		onValueChanged: function (data) {
-			Datos_EntidadFinanciera_StrDescripcion = data.value;
+		    Datos_EntidadFinanciera_StrDescripcion = data.value;
+
+		    // Validar campo vacío
+		    if (Datos_EntidadFinanciera_StrDescripcion == '' || Datos_EntidadFinanciera_StrDescripcion == null || Datos_EntidadFinanciera_StrDescripcion > 50) {
+		        $('#txtEntidadFinanciera_Descripcion').dxTextBox({}).dxValidator({
+		            validationGroup: ValidarGestionEntidadesFinancieras,
+		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
+		            validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Debe indicar la descripción del a Entidad Financiera.'
+                    },
+                    {
+                        type: 'stringLength',
+                        max: 50,
+                        min: 0,
+                        message: 'La descripción de la Entidad Financiera no puede ser mayor a 50 caracteres.'
+                    }
+		            ]
+		        });
+		    }
 		}
 	}).dxValidator({
 		validationGroup: ValidarGestionEntidadesFinancieras,
 		validationRules: [{
 			type: "required",
-			message: "Debe indicar la descripción del a Entidad Financiera"
+			message: "Debe indicar la descripción del a Entidad Financiera."
 		}, {
 			type: "stringLength",
 			max: 50,
 			min: 0,
-			message: "La descripción de la Entidad Financiera no puede ser mayor a 50 caracteres"
+			message: "La descripción de la Entidad Financiera no puede ser mayor a 50 caracteres."
 		}]
 	});
 
 	$("#txtEntidadFinanciera_CodigoAch").dxTextBox({
-		tabIndex: 23101482,
+	    tabIndex: 23101482,
+        label: "ACN CENIT",
 		name: "ACH CENIT",
 		onValueChanged: function (data) {
 			Datos_EntidadFinanciera_StrCodigoAch = data.value;
@@ -310,7 +369,8 @@ app.controller('GestionEntidadesFinancierasController', function GestionEntidade
 	});
 
 	$("#txtEntidadFinanciera_CodigoAch1").dxTextBox({
-		tabIndex: 23101483,
+	    tabIndex: 23101483,
+        label: "ACH Colombia",
 		name: "ACH Colombia",
 		onValueChanged: function (data) {
 			Datos_EntidadFinanciera_StrCodigoAch1 = data.value;
@@ -334,6 +394,47 @@ app.controller('GestionEntidadesFinancierasController', function GestionEntidade
 		type: "default",
 		validationGroup: ValidarGestionEntidadesFinancieras,
 		onClick: function (e) {
+
+		    // Validar campo vacío
+		    if (Datos_EntidadFinanciera_StrIdEntidad == '' || Datos_EntidadFinanciera_StrIdEntidad == null || Datos_EntidadFinanciera_StrIdEntidad > 50) {
+		        $('#txtIdEntidad').dxTextBox({}).dxValidator({
+		            validationGroup: ValidarGestionEntidadesFinancieras,
+		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
+		            validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Debe indicar el código de la Entidad Financiera.'
+                    },
+                    {
+                        type: 'stringLength',
+                        max: 50,
+                        min: 1,
+                        message: 'El código de la Entidad Financiera no puede ser mayor a 50 caracteres.'
+                    }
+		            ]
+		        });
+		    }
+
+		    // Validar campo vacío
+		    if (Datos_EntidadFinanciera_StrDescripcion == '' || Datos_EntidadFinanciera_StrDescripcion == null || Datos_EntidadFinanciera_StrDescripcion > 50) {
+		        $('#txtEntidadFinanciera_Descripcion').dxTextBox({}).dxValidator({
+		            validationGroup: ValidarGestionEntidadesFinancieras,
+		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
+		            validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Debe indicar la descripción del a Entidad Financiera.'
+                    },
+                    {
+                        type: 'stringLength',
+                        max: 50,
+                        min: 0,
+                        message: 'La descripción de la Entidad Financiera no puede ser mayor a 50 caracteres.'
+                    }
+		            ]
+		        });
+		    }
+
 			var result = e.validationGroup.validate();
 			if (result.isValid) {
 				GuardarEntidadesFinancieras();
@@ -443,17 +544,26 @@ app.controller('GestionEntidadesFinancierasController', function GestionEntidade
 	}
 
 	//Editar
-	$rootScope.editarEntidadesFinancieras = function (data) {
+	$rootScope.editarEntidadesFinancieras = function (data, solo_ver) {
+
+	    //Se agrega este proceso para validar si el usuario le dio ver o editar
+	    if (solo_ver == undefined) {
+	        solo_ver = false;
+	    }
+
 		CodigoEntidadesFinancierasGlobal = data.StrIdEntidad;
-		$("#txtIdEntidad").dxTextBox({ value: data.StrIdEntidad });
-		$("#txtEntidadFinanciera_Descripcion").dxTextBox({ value: data.StrDescripcion });
-		$("#txtEntidadFinanciera_CodigoAch").dxTextBox({ value: data.StrCodigoAch });
-		$("#txtEntidadFinanciera_CodigoAch1").dxTextBox({ value: data.StrCodigoAch1 });
+		Set_EntidadesFinancieras_StrIdEntidad(data.StrIdEntidad, solo_ver);
+        Set_EntidadesFinancieras_StrDescripcion(data.StrDescripcion, solo_ver);
+		$("#txtEntidadFinanciera_CodigoAch").dxTextBox({ value: data.StrCodigoAch, disabled: solo_ver });
+		$("#txtEntidadFinanciera_CodigoAch1").dxTextBox({ value: data.StrCodigoAch1, disabled: solo_ver });
 
 
 		Proceso = "Editar";
 		//Deshabilitamos el control de cógido
 		$("#txtIdEntidad").dxTextBox({ disabled: true });
+		$("#BtnActualizarEntidadFinanciera").dxButton({
+		    visible: !solo_ver//Se agrega este proceso para validar si el usuario le dio ver o editar
+		});
 		setTimeout(function () {
 			//Enviamos el foco a la descripción del registro
 			$('input[name="controlDescripcion"]').focus();
@@ -462,14 +572,16 @@ app.controller('GestionEntidadesFinancierasController', function GestionEntidade
 
 	//Limpia la pantalla para crear nuevo registro
 	LimpiarEntidadesFinancieras = function () {
-		$("#txtIdEntidad").dxTextBox({ value: "" });
-		$("#txtIdEntidad").dxTextBox({ disabled: false });
-		$("#txtEntidadFinanciera_Descripcion").dxTextBox({ value: "" });
-		$("#txtEntidadFinanciera_CodigoAch").dxTextBox({ value: "" });
-		$("#txtEntidadFinanciera_CodigoAch1").dxTextBox({ value: "" });
+	    Set_EntidadesFinancieras_StrIdEntidad('', false);
+	    Set_EntidadesFinancieras_StrDescripcion('', false);
+		$("#txtEntidadFinanciera_CodigoAch").dxTextBox({ value: "", disabled: false });
+		$("#txtEntidadFinanciera_CodigoAch1").dxTextBox({ value: "", disabled: false });
 
 		Proceso = "Nuevo";
 		$('.validation-summary-errors').remove();
+		$("#BtnActualizarEntidadFinanciera").dxButton({
+		    visible: true//Se agrega este proceso para validar si el usuario le dio ver o editar
+		});
 	}
 
 	document.addEventListener('keyup', function (evt) {
@@ -489,6 +601,15 @@ app.controller('GestionEntidadesFinancierasController', function GestionEntidade
 	});
 
 });
+
+// Funciones para asignar valores a los campos
+function Set_EntidadesFinancieras_StrIdEntidad(StrIdEntidad_EntidadesFinancieras, deshabilitado) {
+    $('#txtIdEntidad').dxTextBox({ value: StrIdEntidad_EntidadesFinancieras, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+}
+
+function Set_EntidadesFinancieras_StrDescripcion(StrDescripcion_EntidadesFinancieras, deshabilitado) {
+    $('#txtEntidadFinanciera_Descripcion').dxTextBox({ value: StrDescripcion_EntidadesFinancieras, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+}
 
 //Gestionar consulta y edición
 function EntidadesFinancierasIrAConsulta() {
