@@ -505,12 +505,12 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
                 };
 
                 SrvPlantillasReportes.Guardar(plantilla_usuario).then(function (result) {
-                  
+
                     sendStorageRequest(txt_hgi_Reporte_Documentos, txt_hgi_Plantilla_Filtros, "text", "PUT", sessionStorage.getItem('dx-widget-gallery-pivotgrid-storing'));
 
                     CargarPlantillasReporte();
 
-                    $("#Reportes_Lista_Plantillas").dxLookup({ value: nombre_plantilla });                 
+                    $("#Reportes_Lista_Plantillas").dxLookup({ value: nombre_plantilla });
 
                     // Cerrar modal crear plantilla
                     cerrarModal('ModalCrearPlantilla');
@@ -647,7 +647,7 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
 
     //Consultar lista de Reportes a los que tiene permiso	
     function CargarListaReporte(subgrupo) {
-         SrvReportes.ObtenerReportesXSubGrupo(subgrupo).then(function (result) {
+        SrvReportes.ObtenerReportesXSubGrupo(subgrupo).then(function (result) {
             $('#Visor_Gerencial_Lista_Reportes').dxSelectBox({
                 placeholder: "Seleccione el Reporte",
                 dataSource: new DevExpress.data.ArrayStore({
@@ -852,7 +852,7 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
         icon: "save",
         hint: "Actualizar Plantilla",
         onClick: function (e) {
-            if (!txt_hgi_Reporte_Documentos){
+            if (!txt_hgi_Reporte_Documentos) {
                 LoadSwalBasic('error', 'Notificación', "Debe seleccionar un Reporte para guardar la plantilla.", 'btn btn-danger', 'Aceptar');
             }
             else if (!txt_hgi_Plantilla_Filtros) {
@@ -1058,7 +1058,6 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
                 success: function (datos) {
                     try {
                         //Se agregan los campos a la lista para seleccionar el campo por el que desean sumar en la agrupacion					
-
                         $('#dataPivotVisorGerencial').dxPivotGrid({
                             dataSource: {
                                 fields: datos.Lista_Columna,
@@ -1335,7 +1334,6 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
     var pivotGridChart = $('#pivotgrid-chart').dxChart({ size: { height: 200 } }).dxChart('instance');
     var pivotGridChart_dona = $('#pivotgrid-chart-dona').dxPieChart({ size: { height: 200 } }).dxPieChart('instance');
 
-
     const visor_tipos_graficos = [
         { Codigo: 'bar', Descripcion: "Gráfico de barras" },
         { Codigo: 'stackedBar', Descripcion: "Gráfico de barras apiladas" },
@@ -1377,7 +1375,7 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
         },
     }).dxSelectBox('instance');
 
-    function consultadatos(datos) {
+    function consultadatos(datos) {        
 
         pivotGridChart = $('#pivotgrid-chart').dxChart({
             commonSeriesSettings: {

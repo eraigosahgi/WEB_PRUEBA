@@ -1128,7 +1128,8 @@ namespace HGIWebApi.ApiControllers.Reportes
             public string alignment { get; set; }
             public string[] filterOperations { get; set; }
             public string summaryType { get; set; }
-            //public lookup lookup { get; set; }
+            public string groupName { get; set; }
+            public string groupInterval { get; set; }
         }
 
         public class formato
@@ -2098,6 +2099,14 @@ namespace HGIWebApi.ApiControllers.Reportes
                         {
                             var d = ObtenerFormatoSegunTipo(item.StrTipo);
                             campo.format = d.format;
+
+                            Campo campo_fecha = new Campo();
+
+                            campo_fecha.groupName = campo.dataField;
+                            campo_fecha.groupInterval = "day";
+                            campo_fecha.dataType = campo.dataType;
+
+                            campos.Add(campo_fecha);
                         }
                     }
 
