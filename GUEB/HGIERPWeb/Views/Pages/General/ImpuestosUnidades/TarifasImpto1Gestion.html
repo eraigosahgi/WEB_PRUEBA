@@ -4,32 +4,30 @@
 	<form id="frmTarifaImpto1">
 		<div class="card">
 			<div class="dx-fieldset">
-				<div class="dx-field">
-					<div class="dx-field-label">Código</div>
-					<div class="dx-field-value">
-						<div id="txtTarifaImpto1_Id"></div>
-					</div>
-				</div>
-				<div class="dx-field">
-					<div class="dx-field-label">Descripción</div>
-					<div class="dx-field-value">
-						<div id="txtTarifaImpto1_Descripcion"></div>
-					</div>
-				</div>
-				<div class="dx-field">
-					<div class="dx-field-label">Porcentaje</div>
-					<div class="dx-field-value">
-						<div id="txtTarifaImpto1_Porcentaje"></div>
-					</div>
-				</div>
+                <div class="row">
 
-				<div id="summary_TarifasImpto1"></div>
-				<div class="dx-field">
-					<div class="col-md-12 text-right" style="z-index: 9; margin-top:20px;">
-						<div id="BtnCancelarTarifaImpto1" onclick="TarifasImpto1IrAConsulta();"></div>
-						<div id="BtnGuardarTarifaImpto1"></div>
-					</div>
-				</div>
+                    <div class="col-md-4">
+                        <div class="editor_personalizado" id="txtTarifaImpto1_Id" style="padding: 0px 10px 0px 10px !important"></div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="editor_personalizado" id="txtTarifaImpto1_Descripcion" style="padding: 0px 10px 0px 10px !important"></div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="editor_personalizado" id="txtTarifaImpto1_Porcentaje" style="padding: 0px 10px 0px 10px !important"></div>
+                        <div class="row">
+                            <div class="col-md-12" style="z-index: 9; display: flex; gap: 5px; flex-wrap: wrap-reverse; justify-content: flex-end;">
+                                <div id="BtnCancelarTarifaImpto1"></div>
+                                <div id="BtnGuardarTarifaImpto1"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div style="margin-top: 5px;" class="row">
+                    <div class="col-md-12">
+                        <div id="summary_TarifasImpto1"></div>
+                    </div>
+                </div>
 			</div>
 		</div>
 	</form>

@@ -116,25 +116,44 @@ app.controller('ConsultaTarifasImpto1Controller', function ConsultaTarifasImpto1
 			columns: [
 			{
 				caption: "Gestión",
-				width: "auto",
+				width: 100,
 				showInColumnChooser: false,
 				cellTemplate: function (container, options) {
 
 					Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
 					Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
 
-					$("<div>")
+				    $("<div style='text-align: center;'>")
+                        .append(
+                                    $("<a style='color:#0f0f0f; scale: 1.2; padding: 0px 10px 0px 0px; display: inline-block; text-decoration: none;  margin-right:10px; visibility:visibility'  title='Ver' class='dx-link dx-link-edit dx-icon-info'></a>&nbsp;&nbsp; ").dxButton({
+                                        elementAttr: { title: "Ver" },
+                                        onClick: function () {
+                                            TarifasImpto1IrAGestion();
+                                            var data = {
+                                                IntIdCodigo: options.data.IntIdCodigo,
+                                                StrDescripcion: options.data.StrDescripcion,
+                                                intValor: options.data.intValor,
+                                            };
+                                            $rootScope.editarTarifaImpto1(data, true);
+                                        }
+                                    }).removeClass("dx-button dx-button-normal dx-widget")
+                            )
 						.append(
-							$("<a style='display: inline-block; text-decoration: none;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+							$("<a style='display: inline-block; scale: 1.2; padding: 0px 10px 0px 0px; text-decoration: none;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
 								elementAttr: { title: "Editar" },
 								onClick: function () {
-									TarifasImpto1IrAGestion();
-									$rootScope.editarTarifaImpto1(options.data.IntIdCodigo, options.data.StrDescripcion, options.data.intValor);
+								    TarifasImpto1IrAGestion();
+								    var data = {
+								        IntIdCodigo: options.data.IntIdCodigo,
+								        StrDescripcion: options.data.StrDescripcion,
+								        intValor: options.data.intValor,
+								    };
+								    $rootScope.editarTarifaImpto1(data);
 								}
 							}).removeClass("dx-button dx-button-normal dx-widget")
 					)
 					.append(
-							$("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
+							$("<a style='color:red; scale: 1.2; display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
 								elementAttr: { title: "Eliminar" },
 								onClick: function () {
 									//Eliminar
@@ -200,10 +219,31 @@ app.controller('GestionTarifasImpto1Controller', function GestionTarifasImpto1Co
 	$("#summary_TarifasImpto1").dxValidationSummary({ validationGroup: ValidarGestionTarifasImpto1 });
 
 	$("#txtTarifaImpto1_Id").dxTextBox({
-		tabIndex: 231014910,
+	    tabIndex: 231014910,
+        label: "Código",
 		accessKey: "IntIdCodigo",
 		onValueChanged: function (data) {
-			Datos_TarifaImpuesto_IntIdCodigo = data.value;
+		    Datos_TarifaImpuesto_IntIdCodigo = data.value;
+
+		    // Validar campo vacío
+		    if (Datos_TarifaImpuesto_IntIdCodigo == '' || Datos_TarifaImpuesto_IntIdCodigo == null || Datos_TarifaImpuesto_IntIdCodigo > 50) {
+		        $('#txtTarifaImpto1_Id').dxTextBox({}).dxValidator({
+		            validationGroup: ValidarGestionTarifasImpto1,
+		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
+		            validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Debe indicar el código.'
+                    },
+                    {
+                        type: 'stringLength',
+                        max: 6,
+                        min: 1,
+                        message: 'El código no puede ser mayor a 6 caracteres.'
+                    }
+		            ]
+		        });
+		    }
 		}, onFocusOut: function (data) {
 			if (Proceso == "Nuevo") {
 				MaestroExiste(AlmacenTarifasImpto1, "IntIdCodigo", "StrDescripcion", data.component._changedValue);
@@ -213,36 +253,58 @@ app.controller('GestionTarifasImpto1Controller', function GestionTarifasImpto1Co
 		validationGroup: ValidarGestionTarifasImpto1,
 		validationRules: [{
 			type: "required",
-			message: "Debe indicar el código"
+			message: "Debe indicar el código."
 		}, {
 			type: "stringLength",
 			max: 6,
 			min: 1,
-			message: "El código no puede ser mayor a 6 caracteres"
+			message: "El código no puede ser mayor a 6 caracteres."
 		}]
 	});
 
 	$("#txtTarifaImpto1_Descripcion").dxTextBox({
 		tabIndex: 231014911,
-
+		label: "Descripción",
+		name: "Descripcion",
 		onValueChanged: function (data) {
-			Datos_TarifaImpuesto_StrDescripcion = data.value;
+		    Datos_TarifaImpuesto_StrDescripcion = data.value;
+
+		    // Validar campo vacío
+		    if (Datos_TarifaImpuesto_StrDescripcion == '' || Datos_TarifaImpuesto_StrDescripcion == null || Datos_TarifaImpuesto_StrDescripcion > 50) {
+		        $('#txtTarifaImpto1_Descripcion').dxTextBox({}).dxValidator({
+		            validationGroup: ValidarGestionTarifasImpto1,
+		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
+		            validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Debe indicar la descripción.'
+                    },
+                    {
+                        type: 'stringLength',
+                        max: 50,
+                        min: 0,
+                        message: 'La descripción no puede ser mayor a 50 caracteres.'
+                    }
+		            ]
+		        });
+		    }
 		}
 	}).dxValidator({
 		validationGroup: ValidarGestionTarifasImpto1,
 		validationRules: [{
 			type: "required",
-			message: "Debe indicar la descripción"
+			message: "Debe indicar la descripción."
 		}, {
 			type: "stringLength",
 			max: 50,
 			min: 0,
-			message: "La descripción no puede ser mayor a 50 caracteres"
+			message: "La descripción no puede ser mayor a 50 caracteres."
 		}]
 	});
 
 	$("#txtTarifaImpto1_Porcentaje").dxNumberBox({
-		tabIndex: 231014912,
+	    tabIndex: 231014912,
+        label: "Porcentaje",
 		value: 0,
 		max: 100,
 		min: 0,
@@ -251,8 +313,31 @@ app.controller('GestionTarifasImpto1Controller', function GestionTarifasImpto1Co
 			precision: ptro_gen_porcentaje_decimales,
 		},
 		onValueChanged: function (data) {
-			Datos_TarifaImpuesto_intValor = data.value;
+		    Datos_TarifaImpuesto_intValor = data.value;
+
+		    // Validar campo vacío
+		    if (Datos_TarifaImpuesto_intValor == '' || Datos_TarifaImpuesto_intValor == null || Datos_TarifaImpuesto_intValor > 17.5) {
+		        $('#txtTarifaImpto1_Porcentaje').dxNumberBox({}).dxValidator({
+		            validationGroup: ValidarGestionTarifasImpto1,
+		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
+		            validationRules: [{
+                        type: 'stringLength',
+                        max: 17.5,
+                        min: 0,
+                        message: 'El porcentaje no puede ser mayor a 50 caracteres.'
+                    }
+		            ]
+		        });
+		    }
 		}
+	}).dxValidator({
+	    validationGroup: ValidarGestionTarifasImpto1,
+	    validationRules: [{
+	        type: "stringLength",
+	        max: 17.5,
+	        min: 0,
+	        message: "El porcentaje no puede ser mayor a 17.5 caracteres."
+	    }]
 	});
 
 	//Botoón guardar
@@ -263,6 +348,47 @@ app.controller('GestionTarifasImpto1Controller', function GestionTarifasImpto1Co
 		type: "default",
 		validationGroup: ValidarGestionTarifasImpto1,
 		onClick: function (e) {
+
+		    // Validar campo vacío
+		    if (Datos_TarifaImpuesto_IntIdCodigo == '' || Datos_TarifaImpuesto_IntIdCodigo == null || Datos_TarifaImpuesto_IntIdCodigo > 50) {
+		        $('#txtTarifaImpto1_Id').dxTextBox({}).dxValidator({
+		            validationGroup: ValidarGestionTarifasImpto1,
+		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
+		            validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Debe indicar el código.'
+                    },
+                    {
+                        type: 'stringLength',
+                        max: 6,
+                        min: 1,
+                        message: 'El código no puede ser mayor a 6 caracteres.'
+                    }
+		            ]
+		        });
+		    }
+
+		    // Validar campo vacío
+		    if (Datos_TarifaImpuesto_StrDescripcion == '' || Datos_TarifaImpuesto_StrDescripcion == null || Datos_TarifaImpuesto_StrDescripcion > 50) {
+		        $('#txtTarifaImpto1_Descripcion').dxTextBox({}).dxValidator({
+		            validationGroup: ValidarGestionTarifasImpto1,
+		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
+		            validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Debe indicar la descripción.'
+                    },
+                    {
+                        type: 'stringLength',
+                        max: 50,
+                        min: 0,
+                        message: 'La descripción no puede ser mayor a 50 caracteres.'
+                    }
+		            ]
+		        });
+		    }
+
 			var result = e.validationGroup.validate();
 			if (result.isValid) {
 				GuardarTarifaImpto1();
@@ -275,6 +401,10 @@ app.controller('GestionTarifasImpto1Controller', function GestionTarifasImpto1Co
 	function GuardarTarifaImpto1() {
 		//Nuevo
 		if (Proceso == "Nuevo") {
+
+		    if (Datos_TarifaImpuesto_intValor == '' || Datos_TarifaImpuesto_intValor == null) {
+		        Datos_TarifaImpuesto_intValor = 0;
+		    }
 
 			var ObjTarifasImpto1 = ({
 				IntIdCodigo: Datos_TarifaImpuesto_IntIdCodigo,
@@ -301,6 +431,12 @@ app.controller('GestionTarifasImpto1Controller', function GestionTarifasImpto1Co
 		}
 		//Editar
 		if (Proceso == "Editar") {
+
+		    if (Datos_TarifaImpuesto_intValor == '' || Datos_TarifaImpuesto_intValor == null) {
+		        Datos_TarifaImpuesto_intValor = 0;
+		    } else {
+		        Datos_TarifaImpuesto_intValor = Datos_TarifaImpuesto_intValor;
+		    }
 
 			var ObjTarifasImpto1 = ({
 				IntIdCodigo: Datos_TarifaImpuesto_IntIdCodigo,
@@ -354,10 +490,7 @@ app.controller('GestionTarifasImpto1Controller', function GestionTarifasImpto1Co
 
 	//Nuevo
 	$rootScope.nuevaTarifaImpto1 = function () {
-		$("#txtTarifaImpto1_Id").dxTextBox({ value: "" });
-		$("#txtTarifaImpto1_Descripcion").dxTextBox({ value: "" });
-		$("#txtTarifaImpto1_Porcentaje").dxNumberBox({ value: "0" });
-		$("#txtTarifaImpto1_Porcentaje2").dxNumberBox({ value: "0" });
+	    limpiarTarifaImpto1();
 		Proceso = "Nuevo";
 		$('input[accesskey="IntIdCodigo"]').attr('id', 'txtIntIdCodigo');
 		setTimeout(function () {
@@ -366,26 +499,37 @@ app.controller('GestionTarifasImpto1Controller', function GestionTarifasImpto1Co
 	}
 
 	//Editar
-	$rootScope.editarTarifaImpto1 = function (codigo, descripcion, porcentaje, porcentaje2) {
-		CodigoTarifaImpto1Global = codigo;
-		$("#txtTarifaImpto1_Id").dxTextBox({ value: codigo });
-		$("#txtTarifaImpto1_Descripcion").dxTextBox({ value: descripcion });
-		$("#txtTarifaImpto1_Porcentaje").dxNumberBox({ value: porcentaje });
-		$("#txtTarifaImpto1_Porcentaje2").dxNumberBox({ value: porcentaje2 });
+	$rootScope.editarTarifaImpto1 = function (data, solo_ver) {
+
+	    //Se agrega este proceso para validar si el usuario le dio ver o editar
+	    if (solo_ver == undefined) {
+	        solo_ver = false;
+	    }
+
+		CodigoTarifaImpto1Global = data.IntIdCodigo;
+		Set_TarifasImpto1_IntIdCodigo(data.IntIdCodigo, solo_ver);
+		Set_TarifasImpto1_StrDescripcion(data.StrDescripcion, solo_ver);
+		$("#txtTarifaImpto1_Porcentaje").dxNumberBox({ value: data.intValor, disabled: solo_ver });
 		Proceso = "Editar";
-		$('input[accesskey="IntIdCodigo"]').attr('id', 'txtIntIdCodigo');
-		setTimeout(function () {
-			$('#txtIntIdCodigo').focus();
-		}, 100);
+        $("#txtTarifaImpto1_Id").dxTextBox({ disabled: true });
+        $("#BtnGuardarTarifaImpto1").dxButton({
+		    visible: !solo_ver//Se agrega este proceso para validar si el usuario le dio ver o editar
+		});
+        setTimeout(function () {
+            //Enviamos el foco a la descripción del registro
+            $('input[name="Descripcion"]').focus();
+        }, 500);
 	}
 
 	limpiarTarifaImpto1 = function () {
-		$("#txtTarifaImpto1_Id").dxTextBox({ value: "" });
-		$("#txtTarifaImpto1_Descripcion").dxTextBox({ value: "" });
-		$("#txtTarifaImpto1_Porcentaje").dxNumberBox({ value: "0" });
-		$("#txtTarifaImpto1_Porcentaje2").dxNumberBox({ value: "0" });
+	    Set_TarifasImpto1_IntIdCodigo('', false);
+	    Set_TarifasImpto1_StrDescripcion('', false);
+	    $("#txtTarifaImpto1_Porcentaje").dxNumberBox({ value: "", disabled: false });
 		Proceso = "Nuevo";
 		$('.validation-summary-errors').remove();
+		$("#BtnGuardarTarifaImpto1").dxButton({
+		    visible: true//Se agrega este proceso para validar si el usuario le dio ver o editar
+		});
 	}
 
 	$("#BtnCancelarTarifaImpto1").dxButton({
@@ -394,6 +538,7 @@ app.controller('GestionTarifasImpto1Controller', function GestionTarifasImpto1Co
 		text: "Cerrar",
 		type: "normal",
 		onClick: function (e) {
+		    TarifasImpto1IrAConsulta();
 		}
 	});
 
@@ -415,6 +560,15 @@ app.controller('GestionTarifasImpto1Controller', function GestionTarifasImpto1Co
 	});
 
 });
+
+// Funciones para asignar valores a los campos
+function Set_TarifasImpto1_IntIdCodigo(IntIdCodigo_TarifasImpto1, deshabilitado) {
+    $('#txtTarifaImpto1_Id').dxTextBox({ value: IntIdCodigo_TarifasImpto1, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+}
+
+function Set_TarifasImpto1_StrDescripcion(StrDescripcion_TarifasImpto1, deshabilitado) {
+    $('#txtTarifaImpto1_Descripcion').dxTextBox({ value: StrDescripcion_TarifasImpto1, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+}
 
 //Gestionar consulta y edición
 function TarifasImpto1IrAConsulta() {
