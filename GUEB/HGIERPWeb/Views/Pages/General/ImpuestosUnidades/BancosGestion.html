@@ -3,21 +3,14 @@
     <form id="frmBancos">
         <div class="card">
             <div class="dx-fieldset">
-                <div class="dx-field">
-
-                    <div class="dx-field-label">Código</div>
-                    <div class="dx-field-value">
-                        <div id="txtBancos_Codigo"></div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="editor_personalizado" id="txtBancos_Codigo" style="padding: 0px 10px 0px 10px !important"></div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="editor_personalizado" id="txtBancos_Descripcion" style="padding: 0px 10px 0px 10px !important"></div>
                     </div>
                 </div>
-
-                <div class="dx-field">
-                    <div class="dx-field-label">Descripción</div>
-                    <div class="dx-field-value">
-                        <div id="txtBancos_Descripcion"></div>
-                    </div>
-                </div>
-
                 <hr />
 
                 <div class="row">
@@ -36,92 +29,29 @@
                                 <div class="tab-pane p-0 active" id="tabs_bancos_content_Datos">
 
                                     <div class="row">
-
-                                        <div class="col-md-7">
-
-                                            <div class="dx-field">
-                                                <div class="dx-field-label">Consecutivo</div>
-                                                <div class="dx-field-value">
-                                                    <div id="txtBancos_Consecutivo"></div>
-                                                </div>
-                                            </div>
-
-                                            <div class="dx-field">
-                                                <div id="txtBancos_AutoIncremento"></div>
-                                            </div>
-
-
-                                            <div class="dx-field">
-                                                <div class="dx-field-label">Cuenta PCGA</div>
-                                                <div class="dx-field-value">
-                                                    <div data-hgi-combo="txtMaestroBancos_CuentaPCGA"></div>
-                                                </div>
-                                            </div>
-
-                                            <div class="dx-field">
-                                                <div class="dx-field-label">Cuenta NIIF</div>
-                                                <div class="dx-field-value">
-                                                    <div data-hgi-combo="txtMaestroBancos_CuentaNIIF"></div>
-                                                </div>
-                                            </div>
-
-                                            <div class="dx-field">
-                                                <div class="dx-field-label">Tipo de Cuenta</div>
-                                                <div class="dx-field-value">
-                                                    <div id="txtBancos_Tipo"></div>
-                                                </div>
-                                            </div>
-
-
-                                            <div class="dx-field">
-                                                <div class="dx-field-label">Número Cuenta</div>
-                                                <div class="dx-field-value">
-                                                    <div id="txtBancos_NroCuenta"></div>
-                                                </div>
-                                            </div>
-
-                                            <div class="dx-field">
-                                                <div class="dx-field-label">Entidad Financiera</div>
-                                                <div class="dx-field-value">
-                                                    <div data-hgi-combo="txtMaestroBancos_EntidadFin"></div>
-                                                </div>
-                                            </div>
-
-                                            <div class="dx-field">
-                                                <div class="dx-field-label">Tercero</div>
-                                                <div class="dx-field-value">
-                                                    <div data-hgi-combo="txtMaestroBancos_Tercero"></div>
-                                                </div>
-                                            </div>
-
-                                            <div class="dx-field">
-                                                <div class="dx-field-label">Formato</div>
-                                                <div class="dx-field-value">
-                                                    <div id="txtBancos_Formato"></div>
-                                                </div>
-                                            </div>
-
-                                            <div class="dx-field">
-                                                <div class="dx-field-label">Centro de costo</div>
-                                                <div class="dx-field-value">
-                                                    <div data-hgi-combo="txtMaestroBancos_CCosto"></div>
-                                                </div>
-                                            </div>
-
+                                        <div class="col-md-3">
+                                            <div class="editor_personalizado" id="txtBancos_Consecutivo" style="padding: 0px 10px 0px 10px !important"></div>
+                                            <div class="editor_personalizado" id="txtBancos_AutoIncremento" style="padding: 0px 10px 0px 10px !important"></div>
+                                            <div class="editor_personalizado" id="txtMaestroBancos_CuentaPCGA" style="padding: 0px 10px 0px 10px !important"></div>
                                         </div>
-
-                                        <div class="col-md-4">
-                                            <br />
-                                            <br />
-                                            <br />
+                                        <div class="col-md-3">
+                                            <div class="editor_personalizado" id="txtMaestroBancos_CuentaNIIF" style="padding: 0px 10px 0px 10px !important"></div>
+                                            <div class="editor_personalizado" id="txtBancos_Tipo" style="padding: 0px 10px 0px 10px !important"></div>
+                                            <div class="editor_personalizado" id="txtBancos_NroCuenta" style="padding: 0px 10px 0px 10px !important"></div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="editor_personalizado" id="txtMaestroBancos_EntidadFin" style="padding: 0px 10px 0px 10px !important"></div>
+                                            <div class="editor_personalizado" id="txtMaestroBancos_Tercero" style="padding: 0px 10px 0px 10px !important"></div>
+                                            <div class="editor_personalizado" id="txtBancos_Formato" style="padding: 0px 10px 0px 10px !important"></div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="editor_personalizado" id="txtMaestroBancos_CCosto" style="padding: 0px 10px 0px 10px !important"></div>
                                             <div class="row" style="margin-top:3%">
-
-                                                <div class="col-md-4">
+                                                <div class="col-md-12">
                                                     <label class="font-weight-semibold">Red</label>
                                                     <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
                                                     <div id="txtBancos_Red"></div>
                                                 </div>
-
                                             </div>
                                         </div>
                                     </div>
@@ -153,18 +83,17 @@
                         </div>
                     </div>
                 </div>
-
-
-
-                <div id="summary_Bancos"></div>
-                <div class="dx-field">
-                    <div class="col-md-12 text-right" style="z-index: 9; margin-top:20px;">
-                        <div id="BtnCancelarBanco" onclick="cerrarModal('modal_Bancos');"></div>
+                <div class="row">
+                    <div class="col-md-12 text-right" style="z-index: 9; display: flex; gap: 5px; flex-wrap: wrap-reverse; justify-content: flex-end;">
+                        <div id="BtnCancelarBanco"></div>
                         <div id="BtnActualizarBanco"></div>
                     </div>
                 </div>
-
-
+                <div style="margin-top: 5px;" class="row">
+                    <div class="col-md-12">
+                        <div id="summary_Bancos"></div>
+                    </div>
+                </div>
             </div>
 
         </div>
