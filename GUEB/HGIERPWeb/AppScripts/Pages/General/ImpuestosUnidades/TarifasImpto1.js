@@ -212,7 +212,7 @@ app.controller('GestionTarifasImpto1Controller', function GestionTarifasImpto1Co
 
 	var Datos_TarifaImpuesto_IntIdCodigo,
 		Datos_TarifaImpuesto_StrDescripcion,
-		Datos_TarifaImpuesto_intValor,
+		Datos_TarifaImpuesto_intValor = 0,
 		Proceso = "Nuevo";
 
 	var ValidarGestionTarifasImpto1 = "ValidarGestionTarifasImpto1";
@@ -324,7 +324,7 @@ app.controller('GestionTarifasImpto1Controller', function GestionTarifasImpto1Co
                         type: 'stringLength',
                         max: 17.5,
                         min: 0,
-                        message: 'El porcentaje no puede ser mayor a 50 caracteres.'
+                        message: 'El porcentaje no puede ser mayor a 17.5 caracteres.'
                     }
 		            ]
 		        });
@@ -402,10 +402,6 @@ app.controller('GestionTarifasImpto1Controller', function GestionTarifasImpto1Co
 		//Nuevo
 		if (Proceso == "Nuevo") {
 
-		    if (Datos_TarifaImpuesto_intValor == '' || Datos_TarifaImpuesto_intValor == null) {
-		        Datos_TarifaImpuesto_intValor = 0;
-		    }
-
 			var ObjTarifasImpto1 = ({
 				IntIdCodigo: Datos_TarifaImpuesto_IntIdCodigo,
 				StrDescripcion: Datos_TarifaImpuesto_StrDescripcion,
@@ -431,12 +427,6 @@ app.controller('GestionTarifasImpto1Controller', function GestionTarifasImpto1Co
 		}
 		//Editar
 		if (Proceso == "Editar") {
-
-		    if (Datos_TarifaImpuesto_intValor == '' || Datos_TarifaImpuesto_intValor == null) {
-		        Datos_TarifaImpuesto_intValor = 0;
-		    } else {
-		        Datos_TarifaImpuesto_intValor = Datos_TarifaImpuesto_intValor;
-		    }
 
 			var ObjTarifasImpto1 = ({
 				IntIdCodigo: Datos_TarifaImpuesto_IntIdCodigo,
@@ -524,7 +514,7 @@ app.controller('GestionTarifasImpto1Controller', function GestionTarifasImpto1Co
 	limpiarTarifaImpto1 = function () {
 	    Set_TarifasImpto1_IntIdCodigo('', false);
 	    Set_TarifasImpto1_StrDescripcion('', false);
-	    $("#txtTarifaImpto1_Porcentaje").dxNumberBox({ value: "", disabled: false });
+	    $("#txtTarifaImpto1_Porcentaje").dxNumberBox({ value: 0, disabled: false });
 		Proceso = "Nuevo";
 		$('.validation-summary-errors').remove();
 		$("#BtnGuardarTarifaImpto1").dxButton({

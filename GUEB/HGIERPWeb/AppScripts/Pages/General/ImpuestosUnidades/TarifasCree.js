@@ -127,16 +127,30 @@ app.controller('ConsultaTarifasCreeController', function ConsultaTarifasCreeCont
 				columns: [
                 {
                 	caption: "Gestión",
-                	width: "auto",
+                	width: 100,
                 	showInColumnChooser: false,
                 	cellTemplate: function (container, options) {
 
                 		Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
                 		Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
 
-                		$("<div>")
+                	    $("<div style='text-align: center;'>")
                             .append(
-                                $("<a style='display: inline-block; text-decoration: none;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+                                    $("<a style='color:#0f0f0f; scale: 1.2; padding: 0px 10px 0px 0px; display: inline-block; text-decoration: none;  margin-right:10px; visibility:visibility'  title='Ver' class='dx-link dx-link-edit dx-icon-info'></a>&nbsp;&nbsp; ").dxButton({
+                                        elementAttr: { title: "Ver" },
+                                        onClick: function () {
+                                            TarifasCreeIrAGestion();
+                                            var data = {
+                                                IntIdTarifaCree: options.data.IntIdTarifaCree,
+                                                StrDescripcion: options.data.StrDescripcion,
+                                                IntPorTar: options.data.IntPorTar,
+                                            };
+                                            $rootScope.editarTarifasCree(data, true);
+                                        }
+                                    }).removeClass("dx-button dx-button-normal dx-widget")
+                            )
+                            .append(
+                                $("<a style='display: inline-block; scale: 1.2; padding: 0px 10px 0px 0px; text-decoration: none;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
                                 	elementAttr: { title: "Editar" },
                                 	onClick: function () {
                                 		TarifasCreeIrAGestion();
@@ -153,7 +167,7 @@ app.controller('ConsultaTarifasCreeController', function ConsultaTarifasCreeCont
                                 }).removeClass("dx-button dx-button-normal dx-widget")
                         )
                         .append(
-                                $("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
+                                $("<a style='color:red; scale: 1.2; display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
                                 	elementAttr: { title: "Eliminar" },
                                 	onClick: function () {
                                 		LoadSwalConfirm('error', 'Eliminar', '¿Desea eliminar el registro ' + options.data.IntIdTarifaCree + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarTarifaCree, options.data.IntIdTarifaCree);
@@ -215,6 +229,7 @@ app.controller('ConsultaTarifasCreeController', function ConsultaTarifasCreeCont
 				type: "remove",
 				key: TarifasCree
 			}]);
+            DevExpress.ui.notify("Registro eliminado con éxito", 'success', 3000);
 		});
 	}
 
@@ -251,10 +266,31 @@ app.controller('GestionTarifasCreeController', function GestionTarifasCreeContro
 	$("#summary_TarifasCree").dxValidationSummary({ validationGroup: ValidarGestionTarifasCree });
 
 	$("#txtTarifaCree_Id").dxNumberBox({
-		tabIndex: 231014930,
+	    tabIndex: 231014930,
+        label: "Código",
 		accessKey: "IntIdTarifaCree",
 		onValueChanged: function (data) {
-			Datos_TarifaCree_IntIdTarifaCree = data.value;
+		    Datos_TarifaCree_IntIdTarifaCree = data.value;
+
+		    // Validar campo vacío
+		    if (Datos_TarifaCree_IntIdTarifaCree == '' || Datos_TarifaCree_IntIdTarifaCree == null || Datos_TarifaCree_IntIdTarifaCree > 50) {
+		        $('#txtTarifaCree_Id').dxNumberBox({}).dxValidator({
+		            validationGroup: ValidarGestionTarifasCree,
+		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
+		            validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Debe indicar el código.'
+                    },
+                    {
+                        type: 'stringLength',
+                        max: 50,
+                        min: 1,
+                        message: 'El código no puede ser mayor a 50 caracteres.'
+                    }
+		            ]
+		        });
+		    }
 		}, onFocusOut: function (data) {
 			if (Proceso == "Nuevo") {
 				MaestroExiste(AlmacenTarifasCree, "IntIdTarifaCree", "StrDescripcion", data.component._changedValue);
@@ -264,37 +300,59 @@ app.controller('GestionTarifasCreeController', function GestionTarifasCreeContro
 		validationGroup: ValidarGestionTarifasCree,
 		validationRules: [{
 			type: "required",
-			message: "Debe indicar el código"
+			message: "Debe indicar el código."
 		}, {
 			type: "stringLength",
 			max: 50,
 			min: 1,
-			message: "El código no puede ser mayor a 50 caracteres"
+			message: "El código no puede ser mayor a 50 caracteres."
 		}]
 	});
 
 
 	$("#txtTarifaCree_Descripcion").dxTextBox({
-		tabIndex: 231014931,
+	    tabIndex: 231014931,
+        label: "Descripción",
 		name: "controlDescripcion",
 		onValueChanged: function (data) {
-			Datos_TarifaCree_StrDescripcion = data.value;
+		    Datos_TarifaCree_StrDescripcion = data.value;
+
+		    // Validar campo vacío
+		    if (Datos_TarifaCree_StrDescripcion == '' || Datos_TarifaCree_StrDescripcion == null || Datos_TarifaCree_StrDescripcion > 50) {
+		        $('#txtTarifaCree_Descripcion').dxTextBox({}).dxValidator({
+		            validationGroup: ValidarGestionTarifasCree,
+		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
+		            validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Debe indicar la descripción.'
+                    },
+                    {
+                        type: 'stringLength',
+                        max: 50,
+                        min: 0,
+                        message: 'La descripción no puede ser mayor a 50 caracteres.'
+                    }
+		            ]
+		        });
+		    }
 		}
 	}).dxValidator({
 		validationGroup: ValidarGestionTarifasCree,
 		validationRules: [{
 			type: "required",
-			message: "Debe indicar la descripción"
+			message: "Debe indicar la descripción."
 		}, {
 			type: "stringLength",
 			max: 50,
 			min: 0,
-			message: "La descripción no puede ser mayor a 50 caracteres"
+			message: "La descripción no puede ser mayor a 50 caracteres."
 		}]
 	});
 
 	$("#txtTarifaCree_PorTar").dxNumberBox({
-		tabIndex: 231014932,
+	    tabIndex: 231014932,
+        label: "Porcentaje",
 		value: 0,
 		max: 100,
 		min: 0,
@@ -303,8 +361,31 @@ app.controller('GestionTarifasCreeController', function GestionTarifasCreeContro
 			precision: ptro_gen_porcentaje_decimales,
 		},
 		onValueChanged: function (data) {
-			Datos_TarifaCree_IntPorTar = data.value;
+		    Datos_TarifaCree_IntPorTar = data.value;
+
+		    // Validar campo vacío
+		    if (Datos_TarifaCree_IntPorTar == '' || Datos_TarifaCree_IntPorTar == null || Datos_TarifaCree_IntPorTar > 17.5) {
+		        $('#txtTarifaCree_PorTar').dxNumberBox({}).dxValidator({
+		            validationGroup: ValidarGestionTarifasCree,
+		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
+		            validationRules: [{
+		                type: 'stringLength',
+		                max: 17.5,
+		                min: 0,
+		                message: 'El porcentaje no puede ser mayor a 17.5 caracteres.'
+		            }
+		            ]
+		        });
+		    }
 		}
+	}).dxValidator({
+	    validationGroup: ValidarGestionTarifasCree,
+	    validationRules: [{
+	        type: "stringLength",
+	        max: 17.5,
+	        min: 0,
+	        message: "El porcentaje no puede ser mayor a 17.5 caracteres."
+	    }]
 	});
 
 	//Botoón guardar
@@ -315,6 +396,47 @@ app.controller('GestionTarifasCreeController', function GestionTarifasCreeContro
 		type: "default",
 		validationGroup: ValidarGestionTarifasCree,
 		onClick: function (e) {
+
+		    // Validar campo vacío
+		    if (Datos_TarifaCree_IntIdTarifaCree == '' || Datos_TarifaCree_IntIdTarifaCree == null || Datos_TarifaCree_IntIdTarifaCree > 50) {
+		        $('#txtTarifaCree_Id').dxNumberBox({}).dxValidator({
+		            validationGroup: ValidarGestionTarifasCree,
+		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
+		            validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Debe indicar el código.'
+                    },
+                    {
+                        type: 'stringLength',
+                        max: 50,
+                        min: 1,
+                        message: 'El código no puede ser mayor a 50 caracteres.'
+                    }
+		            ]
+		        });
+		    }
+
+		    // Validar campo vacío
+		    if (Datos_TarifaCree_StrDescripcion == '' || Datos_TarifaCree_StrDescripcion == null || Datos_TarifaCree_StrDescripcion > 50) {
+		        $('#txtTarifaCree_Descripcion').dxTextBox({}).dxValidator({
+		            validationGroup: ValidarGestionTarifasCree,
+		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
+		            validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Debe indicar la descripción.'
+                    },
+                    {
+                        type: 'stringLength',
+                        max: 50,
+                        min: 0,
+                        message: 'La descripción no puede ser mayor a 50 caracteres.'
+                    }
+		            ]
+		        });
+		    }
+
 			var result = e.validationGroup.validate();
 			if (result.isValid) {
 				GuardarTarifasCree();
@@ -419,16 +541,25 @@ app.controller('GestionTarifasCreeController', function GestionTarifasCreeContro
 	}
 
 	//Editar
-	$rootScope.editarTarifasCree = function (data) {
+	$rootScope.editarTarifasCree = function (data, solo_ver) {
+
+	    //Se agrega este proceso para validar si el usuario le dio ver o editar
+	    if (solo_ver == undefined) {
+	        solo_ver = false;
+	    }
+
 		CodigoTarifasCreeGlobal = data.IntIdTarifaCree;
-		$("#txtTarifaCree_Id").dxNumberBox({ value: data.IntIdTarifaCree });
-		$("#txtTarifaCree_Descripcion").dxTextBox({ value: data.StrDescripcion });
-		$("#txtTarifaCree_PorTar").dxNumberBox({ value: data.IntPorTar });
+		Set_TarifasCree_IntIdTarifaCree(data.IntIdTarifaCree, solo_ver);
+		Set_TarifasCree_StrDescripcion(data.StrDescripcion, solo_ver);
+		$("#txtTarifaCree_PorTar").dxNumberBox({ value: data.IntPorTar, disabled: solo_ver });
 
 
 		Proceso = "Editar";
 		//Deshabilitamos el control de cógido
 		$("#txtTarifaCree_Id").dxNumberBox({ disabled: true });
+		$("#BtnGuardarTarifaCree").dxButton({
+		    visible: !solo_ver//Se agrega este proceso para validar si el usuario le dio ver o editar
+		});
 		setTimeout(function () {
 			//Enviamos el foco a la descripción del registro
 			$('input[name="controlDescripcion"]').focus();
@@ -437,13 +568,15 @@ app.controller('GestionTarifasCreeController', function GestionTarifasCreeContro
 
 	//Limpia la pantalla para crear nuevo registro
 	LimpiarTarifasCree = function () {
-		$("#txtTarifaCree_Id").dxNumberBox({ value: "" });
-		$("#txtTarifaCree_Id").dxNumberBox({ disabled: false });
-		$("#txtTarifaCree_Descripcion").dxTextBox({ value: "" });
-		$("#txtTarifaCree_PorTar").dxNumberBox({ value: 0 })
+	    Set_TarifasCree_IntIdTarifaCree('', false);
+	    Set_TarifasCree_StrDescripcion('', false);
+	    $("#txtTarifaCree_PorTar").dxNumberBox({ value: 0, disabled: false });
 
 		Proceso = "Nuevo";
 		$('.validation-summary-errors').remove();
+		$("#BtnGuardarTarifaCree").dxButton({
+		    visible: true//Se agrega este proceso para validar si el usuario le dio ver o editar
+		});
 	}
 
 	document.addEventListener('keyup', function (evt) {
@@ -463,6 +596,15 @@ app.controller('GestionTarifasCreeController', function GestionTarifasCreeContro
 	});
 
 });
+
+// Funciones para asignar valores a los campos
+function Set_TarifasCree_IntIdTarifaCree(IntIdTarifaCree_TarifasCree, deshabilitado) {
+    $('#txtTarifaCree_Id').dxNumberBox({ value: IntIdTarifaCree_TarifasCree, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+}
+
+function Set_TarifasCree_StrDescripcion(StrDescripcion_TarifasCree, deshabilitado) {
+    $('#txtTarifaCree_Descripcion').dxTextBox({ value: StrDescripcion_TarifasCree, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+}
 
 //Gestionar consulta y edición
 function TarifasCreeIrAConsulta() {
