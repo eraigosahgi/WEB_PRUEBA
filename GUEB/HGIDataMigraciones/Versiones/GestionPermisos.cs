@@ -2699,8 +2699,8 @@ namespace HGIDataMigraciones
 				//Gestión Documental
 				script += GestionPermisoBD(27, "271024", "Gestión Documental", "CGGestionDocumental", "Ppal", 3, "Gestión Documental", "27102", 0, 1, "icon-primitive-dot");
 				//script += GestionPermisoBD(27, "2710141", "Documentos", "UGestionDocumental", "Ppal", 3, "Gestión de Documentos", "271014", 1, 1);
-				script += GestionPermisoBD(27, "2710242", "Clases", "AClasesDoc", "Ppal", 3, "Clases de Documento", "271024", 1, 1, "", "ClasesGestionDoc");
-				script += GestionPermisoBD(27, "2710243", "Tipos", "ATiposDoc", "Ppal", 3, "Tipos de Documento", "271024", 1, 1, "", "TiposGestionDoc");
+				script += GestionPermisoBD(27, "2710242", "Clases", "AClasesDoc", "Ppal", 3, "Clases de Documento", "271024", 1, 1, "icon-stack3", "ClasesGestionDoc");
+				script += GestionPermisoBD(27, "2710243", "Tipos", "ATiposDoc", "Ppal", 3, "Tipos de Documento", "271024", 1, 1, "icon-books", "TiposGestionDoc");
 
 
 				// Herramientas
@@ -2716,6 +2716,12 @@ namespace HGIDataMigraciones
 				script += GestionPermisoBD(27, "271063", "Administración", "HGAdministracion", "Ppal", 3, "Administracion", "27106", 0, 1, "icon-primitive-dot");
 				script += GestionPermisoBD(27, "2710632", "Parámetros", "HuParametros", "Ppal", 3, "Parámetros Generales del Sistema", "271063", 1, 0, "icon-hammer-wrench", "ParametrosGenerales");
 
+
+				//Reportes
+				script += GestionPermisoBD(27, "27500", "Reportes", "Reportes", "Ppal", 1, "", "27", 0, 0, "icon-primitive-dot");
+				script += GestionPermisoBD(27, "275001", "Gestion", "Gestion", "Ppal", 1, "", "27500", 0, 0, "icon-primitive-dot");
+				script += GestionPermisoBD(27, "2750011", "Servicios", "Servicios", "Ppal", 1, "", "275001", 0, 0, "icon-primitive-dot", "CRMRServicios");
+				script += GestionPermisoBD(27, "2750012", "Gestión Comercial", "GestionComercial", "Ppal", 1, "", "275001", 0, 0, "icon-primitive-dot", "CRMRGestionComercial");
 
 
 				//Gestión Correos
