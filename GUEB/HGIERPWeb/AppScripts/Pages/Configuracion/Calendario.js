@@ -125,16 +125,32 @@ app.controller('ConsultaCalendarioController', function ConsultaCalendarioContro
             columns: [
 			    {
 			        caption: "Gestión",
-			        width: "auto",
+			        width: 100,
 			        showInColumnChooser: false,
 			        cellTemplate: function (container, options) {
 
 			            Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
 			            Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
 
-			            $("<div>")
+			            $("<div style='text-align: center;'>")
+                            .append(
+                                    $("<a style='color:#0f0f0f; scale: 1.2; padding: 0px 10px 0px 0px; display: inline-block; text-decoration: none;  margin-right:10px; visibility:visibility'  title='Ver' class='dx-link dx-link-edit dx-icon-info'></a>&nbsp;&nbsp; ").dxButton({
+                                        elementAttr: { title: "Ver" },
+                                        onClick: function () {
+                                            CalendarioIrAGestion();
+                                            var data = {
+                                                IntPeriodo: options.data.IntPeriodo,
+                                                IntAno: options.data.IntAno,
+                                                DatFechaInicial: options.data.DatFechaInicial,
+                                                DatFechaFinal: options.data.DatFechaFinal,
+                                                IntFestivos: options.data.IntFestivos,
+                                            };
+                                            $rootScope.editarCalendario(data, true);
+                                        }
+                                    }).removeClass("dx-button dx-button-normal dx-widget")
+                            )
 						    .append(
-							    $("<a style='display: inline-block; text-decoration: none; margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+							    $("<a style='display: inline-block; scale: 1.2; padding: 0px 10px 0px 0px; text-decoration: none; margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
 							        elementAttr: { title: "Editar" },
 							        onClick: function () {
 							            CalendarioIrAGestion();
@@ -143,7 +159,7 @@ app.controller('ConsultaCalendarioController', function ConsultaCalendarioContro
 							    }).removeClass("dx-button dx-button-normal dx-widget")
 					    )
 					    .append(
-							    $("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
+							    $("<a style='color:red; scale: 1.2; display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
 							        elementAttr: { title: "Eliminar" },
 							        onClick: function () {
 							            //Eliminar
@@ -232,144 +248,27 @@ app.controller('GestionCalendarioController', function GestionCalendarioControll
     var ValidarGestionCalendario = "ValidarGestionCalendario";
     $("#summary_Calendario").dxValidationSummary({ validationGroup: ValidarGestionCalendario });
 
-    function ConsultarFestivos(FechaInicial, FechaFinal) {
-
-        //Grid Festivos
-        $("#gridFestivos").dxDataGrid({
-            dataSource: DevExpress.data.AspNet.createStore({
-                key: 'IdSeguridad',
-                loadUrl: sessionStorage.getItem("RutaServicios") + 'api/Festivos/ConsultarFestivoEntreFechas?fechainicial=' + FechaInicial + '&fechafinal=' + FechaFinal,
-                insertUrl: sessionStorage.getItem("RutaServicios") + 'api/Festivos/InsertarGrid',
-                updateUrl: sessionStorage.getItem("RutaServicios") + 'api/Festivos/ActualizarNew',
-                deleteUrl: sessionStorage.getItem("RutaServicios") + 'api/Festivos/EliminarGrid',
-                onBeforeSend: function (method, ajaxOptions) {
-
-                    ajaxOptions.data.filter = "['fechainicial','" + FechaInicial + "']"
-
-                    ajaxOptions.data.filter = "['fechafinal','" + FechaFinal + "']"
-
-                    ajaxOptions.headers = {
-                        'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-                    };
-                }
-            }),
-            sorting: {
-                mode: 'multiple',
-            },
-            keyboardNavigation: {
-                enterKeyAction: 'startEdit',
-                enterKeyDirection: 'row',
-                editOnKeyPress: true,
-            },
-            editing: {
-                mode: "row",
-                startEditAction: 'dblClick',
-                allowUpdating: true,
-                allowAdding: true,
-                allowDeleting: true,
-                useIcons: true,
-                newRowPosition: 'last',
-                "texts": {
-                    addRow: "Agregar una fila",
-                    cancelAllChanges: "Descartar cambios",
-                    cancelRowChanges: "Cancelar",
-                    confirmDeleteMessage: "¿Está seguro que quiere eliminar este registro?",
-                    deleteRow: "Eliminar",
-                    editRow: "Editar",
-                    saveAllChanges: "Salvar cambios",
-                    saveRowChanges: "Salvar",
-                    undeleteRow: "Recuperar",
-                    validationCancelChanges: "Cancelar cambios"
-                },
-            },
-            rowAlternationEnabled: true,
-            showRowLines: true,
-            showColumnLines: true,
-            showBorders: true,
-            focusedRowEnabled: true,
-            key: ["IdSeguridad"],
-            filterRow: {
-                visible: true,
-                //applyFilter: "auto"
-            },
-            headerFilter: {
-                visible: true
-            },
-
-            // Insertar
-            onRowInserting: function (e) {
-                $("#gridFestivos").dxDataGrid({ focusedRowKey: "" });
-                DevExpress.ui.notify("Registro guardado", 'success', 3000);
-            },
-
-            //Actualizar
-            onRowUpdating: function (e) {
-                DevExpress.ui.notify("Registro actualizado", 'success', 3000);
-            },
-
-            //Eliminar
-            onRowRemoved: function (e) {
-                DevExpress.ui.notify("Registro eliminado con éxito", 'success', 3000);
-            },
-
-            onToolbarPreparing: function (e) {
-                var dataGrid = e.component;
-
-                e.toolbarOptions.items.unshift({
-                    location: 'before',
-                    template() {
-                        return $('<div style="font-size: 15px;">')
-                          .append(
-                            $('<span>')
-                              .text('Festivos')
-                          );
-                    },
-                }),
-
-                e.toolbarOptions.items.unshift({
-                    location: "after",
-                    widget: "dxButton",
-                    options: {
-                        icon: "refresh", elementAttr: { title: "Actualizar" },
-                        onClick: function () {
-                            $("#gridFestivos").dxDataGrid("instance").refresh();
-                        }
-                    }
-                })
-            },
-            columns: [
-                    {
-                        caption: 'Día Festivo',
-                        dataField: 'DatFecha',
-                        dataType: 'date',
-                        validationRules: [{
-                            type: 'required',
-                            message: 'Este campo es requerido',
-                        }],
-                    },
-                    {
-                        caption: 'Descripción',
-                        dataField: 'StrDescripcion',
-                        dataType: 'string',
-                        validationRules: [
-                            {
-                                type: "stringLength",
-                                max: 50,
-                                message: "Descripción no puede ser mayor a 100 caracteres."
-                            }
-                        ],
-                    },
-            ]
-        });
-    }
-
     // Periodo
     $("#txtCalendario_Periodo").dxNumberBox({
         min: 1,
         tabIndex: 23101520,
+        label: "Periodo",
         accessKey: "IdCalendario",
         onValueChanged: function (data) {
             Datos_Calendario_IntPeriodo = data.value;
+
+            // Validar campo vacío
+            if (Datos_Calendario_IntPeriodo == '' || Datos_Calendario_IntPeriodo == null) {
+                $('#txtCalendario_Periodo').dxNumberBox({}).dxValidator({
+                    validationGroup: ValidarGestionCalendario,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Debe indicar el periodo.'
+                    }]
+                });
+            }
         }
     }).dxValidator({
         validationGroup: ValidarGestionCalendario,
@@ -383,6 +282,7 @@ app.controller('GestionCalendarioController', function GestionCalendarioControll
     $("#txtCalendario_Anyo").dxNumberBox({
         min: 1,
         tabIndex: 23101521,
+        label: "Año",
         onValueChanged: function (data) {
             Datos_Calendario_IntAno = data.value;
         }
@@ -397,6 +297,7 @@ app.controller('GestionCalendarioController', function GestionCalendarioControll
     // Fecha inicial
     $("#txtCalendario_FechaInicial").dxDateBox({
         tabIndex: 23101522,
+        label: "Fecha Inicial",
         width: '100%',
         displayFormat: "yyyy-MM-dd",
         onValueChanged: function (data) {
@@ -404,6 +305,19 @@ app.controller('GestionCalendarioController', function GestionCalendarioControll
                 Datos_Calendario_DatFechaInicial = new Date(data.value).toDateString();
 
                 $("#txtCalendario_FechaFinal").dxDateBox({ min: Datos_Calendario_DatFechaInicial });
+            }
+
+            // Validar campo vacío
+            if (Datos_Calendario_DatFechaInicial == '' || Datos_Calendario_DatFechaInicial == null) {
+                $('#txtCalendario_FechaInicial').dxDateBox({}).dxValidator({
+                    validationGroup: ValidarGestionCalendario,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Debe indicar la fecha inicial.'
+                    }]
+                });
             }
         }
     }).dxValidator({
@@ -417,6 +331,7 @@ app.controller('GestionCalendarioController', function GestionCalendarioControll
     // Fecha final
     $("#txtCalendario_FechaFinal").dxDateBox({
         tabIndex: 23101523,
+        label: "Fecha Final",
         width: '100%',
         displayFormat: "yyyy-MM-dd",
         onValueChanged: function (data) {
@@ -424,6 +339,19 @@ app.controller('GestionCalendarioController', function GestionCalendarioControll
                 Datos_Calendario_DatFechaFinal = new Date(data.value).toDateString();
 
                 $("#txtCalendario_FechaInicial").dxDateBox({ max: Datos_Calendario_DatFechaFinal });
+            }
+
+            // Validar campo vacío
+            if (Datos_Calendario_DatFechaFinal == '' || Datos_Calendario_DatFechaFinal == null) {
+                $('#txtCalendario_FechaFinal').dxDateBox({}).dxValidator({
+                    validationGroup: ValidarGestionCalendario,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Debe indicar la fecha final.'
+                    }]
+                });
             }
         }
     }).dxValidator({
@@ -454,6 +382,7 @@ app.controller('GestionCalendarioController', function GestionCalendarioControll
     // Festivos = INACTIVO
     $("#txtCalendario_Festivos").dxNumberBox({
         tabIndex: 23101524,
+        label: "Festivos",
         onValueChanged: function (data) {
             Datos_Calendario_IntFestivos = data.value;
         }
@@ -467,6 +396,46 @@ app.controller('GestionCalendarioController', function GestionCalendarioControll
         type: "default",
         validationGroup: ValidarGestionCalendario,
         onClick: function (e) {
+
+            // Validar campo vacío
+            if (Datos_Calendario_IntPeriodo == '' || Datos_Calendario_IntPeriodo == null) {
+                $('#txtCalendario_Periodo').dxNumberBox({}).dxValidator({
+                    validationGroup: ValidarGestionCalendario,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Debe indicar el periodo.'
+                    }]
+                });
+            }
+
+            // Validar campo vacío
+            if (Datos_Calendario_DatFechaInicial == '' || Datos_Calendario_DatFechaInicial == null) {
+                $('#txtCalendario_FechaInicial').dxDateBox({}).dxValidator({
+                    validationGroup: ValidarGestionCalendario,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Debe indicar la fecha inicial.'
+                    }]
+                });
+            }
+
+            // Validar campo vacío
+            if (Datos_Calendario_DatFechaFinal == '' || Datos_Calendario_DatFechaFinal == null) {
+                $('#txtCalendario_FechaFinal').dxDateBox({}).dxValidator({
+                    validationGroup: ValidarGestionCalendario,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Debe indicar la fecha final.'
+                    }]
+                });
+            }
+
             var result = e.validationGroup.validate();
             if (result.isValid) {
                 GuardarCalendario();
@@ -591,21 +560,294 @@ app.controller('GestionCalendarioController', function GestionCalendarioControll
     }
 
     //Editar
-    $rootScope.editarCalendario = function (data) {
+    $rootScope.editarCalendario = function (data, solo_ver) {
+
+        //Se agrega este proceso para validar si el usuario le dio ver o editar
+	    if (solo_ver == undefined) {
+	        solo_ver = false;
+	    }
+        
+	    if (solo_ver == true) {
+	        function ConsultarFestivos(FechaInicial, FechaFinal) {
+
+	            //Grid Festivos
+	            $("#gridFestivos").dxDataGrid({
+	                dataSource: DevExpress.data.AspNet.createStore({
+	                    key: 'IdSeguridad',
+	                    loadUrl: sessionStorage.getItem("RutaServicios") + 'api/Festivos/ConsultarFestivoEntreFechas?fechainicial=' + FechaInicial + '&fechafinal=' + FechaFinal,
+	                    insertUrl: sessionStorage.getItem("RutaServicios") + 'api/Festivos/InsertarGrid',
+	                    updateUrl: sessionStorage.getItem("RutaServicios") + 'api/Festivos/ActualizarNew',
+	                    deleteUrl: sessionStorage.getItem("RutaServicios") + 'api/Festivos/EliminarGrid',
+	                    onBeforeSend: function (method, ajaxOptions) {
+
+	                        ajaxOptions.data.filter = "['fechainicial','" + FechaInicial + "']"
+
+	                        ajaxOptions.data.filter = "['fechafinal','" + FechaFinal + "']"
+
+	                        ajaxOptions.headers = {
+	                            'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+	                        };
+	                    }
+	                }),
+	                sorting: {
+	                    mode: 'multiple',
+	                },
+	                keyboardNavigation: {
+	                    enterKeyAction: 'startEdit',
+	                    enterKeyDirection: 'row',
+	                    editOnKeyPress: true,
+	                },
+	                editing: {
+	                    mode: "row",
+	                    startEditAction: 'dblClick',
+	                    allowUpdating: false,
+	                    allowAdding: false,
+	                    allowDeleting: false,
+	                    useIcons: true,
+	                    newRowPosition: 'last',
+	                    "texts": {
+	                        addRow: "Agregar una fila",
+	                        cancelAllChanges: "Descartar cambios",
+	                        cancelRowChanges: "Cancelar",
+	                        confirmDeleteMessage: "¿Está seguro que quiere eliminar este registro?",
+	                        deleteRow: "Eliminar",
+	                        editRow: "Editar",
+	                        saveAllChanges: "Salvar cambios",
+	                        saveRowChanges: "Salvar",
+	                        undeleteRow: "Recuperar",
+	                        validationCancelChanges: "Cancelar cambios"
+	                    },
+	                },
+	                rowAlternationEnabled: true,
+	                showRowLines: true,
+	                showColumnLines: true,
+	                showBorders: true,
+	                focusedRowEnabled: true,
+	                key: ["IdSeguridad"],
+	                filterRow: {
+	                    visible: true,
+	                    //applyFilter: "auto"
+	                },
+	                headerFilter: {
+	                    visible: true
+	                },
+
+	                // Insertar
+	                onRowInserting: function (e) {
+	                    $("#gridFestivos").dxDataGrid({ focusedRowKey: "" });
+	                    DevExpress.ui.notify("Registro guardado", 'success', 3000);
+	                },
+
+	                //Actualizar
+	                onRowUpdating: function (e) {
+	                    DevExpress.ui.notify("Registro actualizado", 'success', 3000);
+	                },
+
+	                //Eliminar
+	                onRowRemoved: function (e) {
+	                    DevExpress.ui.notify("Registro eliminado con éxito", 'success', 3000);
+	                },
+
+	                onToolbarPreparing: function (e) {
+	                    var dataGrid = e.component;
+
+	                    e.toolbarOptions.items.unshift({
+	                        location: 'before',
+	                        template() {
+	                            return $('<div style="font-size: 15px;">')
+                                  .append(
+                                    $('<span>')
+                                      .text('Festivos')
+                                  );
+	                        },
+	                    }),
+
+                        e.toolbarOptions.items.unshift({
+                            location: "after",
+                            widget: "dxButton",
+                            options: {
+                                icon: "refresh", elementAttr: { title: "Actualizar" },
+                                onClick: function () {
+                                    $("#gridFestivos").dxDataGrid("instance").refresh();
+                                }
+                            }
+                        })
+	                },
+	                columns: [
+                            {
+                                caption: 'Día Festivo',
+                                dataField: 'DatFecha',
+                                dataType: 'date',
+                                validationRules: [{
+                                    type: 'required',
+                                    message: 'Este campo es requerido',
+                                }],
+                            },
+                            {
+                                caption: 'Descripción',
+                                dataField: 'StrDescripcion',
+                                dataType: 'string',
+                                validationRules: [
+                                    {
+                                        type: "stringLength",
+                                        max: 50,
+                                        message: "Descripción no puede ser mayor a 100 caracteres."
+                                    }
+                                ],
+                            },
+	                ]
+	            });
+	        }
+	    } else {
+	        function ConsultarFestivos(FechaInicial, FechaFinal) {
+
+	            //Grid Festivos
+	            $("#gridFestivos").dxDataGrid({
+	                dataSource: DevExpress.data.AspNet.createStore({
+	                    key: 'IdSeguridad',
+	                    loadUrl: sessionStorage.getItem("RutaServicios") + 'api/Festivos/ConsultarFestivoEntreFechas?fechainicial=' + FechaInicial + '&fechafinal=' + FechaFinal,
+	                    insertUrl: sessionStorage.getItem("RutaServicios") + 'api/Festivos/InsertarGrid',
+	                    updateUrl: sessionStorage.getItem("RutaServicios") + 'api/Festivos/ActualizarNew',
+	                    deleteUrl: sessionStorage.getItem("RutaServicios") + 'api/Festivos/EliminarGrid',
+	                    onBeforeSend: function (method, ajaxOptions) {
+
+	                        ajaxOptions.data.filter = "['fechainicial','" + FechaInicial + "']"
+
+	                        ajaxOptions.data.filter = "['fechafinal','" + FechaFinal + "']"
+
+	                        ajaxOptions.headers = {
+	                            'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+	                        };
+	                    }
+	                }),
+	                sorting: {
+	                    mode: 'multiple',
+	                },
+	                keyboardNavigation: {
+	                    enterKeyAction: 'startEdit',
+	                    enterKeyDirection: 'row',
+	                    editOnKeyPress: true,
+	                },
+	                editing: {
+	                    mode: "row",
+	                    startEditAction: 'dblClick',
+	                    allowUpdating: true,
+	                    allowAdding: true,
+	                    allowDeleting: true,
+	                    useIcons: true,
+	                    newRowPosition: 'last',
+	                    "texts": {
+	                        addRow: "Agregar una fila",
+	                        cancelAllChanges: "Descartar cambios",
+	                        cancelRowChanges: "Cancelar",
+	                        confirmDeleteMessage: "¿Está seguro que quiere eliminar este registro?",
+	                        deleteRow: "Eliminar",
+	                        editRow: "Editar",
+	                        saveAllChanges: "Salvar cambios",
+	                        saveRowChanges: "Salvar",
+	                        undeleteRow: "Recuperar",
+	                        validationCancelChanges: "Cancelar cambios"
+	                    },
+	                },
+	                rowAlternationEnabled: true,
+	                showRowLines: true,
+	                showColumnLines: true,
+	                showBorders: true,
+	                focusedRowEnabled: true,
+	                key: ["IdSeguridad"],
+	                filterRow: {
+	                    visible: true,
+	                    //applyFilter: "auto"
+	                },
+	                headerFilter: {
+	                    visible: true
+	                },
+
+	                // Insertar
+	                onRowInserting: function (e) {
+	                    $("#gridFestivos").dxDataGrid({ focusedRowKey: "" });
+	                    DevExpress.ui.notify("Registro guardado", 'success', 3000);
+	                },
+
+	                //Actualizar
+	                onRowUpdating: function (e) {
+	                    DevExpress.ui.notify("Registro actualizado", 'success', 3000);
+	                },
+
+	                //Eliminar
+	                onRowRemoved: function (e) {
+	                    DevExpress.ui.notify("Registro eliminado con éxito", 'success', 3000);
+	                },
+
+	                onToolbarPreparing: function (e) {
+	                    var dataGrid = e.component;
+
+	                    e.toolbarOptions.items.unshift({
+	                        location: 'before',
+	                        template() {
+	                            return $('<div style="font-size: 15px;">')
+                                  .append(
+                                    $('<span>')
+                                      .text('Festivos')
+                                  );
+	                        },
+	                    }),
+
+                        e.toolbarOptions.items.unshift({
+                            location: "after",
+                            widget: "dxButton",
+                            options: {
+                                icon: "refresh", elementAttr: { title: "Actualizar" },
+                                onClick: function () {
+                                    $("#gridFestivos").dxDataGrid("instance").refresh();
+                                }
+                            }
+                        })
+	                },
+	                columns: [
+                            {
+                                caption: 'Día Festivo',
+                                dataField: 'DatFecha',
+                                dataType: 'date',
+                                validationRules: [{
+                                    type: 'required',
+                                    message: 'Este campo es requerido',
+                                }],
+                            },
+                            {
+                                caption: 'Descripción',
+                                dataField: 'StrDescripcion',
+                                dataType: 'string',
+                                validationRules: [
+                                    {
+                                        type: "stringLength",
+                                        max: 50,
+                                        message: "Descripción no puede ser mayor a 100 caracteres."
+                                    }
+                                ],
+                            },
+	                ]
+	            });
+	        }
+	    }
+        
         CodigoCalendarioGlobal = data.IdCalendario;
 
-        $("#txtCalendario_Periodo").dxNumberBox({ value: data.IntPeriodo, disabled: true });
-        $("#txtCalendario_FechaInicial").dxDateBox({ value: data.DatFechaInicial });
-        $("#txtCalendario_FechaFinal").dxDateBox({ value: data.DatFechaFinal });
-        $("#txtCalendario_Tasa").dxNumberBox({ value: data.IntTasa });
+        Set_Calendario_IntPeriodo(data.IntPeriodo, solo_ver);
+        Set_Calendario_DatFechaInicial(data.DatFechaInicial, solo_ver);
+        Set_Calendario_DatFechaFinal(data.DatFechaFinal, solo_ver);
+        $("#txtCalendario_Tasa").dxNumberBox({ value: data.IntTasa, disabled: solo_ver });
         $("#txtCalendario_Dias").dxNumberBox({ value: data.IntDias, disabled: true });
-        $("#txtCalendario_Festivos").dxNumberBox({ value: data.IntFestivos });
+        $("#txtCalendario_Festivos").dxNumberBox({ value: data.IntFestivos, disabled: solo_ver });
         $("#txtCalendario_Anyo").dxNumberBox({ value: data.IntAno, disabled: true });
 
         Proceso = "Editar";
-
+        
         ConsultarFestivos(data.DatFechaInicial, data.DatFechaFinal);
-
+        $("#txtCalendario_Periodo").dxNumberBox({ disabled: true });
+        $("#BtnGuardarCalendario").dxButton({
+		    visible: !solo_ver//Se agrega este proceso para validar si el usuario le dio ver o editar
+		});
         setTimeout(function () {
             $("#txtCalendario_FechaInicial").dxDateBox("instance").focus();
         }, 100);
@@ -623,16 +865,19 @@ app.controller('GestionCalendarioController', function GestionCalendarioControll
         fechaActual.setMonth(fechaActual.getMonth() + 24);
         const fechaMaxima = '' + fechaActual.getFullYear() + '-12-31';
 
-        $("#txtCalendario_Periodo").dxNumberBox({ value: "", disabled: false });
-        $("#txtCalendario_FechaInicial").dxDateBox({ value: "" /*, min: fechaMinima, max: fechaMaxima*/ });
-        $("#txtCalendario_FechaFinal").dxDateBox({ value: "" /*, min: fechaMinima, max: fechaMaxima*/ });
-        $("#txtCalendario_Tasa").dxNumberBox({ value: 0 });
+        Set_Calendario_IntPeriodo('', false);
+        Set_Calendario_DatFechaInicial('', false);
+        Set_Calendario_DatFechaFinal('', false);
+        $("#txtCalendario_Tasa").dxNumberBox({ value: 0, disabled: false });
         $("#txtCalendario_Dias").dxNumberBox({ value: 0, disabled: true });
         $("#txtCalendario_Festivos").dxNumberBox({ value: 0, disabled: false });
         $("#txtCalendario_Anyo").dxNumberBox({ value: Datos_Calendario_usuario[0].IntAnoAd, disabled: false });
 
         Proceso = "Nuevo";
         $('.validation-summary-errors').remove();
+        $("#BtnGuardarCalendario").dxButton({
+            visible: true//Se agrega este proceso para validar si el usuario le dio ver o editar
+        });
     }
 
     document.addEventListener('keyup', function (evt) {
@@ -651,6 +896,19 @@ app.controller('GestionCalendarioController', function GestionCalendarioControll
         }
     });
 });
+
+// Funciones para asignar valores a los campos
+function Set_Calendario_IntPeriodo(IntPeriodo_Calendario, deshabilitado) {
+    $('#txtCalendario_Periodo').dxNumberBox({ value: IntPeriodo_Calendario, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+}
+
+function Set_Calendario_DatFechaInicial(DatFechaInicial_Calendario, deshabilitado) {
+    $('#txtCalendario_FechaInicial').dxDateBox({ value: DatFechaInicial_Calendario, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+}
+
+function Set_Calendario_DatFechaFinal(DatFechaFinal_Calendario, deshabilitado) {
+    $('#txtCalendario_FechaFinal').dxDateBox({ value: DatFechaFinal_Calendario, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+}
 
 //Gestionar consulta y edición
 function CalendarioIrAConsulta() {
