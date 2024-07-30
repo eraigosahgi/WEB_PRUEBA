@@ -85,16 +85,20 @@ namespace HGIDataMigraciones
 				ALTER COLUMN StrIdUsuarioC varchar(50);
 
 
+				/*Se Inahiblitan todos los trigger de la tabla*/
+				ALTER TABLE Tblopciones DISABLE TRIGGER ALL;
 
-				/********** CASO 767951 Actualización Permisos **********/
+				/********** CASO 767951 Actualización Permiso **********/
 				UPDATE Tblopciones
 				SET Descripcion = 'Consulta Producto'
 				Where IdOpcion = '10214' or IdOpcion = '40216'
 
 
+				/********** CASO 774409 Actualización Permiso **********/
+				UPDATE Tblopciones
+				SET Descripcion = 'Liquidación de Costos'
+				Where IdOpcion = '10215'
 
-				/*Se Inahiblitan todos los trigger de la tabla*/
-				ALTER TABLE TblOpciones DISABLE TRIGGER ALL;
 				"
 				+ GestionPermisos.PermisosHappgiAdministrativo(auth)
 				+ GestionPermisos.PermisosHappgiContable(auth)
