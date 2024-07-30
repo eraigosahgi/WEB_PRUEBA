@@ -28,69 +28,71 @@
                     <div class="tab-pane p-0 active" id="tabs_empresas_content_General">
 
                         <div class="row">
-                            <div class="col-md-6">
+                            <div class="col-md-4">
                                 <div class="editor_personalizado" id="txtEmpresa_Tipo_Id" style="padding: 0px 10px 0px 10px !important"></div>
                                 <div class="editor_personalizado" id="txtEmpresa_Identificacion" style="padding: 0px 10px 0px 10px !important"></div>
                                 <div class="editor_personalizado" id="txtEmpresa_Dv" style="padding: 0px 10px 0px 10px !important"></div>
                                 <div class="editor_personalizado" id="txtEmpresa_Direccion" style="padding: 0px 10px 0px 10px !important"></div>
                                 <div class="editor_personalizado" id="txtEmpresa_Telefono" style="padding: 0px 10px 0px 10px !important"></div>
+                            </div>
+                            <div class="col-md-4">
                                 <div class="editor_personalizado" id="txtEmpresa_Tipo_Persona" style="padding: 0px 10px 0px 10px !important"></div>
                                 <div class="editor_personalizado" id="txtEmpresa_Fax" style="padding: 0px 10px 0px 10px !important"></div>
-                            </div>
-
-                            <div class="col-md-6">
                                 <div class="editor_personalizado" id="txtEmpresa_Web" style="padding: 0px 10px 0px 10px !important"></div>
                                 <div class="editor_personalizado" id="txtEmpresa_Ciudad" style="padding: 0px 10px 0px 10px !important"></div>
                                 <div class="editor_personalizado" id="txtEmpresa_Email" style="padding: 0px 10px 0px 10px !important"></div>
+                            </div>
+                            <div class="col-md-4">
                                 <div class="editor_personalizado" id="txtEmpresa_Ean" style="padding: 0px 10px 0px 10px !important"></div>
                                 <div class="editor_personalizado" id="txtEmpresa_Actividad_Economica" style="padding: 0px 10px 0px 10px !important"></div>
                                 <div class="editor_personalizado" id="txtEmpresa_Serial" style="padding: 0px 10px 0px 10px !important"></div>
                                 <div class="editor_personalizado" id="txtEmpresa_Serial_Cloud" style="padding: 0px 10px 0px 10px !important"></div>
                             </div>
-
                         </div>
 
 
                         <div class="row">
-
-                            <div class="col-md-6">
-
+                            <div class="col-md-8">
                                 <label class="font-weight-semibold">Responsabilidades</label>
                                 <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="dx-field">
+                                            <div class="dx-field-label">Régimen de venta</div>
+                                            <div class="dx-field-value">
+                                                <div data-hgi-combo="txtEmpresa_Regimen_Ventas"></div>
+                                            </div>
+                                        </div>
 
-                                <div class="dx-field">
-                                    <div class="dx-field-label">Régimen de venta</div>
-                                    <div class="dx-field-value">
-                                        <div data-hgi-combo="txtEmpresa_Regimen_Ventas"></div>
+                                        <div class="dx-field">
+                                            <div id="txtEmpresa_Resp05"></div>
+                                        </div>
+
+                                        <div class="dx-field">
+                                            <div id="txtEmpresa_Resp07"></div>
+                                        </div>
+
+                                        <div class="dx-field">
+                                            <div id="txtEmpresa_Resp09"></div>
+                                        </div>
                                     </div>
-                                </div>
+                                    <div class="col-md-4">
+                                        <div class="dx-field">
+                                            <div id="txtEmpresa_Resp13"></div>
+                                        </div>
 
-                                <div class="dx-field">
-                                    <div id="txtEmpresa_Resp05"></div>
-                                </div>
-                                
-                                <div class="dx-field">
-                                    <div id="txtEmpresa_Resp07"></div>
-                                </div>
-                                
-                                <div class="dx-field">
-                                    <div id="txtEmpresa_Resp09"></div>
-                                </div>
-                                
-                                <div class="dx-field">
-                                    <div id="txtEmpresa_Resp13"></div>
-                                </div>
-                                
-                                <div class="dx-field">
-                                    <div id="txtEmpresa_Resp15"></div>
-                                </div>
-                                
-                                <div class="dx-field">
-                                    <div id="txtEmpresa_Resp35"></div>
+                                        <div class="dx-field">
+                                            <div id="txtEmpresa_Resp15"></div>
+                                        </div>
+
+                                        <div class="dx-field">
+                                            <div id="txtEmpresa_Resp35"></div>
+                                        </div>
+                                    </div>   
                                 </div>
                             </div>
 
-                            <div class="col-md-4 mt-4" id="panel_imagen_empresa">
+                            <div class="col-md-4 espacio-imagen" id="panel_imagen_empresa">
 
 
                                 <img style="border-color: #f05b41;  border-style: solid; height: 120px;" id="imagen_empresa" />
@@ -132,7 +134,7 @@
                     <div id="BtnGuardarEmpresa"></div>
                 </div>
             </div>
-            <div style="margin-top: 5px;" class="row">
+            <div style="margin-top: 5px; margin-left: 10px;" class="row">
                 <div class="col-md-12">
                     <div id="summary_Empresas"></div>
                 </div>

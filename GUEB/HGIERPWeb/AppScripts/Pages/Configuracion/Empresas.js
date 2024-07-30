@@ -512,36 +512,36 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
         onValueChanged: function (data) {
             Datos_Empresa_Ciudad = data.value;
 
-            //Validar campo vacio
-            if (Datos_Empresa_Ciudad == '' || Datos_Empresa_Ciudad == null || Datos_Empresa_Ciudad > 50) {
-                $('#txtEmpresa_Ciudad').dxLookup({}).dxValidator({
-                    validationGroup: GrupoValidarEmpresaGestion,
-                    validationRules: [{
-                        type: "required",
-                        message: "Ciudad requerida."
-                    }, {
-                        type: "stringLength",
-                        max: 50,
-                        min: 1,
-                        message: "Ciudad permite máximo 50 caracteres."
-                    }]
-                });
-            }
+            ////Validar campo vacio
+            //if (Datos_Empresa_Ciudad == '' || Datos_Empresa_Ciudad == null || Datos_Empresa_Ciudad > 50) {
+            //    $('#txtEmpresa_Ciudad').dxLookup({}).dxValidator({
+            //        validationGroup: GrupoValidarEmpresaGestion,
+            //        validationRules: [{
+            //            type: "required",
+            //            message: "Ciudad requerida."
+            //        }, {
+            //            type: "stringLength",
+            //            max: 50,
+            //            min: 1,
+            //            message: "Ciudad permite máximo 50 caracteres."
+            //        }]
+            //    });
+            //}
         },
         onClosed: function (data) {
             envia_foco_al_siguiente_campo(23101520);
         },
     }).dxValidator({
         validationGroup: GrupoValidarEmpresaGestion,
-        validationRules: [{
-            type: "required",
-            message: "Ciudad requerida."
-        }, {
-            type: "stringLength",
-            max: 50,
-            min: 1,
-            message: "Ciudad permite máximo 50 caracteres."
-        }]
+        //validationRules: [{
+        //    type: "required",
+        //    message: "Ciudad requerida."
+        //}, {
+        //    type: "stringLength",
+        //    max: 50,
+        //    min: 1,
+        //    message: "Ciudad permite máximo 50 caracteres."
+        //}]
     });
 
     // Correo electrónico
@@ -554,7 +554,7 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 
 		    //Validar campo vacio
 		    if (Datos_Empresa_Email == '' || Datos_Empresa_Email == null || Datos_Empresa_Email > 50) {
-		        $('#txtEmpresa_Email').dxLookup({}).dxValidator({
+		        $('#txtEmpresa_Email').dxTextBox({}).dxValidator({
 		            validationGroup: GrupoValidarEmpresaGestion,
 		            validationRules: [{
 		                type: "required",
@@ -783,7 +783,7 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 
 		    //Validar campo vacio
 		    if (Datos_Empresa_Email == '' || Datos_Empresa_Email == null || Datos_Empresa_Email > 50) {
-		        $('#txtEmpresa_Email').dxLookup({}).dxValidator({
+		        $('#txtEmpresa_Email').dxTextBox({}).dxValidator({
 		            validationGroup: GrupoValidarEmpresaGestion,
 		            validationRules: [{
 		                type: "required",
@@ -1047,6 +1047,9 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 		Proceso = "Nuevo";
 		$('#panel_imagen_empresa').hide();
 		$('input[accesskey="IntIdEmpresa"]').attr('id', 'txtEmpresa_Id');
+		setTimeout(function () {
+		    $('#txtEmpresa_Id').focus();
+		}, 500);
 
 		if (sessionStorage.getItem("AplicacionCodigo") == 25) {
 
@@ -1821,7 +1824,6 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 
 		Proceso = "Editar";
         
-		$("#txtEmpresa_Id").dxTextBox({ disabled: true });
 		$("#BtnGuardarEmpresa").dxButton({
 		    visible: !solo_ver//Se agrega este proceso para validar si el usuario le dio ver o editar
 		});
@@ -1851,12 +1853,12 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 		//$("#txtEmpresa_Id").dxTextBox({ disabled: true, value: data.StrIdTercero });
 
 	    //} else {
-		Set_Empresas_IndIdEmpresa(data.IntIdEmpresa, solo_ver);
+		Set_Empresas_IndIdEmpresa(data.IntIdEmpresa, true);
 		$scope.IdEmpresa = data.IntIdEmpresa;
 		$("#txtEmpresa_Descripcion").dxTextBox({ value: data.StrEmpresa, disabled: solo_ver });
 		$("#txtEmpresa_Tipo_Id").dxLookup({ value: data.StrTipoId, disabled: solo_ver });
 		$("#txtEmpresa_Identificacion").dxTextBox({ value: data.StrNit, disabled: solo_ver });
-		$("#txtEmpresa_Dv").dxTextBox({ value: data.StrDV, disabled: solo_ver });
+		$("#txtEmpresa_Dv").dxTextBox({ value: data.StrDV, disabled: true });
 		$("#txtEmpresa_Direccion").dxTextBox({ value: data.StrDireccion, disabled: solo_ver });
 		$("#txtEmpresa_Telefono").dxTextBox({ value: data.StrTelefono, disabled: solo_ver });
 		$("#txtEmpresa_Tipo_Persona").dxLookup({ value: data.IntTipoPersona, disabled: solo_ver });
@@ -1960,7 +1962,7 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 		$("#txtEmpresa_Descripcion").dxTextBox({ value: "", disabled: false });
 		$("#txtEmpresa_Tipo_Id").dxLookup({ value: "", disabled: false });
 		$("#txtEmpresa_Identificacion").dxTextBox({ value: "", disabled: false });
-		$("#txtEmpresa_Dv").dxTextBox({ value: "", disabled: false });
+		$("#txtEmpresa_Dv").dxTextBox({ value: "", disabled: true });
 		$("#txtEmpresa_Direccion").dxTextBox({ value: "", disabled: false });
 		$("#txtEmpresa_Telefono").dxTextBox({ value: "", disabled: false });
 		$("#txtEmpresa_Tipo_Persona").dxLookup({ value: "", disabled: false });
