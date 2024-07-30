@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" standalone="yes"?>
+<DataSetDocumentos xmlns="http://tempuri.org/DataSetDocumentos.xsd">
+  <Datos>
+    <Transaccion>01</Transaccion>
+    <Empresa>1</Empresa>
+    <Documento>1001</Documento>
+    <Fecha>2011-01-01</Fecha>
+    <Vence>2011-01-01</Vence>
+    <Tercero>71777888</Tercero>
+    <Valor>1160000</Valor>
+    <Descuento>0</Descuento>
+    <Subtotal>1160000</Subtotal>
+    <Iva>160000</Iva>
+    <Total>1160000</Total>
+    <EmpresaNombre>HgiNet</EmpresaNombre>
+    <EmpresaNit>811021438-4</EmpresaNit>
+    <EmpresaDireccion>Clle 48 No 77c-6</EmpresaDireccion>
+    <EmpresaTelefono>4444584</EmpresaTelefono>
+    <TransaccionDes>FACTURA DE VENTA</TransaccionDes>
+    <TerceroNombre>TERCERO PRUEBA</TerceroNombre>
+    <TerceroDireccion>DIRECCION CLL45 NO 47-857 EDI 58</TerceroDireccion>
+    <TerceroTelefono>5247158-245</TerceroTelefono>
+    <TerceroCiudad>01</TerceroCiudad>
+    <TerceroCiudadDes>Medellín</TerceroCiudadDes>
+    <Observaciones>Observaciones para el diseño de formatos </Observaciones>
+    <MontoEscrito>Un millon ciento sesenta mil pesos M/L</MontoEscrito>
+    <TransaccionResDian>Resolucion Dian Nror 11151151285421 del 18 de Noviembre del 3001 al 5000</TransaccionResDian>
+    <DocRef>1414</DocRef>
+    <CodVendedor>01</CodVendedor>
+    <NombreVendedor>Vendedor de Prueba</NombreVendedor>
+    <CodBarras1>(415)1234567890123(8020)1001</CodBarras1>
+    <CodBarras2>(415)1234567890123(8020)1001(3900)1160000</CodBarras2>
+    <CodBarras3>(415)1234567890123(8020)1001(3900)1160000(96)20100101</CodBarras3>
+  </Datos>
+</DataSetDocumentos>

@@ -1,0 +1,102 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{8782945B-2F8C-45A0-8786-84AC3A983991}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>HgiCrmPuntos</RootNamespace>
+    <AssemblyName>HgiCrmPuntos</AssemblyName>
+    <TargetFrameworkVersion>v4.6.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="LibreriaGlobalHGInet">
+      <HintPath>..\ArchivosSolucion\Librerias\LibreriaGlobalHGInet.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>..\ArchivosSolucion\Librerias\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.IO.Compression">
+      <HintPath>..\..\..\..\..\..\..\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.5.2\System.IO.Compression.dll</HintPath>
+    </Reference>
+    <Reference Include="System.IO.Compression.FileSystem">
+      <HintPath>..\..\..\..\..\..\..\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.5.2\System.IO.Compression.FileSystem.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Controladores\Ctrl_PuntosColombia.cs" />
+    <Compile Include="Enumerables\ManejaPuntos.cs" />
+    <Compile Include="Enumerables\MetodoPago.cs" />
+    <Compile Include="Enumerables\ResultCodePC.cs" />
+    <Compile Include="Enumerables\TipoDocumento.cs" />
+    <Compile Include="Enumerables\TipoTransaccion.cs" />
+    <Compile Include="ObjPuntosColombia\OperacionesPC.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="ObjPuntosColombia\balance.cs" />
+    <Compile Include="ObjPuntosColombia\ContactInfo.cs" />
+    <Compile Include="ObjPuntosColombia\Balance\Out\AccountBalanceOut.cs" />
+    <Compile Include="ObjPuntosColombia\Beginidentityvalidation\Input\Beginidentityvalidation.cs" />
+    <Compile Include="ObjPuntosColombia\Beginidentityvalidation\Out\OutBeginidentityvalidation.cs" />
+    <Compile Include="ObjPuntosColombia\Cancel\Input\Cancel.cs" />
+    <Compile Include="ObjPuntosColombia\Cancel\Out\OutCancel.cs" />
+    <Compile Include="ObjPuntosColombia\discounts.cs" />
+    <Compile Include="ObjPuntosColombia\mainBalance.cs" />
+    <Compile Include="ObjPuntosColombia\originalTransactionIdentifier.cs" />
+    <Compile Include="ObjPuntosColombia\otpActions.cs" />
+    <Compile Include="ObjPuntosColombia\paymentMethod.cs" />
+    <Compile Include="ObjPuntosColombia\PCError.cs" />
+    <Compile Include="ObjPuntosColombia\points.cs" />
+    <Compile Include="ObjPuntosColombia\pointsRedeemed.cs" />
+    <Compile Include="ObjPuntosColombia\pricePlan.cs" />
+    <Compile Include="ObjPuntosColombia\processredemptionwithcode\Input\Processredemptionwithcode.cs" />
+    <Compile Include="ObjPuntosColombia\processredemptionwithcode\Out\issuedCoupon.cs" />
+    <Compile Include="ObjPuntosColombia\processredemptionwithcode\Out\Outprocessredemptionwithcode.cs" />
+    <Compile Include="ObjPuntosColombia\processredemptionwithcode\Out\pointsBurned.cs" />
+    <Compile Include="ObjPuntosColombia\processSale\Input\Processsale.cs" />
+    <Compile Include="ObjPuntosColombia\processSale\Out\OutProcessSale.cs" />
+    <Compile Include="ObjPuntosColombia\product.cs" />
+    <Compile Include="ObjPuntosColombia\Statuses.cs" />
+    <Compile Include="ObjPuntosColombia\Token\TokenErr.cs" />
+    <Compile Include="ObjPuntosColombia\Token\TokenOut.cs" />
+    <Compile Include="ObjPuntosColombia\transactionIdentifier.cs" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

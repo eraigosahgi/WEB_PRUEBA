@@ -1,0 +1,2401 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="12.0">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>9.0.30729</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{2899BBDA-2540-4A9C-BEF7-FE1A340C4A23}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <StartupObject>
+    </StartupObject>
+    <RootNamespace>FworkHgi</RootNamespace>
+    <AssemblyName>FworkHgi</AssemblyName>
+    <MyType>Windows</MyType>
+    <FileUpgradeFlags>
+    </FileUpgradeFlags>
+    <OldToolsVersion>3.5</OldToolsVersion>
+    <UpgradeBackupLocation>
+    </UpgradeBackupLocation>
+    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <TargetFrameworkVersion>v4.6.2</TargetFrameworkVersion>
+    <ApplicationManifest>My Project\app.manifest</ApplicationManifest>
+    <ApplicationIcon>Resources\HGIframework.ico</ApplicationIcon>
+    <SccProjectName>Svn</SccProjectName>
+    <SccLocalPath>Svn</SccLocalPath>
+    <SccAuxPath>Svn</SccAuxPath>
+    <SccProvider>SubversionScc</SccProvider>
+    <TargetFrameworkProfile />
+    <PublishUrl>publish\</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Disk</InstallFrom>
+    <UpdateEnabled>false</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <ApplicationRevision>0</ApplicationRevision>
+    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <DefineDebug>true</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DocumentationFile>FworkHgi.xml</DocumentationFile>
+    <NoWarn>42016,41999,42017,42018,42019,42032,42036,42020,42021,42022,42353,42354,42355</NoWarn>
+    <PlatformTarget>x86</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <DefineDebug>false</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DocumentationFile>FworkHgi.xml</DocumentationFile>
+    <NoWarn>42016,41999,42017,42018,42019,42032,42036,42020,42021,42022,42353,42354,42355</NoWarn>
+    <PlatformTarget>x86</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionInfer>Off</OptionInfer>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Accessibility" />
+    <Reference Include="ConexionDatosHGInet, Version=2018.3.1.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\ArchivosSolucion\Librerias\ConexionDatosHGInet.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Charts.v18.2.Core, Version=18.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Map.v18.2.Core, Version=18.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
+    <Reference Include="DevExpress.Pdf.v18.2.Core, Version=18.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.RichEdit.v18.2.Export, Version=18.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Printing.v18.2.Core, Version=18.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Data.v18.2, Version=18.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Office.v18.2.Core, Version=18.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.RichEdit.v18.2.Core, Version=18.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.SpellChecker.v18.2.Core, Version=18.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
+    <Reference Include="DevExpress.Utils.v18.2, Version=18.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraBars.v18.2, Version=18.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraCharts.v18.2.Wizard, Version=18.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraCharts.v18.2, Version=18.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraCharts.v18.2.Design, Version=18.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraCharts.v18.2.Extensions, Version=18.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraCharts.v18.2.UI, Version=18.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraEditors.v18.2, Version=18.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraGauges.v18.2.Core, Version=18.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
+    <Reference Include="DevExpress.XtraGauges.v18.2.Win, Version=18.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraGrid.v18.2, Version=18.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraLayout.v18.2, Version=18.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
+    <Reference Include="DevExpress.XtraMap.v18.2, Version=18.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraNavBar.v18.2, Version=18.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraNavBar.v18.2.Design, Version=18.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraPivotGrid.v18.2, Version=18.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.PivotGrid.v18.2.Core, Version=18.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraPrinting.v18.2, Version=18.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraReports.v18.2.Extensions, Version=18.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Utils.v18.2.UI, Version=18.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.Sparkline.v18.2.Core, Version=18.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.CodeParser.v18.2, Version=18.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraReports.v18.2, Version=18.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Images.v18.2, Version=18.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraRichEdit.v18.2, Version=18.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraRichEdit.v18.2.Extensions, Version=18.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraScheduler.v18.2.Extensions, Version=18.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraScheduler.v18.2.Reporting.Extensions, Version=18.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+    <Reference Include="DevExpress.XtraScheduler.v18.2, Version=18.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+    <Reference Include="DevExpress.XtraScheduler.v18.2.Core, Version=18.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
+    <Reference Include="DevExpress.XtraSpellChecker.v18.2, Version=18.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
+    <Reference Include="DevExpress.XtraTreeList.v18.2, Version=18.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="Dna2.Forms, Version=1.0.0.14965, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\ArchivosSolucion\Librerias\Dna2.Forms.dll</HintPath>
+    </Reference>
+    <Reference Include="HGICtrlUtilidades, Version=2020.1.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\ArchivosSolucion\Librerias\HGICtrlUtilidades.dll</HintPath>
+    </Reference>
+    <Reference Include="HGIDataMigraciones, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\ArchivosSolucion\Librerias\HGIDataMigraciones.dll</HintPath>
+    </Reference>
+    <Reference Include="HGIFe, Version=1.0.0.0, Culture=neutral, processorArchitecture=x86">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\ArchivosSolucion\Librerias\HGIFe.dll</HintPath>
+    </Reference>
+    <Reference Include="HGInetEmailServicios">
+      <HintPath>..\ArchivosSolucion\Librerias\HGInetEmailServicios.dll</HintPath>
+    </Reference>
+    <Reference Include="HGInetFeAPI">
+      <HintPath>..\ArchivosSolucion\Librerias\HGInetFeAPI.dll</HintPath>
+    </Reference>
+    <Reference Include="HGInetFormularios">
+      <HintPath>..\ArchivosSolucion\Librerias\HGInetFormularios.dll</HintPath>
+    </Reference>
+    <Reference Include="LibreriaGlobalHGInet, Version=2019.2.1.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\ArchivosSolucion\Librerias\LibreriaGlobalHGInet.dll</HintPath>
+    </Reference>
+    <Reference Include="LibreriaValidacionesHGInet, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\ArchivosSolucion\Librerias\LibreriaValidacionesHGInet.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Office.Interop.Excel, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+      <HintPath>..\..\..\Devexo12.2.5\PIA\Office12\Microsoft.Office.Interop.Excel.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.VisualBasic.PowerPacks.Vs, Version=10.0.0.0">
+      <HintPath>C:\Program Files (x86)\Reference Assemblies\Microsoft\VBPowerPacks\v10.0\Microsoft.VisualBasic.PowerPacks.Vs.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>..\ArchivosSolucion\Librerias\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="Office, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <EmbedInteropTypes>False</EmbedInteropTypes>
+      <HintPath>..\..\..\Devexo12.2.5\PIA\Office12\Office.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Data" />
+    <Reference Include="System.Data.DataSetExtensions">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Data.Linq" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.IO.Compression.FileSystem" />
+    <Reference Include="System.Management" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Xml.Linq">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Import Include="Microsoft.VisualBasic" />
+    <Import Include="System" />
+    <Import Include="System.Collections" />
+    <Import Include="System.Collections.Generic" />
+    <Import Include="System.Data" />
+    <Import Include="System.Drawing" />
+    <Import Include="System.Diagnostics" />
+    <Import Include="System.Windows.Forms" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="..\GlobalAssemblyInfo.vb">
+      <Link>GlobalAssemblyInfo.vb</Link>
+    </Compile>
+    <Compile Include="AssemblyInfo.vb" />
+    <Compile Include="Controladores\AddIn\Ctrl_UMMGeneracion.vb" />
+    <Compile Include="Controladores\General\Ctrl_UnirEmpresas.vb" />
+    <Compile Include="Controladores\Informes\Ctrl_ICostos.vb" />
+    <Compile Include="Controladores\Informes\Ctrl_ISeguridad.vb" />
+    <Compile Include="Controles\FrmSeleccionTextoTeclaEnter.designer.vb">
+      <DependentUpon>FrmSeleccionTextoTeclaEnter.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Controles\FrmSeleccionTextoTeclaEnter.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Controles\FrmSeleccionTextoCombo.designer.vb">
+      <DependentUpon>FrmSeleccionTextoCombo.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Controles\FrmSeleccionTextoCombo.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Controles\HgiMesas.Designer.vb">
+      <DependentUpon>HgiMesas.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Controles\HgiMesas.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controles\FrmGrillaTactil.designer.vb">
+      <DependentUpon>FrmGrillaTactil.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Controles\FrmGrillaTactil.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Controles\FrmImpLote.designer.vb">
+      <DependentUpon>FrmImpLote.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Controles\FrmImpLote.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Controles\FrmSeleccionDocumento.designer.vb">
+      <DependentUpon>FrmSeleccionDocumento.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Controles\FrmSeleccionDocumento.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Controles\CtrHgiImagen.Designer.vb">
+      <DependentUpon>CtrHgiImagen.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Controles\CtrHgiImagen.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controles\FrmGrillaAct.designer.vb">
+      <DependentUpon>FrmGrillaAct.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Controles\FrmGrillaAct.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Controles\FrmGrillaSel.designer.vb">
+      <DependentUpon>FrmGrillaSel.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Controles\FrmGrillaSel.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Controles\FrmSeleccionTexto.designer.vb">
+      <DependentUpon>FrmSeleccionTexto.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Controles\FrmSeleccionTexto.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Controles\FrmVImg.designer.vb">
+      <DependentUpon>FrmVImg.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Controles\FrmVImg.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Controles\HgiGrid.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Controles\HgiImprimir.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Controles\HgiImagen.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Controles\FrmSeleccionCorreos.designer.vb">
+      <DependentUpon>FrmSeleccionCorreos.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Controles\FrmSeleccionCorreos.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Controles\FrmSeleccionTurno.designer.vb">
+      <DependentUpon>FrmSeleccionTurno.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Controles\FrmSeleccionTurno.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Controles\FrmSeleccionTabla.designer.vb">
+      <DependentUpon>FrmSeleccionTabla.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Controles\FrmSeleccionTabla.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Controles\FrmConsultaTerceros.designer.vb">
+      <DependentUpon>FrmConsultaTerceros.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Controles\FrmConsultaTerceros.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Controles\HgiCalc.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Controles\HgiLblTxt.Designer.vb">
+      <DependentUpon>HgiLblTxt.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Controles\HgiLblTxt.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controles\HgiTab.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Controles\HgiUrl.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Controles\FrmRango.designer.vb">
+      <DependentUpon>FrmRango.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Controles\FrmRango.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Controles\FrmSeleccionDocumentos.designer.vb">
+      <DependentUpon>FrmSeleccionDocumentos.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Controles\FrmSeleccionDocumentos.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Controles\FrmCombo.designer.vb">
+      <DependentUpon>FrmCombo.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Controles\FrmCombo.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Controles\FrmFiltrar.designer.vb">
+      <DependentUpon>FrmFiltrar.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Controles\FrmFiltrar.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Controles\FrmMensajeError.designer.vb">
+      <DependentUpon>FrmMensajeError.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Controles\FrmMensajeError.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Controles\FrmMensajeErrorCon.designer.vb">
+      <DependentUpon>FrmMensajeErrorCon.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Controles\FrmMensajeErrorCon.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Controles\FrmMensajeErrorGrid.Designer.vb">
+      <DependentUpon>FrmMensajeErrorGrid.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Controles\FrmMensajeErrorGrid.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Controles\FrmNavegador.Designer.vb">
+      <DependentUpon>FrmNavegador.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Controles\FrmNavegador.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Controles\FrmProgreso.designer.vb">
+      <DependentUpon>FrmProgreso.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Controles\FrmProgreso.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Controles\GruposReporte.Designer.vb">
+      <DependentUpon>GruposReporte.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Controles\GruposReporte.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controles\HgiArchivosInterfaz.Designer.vb">
+      <DependentUpon>HgiArchivosInterfaz.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Controles\HgiArchivosInterfaz.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controles\HgiBoton.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Controles\HgiCheck.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Controles\HgiColeccionImagenes.Designer.vb">
+      <DependentUpon>HgiColeccionImagenes.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Controles\HgiColeccionImagenes.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controles\HgiComboMultiple.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Controles\HgiFecha.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Controles\HgiGroup.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Controles\HgiInforme.Designer.vb">
+      <DependentUpon>HgiInforme.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Controles\HgiInforme.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controles\HgiImagenes.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Controles\HgiLabel.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Controles\HgiLoockup.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Controles\HgiMemoText.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Controles\FrmLista.designer.vb">
+      <DependentUpon>FrmLista.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Controles\FrmLista.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Controles\HgiCombo.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Controles\HgiPaginaRibbon.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Controles\HgiRadioGrupo.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Controles\HgiSpn.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Controles\HgiSuperToolTip.vb" />
+    <Compile Include="Controles\HgiText.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Controles\IntervaloReporte.Designer.vb">
+      <DependentUpon>IntervaloReporte.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Controles\IntervaloReporte.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controles\HgiArchivo.Designer.vb">
+      <DependentUpon>HgiArchivo.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Controles\HgiArchivo.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controladores\General\Ctrl_FrmClave.vb" />
+    <Compile Include="Form\AddIn\FrmUMMDefinicion.designer.vb">
+      <DependentUpon>FrmUMMDefinicion.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\AddIn\FrmUMMDefinicion.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\AddIn\FrmUMMGeneracion.designer.vb">
+      <DependentUpon>FrmUMMGeneracion.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\AddIn\FrmUMMGeneracion.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Crm\FrmPrioridadEvento.designer.vb">
+      <DependentUpon>FrmPrioridadEvento.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Crm\FrmPrioridadEvento.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Crm\FrmVersiones.designer.vb">
+      <DependentUpon>FrmVersiones.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Crm\FrmVersiones.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Crm\FrmActividades.designer.vb">
+      <DependentUpon>FrmActividades.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Crm\FrmActividades.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Crm\FrmAreas.designer.vb">
+      <DependentUpon>FrmAreas.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Crm\FrmAreas.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Crm\FrmCausasEvento.designer.vb">
+      <DependentUpon>FrmCausasEvento.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Crm\FrmCausasEvento.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Crm\FrmDiagnosticos.designer.vb">
+      <DependentUpon>FrmDiagnosticos.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Crm\FrmDiagnosticos.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Crm\FrmEstadosEvento.designer.vb">
+      <DependentUpon>FrmEstadosEvento.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Crm\FrmEstadosEvento.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\General\FrmActivar.designer.vb">
+      <DependentUpon>FrmActivar.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\General\FrmActivar.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\General\FrmBuscarActualizacion.designer.vb">
+      <DependentUpon>FrmBuscarActualizacion.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\General\FrmBuscarActualizacion.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\General\FrmDesconectarUsr.designer.vb">
+      <DependentUpon>FrmDesconectarUsr.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\General\FrmDesconectarUsr.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\General\FrmUnirEmpresas.designer.vb">
+      <DependentUpon>FrmUnirEmpresas.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\General\FrmUnirEmpresas.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\General\FrmUbicacionLote.designer.vb">
+      <DependentUpon>FrmUbicacionLote.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\General\FrmUbicacionLote.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\General\FrmReliquidaPrecios.designer.vb">
+      <DependentUpon>FrmReliquidaPrecios.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\General\FrmReliquidaPrecios.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\General\FrmSonido.Designer.vb">
+      <DependentUpon>FrmSonido.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\General\FrmSonido.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmCrmParametro4.designer.vb">
+      <DependentUpon>FrmCrmParametro4.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmCrmParametro4.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmSMSCampanias.designer.vb">
+      <DependentUpon>FrmSMSCampanias.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmSMSCampanias.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmCorreosCampanias.designer.vb">
+      <DependentUpon>FrmCorreosCampanias.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmCorreosCampanias.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmCrmParametro3.designer.vb">
+      <DependentUpon>FrmCrmParametro3.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmCrmParametro3.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmCrmParametro2.designer.vb">
+      <DependentUpon>FrmCrmParametro2.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmCrmParametro2.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmCrmParametro1.designer.vb">
+      <DependentUpon>FrmCrmParametro1.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmCrmParametro1.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmParentesco.designer.vb">
+      <DependentUpon>FrmParentesco.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmParentesco.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmCategoriaPuntos.designer.vb">
+      <DependentUpon>FrmCategoriaPuntos.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmCategoriaPuntos.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmProdParametro6.designer.vb">
+      <DependentUpon>FrmProdParametro6.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmProdParametro6.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmProdParametro5.designer.vb">
+      <DependentUpon>FrmProdParametro5.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmProdParametro5.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmProdParametro4.designer.vb">
+      <DependentUpon>FrmProdParametro4.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmProdParametro4.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmProdParametro3.designer.vb">
+      <DependentUpon>FrmProdParametro3.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmProdParametro3.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmProdParametro2.designer.vb">
+      <DependentUpon>FrmProdParametro2.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmProdParametro2.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmOportunidadPresupuesto.designer.vb">
+      <DependentUpon>FrmOportunidadPresupuesto.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmOportunidadPresupuesto.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmOportunidadEdades.designer.vb">
+      <DependentUpon>FrmOportunidadEdades.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmOportunidadEdades.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmBarrios.designer.vb">
+      <DependentUpon>FrmBarrios.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmBarrios.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmConceptosNom.designer.vb">
+      <DependentUpon>FrmConceptosNom.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmConceptosNom.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmDenominaciones.designer.vb">
+      <DependentUpon>FrmDenominaciones.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmDenominaciones.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmEmpleados.designer.vb">
+      <DependentUpon>FrmEmpleados.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmEmpleados.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmLineas.designer.vb">
+      <DependentUpon>FrmLineas.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmLineas.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmPuesto.designer.vb">
+      <DependentUpon>FrmPuesto.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmPuesto.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\General\FrmEnvioCorreos.designer.vb">
+      <DependentUpon>FrmEnvioCorreos.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\General\FrmEnvioCorreos.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmTiposCartera.designer.vb">
+      <DependentUpon>FrmTiposCartera.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmTiposCartera.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmUbicaciones.designer.vb">
+      <DependentUpon>FrmUbicaciones.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmUbicaciones.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\General\FrmActivarDocumentos.designer.vb">
+      <DependentUpon>FrmActivarDocumentos.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\General\FrmActivarDocumentos.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\General\FrmGrafico.designer.vb">
+      <DependentUpon>FrmGrafico.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\General\FrmGrafico.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmTarifasCree.designer.vb">
+      <DependentUpon>FrmTarifasCree.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmTarifasCree.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmEstados.designer.vb">
+      <DependentUpon>FrmEstados.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmEstados.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Informes\FrmICostos.Designer.vb">
+      <DependentUpon>FrmICostos.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Informes\FrmICostos.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\General\FrmInterfazCon.designer.vb">
+      <DependentUpon>FrmInterfazCon.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\General\FrmInterfazCon.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\General\FrmConciliacionB.Designer.vb">
+      <DependentUpon>FrmConciliacionB.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\General\FrmConciliacionB.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\General\FrmExtractos.designer.vb">
+      <DependentUpon>FrmExtractos.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\General\FrmExtractos.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\General\FrmInforme.Designer.vb">
+      <DependentUpon>FrmInforme.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\General\FrmInforme.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\General\FrmCambioClave.designer.vb">
+      <DependentUpon>FrmCambioClave.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\General\FrmCambioClave.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\General\FrmMedicion.designer.vb">
+      <DependentUpon>FrmMedicion.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\General\FrmMedicion.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\General\FrmPagosE.designer.vb">
+      <DependentUpon>FrmPagosE.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\General\FrmPagosE.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\General\FrmConsultas.designer.vb">
+      <DependentUpon>FrmConsultas.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\General\FrmConsultas.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\General\FrmCopiaSeguridad.designer.vb">
+      <DependentUpon>FrmCopiaSeguridad.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\General\FrmCopiaSeguridad.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\General\FrmAcercade.Designer.vb">
+      <DependentUpon>FrmAcercade.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\General\FrmAcercade.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Controles\HgiComboTabla.designer.vb">
+      <DependentUpon>HgiComboTabla.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Controles\HgiComboTabla.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Form\General\FrmCambioMvto.designer.vb">
+      <DependentUpon>FrmCambioMvto.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\General\FrmCambioMvto.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\General\FrmCambioClaveCompania.Designer.vb">
+      <DependentUpon>FrmCambioClaveCompania.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\General\FrmCambioClaveCompania.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\General\FrmClave.designer.vb">
+      <DependentUpon>FrmClave.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\General\FrmClave.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\General\FrmAplicativos.designer.vb">
+      <DependentUpon>FrmAplicativos.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\General\FrmAplicativos.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\General\FrmSoporte.Designer.vb">
+      <DependentUpon>FrmSoporte.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\General\FrmSoporte.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\General\FrmAuditoria.designer.vb">
+      <DependentUpon>FrmAuditoria.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\General\FrmAuditoria.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Informes\FrmISeguridad.Designer.vb">
+      <DependentUpon>FrmISeguridad.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Informes\FrmISeguridad.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmAaaaMAestro.designer.vb">
+      <DependentUpon>FrmAaaaMAestro.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmAaaaMAestro.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmATipoEncuestas.designer.vb">
+      <DependentUpon>FrmATipoEncuestas.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmATipoEncuestas.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmMMConceptos.designer.vb">
+      <DependentUpon>FrmMMConceptos.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmMMConceptos.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmCalendarioNom.designer.vb">
+      <DependentUpon>FrmCalendarioNom.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmCalendarioNom.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmProfesiones.designer.vb">
+      <DependentUpon>FrmProfesiones.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmProfesiones.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmNivelEvento.designer.vb">
+      <DependentUpon>FrmNivelEvento.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmNivelEvento.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmClasesDoc.designer.vb">
+      <DependentUpon>FrmClasesDoc.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmClasesDoc.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmRteFuenteMin.designer.vb">
+      <DependentUpon>FrmRteFuenteMin.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmRteFuenteMin.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmTiposDoc.designer.vb">
+      <DependentUpon>FrmTiposDoc.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmTiposDoc.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmActividadEco.designer.vb">
+      <DependentUpon>FrmActividadEco.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmActividadEco.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmReferenciasLinea.designer.vb">
+      <DependentUpon>FrmReferenciasLinea.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmReferenciasLinea.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmReferenciasMarca.designer.vb">
+      <DependentUpon>FrmReferenciasMarca.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmReferenciasMarca.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmEvaluacion.designer.vb">
+      <DependentUpon>FrmEvaluacion.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmEvaluacion.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmIndicadores.designer.vb">
+      <DependentUpon>FrmIndicadores.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmIndicadores.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmResultados.designer.vb">
+      <DependentUpon>FrmResultados.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmResultados.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmMMFormatos.designer.vb">
+      <DependentUpon>FrmMMFormatos.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmMMFormatos.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmAcciones.designer.vb">
+      <DependentUpon>FrmAcciones.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmAcciones.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmCompetidores.designer.vb">
+      <DependentUpon>FrmCompetidores.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmCompetidores.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmFuentes.designer.vb">
+      <DependentUpon>FrmFuentes.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmFuentes.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmCargos.designer.vb">
+      <DependentUpon>FrmCargos.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmCargos.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmFondos.designer.vb">
+      <DependentUpon>FrmFondos.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmFondos.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmGruposContables.designer.vb">
+      <DependentUpon>FrmGruposContables.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmGruposContables.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmInformes.designer.vb">
+      <DependentUpon>FrmInformes.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmInformes.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmRegimenLab.designer.vb">
+      <DependentUpon>FrmRegimenLab.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmRegimenLab.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmTarifasArp.designer.vb">
+      <DependentUpon>FrmTarifasArp.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmTarifasArp.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmTitulos.designer.vb">
+      <DependentUpon>FrmTitulos.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmTitulos.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmTransacciones.designer.vb">
+      <DependentUpon>FrmTransacciones.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmTransacciones.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmTurnos.designer.vb">
+      <DependentUpon>FrmTurnos.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmTurnos.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmVariables.designer.vb">
+      <DependentUpon>FrmVariables.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmVariables.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmGruposActivos.designer.vb">
+      <DependentUpon>FrmGruposActivos.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmGruposActivos.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmActivos.designer.vb">
+      <DependentUpon>FrmActivos.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmActivos.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmComprobantes.designer.vb">
+      <DependentUpon>FrmComprobantes.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmComprobantes.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmPlanContable.designer.vb">
+      <DependentUpon>FrmPlanContable.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmPlanContable.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmProdParametro1.designer.vb">
+      <DependentUpon>FrmProdParametro1.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmProdParametro1.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmImpuesto1.designer.vb">
+      <DependentUpon>FrmImpuesto1.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmImpuesto1.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmTerParametro.designer.vb">
+      <DependentUpon>FrmTerParametro.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmTerParametro.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmReferencias.designer.vb">
+      <DependentUpon>FrmReferencias.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmReferencias.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmSectores.designer.vb">
+      <DependentUpon>FrmSectores.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmSectores.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmBodegas.designer.vb">
+      <DependentUpon>FrmBodegas.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmBodegas.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmCalendarioAdm.designer.vb">
+      <DependentUpon>FrmCalendarioAdm.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmCalendarioAdm.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmClases.designer.vb">
+      <DependentUpon>FrmClases.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmClases.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmConceptosPago.designer.vb">
+      <DependentUpon>FrmConceptosPago.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmConceptosPago.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmEntFinancieras.designer.vb">
+      <DependentUpon>FrmEntFinancieras.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmEntFinancieras.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmFormasdePago.designer.vb">
+      <DependentUpon>FrmFormasdePago.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmFormasdePago.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmGrupos.designer.vb">
+      <DependentUpon>FrmGrupos.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmGrupos.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmInmuebles.designer.vb">
+      <DependentUpon>FrmInmuebles.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmInmuebles.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmMonedas.designer.vb">
+      <DependentUpon>FrmMonedas.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmMonedas.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmOportunidades.designer.vb">
+      <DependentUpon>FrmOportunidades.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmOportunidades.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmRteFte.designer.vb">
+      <DependentUpon>FrmRteFte.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmRteFte.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmTarifasIva.designer.vb">
+      <DependentUpon>FrmTarifasIva.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmTarifasIva.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmTipos.designer.vb">
+      <DependentUpon>FrmTipos.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmTipos.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmTiposTercero.designer.vb">
+      <DependentUpon>FrmTiposTercero.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmTiposTercero.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmTransportadores.designer.vb">
+      <DependentUpon>FrmTransportadores.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmTransportadores.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmTiposEvento.designer.vb">
+      <DependentUpon>FrmTiposEvento.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmTiposEvento.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmOpcionesAno.designer.vb">
+      <DependentUpon>FrmOpcionesAno.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmOpcionesAno.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmCentroCostos.designer.vb">
+      <DependentUpon>FrmCentroCostos.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmCentroCostos.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmCiudades.designer.vb">
+      <DependentUpon>FrmCiudades.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmCiudades.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmEmpresas.designer.vb">
+      <DependentUpon>FrmEmpresas.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmEmpresas.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmPerfiles.designer.vb">
+      <DependentUpon>FrmPerfiles.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmPerfiles.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmPermisosXPerfil.designer.vb">
+      <DependentUpon>FrmPermisosXPerfil.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmPermisosXPerfil.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmPermisosXUsuario.designer.vb">
+      <DependentUpon>FrmPermisosXUsuario.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmPermisosXUsuario.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmSubCentroCostos.designer.vb">
+      <DependentUpon>FrmSubCentroCostos.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmSubCentroCostos.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmSucursales.designer.vb">
+      <DependentUpon>FrmSucursales.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmSucursales.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmUnidades.designer.vb">
+      <DependentUpon>FrmUnidades.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmUnidades.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmUsuarios.designer.vb">
+      <DependentUpon>FrmUsuarios.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmUsuarios.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmUsuariosXPerfil.designer.vb">
+      <DependentUpon>FrmUsuariosXPerfil.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmUsuariosXPerfil.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmVendedores.designer.vb">
+      <DependentUpon>FrmVendedores.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmVendedores.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmZonas.designer.vb">
+      <DependentUpon>FrmZonas.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Maestros\FrmZonas.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Pos\FrmCajas.designer.vb">
+      <DependentUpon>FrmCajas.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Pos\FrmCajas.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\General\FrmPhQuorum.designer.vb">
+      <DependentUpon>FrmPhQuorum.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\General\FrmPhQuorum.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\General\FrmLlamadas.designer.vb">
+      <DependentUpon>FrmLlamadas.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\General\FrmLlamadas.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Pos\FrmSeleccionarCaja.designer.vb">
+      <DependentUpon>FrmSeleccionarCaja.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Pos\FrmSeleccionarCaja.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\Pos\FrmPosParametro.designer.vb">
+      <DependentUpon>FrmPosParametro.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form\Pos\FrmPosParametro.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Funciones\Cl_Contabilizacion.vb" />
+    <Compile Include="Funciones\Cl_FuncionesForms.vb" />
+    <Compile Include="Funciones\Cl_FuncionesHardware.vb" />
+    <Compile Include="Funciones\CL_FuncionesInv.vb" />
+    <Compile Include="Funciones\Cl_FuncionesBD.vb" />
+    <Compile Include="Funciones\Cl_FuncionesContables.vb" />
+    <Compile Include="Funciones\Cl_FuncionesFecha.vb" />
+    <Compile Include="Funciones\Cl_FuncionesTareasProgramadas.vb" />
+    <Compile Include="Funciones\Cl_FuncionesValores.vb" />
+    <Compile Include="Funciones\Cl_imprimirTexto.vb" />
+    <Compile Include="Funciones\Cl_Informes.vb">
+    </Compile>
+    <Compile Include="Controles\HgiNavegar.designer.vb">
+      <DependentUpon>HgiNavegar.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Controles\HgiNavegar.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Funciones\Cl_Mail.vb" />
+    <Compile Include="Funciones\Cl_PagosElectronicos.vb" />
+    <Compile Include="Funciones\Cl_FuncionesVba.vb" />
+    <Compile Include="Funciones\CL_Permisos.vb" />
+    <Compile Include="Funciones\Cl_SeguridadLocal.vb" />
+    <Compile Include="Funciones\Cl_Versiones.vb" />
+    <Compile Include="Funciones\FuncionesPOS.vb" />
+    <Compile Include="Funciones\reporte.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Funciones\WMIService.vb" />
+    <Compile Include="Funciones\Cl_Funciones.vb" />
+    <Compile Include="Funciones\Cl_FuncionesArchivos.vb" />
+    <Compile Include="Funciones\Cl_FuncionesTexto.vb" />
+    <Compile Include="Funciones\Cl_Tabla.vb" />
+    <Compile Include="ManejoDatos\Cl_EjecutarSQL.vb" />
+    <Compile Include="ManejoDatos\Cl_VariablesGlobales.vb" />
+    <Compile Include="ManejoDatos\DataSetAgenda.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>DataSetAgenda.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="ManejoDatos\DataSetLicencias.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>DataSetLicencias.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="ManejoDatos\DataSetLicencias.vb">
+      <DependentUpon>DataSetLicencias.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="ManejoDatos\InformeAgenda.Designer.vb">
+      <DependentUpon>InformeAgenda.vb</DependentUpon>
+    </Compile>
+    <Compile Include="ManejoDatos\InformeAgenda.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ManejoDatos\InformeHgiSinAnexo.Designer.vb">
+      <DependentUpon>InformeHgiSinAnexo.vb</DependentUpon>
+    </Compile>
+    <Compile Include="ManejoDatos\InformeHgiSinAnexo.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ManejoDatos\InformeDocumentosHgi.Designer.vb">
+      <DependentUpon>InformeDocumentosHgi.vb</DependentUpon>
+    </Compile>
+    <Compile Include="ManejoDatos\InformeDocumentosHgi.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ManejoDatos\InformeLicencia.Designer.vb">
+      <DependentUpon>InformeLicencia.vb</DependentUpon>
+    </Compile>
+    <Compile Include="ManejoDatos\InformeLicencia.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ManejoDatos\InformePpal.Designer.vb">
+      <DependentUpon>InformePpal.vb</DependentUpon>
+    </Compile>
+    <Compile Include="ManejoDatos\InformePpal.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ManejoDatos\SubInformeCartera.Designer.vb">
+      <DependentUpon>SubInformeCartera.vb</DependentUpon>
+    </Compile>
+    <Compile Include="ManejoDatos\SubInformeCartera.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ManejoDatos\SubInformeDetalleDoc.Designer.vb">
+      <DependentUpon>SubInformeDetalleDoc.vb</DependentUpon>
+    </Compile>
+    <Compile Include="ManejoDatos\SubInformeDetalleDoc.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="My Project\Application.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Application.myapp</DependentUpon>
+    </Compile>
+    <Compile Include="My Project\Resources.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="My Project\Settings.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <Compile Include="Controles\NivelReporte.Designer.vb">
+      <DependentUpon>NivelReporte.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Controles\NivelReporte.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="PrintRibbonControllerResources.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>PrintRibbonControllerResources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Settings.vb" />
+    <Compile Include="XRDesignRibbonControllerResources.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>XRDesignRibbonControllerResources.resx</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Controles\FrmSeleccionTextoTeclaEnter.resx">
+      <DependentUpon>FrmSeleccionTextoTeclaEnter.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controles\FrmSeleccionTextoCombo.resx">
+      <DependentUpon>FrmSeleccionTextoCombo.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controles\HgiMesas.resx">
+      <DependentUpon>HgiMesas.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controles\FrmGrillaTactil.resx">
+      <DependentUpon>FrmGrillaTactil.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controles\FrmImpLote.resx">
+      <DependentUpon>FrmImpLote.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controles\FrmSeleccionDocumento.resx">
+      <DependentUpon>FrmSeleccionDocumento.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controles\CtrHgiImagen.resx">
+      <DependentUpon>CtrHgiImagen.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controles\FrmGrillaAct.resx">
+      <DependentUpon>FrmGrillaAct.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controles\FrmGrillaSel.resx">
+      <DependentUpon>FrmGrillaSel.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controles\FrmSeleccionTexto.resx">
+      <DependentUpon>FrmSeleccionTexto.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controles\FrmVImg.resx">
+      <DependentUpon>FrmVImg.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controles\HgiGrid.resx">
+      <DependentUpon>HgiGrid.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controles\HgiImprimir.resx">
+      <DependentUpon>HgiImprimir.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controles\FrmSeleccionCorreos.resx">
+      <DependentUpon>FrmSeleccionCorreos.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controles\FrmSeleccionTurno.resx">
+      <DependentUpon>FrmSeleccionTurno.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controles\FrmSeleccionTabla.resx">
+      <DependentUpon>FrmSeleccionTabla.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controles\FrmConsultaTerceros.resx">
+      <DependentUpon>FrmConsultaTerceros.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controles\FrmRango.resx">
+      <DependentUpon>FrmRango.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controles\FrmSeleccionDocumentos.resx">
+      <DependentUpon>FrmSeleccionDocumentos.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controles\FrmCombo.resx">
+      <DependentUpon>FrmCombo.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controles\FrmFiltrar.resx">
+      <DependentUpon>FrmFiltrar.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controles\FrmMensajeError.resx">
+      <DependentUpon>FrmMensajeError.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controles\FrmMensajeErrorCon.resx">
+      <DependentUpon>FrmMensajeErrorCon.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controles\FrmMensajeErrorGrid.resx">
+      <DependentUpon>FrmMensajeErrorGrid.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controles\FrmNavegador.resx">
+      <DependentUpon>FrmNavegador.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controles\FrmProgreso.resx">
+      <DependentUpon>FrmProgreso.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controles\GruposReporte.resx">
+      <DependentUpon>GruposReporte.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controles\HgiArchivosInterfaz.resx">
+      <DependentUpon>HgiArchivosInterfaz.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controles\HgiBoton.resx">
+      <DependentUpon>HgiBoton.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controles\HgiInforme.resx">
+      <DependentUpon>HgiInforme.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controles\HgiColeccionImagenes.resx">
+      <DependentUpon>HgiColeccionImagenes.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controles\HgiLabel.resx">
+      <DependentUpon>HgiLabel.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controles\HgiLblTxt.resx">
+      <DependentUpon>HgiLblTxt.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controles\IntervaloReporte.resx">
+      <DependentUpon>IntervaloReporte.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controles\HgiArchivo.resx">
+      <DependentUpon>HgiArchivo.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\AddIn\FrmUMMDefinicion.resx">
+      <DependentUpon>FrmUMMDefinicion.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\AddIn\FrmUMMGeneracion.resx">
+      <DependentUpon>FrmUMMGeneracion.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Crm\FrmPrioridadEvento.resx">
+      <DependentUpon>FrmPrioridadEvento.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Crm\FrmVersiones.resx">
+      <DependentUpon>FrmVersiones.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Crm\FrmActividades.resx">
+      <DependentUpon>FrmActividades.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Crm\FrmAreas.resx">
+      <DependentUpon>FrmAreas.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Crm\FrmCausasEvento.resx">
+      <DependentUpon>FrmCausasEvento.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Crm\FrmDiagnosticos.resx">
+      <DependentUpon>FrmDiagnosticos.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Crm\FrmEstadosEvento.resx">
+      <DependentUpon>FrmEstadosEvento.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\General\FrmActivar.resx">
+      <DependentUpon>FrmActivar.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\General\FrmBuscarActualizacion.resx">
+      <DependentUpon>FrmBuscarActualizacion.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\General\FrmDesconectarUsr.resx">
+      <DependentUpon>FrmDesconectarUsr.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\General\FrmUnirEmpresas.resx">
+      <DependentUpon>FrmUnirEmpresas.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\General\FrmUbicacionLote.resx">
+      <DependentUpon>FrmUbicacionLote.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\General\FrmReliquidaPrecios.resx">
+      <DependentUpon>FrmReliquidaPrecios.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\General\FrmSonido.resx">
+      <DependentUpon>FrmSonido.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmCrmParametro4.resx">
+      <DependentUpon>FrmCrmParametro4.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmSMSCampanias.resx">
+      <DependentUpon>FrmSMSCampanias.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmCorreosCampanias.resx">
+      <DependentUpon>FrmCorreosCampanias.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmCrmParametro3.resx">
+      <DependentUpon>FrmCrmParametro3.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmCrmParametro2.resx">
+      <DependentUpon>FrmCrmParametro2.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmCrmParametro1.resx">
+      <DependentUpon>FrmCrmParametro1.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmParentesco.resx">
+      <DependentUpon>FrmParentesco.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmCategoriaPuntos.resx">
+      <DependentUpon>FrmCategoriaPuntos.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmProdParametro6.resx">
+      <DependentUpon>FrmProdParametro6.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmProdParametro5.resx">
+      <DependentUpon>FrmProdParametro5.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmProdParametro4.resx">
+      <DependentUpon>FrmProdParametro4.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmProdParametro3.resx">
+      <DependentUpon>FrmProdParametro3.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmProdParametro2.resx">
+      <DependentUpon>FrmProdParametro2.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmOportunidadPresupuesto.resx">
+      <DependentUpon>FrmOportunidadPresupuesto.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmOportunidadEdades.resx">
+      <DependentUpon>FrmOportunidadEdades.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmBarrios.resx">
+      <DependentUpon>FrmBarrios.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmConceptosNom.resx">
+      <DependentUpon>FrmConceptosNom.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmDenominaciones.resx">
+      <DependentUpon>FrmDenominaciones.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmEmpleados.resx">
+      <DependentUpon>FrmEmpleados.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmLineas.resx">
+      <DependentUpon>FrmLineas.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmPuesto.resx">
+      <DependentUpon>FrmPuesto.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\General\FrmEnvioCorreos.resx">
+      <DependentUpon>FrmEnvioCorreos.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmTiposCartera.resx">
+      <DependentUpon>FrmTiposCartera.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmUbicaciones.resx">
+      <DependentUpon>FrmUbicaciones.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\General\FrmActivarDocumentos.resx">
+      <DependentUpon>FrmActivarDocumentos.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\General\FrmGrafico.resx">
+      <DependentUpon>FrmGrafico.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmTarifasCree.resx">
+      <DependentUpon>FrmTarifasCree.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmEstados.resx">
+      <DependentUpon>FrmEstados.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Informes\FrmICostos.resx">
+      <DependentUpon>FrmICostos.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\General\FrmInterfazCon.resx">
+      <DependentUpon>FrmInterfazCon.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\General\FrmConciliacionB.resx">
+      <DependentUpon>FrmConciliacionB.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\General\FrmExtractos.resx">
+      <DependentUpon>FrmExtractos.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\General\FrmInforme.resx">
+      <DependentUpon>FrmInforme.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\General\FrmCambioClave.resx">
+      <DependentUpon>FrmCambioClave.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\General\FrmMedicion.resx">
+      <DependentUpon>FrmMedicion.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\General\FrmPagosE.resx">
+      <DependentUpon>FrmPagosE.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\General\FrmConsultas.resx">
+      <DependentUpon>FrmConsultas.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\General\FrmCopiaSeguridad.resx">
+      <DependentUpon>FrmCopiaSeguridad.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\General\FrmAcercade.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>FrmAcercade.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controles\FrmLista.resx">
+      <DependentUpon>FrmLista.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controles\HgiComboTabla.resx">
+      <DependentUpon>HgiComboTabla.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\General\FrmCambioMvto.resx">
+      <DependentUpon>FrmCambioMvto.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\General\FrmCambioClaveCompania.resx">
+      <DependentUpon>FrmCambioClaveCompania.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\General\FrmClave.resx">
+      <DependentUpon>FrmClave.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\General\FrmAplicativos.resx">
+      <DependentUpon>FrmAplicativos.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\General\FrmSoporte.resx">
+      <DependentUpon>FrmSoporte.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\General\FrmAuditoria.resx">
+      <DependentUpon>FrmAuditoria.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Informes\FrmISeguridad.resx">
+      <DependentUpon>FrmISeguridad.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmAaaaMAestro.resx">
+      <DependentUpon>FrmAaaaMAestro.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmATipoEncuestas.resx">
+      <DependentUpon>FrmATipoEncuestas.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmMMConceptos.resx">
+      <DependentUpon>FrmMMConceptos.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmCalendarioNom.resx">
+      <DependentUpon>FrmCalendarioNom.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmProfesiones.resx">
+      <DependentUpon>FrmProfesiones.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmNivelEvento.resx">
+      <DependentUpon>FrmNivelEvento.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmClasesDoc.resx">
+      <DependentUpon>FrmClasesDoc.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmRteFuenteMin.resx">
+      <DependentUpon>FrmRteFuenteMin.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmTiposDoc.resx">
+      <DependentUpon>FrmTiposDoc.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmActividadEco.resx">
+      <DependentUpon>FrmActividadEco.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmReferenciasLinea.resx">
+      <DependentUpon>FrmReferenciasLinea.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmReferenciasMarca.resx">
+      <DependentUpon>FrmReferenciasMarca.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmEvaluacion.resx">
+      <DependentUpon>FrmEvaluacion.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmIndicadores.resx">
+      <DependentUpon>FrmIndicadores.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmResultados.resx">
+      <DependentUpon>FrmResultados.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmMMFormatos.resx">
+      <DependentUpon>FrmMMFormatos.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmAcciones.resx">
+      <DependentUpon>FrmAcciones.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmCompetidores.resx">
+      <DependentUpon>FrmCompetidores.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmFuentes.resx">
+      <DependentUpon>FrmFuentes.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmCargos.resx">
+      <DependentUpon>FrmCargos.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmFondos.resx">
+      <DependentUpon>FrmFondos.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmGruposContables.resx">
+      <DependentUpon>FrmGruposContables.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmInformes.resx">
+      <DependentUpon>FrmInformes.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmRegimenLab.resx">
+      <DependentUpon>FrmRegimenLab.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmTarifasArp.resx">
+      <DependentUpon>FrmTarifasArp.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmTitulos.resx">
+      <DependentUpon>FrmTitulos.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmTransacciones.resx">
+      <DependentUpon>FrmTransacciones.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmTurnos.resx">
+      <DependentUpon>FrmTurnos.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmVariables.resx">
+      <DependentUpon>FrmVariables.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmGruposActivos.resx">
+      <DependentUpon>FrmGruposActivos.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmActivos.resx">
+      <DependentUpon>FrmActivos.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmComprobantes.resx">
+      <DependentUpon>FrmComprobantes.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmPlanContable.resx">
+      <DependentUpon>FrmPlanContable.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmProdParametro1.resx">
+      <DependentUpon>FrmProdParametro1.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmImpuesto1.resx">
+      <DependentUpon>FrmImpuesto1.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmTerParametro.resx">
+      <DependentUpon>FrmTerParametro.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmReferencias.resx">
+      <DependentUpon>FrmReferencias.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmSectores.resx">
+      <DependentUpon>FrmSectores.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmBodegas.resx">
+      <DependentUpon>FrmBodegas.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmCalendarioAdm.resx">
+      <DependentUpon>FrmCalendarioAdm.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmClases.resx">
+      <DependentUpon>FrmClases.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmConceptosPago.resx">
+      <DependentUpon>FrmConceptosPago.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmEntFinancieras.resx">
+      <DependentUpon>FrmEntFinancieras.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmFormasdePago.resx">
+      <DependentUpon>FrmFormasdePago.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmGrupos.resx">
+      <DependentUpon>FrmGrupos.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmInmuebles.resx">
+      <DependentUpon>FrmInmuebles.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmMonedas.resx">
+      <DependentUpon>FrmMonedas.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmOportunidades.resx">
+      <DependentUpon>FrmOportunidades.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmRteFte.resx">
+      <DependentUpon>FrmRteFte.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmTarifasIva.resx">
+      <DependentUpon>FrmTarifasIva.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmTipos.resx">
+      <DependentUpon>FrmTipos.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmTiposTercero.resx">
+      <DependentUpon>FrmTiposTercero.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmTransportadores.resx">
+      <DependentUpon>FrmTransportadores.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmTiposEvento.resx">
+      <DependentUpon>FrmTiposEvento.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmOpcionesAno.resx">
+      <DependentUpon>FrmOpcionesAno.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmCentroCostos.resx">
+      <DependentUpon>FrmCentroCostos.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmCiudades.resx">
+      <DependentUpon>FrmCiudades.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmEmpresas.resx">
+      <DependentUpon>FrmEmpresas.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmPerfiles.resx">
+      <DependentUpon>FrmPerfiles.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmPermisosXPerfil.resx">
+      <DependentUpon>FrmPermisosXPerfil.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmPermisosXUsuario.resx">
+      <DependentUpon>FrmPermisosXUsuario.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmSubCentroCostos.resx">
+      <DependentUpon>FrmSubCentroCostos.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmSucursales.resx">
+      <DependentUpon>FrmSucursales.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmUnidades.resx">
+      <DependentUpon>FrmUnidades.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmUsuarios.resx">
+      <DependentUpon>FrmUsuarios.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmUsuariosXPerfil.resx">
+      <DependentUpon>FrmUsuariosXPerfil.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmVendedores.resx">
+      <DependentUpon>FrmVendedores.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Maestros\FrmZonas.resx">
+      <DependentUpon>FrmZonas.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controles\HgiNavegar.resx">
+      <DependentUpon>HgiNavegar.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Pos\FrmCajas.resx">
+      <DependentUpon>FrmCajas.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\General\FrmPhQuorum.resx">
+      <DependentUpon>FrmPhQuorum.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\General\FrmLlamadas.resx">
+      <DependentUpon>FrmLlamadas.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Pos\FrmSeleccionarCaja.resx">
+      <DependentUpon>FrmSeleccionarCaja.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\Pos\FrmPosParametro.resx">
+      <DependentUpon>FrmPosParametro.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ManejoDatos\InformeAgenda.resx">
+      <DependentUpon>InformeAgenda.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ManejoDatos\InformeHgiSinAnexo.resx">
+      <DependentUpon>InformeHgiSinAnexo.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ManejoDatos\InformeDocumentosHgi.resx">
+      <DependentUpon>InformeDocumentosHgi.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ManejoDatos\InformeLicencia.resx">
+      <DependentUpon>InformeLicencia.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ManejoDatos\InformePpal.resx">
+      <DependentUpon>InformePpal.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ManejoDatos\SubInformeCartera.resx">
+      <DependentUpon>SubInformeCartera.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ManejoDatos\SubInformeDetalleDoc.resx">
+      <DependentUpon>SubInformeDetalleDoc.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="My Project\licenses.licx" />
+    <EmbeddedResource Include="My Project\Resources.resx">
+      <Generator>PublicVbMyResourcesResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.vb</LastGenOutput>
+      <CustomToolNamespace>My.Resources</CustomToolNamespace>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controles\NivelReporte.resx">
+      <DependentUpon>NivelReporte.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PrintRibbonControllerResources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>PrintRibbonControllerResources.Designer.vb</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="XRDesignRibbonControllerResources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>XRDesignRibbonControllerResources.Designer.vb</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="ManejoDatos\DataSetAgenda.xsc">
+      <DependentUpon>DataSetAgenda.xsd</DependentUpon>
+    </None>
+    <None Include="ManejoDatos\DataSetAgenda.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>DataSetAgenda.Designer.vb</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="ManejoDatos\DataSetAgenda.xss">
+      <DependentUpon>DataSetAgenda.xsd</DependentUpon>
+    </None>
+    <None Include="My Project\Application.myapp">
+      <Generator>MyApplicationCodeGenerator</Generator>
+      <LastGenOutput>Application.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="My Project\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <CustomToolNamespace>My</CustomToolNamespace>
+      <LastGenOutput>Settings.Designer.vb</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.config">
+      <SubType>Designer</SubType>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include="Microsoft.Net.Client.3.5">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1 Client Profile</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.2.0">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 2.0 %28x86%29</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.0">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.0 %28x86%29</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="ManejoDatos\DataSetLicencias.xsc">
+      <DependentUpon>DataSetLicencias.xsd</DependentUpon>
+    </None>
+    <None Include="ManejoDatos\DataSetLicencias.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>DataSetLicencias.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="ManejoDatos\DataSetLicencias.xss">
+      <DependentUpon>DataSetLicencias.xsd</DependentUpon>
+    </None>
+    <None Include="My Project\app.manifest" />
+    <None Include="Resources\accept.ico" />
+    <None Include="Resources\16 %28Filter-2%29.ico" />
+    <Content Include="DllExtras\DataSetPagos.xml" />
+    <Content Include="DllExtras\DataSetCartera.xml" />
+    <Content Include="DllExtras\DataSetDetalleDoc.xml" />
+    <Content Include="DllExtras\DataSetDocumentos.xml" />
+    <Content Include="DllExtras\Dna2.Forms.dll" />
+    <None Include="Resources\16 %28Mail%29.ico" />
+    <None Include="Resources\16 %28Acrobat%29.ico" />
+    <Content Include="Resources\Alarmas.ico" />
+    <Content Include="Resources\Alarmas1.ico" />
+    <Content Include="Resources\Anterior.png" />
+    <Content Include="Resources\Anterior1.png" />
+    <None Include="Resources\Ball.png" />
+    <None Include="Resources\Archivos.png" />
+    <None Include="Resources\Ayuda.png" />
+    <None Include="Resources\BarraHgi.jpg" />
+    <Content Include="Resources\chart_16.ico" />
+    <None Include="Resources\control_rewind_blue.ico" />
+    <None Include="Resources\CRM.png" />
+    <Content Include="Resources\cut-2.ico" />
+    <Content Include="Resources\cut-21.ico" />
+    <None Include="Resources\Database1.ico" />
+    <Content Include="Resources\delete.ico" />
+    <Content Include="Resources\Documentos.ico" />
+    <None Include="Resources\down_16.ico" />
+    <None Include="Resources\Ecomerce2.PNG" />
+    <None Include="Resources\Ecomerce1.PNG" />
+    <Content Include="Resources\edit.ico" />
+    <None Include="Resources\error_64.png" />
+    <None Include="Resources\error_256.png" />
+    <None Include="Resources\Error_.png" />
+    <None Include="Resources\Error_1.png" />
+    <None Include="Resources\Error_conexion.png" />
+    <None Include="Resources\Error_1.jpg" />
+    <None Include="Resources\Error_.jpg" />
+    <Content Include="Resources\expandir.ico" />
+    <Content Include="Resources\expandir1.ico" />
+    <None Include="Resources\FondoErrorConexion.jpg" />
+    <None Include="Resources\F2.png" />
+    <None Include="Resources\F3.png" />
+    <None Include="Resources\F2a.png" />
+    <None Include="Resources\FondoCaja.jpg" />
+    <None Include="Resources\FondoCaja2.jpg" />
+    <None Include="Resources\FondoCaja3.jpg" />
+    <None Include="Resources\FondoCajaPos.jpg" />
+    <Content Include="Resources\FondoAdminNet.png" />
+    <Content Include="Resources\fondoPpal.jpg" />
+    <Content Include="Resources\fondoPpal1.jpg" />
+    <None Include="Resources\Herramientas.png" />
+    <None Include="Resources\Hgi Erp Logo.png" />
+    <None Include="Resources\Hgi Erp Logo 100x100.png" />
+    <None Include="Resources\Hgi Erp Logo 70x70.png" />
+    <Content Include="Resources\Hgi.JPG" />
+    <None Include="Resources\HgiUltimo.ico" />
+    <None Include="Resources\HgiPrimero.ico" />
+    <None Include="Resources\HgiAnterior.ico" />
+    <None Include="Resources\HgiSiguiente.ico" />
+    <None Include="Resources\HgiNuevo.ico" />
+    <None Include="Resources\HgiEditar.ico" />
+    <None Include="Resources\HgiListar.ico" />
+    <None Include="Resources\HgiSalir.ico" />
+    <None Include="Resources\HgiBuscar.ico" />
+    <None Include="Resources\HgiImprimir.ico" />
+    <None Include="Resources\HgiAsc.ico" />
+    <None Include="Resources\HgiDesc.ico" />
+    <None Include="Resources\HgiDesFiltrar.ico" />
+    <None Include="Resources\HgiFiltrar.ico" />
+    <None Include="Resources\HgiSerial.jpg" />
+    <None Include="Resources\HgiAdministrativo.ico" />
+    <None Include="Resources\HgiAdministrativoNet4.jpg" />
+    <None Include="Resources\HgiAdministrativoNet.ico" />
+    <None Include="Resources\HgiAdminNet.ico" />
+    <None Include="Resources\hgiAZc.png" />
+    <None Include="Resources\hgiAZd.png" />
+    <None Include="Resources\hgiAZd1.png" />
+    <None Include="Resources\hgiAZc1.png" />
+    <None Include="Resources\HGIEdiciondeProgramas.png" />
+    <None Include="Resources\HGIcompañias.png" />
+    <None Include="Resources\hgiAuditoriaON.png" />
+    <None Include="Resources\hgiAuditoriaOFF.png" />
+    <None Include="Resources\HGIcerrarcaja.png" />
+    <None Include="Resources\HGIabrircaja.png" />
+    <None Include="Resources\HGIcerrarcaja16.png" />
+    <None Include="Resources\HGIcerrarcaja32.png" />
+    <None Include="Resources\HGIabrircaja16.png" />
+    <None Include="Resources\HGIabircaja32.png" />
+    <None Include="Resources\hgiEncabezado.png" />
+    <None Include="Resources\hgiDetalle.png" />
+    <None Include="Resources\hgiEncabezado1.png" />
+    <None Include="Resources\hgiDetalle1.png" />
+    <None Include="Resources\hgiEncabezado2.png" />
+    <None Include="Resources\hgiEncabezado3.png" />
+    <None Include="Resources\hgiDetalle2.png" />
+    <None Include="Resources\hgiCartera.png" />
+    <None Include="Resources\hgiEncabezado4.png" />
+    <None Include="Resources\hgiCartera1.png" />
+    <None Include="Resources\hgiAlarma.png" />
+    <None Include="Resources\HGIadmin2.jpg" />
+    <None Include="Resources\HGIadmin3.jpg" />
+    <None Include="Resources\HGIadmin4.jpg" />
+    <None Include="Resources\HGIadmin5.jpg" />
+    <None Include="Resources\HGIadmin6.jpg" />
+    <None Include="Resources\HGIadmin7.jpg" />
+    <None Include="Resources\HGIadmin8.jpg" />
+    <None Include="Resources\HGIadmin9.jpg" />
+    <None Include="Resources\HGIadmin10.jpg" />
+    <None Include="Resources\HGIacercade.png" />
+    <None Include="Resources\HGIActualizacion.png" />
+    <None Include="Resources\HGIcont1.jpg" />
+    <None Include="Resources\HGIcont2.jpg" />
+    <None Include="Resources\HGIcont3.jpg" />
+    <None Include="Resources\HGIcont4.jpg" />
+    <None Include="Resources\HGIcont5.jpg" />
+    <None Include="Resources\HGIcont6.jpg" />
+    <None Include="Resources\HGIcont7.jpg" />
+    <None Include="Resources\HGIcont8.jpg" />
+    <None Include="Resources\HGIcont9.jpg" />
+    <None Include="Resources\HGIcont10.jpg" />
+    <None Include="Resources\HGIacercade.jpg" />
+    <None Include="Resources\HGIadmin1.jpg" />
+    <Content Include="Resources\HgiError.ico" />
+    <None Include="Resources\HgiError.jpg" />
+    <None Include="Resources\HgiNominaNet.png" />
+    <None Include="Resources\HgiNominaNet.ico" />
+    <None Include="Resources\HGIError_conexion.png" />
+    <None Include="Resources\HGIframework.ico" />
+    <None Include="Resources\HGIregis1.png" />
+    <None Include="Resources\HGIregis2.png" />
+    <None Include="Resources\HGIregis3.png" />
+    <None Include="Resources\HGIregis4.png" />
+    <None Include="Resources\HGIregis5.png" />
+    <None Include="Resources\HGIregis6.png" />
+    <None Include="Resources\HGIregis7.png" />
+    <None Include="Resources\HGIregis8.png" />
+    <None Include="Resources\HGIregis9.png" />
+    <None Include="Resources\HGIregis10.png" />
+    <None Include="Resources\HGIsoporte.png" />
+    <None Include="Resources\hgiSPc.png" />
+    <None Include="Resources\hgiSPd.png" />
+    <None Include="Resources\hgiSPn.png" />
+    <None Include="Resources\hgiSPc1.png" />
+    <None Include="Resources\hgiSPn1.png" />
+    <None Include="Resources\HGIregis101.png" />
+    <None Include="Resources\HGIretiroparcial.png" />
+    <None Include="Resources\hgiFormatoPpal.png" />
+    <None Include="Resources\HgiMail.bmp" />
+    <None Include="Resources\hgimail_16.png" />
+    <None Include="Resources\hgipdf_16.png" />
+    <None Include="Resources\HGInomi1.jpg" />
+    <None Include="Resources\HGInomi2.jpg" />
+    <None Include="Resources\HGInomi3.jpg" />
+    <None Include="Resources\HGInomi4.jpg" />
+    <None Include="Resources\HGInomi5.jpg" />
+    <None Include="Resources\HGInomi6.jpg" />
+    <None Include="Resources\HGInomi7.jpg" />
+    <None Include="Resources\HGInomi8.jpg" />
+    <None Include="Resources\HGInomi9.jpg" />
+    <None Include="Resources\HGInomi10.jpg" />
+    <None Include="Resources\HGIpos2.jpg" />
+    <None Include="Resources\HGIpos3.jpg" />
+    <None Include="Resources\HGIpos4.jpg" />
+    <None Include="Resources\HGIpos5.jpg" />
+    <None Include="Resources\HGIpos6.jpg" />
+    <None Include="Resources\HGIpos7.jpg" />
+    <None Include="Resources\HGIpos8.jpg" />
+    <None Include="Resources\HGIpos9.jpg" />
+    <None Include="Resources\HGIpos10.jpg" />
+    <None Include="Resources\HGIError_conexion.jpg" />
+    <None Include="Resources\HGIlicenciaAdmin.jpg" />
+    <Content Include="Resources\HGILicenciaAdmin.png" />
+    <None Include="Resources\HGIlicenciaContable.jpg" />
+    <Content Include="Resources\HGILicenciaContable.png" />
+    <None Include="Resources\HGILicenciaHappgi.jpg" />
+    <None Include="Resources\HGILicenciaMovil.jpg" />
+    <Content Include="Resources\HGILicenciaMovil.png" />
+    <None Include="Resources\HGIlicenciaNomina.jpg" />
+    <Content Include="Resources\HGILicenciaNomina.png" />
+    <None Include="Resources\HGIlicenciaPOS.jpg" />
+    <Content Include="Resources\HGILicenciaPos.png" />
+    <None Include="Resources\HGILicenciaSerweb.jpg" />
+    <Content Include="Resources\HGILicenciaSerWeb.png" />
+    <None Include="Resources\HGILicenciaSmart.jpg" />
+    <Content Include="Resources\HGILicenciaSmart.png" />
+    <None Include="Resources\HGInet-Acercar.png" />
+    <None Include="Resources\HGInet-Alejar.png" />
+    <None Include="Resources\HGInet-Ampliacion.png" />
+    <None Include="Resources\HGInet-Buscar.png" />
+    <None Include="Resources\HGInet-Cabecera-y-Pie.png" />
+    <None Include="Resources\HGInet-Color-de-pagina.png" />
+    <None Include="Resources\HGInet-Escala.png" />
+    <None Include="Resources\HGInet-Filagrana.png" />
+    <None Include="Resources\HGInet-Impresion-Rapida.png" />
+    <None Include="Resources\HGInet-Imprimir.png" />
+    <None Include="Resources\HGInet-Mapa-del-documento.png" />
+    <None Include="Resources\HGInet-Margenes.png" />
+    <None Include="Resources\HGInet-Opciones.png" />
+    <None Include="Resources\HGInet-Orientacion.png" />
+    <None Include="Resources\HGInet-Pagina-siguiente.png" />
+    <None Include="Resources\HGInet-Parametros.png" />
+    <None Include="Resources\HGInet-Primera-anterior.png" />
+    <None Include="Resources\HGInet-Primera-pagina.png" />
+    <None Include="Resources\HGInet-Tamaño.png" />
+    <None Include="Resources\HGInet-Ultima-pagina.png" />
+    <None Include="Resources\HGInet-Varias-paginas.png" />
+    <None Include="Resources\HGIsoporte.jpg" />
+    <None Include="Resources\HGIsoporte3.jpg" />
+    <None Include="Resources\HGIpos1.jpg" />
+    <None Include="Resources\HGIregis10.jpg" />
+    <None Include="Resources\HGIregis1.jpg" />
+    <Content Include="Resources\hgi_icono.ico" />
+    <Content Include="Resources\Hgi_Mantenimiento.ico" />
+    <Content Include="Resources\Hgi_Mantenimiento1.ico" />
+    <Content Include="Resources\Hgi_Nomina.jpg" />
+    <Content Include="Resources\Hgi_Nomina1.jpg" />
+    <None Include="Resources\Image1.png" />
+    <None Include="Resources\home.png" />
+    <Content Include="Resources\IconoHGINETAdmin.png" />
+    <None Include="Resources\IconoHGINETAdminico.ico" />
+    <None Include="Resources\IconoHGINETCont2.ico" />
+    <None Include="Resources\IconoHGINETNomi.ico" />
+    <None Include="Resources\IconoHGINETPos.ico" />
+    <None Include="Resources\IconoHGINETAdminico32x32.ico" />
+    <Content Include="Resources\Imagen2.png" />
+    <Content Include="Resources\ImgAdministrativo.jpg" />
+    <Content Include="Resources\ImgHgi.jpg" />
+    <Content Include="Resources\ImgMantenimiento.gif" />
+    <Content Include="Resources\Impresora.png" />
+    <Content Include="Resources\Impresora1.png" />
+    <None Include="Resources\information_32.png" />
+    <Content Include="Resources\Informes.ico" />
+    <None Include="Resources\Informes.png" />
+    <Content Include="Resources\Informes1.ico" />
+    <None Include="Resources\licores.png" />
+    <None Include="Resources\Licenciashappgi.jpg" />
+    <Content Include="Resources\Lineas.ico" />
+    <Content Include="Resources\Lineas1.ico" />
+    <Content Include="Resources\Log1alta.jpg" />
+    <Content Include="Resources\logo HGI 1.jpg" />
+    <Content Include="Resources\logo HGI 11.jpg" />
+    <None Include="Resources\logo-hgi.png" />
+    <Content Include="Resources\logo.jpg" />
+    <Content Include="Resources\logo1.jpg" />
+    <Content Include="Resources\LogoHgiNetAdmin Azul.jpg" />
+    <Content Include="Resources\LogoHgiNetAdmin Metal.jpg" />
+    <Content Include="Resources\LogoHgiNetAdmin.jpg" />
+    <Content Include="Resources\Marcas.ico" />
+    <Content Include="Resources\Marcas1.ico" />
+    <Content Include="Resources\MCj04326310000[1].gif" />
+    <Content Include="Resources\MCj04326310000[1]1.gif" />
+    <None Include="Resources\Moviemientos.png" />
+    <None Include="Resources\PH.png" />
+    <None Include="Resources\POS.png" />
+    <None Include="Resources\menu.png" />
+    <None Include="Resources\Plantilla1.JPG" />
+    <None Include="Resources\Plantilla2.JPG" />
+    <None Include="Resources\Plantilla3.JPG" />
+    <Content Include="Resources\Primero.png" />
+    <Content Include="Resources\Primero1.png" />
+    <Content Include="Resources\printer.ico" />
+    <Content Include="Resources\printer1.ico" />
+    <Content Include="Resources\printer2.ico" />
+    <None Include="Resources\Procesos.png" />
+    <Content Include="Resources\repeat.png" />
+    <None Include="Resources\resumir.png" />
+    <Content Include="Resources\salir.ico" />
+    <None Include="Resources\Salir.png" />
+    <Content Include="Resources\salir1.ico" />
+    <Content Include="Resources\salir2.ico" />
+    <Content Include="Resources\save.ico" />
+    <Content Include="Resources\save1.ico" />
+    <Content Include="Resources\save2.ico" />
+    <None Include="Resources\server.png" />
+    <Content Include="Resources\settings.ico" />
+    <Content Include="Resources\settings1.ico" />
+    <Content Include="Resources\Siguiente.png" />
+    <Content Include="Resources\Siguiente1.png" />
+    <None Include="Resources\up_16.ico" />
+    <None Include="Resources\Utilitarios.png" />
+    <None Include="Resources\Ultimo.jpg" />
+    <None Include="Resources\untitled.bmp" />
+  </ItemGroup>
+  <ItemGroup>
+    <COMReference Include="AccessibilityCplAdminLib">
+      <Guid>{714DD4F6-7676-4BDE-925A-C2FEC2073F36}</Guid>
+      <VersionMajor>1</VersionMajor>
+      <VersionMinor>0</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>tlbimp</WrapperTool>
+      <Isolated>False</Isolated>
+    </COMReference>
+    <COMReference Include="AxSHDocVw">
+      <Guid>{EAB22AC0-30C1-11CF-A7EB-0000C05BAE0B}</Guid>
+      <VersionMajor>1</VersionMajor>
+      <VersionMinor>1</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>aximp</WrapperTool>
+      <Isolated>False</Isolated>
+    </COMReference>
+    <COMReference Include="AxWMPLib">
+      <Guid>{6BF52A50-394A-11D3-B153-00C04F79FAA6}</Guid>
+      <VersionMajor>1</VersionMajor>
+      <VersionMinor>0</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>aximp</WrapperTool>
+      <Isolated>False</Isolated>
+      <EmbedInteropTypes>False</EmbedInteropTypes>
+    </COMReference>
+    <COMReference Include="SHDocVw">
+      <Guid>{EAB22AC0-30C1-11CF-A7EB-0000C05BAE0B}</Guid>
+      <VersionMajor>1</VersionMajor>
+      <VersionMinor>1</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>tlbimp</WrapperTool>
+      <Isolated>False</Isolated>
+    </COMReference>
+    <COMReference Include="stdole">
+      <Guid>{00020430-0000-0000-C000-000000000046}</Guid>
+      <VersionMajor>2</VersionMajor>
+      <VersionMinor>0</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>primary</WrapperTool>
+      <Isolated>False</Isolated>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </COMReference>
+    <COMReference Include="VBIDE">
+      <Guid>{0002E157-0000-0000-C000-000000000046}</Guid>
+      <VersionMajor>5</VersionMajor>
+      <VersionMinor>3</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>primary</WrapperTool>
+      <Isolated>False</Isolated>
+      <Private>True</Private>
+    </COMReference>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <ItemGroup />
+  <ItemGroup>
+    <ProjectReference Include="..\ArchivosSolucion\ArchivosSolucion.csproj">
+      <Project>{2e7e217f-f298-48b7-b2ad-223509366c06}</Project>
+      <Name>ArchivosSolucion</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\HgiCrmPuntos\HgiCrmPuntos.csproj">
+      <Project>{8782945B-2F8C-45A0-8786-84AC3A983991}</Project>
+      <Name>HgiCrmPuntos</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\HGInetLibrerias\HgiLibrerias.vbproj">
+      <Project>{90ba021e-cb0d-4de6-9981-4efc3364e457}</Project>
+      <Name>HgiLibrerias</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.VisualBasic.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

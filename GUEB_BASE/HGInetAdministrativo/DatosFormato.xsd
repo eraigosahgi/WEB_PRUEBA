@@ -1,0 +1,113 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="BASE1" xmlns="" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections>
+          <Connection ConnectionStringObject="Data Source=PROYECTOS\SQL2005;Initial Catalog=Hgi;Integrated Security=True;Persist Security Info=False" IsAppSettingsProperty="false" Modifier="Assembly" Name="Connection" ParameterPrefix="@" Provider="System.Data.SqlClient" />
+        </Connections>
+        <Tables>
+          <TableAdapter BaseClass="System.ComponentModel.Component" DataAccessorModifier="AutoLayout, AnsiClass, Class, Public" DataAccessorName="QAdapter" GeneratorDataComponentClassName="QAdapter" Name="Q" UserDataComponentName="QAdapter">
+            <MainSource>
+              <DbSource ConnectionRef="Connection" DbObjectName="Hgi.dbo.Q" DbObjectType="View" FillMethodModifier="Public" FillMethodName="Fill" GenerateMethods="Both" GenerateShortCommands="false" GeneratorGetMethodName="GetData" GeneratorSourceName="Fill" GetMethodModifier="Public" GetMethodName="GetData" QueryType="Rowset" ScalarCallRetval="System.Object, mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="false" UserGetMethodName="GetData" UserSourceName="Fill">
+                <SelectCommand>
+                  <DbCommand CommandType="Text" ModifiedByUser="true">
+                    <CommandText>SELECT IntEmpresa, Cantidad, VrUnitario, VrTotal, Orden, StrCodigo1, StrDescripcion1, StrCodigo2, StrDescripcion2, StrCodigo3,StrDescripcion3 FROM Q</CommandText>
+                    <Parameters />
+                  </DbCommand>
+                </SelectCommand>
+              </DbSource>
+            </MainSource>
+            <Mappings>
+              <Mapping SourceColumn="IntEmpresa" DataSetColumn="IntEmpresa" />
+              <Mapping SourceColumn="Cantidad" DataSetColumn="Cantidad" />
+              <Mapping SourceColumn="VrUnitario" DataSetColumn="VrUnitario" />
+              <Mapping SourceColumn="VrTotal" DataSetColumn="VrTotal" />
+              <Mapping SourceColumn="Orden" DataSetColumn="Orden" />
+              <Mapping SourceColumn="StrCodigo1" DataSetColumn="StrCodigo1" />
+              <Mapping SourceColumn="StrDescripcion1" DataSetColumn="StrDescripcion1" />
+              <Mapping SourceColumn="StrCodigo2" DataSetColumn="StrCodigo2" />
+              <Mapping SourceColumn="StrDescripcion2" DataSetColumn="StrDescripcion2" />
+              <Mapping SourceColumn="StrCodigo3" DataSetColumn="StrCodigo3" />
+              <Mapping SourceColumn="StrDescripcion3" DataSetColumn="StrDescripcion3" />
+            </Mappings>
+            <Sources />
+          </TableAdapter>
+        </Tables>
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="BASE1" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:Generator_UserDSName="BASE1" msprop:Generator_DataSetName="BASE1">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="Q" msprop:Generator_UserTableName="Q" msprop:Generator_RowDeletedName="QRowDeleted" msprop:Generator_RowChangedName="QRowChanged" msprop:Generator_RowClassName="QRow" msprop:Generator_RowChangingName="QRowChanging" msprop:Generator_RowEvArgName="QRowChangeEvent" msprop:Generator_RowEvHandlerName="QRowChangeEventHandler" msprop:Generator_TableClassName="QDataTable" msprop:Generator_TableVarName="tableQ" msprop:Generator_RowDeletingName="QRowDeleting" msprop:Generator_TablePropName="Q">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="IntEmpresa" msprop:Generator_UserColumnName="IntEmpresa" msprop:Generator_ColumnVarNameInTable="columnIntEmpresa" msprop:Generator_ColumnPropNameInRow="IntEmpresa" msprop:Generator_ColumnPropNameInTable="IntEmpresaColumn" type="xs:short" />
+              <xs:element name="Cantidad" msprop:Generator_UserColumnName="Cantidad" msprop:Generator_ColumnVarNameInTable="columnCantidad" msprop:Generator_ColumnPropNameInRow="Cantidad" msprop:Generator_ColumnPropNameInTable="CantidadColumn" type="xs:double" minOccurs="0" />
+              <xs:element name="VrUnitario" msprop:Generator_UserColumnName="VrUnitario" msprop:Generator_ColumnVarNameInTable="columnVrUnitario" msprop:Generator_ColumnPropNameInRow="VrUnitario" msprop:Generator_ColumnPropNameInTable="VrUnitarioColumn" type="xs:double" minOccurs="0" />
+              <xs:element name="VrTotal" msprop:Generator_UserColumnName="VrTotal" msprop:Generator_ColumnVarNameInTable="columnVrTotal" msprop:Generator_ColumnPropNameInRow="VrTotal" msprop:Generator_ColumnPropNameInTable="VrTotalColumn" type="xs:double" minOccurs="0" />
+              <xs:element name="Orden" msprop:Generator_UserColumnName="Orden" msprop:Generator_ColumnVarNameInTable="columnOrden" msprop:Generator_ColumnPropNameInRow="Orden" msprop:Generator_ColumnPropNameInTable="OrdenColumn" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="50" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="StrCodigo1" msprop:Generator_UserColumnName="StrCodigo1" msprop:Generator_ColumnVarNameInTable="columnStrCodigo1" msprop:Generator_ColumnPropNameInRow="StrCodigo1" msprop:Generator_ColumnPropNameInTable="StrCodigo1Column">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="50" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="StrDescripcion1" msprop:Generator_UserColumnName="StrDescripcion1" msprop:Generator_ColumnVarNameInTable="columnStrDescripcion1" msprop:Generator_ColumnPropNameInRow="StrDescripcion1" msprop:Generator_ColumnPropNameInTable="StrDescripcion1Column" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="50" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="StrCodigo2" msprop:Generator_UserColumnName="StrCodigo2" msprop:Generator_ColumnVarNameInTable="columnStrCodigo2" msprop:Generator_ColumnPropNameInRow="StrCodigo2" msprop:Generator_ColumnPropNameInTable="StrCodigo2Column">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="50" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="StrDescripcion2" msprop:Generator_UserColumnName="StrDescripcion2" msprop:Generator_ColumnVarNameInTable="columnStrDescripcion2" msprop:Generator_ColumnPropNameInRow="StrDescripcion2" msprop:Generator_ColumnPropNameInTable="StrDescripcion2Column" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="255" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="StrCodigo3" msprop:Generator_UserColumnName="StrCodigo3" msprop:Generator_ColumnVarNameInTable="columnStrCodigo3" msprop:Generator_ColumnPropNameInRow="StrCodigo3" msprop:Generator_ColumnPropNameInTable="StrCodigo3Column">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="50" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="StrDescripcion3" msprop:Generator_UserColumnName="StrDescripcion3" msprop:Generator_ColumnPropNameInRow="StrDescripcion3" msprop:Generator_ColumnVarNameInTable="columnStrDescripcion3" msprop:Generator_ColumnPropNameInTable="StrDescripcion3Column">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="255" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+    <xs:unique name="Constraint1" msdata:PrimaryKey="true">
+      <xs:selector xpath=".//Q" />
+      <xs:field xpath="IntEmpresa" />
+      <xs:field xpath="StrCodigo1" />
+      <xs:field xpath="StrCodigo2" />
+      <xs:field xpath="StrCodigo3" />
+    </xs:unique>
+  </xs:element>
+</xs:schema>
