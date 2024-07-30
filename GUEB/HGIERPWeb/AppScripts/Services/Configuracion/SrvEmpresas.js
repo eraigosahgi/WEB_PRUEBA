@@ -56,7 +56,6 @@
 	//Eliminar Empresa
 	this.Eliminar = function (datos) {
 		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Empresas/Eliminar?codigo_empresa=' + datos, method: 'DELETE' }).then(function (response) {
-			DevExpress.ui.notify("Empresa Eliminada con exito", 'success', 3000);
 			return response.data;
 		}, function (response) {
 			ErrorGeneral(response.data);
