@@ -4,16 +4,17 @@
 		<div class="card">
 			<div class="dx-fieldset">
 				<div class="row">
-                    <div class="col-md-3">
+                    <div class="col-md-4">
                         <div class="editor_personalizado" id="txtCalendario_Periodo" style="padding: 0px 10px 0px 10px !important"></div>
                         <div class="editor_personalizado" id="txtCalendario_Anyo" style="padding: 0px 10px 0px 10px !important"></div>
-                        <div class="editor_personalizado" id="txtCalendario_FechaInicial" style="padding: 0px 10px 0px 10px !important"></div>
                     </div>
-                    <div class="col-md-3">
+                    <div class="col-md-4">
+                        <div class="editor_personalizado" id="txtCalendario_FechaInicial" style="padding: 0px 10px 0px 10px !important"></div>
                         <div class="editor_personalizado" id="txtCalendario_FechaFinal" style="padding: 0px 10px 0px 10px !important"></div>
+                    </div>
+                    <div class="col-md-4">
                         <div class="editor_personalizado" id="txtCalendario_Festivos" style="padding: 0px 10px 0px 10px !important"></div>
                     </div>
-
                     <!-- Campos inactivados a solicitud del caso 713181 -->
                     <div style="display: none;">
                         <div class="dx-field">
@@ -31,11 +32,16 @@
                         </div>
                     </div>
                     <!--/ Campos inactivados a solicitud del caso 713181 -->
-                    
-                    <div class="col-md-6">
-                        <div id="gridFestivos"></div>
-                        <div class="row columna_espacio_general"></div>
-                        <div class="row columna_espacio_general"></div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="row">
+                            <div class="col-md-2"></div>
+                            <div class="col-md-8">
+                                <div id="gridFestivos"></div>
+                            </div>
+                            <div class="col-md-2"></div>
+                        </div>
                         <div class="row">
                             <div class="col-md-12 text-right" style="margin-top: 10px; z-index: 9; display: flex; gap: 5px; flex-wrap: wrap-reverse; justify-content: flex-end;">
                                 <div id="BtnCancelarCalendario"></div>
