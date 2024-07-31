@@ -12744,7 +12744,7 @@ app.controller('PuntoDeVenta_F4LotesController', function PuntoDeVenta_F4LotesCo
         return PuntoDeVenta_seleccionarLote(Codigo);
     };
 
-    var cant_busquedas_lote = 0;
+    var cant_busquedas_lote_pv = 0;
     function PuntoDeVenta_seleccionarLote(Codigo) {
 
         fLen = PuntoDeVenta_Datos_F4_Lotes.length;
@@ -12775,8 +12775,12 @@ app.controller('PuntoDeVenta_F4LotesController', function PuntoDeVenta_F4LotesCo
             imagen_de_carga = false;
             SrvLotes.ObtenerExistencia(codigo_producto, Codigo).then(function (resp) {
                 if (resp == "no existe" || resp == "no asociado") {
-                    $('#txtPuntoDeVenta_Detalle_Lote_cursor_' +documento_idControlProducto_PuntoVenta).focus();
-                    LoadSwalConfirm('warning', 'Notificacion', 'Lote no existe, ¿Desea crearlo?', 'btn btn-warning', 'Aceptar', 'btn btn-light', 'Cancelar', AbrirModalLotepuntoVenta, Codigo);
+                    $('#txtPuntoDeVenta_Detalle_Lote_cursor_' + documento_idControlProducto_PuntoVenta).focus();
+
+                    if (cant_busquedas_lote_pv == 0) {
+                        LoadSwalConfirm('warning', 'Notificacion', 'Lote no existe, ¿Desea crearlo?', 'btn btn-warning', 'Aceptar', 'btn btn-light', 'Cancelar', AbrirModalLotepuntoVenta, Codigo, CancelarAlertaLotePuntoVenta);
+                        cant_busquedas_lote_pv++
+                    }
                     $('#txtPuntoDeVenta_Detalle_Lote_cursor_' +documento_idControlProducto_PuntoVenta).val("")
                     imagen_de_carga = true;
                     return false;
@@ -12803,8 +12807,12 @@ app.controller('PuntoDeVenta_F4LotesController', function PuntoDeVenta_F4LotesCo
         return true;
     }
 
+    function CancelarAlertaLotePuntoVenta() {
+        cant_busquedas_lote_pv = 0;
+    }
 
     function AbrirModalLotepuntoVenta(codigo_lote) {
+        cant_busquedas_lote_pv = 0;
         var codigo_producto = $('#txtPuntoDeVenta_Detalle_Producto_cursor_' + documento_idControlProducto_PuntoVenta).val()
         var fechafab_nuevoLote = new Date();
         var fechavence_nuevoLote = new Date();

@@ -10243,8 +10243,14 @@ app.controller('F4LotesController', function F4LotesController($scope, $rootScop
             imagen_de_carga = false;
             SrvLotes.ObtenerExistencia(codigo_producto, Codigo).then(function (resp) {
                 if (resp == "no existe" || resp == "no asociado") {
+
                     $('#txtDocumento_Detalle_Lote_cursor_' + documento_idControlProducto).focus();
-                    LoadSwalConfirm('warning', 'Notificacion', 'Lote no existe, ¿Desea crearlo?', 'btn btn-warning', 'Aceptar', 'btn btn-light', 'Cancelar', AbrirModalLoteDocumento, Codigo);
+                    if (cant_busquedas_lote == 0) {
+                        LoadSwalConfirm('warning', 'Notificacion', 'Lote no existe, ¿Desea crearlo?', 'btn btn-warning', 'Aceptar', 'btn btn-light', 'Cancelar', AbrirModalLoteDocumento, Codigo, CancelarAlertaLote);
+                        cant_busquedas_lote++
+                    }
+
+
                     $('#txtDocumento_Detalle_Lote_cursor_' + documento_idControlProducto).val("")
                     imagen_de_carga = true;
                     return false;
@@ -10271,7 +10277,12 @@ app.controller('F4LotesController', function F4LotesController($scope, $rootScop
         return true;
     }
 
+    function CancelarAlertaLote() {
+        cant_busquedas_lote = 0;
+    }
+
     function AbrirModalLoteDocumento(codigo_lote) {
+        cant_busquedas_lote = 0;
         var codigo_producto = $('#txtDocumento_Detalle_Producto_cursor_' + documento_idControlProducto).val()
         var fechafab_nuevoLote = new Date();
         var fechavence_nuevoLote = new Date();
