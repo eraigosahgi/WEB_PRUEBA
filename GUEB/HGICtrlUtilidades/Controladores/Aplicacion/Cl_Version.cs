@@ -127,6 +127,11 @@ namespace HGICtrlUtilidades
 						serial_app = "5824e879-008c-4688-b7aa-28702ca37a4f"; break;
 
 					case 23:
+					case 24:
+					case 25:
+					case 26:
+					case 27:
+					case 28:
 						serial_app = "5824e879-008c-4688-b7aa-28702ca37a4f"; break;
 
 					default:
@@ -201,6 +206,15 @@ namespace HGICtrlUtilidades
 
 					case 25:
 						aplicativo = "Happgi Nómina"; break;
+
+					case 26:
+						aplicativo = "Happgi Pos"; break;
+
+					case 27:
+						aplicativo = "CRM"; break;
+
+					case 28:
+						aplicativo = "WMS"; break;
 
 					default:
 						throw new Exception(string.Format("El aplicativo con id {0} no se encuentra registrado.", id_aplicativo));
@@ -365,6 +379,9 @@ namespace HGICtrlUtilidades
 						aplicativo = "Happgi__"; break;
 
 					case 27:
+						aplicativo = "Happgi__"; break;
+
+					case 28:
 						aplicativo = "Happgi__"; break;
 
 					default:

@@ -2760,20 +2760,20 @@ namespace HGIDataMigraciones
 				string script = "";
 
 				script += GestionPermisoBD(0, "0", "Opciones", "Opciones", "Ppal", -1, "", "0", 0, 1);
-				script += GestionPermisoBD(28, "28", "HGIWMS", "HgiNetWms", "Ppal", -1, "", "0", 0, 1, "icon-truck");
+				script += GestionPermisoBD(28, "28", "HGI WMS", "HgiNetWms", "Ppal", -1, "", "0", 0, 1, "icon-truck");
 
-				script += GestionPermisoBD(28, "281", "WMS", "Wms", "Ppal", 2, "", "28", 0, 1, "icon-primitive-dot");
+				script += GestionPermisoBD(28, "281", "Despacho", "Wms", "Ppal", 2, "", "28", 0, 1, "icon-primitive-dot");
 
-				script += GestionPermisoBD(28, "28101", "Autorizar", "Wms", "Ppal", 2, "", "281", 0, 1, "icon-primitive-dot");
-				script += GestionPermisoBD(28, "281011", "GestionarDocumento", "Wms", "Ppal", 2, "", "28101", 0, 1, "icon-primitive-dot", "WmsGestionarDocumento");
+				//script += GestionPermisoBD(28, "28101", "Autorizar", "Wms", "Ppal", 2, "", "281", 0, 1, "icon-primitive-dot");
+				//script += GestionPermisoBD(28, "281011", "Gestionar Documento", "Wms", "Ppal", 2, "", "28101", 0, 1, "icon-primitive-dot", "WmsGestionarDocumento");
 
-				script += GestionPermisoBD(28, "28102", "Recepción", "Wms", "Ppal", 2, "", "281", 0, 1, "icon-primitive-dot");
-				script += GestionPermisoBD(28, "281021", "OrdenDeCompra", "Wms", "Ppal", 2, "", "28102", 0, 1, "icon-primitive-dot", "WmsOrdenDeCompra");
-				script += GestionPermisoBD(28, "281022", "Ubicar", "Wms", "Ppal", 2, "", "28102", 0, 1, "icon-primitive-dot", "WmsUbicar");
+				//script += GestionPermisoBD(28, "28102", "Recepción", "Wms", "Ppal", 2, "", "281", 0, 1, "icon-primitive-dot");
+				//script += GestionPermisoBD(28, "281021", "Orden De Compra", "Wms", "Ppal", 2, "", "28102", 0, 1, "icon-primitive-dot", "WmsOrdenDeCompra");
+				//script += GestionPermisoBD(28, "281022", "Ubicar", "Wms", "Ppal", 2, "", "28102", 0, 1, "icon-primitive-dot", "WmsUbicar");
 
-				script += GestionPermisoBD(28, "28103", "Alistamiento", "Wms", "Ppal", 2, "", "281", 0, 1, "icon-primitive-dot");
-				script += GestionPermisoBD(28, "281031", "Pedidos", "Wms", "Ppal", 2, "", "28103", 0, 1, "icon-primitive-dot", "WmsPedidos");
-				script += GestionPermisoBD(28, "281032", "Picking", "Wms", "Ppal", 2, "", "28103", 0, 1, "icon-primitive-dot", "WmsPicking");
+				script += GestionPermisoBD(28, "28103", "Gestión de Pedidos", "WmsGestionPedidos", "Ppal", 2, "", "281", 0, 1, "icon-primitive-dot");
+				script += GestionPermisoBD(28, "281031", "Pedidos", "WmsPedidos", "Ppal", 2, "", "28103", 0, 1, "icon-primitive-dot", "WmsPedidos");
+				script += GestionPermisoBD(28, "281032", "Picking", "WmsPicking", "Ppal", 2, "", "28103", 0, 1, "icon-primitive-dot", "WmsPicking");
 
 				script += GestionPermisoBD(28, "28500", "Reportes", "Reportes", "Ppal", 1, "", "28", 0, 1, "icon-primitive-dot");
 				script += GestionPermisoBD(28, "285002", "Movimientos", "Reportes", "Ppal", 1, "", "28500", 0, 1, "icon-primitive-dot");
