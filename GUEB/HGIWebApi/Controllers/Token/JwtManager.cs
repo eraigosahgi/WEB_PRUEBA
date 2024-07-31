@@ -456,6 +456,13 @@ namespace WebApi.Jwt
                                 opc_permisos_usuario = "2530512";
                                 break;
                             case 26:
+                                opc_permisos_usuario = "2640512";
+                                break;
+                            case 27:
+                                opc_permisos_usuario = "2710612";
+                                break;
+                            case 28:
+                                opc_permisos_usuario = "2310512";
                                 break;
                             default:
                                 break;
