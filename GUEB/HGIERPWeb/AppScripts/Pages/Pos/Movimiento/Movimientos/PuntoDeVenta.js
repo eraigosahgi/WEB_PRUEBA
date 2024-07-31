@@ -12774,7 +12774,7 @@ app.controller('PuntoDeVenta_F4LotesController', function PuntoDeVenta_F4LotesCo
 
             imagen_de_carga = false;
             SrvLotes.ObtenerExistencia(codigo_producto, Codigo).then(function (resp) {
-                if (resp == "no existe") {
+                if (resp == "no existe" || resp == "no asociado") {
                     $('#txtPuntoDeVenta_Detalle_Lote_cursor_' +documento_idControlProducto_PuntoVenta).focus();
                     LoadSwalConfirm('warning', 'Notificacion', 'Lote no existe, ¿Desea crearlo?', 'btn btn-warning', 'Aceptar', 'btn btn-light', 'Cancelar', AbrirModalLotepuntoVenta, Codigo);
                     $('#txtPuntoDeVenta_Detalle_Lote_cursor_' +documento_idControlProducto_PuntoVenta).val("")
@@ -12782,13 +12782,13 @@ app.controller('PuntoDeVenta_F4LotesController', function PuntoDeVenta_F4LotesCo
                     return false;
                 }
 
-                if (resp == "no asociado") {
-                    $('#txtPuntoDeVenta_Detalle_Lote_cursor_' +documento_idControlProducto_PuntoVenta).focus();
-                    DevExpress.ui.notify("Lote no asociado a este producto.", 'error', 3000);
-                    $('#txtPuntoDeVenta_Detalle_Lote_cursor_' +documento_idControlProducto_PuntoVenta).val("")
-                    imagen_de_carga = true;
-                    return false;
-                }
+                //if (resp == "no asociado") {
+                //    $('#txtPuntoDeVenta_Detalle_Lote_cursor_' +documento_idControlProducto_PuntoVenta).focus();
+                //    DevExpress.ui.notify("Lote no asociado a este producto.", 'error', 3000);
+                //    $('#txtPuntoDeVenta_Detalle_Lote_cursor_' +documento_idControlProducto_PuntoVenta).val("")
+                //    imagen_de_carga = true;
+                //    return false;
+                //}
 
                 if (resp == "asociado" && (configuracion_transaccion_puntoventa.det_origen_valor_unitario == 3)) {
                     imagen_de_carga = false;
@@ -13128,7 +13128,7 @@ app.controller('PuntoDeVenta_F4TallasController', function PuntoDeVenta_F4Tallas
 
             imagen_de_carga = false;
             SrvLotes.ObtenerExistenciaTalla(codigo_producto, codigo_lote, Codigo).then(function (resp) {
-                if (resp == "no existe") {
+                if (resp == "no existe" || resp == "no asociado") {
                     $('#txtPuntoDeVenta_Detalle_Talla_cursor_' + documento_idControlProducto_PuntoVenta).focus();
                     DevExpress.ui.notify("Talla no existe.", 'error', 3000);
                     $('#txtPuntoDeVenta_Detalle_Talla_cursor_' + documento_idControlProducto_PuntoVenta).val("")
@@ -13136,13 +13136,13 @@ app.controller('PuntoDeVenta_F4TallasController', function PuntoDeVenta_F4Tallas
                     return false;
                 }
 
-                if (resp == "no asociado") {
-                    $('#txtPuntoDeVenta_Detalle_Talla_cursor_' + documento_idControlProducto_PuntoVenta).focus();
-                    DevExpress.ui.notify("Talla no asociada.", 'error', 3000);
-                    $('#txtPuntoDeVenta_Detalle_Talla_cursor_' + documento_idControlProducto_PuntoVenta).val("")
-                    imagen_de_carga = true;
-                    return false;
-                }
+                //if (resp == "no asociado") {
+                //    $('#txtPuntoDeVenta_Detalle_Talla_cursor_' + documento_idControlProducto_PuntoVenta).focus();
+                //    DevExpress.ui.notify("Talla no asociada.", 'error', 3000);
+                //    $('#txtPuntoDeVenta_Detalle_Talla_cursor_' + documento_idControlProducto_PuntoVenta).val("")
+                //    imagen_de_carga = true;
+                //    return false;
+                //}
 
                 if (resp == "asociado" && (configuracion_transaccion_puntoventa.det_origen_valor_unitario == 3)) {
                     imagen_de_carga = false;
@@ -13372,7 +13372,7 @@ app.controller('PuntoDeVenta_F4ColoresController', function PuntoDeVenta_F4Color
 
             imagen_de_carga = false;
             SrvLotes.ObtenerExistenciaColor(codigo_producto, codigo_lote, codigo_talla, Codigo).then(function (resp) {
-                if (resp == "no existe") {
+                if (resp == "no existe" || resp == "no asociado") {
                     $('#txtPuntoDeVenta_Detalle_Color_cursor_' + documento_idControlProducto_PuntoVenta).focus();
                     DevExpress.ui.notify("Color no existe.", 'error', 3000);
                     $('#txtPuntoDeVenta_Detalle_Color_cursor_' + documento_idControlProducto_PuntoVenta).val("")
@@ -13380,13 +13380,13 @@ app.controller('PuntoDeVenta_F4ColoresController', function PuntoDeVenta_F4Color
                     return false;
                 }
 
-                if (resp == "no asociado") {
-                    $('#txtPuntoDeVenta_Detalle_Color_cursor_' + documento_idControlProducto_PuntoVenta).focus();
-                    DevExpress.ui.notify("Color no asociado.", 'error', 3000);
-                    $('#txtPuntoDeVenta_Detalle_Color_cursor_' + documento_idControlProducto_PuntoVenta).val("")
-                    imagen_de_carga = true;
-                    return false;
-                }
+                //if (resp == "no asociado") {
+                //    $('#txtPuntoDeVenta_Detalle_Color_cursor_' + documento_idControlProducto_PuntoVenta).focus();
+                //    DevExpress.ui.notify("Color no asociado.", 'error', 3000);
+                //    $('#txtPuntoDeVenta_Detalle_Color_cursor_' + documento_idControlProducto_PuntoVenta).val("")
+                //    imagen_de_carga = true;
+                //    return false;
+                //}
 
                 if (resp == "asociado" && (configuracion_transaccion_puntoventa.det_origen_valor_unitario == 3)) {
                     imagen_de_carga = false;
