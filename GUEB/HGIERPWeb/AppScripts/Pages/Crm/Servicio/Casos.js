@@ -1659,7 +1659,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                                     var datos = prioridadesData.find(prioridad => prioridad.IntIdCodigo == prioridadCaso);
 
                                     let colorBgPrioridad = datos.IntColor;
-                                    
+
                                     let txtColor = "#383838";
                                     let txtPrioridad = "Prioridad: " + datos.StrDescripcion;
 
@@ -2084,7 +2084,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
 });
 
 // Controlador de gestión de casos
-app.controller('GestionCasosController', function GestionCasosController($scope, $rootScope, $location, SrvListaGenerica, SrvCasos, SrvEstados, SrvEmpresas, SrvReferencias, SrvDetalleEventos, SrvPrioridadesEventos) {
+app.controller('GestionCasosController', function GestionCasosController($scope, $rootScope, $location, SrvListaGenerica, SrvCasos, SrvEstados, SrvEmpresas, SrvReferencias, SrvDetalleEventos, SrvPrioridadesEventos, SrvGestionDocumentos) {
 
     var Valores_Defecto = JSON.parse(sessionStorage.getItem("Valores_Defecto"));
     var NitEmpresa = JSON.parse(sessionStorage.getItem("NitEmpresa"));
@@ -2219,7 +2219,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
 
         // Actualizar etiquetas campos fechas
         // Fecha 1
-        if (empresaActual.StrDesFecha1) {          
+        if (empresaActual.StrDesFecha1) {
             $("#CasosGestion_Fecha1").dxDateBox("instance").option("label", empresaActual.StrDesFecha1);
         }
         // Fecha 2
@@ -3898,7 +3898,9 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
             Set_Eventos_IntSatisfaccion(data.IntSatisfaccion, casoEstaCerrado);
 
             CargarDetalleEvento(Datos_Casos_IntIdEvento, false);
+            CargarEventosArchivos(Datos_Casos_IntIdEvento, data.StrTercero);
             CargarEventosRelacionados(Datos_Casos_IntIdEvento);
+
 
             $("#CasosGestion_Perfiles").dxSelectBox({ disabled: casoEstaCerrado });
 
@@ -3993,6 +3995,254 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
         $('.validation-summary-errors').remove();
     }
 
+    //Cargar Eventos Archivos
+    function CargarEventosArchivos(Codigo_Evento, Evento_Tercero) {
+
+        gridEventosArchivos = $("#gridEventos_Archivos").dxDataGrid({
+            dataSource: DevExpress.data.AspNet.createStore({
+                key: 'IdSeguridad',
+                loadUrl: sessionStorage.getItem("RutaServicios") + '/api/GestionDocumentos/ConsultarNew?evento=' + Codigo_Evento + '&tercero=' + Evento_Tercero,
+                insertUrl: sessionStorage.getItem("RutaServicios") + 'api/GestionDocumentos/InsertarNew?evento=' + Codigo_Evento + '&tercero=' + Evento_Tercero,
+                updateUrl: sessionStorage.getItem("RutaServicios") + 'api/GestionDocumentos/ActualizarNew?evento=' + Codigo_Evento + '&tercero=' + Evento_Tercero,
+                deleteUrl: sessionStorage.getItem("RutaServicios") + 'api/GestionDocumentos/EliminarNew?evento=' + Codigo_Evento + '&tercero=' + Evento_Tercero,
+                onBeforeSend(method, ajaxOptions) {
+                    ajaxOptions.headers = { 'Authorization': 'Bearer ' + sessionStorage.getItem("Token") }
+                },
+            }),
+            editing: {
+                refreshMode: 'reshape',
+                mode: 'popup',
+                useIcons: true,
+                allowUpdating: true,
+                allowAdding: true,
+                allowDeleting: true,
+                popup: {
+                    width: 360,
+                    height: 382,
+                },
+                form: {
+                    items: [
+                    {
+                        itemType: 'group',
+                        colCount: 1,
+                        colSpan: 2,
+                        items: [
+                            {
+                                dataField: 'StrDocumento',
+                                validationRules: [{ type: 'required' }],
+                            },
+                            {
+                                dataField: 'DatFecha',
+                                validationRules: [{ type: 'required' }],
+                            },
+                            {
+                                dataField: 'StrTipoDoc',
+                                validationRules: [{ type: 'required' }],
+                            },
+                            {
+                                dataField: 'StrClaseDoc',
+                                validationRules: [{ type: 'required' }],
+                            },
+                            {
+                                dataField: 'StrArchivo',
+                                editorType: 'dxFileUploader',
+                                validationRules: [{
+                                    type: 'required',
+                                    validationMessagePosition: 'right'
+                                }],
+                                label: {
+                                    visible: false
+                                },
+                            },
+                            {
+                                dataField: 'IdSeguridad',
+                                cssClass: 'hidden-field'
+                            },
+                        ],
+                    }],
+                },
+            },
+            rowAlternationEnabled: true,
+            showRowLines: true,
+            showColumnLines: true,
+            showBorders: true,
+            focusedRowEnabled: false,
+            remoteOperations: true,
+            allowColumnResizing: true,
+            key: "IdSeguridad",
+            filterRow: {
+                visible: false,
+                applyFilter: "auto",
+            },
+            headerFilter: {
+                visible: true
+            },
+            onEditorPreparing: function (e) {
+                if (e.parentType === 'dataRow' && e.dataField === "IdSeguridad") {
+                    if (!e.row.isNewRow) {
+                        SrvGestionDocumentos.ObtenerSeguridad(e.value).then(function (resp) {
+                            setTimeout(function () {
+                                var imageData = new Uint8Array([]);
+                                var blob = new Blob([imageData], { type: resp.tipoArchivo });
+                                var simulatedFile = new File([blob], resp.StrArchivo);
+
+                                $('#file_uploader').dxFileUploader('instance').option('value', [simulatedFile]);
+                            }, 500);
+                        })
+
+
+                    }
+                }
+
+            },
+            onRowInserting: function (e) {
+                console.log(e)
+                var file = $('#file_uploader').dxFileUploader('instance').option().value;
+                e.data.NombreArchivo = file[0].name;
+            },
+            onRowUpdating: function (e) {
+                var file = $('#file_uploader').dxFileUploader('instance').option().value;
+                e.newData.NombreArchivo = file[0].name;
+                e.newData = $.extend({}, e.oldData, e.newData);
+            },
+            // Insertar
+            onRowInserted: function (e) {
+                DevExpress.ui.notify("Registro guardado", 'success', 3000);
+            },
+            //Actualizar
+            onRowUpdated: function (e) {
+                DevExpress.ui.notify("Registro actualizado", 'success', 3000);
+            },
+            //Eliminar
+            onRowRemoved: function (e) {
+                DevExpress.ui.notify("Registro eliminado con éxito", 'success', 3000);
+            },
+            onInitNewRow: function (e) {
+                e.data.DatFecha = new Date();
+            },
+            onToolbarPreparing: function (e) {
+                var dataGrid = e.component;
+
+                e.toolbarOptions.items.unshift({
+                    location: "after",
+                    widget: "dxButton",
+                    options: {
+                        icon: "refresh", elementAttr: { title: "Actualizar" },
+                        onClick: function () {
+                            $("#gridEventos_Archivos").dxDataGrid("instance").refresh();
+                        }
+                    }
+                })
+            },
+            paging: {
+                pageSize: 20
+            },
+            pager: {
+                showPageSizeSelector: false,
+                showInfo: false
+            },
+            selection: {
+                mode: 'single',
+            },
+            columns: [
+                {
+                    caption: 'Descripción',
+                    dataField: 'StrDocumento',
+                },
+                {
+                    caption: 'Fecha',
+                    dataField: 'DatFecha',
+                    dataType: 'date',
+                    format: "yyyy-MM-dd",
+                    width: 150
+                },
+                {
+                    caption: 'Tipo',
+                    dataField: 'StrTipoDoc',
+                    width: 250,
+                    lookup: {
+                        dataSource: DevExpress.data.AspNet.createStore({
+                            key: 'StrIdTipoDoc',
+                            loadUrl: `${sessionStorage.getItem("RutaServicios")}api/TiposDoc/ConsultarNew?valida_permiso=false`,
+                            onBeforeSend(method, ajaxOptions) {
+                                ajaxOptions.headers = {
+                                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                };
+                            },
+                        }),
+                        valueExpr: 'StrIdTipoDoc',
+                        displayExpr: 'StrDescripcion',
+                    }
+                },
+                {
+                    caption: 'Clase',
+                    dataField: 'StrClaseDoc',
+                    width: 250,
+                    lookup: {
+                        dataSource: DevExpress.data.AspNet.createStore({
+                            key: 'StrIdClaseDoc',
+                            loadUrl: `${sessionStorage.getItem("RutaServicios")}api/ClasesDoc/ConsultarNew?valida_permiso=false`,
+                            onBeforeSend(method, ajaxOptions) {
+                                ajaxOptions.headers = {
+                                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                };
+                            },
+                        }),
+                        valueExpr: 'StrIdClaseDoc',
+                        displayExpr: 'StrDescripcion',
+                    }
+                },
+                {
+                    caption: 'Archivo',
+                    dataField: 'StrArchivo',
+                    width: 'auto',
+                    cellTemplate(container, options) {
+
+                        $('<div><a href="' + options.value + '" target="_blank" title="Haz clic para ver el archivo">' + options.data.StrArchivo + '</a>')
+                            .appendTo(container);
+                    },
+                    editCellTemplate: function (cellElement, cellInfo) {
+
+                        return $('<div id="file_uploader"></div>').dxFileUploader({
+                            multiple: false,
+                            accept: '*',
+                            labelText: '',
+                            accessKey: "StrArchivo",
+                            uploadMode: 'form',
+                            maxFileSize: 2000000,
+                            uploadedMessage: "Archivo cargado exitosamente.",
+                            invalidFileExtensionMessage: "Tipo de archivo no permitido.",
+                            invalidMaxFileSizeMessage: "El archivo supera el máximo peso permitido.",
+                            validationRules: [{
+                                type: 'required',
+                                validationMessagePosition: 'right'
+                            }],
+                            onValueChanged: function (e) {
+
+                                var files = e.value;
+
+                                if (files.length > 0) {
+                                    nombre_archivo = files[0].name;
+                                    var reader = new FileReader();
+
+                                    reader.onloadend = function () {
+                                        cellInfo.setValue(reader.result);
+                                    }
+
+                                    reader.readAsDataURL(files[0]);
+                                }
+                            },
+                        }).appendTo(cellElement);
+                    }
+                },
+                {
+                    caption: 'IdSeguridad',
+                    dataField: 'IdSeguridad',
+                    visible: false
+                },
+            ],
+        }).dxDataGrid('instance');
+    };
 
     //Cargar Eventos Relacionados
     function CargarEventosRelacionados(Codigo_Evento) {
@@ -4115,6 +4365,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
             ],
         }).dxDataGrid('instance');
     };
+
     // Botón Cancelar
     $("#CasosGestion_BtnCerrar").dxButton({
         tabIndex: codpermiso_Casos + '44',
@@ -4235,7 +4486,7 @@ function Set_Eventos_IntSatisfaccion(IntSatisfaccion_Eventos, deshabilitado) {
     $('#CasosGestion_Satisfaccion').dxCheckBox({ value: IntSatisfaccion_Eventos, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
-function Set_Eventos_StrParametro4(StrParametro4_Eventos, deshabilitado){
+function Set_Eventos_StrParametro4(StrParametro4_Eventos, deshabilitado) {
     $('#CasosGestion_StrParametro4').dxLookup({ value: StrParametro4_Eventos, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
@@ -4341,7 +4592,7 @@ function CasosIrAGestion() {
     $("#Casos_Tabs_General_link").addClass("active");
     $("#Casos_Tabs_General_link").click();
 
-    $("#Casos_Tabs_Archivos_link").hide();
+    //$("#Casos_Tabs_Archivos_link").hide();
     $("#Casos_Tabs_Archivos_link").removeClass("active");
 
     //$("#Casos_Tabs_Casos_link").hide();

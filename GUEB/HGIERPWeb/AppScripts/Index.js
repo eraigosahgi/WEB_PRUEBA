@@ -887,7 +887,25 @@ app.controller("indexController", function ($http, $scope, $routeParams, $compil
             $routeParams.reporte = 2650041;
 		        PageInfo = { templateUrl: "../Pages/General/Reportes/Reportes.html", tituloPagina: "Reportes", rutaPagina: "Reportes" };
 				//PageInfo = { templateUrl: "../Pages/General/Reportes/POS/POSRSeguridad.html", tituloPagina: "Reportes Seguridad", rutaPagina: "Reportes Seguridad" };
-				break;
+		        break;
+
+		    //REPORTES CRM
+		    case "CRMRServicios":
+		        $routeParams.reporte = 2750011;
+		        PageInfo = { templateUrl: "../Pages/General/Reportes/Reportes.html", tituloPagina: "Reportes", rutaPagina: "Reportes" };
+		        break;
+
+		    case "CRMRGestionComercial":
+		        $routeParams.reporte = 2750012;
+		        PageInfo = { templateUrl: "../Pages/General/Reportes/Reportes.html", tituloPagina: "Reportes", rutaPagina: "Reportes" };
+		        break;
+
+            //REPORTES WMS
+		    case "WMSRPedidos":
+		        $routeParams.reporte = 2850021;
+		        PageInfo = { templateUrl: "../Pages/General/Reportes/Reportes.html", tituloPagina: "Reportes", rutaPagina: "Reportes" };
+		        break;
+
 			case "ReportesConsulta":
 				PageInfo = { templateUrl: "../Pages/General/Reportes/ReportesConsulta.html", tituloPagina: "Maestro de Reportes", rutaPagina: "Reportes" };
 				break;

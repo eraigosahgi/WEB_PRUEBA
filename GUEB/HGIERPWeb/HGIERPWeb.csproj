@@ -450,6 +450,7 @@
     <Content Include="AppScripts\Services\Crm\Servicio\SrvCasos.js" />
     <Content Include="AppScripts\Services\Crm\Servicio\SrvCitas.js" />
     <Content Include="AppScripts\Services\Crm\Servicio\SrvDetalleEventos.js" />
+    <Content Include="AppScripts\Services\Crm\Servicio\SrvGestionDocumentos.js" />
     <Content Include="AppScripts\Services\Crm\Servicio\SrvPrioridadesEventos.js" />
     <Content Include="AppScripts\Services\Crm\Servicio\SrvReferenciasTercero.js" />
     <Content Include="AppScripts\Services\Ecommerce\SrvDireccionesComprador.js" />
