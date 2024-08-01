@@ -10,8 +10,8 @@ namespace HGIDataMigraciones
 	public class Version20243100
 	{
 		/// <summary>
-		/// Script versión 2024.1
-		/// Código Versión: 20241100
+		/// Script versión 2024.3
+		/// Código Versión: 20243100
 		/// </summary>
 		/// <returns></returns>
 		public static string GetScript_20243100(ObjAutenticacion auth)
@@ -112,5 +112,39 @@ namespace HGIDataMigraciones
 
 			return sql;
 		}
+
+		/// <summary>
+		/// Script versión 2024.3 Rev1
+		/// Código Versión: 20243101
+		/// </summary>
+		/// <returns></returns>
+		public static string GetScript_20243101(ObjAutenticacion auth)
+		{
+			string sql = @"
+				/**************************************** VERSIÓN 2024.3 Rev1 ****************************************/
+
+				ALTER TABLE TblOpcXPerfil DISABLE TRIGGER ALL
+				DELETE FROM TblOpcXPerfil WHERE Aplicacion = 28
+				ALTER TABLE TblOpcXPerfil ENABLE TRIGGER ALL
+
+				ALTER TABLE TblOpcXUsuario DISABLE TRIGGER ALL
+				DELETE FROM TblOpcXUsuario WHERE Aplicacion = 28
+				ALTER TABLE TblOpcXUsuario ENABLE TRIGGER ALL
+
+				ALTER TABLE TblOpciones DISABLE TRIGGER ALL
+				DELETE FROM TblOpciones WHERE Aplicacion = 28
+				ALTER TABLE TblOpciones ENABLE TRIGGER ALL
+
+				/*Se Inahiblitan todos los trigger de la tabla*/
+				ALTER TABLE Tblopciones DISABLE TRIGGER ALL;"
+
+				+ GestionPermisos.PermisosHappgiWMS(auth)
+
+			+ @"/*Se Inahiblitan todos los trigger de la tabla*/
+				ALTER TABLE TblOpciones ENABLE TRIGGER ALL; ";
+
+			return sql;
+		}
+
 	}
 }
