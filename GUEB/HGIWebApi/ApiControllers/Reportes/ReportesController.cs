@@ -247,9 +247,9 @@ namespace HGIWebApi.ApiControllers.Reportes
             try
             {
 
-                ModeloAutenticacion auth = ObtenerModeloReportes();
+                ModeloAutenticacion autenticacion = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Actualizar, User);
 
-                Ctrl_Opciones _opciones = new Ctrl_Opciones(auth);
+                Ctrl_Opciones _opciones = new Ctrl_Opciones(autenticacion);
 
                 string padre;
 
@@ -270,6 +270,9 @@ namespace HGIWebApi.ApiControllers.Reportes
                     case "27":
                         padre = "27500";
                         break;
+                    case "28":
+                        padre = "28500";
+                        break;
                     default:
                         padre = "";
                         break;
@@ -277,7 +280,6 @@ namespace HGIWebApi.ApiControllers.Reportes
 
                 var grupos = _opciones.ConsultarXPadre(padre);
 
-                ModeloAutenticacion autenticacion = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Actualizar, User);
                 Ctrl_Permisos ctrl_permisos = new Ctrl_Permisos(autenticacion);
 
                 List<TblOpciones> grupos_permiso = new List<TblOpciones>();
@@ -323,13 +325,12 @@ namespace HGIWebApi.ApiControllers.Reportes
             try
             {
 
-                ModeloAutenticacion auth = ObtenerModeloReportes();
+                ModeloAutenticacion autenticacion = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Actualizar, User);
 
-                Ctrl_Opciones _opciones = new Ctrl_Opciones(auth);
+                Ctrl_Opciones _opciones = new Ctrl_Opciones(autenticacion);
 
                 var subgrupos = _opciones.ConsultarXPadre(grupo);
 
-                ModeloAutenticacion autenticacion = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Actualizar, User);
                 Ctrl_Permisos ctrl_permisos = new Ctrl_Permisos(autenticacion);
 
                 List<TblOpciones> subgrupos_permiso = new List<TblOpciones>();
