@@ -2777,7 +2777,7 @@ namespace HGIDataMigraciones
 
 				script += GestionPermisoBD(28, "28500", "Reportes", "Reportes", "Ppal", 1, "", "28", 0, 1, "icon-primitive-dot");
 				script += GestionPermisoBD(28, "285002", "Movimientos", "Reportes", "Ppal", 1, "", "28500", 0, 1, "icon-primitive-dot");
-				script += GestionPermisoBD(28, "2850021", "Pedidos", "Reportes", "Ppal", 1, "", "285002", 0, 1, "icon-primitive-dot", "ADRDocumentos");
+				script += GestionPermisoBD(28, "2850021", "Pedidos", "Reportes", "Ppal", 1, "", "285002", 0, 1, "icon-primitive-dot", "WMSRPedidos");
 
 				return script;
 			}
