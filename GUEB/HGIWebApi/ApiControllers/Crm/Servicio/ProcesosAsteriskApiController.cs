@@ -120,28 +120,8 @@ namespace HGIWebApi.ApiControllers.Crm.Servicio
 		/// <returns></returns>
 		[JwtAuthentication]
 		[HttpGet]
-		[Route("Api/Asterisk/ValidaContratoGet")]
+		[Route("Api/Asterisk/ValidaContrato")]
 		public HttpResponseMessage ValidaContratoGet(string tercero, string referencia, DateTime fecha)
-		{
-			try
-			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Consultar, User);
-
-				Ctrl_ProcesosAsterisk ctrl_asterisk = new Ctrl_ProcesosAsterisk(auth);
-				string respuesta = ctrl_asterisk.ValidaContrato(tercero, referencia, fecha);
-
-				return Request.CreateResponse(HttpStatusCode.OK, respuesta);
-			}
-			catch (Exception excepcion)
-			{
-				return Request.CreateResponse(HttpStatusCode.Unauthorized, excepcion.Message);
-			}
-		}
-
-		[JwtAuthentication]
-		[HttpPost]
-		[Route("Api/Asterisk/ValidaContratoPost")]
-		public HttpResponseMessage ValidaContratoPost(string tercero, string referencia, DateTime fecha)
 		{
 			try
 			{
