@@ -438,64 +438,64 @@ namespace WebApi.Jwt
                         respuesta_token.Notificacion = new Notificacion(NotificacionCodigo.VALIDACION, excepcion);
                     }
 
-                    //Validamos si la cantidad de usuarios conectados es mayor o igual a la cantidad de usuarios de la licencia.
-                    if (total_usuarios_conectados >= licencia_autenticacion.NumeroAccesos)
-                    {
-                        //Si el usuario tiene el permiso de asignar permisos, entonces le permitimos desconectar usuarios.(Se debe definir el permiso)
-                        string opc_permisos_usuario = string.Empty;
+                    ////Validamos si la cantidad de usuarios conectados es mayor o igual a la cantidad de usuarios de la licencia.
+                    //if (total_usuarios_conectados >= licencia_autenticacion.NumeroAccesos)
+                    //{
+                    //    //Si el usuario tiene el permiso de asignar permisos, entonces le permitimos desconectar usuarios.(Se debe definir el permiso)
+                    //    string opc_permisos_usuario = string.Empty;
 
-                        switch (Modulo)
-                        {
-                            case 23:
-                                opc_permisos_usuario = "2310512";
-                                break;
-                            case 24:
-                                opc_permisos_usuario = "2420512";
-                                break;
-                            case 25:
-                                opc_permisos_usuario = "2530512";
-                                break;
-                            case 26:
-                                opc_permisos_usuario = "2640512";
-                                break;
-                            case 27:
-                                opc_permisos_usuario = "2710612";
-                                break;
-                            case 28:
-                                opc_permisos_usuario = "2310512";
-                                break;
-                            default:
-                                break;
-                        }
+                    //    switch (Modulo)
+                    //    {
+                    //        case 23:
+                    //            opc_permisos_usuario = "2310512";
+                    //            break;
+                    //        case 24:
+                    //            opc_permisos_usuario = "2420512";
+                    //            break;
+                    //        case 25:
+                    //            opc_permisos_usuario = "2530512";
+                    //            break;
+                    //        case 26:
+                    //            opc_permisos_usuario = "2640512";
+                    //            break;
+                    //        case 27:
+                    //            opc_permisos_usuario = "2710612";
+                    //            break;
+                    //        case 28:
+                    //            opc_permisos_usuario = "2310512";
+                    //            break;
+                    //        default:
+                    //            break;
+                    //    }
 
-                        Ctrl_Permisos ctrl_permisos = new Ctrl_Permisos(authentication);
-                        PermisoUsuario permiso = ctrl_permisos.ConsultarPorUsuario(datos_usuarios.StrIdUsuario, opc_permisos_usuario).FirstOrDefault();
-                        //var permiso = datos_usuarios.TblOpcXUsuario.Where(x => x.Opcion == opc_permisos_usuario && x.Activado == true).FirstOrDefault();
-                        if (permiso != null)
-                        {
-                            if (permiso.Activado)
-                            {
-                                var result = new
-                                {
-                                    Mensaje = "No hay accesos disponibles",
-                                    respuesta_token,
-                                    Usuarios = numero_usuarios_conectados.Select(d => new
-                                    {
-                                        Codigo = d.StrIdUsuario,
-                                        Usuario = d.StrNombre
+                    //    Ctrl_Permisos ctrl_permisos = new Ctrl_Permisos(authentication);
+                    //    PermisoUsuario permiso = ctrl_permisos.ConsultarPorUsuario(datos_usuarios.StrIdUsuario, opc_permisos_usuario).FirstOrDefault();
+                    //    //var permiso = datos_usuarios.TblOpcXUsuario.Where(x => x.Opcion == opc_permisos_usuario && x.Activado == true).FirstOrDefault();
+                    //    if (permiso != null)
+                    //    {
+                    //        if (permiso.Activado)
+                    //        {
+                    //            var result = new
+                    //            {
+                    //                Mensaje = "No hay accesos disponibles",
+                    //                respuesta_token,
+                    //                Usuarios = numero_usuarios_conectados.Select(d => new
+                    //                {
+                    //                    Codigo = d.StrIdUsuario,
+                    //                    Usuario = d.StrNombre
 
-                                    })
-                                };
-                                //throw new ApplicationException(JsonConvert.SerializeObject(result));
+                    //                })
+                    //            };
+                    //            //throw new ApplicationException(JsonConvert.SerializeObject(result));
 
-                                respuesta_token.Notificacion = new Notificacion(NotificacionCodigo.ERROR_ACCESSO_NO_DISPONIBLE, new ApplicationException(JsonConvert.SerializeObject(result)));
-                            }
-                        }
-                        else
-                        {
-                            throw new ApplicationException("No hay accesos disponibles");
-                        }
-                    }
+                    //            respuesta_token.Notificacion = new Notificacion(NotificacionCodigo.ERROR_ACCESSO_NO_DISPONIBLE, new ApplicationException(JsonConvert.SerializeObject(result)));
+                    //        }
+                    //    }
+                    //    else
+                    //    {
+                    //        throw new ApplicationException("No hay accesos disponibles");
+                    //    }
+                    //}
 
                 }
                 else
