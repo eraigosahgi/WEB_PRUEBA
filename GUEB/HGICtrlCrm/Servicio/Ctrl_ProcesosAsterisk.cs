@@ -74,15 +74,15 @@ namespace HGICtrlCrm.Servicio
 		/// <param name="referencia"></param>
 		/// <param name="fecha"></param>
 		/// <returns></returns>
-		public int ContratosVigentesTercero(string tercero, string fecha)
+		public int ContratosVigentesTercero(string tercero, DateTime fecha)
 		{
 			try
 			{
-				DateTime fecha_1 = DateTime.ParseExact(fecha, "yyyyMMdd", null);
+				//DateTime fecha_1 = DateTime.ParseExact(fecha, "yyyyMMdd", null);
 
 				var datos = (from item in context.TblReferenciasTercero
 							 where item.StrTercero.Equals(tercero)
-							 && (item.DatFechaI <= fecha_1 && item.DatFechaF >= fecha_1)
+							 && (item.DatFechaI <= fecha && item.DatFechaF >= fecha)
 							 select item).Count();
 
 				return datos;
