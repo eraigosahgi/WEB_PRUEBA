@@ -100,6 +100,7 @@
     <Compile Include="Servicio\Ctrl_EventosRelacionados.cs" />
     <Compile Include="Servicio\Ctrl_GestionDocumentos.cs" />
     <Compile Include="Servicio\Ctrl_PrioridadesEventos.cs" />
+    <Compile Include="Servicio\Ctrl_ProcesosAsterisk.cs" />
     <Compile Include="Servicio\Ctrl_ProcesosCrm.cs" />
   </ItemGroup>
   <ItemGroup>
