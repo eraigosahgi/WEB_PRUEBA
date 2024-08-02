@@ -164,6 +164,26 @@ namespace HGIWebApi.ApiControllers.Crm.Servicio
 			}
 		}
 
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("Api/Asterisk/ConsultaCaso")]
+		public HttpResponseMessage ConsultaCaso()
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Consultar, User);
+
+				Ctrl_ProcesosAsterisk ctrl_asterisk = new Ctrl_ProcesosAsterisk(auth);
+				int respuesta = ctrl_asterisk.ConsultaCaso();
+
+				return Request.CreateResponse(HttpStatusCode.OK, respuesta);
+			}
+			catch (Exception excepcion)
+			{
+				return Request.CreateResponse(HttpStatusCode.Unauthorized, excepcion.Message);
+			}
+		}
+
 		/// <summary>
 		/// Registra las llamadas que no reciben servicio
 		/// </summary>

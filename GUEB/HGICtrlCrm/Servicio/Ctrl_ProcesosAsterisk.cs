@@ -68,11 +68,11 @@ namespace HGICtrlCrm.Servicio
 		}
 
 		/// <summary>
-		/// 
+		/// Cantidad de contratos vigentes de un tercero
 		/// </summary>
-		/// <param name="tercero"></param>
-		/// <param name="referencia"></param>
+		/// <param name="tercero">Identificación del tercero</param>
 		/// <param name="fecha"></param>
+		/// select Count(*) from tblreferenciasTercero where strTercero = '${ARG1}'  And DatFechaI <= '${ARG2}' And DatFechaF >= '${ARG2}'
 		/// <returns></returns>
 		public int ContratosVigentesTercero(string tercero, DateTime fecha)
 		{
@@ -148,7 +148,6 @@ namespace HGICtrlCrm.Servicio
 			}
 		}
 
-
 		/// <summary>
 		/// Cierra el caso
 		/// </summary>
@@ -169,6 +168,29 @@ namespace HGICtrlCrm.Servicio
 				string respuesta = Cl_Funciones.EjecutaInstruccion(script, 1, conexion_sql);
 
 				return respuesta;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
+		/// <summary>
+		/// 
+		/// </summary>
+		/// <param name="tercero"></param>
+		/// <param name="fecha"></param>
+		/// select Top 1 intidevento from tbleventos  order by intidevento desc
+		/// <returns></returns>
+		public int ConsultaCaso()
+		{
+			try
+			{
+				var datos = (from item in context.TblEventos
+							 orderby item.IntIdEvento descending
+							 select item).FirstOrDefault().IntIdEvento;
+
+				return datos;
 			}
 			catch (Exception exception)
 			{
