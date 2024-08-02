@@ -147,7 +147,7 @@ namespace HGIWebApi.ApiControllers.Crm.Servicio
 		[JwtAuthentication]
 		[HttpGet]
 		[Route("Api/Asterisk/ContratosVigentesTercero")]
-		public HttpResponseMessage ContratosVigentesTercero(string tercero, DateTime fecha)
+		public HttpResponseMessage ContratosVigentesTercero(string tercero, string fecha)
 		{
 			try
 			{
