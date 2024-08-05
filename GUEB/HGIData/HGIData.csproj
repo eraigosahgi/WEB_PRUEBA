@@ -1104,6 +1104,9 @@
     <Compile Include="Modelo\TblReportes.cs">
       <DependentUpon>ModeloDatos.tt</DependentUpon>
     </Compile>
+    <Compile Include="Modelo\TblReportesAplicacion.cs">
+      <DependentUpon>ModeloDatos.tt</DependentUpon>
+    </Compile>
     <Compile Include="Modelo\TblReportesCampos.cs">
       <DependentUpon>ModeloDatos.tt</DependentUpon>
     </Compile>

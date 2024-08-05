@@ -17,6 +17,7 @@ namespace HGICtrlCrm.Servicio
 		public Ctrl_ProcesosAsterisk(ModeloAutenticacion autenticacion) : base(autenticacion) { }
 		#endregion
 
+		#region Consultas
 
 		/// <summary>
 		/// Valida si un Tercero Existe
@@ -94,6 +95,58 @@ namespace HGICtrlCrm.Servicio
 		}
 
 		/// <summary>
+		/// Consulta el ultimo Número de Caso
+		/// </summary>
+		/// <param name="tercero"></param>
+		/// <param name="fecha"></param>
+		/// select Top 1 intidevento from tbleventos  order by intidevento desc
+		/// <returns></returns>
+		public int ConsultaCaso()
+		{
+			try
+			{
+				var datos = (from item in context.TblEventos
+							 orderby item.IntIdEvento descending
+							 select item).FirstOrDefault().IntIdEvento;
+
+				return datos;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
+		/// <summary>
+		/// Obtiene los minutos consumidos por una linea
+		/// </summary>
+		/// <param name="calldate"></param>
+		/// <param name="dstchannel"></param>
+		/// SELECT sum(minutos) from Cdr WHERE calldate >= ('${ARG1}')  And dcontext = 'salientes' and LEFT(dstchannel,12) = '${ARG2}'
+		/// <returns></returns>
+		public int ConsumoMinutosLinea(DateTime calldate, string dstchannel)
+		{
+			try
+			{
+				var datos = (from item in context.cdr
+							 where item.calldate >= calldate
+							 && item.dcontext.Equals("salientes")
+							 && item.dstchannel.StartsWith(dstchannel)
+							 select item).ToList().Sum(x => x.minutos);
+
+				return datos;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
+		#endregion
+
+		#region Registro
+
+		/// <summary>
 		/// Registra las llamadas que no reciben servicio
 		/// </summary>
 		/// <param name="fecha"></param>
@@ -149,6 +202,58 @@ namespace HGICtrlCrm.Servicio
 		}
 
 		/// <summary>
+		/// Registra el Numero de telefono nuevo de un tercero
+		/// </summary>
+		/// <param name="tercero"></param>
+		/// <param name="telefono"></param>
+		/// Insert Into TblTelefonos(StrTercero,StrTelefono)  Select '${ARG1}','${ARG2}'
+		/// <returns></returns>
+		public string RegistroTelefono(string tercero, string telefono)
+		{
+			try
+			{
+				string script = "INSERT INTO TblTelefonos(StrTercero,StrTelefono) VALUES('" + tercero + "', '" + telefono + "')";
+
+				string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(this.autenticacion.BD_Servidor, this.autenticacion.BD_Nombre, 1, this.autenticacion.BD_Usuario, this.autenticacion.BD_Clave, 1, "asterisk");
+				string respuesta = Cl_Funciones.EjecutaInstruccion(script, 1, conexion_sql);
+
+				return respuesta;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
+		/// <summary>
+		/// Crea la llamada del caso
+		/// </summary>
+		/// <param name="llamada"></param>
+		/// <param name="evento"></param>
+		/// Insert Into TblEventosLlamada(StrLlamada,IntEvento)  Select '${ARG1}',${ARG2}
+		/// <returns></returns>
+		public string RegistroLlamada(string llamada, int evento)
+		{
+			try
+			{
+				string script = "INSERT INTO TblEventosLlamada(StrLlamada,IntEvento) VALUES('" + llamada + "', " + evento + ")";
+
+				string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(this.autenticacion.BD_Servidor, this.autenticacion.BD_Nombre, 1, this.autenticacion.BD_Usuario, this.autenticacion.BD_Clave, 1, "asterisk");
+				string respuesta = Cl_Funciones.EjecutaInstruccion(script, 1, conexion_sql);
+
+				return respuesta;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
+		#endregion
+
+		#region Actualizaciones
+
+		/// <summary>
 		/// Cierra el caso
 		/// </summary>
 		/// <param name="evento"></param>
@@ -175,27 +280,29 @@ namespace HGICtrlCrm.Servicio
 			}
 		}
 
+
 		/// <summary>
-		/// 
+		/// Actualiza los minutos del CDR
 		/// </summary>
-		/// <param name="tercero"></param>
-		/// <param name="fecha"></param>
-		/// select Top 1 intidevento from tbleventos  order by intidevento desc
+		/// update cdr set minutos = (billsec / 60) + 1 where dcontext = 'salientes' and billsec > 0 And minutos = 0
 		/// <returns></returns>
-		public int ConsultaCaso()
+		public string ActualizaMinutosCdr()
 		{
 			try
 			{
-				var datos = (from item in context.TblEventos
-							 orderby item.IntIdEvento descending
-							 select item).FirstOrDefault().IntIdEvento;
+				string script = "UPDATE cdr SET minutos= (billsec / 60) + 1 WHERE dcontext = 'salientes' and billsec > 0 And minutos = 0";
 
-				return datos;
+				string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(this.autenticacion.BD_Servidor, this.autenticacion.BD_Nombre, 1, this.autenticacion.BD_Usuario, this.autenticacion.BD_Clave, 1, "asterisk");
+				string respuesta = Cl_Funciones.EjecutaInstruccion(script, 1, conexion_sql);
+
+				return respuesta;
 			}
 			catch (Exception exception)
 			{
 				throw new ApplicationException(exception.Message, exception.InnerException);
 			}
 		}
+		#endregion
+
 	}
 }

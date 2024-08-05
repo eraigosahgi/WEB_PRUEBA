@@ -30,5 +30,6 @@ namespace HGIData.Modelo
         public string accountcode { get; set; }
         public string userfield { get; set; }
         public string uniqueid { get; set; }
+        public int minutos { get; set; }
     }
 }

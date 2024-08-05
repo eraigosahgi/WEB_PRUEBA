@@ -14,6 +14,12 @@ namespace HGIData.Modelo
     
     public partial class TblReportes
     {
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
+        public TblReportes()
+        {
+            this.TblReportesAplicacion = new HashSet<TblReportesAplicacion>();
+        }
+    
         public string StrIdReporte { get; set; }
         public string StrDescripcion { get; set; }
         public string StrReporte { get; set; }
@@ -24,5 +30,9 @@ namespace HGIData.Modelo
         public string StrGrupo { get; set; }
         public string StrSubGrupo { get; set; }
         public Nullable<int> IntEdicion { get; set; }
+        public int IdProceso { get; set; }
+    
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<TblReportesAplicacion> TblReportesAplicacion { get; set; }
     }
 }

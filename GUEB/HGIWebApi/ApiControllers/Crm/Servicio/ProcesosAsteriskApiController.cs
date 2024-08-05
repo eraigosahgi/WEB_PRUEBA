@@ -28,15 +28,15 @@ namespace HGIWebApi.ApiControllers.Crm.Servicio
 			{
 				RespuestaLicenciaHappgi respuesta_licenciamiento = new RespuestaLicenciaHappgi();
 
-				string bd_servidor = "192.168.0.251\\HGINET";
+				/*string bd_servidor = "192.168.0.251\\HGINET";
 				string bd_usuario = "Hgi";
 				string bd_clave = "Hgi";
-				string bd_nombre = "HGI";
+				string bd_nombre = "HGI";*/
 
-				/*string bd_servidor = "DESAQA-PC\\SQL2014";
+				string bd_servidor = "DESAQA-PC\\SQL2014";
 				string bd_usuario = "Hgi";
 				string bd_clave = "Hgi";
-				string bd_nombre = "qa_hgi";*/
+				string bd_nombre = "qa_hgi";
 
 				InformacionServidor InfoServidor = new InformacionServidor();
 				InfoServidor.Servidor = bd_servidor;
@@ -84,7 +84,7 @@ namespace HGIWebApi.ApiControllers.Crm.Servicio
 		
 		#endregion
 
-		#region Validaciones
+		#region Consultas
 
 		/// <summary>
 		/// Valida si un Tercero Existe
@@ -121,7 +121,27 @@ namespace HGIWebApi.ApiControllers.Crm.Servicio
 		[JwtAuthentication]
 		[HttpGet]
 		[Route("Api/Asterisk/ValidaContrato")]
-		public HttpResponseMessage ValidaContratoGet(string tercero, string referencia, DateTime fecha)
+		public HttpResponseMessage ValidaContrato(string tercero, string referencia, DateTime fecha)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Consultar, User);
+
+				Ctrl_ProcesosAsterisk ctrl_asterisk = new Ctrl_ProcesosAsterisk(auth);
+				string respuesta = ctrl_asterisk.ValidaContrato(tercero, referencia, fecha);
+
+				return Request.CreateResponse(HttpStatusCode.OK, respuesta);
+			}
+			catch (Exception excepcion)
+			{
+				return Request.CreateResponse(HttpStatusCode.Unauthorized, excepcion.Message);
+			}
+		}
+
+		[JwtAuthentication]
+		[HttpPost]
+		[Route("Api/Asterisk/ValidaContratoTercero")]
+		public HttpResponseMessage ValidaContratoTercero(string tercero, string referencia, DateTime fecha)
 		{
 			try
 			{
@@ -164,6 +184,10 @@ namespace HGIWebApi.ApiControllers.Crm.Servicio
 			}
 		}
 
+		/// <summary>
+		/// Consulta el ultimo Número de Caso
+		/// </summary>
+		/// <returns></returns>
 		[JwtAuthentication]
 		[HttpGet]
 		[Route("Api/Asterisk/ConsultaCaso")]
@@ -185,6 +209,36 @@ namespace HGIWebApi.ApiControllers.Crm.Servicio
 		}
 
 		/// <summary>
+		/// Obtiene los minutos consumidos por una linea
+		/// </summary>
+		/// <param name="calldate"></param>
+		/// <param name="dstchannel"></param>
+		/// <returns></returns>
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("Api/Asterisk/ConsumoMinutosLinea")]
+		public HttpResponseMessage ConsumoMinutosLinea(DateTime calldate, string dstchannel)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Consultar, User);
+
+				Ctrl_ProcesosAsterisk ctrl_asterisk = new Ctrl_ProcesosAsterisk(auth);
+				int respuesta = ctrl_asterisk.ConsumoMinutosLinea(calldate, dstchannel);
+
+				return Request.CreateResponse(HttpStatusCode.OK, respuesta);
+			}
+			catch (Exception excepcion)
+			{
+				return Request.CreateResponse(HttpStatusCode.Unauthorized, excepcion.Message);
+			}
+		}
+
+		#endregion
+
+		#region Registros
+
+		/// <summary>
 		/// Registra las llamadas que no reciben servicio
 		/// </summary>
 		/// <param name="fecha"></param>
@@ -199,7 +253,7 @@ namespace HGIWebApi.ApiControllers.Crm.Servicio
 		{
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Consultar, User);
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Insertar, User);
 
 				Ctrl_ProcesosAsterisk ctrl_asterisk = new Ctrl_ProcesosAsterisk(auth);
 				string respuesta = ctrl_asterisk.RegistroLlamadasSinServicio(fecha, tercero, referencia, tipo);
@@ -228,7 +282,7 @@ namespace HGIWebApi.ApiControllers.Crm.Servicio
 		{
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Consultar, User);
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Insertar, User);
 
 				Ctrl_ProcesosAsterisk ctrl_asterisk = new Ctrl_ProcesosAsterisk(auth);
 				string respuesta = ctrl_asterisk.RegistroCasoLlamada(evento, fecha, tercero, referencia, tipo_evento);
@@ -240,6 +294,62 @@ namespace HGIWebApi.ApiControllers.Crm.Servicio
 				return Request.CreateResponse(HttpStatusCode.Unauthorized, excepcion.Message);
 			}
 		}
+
+		/// <summary>
+		/// Registra el Numero de telefono nuevo de un tercero
+		/// </summary>
+		/// <param name="tercero"></param>
+		/// <param name="telefono"></param>
+		/// <returns></returns>
+		[JwtAuthentication]
+		[HttpPost]
+		[Route("Api/Asterisk/RegistroTelefono")]
+		public HttpResponseMessage RegistroTelefono(string tercero, string telefono)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Insertar, User);
+
+				Ctrl_ProcesosAsterisk ctrl_asterisk = new Ctrl_ProcesosAsterisk(auth);
+				string respuesta = ctrl_asterisk.RegistroTelefono(tercero, telefono);
+
+				return Request.CreateResponse(HttpStatusCode.OK, respuesta);
+			}
+			catch (Exception excepcion)
+			{
+				return Request.CreateResponse(HttpStatusCode.Unauthorized, excepcion.Message);
+			}
+		}
+
+		/// <summary>
+		/// Crea la llamada del caso
+		/// </summary>
+		/// <param name="llamada"></param>
+		/// <param name="evento"></param>
+		/// <returns></returns>
+		[JwtAuthentication]
+		[HttpPost]
+		[Route("Api/Asterisk/RegistroLlamada")]
+		public HttpResponseMessage RegistroLlamada(string llamada, int evento)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Insertar, User);
+
+				Ctrl_ProcesosAsterisk ctrl_asterisk = new Ctrl_ProcesosAsterisk(auth);
+				string respuesta = ctrl_asterisk.RegistroLlamada(llamada, evento);
+
+				return Request.CreateResponse(HttpStatusCode.OK, respuesta);
+			}
+			catch (Exception excepcion)
+			{
+				return Request.CreateResponse(HttpStatusCode.Unauthorized, excepcion.Message);
+			}
+		}
+
+		#endregion
+
+		#region Actualizaciones
 
 		/// <summary>
 		/// Cierra el caso
@@ -255,7 +365,7 @@ namespace HGIWebApi.ApiControllers.Crm.Servicio
 		{
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Consultar, User);
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Actualizar, User);
 
 				Ctrl_ProcesosAsterisk ctrl_asterisk = new Ctrl_ProcesosAsterisk(auth);
 				string respuesta = ctrl_asterisk.CierreCaso(evento, fecha_solucion, fecha_cierre);
@@ -268,6 +378,29 @@ namespace HGIWebApi.ApiControllers.Crm.Servicio
 			}
 		}
 
+		/// <summary>
+		/// Actualiza los minutos del CDR
+		/// </summary>
+		/// <returns></returns>
+		[JwtAuthentication]
+		[HttpPut]
+		[Route("Api/Asterisk/ActualizaMinutosCdr")]
+		public HttpResponseMessage ActualizaMinutosCdr()
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Actualizar, User);
+
+				Ctrl_ProcesosAsterisk ctrl_asterisk = new Ctrl_ProcesosAsterisk(auth);
+				string respuesta = ctrl_asterisk.ActualizaMinutosCdr();
+
+				return Request.CreateResponse(HttpStatusCode.OK, respuesta);
+			}
+			catch (Exception excepcion)
+			{
+				return Request.CreateResponse(HttpStatusCode.Unauthorized, excepcion.Message);
+			}
+		}
 
 		#endregion
 

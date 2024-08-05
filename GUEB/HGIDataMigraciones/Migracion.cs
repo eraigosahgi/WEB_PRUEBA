@@ -476,6 +476,16 @@ namespace HGIDataMigraciones
 				ProcesosGenerales.PermisosXPerfilAdmin(auth, 27, "01", true);
 				ProcesosGenerales.PermisosXPerfilAdmin(auth, 28, "01", true);
 			}
+
+			//Version 2024.3 Rev1 (20243101)
+			/*if (Version < 20243101)
+			{
+				string sql = Version20243100.GetScript_20243101(auth);
+				EjcutarMigracion(empresa_identificacion, sql, "20243101", conexion_sql, Version);
+
+				//INSERTA LOS PERMISOS DE HAPPGI / ERP WEB AL PERFIL 01 (ADMIN)
+				ProcesosGenerales.PermisosXPerfilAdmin(auth, 28, "01", true);
+			}*/
 		}
 
 		/// <summary>

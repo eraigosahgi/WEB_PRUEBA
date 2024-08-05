@@ -95,7 +95,7 @@ namespace HGIDataMigraciones
 
 
 				/********** CASO 774409 Actualización Permiso **********/
-				UPDATE Tblopciones
+				UPDATE TblOpciones
 				SET Descripcion = 'Liquidación de Costos'
 				Where IdOpcion = '10215'
 
@@ -123,6 +123,63 @@ namespace HGIDataMigraciones
 			string sql = @"
 				/**************************************** VERSIÓN 2024.3 Rev1 ****************************************/
 
+				/********** CASO 765141 Nuevo Campo **********/
+				ALTER TABLE TblOportunidades
+				ALTER COLUMN Nombre varchar(150);
+
+
+				/********** Nuevo Campo - Cdr (INTERNO HGI) **********/
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'minutos' AND TABLE_NAME = 'Cdr')
+				BEGIN
+					ALTER TABLE Cdr
+					ADD minutos int NOT NULL Default('0');
+				END
+
+
+				/********** Nuevo Campo - TblReportes **********/
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'IdProceso' AND TABLE_NAME = 'TblReportes')
+				BEGIN
+					ALTER TABLE TblReportes
+					ADD IdProceso int NOT NULL Default('0');
+				END
+
+
+				/********** Nueva Tabla - TblReportesAplicacion **********/
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.TABLES
+				WHERE TABLE_SCHEMA = 'dbo' AND TABLE_NAME = 'TblReportesAplicacion')
+				BEGIN
+					CREATE TABLE TblReportesAplicacion(
+						StrIdReporte nvarchar(3) NOT NULL,
+						Aplicacion int NOT NULL,
+						StrGrupo varchar(50) NOT NULL,
+						StrSubGrupo varchar(50) NOT NULL,
+						IntEdicion int NULL,
+						IdSeguridad uniqueidentifier NOT NULL,
+					 CONSTRAINT PK_TblReportesAplicacion PRIMARY KEY CLUSTERED 
+					(
+						StrIdReporte ASC,
+						Aplicacion ASC,
+						StrGrupo ASC,
+						StrSubGrupo ASC
+					)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY])
+					ON [PRIMARY]
+
+					ALTER TABLE TblReportesAplicacion ADD  CONSTRAINT DF_TblReportesAplicacion_Aplicacion  DEFAULT ((23)) FOR Aplicacion
+					ALTER TABLE TblReportesAplicacion ADD  CONSTRAINT DF_TblReportesAplicacion_StrGrupo  DEFAULT ('0') FOR StrGrupo
+					ALTER TABLE TblReportesAplicacion ADD  CONSTRAINT DF_TblReportesAplicacion_StrSubGrupo  DEFAULT ('0') FOR StrSubGrupo
+					ALTER TABLE TblReportesAplicacion ADD  CONSTRAINT DF_TblReportesAplicacion_IdSeguridad  DEFAULT (newid()) FOR IdSeguridad
+					ALTER TABLE TblReportesAplicacion  WITH CHECK ADD  CONSTRAINT FK_TblReportesAplicacion_TblReportes FOREIGN KEY(StrIdReporte)
+					REFERENCES TblReportes (StrIdReporte)
+					ALTER TABLE TblReportesAplicacion CHECK CONSTRAINT FK_TblReportesAplicacion_TblReportes
+				END
+
+
+				/********** Ajuste Permisos WMS WEB **********/
 				ALTER TABLE TblOpcXPerfil DISABLE TRIGGER ALL
 				DELETE FROM TblOpcXPerfil WHERE Aplicacion = 28
 				ALTER TABLE TblOpcXPerfil ENABLE TRIGGER ALL
