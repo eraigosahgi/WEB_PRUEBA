@@ -12,35 +12,11 @@ AlmacenReportesColumnas = new DevExpress.data.ArrayStore({
     data: Reportes_Columnas_Storage
 });
 
-// Lista de aplicativos
-const MaestroReportes_Aplicativos = [
-    {
-        Aplicacion: 23500,
-        Descripcion: 'Administrativo'
-    },
-    {
-        Aplicacion: 24500,
-        Descripcion: 'Contable'
-    },
-    {
-        Aplicacion: 25500,
-        Descripcion: 'Nómina'
-    },
-    {
-        Aplicacion: 26500,
-        Descripcion: 'POS'
-    },
-    {
-        Aplicacion: 27500,
-        Descripcion: 'CRM'
-    }
-];
-
-const filstrosFechas = [
+const filtrosFechas = [
     {
         ID: 0,
         DESCRIPCION: 'Fechas'
-        },
+    },
     {
         ID: 1,
         DESCRIPCION: 'Periodos'
@@ -168,7 +144,7 @@ app.controller('ConsultaReportesController', function ConsultaReportesController
                 columns: [
                     {
                         caption: "Gestión",
-                        width: "auto",
+                        width: 52,
                         showInColumnChooser: false,
                         cellTemplate: function (container, options) {
 
@@ -210,63 +186,19 @@ app.controller('ConsultaReportesController', function ConsultaReportesController
                         dataType: "string"
                     },
                     {
-                        dataField: "Aplicación",
-                        caption: "Aplicativo",
-                        dataType: "number",
-                        lookup: {
-                            dataSource: MaestroReportes_Aplicativos,
-                            displayExpr: 'Descripcion',
-                            valueExpr: 'Aplicacion',
-                        },
-                    },
-                    {
-                        dataField: "StrGrupo",
-                        caption: "Grupo",
-                        dataType: "string",
-                        lookup: {
-                            dataSource: DevExpress.data.AspNet.createStore({
-                                key: 'IdOpcion',
-                                loadUrl: sessionStorage.getItem("RutaServicios") + 'api/Opciones/Obtener',
-                                loadParams: { select: "['IdOpcion','Descripcion']" },
-                                onBeforeSend: function (method, ajaxOptions) {
-                                    ajaxOptions.headers = {
-                                        'Authorization': 'Bearer ' + sessionStorage.getItem("Token")
-                                    };
-                                }
-                            }),
-                            valueExpr: 'IdOpcion',
-                            displayExpr: 'Descripcion'
-                        },
-                    },
-                    {
-                        dataField: "StrSubGrupo",
-                        caption: "Subgrupo",
-                        dataType: "string",
-                        lookup: {
-                            dataSource: DevExpress.data.AspNet.createStore({
-                                key: 'IdOpcion',
-                                loadUrl: sessionStorage.getItem("RutaServicios") + 'api/Opciones/Obtener',
-                                loadParams: { select: "['IdOpcion','Descripcion']" },
-                                onBeforeSend: function (method, ajaxOptions) {
-                                    ajaxOptions.headers = {
-                                        'Authorization': 'Bearer ' + sessionStorage.getItem("Token")
-                                    };
-                                }
-                            }),
-                            valueExpr: 'IdOpcion',
-                            displayExpr: 'Descripcion'
-                        },
-                    },
-                    {
                         caption: "Tipo de filtro",
                         dataField: "IntTipoFiltro",
-                        dataType: "string",
                         lookup: {
-                            dataSource: filstrosFechas,
+                            dataSource: filtrosFechas,
                             displayExpr: 'DESCRIPCION',
                             valueExpr: 'ID',
                         },
                     },
+                    //{
+                    //    dataField: "IntEdicion",
+                    //    caption: "Edición",
+                    //    dataType: "number",
+                    //},
                     {
                         caption: "Activo",
                         dataField: "Activado",
@@ -306,12 +238,6 @@ app.controller('ConsultaReportesController', function ConsultaReportesController
     //Eliminar Reporte
     $rootScope.EliminarReporte = function (Reporte) {
         SrvReportes.Eliminar(Reporte).then(function (data) {
-            //AlmacenReportes.push([{
-            //    type: "remove",
-            //    key: Reporte
-            //}]);
-
-            //$("#gridReportes").dxDataGrid("instance").refresh();
             DevExpress.ui.notify("Registro eliminado con éxito", 'success', 3000);
             $rootScope.ObtenerReportes();
         });
@@ -349,124 +275,51 @@ app.controller('GestionReportesController', function GestionReportesController($
 	    validationGroup: ValidarGestionReportes
 	});
 
-    /**
-     * CAMPOS
-     */
-    // Aplicativo
-    $('#MaestroReportes_Aplicativo').dxLookup({
-        label: "Aplicativo",
-        dataSource: new DevExpress.data.DataSource({
-            store: MaestroReportes_Aplicativos,
-            key: 'Aplicacion',
-        }),
-        tabIndex: MaestroReportes_codigoPermiso,
-        title: 'Aplicativos',
-        accessKey: "ReportesAplicativo",
-        //items: Aplicativos,
-        cancelButtonText: "Cancelar",
-        showClearButton: true,
-        showPopupTitle: true,
-        dropDownOptions: {
-            hideOnOutsideClick: true,
-            showTitle: true,
+    // Lista de aplicativos
+    const MaestroReportes_Aplicativos = [
+        {
+            Aplicacion: 23,
+            Descripcion: 'Administrativo'
         },
-        placeholder: "Seleccionar aplicativo",
-        valueExpr: 'Aplicacion',
-        displayExpr: function (Aplicativo) {
-            return Aplicativo && +Aplicativo.Aplicacion + ' - ' + Aplicativo.Descripcion;
+        {
+            Aplicacion: 24,
+            Descripcion: 'Contable'
         },
-        onValueChanged: function (e) {
-            // Obtener valor del campo
-            let aplicativo = e.value;
-
-            // Limpiar campos y grid si el código del aplicativo está vacío
-            if (aplicativo == null || aplicativo == "") {
-                // Limpiar campos
-                $('#MaestroReportes_Grupo').dxLookup({ value: "" });
-
-                // Limpiar datagrid
-
-
-                return;
-            }
-
-            // Consultar grupos del aplicativo
-            consultarGrupoAplicativo(aplicativo, 'MaestroReportes_Grupo');
+        {
+            Aplicacion: 25,
+            Descripcion: 'Nómina'
         },
-    });
-
-    // Grupo
-    $('#MaestroReportes_Grupo').dxLookup({
-        label: "Grupo",
-        tabIndex: MaestroReportes_codigoPermiso + 1,
-        title: 'Grupos',
-        accessKey: "ReportesGrupo",
-        cancelButtonText: "Cancelar",
-        showClearButton: true,
-        showPopupTitle: true,
-        dropDownOptions: {
-            hideOnOutsideClick: true,
-            showTitle: true,
+        {
+            Aplicacion: 26,
+            Descripcion: 'POS'
         },
-        placeholder: "Seleccionar grupo",
-        valueExpr: 'IdOpcion',
-        displayExpr: function (grupo) {
-            return grupo && +grupo.IdOpcion + ' - ' + grupo.Descripcion;
+        {
+            Aplicacion: 27,
+            Descripcion: 'CRM'
         },
-        onValueChanged: function (e) {
-            // Obtener valor del campo
-            let grupo = e.value;
+        {
+            Aplicacion: 28,
+            Descripcion: 'WMS'
+        }
+    ];
 
-            // Limpiar campos y grid si el código del grupo está vacío
-            if (grupo == null || grupo == "") {
-                // Limpiar campos
-                $('#MaestroReportes_Subgrupo').dxLookup({ value: "" });
-
-                // Limpiar/deshabilitar datagrid
-
-
-                return;
-            }
-
-            // Consultar subgrupos
-            consultarGrupoAplicativo(grupo, 'MaestroReportes_Subgrupo');
-        },
-    });
-
-    // Subgrupo
-    $('#MaestroReportes_Subgrupo').dxLookup({
-        label: "Subgrupo",
-        tabIndex: MaestroReportes_codigoPermiso + 2,
-        title: 'Subgrupos',
-        accessKey: "ReportesGrupo",
-        cancelButtonText: "Cancelar",
-        showClearButton: true,
-        showPopupTitle: true,
-        dropDownOptions: {
-            hideOnOutsideClick: true,
-            showTitle: true,
-        },
-        placeholder: "Seleccionar subgrupo",
-        valueExpr: 'IdOpcion',
-        displayExpr: function (subgrupo) {
-            return subgrupo && +subgrupo.IdOpcion + ' - ' + subgrupo.Descripcion;
-        },
-        onValueChanged: function (e) {
-            // Obtener valor del campo
-            let subgrupo = e.value;
-
-            // Limpiar campos y grid si el código del grupo está vacío
-            if (subgrupo == null || subgrupo == "") {
-                // Limpiar campos
-
-
-                // Limpiar datagrid
-
-
-                return;
-            }
-        },
-    });
+    const Ediciones = [
+    {
+        ID: -1,
+        DESCRIPCION: 'Happgi Lite'
+    },
+    {
+        ID: 1,
+        DESCRIPCION: 'Happgi Plus'
+    },
+    {
+        ID: 2,
+        DESCRIPCION: 'ERP Web Estandar'
+    },
+    {
+        ID: 3,
+        DESCRIPCION: 'ERP Web Avanzada'
+    }]
 
     // Código
     $("#txtIdReporte").dxTextBox({
@@ -521,18 +374,36 @@ app.controller('GestionReportesController', function GestionReportesController($
     // Tipo de filtro
     $('#txtReporte_Tipo_Filtro').dxLookup({
         label: "Tipo de filtro",
+        dropDownOptions: {
+            hideOnOutsideClick: true,
+            showTitle: false,
+        },
         tabIndex: MaestroReportes_codigoPermiso + 5,
-        items: filstrosFechas,
+        items: filtrosFechas,
         displayExpr: 'DESCRIPCION',
         valueExpr: 'ID',
-        //value: employees[0].ID,       
+    }).dxValidator({
+        validationGroup: ValidarGestionReportes
     });
 
-    //$("#txtIdReporte").focus();
+    // Edición
+    //$('#txtReporte_Edicion').dxLookup({
+    //    label: "Edición",
+    //    dropDownOptions: {
+    //        hideOnOutsideClick: true,
+    //        showTitle: false,
+    //    },
+    //    tabIndex: MaestroReportes_codigoPermiso + 6,
+    //    items: Ediciones,
+    //    displayExpr: 'DESCRIPCION',
+    //    valueExpr: 'ID',
+    //}).dxValidator({
+    //    validationGroup: ValidarGestionReportes
+    //});
 
     // Estado
     $("#txtReporte_Estado_Activo").dxCheckBox({
-        tabIndex: MaestroReportes_codigoPermiso + 6,
+        tabIndex: MaestroReportes_codigoPermiso + 7,
         name: "Activo",
         text: 'Activo',
         value: false
@@ -540,16 +411,11 @@ app.controller('GestionReportesController', function GestionReportesController($
 
     // Diseñar
     $("#btnreporte_disenio").dxButton({
-        tabIndex: MaestroReportes_codigoPermiso + 7,
+        tabIndex: MaestroReportes_codigoPermiso + 8,
         icon: 'edit',
         text: "Diseñar",
         type: "normal",
-        //validationGroup: ValidarGestionReportes,
         onClick: function (e) {
-            //var result = e.validationGroup.validate();
-            //if (result.isValid) {
-            //	GuardarReportes();
-            //}
 
             $.ajax({
                 url: sessionStorage.getItem("RutaServicios") + '/api/ObtenerAutenticacion', type: 'GET',
@@ -573,12 +439,71 @@ app.controller('GestionReportesController', function GestionReportesController($
      */
     // Botón Guardar
     $("#BtnGuardarReportes").dxButton({
-        tabIndex: MaestroReportes_codigoPermiso + 8,
+        tabIndex: MaestroReportes_codigoPermiso + 9,
         icon: 'save',
         text: "Guardar",
         type: "default",
         validationGroup: ValidarGestionReportes,
         onClick: function (e) {
+
+            // Código
+
+            if (DatosReporte_StrIdReporte == '' || DatosReporte_StrIdReporte == null || DatosReporte_StrIdReporte.lenght > 3) {
+                $("#txtIdReporte").dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionReportes,
+                    validationRules: [
+                        {
+                            type: "required",
+                            message: "Debe Indicar el código del Reporte "
+                        },
+                        {
+                            type: "stringLength",
+                            max: 3,
+                            min: 1,
+                            message: "El código del Reporte no puede ser mayor a 3 caracteres"
+                        }
+                    ]
+                });
+            }
+
+            // Descripción
+            if (DatosReporte_StrDescripcion == '' || DatosReporte_StrDescripcion == null || DatosReporte_StrDescripcion.lenght > 50) {
+                $("#txtReporte_Descripcion").dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionReportes,
+                    validationRules: [{
+                        type: "required",
+                        message: "Debe indicar la descripción del Reporte "
+                    }, {
+                        type: "stringLength",
+                        max: 50,
+                        min: 0,
+                        message: "La descripción del Reporte no puede ser mayor a 50 caracteres"
+                    }]
+                });
+            }
+
+            // Tipo de filtro
+            if ($('#txtReporte_Tipo_Filtro').dxLookup("instance").option().value == '' || $('#txtReporte_Tipo_Filtro').dxLookup("instance").option().value == null) {
+                $('#txtReporte_Tipo_Filtro').dxLookup({}).dxValidator({
+                    validationGroup: ValidarGestionReportes,
+                    validationRules: [{
+                        type: "required",
+                        message: "Debe indicar el tipo de filtro del Reporte "
+                    }]
+                });
+            }
+
+            //// Edición
+            //if ($('#txtReporte_Edicion').dxLookup("instance").option().value == '' || $('#txtReporte_Edicion').dxLookup("instance").option().value == null) {
+            //    $('#txtReporte_Edicion').dxLookup({}).dxValidator({
+            //        validationGroup: ValidarGestionReportes,
+            //        validationRules: [{
+            //            type: "required",
+            //            message: "Debe indicar la edición del Reporte "
+            //        }]
+            //    });
+            //}
+
             var result = e.validationGroup.validate();
             if (result.isValid) {
 
@@ -598,64 +523,32 @@ app.controller('GestionReportesController', function GestionReportesController($
         text: "Cerrar",
         type: "normal",
         onClick: function (e) {
+            limpiarReporte();
             $("#PnlGridReportes").show();
             $("#PnlGestionReportes").hide();
         }
     });
-
-    /**
-     * FUNCIONES
-     */
-    /**
-     * Consulta opciones del menú por aplicativo padre
-     * 
-     * @param padre {String} - ID de la opción padre
-     */
-    function consultarGrupoAplicativo(padre, idHijo) {
-        $.ajax({
-            type: "GET",
-            url: sessionStorage.getItem("RutaServicios") + '/api/Opciones/ObtenerXPadre?padre=' + padre,
-            headers:
-            {
-                'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-            },
-            success: function (aplicativos) {
-                // Actualizar datasource campo
-                $('#' + idHijo).dxLookup({
-                    dataSource: new DevExpress.data.DataSource({
-                        store: aplicativos,
-                    }),
-                });
-            },
-        }).fail(function (response) {
-            DevExpress.ui.notify(response, 'error', 9000);
-        });
-    }
 
     // Guardar Reporte
     function GuardarReportes() {
         //Nuevo
         if (Proceso == "Nuevo") {
             var ObjReporte = ({
-                Aplicacion: $('#MaestroReportes_Aplicativo').dxLookup("instance").option().value,
-                StrGrupo: $('#MaestroReportes_Grupo').dxLookup("instance").option().value,
-                StrSubGrupo: $('#MaestroReportes_Subgrupo').dxLookup("instance").option().value,
                 StrIdReporte: DatosReporte_StrIdReporte,
                 StrDescripcion: DatosReporte_StrDescripcion,
                 Activado: ($("#txtReporte_Estado_Activo").dxCheckBox("instance").option().value) ? 1 : 0,
-                IntTipoFiltro: $('#txtReporte_Tipo_Filtro').dxLookup("instance").option().value
+                IntTipoFiltro: $('#txtReporte_Tipo_Filtro').dxLookup("instance").option().value,
+                //IntEdicion: $('#txtReporte_Edicion').dxLookup("instance").option().value
+
             });
 
             SrvReportes.Guardar(ObjReporte).then(function (data) {
 
-                limpiarReporte();
                 $rootScope.ObtenerReportes();
-                //Cierro la vista modal
-                //cerrarModal('modal_Reportes');
-                $("#PnlGridReportes").show();
-                $("#PnlGestionReportes").hide();
-                LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
-                //ObtenerReportes();
+
+                $rootScope.editarReporte(data.Datos);
+
+                DevExpress.ui.notify("Registro almacenado correctamente.", 'success', 3000);
             }, function (response) {
                 $('#txtStrIdReporte').focus();
             });
@@ -666,13 +559,11 @@ app.controller('GestionReportesController', function GestionReportesController($
         if (Proceso == "Editar") {
 
             var ObjReporte = ({
-                Aplicacion: $('#MaestroReportes_Aplicativo').dxLookup("instance").option().value,
-                StrGrupo: $('#MaestroReportes_Grupo').dxLookup("instance").option().value,
-                StrSubGrupo: $('#MaestroReportes_Subgrupo').dxLookup("instance").option().value,
                 StrIdReporte: DatosReporte_StrIdReporte,
                 StrDescripcion: DatosReporte_StrDescripcion,
                 Activado: ($("#txtReporte_Estado_Activo").dxCheckBox("instance").option().value) ? 1 : 0,
-                IntTipoFiltro: $('#txtReporte_Tipo_Filtro').dxLookup("instance").option().value
+                IntTipoFiltro: $('#txtReporte_Tipo_Filtro').dxLookup("instance").option().value,
+                //IntEdicion: $('#txtReporte_Edicion').dxLookup("instance").option().value
             });
 
             SrvReportes.Editar(ObjReporte, CodigoReporteGlobal).then(function (data) {
@@ -682,12 +573,10 @@ app.controller('GestionReportesController', function GestionReportesController($
                 $rootScope.ObtenerReportes();
 
                 //Cierro la vista modal				
-                //cerrarModal('modal_Reportes');
                 $("#PnlGridReportes").show();
                 $("#PnlGestionReportes").hide();
-                LoadSwalBasic('success', 'Notificación', 'Registro actualizado correctamente.', 'btn btn-success', 'Aceptar');
+                DevExpress.ui.notify("Registro actualizado correctamente.", 'success', 3000);
                 FocoRegistro(data.Datos.StrIdReporte);
-                //ObtenerReportes();
             }, function (response) {
                 $('#txtStrIdReporte').focus();
             });
@@ -705,6 +594,14 @@ app.controller('GestionReportesController', function GestionReportesController($
         limpiarReporte();
         Proceso = "Nuevo";
 
+        $("#tabs_reportes_General").hide();
+        $("#tabs_reportes_General").removeClass("active");
+
+        $("#dataGridColumnas").hide();
+
+        $("#tabs_reportes_Aplicativos").hide();
+        $("#tabs_reportes_Aplicativos").removeClass("active");
+
         $("#btnreporte_disenio").dxButton({ disabled: true });
         $('input[accesskey="ReportesAplicativo"]').attr('id', 'MaestroReportes_Aplicativo');
         setTimeout(function () {
@@ -718,17 +615,25 @@ app.controller('GestionReportesController', function GestionReportesController($
         IdSeguridad_Reporte = data.IdSeguridad;
         CodigoReporteGlobal = data.StrIdReporte;
         $("#btnreporte_disenio").dxButton({ disabled: false });
-        
+
         // Cargar valor campos
-        $('#MaestroReportes_Aplicativo').dxLookup({ value: data.Aplicacion });
-        $('#MaestroReportes_Grupo').dxLookup({ value: data.StrGrupo });
-        $('#MaestroReportes_Subgrupo').dxLookup({ value: data.StrSubGrupo });
         $("#txtIdReporte").dxTextBox({ value: data.StrIdReporte });
         $("#txtReporte_Descripcion").dxTextBox({ value: data.StrDescripcion });
         $('#txtReporte_Tipo_Filtro').dxLookup({ value: data.IntTipoFiltro });
         $("#txtReporte_Estado_Activo").dxCheckBox({ value: (data.Activado) ? true : false });
+        //$('#txtReporte_Edicion').dxLookup({ value: data.IntEdicion });
 
         Proceso = "Editar";
+
+        $("#tabs_reportes_General").show();
+        $("#tabs_reportes_General").click();
+        $("#tabs_reportes_General").addClass("active");
+
+        $("#dataGridColumnas").show();
+
+        $("#tabs_reportes_Aplicativos").show();
+        $("#tabs_reportes_Aplicativos").removeClass("active");
+
         //Deshabilitamos el control de cogido
         $("#txtIdReporte").dxTextBox({ disabled: true });
         setTimeout(function () {
@@ -737,17 +642,16 @@ app.controller('GestionReportesController', function GestionReportesController($
         }, 500);
 
         ObtenerCamposdelReporte(data.StrIdReporte);
+        ObtenerAplicativosdelReporte(data.StrIdReporte);
     }
 
     //Limpia la pantalla para crear nuevo registro
     limpiarReporte = function () {
         $("#txtIdReporte").dxTextBox({ disabled: false });
-        $('#MaestroReportes_Aplicativo').dxLookup({ value: "" });
-        $('#MaestroReportes_Grupo').dxLookup({ value: "" });
-        $('#MaestroReportes_Subgrupo').dxLookup({ value: "" });
-        $("#txtIdReporte").dxTextBox({ value: "" });
-        $("#txtReporte_Descripcion").dxTextBox({ value: "" });
-        $('#txtReporte_Tipo_Filtro').dxLookup({ value: "" });
+        $("#txtIdReporte").dxTextBox({ value: "" }).dxValidator({ validationRules: [] });
+        $("#txtReporte_Descripcion").dxTextBox({ value: "" }).dxValidator({ validationRules: [] });
+        $('#txtReporte_Tipo_Filtro').dxLookup({ value: null }).dxValidator({ validationRules: [] });
+        //$('#txtReporte_Edicion').dxLookup({ value: null }).dxValidator({ validationRules: [] });
         $("#txtReporte_Estado_Activo").dxCheckBox({ value: false });
         Proceso = "Nuevo";
         $('.validation-summary-errors').remove();
@@ -814,7 +718,7 @@ app.controller('GestionReportesController', function GestionReportesController($
                     }],
                 },
             },
-            
+
             dataSource: pruebaSource = DevExpress.data.AspNet.createStore({
                 key: 'IdSeguridad',
                 loadUrl: sessionStorage.getItem("RutaServicios") + "/api/srvReportesCampos/srvObtenerColumnasdelReporte?reporte=" + reporte,
@@ -852,7 +756,7 @@ app.controller('GestionReportesController', function GestionReportesController($
                 pageSize: 10
             },
             toolbar: {
-                items: [                    
+                items: [
                   {
                       widget: 'dxButton',
                       toolbar: 'bottom',
@@ -877,8 +781,8 @@ app.controller('GestionReportesController', function GestionReportesController($
             },
             rowDragging: {
                 allowReordering: true,
-                onReorder(e) {        
-                   
+                onReorder(e) {
+
                     const visibleRows = e.component.getVisibleRows();
                     var tasks = $("#dataGridColumnas").dxDataGrid('instance').getDataSource()._items;
                     const newOrderIndex = tasks.findIndex((item) => item.IdSeguridad === visibleRows[e.toIndex].data.IdSeguridad);
@@ -932,9 +836,175 @@ app.controller('GestionReportesController', function GestionReportesController($
 			    caption: "Orden",
 			    dataField: "IntOrden",
 			    dataType: "number",
-                width: "10%",
+			    width: "10%",
 			}
             ]
+        });
+    }
+
+    /////////////Gestion de los campos del reporte
+    function ObtenerAplicativosdelReporte(reporte) {
+
+        //Cargar Grid
+        $("#Grid_Aplicativos_Reportes").dxDataGrid({
+            editing: {
+                mode: 'row',
+                allowUpdating: true,
+                allowDeleting: true,
+                allowAdding: true,
+                useIcons: true,
+            },
+            dataSource: DevExpress.data.AspNet.createStore({
+                key: 'IdSeguridad',
+                loadUrl: sessionStorage.getItem("RutaServicios") + "/api/ReportesAplicacion/ObtenerNew?reporte=" + reporte,
+                updateUrl: sessionStorage.getItem("RutaServicios") + "api/ReportesAplicacion/ActualizarNew?reporte=" + reporte,
+                insertUrl: sessionStorage.getItem("RutaServicios") + "api/ReportesAplicacion/InsertarNew?reporte=" + reporte,
+                deleteUrl: sessionStorage.getItem("RutaServicios") + "api/ReportesAplicacion/EliminarNew?reporte=" + reporte,
+                onBeforeSend(method, ajaxOptions) {
+                    ajaxOptions.headers = {
+                        'Authorization': 'Bearer ' + sessionStorage.getItem("Token")
+                    }
+                },
+            }),
+            columnAutoWidth: true,
+            showBorders: true,
+            hoverStateEnabled: true,
+            headerFilter: {
+                visible: true
+            },
+            allowColumnResizing: true,
+            allowColumnReordering: true,
+            rowAlternationEnabled: true,
+            showRowLines: true,
+            showColumnLines: true,
+            showBorders: true,
+            focusedRowEnabled: false,
+            keyExpr: "IdSeguridad",
+            filterRow: {
+                visible: true,
+                applyFilter: "auto"
+            },
+            headerFilter: {
+                visible: true
+            },
+            paging: {
+                pageSize: 10
+            },
+            pager: {
+                showPageSizeSelector: true,
+                allowedPageSizes: [10, 15, 20],
+                showInfo: true
+            },
+            onToolbarPreparing: function (e) {
+                var dataGrid = e.component;
+
+                e.toolbarOptions.items.unshift({
+                    location: "after",
+                    widget: "dxButton",
+                    visible: Agregar,
+                    options: {
+                        icon: "refresh", elementAttr: { title: "Actualizar" },
+                        onClick: function () {
+                            ObtenerAplicativosdelReporte(reporte);
+                        }
+                    }
+                })
+            },
+            columns: [
+                {
+                    dataField: "Aplicacion",
+                    caption: "Aplicativo",
+                    setCellValue(rowData, value) {
+                        console.log(value)
+                        rowData.Aplicacion = value;
+                        rowData.StrGrupo = null;
+                        rowData.StrSubGrupo = null;
+                    },
+                    lookup: {
+                        dataSource: MaestroReportes_Aplicativos,
+                        displayExpr: 'Descripcion',
+                        valueExpr: 'Aplicacion',
+                        searchExpr: ['Aplicacion', 'Descripcion'],
+                    },
+                    validationRules: [{
+                        type: 'required',
+                        message: 'Este campo es requerido',
+                    }],
+                },
+                {
+                    dataField: "StrGrupo",
+                    caption: "Grupo",
+                    setCellValue(rowData, value) {
+                        rowData.StrGrupo = value;
+                        rowData.StrSubGrupo = null;
+                    },
+                    lookup: {
+                        dataSource: function (options) {
+                            return {
+                                store: DevExpress.data.AspNet.createStore({
+                                    key: 'IdOpcion',
+                                    loadUrl: sessionStorage.getItem("RutaServicios") + 'api/Opciones/Obtener',
+                                    loadParams: { select: "['IdOpcion','Descripcion']" },
+                                    onBeforeSend: function (method, ajaxOptions) {
+                                        ajaxOptions.headers = {
+                                            'Authorization': 'Bearer ' + sessionStorage.getItem("Token")
+                                        };
+                                    }
+                                }),
+                                filter: options.data ? ['OpcionPadre', '=', options.data.Aplicacion + '500'] : null,
+                            };
+                        },
+                        valueExpr: 'IdOpcion',
+                        displayExpr: 'Descripcion',
+                        searchExpr: ['IdOpcion', 'Descripcion']
+
+                    },
+                    validationRules: [{
+                        type: 'required',
+                        message: 'Este campo es requerido',
+                    }],
+                },
+                {
+                    dataField: "StrSubGrupo",
+                    caption: "Subgrupo",
+                    lookup: {
+                        dataSource: function (options) {
+                            return {
+                                store: DevExpress.data.AspNet.createStore({
+                                    key: 'IdOpcion',
+                                    loadUrl: sessionStorage.getItem("RutaServicios") + 'api/Opciones/Obtener',
+                                    loadParams: { select: "['IdOpcion','Descripcion']" },
+                                    onBeforeSend: function (method, ajaxOptions) {
+                                        ajaxOptions.headers = {
+                                            'Authorization': 'Bearer ' + sessionStorage.getItem("Token")
+                                        };
+                                    }
+                                }),
+                                filter: options.data ? ['OpcionPadre', '=', options.data.StrGrupo] : null,
+                            };
+                        },
+                        valueExpr: 'IdOpcion',
+                        displayExpr: 'Descripcion',
+                        searchExpr: ['IdOpcion', 'Descripcion']
+                    },
+                    validationRules: [{
+                        type: 'required',
+                        message: 'Este campo es requerido',
+                    }],
+                },
+                {
+                    dataField: "IntEdicion",
+                    caption: "Edición",
+                    lookup: {
+                        dataSource: Ediciones,
+                        displayExpr: 'DESCRIPCION',
+                        valueExpr: 'ID',
+                    },
+                    validationRules: [{
+                        type: 'required',
+                        message: 'Este campo es requerido',
+                    }],
+                }]
         });
     }
 

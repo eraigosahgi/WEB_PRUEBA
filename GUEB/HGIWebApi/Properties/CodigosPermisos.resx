@@ -984,4 +984,7 @@
   <data name="PosActivarDocumentos" xml:space="preserve">
     <value>2640613</value>
   </data>
+  <data name="Pos" xml:space="preserve">
+    <value>26</value>
+  </data>
 </root>

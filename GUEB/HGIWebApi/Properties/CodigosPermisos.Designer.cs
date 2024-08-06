@@ -1789,6 +1789,15 @@ namespace HGIWebApi.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 26.
+        /// </summary>
+        internal static string Pos {
+            get {
+                return ResourceManager.GetString("Pos", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 2640531.
         /// </summary>
         internal static string PosAbrirPeriodo {

@@ -3,47 +3,71 @@
         <div class="card">
             <div class="dx-fieldset">
                 <div class="row" style="padding:10px">
-                    <div class="col-md-5 col-lg-4">
-                        <div class="dx-field">
-                            <div class="editor_personalizado" id="MaestroReportes_Aplicativo"></div>
-                        </div>
-
-                        <div class="dx-field">
-                            <div class="editor_personalizado" id="MaestroReportes_Grupo"></div>
-                        </div>
-
-                        <div class="dx-field">
-                            <div class="editor_personalizado" id="MaestroReportes_Subgrupo"></div>
-                        </div>
-                    </div>
-
-                    <div class="col-md-5 col-lg-4">
+                    <div class="col-md-6 col-lg-3">
                         <div class="dx-field">
                             <div class="editor_personalizado" id="txtIdReporte"></div>
                         </div>
 
+                        <!--<div class="dx-field">
+                            <div class="editor_personalizado" id="txtReporte_Descripcion"></div>
+                        </div>-->
+                    </div>
+                    <div class="col-md-6 col-lg-3">
                         <div class="dx-field">
                             <div class="editor_personalizado" id="txtReporte_Descripcion"></div>
                         </div>
+                    </div>
 
+
+                    <div class="col-md-6 col-lg-3">
                         <div class="dx-field">
                             <div class="editor_personalizado" id="txtReporte_Tipo_Filtro"></div>
                         </div>
+                        <!--<div class="dx-field">
+                            <div class="editor_personalizado" id="txtReporte_Edicion"></div>
+                        </div>-->
+                        <!--<div class="dx-field">
+                            <div class="editor_personalizado" id="txtReporte_Estado_Activo"></div>
+                            <div class="editor_personalizado" id="btnreporte_disenio"></div>
+                        </div>-->
                     </div>
 
-                    <div class="col-md-2 col-lg-4">
-                        <div class="dx-field">
+                    <div class="col-md-6 col-lg-3">
+                        <div class="dx-field" style="display: flex; justify-content:space-between; align-items: center">
                             <div class="editor_personalizado" id="txtReporte_Estado_Activo"></div>
-                        </div>
-
-                        <div class="dx-field">
                             <div class="editor_personalizado" id="btnreporte_disenio"></div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Grid -->
-                <div id="dataGridColumnas" style="padding:10px"></div>
+                <div class="menu dropdown-content wmin-xl- show">
+                    <ul class="nav nav-tabs ">
+                        <li class="nav-item"><a href="!#tabs_reportes_content_General" id="tabs_reportes_General" class="nav-link border-left-0 active" data-toggle="tab"><i class="icon-compose mr-2"></i> General</a></li>
+                        <li class="nav-item"><a href="!#tabs_reportes_content_Aplicativos" id="tabs_reportes_Aplicativos" class="nav-link border-right-0" data-toggle="tab"><i class="icon-list2 mr-2"></i> Aplicativos</a></li>
+
+                    </ul>
+                    <div class="tab-content">
+
+                        <!--General-->
+                        <div class="tab-pane p-0 active" id="tabs_reportes_content_General">
+                            <div class="row">
+                                <div class="col-12">
+                                    <!-- Grid -->
+                                    <div id="dataGridColumnas" style="padding:10px"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tab-pane p-0" id="tabs_reportes_content_Aplicativos">
+                            <div class="row">
+                                <div class="col-12">
+                                    <div id="Grid_Aplicativos_Reportes" style="padding:10px"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
 
                 <!--<div id="summary_Reportes"></div>-->
 

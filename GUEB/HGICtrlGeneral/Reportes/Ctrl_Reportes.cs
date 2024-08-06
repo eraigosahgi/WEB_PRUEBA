@@ -38,24 +38,26 @@ namespace HGICtrlGeneral.Reportes
         /// </summary>
         /// <param name="sub_grupo"></param>
         /// <returns></returns>
-        public List<TblReportes> ConsultarXSubGrupo(string sub_grupo)
+        public List<TblReportes> ConsultarXSubGrupo(string sub_grupo,int edicion)
         {
 
-            var datos = (from item in context.TblReportes
+            var datos = (from repo in context.TblReportes join item in context.TblReportesAplicacion on repo.StrIdReporte equals item.StrIdReporte
                          where item.StrSubGrupo.Equals(sub_grupo)
-                         select item).ToList();
+                         && item.IntEdicion <= edicion
+                         select repo).ToList();
 
             return datos;
         }
 
         //Obtiene los reportes activos de un subgrupo
-        public List<TblReportes> ConsultarActivosXSubGrupo(string sub_grupo)
+        public List<TblReportes> ConsultarActivosXSubGrupo(string sub_grupo, int edicion)
         {
 
-            var datos = (from item in context.TblReportes
-                         where item.Activado == 1
+            var datos = (from repo in context.TblReportes join item in context.TblReportesAplicacion on repo.StrIdReporte equals item.StrIdReporte
+                         where repo.Activado == 1
                          && item.StrSubGrupo.Equals(sub_grupo)
-                         select item).ToList();
+                         && item.IntEdicion <= edicion
+                         select repo).ToList();
 
             return datos;
         }

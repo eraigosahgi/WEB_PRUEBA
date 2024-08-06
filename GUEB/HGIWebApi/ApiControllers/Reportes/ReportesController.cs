@@ -48,7 +48,7 @@ namespace HGIWebApi.ApiControllers.Reportes
                     CodigoOpcion = CodigosPermisos.Crm;             //Permiso CRM
                     break;
                 case 26:
-                    CodigoOpcion = CodigosPermisos.PosUsuarios;     //Permiso POS
+                    CodigoOpcion = CodigosPermisos.Pos;             //Permiso POS
                     break;
                 default:
                     CodigoOpcion = CodigosPermisos.Happgi;          //Permiso administrativo
@@ -68,6 +68,9 @@ namespace HGIWebApi.ApiControllers.Reportes
                 ModeloAutenticacion auth = ObtenerModeloReportes();// ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
                 reportes.IdSeguridad = Guid.NewGuid();
+                reportes.Aplicacion = 0;
+                reportes.StrGrupo = "0";
+                reportes.StrSubGrupo = "0";
                 //reportes.Activado = 1;
 
                 Ctrl_Reportes _reporte = new Ctrl_Reportes(auth);
@@ -90,6 +93,7 @@ namespace HGIWebApi.ApiControllers.Reportes
                         t_reporte.StrReporte,
                         t_reporte.Activado,
                         t_reporte.IntTipoFiltro,
+                        t_reporte.IntEdicion,
                         t_reporte.Aplicacion,
                         t_reporte.StrGrupo,
                         t_reporte.StrSubGrupo
@@ -97,11 +101,6 @@ namespace HGIWebApi.ApiControllers.Reportes
                 };
                 //Respuesta correcta
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
-            }
-            catch (ExcepcionHgi e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
             }
             catch (Exception e)
             {
@@ -130,12 +129,14 @@ namespace HGIWebApi.ApiControllers.Reportes
 
                 var datos = _reporte.Consultar(reportes.StrIdReporte);
 
-                datos.Aplicacion = reportes.Aplicacion;
-                datos.StrGrupo = reportes.StrGrupo;
-                datos.StrSubGrupo = reportes.StrSubGrupo;
+                datos.Aplicacion = 0;
+                datos.StrGrupo = "0";
+                datos.StrSubGrupo = "0";
                 datos.StrDescripcion = reportes.StrDescripcion;
                 datos.Activado = reportes.Activado;
                 datos.IntTipoFiltro = reportes.IntTipoFiltro;
+                datos.IntEdicion = reportes.IntEdicion;
+
 
                 //Actualizamos el  registro
                 TblReportes t_reporte = _reporte.Actualizar(datos);
@@ -157,16 +158,12 @@ namespace HGIWebApi.ApiControllers.Reportes
                         t_reporte.IntTipoFiltro,
                         t_reporte.Aplicacion,
                         t_reporte.StrGrupo,
-                        t_reporte.StrSubGrupo
+                        t_reporte.StrSubGrupo,
+                        t_reporte.IntEdicion
                     }
                 };
                 //Respuesta correcta
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
-            }
-            catch (ExcepcionHgi e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
             }
             catch (Exception e)
             {
@@ -211,6 +208,7 @@ namespace HGIWebApi.ApiControllers.Reportes
                         t_reporte.StrReporte,
                         t_reporte.Activado,
                         t_reporte.IntTipoFiltro,
+                        t_reporte.IntEdicion,
                         t_reporte.Aplicacion,
                         t_reporte.StrGrupo,
                         t_reporte.StrSubGrupo
@@ -218,11 +216,6 @@ namespace HGIWebApi.ApiControllers.Reportes
                 };
                 //Respuesta correcta
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
-            }
-            catch (ExcepcionHgi e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
             }
             catch (Exception e)
             {
@@ -257,7 +250,7 @@ namespace HGIWebApi.ApiControllers.Reportes
                 {
                     case "23":
                         padre = "23500";
-                            break;
+                        break;
                     case "24":
                         padre = "24500";
                         break;
@@ -285,12 +278,12 @@ namespace HGIWebApi.ApiControllers.Reportes
                 List<TblOpciones> grupos_permiso = new List<TblOpciones>();
 
                 foreach (var item in grupos)
-                {                    
+                {
                     List<PermisoUsuario> response = ctrl_permisos.ConsultarPorCodigoReportes(autenticacion.App_Usuario, item.IdOpcion).ToList();
 
                     if (response[0].Activado == true)
                     {
-                       grupos_permiso.Add(item);
+                        grupos_permiso.Add(item);
                     }
                 }
 
@@ -371,13 +364,15 @@ namespace HGIWebApi.ApiControllers.Reportes
         {
             try
             {
+                ModeloAutenticacion autenticacion = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Actualizar, User);
+                
                 string reporte_empresa_identificacion = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_empresa_identificacion");
 
                 string reporte_url = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_url");
 
                 object obj_retorno;
 
-                Cl_ClienteRest<object> cliente_rest = new Cl_ClienteRest<object>(string.Format("{0}/api/Reportes/ConsultarListaReportesXSubGrupo?sub_grupo={1}&empresa_identificacion={2}", reporte_url, sub_grupo, reporte_empresa_identificacion), 1, "");
+                Cl_ClienteRest<object> cliente_rest = new Cl_ClienteRest<object>(string.Format("{0}/api/Reportes/ConsultarListaReportesXSubGrupo?sub_grupo={1}&edicion={2}&empresa_identificacion={3}", reporte_url, sub_grupo, autenticacion.App_Edicion_Codigo, reporte_empresa_identificacion), 1, "");
                 try
                 {
                     obj_retorno = cliente_rest.GET();
@@ -404,7 +399,7 @@ namespace HGIWebApi.ApiControllers.Reportes
         [AllowAnonymous]
         [HttpGet]
         [Route("api/Reportes/ConsultarListaReportesXSubGrupo")]
-        public HttpResponseMessage ConsultarListaReportesXSubGrupo(string sub_grupo, string empresa_identificacion = "8890")
+        public HttpResponseMessage ConsultarListaReportesXSubGrupo(string sub_grupo, int edicion, string empresa_identificacion = "8890")
         {
 
             try
@@ -418,13 +413,15 @@ namespace HGIWebApi.ApiControllers.Reportes
 
                 var reportes = new List<TblReportes>();
 
+
+                //Validación para que desde el administrador de reportes se puedan ver los reportes inactivos
                 if (empresa_identificacion == Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_empresa_identificacion"))
                 {
-                    reportes = Ctrl.ConsultarXSubGrupo(sub_grupo);
+                    reportes = Ctrl.ConsultarXSubGrupo(sub_grupo,edicion);
                 }
                 else
                 {
-                    reportes = Ctrl.ConsultarActivosXSubGrupo(sub_grupo);
+                    reportes = Ctrl.ConsultarActivosXSubGrupo(sub_grupo,edicion);
                 }
 
 
@@ -590,6 +587,7 @@ namespace HGIWebApi.ApiControllers.Reportes
                         d.StrIdReporte,
                         d.StrDescripcion,
                         d.StrReporte,
+                        d.IntEdicion,
                         Activado = (d.Activado == 1) ? true : false,
                         d.IntTipoFiltro
                     })
@@ -785,11 +783,6 @@ namespace HGIWebApi.ApiControllers.Reportes
             catch (OutOfMemoryException e)
             {
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, "La información que intenta consultar tiene muchos registros, por favor intente colocar algunos filtros.");
-            }
-            catch (ExcepcionHgi e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
             }
             catch (Exception e)
             {
@@ -1064,11 +1057,6 @@ namespace HGIWebApi.ApiControllers.Reportes
 
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, "No se encontraron los datos para la consulta");
 
-            }
-            catch (ExcepcionHgi e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
             }
             catch (Exception e)
             {
@@ -1531,11 +1519,6 @@ namespace HGIWebApi.ApiControllers.Reportes
             {
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, "La información que intenta consultar tiene muchos registros, por favor intente colocar algunos filtros.");
             }
-            catch (ExcepcionHgi e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-            }
             catch (Exception e)
             {
                 //Aqui debemos colocar el objeto con el que se va a responder
@@ -1578,11 +1561,6 @@ namespace HGIWebApi.ApiControllers.Reportes
             catch (OutOfMemoryException e)
             {
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, "La información que intenta consultar tiene muchos registros, por favor intente colocar algunos filtros.");
-            }
-            catch (ExcepcionHgi e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
             }
             catch (Exception e)
             {
@@ -1657,11 +1635,6 @@ namespace HGIWebApi.ApiControllers.Reportes
 
                 return Request.CreateResponse(HttpStatusCode.OK, campos);
 
-            }
-            catch (ExcepcionHgi e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
             }
             catch (Exception e)
             {
@@ -1814,11 +1787,6 @@ namespace HGIWebApi.ApiControllers.Reportes
                 //Respuesta exitosa
                 return Request.CreateResponse(HttpStatusCode.OK, tabla_reporte);
 
-            }
-            catch (ExcepcionHgi e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
             }
             catch (Exception e)
             {
@@ -1981,11 +1949,6 @@ namespace HGIWebApi.ApiControllers.Reportes
                 return Request.CreateResponse(HttpStatusCode.OK, campo);
 
             }
-            catch (ExcepcionHgi e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-            }
             catch (Exception e)
             {
                 //Aqui debemos colocar el objeto con el que se va a responder
@@ -2021,11 +1984,6 @@ namespace HGIWebApi.ApiControllers.Reportes
                 //Respuesta exitosa
                 return Request.CreateResponse(HttpStatusCode.OK, campo);
 
-            }
-            catch (ExcepcionHgi e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
             }
             catch (Exception e)
             {
@@ -2164,11 +2122,6 @@ namespace HGIWebApi.ApiControllers.Reportes
 
 
 
-            }
-            catch (ExcepcionHgi e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
             }
             catch (Exception e)
             {
