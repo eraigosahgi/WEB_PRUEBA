@@ -762,6 +762,7 @@
         <EntityTypeShape EntityType="Modelo.QrySaldoPedidos" Width="1.5" PointX="0.75" PointY="0.75" />
         <EntityTypeShape EntityType="Modelo.TblReportesAplicacion" Width="1.5" PointX="40" PointY="102.75" />
         <AssociationConnector Association="Modelo.FK_TblReportesAplicacion_TblReportes" />
+        <EntityTypeShape EntityType="Modelo.QryCarteraTercero" Width="1.5" PointX="3.375" PointY="0.75" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

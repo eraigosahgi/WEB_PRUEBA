@@ -5,6 +5,7 @@ using HGIData.ControllerSql;
 using HGIData.Modelo;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -133,6 +134,189 @@ namespace HGICtrlCrm.Servicio
 							 && item.dcontext.Equals("salientes")
 							 && item.dstchannel.StartsWith(dstchannel)
 							 select item).ToList().Sum(x => x.minutos);
+
+				return datos;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
+		/// <summary>
+		/// Obtiene la fecha de Corte de un Canal
+		/// </summary>
+		/// <param name="fecha1"></param>
+		/// <param name="fecha2"></param>
+		/// select CONVERT(varchar, DATEADD(MONTH, ${ARG1}, convert(Nvarchar, '${ARG2}',112)),112) as Fecha
+		/// <returns></returns>
+		public DateTime FechaCorte(int diferencia, DateTime fecha)
+		{
+			try
+			{
+				string script = "SELECT CONVERT(varchar, DATEADD(MONTH, " + diferencia + ", CONVERT(Nvarchar, '" + fecha.ToString(Cl_Fecha.formato_fecha_hginet) + "',112)),112) as Fecha";
+				Cl_EjecutarSQL Cmd = new Cl_EjecutarSQL(1, this.autenticacion.BD_Servidor, this.autenticacion.BD_Nombre, 1, this.autenticacion.BD_Usuario, this.autenticacion.BD_Clave, this.autenticacion.App_Codigo, this.autenticacion.App_Usuario);
+
+				DataTable datos_dt = new DataTable();
+				datos_dt = Cmd.SelectSqlDataSet(script, "TB1").Tables[0];
+
+				string respuesta = DateTime.ParseExact(datos_dt.Rows[0]["Fecha"].ToString(), "yyyyMMdd", null).ToString("yyyy-MM-dd");
+
+				return Convert.ToDateTime(respuesta);
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
+		/// <summary>
+		/// Valida si un tercero tiene Cartera vencida
+		/// </summary>
+		/// <param name="fecha"></param>
+		/// <param name="tercero"></param>
+		/// <param name="edad_documento"></param>
+		/// SELECT COUNT(intsaldof) from QryCarteraTercero WHERE intano = year('${ARG1}') and intperiodo = month('${ARG1}') and  strtercero = '${ARG2}' and intedaddoc > ${ARG3} and intsaldof > 0
+		/// <returns></returns>
+		public int ValidaCarteraVencida(DateTime fecha, string tercero, int edad_documento)
+		{
+			try
+			{
+				int anyo = fecha.Year;
+				int periodo = fecha.Month;
+
+				var datos = (from item in context.QryCarteraTercero
+							 where item.IntAno == anyo
+							 && item.IntPeriodo == periodo
+							 && item.StrTercero.Equals(tercero)
+							 && item.IntEdadDoc > edad_documento
+							 && item.IntSaldoF > 0
+							 select item.IntSaldoF).Count();
+
+				return datos;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
+		/// <summary>
+		/// Obtiene los dias de la cartera Vencida
+		/// </summary>
+		/// <param name="fecha"></param>
+		/// <param name="tercero"></param>
+		/// <param name="edad_documento"></param>
+		/// SELECT intedaddoc from QryCarteraTercero WHERE intano = year('${ARG1}') and intperiodo = month('${ARG1}') and  strtercero = '${ARG2}' and intedaddoc >  ${ARG3}
+		/// <returns></returns>
+		public int DiasCarteraVencida(DateTime fecha, string tercero, int edad_documento)
+		{
+			try
+			{
+				int anyo = fecha.Year;
+				int periodo = fecha.Month;
+
+				var datos = (from item in context.QryCarteraTercero
+							 where item.IntAno == anyo
+							 && item.IntPeriodo == periodo
+							 && item.StrTercero.Equals(tercero)
+							 && item.IntEdadDoc > edad_documento
+							 select (item.IntEdadDoc.HasValue) ? item.IntEdadDoc.Value : 0).Sum();
+
+				return datos;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
+		/// <summary>
+		/// Obtiene el Valor de la cartera Vencida
+		/// </summary>
+		/// <param name="fecha"></param>
+		/// <param name="tercero"></param>
+		/// <param name="edad_documento"></param>
+		/// SELECT intsaldof from QryCarteraTercero WHERE intano = year('${ARG1}') and intperiodo = month('${ARG1}') and  strtercero = '${ARG2}' and intedaddoc >  ${ARG3}
+		/// <returns></returns>
+		public decimal ValorCarteraVencida(DateTime fecha, string tercero, int edad_documento)
+		{
+			try
+			{
+				int anyo = fecha.Year;
+				int periodo = fecha.Month;
+
+				var datos = (from item in context.QryCarteraTercero
+							 where item.IntAno == anyo
+							 && item.IntPeriodo == periodo
+							 && item.StrTercero.Equals(tercero)
+							 && item.IntEdadDoc > edad_documento
+							 select (item.IntSaldoF.HasValue) ? item.IntSaldoF.Value : 0).Sum();
+
+				return datos;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
+		/// <summary>
+		/// Obtiene los dias de bloqueo de la cartera
+		/// </summary>
+		/// SELECT IntDiasBloqueoCartera FROM TblEmpresas wHERE INTIDEMPRESA = 1
+		/// <returns></returns>
+		public int DiasBloqueoCartera()
+		{
+			try
+			{
+				var datos = (from item in context.TblEmpresas
+							 where item.IntIdEmpresa == 1
+							 select item.IntDiasBloqueoCartera).FirstOrDefault();
+
+				return datos;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
+		/// <summary>
+		/// Obtiene los dias de gracia de la cartera para un tercero
+		/// </summary>
+		/// <param name="tercero"></param>
+		/// SELECT IntDiasGracia FROM Tblterceros where StrIdTercero = '${ARG1}' 
+		/// <returns></returns>
+		public short DiasGracia(string tercero)
+		{
+			try
+			{
+				var datos = (from item in context.TblTerceros
+							 where item.StrIdTercero.Equals(tercero)
+							 select (item.IntDiasGracia.HasValue) ? item.IntDiasGracia.Value : (short)0).FirstOrDefault();
+
+				return datos;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
+		/// <summary>
+		/// Valida si un dia es festivo
+		/// </summary>
+		/// <param name="fecha"></param>
+		/// SELECT count(datfecha) from TblFestivos WHERE datfecha = '${ARG1}' 
+		/// <returns></returns>
+		public int ValidaFestivo(DateTime fecha)
+		{
+			try
+			{
+				var datos = (from item in context.TblFestivos
+							 where item.DatFecha == fecha.Date
+							 select item.DatFecha).Count();
 
 				return datos;
 			}

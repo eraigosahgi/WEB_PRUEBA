@@ -234,6 +234,187 @@ namespace HGIWebApi.ApiControllers.Crm.Servicio
 			}
 		}
 
+		/// <summary>
+		/// Obtiene la fecha de Corte de un Canal
+		/// </summary>
+		/// <param name="fecha1"></param>
+		/// <param name="fecha2"></param>
+		/// <returns></returns>
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("Api/Asterisk/FechaCorte")]
+		public HttpResponseMessage FechaCorte(int diferencia, DateTime fecha)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Consultar, User);
+
+				Ctrl_ProcesosAsterisk ctrl_asterisk = new Ctrl_ProcesosAsterisk(auth);
+				DateTime respuesta = ctrl_asterisk.FechaCorte(diferencia, fecha);
+
+				return Request.CreateResponse(HttpStatusCode.OK, respuesta);
+			}
+			catch (Exception excepcion)
+			{
+				return Request.CreateResponse(HttpStatusCode.Unauthorized, excepcion.Message);
+			}
+		}
+		
+		/// <summary>
+		/// Valida si un tercero tiene Cartera vencida
+		/// </summary>
+		/// <param name="fecha"></param>
+		/// <param name="tercero"></param>
+		/// <param name="edad_documento"></param>
+		/// <returns></returns>
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("Api/Asterisk/ValidaCarteraVencida")]
+		public HttpResponseMessage ValidaCarteraVencida(DateTime fecha, string tercero, int edad_documento)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Consultar, User);
+
+				Ctrl_ProcesosAsterisk ctrl_asterisk = new Ctrl_ProcesosAsterisk(auth);
+				int respuesta = ctrl_asterisk.ValidaCarteraVencida(fecha, tercero,edad_documento);
+
+				return Request.CreateResponse(HttpStatusCode.OK, respuesta);
+			}
+			catch (Exception excepcion)
+			{
+				return Request.CreateResponse(HttpStatusCode.Unauthorized, excepcion.Message);
+			}
+		}
+
+		/// <summary>
+		/// Obtiene los dias de la cartera Vencida
+		/// </summary>
+		/// <param name="fecha"></param>
+		/// <param name="tercero"></param>
+		/// <param name="edad_documento"></param>
+		/// <returns></returns>
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("Api/Asterisk/DiasCarteraVencida")]
+		public HttpResponseMessage DiasCarteraVencida(DateTime fecha, string tercero, int edad_documento)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Consultar, User);
+
+				Ctrl_ProcesosAsterisk ctrl_asterisk = new Ctrl_ProcesosAsterisk(auth);
+				int respuesta = ctrl_asterisk.DiasCarteraVencida(fecha, tercero, edad_documento);
+
+				return Request.CreateResponse(HttpStatusCode.OK, respuesta);
+			}
+			catch (Exception excepcion)
+			{
+				return Request.CreateResponse(HttpStatusCode.Unauthorized, excepcion.Message);
+			}
+		}
+
+		/// <summary>
+		/// Obtiene el Valor de la cartera Vencida
+		/// </summary>
+		/// <param name="fecha"></param>
+		/// <param name="tercero"></param>
+		/// <param name="edad_documento"></param>
+		/// <returns></returns>
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("Api/Asterisk/ValorCarteraVencida")]
+		public HttpResponseMessage ValorCarteraVencida(DateTime fecha, string tercero, int edad_documento)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Consultar, User);
+
+				Ctrl_ProcesosAsterisk ctrl_asterisk = new Ctrl_ProcesosAsterisk(auth);
+				decimal respuesta = ctrl_asterisk.ValorCarteraVencida(fecha, tercero, edad_documento);
+
+				return Request.CreateResponse(HttpStatusCode.OK, respuesta);
+			}
+			catch (Exception excepcion)
+			{
+				return Request.CreateResponse(HttpStatusCode.Unauthorized, excepcion.Message);
+			}
+		}
+
+		/// <summary>
+		/// Obtiene los dias de bloqueo de la cartera
+		/// </summary>
+		/// <returns></returns>
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("Api/Asterisk/DiasBloqueoCartera")]
+		public HttpResponseMessage DiasBloqueoCartera()
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Consultar, User);
+
+				Ctrl_ProcesosAsterisk ctrl_asterisk = new Ctrl_ProcesosAsterisk(auth);
+				int respuesta = ctrl_asterisk.DiasBloqueoCartera();
+
+				return Request.CreateResponse(HttpStatusCode.OK, respuesta);
+			}
+			catch (Exception excepcion)
+			{
+				return Request.CreateResponse(HttpStatusCode.Unauthorized, excepcion.Message);
+			}
+		}
+
+		/// <summary>
+		/// Obtiene los dias de gracia de la cartera para un tercero
+		/// </summary>
+		/// <param name="tercero"></param>
+		/// <returns></returns>
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("Api/Asterisk/DiasGracia")]
+		public HttpResponseMessage DiasGracia(string tercero)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Consultar, User);
+
+				Ctrl_ProcesosAsterisk ctrl_asterisk = new Ctrl_ProcesosAsterisk(auth);
+				short respuesta = ctrl_asterisk.DiasGracia(tercero);
+
+				return Request.CreateResponse(HttpStatusCode.OK, respuesta);
+			}
+			catch (Exception excepcion)
+			{
+				return Request.CreateResponse(HttpStatusCode.Unauthorized, excepcion.Message);
+			}
+		}
+
+		/// <summary>
+		/// Valida si un dia es festivo
+		/// </summary>
+		/// <param name="fecha"></param>
+		/// <returns></returns>
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("Api/Asterisk/ValidaFestivo")]
+		public HttpResponseMessage ValidaFestivo(DateTime fecha)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Consultar, User);
+
+				Ctrl_ProcesosAsterisk ctrl_asterisk = new Ctrl_ProcesosAsterisk(auth);
+				int respuesta = ctrl_asterisk.ValidaFestivo(fecha);
+
+				return Request.CreateResponse(HttpStatusCode.OK, respuesta);
+			}
+			catch (Exception excepcion)
+			{
+				return Request.CreateResponse(HttpStatusCode.Unauthorized, excepcion.Message);
+			}
+		}
+
 		#endregion
 
 		#region Registros

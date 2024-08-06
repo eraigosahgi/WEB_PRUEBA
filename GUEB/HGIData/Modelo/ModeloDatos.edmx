@@ -9067,6 +9067,23 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.TmpTemporal' no tiene definida ni
           <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
         </EntityType>
         <!--Errores durante la generación:
+advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryCarteraTercero' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
+        <EntityType Name="QryCarteraTercero">
+          <Key>
+            <PropertyRef Name="IntEmpresa" />
+            <PropertyRef Name="IntAno" />
+            <PropertyRef Name="IntPeriodo" />
+            <PropertyRef Name="StrTercero" />
+          </Key>
+          <Property Name="IntEmpresa" Type="smallint" Nullable="false" />
+          <Property Name="IntAno" Type="smallint" Nullable="false" />
+          <Property Name="IntPeriodo" Type="smallint" Nullable="false" />
+          <Property Name="StrTercero" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="IntSaldoF" Type="numeric" Precision="38" Scale="5" />
+          <Property Name="IntEdadDoc" Type="int" />
+          <Property Name="IntCupo" Type="bigint" />
+        </EntityType>
+        <!--Errores durante la generación:
 advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
         <EntityType Name="QrySaldoPedidos">
           <Key>
@@ -13823,6 +13840,17 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
     [TmpTemporal].[IntMarcado] AS [IntMarcado]
     FROM [dbo].[TmpTemporal] AS [TmpTemporal]</DefiningQuery>
           </EntitySet>
+          <EntitySet Name="QryCarteraTercero" EntityType="Self.QryCarteraTercero" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [QryCarteraTercero].[IntEmpresa] AS [IntEmpresa], 
+    [QryCarteraTercero].[IntAno] AS [IntAno], 
+    [QryCarteraTercero].[IntPeriodo] AS [IntPeriodo], 
+    [QryCarteraTercero].[StrTercero] AS [StrTercero], 
+    [QryCarteraTercero].[IntSaldoF] AS [IntSaldoF], 
+    [QryCarteraTercero].[IntEdadDoc] AS [IntEdadDoc], 
+    [QryCarteraTercero].[IntCupo] AS [IntCupo]
+    FROM [dbo].[QryCarteraTercero] AS [QryCarteraTercero]</DefiningQuery>
+          </EntitySet>
           <EntitySet Name="QrySaldoPedidos" EntityType="Self.QrySaldoPedidos" store:Type="Views" store:Schema="dbo">
             <DefiningQuery>SELECT 
     [QrySaldoPedidos].[intEmpresa] AS [intEmpresa], 
@@ -16850,6 +16878,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
             <End Role="TblReportes" EntitySet="TblReportes" />
             <End Role="TblReportesAplicacion" EntitySet="TblReportesAplicacion" />
           </AssociationSet>
+          <EntitySet Name="QryCarteraTercero" EntityType="Modelo.QryCarteraTercero" />
           </EntityContainer>
         <ComplexType Name="uspGetEmployeesTest2_Result">
           <Property Type="String" Name="strpapellido" Nullable="true" MaxLength="50" />
@@ -30821,6 +30850,21 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <EntityType Name="QryCarteraTercero">
+          <Key>
+            <PropertyRef Name="IntEmpresa" />
+            <PropertyRef Name="IntAno" />
+            <PropertyRef Name="IntPeriodo" />
+            <PropertyRef Name="StrTercero" />
+          </Key>
+          <Property Name="IntEmpresa" Type="Int16" Nullable="false" />
+          <Property Name="IntAno" Type="Int16" Nullable="false" />
+          <Property Name="IntPeriodo" Type="Int16" Nullable="false" />
+          <Property Name="StrTercero" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntSaldoF" Type="Decimal" Precision="38" Scale="5" />
+          <Property Name="IntEdadDoc" Type="Int32" />
+          <Property Name="IntCupo" Type="Int64" />
+        </EntityType>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -39811,6 +39855,19 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
                 <ScalarProperty Name="StrGrupo" ColumnName="StrGrupo" />
                 <ScalarProperty Name="Aplicacion" ColumnName="Aplicacion" />
                 <ScalarProperty Name="StrIdReporte" ColumnName="StrIdReporte" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="QryCarteraTercero">
+            <EntityTypeMapping TypeName="Modelo.QryCarteraTercero">
+              <MappingFragment StoreEntitySet="QryCarteraTercero">
+                <ScalarProperty Name="IntCupo" ColumnName="IntCupo" />
+                <ScalarProperty Name="IntEdadDoc" ColumnName="IntEdadDoc" />
+                <ScalarProperty Name="IntSaldoF" ColumnName="IntSaldoF" />
+                <ScalarProperty Name="StrTercero" ColumnName="StrTercero" />
+                <ScalarProperty Name="IntPeriodo" ColumnName="IntPeriodo" />
+                <ScalarProperty Name="IntAno" ColumnName="IntAno" />
+                <ScalarProperty Name="IntEmpresa" ColumnName="IntEmpresa" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

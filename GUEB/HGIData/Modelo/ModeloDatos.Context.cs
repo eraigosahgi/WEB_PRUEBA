@@ -473,6 +473,7 @@ namespace HGIData.Modelo
         public virtual DbSet<TmpTemporal> TmpTemporal { get; set; }
         public virtual DbSet<QrySaldoPedidos> QrySaldoPedidos { get; set; }
         public virtual DbSet<TblReportesAplicacion> TblReportesAplicacion { get; set; }
+        public virtual DbSet<QryCarteraTercero> QryCarteraTercero { get; set; }
     
         public virtual int Sp_AcumularVariables()
         {
