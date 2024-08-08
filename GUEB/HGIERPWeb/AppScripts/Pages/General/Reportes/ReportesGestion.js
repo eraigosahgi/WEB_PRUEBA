@@ -1029,12 +1029,19 @@ app.controller('GestionReportesController', function GestionReportesController($
 	    {
 	        ID: "date",
 	        Name: 'Fecha',
-	    }
-	    ,
+	    },
+        {
+        	ID: "datetime",
+        	Name: 'Fecha Hora',
+        },
 	    {
 	        ID: "percent",
 	        Name: 'Porcentaje',
-	    }
+	    },
+        {
+            ID: "boolean",
+        	Name: 'Boolean',
+        }
     ];
 
     // 

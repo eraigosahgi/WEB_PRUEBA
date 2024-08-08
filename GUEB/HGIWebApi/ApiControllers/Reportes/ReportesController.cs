@@ -454,8 +454,61 @@ namespace HGIWebApi.ApiControllers.Reportes
         }
 
 
+        //TEMPORAL MIENTRAS SE PUBLICA TODO
+        [AllowAnonymous]
+        [HttpGet]
+        [Route("api/Reportes/ConsultarListaReportesXSubGrupo")]
+        public HttpResponseMessage ConsultarListaReportesXSubGrupo(string sub_grupo, string empresa_identificacion = "8890")
+        {
+
+            try
+            {
+
+                //ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+                ModeloAutenticacion auth = ObtenerModeloReportes();
+
+                Ctrl_Reportes Ctrl = new Ctrl_Reportes(auth);
 
 
+                var reportes = new List<TblReportes>();
+
+
+                //Validación para que desde el administrador de reportes se puedan ver los reportes inactivos
+                if (empresa_identificacion == Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_empresa_identificacion"))
+                {
+                    reportes = Ctrl.ConsultarXSubGrupo(sub_grupo, 3);
+                }
+                else
+                {
+                    reportes = Ctrl.ConsultarActivosXSubGrupo(sub_grupo, 3);
+                }
+
+                var resultado = new
+                {
+                    Ingresar = true,
+                    Editar = true,
+                    Eliminar = true,
+                    Imprimir = true,
+                    Datos = reportes.Select(d => new
+                    {
+                        d.IdSeguridad,
+                        d.StrIdReporte,
+                        d.StrDescripcion,
+                        d.StrReporte,
+                        Activado = (d.Activado == 1) ? true : false,
+                        d.IntTipoFiltro
+                    })
+                };
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
 
 
 
@@ -1687,7 +1740,12 @@ namespace HGIWebApi.ApiControllers.Reportes
                     f.precision = 0;
                     f.format = "yyyy-MM-dd";
                     return f;
-
+                case "datetime":
+                    f = new formato();
+                    f.type = "datetime";
+                    f.precision = 0;
+                    f.format = "yyyy-MM-dd hh:mm:ss a";
+                    return f;
                 default:
                     f = new formato();
                     f.type = "";
@@ -1731,8 +1789,12 @@ namespace HGIWebApi.ApiControllers.Reportes
                     return "number";
                 case "date":
                     return "date";
+                case "datetime":
+                    return "datetime";
                 case "string":
                     return "string";
+                case "boolean":
+                    return "boolean";
                 default:
                     return "string";
             }
@@ -1752,6 +1814,8 @@ namespace HGIWebApi.ApiControllers.Reportes
                 case "date":
                 case "string":
                     return "left";
+                case "boolean":
+                    return "center";
                 default:
                     return "left";
             }
@@ -2054,7 +2118,7 @@ namespace HGIWebApi.ApiControllers.Reportes
                     }
                     else
                     {
-                        if (item.StrTipo == "date")
+                        if (item.StrTipo == "date" || item.StrTipo == "datetime")
                         {
                             var d = ObtenerFormatoSegunTipo(item.StrTipo);
                             campo.format = d.format;
