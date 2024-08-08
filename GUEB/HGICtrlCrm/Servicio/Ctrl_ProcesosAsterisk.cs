@@ -446,11 +446,13 @@ namespace HGICtrlCrm.Servicio
 		/// update TblEventos set intestado = 9, stratendio = 'asterisk', strdiagnostico = '30',datfechasol = '${ARG2}',datfechacerro = '${ARG2}'
 		/// where IntIdEvento = '${ARG1}' and intestado = 1  and intnivel = 1  and strtipoEvento = '1'
 		/// <returns></returns>
-		public string CierreCaso(int evento, DateTime fecha_solucion, DateTime fecha_cierre)
+		public string CierreCaso(int evento, DateTime fecha)
 		{
 			try
 			{
-				string script = "UPDATE TblEventos SET IntEstado=9, StrAtendio='asterisk', StrDiagnostico='30', DatFechaSol='" + fecha_solucion.ToString(Cl_Fecha.formato_fecha_hora_completa) + "', DatFechaCerro='" + fecha_cierre.ToString(Cl_Fecha.formato_fecha_hora_completa) + "' "
+				string fecha_1 = fecha.ToString(Cl_Fecha.formato_fecha_hora_completa);
+
+				string script = "UPDATE TblEventos SET IntEstado=9, StrAtendio='asterisk', StrDiagnostico='30', DatFechaSol='" + fecha_1 + "', DatFechaCerro='" + fecha_1 + "' "
 					+ "WHERE IntIdEvento='" + evento + "' AND IntEstado = 1 AND IntNivel = 1 AND StrTipoEvento = '1'";
 
 				string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(this.autenticacion.BD_Servidor, this.autenticacion.BD_Nombre, 1, this.autenticacion.BD_Usuario, this.autenticacion.BD_Clave, 1, "asterisk");

@@ -28,15 +28,15 @@ namespace HGIWebApi.ApiControllers.Crm.Servicio
 			{
 				RespuestaLicenciaHappgi respuesta_licenciamiento = new RespuestaLicenciaHappgi();
 
-				string bd_servidor = "192.168.0.251\\HGINET";
+				/*string bd_servidor = "192.168.0.251\\HGINET";
 				string bd_usuario = "Hgi";
 				string bd_clave = "Hgi";
-				string bd_nombre = "HGI";
+				string bd_nombre = "HGI";*/
 
-				/*string bd_servidor = "DESAQA-PC\\SQL2014";
+				string bd_servidor = "DESAQA-PC\\SQL2014";
 				string bd_usuario = "Hgi";
 				string bd_clave = "Hgi";
-				string bd_nombre = "qa_hgi";*/
+				string bd_nombre = "qa_hgi";
 
 				InformacionServidor InfoServidor = new InformacionServidor();
 				InfoServidor.Servidor = bd_servidor;
@@ -542,14 +542,14 @@ namespace HGIWebApi.ApiControllers.Crm.Servicio
 		[JwtAuthentication]
 		[HttpPut]
 		[Route("Api/Asterisk/CierreCaso")]
-		public HttpResponseMessage CierreCaso(int evento, DateTime fecha_solucion, DateTime fecha_cierre)
+		public HttpResponseMessage CierreCaso(int evento, DateTime fecha)
 		{
 			try
 			{
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Actualizar, User);
 
 				Ctrl_ProcesosAsterisk ctrl_asterisk = new Ctrl_ProcesosAsterisk(auth);
-				string respuesta = ctrl_asterisk.CierreCaso(evento, fecha_solucion, fecha_cierre);
+				string respuesta = ctrl_asterisk.CierreCaso(evento, fecha);
 
 				return Request.CreateResponse(HttpStatusCode.OK, respuesta);
 			}
