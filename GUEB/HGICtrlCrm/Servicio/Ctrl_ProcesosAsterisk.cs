@@ -121,18 +121,18 @@ namespace HGICtrlCrm.Servicio
 		/// <summary>
 		/// Obtiene los minutos consumidos por una linea
 		/// </summary>
-		/// <param name="calldate"></param>
+		/// <param name="fecha"></param>
 		/// <param name="dstchannel"></param>
 		/// SELECT sum(minutos) from Cdr WHERE calldate >= ('${ARG1}')  And dcontext = 'salientes' and LEFT(dstchannel,12) = '${ARG2}'
 		/// <returns></returns>
-		public int ConsumoMinutosLinea(DateTime calldate, string dstchannel)
+		public int ConsumoMinutosLinea(DateTime fecha, string canal)
 		{
 			try
 			{
 				var datos = (from item in context.cdr
-							 where item.calldate >= calldate
+							 where item.calldate >= fecha
 							 && item.dcontext.Equals("salientes")
-							 && item.dstchannel.StartsWith(dstchannel)
+							 && item.dstchannel.StartsWith(canal)
 							 select item).ToList().Sum(x => x.minutos);
 
 				return datos;
@@ -146,15 +146,15 @@ namespace HGICtrlCrm.Servicio
 		/// <summary>
 		/// Obtiene la fecha de Corte de un Canal
 		/// </summary>
-		/// <param name="fecha1"></param>
-		/// <param name="fecha2"></param>
-		/// select CONVERT(varchar, DATEADD(MONTH, ${ARG1}, convert(Nvarchar, '${ARG2}',112)),112) as Fecha
+		/// <param name="meses"></param>
+		/// <param name="fecha"></param>
+		/// select CONVERT(varchar, DATEADD(MONTH, ${ ARG1}, convert(Nvarchar, '${ARG2}',112)),112) as Fecha
 		/// <returns></returns>
-		public DateTime FechaCorte(int diferencia, DateTime fecha)
+		public DateTime FechaCorte(int meses, DateTime fecha)
 		{
 			try
 			{
-				string script = "SELECT CONVERT(varchar, DATEADD(MONTH, " + diferencia + ", CONVERT(Nvarchar, '" + fecha.ToString(Cl_Fecha.formato_fecha_hginet) + "',112)),112) as Fecha";
+				string script = "SELECT CONVERT(varchar, DATEADD(MONTH, " + meses + ", CONVERT(Nvarchar, '" + fecha.ToString(Cl_Fecha.formato_fecha_hginet) + "',112)),112) as Fecha";
 				Cl_EjecutarSQL Cmd = new Cl_EjecutarSQL(1, this.autenticacion.BD_Servidor, this.autenticacion.BD_Nombre, 1, this.autenticacion.BD_Usuario, this.autenticacion.BD_Clave, this.autenticacion.App_Codigo, this.autenticacion.App_Usuario);
 
 				DataTable datos_dt = new DataTable();
@@ -178,7 +178,7 @@ namespace HGICtrlCrm.Servicio
 		/// <param name="edad_documento"></param>
 		/// SELECT COUNT(intsaldof) from QryCarteraTercero WHERE intano = year('${ARG1}') and intperiodo = month('${ARG1}') and  strtercero = '${ARG2}' and intedaddoc > ${ARG3} and intsaldof > 0
 		/// <returns></returns>
-		public int ValidaCarteraVencida(DateTime fecha, string tercero, int edad_documento)
+		public int ValidaCarteraVencida(DateTime fecha, string tercero, int edad)
 		{
 			try
 			{
@@ -189,7 +189,7 @@ namespace HGICtrlCrm.Servicio
 							 where item.IntAno == anyo
 							 && item.IntPeriodo == periodo
 							 && item.StrTercero.Equals(tercero)
-							 && item.IntEdadDoc > edad_documento
+							 && item.IntEdadDoc > edad
 							 && item.IntSaldoF > 0
 							 select item.IntSaldoF).Count();
 
@@ -206,10 +206,10 @@ namespace HGICtrlCrm.Servicio
 		/// </summary>
 		/// <param name="fecha"></param>
 		/// <param name="tercero"></param>
-		/// <param name="edad_documento"></param>
+		/// <param name="edad"></param>
 		/// SELECT intedaddoc from QryCarteraTercero WHERE intano = year('${ARG1}') and intperiodo = month('${ARG1}') and  strtercero = '${ARG2}' and intedaddoc >  ${ARG3}
 		/// <returns></returns>
-		public int DiasCarteraVencida(DateTime fecha, string tercero, int edad_documento)
+		public int DiasCarteraVencida(DateTime fecha, string tercero, int edad)
 		{
 			try
 			{
@@ -220,7 +220,7 @@ namespace HGICtrlCrm.Servicio
 							 where item.IntAno == anyo
 							 && item.IntPeriodo == periodo
 							 && item.StrTercero.Equals(tercero)
-							 && item.IntEdadDoc > edad_documento
+							 && item.IntEdadDoc > edad
 							 select (item.IntEdadDoc.HasValue) ? item.IntEdadDoc.Value : 0).Sum();
 
 				return datos;
@@ -236,10 +236,10 @@ namespace HGICtrlCrm.Servicio
 		/// </summary>
 		/// <param name="fecha"></param>
 		/// <param name="tercero"></param>
-		/// <param name="edad_documento"></param>
+		/// <param name="edad"></param>
 		/// SELECT intsaldof from QryCarteraTercero WHERE intano = year('${ARG1}') and intperiodo = month('${ARG1}') and  strtercero = '${ARG2}' and intedaddoc >  ${ARG3}
 		/// <returns></returns>
-		public decimal ValorCarteraVencida(DateTime fecha, string tercero, int edad_documento)
+		public decimal ValorCarteraVencida(DateTime fecha, string tercero, int edad)
 		{
 			try
 			{
@@ -250,7 +250,7 @@ namespace HGICtrlCrm.Servicio
 							 where item.IntAno == anyo
 							 && item.IntPeriodo == periodo
 							 && item.StrTercero.Equals(tercero)
-							 && item.IntEdadDoc > edad_documento
+							 && item.IntEdadDoc > edad
 							 select (item.IntSaldoF.HasValue) ? item.IntSaldoF.Value : 0).Sum();
 
 				return datos;
@@ -359,20 +359,20 @@ namespace HGICtrlCrm.Servicio
 		/// <summary>
 		/// Crea un caso para atencion de la llamada
 		/// </summary>
-		/// <param name="evento"></param>
+		/// <param name="caso"></param>
 		/// <param name="fecha"></param>
 		/// <param name="tercero"></param>
 		/// <param name="referencia"></param>
-		/// <param name="tipo_evento"></param>
+		/// <param name="tipo"></param>
 		/// Insert Into TblEventos(IntIdEvento,IntEmpresa,DatFecha,StrTercero,StrReferencia,StrTipoEventoI,StrTipoEvento,StrRecibio,IntEstado) 
 		/// Select '${ARG1}',1,'${ARG2}','${ARG3}','${ARG4}',${ARG5},${ARG5},'asterisk',1
 		/// <returns></returns>
-		public string RegistroCasoLlamada(int evento, DateTime fecha, string tercero, string referencia, string tipo_evento)
+		public string RegistroCasoLlamada(int caso, DateTime fecha, string tercero, string referencia, string tipo)
 		{
 			try
 			{
 				string script = "INSERT INTO TblEventos(IntIdEvento,IntEmpresa,DatFecha,StrTercero,StrReferencia,StrTipoEventoI,StrTipoEvento,StrRecibio,IntEstado) "
-					+ "VALUES(" + evento + ",1 , '" + fecha.ToString(Cl_Fecha.formato_fecha_hora_completa) + "', '" + tercero + "', '" + referencia + "', '" + referencia + "', '" + tipo_evento + "', 'asterisk',1)";
+					+ "VALUES(" + caso + ",1 , '" + fecha.ToString(Cl_Fecha.formato_fecha_hora_completa) + "', '" + tercero + "', '" + referencia + "', '" + referencia + "', '" + tipo + "', 'asterisk',1)";
 
 				string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(this.autenticacion.BD_Servidor, this.autenticacion.BD_Nombre, 1, this.autenticacion.BD_Usuario, this.autenticacion.BD_Clave, 1, "asterisk");
 				string respuesta = Cl_Funciones.EjecutaInstruccion(script, 1, conexion_sql);
@@ -413,14 +413,14 @@ namespace HGICtrlCrm.Servicio
 		/// Crea la llamada del caso
 		/// </summary>
 		/// <param name="llamada"></param>
-		/// <param name="evento"></param>
+		/// <param name="caso"></param>
 		/// Insert Into TblEventosLlamada(StrLlamada,IntEvento)  Select '${ARG1}',${ARG2}
 		/// <returns></returns>
-		public string RegistroLlamada(string llamada, int evento)
+		public string RegistroLlamada(string llamada, int caso)
 		{
 			try
 			{
-				string script = "INSERT INTO TblEventosLlamada(StrLlamada,IntEvento) VALUES('" + llamada + "', " + evento + ")";
+				string script = "INSERT INTO TblEventosLlamada(StrLlamada,IntEvento) VALUES('" + llamada + "', " + caso + ")";
 
 				string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(this.autenticacion.BD_Servidor, this.autenticacion.BD_Nombre, 1, this.autenticacion.BD_Usuario, this.autenticacion.BD_Clave, 1, "asterisk");
 				string respuesta = Cl_Funciones.EjecutaInstruccion(script, 1, conexion_sql);
@@ -440,20 +440,20 @@ namespace HGICtrlCrm.Servicio
 		/// <summary>
 		/// Cierra el caso
 		/// </summary>
-		/// <param name="evento"></param>
+		/// <param name="caso"></param>
 		/// <param name="fecha_solucion"></param>
 		/// <param name="fecha_cierre"></param>
 		/// update TblEventos set intestado = 9, stratendio = 'asterisk', strdiagnostico = '30',datfechasol = '${ARG2}',datfechacerro = '${ARG2}'
 		/// where IntIdEvento = '${ARG1}' and intestado = 1  and intnivel = 1  and strtipoEvento = '1'
 		/// <returns></returns>
-		public string CierreCaso(int evento, DateTime fecha)
+		public string CierreCaso(int caso, DateTime fecha)
 		{
 			try
 			{
 				string fecha_1 = fecha.ToString(Cl_Fecha.formato_fecha_hora_completa);
 
 				string script = "UPDATE TblEventos SET IntEstado=9, StrAtendio='asterisk', StrDiagnostico='30', DatFechaSol='" + fecha_1 + "', DatFechaCerro='" + fecha_1 + "' "
-					+ "WHERE IntIdEvento='" + evento + "' AND IntEstado = 1 AND IntNivel = 1 AND StrTipoEvento = '1'";
+					+ "WHERE IntIdEvento='" + caso + "' AND IntEstado = 1 AND IntNivel = 1 AND StrTipoEvento = '1'";
 
 				string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(this.autenticacion.BD_Servidor, this.autenticacion.BD_Nombre, 1, this.autenticacion.BD_Usuario, this.autenticacion.BD_Clave, 1, "asterisk");
 				string respuesta = Cl_Funciones.EjecutaInstruccion(script, 1, conexion_sql);

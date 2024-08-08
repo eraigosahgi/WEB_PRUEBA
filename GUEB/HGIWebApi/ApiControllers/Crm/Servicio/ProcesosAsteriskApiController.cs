@@ -211,20 +211,20 @@ namespace HGIWebApi.ApiControllers.Crm.Servicio
 		/// <summary>
 		/// Obtiene los minutos consumidos por una linea
 		/// </summary>
-		/// <param name="calldate"></param>
-		/// <param name="dstchannel"></param>
+		/// <param name="fecha"></param>
+		/// <param name="canal"></param>
 		/// <returns></returns>
 		[JwtAuthentication]
 		[HttpGet]
 		[Route("Api/Asterisk/ConsumoMinutosLinea")]
-		public HttpResponseMessage ConsumoMinutosLinea(DateTime calldate, string dstchannel)
+		public HttpResponseMessage ConsumoMinutosLinea(DateTime fecha, string canal)
 		{
 			try
 			{
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Consultar, User);
 
 				Ctrl_ProcesosAsterisk ctrl_asterisk = new Ctrl_ProcesosAsterisk(auth);
-				int respuesta = ctrl_asterisk.ConsumoMinutosLinea(calldate, dstchannel);
+				int respuesta = ctrl_asterisk.ConsumoMinutosLinea(fecha, canal);
 
 				return Request.CreateResponse(HttpStatusCode.OK, respuesta);
 			}
@@ -243,14 +243,14 @@ namespace HGIWebApi.ApiControllers.Crm.Servicio
 		[JwtAuthentication]
 		[HttpGet]
 		[Route("Api/Asterisk/FechaCorte")]
-		public HttpResponseMessage FechaCorte(int diferencia, DateTime fecha)
+		public HttpResponseMessage FechaCorte(int meses, DateTime fecha)
 		{
 			try
 			{
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Consultar, User);
 
 				Ctrl_ProcesosAsterisk ctrl_asterisk = new Ctrl_ProcesosAsterisk(auth);
-				DateTime respuesta = ctrl_asterisk.FechaCorte(diferencia, fecha);
+				DateTime respuesta = ctrl_asterisk.FechaCorte(meses, fecha);
 
 				return Request.CreateResponse(HttpStatusCode.OK, respuesta);
 			}
@@ -259,25 +259,25 @@ namespace HGIWebApi.ApiControllers.Crm.Servicio
 				return Request.CreateResponse(HttpStatusCode.Unauthorized, excepcion.Message);
 			}
 		}
-		
+
 		/// <summary>
 		/// Valida si un tercero tiene Cartera vencida
 		/// </summary>
 		/// <param name="fecha"></param>
 		/// <param name="tercero"></param>
-		/// <param name="edad_documento"></param>
+		/// <param name="edad"></param>
 		/// <returns></returns>
 		[JwtAuthentication]
 		[HttpGet]
 		[Route("Api/Asterisk/ValidaCarteraVencida")]
-		public HttpResponseMessage ValidaCarteraVencida(DateTime fecha, string tercero, int edad_documento)
+		public HttpResponseMessage ValidaCarteraVencida(DateTime fecha, string tercero, int edad)
 		{
 			try
 			{
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Consultar, User);
 
 				Ctrl_ProcesosAsterisk ctrl_asterisk = new Ctrl_ProcesosAsterisk(auth);
-				int respuesta = ctrl_asterisk.ValidaCarteraVencida(fecha, tercero,edad_documento);
+				int respuesta = ctrl_asterisk.ValidaCarteraVencida(fecha, tercero, edad);
 
 				return Request.CreateResponse(HttpStatusCode.OK, respuesta);
 			}
@@ -292,19 +292,19 @@ namespace HGIWebApi.ApiControllers.Crm.Servicio
 		/// </summary>
 		/// <param name="fecha"></param>
 		/// <param name="tercero"></param>
-		/// <param name="edad_documento"></param>
+		/// <param name="edad"></param>
 		/// <returns></returns>
 		[JwtAuthentication]
 		[HttpGet]
 		[Route("Api/Asterisk/DiasCarteraVencida")]
-		public HttpResponseMessage DiasCarteraVencida(DateTime fecha, string tercero, int edad_documento)
+		public HttpResponseMessage DiasCarteraVencida(DateTime fecha, string tercero, int edad)
 		{
 			try
 			{
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Consultar, User);
 
 				Ctrl_ProcesosAsterisk ctrl_asterisk = new Ctrl_ProcesosAsterisk(auth);
-				int respuesta = ctrl_asterisk.DiasCarteraVencida(fecha, tercero, edad_documento);
+				int respuesta = ctrl_asterisk.DiasCarteraVencida(fecha, tercero, edad);
 
 				return Request.CreateResponse(HttpStatusCode.OK, respuesta);
 			}
@@ -319,19 +319,19 @@ namespace HGIWebApi.ApiControllers.Crm.Servicio
 		/// </summary>
 		/// <param name="fecha"></param>
 		/// <param name="tercero"></param>
-		/// <param name="edad_documento"></param>
+		/// <param name="edad"></param>
 		/// <returns></returns>
 		[JwtAuthentication]
 		[HttpGet]
 		[Route("Api/Asterisk/ValorCarteraVencida")]
-		public HttpResponseMessage ValorCarteraVencida(DateTime fecha, string tercero, int edad_documento)
+		public HttpResponseMessage ValorCarteraVencida(DateTime fecha, string tercero, int edad)
 		{
 			try
 			{
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Consultar, User);
 
 				Ctrl_ProcesosAsterisk ctrl_asterisk = new Ctrl_ProcesosAsterisk(auth);
-				decimal respuesta = ctrl_asterisk.ValorCarteraVencida(fecha, tercero, edad_documento);
+				decimal respuesta = ctrl_asterisk.ValorCarteraVencida(fecha, tercero, edad);
 
 				return Request.CreateResponse(HttpStatusCode.OK, respuesta);
 			}
@@ -454,19 +454,19 @@ namespace HGIWebApi.ApiControllers.Crm.Servicio
 		/// <param name="fecha"></param>
 		/// <param name="tercero"></param>
 		/// <param name="referencia"></param>
-		/// <param name="tipo_evento"></param>
+		/// <param name="tipo"></param>
 		/// <returns></returns>
 		[JwtAuthentication]
 		[HttpPost]
 		[Route("Api/Asterisk/RegistroCasoLlamada")]
-		public HttpResponseMessage RegistroCasoLlamada(int evento, DateTime fecha, string tercero, string referencia, string tipo_evento)
+		public HttpResponseMessage RegistroCasoLlamada(int caso, DateTime fecha, string tercero, string referencia, string tipo)
 		{
 			try
 			{
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Insertar, User);
 
 				Ctrl_ProcesosAsterisk ctrl_asterisk = new Ctrl_ProcesosAsterisk(auth);
-				string respuesta = ctrl_asterisk.RegistroCasoLlamada(evento, fecha, tercero, referencia, tipo_evento);
+				string respuesta = ctrl_asterisk.RegistroCasoLlamada(caso, fecha, tercero, referencia, tipo);
 
 				return Request.CreateResponse(HttpStatusCode.OK, respuesta);
 			}
@@ -511,14 +511,14 @@ namespace HGIWebApi.ApiControllers.Crm.Servicio
 		[JwtAuthentication]
 		[HttpPost]
 		[Route("Api/Asterisk/RegistroLlamada")]
-		public HttpResponseMessage RegistroLlamada(string llamada, int evento)
+		public HttpResponseMessage RegistroLlamada(string llamada, int caso)
 		{
 			try
 			{
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Insertar, User);
 
 				Ctrl_ProcesosAsterisk ctrl_asterisk = new Ctrl_ProcesosAsterisk(auth);
-				string respuesta = ctrl_asterisk.RegistroLlamada(llamada, evento);
+				string respuesta = ctrl_asterisk.RegistroLlamada(llamada, caso);
 
 				return Request.CreateResponse(HttpStatusCode.OK, respuesta);
 			}
@@ -542,14 +542,14 @@ namespace HGIWebApi.ApiControllers.Crm.Servicio
 		[JwtAuthentication]
 		[HttpPut]
 		[Route("Api/Asterisk/CierreCaso")]
-		public HttpResponseMessage CierreCaso(int evento, DateTime fecha)
+		public HttpResponseMessage CierreCaso(int caso, DateTime fecha)
 		{
 			try
 			{
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Actualizar, User);
 
 				Ctrl_ProcesosAsterisk ctrl_asterisk = new Ctrl_ProcesosAsterisk(auth);
-				string respuesta = ctrl_asterisk.CierreCaso(evento, fecha);
+				string respuesta = ctrl_asterisk.CierreCaso(caso, fecha);
 
 				return Request.CreateResponse(HttpStatusCode.OK, respuesta);
 			}
