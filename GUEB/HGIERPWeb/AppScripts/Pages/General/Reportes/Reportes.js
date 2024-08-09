@@ -1154,59 +1154,74 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
 
                     setTimeout(function () {
                         columns_storage = JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')).columns;
-                        const result = columns_storage.find(obj => obj.hasOwnProperty('sortOrder') && !obj.hasOwnProperty('groupIndex'));
+                        const result = columns_storage ? columns_storage.find(obj => obj.hasOwnProperty('sortOrder') && !obj.hasOwnProperty('groupIndex')) : null;
+                        const result_group = columns_storage ? columns_storage.find(obj => obj.hasOwnProperty('groupIndex')) : null;
+
                         if (result) {
                             $('#wait').show();
 
-                            $("#" + reporteKey + "_GridReportes").dxDataGrid({
-                                sortByGroupSummaryInfo: [{
-                                    summaryItem: result.dataField,
-                                    sortOrder: result.sortOrder
-                                }]
-                            });
-
                             isSorted = true;
 
-                            setTimeout(function () {
-                                restoreExpandedRowKeys(e.component, expandedRowKeys);
-                                $('#wait').hide();
-                            }, 2000)
+                            if (result_group) {
+                                $("#" + reporteKey + "_GridReportes").dxDataGrid({
+                                    sortByGroupSummaryInfo: [{
+                                        summaryItem: result.dataField,
+                                        sortOrder: result.sortOrder
+                                    }]
+                                });
+                            } else {
+                                e.component.columnOption(result.dataField, "sortOrder", result.sortOrder);
+                            }
                         }
+
+                        setTimeout(function () {
+                            restoreExpandedRowKeys(e.component, expandedRowKeys);
+                            $('#wait').hide();
+                        }, 2000)
+
                     }, 20)
 
                 }
             },
             onOptionChanged: function (e) {
                 if (e.fullName.includes('.sortOrder')) {
-                    $('#wait').show();
-                    let regex = /\[(\d+)\]/;
-                    let match = regex.exec(e.fullName);
-                    let i = match[1];
-                    let columns = $("#" + reporteKey + "_GridReportes").dxDataGrid('instance').option('columns');
-                    let columna = columns[i];
-
-
-                    let expandedRowKeys = [];
-
-                    var rows = gridDatos.getVisibleRows();
-
-                    rows.forEach(function (item) {
-                        if (item.rowType = "group" && item.isExpanded) {
-                            expandedRowKeys.push(item.key);
-                        }
-                    });
-
-                    $("#" + reporteKey + "_GridReportes").dxDataGrid({
-                        sortByGroupSummaryInfo: [{
-                            summaryItem: columna.name,
-                            sortOrder: e.value
-                        }]
-                    });
-
                     setTimeout(function () {
-                        restoreExpandedRowKeys(e.component, expandedRowKeys);
-                        $('#wait').hide();
-                    }, 2000)
+                        $('#wait').show();
+                        let regex = /\[(\d+)\]/;
+                        let match = regex.exec(e.fullName);
+                        let i = match[1];
+                        let columns = $("#" + reporteKey + "_GridReportes").dxDataGrid('instance').option('columns');
+                        let columna = columns[i];
+                        let columns_storage = JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')).columns;
+
+                        const result = columns_storage.find(obj => obj.hasOwnProperty('groupIndex'));
+
+                        let expandedRowKeys = [];
+
+                        var rows = gridDatos.getVisibleRows();
+
+                        if (result) {
+                            $("#" + reporteKey + "_GridReportes").dxDataGrid({
+                                sortByGroupSummaryInfo: [{
+                                    summaryItem: columna.name,
+                                    sortOrder: e.value
+                                }]
+                            });
+                        } else {
+                            e.component.columnOption(columna.name, "sortOrder", e.value);
+                        }
+
+                        rows.forEach(function (item) {
+                            if (item.rowType = "group" && item.isExpanded) {
+                                expandedRowKeys.push(item.key);
+                            }
+                        });
+
+                        setTimeout(function () {
+                            restoreExpandedRowKeys(e.component, expandedRowKeys);
+                            $('#wait').hide();
+                        }, 2000)
+                    }, 20)
                 }
             },
             columnResizingMode: "widget",
