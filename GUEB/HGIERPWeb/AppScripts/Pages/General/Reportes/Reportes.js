@@ -1161,6 +1161,27 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
 
                             if (result_group) {
                                 $("#" + reporteKey + "_GridReportes").dxDataGrid({
+                                    stateStoring: {
+                                        savingTimeout: 10,
+                                        enabled: true,
+                                        type: "custom",
+                                        customLoad: function () {
+                                            try {
+
+                                                if (sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing') == "" || sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing') == undefined) {
+                                                    return '';
+                                                } else {
+                                                    return JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing'));
+                                                }
+
+                                            } catch (e) {
+
+                                            }
+                                        },
+                                        customSave: function (state) {
+                                            sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', JSON.stringify(state));
+                                        }
+                                    },
                                     sortByGroupSummaryInfo: [{
                                         summaryItem: result.dataField,
                                         sortOrder: result.sortOrder
