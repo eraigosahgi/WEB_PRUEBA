@@ -702,7 +702,14 @@ app.controller('GestionReportesController', function GestionReportesController($
                         colCount: 2,
                         colSpan: 2,
                         items: ['StrTipo', 'IntTipoCalculo'],
-                    }, {
+                    },
+                    {
+                        itemType: 'group',
+                        colCount: 2,
+                        colSpan: 2,
+                        items: ['IntOrden'],
+                    },
+                    {
                         itemType: 'group',
                         colCount: 2,
                         colSpan: 2,
@@ -1031,8 +1038,8 @@ app.controller('GestionReportesController', function GestionReportesController($
 	        Name: 'Fecha',
 	    },
         {
-        	ID: "datetime",
-        	Name: 'Fecha Hora',
+            ID: "datetime",
+            Name: 'Fecha Hora',
         },
 	    {
 	        ID: "percent",
@@ -1040,7 +1047,7 @@ app.controller('GestionReportesController', function GestionReportesController($
 	    },
         {
             ID: "boolean",
-        	Name: 'Boolean',
+            Name: 'Boolean',
         }
     ];
 
