@@ -893,12 +893,10 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
 
     variablesDinamicas[reporteKey + '_ActivarAutoguardado'] = function () {
         if (variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla'] != undefined) {
-
             SrvPlantillasReportes.ConsultarCamposPlantilla(variablesDinamicas['txt_hgi_' + reporteKey + '_Reporte'], variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla']).then(function (filtros_columnas) {
 
                 $('#wait').hide();
                 sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', filtros_columnas);
-
                 gridDatos = $("#" + reporteKey + "_GridReportes").dxDataGrid({
 
                     calculateSortValue: function (row) {
@@ -1160,7 +1158,6 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                         if (result) {
                             $('#wait').show();
 
-                            isSorted = true;
 
                             if (result_group) {
                                 $("#" + reporteKey + "_GridReportes").dxDataGrid({
@@ -1169,6 +1166,9 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                                         sortOrder: result.sortOrder
                                     }]
                                 });
+
+                                isSorted = true;
+
                             } else {
                                 e.component.columnOption(result.dataField, "sortOrder", result.sortOrder);
                             }
@@ -1202,6 +1202,27 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
 
                         if (result) {
                             $("#" + reporteKey + "_GridReportes").dxDataGrid({
+                                stateStoring: {
+                                    savingTimeout: 10,
+                                    enabled: true,
+                                    type: "custom",
+                                    customLoad: function () {
+                                        try {
+
+                                            if (sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing') == "" || sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing') == undefined) {
+                                                return '';
+                                            } else {
+                                                return JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing'));
+                                            }
+
+                                        } catch (e) {
+
+                                        }
+                                    },
+                                    customSave: function (state) {
+                                        sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', JSON.stringify(state));
+                                    }
+                                },
                                 sortByGroupSummaryInfo: [{
                                     summaryItem: columna.name,
                                     sortOrder: e.value
