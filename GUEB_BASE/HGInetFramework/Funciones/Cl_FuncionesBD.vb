@@ -29530,15 +29530,20 @@ Public Class Cl_FuncionesBD
 	''' <param name="PstrTransaccion">codigo de la transaccion</param>
 	''' <param name="PDocumentoNuevo">Numero del documento con el que se actualizo</param>
 	''' <param name="PDocumentoAnterior">Numwero del documento temporal</param>
-	Public Shared Sub ActualziaConcecutivoDocumentoCaso(ByVal PstrTransaccion As String, ByVal PDocumentoNuevo As Long, ByVal PDocumentoAnterior As Long)
+	Public Shared Sub ActualziaConcecutivoDocumentoCaso(ByVal PstrTransaccion As String, ByVal PDocumentoNuevo As Long, ByVal PDocumentoAnterior As Long, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing)
 		Dim Strsql As String
 
+		Dim EmpresaActual As Integer = Cl_VariablesGlobales.EmpresaActual
+		If Not IsNothing(obj_variables_globales) Then
+			EmpresaActual = obj_variables_globales.EmpresaActual
+		End If
+
 		Strsql = "UPDATE Tbleventos SET IntDocumento = " & PDocumentoNuevo & vbCrLf
-		Strsql += ", StrTercero = " & Cl_FuncionesBD.GetDocumentoCampoString(PstrTransaccion, PDocumentoNuevo, "StrTercero")
-		Strsql += "WHERE IntEmpresa = " & Cl_VariablesGlobales.EmpresaActual & vbCrLf
+		Strsql += ", StrTercero = " & Cl_FuncionesBD.GetDocumentoCampoString(PstrTransaccion, PDocumentoNuevo, "StrTercero", obj_variables_globales)
+		Strsql += "WHERE IntEmpresa = " & EmpresaActual & vbCrLf
 		Strsql += "AND IntTransaccion = '" & PstrTransaccion & "'" & vbCrLf
 		Strsql += "And IntDocumento = " & PDocumentoAnterior & vbCrLf
-		Cl_Funciones.EjecutaInstruccion(Strsql, 1)
+		Cl_Funciones.EjecutaInstruccion(Strsql, 1, obj_variables_globales)
 	End Sub
 
 	''' <summary>
