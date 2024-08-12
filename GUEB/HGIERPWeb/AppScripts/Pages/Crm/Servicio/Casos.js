@@ -46,7 +46,7 @@ app.controller('AgregarCasosController', function AgregarCasosController($scope,
 
 
     // Tercero
-    CargarListaLookup("api/Terceros/Obtener?valida_permiso=false", "Casos_Tercero", "Terceros", "StrIdTercero", "StrNombre", codpermiso_Casos);
+    CargarListaLookupC("api/Terceros/Obtener?valida_permiso=false", "Casos_Tercero", "Terceros", "StrIdTercero", "StrNombre", codpermiso_Casos);
     const Casos_Tercero = $("#Casos_Tercero").dxLookup({
         label: "Tercero",
         tabIndex: codpermiso_Casos + 10,
@@ -164,7 +164,7 @@ app.controller('AgregarCasosController', function AgregarCasosController($scope,
     }).dxLookup('instance');
 
     // Referencia
-    CargarListaLookup("api/Referencias/ObtenerLista?valida_permiso=false", "Casos_Referencia", "Referencias", "StrIdReferencia", "StrDescripcion", codpermiso_Casos);
+    CargarListaLookupC("api/Referencias/ObtenerLista?valida_permiso=false", "Casos_Referencia", "Referencias", "StrIdReferencia", "StrDescripcion", codpermiso_Casos);
     const Casos_Referencia = $("#Casos_Referencia").dxLookup({
         tabIndex: codpermiso_Casos + 11,
         label: "Referencia",
@@ -245,7 +245,7 @@ app.controller('AgregarCasosController', function AgregarCasosController($scope,
     }).dxLookup('instance');
 
     // Tipo
-    CargarListaLookup("api/TiposEvento/ObtenerLista?valida_permiso=false", "Casos_Tipo", "Tipos", "StrIdTipo", "StrDescripcion", codpermiso_Casos);
+    CargarListaLookupC("api/TiposEvento/ObtenerLista?valida_permiso=false", "Casos_Tipo", "Tipos", "StrIdTipo", "StrDescripcion", codpermiso_Casos);
     const Casos_Tipo = $("#Casos_Tipo").dxLookup({
         tabIndex: codpermiso_Casos + 12,
         label: "Tipo",
@@ -1076,7 +1076,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
         }
 
         // Filtro Tipo
-        CargarListaLookup("api/TiposEvento/ObtenerLista?valida_permiso=false", "CasosConsulta_FiltroTipo", "Tipos", "StrIdTipo", "StrDescripcion", codpermiso_Casos);
+        CargarListaLookupC("api/TiposEvento/ObtenerLista?valida_permiso=false", "CasosConsulta_FiltroTipo", "Tipos", "StrIdTipo", "StrDescripcion", codpermiso_Casos);
         const CasosConsulta_FiltroTipo = $("#CasosConsulta_FiltroTipo").dxLookup({
             value: txt_hgi_Casos_FiltroTipo,
             label: "Tipo",
@@ -1107,7 +1107,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
         }).dxLookup('instance');
 
         // Filtro Estado
-        CargarListaLookup("api/Estados/ObtenerLista?valida_permiso=false", "CasosConsulta_FiltroEstado", "Estados", "IntIdEstado", "StrDescripcion", codpermiso_Casos);
+        CargarListaLookupC("api/Estados/ObtenerLista?valida_permiso=false", "CasosConsulta_FiltroEstado", "Estados", "IntIdEstado", "StrDescripcion", codpermiso_Casos);
         const CasosConsulta_FiltroEstado = $("#CasosConsulta_FiltroEstado").dxLookup({
             value: txt_hgi_Casos_FiltroEstado,
             label: "Estado",
@@ -1139,7 +1139,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
         }).dxLookup('instance');
 
         // Filtro Nivel
-        CargarListaLookup("api/NivelEvento/ObtenerLista?valida_permiso=false", "CasosConsulta_FiltroNivel", "Niveles", "IntIdNivel", "StrDescripcion", codpermiso_Casos);
+        CargarListaLookupC("api/NivelEvento/ObtenerLista?valida_permiso=false", "CasosConsulta_FiltroNivel", "Niveles", "IntIdNivel", "StrDescripcion", codpermiso_Casos);
         const CasosConsulta_FiltroNivel = $("#CasosConsulta_FiltroNivel").dxLookup({
             value: txt_hgi_Casos_FiltroNivel,
             label: "Nivel",
@@ -1171,7 +1171,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
         }).dxLookup('instance');
 
         // Filtro Tercero
-        CargarListaLookup("api/Terceros/Obtener?valida_permiso=false", "CasosConsulta_FiltroTercero", "Terceros", "StrIdTercero", "StrNombre", codpermiso_Casos);
+        CargarListaLookupC("api/Terceros/Obtener?valida_permiso=false", "CasosConsulta_FiltroTercero", "Terceros", "StrIdTercero", "StrNombre", codpermiso_Casos);
         const CasosConsulta_FiltroTercero = $("#CasosConsulta_FiltroTercero").dxLookup({
             tabIndex: codpermiso_Casos + 4,
             label: "Tercero",
@@ -1202,7 +1202,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
         }).dxLookup('instance');
 
         // Filtro Referencia
-        CargarListaLookup("api/Referencias/ObtenerLista?valida_permiso=false", "CasosConsulta_FiltroReferencia", "Referencias", "StrIdReferencia", "StrDescripcion", codpermiso_Casos);
+        CargarListaLookupC("api/Referencias/ObtenerLista?valida_permiso=false", "CasosConsulta_FiltroReferencia", "Referencias", "StrIdReferencia", "StrDescripcion", codpermiso_Casos);
         const CasosConsulta_FiltroReferencia = $("#CasosConsulta_FiltroReferencia").dxLookup({
             tabIndex: codpermiso_Casos + 5,
             label: "Referencia",
@@ -1233,7 +1233,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
         }).dxLookup('instance');
 
         // Filtro Usuario Asignado
-        CargarListaLookup("api/Usuarios/ConsultarActivos?valida_permiso=false", "CasosConsulta_FiltroUsuarioAsignado", "Usuarios", "StrIdUsuario", "StrNombre", codpermiso_Casos);
+        CargarListaLookupC("api/Usuarios/ConsultarActivos?valida_permiso=false", "CasosConsulta_FiltroUsuarioAsignado", "Usuarios", "StrIdUsuario", "StrNombre", codpermiso_Casos);
         const CasosConsulta_FiltroUsuarioAsignado = $("#CasosConsulta_FiltroUsuarioAsignado").dxLookup({
             tabIndex: codpermiso_Casos + 6,
             label: "Asignado",
@@ -2348,7 +2348,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
     }).dxNumberBox('instance');
 
     // Tercero
-    CargarListaLookup("api/Terceros/Obtener?valida_permiso=false", "CasosGestion_Tercero", "Terceros", "StrIdTercero", "StrNombre", codpermiso_Casos);
+    CargarListaLookupC("api/Terceros/Obtener?valida_permiso=false", "CasosGestion_Tercero", "Terceros", "StrIdTercero", "StrNombre", codpermiso_Casos);
     const CasosGestion_Tercero = $("#CasosGestion_Tercero").dxLookup({
         tabIndex: codpermiso_Casos + 31,
         label: "Tercero",
@@ -2463,7 +2463,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
 
     // Prioridad
     SrvPrioridadesEventos.ObtenerSinPermiso().then(function (prioridades) {
-        CargarListaLookup("api/PrioridadesEventos/ConsultarNew?valida_permiso=false", "CasosGestion_Prioridad", "Prioridades", "IntIdCodigo", "StrDescripcion", codpermiso_Casos);
+        CargarListaLookupC("api/PrioridadesEventos/ConsultarNew?valida_permiso=false", "CasosGestion_Prioridad", "Prioridades", "IntIdCodigo", "StrDescripcion", codpermiso_Casos);
         const CasosGestion_Prioridad = $("#CasosGestion_Prioridad").dxLookup({
             label: "Prioridad",
             tabIndex: codpermiso_Casos + 35,
@@ -2487,6 +2487,27 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
                         ]
                     });
                 }
+            },
+            fieldTemplate: function (item) {
+                if (!item) {
+                    return '';
+                }
+
+                try {
+                    var prioridadesData = prioridades.Datos;
+                    var descripcion = item.StrDescripcion;
+                    var txtColor = "#383838";
+                    var txtPrioridad = "Prioridad: " + item.StrDescripcion;
+
+                    // Obtener prioridad
+                    var prioridadCaso = item.IntIdCodigo ? item.IntIdCodigo : 0;
+                    var datos = prioridadesData.find(prioridad => prioridad.IntIdCodigo == prioridadCaso);
+                    var colorBgPrioridad = datos.IntColor;
+
+                    return $("<div class='d-inline-flex justify-content-center align-items-center'>")
+                    .append($("<div title='" + txtPrioridad + "' style='height: 15px; width: 15px; line-height: 15px; border-radius: 50%; text-align: center; font-weight: bold; color:" + txtColor + "; background-color:" + colorBgPrioridad + ";'>" + prioridadCaso + "</div>"))
+                    .append($('<span style="padding-left: 5px;">').text(' - ' + descripcion));
+                } catch (e) { }
             },
             itemTemplate: function (template) {
 
@@ -2517,13 +2538,22 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
     });
 
     // Diágnostico
-    CargarListaLookup("api/Diagnosticos/ConsultarNew?valida_permiso=false", "CasosGestion_Diagnostico", "Diágnosticos", "StrIdDiagnostico", "StrDescripcion", codpermiso_Casos);
+    CargarListaLookupC("api/Diagnosticos/ConsultarNew?valida_permiso=false", "CasosGestion_Diagnostico", "Diágnosticos", "StrIdDiagnostico", "StrDescripcion", codpermiso_Casos);
     const CasosGestion_Diagnostico = $("#CasosGestion_Diagnostico").dxLookup({
         tabIndex: codpermiso_Casos + 36,
         label: "Diagnóstico",
         dropDownOptions: {
             hideOnOutsideClick: true,
             showTitle: true,
+        },
+        fieldTemplate: function (item) {
+            if (!item) {
+                return '';
+            }
+
+            try {
+                return `${item.StrIdDiagnostico} - ${item.StrDescripcion}`;
+            } catch (e) { }
         },
         onValueChanged: function (data) {
             // Obtener valor campo
@@ -2553,13 +2583,22 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
     }).dxLookup('instance');
 
     // Causa
-    CargarListaLookup("api/Causas/ConsultarNew?valida_permiso=false", "CasosGestion_Causa", "Causas", "StrIdCausa", "StrDescripcion", codpermiso_Casos);
+    CargarListaLookupC("api/Causas/ConsultarNew?valida_permiso=false", "CasosGestion_Causa", "Causas", "StrIdCausa", "StrDescripcion", codpermiso_Casos);
     const CasosGestion_Causa = $("#CasosGestion_Causa").dxLookup({
         tabIndex: codpermiso_Casos + 37,
         label: "Causa",
         dropDownOptions: {
             hideOnOutsideClick: true,
             showTitle: true,
+        },
+        fieldTemplate: function (item) {
+            if (!item) {
+                return '';
+            }
+
+            try {
+                return `${item.StrIdCausa} - ${item.StrDescripcion}`;
+            } catch (e) { }
         },
         onValueChanged: function (data) {
             // Obtener valor campo
@@ -2589,13 +2628,22 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
     }).dxLookup('instance');
 
     // Tipo
-    CargarListaLookup("api/TiposEvento/ConsultarNew?valida_permiso=false", "CasosGestion_Tipo", "Tipos", "StrIdTipo", "StrDescripcion", codpermiso_Casos);
+    CargarListaLookupC("api/TiposEvento/ConsultarNew?valida_permiso=false", "CasosGestion_Tipo", "Tipos", "StrIdTipo", "StrDescripcion", codpermiso_Casos);
     const CasosGestion_Tipo = $("#CasosGestion_Tipo").dxLookup({
         label: "Tipo",
         tabIndex: codpermiso_Casos + 38,
         dropDownOptions: {
             hideOnOutsideClick: true,
             showTitle: true,
+        },
+        fieldTemplate: function (item) {
+            if (!item) {
+                return '';
+            }
+
+            try {
+                return `${item.StrIdTipo} - ${item.StrDescripcion}`;
+            } catch (e) { }
         },
         onValueChanged: function (e) {
             // Obtener valor campo
@@ -2625,13 +2673,22 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
     }).dxLookup('instance');
 
     // Estado
-    CargarListaLookup("api/Estados/ConsultarNew?valida_permiso=false", "CasosGestion_Estado", "Estados", "IntIdEstado", "StrDescripcion", codpermiso_Casos);
+    CargarListaLookupC("api/Estados/ConsultarNew?valida_permiso=false", "CasosGestion_Estado", "Estados", "IntIdEstado", "StrDescripcion", codpermiso_Casos);
     const CasosGestion_Estado = $("#CasosGestion_Estado").dxLookup({
         tabIndex: codpermiso_Casos + 39,
         label: "Estado",
         dropDownOptions: {
             hideOnOutsideClick: true,
             showTitle: true,
+        },
+        fieldTemplate: function (item) {
+            if (!item) {
+                return '';
+            }
+
+            try {
+                return `${item.IntIdEstado} - ${item.StrDescripcion}`;
+            } catch (e) { }
         },
         onValueChanged: function (e) {
             // Obtener valor campo
@@ -2755,13 +2812,22 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
     };
 
     // Nivel
-    CargarListaLookup("api/NivelEvento/ConsultarNew?valida_permiso=false", "CasosGestion_Nivel", "Niveles", "IntIdNivel", "StrDescripcion", codpermiso_Casos);
+    CargarListaLookupC("api/NivelEvento/ConsultarNew?valida_permiso=false", "CasosGestion_Nivel", "Niveles", "IntIdNivel", "StrDescripcion", codpermiso_Casos);
     const CasosGestion_Nivel = $("#CasosGestion_Nivel").dxLookup({
         tabIndex: codpermiso_Casos + 40,
         label: "Nivel",
         dropDownOptions: {
             hideOnOutsideClick: true,
             showTitle: true,
+        },
+        fieldTemplate: function (item) {
+            if (!item) {
+                return '';
+            }
+
+            try {
+                return `${item.IntIdNivel} - ${item.StrDescripcion}`;
+            } catch (e) { }
         },
         onValueChanged: function (e) {
             // Obtener valor campo
@@ -2791,13 +2857,22 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
     }).dxLookup('instance');
 
     // Referencia
-    CargarListaLookup("api/Referencias/ObtenerLista?valida_permiso=false", "CasosGestion_Referencia", "Referencias", "StrIdReferencia", "StrDescripcion", codpermiso_Casos);
+    CargarListaLookupC("api/Referencias/ObtenerLista?valida_permiso=false", "CasosGestion_Referencia", "Referencias", "StrIdReferencia", "StrDescripcion", codpermiso_Casos);
     const CasosGestion_Referencia = $("#CasosGestion_Referencia").dxLookup({
         tabIndex: codpermiso_Casos + 41,
         label: "Referencia",
         dropDownOptions: {
             hideOnOutsideClick: true,
             showTitle: true,
+        },
+        fieldTemplate: function (item) {
+            if (!item) {
+                return '';
+            }
+
+            try {
+                return `${item.StrIdReferencia} - ${item.StrDescripcion}`;
+            } catch (e) { }
         },
         onValueChanged: function (e) {
             // Obtener valor campo
@@ -2840,13 +2915,22 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
     }).dxLookup('instance');
 
     // Usuario asignado
-    CargarListaLookup("api/Usuarios/ConsultarActivos?valida_permiso=false", "CasosGestion_UsuarioAsignado", "Usuarios", "StrIdUsuario", "StrNombre", codpermiso_Casos);
+    CargarListaLookupC("api/Usuarios/ConsultarActivos?valida_permiso=false", "CasosGestion_UsuarioAsignado", "Usuarios", "StrIdUsuario", "StrNombre", codpermiso_Casos);
     const CasosGestion_UsuarioAsignado = $("#CasosGestion_UsuarioAsignado").dxLookup({
         tabIndex: codpermiso_Casos + 42,
         label: "Asignado a",
         dropDownOptions: {
             hideOnOutsideClick: true,
             showTitle: true,
+        },
+        fieldTemplate: function (item) {
+            if (!item) {
+                return '';
+            }
+
+            try {
+                return `${item.StrIdUsuario} - ${item.StrNombre}`;
+            } catch (e) { }
         },
         onValueChanged: function (e) {
             // Obtener valor campo
@@ -2855,13 +2939,22 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
     }).dxLookup('instance');
 
     // Área
-    CargarListaLookup("api/Areas/ConsultarNew?valida_permiso=false", "CasosGestion_Area", "Áreas", "StrIdArea", "StrDescripcion", codpermiso_Casos);
+    CargarListaLookupC("api/Areas/ConsultarNew?valida_permiso=false", "CasosGestion_Area", "Áreas", "StrIdArea", "StrDescripcion", codpermiso_Casos);
     const CasosGestion_Area = $("#CasosGestion_Area").dxLookup({
         tabIndex: codpermiso_Casos + 43,
         label: "Área",
         dropDownOptions: {
             hideOnOutsideClick: true,
             showTitle: true,
+        },
+        fieldTemplate: function (item) {
+            if (!item) {
+                return '';
+            }
+
+            try {
+                return `${item.StrIdArea} - ${item.StrDescripcion}`;
+            } catch (e) { }
         },
         onValueChanged: function (e) {
             // Obtener valor campo
@@ -2891,13 +2984,22 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
     }).dxLookup('instance');
 
     // Versión
-    CargarListaLookup("api/Versiones/ConsultarNew?valida_permiso=false", "CasosGestion_Version", "Versiones", "StrIdVersion", "StrDescripcion", codpermiso_Casos);
+    CargarListaLookupC("api/Versiones/ConsultarNew?valida_permiso=false", "CasosGestion_Version", "Versiones", "StrIdVersion", "StrDescripcion", codpermiso_Casos);
     const CasosGestion_Version = $("#CasosGestion_Version").dxLookup({
         tabIndex: codpermiso_Casos + 44,
         label: "Versión",
         dropDownOptions: {
             hideOnOutsideClick: true,
             showTitle: true,
+        },
+        fieldTemplate: function (item) {
+            if (!item) {
+                return '';
+            }
+
+            try {
+                return `${item.StrIdVersion} - ${item.StrDescripcion}`;
+            } catch (e) { }
         },
         onValueChanged: function (e) {
             // Obtener valor campo
@@ -2927,13 +3029,22 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
     }).dxLookup('instance');
 
     // Parametro 4 CRM
-    CargarListaLookup("api/CrmParametro4/ConsultarNew?valida_permiso=false", "CasosGestion_StrParametro4", "Parametro 4", "StrIdParametro", "StrDescripcion", codpermiso_Casos);
+    CargarListaLookupC("api/CrmParametro4/ConsultarNew?valida_permiso=false", "CasosGestion_StrParametro4", "Parametro 4", "StrIdParametro", "StrDescripcion", codpermiso_Casos);
     const CasosGestion_StrParametro4 = $("#CasosGestion_StrParametro4").dxLookup({
         tabIndex: codpermiso_Casos + 45,
         label: (Valores_Defecto.StrCrmParametro4 == "" || Valores_Defecto.StrCrmParametro4 == null) ? "Parámetro 4" : Valores_Defecto.StrCrmParametro4,
         dropDownOptions: {
             hideOnOutsideClick: true,
             showTitle: true,
+        },
+        fieldTemplate: function (item) {
+            if (!item) {
+                return '';
+            }
+
+            try {
+                return `${item.StrIdParametro} - ${item.StrDescripcion}`;
+            } catch (e) { }
         },
         onValueChanged: function (e) {
             // Obtener valor campo
@@ -3185,6 +3296,24 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
             },
             columns: [
                 {
+                    caption: "ID",
+                    width: 30,
+                    visible: true,
+                    allowFiltering: false,
+                    allowSorting: false,
+                    allowEditing: false,
+                    alignment: 'center',
+                    cellTemplate: function (container, options) {
+                        if (!options.row.isNewRow) {
+                            // Obtener consecutivo
+                            var consecutivo = (options.row.loadIndex + 1);
+
+                            // Mostrar consecutivo
+                            $('<span>' + (consecutivo) + '</span>').appendTo(container);
+                        }
+                    },
+                },
+                {
                     caption: 'Tipo',
                     dataField: 'StrTipoEvento',
                     lookup: {
@@ -3278,7 +3407,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
     };
 
     //Actividad
-    CargarListaLookup("api/Actividades/ConsultarActCasos?valida_permiso=false", "CasosGestion_Actividad", "Actividades", "StrIdActividad", "StrDescripcion", codpermiso_Casos);
+    CargarListaLookupC("api/Actividades/ConsultarActCasos?valida_permiso=false", "CasosGestion_Actividad", "Actividades", "StrIdActividad", "StrDescripcion", codpermiso_Casos);
     const CasosGestion_Actividad = $("#CasosGestion_Actividad").dxLookup({
         loadParams: { select: "[ 'StrIdActividad', 'StrDescripcion', 'IntTipo']" },
         tabIndex: codpermiso_Casos + 55,
@@ -3286,6 +3415,15 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
         dropDownOptions: {
             hideOnOutsideClick: true,
             showTitle: true,
+        },
+        fieldTemplate: function (item) {
+            if (!item) {
+                return '';
+            }
+
+            try {
+                return `${item.StrIdActividad} - ${item.StrDescripcion}`;
+            } catch (e) { }
         },
         onValueChanged: function (e) {
             // Obtener valor campo
@@ -3315,7 +3453,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
     }).dxTextArea('instance');
 
     //Enviar/Mail
-    //CargarListaLookup("api/Usuarios/ConsultarActivos", "CasosGestion_EnviarMail", "Usuarios", "StrIdUsuario", "StrNombre", codpermiso_Casos);
+    //CargarListaLookupC("api/Usuarios/ConsultarActivos", "CasosGestion_EnviarMail", "Usuarios", "StrIdUsuario", "StrNombre", codpermiso_Casos);
     //const CasosGestion_EnviarMail = $("#CasosGestion_EnviarMail").dxLookup({
     //    tabIndex: codpermiso_Casos + 57,
     //    dropDownOptions: {
