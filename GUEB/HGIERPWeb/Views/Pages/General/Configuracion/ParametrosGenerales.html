@@ -4,15 +4,30 @@
         .nav-tabs-bottom .nav-link.active:before {
             background-color: #FF7043 !important;
         }
+
+        #column_parametros_prod {
+            /*border-left: solid;
+            border-width: 2px;
+            border-color: gainsboro;*/
+            border-left: none;
+        }
+
+        @media (min-width: 768px) {
+            #column_parametros_prod {
+                border-left: solid;
+                border-width: 2px;
+                border-color: gainsboro;
+            }
+        }
     </style>
 
     <form id="frmParametrosGenerales">
         <div class="card" id="PanelParametrosGenerales">
 
-            <div class="card-header text-right">
+            <div class="card-header text-right" style="padding: 10px 20px 10px 20px;">
                 <div id="BtnEditar"></div>
                 <div id="BtnGuardar"></div>
-                <hr />
+                <hr style="margin: 5px 0px 5px 0px;" />
             </div>
 
             <div class="card-body">
@@ -42,7 +57,7 @@
                         <div class="tab-pane p-0" id="tabs_parametros_content_Params">
                             <div class="row">
                                 <!--Columna Terceros-->
-                                <div class="col-md-6" ng-show="Edicion>1">
+                                <div class="col-md-6 mb-2" ng-show="Edicion>1">
                                     <label class="font-weight-semibold">Terceros</label>
                                     <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
                                     <div class="row">
@@ -217,14 +232,14 @@
                                                     </div>
                                                 </div>
 
-                                                <div class="col-5 col-sm-4">
+                                                <div class="col-5 col-sm-4 mb-2">
                                                     <div class="dx-field">
                                                         <div id="TxtParametrosGenerales_Params_IntTerceroAnchoDatoN2"></div>
                                                     </div>
                                                 </div>
                                             </div>
 
-                                            <br />
+                                            <!--<br />-->
 
                                             <div class="dx-field">
                                                 <div id="TxtParametrosGenerales_Params_BitTerceroConsultaDato1" class="mr-3"></div>
@@ -301,7 +316,7 @@
                                                 </div>
                                             </div>
 
-                                            <div class="dx-field">
+                                            <div class="dx-field mb-2">
                                                 <div class="dx-field-label">Parámetro 5</div>
                                                 <div class="dx-field-value">
                                                     <div id="TxtParametrosGenerales_Params_StrTerceroParametro5"></div>
@@ -314,7 +329,7 @@
 
 
                                 <!--Columna productos-->
-                                <div class="col-md-6">
+                                <div class="col-md-6" id="column_parametros_prod">
                                     <label class="font-weight-semibold" ng-show="Edicion>1">Productos</label>
                                     <div class="dropdown-divider" ng-show="Edicion>1" style="margin: 0 0 12px;"></div>
                                     <div class="row">
@@ -1006,7 +1021,7 @@
                                         </div>
 
                                     </div>
-                               </div>
+                                </div>
 
                                 <!--Administrativo/Formato-->
                                 <!--<div class="tab-pane p-0" id="tabs_parametrosAdmin_content_Formato">
@@ -1028,7 +1043,6 @@
                                         </div>
                                     </div>
                                 </div>-->
-
                                 <!--POS tab edición Happgi Plus-->
                                 <!--<div class="tab-pane p-0" id="tabs_parametrosAdmin_content_Pos">
                                     <div class="row">
@@ -1390,8 +1404,8 @@
                                 <div class="col-md-5">
 
                                     <label class="font-weight-semibold">Parámetros por defecto</label>
-                                    <div class="dropdown-divider"  style="margin: 0 0 12px;"></div>
-                                    <div class="dx-field" >
+                                    <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
+                                    <div class="dx-field">
                                         <div class="dx-field-label">Actividad</div>
                                         <div class="dx-field-value">
                                             <div id="txtCRM_TblActividadDef" style="padding: 0px 10px 0px 10px !important"></div>
