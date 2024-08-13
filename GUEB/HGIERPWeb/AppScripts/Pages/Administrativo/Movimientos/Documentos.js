@@ -46,6 +46,7 @@ var txt_hgi_DocRef = "0";
 var txt_hgi_Documento = "";
 var txt_hgi_Documento_Plazo = "0";
 var txt_hgi_Documento_Descuento = "0";
+var txt_hgi_Documento_Moneda = "0";
 var txt_hgi_Documento_fecha_vence = new Date().toDateString();
 var txt_hgi_Documento_fecha1 = new Date().toDateString();
 var txt_hgi_Documento_fecha2 = new Date().toDateString();
@@ -210,24 +211,6 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
         },
     });
 
-    //SrvListaGenerica.ObtenerFiltro({
-    //	Titulo: "Tercero",
-    //	Nombre: 'Filtro_Documento_Tercero',
-    //	urlapi: '/api/Terceros/Obtener?valida_permiso=false',
-    //	//urlapi2: '/api/Terceros/Consultar?valida_permiso=false',
-    //	//urlapi3: '/api/Terceros/ConsultarPorCodigo?codigo_identificacion=',
-    //	ValidarVacio: true,
-    //	index: 4,
-    //	LargoCodigo: 4,
-    //	LargoTexto: 8,
-    //	Campo_Codigo: "StrIdTercero",
-    //	Campo_Descripcion: "StrNombre",
-    //	Campo_Seguridad: "IdSeguridad",
-    //	EsFiltro: true
-    //}).then(function (Datos) {
-    //	$scope.Filtro_Documento_Tercero = Datos;
-    //});
-
     // Fecha Inicial
     $("#Documento_Consulta_FechaInicial").dxDateBox({
         label: "Fecha Inicial",
@@ -325,15 +308,6 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
                                 type: "default",
                                 visible: true,
                                 onClick: function () {
-                                    //$("#filtros_Documento_Transaccion").dxDropDownBox("instance").close();
-                                    //$("#filtros_Documento_Transaccion").dxDropDownBox({
-                                    //	buttons: [{
-                                    //		options: {
-                                    //			visible: false,
-                                    //		}
-                                    //	}]
-                                    //});
-
 
                                     var dropDownBoxInstance = $("#filtros_Documento_Transaccion").dxDropDownBox("instance");
                                     dropDownBoxInstance.close();
@@ -485,7 +459,8 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 					            Set_Documento_Transaccion('');
 					            txt_hgi_Documento = "";
 					            $("#txtDocumento").val('');
-					            LimpiarDocumento();
+					            LimpiarDocumentoIngreso();
+					            //LimpiarDocumento();
 					            DocumentosIrAGestion();
 
 					            // Enfocar por defecto lista Transacciones
@@ -921,6 +896,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
     var url_pdf = '';
     var url_xml = '';
     var url_auditoria = '';
+    var act_ubi = false;
 
     var ValidarGestionDocumento = "ValidarGestionDocumento";
     $("#summary_documento").dxValidationSummary({
@@ -937,35 +913,264 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
     });
 
     //Carga inicial General******************************************************************************************
+    //Limpia el formulario Ingresar
+    LimpiarDocumentoIngreso = function () {
 
-    ///Transacción
-    //SrvComboTabla.ObtenerFiltro({
-    //	Titulo: "Transacción",
-    //	Nombre: 'Documento_Transaccion',
-    //	urlapi: '/api/Transacciones/ConsultarDocumentos',
-    //	ValidarVacio: true,
-    //	index: 0,
-    //	LargoCodigo: 3,
-    //	LargoTexto: 9,
-    //	Nombre_Function: "TeclaEnterDocumentoTransacciones();",
-    //	Grupo_Validacion: "ValidarGestionDocumento"
-    //}
-    //	).then(function (Datos) {
-    //		$scope.Documento_Transaccion = Datos;
-    //		setTimeout(function () {
-    //			if ($routeParams.IdSeguridad == undefined || $routeParams.IdSeguridad == '') {
-    //				$("#txt_filtro_Documento_Transaccion").focus();
-    //			} else {
-    //				//Se puede configurar el foco de algún control para la edición
-    //			}
-    //		}, 1000);
-    //	});
-    //var codigo = "IntIdTransaccion";
-    //var descripcion = "StrDescripcion";
-    //var titulo = "Transacción";
-    //var url = '/api/Transacciones/ObtenerLista';
-    //var Nombre = "Documento_Transaccion";
-    //var index = 0;
+        act_ubi = false;
+
+        // Mostrar pestaña Ubicación
+        $("#tabs_documento_Ubicacion").show();
+
+        // Cambiar a la pestaña General
+        ActivarTabGeneral();
+
+        // Ocultar botones
+        $("#BtnGuardarDocumento").dxButton({ disabled: false });
+        //$("#BtnImprimirDocumentoLote").dxButton({ visible: false }); // Imprimir en lote: Inhabilitado temporalmente porque no se ha terminado la funcionalidad
+        $("#BtnImprimirDocumento").dxButton({ visible: false });
+        $("#BtnEliminarDocumento").dxButton({ visible: false });
+        $("#BtnDian").dxDropDownButton({ visible: false });
+        $("#BtnPago").dxButton({ visible: false });
+        $("#BtnAjuste").dxButton({ visible: false });
+
+        $("#Documento_Descargar_Pedido").dxButton({
+            icon: "download",
+            type: "success",
+            visible: false,
+            onClick: function (e) {
+                LoadSwalConfirm('warning', 'Cargar Pedido', '¿Desea cargar el pedido ' + txt_hgi_Documento_Pedido + '?', 'btn btn-success', 'Aceptar', 'btn btn-danger', 'Cancelar', $rootScope.CargarPedido);
+            }
+        });
+
+        /**
+         * Resetear valores campos formulario
+         */
+        txt_hgi_Documento_idSeguridad = "";
+        $("#lbldocumento_existencia").text("");
+
+        // Resetar valores variables
+        txt_hgi_Documento_fecha = new Date().toDateString();
+        txt_hgi_Documento_fecha_vence = new Date().toDateString();
+        txt_hgi_Documento_fecha1 = new Date().toDateString();
+        txt_hgi_Documento_fecha2 = new Date().toDateString();
+        txt_hgi_Documento_fecha3 = new Date().toDateString();
+        txt_hgi_Documento_fecha4 = new Date().toDateString();
+
+        // Pestaña General
+        //Set_Documento_Tercero(configuracion_transaccion_documento.defecto_tercero);
+        Set_Documento_Tercero("");
+        Set_Documento_Vendedor("0");
+        Set_Documento_Bodega("");
+        Set_Documento_Bodega_D("");
+        Set_Documento_CboDocumentoClase("");
+        $("#txtDocumento_Cartera").dxCheckBox({ value: 0 });
+        Set_Documento_Pedido("");
+        $("#txtDocumento_Referencia").dxNumberBox({ value: 0 });
+        txt_hgi_DocRef = "0";
+        Set_Documento_FormasPagoDIAN("");
+        Set_Documento_transaccion_ref("");
+        $("#txtDocumento_Fecha").dxDateBox({ value: new Date().toDateString() });
+        $("#txtDocumento_Fecha_Vence").dxDateBox({ value: new Date().toDateString() });
+        $("#txtDocumento_Plazo").dxNumberBox({ value: "0" });
+        $("#txtDocumento_Descuento").dxNumberBox({ value: 0 });
+
+        //Pestaña Ubicación
+        Set_Documento_Sucursal("");
+        Set_Documento_Ccosto("");
+        Set_Documento_SubCcosto("");
+        Set_Documento_Moneda("0");
+        Set_Documento_NotasDIAN("");
+        $("#txtDocumento_Referencia1").dxTextBox({ value: "" });
+        Set_Documento_Cpto_Doc_Adicional("");
+        $("#txtDocumento_Fecha1").dxDateBox({ value: txt_hgi_Documento_fecha1 });
+        $("#txtDocumento_Fecha2").dxDateBox({ value: txt_hgi_Documento_fecha2 });
+        $("#txtDocumento_Fecha3").dxDateBox({ value: txt_hgi_Documento_fecha3 });
+        $("#txtDocumento_Fecha4").dxDateBox({ value: txt_hgi_Documento_fecha4 });
+
+        /**
+         * Desbloquear campos para su edición
+         */
+        // Pestaña General
+        Desbloquear_Documento_Tercero();
+        Desbloquear_Documento_Vendedor();
+        Desbloquear_Documento_Bodega();
+        Desbloquear_Documento_Bodega_D();
+        Desbloquear_Documento_CboDocumentoClase();
+        mostrar_documento_cartera(false);
+        Desbloquear_Documento_Pedido();
+        mostrar_documento_referencia(false);
+        Desbloquear_Documento_FormasPagoDIAN();
+        Desbloquear_Documento_transaccion_ref();
+        mostrar_documento_fecha(false);
+        mostrar_documento_fecha_vence(false);
+        mostrar_documento_plazo(false);
+        mostrar_documento_descuento(false);
+        // Pestaña Ubicación
+        Desbloquear_Documento_Sucursal();
+        Desbloquear_Documento_Ccosto();
+        Desbloquear_Documento_SubCcosto();
+        Desbloquear_Documento_Moneda();
+        Desbloquear_Documento_NotasDIAN();
+        mostrar_documento_referencia1(false);
+        Desbloquear_Documento_Cpto_Doc_Adicional();
+        mostrar_documento_fecha1(false);
+        mostrar_documento_fecha2(false);
+        mostrar_documento_fecha3(false);
+        mostrar_documento_fecha4(false);
+
+        //Detalle documento
+        ConsultarDetalleProductos("");
+
+        //**********************Totales
+        $("#txtDocumento_Observaciones").dxTextArea({ value: "" });
+        $("#txtDocumento_Totales_Manuales").dxRadioGroup({ value: datos_totales_manuales[SeleccionarItem(datos_totales_manuales, 0)].Codigo });
+        $("#txtDocumento_RteFte").dxNumberBox(
+		{
+		    readOnly: true,
+		    value: 0,
+		    format: {
+		        type: "fixedPoint",
+		        precision: ptro_gen_valor_decimales
+		    },
+		    inputAttr: {
+		        style: "width: 100%; text-align:right;",
+		    },
+		});
+
+        $("#txtDocumento_RetIva").dxNumberBox(
+		{
+		    readOnly: true,
+		    value: 0,
+		    format: {
+		        type: "fixedPoint",
+		        precision: ptro_gen_valor_decimales
+		    },
+		    inputAttr: {
+		        style: "width: 100%; text-align:right;",
+		    },
+		});
+
+        $("#txtDocumento_AutReteF").dxNumberBox(
+		{
+		    readOnly: true,
+		    value: 0,
+		    format: {
+		        type: "fixedPoint",
+		        precision: ptro_gen_valor_decimales
+		    },
+		    inputAttr: {
+		        style: "width: 100%; text-align:right;",
+		    },
+		});
+
+        $("#txtDocumento_RetIca").dxNumberBox(
+		{
+		    readOnly: true,
+		    value: 0,
+		    format: {
+		        type: "fixedPoint",
+		        precision: ptro_gen_valor_decimales
+		    },
+		    inputAttr: {
+		        style: "width: 100%; text-align:right;",
+		    },
+		});
+
+        $("#txtDocumento_Neto").dxNumberBox(
+		{
+		    readOnly: true,
+		    value: 0,
+		    format: {
+		        type: "fixedPoint",
+		        precision: ptro_gen_valor_decimales
+		    },
+		    inputAttr: {
+		        style: "width: 100%; text-align:right;",
+		    },
+		});
+
+        $("#txtDocumento_Valor").dxNumberBox(
+		{
+		    readOnly: true,
+		    value: 0,
+		    format: {
+		        type: "fixedPoint",
+		        precision: ptro_gen_valor_decimales
+		    },
+		    inputAttr: {
+		        style: "width: 100%; text-align:right;",
+		    },
+		});
+
+        $("#txt_documento_totales_Descuento").dxNumberBox(
+		{
+		    readOnly: true,
+		    value: 0,
+		    format: {
+		        type: "fixedPoint",
+		        precision: ptro_gen_valor_decimales
+		    },
+		    inputAttr: {
+		        style: "width: 100%; text-align:right;",
+		    },
+		});
+
+        $("#txtDocumento_SubTotal").dxNumberBox(
+		{
+		    readOnly: true,
+		    value: 0,
+		    format: {
+		        type: "fixedPoint",
+		        precision: ptro_gen_valor_decimales
+		    },
+		    inputAttr: {
+		        style: "width: 100%; text-align:right;",
+		    },
+		});
+
+        $("#txtDocumento_Iva").dxNumberBox(
+		{
+		    readOnly: true,
+		    value: 0,
+		    format: {
+		        type: "fixedPoint",
+		        precision: ptro_gen_valor_decimales
+		    },
+		    inputAttr: {
+		        style: "width: 100%; text-align:right;",
+		    },
+		});
+
+        $("#txtDocumento_ImpCon").dxNumberBox(
+		{
+		    readOnly: true,
+		    value: 0,
+		    format: {
+		        type: "fixedPoint",
+		        precision: ptro_gen_valor_decimales
+		    },
+		    inputAttr: {
+		        style: "width: 100%; text-align:right;",
+		    },
+		});
+
+        $("#txtDocumento_Total").dxNumberBox(
+		{
+		    readOnly: true,
+		    value: 0,
+		    format: {
+		        type: "fixedPoint",
+		        precision: ptro_gen_valor_decimales
+		    },
+		    inputAttr: {
+		        style: "width: 100%; text-align:right;",
+		    },
+		});
+        //**********************Totales
+        $("#gridDocumentos").dxDataGrid({ disabled: false });
+    }
+
+    LimpiarDocumentoIngreso();
 
     // Cargar lista Transacciones
     var AplicacionCodigo = JSON.parse(sessionStorage.getItem("AplicacionCodigo"));
@@ -982,6 +1187,8 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
             showTitle: true,
         },
         onValueChanged: function (e) {
+
+            act_ubi = false;
 
             ConfigurarIndexDocumento();
             // A function that is executed after slecct is changed.			
@@ -1103,24 +1310,6 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
         }
     });
 
-    //Tercero
-    //SrvComboTabla.ObtenerFiltro({
-    //	Titulo: "Tercero",
-    //	Nombre: 'Documento_Tercero',
-    //	urlapi2: '/api/Terceros/Consultar?valida_permiso=false',
-    //	urlapi3: '/api/Terceros/ConsultarPorCodigo?codigo_identificacion=',
-    //	ValidarVacio: true,
-    //	index: 1,
-    //	LargoCodigo: 4,
-    //	LargoTexto: 8,
-    //	Campo_Seguridad: "IdSeguridad",
-    //	Nombre_Function: "TeclaEnterDocumentoTerceros();",
-    //	Grupo_Validacion: "ValidarGestionDocumento"
-    //}
-    //).then(function (Datos) {
-    //	$scope.Documento_Tercero = Datos;
-    //});
-
     // Cargar lista Terceros
     var listaLookupTercero = CargarListaLookup("api/Terceros/Obtener?valida_permiso=false", "Documento_Tercero", "Terceros", "StrIdTercero", "StrNombre", 1);
     var listaDocumentoTercero = $("#Documento_Tercero").dxLookup({
@@ -1159,23 +1348,6 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
             envia_foco_al_siguiente_campo(index);
         },
     });
-
-    //Vendedor
-    //SrvComboTabla.ObtenerFiltro({
-    //	Titulo: "Vendedor",
-    //	Nombre: 'Documento_Vendedor',
-    //	urlapi: '/api/Vendedores/Consultar?valida_permiso=false',
-    //	ValidarVacio: true,
-    //	index: 1,
-    //	LargoCodigo: 4,
-    //	LargoTexto: 8,
-    //	//Campo_Seguridad: "IdSeguridad",
-    //	Nombre_Function: "TeclaEnterDocumentoVendedor();",
-    //	Grupo_Validacion: "ValidarGestionDocumento"
-    //}
-    //).then(function (Datos) {
-    //	$scope.Documento_Vendedor = Datos;
-    //});
 
     // Cargar lista Vendedores
     var listaLookupVendedor = CargarListaLookup("api/Vendedores/ObtenerLista?valida_permiso=false", "Documento_Vendedor", "Vendedores", "StrIdVendedor", "StrNombre", 1);
@@ -1216,23 +1388,6 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
         },
     });
 
-    //Bodega
-    //SrvComboTabla.ObtenerFiltro({
-    //	Titulo: "Bodega",
-    //	Nombre: 'Documento_Bodega',
-    //	urlapi: '/api/Bodegas/Consultar?valida_permiso=false',
-    //	ValidarVacio: true,
-    //	index: 1,
-    //	LargoCodigo: 4,
-    //	LargoTexto: 8,
-    //	//Campo_Seguridad: "IdSeguridad",
-    //	Nombre_Function: "TeclaEnterDocumentoBodega();",
-    //	Grupo_Validacion: "ValidarGestionDocumento"
-    //}
-    //).then(function (Datos) {
-    //	$scope.Documento_Bodega = Datos;
-    //});
-
     // Cargar lista Bodegas
     var listaLookupBodega = CargarListaLookup("api/Bodegas/ObtenerLista?valida_permiso=false", "Documento_Bodega", "Bodegas", "IntIdBodega", "StrBodega", 1);
     var listaDocumentoBodega = $("#Documento_Bodega").dxLookup({
@@ -1271,22 +1426,6 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
         },
     });
 
-    //Bodega_D
-    //SrvComboTabla.ObtenerFiltro({
-    //    Titulo: "BodegaD",
-    //    Nombre: 'Documento_Bodega_D',
-    //    urlapi: '/api/Bodegas/Consultar?valida_permiso=false',
-    //    ValidarVacio: true,
-    //    index: 1,
-    //    LargoCodigo: 4,
-    //    LargoTexto: 8,
-    //    //Campo_Seguridad: "IdSeguridad",
-    //    Nombre_Function: "TeclaEnterDocumentoBodega_D();",
-    //    Grupo_Validacion: "ValidarGestionDocumento"
-    //}
-    //).then(function (Datos) {
-    //    $scope.Documento_Bodega_D = Datos;
-    //});
 
     // Cargar lista BodegasD
     //var listaLookupBodegasD = CargarListaLookup("api/Bodegas/ObtenerLista?valida_permiso=false", "Documento_Bodega_D", "BodegaD", "StrIdBodega", "StrNombre", 1);
@@ -1327,22 +1466,6 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
             envia_foco_al_siguiente_campo(index);
         },
     });
-
-    //Pedido
-    //SrvComboTabla.ObtenerFiltro({
-    //    Titulo: "Pedido",
-    //    Nombre: 'Documento_Pedido',
-    //    ValidarVacio: true,
-    //    index: 1,
-    //    LargoCodigo: 12,
-    //    LargoTexto: 0,
-    //    Ocultar_Lista: true,
-    //    Nombre_Function: "TeclaEnterDocumentoPedido();",
-    //    //Grupo_Validacion: "ValidarGestionDocumento"
-    //}
-    //).then(function (Datos) {
-    //    $scope.Documento_Pedido = Datos;
-    //});
 
     // Cargar lista Pedidos
     var listaLookupPedido = CargarListaLookup("", "Documento_Pedido", "Pedidos", "Codigo", "Descripcion", 1);
@@ -1427,22 +1550,6 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
             }
         });
     }
-
-    //Transaccion referencia
-    //SrvComboTabla.ObtenerFiltro({
-    //    Titulo: "Transacción Referencia",
-    //    Nombre: 'Documento_transaccion_ref',
-    //    //urlapi: '/api/Transacciones/Consultar?valida_permiso=false',
-    //    ValidarVacio: true,
-    //    index: 2,
-    //    LargoCodigo: 12,
-    //    LargoTexto: 0,
-    //    Ocultar_Lista: true,
-    //    Nombre_Function: "TeclaEnterDocumentoTransaccionAux();",
-    //    Grupo_Validacion: "ValidarGestionDocumento"
-    //}).then(function (Datos) {
-    //    $scope.Documento_transaccion_ref = Datos;
-    //});
 
     // Cargar lista Transacciones Referencia
     //var listaLookupTransaccionR = CargarListaLookup("api/Transacciones/ObtenerLista?valida_permiso=false", "Documento_transaccion_ref", "Transacción de referencia", "IntIdTransaccion", "StrDescripcion", 2);
@@ -1538,21 +1645,6 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
             $("#txtDocumento_Fecha_Vence").dxDateBox({ visible: e.value })
         }
     });
-
-    //SrvComboTabla.ObtenerFiltro({
-    //	Titulo: "Clase",
-    //	Nombre: 'Documento_CboDocumentoClase',
-    //	urlapi: '/api/Clases/Consultar?valida_permiso=false',
-    //	ValidarVacio: true,
-    //	index: 10,
-    //	LargoCodigo: 4,
-    //	LargoTexto: 8,
-    //	Nombre_Function: "TeclaEnterCboDocumentoClase();",
-    //	Grupo_Validacion: "ValidarGestionDocumento"
-    //}
-    //).then(function (Datos) {
-    //	$scope.CboDocumentoClase = Datos;
-    //});
 
     // Cargar lista Clases
     var listaLookupClase = CargarListaLookup("api/Clases/ObtenerLista?valida_permiso=false", "Documento_CboDocumentoClase", "Clases", "StrIdClase", "StrDescripcion", 10);
@@ -1711,23 +1803,6 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
     //General*********************************************************************************************************
     //Carga inicial Ubicación******************************************************************************************
 
-    //SrvComboTabla.ObtenerFiltro({
-    //	Titulo: "Sucursal",
-    //	Nombre: 'Documento_Sucursal',
-    //	urlapi: '/api/Sucursales/Consultar?valida_permiso=false',
-    //	ValidarVacio: true,
-    //	index: 8,
-    //	LargoCodigo: 3,
-    //	LargoTexto: 9,
-    //	Nombre_Function: "TeclaEnterDocumentoSucursal();",
-    //	Grupo_Validacion: "ValidarGestionDocumento"
-    //}).then(function (Datos) {
-    //	$scope.CboDocumento_Sucursal = Datos;
-    //	setTimeout(function () {
-    //		Bloquear_Documento_Sucursal();
-    //	}, 1000);
-    //});
-
     // Cargar lista Sucursales
     var listaLookupSucursal = CargarListaLookup("api/Sucursales/ObtenerLista?valida_permiso=false", "Documento_Sucursal", "Sucursales", "StrIdSucursal", "StrDescripcion", 8);
     //var listaLookupSucursal = CargarListaLookup("api/Sucursales/Consultar?valida_permiso=false", "Documento_Sucursal", "Sucursales", "Codigo", "Descripcion", 8);    
@@ -1766,23 +1841,6 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
             envia_foco_al_siguiente_campo(index);
         },
     });
-
-    //SrvComboTabla.ObtenerFiltro({
-    //	Titulo: "C. Costo",
-    //	Nombre: 'Documento_Ccosto',
-    //	urlapi: '/api/CentrosCostos/Consultar?valida_permiso=false',
-    //	ValidarVacio: true,
-    //	index: 8,
-    //	LargoCodigo: 3,
-    //	LargoTexto: 9,
-    //	Nombre_Function: "TeclaEnterDocumentoCcosto();",
-    //	Grupo_Validacion: "ValidarGestionDocumento"
-    //}).then(function (Datos) {
-    //	$scope.CboDocumento_Ccosto = Datos;
-    //	setTimeout(function () {
-    //		Bloquear_Documento_Ccosto();
-    //	}, 1000);
-    //});
 
     // Cargar lista Centros de Costo
     var listaLookupCcosto = CargarListaLookup("api/CentrosCostos/ObtenerLista?valida_permiso=false", "Documento_Ccosto", "Centros de costo", "StrIdCCosto", "StrDescripcion", 8);
@@ -1823,24 +1881,6 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
         },
     });
 
-    //SrvComboTabla.ObtenerFiltro({
-    //	Titulo: "Sub CCosto",
-    //	Nombre: 'Documento_SubCcosto',
-    //	urlapi: '/api/SubCentrosCostos/Consultar?valida_permiso=false',
-    //	ValidarVacio: true,
-    //	index: 8,
-    //	LargoCodigo: 3,
-    //	LargoTexto: 9,
-    //	Nombre_Function: "TeclaEnterDocumentoSubCcosto();",
-    //	Grupo_Validacion: "ValidarGestionDocumento"
-    //}
-    //).then(function (Datos) {
-    //	$scope.CboDocumento_SubCcosto = Datos;
-    //	setTimeout(function () {
-    //		Bloquear_Documento_SubCcosto();
-    //	}, 1000);
-    //});
-
     // Cargar lista Subcentros de Costo
     var listaLookupSubCcosto = CargarListaLookup("api/SubCentrosCostos/ObtenerLista?valida_permiso=false", "Documento_SubCcosto", "Subcentros de costo", "StrIdSubCCosto", "StrDescripcion", 8);
     var listaDocumentoSubCcosto = $("#Documento_SubCcosto").dxLookup({
@@ -1879,23 +1919,6 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
         },
     });
 
-    //SrvComboTabla.ObtenerFiltro({
-    //	Titulo: "Moneda",
-    //	Nombre: 'Documento_Moneda',
-    //	urlapi: '/api/Monedas/Consultar?valida_permiso=false',
-    //	ValidarVacio: true,
-    //	index: 8,
-    //	LargoCodigo: 3,
-    //	LargoTexto: 9,
-    //	Nombre_Function: "TeclaEnterDocumentoMoneda();",
-    //	Grupo_Validacion: "ValidarGestionDocumento"
-    //}).then(function (Datos) {
-    //	$scope.CboDocumento_Moneda = Datos;
-    //	setTimeout(function () {
-    //		Bloquear_Documento_Moneda();
-    //	}, 1000);
-    //});
-
     // Cargar lista Monedas
     var listaLookupMoneda = CargarListaLookup("api/Monedas/ObtenerLista?valida_permiso=false", "Documento_Moneda", "Monedas", "StrIdMoneda", "StrDescripcion", 8);
     //var listaLookupMoneda = CargarListaLookup("api/Monedas/Consultar?valida_permiso=false", "Documento_Moneda", "Monedas", "Codigo", "Descripcion", 8);
@@ -1912,6 +1935,13 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
             var index = $("#Documento_Moneda").dxLookup("instance").option().tabIndex;
 
             if (txt_hgi_Documento_Moneda == undefined || txt_hgi_Documento_Moneda == '') {
+                $("#Documento_Moneda").dxLookup({}).dxValidator({
+                    validationGroup: ValidarGestionDocumento,
+                    validationRules: [{
+                        type: "required",
+                        message: "Debe seleccionar la moneda"
+                    }]
+                });
                 listaLookupMoneda.focus();
             } else {
                 $scope.TeclaEnterDocumentoMonedaCtrl(txt_hgi_Documento_Moneda);
@@ -1920,30 +1950,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
             // Enfocar siguiente campo			
             envia_foco_al_siguiente_campo(index);
         },
-    }).dxValidator({
-        validationGroup: ValidarGestionDocumento,
-        validationRules: [{
-            type: "required",
-            message: "Debe seleccionar la moneda"
-        }]
     });
-
-    //SrvComboTabla.ObtenerFiltro({
-    //	Titulo: "Notas DIAN",
-    //	Nombre: 'Documento_NotasDIAN',
-    //	//urlapi: '/api/Transacciones/Consultar?valida_permiso=false',
-    //	ValidarVacio: true,
-    //	index: 8,
-    //	LargoCodigo: 3,
-    //	LargoTexto: 9,
-    //	Nombre_Function: "TeclaEnterDocumentoNotasDIAN();",
-    //	Grupo_Validacion: "ValidarGestionDocumento"
-    //}).then(function (Datos) {
-    //	$scope.CboNotasDIAN = Datos;
-    //	setTimeout(function () {
-    //		Bloquear_Documento_NotasDIAN();
-    //	}, 1000);
-    //});
 
     // Cargar lista Notas DIAN
     //var listaLookupNotasDIAN = CargarListaLookup("api/ConceptosNotasDIAN/Consultar?valida_permiso=false", "Documento_NotasDIAN", "Notas DIAN", "IntIdCodigo", "StrDescripcion", 8);
@@ -1971,15 +1978,6 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
         },
     }).dxValidator({
         validationGroup: ValidarGestionDocumento,
-        //validationRules: [{
-        //	type: "required",
-        //	message: "Debe seleccionar la nota DIAN",
-        //}, {
-        //	type: 'custom',
-        //	validationCallback(params) {
-        //		return ValidarReqeuridoNotasDIAN();
-        //	},
-        //}]
         validationRules: [
 		{
 		    type: 'custom',
@@ -2028,22 +2026,6 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
         }
     });
 
-    // F. Pago
-    //SrvComboTabla.ObtenerFiltro({
-    //	Titulo: "F. Pago",
-    //	Nombre: 'Documento_FormasPagoDIAN',
-    //	urlapi: '/api/FEListasApi/Consultar?codigo_lista=2',
-    //	ValidarVacio: true,
-    //	index: 10,
-    //	LargoCodigo: 3,
-    //	LargoTexto: 9,
-    //	Nombre_Function: "TeclaEnterDocumentoFormasPagoDIAN();",
-    //	Grupo_Validacion: "ValidarGestionDocumento"
-    //}
-    //).then(function (Datos) {
-    //	$scope.CboFormasPagoDIAN = Datos;
-    //});
-
     // Formas de pago
     var listaLookupFormaPago = CargarListaLookup("api/FEListasApi/ConsultarListaNew?codigo_lista=2", "Documento_FormasPagoDIAN", "Formas de pago DIAN", "CodigoItem", "DescripcionItem", 10);
     var listaDocumentoFormaPago = $("#Documento_FormasPagoDIAN").dxLookup({
@@ -2080,20 +2062,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
         },
     });
 
-    //SrvComboTabla.ObtenerFiltro({
-    //	Titulo: "Concepto Documento Adicional",
-    //	Nombre: 'Documento_Cpto_Doc_Adicional',
-    //	urlapi: '/api/ConceptosDocAdicionalDIAN/Consultar',
-    //	ValidarVacio: true,
-    //	index: 11,
-    //	Nombre_Function: "TeclaEnterDocumento_Cpto_Doc_Adicional();",
-    //	LargoCodigo: 3,
-    //	LargoTexto: 9
-    //}).then(function (Datos) {
-    //	$scope.CboCptoDocAdicional = Datos;
-    //});
-
-    // Cargar lista Conceptos documento adicional
+     // Cargar lista Conceptos documento adicional
     //var listaLookupCptoDocAdicional = CargarListaLookup("api/ConceptosDocAdicionalDIAN/Consultar", "Documento_Cpto_Doc_Adicional", "Conceptos documento adicional", "Codigo", "Descripcion", 11);
     var listaLookupCptoDocAdicional = CargarListaLookup("api/ConceptosDocAdicionalDIAN/ConsultarNew", "Documento_Cpto_Doc_Adicional", "Conceptos documento adicional", "StrIdCodigo", "StrDescripcion", 11);
     var listaDocumentoCptoDocAdicional = $("#Documento_Cpto_Doc_Adicional").dxLookup({
@@ -2244,34 +2213,6 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
             showBorders: true,
             focusedRowEnabled: false,
             noDataText: "Sin productos para mostrar",
-            //keyboardNavigation: {
-            //    //enterKeyAction: 'startEdit',
-            //    enterKeyAction: 'moveFocus',
-            //    enterKeyDirection: 'row',
-            //    editOnKeyPress: true,
-            //},
-            //editing: {
-            //mode: "row",
-            //mode: "batch",
-            //allowUpdating: true,
-            //allowAdding: true,
-            //allowDeleting: true,
-            //useIcons: true,
-            //newRowPosition: 'pageBottom',
-            //startEditAction: 'dblClick',
-            //"texts": {
-            //    addRow: "Agregar fila",
-            //    cancelAllChanges: "Descartar cambios",
-            //    cancelRowChanges: "Cancelar",
-            //    confirmDeleteMessage: "¿Está seguro que quiere eliminar este registro?",
-            //    deleteRow: "Eliminar",
-            //    editRow: "Editar",
-            //    saveAllChanges: "Guardar todos los cambios",
-            //    saveRowChanges: "Guardar cambios",
-            //    undeleteRow: "Recuperar",
-            //    validationCancelChanges: "Cancelar cambios"
-            //},
-            //},
             filterRow: {
                 visible: true,
                 applyFilter: "auto"
@@ -7995,7 +7936,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                     var indexTransacciones = $("#Documento_Transaccion").dxLookup("instance").option().tabIndex;
 
                     envia_foco_al_siguiente_campo(indexTransacciones);
-                    setTimeout(function () { envia_foco_al_siguiente_campo(indexTransacciones); }, 1000);
+                    setTimeout(function () { envia_foco_al_siguiente_campo(indexTransacciones); act_ubi = true }, 1000);
 
                     //$("#Documento_Tercero").dxLookup({ focus: true });
                     //var listaDocumentoTercero = $("#Documento_Tercero").dxLookup("instance");
@@ -8280,16 +8221,14 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                     $("#txtDocumento_Plazo").dxNumberBox({ tabIndex: index });
                     index += 1;
                 }
-
-                // Forma de pago
-                if (configuracion_transaccion_documento.formas_pago) {
-                    Actualiza_TabIndex_Documento_FormasPagoDIAN(index);
-                    index += 1;
-                }
-
                 //Descuento
                 if (configuracion_transaccion_documento.descuento) {
                     $("#txtDocumento_Descuento").dxNumberBox({ tabIndex: index });
+                    index += 1;
+                }
+                // Forma de pago
+                if (configuracion_transaccion_documento.formas_pago) {
+                    Actualiza_TabIndex_Documento_FormasPagoDIAN(index);
                     index += 1;
                 }
                 //Ubicación
@@ -8585,11 +8524,13 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
     //Activa el tab de ubicación
     function ActivarTabUbicacion(tab) {
-        $("#tabs_documento_General").removeClass("active");
-        $("#tabs_documento_content_General").removeClass("active");
-        $("#tabs_documento_Ubicacion").addClass("active");
-        $("#tabs_documento_content_Ubicacion").addClass("active");
-        $('#tabs_documento_Ubicacion').click();
+        if (act_ubi) {
+            $("#tabs_documento_General").removeClass("active");
+            $("#tabs_documento_content_General").removeClass("active");
+            $("#tabs_documento_Ubicacion").addClass("active");
+            $("#tabs_documento_content_Ubicacion").addClass("active");
+            $('#tabs_documento_Ubicacion').click();
+        }
     }
 
     //Activa el Tab General
