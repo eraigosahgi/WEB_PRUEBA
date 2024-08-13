@@ -3764,6 +3764,9 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 displayExpr: "Descripcion",
                 valueExpr: "Codigo",
                 value: datos.IntColorEstado,
+                onContentReady: function (data) {
+                    Datos_IntColorEstado = datos.IntColorEstado;
+                },
                 onValueChanged: function (data) {
                     Datos_IntColorEstado = data.value;
                 },
@@ -6164,10 +6167,9 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 StrPOSParametro1: Datos_StrPOSParametro1,
                 StrPOSParametro2: Datos_StrPOSParametro2,
                 IntFormatoRetiroPos: Datos_IntFormatoRetiroPos,
-
+                
 
             });
-
 
             SrvParametrosGenerales.Editar(Datos).then(function (data) {
                 ActualizarFormato();
