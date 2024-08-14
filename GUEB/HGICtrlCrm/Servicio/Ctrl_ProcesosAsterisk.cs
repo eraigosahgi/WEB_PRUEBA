@@ -372,7 +372,7 @@ namespace HGICtrlCrm.Servicio
 			try
 			{
 				string script = "INSERT INTO TblEventos(IntIdEvento,IntEmpresa,DatFecha,StrTercero,StrReferencia,StrTipoEventoI,StrTipoEvento,StrRecibio,IntEstado) "
-					+ "VALUES(" + caso + ",1 , '" + fecha.ToString(Cl_Fecha.formato_fecha_hora_completa) + "', '" + tercero + "', '" + referencia + "', '" + referencia + "', '" + tipo + "', 'asterisk',1)";
+					+ "VALUES(" + caso + ",1 , '" + fecha.ToString(Cl_Fecha.formato_fecha_hora_completa) + "', '" + tercero + "', '" + referencia + "', '" + tipo + "', '" + tipo + "', 'asterisk',1)";
 
 				string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(this.autenticacion.BD_Servidor, this.autenticacion.BD_Nombre, 1, this.autenticacion.BD_Usuario, this.autenticacion.BD_Clave, 1, "asterisk");
 				string respuesta = Cl_Funciones.EjecutaInstruccion(script, 1, conexion_sql);
