@@ -1130,7 +1130,15 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
     }
 
     function groupCellTemplate(element, info) {
-        element.text(info.text);
+        var conteo;
+
+        if (info.data.items) {
+            conteo = info.data.items.length
+        } else {
+            conteo = info.data.collapsedItems.length
+        }
+        
+        element.text(info.text + '  (' + conteo + ')');
     }
 
     variablesDinamicas[reporteKey + '_ConsultaDatos'] = function (datos, filtros_columnas) {
@@ -1219,6 +1227,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                 }
             },
             onOptionChanged: function (e) {
+
                 if (e.fullName.includes('.sortOrder')) {
                     setTimeout(function () {
                         $('#wait').show();
