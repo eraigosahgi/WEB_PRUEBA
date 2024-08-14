@@ -736,6 +736,11 @@ namespace HGIWebApi.ApiControllers.Reportes
                     DBSchema schema = ds.Connection.GetDBSchema();
                     string sql = query.GetSql(schema);
 
+                    if ((sql.Contains("@FechaDesde") || (sql.Contains("@FechaHasta"))) && tipo_fecha == "Ninguno")
+                    {
+                        throw new ApplicationException("Error 400 en la configuración de los filtros");
+                    }
+
                     parametros = parametros.Replace(",and,", "º");
                     var param = parametros.Split('º');
 
@@ -798,25 +803,30 @@ namespace HGIWebApi.ApiControllers.Reportes
                         sql = sql.Replace("select", "select " + lista_campos_calculados);
                     }
 
-                    try
-                    {
-                        //Se llena variables globales necesarias para los procesos del ERP
-                        admin.ConexionBD(auth.App_Codigo, auth.Empresa_Identificacion, auth.App_Parametros.UsuarioCodigoEmpresa, auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo, auth.App_Usuario, auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, "1");
+                    //try
+                    //{
+                    //    //Se llena variables globales necesarias para los procesos del ERP
+                    //    admin.ConexionBD(auth.App_Codigo, auth.Empresa_Identificacion, auth.App_Parametros.UsuarioCodigoEmpresa, auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo, auth.App_Usuario, auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, "1");
 
-                    }
-                    catch (ExcepcionHgi e)
-                    {
-                        string mensaje_adicional = string.Format("No fue posible generar las variables globales. Detalle: {0}", e.Excepcion.Message);
+                    //}
+                    //catch (ExcepcionHgi e)
+                    //{
+                    //    string mensaje_adicional = string.Format("No fue posible generar las variables globales. Detalle: {0}", e.Excepcion.Message);
 
-                        Cl_RegistroLog.Guardar(string.Format("{0}-{1}", auth.Empresa_Identificacion, auth.App_Parametros.UsuarioNombre), "Config-Nomina", e.MensajeAdicional, e.Excepcion.Message);
+                    //    Cl_RegistroLog.Guardar(string.Format("{0}-{1}", auth.Empresa_Identificacion, auth.App_Parametros.UsuarioNombre), "Config-Nomina", e.MensajeAdicional, e.Excepcion.Message);
 
-                        ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
-                    }
+                    //    ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+                    //}
 
-                    FworkHgi.Cl_EjecutarSQL ctrl_datos = new FworkHgi.Cl_EjecutarSQL();
+                    HGIErp.Ctrl_Administrativo conn = new HGIErp.Ctrl_Administrativo();
+                    ObjVariablesGlobales obj_variables_globales = new ObjVariablesGlobales();
+                    obj_variables_globales = conn.EstablecerConexion(auth.App_Codigo, auth.Empresa_Identificacion, auth.App_Parametros.UsuarioCodigoEmpresa, auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo, auth.App_Usuario, auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, "1");
+
+
+                    FworkHgi.Cl_EjecutarSQL ctrl_datos = new FworkHgi.Cl_EjecutarSQL(obj_variables_globales);
 
                     DataTable result = new DataTable();
-                    ObjVariablesGlobales obj_variables_globales = null;
+                    
 
                     result = ctrl_datos.SelectSql(sql, ref obj_variables_globales);
 

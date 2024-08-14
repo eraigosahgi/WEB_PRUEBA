@@ -20,7 +20,11 @@ const filtrosFechas = [
     {
         ID: 1,
         DESCRIPCION: 'Periodos'
-    }
+    },
+    {
+        ID: 2,
+        DESCRIPCION: 'Ninguno'
+    },
 ]
 
 //Cotrolador de Consulta de Grid

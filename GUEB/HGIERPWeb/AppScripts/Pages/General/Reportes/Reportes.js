@@ -502,6 +502,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
 
                 variablesDinamicas['txt_hgi_' + reporteKey + '_Reporte'] = data.selectedItem.StrIdReporte;
                 datos_item = data.component.option('selectedItem');
+
                 Ingresar = datos_item.Ingresar;
                 Editar = datos_item.Editar;
                 Eliminar = datos_item.Eliminar;
@@ -510,6 +511,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
 
                 //Filtros por Fecha
                 if (datos_item.IntTipoFiltro == 0) {
+                    $("#" + reporteKey + "_columnaMedio").css("display", "block");
                     var data_fechas = ["Periodo", "Rango", "Fecha"];
                     $("#" + reporteKey + "_RBFechas").dxRadioGroup({
                         items: data_fechas,
@@ -537,7 +539,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
 
                 //Filtros por Periodos
                 if (datos_item.IntTipoFiltro == 1) {
-
+                    $("#" + reporteKey + "_columnaMedio").css("display", "block");
                     $.ajax({
                         url: sessionStorage.getItem("RutaServicios") + 'api/CalendarioAdmin/ConsultarAnyo?valida_permiso=false', type: 'GET',
                         headers:
@@ -615,6 +617,12 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                             }
                         }
                     });
+                }
+
+                //Sin filtro
+                if (datos_item.IntTipoFiltro == 2) {
+                    console.log("sin filtro")
+                    $("#" + reporteKey + "_columnaMedio").css("display", "none");
                 }
                 //*******************
                 variablesDinamicas[reporteKey + '_Evento_Lista']();
@@ -1067,15 +1075,21 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
         if (variablesDinamicas['txt_hgi_' + reporteKey + '_Reporte'] != undefined && variablesDinamicas['txt_hgi_' + reporteKey + '_Reporte'] != "") {
             const parametros = $("#" + reporteKey + "_FilterBuilder").dxFilterBuilder('instance').option('value');
             var tipo_fecha = variablesDinamicas['txt_hgi_Tipo_Fecha_Reporte_' + reporteKey];
+
             try {
                 if (datos_item.IntTipoFiltro == 1 && tipo_fecha == "Periodo") {
                     tipo_fecha = 'AñoPeriodo';
+                }
+
+                if (datos_item.IntTipoFiltro == 2) {
+                    tipo_fecha = 'Ninguno';
                 }
             } catch (e) {
 
             }
             generar_analytics('reporte', 'generar " + reporteKey + "');
             $('#wait').show();
+
             $.ajax({
                 url: sessionStorage.getItem("RutaServicios") + '/api/Reportes/Consultar?parametros=' + parametros + '&tipo_fecha=' + tipo_fecha + '&fecha_desde=' + variablesDinamicas['txt_hgi_Fecha_Desde_Reporte_' + reporteKey] + '&fecha_hasta=' + variablesDinamicas['txt_hgi_Fecha_Hasta_Reporte_' + reporteKey] + "&reporte=" + variablesDinamicas['txt_hgi_' + reporteKey + '_Reporte'], type: 'GET',
                 headers:
