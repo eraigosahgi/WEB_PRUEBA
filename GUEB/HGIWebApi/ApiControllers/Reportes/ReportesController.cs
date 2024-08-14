@@ -2133,13 +2133,19 @@ namespace HGIWebApi.ApiControllers.Reportes
                             var d = ObtenerFormatoSegunTipo(item.StrTipo);
                             campo.format = d.format;
 
-                            Campo campo_fecha = new Campo();
+                            //Campo campo_fecha = new Campo();
 
-                            campo_fecha.groupName = campo.dataField;
-                            campo_fecha.groupInterval = "day";
-                            campo_fecha.dataType = campo.dataType;
+                            //campo_fecha.groupName = campo.dataField;
+                            //campo_fecha.groupInterval = "day";
+                            //campo_fecha.dataType = campo.dataType;
 
-                            campos.Add(campo_fecha);
+                            //campos.Add(campo_fecha);
+
+                            campo.groupName = campo.dataField;
+                            campo.groupInterval = "day";
+                            campo.dataType = campo.dataType;
+
+
                         }
                     }
 
