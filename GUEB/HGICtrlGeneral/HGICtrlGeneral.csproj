@@ -49,16 +49,6 @@
       <HintPath>..\packages\EntityFramework.6.4.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
       <Private>True</Private>
     </Reference>
-    <Reference Include="FworkHgi, Version=2023.1.1.1, Culture=neutral, processorArchitecture=x86">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\Documentacion\Librerias\FworkHgi.dll</HintPath>
-    </Reference>
-    <Reference Include="HgiCrmPuntos">
-      <HintPath>..\Documentacion\Librerias\HgiCrmPuntos.dll</HintPath>
-    </Reference>
-    <Reference Include="HGIErp">
-      <HintPath>..\Documentacion\Librerias\HGIErp.dll</HintPath>
-    </Reference>
     <Reference Include="HGInetFeAPI">
       <HintPath>..\Documentacion\Librerias\HGInetFeAPI.dll</HintPath>
     </Reference>
@@ -182,6 +172,18 @@
     <Compile Include="Utilitarios\Ctrl_Registro.cs" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\..\..\HGInetERP\ERPWebBase\HgiCrmPuntos\HgiCrmPuntos.csproj">
+      <Project>{8782945b-2f8c-45a0-8786-84ac3a983991}</Project>
+      <Name>HgiCrmPuntos</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\HGInetERP\ERPWebBase\HGIErp\HGIErp.vbproj">
+      <Project>{6579fb15-9137-4c53-babc-c29cfaf0d1ea}</Project>
+      <Name>HGIErp</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\HGInetERP\ERPWebBase\HGInetFramework\FworkHgi.vbproj">
+      <Project>{2899bbda-2540-4a9c-bef7-fe1a340c4a23}</Project>
+      <Name>FworkHgi</Name>
+    </ProjectReference>
     <ProjectReference Include="..\HGICtrlUtilidades\HGICtrlUtilidades.csproj">
       <Project>{4C1F6A31-DA22-4274-AAFB-D158ED00C22A}</Project>
       <Name>HGICtrlUtilidades</Name>

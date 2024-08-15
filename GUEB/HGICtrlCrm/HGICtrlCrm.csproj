@@ -47,12 +47,6 @@
       <HintPath>..\packages\EntityFramework.6.4.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
       <Private>True</Private>
     </Reference>
-    <Reference Include="FworkHgi">
-      <HintPath>..\Documentacion\Librerias\FworkHgi.dll</HintPath>
-    </Reference>
-    <Reference Include="HGIErp">
-      <HintPath>..\Documentacion\Librerias\HGIErp.dll</HintPath>
-    </Reference>
     <Reference Include="Newtonsoft.Json, Version=13.0.1.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL" />
     <Reference Include="System" />
     <Reference Include="System.ComponentModel.DataAnnotations" />
@@ -104,6 +98,14 @@
     <Compile Include="Servicio\Ctrl_ProcesosCrm.cs" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\..\..\HGInetERP\ERPWebBase\HGIErp\HGIErp.vbproj">
+      <Project>{6579fb15-9137-4c53-babc-c29cfaf0d1ea}</Project>
+      <Name>HGIErp</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\HGInetERP\ERPWebBase\HGInetFramework\FworkHgi.vbproj">
+      <Project>{2899bbda-2540-4a9c-bef7-fe1a340c4a23}</Project>
+      <Name>FworkHgi</Name>
+    </ProjectReference>
     <ProjectReference Include="..\HGICtrlGeneral\HGICtrlGeneral.csproj">
       <Project>{A5413CED-8E8E-4032-A59E-38304DCD1723}</Project>
       <Name>HGICtrlGeneral</Name>

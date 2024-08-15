@@ -54,21 +54,6 @@
       <HintPath>..\packages\EntityFramework.6.4.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
       <Private>True</Private>
     </Reference>
-    <Reference Include="FworkHgi, Version=2023.2.1.0, Culture=neutral, processorArchitecture=x86">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\Documentacion\Librerias\FworkHgi.dll</HintPath>
-    </Reference>
-    <Reference Include="HgiCrmPuntos">
-      <HintPath>..\Documentacion\Librerias\HgiCrmPuntos.dll</HintPath>
-    </Reference>
-    <Reference Include="HGIErp, Version=1.0.0.0, Culture=neutral, processorArchitecture=x86">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\Documentacion\Librerias\HGIErp.dll</HintPath>
-    </Reference>
-    <Reference Include="HGIFe, Version=1.0.0.0, Culture=neutral, processorArchitecture=x86">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\Documentacion\Librerias\HGIFe.dll</HintPath>
-    </Reference>
     <Reference Include="HgiNetAdministrativo, Version=2022.2.1.1, Culture=neutral, processorArchitecture=x86">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\..\HGInetERP\Rama V2023.1\HGInetAdministrativo\bin\Debug\HgiNetAdministrativo.exe</HintPath>
@@ -77,16 +62,8 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Documentacion\Librerias\HgiNetContable.exe</HintPath>
     </Reference>
-    <Reference Include="HGInetControladores, Version=1.0.0.0, Culture=neutral, processorArchitecture=x86">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\Documentacion\Librerias\HGInetControladores.dll</HintPath>
-    </Reference>
     <Reference Include="HGInetFeAPI">
       <HintPath>..\Documentacion\Librerias\HGInetFeAPI.dll</HintPath>
-    </Reference>
-    <Reference Include="HGInetFormularios, Version=0.0.0.0, Culture=neutral, processorArchitecture=x86">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\Documentacion\Librerias\HGInetFormularios.dll</HintPath>
     </Reference>
     <Reference Include="HgiNetNomina, Version=2022.2.1.1, Culture=neutral, processorArchitecture=x86">
       <SpecificVersion>False</SpecificVersion>
@@ -167,6 +144,30 @@
     <Compile Include="PropiedadHorizonal\General\Ctrl_NovedadesDocumentos.cs" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\..\..\HGInetERP\ERPWebBase\HgiCrmPuntos\HgiCrmPuntos.csproj">
+      <Project>{8782945b-2f8c-45a0-8786-84ac3a983991}</Project>
+      <Name>HgiCrmPuntos</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\HGInetERP\ERPWebBase\HGIErp\HGIErp.vbproj">
+      <Project>{6579fb15-9137-4c53-babc-c29cfaf0d1ea}</Project>
+      <Name>HGIErp</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\HGInetERP\ERPWebBase\HGIFe\HGIFe.vbproj">
+      <Project>{32249323-acdf-48b3-a976-896e52aa279b}</Project>
+      <Name>HGIFe</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\HGInetERP\ERPWebBase\HGInetControladores\HGInetControladores.vbproj">
+      <Project>{5906ffca-b724-4b27-9120-9c675701368e}</Project>
+      <Name>HGInetControladores</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\HGInetERP\ERPWebBase\HGInetFormularios\HGInetFormularios.vbproj">
+      <Project>{c3ae260b-aed1-4eba-8224-e721e4fb8843}</Project>
+      <Name>HGInetFormularios</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\HGInetERP\ERPWebBase\HGInetFramework\FworkHgi.vbproj">
+      <Project>{2899bbda-2540-4a9c-bef7-fe1a340c4a23}</Project>
+      <Name>FworkHgi</Name>
+    </ProjectReference>
     <ProjectReference Include="..\HGICtrlContable\HGICtrlContable.csproj">
       <Project>{01B0FC5C-230C-4579-848E-5C9D433EE0E9}</Project>
       <Name>HGICtrlContable</Name>

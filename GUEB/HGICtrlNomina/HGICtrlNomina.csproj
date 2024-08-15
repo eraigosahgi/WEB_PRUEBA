@@ -53,18 +53,6 @@
       <HintPath>..\packages\EntityFramework.6.4.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
       <Private>True</Private>
     </Reference>
-    <Reference Include="FworkHgi, Version=2023.2.1.10, Culture=neutral, processorArchitecture=x86">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\Documentacion\Librerias\FworkHgi.dll</HintPath>
-    </Reference>
-    <Reference Include="HGIErp, Version=1.0.0.0, Culture=neutral, processorArchitecture=x86">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\Documentacion\Librerias\HGIErp.dll</HintPath>
-    </Reference>
-    <Reference Include="HGInetControladores, Version=1.0.0.0, Culture=neutral, processorArchitecture=x86">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\Documentacion\Librerias\HGInetControladores.dll</HintPath>
-    </Reference>
     <Reference Include="HgiNetNomina, Version=2023.2.1.10, Culture=neutral, processorArchitecture=x86">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Documentacion\Librerias\HgiNetNomina.exe</HintPath>
@@ -108,6 +96,18 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\..\..\HGInetERP\ERPWebBase\HGIErp\HGIErp.vbproj">
+      <Project>{6579fb15-9137-4c53-babc-c29cfaf0d1ea}</Project>
+      <Name>HGIErp</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\HGInetERP\ERPWebBase\HGInetControladores\HGInetControladores.vbproj">
+      <Project>{5906ffca-b724-4b27-9120-9c675701368e}</Project>
+      <Name>HGInetControladores</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\HGInetERP\ERPWebBase\HGInetFramework\FworkHgi.vbproj">
+      <Project>{2899bbda-2540-4a9c-bef7-fe1a340c4a23}</Project>
+      <Name>FworkHgi</Name>
+    </ProjectReference>
     <ProjectReference Include="..\HGICtrlGeneral\HGICtrlGeneral.csproj">
       <Project>{a5413ced-8e8e-4032-a59e-38304dcd1723}</Project>
       <Name>HGICtrlGeneral</Name>

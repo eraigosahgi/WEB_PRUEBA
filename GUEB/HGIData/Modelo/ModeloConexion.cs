@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 namespace HGIData.Modelo
 {
 
-	public partial class ModeloConexion : DbContext
+	public partial class ModeloConexionBD : DbContext
 	{
 		/// <summary>
 		/// Cierre de conexión a la base de datos
@@ -21,7 +21,7 @@ namespace HGIData.Modelo
 		/// Constructor para la conexión con la base de datos
 		/// </summary>
 		/// <param name="conexion">conexión al modelo de datos EntityFramework</param>
-		public ModeloConexion(string conexion) : base(conexion)
+		public ModeloConexionBD(string conexion) : base(conexion)
 		{
 		}
 
@@ -32,7 +32,7 @@ namespace HGIData.Modelo
 		/// <param name="basedatos">nombre de la base de datos</param>
 		/// <param name="usuario">nombre de usuario para el acceso</param>
 		/// <param name="clave">clave del usuario para el acceso</param>
-		public ModeloConexion(string servidor, string basedatos, string usuario = "", string clave = "", int motor = 0) : base(GetConnectionString(servidor, basedatos, usuario, clave, motor))
+		public ModeloConexionBD(string servidor, string basedatos, string usuario = "", string clave = "", int motor = 0) : base(GetConnectionString(servidor, basedatos, usuario, clave, motor))
 		{
 		}
 
@@ -40,7 +40,7 @@ namespace HGIData.Modelo
 		/// Constructor para la conexión con la base de datos
 		/// </summary>
 		/// <param name="auth">datos de autenticación</param>
-		public ModeloConexion(ModeloAutenticacion auth) : base(GetConnectionString(auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, auth.BD_Motor))
+		public ModeloConexionBD(ModeloAutenticacion auth) : base(GetConnectionString(auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, auth.BD_Motor))
 		{
 		}
 
@@ -108,7 +108,7 @@ namespace HGIData.Modelo
 				throw new ApplicationException("Error al obtener los datos de conexión con la base de datos.");
 
 			// datos adicionales de la conexión
-			string metadataModel = "/Modelo.ModeloDatos.csdl|res://*/Modelo.ModeloDatos.ssdl|res://*/Modelo.ModeloDatos.msl";
+			string metadataModel = "/Modelo.ModeloDatosBD.csdl|res://*/Modelo.ModeloDatosBD.ssdl|res://*/Modelo.ModeloDatosBD.msl";
 
 			// construye los datos básicos de conexión a SQL Server
 			string conexion = string.Format("server={0};database={1};", servidor, basedatos);

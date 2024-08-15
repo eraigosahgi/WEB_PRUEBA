@@ -77,28 +77,28 @@
     <Compile Include="ControllerSql\Repositorio.Validar.cs" />
     <Compile Include="Modelo\AutenticacionParametros.cs" />
     <Compile Include="Modelo\cdr.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\C__MigrationHistory.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\DblParametrosContabilidad.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\DblTiposLiquidacionNom.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\DblTransaccionTipoTercero.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\DSysAudit.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\DTblIntereses.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\dtproperties.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\ModeloAutenticacion.cs" />
     <Compile Include="Modelo\ModeloConexion.cs" />
@@ -117,1343 +117,1358 @@
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
     </Compile>
+    <Compile Include="Modelo\ModeloDatosBD.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ModeloDatosBD.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Modelo\ModeloDatosBD.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Modelo\ModeloDatosBD.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ModeloDatosBD.edmx</DependentUpon>
+    </Compile>
     <Compile Include="Modelo\QryCarteraTercero.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\QryFactor.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\QrySaldoPedidos.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\Sp_Cartera_Result.cs">
       <DependentUpon>ModeloDatos.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\Sp_EntradasProductos_Result.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\sp_GetErrorInfo_Result.cs">
       <DependentUpon>ModeloDatos.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\Sp_Inventario_Result.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\Sp_SaldosBancos_Result.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\Sp_SaldosProductos_Result.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\Sp_SalidasProductos_Result.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblAcciones.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblActividadEco.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblActividadEcoTercero.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblActividades.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblActividadTipoEvento.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblActParametro1.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblAcumulado.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblAgendaEstados.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblAnos.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblAplicativos.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblAplicativosActualizacion.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblAplicativosServidores.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblAreas.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblAsambleas.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblAsambleasDetalle.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblBalanzaRegistros.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblBancos.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblBarrios.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblBodegas.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblCajas.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblCalendarioAdm.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblCalendarioEstado.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblCalendarioNom.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblCambioMonedas.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblCambioTurno.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblCampos.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblCaracteristicas.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblCargoProfesion.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblCargos.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblCartera.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblCategoriaPuntos.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblCategoriasEmpl.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblCategoriasProd.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblCausas.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblCCosto.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblCertificadosRet.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblCertificadosRetW.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblCesantiasAno.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblCesantiasAnt.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblCitas.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblCiudades.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblClases.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblClasesDoc.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblColores.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblComisiones.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblComparativo.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblCompetidores.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblComprobantes.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblConActivos.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblConActivosSeguros.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblConAdm.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblConceptoEmpleado.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblConceptosDocAdicionalDIAN.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblConceptosNom.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblConceptosNomDIAN.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblConceptosNotasDIAN.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblConceptosPago.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblConDetalleDocumentos.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblConDocumentos.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblConGrupos.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblConsignacion.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblConsultas.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblContactos.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblContactosCargo.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblContactosReferencia.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblCorreosBloqueados.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblCorreosCampanias.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblCorreosEnviados.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblCorreosEnvio.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblCorreosPos.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblCrmParametro1.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblCrmParametro2.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblCrmParametro3.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblCrmParametro4.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblDeducciones.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblDenominaciones.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblDepartamento.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblDescuentoFin.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblDescuentos.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblDescuentosDian.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblDespacho.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblDetalleDocumentos.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblDetalleDocumentosGastos.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblDetalleEventos.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblDetalleInformes.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblDetalleListaChequeo.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblDetalleMovCaja.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblDetalleMovCaja1.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblDetallePagos.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblDetallesPagoE.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblDetDocumentoValidacion.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblDeterioroCartera.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblDetPedidosDocumento.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblDiagnosticos.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblDiasSinIva.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblDireccionesComprador.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblDispositivos.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblDivipola.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblDocPagos.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblDocParametro1.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblDocumentos.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblDocumentosAdquiriente.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblDocumentosAnexos.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblDocumentosCuotas.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblDocumentosGestion.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblDocumentosPago.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblDotacionEmpleados.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblDotaciones.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblEcommerceComprador.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblEcommerceDoc.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblEcommerceEntrega.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblEdiOc.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblEducacion.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblEmpleadoEvaluacion.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblEmpleadoProfesion.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblEmpleados.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblEmpleadosContratos.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblEmpParametro1.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblEmpresas.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblEmpresasCamposFormato.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblEmpresasXPerfil.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblEmpresasXUsuario.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblEncabezadoPagosE.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblEncCabeza.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblEncDetalle.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblEncPreguntas.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblEncTipoEncuestas.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblEncTipoPreguntas.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblEncuestas.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblEnsamble.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblEntidades.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblEscolaridad.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblEstablecimientos.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblEstacionesLic.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblEstacionesPos.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblEstado.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblEstadoCivil.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblEstados.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblEstadosXTipoEvento.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblEvaluacion.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblEventoParametro4.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblEventos.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblEventosAlerta.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblEventosLlamada.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblEventosRelacionados.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblExportacion.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblExtensionesDian.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblExtracto.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblExtractoMov.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblFacturaE.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblFacturaSerie.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblFEListaItems.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblFestivos.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblFisico.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblFisicoFecha.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblFisicoInf.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblFisicoTmp.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblFletes.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblFondos.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblFormasdePago.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblFormasdePagoDIAN.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblFormasUsuario.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblFormatosNet.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblFormatosTransaccion.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblForPagos.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblFrecuencias.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblFuentes.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblGeneracionInforme.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblGestionDocumentos.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblGrupoActivos.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblGrupos.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblGruposConcepto.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblGruposUGPP.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblHistoricoClics.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblHojas.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblImagenes.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblImpresoras.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblImpuesto1.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblIncapacidades.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblInconsistencias.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblInformes.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblInformesMant.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblInstituciones.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblInteresesRangos.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblInterfaz.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblInventarioPeriodico.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblIvas.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblLineas.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblLineasXTercero.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblLiqConceptos.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblLiqDef.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblLiquidacion.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblListaChequeo.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblLocales.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblLocalesApertura.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblLocalesPropietarios.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblLogCopias.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblLotes.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblMarcaciones.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblMaximoMinimo.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblMaxMinInf.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblMMConceptos.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblMMConceptosFormato.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblMMDatos.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblMMDatosEnca.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblMMFormatos.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblMMFormatosValor.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblMMParametros.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblMMTemporal.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblModelos.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblMonedas.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblMotivosRechCot.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblMovimientosCaja.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblNetos.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblNivelEvento.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblNoLiquidables.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblNominaDian.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblNominaDianAjuste.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblNoServicio.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblNotasEF.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblNotasUGPP.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblNovedadesDocumentos.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblNovedadesG.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblNovedadesP.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblNovedadesTurnoG.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblNovedadesTurnoP.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblOpcExtrasXPerfil.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblOpcExtrasXUsuario.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblOpciones.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblOpcionesAyuda.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblOpcionesAyudaGuiada.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblOpcRapXUsuario.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblOpcXPerfil.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblOpcXUsuario.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblOperaciones.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblOportunidades.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblOportunidadesEdades.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblOportunidadesEntradas.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblOportunidadesPresupuesto.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblPagoEConfirmacion.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblPagoEDocumentos.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblPagosEmpleado.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblParAjustesInflacion.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblParametrosCia.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblParametrosComisiones.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblParametrosComisionFPago.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblParametrosContabilidadAdm.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblParametrosContabilidadNom.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblParametrosContraseña.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblParametrosCorreo.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblParametrosMesas.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblParametrosSms.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblParAperturaNIIF.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblParCierreAnual.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblParDeterioroCartera.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblParDiferidos.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblParDisCosto.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblParDisValores.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblParentesco.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblParIndirectos.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblParInstrumentosF.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblPendientes.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblPendientesDoc.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblPerfiles.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblPlanContableNIIF.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblPlanContablePCGA.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblPlantillaCorreo.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblPlantillas.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblPlantillasGr.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblPlantillasReportes.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblPlu2.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblPlu4.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblPlu5.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblPOSParametro1.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblPOSParametro2.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblPreciosXBodegas.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblPrecioUnitario.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblPresentacion.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblPrestaciones.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblPrestacionesNominaE.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblPrestamos.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblPresupuesto.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblPresupuestoCon.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblPresupuestoVentas.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblPrimaSem.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblPrioridadesEventos.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblProdActividad.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblProdParametro1.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblProdParametro2.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblProdParametro3.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblProdParametro4.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblProdParametro5.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblProdParametro6.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblProductos.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblProductosEquivalentes.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblProductosModelo.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblProductosTercero.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblProductosXCategoria.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblProfesiones.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblProgramacionPagos.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblPromocion.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblProvTecnologico.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblPuesto.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblPuntos.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblPuntosColombia.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblPuntosXFPago.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblPuntosXProductos.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblRangosPrecio.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblRecaudos.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblReferenciaControl.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblReferenciaLinea.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblReferenciaMarca.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblReferencias.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblReferenciasPendientes.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblReferenciasTercero.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblReferenciaTipoEvento.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblRegimenLab.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblRegimenTrib.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblRegistro.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblReportes.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblReportesAplicacion.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblReportesCampos.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblResponsabilidadesDIAN.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblResponsabilidadesTerceros.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblResultados.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblRetencionFte.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblRetencionIca.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblRetenedores.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblRetFuente.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblRetMinFuente.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblRetRegimen.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblSalarios.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblSaldoPedidos.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblSaldosBancos.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblSaldosNom.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblSaldosNomTmp.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblSectores.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblSeguimientoGps.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblSexos.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblSmsCampanias.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblSMSEnviados.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblSmsEnvio.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblSocios.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblSubCCosto.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblSucursales.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblTallas.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblTareas.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblTareasEmailTerceros.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblTareasEmailUsuarios.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblTareasParametros.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblTareasProgramacion.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblTareasTipos.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblTareasTiposParametros.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblTarifasArp.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblTarifasCree.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblTelefonos.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblTerceros.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblTercerosXEmpresa.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblTerParametro1.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblTerParametro2.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblTerParametro3.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblTerParametro4.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblTerParametro5.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblTiempoLabBase.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblTiempoLaborado.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblTiempoLaboradoD.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblTiempoLaboradoP.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblTiempoLaboradoR.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblTiempoXPeriodo.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblTipoConceptosNom.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblTipoContrato.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblTipoProcesoPuntosColombia.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblTipos.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblTiposAnalisis.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblTiposCalificacionAnalisis.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblTiposCartera.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblTiposCorreo.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblTiposCotizantes.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblTiposDoc.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblTiposEvento.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblTiposInterfazAdm.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblTiposInterfazNom.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblTiposRecibo.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblTiposTercero.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblTransacciones.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblTransaccionesCaja.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblTransaccionesPuntosColombia.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblTransaccionesRestriccion.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblTransaccionUsuario.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblTransportadoras.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblTransportadores.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblTurnoLaborado.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblTurnoLaboradoPeriodo.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblTurnos.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblUbicaciones.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblUGPP.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblUnidades.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblUsuarios.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblUsuariosCaja.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblUsuariosContraseñas.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblUsuariosMesas.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblUsuariosTemporales.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblUsuariosXPerfil.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblUsuarioTerceros.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblVacaciones.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblVacacionesDet.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblValores.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblValorNetoR.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblVariables.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblVariablesDetalle.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblVendedores.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblVendedoresCaja.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblVendedoresTipo.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblVentasPos.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblVentasPosDetalle.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblVersiones.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblVinculados.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblVotaciones.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblVotacionesDetalle.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblWap.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblZonas.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TmpAcumulados.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TmpCarteraEnvio.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TmPConActivos.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TmpConsaldo.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TmpExtracto.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TmpInforme.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TmpInforme1.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TmpInforme2.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TMPLiquidacionEmpleados.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TmpMovCaja.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TmpProductos.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TmpRotacionInventario.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TmpSp_Cartera.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TmpTemporal.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TmpVacacionesMasiva.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\uspGetEmployeesTest2_Result.cs">
       <DependentUpon>ModeloDatos.tt</DependentUpon>
@@ -1498,6 +1513,13 @@
     <None Include="Modelo\ModeloDatos.edmx.diagram">
       <DependentUpon>ModeloDatos.edmx</DependentUpon>
     </None>
+    <EntityDeploy Include="Modelo\ModeloDatosBD.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>ModeloDatosBD.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <None Include="Modelo\ModeloDatosBD.edmx.diagram">
+      <DependentUpon>ModeloDatosBD.edmx</DependentUpon>
+    </None>
     <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
       <Generator>PublicSettingsSingleFileGenerator</Generator>
@@ -1529,6 +1551,16 @@
       <DependentUpon>ModeloDatos.edmx</DependentUpon>
       <Generator>TextTemplatingFileGenerator</Generator>
       <LastGenOutput>ModeloDatos.cs</LastGenOutput>
+    </Content>
+    <Content Include="Modelo\ModeloDatosBD.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>ModeloDatosBD.edmx</DependentUpon>
+      <LastGenOutput>ModeloDatosBD.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="Modelo\ModeloDatosBD.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>ModeloDatosBD.edmx</DependentUpon>
+      <LastGenOutput>ModeloDatosBD.cs</LastGenOutput>
     </Content>
   </ItemGroup>
   <ItemGroup />

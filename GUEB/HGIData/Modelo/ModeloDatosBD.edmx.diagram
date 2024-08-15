@@ -1,0 +1,769 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="2b9fecbe232a4bac947e18a4477b9a8c" Name="Diagram1" ZoomLevel="10">
+        <EntityTypeShape EntityType="ModelBD.C__MigrationHistory" Width="1.5" PointX="9.75" PointY="53.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.DblParametrosContabilidad" Width="1.5" PointX="2.75" PointY="60.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.DblTiposLiquidacionNom" Width="1.5" PointX="7.75" PointY="59.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.DblTransaccionTipoTercero" Width="1.5" PointX="15.75" PointY="50.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.DSysAudit" Width="1.5" PointX="15.75" PointY="53.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.DTblIntereses" Width="1.5" PointX="16.75" PointY="58.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblAcciones" Width="1.5" PointX="16.75" PointY="47.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblActividadEco" Width="1.5" PointX="3" PointY="151.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblActividadEcoTercero" Width="1.5" PointX="5.25" PointY="152" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblActividades" Width="1.5" PointX="16.75" PointY="62.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblActividadTipoEvento" Width="1.5" PointX="15.75" PointY="65.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblActParametro1" Width="1.5" PointX="14.25" PointY="60.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblAcumulado" Width="1.5" PointX="15.75" PointY="68.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblAgendaEstados" Width="1.5" PointX="26" PointY="70" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblAnos" Width="1.5" PointX="2.75" PointY="72.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblAplicativos" Width="1.5" PointX="5.75" PointY="59.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblAplicativosActualizacion" Width="1.5" PointX="22.5" PointY="95.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblAplicativosServidores" Width="1.5" PointX="10.5" PointY="140.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblAreas" Width="1.5" PointX="23.75" PointY="69.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblAsambleas" Width="1.5" PointX="8.25" PointY="168.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblAsambleasDetalle" Width="1.5" PointX="10.5" PointY="151.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblBalanzaRegistros" Width="1.5" PointX="26.75" PointY="47.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblBancos" Width="1.5" PointX="12.75" PointY="87.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblBarrios" Width="1.5" PointX="6" PointY="141.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblBodegas" Width="1.5" PointX="13.5" PointY="72.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblCajas" Width="1.5" PointX="0.75" PointY="53.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblCalendarioAdm" Width="1.5" PointX="13.5" PointY="66.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblCalendarioEstado" Width="1.5" PointX="26.75" PointY="51.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblCalendarioNom" Width="1.5" PointX="27" PointY="122.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblCambioMonedas" Width="1.5" PointX="17.25" PointY="95.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblCambioTurno" Width="1.5" PointX="4.75" PointY="73.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblCampos" Width="1.5" PointX="6.75" PointY="73.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblCaracteristicas" Width="1.5" PointX="19.5" PointY="231.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblCargoProfesion" Width="1.5" PointX="26.75" PointY="178.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblCargos" Width="1.5" PointX="18.5" PointY="171.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblCartera" Width="1.5" PointX="18" PointY="163" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblCategoriaPuntos" Width="1.5" PointX="26.75" PointY="54.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblCategoriasEmpl" Width="1.5" PointX="26.75" PointY="65.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblCategoriasProd" Width="1.5" PointX="20.25" PointY="194.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblCausas" Width="1.5" PointX="11.25" PointY="57.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblCCosto" Width="1.5" PointX="11.25" PointY="71.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblCertificadosRet" Width="1.5" PointX="25.75" PointY="73.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblCertificadosRetW" Width="1.5" PointX="15.75" PointY="74.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblCesantiasAno" Width="1.5" PointX="29.25" PointY="134.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblCesantiasAnt" Width="1.5" PointX="21.75" PointY="74.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblCitas" Width="1.5" PointX="13.5" PointY="150.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblCiudades" Width="1.5" PointX="6" PointY="144" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblClases" Width="1.5" PointX="15" PointY="89.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblClasesDoc" Width="1.5" PointX="27.75" PointY="73.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblColores" Width="1.5" PointX="28.75" PointY="47.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblComisiones" Width="1.5" PointX="28.75" PointY="50.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblComparativo" Width="1.5" PointX="28.75" PointY="57.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblCompetidores" Width="1.5" PointX="28.75" PointY="60.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblComprobantes" Width="1.5" PointX="20.25" PointY="134.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblConActivos" Width="1.5" PointX="16.5" PointY="147.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblConActivosSeguros" Width="1.5" PointX="28.75" PointY="63.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblConAdm" Width="1.5" PointX="28.75" PointY="67.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblConceptoEmpleado" Width="1.5" PointX="29.25" PointY="150" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblConceptosDocAdicionalDIAN" Width="1.5" PointX="13.5" PointY="63" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblConceptosNom" Width="1.5" PointX="27" PointY="108.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblConceptosNomDIAN" Width="1.5" PointX="6.75" PointY="76.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblConceptosNotasDIAN" Width="1.5" PointX="29.75" PointY="71.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblConceptosPago" Width="1.5" PointX="11.25" PointY="133.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblConDetalleDocumentos" Width="1.5" PointX="24.75" PointY="149.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblConDocumentos" Width="1.5" PointX="22.5" PointY="134" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblConGrupos" Width="1.5" PointX="29.75" PointY="74.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblConsignacion" Width="1.5" PointX="30.75" PointY="47.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblConsultas" Width="1.5" PointX="30.75" PointY="52.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblContactos" Width="1.5" PointX="10.5" PointY="156.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblContactosCargo" Width="1.5" PointX="20.75" PointY="165.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblContactosReferencia" Width="1.5" PointX="12.75" PointY="174.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblCorreosBloqueados" Width="1.5" PointX="30.75" PointY="55.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblCorreosCampanias" Width="1.5" PointX="30.75" PointY="58.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblCorreosEnviados" Width="1.5" PointX="10.5" PointY="172.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblCorreosEnvio" Width="1.5" PointX="10.5" PointY="176.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblCorreosPos" Width="1.5" PointX="30.75" PointY="61.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblCrmParametro1" Width="1.5" PointX="11.25" PointY="60.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblCrmParametro2" Width="1.5" PointX="11.25" PointY="63.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblCrmParametro3" Width="1.5" PointX="16.75" PointY="77.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblCrmParametro4" Width="1.5" PointX="30.75" PointY="64.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblDeducciones" Width="1.5" PointX="32.25" PointY="149.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblDenominaciones" Width="1.5" PointX="30.75" PointY="68.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblDepartamento" Width="1.5" PointX="23.75" PointY="61.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblDescuentoFin" Width="1.5" PointX="18" PointY="167.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblDescuentos" Width="1.5" PointX="23.75" PointY="77.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblDescuentosDian" Width="1.5" PointX="25.75" PointY="77.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblDespacho" Width="1.5" PointX="27.75" PointY="77.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblDetalleDocumentos" Width="1.5" PointX="24" PointY="167.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblDetalleDocumentosGastos" Width="1.5" PointX="13.5" PointY="141.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblDetalleEventos" Width="1.5" PointX="21.75" PointY="138.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblDetalleInformes" Width="1.5" PointX="24" PointY="51.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblDetalleListaChequeo" Width="1.5" PointX="26.25" PointY="170.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblDetalleMovCaja" Width="1.5" PointX="5.25" PointY="55" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblDetalleMovCaja1" Width="1.5" PointX="7.5" PointY="55.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblDetallePagos" Width="1.5" PointX="13.5" PointY="157.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblDetallesPagoE" Width="1.5" PointX="29.75" PointY="77.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblDetDocumentoValidacion" Width="1.5" PointX="18" PointY="175.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblDeterioroCartera" Width="1.5" PointX="0.75" PointY="78.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblDetPedidosDocumento" Width="1.5" PointX="31.75" PointY="71.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblDiagnosticos" Width="1.5" PointX="31.75" PointY="77.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblDiasSinIva" Width="1.5" PointX="32.75" PointY="47.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblDireccionesComprador" Width="1.5" PointX="2.75" PointY="79.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblDispositivos" Width="1.5" PointX="32.75" PointY="50.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblDivipola" Width="1.5" PointX="26" PointY="61.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblDocPagos" Width="1.5" PointX="12.75" PointY="165.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblDocParametro1" Width="1.5" PointX="10.5" PointY="197.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblDocumentos" Width="1.5" PointX="15.75" PointY="159.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblDocumentosAdquiriente" Width="1.5" PointX="18" PointY="179.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblDocumentosAnexos" Width="1.5" PointX="4.75" PointY="79.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblDocumentosCuotas" Width="1.5" PointX="18" PointY="184.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblDocumentosGestion" Width="1.5" PointX="6.75" PointY="79.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblDocumentosPago" Width="1.5" PointX="18" PointY="188.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblDotacionEmpleados" Width="1.5" PointX="32.75" PointY="54.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblDotaciones" Width="1.5" PointX="32.75" PointY="57.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblEcommerceComprador" Width="1.5" PointX="32.75" PointY="60.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblEcommerceDoc" Width="1.5" PointX="32.75" PointY="65.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblEcommerceEntrega" Width="1.5" PointX="21.75" PointY="80.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblEdiOc" Width="1.5" PointX="33.75" PointY="70.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblEducacion" Width="1.5" PointX="6" PointY="176.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblEmpleadoEvaluacion" Width="1.5" PointX="29.25" PointY="146.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblEmpleadoProfesion" Width="1.5" PointX="29.25" PointY="157" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblEmpleados" Width="1.5" PointX="27" PointY="138.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblEmpleadosContratos" Width="1.5" PointX="35.25" PointY="146.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblEmpParametro1" Width="1.5" PointX="23.75" PointY="80.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblEmpresas" Width="1.5" PointX="19.5" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblEmpresasCamposFormato" Width="1.5" PointX="21.75" PointY="60.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblEmpresasXPerfil" Width="1.5" PointX="25.75" PointY="80.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblEmpresasXUsuario" Width="1.5" PointX="33.75" PointY="77.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblEncabezadoPagosE" Width="1.5" PointX="31.75" PointY="80.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblEncCabeza" Width="1.5" PointX="10.5" PointY="146.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblEncDetalle" Width="1.5" PointX="12.75" PointY="137.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblEncPreguntas" Width="1.5" PointX="26" PointY="57.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblEncTipoEncuestas" Width="1.5" PointX="6" PointY="135.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblEncTipoPreguntas" Width="1.5" PointX="23.75" PointY="57.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblEncuestas" Width="1.5" PointX="8.25" PointY="135.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblEnsamble" Width="1.5" PointX="19.5" PointY="219.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblEntidades" Width="1.5" PointX="24.75" PointY="140.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblEscolaridad" Width="1.5" PointX="33.75" PointY="80.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblEstablecimientos" Width="1.5" PointX="5.75" PointY="69.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblEstacionesLic" Width="1.5" PointX="8" PointY="64.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblEstacionesPos" Width="1.5" PointX="8" PointY="69.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblEstado" Width="1.5" PointX="11.25" PointY="65.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblEstadoCivil" Width="1.5" PointX="34.75" PointY="47.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblEstados" Width="1.5" PointX="34.75" PointY="50.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblEstadosXTipoEvento" Width="1.5" PointX="24.75" PointY="126.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblEvaluacion" Width="1.5" PointX="27" PointY="136.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblEventoParametro4" Width="1.5" PointX="34.75" PointY="53.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblEventos" Width="1.5" PointX="19.5" PointY="147.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblEventosAlerta" Width="1.5" PointX="34.75" PointY="56.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblEventosLlamada" Width="1.5" PointX="34.75" PointY="60.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblEventosRelacionados" Width="1.5" PointX="34.75" PointY="63.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblExportacion" Width="1.5" PointX="34.75" PointY="66.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblExtensionesDian" Width="1.5" PointX="18" PointY="193.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblExtracto" Width="1.5" PointX="27.75" PointY="81.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblExtractoMov" Width="1.5" PointX="2.75" PointY="82.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblFacturaE" Width="1.5" PointX="18" PointY="202.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblFacturaSerie" Width="1.5" PointX="16.5" PointY="141.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblFEListaItems" Width="1.5" PointX="35.75" PointY="69.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblFestivos" Width="1.5" PointX="35.75" PointY="72.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblFisico" Width="1.5" PointX="24" PointY="88.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblFisicoFecha" Width="1.5" PointX="35.75" PointY="75.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblFisicoInf" Width="1.5" PointX="35.75" PointY="81.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblFisicoTmp" Width="1.5" PointX="24" PointY="190.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblFletes" Width="1.5" PointX="15.75" PointY="188.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblFondos" Width="1.5" PointX="24.75" PointY="143.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblFormasdePago" Width="1.5" PointX="18.75" PointY="214.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblFormasdePagoDIAN" Width="1.5" PointX="13.5" PointY="178.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblFormasUsuario" Width="1.5" PointX="36.75" PointY="47.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblFormatosNet" Width="1.5" PointX="36.75" PointY="50.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblFormatosTransaccion" Width="1.5" PointX="15.75" PointY="238.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblForPagos" Width="1.5" PointX="21" PointY="169.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblFrecuencias" Width="1.5" PointX="4.75" PointY="83.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblFuentes" Width="1.5" PointX="19.25" PointY="127.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblGeneracionInforme" Width="1.5" PointX="6.75" PointY="83.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblGestionDocumentos" Width="1.5" PointX="29.25" PointY="163" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblGrupoActivos" Width="1.5" PointX="14.25" PointY="46.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblGrupos" Width="1.5" PointX="15" PointY="94.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblGruposConcepto" Width="1.5" PointX="36.75" PointY="57.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblGruposUGPP" Width="1.5" PointX="24.75" PointY="112.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblHistoricoClics" Width="1.5" PointX="10.5" PointY="117.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblHojas" Width="1.5" PointX="36.75" PointY="60.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblImagenes" Width="1.5" PointX="36.75" PointY="63.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblImpresoras" Width="1.5" PointX="23.75" PointY="83.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblImpuesto1" Width="1.5" PointX="15" PointY="99.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblIncapacidades" Width="1.5" PointX="37.75" PointY="67.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblInconsistencias" Width="1.5" PointX="16.75" PointY="84.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblInformes" Width="1.5" PointX="21.75" PointY="52.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblInformesMant" Width="1.5" PointX="37.75" PointY="73.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblInstituciones" Width="1.5" PointX="37.75" PointY="76.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblInteresesRangos" Width="1.5" PointX="37.75" PointY="79.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblInterfaz" Width="1.5" PointX="37.75" PointY="82.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblInventarioPeriodico" Width="1.5" PointX="38.75" PointY="47.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblIvas" Width="1.5" PointX="15" PointY="102.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblLineas" Width="1.5" PointX="15" PointY="105.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblLineasXTercero" Width="1.5" PointX="38.75" PointY="50.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblLiqConceptos" Width="1.5" PointX="29.25" PointY="112.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblLiqDef" Width="1.5" PointX="38.75" PointY="53.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblLiquidacion" Width="1.5" PointX="32.25" PointY="141.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblListaChequeo" Width="1.5" PointX="17.25" PointY="231.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblLocales" Width="1.5" PointX="14.25" PointY="77.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblLocalesApertura" Width="1.5" PointX="16.5" PointY="80.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblLocalesPropietarios" Width="1.5" PointX="18.5" PointY="159.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblLogCopias" Width="1.5" PointX="38.75" PointY="57.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblLotes" Width="1.5" PointX="21.75" PointY="175.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblMarcaciones" Width="1.5" PointX="38.75" PointY="61.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblMaximoMinimo" Width="1.5" PointX="24.5" PointY="186.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblMaxMinInf" Width="1.5" PointX="0.75" PointY="86.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblMMConceptos" Width="1.5" PointX="7.75" PointY="49.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblMMConceptosFormato" Width="1.5" PointX="10" PointY="49.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblMMDatos" Width="1.5" PointX="2.75" PointY="86.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblMMDatosEnca" Width="1.5" PointX="38.75" PointY="64.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblMMFormatos" Width="1.5" PointX="7.75" PointY="46.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblMMFormatosValor" Width="1.5" PointX="8.75" PointY="86.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblMMParametros" Width="1.5" PointX="10" PointY="45.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblMMTemporal" Width="1.5" PointX="39.75" PointY="67.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblModelos" Width="1.5" PointX="39.75" PointY="73.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblMonedas" Width="1.5" PointX="15" PointY="109.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblMotivosRechCot" Width="1.5" PointX="26.75" PointY="86.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblMovimientosCaja" Width="1.5" PointX="3" PointY="54.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblNetos" Width="1.5" PointX="29.25" PointY="123.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblNivelEvento" Width="1.5" PointX="17.25" PointY="137.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblNoLiquidables" Width="1.5" PointX="29.25" PointY="114.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblNominaDian" Width="1.5" PointX="28.75" PointY="86.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblNominaDianAjuste" Width="1.5" PointX="39.75" PointY="76.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblNoServicio" Width="1.5" PointX="33.75" PointY="86.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblNotasEF" Width="1.5" PointX="39.75" PointY="83.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblNotasUGPP" Width="1.5" PointX="39.75" PointY="86.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblNovedadesDocumentos" Width="1.5" PointX="19.5" PointY="139.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblNovedadesG" Width="1.5" PointX="32.25" PointY="154.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblNovedadesP" Width="1.5" PointX="29.25" PointY="140.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblNovedadesTurnoG" Width="1.5" PointX="35.25" PointY="136.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblNovedadesTurnoP" Width="1.5" PointX="38.25" PointY="145.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblOpcExtrasXPerfil" Width="1.5" PointX="40.75" PointY="47.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblOpcExtrasXUsuario" Width="1.5" PointX="40.75" PointY="52.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblOpciones" Width="1.5" PointX="20.25" PointY="198.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblOpcionesAyuda" Width="1.5" PointX="40.75" PointY="57.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblOpcionesAyudaGuiada" Width="1.5" PointX="40.75" PointY="61.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblOpcRapXUsuario" Width="1.5" PointX="41.75" PointY="65.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblOpcXPerfil" Width="1.5" PointX="22.5" PointY="198.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblOpcXUsuario" Width="1.5" PointX="22.5" PointY="117.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblOperaciones" Width="1.5" PointX="41.75" PointY="68.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblOportunidades" Width="1.5" PointX="13.5" PointY="49.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblOportunidadesEdades" Width="1.5" PointX="19.25" PointY="209.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblOportunidadesEntradas" Width="1.5" PointX="21.5" PointY="159.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblOportunidadesPresupuesto" Width="1.5" PointX="19.25" PointY="211.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblPagoEConfirmacion" Width="1.5" PointX="41.75" PointY="71.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblPagoEDocumentos" Width="1.5" PointX="30.75" PointY="88.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblPagosEmpleado" Width="1.5" PointX="35.25" PointY="142.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblParAjustesInflacion" Width="1.5" PointX="41.75" PointY="78.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblParametrosCia" Width="1.5" PointX="41.75" PointY="82.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblParametrosComisiones" Width="1.5" PointX="15.75" PointY="283.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblParametrosComisionFPago" Width="1.5" PointX="41.75" PointY="88.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblParametrosContabilidadAdm" Width="1.5" PointX="15.75" PointY="241.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblParametrosContabilidadNom" Width="1.5" PointX="42.75" PointY="47.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblParametrosContraseña" Width="1.5" PointX="21.75" PointY="69" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblParametrosCorreo" Width="1.5" PointX="21.75" PointY="63.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblParametrosMesas" Width="1.5" PointX="42.75" PointY="55.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblParametrosSms" Width="1.5" PointX="8.75" PointY="89.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblParAperturaNIIF" Width="1.5" PointX="42.75" PointY="60.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblParCierreAnual" Width="1.5" PointX="32.75" PointY="89.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblParDeterioroCartera" Width="1.5" PointX="34.75" PointY="89.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblParDiferidos" Width="1.5" PointX="10.5" PointY="247.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblParDisCosto" Width="1.5" PointX="43.75" PointY="63.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblParDisValores" Width="1.5" PointX="43.75" PointY="67.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblParentesco" Width="1.5" PointX="8.25" PointY="173.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblParIndirectos" Width="1.5" PointX="43.75" PointY="71.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblParInstrumentosF" Width="1.5" PointX="43.75" PointY="77.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblPendientes" Width="1.5" PointX="43.75" PointY="81.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblPendientesDoc" Width="1.5" PointX="36.75" PointY="90.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblPerfiles" Width="1.5" PointX="43.75" PointY="84.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblPlanContableNIIF" Width="1.5" PointX="11.25" PointY="80" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblPlanContablePCGA" Width="1.5" PointX="11.25" PointY="95.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblPlantillaCorreo" Width="1.5" PointX="38.75" PointY="90.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblPlantillas" Width="1.5" PointX="43.75" PointY="87.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblPlantillasGr" Width="1.5" PointX="44.75" PointY="47.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblPlantillasReportes" Width="1.5" PointX="44.75" PointY="51.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblPlu2" Width="1.5" PointX="40.75" PointY="91.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblPlu4" Width="1.5" PointX="44.75" PointY="55.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblPlu5" Width="1.5" PointX="45.75" PointY="60.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblPOSParametro1" Width="1.5" PointX="8.75" PointY="92.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblPOSParametro2" Width="1.5" PointX="45.75" PointY="64.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblPreciosXBodegas" Width="1.5" PointX="45.75" PointY="67.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblPrecioUnitario" Width="1.5" PointX="45.75" PointY="70.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblPresentacion" Width="1.5" PointX="21.75" PointY="182" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblPrestaciones" Width="1.5" PointX="45.75" PointY="73.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblPrestacionesNominaE" Width="1.5" PointX="45.75" PointY="77.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblPrestamos" Width="1.5" PointX="29.25" PointY="197.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblPresupuesto" Width="1.5" PointX="21.75" PointY="126.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblPresupuestoCon" Width="1.5" PointX="45.75" PointY="82.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblPresupuestoVentas" Width="1.5" PointX="45.75" PointY="86.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblPrimaSem" Width="1.5" PointX="29.25" PointY="201.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblPrioridadesEventos" Width="1.5" PointX="17.25" PointY="134.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblProdActividad" Width="1.5" PointX="45.75" PointY="92.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblProdParametro1" Width="1.5" PointX="15" PointY="112.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblProdParametro2" Width="1.5" PointX="15" PointY="114.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblProdParametro3" Width="1.5" PointX="15" PointY="117.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblProdParametro4" Width="1.5" PointX="15" PointY="120" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblProdParametro5" Width="1.5" PointX="15" PointY="122.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblProdParametro6" Width="1.5" PointX="15" PointY="125" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblProductos" Width="1.5" PointX="17.25" PointY="98.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblProductosEquivalentes" Width="1.5" PointX="19.5" PointY="224.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblProductosModelo" Width="1.5" PointX="46.75" PointY="47.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblProductosTercero" Width="1.5" PointX="10.5" PointY="253" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblProductosXCategoria" Width="1.5" PointX="22.5" PointY="110.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblProfesiones" Width="1.5" PointX="8.25" PointY="176" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblProgramacionPagos" Width="1.5" PointX="46.75" PointY="50.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblPromocion" Width="1.5" PointX="46.75" PointY="55.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblProvTecnologico" Width="1.5" PointX="26.75" PointY="93.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblPuesto" Width="1.5" PointX="24.75" PointY="158" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblPuntos" Width="1.5" PointX="28.75" PointY="93.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblPuntosColombia" Width="1.5" PointX="30.75" PointY="93.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblPuntosXFPago" Width="1.5" PointX="32.75" PointY="93.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblPuntosXProductos" Width="1.5" PointX="47.75" PointY="60.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblRangosPrecio" Width="1.5" PointX="19.5" PointY="227.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblRecaudos" Width="1.5" PointX="12.75" PointY="195.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblReferenciaControl" Width="1.5" PointX="47.75" PointY="64.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblReferenciaLinea" Width="1.5" PointX="11.25" PointY="183.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblReferenciaMarca" Width="1.5" PointX="11.25" PointY="185.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblReferencias" Width="1.5" PointX="13.5" PointY="182" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblReferenciasPendientes" Width="1.5" PointX="47.75" PointY="67.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblReferenciasTercero" Width="1.5" PointX="22.5" PointY="150.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblReferenciaTipoEvento" Width="1.5" PointX="47.75" PointY="70.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblRegimenLab" Width="1.5" PointX="24.75" PointY="160.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblRegimenTrib" Width="1.5" PointX="47.75" PointY="74.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblRegistro" Width="1.5" PointX="47.75" PointY="77.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblReportes" Width="1.5" PointX="0.75" PointY="68.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblReportesAplicacion" Width="1.5" PointX="3" PointY="69" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblReportesCampos" Width="1.5" PointX="47.75" PointY="81.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblResponsabilidadesDIAN" Width="1.5" PointX="8.25" PointY="180" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblResponsabilidadesTerceros" Width="1.5" PointX="10.5" PointY="163" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblResultados" Width="1.5" PointX="11.25" PointY="76.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblRetencionFte" Width="1.5" PointX="15" PointY="127.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblRetencionIca" Width="1.5" PointX="34.75" PointY="94.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblRetenedores" Width="1.5" PointX="36.75" PointY="94.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblRetFuente" Width="1.5" PointX="47.75" PointY="85.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblRetMinFuente" Width="1.5" PointX="47.75" PointY="89.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblRetRegimen" Width="1.5" PointX="31.75" PointY="133" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblSalarios" Width="1.5" PointX="29.25" PointY="205.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblSaldoPedidos" Width="1.5" PointX="20.5" PointY="187.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblSaldosBancos" Width="1.5" PointX="24.75" PointY="65.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblSaldosNom" Width="1.5" PointX="31.5" PointY="197.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblSaldosNomTmp" Width="1.5" PointX="47.75" PointY="92.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblSectores" Width="1.5" PointX="6" PointY="148.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblSeguimientoGps" Width="1.5" PointX="48.75" PointY="47.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblSexos" Width="1.5" PointX="48.75" PointY="53.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblSmsCampanias" Width="1.5" PointX="48.75" PointY="56.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblSMSEnviados" Width="1.5" PointX="4.75" PointY="96.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblSmsEnvio" Width="1.5" PointX="6.75" PointY="96.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblSocios" Width="1.5" PointX="49.75" PointY="59.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblSubCCosto" Width="1.5" PointX="13.5" PointY="189.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblSucursales" Width="1.5" PointX="13.5" PointY="202" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblTallas" Width="1.5" PointX="49.75" PointY="62.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblTareas" Width="1.5" PointX="0.75" PointY="48" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblTareasEmailTerceros" Width="1.5" PointX="49.75" PointY="65.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblTareasEmailUsuarios" Width="1.5" PointX="49.75" PointY="68.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblTareasParametros" Width="1.5" PointX="3" PointY="47.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblTareasProgramacion" Width="1.5" PointX="3" PointY="50.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblTareasTipos" Width="1.5" PointX="49.75" PointY="71.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblTareasTiposParametros" Width="1.5" PointX="24.75" PointY="96.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblTarifasArp" Width="1.5" PointX="24.75" PointY="130.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblTarifasCree" Width="1.5" PointX="0.75" PointY="152" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblTelefonos" Width="1.5" PointX="49.75" PointY="74.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblTerceros" Width="1.5" PointX="8.25" PointY="139.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblTercerosXEmpresa" Width="1.5" PointX="49.75" PointY="77.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblTerParametro1" Width="1.5" PointX="6" PointY="155.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblTerParametro2" Width="1.5" PointX="49.75" PointY="80.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblTerParametro3" Width="1.5" PointX="6" PointY="158" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblTerParametro4" Width="1.5" PointX="6" PointY="160.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblTerParametro5" Width="1.5" PointX="6" PointY="163" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblTiempoLabBase" Width="1.5" PointX="49.75" PointY="83.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblTiempoLaborado" Width="1.5" PointX="29.25" PointY="208.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblTiempoLaboradoD" Width="1.5" PointX="49.75" PointY="86.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblTiempoLaboradoP" Width="1.5" PointX="49.75" PointY="91.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblTiempoLaboradoR" Width="1.5" PointX="49.75" PointY="96.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblTiempoXPeriodo" Width="1.5" PointX="50.75" PointY="47.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblTipoConceptosNom" Width="1.5" PointX="24.75" PointY="115.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblTipoContrato" Width="1.5" PointX="33" PointY="138.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblTipoProcesoPuntosColombia" Width="1.5" PointX="50.75" PointY="51.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblTipos" Width="1.5" PointX="15" PointY="131" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblTiposAnalisis" Width="1.5" PointX="21.75" PointY="47.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblTiposCalificacionAnalisis" Width="1.5" PointX="24" PointY="47.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblTiposCartera" Width="1.5" PointX="50.75" PointY="54.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblTiposCorreo" Width="1.5" PointX="19.5" PointY="130.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblTiposCotizantes" Width="1.5" PointX="33" PointY="161.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblTiposDoc" Width="1.5" PointX="26.75" PointY="97.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblTiposEvento" Width="1.5" PointX="13.5" PointY="206.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblTiposInterfazAdm" Width="1.5" PointX="32.75" PointY="97.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblTiposInterfazNom" Width="1.5" PointX="34.75" PointY="97.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblTiposRecibo" Width="1.5" PointX="36.75" PointY="97.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblTiposTercero" Width="1.5" PointX="6" PointY="165.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblTransacciones" Width="1.5" PointX="13.5" PointY="213.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblTransaccionesCaja" Width="1.5" PointX="15.75" PointY="250.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblTransaccionesPuntosColombia" Width="1.5" PointX="45.75" PointY="97.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblTransaccionesRestriccion" Width="1.5" PointX="15.75" PointY="253.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblTransaccionUsuario" Width="1.5" PointX="15.75" PointY="257.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblTransportadoras" Width="1.5" PointX="51.75" PointY="57.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblTransportadores" Width="1.5" PointX="13.5" PointY="210.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblTurnoLaborado" Width="1.5" PointX="29.25" PointY="211.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblTurnoLaboradoPeriodo" Width="1.5" PointX="27" PointY="181.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblTurnos" Width="1.5" PointX="24.75" PointY="181.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblUbicaciones" Width="1.5" PointX="14.25" PointY="290.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblUGPP" Width="1.5" PointX="51.75" PointY="60.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblUnidades" Width="1.5" PointX="15" PointY="134" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblUsuarios" Width="1.5" PointX="8.25" PointY="118.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblUsuariosCaja" Width="1.5" PointX="10.5" PointY="126.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblUsuariosContraseñas" Width="1.5" PointX="10.5" PointY="129.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblUsuariosMesas" Width="1.5" PointX="10.5" PointY="123.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblUsuariosTemporales" Width="1.5" PointX="10.5" PointY="114" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblUsuariosXPerfil" Width="1.5" PointX="10.5" PointY="110.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblUsuarioTerceros" Width="1.5" PointX="21.75" PointY="98.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblVacaciones" Width="1.5" PointX="29.25" PointY="215.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblVacacionesDet" Width="1.5" PointX="51.75" PointY="70.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblValores" Width="1.5" PointX="51.75" PointY="77.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblValorNetoR" Width="1.5" PointX="51.75" PointY="80.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblVariables" Width="1.5" PointX="22.5" PointY="122.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblVariablesDetalle" Width="1.5" PointX="24.75" PointY="133.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblVendedores" Width="1.5" PointX="13.5" PointY="285.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblVendedoresCaja" Width="1.5" PointX="15.75" PointY="294.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblVendedoresTipo" Width="1.5" PointX="51.75" PointY="84.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblVentasPos" Width="1.5" PointX="51.75" PointY="87.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblVentasPosDetalle" Width="1.5" PointX="51.75" PointY="91.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblVersiones" Width="1.5" PointX="17.25" PointY="130.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblVinculados" Width="1.5" PointX="22.5" PointY="144.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblVotaciones" Width="1.5" PointX="51.75" PointY="95.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblVotacionesDetalle" Width="1.5" PointX="51.75" PointY="98.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblWap" Width="1.5" PointX="52.75" PointY="47.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TblZonas" Width="1.5" PointX="3.75" PointY="145.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TmpAcumulados" Width="1.5" PointX="52.75" PointY="52.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TmpCarteraEnvio" Width="1.5" PointX="23.75" PointY="99.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TmPConActivos" Width="1.5" PointX="28.75" PointY="99.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TmpConsaldo" Width="1.5" PointX="4.75" PointY="100.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TmpExtracto" Width="1.5" PointX="6.75" PointY="100.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TmpInforme" Width="1.5" PointX="53.75" PointY="57.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TmpInforme1" Width="1.5" PointX="53.75" PointY="62.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TmpInforme2" Width="1.5" PointX="53.75" PointY="67.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TMPLiquidacionEmpleados" Width="1.5" PointX="53.75" PointY="72.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TmpMovCaja" Width="1.5" PointX="25.75" PointY="100.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TmpProductos" Width="1.5" PointX="30.75" PointY="100.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TmpRotacionInventario" Width="1.5" PointX="32.75" PointY="100.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TmpVacacionesMasiva" Width="1.5" PointX="53.75" PointY="83.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.cdr" Width="1.5" PointX="53.75" PointY="91.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.dtproperties" Width="1.5" PointX="47.75" PointY="100.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.QryFactor" Width="1.5" PointX="53.75" PointY="97.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TmpSp_Cartera" Width="1.5" PointX="53.75" PointY="100.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.TmpTemporal" Width="1.5" PointX="54.75" PointY="47.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.QryCarteraTercero" Width="1.5" PointX="54.75" PointY="51.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ModelBD.QrySaldoPedidos" Width="1.5" PointX="49.75" PointY="101.375" IsExpanded="true" />
+        <AssociationConnector Association="ModelBD.FK_TblActividadEco_TblTarifasCree" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblActividadEcoTercero_TblActividadEco" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblTerceros_TblActividadEco" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblActividadEcoTercero_TblTerceros" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblConActivos_TblActParametro1" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblAgendaEstados_TblAreas" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblAplicativosActualizacion_TblAplicativos" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblEstacionesLic_TblAplicativos" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblAplicativosActualizacion_TblVersiones" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblAplicativosServidores_TblTerceros" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblAsambleasDetalle_TblAsambleas" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblAsambleasDetalle_TblLocales" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblAsambleasDetalle_TblTerceros" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblClases_TblBancos" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblFormasdePago_TblBancos" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblForPagos_TblBancos" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblNetos_TblBancos" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblRecaudos_TblBancos" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblSaldosBancos_TblBancos" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblTerceros_TblBarrios" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblBodegas_TblCiudades" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblDetalleDocumentos_TblBodegas" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblDocumentos_TblBodegas" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblFisico_TblBodegas" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblMaximoMinimo_TblBodegas" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblMovimientosCaja_TblCajas" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblConDocumentos_TblCalendarioAdm" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblDocPagos_TblCalendarioAdm" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblDocumentos_TblCalendarioAdm" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblFisico_TblCalendarioAdm" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblSaldosBancos_TblCalendarioAdm" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblVariablesDetalle_TblCalendarioAdm" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblDeducciones_TblCalendarioNom" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblLiquidacion_TblCalendarioNom" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblNetos_TblCalendarioNom" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblNovedadesG_TblCalendarioNom" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblNovedadesP_TblCalendarioNom" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblPagosEmpleado_TblCalendarioNom" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblSaldosNom_TblCalendarioNom" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblCambiomonedas_TblMonedas" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblCaracteristicas_TblListaChequeo" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblCargoProfesion_TblCargos" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblCargoProfesion_TblProfesiones" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblContactosCargo_TblCargos" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblEmpleados_TblCargos" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblCartera_TblDocumentos" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblProductosXCategoria_TblCategoriasProd" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblEventos_TblCausas" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblOportunidades_TblCausas" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblConDetalleDocumentos_TblCCosto" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblDetalleDocumentos_TblCCosto" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblDetalleDocumentosGastos_TblCCosto" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblDetallePagos_TblCCosto" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblDocumentos_TblCCosto" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblEmpleados_TblCCosto" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblPresupuesto_TblCCosto" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblVariablesDetalle_TblCCosto" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblCesantiasAno_TblEmpleados" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblCitas_TblTerceros" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblCitas_TblUsuarios" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblCiudades_TblZonas" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblContactos_TblCiudades" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblEmpleados_TblCiudades" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblFletes_TblCiudades" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblTerceros_TblCiudades" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblDocumentos_TblClases" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblProductos_TblClases" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblConDocumentos_TblComprobantes" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblConActivos_TblGrupoActivos" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblConActivos_TblTerceros" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblConActivos_TblUbicaciones" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblConDetalleDocumentos_TblConActivos" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblConceptoEmpleado_TblConceptosNom" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblConceptoEmpleado_TblEmpleados" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblDocumentos_TblConceptosDocAdicionalDIAN" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblConceptosNom_TblGruposUGPP" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblConceptosNom_TblTipoConceptosNom" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblConceptosNom_TblUnidades" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblLiqConceptos_TblConceptosNom" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblLiquidacion_TblConceptosNom" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblNoLiquidables_TblConceptosNom" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblNovedadesG_TblConceptosNom" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblNovedadesp_TblConceptosNom" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblNovedadesTurnoG_TblConceptosNom" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblNovedadesTurnoP_TblConceptosNom" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblSaldosNom_TblConceptosNom" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblDetallePagos_TblConceptosPago" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblConDetalleDocumentos_TblConDocumentos" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblConDetalleDocumentos_TblPlanContableNIIF" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblConDetalleDocumentos_TblPlanContablePCGA" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblConDetalleDocumentos_TblSubCCosto" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblConDetalleDocumentos_TblSucursales" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblConDetalleDocumentos_TblTerceros" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblContactos_TblParentesco" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblContactos_TblProfesiones" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblContactos_TblTerceros" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblContactosCargo_TblContactos" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblContactosReferencia_TblContactos" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblCorreosEnviados_TblTerceros" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblCorreosEnvio_TblTerceros" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblOportunidades_TblCrmParametro1" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblOportunidades_TblCrmParametro2" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblDeducciones_TblEmpleados" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblDivipola_TblDepartamento" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblDescuentoFin_TblDocumentos" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblDetalleDocumentos_TblDocumentos" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblDetalleDocumentos_TblLotes" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblDetalleDocumentos_TblPresentacion" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblDetalleDocumentos_TblProductos" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblDetalleDocumentos_TblSubCCosto" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblDetalleDocumentos_TblSucursales" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblDetalleListaChequeo_TblDetalleDocumentos" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblDetalleDocumentosGastos_TblDocumentos" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblDetalleDocumentosGastos_TblPlanContableNIIF" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblDetalleDocumentosGastos_TblPlanContablePCGA" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblDetalleDocumentosGastos_TblSubCCosto" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblDetalleDocumentosGastos_TblSucursales" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblDetalleDocumentosGastos_TblTerceros" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblDetalleEventos_TblEventos" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblDetalleInformes_TblInformes" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblDetalleMovCaja_TblMovimientosCaja" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblDetalleMovCaja1_TblDetalleMovCaja" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblDetallePagos_TblDocPagos" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblDetallePagos_TblDocumentos" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblDetallePagos_TblPlanContableNIIF" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblDetallePagos_TblPlanContablePCGA" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblDetallePagos_TblSubCCosto" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblDetallePagos_TblSucursales" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblDetallePagos_TblTerceros" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblDetDocumentoValidacion_TblDocumentos" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblDocPagos_TblDocParametro1" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblDocPagos_TblTerceros" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblDocPagos_TblTransacciones" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblDocPagos_TblVendedores" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblForPagos_TblDocPagos" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblDocParametro1_TblTerceros" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblDocumentos_TblDocParametro1" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblRecaudos_TblDocParametro1" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblDocumentos_TblFormasdePagoDIAN" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblDocumentos_TblLocales" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblDocumentos_TblMonedas" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblDocumentos_TblOportunidades" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblDocumentos_TblReferencias" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblDocumentos_TblSubCCosto" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblDocumentos_TblSucursales" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblDocumentos_TblTerceros" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblDocumentos_TblTiposEvento" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblDocumentos_TblTransacciones" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblDocumentos_TblTransportadores" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblDocumentos_TblVendedores" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblDocumentosAdquiriente_TblDocumentos" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblDocumentosCuotas_TblDocumentos" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblDocumentosPago_TblDocumentos" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblExtensionesDian_TblDocumentos" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblFacturaE_TblDocumentos" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblProfesiones_TblEducacion" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblEmpleadoEvaluacion_TblEmpleados" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblEmpleadoEvaluacion_TblEvaluacion" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblEmpleadoProfesion_TblEmpleados" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblEmpleadoProfesion_TblProfesiones" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblEmpleados_TblEntidades" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblEmpleados_TblFondos" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblEmpleados_TblFormasDePago" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblEmpleados_TblPuesto" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblEmpleados_TblRegimenLab" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblEmpleados_TblSubCCosto" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblEmpleados_TblSucursales" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblEmpleados_TblTarifasArp" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblEmpleados_TblTurnos" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblEmpleadosContratos_TblEmpleados" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblGestionDocumentos_TblEmpleados" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblLiquidacion_TblEmpleados" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblNetos_TblEmpleados" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblNovedadesG_TblEmpleados" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblNovedadesp_TblEmpleados" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblPagosEmpleado_TblEmpleados" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblPrestamos_TblEmpleados" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblPrimaSem_TblEmpleados" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblSalarios_TblEmpleados" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblTiempoLaborado_TblEmpleados" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblTurnoLaborado_TblEmpleados" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblVacaciones_TblEmpleados" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblEmpleadosContratos_TblTipoContrato" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblEmpleadosContratos_TblTiposCotizantes" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblEmpresasCamposFormato_TblEmpresas" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblFisico_TblEmpresas" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblParametrosContraseña_TblEmpresas" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblParametrosCorreo_TblEmpresas" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblPresupuesto_TblEmpresas" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblRetRegimen_TblEmpresas" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblSaldosBancos_TblEmpresas" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblVariablesDetalle_TblEmpresas" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblEncCabeza_TblEncuestas" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblEncCabeza_TblReferencias" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblEncCabeza_TblTerceros" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblEncCabeza_TblUsuarios" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblEncDetalle_TblEncCabeza" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblEncPreguntas_TblEncTipoPreguntas" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblEncuestas_TblEncTipoEncuestas" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblEnsamble_TblProductos" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblEnsamble2_TblProductos1" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblEstacionesPos_TblEstablecimientos" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblEstadosXTipoEvento_TblEstado" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblEventos_TblEstado" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblOportunidades_TblEstado" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblEstadosXTipoEvento_TblTiposEvento" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblEventos_TblNivelEvento" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblEventos_TblPrioridadesEventos" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblEventos_TblReferencias" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblEventos_TblTerceros" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblEventos_TblTiposEvento" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblEventos_TblVersiones" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblFacturaSerie_TblLocales" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblFacturaSerie_TblProductos" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblFacturaSerie_TblTerceros" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblFisico_TblLotes" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblFisico_TblProductos" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblFisicoTmp_TblLotes" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblFletes_TblTransportadores" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblForPagos_TblFormasdePago" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblFormatosTransaccion_TblTransacciones" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblOportunidadesEntradas_TblFuentes" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblProductos_TblGrupos" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblHistoricoClics_TblUsuarios" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblProductos_TblImpuesto1" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblProductos_TblIvas" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblListaChequeo_TblLineas" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblProductos_TblLineas" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblLocalesApertura_TblLocales" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblLocalesPropietarios_TblLocales" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblLocalesPropietarios_TblTerceros" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblMaximoMinimo_TblProductos" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblMaximoMinimo_TblUbicaciones" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblMMConceptosFormato_TblMMConceptos" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblMMParametros_TblMMConceptos" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblMMConceptosFormato_TblMMFormatos" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblMMParametros_TblMMFormatos" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblProductos_TblMonedas" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblNovedadesDocumentos_TblProductos" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblNovedadesDocumentos_TblTerceros" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblNovedadesTurnoG_TblTurnos" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblNovedadesTurnoP_TblTurnos" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblOpcXPerfil_TblOpciones" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblOpcXUsuario_TblOpciones" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblOpcXUsuario_TblUsuarios" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblOportunidades_TblResultados" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblOportunidadesEntradas_TblOportunidades" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblOportunidadesEntradas_TblOportunidadesEdades" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblOportunidadesEntradas_TblOportunidadesPresupuesto" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblOportunidadesEntradas_TblReferenciaLinea" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblOportunidadesEntradas_TblReferenciaMarca" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblOportunidadesEntradas_TblTerceros" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblOportunidadesEntradas_TblVendedores" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblParametrosComisiones_TblVendedores" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblParametrosContabilidadAdm_TblTransacciones" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblParametrosCorreo_TblTiposCorreo" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblParDiferidos_TblTerceros" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblPresupuesto_TblPlanContableNiif" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblPresupuesto_TblPlanContablePCGA" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblPresentacion_TblProductos" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblSaldosNom_TblPrestamos" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblPresupuesto_TblSubCCosto" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblPresupuesto_TblSucursales" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblProductos_TblProdParametro1" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblProductos_TblProdParametro2" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblProductos_TblProdParametro3" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblProductos_TblProdParametro4" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblProductos_TblProdParametro5" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblProductos_TblProdParametro6" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblProductos_TblRetencionFte" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblProductos_TblTipos" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblProductos_TblUnidades" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblProductosEquivalentes_TblProductos" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblProductosXCategoria_TblProductos" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblRangosPrecio_TblProductos" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblSaldoPedidos_TblProductos" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblProductosTercero_TblTerceros" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblTurnoLaboradoPeriodo_TblPuesto" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblRecaudos_TblTransacciones" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblReferencias_TblReferenciaLinea" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblReferencias_TblReferenciaMarca" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblReferenciasTercero_TblReferencias" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblReferenciasTercero_TblTerceros" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblReportesAplicacion_TblReportes" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblResponsabilidadesTerceros_TblResponsabilidadesDIAN" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblResponsabilidadesTerceros_TblTerceros" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblRetRegimen_TblTransacciones" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblSaldoPedidos_TblTransacciones" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblTerceros_TblSectores" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblVariablesDetalle_TblSubCCosto" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblVariablesDetalle_TblSucursales" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TbltareasParametros_TblTareas" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TbltareasProgramacion_TblTareas" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblTerceros_TblTerParametro1" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblTerceros_TblTerParametro3" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblTerceros_TblTerParametro4" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblTerceros_TblTerParametro5" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblTerceros_TblTiposTercero" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblVinculados_TblTerceros" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblTiposCalificacionAnalisis_TblTiposAnalisis" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblTransaccionesCaja_TblTransacciones" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblTransaccionesRestriccion_TblTransacciones" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblTransaccionUsuario_TblTransacciones" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblUsuariosCaja_TblUsuarios" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblUsuariosContraseñas_TblUsuarios" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblUsuariosMesas_TblUsuarios" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblUsuariosTemporales_TblUsuarios" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblUsuariosXPerfil_TblUsuarios" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblVariablesDetalle_TblVariables" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblVendedoresCaja_TblVendedores" ManuallyRouted="false" />
+        <AssociationConnector Association="ModelBD.FK_TblVinculados_TblVendedores" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

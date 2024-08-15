@@ -19,7 +19,7 @@ namespace HGIData.ControllerSql
 		/// <summary>
 		/// Modelo de datos
 		/// </summary>
-		protected virtual ModeloConexion context { get; set; }
+		protected virtual ModeloConexionBD context { get; set; }
 
 		/// <summary>
 		/// Autenticación de base de datos
@@ -51,7 +51,7 @@ namespace HGIData.ControllerSql
 				if (!string.IsNullOrEmpty(parametros_conexion))
 					parametros_conexion = string.Format("App='{0}'", parametros_conexion);
 
-				this.context = new ModeloConexion(autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, autenticacion.BD_Motor);
+				this.context = new ModeloConexionBD(autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, autenticacion.BD_Motor);
 				this.context.Database.CommandTimeout = this.cmd_time_out;
 				this.context.Database.Connection.ConnectionString = string.Format("{0};{1};", this.context.Database.Connection.ConnectionString, parametros_conexion);
 				this.context.Configuration.LazyLoadingEnabled = autenticacion.BD_Entidad_Relacion;
@@ -66,7 +66,7 @@ namespace HGIData.ControllerSql
 		{
 			this.context.Dispose();
 			this.context = null;
-			this.context = new ModeloConexion();
+			this.context = new ModeloConexionBD();
 		}
 
 		/// <summary>
