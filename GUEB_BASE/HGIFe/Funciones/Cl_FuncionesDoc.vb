@@ -2818,7 +2818,10 @@ Public Class Cl_FuncionesDoc
 		Dim IntKardexAutomatico As Integer = Cl_VariablesGlobales.IntKardexAutomatico
 		Dim ValorUVT As Double = Cl_VariablesGlobales.ValorUVT
 
-		If Not IsNothing(obj_variables_globales) Then
+
+        Cl_Versiones.EstablecerConfiguracionRegional()
+
+        If Not IsNothing(obj_variables_globales) Then
 			EmpresaActual = obj_variables_globales.EmpresaActual
 			IdAplicativo = obj_variables_globales.IdAplicativo
 			PedidoXTalla = obj_variables_globales.PedidoXTalla
