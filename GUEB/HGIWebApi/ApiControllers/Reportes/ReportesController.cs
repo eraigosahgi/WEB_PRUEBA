@@ -17,12 +17,14 @@ using System.Collections;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Data.SqlClient;
 using System.IO;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
 using System.Net.Http.Formatting;
 using System.Text;
+using System.Threading.Tasks;
 using System.Web.Http;
 using System.Xml.Linq;
 using WebApi.Jwt.Filters;
@@ -365,7 +367,7 @@ namespace HGIWebApi.ApiControllers.Reportes
             try
             {
                 ModeloAutenticacion autenticacion = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Actualizar, User);
-                
+
                 string reporte_empresa_identificacion = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_empresa_identificacion");
 
                 string reporte_url = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_url");
@@ -417,11 +419,11 @@ namespace HGIWebApi.ApiControllers.Reportes
                 //Validación para que desde el administrador de reportes se puedan ver los reportes inactivos
                 if (empresa_identificacion == Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_empresa_identificacion"))
                 {
-                    reportes = Ctrl.ConsultarXSubGrupo(sub_grupo,edicion);
+                    reportes = Ctrl.ConsultarXSubGrupo(sub_grupo, edicion);
                 }
                 else
                 {
-                    reportes = Ctrl.ConsultarActivosXSubGrupo(sub_grupo,edicion);
+                    reportes = Ctrl.ConsultarActivosXSubGrupo(sub_grupo, edicion);
                 }
 
 
@@ -767,8 +769,6 @@ namespace HGIWebApi.ApiControllers.Reportes
 
                     ds.Connection.Close();
 
-                    HGIErp.Ctrl_Administrativo admin = new HGIErp.Ctrl_Administrativo();
-
                     //Obtenemos los campos calculados                    
                     List<TblReportesCampos> lista_campos = new List<TblReportesCampos>();
                     ///
@@ -803,41 +803,17 @@ namespace HGIWebApi.ApiControllers.Reportes
                         sql = sql.Replace("select", "select " + lista_campos_calculados);
                     }
 
-                    //try
-                    //{
-                    //    //Se llena variables globales necesarias para los procesos del ERP
-                    //    admin.ConexionBD(auth.App_Codigo, auth.Empresa_Identificacion, auth.App_Parametros.UsuarioCodigoEmpresa, auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo, auth.App_Usuario, auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, "1");
+                    string result = string.Empty;
 
-                    //}
-                    //catch (ExcepcionHgi e)
-                    //{
-                    //    string mensaje_adicional = string.Format("No fue posible generar las variables globales. Detalle: {0}", e.Excepcion.Message);
-
-                    //    Cl_RegistroLog.Guardar(string.Format("{0}-{1}", auth.Empresa_Identificacion, auth.App_Parametros.UsuarioNombre), "Config-Nomina", e.MensajeAdicional, e.Excepcion.Message);
-
-                    //    ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
-                    //}
-
-                    HGIErp.Ctrl_Administrativo conn = new HGIErp.Ctrl_Administrativo();
-                    ObjVariablesGlobales obj_variables_globales = new ObjVariablesGlobales();
-                    obj_variables_globales = conn.EstablecerConexion(auth.App_Codigo, auth.Empresa_Identificacion, auth.App_Parametros.UsuarioCodigoEmpresa, auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo, auth.App_Usuario, auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, "1");
-
-
-                    FworkHgi.Cl_EjecutarSQL ctrl_datos = new FworkHgi.Cl_EjecutarSQL(obj_variables_globales);
-
-                    DataTable result = new DataTable();
-                    
-
-                    result = ctrl_datos.SelectSql(sql, ref obj_variables_globales);
+                    sql = "SET DATEFORMAT ymd " + sql;
+                    DataTable resultTable = ConsultarDatos(sql, auth);
 
                     if (visor_gerencial)
                     {
-
-
-                        return Request.CreateResponse(HttpStatusCode.OK, result);
+                        return Request.CreateResponse(HttpStatusCode.OK, resultTable);
                     }
                     //Respuesta exitosa
-                    return Request.CreateResponse(HttpStatusCode.OK, result);
+                    return Request.CreateResponse(HttpStatusCode.OK, resultTable);
                 }
 
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, "No se encontraron los datos para la consulta");
@@ -854,6 +830,70 @@ namespace HGIWebApi.ApiControllers.Reportes
             }
 
         }
+
+        public DataTable ConsultarDatos(string query, ModeloAutenticacion auth)
+        {
+            string connectionString = string.Format("Server={0};Database={1};User Id={2};Password={3};Encrypt=True;TrustServerCertificate=True;", auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Usuario);
+
+            DataTable dataTable = new DataTable();
+
+            using (SqlConnection connection = new SqlConnection(connectionString))
+            using (SqlCommand command = new SqlCommand(query, connection))
+            {
+                try
+                {
+                    connection.Open();
+                    using (SqlDataReader reader = command.ExecuteReader())
+                    {
+                        dataTable.Load(reader);
+                    }
+                    connection.Close();
+                }
+                catch (Exception ex)
+                {
+                    try
+                    {
+                        connection.Close();
+                    }
+                    catch (Exception)
+                    { }
+                    throw ex;
+                }
+            }
+
+            return dataTable;
+        }
+
+        public string GetJsonResult(string query, ModeloAutenticacion auth)
+        {
+            string connectionString = string.Format("Server={0};Database={1};User Id={2};Password={3};Encrypt=True;TrustServerCertificate=True;", auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Usuario);
+
+            var results = new List<Dictionary<string, object>>();
+
+            using (SqlConnection connection = new SqlConnection(connectionString))
+            using (SqlCommand command = new SqlCommand(query, connection))
+            {
+                connection.Open();
+
+                using (SqlDataReader reader = command.ExecuteReader())
+                {
+                    while (reader.Read())
+                    {
+                        var row = new Dictionary<string, object>();
+                        for (int i = 0; i < reader.FieldCount; i++)
+                        {
+                            row.Add(reader.GetName(i), reader.GetValue(i));
+                        }
+                        results.Add(row);
+                    }
+                }
+            }
+
+            //return JsonSerializer.Serialize(results, new JsonSerializerOptions { WriteIndented = true });
+            return JsonConvert.SerializeObject(results);
+
+        }
+
 
         [AllowAnonymous]
         [HttpGet]
