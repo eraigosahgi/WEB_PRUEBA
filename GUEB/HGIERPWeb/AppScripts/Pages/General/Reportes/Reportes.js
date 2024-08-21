@@ -111,6 +111,9 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                 },
                 customSave: function (state) {
                     sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', JSON.stringify(state));
+                    var storedState = JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')) || {};
+                    storedState.expandedRowKeys = variablesDinamicas['expandedRowKeys_' + reporteKey];
+                    sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', JSON.stringify(storedState));
                 }
             },
             groupPanel: {
@@ -118,7 +121,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                 visible: true
             },
             columnResizingMode: "widget",
-            columnAutoWidth: true,
+            columnAutoWidth: false,
             rowAlternationEnabled: true,
             showRowLines: true,
             showColumnLines: true,
@@ -133,7 +136,10 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                 scrollByContent: true,
                 scrollByThumb: true,
                 showScrollbar: "always",
-                useNative: "auto"
+                preloadEnabled: false,
+                renderAsync: false,
+                useNative: false,
+                mode: 'virtual',
             },
             columnChooser: {
                 enabled: true,
@@ -150,13 +156,13 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
             //    visible: true,
             //},
             paging: {
-                pageSize: 20,
+                pageSize: 20000000,
             },
-            pager: {
-                showPageSizeSelector: true,
-                allowedPageSizes: [20, 50, 100],
-                showInfo: true
-            },
+            //pager: {
+            //    showPageSizeSelector: true,
+            //    allowedPageSizes: [20, 50, 100],
+            //    showInfo: true
+            //},
             onToolbarPreparing: function (e) {
                 e.toolbarOptions.items.unshift(
 				{
@@ -184,7 +190,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                     options: {
                         text: 'Contraer',
                         visible: true,
-                        value: true,
+                        value: false,
                         onValueChanged: function (data) {
                             $('#wait').show();
                             gridDatos.option('grouping.autoExpandAll', !data.value);
@@ -621,7 +627,6 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
 
                 //Sin filtro
                 if (datos_item.IntTipoFiltro == 2) {
-                    console.log("sin filtro")
                     $("#" + reporteKey + "_columnaMedio").css("display", "none");
                 }
                 //*******************
@@ -937,6 +942,9 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                         },
                         customSave: function (state) {
                             sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', JSON.stringify(state));
+                            var storedState = JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')) || {};
+                            storedState.expandedRowKeys = variablesDinamicas['expandedRowKeys_' + reporteKey];
+                            sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', JSON.stringify(storedState));
                         }
                     },
                     groupPanel: {
@@ -944,7 +952,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                         visible: true
                     },
                     columnResizingMode: "widget",
-                    columnAutoWidth: true,
+                    columnAutoWidth: false,
                     rowAlternationEnabled: true,
                     showRowLines: true,
                     showColumnLines: true,
@@ -959,7 +967,10 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                         scrollByContent: true,
                         scrollByThumb: true,
                         showScrollbar: "always",
-                        useNative: "auto"
+                        preloadEnabled: false,
+                        renderAsync: false,
+                        useNative: false,
+                        mode: 'virtual',
                     },
                     columnChooser: {
                         enabled: true,
@@ -976,13 +987,13 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                     //    visible: true,
                     //},
                     paging: {
-                        pageSize: 20,
+                        pageSize: 20000000,
                     },
-                    pager: {
-                        showPageSizeSelector: true,
-                        allowedPageSizes: [20, 50, 100],
-                        showInfo: true
-                    },
+                    //pager: {
+                    //    showPageSizeSelector: true,
+                    //    allowedPageSizes: [20, 50, 100],
+                    //    showInfo: true
+                    //},
                     onToolbarPreparing: function (e) {
                         e.toolbarOptions.items.unshift(
                         {
@@ -1010,7 +1021,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                             options: {
                                 text: 'Contraer',
                                 visible: true,
-                                value: true,
+                                value: false,
                                 onValueChanged: function (data) {
                                     $('#wait').show();
                                     gridDatos.option('grouping.autoExpandAll', !data.value);
@@ -1124,6 +1135,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
     let isSorted = false;
 
     function restoreExpandedRowKeys(grid, expandedRowKeys) {
+        $('#wait').show();
         expandedRowKeys.forEach(function (key) {
             grid.expandRow(key);
         });
@@ -1137,13 +1149,15 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
         } else {
             conteo = info.data.collapsedItems.length
         }
-        
+
         element.text(info.text + '  (' + conteo + ')');
     }
 
+    variablesDinamicas['expandedRowKeys_' + reporteKey] = [];
+
     variablesDinamicas[reporteKey + '_ConsultaDatos'] = function (datos, filtros_columnas) {
 
-        var expandedRowKeys = [];
+        variablesDinamicas['expandedRowKeys_' + reporteKey] = [];
 
         sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', filtros_columnas);
 
@@ -1169,68 +1183,75 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                 mode: "multiple",
             },
             onContentReady: function (e) {
+
                 var columns_storage;
-                if (!isSorted && sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')) {
+                if (sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')) {
 
-                    setTimeout(function () {
-                        columns_storage = JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')).columns;
-                        const result = columns_storage ? columns_storage.find(obj => obj.hasOwnProperty('sortOrder') && !obj.hasOwnProperty('groupIndex')) : null;
-                        const result_group = columns_storage ? columns_storage.find(obj => obj.hasOwnProperty('groupIndex')) : null;
+                    if (!isSorted) {
+                        setTimeout(function () {
+                            columns_storage = JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')).columns;
+                            const result = columns_storage ? columns_storage.find(obj => obj.hasOwnProperty('sortOrder') && !obj.hasOwnProperty('groupIndex')) : null;
+                            const result_group = columns_storage ? columns_storage.find(obj => obj.hasOwnProperty('groupIndex')) : null;
 
-                        if (result) {
-                            $('#wait').show();
+                            if (result) {
 
+                                if (result_group) {
+                                    $('#wait').show();
+                                    $("#" + reporteKey + "_GridReportes").dxDataGrid({
+                                        stateStoring: {
+                                            savingTimeout: 10,
+                                            enabled: true,
+                                            type: "custom",
+                                            customLoad: function () {
+                                                try {
 
-                            if (result_group) {
-                                $("#" + reporteKey + "_GridReportes").dxDataGrid({
-                                    stateStoring: {
-                                        savingTimeout: 10,
-                                        enabled: true,
-                                        type: "custom",
-                                        customLoad: function () {
-                                            try {
+                                                    if (sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing') == "" || sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing') == undefined) {
+                                                        return '';
+                                                    } else {
+                                                        return JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing'));
+                                                    }
 
-                                                if (sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing') == "" || sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing') == undefined) {
-                                                    return '';
-                                                } else {
-                                                    return JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing'));
+                                                } catch (e) {
+
                                                 }
-
-                                            } catch (e) {
-
+                                            },
+                                            customSave: function (state) {
+                                                sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', JSON.stringify(state));
+                                                var storedState = JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')) || {};
+                                                storedState.expandedRowKeys = variablesDinamicas['expandedRowKeys_' + reporteKey];
+                                                sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', JSON.stringify(storedState));
                                             }
                                         },
-                                        customSave: function (state) {
-                                            sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', JSON.stringify(state));
-                                        }
-                                    },
-                                    sortByGroupSummaryInfo: [{
-                                        summaryItem: result.dataField,
-                                        sortOrder: result.sortOrder
-                                    }]
-                                });
+                                        sortByGroupSummaryInfo: [{
+                                            summaryItem: result.dataField,
+                                            sortOrder: result.sortOrder
+                                        }]
+                                    });
 
-                                isSorted = true;
+                                    isSorted = true;
 
-                            } else {
-                                e.component.columnOption(result.dataField, "sortOrder", result.sortOrder);
+                                } else {
+                                    e.component.columnOption(result.dataField, "sortOrder", result.sortOrder);
+                                }
                             }
-                        }
 
-                        setTimeout(function () {
-                            restoreExpandedRowKeys(e.component, expandedRowKeys);
-                            $('#wait').hide();
-                        }, 2000)
+                        }, 20)
+                    }
 
-                    }, 20)
+                    variablesDinamicas['expandedRowKeys_' + reporteKey] = JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')).expandedRowKeys ? JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')).expandedRowKeys : [];
 
+                    setTimeout(function () {
+                        restoreExpandedRowKeys(e.component, variablesDinamicas['expandedRowKeys_' + reporteKey]);
+                        $('#wait').hide();
+                    }, 2000)
                 }
             },
             onOptionChanged: function (e) {
 
                 if (e.fullName.includes('.sortOrder')) {
+                    $('#wait').show();
                     setTimeout(function () {
-                        $('#wait').show();
+
                         let regex = /\[(\d+)\]/;
                         let match = regex.exec(e.fullName);
                         let i = match[1];
@@ -1240,9 +1261,6 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
 
                         const result = columns_storage.find(obj => obj.hasOwnProperty('groupIndex'));
 
-                        let expandedRowKeys = [];
-
-                        var rows = gridDatos.getVisibleRows();
 
                         if (result) {
                             $("#" + reporteKey + "_GridReportes").dxDataGrid({
@@ -1265,6 +1283,9 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                                     },
                                     customSave: function (state) {
                                         sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', JSON.stringify(state));
+                                        var storedState = JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')) || {};
+                                        storedState.expandedRowKeys = variablesDinamicas['expandedRowKeys_' + reporteKey];
+                                        sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', JSON.stringify(storedState));
                                     }
                                 },
                                 sortByGroupSummaryInfo: [{
@@ -1275,22 +1296,11 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                         } else {
                             e.component.columnOption(columna.name, "sortOrder", e.value);
                         }
-
-                        rows.forEach(function (item) {
-                            if (item.rowType = "group" && item.isExpanded) {
-                                expandedRowKeys.push(item.key);
-                            }
-                        });
-
-                        setTimeout(function () {
-                            restoreExpandedRowKeys(e.component, expandedRowKeys);
-                            $('#wait').hide();
-                        }, 2000)
                     }, 20)
                 }
             },
             columnResizingMode: "widget",
-            columnAutoWidth: true,
+            columnAutoWidth: false,
             rowAlternationEnabled: false,
             showRowLines: true,
             showColumnLines: true,
@@ -1299,7 +1309,63 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
             headerFilter: {
                 visible: true
             },
+            onRowExpanded: function (e) {              
+                var key = e.key
+                var expandstorage = JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')).expandedRowKeys;
+                var expandVar = variablesDinamicas['expandedRowKeys_' + reporteKey];
+
+                const inExpand = expandstorage.some(subarray =>
+                    JSON.stringify(subarray) === JSON.stringify(key)
+                );
+
+                const inStorage = expandVar.some(subarray =>
+                    JSON.stringify(subarray) === JSON.stringify(key)
+                );
+                
+                if (!inExpand && !inStorage) {
+                        variablesDinamicas['expandedRowKeys_' + reporteKey].push(e.key);
+                        var storedState = JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')) || {};
+                        storedState.expandedRowKeys = variablesDinamicas['expandedRowKeys_' + reporteKey];
+                        sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', JSON.stringify(storedState));
+                }
+            },
+            onRowCollapsed: function (e) {
+                var index = variablesDinamicas['expandedRowKeys_' + reporteKey].findIndex(function (item) {
+                    return JSON.stringify(item) === JSON.stringify(e.key);
+                });
+
+                if (index > -1) {
+                    variablesDinamicas['expandedRowKeys_' + reporteKey].splice(index, 1);
+                }
+
+                var storedState = JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')) || {};
+                storedState.expandedRowKeys = variablesDinamicas['expandedRowKeys_' + reporteKey];
+                sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', JSON.stringify(storedState));
+            },
             onRowPrepared: function (e) {
+                console.log(e)
+                if (e.rowType === "group" && e.isExpanded == true) {
+
+                    var key = e.key
+                    var expandstorage = JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')).expandedRowKeys;
+                    var expandVar = variablesDinamicas['expandedRowKeys_' + reporteKey];
+
+                    const inExpand = expandstorage.some(subarray =>
+                        JSON.stringify(subarray) === JSON.stringify(key)
+                    );
+
+                    const inStorage = expandVar.some(subarray =>
+                        JSON.stringify(subarray) === JSON.stringify(key)
+                    );
+
+                    if (!inExpand && !inStorage) {
+                        variablesDinamicas['expandedRowKeys_' + reporteKey].push(e.key);
+                        var storedState = JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')) || {};
+                        storedState.expandedRowKeys = variablesDinamicas['expandedRowKeys_' + reporteKey];
+                        sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', JSON.stringify(storedState));
+                    }
+                }
+
                 if (e.rowType === "data" || e.rowType === "group") {
                     var clase = e.loadIndex % 2 === 0 ? "par" : "impar";
                     e.rowElement.addClass(clase);
@@ -1311,7 +1377,10 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                 scrollByContent: true,
                 scrollByThumb: true,
                 showScrollbar: "always",
-                useNative: "auto"
+                preloadEnabled: false,
+                renderAsync: false,
+                useNative: false,
+                mode: 'virtual',
             },
             columnChooser: {
                 enabled: true,
@@ -1328,13 +1397,13 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
             //    visible: true,
             //},
             paging: {
-                pageSize: 20,
+                pageSize: 20000000,
             },
-            pager: {
-                showPageSizeSelector: true,
-                allowedPageSizes: [20, 50, 100],
-                showInfo: true
-            },
+            //pager: {
+            //    showPageSizeSelector: true,
+            //    allowedPageSizes: [20, 50, 100],
+            //    showInfo: true
+            //},
             onToolbarPreparing: function (e) {
                 e.toolbarOptions.items.unshift(
 				{
@@ -1362,10 +1431,22 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                     options: {
                         text: 'Contraer',
                         visible: true,
-                        value: true,
+                        value: false,
                         onValueChanged: function (data) {
                             $('#wait').show();
-                            gridDatos.option('grouping.autoExpandAll', !data.value);
+
+                            if (data.value) {
+
+                                gridDatos.collapseAll();
+
+                                variablesDinamicas['expandedRowKeys_' + reporteKey] = [];
+                                var storedState = JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')) || {};
+                                storedState.expandedRowKeys = variablesDinamicas['expandedRowKeys_' + reporteKey];
+                                sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', JSON.stringify(storedState));
+                            } else {
+                                gridDatos.expandAll();
+                            }
+
                             setTimeout(function () {
                                 $('#wait').hide();
                             }, 2000)
@@ -1384,27 +1465,19 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                         }
                     }
                 }
-                //{
-                //    location: "after",
-                //    widget: "dxButton",
-                //    options: {
-                //        text: 'Expandir',
-                //        visible: true,
-                //        onClick(e) {
-                //            if (e.component.option('text') === 'Expandir') {
-                //                gridDatos.option('grouping.autoExpandAll', true);
-                //                e.component.option('text', 'Colapsar');
-                //            } else {
-                //                gridDatos.option('grouping.autoExpandAll', false);
-                //                e.component.option('text', 'Expandir');
-                //            }
-                //        },
-                //    }
-                //},
                 )
             },
             customizeColumns: function (columns) {
                 columns.forEach(function (column) {
+                    if (column.dataField == "Tercero" || column.dataField == "StrTercero") {
+                        column.width = 350
+                    } else {
+                        if (column.dataType == "datetime") {
+                            column.width = 150
+                        } else {
+                            column.width = 120
+                        }
+                    }
                     column.groupCellTemplate = groupCellTemplate;
                 });
             },
