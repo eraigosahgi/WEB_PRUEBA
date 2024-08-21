@@ -21,5 +21,6 @@ namespace HGIData.Modelo
         public int IntOrden { get; set; }
         public int IntTipoCalculo { get; set; }
         public System.Guid IdSeguridad { get; set; }
+        public bool IntVisible { get; set; }
     }
 }

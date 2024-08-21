@@ -203,5 +203,38 @@ namespace HGIDataMigraciones
 			return sql;
 		}
 
+		/// <summary>
+		/// Script versión 2024.3 Rev3
+		/// Código Versión: 20243103
+		/// </summary>
+		/// <param name="auth"></param>
+		/// <returns></returns>
+		public static string GetScript_20243103(ObjAutenticacion auth)
+		{
+			string sql = @"
+				/**************************************** VERSIÓN 2024.3 Rev3 ****************************************/
+
+				/********** Nuevo Campo - TblPlantillasReportes **********/
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'IntTipo' AND TABLE_NAME = 'TblPlantillasReportes')
+				BEGIN
+					ALTER TABLE TblPlantillasReportes
+					ADD IntTipo smallint NOT NULL Default(0);
+				END
+
+
+				/********** Nuevo Campo - TblReportesCampos **********/
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'IntVisible' AND TABLE_NAME = 'TblReportesCampos')
+				BEGIN
+					ALTER TABLE TblReportesCampos
+					ADD IntVisible bit NOT NULL Default(0);
+				END";
+
+			return sql;
+		}
+
 	}
 }

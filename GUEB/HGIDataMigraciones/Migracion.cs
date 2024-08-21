@@ -478,7 +478,7 @@ namespace HGIDataMigraciones
 			}
 
 			//Version 2024.3 Rev1 (20243101)
-			if (Version < 20243101)
+			/*if (Version < 20243101)
 			{
 				string sql = Version20243100.GetScript_20243101(auth);
 				EjcutarMigracion(empresa_identificacion, sql, "20243101", conexion_sql, Version);
@@ -486,6 +486,19 @@ namespace HGIDataMigraciones
 				//INSERTA LOS PERMISOS DE HAPPGI / ERP WEB AL PERFIL 01 (ADMIN)
 				ProcesosGenerales.PermisosXPerfilAdmin(auth, 28, "01", true);
 			}
+
+			//Version 2024.3 Rev2 (20243102)
+			if (Version < 20243102)
+			{
+				EjcutarMigracion(empresa_identificacion, string.Empty, "20243102", conexion_sql, Version);
+			}
+
+			//Version 2024.3 Rev3 (20243103)
+			if (Version < 20243103)
+			{
+				string sql = Version20243100.GetScript_20243103(auth);
+				EjcutarMigracion(empresa_identificacion, sql, "20243103", conexion_sql, Version);
+			}*/
 		}
 
 		/// <summary>

@@ -5812,6 +5812,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
           <Property Name="StrPlantillaFiltros" Type="varchar(max)" />
           <Property Name="StrPlantillaCampos" Type="varchar(max)" />
           <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
+          <Property Name="IntTipo" Type="smallint" Nullable="false" />
         </EntityType>
         <EntityType Name="TblPlu2">
           <Key>
@@ -6786,6 +6787,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
           <Property Name="IntOrden" Type="int" Nullable="false" />
           <Property Name="IntTipoCalculo" Type="int" Nullable="false" />
           <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
+          <Property Name="IntVisible" Type="bit" Nullable="false" />
         </EntityType>
         <EntityType Name="TblResponsabilidadesDIAN">
           <Key>
@@ -21266,6 +21268,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <Property Name="StrPlantillaFiltros" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
           <Property Name="StrPlantillaCampos" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
           <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
+          <Property Name="IntTipo" Type="Int16" Nullable="false" />
         </EntityType>
         <EntityType Name="TblPlu2">
           <Key>
@@ -22314,6 +22317,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <Property Name="IntOrden" Type="Int32" Nullable="false" />
           <Property Name="IntTipoCalculo" Type="Int32" Nullable="false" />
           <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
+          <Property Name="IntVisible" Type="Boolean" Nullable="false" />
         </EntityType>
         <EntityType Name="TblResponsabilidadesDIAN">
           <Key>
@@ -30697,7 +30701,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
             <Parameter Name="ean" Mode="In" Type="String" />
           </FunctionImport>
           <FunctionImport Name="Sp_SaldosBancos" ReturnType="Collection(ModelBD.Sp_SaldosBancos_Result)">
-            <Parameter Name="StrBanco" Mode="In" Type="String" />
+          <Parameter Name="StrBanco" Mode="In" Type="String" />
           </FunctionImport>
           <FunctionImport Name="Sp_SaldosProductos" ReturnType="Collection(ModelBD.Sp_SaldosProductos_Result)">
             <Parameter Name="StrProducto" Mode="In" Type="String" />
@@ -36421,6 +36425,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <EntitySetMapping Name="TblPlantillasReportes">
             <EntityTypeMapping TypeName="ModelBD.TblPlantillasReportes">
               <MappingFragment StoreEntitySet="TblPlantillasReportes">
+                <ScalarProperty Name="IntTipo" ColumnName="IntTipo" />
                 <ScalarProperty Name="StrIdReporte" ColumnName="StrIdReporte" />
                 <ScalarProperty Name="StrUsuario" ColumnName="StrUsuario" />
                 <ScalarProperty Name="Aplicacion" ColumnName="Aplicacion" />
@@ -37359,6 +37364,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <EntitySetMapping Name="TblReportesCampos">
             <EntityTypeMapping TypeName="ModelBD.TblReportesCampos">
               <MappingFragment StoreEntitySet="TblReportesCampos">
+                <ScalarProperty Name="IntVisible" ColumnName="IntVisible" />
                 <ScalarProperty Name="StrIdReporte" ColumnName="StrIdReporte" />
                 <ScalarProperty Name="StrColumna" ColumnName="StrColumna" />
                 <ScalarProperty Name="StrTipo" ColumnName="StrTipo" />

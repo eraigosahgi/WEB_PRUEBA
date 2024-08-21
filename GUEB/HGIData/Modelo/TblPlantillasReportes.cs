@@ -21,5 +21,6 @@ namespace HGIData.Modelo
         public string StrPlantillaFiltros { get; set; }
         public string StrPlantillaCampos { get; set; }
         public System.Guid IdSeguridad { get; set; }
+        public short IntTipo { get; set; }
     }
 }
