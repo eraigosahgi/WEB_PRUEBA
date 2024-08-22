@@ -9901,7 +9901,18 @@ app.controller('F4ProductosController', function F4ProductosController($scope, $
 
                 if (configuracion_transaccion_documento.maneja_lote_vencimiento && configuracion_transaccion_documento.det_mostrar_lote && Valores_Defecto.IntInventarioLote) {
                     SrvLotes.ObtenerLoteVencimiento(Codigo.codigo_producto, txt_hgi_Documento_Bodega, 0).then(function (item) {
-                        $("#txtDocumento_Detalle_Lote_" + documento_idControlProducto).dxTextBox({ value: item });
+                        if (item) {
+                            $("#txtDocumento_Detalle_Lote_" + documento_idControlProducto).dxTextBox({ value: item });
+                        } else {
+
+                            if (configuracion_transaccion_documento.control_existencias > 0 && configuracion_transaccion_documento.det_valida_cantidad) {
+                                setTimeout(function () {
+                                    DevExpress.ui.notify("El lote próximo a vencer no tiene existencias", 'warning', 3000);
+                                }, 3000);
+                            } else {
+                                DevExpress.ui.notify("El lote próximo a vencer no tiene existencias", 'warning', 3000);
+                            }
+                        }
 
                         if (Codigo.Talla != undefined) {
                             $("#txtDocumento_Detalle_Talla_" + documento_idControlProducto).dxTextBox({ value: Codigo.Talla });
