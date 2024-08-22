@@ -765,7 +765,8 @@ namespace HGIWebApi.ApiControllers
 			}
 			catch (Exception excepcion)
 			{
-				return Request.CreateResponse(HttpStatusCode.Unauthorized, excepcion.Message);
+                Utilitario.Almacenar("Error: ", excepcion.StackTrace);
+                return Request.CreateResponse(HttpStatusCode.Unauthorized, excepcion.Message);
 			}
 		}
 
