@@ -9851,8 +9851,6 @@ app.controller('F4ProductosController', function F4ProductosController($scope, $
                     prod_maneja_lote = false;
                 }
 
-
-
                 $("#txtDocumento_Detalle_Producto_" + documento_idControlProducto).dxTextBox({ value: Datos_F4_Producto[i].Codigo });
                 $('#txtDocumento_Detalle_Descripcion_' + documento_idControlProducto).text(Datos_F4_Producto[i].Descripcion.toString());
                 $("#txtDocumento_Detalle_Cantidad_" + documento_idControlProducto).dxNumberBox({ value: configuracion_transaccion_documento.det_cantidad_minima });

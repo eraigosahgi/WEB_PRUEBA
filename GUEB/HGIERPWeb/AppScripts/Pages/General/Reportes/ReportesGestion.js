@@ -711,7 +711,7 @@ app.controller('GestionReportesController', function GestionReportesController($
                         itemType: 'group',
                         colCount: 2,
                         colSpan: 2,
-                        items: ['IntOrden'],
+                        items: ['IntOrden', 'IntVisible'],
                     },
                     {
                         itemType: 'group',
@@ -815,22 +815,28 @@ app.controller('GestionReportesController', function GestionReportesController($
 			    width: "60%",
 			    disabled: true
 			},
+            {
+            	caption: "Visible",
+            	dataField: "IntVisible",
+            	dataType: "boolean",
+                value: false,
+            	width: "10%",
+            },
 			{
 			    caption: "Tipo",
 			    dataField: "StrTipo",
 			    dataType: "string",
-			    width: "15%",
+			    width: "10%",
 			    lookup: {
 			        dataSource: Tipos_de_Datos,
 			        displayExpr: 'Name',
 			        valueExpr: 'ID',
 			    },
-
 			},
             {
                 caption: "Tipo Operación",
                 dataField: "IntTipoCalculo",
-                width: "15%",
+                width: "10%",
                 lookup: {
                     dataSource: Tipos_de_Operacion,
                     displayExpr: 'Name',

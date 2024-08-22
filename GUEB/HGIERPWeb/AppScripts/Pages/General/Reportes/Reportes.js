@@ -219,13 +219,13 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
     }
 
     $('#' + reporteKey + '_Lista').dxLookup({ //Se pone con intencion que sea lookup para que pueda cargar correctamente luego y se convierta en el selectbox con la data que consulta.
-        label: "Reporte",
-        placeholder: "Seleccione el reporte",
+        label: "Origen de datos",
+        placeholder: "Seleccione el origen de datos",
     });
 
     $('#' + reporteKey + '_Lista_Plantillas').dxLookup({
-        label: "Plantilla",
-        placeholder: "Seleccione una plantilla",
+        label: "Reporte",
+        placeholder: "Seleccione un reporte",
     });
 
     // Usuario
@@ -492,14 +492,14 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
         }
 
         $("#" + reporteKey + "_Lista").dxSelectBox({
-            placeholder: "Seleccione el reporte",
+            placeholder: "Seleccione el origen de datos",
             dataSource: new DevExpress.data.ArrayStore({
                 data: result.Datos,
                 key: "StrIdReporte"
             }),
             displayExpr: "StrDescripcion",
             valueExpr: "StrIdReporte",
-            label: "Reporte",
+            label: "Origen de datos",
             value: result.Datos.length > 0 ? result.Datos[0].StrIdReporte : "",
             onSelectionChanged: function (data) {
 

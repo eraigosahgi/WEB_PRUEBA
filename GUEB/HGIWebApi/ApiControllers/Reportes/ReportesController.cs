@@ -1222,6 +1222,8 @@ namespace HGIWebApi.ApiControllers.Reportes
             public string summaryType { get; set; }
             public string groupName { get; set; }
             public string groupInterval { get; set; }
+            public bool visible { get; set; }
+
         }
 
         public class formato
@@ -2160,8 +2162,11 @@ namespace HGIWebApi.ApiControllers.Reportes
                         campo.dataField = item.StrColumna;
                         campo.caption = item.StrColumna;
                     }
+
                     campo.dataType = ObtenerTipoDatoSegunTipo(item.StrTipo);
                     campo.alignment = ObtenerAlineacionSegunTipoDato(item.StrTipo);
+                    campo.visible = item.IntVisible;
+
                     if (item.StrTipo == "price" || item.StrTipo == "currency" || item.StrTipo == "number" || item.StrTipo == "percent")
                     {
                         campo.format = ObtenerFormatoSegunTipo(item.StrTipo);
@@ -2172,15 +2177,6 @@ namespace HGIWebApi.ApiControllers.Reportes
                         {
                             var d = ObtenerFormatoSegunTipo(item.StrTipo);
                             campo.format = d.format;
-
-                            //Campo campo_fecha = new Campo();
-
-                            //campo_fecha.groupName = campo.dataField;
-                            //campo_fecha.groupInterval = "day";
-                            //campo_fecha.dataType = campo.dataType;
-
-                            //campos.Add(campo_fecha);
-
                             campo.groupName = campo.dataField;
                             campo.groupInterval = "day";
                             campo.dataType = campo.dataType;
