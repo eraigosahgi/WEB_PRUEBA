@@ -28,7 +28,8 @@ namespace HGIWebApi.ApiControllers.Crm.Servicio
 			{
 				RespuestaLicenciaHappgi respuesta_licenciamiento = new RespuestaLicenciaHappgi();
 
-				string bd_servidor = "192.168.0.251\\HGINET";
+                string bd_servidor = Cl_InfoConfiguracionServer.ObtenerAppSettings("bd_asterisk");
+                //string bd_servidor = "192.168.0.251\\HGINET";
 				string bd_usuario = "Hgi";
 				string bd_clave = "Hgi";
 				string bd_nombre = "HGI";
