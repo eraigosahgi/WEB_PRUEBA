@@ -1458,12 +1458,12 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 			                    options.value = $(this).val();
 			                    options.data.Tr = $(this).val();
 
-			                    SrvTransacciones.ConsultarConfiguracion(options.value).then(function (data) {
+			                    SrvTransacciones.ConsultarConfiguracion(txt_hgi_DocumentosPago_Transaccion).then(function (e) {
 			                        //var naturaleza = (configuracion_recibo_documento_pago.pagos_tipo_pago) ? "1" : "2";
 			                        window["Set_DocumentosPago_Detalle_Concepto_" + index](configuracion_recibo_documento_pago.concepto_pago);
-			                        window["Set_DocumentosPago_Detalle_Naturaleza_" + index](data.naturaleza);
+			                        window["Set_DocumentosPago_Detalle_Naturaleza_" + index](e.naturaleza);
 			                        $('#txtdocumento_detalle_pago_' + index).dxNumberBox({ value: 0 });
-			                        $scope.TeclaEnterDocumentoTransaccionMovimientoCtrl(index, data.naturaleza);
+			                        $scope.TeclaEnterDocumentoTransaccionMovimientoCtrl(index, e.naturaleza);
 			                        documento_detalle_pago_pendiente_Por_Actualizar(index);
 
 			                    })
