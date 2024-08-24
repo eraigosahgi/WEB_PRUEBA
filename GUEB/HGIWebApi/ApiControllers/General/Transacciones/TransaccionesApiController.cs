@@ -1494,8 +1494,8 @@ namespace HGIWebApi.ApiControllers
                     permite_ajuste = ((transaccion.IntPermiteAjuste == 1) && (auth.App_Edicion_Codigo >= 1)) ? true : false,
                     compra_electronica = (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.CompraElectronica.GetHashCode()) ? true : false,
                     concepto_pago = transaccion.StrConceptoPago,
-                    naturaleza = Cl_FuncionesBD.GetTransaccionNaturaleza(codigo_transaccion, false, ref obj_variables_globales),
-
+                    naturaleza = Cl_FuncionesBD.GetTransaccionNaturaleza(codigo_transaccion, true, ref obj_variables_globales),
+                    naturaleza_new = Cl_FuncionesBD.GetTransaccionNaturaleza(codigo_transaccion, false, ref obj_variables_globales),
                     // Validar estado Impresión en lote de documentos
                     permite_impresion_lote = (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NoAplica.GetHashCode()) ? (transaccion.IntImpresionLote == 1) ? true : false : false,
                     // Validar si transacción maneja anexos
