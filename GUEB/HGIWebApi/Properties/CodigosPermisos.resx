@@ -1038,4 +1038,22 @@
   <data name="WmsVendedores" xml:space="preserve">
     <value>2810102</value>
   </data>
+  <data name="ConReportes" xml:space="preserve">
+    <value>24500</value>
+  </data>
+  <data name="CrmReportes" xml:space="preserve">
+    <value>27500</value>
+  </data>
+  <data name="NomReportes" xml:space="preserve">
+    <value>25500</value>
+  </data>
+  <data name="PosReportes" xml:space="preserve">
+    <value>26500</value>
+  </data>
+  <data name="Reportes" xml:space="preserve">
+    <value>23500</value>
+  </data>
+  <data name="WmsReportes" xml:space="preserve">
+    <value>28500</value>
+  </data>
 </root>
