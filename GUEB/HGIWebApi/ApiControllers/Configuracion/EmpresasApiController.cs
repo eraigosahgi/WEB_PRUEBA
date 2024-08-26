@@ -42,6 +42,9 @@ namespace HGIWebApi.ApiControllers.Configuracion
 				case 27:
 					CodigoOpcion = CodigosPermisos.CrmEmpresas;//Permiso CRM
 					break;
+				case 28:
+					CodigoOpcion = CodigosPermisos.WmsEmpresas;//Permiso CRM
+					break;
 				default:
 					CodigoOpcion = CodigosPermisos.Empresas; //Permiso administrativo
 					break;

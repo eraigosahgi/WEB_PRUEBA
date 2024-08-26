@@ -27,14 +27,17 @@ namespace HGIWebApi.ApiControllers
             int aplicacion = ValidacionesToken.ObtenerAplicacion(User);
 
             switch (aplicacion)
-            {
-                case 27:
-                    CodigoOpcion = CodigosPermisos.CrmActividadesEco;//Permiso CRM
-                    break;
+            {                
                 case 26:
                     CodigoOpcion = CodigosPermisos.PosActividadesEco;//Permiso POS
                     break;
-                default:
+				case 27:
+					CodigoOpcion = CodigosPermisos.CrmActividadesEco;//Permiso CRM
+					break;
+				case 28:
+					CodigoOpcion = CodigosPermisos.WmsActividadesEco;//Permiso WMS
+					break;
+				default:
                     CodigoOpcion = CodigosPermisos.ActividadesEco; //Permiso administrativo
                     break;
             }

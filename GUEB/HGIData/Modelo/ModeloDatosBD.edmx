@@ -5813,6 +5813,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
           <Property Name="StrPlantillaCampos" Type="varchar(max)" />
           <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
           <Property Name="IntTipo" Type="smallint" Nullable="false" />
+          <Property Name="IntVisible" Type="bit" Nullable="false" />
         </EntityType>
         <EntityType Name="TblPlu2">
           <Key>
@@ -13274,6 +13275,25 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Function Name="Sp_AcumularVariables" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="Sp_Cartera" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="periodo" Type="varchar" Mode="In" />
+          <Parameter Name="ano" Type="varchar" Mode="In" />
+          <Parameter Name="codigo_empresa" Type="varchar" Mode="In" />
+          <Parameter Name="codigo_tercero" Type="varchar" Mode="In" />
+          <Parameter Name="codigo_local" Type="varchar" Mode="In" />
+          <Parameter Name="tipo_cartera" Type="varchar" Mode="In" />
+          <Parameter Name="codigo_grupo" Type="varchar" Mode="In" />
+          <Parameter Name="codigo_clase" Type="varchar" Mode="In" />
+          <Parameter Name="cuenta_por_cobrar" Type="varchar" Mode="In" />
+          <Parameter Name="cuenta_por_pagar" Type="varchar" Mode="In" />
+          <Parameter Name="modo_cartera" Type="smallint" Mode="In" />
+          <Parameter Name="codigo_documento" Type="int" Mode="In" />
+          <Parameter Name="codigo_transaccion" Type="varchar" Mode="In" />
+          <Parameter Name="codigo_Vendedor" Type="varchar" Mode="In" />
+          <Parameter Name="sql" Type="varchar(max)" Mode="In" />
+          <Parameter Name="condicion" Type="varchar(max)" Mode="In" />
+        </Function>
         <Function Name="Sp_EntradasProductos" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="StrProducto" Type="varchar" Mode="In" />
           <Parameter Name="IntEmpresa" Type="int" Mode="In" />
@@ -21269,6 +21289,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <Property Name="StrPlantillaCampos" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
           <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
           <Property Name="IntTipo" Type="Int16" Nullable="false" />
+          <Property Name="IntVisible" Type="Boolean" Nullable="false" />
         </EntityType>
         <EntityType Name="TblPlu2">
           <Key>
@@ -30688,18 +30709,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
             <Parameter Name="StrProducto" Mode="In" Type="String" />
             <Parameter Name="IntEmpresa" Mode="In" Type="Int32" />
           </FunctionImport>
-          <FunctionImport Name="Sp_Inventario" ReturnType="Collection(ModelBD.Sp_Inventario_Result)">
-            <Parameter Name="codigo_empresa" Mode="In" Type="String" />
-            <Parameter Name="Intano" Mode="In" Type="Int32" />
-            <Parameter Name="Intperiodo" Mode="In" Type="Int32" />
-            <Parameter Name="codigo_producto" Mode="In" Type="String" />
-            <Parameter Name="codigo_bodega" Mode="In" Type="String" />
-            <Parameter Name="codigo_lote" Mode="In" Type="String" />
-            <Parameter Name="codigo_talla" Mode="In" Type="String" />
-            <Parameter Name="codigo_color" Mode="In" Type="String" />
-            <Parameter Name="sku" Mode="In" Type="String" />
-            <Parameter Name="ean" Mode="In" Type="String" />
-          </FunctionImport>
           <FunctionImport Name="Sp_SaldosBancos" ReturnType="Collection(ModelBD.Sp_SaldosBancos_Result)">
           <Parameter Name="StrBanco" Mode="In" Type="String" />
           </FunctionImport>
@@ -30712,6 +30721,37 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <FunctionImport Name="Sp_SalidasProductos" ReturnType="Collection(ModelBD.Sp_SalidasProductos_Result)">
             <Parameter Name="StrProducto" Mode="In" Type="String" />
             <Parameter Name="IntEmpresa" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="Sp_AcumularVariables" />
+          <FunctionImport Name="Sp_Cartera" ReturnType="Collection(ModelBD.Sp_Cartera_Result)">
+            <Parameter Name="periodo" Mode="In" Type="String" />
+            <Parameter Name="ano" Mode="In" Type="String" />
+            <Parameter Name="codigo_empresa" Mode="In" Type="String" />
+            <Parameter Name="codigo_tercero" Mode="In" Type="String" />
+            <Parameter Name="codigo_local" Mode="In" Type="String" />
+            <Parameter Name="tipo_cartera" Mode="In" Type="String" />
+            <Parameter Name="codigo_grupo" Mode="In" Type="String" />
+            <Parameter Name="codigo_clase" Mode="In" Type="String" />
+            <Parameter Name="cuenta_por_cobrar" Mode="In" Type="String" />
+            <Parameter Name="cuenta_por_pagar" Mode="In" Type="String" />
+            <Parameter Name="modo_cartera" Mode="In" Type="Int16" />
+            <Parameter Name="codigo_documento" Mode="In" Type="Int32" />
+            <Parameter Name="codigo_transaccion" Mode="In" Type="String" />
+            <Parameter Name="codigo_Vendedor" Mode="In" Type="String" />
+            <Parameter Name="sql" Mode="In" Type="String" />
+            <Parameter Name="condicion" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="Sp_Inventario" ReturnType="Collection(ModelBD.Sp_Inventario_Result)">
+            <Parameter Name="codigo_empresa" Mode="In" Type="String" />
+            <Parameter Name="Intano" Mode="In" Type="Int32" />
+            <Parameter Name="Intperiodo" Mode="In" Type="Int32" />
+            <Parameter Name="codigo_producto" Mode="In" Type="String" />
+            <Parameter Name="codigo_bodega" Mode="In" Type="String" />
+            <Parameter Name="codigo_lote" Mode="In" Type="String" />
+            <Parameter Name="codigo_talla" Mode="In" Type="String" />
+            <Parameter Name="codigo_color" Mode="In" Type="String" />
+            <Parameter Name="sku" Mode="In" Type="String" />
+            <Parameter Name="ean" Mode="In" Type="String" />
           </FunctionImport>
         </EntityContainer>
         <ComplexType Name="Sp_EntradasProductos_Result">
@@ -30727,29 +30767,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <Property Type="String" Name="Serie" Nullable="false" MaxLength="100" />
           <Property Type="String" Name="Lote" Nullable="false" MaxLength="50" />
           <Property Type="String" Name="Producto" Nullable="false" MaxLength="50" />
-        </ComplexType>
-        <ComplexType Name="Sp_Inventario_Result">
-          <Property Type="Int16" Name="IntEmpresa" Nullable="true" />
-          <Property Type="String" Name="StrIdProducto" Nullable="true" MaxLength="50" />
-          <Property Type="String" Name="IntBodega" Nullable="true" MaxLength="50" />
-          <Property Type="String" Name="StrLote" Nullable="false" MaxLength="50" />
-          <Property Type="Int16" Name="IntAno" Nullable="true" />
-          <Property Type="Int16" Name="IntPeriodo" Nullable="true" />
-          <Property Type="String" Name="StrTalla" Nullable="false" MaxLength="50" />
-          <Property Type="String" Name="StrColor" Nullable="false" MaxLength="50" />
-          <Property Type="Decimal" Name="IntCantidadFinal" Nullable="true" Precision="38" Scale="8" />
-          <Property Type="Decimal" Name="IntValorFinal" Nullable="true" Precision="38" Scale="5" />
-          <Property Type="String" Name="StrSKU" Nullable="true" MaxLength="50" />
-          <Property Type="String" Name="StrEAN" Nullable="true" MaxLength="50" />
-          <Property Type="DateTime" Name="VencimientoLote" Nullable="true" Precision="23" />
-          <Property Type="Decimal" Name="PrecioLote" Nullable="false" Precision="17" Scale="5" />
-          <Property Type="String" Name="ColorDescripcion" Nullable="true" MaxLength="50" />
-          <Property Type="String" Name="TallaDescripcion" Nullable="true" MaxLength="50" />
-          <Property Type="Decimal" Name="PrecioLote1" Nullable="false" Precision="17" Scale="5" />
-          <Property Type="Int32" Name="OrdenLote" Nullable="false" />
-          <Property Type="Int16" Name="Estado" Nullable="false" />
-          <Property Type="Int32" Name="OrdenColor" Nullable="false" />
-          <Property Type="Int32" Name="OrdenTalla" Nullable="false" />
         </ComplexType>
         <ComplexType Name="Sp_SaldosBancos_Result">
           <Property Type="String" Name="Banco" Nullable="false" MaxLength="50" />
@@ -30784,6 +30801,54 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <Property Type="String" Name="Lote" Nullable="false" MaxLength="50" />
           <Property Type="String" Name="Talla" Nullable="false" MaxLength="50" />
           <Property Type="String" Name="Color" Nullable="false" MaxLength="50" />
+        </ComplexType>
+        <ComplexType Name="Sp_Cartera_Result">
+          <Property Type="Int16" Name="IntEmpresa" Nullable="false" />
+          <Property Type="Int16" Name="IntAno" Nullable="false" />
+          <Property Type="Int16" Name="IntPeriodo" Nullable="false" />
+          <Property Type="String" Name="IntTransaccion" Nullable="false" MaxLength="50" />
+          <Property Type="Int32" Name="IntDocumento" Nullable="false" />
+          <Property Type="String" Name="StrTercero" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="IntCuota" Nullable="true" MaxLength="50" />
+          <Property Type="DateTime" Name="DatVencimiento" Nullable="true" Precision="23" />
+          <Property Type="DateTime" Name="DatFecha" Nullable="true" Precision="23" />
+          <Property Type="Int32" Name="IntEdadDoc" Nullable="true" />
+          <Property Type="Int32" Name="IntEdadDocDoc" Nullable="true" />
+          <Property Type="String" Name="StrGrupo" Nullable="true" MaxLength="50" />
+          <Property Type="Decimal" Name="IntSaldoI" Nullable="true" Precision="38" Scale="5" />
+          <Property Type="Decimal" Name="IntSaldoF" Nullable="true" Precision="38" Scale="5" />
+          <Property Type="String" Name="StrTipoCartera" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="IntDocRef" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="StrClase" Nullable="false" MaxLength="50" />
+          <Property Type="Decimal" Name="IntVrDocumento" Nullable="true" Precision="38" Scale="5" />
+          <Property Type="Decimal" Name="IntIngresos" Nullable="true" Precision="38" Scale="5" />
+          <Property Type="Decimal" Name="IntPagos" Nullable="true" Precision="38" Scale="5" />
+          <Property Type="String" Name="StrLocal" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="StrDescripcionLocal" Nullable="true" MaxLength="150" />
+          <Property Type="Decimal" Name="IntIntereses" Nullable="true" Precision="38" Scale="5" />
+          <Property Type="String" Name="StrIdVendedor" Nullable="false" MaxLength="50" />
+        </ComplexType>
+        <ComplexType Name="Sp_Inventario_Result">
+          <Property Type="Int16" Name="IntEmpresa" Nullable="true" />
+          <Property Type="String" Name="StrIdProducto" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="IntBodega" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="StrLote" Nullable="false" MaxLength="50" />
+          <Property Type="Int16" Name="IntAno" Nullable="true" />
+          <Property Type="Int16" Name="IntPeriodo" Nullable="true" />
+          <Property Type="String" Name="StrTalla" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="StrColor" Nullable="false" MaxLength="50" />
+          <Property Type="Decimal" Name="IntCantidadFinal" Nullable="true" Precision="38" Scale="8" />
+          <Property Type="Decimal" Name="IntValorFinal" Nullable="true" Precision="38" Scale="5" />
+          <Property Type="String" Name="StrSKU" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="StrEAN" Nullable="true" MaxLength="50" />
+          <Property Type="DateTime" Name="VencimientoLote" Nullable="true" Precision="23" />
+          <Property Type="Decimal" Name="PrecioLote" Nullable="false" Precision="17" Scale="5" />
+          <Property Type="String" Name="ColorDescripcion" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="TallaDescripcion" Nullable="true" MaxLength="50" />
+          <Property Type="Int32" Name="OrdenLote" Nullable="false" />
+          <Property Type="Int16" Name="Estado" Nullable="false" />
+          <Property Type="Int32" Name="OrdenColor" Nullable="false" />
+          <Property Type="Int32" Name="OrdenTalla" Nullable="false" />
         </ComplexType>
       </Schema>
     </edmx:ConceptualModels>
@@ -36425,6 +36490,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <EntitySetMapping Name="TblPlantillasReportes">
             <EntityTypeMapping TypeName="ModelBD.TblPlantillasReportes">
               <MappingFragment StoreEntitySet="TblPlantillasReportes">
+                <ScalarProperty Name="IntVisible" ColumnName="IntVisible" />
                 <ScalarProperty Name="IntTipo" ColumnName="IntTipo" />
                 <ScalarProperty Name="StrIdReporte" ColumnName="StrIdReporte" />
                 <ScalarProperty Name="StrUsuario" ColumnName="StrUsuario" />
@@ -39691,33 +39757,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
               </ComplexTypeMapping>
             </ResultMapping>
           </FunctionImportMapping>
-          <FunctionImportMapping FunctionImportName="Sp_Inventario" FunctionName="ModelBD.Store.Sp_Inventario">
-            <ResultMapping>
-              <ComplexTypeMapping TypeName="ModelBD.Sp_Inventario_Result">
-                <ScalarProperty Name="IntEmpresa" ColumnName="IntEmpresa" />
-                <ScalarProperty Name="StrIdProducto" ColumnName="StrIdProducto" />
-                <ScalarProperty Name="IntBodega" ColumnName="IntBodega" />
-                <ScalarProperty Name="StrLote" ColumnName="StrLote" />
-                <ScalarProperty Name="IntAno" ColumnName="IntAno" />
-                <ScalarProperty Name="IntPeriodo" ColumnName="IntPeriodo" />
-                <ScalarProperty Name="StrTalla" ColumnName="StrTalla" />
-                <ScalarProperty Name="StrColor" ColumnName="StrColor" />
-                <ScalarProperty Name="IntCantidadFinal" ColumnName="IntCantidadFinal" />
-                <ScalarProperty Name="IntValorFinal" ColumnName="IntValorFinal" />
-                <ScalarProperty Name="StrSKU" ColumnName="StrSKU" />
-                <ScalarProperty Name="StrEAN" ColumnName="StrEAN" />
-                <ScalarProperty Name="VencimientoLote" ColumnName="VencimientoLote" />
-                <ScalarProperty Name="PrecioLote" ColumnName="PrecioLote" />
-                <ScalarProperty Name="ColorDescripcion" ColumnName="ColorDescripcion" />
-                <ScalarProperty Name="TallaDescripcion" ColumnName="TallaDescripcion" />
-                <ScalarProperty Name="PrecioLote1" ColumnName="PrecioLote1" />
-                <ScalarProperty Name="OrdenLote" ColumnName="OrdenLote" />
-                <ScalarProperty Name="Estado" ColumnName="Estado" />
-                <ScalarProperty Name="OrdenColor" ColumnName="OrdenColor" />
-                <ScalarProperty Name="OrdenTalla" ColumnName="OrdenTalla" />
-              </ComplexTypeMapping>
-            </ResultMapping>
-          </FunctionImportMapping>
           <FunctionImportMapping FunctionImportName="Sp_SaldosBancos" FunctionName="ModelBD.Store.Sp_SaldosBancos">
             <ResultMapping>
               <ComplexTypeMapping TypeName="ModelBD.Sp_SaldosBancos_Result">
@@ -39761,6 +39800,63 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
                 <ScalarProperty Name="Lote" ColumnName="Lote" />
                 <ScalarProperty Name="Talla" ColumnName="Talla" />
                 <ScalarProperty Name="Color" ColumnName="Color" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Sp_AcumularVariables" FunctionName="ModelBD.Store.Sp_AcumularVariables" />
+          <FunctionImportMapping FunctionImportName="Sp_Cartera" FunctionName="ModelBD.Store.Sp_Cartera">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ModelBD.Sp_Cartera_Result">
+                <ScalarProperty Name="IntEmpresa" ColumnName="IntEmpresa" />
+                <ScalarProperty Name="IntAno" ColumnName="IntAno" />
+                <ScalarProperty Name="IntPeriodo" ColumnName="IntPeriodo" />
+                <ScalarProperty Name="IntTransaccion" ColumnName="IntTransaccion" />
+                <ScalarProperty Name="IntDocumento" ColumnName="IntDocumento" />
+                <ScalarProperty Name="StrTercero" ColumnName="StrTercero" />
+                <ScalarProperty Name="IntCuota" ColumnName="IntCuota" />
+                <ScalarProperty Name="DatVencimiento" ColumnName="DatVencimiento" />
+                <ScalarProperty Name="DatFecha" ColumnName="DatFecha" />
+                <ScalarProperty Name="IntEdadDoc" ColumnName="IntEdadDoc" />
+                <ScalarProperty Name="IntEdadDocDoc" ColumnName="IntEdadDocDoc" />
+                <ScalarProperty Name="StrGrupo" ColumnName="StrGrupo" />
+                <ScalarProperty Name="IntSaldoI" ColumnName="IntSaldoI" />
+                <ScalarProperty Name="IntSaldoF" ColumnName="IntSaldoF" />
+                <ScalarProperty Name="StrTipoCartera" ColumnName="StrTipoCartera" />
+                <ScalarProperty Name="IntDocRef" ColumnName="IntDocRef" />
+                <ScalarProperty Name="StrClase" ColumnName="StrClase" />
+                <ScalarProperty Name="IntVrDocumento" ColumnName="IntVrDocumento" />
+                <ScalarProperty Name="IntIngresos" ColumnName="IntIngresos" />
+                <ScalarProperty Name="IntPagos" ColumnName="IntPagos" />
+                <ScalarProperty Name="StrLocal" ColumnName="StrLocal" />
+                <ScalarProperty Name="StrDescripcionLocal" ColumnName="StrDescripcionLocal" />
+                <ScalarProperty Name="IntIntereses" ColumnName="IntIntereses" />
+                <ScalarProperty Name="StrIdVendedor" ColumnName="StrIdVendedor" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Sp_Inventario" FunctionName="ModelBD.Store.Sp_Inventario">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="ModelBD.Sp_Inventario_Result">
+                <ScalarProperty Name="IntEmpresa" ColumnName="IntEmpresa" />
+                <ScalarProperty Name="StrIdProducto" ColumnName="StrIdProducto" />
+                <ScalarProperty Name="IntBodega" ColumnName="IntBodega" />
+                <ScalarProperty Name="StrLote" ColumnName="StrLote" />
+                <ScalarProperty Name="IntAno" ColumnName="IntAno" />
+                <ScalarProperty Name="IntPeriodo" ColumnName="IntPeriodo" />
+                <ScalarProperty Name="StrTalla" ColumnName="StrTalla" />
+                <ScalarProperty Name="StrColor" ColumnName="StrColor" />
+                <ScalarProperty Name="IntCantidadFinal" ColumnName="IntCantidadFinal" />
+                <ScalarProperty Name="IntValorFinal" ColumnName="IntValorFinal" />
+                <ScalarProperty Name="StrSKU" ColumnName="StrSKU" />
+                <ScalarProperty Name="StrEAN" ColumnName="StrEAN" />
+                <ScalarProperty Name="VencimientoLote" ColumnName="VencimientoLote" />
+                <ScalarProperty Name="PrecioLote" ColumnName="PrecioLote" />
+                <ScalarProperty Name="ColorDescripcion" ColumnName="ColorDescripcion" />
+                <ScalarProperty Name="TallaDescripcion" ColumnName="TallaDescripcion" />
+                <ScalarProperty Name="OrdenLote" ColumnName="OrdenLote" />
+                <ScalarProperty Name="Estado" ColumnName="Estado" />
+                <ScalarProperty Name="OrdenColor" ColumnName="OrdenColor" />
+                <ScalarProperty Name="OrdenTalla" ColumnName="OrdenTalla" />
               </ComplexTypeMapping>
             </ResultMapping>
           </FunctionImportMapping>

@@ -865,7 +865,7 @@
     <value>2710221</value>
   </data>
   <data name="CrmEmpresas" xml:space="preserve">
-    <value>2710161</value>
+    <value>2710181</value>
   </data>
   <data name="CrmParametros" xml:space="preserve">
     <value>2710632</value>
@@ -949,10 +949,10 @@
     <value>23101492</value>
   </data>
   <data name="CrmClasesDocumentos" xml:space="preserve">
-    <value>2710242</value>
+    <value>2710162</value>
   </data>
   <data name="CrmTiposDocumentos" xml:space="preserve">
-    <value>2710243</value>
+    <value>2710162</value>
   </data>
   <data name="CrmBarrios" xml:space="preserve">
     <value>2710155</value>
@@ -986,5 +986,56 @@
   </data>
   <data name="Pos" xml:space="preserve">
     <value>26</value>
+  </data>
+  <data name="WmsUsuarios" xml:space="preserve">
+    <value>281061</value>
+  </data>
+  <data name="WmsActividadesEco" xml:space="preserve">
+    <value>2810109</value>
+  </data>
+  <data name="WmsCalendario" xml:space="preserve">
+    <value>2810182</value>
+  </data>
+  <data name="WmsCargos" xml:space="preserve">
+    <value>2810103</value>
+  </data>
+  <data name="WmsEmpresas" xml:space="preserve">
+    <value>2810181</value>
+  </data>
+  <data name="WmsParametro1Tercero" xml:space="preserve">
+    <value>2810104</value>
+  </data>
+  <data name="WmsParametro2Tercero" xml:space="preserve">
+    <value>2810105</value>
+  </data>
+  <data name="WmsParametros" xml:space="preserve">
+    <value>2810632</value>
+  </data>
+  <data name="WmsParentesco" xml:space="preserve">
+    <value>28101011</value>
+  </data>
+  <data name="WmsPerfiles" xml:space="preserve">
+    <value>2810621</value>
+  </data>
+  <data name="WmsPermisosxPerfil" xml:space="preserve">
+    <value>2810622</value>
+  </data>
+  <data name="WmsPermisosxUsuario" xml:space="preserve">
+    <value>2810612</value>
+  </data>
+  <data name="WmsTerceros" xml:space="preserve">
+    <value>2810101</value>
+  </data>
+  <data name="WmsTiposTerceros" xml:space="preserve">
+    <value>2810100</value>
+  </data>
+  <data name="WmsTransacciones" xml:space="preserve">
+    <value>2810183</value>
+  </data>
+  <data name="WmsUsuariosxPerfil" xml:space="preserve">
+    <value>2810623</value>
+  </data>
+  <data name="WmsVendedores" xml:space="preserve">
+    <value>2810102</value>
   </data>
 </root>

@@ -46,6 +46,9 @@ namespace HGIWebApi.ApiControllers
 				case 27:
 					CodigoOpcion = CodigosPermisos.CrmTerceros;//Permiso CRM
 					break;
+				case 28:
+					CodigoOpcion = CodigosPermisos.WmsTerceros;//Permiso WMS
+					break;
 				default:
 					CodigoOpcion = CodigosPermisos.Terceros; //Permiso administrativo
 					break;
@@ -71,7 +74,7 @@ namespace HGIWebApi.ApiControllers
 
 				Ctrl_Permisos ctrl = new Ctrl_Permisos(auth);
 
-				var resultado = ctrl.ConsultarPorUsuario(auth.App_Usuario, CodigoOpcion,auth.Periodo_de_gracia);
+				var resultado = ctrl.ConsultarPorUsuario(auth.App_Usuario, CodigoOpcion, auth.Periodo_de_gracia);
 
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
 			}
@@ -81,7 +84,7 @@ namespace HGIWebApi.ApiControllers
 			}
 		}
 
-        /// <summary>
+		/// <summary>
 		/// Metodos para obtener listas
 		/// </summary>
 		/// <returns></returns>
@@ -133,60 +136,60 @@ namespace HGIWebApi.ApiControllers
 			}
 		}
 
-        /// <summary>
-        /// Metodos para obtener grid
-        /// </summary>
-        /// <returns></returns>
-        [JwtAuthentication]
-        [HttpGet]
-        [Route("api/Terceros/ObtenerGrid")]
-        public HttpResponseMessage ObtenerGrid(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = true)
-        {
-            try
-            {
-                //Metodo para actualizar el permiso según la aplicación
-                ActualizarPermisoAplicacion();
+		/// <summary>
+		/// Metodos para obtener grid
+		/// </summary>
+		/// <returns></returns>
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/Terceros/ObtenerGrid")]
+		public HttpResponseMessage ObtenerGrid(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = true)
+		{
+			try
+			{
+				//Metodo para actualizar el permiso según la aplicación
+				ActualizarPermisoAplicacion();
 
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
-                HGICtrlGeneral.Terceros.Ctrl_Terceros _tercero = new HGICtrlGeneral.Terceros.Ctrl_Terceros(auth);
+				HGICtrlGeneral.Terceros.Ctrl_Terceros _tercero = new HGICtrlGeneral.Terceros.Ctrl_Terceros(auth);
 
-                var resultado = _tercero.ObtenerGrid(loadOptions);
+				var resultado = _tercero.ObtenerGrid(loadOptions);
 
-                return Request.CreateResponse(HttpStatusCode.OK, resultado);
-            }
-            catch (Exception ex)
-            {
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
-            }
-        }
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (Exception ex)
+			{
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+			}
+		}
 
-        [JwtAuthentication]
-        [HttpGet]
-        [Route("api/Terceros/ObtenerGrid")]
-        public HttpResponseMessage ObtenerGrid(DataSourceLoadOptions loadOptions, bool valida_permiso = true)
-        {
-            try
-            {
-                //Metodo para actualizar el permiso según la aplicación
-                ActualizarPermisoAplicacion();
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/Terceros/ObtenerGrid")]
+		public HttpResponseMessage ObtenerGrid(DataSourceLoadOptions loadOptions, bool valida_permiso = true)
+		{
+			try
+			{
+				//Metodo para actualizar el permiso según la aplicación
+				ActualizarPermisoAplicacion();
 
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
-                HGICtrlGeneral.Terceros.Ctrl_Terceros _tercero = new HGICtrlGeneral.Terceros.Ctrl_Terceros(auth);
+				HGICtrlGeneral.Terceros.Ctrl_Terceros _tercero = new HGICtrlGeneral.Terceros.Ctrl_Terceros(auth);
 
-                var resultado = _tercero.ObtenerGrid(loadOptions);
+				var resultado = _tercero.ObtenerGrid(loadOptions);
 
-                return Request.CreateResponse(HttpStatusCode.OK, resultado);
-            }
-            catch (Exception ex)
-            {
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
-            }
-        }
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (Exception ex)
+			{
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+			}
+		}
 
-        // GET: api/TercerosApi
-        [JwtAuthentication]
+		// GET: api/TercerosApi
+		[JwtAuthentication]
 		[HttpGet]
 		[Route("api/Terceros/Consultar")]
 		public HttpResponseMessage Consultar(bool valida_permiso = true)
@@ -280,8 +283,8 @@ namespace HGIWebApi.ApiControllers
 							d.IntNoManejaBasesReteIva,
 							d.IntNoManejaBases,
 							d.IntContratoEstabilidad,
-                            d.StrDato1,
-                            d.StrOtrosDatos,
+							d.StrDato1,
+							d.StrOtrosDatos,
 						})
 					};
 				}
@@ -319,6 +322,9 @@ namespace HGIWebApi.ApiControllers
 		{
 			try
 			{
+				//Metodo para actualizar el permiso según la aplicación
+				ActualizarPermisoAplicacion();
+
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 				Ctrl_Terceros _objeto = new Ctrl_Terceros(auth);
 				HGIErp.Ctrl_Administrativo administrativo = new HGIErp.Ctrl_Administrativo();
@@ -651,8 +657,8 @@ namespace HGIWebApi.ApiControllers
 							tercero.IntNoManejaBasesReteIva,
 							tercero.IntNoManejaBases,
 							tercero.IntContratoEstabilidad,
-                            tercero.StrDato1,
-                            tercero.StrOtrosDatos                            
+							tercero.StrDato1,
+							tercero.StrOtrosDatos
 						}
 					};
 				}
@@ -764,8 +770,8 @@ namespace HGIWebApi.ApiControllers
 						d.IntNoManejaBasesReteIva,
 						d.IntNoManejaBases,
 						d.IntContratoEstabilidad,
-                        d.StrDato1,
-                        d.StrOtrosDatos
+						d.StrDato1,
+						d.StrOtrosDatos
 
 					})
 				};
@@ -862,8 +868,8 @@ namespace HGIWebApi.ApiControllers
 					d.IntNoManejaBasesReteIva,
 					d.IntNoManejaBases,
 					d.IntContratoEstabilidad,
-                    d.StrDato1,
-                    d.StrOtrosDatos
+					d.StrDato1,
+					d.StrOtrosDatos
 
 				});
 
@@ -886,54 +892,55 @@ namespace HGIWebApi.ApiControllers
 
 		}
 
-        #endregion
+		#endregion
 
-        /// <summary>
-        /// Valida el estado de la cartera del tercero
-        /// </summary>
-        /// <param name="codigo_terero">Identificación del tercero.</param>
-        /// <returns>Estado cartera cliente. 1 = cartera vencida / 0 = cartera activa.</returns>
-        /// <author>Walter Rodríguez C.</author>
-        [JwtAuthentication]
-        [HttpGet]
-        [Route("api/Terceros/ValidarEstadoCartera")]
-        public HttpResponseMessage ValidarEstadoCartera(string codigo_tercero)
-        {
-            try
-            {
-                // Obtener datos de autenticación
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+		/// <summary>
+		/// Valida el estado de la cartera del tercero
+		/// </summary>
+		/// <param name="codigo_terero">Identificación del tercero.</param>
+		/// <returns>Estado cartera cliente. 1 = cartera vencida / 0 = cartera activa.</returns>
+		/// <author>Walter Rodríguez C.</author>
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/Terceros/ValidarEstadoCartera")]
+		public HttpResponseMessage ValidarEstadoCartera(string codigo_tercero)
+		{
+			try
+			{
+				// Obtener datos de autenticación
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
 
-                // Variables globales
-                HGIErp.Ctrl_Administrativo ctrl_adm = new HGIErp.Ctrl_Administrativo();
-                ObjVariablesGlobales obj_variables_globales = new ObjVariablesGlobales();
-                obj_variables_globales = ctrl_adm.EstablecerConexion(auth.App_Codigo, auth.Empresa_Identificacion, auth.App_Parametros.UsuarioCodigoEmpresa, auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo, auth.App_Usuario, auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, "1");
+				// Variables globales
+				HGIErp.Ctrl_Administrativo ctrl_adm = new HGIErp.Ctrl_Administrativo();
+				ObjVariablesGlobales obj_variables_globales = new ObjVariablesGlobales();
+				obj_variables_globales = ctrl_adm.EstablecerConexion(auth.App_Codigo, auth.Empresa_Identificacion, auth.App_Parametros.UsuarioCodigoEmpresa, auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo, auth.App_Usuario, auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, "1");
 
-                // Declarar variable
-                bool carteraVencida = false;
+				// Declarar variable
+				bool carteraVencida = false;
 
-                // Consultar estado de la cartera del tercero
-                int estadoCartera = Cl_FuncionesBD.ValidaTerceroCarteraVencida(codigo_tercero, ref obj_variables_globales);
+				// Consultar estado de la cartera del tercero
+				int estadoCartera = Cl_FuncionesBD.ValidaTerceroCarteraVencida(codigo_tercero, ref obj_variables_globales);
 
-                // Validar estado cartera
-                if (estadoCartera == 1) {
-                    carteraVencida = true;
-                }
+				// Validar estado cartera
+				if (estadoCartera == 1)
+				{
+					carteraVencida = true;
+				}
 
-                //Respuesta correcta
-                return Request.CreateResponse(HttpStatusCode.OK, carteraVencida);
-            }
-            catch (Exception e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-            }
-        }
+				//Respuesta correcta
+				return Request.CreateResponse(HttpStatusCode.OK, carteraVencida);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
 
-        #endregion
+		#endregion
 
-        #region Actualizar
-        [JwtAuthentication]
+		#region Actualizar
+		[JwtAuthentication]
 		[HttpPut]
 		[Route("api/Terceros/Actualizar")]
 		public HttpResponseMessage Actualizar(TblTerceros TblTercero)
@@ -994,7 +1001,7 @@ namespace HGIWebApi.ApiControllers
 						tercero.IntResp35,
 						tercero.IntAutoRetenedor,
 						tercero.IntGranContribuyente,
-                        tercero.StrParametro1,
+						tercero.StrParametro1,
 						tercero.StrActividadEco,
 						tercero.IntTipoTercero,
 						tercero.StrSector,
@@ -1023,8 +1030,8 @@ namespace HGIWebApi.ApiControllers
 						tercero.IntNoManejaBasesReteIva,
 						tercero.IntNoManejaBases,
 						tercero.IntContratoEstabilidad,
-                        tercero.StrDato1,
-                        tercero.StrOtrosDatos,
+						tercero.StrDato1,
+						tercero.StrOtrosDatos,
 						tercero.IdSeguridad,
 					}
 				};
@@ -1109,7 +1116,7 @@ namespace HGIWebApi.ApiControllers
 						tercero.IntResp35,
 						tercero.IntAutoRetenedor,
 						tercero.IntGranContribuyente,
-                        tercero.StrParametro1,
+						tercero.StrParametro1,
 						tercero.StrActividadEco,
 						tercero.IntTipoTercero,
 						tercero.StrSector,
@@ -1138,8 +1145,8 @@ namespace HGIWebApi.ApiControllers
 						tercero.IntNoManejaBasesReteIva,
 						tercero.IntNoManejaBases,
 						tercero.IntContratoEstabilidad,
-                        tercero.StrDato1,
-                        tercero.StrOtrosDatos,
+						tercero.StrDato1,
+						tercero.StrOtrosDatos,
 						tercero.IdSeguridad,
 					}
 				};
@@ -1346,7 +1353,7 @@ namespace HGIWebApi.ApiControllers
 						d.IntResp35,
 						d.IntAutoRetenedor,
 						d.IntGranContribuyente,
-                        d.StrParametro1,
+						d.StrParametro1,
 						d.StrActividadEco,
 						d.IntTipoTercero,
 						d.StrSector,
@@ -1375,9 +1382,9 @@ namespace HGIWebApi.ApiControllers
 						d.IntNoManejaBasesReteIva,
 						d.IntNoManejaBases,
 						d.IntContratoEstabilidad,
-                        d.StrDato1,
-                        d.StrOtrosDatos,
-                        d.IdSeguridad,
+						d.StrDato1,
+						d.StrOtrosDatos,
+						d.IdSeguridad,
 
 					})
 				};

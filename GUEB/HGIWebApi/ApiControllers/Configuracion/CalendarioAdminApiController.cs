@@ -28,11 +28,14 @@ namespace HGIWebApi.ApiControllers.Configuracion
 
 			switch (aplicacion)
 			{
-                case 26:
-                    CodigoOpcion = CodigosPermisos.PosCalendario;//Permiso POS
-                    break;
-                case 24:
+				case 24:
 					CodigoOpcion = CodigosPermisos.ConCalendario;//Permiso Contable
+					break;
+				case 26:
+					CodigoOpcion = CodigosPermisos.PosCalendario;//Permiso POS
+					break;
+				case 28:
+					CodigoOpcion = CodigosPermisos.WmsCalendario;//Permiso WMS
 					break;
 				default:
 					CodigoOpcion = CodigosPermisos.Calendario; //Permiso administrativo
@@ -130,7 +133,7 @@ namespace HGIWebApi.ApiControllers.Configuracion
 
 				Ctrl_Calendario _clase = new Ctrl_Calendario(auth);
 
-				var datos = _clase.Consultar().GroupBy(x=>x.IntAno);
+				var datos = _clase.Consultar().GroupBy(x => x.IntAno);
 
 				object resultado;
 				//Resultado de validación con permisos
@@ -346,7 +349,7 @@ namespace HGIWebApi.ApiControllers.Configuracion
 		[JwtAuthentication]
 		[HttpGet]
 		[Route("api/CalendarioAdmin/ObtenerPeriodos")]
-		public HttpResponseMessage ObtenerPeriodos(DataSourceLoadOptions loadOptions, int skip, int take,int anyo, bool valida_permiso = false)
+		public HttpResponseMessage ObtenerPeriodos(DataSourceLoadOptions loadOptions, int skip, int take, int anyo, bool valida_permiso = false)
 		{
 			try
 			{
@@ -383,10 +386,10 @@ namespace HGIWebApi.ApiControllers.Configuracion
 			}
 		}
 
-        #endregion
+		#endregion
 
-        #region Insertar
-        [JwtAuthentication]
+		#region Insertar
+		[JwtAuthentication]
 		[HttpPost]
 		[Route("api/CalendarioAdmin/Insertar")]
 		public HttpResponseMessage Insertar(TblCalendarioAdm TblCalendarioAdm)
@@ -432,16 +435,16 @@ namespace HGIWebApi.ApiControllers.Configuracion
 			}
 			catch (ExcepcionHgi e)
 			{
-                if (e.MensajeAdicional != null)
-                {
-                    return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeAdicional);
+				if (e.MensajeAdicional != null)
+				{
+					return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeAdicional);
 
-                }
-                else
-                {
-                    //Aqui debemos colocar el objeto con el que se va a responder
-                    return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-                }
+				}
+				else
+				{
+					//Aqui debemos colocar el objeto con el que se va a responder
+					return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+				}
 
 			}
 			catch (Exception e)
@@ -451,10 +454,10 @@ namespace HGIWebApi.ApiControllers.Configuracion
 			}
 
 		}
-        #endregion
+		#endregion
 
-        #region Actualizar
-        [JwtAuthentication]
+		#region Actualizar
+		[JwtAuthentication]
 		[HttpPut]
 		[Route("api/CalendarioAdmin/Actualizar")]
 		public HttpResponseMessage Actualizar(TblCalendarioAdm TblCalendarioAdm, short anyo, short periodo)
@@ -506,10 +509,10 @@ namespace HGIWebApi.ApiControllers.Configuracion
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
 		}
-        #endregion
+		#endregion
 
-        #region Eliminar
-        [JwtAuthentication]
+		#region Eliminar
+		[JwtAuthentication]
 		[HttpDelete]
 		[Route("api/CalendarioAdmin/Eliminar")]
 		public HttpResponseMessage Eliminar(short IntAno, short IntPeriodo)
@@ -524,16 +527,16 @@ namespace HGIWebApi.ApiControllers.Configuracion
 
 				TblCalendarioAdm datos = _objeto.Consultar(IntAno, IntPeriodo);
 
-                Ctrl_Festivos _ctrlFestivos = new Ctrl_Festivos(auth);
+				Ctrl_Festivos _ctrlFestivos = new Ctrl_Festivos(auth);
 
-                List<TblFestivos> festivosRelacionados = _ctrlFestivos.ConsultarFestivoEntreFechas((DateTime)datos.DatFechaInicial, (DateTime)datos.DatFechaFinal);
+				List<TblFestivos> festivosRelacionados = _ctrlFestivos.ConsultarFestivoEntreFechas((DateTime)datos.DatFechaInicial, (DateTime)datos.DatFechaFinal);
 
-                foreach (var Festivo in festivosRelacionados)
-                {
-                    _ctrlFestivos.EliminarRelacionados(Festivo);
-                }
+				foreach (var Festivo in festivosRelacionados)
+				{
+					_ctrlFestivos.EliminarRelacionados(Festivo);
+				}
 
-                datos = _objeto.Eliminar(datos);
+				datos = _objeto.Eliminar(datos);
 
 				var resultado = new
 				{
@@ -573,7 +576,7 @@ namespace HGIWebApi.ApiControllers.Configuracion
 			}
 
 		}
-        #endregion
+		#endregion
 
-    }
+	}
 }

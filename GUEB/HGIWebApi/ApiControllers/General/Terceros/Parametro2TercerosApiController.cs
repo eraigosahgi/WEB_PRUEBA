@@ -31,7 +31,10 @@ namespace HGIWebApi.ApiControllers.General.Terceros
                 case 27:
                     CodigoOpcion = CodigosPermisos.CrmParametro2Tercero;//Permiso CRM
                     break;
-                default:
+				case 28:
+					CodigoOpcion = CodigosPermisos.WmsParametro2Tercero;//Permiso WMS
+					break;
+				default:
                     CodigoOpcion = CodigosPermisos.Parametro2Tercero; //Permiso administrativo
                     break;
             }

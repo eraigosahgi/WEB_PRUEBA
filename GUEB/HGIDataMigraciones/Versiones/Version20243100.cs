@@ -223,6 +223,14 @@ namespace HGIDataMigraciones
 					ADD IntTipo smallint NOT NULL Default(0);
 				END
 
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'IntVisible' AND TABLE_NAME = 'TblPlantillasReportes')
+				BEGIN
+					ALTER TABLE TblPlantillasReportes
+					ADD IntVisible bit NOT NULL Default(1);
+				END
+
 
 				/********** Nuevo Campo - TblReportesCampos **********/
 				IF not exists
@@ -230,8 +238,47 @@ namespace HGIDataMigraciones
 				WHERE COLUMN_NAME = 'IntVisible' AND TABLE_NAME = 'TblReportesCampos')
 				BEGIN
 					ALTER TABLE TblReportesCampos
-					ADD IntVisible bit NOT NULL Default(0);
-				END";
+					ADD IntVisible bit NOT NULL Default(1);
+				END
+
+
+				/********** Ajuste Permisos CRM WEB **********/
+				ALTER TABLE TblOpcXPerfil DISABLE TRIGGER ALL
+				DELETE FROM TblOpcXPerfil WHERE Aplicacion = 27 or Aplicacion = 28
+				DELETE FROM TblOpcXPerfil WHERE Opcion like'23500%'
+				DELETE FROM TblOpcXPerfil WHERE Opcion like'24500%'
+				DELETE FROM TblOpcXPerfil WHERE Opcion like'25500%'
+				DELETE FROM TblOpcXPerfil WHERE Opcion like'26500%'
+				ALTER TABLE TblOpcXPerfil ENABLE TRIGGER ALL
+
+				ALTER TABLE TblOpcXUsuario DISABLE TRIGGER ALL
+				DELETE FROM TblOpcXUsuario WHERE Aplicacion = 27 or Aplicacion = 28
+				DELETE FROM TblOpcXUsuario WHERE Opcion like'23500%'
+				DELETE FROM TblOpcXUsuario WHERE Opcion like'24500%'
+				DELETE FROM TblOpcXUsuario WHERE Opcion like'25500%'
+				DELETE FROM TblOpcXUsuario WHERE Opcion like'26500%'
+				ALTER TABLE TblOpcXUsuario ENABLE TRIGGER ALL
+
+				ALTER TABLE TblOpciones DISABLE TRIGGER ALL
+				DELETE FROM TblOpciones WHERE Aplicacion = 27 or Aplicacion = 28
+				DELETE FROM TblOpciones WHERE IdOpcion like'23500%'
+				DELETE FROM TblOpciones WHERE IdOpcion like'24500%'
+				DELETE FROM TblOpciones WHERE IdOpcion like'25500%'
+				DELETE FROM TblOpciones WHERE IdOpcion like'26500%'
+				ALTER TABLE TblOpciones ENABLE TRIGGER ALL
+
+				/*Se Inahiblitan todos los trigger de la tabla*/
+				ALTER TABLE Tblopciones DISABLE TRIGGER ALL;"
+
+				+ GestionPermisos.PermisosHappgiAdministrativo(auth)
+				+ GestionPermisos.PermisosHappgiContable(auth)
+				+ GestionPermisos.PermisosHappgiNomina(auth)
+				+ GestionPermisos.PermisosHappgiPos(auth)
+				+ GestionPermisos.PermisosHappgiCRM(auth)
+				+ GestionPermisos.PermisosHappgiWMS(auth)
+
+			+ @"/*Se Inahiblitan todos los trigger de la tabla*/
+				ALTER TABLE TblOpciones ENABLE TRIGGER ALL; ";
 
 			return sql;
 		}

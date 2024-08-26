@@ -7,7 +7,7 @@ var Editar = false;
 var Eliminar = false;
 var CodigoClasesDocGlobal;
 //MODIFICAR CODIGO DE PERMISO SEGUN EL CASO
-var codpermiso_ClasesDoc = "2710242";
+var codpermiso_ClasesDoc = "2710162";
 
 ClasesDoc_Storage = [];
 AlmacenClasesDoc = new DevExpress.data.ArrayStore({

@@ -142,7 +142,7 @@
       <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\Sp_Cartera_Result.cs">
-      <DependentUpon>ModeloDatos.tt</DependentUpon>
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\Sp_EntradasProductos_Result.cs">
       <DependentUpon>ModeloDatosBD.tt</DependentUpon>

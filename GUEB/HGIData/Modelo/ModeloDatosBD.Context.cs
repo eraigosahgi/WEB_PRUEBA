@@ -488,6 +488,123 @@ namespace HGIData.Modelo
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Sp_EntradasProductos_Result>("Sp_EntradasProductos", strProductoParameter, intEmpresaParameter);
         }
     
+        public virtual ObjectResult<Sp_SaldosBancos_Result> Sp_SaldosBancos(string strBanco)
+        {
+            var strBancoParameter = strBanco != null ?
+                new ObjectParameter("StrBanco", strBanco) :
+                new ObjectParameter("StrBanco", typeof(string));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Sp_SaldosBancos_Result>("Sp_SaldosBancos", strBancoParameter);
+        }
+    
+        public virtual ObjectResult<Sp_SaldosProductos_Result> Sp_SaldosProductos(string strProducto, Nullable<int> intAno, Nullable<int> intPeriodo, Nullable<int> intEmpresa)
+        {
+            var strProductoParameter = strProducto != null ?
+                new ObjectParameter("StrProducto", strProducto) :
+                new ObjectParameter("StrProducto", typeof(string));
+    
+            var intAnoParameter = intAno.HasValue ?
+                new ObjectParameter("IntAno", intAno) :
+                new ObjectParameter("IntAno", typeof(int));
+    
+            var intPeriodoParameter = intPeriodo.HasValue ?
+                new ObjectParameter("IntPeriodo", intPeriodo) :
+                new ObjectParameter("IntPeriodo", typeof(int));
+    
+            var intEmpresaParameter = intEmpresa.HasValue ?
+                new ObjectParameter("IntEmpresa", intEmpresa) :
+                new ObjectParameter("IntEmpresa", typeof(int));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Sp_SaldosProductos_Result>("Sp_SaldosProductos", strProductoParameter, intAnoParameter, intPeriodoParameter, intEmpresaParameter);
+        }
+    
+        public virtual ObjectResult<Sp_SalidasProductos_Result> Sp_SalidasProductos(string strProducto, Nullable<int> intEmpresa)
+        {
+            var strProductoParameter = strProducto != null ?
+                new ObjectParameter("StrProducto", strProducto) :
+                new ObjectParameter("StrProducto", typeof(string));
+    
+            var intEmpresaParameter = intEmpresa.HasValue ?
+                new ObjectParameter("IntEmpresa", intEmpresa) :
+                new ObjectParameter("IntEmpresa", typeof(int));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Sp_SalidasProductos_Result>("Sp_SalidasProductos", strProductoParameter, intEmpresaParameter);
+        }
+    
+        public virtual int Sp_AcumularVariables()
+        {
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("Sp_AcumularVariables");
+        }
+    
+        public virtual ObjectResult<Sp_Cartera_Result> Sp_Cartera(string periodo, string ano, string codigo_empresa, string codigo_tercero, string codigo_local, string tipo_cartera, string codigo_grupo, string codigo_clase, string cuenta_por_cobrar, string cuenta_por_pagar, Nullable<short> modo_cartera, Nullable<int> codigo_documento, string codigo_transaccion, string codigo_Vendedor, string sql, string condicion)
+        {
+            var periodoParameter = periodo != null ?
+                new ObjectParameter("periodo", periodo) :
+                new ObjectParameter("periodo", typeof(string));
+    
+            var anoParameter = ano != null ?
+                new ObjectParameter("ano", ano) :
+                new ObjectParameter("ano", typeof(string));
+    
+            var codigo_empresaParameter = codigo_empresa != null ?
+                new ObjectParameter("codigo_empresa", codigo_empresa) :
+                new ObjectParameter("codigo_empresa", typeof(string));
+    
+            var codigo_terceroParameter = codigo_tercero != null ?
+                new ObjectParameter("codigo_tercero", codigo_tercero) :
+                new ObjectParameter("codigo_tercero", typeof(string));
+    
+            var codigo_localParameter = codigo_local != null ?
+                new ObjectParameter("codigo_local", codigo_local) :
+                new ObjectParameter("codigo_local", typeof(string));
+    
+            var tipo_carteraParameter = tipo_cartera != null ?
+                new ObjectParameter("tipo_cartera", tipo_cartera) :
+                new ObjectParameter("tipo_cartera", typeof(string));
+    
+            var codigo_grupoParameter = codigo_grupo != null ?
+                new ObjectParameter("codigo_grupo", codigo_grupo) :
+                new ObjectParameter("codigo_grupo", typeof(string));
+    
+            var codigo_claseParameter = codigo_clase != null ?
+                new ObjectParameter("codigo_clase", codigo_clase) :
+                new ObjectParameter("codigo_clase", typeof(string));
+    
+            var cuenta_por_cobrarParameter = cuenta_por_cobrar != null ?
+                new ObjectParameter("cuenta_por_cobrar", cuenta_por_cobrar) :
+                new ObjectParameter("cuenta_por_cobrar", typeof(string));
+    
+            var cuenta_por_pagarParameter = cuenta_por_pagar != null ?
+                new ObjectParameter("cuenta_por_pagar", cuenta_por_pagar) :
+                new ObjectParameter("cuenta_por_pagar", typeof(string));
+    
+            var modo_carteraParameter = modo_cartera.HasValue ?
+                new ObjectParameter("modo_cartera", modo_cartera) :
+                new ObjectParameter("modo_cartera", typeof(short));
+    
+            var codigo_documentoParameter = codigo_documento.HasValue ?
+                new ObjectParameter("codigo_documento", codigo_documento) :
+                new ObjectParameter("codigo_documento", typeof(int));
+    
+            var codigo_transaccionParameter = codigo_transaccion != null ?
+                new ObjectParameter("codigo_transaccion", codigo_transaccion) :
+                new ObjectParameter("codigo_transaccion", typeof(string));
+    
+            var codigo_VendedorParameter = codigo_Vendedor != null ?
+                new ObjectParameter("codigo_Vendedor", codigo_Vendedor) :
+                new ObjectParameter("codigo_Vendedor", typeof(string));
+    
+            var sqlParameter = sql != null ?
+                new ObjectParameter("sql", sql) :
+                new ObjectParameter("sql", typeof(string));
+    
+            var condicionParameter = condicion != null ?
+                new ObjectParameter("condicion", condicion) :
+                new ObjectParameter("condicion", typeof(string));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Sp_Cartera_Result>("Sp_Cartera", periodoParameter, anoParameter, codigo_empresaParameter, codigo_terceroParameter, codigo_localParameter, tipo_carteraParameter, codigo_grupoParameter, codigo_claseParameter, cuenta_por_cobrarParameter, cuenta_por_pagarParameter, modo_carteraParameter, codigo_documentoParameter, codigo_transaccionParameter, codigo_VendedorParameter, sqlParameter, condicionParameter);
+        }
+    
         public virtual ObjectResult<Sp_Inventario_Result> Sp_Inventario(string codigo_empresa, Nullable<int> intano, Nullable<int> intperiodo, string codigo_producto, string codigo_bodega, string codigo_lote, string codigo_talla, string codigo_color, string sku, string ean)
         {
             var codigo_empresaParameter = codigo_empresa != null ?
@@ -531,49 +648,6 @@ namespace HGIData.Modelo
                 new ObjectParameter("ean", typeof(string));
     
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Sp_Inventario_Result>("Sp_Inventario", codigo_empresaParameter, intanoParameter, intperiodoParameter, codigo_productoParameter, codigo_bodegaParameter, codigo_loteParameter, codigo_tallaParameter, codigo_colorParameter, skuParameter, eanParameter);
-        }
-    
-        public virtual ObjectResult<Sp_SaldosBancos_Result> Sp_SaldosBancos(string strBanco)
-        {
-            var strBancoParameter = strBanco != null ?
-                new ObjectParameter("StrBanco", strBanco) :
-                new ObjectParameter("StrBanco", typeof(string));
-    
-            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Sp_SaldosBancos_Result>("Sp_SaldosBancos", strBancoParameter);
-        }
-    
-        public virtual ObjectResult<Sp_SaldosProductos_Result> Sp_SaldosProductos(string strProducto, Nullable<int> intAno, Nullable<int> intPeriodo, Nullable<int> intEmpresa)
-        {
-            var strProductoParameter = strProducto != null ?
-                new ObjectParameter("StrProducto", strProducto) :
-                new ObjectParameter("StrProducto", typeof(string));
-    
-            var intAnoParameter = intAno.HasValue ?
-                new ObjectParameter("IntAno", intAno) :
-                new ObjectParameter("IntAno", typeof(int));
-    
-            var intPeriodoParameter = intPeriodo.HasValue ?
-                new ObjectParameter("IntPeriodo", intPeriodo) :
-                new ObjectParameter("IntPeriodo", typeof(int));
-    
-            var intEmpresaParameter = intEmpresa.HasValue ?
-                new ObjectParameter("IntEmpresa", intEmpresa) :
-                new ObjectParameter("IntEmpresa", typeof(int));
-    
-            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Sp_SaldosProductos_Result>("Sp_SaldosProductos", strProductoParameter, intAnoParameter, intPeriodoParameter, intEmpresaParameter);
-        }
-    
-        public virtual ObjectResult<Sp_SalidasProductos_Result> Sp_SalidasProductos(string strProducto, Nullable<int> intEmpresa)
-        {
-            var strProductoParameter = strProducto != null ?
-                new ObjectParameter("StrProducto", strProducto) :
-                new ObjectParameter("StrProducto", typeof(string));
-    
-            var intEmpresaParameter = intEmpresa.HasValue ?
-                new ObjectParameter("IntEmpresa", intEmpresa) :
-                new ObjectParameter("IntEmpresa", typeof(int));
-    
-            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Sp_SalidasProductos_Result>("Sp_SalidasProductos", strProductoParameter, intEmpresaParameter);
         }
     }
 }

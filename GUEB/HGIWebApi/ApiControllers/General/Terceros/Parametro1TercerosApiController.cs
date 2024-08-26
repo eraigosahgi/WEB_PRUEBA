@@ -29,14 +29,17 @@ namespace HGIWebApi.ApiControllers.General.Terceros
             int aplicacion = ValidacionesToken.ObtenerAplicacion(User);
 
             switch (aplicacion)
-            {
-                case 27:
+			{
+				case 26:
+					CodigoOpcion = CodigosPermisos.PosParametro1Tercero;//Permiso POS
+					break;
+				case 27:
                     CodigoOpcion = CodigosPermisos.CrmParametro1Tercero;//Permiso CRM
                     break;
-                case 26:
-                    CodigoOpcion = CodigosPermisos.PosParametro1Tercero;//Permiso POS
-                    break;
-                default:
+				case 28:
+					CodigoOpcion = CodigosPermisos.WmsParametro1Tercero;//Permiso WMS
+					break;
+				default:
                     CodigoOpcion = CodigosPermisos.Parametro1Tercero; //Permiso administrativo
                     break;
             }

@@ -41,16 +41,19 @@ namespace HGIWebApi.ApiControllers.General.Terceros
                 case 23:
                     CodigoOpcion = CodigosPermisos.Terceros;//Permiso Administrativo
                     break;
-                case 26:
+				case 24:
+					CodigoOpcion = CodigosPermisos.ConTerceros;//Permiso Contable
+					break;
+				case 25:
+					CodigoOpcion = CodigosPermisos.NomEmpresas;//Permiso Nómina
+					break;
+				case 26:
                     CodigoOpcion = CodigosPermisos.PosTerceros;//Permiso POS
                     break;
-                case 25:
-                    CodigoOpcion = CodigosPermisos.NomEmpresas;//Permiso Nómina
-                    break;
-                case 24:
-                    CodigoOpcion = CodigosPermisos.ConTerceros;//Permiso Contable
-                    break;
-                default:
+				case 28:
+					CodigoOpcion = CodigosPermisos.WmsParentesco;//Permiso WMS
+					break;
+				default:
                     CodigoOpcion = CodigosPermisos.CrmParentesco; //Permiso CRM
                     break;
             }

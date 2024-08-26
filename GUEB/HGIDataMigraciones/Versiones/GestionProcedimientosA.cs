@@ -273,8 +273,11 @@ namespace HGIDataMigraciones
                         lotes.DatVencimiento As VencimientoLote,
                         lotes.IntPrecio As PrecioLote,
                         Color.StrDescripcion As ColorDescripcion,
-                        talla.StrDescripcion As TallaDescripcion, " + Environment.NewLine;
-			Sql += "lotes.IntPrecio as PrecioLote, lotes.IntOrden as OrdenLote, lotes.IntEstado as Estado, color.IntOrden as OrdenColor, talla.IntOrden as OrdenTalla" + Environment.NewLine;
+                        talla.StrDescripcion As TallaDescripcion,
+						lotes.IntOrden as OrdenLote, 
+						lotes.IntEstado as Estado, 
+						color.IntOrden as OrdenColor, 
+						talla.IntOrden as OrdenTalla" + Environment.NewLine;
 			Sql += "FROM  TblProductos As producto " + Environment.NewLine;
 			Sql += "inner JOIN TblLotes As lotes  On lotes.StrProducto = producto.StridProducto" + Environment.NewLine;
 			Sql += @" left JOIN qrysaldosmovil As saldo  On producto.StrIdProducto = saldo.StrProducto   And Lotes.StrLote = saldo.StrLote And lotes.StrTalla = saldo.StrTalla 

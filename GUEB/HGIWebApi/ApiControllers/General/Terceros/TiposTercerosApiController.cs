@@ -29,13 +29,16 @@ namespace HGIWebApi.ApiControllers
 
             switch (aplicacion)
             {
-                case 27:
+				case 26:
+					CodigoOpcion = CodigosPermisos.PosTiposTerceros;//Permiso POS
+					break;
+				case 27:
                     CodigoOpcion = CodigosPermisos.CrmTiposTerceros;//Permiso CRM
                     break;
-                case 26:
-                    CodigoOpcion = CodigosPermisos.PosTiposTerceros;//Permiso POS
-                    break;
-                default:
+				case 28:
+					CodigoOpcion = CodigosPermisos.WmsTiposTerceros;//Permiso WMS
+					break;
+				default:
                     CodigoOpcion = CodigosPermisos.TiposTerceros; //Permiso administrativo
                     break;
             }

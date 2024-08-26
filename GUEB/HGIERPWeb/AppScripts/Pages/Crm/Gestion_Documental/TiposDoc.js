@@ -7,7 +7,7 @@ var Editar = false;
 var Eliminar = false;
 var CodigoTiposDocGlobal;
 //MODIFICAR CODIGO DE PERMISO SEGUN EL CASO
-var codpermiso_TiposDoc = "2710243";
+var codpermiso_TiposDoc = "2710162";
 
 TiposDoc_Storage = [];
 AlmacenTiposDoc = new DevExpress.data.ArrayStore({
