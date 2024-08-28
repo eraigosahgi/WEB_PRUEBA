@@ -2317,7 +2317,7 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
             label: "Observaciones",
             tabIndex: (hora_inicio == "00:00" && hora_fin == "00:00") ? (codpermiso_Citas + 32) : (codpermiso_Citas + 34),
             value: '',
-            height: 95,
+            height: 80,
             onValueChanged: function (e) {
                 // Obtener valor campo
                 Datos_Citas_ObservacionesNew = e.value;
@@ -3309,7 +3309,7 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
             label: "Observaciones",
             tabIndex: (hora_inicio == "00:00" && hora_fin == "00:00") ? (codpermiso_Citas + 72) : (codpermiso_Citas + 74),
             value: data.StrObservaciones,
-            height: 95,
+            height: 80,
             onValueChanged: function (e) {
                 // Obtener valor campo
                 Datos_Citas_ObservacionesAct = e.value;

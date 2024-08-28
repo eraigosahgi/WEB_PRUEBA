@@ -350,7 +350,7 @@ app.controller('AgregarCasosController', function AgregarCasosController($scope,
     const Casos_Observacion = $("#Casos_Observacion").dxTextArea({
         tabIndex: codpermiso_Casos + 15,
         label: "Observación",
-        height: 65,
+        height: 67,
         inputAttr: { 'aria-label': 'Observaciones' },
         onValueChanged(data) {
             // Obtener valor campo
@@ -3435,7 +3435,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
     const CasosGestion_Detalle = $("#CasosGestion_Detalle").dxTextArea({
         //tabIndex: codpermiso_Casos + 56,
         label: "Detalle",
-        height: 80,
+        height: 142,
         maxLength: 1000,
         onValueChanged(e) {
             // Obtener valor campo
