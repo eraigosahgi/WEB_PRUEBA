@@ -32,7 +32,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 
                 case 26:
                     CodigoOpcion = CodigosPermisos.PosLineas;//Permiso POS
-                    break;               
+                    break;
                 default:
                     CodigoOpcion = CodigosPermisos.Lineas; //Permiso administrativo
                     break;
@@ -167,8 +167,17 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
             }
             catch (Exception e)
             {
+                if (e.InnerException != null)
+                {
+                    if (e.InnerException.InnerException.Message.Contains("The DELETE statement conflicted with the REFERENCE"))
+                    {
+                        return Request.CreateResponse(HttpStatusCode.InternalServerError, "No se puede eliminar la línea porque ya se encuentra asociada a un producto");
+                    }
+                }
+
                 //Aqui debemos colocar el objeto con el que se va a responder
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+
             }
 
         }
@@ -233,50 +242,50 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
             }
         }
 
-		[JwtAuthentication]
-		[HttpGet]
-		[Route("api/Lineas/ConsultarNew")]
-		public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = true)
-		{
-			try
-			{
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Lineas/ConsultarNew")]
+        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = true)
+        {
+            try
+            {
                 //Metodo para actualizar el permiso según la aplicación
                 ActualizarPermisoAplicacion();
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
-				Ctrl_ProductosLinea _productoLinea = new Ctrl_ProductosLinea(auth);
-				var resultado = _productoLinea.Obtener(loadOptions);
-				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (Exception ex)
-			{
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
-			}
-		}
+                Ctrl_ProductosLinea _productoLinea = new Ctrl_ProductosLinea(auth);
+                var resultado = _productoLinea.Obtener(loadOptions);
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
 
-		[JwtAuthentication]
-		[HttpGet]
-		[Route("api/Lineas/ConsultarNew")]
-		public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, bool valida_permiso = true)
-		{
-			try
-			{
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Lineas/ConsultarNew")]
+        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, bool valida_permiso = true)
+        {
+            try
+            {
                 //Metodo para actualizar el permiso según la aplicación
                 ActualizarPermisoAplicacion();
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
-				Ctrl_ProductosLinea _productoLinea = new Ctrl_ProductosLinea(auth);
-				var resultado = _productoLinea.Obtener(loadOptions);
-				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (Exception ex)
-			{
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
-			}
-		}
+                Ctrl_ProductosLinea _productoLinea = new Ctrl_ProductosLinea(auth);
+                var resultado = _productoLinea.Obtener(loadOptions);
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
 
-		// GET: api/LineaApi
-		[JwtAuthentication]
+        // GET: api/LineaApi
+        [JwtAuthentication]
         [HttpGet]
         [Route("api/Lineas/ConsultarPorCodigo")]
         public HttpResponseMessage ConsultarPorCodigo(string codigo_linea)
@@ -313,7 +322,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
             {
                 //Aqui debemos colocar el objeto con el que se va a responder
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-            }            		
+            }
         }
         #endregion
 
