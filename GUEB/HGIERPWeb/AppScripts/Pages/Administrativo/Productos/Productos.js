@@ -434,8 +434,6 @@ app.controller('GestionProductosController', function GestionProductosController
         switch (edicion) {
             case -1: //Happgi Lite
                 $("#txtMaestroProductos_Unidad").dxLookup({ tabIndex: 23101152 }).dxValidator({ validationRules: [] });
-                $("#txtProductos_StrLinea").dxLookup({ tabIndex: -1 }).dxValidator({ validationRules: [] });
-                $("#txtProductos_StrGrupo").dxLookup({ tabIndex: -1 }).dxValidator({ validationRules: [] });
                 $("#txtMaestroProductos_TarifaIva").dxLookup({ tabIndex: 23101153 });
                 $("#txtMaestroProductos_TarifasRteFte").dxLookup({ tabIndex: 23101154 });
                 $("#txtMaestroProductos_TarifasImpuesto1").dxLookup({ tabIndex: 23101155 });
@@ -444,15 +442,23 @@ app.controller('GestionProductosController', function GestionProductosController
                 $("#txtMaestroProductos_PrecioVenta").dxNumberBox({ tabIndex: 23101158 });
                 $("#txtMaestroProductos_ImpConsumo").dxNumberBox({ tabIndex: 23101159 });
                 $("#txtMaestroProductos_AIU").dxLookup({ tabIndex: 23101160 });
+                $("#txtMaestroProductos_Vigentes").dxCheckBox({ tabIndex: 23101161 });
+                $("#txtMaestroProductos_Excluidos").dxCheckBox({ tabIndex: 23101162 });
+                $("#txtMaestroProductos_ImpPlasticos").dxCheckBox({ tabIndex: 23101163 });
+                $("#BtnGuardarProducto").dxButton({ tabIndex: 23101164 });
+
+
+                $("#txtMaestroProductos_UnidadCompra").dxLookup({ tabIndex: -1 }).dxValidator({ validationRules: [] });
+                $("#txtProductos_StrLinea").dxLookup({ tabIndex: -1 }).dxValidator({ validationRules: [] });
+                $("#txtProductos_StrGrupo").dxLookup({ tabIndex: -1 }).dxValidator({ validationRules: [] });
                 $("#txtMaestroProductos_Descuento1").dxNumberBox({ tabIndex: -1 }).dxValidator({ validationRules: [] });
                 $("#txtMaestroProductos_Clase").dxLookup({ tabIndex: -1 }).dxValidator({ validationRules: [] });
                 $("#txtMaestroProductos_Tipo").dxLookup({ tabIndex: -1 }).dxValidator({ validationRules: [] });
                 $("#txtMaestroProductos_Moneda").dxLookup({ tabIndex: -1 }).dxValidator({ validationRules: [] });
                 $("#txtMaestroProductos_Proveedor").dxLookup({ tabIndex: -1 }).dxValidator({ validationRules: [] });
-                $("#txtMaestroProductos_Vigentes").dxCheckBox({ tabIndex: 23101161 });
-                //$("#txtMaestroProductos_ImpPlastico").dxCheckBox({ tabIndex: 23101162 });
-                $("#txtMaestroProductos_Excluidos").dxCheckBox({ tabIndex: 23101162 });
-                $("#BtnGuardarProducto").dxButton({ tabIndex: 23101163 });
+                $("#txtMaestroProductos_Kardex").dxCheckBox({ tabIndex: -1 });
+                $("#txtMaestroProductos_Captura").dxLookup({ tabIndex: -1 }).dxValidator({ validationRules: [] });
+
 
                 break;
             case 1://Happgi Plus
@@ -499,6 +505,7 @@ app.controller('GestionProductosController', function GestionProductosController
                     $("#txtMaestroProductos_Vigente").dxCheckBox({ tabIndex: 23101179 });
                     $("#txtMaestroProductos_ImpPlastico").dxCheckBox({ tabIndex: 23101180 });
                     $("#txtMaestroProductos_Excluido").dxCheckBox({ tabIndex: 23101181 });
+                    $("#txtMaestroProductos_Captura").dxLookup({ tabIndex: -1 }).dxValidator({ validationRules: [] });
                     $("#BtnGuardarProducto").dxButton({ tabIndex: 23101182 });
                 }, 500);
                 break;
@@ -948,7 +955,7 @@ app.controller('GestionProductosController', function GestionProductosController
                     validationGroup: ValidarGestionProductos,
                     validationRules: [{
                         type: "required",
-                        message: "Campo Unidad requerido."
+                        message: "Campo Unidad Compra requerido."
                     }]
                 });
             }
@@ -957,7 +964,7 @@ app.controller('GestionProductosController', function GestionProductosController
         validationGroup: ValidarGestionProductos,
         validationRules: [{
             type: "required",
-            message: "Campo Unidad requerido."
+            message: "Campo Unidad Compra requerido."
         }]
     });
 
@@ -1492,7 +1499,8 @@ app.controller('GestionProductosController', function GestionProductosController
             }
         },
         onClosed: function (data) {
-            setTimeout(function () { $('#txtMaestroProductos_Kardex').focus(); }, 100);
+            var index = $("#txtMaestroProductos_AIU").dxLookup("instance").option("tabIndex");
+            envia_foco_al_siguiente_campo(index);
         },
     }).dxValidator({
         validationGroup: ValidarGestionProductos,
@@ -1623,6 +1631,12 @@ app.controller('GestionProductosController', function GestionProductosController
     });
 
     $("#txtMaestroProductos_ImpPlastico").dxCheckBox({
+        value: false,
+        text: "Imp. Plástico",
+        //tabIndex: 23101188,
+    });
+
+    $("#txtMaestroProductos_ImpPlasticos").dxCheckBox({
         value: false,
         text: "Imp. Plástico",
         //tabIndex: 23101188,
@@ -3703,6 +3717,8 @@ app.controller('GestionProductosController', function GestionProductosController
 
             $("#txtMaestroProductos_Vigentes").dxCheckBox({ value: data.IntVigente, disabled: solo_ver });
             $("#txtMaestroProductos_Excluidos").dxCheckBox({ value: data.IntProductoExcluido, disabled: solo_ver });
+            $("#txtMaestroProductos_ImpPlasticos").dxCheckBox({ value: data.IntImpPlastico, disabled: solo_ver });
+
         }
         setTimeout(function () {
             //Enviamos el foco a la descripción del registro
@@ -3790,22 +3806,23 @@ app.controller('GestionProductosController', function GestionProductosController
         $("#txtProducto_Descripcion").dxTextBox({ value: "", disabled: false }).dxValidator({ validationRules: [] });
         $("#txtMaestroProductos_Unidad").dxLookup({ value: "0", disabled: false }).dxValidator({ validationRules: [] });
         //Set_TarifaIva("");
-        $("#txtMaestroProductos_TarifaIva").dxLookup({ value: "", disabled: false }).dxValidator({ validationRules: [] });
+        $("#txtMaestroProductos_TarifaIva").dxLookup({ value: "0", disabled: false }).dxValidator({ validationRules: [] });
         //Set_TarifasRteFte("");
-        $("#txtMaestroProductos_TarifasRteFte").dxLookup({ value: "", disabled: false }).dxValidator({ validationRules: [] });
+        $("#txtMaestroProductos_TarifasRteFte").dxLookup({ value: "0", disabled: false }).dxValidator({ validationRules: [] });
         //Set_TarifaImpto1("");
-        $("#txtMaestroProductos_TarifasImpuesto1").dxLookup({ value: "", disabled: false }).dxValidator({ validationRules: [] });
+        $("#txtMaestroProductos_TarifasImpuesto1").dxLookup({ value: "0", disabled: false }).dxValidator({ validationRules: [] });
         //Set_TarifaImpto2("");
-        $("#txtMaestroProductos_TarifasImpuesto2").dxLookup({ value: "", disabled: false }).dxValidator({ validationRules: [] });
+        $("#txtMaestroProductos_TarifasImpuesto2").dxLookup({ value: "0", disabled: false }).dxValidator({ validationRules: [] });
         $("#txtMaestroProductos_EAN").dxTextBox({ value: "", disabled: false });
         $("#txtMaestroProductos_PrecioVenta").dxNumberBox({ value: "", disabled: false }).dxValidator({ validationRules: [] });
         $("#txtMaestroProductos_ImpConsumo").dxNumberBox({ value: "", disabled: false });
-        $("#txtMaestroProductos_AIU").dxLookup({ value: "", disabled: false }).dxValidator({ validationRules: [] });
+        $("#txtMaestroProductos_AIU").dxLookup({ value: 0, disabled: false }).dxValidator({ validationRules: [] });
         $("#txtMaestroProductos_Descuento1").dxNumberBox({ value: "", disabled: false }).dxValidator({ validationRules: [] });
         $("#txtMaestroProductos_Vigentes").dxCheckBox({ value: "", disabled: false });
         $("#txtMaestroProductos_Excluidos").dxCheckBox({ value: "", disabled: false });
-        $("#txtMaestroProductos_ImpPlastico").dxCheckBox({ value: "", disabled: false });
+        $("#txtMaestroProductos_ImpPlasticos").dxCheckBox({ value: "", disabled: false });
         $("#txtMaestroProductos_Excluido").dxCheckBox({ value: "", disabled: false });
+        $("#txtMaestroProductos_ImpPlastico").dxCheckBox({ value: "", disabled: false });
 
         //Si la Ediciòn es mayor a 1, entonces se toman en cuenta los siguientes campos
         if ($rootScope.Edicion >= 1) {
@@ -3817,9 +3834,9 @@ app.controller('GestionProductosController', function GestionProductosController
             $("#txtMaestroProductos_Tipo").dxLookup({ value: "0", disabled: false }).dxValidator({ validationRules: [] });
             $("#txtMaestroProductos_UnidadCompra").dxLookup({ value: "0", disabled: false }).dxValidator({ validationRules: [] });
             //Set_Moneda("");
-            $("#txtMaestroProductos_Moneda").dxLookup({ value: "", disabled: false }).dxValidator({ validationRules: [] });
+            $("#txtMaestroProductos_Moneda").dxLookup({ value: "0", disabled: false }).dxValidator({ validationRules: [] });
             //Set_Proveedor("");
-            $("#txtMaestroProductos_Proveedor").dxLookup({ value: "", disabled: false }).dxValidator({ validationRules: [] });
+            $("#txtMaestroProductos_Proveedor").dxLookup({ value: "0", disabled: false }).dxValidator({ validationRules: [] });
             $("#txtMaestroProductos_CodigoAlterno").dxTextBox({ value: "", disabled: false });
             $("#txtMaestroProductos_Orden").dxTextBox({ value: "", disabled: false });
             //Set_Producto_Principal("0");
@@ -3981,29 +3998,20 @@ app.controller('GestionProductosController', function GestionProductosController
             StrIdProducto: Datos_Producto_StrIdProducto,
             StrDescripcion: Datos_Producto_StrDescripcion,
             StrUnidad: $("#txtMaestroProductos_Unidad").dxLookup("instance").option().value,
-            //IntIva: txt_hgi_TarifaIva,
             IntIva: $("#txtMaestroProductos_TarifaIva").dxLookup("instance").option().value,
-            //IntRetencion: txt_hgi_TarifasRteFte,
             IntRetencion: $("#txtMaestroProductos_TarifasRteFte").dxLookup("instance").option().value,
-            //IntImpuesto1: txt_hgi_TarifaImpto1,
             IntImpuesto1: $("#txtMaestroProductos_TarifasImpuesto1").dxLookup("instance").option().value,
-            //IntImpuesto2: txt_hgi_TarifaImpto2,
             IntImpuesto2: $("#txtMaestroProductos_TarifasImpuesto2").dxLookup("instance").option().value,
             Strauxiliar: $("#txtMaestroProductos_EAN").dxTextBox("instance").option().value,
             StrLinea: $("#txtProductos_StrLinea").dxLookup("instance").option().value,
             StrGrupo: $("#txtProductos_StrGrupo").dxLookup("instance").option().value,
-            //StrClase: txt_hgi_Clase,
             StrClase: $("#txtMaestroProductos_Clase").dxLookup("instance").option().value,
-            //StrTipo: txt_hgi_Tipo,
             StrTipo: $("#txtMaestroProductos_Tipo").dxLookup("instance").option().value,
             StrUndCompra: $("#txtMaestroProductos_UnidadCompra").dxLookup("instance").option().value,
-            //StrMoneda: txt_hgi_Moneda,
             StrMoneda: $("#txtMaestroProductos_Moneda").dxLookup("instance").option().value,
-            //StrProveedor: txt_hgi_Proveedor,
             StrProveedor: $("#txtMaestroProductos_Proveedor").dxLookup("instance").option().value,
             StrCodAlterno: $("#txtMaestroProductos_CodigoAlterno").dxTextBox("instance").option().value,
             StrOrden: $("#txtMaestroProductos_Orden").dxTextBox("instance").option().value,
-            //StrProductoPpal: txt_hgi_Producto_Principal,
             IntPrecio1: Datos_Producto_IntPrecioVenta,
             IntPrecio2: $("#txtMaestroProductos_PrecioVenta2").dxNumberBox("instance").option().value,
             IntPrecio3: $("#txtMaestroProductos_PrecioVenta3").dxNumberBox("instance").option().value,
@@ -4056,29 +4064,20 @@ app.controller('GestionProductosController', function GestionProductosController
                 StrIdProducto: Datos_Producto_StrIdProducto,
                 StrDescripcion: Datos_Producto_StrDescripcion,
                 StrUnidad: $("#txtMaestroProductos_Unidad").dxLookup("instance").option().value,
-                //IntIva: txt_hgi_TarifaIva,
                 IntIva: $("#txtMaestroProductos_TarifaIva").dxLookup("instance").option().value,
-                //IntRetencion: txt_hgi_TarifasRteFte,
                 IntRetencion: $("#txtMaestroProductos_TarifasRteFte").dxLookup("instance").option().value,
-                //IntImpuesto1: txt_hgi_TarifaImpto1,
                 IntImpuesto1: $("#txtMaestroProductos_TarifasImpuesto1").dxLookup("instance").option().value,
-                //IntImpuesto2: txt_hgi_TarifaImpto2,
                 IntImpuesto2: $("#txtMaestroProductos_TarifasImpuesto2").dxLookup("instance").option().value,
                 Strauxiliar: $("#txtMaestroProductos_EAN").dxTextBox("instance").option().value,
                 StrLinea: $("#txtProductos_StrLinea").dxLookup("instance").option().value,
                 StrGrupo: $("#txtProductos_StrGrupo").dxLookup("instance").option().value,
-                //StrClase: txt_hgi_Clase,
                 StrClase: $("#txtMaestroProductos_Clase").dxLookup("instance").option().value,
-                //StrTipo: txt_hgi_Tipo,
                 StrTipo: $("#txtMaestroProductos_Tipo").dxLookup("instance").option().value,
                 StrUndCompra: $("#txtMaestroProductos_UnidadCompra").dxLookup("instance").option().value,
-                //StrMoneda: txt_hgi_Moneda,
                 StrMoneda: $("#txtMaestroProductos_Moneda").dxLookup("instance").option().value,
-                //StrProveedor: txt_hgi_Proveedor,
                 StrProveedor: $("#txtMaestroProductos_Proveedor").dxLookup("instance").option().value,
                 StrCodAlterno: $("#txtMaestroProductos_CodigoAlterno").dxTextBox("instance").option().value,
                 StrOrden: $("#txtMaestroProductos_Orden").dxTextBox("instance").option().value,
-                //StrProductoPpal: txt_hgi_Producto_Principal,
                 IntPrecio1: Datos_Producto_IntPrecioVenta,
                 IntPrecio2: $("#txtMaestroProductos_PrecioVenta2").dxNumberBox("instance").option().value,
                 IntPrecio3: $("#txtMaestroProductos_PrecioVenta3").dxNumberBox("instance").option().value,
@@ -4101,14 +4100,14 @@ app.controller('GestionProductosController', function GestionProductosController
                 IntPorDesc8: $("#txtMaestroProductos_Descuento8").dxNumberBox("instance").option().value,
                 IntKardex: ($("#txtMaestroProductos_Kardex").dxCheckBox("instance").option().value) ? 1 : 0,
                 IntMovil: ($("#txtMaestroProductos_Movil").dxCheckBox("instance").option().value) ? 1 : 0,
-                IntImpPlastico: ($("#txtMaestroProductos_ImpPlastico").dxCheckBox("instance").option().value) ? 1 : 0,
-                IntProductoExcluido: ($("#txtMaestroProductos_Excluido").dxCheckBox("instance").option().value) ? 1 : 0,
                 //IntMarcado: ($("#txtMaestroProductos_Marcado").dxCheckBox("instance").option().value) ? 1 : 0,
                 //IntPuntos: ($("#txtMaestroProductos_AcumulaPuntos").dxCheckBox("instance").option().value) ? 1 : 0,
                 //IntIca: ($("#txtMaestroProductos_ReteIca").dxCheckBox("instance").option().value) ? 1 : 0,
                 IntVigente: ($("#txtMaestroProductos_Vigentes").dxCheckBox("instance").option().value) ? 1 : 0,
                 IntProductoExcluido: ($("#txtMaestroProductos_Excluidos").dxCheckBox("instance").option().value) ? 1 : 0,
+                IntImpPlastico: ($("#txtMaestroProductos_ImpPlasticos").dxCheckBox("instance").option().value) ? 1 : 0,
                 IntManLote: ($("#txtMaestroProductos_ManejaLote").dxCheckBox("instance").option().value) ? 1 : 0,
+                IntPeso: $("#txtProductos_IntPeso").dxNumberBox("instance").option().value
                 //IntIvaMonofasico: ($("#txtMaestroProductos_IvaMonofasico").dxCheckBox("instance").option().value) ? 1 : 0,
                 //IntActualizaPrecio: ($("#txtMaestroProductos_ActualizaPrecio").dxCheckBox("instance").option().value) ? 1 : 0,
                 //IntListaChequeo: ($("#txtMaestroProductos_ListaChequeo").dxCheckBox("instance").option().value) ? 1 : 0,
