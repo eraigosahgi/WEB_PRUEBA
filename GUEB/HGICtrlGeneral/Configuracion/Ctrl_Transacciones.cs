@@ -365,12 +365,7 @@ namespace HGICtrlGeneral.Configuracion
                 }
                 else
                 {
-                    string mensaje_adicional = string.Empty;
-
-                    if (objeto != null)
-                        mensaje_adicional = string.Format("Código '{0}'", objeto.IntIdTransaccion);
-
-                    ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+                    throw new ApplicationException(e.Message, e.InnerException);
                 }
             }
 
@@ -655,12 +650,7 @@ namespace HGICtrlGeneral.Configuracion
             }
             catch (Exception e)
             {
-                string mensaje_adicional = string.Empty;
-
-                if (objeto != null)
-                    mensaje_adicional = string.Format("Código '{0}'", objeto.IntIdTransaccion);
-
-                ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+                throw new ApplicationException(e.Message, e.InnerException);
             }
 
             return objeto_retorno;
@@ -686,12 +676,7 @@ namespace HGICtrlGeneral.Configuracion
             }
             catch (Exception e)
             {
-                string mensaje_adicional = string.Empty;
-
-                if (objeto != null)
-                    mensaje_adicional = string.Format("Código '{0}'", objeto.IntIdTransaccion);
-
-                ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+                throw new ApplicationException(e.Message, e.InnerException);
             }
 
             return objeto_retorno;
@@ -971,6 +956,7 @@ namespace HGICtrlGeneral.Configuracion
                 objeto.IntEditableValor4 = 0;
                 objeto.IntManPresupuesto = 0;
                 //objeto.IntImpPlastico = 0;
+                objeto.StrTerceroAuxDef = "0";
 
                 //Cartera
                 //objeto.IntDefaultCartera = 1;
@@ -1009,19 +995,10 @@ namespace HGICtrlGeneral.Configuracion
                 //Pagos
                 objeto.StrTipoCarteraDiferencia = "0";
                 objeto.IntTipoReciboAux = "0";
-
-
             }
             catch (Exception e)
             {
-                string mensaje_adicional = string.Empty;
-
-                if (objeto != null)
-                    mensaje_adicional = string.Format("Transacción '{0}'", objeto.IntIdTransaccion);
-
-                Cl_RegistroLog.Guardar(objeto.IntIdTransaccion, "transacciones", e.Message, e.InnerException.Message);
-
-                ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+                throw new ApplicationException(e.Message, e.InnerException);
             }
 
             return objeto;
@@ -1092,8 +1069,8 @@ namespace HGICtrlGeneral.Configuracion
             {
                 Cl_RegistroLog.Guardar(codigo_transaccion, "codigo_transaccion", e.Message, e.InnerException.Message);
 
-                ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.NINGUNO, e.Message);
-                throw e;
+                throw new ApplicationException(e.Message, e.InnerException);
+
             }
         }
 
@@ -1131,8 +1108,7 @@ namespace HGICtrlGeneral.Configuracion
             {
                 Cl_RegistroLog.Guardar(codigo_comprobante, "codigo_comprobante", e.Message, e.InnerException.Message);
 
-                ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.NINGUNO, e.Message);
-                throw e;
+                throw new ApplicationException(e.Message, e.InnerException);
             }
         }
 

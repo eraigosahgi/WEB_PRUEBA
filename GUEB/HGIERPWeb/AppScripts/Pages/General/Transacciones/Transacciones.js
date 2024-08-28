@@ -4514,7 +4514,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 
     // Forma de Pago
     SrvListaGenerica.ObtenerFiltro({
-        Titulo: "Forma de Pago",
+        Titulo: "F. Pago Dian",
         Nombre: 'FPagoDef',
         urlapi: '/api/FEListasApi/ConsultarListaNew?codigo_lista=2',
         ValidarVacio: true,
