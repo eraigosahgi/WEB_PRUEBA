@@ -1493,6 +1493,10 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
             // Enfocar siguiente campo			
             envia_foco_al_siguiente_campo(index);
         },
+        onClosed: function (e) {
+            var index = $("#Documento_Pedido").dxLookup("instance").option().tabIndex;
+            envia_foco_al_siguiente_campo(index);
+        }
     });
 
     // Función para mostrar botón Cargar pedido
@@ -2062,7 +2066,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
         },
     });
 
-     // Cargar lista Conceptos documento adicional
+    // Cargar lista Conceptos documento adicional
     //var listaLookupCptoDocAdicional = CargarListaLookup("api/ConceptosDocAdicionalDIAN/Consultar", "Documento_Cpto_Doc_Adicional", "Conceptos documento adicional", "Codigo", "Descripcion", 11);
     var listaLookupCptoDocAdicional = CargarListaLookup("api/ConceptosDocAdicionalDIAN/ConsultarNew", "Documento_Cpto_Doc_Adicional", "Conceptos documento adicional", "StrIdCodigo", "StrDescripcion", 11);
     var listaDocumentoCptoDocAdicional = $("#Documento_Cpto_Doc_Adicional").dxLookup({
@@ -2357,9 +2361,28 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			                    }
 			                },
 			                onKeyDown: function (data) {
-
 			                    if (data.event.key == "Enter") {
-			                        IrAlSiguienteRegistro(options.row.rowIndex + 1);
+			                        var valorProducto = data.event.target.value;
+
+			                        if (valorProducto && valorProducto.trim() !== "") {
+			                            IrAlSiguienteRegistro(options.row.rowIndex + 1);
+			                        } else {
+
+			                            data.event.preventDefault();
+	                            
+			                            $('#txtDocumento_Detalle_Descripcion_' + (options.row.rowIndex + 1)).text("");
+			                            $('#txtDocumento_Detalle_ValorUnitario_' + (options.row.rowIndex + 1)).dxNumberBox("instance").option("value", 0);
+			                            $('#txtDocumento_Detalle_Porcentaje_Des_' + (options.row.rowIndex + 1)).dxNumberBox("instance").option("value", 0);
+			                            $('#txtDocumento_Detalle_VrDes_' + (options.row.rowIndex + 1)).dxNumberBox("instance").option("value", 0);
+			                            $('#txtDocumento_Detalle_total_' + (options.row.rowIndex + 1)).text(FormatoHgi.monto(0, ptro_gen_valor_decimales_d));
+			                            $('#txtDocumento_Detalle_VrIva_' + (options.row.rowIndex + 1)).text(FormatoHgi.monto(0, ptro_gen_valor_decimales_d));
+			                            $('#txtDocumento_Detalle_VrImpuesto_' + (options.row.rowIndex + 1)).text(FormatoHgi.monto(0, ptro_gen_valor_decimales_d));
+			                            $('#txtDocumento_Detalle_VrImpuesto2_' + (options.row.rowIndex + 1)).text(FormatoHgi.monto(0, ptro_gen_valor_decimales_d));
+			                            $('#txtDocumento_Detalle_VrCosto_' + (options.row.rowIndex + 1)).dxNumberBox("instance").option("value", "");
+			                            $('#txtDocumento_Detalle_VrImpPlastico_' + (options.row.rowIndex + 1)).text(FormatoHgi.monto(0, ptro_gen_valor_decimales_d));
+			                            $("#txtDocumento_Detalle_Boton_" + (options.row.rowIndex + 1)).hide();
+
+			                        }
 			                    }
 
 			                    if (data.event.key == "F4") {
@@ -3198,20 +3221,30 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			                },
 			                onKeyDown: function (data) {
 			                    if (data.event.key == "Enter") {
-			                        if ((!configuracion_transaccion_documento.det_mostrar_factor || configuracion_transaccion_documento.asigna_factor == 2) && (!configuracion_transaccion_documento.det_capturar_valor_unitario) && (!configuracion_transaccion_documento.det_mostrar_sucursal) && (!configuracion_transaccion_documento.det_mostrar_ccosto) && (!configuracion_transaccion_documento.det_mostrar_subccosto) && (!configuracion_transaccion_documento.det_mostrar_costo || !configuracion_transaccion_documento.det_capturar_costo) && (!configuracion_transaccion_documento.det_capturar_valordesc) && !configuracion_transaccion_documento.det_capturar_pordesc) {
-			                            if (options.data.IdSeguridad == "" || options.data.IdSeguridad == undefined) {
-			                                detalle = options.data;
-			                                detalle.IntCantidad = data.component._parsedValue;
-			                                GuardarDocumentoDetalle(detalle, options.row.rowIndex + 1);
-			                                $("#txtDocumento_Detalle_Boton_" + (options.row.rowIndex + 1)).hide();
-			                            } else {
-			                                var datos = $("#txtDocumento_Detalle_Boton_" + (options.row.rowIndex + 1));
-			                                if (datos[0].accessKey == "si") {
+
+			                        var cantidad_doc = parseFloat(data.event.target.value.replace(",", "."));
+                                    var det_cantidad_minima = parseFloat(configuracion_transaccion_documento.det_cantidad_minima);
+
+                                    if (cantidad_doc && cantidad_doc >= det_cantidad_minima) {
+			                            if ((!configuracion_transaccion_documento.det_mostrar_factor || configuracion_transaccion_documento.asigna_factor == 2) && (!configuracion_transaccion_documento.det_capturar_valor_unitario) && (!configuracion_transaccion_documento.det_mostrar_sucursal) && (!configuracion_transaccion_documento.det_mostrar_ccosto) && (!configuracion_transaccion_documento.det_mostrar_subccosto) && (!configuracion_transaccion_documento.det_mostrar_costo || !configuracion_transaccion_documento.det_capturar_costo) && (!configuracion_transaccion_documento.det_capturar_valordesc) && !configuracion_transaccion_documento.det_capturar_pordesc) {
+			                                if (options.data.IdSeguridad == "" || options.data.IdSeguridad == undefined) {
 			                                    detalle = options.data;
 			                                    detalle.IntCantidad = data.component._parsedValue;
-			                                    ActualizarDocumentoDetalle(detalle, (options.row.rowIndex + 1));
+			                                    GuardarDocumentoDetalle(detalle, options.row.rowIndex + 1);
+			                                    $("#txtDocumento_Detalle_Boton_" + (options.row.rowIndex + 1)).hide();
+			                                } else {
+			                                    var datos = $("#txtDocumento_Detalle_Boton_" + (options.row.rowIndex + 1));
+			                                    if (datos[0].accessKey == "si") {
+			                                        detalle = options.data;
+			                                        detalle.IntCantidad = data.component._parsedValue;
+			                                        ActualizarDocumentoDetalle(detalle, (options.row.rowIndex + 1));
+			                                    }
 			                                }
 			                            }
+			                        } else {
+			                            DevExpress.ui.notify("La cantidad minima es de " + configuracion_transaccion_documento.det_cantidad_minima, 'error', 1000);
+
+			                            data.event.preventDefault();
 			                        }
 			                    }
 			                }
@@ -8394,7 +8427,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
         //$("#txt_filtro_Documento_Pedido").off("keydown");
         $("#Documento_Pedido").keydown(function (data) {
-            console.log("F8 Pedido ..");
+            //console.log("F8 Pedido ..");
             if (data.key == 'F8') {
                 LoadSwalConfirm('warning', 'Cargar Pedido', '¿Desea cargar el pedido ' + txt_hgi_Documento_Pedido + '?', 'btn btn-success', 'Aceptar', 'btn btn-danger', 'Cancelar', $rootScope.CargarPedido);
             }

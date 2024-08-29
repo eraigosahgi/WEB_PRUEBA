@@ -6517,13 +6517,13 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 
 //Tecla Enter TipoDocElectronico
 function TeclaEnterTransacciones_TipoDocElectronico() {
-    console.log("Prueba Tecla Enter TipoDoc Electronico");
+    //console.log("Prueba Tecla Enter TipoDoc Electronico");
     angular.element('#TransaccionesGestionController').scope().TeclaEnterTransacciones_TipoDocElectronicoCtrl(txt_hgi_TipoDocElectronico);
 }
 
 //Tecla Enter Documento Adicional
 function TeclaEnterTransaccionDocAdicional() {
-    console.log("Prueba Tecla Enter Documento Adicional");
+    //console.log("Prueba Tecla Enter Documento Adicional");
     angular.element('#TransaccionesGestionController').scope().TeclaEnterTransaccionDocAdicionalCtrl();
 }
 

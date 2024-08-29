@@ -2080,7 +2080,30 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 			                onKeyDown: function (data) {
 			                    //*******************************************************************1***************************************************
 			                    if (data.event.key == "Enter") {
-			                        IrAlSiguienteRegistro_PuntoVenta(options.row.rowIndex + 1);
+
+
+			                        var valorProducto_pv = data.event.target.value;
+
+			                        if (valorProducto_pv && valorProducto_pv.trim() !== "") {
+			                            IrAlSiguienteRegistro_PuntoVenta(options.row.rowIndex + 1);
+			                        } else {
+
+			                            data.event.preventDefault();
+
+			                            $('#txtPuntoDeVenta_Detalle_Descripcion_' + (options.row.rowIndex + 1)).text("");
+			                            $('#txtPuntoDeVenta_Detalle_ValorUnitario_' + (options.row.rowIndex + 1)).dxNumberBox("instance").option("value", 0);
+			                            $('#txtPuntoDeVenta_Detalle_Porcentaje_Des_' + (options.row.rowIndex + 1)).dxNumberBox("instance").option("value", 0);
+			                            $('#txtPuntoDeVenta_Detalle_VrDes_' + (options.row.rowIndex + 1)).dxNumberBox("instance").option("value", 0);
+			                            $('#txtPuntoDeVenta_Detalle_total_' + (options.row.rowIndex + 1)).text(FormatoHgi.monto(0, ptro_gen_valor_decimales_d));
+			                            $('#txtPuntoDeVenta_Detalle_VrIva_' + (options.row.rowIndex + 1)).text(FormatoHgi.monto(0, ptro_gen_valor_decimales_d));
+			                            $('#txtPuntoDeVenta_Detalle_VrImpuesto_' + (options.row.rowIndex + 1)).text(FormatoHgi.monto(0, ptro_gen_valor_decimales_d));
+			                            $('#txtPuntoDeVenta_Detalle_VrImpuesto2_' + (options.row.rowIndex + 1)).text(FormatoHgi.monto(0, ptro_gen_valor_decimales_d));
+			                            $('#txtPuntoDeVenta_Detalle_VrCosto_' + (options.row.rowIndex + 1)).dxNumberBox("instance").option("value", "");
+			                            $('#txtPuntoDeVenta_Detalle_VrImpPlastico_' + (options.row.rowIndex + 1)).text(FormatoHgi.monto(0, ptro_gen_valor_decimales_d));
+			                            $("#txtPuntoDeVenta_Detalle_Boton_" + (options.row.rowIndex + 1)).hide();
+
+			                        }
+
 			                    }
 
 			                    //**********************************************************************************************************************
@@ -2914,20 +2937,30 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 			                },
 			                onKeyDown: function (data) {
 			                    if (data.event.key == "Enter") {
-			                        if ((!configuracion_transaccion_puntoventa.det_mostrar_factor || configuracion_transaccion_puntoventa.asigna_factor == 2) && (!configuracion_transaccion_puntoventa.det_capturar_valor_unitario) && (!configuracion_transaccion_puntoventa.det_mostrar_sucursal) && (!configuracion_transaccion_puntoventa.det_mostrar_ccosto) && (!configuracion_transaccion_puntoventa.det_mostrar_subccosto) && (!configuracion_transaccion_puntoventa.det_mostrar_costo || !configuracion_transaccion_puntoventa.det_capturar_costo) && (!configuracion_transaccion_puntoventa.det_capturar_valordesc) && !configuracion_transaccion_puntoventa.det_capturar_pordesc) {
-			                            if (options.data.IdSeguridad == "" || options.data.IdSeguridad == undefined) {
-			                                detalle = options.data;
-			                                detalle.IntCantidad = data.component._parsedValue;
-			                                GuardarDocumentoDetalle_PuntoVenta(detalle, options.row.rowIndex + 1);
-			                                $("#txtPuntoDeVenta_Detalle_Boton_" + (options.row.rowIndex + 1)).hide();
-			                            } else {
-			                                var datos = $("#txtPuntoDeVenta_Detalle_Boton_" + (options.row.rowIndex + 1));
-			                                if (datos[0].accessKey == "si") {
+			                        var cantidad_pv = parseFloat(data.event.target.value.replace(",", "."));
+			                        var det_cantidad_minima_pv = parseFloat(configuracion_transaccion_puntoventa.det_cantidad_minima);
+
+			                        if (cantidad_pv && cantidad_pv >= det_cantidad_minima_pv) {
+			                            if ((!configuracion_transaccion_puntoventa.det_mostrar_factor || configuracion_transaccion_puntoventa.asigna_factor == 2) && (!configuracion_transaccion_puntoventa.det_capturar_valor_unitario) && (!configuracion_transaccion_puntoventa.det_mostrar_sucursal) && (!configuracion_transaccion_puntoventa.det_mostrar_ccosto) && (!configuracion_transaccion_puntoventa.det_mostrar_subccosto) && (!configuracion_transaccion_puntoventa.det_mostrar_costo || !configuracion_transaccion_puntoventa.det_capturar_costo) && (!configuracion_transaccion_puntoventa.det_capturar_valordesc) && !configuracion_transaccion_puntoventa.det_capturar_pordesc) {
+			                                if (options.data.IdSeguridad == "" || options.data.IdSeguridad == undefined) {
 			                                    detalle = options.data;
 			                                    detalle.IntCantidad = data.component._parsedValue;
-			                                    ActualizarDocumentoDetalle_PuntoVenta(detalle, (options.row.rowIndex + 1));
+			                                    GuardarDocumentoDetalle_PuntoVenta(detalle, options.row.rowIndex + 1);
+			                                    $("#txtPuntoDeVenta_Detalle_Boton_" + (options.row.rowIndex + 1)).hide();
+			                                } else {
+			                                    var datos = $("#txtPuntoDeVenta_Detalle_Boton_" + (options.row.rowIndex + 1));
+			                                    if (datos[0].accessKey == "si") {
+			                                        detalle = options.data;
+			                                        detalle.IntCantidad = data.component._parsedValue;
+			                                        ActualizarDocumentoDetalle_PuntoVenta(detalle, (options.row.rowIndex + 1));
+			                                    }
 			                                }
 			                            }
+			                        }
+			                        else {
+			                            DevExpress.ui.notify("La cantidad minima es de " + configuracion_transaccion_puntoventa.det_cantidad_minima, 'error', 1000);
+
+			                            data.event.preventDefault();
 			                        }
 			                    }
 			                }
