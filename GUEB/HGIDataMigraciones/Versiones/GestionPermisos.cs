@@ -1588,7 +1588,7 @@ namespace HGIDataMigraciones
 					script += GestionPermisoBD(23, "231012204", "Precios", "Precios", "Precios", 1, "Precios", "2310122", 2, 0);
 				}
 
-				script += GestionPermisoBD(23, "2310123", "Vendedores", "AVendedores", "Ppal", -1, "Maestro de Vendedores", "231012", 1, 1, "icon-user-tie", "Vendedores");
+				script += GestionPermisoBD(23, "2310123", "Vendedores", "AVendedores", "Ppal", 1, "Maestro de Vendedores", "231012", 1, 1, "icon-user-tie", "Vendedores");
 				script += GestionPermisoBD(23, "2310124", "Cargos", "ACargos", "Ppal", 3, "Maestro de Cargos", "1012", 1, 1, "icon-briefcase", "Cargos");
 				script += GestionPermisoBD(23, "2310125", "Parametro 1 Tercero", "ATerParametro1", "Ppal", 3, "Maestro Parametro1 de Terceros", "1012", 1, 1, "icon-equalizer", "TerParametro1");
 				script += GestionPermisoBD(23, "2310126", "Parametro 2 Tercero", "ATerParametro2", "Ppal", 3, "Maestro Parametro2 de Terceros", "1012", 1, 1, "icon-equalizer", "TerParametro2");
