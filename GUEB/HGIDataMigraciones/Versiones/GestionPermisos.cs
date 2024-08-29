@@ -1884,7 +1884,7 @@ namespace HGIDataMigraciones
 				script += GestionPermisoBD(23, "2310654", "Acciones", "AAcciones", "Ppal", 3, "Registros de Acciones (Correctivas, preventivas, mejora, etc)", "231065", 1, 1);
 
 				// P.H
-				script += GestionPermisoBD(23, "23108", "P.H", "Ph", "Ppal", 3, "", "23", 0, 1, "icon-primitive-dot");
+				/*script += GestionPermisoBD(23, "23108", "P.H", "Ph", "Ppal", 3, "", "23", 0, 1, "icon-primitive-dot");
 				script += GestionPermisoBD(23, "231081", "General", "PHGGeneral", "Ppal", 3, "Opciones Generales de Propiedad Horizontal", "23108", 0, 1, "icon-primitive-dot");
 				script += GestionPermisoBD(23, "2310811", "Inmuebles", "PHInmuebles", "Ppal", 3, "Inmuebles o locales", "231081", 1, 1, "icon-home8", "InmueblesPH");
 				script += GestionPermisoBD(23, "2310812", "Horarios", "PHHorarios", "Ppal", 3, "Apertura y Cumplimiento de Horarios", "231081", 1, 1, "icon-alarm", "HorariosPH");
@@ -1894,7 +1894,7 @@ namespace HGIDataMigraciones
 				script += GestionPermisoBD(23, "231082", "Asamblea", "PHGAsamblea", "Ppal", 3, "Manejo de Asamblea", "23108", 0, 1, "icon-primitive-dot");
 				script += GestionPermisoBD(23, "2310821", "Registro", "PHAsamblea", "Ppal", 3, "Registro de Asambleas", "231082", 1, 1, "fas fa-city", "RegistroPH");
 				script += GestionPermisoBD(23, "2310822", "Quorum", "PHQuorum", "Ppal", 3, "Consulta de Quorom", "231082", 1, 0, "icon-collaboration", "QuorumPH");
-				script += GestionPermisoBD(23, "2310823", "Votaciones", "PHVotaciones", "Ppal", 3, "Votaciones", "231082", 1, 1, "fas fa-box", "VotacionesPH");
+				script += GestionPermisoBD(23, "2310823", "Votaciones", "PHVotaciones", "Ppal", 3, "Votaciones", "231082", 1, 1, "fas fa-box", "VotacionesPH");*/
 
 
 				//Reportes
