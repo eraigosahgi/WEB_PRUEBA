@@ -180,7 +180,7 @@ app.controller('ConsultaReferenciasTerceroController', function ConsultaReferenc
 			        cellTemplate: function (container, options) {
 
 			            EditarRefTercero = (EditarRefTercero == true || EditarRefTercero == "visibility") ? "visibility" : "hidden";
-			            EliminaRefTerceror = (EliminarRefTercero == true || EliminarRefTercero == "visibility") ? "visibility" : "hidden";
+			            EliminarRefTercero = (EliminarRefTercero == true || EliminarRefTercero == "visibility") ? "visibility" : "hidden";
 
 			            $("<div>")
 						    .append(

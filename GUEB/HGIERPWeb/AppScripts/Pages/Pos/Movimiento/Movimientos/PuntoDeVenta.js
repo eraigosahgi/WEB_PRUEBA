@@ -2092,13 +2092,19 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
 			                            $('#txtPuntoDeVenta_Detalle_Descripcion_' + (options.row.rowIndex + 1)).text("");
 			                            $('#txtPuntoDeVenta_Detalle_ValorUnitario_' + (options.row.rowIndex + 1)).dxNumberBox("instance").option("value", 0);
-			                            $('#txtPuntoDeVenta_Detalle_Porcentaje_Des_' + (options.row.rowIndex + 1)).dxNumberBox("instance").option("value", 0);
-			                            $('#txtPuntoDeVenta_Detalle_VrDes_' + (options.row.rowIndex + 1)).dxNumberBox("instance").option("value", 0);
+			                            if (configuracion_transaccion_puntoventa.det_mostrar_pordesc) {
+			                                $('#txtPuntoDeVenta_Detalle_Porcentaje_Des_' + (options.row.rowIndex + 1)).dxNumberBox("instance").option("value", 0);
+			                            }
+			                            if (configuracion_transaccion_puntoventa.det_mostrar_valordesc) {
+			                                $('#txtPuntoDeVenta_Detalle_VrDes_' + (options.row.rowIndex + 1)).dxNumberBox("instance").option("value", 0);
+			                            }
 			                            $('#txtPuntoDeVenta_Detalle_total_' + (options.row.rowIndex + 1)).text(FormatoHgi.monto(0, ptro_gen_valor_decimales_d));
 			                            $('#txtPuntoDeVenta_Detalle_VrIva_' + (options.row.rowIndex + 1)).text(FormatoHgi.monto(0, ptro_gen_valor_decimales_d));
 			                            $('#txtPuntoDeVenta_Detalle_VrImpuesto_' + (options.row.rowIndex + 1)).text(FormatoHgi.monto(0, ptro_gen_valor_decimales_d));
 			                            $('#txtPuntoDeVenta_Detalle_VrImpuesto2_' + (options.row.rowIndex + 1)).text(FormatoHgi.monto(0, ptro_gen_valor_decimales_d));
-			                            $('#txtPuntoDeVenta_Detalle_VrCosto_' + (options.row.rowIndex + 1)).dxNumberBox("instance").option("value", "");
+			                            if (configuracion_transaccion_puntoventa.det_mostrar_costo) {
+			                                $('#txtPuntoDeVenta_Detalle_VrCosto_' + (options.row.rowIndex + 1)).dxNumberBox("instance").option("value", "");
+			                            }
 			                            $('#txtPuntoDeVenta_Detalle_VrImpPlastico_' + (options.row.rowIndex + 1)).text(FormatoHgi.monto(0, ptro_gen_valor_decimales_d));
 			                            $("#txtPuntoDeVenta_Detalle_Boton_" + (options.row.rowIndex + 1)).hide();
 
@@ -2940,7 +2946,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 			                        var cantidad_pv = parseFloat(data.event.target.value.replace(",", "."));
 			                        var det_cantidad_minima_pv = parseFloat(configuracion_transaccion_puntoventa.det_cantidad_minima);
 
-			                        if (cantidad_pv && cantidad_pv >= det_cantidad_minima_pv) {
+			                        if (cantidad_pv >= det_cantidad_minima_pv) {
 			                            if ((!configuracion_transaccion_puntoventa.det_mostrar_factor || configuracion_transaccion_puntoventa.asigna_factor == 2) && (!configuracion_transaccion_puntoventa.det_capturar_valor_unitario) && (!configuracion_transaccion_puntoventa.det_mostrar_sucursal) && (!configuracion_transaccion_puntoventa.det_mostrar_ccosto) && (!configuracion_transaccion_puntoventa.det_mostrar_subccosto) && (!configuracion_transaccion_puntoventa.det_mostrar_costo || !configuracion_transaccion_puntoventa.det_capturar_costo) && (!configuracion_transaccion_puntoventa.det_capturar_valordesc) && !configuracion_transaccion_puntoventa.det_capturar_pordesc) {
 			                                if (options.data.IdSeguridad == "" || options.data.IdSeguridad == undefined) {
 			                                    detalle = options.data;
