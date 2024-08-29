@@ -1588,7 +1588,7 @@ namespace HGIDataMigraciones
 					script += GestionPermisoBD(23, "231012204", "Precios", "Precios", "Precios", 1, "Precios", "2310122", 2, 0);
 				}
 
-				script += GestionPermisoBD(23, "2310123", "Vendedores", "AVendedores", "Ppal", 3, "Maestro de Vendedores", "231012", 1, 1, "icon-user-tie", "Vendedores");
+				script += GestionPermisoBD(23, "2310123", "Vendedores", "AVendedores", "Ppal", -1, "Maestro de Vendedores", "231012", 1, 1, "icon-user-tie", "Vendedores");
 				script += GestionPermisoBD(23, "2310124", "Cargos", "ACargos", "Ppal", 3, "Maestro de Cargos", "1012", 1, 1, "icon-briefcase", "Cargos");
 				script += GestionPermisoBD(23, "2310125", "Parametro 1 Tercero", "ATerParametro1", "Ppal", 3, "Maestro Parametro1 de Terceros", "1012", 1, 1, "icon-equalizer", "TerParametro1");
 				script += GestionPermisoBD(23, "2310126", "Parametro 2 Tercero", "ATerParametro2", "Ppal", 3, "Maestro Parametro2 de Terceros", "1012", 1, 1, "icon-equalizer", "TerParametro2");
@@ -2808,8 +2808,8 @@ namespace HGIDataMigraciones
 				catch (Exception) { seguridad_campos = 0; }
 				string script = "";
 
-				script += GestionPermisoBD(0, "0", "Opciones", "Opciones", "Ppal", -1, "", "0", 0, 1);
-				script += GestionPermisoBD(28, "28", "WMS", "HgiNetWms", "Ppal", -1, "", "0", 0, 1, "icon-truck");
+				script += GestionPermisoBD(0, "0", "Opciones", "Opciones", "Ppal", 3, "", "0", 0, 1);
+				script += GestionPermisoBD(28, "28", "WMS", "HgiNetWms", "Ppal", 3, "", "0", 0, 1, "icon-truck");
 
 
 				script += GestionPermisoBD(28, "280", "Archivos", "Crm", "Ppal", 3, "", "28", 0, 1, "icon-primitive-dot");
@@ -2821,10 +2821,10 @@ namespace HGIDataMigraciones
 
 				if (seguridad_campos == 1)
 				{
-					script += GestionPermisoBD(23, "28101012", "CupoCredito", "CupoCredito", "CupoCredito", 1, "CupoCredito", "281010", 2, 0);
-					script += GestionPermisoBD(23, "28101013", "Descuento", "Descuento", "Descuento", 1, "Descuento", "281010", 2, 0);
-					script += GestionPermisoBD(23, "28101014", "Plazo", "Plazo", "Plazo", 1, "Plazo", "281010", 2, 0);
-					script += GestionPermisoBD(23, "28101015", "Precios", "Precios", "Precios", 1, "Precios", "281010", 2, 0);
+					script += GestionPermisoBD(23, "28101012", "CupoCredito", "CupoCredito", "CupoCredito", 3, "CupoCredito", "281010", 2, 0);
+					script += GestionPermisoBD(23, "28101013", "Descuento", "Descuento", "Descuento", 3, "Descuento", "281010", 2, 0);
+					script += GestionPermisoBD(23, "28101014", "Plazo", "Plazo", "Plazo", 3, "Plazo", "281010", 2, 0);
+					script += GestionPermisoBD(23, "28101015", "Precios", "Precios", "Precios", 3, "Precios", "281010", 2, 0);
 				}
 
 				script += GestionPermisoBD(28, "2810102", "Vendedores", "AVendedores", "Ppal", 3, "Maestro de Vendedores", "281010", 1, 1, "icon-user-tie", "Vendedores");
@@ -2842,12 +2842,12 @@ namespace HGIDataMigraciones
 				// Configuración
 				script += GestionPermisoBD(28, "281018", "Configuración", "AGConfiguracion", "Ppal", 3, "", "280", 0, 1, "icon-primitive-dot");
 				script += GestionPermisoBD(28, "2810181", "Empresas", "AEmpresas", "Ppal", 3, "Maestro de Empresas", "281018", 1, 1, "icon-office", "Empresas");
-				script += GestionPermisoBD(28, "2810182", "Calendario", "ACalendario", "Ppal", -1, "Calendario del Sistema", "281018", 1, 1, "fas fa-calendar-alt", "Calendario");
-				script += GestionPermisoBD(28, "2810183", "Transacciones", "ATransacciones", "Ppal", -1, "Maestro de Transacciones", "281018", 1, 1, "icon-file-zip", "Transacciones");
+				script += GestionPermisoBD(28, "2810182", "Calendario", "ACalendario", "Ppal", 3, "Calendario del Sistema", "281018", 1, 1, "fas fa-calendar-alt", "Calendario");
+				script += GestionPermisoBD(28, "2810183", "Transacciones", "ATransacciones", "Ppal", 3, "Maestro de Transacciones", "281018", 1, 1, "icon-file-zip", "Transacciones");
 
 
 				//DESPACHO
-				script += GestionPermisoBD(28, "281", "Despacho", "Wms", "Ppal", 2, "", "28", 0, 1, "icon-primitive-dot");
+				script += GestionPermisoBD(28, "281", "Despacho", "Wms", "Ppal", 3, "", "28", 0, 1, "icon-primitive-dot");
 
 				//script += GestionPermisoBD(28, "28101", "Autorizar", "Wms", "Ppal", 2, "", "281", 0, 1, "icon-primitive-dot");
 				//script += GestionPermisoBD(28, "281011", "Gestionar Documento", "Wms", "Ppal", 2, "", "28101", 0, 1, "icon-primitive-dot", "WmsGestionarDocumento");
@@ -2856,9 +2856,9 @@ namespace HGIDataMigraciones
 				//script += GestionPermisoBD(28, "281021", "Orden De Compra", "Wms", "Ppal", 2, "", "28102", 0, 1, "icon-primitive-dot", "WmsOrdenDeCompra");
 				//script += GestionPermisoBD(28, "281022", "Ubicar", "Wms", "Ppal", 2, "", "28102", 0, 1, "icon-primitive-dot", "WmsUbicar");
 
-				script += GestionPermisoBD(28, "28103", "Gestión de Pedidos", "WmsGestionPedidos", "Ppal", 2, "", "281", 0, 1, "icon-primitive-dot");
-				script += GestionPermisoBD(28, "281031", "Pedidos", "WmsPedidos", "Ppal", 2, "", "28103", 0, 1, "icon-primitive-dot", "WmsPedidos");
-				script += GestionPermisoBD(28, "281032", "Picking", "WmsPicking", "Ppal", 2, "", "28103", 0, 1, "icon-primitive-dot", "WmsPicking");
+				script += GestionPermisoBD(28, "28103", "Gestión de Pedidos", "WmsGestionPedidos", "Ppal", 3, "", "281", 0, 1, "icon-primitive-dot");
+				script += GestionPermisoBD(28, "281031", "Pedidos", "WmsPedidos", "Ppal", 3, "", "28103", 0, 1, "icon-primitive-dot", "WmsPedidos");
+				script += GestionPermisoBD(28, "281032", "Picking", "WmsPicking", "Ppal", 3, "", "28103", 0, 1, "icon-primitive-dot", "WmsPicking");
 
 
 				// Herramientas
@@ -2875,9 +2875,9 @@ namespace HGIDataMigraciones
 				script += GestionPermisoBD(28, "2810632", "Parámetros", "HuParametros", "Ppal", 3, "Parámetros Generales del Sistema", "281063", 1, 0, "icon-hammer-wrench", "ParametrosGenerales");
 
 
-				script += GestionPermisoBD(28, "28500", "Reportes", "Reportes", "Ppal", 1, "", "28", 0, 1, "icon-primitive-dot");
-				script += GestionPermisoBD(28, "285002", "Movimientos", "Reportes", "Ppal", 1, "", "28500", 0, 1, "icon-primitive-dot");
-				script += GestionPermisoBD(28, "2850021", "Pedidos", "Reportes", "Ppal", 1, "", "285002", 0, 1, "icon-primitive-dot", "WMSRPedidos");
+				script += GestionPermisoBD(28, "28500", "Reportes", "Reportes", "Ppal", 3, "", "28", 0, 1, "icon-primitive-dot");
+				script += GestionPermisoBD(28, "285002", "Movimientos", "Reportes", "Ppal", 3, "", "28500", 0, 1, "icon-primitive-dot");
+				script += GestionPermisoBD(28, "2850021", "Pedidos", "Reportes", "Ppal", 3, "", "285002", 0, 1, "icon-primitive-dot", "WMSRPedidos");
 
 				return script;
 			}
