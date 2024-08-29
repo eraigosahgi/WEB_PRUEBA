@@ -267,7 +267,7 @@ namespace HGIDataMigraciones
 				DELETE FROM TblOpciones WHERE IdOpcion like'24500%'
 				DELETE FROM TblOpciones WHERE IdOpcion like'25500%'
 				DELETE FROM TblOpciones WHERE IdOpcion like'26500%'
-				DELETE FROM TblOpciones WHERE Opcion like'23108%'
+				DELETE FROM TblOpciones WHERE IdOpcion like'23108%'
 				ALTER TABLE TblOpciones ENABLE TRIGGER ALL
 
 				/*Se Inahiblitan todos los trigger de la tabla*/
