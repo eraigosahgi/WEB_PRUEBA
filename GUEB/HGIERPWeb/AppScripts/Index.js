@@ -798,81 +798,81 @@ app.controller("indexController", function ($http, $scope, $routeParams, $compil
 
 				//REPORTES ADMINISTRATIVO
 			case "ADRMaestros":
-				$routeParams.reporte = 2350011;
+				$routeParams.reporte = 2350001;
 				PageInfo = { templateUrl: "../Pages/General/Reportes/Reportes.html", tituloPagina: "Reportes", rutaPagina: "Reportes" };
 				break;
 			case "ADRDocumentos":
-				$routeParams.reporte = 2350021;
+				$routeParams.reporte = 2350011;
 				PageInfo = { templateUrl: "../Pages/General/Reportes/Reportes.html", tituloPagina: "Reportes", rutaPagina: "Reportes" };
 				//PageInfo = { templateUrl: "../Pages/General/Reportes/Administrativo/ADRDocumentos.html", tituloPagina: "Reportes Documentos Administrativo", rutaPagina: "Reportes Documentos Administrativo" };
 				break;
 			case "ADSRCartera":
-				$routeParams.reporte = 2350022;
+				$routeParams.reporte = 2350012;
 				PageInfo = { templateUrl: "../Pages/General/Reportes/Reportes.html", tituloPagina: "Reportes", rutaPagina: "Reportes" };
 				//PageInfo = { templateUrl: "../Pages/General/Reportes/Administrativo/ADSRCartera.html", tituloPagina: "Reportes Cartera Administrativo", rutaPagina: "Reportes Cartera Administrativo" };
 				break;
 			case "ADRInventarios":
-				$routeParams.reporte = 2350023;
+				$routeParams.reporte = 2350013;
 				PageInfo = { templateUrl: "../Pages/General/Reportes/Reportes.html", tituloPagina: "Reportes", rutaPagina: "Reportes" };
 				//PageInfo = { templateUrl: "../Pages/General/Reportes/Administrativo/ADRInventarios.html", tituloPagina: "Reportes Inventarios Administrativo", rutaPagina: "Reportes Inventarios Administrativo" };
 				break;
 			case "ADRPedidos":
-				$routeParams.reporte = 2350024;
+				$routeParams.reporte = 2350014;
 				PageInfo = { templateUrl: "../Pages/General/Reportes/Reportes.html", tituloPagina: "Reportes", rutaPagina: "Reportes" };
 				//PageInfo = { templateUrl: "../Pages/General/Reportes/Administrativo/ADRPedidos.html", tituloPagina: "Reportes Pedidos Administrativo", rutaPagina: "Reportes Pedidos Administrativo" };
 				break;
 			case "ADRTesoreria":
-				$routeParams.reporte = 2350025;
+				$routeParams.reporte = 2350015;
 				PageInfo = { templateUrl: "../Pages/General/Reportes/Reportes.html", tituloPagina: "Reportes", rutaPagina: "Reportes" };
 				//PageInfo = { templateUrl: "../Pages/General/Reportes/Administrativo/ADRTesoreria.html", tituloPagina: "Reportes Tesoreria Administrativo", rutaPagina: "Reportes Tesoreria Administrativo" };
 				break;
 			case "ADRProduccion":
-				$routeParams.reporte = 2350026;
+				$routeParams.reporte = 2350016;
 				PageInfo = { templateUrl: "../Pages/General/Reportes/Reportes.html", tituloPagina: "Reportes", rutaPagina: "Reportes" };
 				break;
 			case "ADRComisiones":
-				$routeParams.reporte = 2350031;
+				$routeParams.reporte = 2350021;
 				PageInfo = { templateUrl: "../Pages/General/Reportes/Reportes.html", tituloPagina: "Reportes", rutaPagina: "Reportes" };
 				break;
 			case "ADRCostos":
-				$routeParams.reporte = 2350032;
+				$routeParams.reporte = 2350022;
 				PageInfo = { templateUrl: "../Pages/General/Reportes/Reportes.html", tituloPagina: "Reportes", rutaPagina: "Reportes" };
 				//PageInfo = { templateUrl: "../Pages/General/Reportes/Administrativo/ADRCostos.html", tituloPagina: "Reportes Costos Administrativo", rutaPagina: "Reportes Costos Administrativo" };
 				break;
 			case "ADRPresupuesto":
-				$routeParams.reporte = 2350033;
+				$routeParams.reporte = 2350023;
 				PageInfo = { templateUrl: "../Pages/General/Reportes/Reportes.html", tituloPagina: "Reportes", rutaPagina: "Reportes" };
 				break;
 			case "ADRGenerales":
-				$routeParams.reporte = 2350041;
+				$routeParams.reporte = 2350031;
 				PageInfo = { templateUrl: "../Pages/General/Reportes/Reportes.html", tituloPagina: "Reportes", rutaPagina: "Reportes" };
 				break;
 			case "ADRFormatos":
-				$routeParams.reporte = 2350051;
+				$routeParams.reporte = 2350041;
 				PageInfo = { templateUrl: "../Pages/General/Reportes/Reportes.html", tituloPagina: "Reportes", rutaPagina: "Reportes" };
 				break;
 			case "ADRSeguridad":
-				$routeParams.reporte = 2350061;
+				$routeParams.reporte = 2350051;
 				PageInfo = { templateUrl: "../Pages/General/Reportes/Reportes.html", tituloPagina: "Reportes", rutaPagina: "Reportes" };
 				break;
 
 
 				//REPORTES CONTABLES
 			case "CONRMaestros":
-				$routeParams.reporte = 2450011;
+				$routeParams.reporte = 2450010;
 				PageInfo = { templateUrl: "../Pages/General/Reportes/Reportes.html", tituloPagina: "Reportes", rutaPagina: "Reportes" };
 				break;
 			case "CONRContables":
-				$routeParams.reporte = 2450012;
+				$routeParams.reporte = 2450011;
 				PageInfo = { templateUrl: "../Pages/General/Reportes/Reportes.html", tituloPagina: "Reportes", rutaPagina: "Reportes" };
 				//PageInfo = { templateUrl: "../Pages/General/Reportes/Contable/CONRContables.html", tituloPagina: "Reportes Contables Contable", rutaPagina: "Reportes Contables Contable" };
 				break;
 			case "CONRAdministrativos":
-				$routeParams.reporte = 2450013;
+				$routeParams.reporte = 2450012;
 				PageInfo = { templateUrl: "../Pages/General/Reportes/Reportes.html", tituloPagina: "Reportes", rutaPagina: "Reportes" };
 				break;
 			case "CONRTributarios":
-				$routeParams.reporte = 2450014;
+				$routeParams.reporte = 2450013;
 				PageInfo = { templateUrl: "../Pages/General/Reportes/Reportes.html", tituloPagina: "Reportes", rutaPagina: "Reportes" };
 				//PageInfo = { templateUrl: "../Pages/General/Reportes/Contable/CONRTributarios.html", tituloPagina: "Reportes Tributarios Contable", rutaPagina: "Reportes Tributarios Contable" };
 				break;
