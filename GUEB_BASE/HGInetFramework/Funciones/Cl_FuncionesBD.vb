@@ -17109,10 +17109,12 @@ Public Class Cl_FuncionesBD
 		End Try
 		If Cambio = 0 Then
 			If PMensaje Then
-				StrMsg = "No hay Cambio para la moneda" & vbCrLf
-				StrMsg += "Moneda: " & PMoneda & vbCr
-				StrMsg += "Fecha:  " & PFecha & vbCr
 
+				Throw New ApplicationException(String.Format("No hay Cambio para la Moneda {0} - Fecha: {1}", PMoneda, PFecha))
+
+				'StrMsg = "No hay Cambio para la moneda" & vbCrLf
+				'StrMsg += "Moneda: " & PMoneda & vbCr
+				'StrMsg += "Fecha:  " & PFecha & vbCr
 				Cl_FuncionesForms.MensajeCritico(StrMsg, obj_variables_globales)
 
 			End If
