@@ -506,7 +506,7 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 				, columns: [
 				{
 				    caption: "Gestión",
-				    width: "auto",
+				    width: 75,
 				    showInColumnChooser: false,
 				    cellTemplate: function (container, options) {
 
@@ -532,7 +532,7 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 				        } catch (e) { }
 
 
-				        $("<div>")
+				        $("<div style='display: inline-flex;'>")
 							.append(
 								$("<a style=' display: inline-block; text-decoration: none; margin-right:10px; visibility:" + EditarDoc + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
 								    elementAttr: { title: "Editar" },

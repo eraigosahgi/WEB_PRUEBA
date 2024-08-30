@@ -45,15 +45,10 @@ namespace HGICtrlGeneral.Localizacion
 			}
 			catch (Exception e)
 			{
-				string mensaje_adicional = string.Empty;
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
 
-				if (objeto != null)
-					mensaje_adicional = string.Format("Código '{0}'", objeto.StrIdSucursal);
-
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
-			}
-
-			return objeto_retorno;
+            return objeto_retorno;
 		}
         #endregion
 
@@ -101,15 +96,10 @@ namespace HGICtrlGeneral.Localizacion
 			}
 			catch (Exception e)
 			{
-				string mensaje_adicional = string.Empty;
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
 
-				if (objeto != null)
-					mensaje_adicional = string.Format("Código '{0}'", objeto.StrIdSucursal);
-
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
-			}
-
-			return objeto_retorno;
+            return objeto_retorno;
 		}
         #endregion
 
@@ -128,20 +118,24 @@ namespace HGICtrlGeneral.Localizacion
 				if (objeto == null)
 					throw new ApplicationException("No se encontraron datos.");
 
-				this.Delete(objeto);
+                var terceros = (from item in context.TblTerceros
+                             where item.StrSucursal == objeto.StrIdSucursal
+                             select item).FirstOrDefault();
+
+                if (terceros != null)
+                {
+                    throw new ApplicationException("No se puede eliminar la sucursal porque ya se encuentra asociada a un tercero");
+                }
+
+                this.Delete(objeto);
 				objeto_retorno = objeto;
 			}
 			catch (Exception e)
 			{
-				string mensaje_adicional = string.Empty;
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
 
-				if (objeto != null)
-					mensaje_adicional = string.Format("Código '{0}'", objeto.StrIdSucursal);
-
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
-			}
-
-			return objeto_retorno;
+            return objeto_retorno;
 		}
 
         #endregion
