@@ -574,6 +574,9 @@ function CargarListaLookup(url, Nombre, titulo, codigo, descripcion, index) {
 			cancelButtonText: "Cancelar",
 			showClearButton: true,
 			onOpened: function (e) {
+
+			    e.component.getDataSource().reload();
+
 				var abriendo = true;
 
 				if (e.component._customClass == undefined) {
@@ -657,6 +660,9 @@ function CargarListaLookup(url, Nombre, titulo, codigo, descripcion, index) {
 				}
 			}),
 			onOpened: function (e) {
+
+			    e.component.getDataSource().reload();
+
 				var abriendo = true;
 
 				if (e.component._customClass == undefined) {
@@ -763,6 +769,9 @@ function CargarListaLookupC(url, Nombre, titulo, codigo, descripcion, index) {
             cancelButtonText: "Cancelar",
             showClearButton: true,
             onOpened: function (e) {
+
+                e.component.getDataSource().reload();
+
                 var abriendo = true;
 
                 if (e.component._customClass == undefined) {
@@ -846,6 +855,9 @@ function CargarListaLookupC(url, Nombre, titulo, codigo, descripcion, index) {
                 }
             }),
             onOpened: function (e) {
+
+                e.component.getDataSource().reload();
+
                 var abriendo = true;
 
                 if (e.component._customClass == undefined) {

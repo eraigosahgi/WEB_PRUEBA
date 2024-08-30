@@ -1573,8 +1573,8 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 			                    if (options.value != $(this).val()) {
 
 			                        SrvConceptosPago.ObtenerPorCodigo($(this).val()).then(function (data) {
-			                            window["Set_DocumentosPago_Detalle_Cuenta_" + index](data.Cuenta);
 			                            try {
+                                        	window["Set_DocumentosPago_Detalle_Cuenta_" + index](data.Cuenta);
 			                                window["Set_DocumentosPago_Detalle_CuentaEQ_" + index](data.CuentaEquivalente);
 			                            } catch (e) {
 

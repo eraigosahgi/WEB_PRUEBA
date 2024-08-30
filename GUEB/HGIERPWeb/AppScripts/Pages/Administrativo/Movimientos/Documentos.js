@@ -395,9 +395,9 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
     //Obtener lista de documentos
     $rootScope.ObtenerDocumentos = function (Transacciones, f_inicio, f_fin, Documento, Tercero) {
         SrvDocumentos.ObtenerGeneral(Transacciones, f_inicio, f_fin, Documento, Tercero).then(function (Documentos) {
-            Eliminar = Documentos.Eliminar;
-            Editar = Documentos.Editar;
-            Agregar = Documentos.Ingresar;
+            EliminarDoc = Documentos.Eliminar;
+            EditarDoc = Documentos.Editar;
+            AgregarDoc = Documentos.Ingresar;
             Documentos = Documentos.Datos;
             $("#ListagridDocumentos").dxDataGrid({
                 "export": {
@@ -451,7 +451,7 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 					{
 					    location: "after",
 					    widget: "dxButton",
-					    visible: Agregar,
+					    visible: AgregarDoc,
 					    options: {
 					        icon: "add", elementAttr: { title: "Nuevo" },
 					        onClick: function () {
@@ -472,7 +472,7 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 					})
                 },
                 onContentReady: function (e) {
-                    if (Agregar) {
+                    if (AgregarDoc) {
                         $("#BtnAgregarDocumento").dxButton({
                             icon: "plus",
                             onClick: function (e) {
@@ -523,18 +523,18 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 				        var linkXML = (options.data.facturae.StrRutaXML != null && options.data.facturae.StrRutaXML != "") ? '<a style="margin-left:10px; display: inline-block; cursor:pointer;"    class="icon-file-xml" title="ver XML"></a>' : ""
 
 				        try {
-				            Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
+				            EditarDoc = (EditarDoc == true || EditarDoc == "visibility") ? "visibility" : "hidden";
 				        } catch (e) { }
 
 
 				        try {
-				            Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
+				            EliminarDoc = (EliminarDoc == true || EliminarDoc == "visibility") ? "visibility" : "hidden";
 				        } catch (e) { }
 
 
 				        $("<div>")
 							.append(
-								$("<a style=' display: inline-block;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+								$("<a style=' display: inline-block; text-decoration: none; margin-right:10px; visibility:" + EditarDoc + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
 								    elementAttr: { title: "Editar" },
 								    onClick: function () {
 								        sessionStorage.setItem("DocEdit", options.data.IdSeguridad);
@@ -543,7 +543,7 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 								}).removeClass("dx-button dx-button-normal dx-widget")
 						)
 						.append(
-								$("<a style=' display: inline-block; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
+								$("<a style=' display: inline-block; text-decoration: none; visibility:" + EliminarDoc + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
 								    elementAttr: { title: "Eliminar" },
 								    onClick: function () {
 								        LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', EliminarDocumento, options.data.IdSeguridad);
@@ -4040,9 +4040,9 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			        alignment: 'center',
 			        cssClass: "centrarTextoVerticalmente",
 			        cellTemplate: function (container, options) {
-			            Eliminar = (options.data.IdSeguridad != undefined && options.data.IdSeguridad != "" && data.habilitar_documento) ? "visibility" : "hidden";
+			            Eliminar_Det = (options.data.IdSeguridad != undefined && options.data.IdSeguridad != "" && data.habilitar_documento) ? "visibility" : "hidden";
 			            $("<div>")
-					    .append($('<a style="visibility:' + Eliminar + ';" title="Eliminar Producto" class="dx-link dx-link-delete dx-icon-trash"></a>;').dxButton({
+					    .append($('<a style="text-decoration: none; visibility:' + Eliminar_Det + ';" title="Eliminar Producto" class="dx-link dx-link-delete dx-icon-trash"></a>;').dxButton({
 					        onClick: function () {
 					            LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', EliminarDetalle, options.data.IdSeguridad);
 					        }
@@ -9479,10 +9479,10 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                 caption: "",
                 width: "auto",
                 cellTemplate: function (container, options) {
-                    Eliminar = (options.data.IdSeguridad != undefined && options.data.IdSeguridad != "" && data.habilitar_documento) ? "visibility" : "hidden";
+                    Eliminar_MovPago = (options.data.IdSeguridad != undefined && options.data.IdSeguridad != "" && data.habilitar_documento) ? "visibility" : "hidden";
                     $("<div>")
                     .append(
-                            $('<a style="display: inline-block; visibility:' + Eliminar + '; margin-top:10px;" title="Eliminar Cuenta" class="dx-link dx-link-delete dx-icon-trash"></a>;').dxButton({
+                            $('<a style="display: inline-block; text-decoration: none; visibility:' + Eliminar_MovPago + '; margin-top:10px;" title="Eliminar Cuenta" class="dx-link dx-link-delete dx-icon-trash"></a>;').dxButton({
                                 onClick: function () {
 
 
