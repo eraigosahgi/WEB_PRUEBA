@@ -649,7 +649,9 @@ app.controller('GestionClasesController', function GestionClasesController($scop
 				$("#gridClases").dxDataGrid("instance").refresh();
 
 				ClasesIrAConsulta();
-				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+				//LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+				DevExpress.ui.notify("Registro almacenado con éxito", 'success', 3000);
+
 			    }, function (response) {
 				    $('#txtStrIdClase').focus();
 			    });
@@ -695,7 +697,9 @@ app.controller('GestionClasesController', function GestionClasesController($scop
 				FocoRegistro(data.Datos.StrIdClase);
 
 				ClasesIrAConsulta();
-				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+			    //LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+				DevExpress.ui.notify("Registro actualizado con éxito", 'success', 3000);
+
 			}, function (response) {
 				$('#txtStrIdClase').focus();
 			});
