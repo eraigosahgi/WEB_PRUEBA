@@ -342,11 +342,12 @@ app.controller('GestionClasesController', function GestionClasesController($scop
 		            ]
 		        });
 		    }
-		}, onFocusOut: function (data) {
-			if (Proceso == "Nuevo") {
-				MaestroExiste(AlmacenClases, "StrIdClase", "StrDescripcion", data.component._changedValue);
-			}
-		}
+		},
+		//onFocusOut: function (data) {
+		//	if (Proceso == "Nuevo") {
+		//		MaestroExiste(AlmacenClases, "StrIdClase", "StrDescripcion", data.component._changedValue);
+		//	}
+		//}
 	}).dxValidator({
 		validationGroup: ValidarGestionClases,
 		validationRules: [{
@@ -626,7 +627,10 @@ app.controller('GestionClasesController', function GestionClasesController($scop
 				IdSeguridad: Datos_Clase_IdSeguridad
 			});
 
-			SrvClases.Guardar(ObjClase).then(function (data) {
+			var existe_clase = MaestroExiste(AlmacenClases, "StrIdClase", "StrDescripcion", Datos_Clase_StrIdClase);
+
+            if (!existe_clase) {
+    			SrvClases.Guardar(ObjClase).then(function (data) {
 
 				var nuevoClase = [{
 					StrIdClase: Datos_Clase_StrIdClase,
@@ -642,12 +646,14 @@ app.controller('GestionClasesController', function GestionClasesController($scop
 				CodigoClaseGlobal = data.Datos.StrIdClase;
 				$rootScope.cargarClases(nuevoClase);
 				FocoRegistro(data.Datos.StrIdClase);
+				$("#gridClases").dxDataGrid("instance").refresh();
 
 				ClasesIrAConsulta();
 				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
-			}, function (response) {
-				$('#txtStrIdClase').focus();
-			});
+			    }, function (response) {
+				    $('#txtStrIdClase').focus();
+			    });
+            }
 		}
 		//Editar
 		if (Proceso == "Editar") {

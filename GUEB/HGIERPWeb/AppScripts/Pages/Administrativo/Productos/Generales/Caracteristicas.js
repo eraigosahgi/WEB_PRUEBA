@@ -297,11 +297,11 @@ app.controller('GestionCaracteristicasController', function GestionCaracteristic
             }
         },
         //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-        onFocusOut: function (data) {
-            if (Proceso == 'Nuevo') {
-                MaestroExiste_v2(AlmacenCaracteristicas, 'StrIdCaracteristica', data.component._changedValue, 'Caracteristicas');
-            }
-        }
+        //onFocusOut: function (data) {
+        //    if (Proceso == 'Nuevo') {
+        //        MaestroExiste_v2(AlmacenCaracteristicas, 'StrIdCaracteristica', data.component._changedValue, 'Caracteristicas');
+        //    }
+        //}
     }).dxValidator({
         validationGroup: ValidarGestionCaracteristicas,
         validationRules: [
@@ -600,7 +600,11 @@ app.controller('GestionCaracteristicasController', function GestionCaracteristic
 
             });
 
-            SrvCaracteristicas.Guardar(ObjCaracteristicas).then(function (data) {
+            var existe_caract = MaestroExiste_v2(AlmacenCaracteristicas, 'StrIdCaracteristica', Datos_Caracteristicas_StrIdCaracteristica, 'Caracteristicas');
+
+
+            if (!existe_caract) {
+                SrvCaracteristicas.Guardar(ObjCaracteristicas).then(function (data) {
                 data = data.Datos;
                 var NuevaCaracteristicas = [{
                     StrIdCaracteristica: data.StrIdCaracteristica,
@@ -618,12 +622,12 @@ app.controller('GestionCaracteristicasController', function GestionCaracteristic
                 //$("#gridCaracteristicas").dxDataGrid("instance").focus();
 
                 CaracteristicasIrAConsulta();
-                LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+                //LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+                DevExpress.ui.notify("Registro almacenado con éxito", 'success', 3000);
+                }, function (response) {
+			        $('#Caracteristicas_IdSeguridad').focus();
+			    });
             }
-			, function (response) {
-			    $('#Caracteristicas_IdSeguridad').focus();
-			}
-			);
         }
 
         //Editar
@@ -661,7 +665,9 @@ app.controller('GestionCaracteristicasController', function GestionCaracteristic
                 FocoRegistro(data.IdSeguridad);
                 //$("#gridCaracteristicas").dxDataGrid("instance").refresh();
                 //$("#gridCaracteristicas").dxDataGrid("instance").focus();
-                LoadSwalBasic('success', 'Notificación', 'Registro actualizado correctamente.', 'btn btn-success', 'Aceptar');
+                //LoadSwalBasic('success', 'Notificación', 'Registro actualizado correctamente.', 'btn btn-success', 'Aceptar');
+                DevExpress.ui.notify("Registro actualizado con éxito", 'success', 3000);
+
                 CaracteristicasIrAConsulta();
             }, function (response) {
                 $('#Caracteristicas_IdSeguridad').focus();

@@ -43,6 +43,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos.Generales
 
                 Ctrl_Caracteristicas _ctrl = new Ctrl_Caracteristicas(auth);
 
+                Objeto.StrIdCaracteristica = Objeto.StrIdCaracteristica.Trim();
 
                 //Guardamos registro
                 TblCaracteristicas tabla = _ctrl.Insertar(Objeto);
@@ -57,11 +58,6 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos.Generales
                 };
                 //Respuesta correcta
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
-            }
-            catch (ExcepcionHgi e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
             }
             catch (Exception e)
             {
@@ -95,11 +91,6 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos.Generales
                 };
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
-            }
-            catch (ExcepcionHgi e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
             }
             catch (Exception e)
             {
@@ -137,13 +128,17 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos.Generales
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }
-            catch (ExcepcionHgi e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-            }
             catch (Exception e)
             {
+
+                if (e.InnerException != null)
+                {
+                    if (e.InnerException.InnerException.Message.Contains("The DELETE statement conflicted with the REFERENCE"))
+                    {
+                        return Request.CreateResponse(HttpStatusCode.InternalServerError, "No se puede eliminar la característica porque ya se encuentra asociada");
+                    }
+                }
+
                 //Aqui debemos colocar el objeto con el que se va a responder
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
             }
@@ -177,11 +172,6 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos.Generales
 
                 //Respuesta exitosa
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
-            }
-            catch (ExcepcionHgi e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
             }
             catch (Exception e)
             {

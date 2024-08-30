@@ -52,12 +52,12 @@ app.controller('ConsultaGruposController', function ConsultaGruposController($sc
                     visible: true
                 },
                 paging: {
-                	pageSize: 20
+                    pageSize: 20
                 },
                 pager: {
-                	showPageSizeSelector: true,
-                	allowedPageSizes: [15, 20, 25],
-                	showInfo: true
+                    showPageSizeSelector: true,
+                    allowedPageSizes: [15, 20, 25],
+                    showInfo: true
                 },
                 columnChooser: {
                     enabled: true,
@@ -111,7 +111,7 @@ app.controller('ConsultaGruposController', function ConsultaGruposController($sc
                     {
                         location: "after",
                         widget: "dxButton",
-                       
+
                         options: {
                             icon: "add", elementAttr: { title: "Nuevo" },
                             onClick: function () {
@@ -135,7 +135,7 @@ app.controller('ConsultaGruposController', function ConsultaGruposController($sc
                     showInColumnChooser: false,
                     cellTemplate: function (container, options) {
 
-                        
+
 
                         Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
                         Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
@@ -164,7 +164,7 @@ app.controller('ConsultaGruposController', function ConsultaGruposController($sc
                                         {
                                             StrIdGrupo: options.data.StrIdGrupo,
                                             StrDescripcion: options.data.StrDescripcion
-                                            
+
                                         };
                                         $rootScope.editarGrupo(data);
                                     }
@@ -302,11 +302,11 @@ app.controller('GestionGruposController', function GestionGruposController($scop
                 });
             }
         }
-		, onFocusOut: function (data) {
-		    if (Proceso == "Nuevo") {
-		        MaestroExiste(AlmacenGrupos, "StrIdGrupo", "StrDescripcion", data.component._changedValue);
-		    }
-		}
+		//, onFocusOut: function (data) {
+		//    if (Proceso == "Nuevo") {
+		//        MaestroExiste(AlmacenGrupos, "StrIdGrupo", "StrDescripcion", data.component._changedValue);
+		//    }
+		//}
 
     }).dxValidator({
         validationGroup: ValidarGestionGrupos,
@@ -419,7 +419,7 @@ app.controller('GestionGruposController', function GestionGruposController($scop
         }
     });
 
-   
+
     //Guardar Grupo
     function GuardarGrupos() {
         //Nuevo
@@ -429,29 +429,29 @@ app.controller('GestionGruposController', function GestionGruposController($scop
                 StrDescripcion: DatosGrupo_StrDescripcion
             });
 
-            SrvGrupos.Guardar(ObjGrupo).then(function (data) {
+            var existe_grupo = MaestroExiste(AlmacenGrupos, "StrIdGrupo", "StrDescripcion", DatosGrupo_StrIdGrupo);
 
+            if (!existe_grupo) {
+                SrvGrupos.Guardar(ObjGrupo).then(function (data) {
+                    var nuevoGrupo = [{
+                        StrIdGrupo: DatosGrupo_StrIdGrupo,
+                        StrDescripcion: DatosGrupo_StrDescripcion,
+                    }];
+                    CodigoGrupoGlobal = data.Datos.StrIdGrupo;
+                    $rootScope.cargarGrupos(nuevoGrupo);
+                    FocoRegistro(data.Datos.StrIdGrupo);
+                    $("#gridGrupos").dxDataGrid("instance").refresh();
+                    $("#gridGrupos").dxDataGrid("instance").focus();
 
-                var nuevoGrupo = [
-								{
-								    StrIdGrupo: DatosGrupo_StrIdGrupo,
-								    StrDescripcion: DatosGrupo_StrDescripcion,
+                    $("#PnlGridGrupos").show();
+                    $("#PnlGestionGrupos").hide();
+                    //LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+                    DevExpress.ui.notify("Registro almacenado con éxito", 'success', 3000);
 
-								}];
-                CodigoGrupoGlobal = data.Datos.StrIdGrupo;
-                $rootScope.cargarGrupos(nuevoGrupo);
-                FocoRegistro(data.Datos.StrIdGrupo);
-                $("#gridGrupos").dxDataGrid("instance").refresh();
-                $("#gridGrupos").dxDataGrid("instance").focus();
-
-                //Cierro la vista modal
-                //cerrarModal('modal_Grupos');
-                $("#PnlGridGrupos").show();
-                $("#PnlGestionGrupos").hide();
-                LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
-            }, function (response) {
-                $('#txtStrIdGrupo').focus();
-            });
+                }, function (response) {
+                    $('#txtStrIdGrupo').focus();
+                });
+            }
         }
         //Editar
         if (Proceso == "Editar") {
@@ -463,15 +463,10 @@ app.controller('GestionGruposController', function GestionGruposController($scop
 
             SrvGrupos.Editar(ObjGrupo, CodigoGrupoGlobal).then(function (data) {
 
-                var GrupoActualizado =
-
-
-								{
-								    StrIdGrupo: DatosGrupo_StrIdGrupo,
-								    StrDescripcion: DatosGrupo_StrDescripcion,
-								}
-
-
+                var GrupoActualizado = {
+                    StrIdGrupo: DatosGrupo_StrIdGrupo,
+                    StrDescripcion: DatosGrupo_StrDescripcion,
+                }
 
                 //Si solo cambio datos del Grupo, entonces solo hacemos update
                 AlmacenGrupos.push([{
@@ -482,13 +477,11 @@ app.controller('GestionGruposController', function GestionGruposController($scop
 
                 limpiarGrupo();
                 FocoRegistro(data.Datos.StrIdGrupo);
-                $("#gridGrupos").dxDataGrid("instance").refresh();
-                $("#gridGrupos").dxDataGrid("instance").focus();
-                //Cierro la vista modal				
-                //cerrarModal('modal_Grupos');
                 $("#PnlGridGrupos").show();
                 $("#PnlGestionGrupos").hide();
-                LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+                //LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+                DevExpress.ui.notify("Registro actualizado con éxito", 'success', 3000);
+
             }, function (response) {
                 $('#txtStrIdGrupo').focus();
             });

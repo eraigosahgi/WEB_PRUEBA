@@ -70,7 +70,7 @@ namespace HGIWebApi.ApiControllers
                 tabla_real.IdSeguridad = Objeto.IdSeguridad;
                 tabla_real.IntOrden = Objeto.IntOrden;
                 tabla_real.StrDescripcion = Objeto.StrDescripcion;
-                tabla_real.StrIdColor = Objeto.StrIdColor;
+                tabla_real.StrIdColor = Objeto.StrIdColor.Trim();
 
                 var color = validarColor(Objeto.Color);
                 var rr = Color.FromArgb(color.R, color.G, color.B);
@@ -91,11 +91,6 @@ namespace HGIWebApi.ApiControllers
                 };
                 //Respuesta correcta
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
-            }
-            catch (ExcepcionHgi e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
             }
             catch (Exception e)
             {
@@ -145,11 +140,6 @@ namespace HGIWebApi.ApiControllers
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }
-            catch (ExcepcionHgi e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-            }
             catch (Exception e)
             {
                 //Aqui debemos colocar el objeto con el que se va a responder
@@ -188,13 +178,15 @@ namespace HGIWebApi.ApiControllers
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }
-            catch (ExcepcionHgi e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-            }
             catch (Exception e)
             {
+                if (e.InnerException != null)
+                {
+                    if (e.InnerException.InnerException.Message.Contains("The DELETE statement conflicted with the REFERENCE"))
+                    {
+                        return Request.CreateResponse(HttpStatusCode.InternalServerError, "No se puede eliminar el color porque ya se encuentra asociado");
+                    }
+                }
                 //Aqui debemos colocar el objeto con el que se va a responder
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
             }
@@ -231,11 +223,6 @@ namespace HGIWebApi.ApiControllers
 
                 //Respuesta exitosa
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
-            }
-            catch (ExcepcionHgi e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
             }
             catch (Exception e)
             {

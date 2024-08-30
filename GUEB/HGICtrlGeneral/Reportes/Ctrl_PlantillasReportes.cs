@@ -1,4 +1,7 @@
-﻿using HGIData.ControllerSql;
+﻿using DevExtreme.AspNet.Data;
+using DevExtreme.AspNet.Data.ResponseModel;
+using DevExtreme.AspNet.Mvc;
+using HGIData.ControllerSql;
 using HGIData.Modelo;
 using System;
 using System.Collections.Generic;
@@ -51,16 +54,51 @@ namespace HGICtrlGeneral.Reportes
 			return datos;
 		}
 
-		#endregion Consular
+        /// <summary>
+        /// Consulta Generica por devexpress de filtros y paginacion
+        /// </summary>
+        /// <param name="loadOptions"></param>
+        /// <returns>resultado</returns>
+        public LoadResult Obtener(DataSourceLoadOptions loadOptions, string reporte, bool interno)
+        {
+            try
+            {
+                LoadResult resultado = new LoadResult();
+                context.Configuration.LazyLoadingEnabled = false;
+                try
+                {
+                    if (interno)
+                    {
+                        resultado = DataSourceLoader.Load(context.TblPlantillasReportes.Where(item => item.StrIdReporte.Equals(reporte) && item.IntTipo == 0), loadOptions);
+                    }
+                    else
+                    {
+                        resultado = DataSourceLoader.Load(context.TblPlantillasReportes.Where(item => item.StrIdReporte.Equals(reporte) && item.IntTipo == 1), loadOptions);
+                    }
 
-		#region Insertar
+                    return resultado;
+                }
+                catch (Exception e)
+                {
+                    throw new ApplicationException(e.Message, e.InnerException);
+                }
+            }
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
+        }
 
-		/// <summary>
-		/// Crear
-		/// </summary>
-		/// <param name="objeto">datos del objeto</param>
-		/// <returns>objeto</returns>
-		public TblPlantillasReportes Insertar(TblPlantillasReportes objeto)
+        #endregion Consular
+
+        #region Insertar
+
+        /// <summary>
+        /// Crear
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <returns>objeto</returns>
+        public TblPlantillasReportes Insertar(TblPlantillasReportes objeto)
 		{
 			TblPlantillasReportes objeto_retorno = null;
 

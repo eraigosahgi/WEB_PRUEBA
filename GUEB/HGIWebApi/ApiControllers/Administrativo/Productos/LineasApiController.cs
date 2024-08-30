@@ -55,6 +55,8 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 
                 Ctrl_ProductosLinea _ProductosLinea = new Ctrl_ProductosLinea(auth);
 
+                TblLineas.StrIdLinea = TblLineas.StrIdLinea.Trim();
+
                 //Guardamos registro
                 TblLineas TblLinea = _ProductosLinea.Insertar(TblLineas);
 
@@ -171,7 +173,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
                 {
                     if (e.InnerException.InnerException.Message.Contains("The DELETE statement conflicted with the REFERENCE"))
                     {
-                        return Request.CreateResponse(HttpStatusCode.InternalServerError, "No se puede eliminar la línea porque ya se encuentra asociada a un producto");
+                        return Request.CreateResponse(HttpStatusCode.InternalServerError, "No se puede eliminar la línea porque ya se encuentra asociada");
                     }
                 }
 

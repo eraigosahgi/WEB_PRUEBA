@@ -284,11 +284,11 @@ app.controller('GestionColoresController', function GestionColoresController($sc
             }
         },
         //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-        onFocusOut: function (data) {
-            if (Proceso == 'Nuevo') {
-                MaestroExiste_v2(AlmacenColores, 'StrIdColor', data.component._changedValue, 'Colores');
-            }
-        }
+        //onFocusOut: function (data) {
+        //    if (Proceso == 'Nuevo') {
+        //        MaestroExiste_v2(AlmacenColores, 'StrIdColor', data.component._changedValue, 'Colores');
+        //    }
+        //}
     }).dxValidator({
         validationGroup: ValidarGestionColores,
         validationRules: [
@@ -523,29 +523,33 @@ app.controller('GestionColoresController', function GestionColoresController($sc
 
             });
 
-            SrvColores.Guardar(ObjColores).then(function (data) {
-                data = data.Datos;
-                var NuevaColores = [{
-                    StrIdColor: data.StrIdColor,
-                    StrDescripcion: data.StrDescripcion,
-                    Color: data.Color,
-                    IntOrden: data.IntOrden,
+            var existe_color = MaestroExiste_v2(AlmacenColores, 'StrIdColor', Datos_Colores_StrIdColor, 'Colores');
 
-                }];
+            if (!existe_color) {
+                SrvColores.Guardar(ObjColores).then(function (data) {
+                    data = data.Datos;
+                    var NuevaColores = [{
+                        StrIdColor: data.StrIdColor,
+                        StrDescripcion: data.StrDescripcion,
+                        Color: data.Color,
+                        IntOrden: data.IntOrden,
 
-                CodigoColoresGlobal = data.StrIdColor;
-                $rootScope.cargarColores(NuevaColores);
-                FocoRegistro(data.StrIdColor);
-                //$("#gridColores").dxDataGrid("instance").refresh();
-                //$("#gridColores").dxDataGrid("instance").focus();
+                    }];
 
-                ColoresIrAConsulta();
-                LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+                    CodigoColoresGlobal = data.StrIdColor;
+                    $rootScope.cargarColores(NuevaColores);
+                    FocoRegistro(data.StrIdColor);
+                    //$("#gridColores").dxDataGrid("instance").refresh();
+                    //$("#gridColores").dxDataGrid("instance").focus();
+
+                    ColoresIrAConsulta();
+                    //LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+                    DevExpress.ui.notify("Registro almacenado con éxito", 'success', 3000);
+
+                }, function (response) {
+                    $('#Colores_StrIdColor').focus();
+                });
             }
-			, function (response) {
-			    $('#Colores_StrIdColor').focus();
-			}
-			);
         }
 
         //Editar
@@ -581,7 +585,8 @@ app.controller('GestionColoresController', function GestionColoresController($sc
                 FocoRegistro(data.StrIdColor);
                 //$("#gridColores").dxDataGrid("instance").refresh();
                 //$("#gridColores").dxDataGrid("instance").focus();
-                LoadSwalBasic('success', 'Notificación', 'Registro actualizado correctamente.', 'btn btn-success', 'Aceptar');
+                //LoadSwalBasic('success', 'Notificación', 'Registro actualizado correctamente.', 'btn btn-success', 'Aceptar');
+                DevExpress.ui.notify("Registro actualizado con éxito", 'success', 3000);
 
                 ColoresIrAConsulta();
             }, function (response) {
