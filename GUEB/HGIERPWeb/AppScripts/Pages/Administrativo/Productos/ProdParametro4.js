@@ -254,11 +254,11 @@ app.controller('GestionProdParametro4Controller', function GestionProdParametro4
                 });
             }
         },
-        onFocusOut: function (data) {
-            if (Proceso == "Nuevo") {
-                MaestroExiste(AlmacenProdParametro4, "StrIdPParametro", "StrDescripcion", data.component._changedValue);
-            }
-        }
+        //onFocusOut: function (data) {
+        //    if (Proceso == "Nuevo") {
+        //        MaestroExiste(AlmacenProdParametro4, "StrIdPParametro", "StrDescripcion", data.component._changedValue);
+        //    }
+        //}
     }).dxValidator({
         validationGroup: ValidarGestionProdParametro4,
         validationRules: [
@@ -381,24 +381,30 @@ app.controller('GestionProdParametro4Controller', function GestionProdParametro4
                 StrDescripcion: Datos_ProdParametro4_StrDescripcion,
             });
 
-            SrvProdParametro4.Guardar(ObjProdParametro4).then(function (data) {
-                data = data.Datos;
-                var NuevaProdParametro4 = [{
-                    StrIdPParametro: data.StrIdPParametro,
-                    StrDescripcion: data.StrDescripcion,
-                }];
+            var existe_pp4 = MaestroExiste(AlmacenProdParametro4, "StrIdPParametro", "StrDescripcion", Datos_ProdParametro4_StrIdPParametro);
 
-                CodigoProdParametro4Global = data.StrIdPParametro;
-                $rootScope.cargarProdParametro4(NuevaProdParametro4);
-                FocoRegistro(data.StrIdPParametro);
-                //$("#gridProdParametro4").dxDataGrid("instance").refresh();
-                //$("#gridProdParametro4").dxDataGrid("instance").focus();
+            if (!existe_pp4) {
+                SrvProdParametro4.Guardar(ObjProdParametro4).then(function (data) {
+                    data = data.Datos;
+                    var NuevaProdParametro4 = [{
+                        StrIdPParametro: data.StrIdPParametro,
+                        StrDescripcion: data.StrDescripcion,
+                    }];
 
-                ProdParametro4IrAConsulta();
-                LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
-            }, function (response) {
-                $('#txtStrIdPParametro').focus();
-            });
+                    CodigoProdParametro4Global = data.StrIdPParametro;
+                    $rootScope.cargarProdParametro4(NuevaProdParametro4);
+                    FocoRegistro(data.StrIdPParametro);
+                    //$("#gridProdParametro4").dxDataGrid("instance").refresh();
+                    //$("#gridProdParametro4").dxDataGrid("instance").focus();
+
+                    ProdParametro4IrAConsulta();
+                    //LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+                    DevExpress.ui.notify("Registro almacenado con éxito", 'success', 3000);
+
+                }, function (response) {
+                    $('#txtStrIdPParametro').focus();
+                });
+            }
         }
 
         //Editar
@@ -428,7 +434,8 @@ app.controller('GestionProdParametro4Controller', function GestionProdParametro4
                 FocoRegistro(data.StrIdPParametro);
                 //$("#gridProdParametro4").dxDataGrid("instance").refresh();
                 //$("#gridProdParametro4").dxDataGrid("instance").focus();
-                LoadSwalBasic('success', 'Notificación', 'Registro actualizado correctamente.', 'btn btn-success', 'Aceptar');
+                //LoadSwalBasic('success', 'Notificación', 'Registro actualizado correctamente.', 'btn btn-success', 'Aceptar');
+                DevExpress.ui.notify("Registro actualizado con éxito", 'success', 3000);
 
                 ProdParametro4IrAConsulta();
             }, function (response) {

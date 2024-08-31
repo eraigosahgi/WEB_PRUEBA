@@ -709,9 +709,9 @@ app.controller('GestionProductosController', function GestionProductosController
         },
         onFocusOut: function (data) {
 
-            if (Proceso == "Nuevo") {
-                MaestroExiste(AlmacenProductos, "StrIdProducto", "StrDescripcion", data.component._changedValue);
-            }
+            //if (Proceso == "Nuevo") {
+            //    MaestroExiste(AlmacenProductos, "StrIdProducto", "StrDescripcion", data.component._changedValue);
+            //}
 
             if (EsCaracterEspecial(data.component._changedValue)) {
                 $("#txtIdProducto").dxTextBox({ value: '' });
@@ -1999,30 +1999,34 @@ app.controller('GestionProductosController', function GestionProductosController
 
             ObjProducto = $rootScope.convertir_producto_a_Servicio();
 
-            SrvProductos.Guardar(ObjProducto).then(function (data) {
+            //var existe_producto = MaestroExiste(AlmacenProductos, "StrIdProducto", "StrDescripcion", Datos_Producto_StrIdProducto);
+            var existe_producto = MaestroExiste_v2(AlmacenProductos, "StrIdProducto", Datos_Producto_StrIdProducto, 'Productos')
+            console.log(Datos_Producto_StrIdProducto)
 
-                NuevoProducto = $rootScope.convertir_producto_a_formulario(data.Datos);
+             if (!existe_producto) {
+                 SrvProductos.Guardar(ObjProducto).then(function (data) {
 
-                CodigoProductoGlobal = data.Datos.IdSeguridad;
-                $rootScope.CargarProducto(NuevoProducto);
-                FocoRegistro(data.Datos.IdSeguridad);
+                     NuevoProducto = $rootScope.convertir_producto_a_formulario(data.Datos);
 
-                //$("#PnlGridProducctos").show();
-                //$("#PnlGestionProducctos").hide();
-                //LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+                     CodigoProductoGlobal = data.Datos.IdSeguridad;
+                     $rootScope.CargarProducto(NuevoProducto);
+                     FocoRegistro(data.Datos.IdSeguridad);
 
-                DevExpress.ui.notify("Registro almacenado correctamente.", 'success', 3000);
+                     //$("#PnlGridProducctos").show();
+                     //$("#PnlGestionProducctos").hide();
+                     //LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
 
-                if ($rootScope.Edicion >= 1) {
-                    $rootScope.editarProducto(data.Datos);
-                } else {
-                    ProductosIrAConsulta();
-                }
+                     DevExpress.ui.notify("Registro almacenado correctamente.", 'success', 3000);
 
-
-            }, function (response) {
-                $('#txtStrIdProducto').focus();
-            });
+                     if ($rootScope.Edicion >= 1) {
+                         $rootScope.editarProducto(data.Datos);
+                     } else {
+                         ProductosIrAConsulta();
+                     }
+                 }, function (response) {
+                     $('#txtStrIdProducto').focus();
+                 });
+             }
         }
         //Editar
         if (Proceso == "Editar") {

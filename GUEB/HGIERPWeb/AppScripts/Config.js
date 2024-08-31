@@ -93,7 +93,7 @@ function MaestroExiste(Almacen, campo_clave, campo_descripcion, nuevo_codigo) {
                 //LoadSwalBasic('error', 'Notificación', "El código '" + nuevo_codigo + "' con descripción '" + item[campo_descripcion] + "' ya existe.", 'btn btn-danger', 'Aceptar');
                 //LoadSwalBasic('error', 'Notificación', "Ya existe un registro con código '" + nuevo_codigo + "' con la descripción '" + item[campo_descripcion] + "'.", 'btn btn-danger', 'Aceptar');
                 registro = true;
-                LoadSwalBasicExist('error', 'Notificación', "Ya existe un registro con código '" + nuevo_codigo.trim() + "'.", 'btn btn-danger', 'Aceptar', campo_clave);
+                LoadSwalBasicExist('warning', 'Notificación', "Ya existe un registro con código '" + nuevo_codigo.trim() + "'.", 'btn btn-warning', 'Aceptar', campo_clave);
 
             });
         });
@@ -122,7 +122,7 @@ function MaestroExiste_v2(Almacen, campo_clave, nuevo_codigo, maestro) {
                 //LoadSwalBasic('error', 'Notificación', "El código '" + nuevo_codigo + "' con descripción '" + item[campo_descripcion] + "' ya existe.", 'btn btn-danger', 'Aceptar');
                 //LoadSwalBasic('error', 'Notificación', "Ya existe un registro con código '" + nuevo_codigo + "' con la descripción '" + item[campo_descripcion] + "'.", 'btn btn-danger', 'Aceptar');
                 registro = true;
-                LoadSwalBasicExist_v2('error', 'Notificación', "Ya existe un registro con código '" + nuevo_codigo.trim() + "'.", 'btn btn-danger', 'Aceptar', campo_clave, maestro);
+                LoadSwalBasicExist_v2('warning', 'Notificación', "Ya existe un registro con código '" + nuevo_codigo.trim() + "'.", 'btn btn-warning', 'Aceptar', campo_clave, maestro);
 
             });
         });

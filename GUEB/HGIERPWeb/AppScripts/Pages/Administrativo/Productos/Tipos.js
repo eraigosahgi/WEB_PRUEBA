@@ -306,11 +306,11 @@ app.controller('GestionTiposController', function GestionTiposController($scope,
 		        });
 		    }
 		}, 
-        onFocusOut: function (data) {
-			if (Proceso == "Nuevo") {
-				MaestroExiste(AlmacenTipos, "StrIdTipo", "StrDescripcion", data.component._changedValue);
-			}
-		}
+        //onFocusOut: function (data) {
+		//	if (Proceso == "Nuevo") {
+		//		MaestroExiste(AlmacenTipos, "StrIdTipo", "StrDescripcion", data.component._changedValue);
+		//	}
+		//}
 	}).dxValidator({
 		validationGroup: ValidarGestionTipos,
 		validationRules: [{
@@ -481,24 +481,30 @@ app.controller('GestionTiposController', function GestionTiposController($scope,
 
 			});
 
-			SrvTipos.Guardar(ObjTipo).then(function (data) {
+			var existe_tipo = MaestroExiste(AlmacenTipos, "StrIdTipo", "StrDescripcion", Datos_Tipo_StrIdTipo);
 
-				var NuevoTipo = [{
-					StrIdTipo: Datos_Tipo_StrIdTipo,
-					StrDescripcion: Datos_Tipo_StrDescripcion,
-					StrConcepto: Datos_Tipo_StrConcepto,
-					StrConceptoAux: Datos_Tipo_StrConcepto
-				}];
+			if (!existe_tipo) {
+			    SrvTipos.Guardar(ObjTipo).then(function (data) {
 
-				CodigoTipoGlobal = data.Datos.StrIdTipo;
-				$rootScope.cargarTipos(NuevoTipo);
-				FocoRegistro(data.Datos.StrIdTipo);
+			        var NuevoTipo = [{
+			            StrIdTipo: Datos_Tipo_StrIdTipo,
+			            StrDescripcion: Datos_Tipo_StrDescripcion,
+			            StrConcepto: Datos_Tipo_StrConcepto,
+			            StrConceptoAux: Datos_Tipo_StrConcepto
+			        }];
 
-				TiposIrAConsulta();
-				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
-			}, function (response) {
-				$('#txtStrIdTipo').focus();
-			});
+			        CodigoTipoGlobal = data.Datos.StrIdTipo;
+			        $rootScope.cargarTipos(NuevoTipo);
+			        FocoRegistro(data.Datos.StrIdTipo);
+
+			        TiposIrAConsulta();
+			        //LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+                    DevExpress.ui.notify("Registro almacenado con éxito", 'success', 3000);
+
+			    }, function (response) {
+			        $('#txtStrIdTipo').focus();
+			    });
+			}
 		}
 
 		//Editar
@@ -531,7 +537,8 @@ app.controller('GestionTiposController', function GestionTiposController($scope,
 				FocoRegistro(data.Datos.StrIdTipo);
 
 				TiposIrAConsulta();
-				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+				//LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+                DevExpress.ui.notify("Registro actualizado con éxito", 'success', 3000);
 			}, function (response) {
 				$('#txtStrIdTipo').focus();
 			});

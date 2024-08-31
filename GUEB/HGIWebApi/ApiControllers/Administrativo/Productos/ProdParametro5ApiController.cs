@@ -67,11 +67,6 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
                 //Respuesta exitosa
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }
-            catch (ExcepcionHgi e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-            }
             catch (Exception e)
             {
                 //Aqui debemos colocar el objeto con el que se va a responder
@@ -131,8 +126,10 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 
                 Ctrl_ProdParametro5 _ProdParametro5 = new Ctrl_ProdParametro5(auth);
 
+                TblProdParametro5.StrIdPParametro = TblProdParametro5.StrIdPParametro.Trim();
+
                 //Guardamos registro
-                TblProdParametro5 TblProdParam2 = _ProdParametro5.Insertar(TblProdParametro5);
+                TblProdParametro5 TblProdParametro = _ProdParametro5.Insertar(TblProdParametro5);
 
                 //Generamos respuesta de la petición
                 var resultado = new
@@ -150,11 +147,6 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
                 };
                 //Respuesta correcta
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
-            }
-            catch (ExcepcionHgi e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
             }
             catch (Exception e)
             {
@@ -197,11 +189,6 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
                 };
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
-            }
-            catch (ExcepcionHgi e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
             }
             catch (Exception e)
             {
@@ -246,13 +233,15 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }
-            catch (ExcepcionHgi e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-            }
             catch (Exception e)
             {
+                if (e.InnerException != null)
+                {
+                    if (e.InnerException.InnerException.Message.Contains("The DELETE statement conflicted with the REFERENCE"))
+                    {
+                        return Request.CreateResponse(HttpStatusCode.InternalServerError, "No se puede eliminar el parametro porque ya se encuentra asociado");
+                    }
+                }
                 //Aqui debemos colocar el objeto con el que se va a responder
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
             }
