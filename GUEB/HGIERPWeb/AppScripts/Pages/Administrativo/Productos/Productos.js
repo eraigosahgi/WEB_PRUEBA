@@ -2079,8 +2079,9 @@ app.controller('GestionProductosController', function GestionProductosController
         $("#Tab_Maestro_Productos_General_link").addClass("active");
         $("#Tab_Maestro_Productos_General_link").click();
 
-        $("#Tab_Maestro_Productos_Presentacion_link").hide();
+        $("#Tab_Maestro_Productos_Presentacion_link").show();
         $("#Tab_Maestro_Productos_Presentacion_link").removeClass("active");
+        $("#gridProductosPresentacion").hide();        
 
         $("#Tab_Maestro_Productos_Control_link").hide();
         $("#Tab_Maestro_Productos_Control_link").removeClass("active");
@@ -3785,6 +3786,7 @@ app.controller('GestionProductosController', function GestionProductosController
 
         $("#Tab_Maestro_Productos_Presentacion_link").show();
         $("#Tab_Maestro_Productos_Presentacion_link").removeClass("active");
+        $("#gridProductosPresentacion").show();  
 
         $("#Tab_Maestro_Productos_Control_link").show();
         $("#Tab_Maestro_Productos_Control_link").removeClass("active");
@@ -3827,6 +3829,8 @@ app.controller('GestionProductosController', function GestionProductosController
         $("#txtMaestroProductos_ImpPlasticos").dxCheckBox({ value: "", disabled: false });
         $("#txtMaestroProductos_Excluido").dxCheckBox({ value: "", disabled: false });
         $("#txtMaestroProductos_ImpPlastico").dxCheckBox({ value: "", disabled: false });
+        $("#txtProductos_IntPeso").dxNumberBox({ value: 0, disabled: false })
+
 
         //Si la Ediciòn es mayor a 1, entonces se toman en cuenta los siguientes campos
         if ($rootScope.Edicion >= 1) {
