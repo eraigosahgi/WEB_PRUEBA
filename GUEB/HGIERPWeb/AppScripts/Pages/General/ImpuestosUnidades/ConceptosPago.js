@@ -334,11 +334,12 @@ app.controller('GestionConceptosPagoController', function GestionConceptosPagoCo
 			        ]
 			    });
 			}
-		}, onFocusOut: function (data) {
-			if (Proceso == "Nuevo") {
-				MaestroExiste(AlmacenConceptosPago, "StrIdConceptoPago", "StrDescripcion", data.component._changedValue);
-			}
-		}
+		},
+		//onFocusOut: function (data) {
+		//	if (Proceso == "Nuevo") {
+		//		MaestroExiste(AlmacenConceptosPago, "StrIdConceptoPago", "StrDescripcion", data.component._changedValue);
+		//	}
+		//}
 	}).dxValidator({
 		validationGroup: ValidarGestionConceptosPago,
 		validationRules: [{
@@ -732,32 +733,38 @@ app.controller('GestionConceptosPagoController', function GestionConceptosPagoCo
 
 			});
 
-			SrvConceptosPago.Guardar(ObjConceptosPago).then(function (data) {
-				var nuevoConceptosPago = [{
-					StrIdConceptoPago: Datos_ConceptoPago_StrIdConceptoPago,
-					StrDescripcion: Datos_ConceptoPago_StrDescripcion,
-					IntTipoConcepto: Datos_ConceptoPago_IntTipoConcepto,
-					StrCuentaNIIF: Datos_ConceptoPago_StrCuentaNIIF,
-					StrCuentaPCGA: Datos_ConceptoPago_StrCuentaPCGA,
-					IntValor: Datos_ConceptoPago_IntValor,
-					IntCartera: Datos_ConceptoPago_IntCartera,
-					IntActualizaValor: Datos_ConceptoPago_IntActualizaValor,
-					IntValidasaldocartera: Datos_ConceptoPago_IntValidasaldocartera,
-					IntOperacion: Datos_ConceptoPago_IntOperacion,
-					IntComision: Datos_ConceptoPago_IntComision,
-					IdSeguridad: Datos_ConceptoPago_IdSeguridad
-				}];
+            var existe_concepto = MaestroExiste(AlmacenConceptosPago, "StrIdConceptoPago", "StrDescripcion", Datos_ConceptoPago_StrIdConceptoPago);
 
-				CodigoConceptosPagoGlobal = data.Datos.StrIdConceptoPago;
-				$rootScope.cargarConceptosPago(nuevoConceptosPago);
-				FocoRegistro(data.Datos.StrIdConceptoPago);
+            if (!existe_concepto) {
+                SrvConceptosPago.Guardar(ObjConceptosPago).then(function (data) {
+                    var nuevoConceptosPago = [{
+                        StrIdConceptoPago: Datos_ConceptoPago_StrIdConceptoPago,
+                        StrDescripcion: Datos_ConceptoPago_StrDescripcion,
+                        IntTipoConcepto: Datos_ConceptoPago_IntTipoConcepto,
+                        StrCuentaNIIF: Datos_ConceptoPago_StrCuentaNIIF,
+                        StrCuentaPCGA: Datos_ConceptoPago_StrCuentaPCGA,
+                        IntValor: Datos_ConceptoPago_IntValor,
+                        IntCartera: Datos_ConceptoPago_IntCartera,
+                        IntActualizaValor: Datos_ConceptoPago_IntActualizaValor,
+                        IntValidasaldocartera: Datos_ConceptoPago_IntValidasaldocartera,
+                        IntOperacion: Datos_ConceptoPago_IntOperacion,
+                        IntComision: Datos_ConceptoPago_IntComision,
+                        IdSeguridad: Datos_ConceptoPago_IdSeguridad
+                    }];
 
-				ConceptosPagoIrAConsulta();
-				$("#PnlGestionConceptosPago").hide();
-				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
-			}, function (response) {
-				$('#txtStrIdConceptoPago').focus();
-			});
+                    CodigoConceptosPagoGlobal = data.Datos.StrIdConceptoPago;
+                    $rootScope.cargarConceptosPago(nuevoConceptosPago);
+                    FocoRegistro(data.Datos.StrIdConceptoPago);
+
+                    ConceptosPagoIrAConsulta();
+                    $("#PnlGestionConceptosPago").hide();
+                    //LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+                    DevExpress.ui.notify("Registro almacenado con éxito", 'success', 3000);
+
+                }, function (response) {
+                    $('#txtStrIdConceptoPago').focus();
+                });
+            }
 		}
 		//Editar
 		if (Proceso == "Editar") {
@@ -806,7 +813,9 @@ app.controller('GestionConceptosPagoController', function GestionConceptosPagoCo
 
 				ConceptosPagoIrAConsulta();
 				$("#PnlGestionConceptosPago").hide();
-				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+				//LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+                DevExpress.ui.notify("Registro actualizado con éxito", 'success', 3000);
+
 			}, function (response) {
 				$('#txtStrIdConceptoPago').focus();
 			});

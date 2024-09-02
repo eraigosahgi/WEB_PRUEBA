@@ -263,11 +263,12 @@ app.controller('GestionTarifasIvaController', function GestionTarifasIvaControll
 		            ]
 		        });
 		    }
-		}, onFocusOut: function (data) {
-			if (Proceso == "Nuevo") {
-				MaestroExiste(AlmacenTarifasIva, "IntIdIva", "StrDescripcion", data.component._changedValue);
-			}
-		}
+		},
+		//onFocusOut: function (data) {
+		//	if (Proceso == "Nuevo") {
+		//		MaestroExiste(AlmacenTarifasIva, "IntIdIva", "StrDescripcion", data.component._changedValue);
+		//	}
+		//}
 	}).dxValidator({
 		validationGroup: ValidarGestionTarifasIva,
 		validationRules: [{
@@ -420,24 +421,29 @@ app.controller('GestionTarifasIvaController', function GestionTarifasIvaControll
 				intValor2: Datos_TarifaIva_intValor2
 			});
 
-			SrvTarifasIva.Guardar(ObjTarifasIva).then(function (data) {
-				data = data.Datos;
-				var NuevaTarifaIva = [{
-					IntIdIva: data.IntIdIva,
-					StrDescripcion: data.StrDescripcion,
-					intValor: data.intValor,
-					intValor2: data.intValor2,
-				}];
-				CodigoTarifaIvaGlobal = data.IntIdIva;
-				$rootScope.cargarTarifasIva(NuevaTarifaIva);
-				FocoRegistro(data.IntIdIva);
-				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+            var existe_tarifaiva = MaestroExiste(AlmacenTarifasIva, "IntIdIva", "StrDescripcion", Datos_TarifaIva_IntIdIva);
 
-				//Cierro la vista modal
-				TarifasIvaIrAConsulta();
-			}, function (response) {
-				$('#txtIntIdIva').focus();
-			});
+            if (!existe_tarifaiva) {
+                SrvTarifasIva.Guardar(ObjTarifasIva).then(function (data) {
+                    data = data.Datos;
+                    var NuevaTarifaIva = [{
+                        IntIdIva: data.IntIdIva,
+                        StrDescripcion: data.StrDescripcion,
+                        intValor: data.intValor,
+                        intValor2: data.intValor2,
+                    }];
+                    CodigoTarifaIvaGlobal = data.IntIdIva;
+                    $rootScope.cargarTarifasIva(NuevaTarifaIva);
+                    FocoRegistro(data.IntIdIva);
+                    //LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+                    DevExpress.ui.notify("Registro almacenado con éxito", 'success', 3000);
+
+                    //Cierro la vista modal
+                    TarifasIvaIrAConsulta();
+                }, function (response) {
+                    $('#txtIntIdIva').focus();
+                });
+            }
 		}
 		//Editar
 		if (Proceso == "Editar") {
@@ -479,7 +485,9 @@ app.controller('GestionTarifasIvaController', function GestionTarifasIvaControll
 				CodigoTarifaIvaGlobal = data.IntIdIva;
 				limpiarTarifaIva();
 				FocoRegistro(data.IntIdIva);
-				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');			
+			    //LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+				DevExpress.ui.notify("Registro actualizado con éxito", 'success', 3000);
+
 				TarifasIvaIrAConsulta();
 			}, function (response) {
 				$('#txtIntIdIva').focus();

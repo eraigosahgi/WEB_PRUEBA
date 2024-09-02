@@ -98,11 +98,6 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
 			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
 			catch (Exception e)
 			{
 				//Aqui debemos colocar el objeto con el que se va a responder
@@ -204,8 +199,10 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
 
 				HGICtrlGeneral.ImpuestosUnidades.Ctrl_ConceptosPago _objeto = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_ConceptosPago(auth);
 
-				//Guardamos registro
-				TblConceptosPago datos = _objeto.Insertar(TblConceptosPago);
+                TblConceptosPago.StrIdConceptoPago = TblConceptosPago.StrIdConceptoPago.Trim();
+
+                //Guardamos registro
+                TblConceptosPago datos = _objeto.Insertar(TblConceptosPago);
 
 				//Generamos respuesta de la petición
 				var resultado = new
@@ -234,11 +231,6 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
 				};
 				//Respuesta correcta
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
 			}
 			catch (Exception e)
 			{
@@ -289,11 +281,6 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
 				};
 
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
 			}
 			catch (Exception e)
 			{
@@ -347,15 +334,18 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
 
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
 			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
 			catch (Exception e)
 			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+                if (e.InnerException != null)
+                {
+                    if (e.InnerException.InnerException.Message.Contains("The DELETE statement conflicted with the REFERENCE"))
+                    {
+                        return Request.CreateResponse(HttpStatusCode.InternalServerError, "No se puede eliminar el concepto de pago porque ya se encuentra asociado");
+                    }
+                }
+
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
 
 		}

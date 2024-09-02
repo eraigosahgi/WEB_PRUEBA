@@ -396,7 +396,7 @@ app.controller('PlanContableGestionController', function PlanContableGestionCont
 					}
 				}
 
-				MaestroExiste(AlmacenPlanContable, "IdCuenta", "Descripcion", data.component._changedValue);
+				//MaestroExiste(AlmacenPlanContable, "IdCuenta", "Descripcion", data.component._changedValue);
 			}
 		}
 	}).dxValidator({
@@ -623,36 +623,42 @@ app.controller('PlanContableGestionController', function PlanContableGestionCont
 				Modo: modo_contable
 			});
 
-			SrvPlanContable.Guardar(ObjPlanContable).then(function (data) {
-				data = data.Datos;
-				var NuevaCuenta = [{
-					IdCuenta: data.IdCuenta,
-					Descripcion: data.Descripcion,
-					Tercero: data.Tercero,
-					Referencia: data.DocRef,
-					Base: data.Base,
-					Porcentaje: data.Porcentaje,
-					SaldoTercero: data.SaldoTercero,
-					SaldoRef: data.SaldoDocRef,
-					CuentaEQ: data.CuentaEQ,
-					Estado: Datos_CuentaActiva,
-					Modo: modo_contable
-				}];
-				//CodigoCuentaGlobal = data.IdCuenta;
-				//$rootScope.cargarCuenta(NuevaCuenta);
+			var existe_plancontable = MaestroExiste(AlmacenPlanContable, "IdCuenta", "Descripcion", Datos_IdCuenta.toString());
 
-				$rootScope.obtenerPlanContable();
-				FocoRegistro(data.IdCuenta);
+			if (!existe_plancontable) {
+			    SrvPlanContable.Guardar(ObjPlanContable).then(function (data) {
+			        data = data.Datos;
+			        var NuevaCuenta = [{
+			            IdCuenta: data.IdCuenta,
+			            Descripcion: data.Descripcion,
+			            Tercero: data.Tercero,
+			            Referencia: data.DocRef,
+			            Base: data.Base,
+			            Porcentaje: data.Porcentaje,
+			            SaldoTercero: data.SaldoTercero,
+			            SaldoRef: data.SaldoDocRef,
+			            CuentaEQ: data.CuentaEQ,
+			            Estado: Datos_CuentaActiva,
+			            Modo: modo_contable
+			        }];
+			        //CodigoCuentaGlobal = data.IdCuenta;
+			        //$rootScope.cargarCuenta(NuevaCuenta);
 
-				$("#gridPlanContable").dxDataGrid("instance").refresh();
-				$("#gridPlanContable").dxDataGrid("instance").focus();
-				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+			        $rootScope.obtenerPlanContable();
+			        FocoRegistro(data.IdCuenta);
 
-				PlanContableIrAConsulta();
-				limpiarCuenta();
-			}, function (response) {
-				$('#TxtPlanContable_Codigo_Cursor').focus();
-			});
+			        $("#gridPlanContable").dxDataGrid("instance").refresh();
+			        $("#gridPlanContable").dxDataGrid("instance").focus();
+			        //LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+			        DevExpress.ui.notify("Registro almacenado con éxito", 'success', 3000);
+
+
+			        PlanContableIrAConsulta();
+			        limpiarCuenta();
+			    }, function (response) {
+			        $('#TxtPlanContable_Codigo_Cursor').focus();
+			    });
+			}
 		}
 		//Editar
 		if (Proceso == "Editar") {
@@ -713,7 +719,9 @@ app.controller('PlanContableGestionController', function PlanContableGestionCont
 
 				$("#gridPlanContable").dxDataGrid("instance").refresh();
 				$("#gridPlanContable").dxDataGrid("instance").focus();
-				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+			    //LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+				DevExpress.ui.notify("Registro actualizado con éxito", 'success', 3000);
+
 
 				PlanContableIrAConsulta();
 				limpiarCuenta();

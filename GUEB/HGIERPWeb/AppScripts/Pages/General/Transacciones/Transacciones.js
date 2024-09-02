@@ -1486,11 +1486,11 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                 });
             }
         },
-        onFocusOut: function (data) {
-            if (Proceso == "Nuevo") {
-                MaestroExiste(AlmacenTransacciones, "IntIdTransaccion", "StrDescripcion", data.component._changedValue);
-            }
-        }
+        //onFocusOut: function (data) {
+        //    if (Proceso == "Nuevo") {
+        //        MaestroExiste(AlmacenTransacciones, "IntIdTransaccion", "StrDescripcion", data.component._changedValue);
+        //    }
+        //}
     }).dxValidator({
         validationGroup: GrupoValidarTransaccionGestion,
         validationRules: [{
@@ -4888,26 +4888,30 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 
             });
 
-            SrvTransacciones.Guardar(ObjTransacciones).then(function (data) {
-                //var NuevaTransaccion = [];
+            var existe_trx = MaestroExiste(AlmacenTransacciones, "IntIdTransaccion", "StrDescripcion", Datos_Codigo);
 
-                //NuevaTransaccion.push(ContruirObjeto(data));
+            if (!existe_trx) {
+                SrvTransacciones.Guardar(ObjTransacciones).then(function (data) {
+                    //var NuevaTransaccion = [];
 
-                //CodigoTransaccionGlobal = data.IntIdTransaccion;
-                //$rootScope.cargarTransacciones(NuevaTransaccion);
+                    //NuevaTransaccion.push(ContruirObjeto(data));
 
-                $rootScope.obtenerTransacciones();
-                FocoRegistro(data.IntIdTransaccion);
+                    //CodigoTransaccionGlobal = data.IntIdTransaccion;
+                    //$rootScope.cargarTransacciones(NuevaTransaccion);
 
-                $("#gridTransacciones").dxDataGrid("instance").refresh();
-                $("#gridTransacciones").dxDataGrid("instance").focus();
+                    $rootScope.obtenerTransacciones();
+                    FocoRegistro(data.IntIdTransaccion);
 
-                TransaccionesIrAConsulta();
-                limpiarImpuesto();
-                LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
-            }, function (response) {
-                $('#txtIntIdTransaccion').focus();
-            });
+                    $("#gridTransacciones").dxDataGrid("instance").refresh();
+                    $("#gridTransacciones").dxDataGrid("instance").focus();
+
+                    TransaccionesIrAConsulta();
+                    limpiarImpuesto();
+                    LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+                }, function (response) {
+                    $('#txtIntIdTransaccion').focus();
+                });
+            }
         }
 
         //Editar

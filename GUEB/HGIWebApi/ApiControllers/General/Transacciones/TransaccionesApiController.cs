@@ -1600,6 +1600,8 @@ namespace HGIWebApi.ApiControllers
 
                 HGICtrlGeneral.Configuracion.Ctrl_Transacciones _transaccion = new HGICtrlGeneral.Configuracion.Ctrl_Transacciones(auth);
 
+                TblTransaccion.IntIdTransaccion = TblTransaccion.IntIdTransaccion.Trim();
+
                 //Guardamos registro
                 TblTransacciones transaccion = _transaccion.Insertar(TblTransaccion);
 
@@ -2567,6 +2569,14 @@ namespace HGIWebApi.ApiControllers
             }
             catch (Exception e)
             {
+                if (e.InnerException != null)
+                {
+                    if (e.InnerException.InnerException.Message.Contains("The DELETE statement conflicted with the REFERENCE"))
+                    {
+                        return Request.CreateResponse(HttpStatusCode.InternalServerError, "No se puede eliminar la transacción porque ya se encuentra asociada");
+                    }
+                }
+
                 //Aqui debemos colocar el objeto con el que se va a responder
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
             }

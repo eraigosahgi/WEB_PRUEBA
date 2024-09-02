@@ -358,11 +358,12 @@ app.controller('GestionBancosController', function GestionBancosController($scop
                     ]
                 });
             }
-        }, onFocusOut: function (data) {
-            if (Proceso == "Nuevo") {
-                MaestroExiste(AlmacenBancos, "StrIdBanco", "StrDescripcion", data.component._changedValue);
-            }
-        }
+        },
+        //onFocusOut: function (data) {
+        //    if (Proceso == "Nuevo") {
+        //        MaestroExiste(AlmacenBancos, "StrIdBanco", "StrDescripcion", data.component._changedValue);
+        //    }
+        //}
     }).dxValidator({
         validationGroup: ValidarGestionBancos,
         validationRules: [{
@@ -859,33 +860,39 @@ app.controller('GestionBancosController', function GestionBancosController($scop
                 IdSeguridad: Datos_Bancos_IdSeguridad
             });
 
-            SrvBancos.Guardar(ObjBancos).then(function (data) {
-                var nuevoBancos = [{
-                    StrIdBanco: data.Datos.StrIdBanco,
-                    StrDescripcion: data.Datos.StrDescripcion,
-                    StrCuentaNIIF: data.Datos.StrCuentaNIIF,
-                    StrCuentaPCGA: data.Datos.StrCuentaPCGA,
-                    StrNumCuenta: data.Datos.StrNumCuenta,
-                    StrCCosto: data.Datos.StrCCosto,
-                    IntConsecutivo: data.Datos.IntConsecutivo,
-                    IntIncrementa: data.Datos.IntIncrementa,
-                    IntConsElectronica: data.Datos.IntConsElectronica,
-                    StrEntidad: data.Datos.StrEntidad,
-                    IntAch: data.Datos.IntAch,
-                    IntTipoCuenta: data.Datos.IntTipoCuenta,
-                    StrTercero: data.Datos.StrTercero,
-                    IdSeguridad: CodigoBancosGlobal
-                }];
+            var existe_banco = MaestroExiste(AlmacenBancos, "StrIdBanco", "StrDescripcion", Datos_Bancos_StrIdBanco);
 
-                CodigoBancosGlobal = data.Datos.StrIdBanco;
-                $rootScope.cargarBancos(nuevoBancos);
-                FocoRegistro(data.Datos.StrIdBanco);
+            if (!existe_banco) {
+                SrvBancos.Guardar(ObjBancos).then(function (data) {
+                    var nuevoBancos = [{
+                        StrIdBanco: data.Datos.StrIdBanco,
+                        StrDescripcion: data.Datos.StrDescripcion,
+                        StrCuentaNIIF: data.Datos.StrCuentaNIIF,
+                        StrCuentaPCGA: data.Datos.StrCuentaPCGA,
+                        StrNumCuenta: data.Datos.StrNumCuenta,
+                        StrCCosto: data.Datos.StrCCosto,
+                        IntConsecutivo: data.Datos.IntConsecutivo,
+                        IntIncrementa: data.Datos.IntIncrementa,
+                        IntConsElectronica: data.Datos.IntConsElectronica,
+                        StrEntidad: data.Datos.StrEntidad,
+                        IntAch: data.Datos.IntAch,
+                        IntTipoCuenta: data.Datos.IntTipoCuenta,
+                        StrTercero: data.Datos.StrTercero,
+                        IdSeguridad: CodigoBancosGlobal
+                    }];
 
-                BancosIrAConsulta();
-                LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
-            }, function (response) {
-                $('#txtBancos_Codigo').focus();
-            });
+                    CodigoBancosGlobal = data.Datos.StrIdBanco;
+                    $rootScope.cargarBancos(nuevoBancos);
+                    FocoRegistro(data.Datos.StrIdBanco);
+
+                    BancosIrAConsulta();
+                    //LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+                    DevExpress.ui.notify("Registro almacenado con éxito", 'success', 3000);
+
+                }, function (response) {
+                    $('#txtBancos_Codigo').focus();
+                });
+            }
         }
         //Editar
         if (Proceso == "Editar") {
@@ -973,7 +980,9 @@ app.controller('GestionBancosController', function GestionBancosController($scop
                 FocoRegistro(data.Datos.StrIdBanco);
 
                 BancosIrAConsulta();
-                LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+                //LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+                DevExpress.ui.notify("Registro actualizado con éxito", 'success', 3000);
+
             }, function (response) {
                 $('#txtBancos_Codigo').focus();
             });

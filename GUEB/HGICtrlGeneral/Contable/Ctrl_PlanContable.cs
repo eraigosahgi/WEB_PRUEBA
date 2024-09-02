@@ -334,9 +334,9 @@ namespace HGICtrlGeneral.Contable
 			{
 				if (genera_excepcion == true)
 				{
-					ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, e.Message);
-				}
-				else
+                    throw new ApplicationException(e.Message, e.InnerException);
+                }
+                else
 				{
 					return false;
 				}
@@ -385,15 +385,10 @@ namespace HGICtrlGeneral.Contable
 			}
 			catch (Exception e)
 			{
-				string mensaje_adicional = string.Format("Se presentó inconsistencia convirtiendo el Plan contable. Detalle {0}", e.Message);
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
 
-				if (objeto != null)
-					mensaje_adicional = string.Format("Se presentó inconsistencia convirtiendo el Plan contable. Detalle con la cuenta {0} - {1}", objeto.IdCuenta, e.Message);
-
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
-			}
-
-			return objeto;
+            return objeto;
 		}
 
 		/// <summary>
@@ -446,15 +441,10 @@ namespace HGICtrlGeneral.Contable
 			}
 			catch (Exception e)
 			{
-				string mensaje_adicional = string.Format("Se presentó inconsistencia convirtiendo el Plan contable. Detalle {0}", e.Message);
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
 
-				if (objeto != null)
-					mensaje_adicional = string.Format("Se presentó inconsistencia convirtiendo el Plan contable. Detalle con la cuenta {0} - {1}", objeto.StrIdCuenta, e.Message);
-
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
-			}
-
-			return objeto;
+            return objeto;
 		}
 
 		/// <summary>
@@ -498,15 +488,10 @@ namespace HGICtrlGeneral.Contable
 			}
 			catch (Exception e)
 			{
-				string mensaje_adicional = string.Empty;
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
 
-				if (objeto != null)
-					mensaje_adicional = string.Format("Código '{0}'", objeto.IdCuenta);
-
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
-			}
-
-			return objeto_retorno;
+            return objeto_retorno;
 		}
 
 		/// <summary>
@@ -545,15 +530,10 @@ namespace HGICtrlGeneral.Contable
 			}
 			catch (Exception e)
 			{
-				string mensaje_adicional = string.Empty;
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
 
-				if (objeto != null)
-					mensaje_adicional = string.Format("Código '{0}'", objeto.IdCuenta);
-
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
-			}
-
-			return objeto_retorno;
+            return objeto_retorno;
 		}
 
 		/// <summary>
@@ -613,15 +593,10 @@ namespace HGICtrlGeneral.Contable
 			}
 			catch (Exception e)
 			{
-				string mensaje_adicional = string.Empty;
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
 
-				if (objeto != null)
-					mensaje_adicional = string.Format("Código '{0}'", objeto.IdCuenta);
-
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
-			}
-
-			return objeto_retorno;
+            return objeto_retorno;
 		}
 
 

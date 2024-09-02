@@ -291,11 +291,12 @@ app.controller('GestionTarifasCreeController', function GestionTarifasCreeContro
 		            ]
 		        });
 		    }
-		}, onFocusOut: function (data) {
-			if (Proceso == "Nuevo") {
-				MaestroExiste(AlmacenTarifasCree, "IntIdTarifaCree", "StrDescripcion", data.component._changedValue);
-			}
-		}
+		},
+		//onFocusOut: function (data) {
+		//	if (Proceso == "Nuevo") {
+		//		MaestroExiste(AlmacenTarifasCree, "IntIdTarifaCree", "StrDescripcion", data.component._changedValue);
+		//	}
+		//}
 	}).dxValidator({
 		validationGroup: ValidarGestionTarifasCree,
 		validationRules: [{
@@ -467,25 +468,31 @@ app.controller('GestionTarifasCreeController', function GestionTarifasCreeContro
 				IdSeguridad: Datos_TarifaCree_IdSeguridad
 			});
 
-			SrvTarifasCree.Guardar(ObjTarifasCree).then(function (data) {
+            var existe_tarifacree = MaestroExiste(AlmacenTarifasCree, "IntIdTarifaCree", "StrDescripcion", Datos_TarifaCree_IntIdTarifaCree.toString());
 
-				var nuevoTarifaCree = [{
-					IntIdTarifaCree: Datos_TarifaCree_IntIdTarifaCree,
-					StrDescripcion: Datos_TarifaCree_StrDescripcion,
-					IntPorTar: Datos_TarifaCree_IntPorTar,
-					IdSeguridad: Datos_TarifaCree_IdSeguridad
+            if (!existe_tarifacree) {
+                SrvTarifasCree.Guardar(ObjTarifasCree).then(function (data) {
 
-				}];
+                    var nuevoTarifaCree = [{
+                        IntIdTarifaCree: Datos_TarifaCree_IntIdTarifaCree,
+                        StrDescripcion: Datos_TarifaCree_StrDescripcion,
+                        IntPorTar: Datos_TarifaCree_IntPorTar,
+                        IdSeguridad: Datos_TarifaCree_IdSeguridad
 
-				CodigoTarifasCreeGlobal = data.Datos.IntIdTarifaCree;
-				$rootScope.cargarTarifasCree(nuevoTarifaCree);
-				FocoRegistro(data.Datos.IntIdTarifaCree);
+                    }];
 
-				TarifasCreeIrAConsulta();
-				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
-			}, function (response) {
-				$('#txtTarifaCree_Id').focus();
-			});
+                    CodigoTarifasCreeGlobal = data.Datos.IntIdTarifaCree;
+                    $rootScope.cargarTarifasCree(nuevoTarifaCree);
+                    FocoRegistro(data.Datos.IntIdTarifaCree);
+
+                    TarifasCreeIrAConsulta();
+                    //LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+                    DevExpress.ui.notify("Registro almacenado con éxito", 'success', 3000);
+
+                }, function (response) {
+                    $('#txtTarifaCree_Id').focus();
+                });
+            }
 		}
 		//Editar
 		if (Proceso == "Editar") {
@@ -517,7 +524,9 @@ app.controller('GestionTarifasCreeController', function GestionTarifasCreeContro
 				FocoRegistro(data.Datos.IntIdTarifaCree);
 
 				TarifasCreeIrAConsulta();
-				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+			    //LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+				DevExpress.ui.notify("Registro actualizado con éxito", 'success', 3000);
+
 			}, function (response) {
 				$('#txtTarifaCree_Id').focus();
 			});

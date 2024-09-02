@@ -86,11 +86,6 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
 			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
 			catch (Exception e)
 			{
 				//Aqui debemos colocar el objeto con el que se va a responder
@@ -191,11 +186,6 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
 			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
 			catch (Exception e)
 			{
 				//Aqui debemos colocar el objeto con el que se va a responder
@@ -220,8 +210,10 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
 
 				HGICtrlGeneral.ImpuestosUnidades.Ctrl_TarifasImpto1 _objeto = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_TarifasImpto1(auth);
 
-				//Guardamos registro
-				TblImpuesto1 datos = _objeto.Insertar(objeto);
+                objeto.IntIdCodigo = objeto.IntIdCodigo.Trim();
+
+                //Guardamos registro
+                TblImpuesto1 datos = _objeto.Insertar(objeto);
 
 				//Generamos respuesta de la petición
 				var resultado = new
@@ -239,11 +231,6 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
 
 				//Respuesta correcta
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
 			}
 			catch (Exception e)
 			{
@@ -282,11 +269,6 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
 				};
 
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
 			}
 			catch (Exception e)
 			{
@@ -329,15 +311,17 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
 
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
 			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
 			catch (Exception e)
 			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+                if (e.InnerException != null)
+                {
+                    if (e.InnerException.InnerException.Message.Contains("The DELETE statement conflicted with the REFERENCE"))
+                    {
+                        return Request.CreateResponse(HttpStatusCode.InternalServerError, "No se puede eliminar la tarifa de impuesto porque ya se encuentra asociada");
+                    }
+                }
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
 
 		}

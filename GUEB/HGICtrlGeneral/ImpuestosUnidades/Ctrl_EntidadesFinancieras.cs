@@ -105,12 +105,7 @@ namespace HGICtrlGeneral.ImpuestosUnidades
             }
             catch (Exception e)
             {
-                string mensaje_adicional = string.Empty;
-
-                if (objeto != null)
-                    mensaje_adicional = string.Format("Código '{0}'", objeto.StrIdEntidad);
-
-                ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+                throw new ApplicationException(e.Message, e.InnerException);
             }
 
             return objeto_retorno;
@@ -157,12 +152,7 @@ namespace HGICtrlGeneral.ImpuestosUnidades
             }
             catch (Exception e)
             {
-                string mensaje_adicional = string.Empty;
-
-                if (objeto != null)
-                    mensaje_adicional = string.Format("Código '{0}'", objeto.StrIdEntidad);
-
-                ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+                throw new ApplicationException(e.Message, e.InnerException);
             }
 
             return objeto_retorno;
@@ -189,12 +179,7 @@ namespace HGICtrlGeneral.ImpuestosUnidades
             }
             catch (Exception e)
             {
-                string mensaje_adicional = string.Empty;
-
-                if (objeto != null)
-                    mensaje_adicional = string.Format("Código '{0}'", objeto.StrIdEntidad);
-
-                ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+                throw new ApplicationException(e.Message, e.InnerException);
             }
 
             return objeto_retorno;

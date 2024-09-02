@@ -281,11 +281,12 @@ app.controller('GestionTarifasRetencionesController', function GestionTarifasRet
 		            ]
 		        });
 		    }
-		}, onFocusOut: function (data) {
-			if (Proceso == "Nuevo") {
-				MaestroExiste(AlmacenTarifasRetenciones, "IntIdRetencion", "StrDescripcion", data.component._changedValue);
-			}
-		}
+		},
+		//onFocusOut: function (data) {
+		//	if (Proceso == "Nuevo") {
+		//		MaestroExiste(AlmacenTarifasRetenciones, "IntIdRetencion", "StrDescripcion", data.component._changedValue);
+		//	}
+		//}
 	}).dxValidator({
 		validationGroup: ValidarGestionTarifasRetenciones,
 		validationRules: [{
@@ -493,27 +494,33 @@ app.controller('GestionTarifasRetencionesController', function GestionTarifasRet
 				IntPorcentajeIca: Datos_TarifaRetencion_IntPorcentajeIca,
 			});
 
-			SrvTarifasRetenciones.Guardar(ObjTarifasRetenciones).then(function (data) {
-				data = data.Datos;
-				var NuevaTarifasRetencion = [{
-					IntIdRetencion: data.IntIdRetencion,
-					StrDescripcion: data.StrDescripcion,
-					IntBase: data.IntBase,
-					IntPorcentajePn: data.IntPorcentajePn,
-					IntPorcentaje: data.IntPorcentaje,
-					IntBaseIca: data.IntBaseIca,
-					IntPorcentajeIca: data.IntPorcentajeIca,
-				}];
+			var existe_tarifarete = MaestroExiste(AlmacenTarifasRetenciones, "IntIdRetencion", "StrDescripcion", Datos_TarifaRetencion_IntIdRetencion);
 
-				CodigoTarifasRetencionGlobal = data.IntIdRetencion;
-				$rootScope.cargarTarifasRetenciones(NuevaTarifasRetencion);
-				FocoRegistro(data.IntIdRetencion);
-				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+			if (!existe_tarifarete) {
+			    SrvTarifasRetenciones.Guardar(ObjTarifasRetenciones).then(function (data) {
+			        data = data.Datos;
+			        var NuevaTarifasRetencion = [{
+			            IntIdRetencion: data.IntIdRetencion,
+			            StrDescripcion: data.StrDescripcion,
+			            IntBase: data.IntBase,
+			            IntPorcentajePn: data.IntPorcentajePn,
+			            IntPorcentaje: data.IntPorcentaje,
+			            IntBaseIca: data.IntBaseIca,
+			            IntPorcentajeIca: data.IntPorcentajeIca,
+			        }];
 
-				TarifasRetencionesIrAConsulta();
-			}, function (response) {
-				$('#txtIntIdRetencion').focus();
-			});
+			        CodigoTarifasRetencionGlobal = data.IntIdRetencion;
+			        $rootScope.cargarTarifasRetenciones(NuevaTarifasRetencion);
+			        FocoRegistro(data.IntIdRetencion);
+			        //LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+                    DevExpress.ui.notify("Registro almacenado con éxito", 'success', 3000);
+
+
+			        TarifasRetencionesIrAConsulta();
+			    }, function (response) {
+			        $('#txtIntIdRetencion').focus();
+			    });
+			}
 		}
 		//Editar
 		if (Proceso == "Editar") {
@@ -562,7 +569,9 @@ app.controller('GestionTarifasRetencionesController', function GestionTarifasRet
 				limpiarTarifasRetencion();
 				FocoRegistro(data.IntIdRetencion);
 
-				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+				//LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+                DevExpress.ui.notify("Registro actualizado con éxito", 'success', 3000);
+
 				TarifasRetencionesIrAConsulta();
 			}, function (response) {
 				$('#txtIntIdRetencion').focus();

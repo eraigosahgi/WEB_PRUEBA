@@ -77,15 +77,10 @@ namespace HGICtrlGeneral.Contable
 			}
 			catch (Exception e)
 			{
-				string mensaje_adicional = string.Empty;
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
 
-				if (objeto != null)
-					mensaje_adicional = string.Format("Código '{0}'", objeto.StrIdCuenta);
-
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
-			}
-
-			return objeto_retorno;
+            return objeto_retorno;
 		}
 
 		/// <summary>
@@ -106,15 +101,10 @@ namespace HGICtrlGeneral.Contable
 			}
 			catch (Exception e)
 			{
-				string mensaje_adicional = string.Empty;
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
 
-				if (objeto != null)
-					mensaje_adicional = string.Format("Código '{0}'", objeto.StrIdCuenta);
-
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
-			}
-
-			return objeto_retorno;
+            return objeto_retorno;
 		}
 
 		/// <summary>

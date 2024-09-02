@@ -574,26 +574,31 @@ app.controller('GestionMonedasController', function GestionMonedasController($sc
                 StrCodigoMonedaIso: txt_hgi_MonedasISO
             });
 
-            SrvMonedas.Guardar(ObjMonedas).then(function (data) {
-                data = data.Datos;
-                var NuevaMoneda = [{
-                    StrIdMoneda: data.StrIdMoneda,
-                    StrDescripcion: data.StrDescripcion,
-                    StrCodigoMonedaIso: data.StrCodigoMonedaIso,
-                }];
-                CodigoMonedaGlobal = data.StrIdMoneda;
-                $rootScope.cargarMonedas(NuevaMoneda);
-                FocoRegistro(data.StrIdMoneda);
+            var existe_moneda = MaestroExiste(AlmacenMonedas, "StrIdMoneda", "StrDescripcion", Datos_Moneda_StrIdMoneda);
 
-                DevExpress.ui.notify("Registro almacenado correctamente.", 'success', 3000);
-                if ($rootScope.Edicion > 1) {
-                    $rootScope.editarMoneda(data);
-                } else {
-                    MonedasIrAConsulta();
-                }
-            }, function (response) {
-                $('#txtStrIdMoneda').focus();
-            });
+            if (!existe_moneda) {
+                SrvMonedas.Guardar(ObjMonedas).then(function (data) {
+                    data = data.Datos;
+                    var NuevaMoneda = [{
+                        StrIdMoneda: data.StrIdMoneda,
+                        StrDescripcion: data.StrDescripcion,
+                        StrCodigoMonedaIso: data.StrCodigoMonedaIso,
+                    }];
+                    CodigoMonedaGlobal = data.StrIdMoneda;
+                    $rootScope.cargarMonedas(NuevaMoneda);
+                    FocoRegistro(data.StrIdMoneda);
+
+                    DevExpress.ui.notify("Registro almacenado con éxito", 'success', 3000);
+
+                    if ($rootScope.Edicion > 1) {
+                        $rootScope.editarMoneda(data);
+                    } else {
+                        MonedasIrAConsulta();
+                    }
+                }, function (response) {
+                    $('#txtStrIdMoneda').focus();
+                });
+            }
         }
         //Editar
         if (Proceso == "Editar") {
@@ -634,7 +639,7 @@ app.controller('GestionMonedasController', function GestionMonedasController($sc
                 limpiarMoneda();
                 FocoRegistro(data.StrIdMoneda);
 
-                DevExpress.ui.notify("Registro almacenado correctamente.", 'success', 3000);
+                DevExpress.ui.notify("Registro actualizado con éxito", 'success', 3000);
                 MonedasIrAConsulta();
             }, function (response) {
                 $('#txtStrIdMoneda').focus();

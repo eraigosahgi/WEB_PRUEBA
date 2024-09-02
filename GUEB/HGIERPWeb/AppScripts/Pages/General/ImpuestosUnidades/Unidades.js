@@ -210,12 +210,12 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
 		accessKey: "StrIdUnidad",
 		onValueChanged: function (data) {
 			Datos_Unidad_StrIdUnidad = data.value;
-		}, onFocusOut: function (data) {
-
-			if (Proceso == "Nuevo") {
-				MaestroExiste(AlmacenUnidades, "StrIdUnidad", "StrDescripcion", data.component._changedValue);
-			}
-		}
+		},
+		//onFocusOut: function (data) {
+		//	if (Proceso == "Nuevo") {
+		//		MaestroExiste(AlmacenUnidades, "StrIdUnidad", "StrDescripcion", data.component._changedValue);
+		//	}
+		//}
 	}).dxValidator({
 		validationGroup: ValidarGestionUnidades,
 		validationRules: [{
@@ -292,22 +292,28 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
 				StrCodigoDIAN: txt_hgi_UnidadCodigoDIAN
 			});
 
-			SrvUnidades.Guardar(ObjUnidades).then(function (data) {
-				data = data.Datos;
-				var NuevaUnidad = [{
-					StrIdUnidad: data.StrIdUnidad,
-					StrDescripcion: data.StrDescripcion,
-					StrCodigoDIAN: data.StrCodigoDIAN,
-				}];
-				CodigoUnidadGlobal = data.StrIdUnidad;
-				$rootScope.cargarUnidades(NuevaUnidad);
-				FocoRegistro(data.StrIdUnidad);
+            var existe_unidad = MaestroExiste(AlmacenUnidades, "StrIdUnidad", "StrDescripcion", Datos_Unidad_StrIdUnidad);
 
-				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
-				UnidadesIrAConsulta();
-			}, function (response) {
-				$('#txtStrIdUnidad').focus();
-			});
+            if (!existe_unidad) {
+                SrvUnidades.Guardar(ObjUnidades).then(function (data) {
+                    data = data.Datos;
+                    var NuevaUnidad = [{
+                        StrIdUnidad: data.StrIdUnidad,
+                        StrDescripcion: data.StrDescripcion,
+                        StrCodigoDIAN: data.StrCodigoDIAN,
+                    }];
+                    CodigoUnidadGlobal = data.StrIdUnidad;
+                    $rootScope.cargarUnidades(NuevaUnidad);
+                    FocoRegistro(data.StrIdUnidad);
+
+                    //LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+                    DevExpress.ui.notify("Registro almacenado con éxito", 'success', 3000);
+
+                    UnidadesIrAConsulta();
+                }, function (response) {
+                    $('#txtStrIdUnidad').focus();
+                });
+            }
 		}
 		//Editar
 		if (Proceso == "Editar") {
@@ -347,8 +353,9 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
 				CodigoUnidadGlobal = data.StrIdUnidad;
 				limpiarUnidad();
 				FocoRegistro(data.StrIdUnidad);
-				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
-						
+				//LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+				DevExpress.ui.notify("Registro actualizado con éxito", 'success', 3000);
+
 				UnidadesIrAConsulta();
 			}, function (response) {
 				$('#txtStrIdUnidad').focus();

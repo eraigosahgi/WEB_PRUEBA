@@ -244,11 +244,12 @@ app.controller('GestionTarifasImpto1Controller', function GestionTarifasImpto1Co
 		            ]
 		        });
 		    }
-		}, onFocusOut: function (data) {
-			if (Proceso == "Nuevo") {
-				MaestroExiste(AlmacenTarifasImpto1, "IntIdCodigo", "StrDescripcion", data.component._changedValue);
-			}
-		}
+		},
+		//onFocusOut: function (data) {
+		//	if (Proceso == "Nuevo") {
+		//		MaestroExiste(AlmacenTarifasImpto1, "IntIdCodigo", "StrDescripcion", data.component._changedValue);
+		//	}
+		//}
 	}).dxValidator({
 		validationGroup: ValidarGestionTarifasImpto1,
 		validationRules: [{
@@ -408,22 +409,28 @@ app.controller('GestionTarifasImpto1Controller', function GestionTarifasImpto1Co
 				intValor: Datos_TarifaImpuesto_intValor
 			});
 
-			SrvTarifasImpto1.Guardar(ObjTarifasImpto1).then(function (data) {
-				data = data.Datos;
-				var NuevaTarifaImpto1 = [{
-					IntIdCodigo: data.IntIdCodigo,
-					StrDescripcion: data.StrDescripcion,
-					intValor: data.intValor,
-				}];
-				CodigoTarifaImpto1Global = data.IntIdCodigo;
-				$rootScope.cargarTarifasImpto1(NuevaTarifaImpto1);
-				FocoRegistro(data.IntIdCodigo);
+            var existe_tarifaimp = MaestroExiste(AlmacenTarifasImpto1, "IntIdCodigo", "StrDescripcion", Datos_TarifaImpuesto_IntIdCodigo);
 
-				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
-				TarifasImpto1IrAConsulta();
-			}, function (response) {
-				$('#txtIntIdCodigo').focus();
-			});
+            if (!existe_tarifaimp) {
+                SrvTarifasImpto1.Guardar(ObjTarifasImpto1).then(function (data) {
+                    data = data.Datos;
+                    var NuevaTarifaImpto1 = [{
+                        IntIdCodigo: data.IntIdCodigo,
+                        StrDescripcion: data.StrDescripcion,
+                        intValor: data.intValor,
+                    }];
+                    CodigoTarifaImpto1Global = data.IntIdCodigo;
+                    $rootScope.cargarTarifasImpto1(NuevaTarifaImpto1);
+                    FocoRegistro(data.IntIdCodigo);
+
+                    //LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+                    DevExpress.ui.notify("Registro almacenado con éxito", 'success', 3000);
+
+                    TarifasImpto1IrAConsulta();
+                }, function (response) {
+                    $('#txtIntIdCodigo').focus();
+                });
+            }
 		}
 		//Editar
 		if (Proceso == "Editar") {
@@ -464,7 +471,9 @@ app.controller('GestionTarifasImpto1Controller', function GestionTarifasImpto1Co
 				limpiarTarifaImpto1();
 				FocoRegistro(data.IntIdCodigo);
 
-				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+			    //LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+				DevExpress.ui.notify("Registro actualizado con éxito", 'success', 3000);
+
 				TarifasImpto1IrAConsulta();
 			}, function (response) {
 				$('#txtIntIdCodigo').focus();

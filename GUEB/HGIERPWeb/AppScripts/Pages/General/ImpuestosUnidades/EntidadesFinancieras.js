@@ -290,12 +290,12 @@ app.controller('GestionEntidadesFinancierasController', function GestionEntidade
 		            ]
 		        });
 		    }
-		}, onFocusOut: function (data) {
-			console.log(Proceso);
-			if (Proceso == "Nuevo") {
-				MaestroExiste(AlmacenEntidadesFinancieras, "StrIdEntidad", "StrDescripcion", data.component._changedValue);
-			}
-		}
+		}, 
+        //onFocusOut: function (data) {
+		//	if (Proceso == "Nuevo") {
+		//		MaestroExiste(AlmacenEntidadesFinancieras, "StrIdEntidad", "StrDescripcion", data.component._changedValue);
+		//	}
+		//}
 
 	}).dxValidator({
 		validationGroup: ValidarGestionEntidadesFinancieras,
@@ -466,25 +466,31 @@ app.controller('GestionEntidadesFinancierasController', function GestionEntidade
 				IdSeguridad: Datos_EntidadFinanciera_IdSeguridad
 			});
 
-			SrvEntidadesFinancieras.Guardar(ObjEntidadesFinancieras).then(function (data) {
+			var existe_entidad = MaestroExiste(AlmacenEntidadesFinancieras, "StrIdEntidad", "StrDescripcion", Datos_EntidadFinanciera_StrIdEntidad);
 
-				var nuevoEntidadFinanciera = [{
-					StrIdEntidad: Datos_EntidadFinanciera_StrIdEntidad,
-					StrDescripcion: Datos_EntidadFinanciera_StrDescripcion,
-					StrCodigoAch: Datos_EntidadFinanciera_StrCodigoAch,
-					StrCodigoAch1: Datos_EntidadFinanciera_StrCodigoAch1,
-					IdSeguridad: Datos_EntidadFinanciera_IdSeguridad
-				}];
+			if (!existe_entidad) {
+			    SrvEntidadesFinancieras.Guardar(ObjEntidadesFinancieras).then(function (data) {
 
-				CodigoEntidadesFinancierasGlobal = data.Datos.StrIdEntidad;
-				$rootScope.cargarEntidadesFinancieras(nuevoEntidadFinanciera);
-				FocoRegistro(data.Datos.StrIdEntidad);
+			        var nuevoEntidadFinanciera = [{
+			            StrIdEntidad: Datos_EntidadFinanciera_StrIdEntidad,
+			            StrDescripcion: Datos_EntidadFinanciera_StrDescripcion,
+			            StrCodigoAch: Datos_EntidadFinanciera_StrCodigoAch,
+			            StrCodigoAch1: Datos_EntidadFinanciera_StrCodigoAch1,
+			            IdSeguridad: Datos_EntidadFinanciera_IdSeguridad
+			        }];
 
-				EntidadesFinancierasIrAConsulta();
-				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
-			}, function (response) {
-				$('#txtIdEntidad').focus();
-			});
+			        CodigoEntidadesFinancierasGlobal = data.Datos.StrIdEntidad;
+			        $rootScope.cargarEntidadesFinancieras(nuevoEntidadFinanciera);
+			        FocoRegistro(data.Datos.StrIdEntidad);
+
+			        EntidadesFinancierasIrAConsulta();
+			        //LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+                    DevExpress.ui.notify("Registro almacenado con éxito", 'success', 3000);
+
+			    }, function (response) {
+			        $('#txtIdEntidad').focus();
+			    });
+			}
 		}
 		//Editar
 		if (Proceso == "Editar") {
@@ -520,7 +526,9 @@ app.controller('GestionEntidadesFinancierasController', function GestionEntidade
 				FocoRegistro(data.Datos.StrIdEntidad);
 
 				EntidadesFinancierasIrAConsulta();
-				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+				//LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+                DevExpress.ui.notify("Registro actualizado con éxito", 'success', 3000);
+
 			}, function (response) {
 				$('#txtIdEntidad').focus();
 			});
