@@ -87,11 +87,6 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
                 //Respuesta exitosa
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }
-            catch (ExcepcionHgi e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-            }
             catch (Exception e)
             {
                 //Aqui debemos colocar el objeto con el que se va a responder
@@ -187,11 +182,6 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
                 //Respuesta exitosa
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }
-            catch (ExcepcionHgi e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-            }
             catch (Exception e)
             {
                 //Aqui debemos colocar el objeto con el que se va a responder
@@ -217,6 +207,8 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
 
                 Ctrl_Zonas _objeto = new Ctrl_Zonas(auth);
 
+                TblZonas.StrIdZona = TblZonas.StrIdZona.Trim();
+
                 //Guardamos registro
                 TblZonas datos = _objeto.Insertar(TblZonas);
 
@@ -234,11 +226,6 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
                 };
                 //Respuesta correcta
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
-            }
-            catch (ExcepcionHgi e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
             }
             catch (Exception e)
             {
@@ -281,11 +268,6 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
                 };
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
-            }
-            catch (ExcepcionHgi e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
             }
             catch (Exception e)
             {
@@ -333,13 +315,16 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }
-            catch (ExcepcionHgi e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-            }
             catch (Exception e)
             {
+                if (e.InnerException != null)
+                {
+                    if (e.InnerException.InnerException.Message.Contains("The DELETE statement conflicted with the REFERENCE"))
+                    {
+                        return Request.CreateResponse(HttpStatusCode.InternalServerError, "No se puede eliminar la zona porque ya se encuentra asociada");
+                    }
+                }
+
                 //Aqui debemos colocar el objeto con el que se va a responder
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
             }

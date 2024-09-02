@@ -281,11 +281,12 @@ app.controller('GestionZonasController', function GestionZonasController($scope,
 		            ]
 		        });
 		    }
-		}, onFocusOut: function (data) {
-			if (Proceso == "Nuevo") {
-				MaestroExiste(AlmacenZonas, "StrIdZona", "StrDescripcion", data.component._changedValue);
-			}
-		}
+		},
+		//onFocusOut: function (data) {
+		//	if (Proceso == "Nuevo") {
+		//		MaestroExiste(AlmacenZonas, "StrIdZona", "StrDescripcion", data.component._changedValue);
+		//	}
+		//}
 	}).dxValidator({
 		validationGroup: ValidarGestionZonas,
 		validationRules: [{
@@ -417,23 +418,29 @@ app.controller('GestionZonasController', function GestionZonasController($scope,
 
 			});
 
-			SrvZonas.Guardar(ObjZona).then(function (data) {
+            var existe_zona = MaestroExiste(AlmacenZonas, "StrIdZona", "StrDescripcion", Datos_Zona_StrIdZona);
 
-				var NuevoZona = [{
-					StrIdZona: Datos_Zona_StrIdZona,
-					StrDescripcion: Datos_Zona_StrDescripcion,
-				}];
+            if (!existe_zona) {
+    			SrvZonas.Guardar(ObjZona).then(function (data) {
 
-				CodigoZonaGlobal = data.Datos.StrIdZona;
-				$rootScope.cargarZonas(NuevoZona);
-				FocoRegistro(data.Datos.StrIdZona);
+				    var NuevoZona = [{
+					    StrIdZona: Datos_Zona_StrIdZona,
+					    StrDescripcion: Datos_Zona_StrDescripcion,
+				    }];
 
-				ZonasIrAConsulta();
-				$("#PnlGestionZonas").hide();
-				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
-			}, function (response) {
-				$('#txtZona_Codigo').focus();
-			});
+				    CodigoZonaGlobal = data.Datos.StrIdZona;
+				    $rootScope.cargarZonas(NuevoZona);
+				    FocoRegistro(data.Datos.StrIdZona);
+
+				    ZonasIrAConsulta();
+				    $("#PnlGestionZonas").hide();
+				    //LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+                    DevExpress.ui.notify("Registro almacenado con éxito", 'success', 3000);
+
+			    }, function (response) {
+				    $('#txtZona_Codigo').focus();
+			    });
+            }
 		}
 		//Editar
 		if (Proceso == "Editar") {
@@ -462,7 +469,9 @@ app.controller('GestionZonasController', function GestionZonasController($scope,
 
 				ZonasIrAConsulta();
 				$("#PnlGestionZonas").hide();
-				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+				//LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+                DevExpress.ui.notify("Registro actualizado con éxito", 'success', 3000);
+
 			}, function (response) {
 				$('#txtZona_Codigo').focus();
 			});

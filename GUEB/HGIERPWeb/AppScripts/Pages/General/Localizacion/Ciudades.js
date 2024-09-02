@@ -221,11 +221,11 @@ app.controller('GestionCiudadesController', function GestionCiudadesController($
 		onValueChanged: function (data) {
 			Datos_Ciudad_StrIdCiudad = data.value;
 		},
-		onFocusOut: function (data) {
-			if (Proceso == "Nuevo") {
-				MaestroExiste(AlmacenCiudades, "StrIdCiudad", "StrDescripcion", data.component._changedValue);
-			}
-		}
+		//onFocusOut: function (data) {
+		//	if (Proceso == "Nuevo") {
+		//		MaestroExiste(AlmacenCiudades, "StrIdCiudad", "StrDescripcion", data.component._changedValue);
+		//	}
+		//}
 	}).dxValidator({
 		validationGroup: ValidarGestionCiudades,
 		validationRules: [{
@@ -367,28 +367,34 @@ app.controller('GestionCiudadesController', function GestionCiudadesController($
 				StrZona: txt_hgi_Zonas,
 			});
 
-			SrvCiudades.Guardar(ObjCiudades).then(function (data) {
-				data = data.Datos;
-				var NuevaCiudad = [{
-					StrIdCiudad: data.StrIdCiudad,
-					StrDescripcion: data.StrDescripcion,
-					StrDivipola: data.StrDivipola,
-					StrCodigoPaisIso: data.StrCodigoPaisIso,
-					StrDepartamento: data.StrDepartamento,
-					StrMunicipio: data.StrMunicipio,
-					StrPais: data.StrPais,
-					StrZona: data.StrZona,
-				}];
-				CodigoCiudadGlobal = data.StrIdCiudad;
-				$rootScope.cargarCiudades(NuevaCiudad);
-				FocoRegistro(data.StrIdCiudad);
+			var existe_ciudad = MaestroExiste(AlmacenCiudades, "StrIdCiudad", "StrDescripcion", Datos_Ciudad_StrIdCiudad);
 
-				CiudadesIrAConsulta();
-				$("#PnlGestionCiudades").hide();
-				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
-			}, function (response) {
-				$('#txtCiudad_Id').focus();
-			});
+			if (!existe_ciudad) {
+			    SrvCiudades.Guardar(ObjCiudades).then(function (data) {
+			        data = data.Datos;
+			        var NuevaCiudad = [{
+			            StrIdCiudad: data.StrIdCiudad,
+			            StrDescripcion: data.StrDescripcion,
+			            StrDivipola: data.StrDivipola,
+			            StrCodigoPaisIso: data.StrCodigoPaisIso,
+			            StrDepartamento: data.StrDepartamento,
+			            StrMunicipio: data.StrMunicipio,
+			            StrPais: data.StrPais,
+			            StrZona: data.StrZona,
+			        }];
+			        CodigoCiudadGlobal = data.StrIdCiudad;
+			        $rootScope.cargarCiudades(NuevaCiudad);
+			        FocoRegistro(data.StrIdCiudad);
+
+			        CiudadesIrAConsulta();
+			        $("#PnlGestionCiudades").hide();
+			        //LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+                    DevExpress.ui.notify("Registro almacenado con éxito", 'success', 3000);
+
+			    }, function (response) {
+			        $('#txtCiudad_Id').focus();
+			    });
+			}
 		}
 		//Editar
 		if (Proceso == "Editar") {
@@ -430,7 +436,9 @@ app.controller('GestionCiudadesController', function GestionCiudadesController($
 
 				CiudadesIrAConsulta();
 				$("#PnlGestionCiudades").hide();
-				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+			    //LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+                DevExpress.ui.notify("Registro actualizado con éxito", 'success', 3000);
+
 			}, function (response) {
 				$('#txtCiudad_Descripcion').focus();
 			});

@@ -278,11 +278,12 @@ app.controller('GestionSectoresController', function GestionSectoresController($
 		            ]
 		        });
 		    }
-		}, onFocusOut: function (data) {
-			if (Proceso == "Nuevo") {
-				MaestroExiste(AlmacenSectores, "StrIdSector", "StrDescripcion", data.component._changedValue);
-			}
-		}
+		},
+		//onFocusOut: function (data) {
+		//	if (Proceso == "Nuevo") {
+		//		MaestroExiste(AlmacenSectores, "StrIdSector", "StrDescripcion", data.component._changedValue);
+		//	}
+		//}
 	}).dxValidator({
 		validationGroup: ValidarGestionSectores,
 		validationRules: [{
@@ -414,24 +415,30 @@ app.controller('GestionSectoresController', function GestionSectoresController($
 
 			});
 
-			SrvSectores.Guardar(ObjSector).then(function (data) {
+			var existe_sector = MaestroExiste(AlmacenSectores, "StrIdSector", "StrDescripcion", Datos_Sector_StrIdSector);
 
-				var NuevoSector = [{
-					StrIdSector: Datos_Sector_StrIdSector,
-					StrDescripcion: Datos_Sector_StrDescripcion,
+			if (!existe_sector) {
+			    SrvSectores.Guardar(ObjSector).then(function (data) {
 
-				}];
+			        var NuevoSector = [{
+			            StrIdSector: Datos_Sector_StrIdSector,
+			            StrDescripcion: Datos_Sector_StrDescripcion,
 
-				CodigoSectorGlobal = data.Datos.StrIdSector;
-				$rootScope.cargarSectores(NuevoSector);
-				FocoRegistro(data.Datos.StrIdSector);
+			        }];
 
-				SectoresIrAConsulta();
-				$("#PnlGestionSectores").hide();
-				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
-			}, function (response) {
-				$('#txtSector_Codigo').focus();
-			});
+			        CodigoSectorGlobal = data.Datos.StrIdSector;
+			        $rootScope.cargarSectores(NuevoSector);
+			        FocoRegistro(data.Datos.StrIdSector);
+
+			        SectoresIrAConsulta();
+			        $("#PnlGestionSectores").hide();
+			        //LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+			        DevExpress.ui.notify("Registro almacenado con éxito", 'success', 3000);
+
+			    }, function (response) {
+			        $('#txtSector_Codigo').focus();
+			    });
+			}
 		}
 		//Editar
 		if (Proceso == "Editar") {
@@ -461,7 +468,9 @@ app.controller('GestionSectoresController', function GestionSectoresController($
 
 				SectoresIrAConsulta();
 				$("#PnlGestionSectores").hide();
-				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+				//LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+                DevExpress.ui.notify("Registro actualizado con éxito", 'success', 3000);
+
 			}, function (response) {
 				$('#txtSector_Codigo').focus();
 			});

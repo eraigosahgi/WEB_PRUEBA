@@ -86,11 +86,6 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
                 //Respuesta exitosa
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }
-            catch (ExcepcionHgi e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-            }
             catch (Exception e)
             {
                 //Aqui debemos colocar el objeto con el que se va a responder
@@ -134,11 +129,6 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
 
                 //Respuesta exitosa
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
-            }
-            catch (ExcepcionHgi e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
             }
             catch (Exception e)
             {
@@ -210,6 +200,8 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
 
                 Ctrl_SubcentrosCostos _objeto = new Ctrl_SubcentrosCostos(auth);
 
+                TblSubCCosto.StrIdSubCCosto = TblSubCCosto.StrIdSubCCosto.Trim();
+
                 //Guardamos registro
                 TblSubCCosto datos = _objeto.Insertar(TblSubCCosto);
 
@@ -229,11 +221,6 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
                 };
                 //Respuesta correcta
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
-            }
-            catch (ExcepcionHgi e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
             }
             catch (Exception e)
             {
@@ -277,11 +264,6 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
                 };
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
-            }
-            catch (ExcepcionHgi e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
             }
             catch (Exception e)
             {
@@ -329,13 +311,15 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }
-            catch (ExcepcionHgi e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-            }
             catch (Exception e)
             {
+                if (e.InnerException != null)
+                {
+                    if (e.InnerException.InnerException.Message.Contains("The DELETE statement conflicted with the REFERENCE"))
+                    {
+                        return Request.CreateResponse(HttpStatusCode.InternalServerError, "No se puede eliminar el subcentro de costo porque ya se encuentra asociado");
+                    }
+                }
                 //Aqui debemos colocar el objeto con el que se va a responder
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
             }

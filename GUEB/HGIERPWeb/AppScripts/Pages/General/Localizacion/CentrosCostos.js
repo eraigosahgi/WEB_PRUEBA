@@ -287,11 +287,12 @@ app.controller('GestionCentrosCostosController', function GestionCentrosCostosCo
 		            ]
 		        });
 		    }
-		}, onFocusOut: function (data) {
-			if (Proceso == "Nuevo") {
-				MaestroExiste(AlmacenCentrosCostos, "StrIdCCosto", "StrDescripcion", data.component._changedValue);
-			}
-		}
+		},
+		//onFocusOut: function (data) {
+		//	if (Proceso == "Nuevo") {
+		//		MaestroExiste(AlmacenCentrosCostos, "StrIdCCosto", "StrDescripcion", data.component._changedValue);
+		//	}
+		//}
 
 	}).dxValidator({
 		validationGroup: ValidarGestionCentrosCostos,
@@ -439,24 +440,30 @@ app.controller('GestionCentrosCostosController', function GestionCentrosCostosCo
 
 			});
 
-			SrvCentrosCostos.Guardar(ObjCentroCosto).then(function (data) {
+			var existe_ccosto = MaestroExiste(AlmacenCentrosCostos, "StrIdCCosto", "StrDescripcion", Datos_CentroCosto_StrIdCCosto);
 
-				var NuevoCentroCosto = [{
-					StrIdCCosto: Datos_CentroCosto_StrIdCCosto,
-					StrDescripcion: Datos_CentroCosto_StrDescripcion,
-					IntEstado: Datos_CentroCosto_IntEstado,
+			if (!existe_ccosto) {
+			    SrvCentrosCostos.Guardar(ObjCentroCosto).then(function (data) {
 
-				}];
-				CodigoCentroCostoGlobal = data.Datos.StrIdCCosto;
-				$rootScope.cargarCentrosCostos(NuevoCentroCosto);
-				FocoRegistro(data.Datos.StrIdCCosto);
+			        var NuevoCentroCosto = [{
+			            StrIdCCosto: Datos_CentroCosto_StrIdCCosto,
+			            StrDescripcion: Datos_CentroCosto_StrDescripcion,
+			            IntEstado: Datos_CentroCosto_IntEstado,
 
-				CentrosCostosIrAConsulta();
-				$("#PnlGestionCentrosCostos").hide();
-				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
-			}, function (response) {
-				$('#txtCentroCosto_Codigo').focus();
-			});
+			        }];
+			        CodigoCentroCostoGlobal = data.Datos.StrIdCCosto;
+			        $rootScope.cargarCentrosCostos(NuevoCentroCosto);
+			        FocoRegistro(data.Datos.StrIdCCosto);
+
+			        CentrosCostosIrAConsulta();
+			        $("#PnlGestionCentrosCostos").hide();
+			        //LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+			        DevExpress.ui.notify("Registro almacenado con éxito", 'success', 3000);
+
+			    }, function (response) {
+			        $('#txtCentroCosto_Codigo').focus();
+			    });
+			}
 		}
 		//Editar
 		if (Proceso == "Editar") {
@@ -488,7 +495,9 @@ app.controller('GestionCentrosCostosController', function GestionCentrosCostosCo
 
 				CentrosCostosIrAConsulta();
 				$("#PnlGestionCentrosCostos").hide();
-				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+				//LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+                DevExpress.ui.notify("Registro actualizado con éxito", 'success', 3000);
+
 			}, function (response) {
 				$('#txtCentroCosto_Codigo').focus();
 			});

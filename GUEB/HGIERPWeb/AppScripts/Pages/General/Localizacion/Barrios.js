@@ -281,11 +281,12 @@ app.controller('GestionBarriosController', function GestionBarriosController($sc
 		            ]
 		        });
 		    }
-		}, onFocusOut: function (data) {
-			if (Proceso == "Nuevo") {
-				MaestroExiste(AlmacenBarrios, "StrIdBarrio", "StrDescripcion", data.component._changedValue);
-			}
-		}
+		},
+		//onFocusOut: function (data) {
+		//	if (Proceso == "Nuevo") {
+		//		MaestroExiste(AlmacenBarrios, "StrIdBarrio", "StrDescripcion", data.component._changedValue);
+		//	}
+		//}
 
 	}).dxValidator({
 		validationGroup: ValidarGestionBarrios,
@@ -418,24 +419,30 @@ app.controller('GestionBarriosController', function GestionBarriosController($sc
 
 			});
 
-			SrvBarrios.Guardar(ObjBarrio).then(function (data) {
+            var existe_barrio = MaestroExiste(AlmacenBarrios, "StrIdBarrio", "StrDescripcion", Datos_Barrio_StrIdBarrio);
 
-				var NuevoBarrio = [{
-					StrIdBarrio: Datos_Barrio_StrIdBarrio,
-					StrDescripcion: Datos_Barrio_StrDescripcion,
+            if (!existe_barrio) {
+                SrvBarrios.Guardar(ObjBarrio).then(function (data) {
 
-				}];
+                    var NuevoBarrio = [{
+                        StrIdBarrio: Datos_Barrio_StrIdBarrio,
+                        StrDescripcion: Datos_Barrio_StrDescripcion,
 
-				CodigoBarrioGlobal = data.Datos.StrIdBarrio;
-				$rootScope.cargarBarrios(NuevoBarrio);
-				FocoRegistro(data.Datos.StrIdBarrio);
+                    }];
 
-				BarriosIrAConsulta();
-				$("#PnlGestionBarrios").hide();
-				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
-			}, function (response) {
-				$('#txtBarrio_Codigo').focus();
-			});
+                    CodigoBarrioGlobal = data.Datos.StrIdBarrio;
+                    $rootScope.cargarBarrios(NuevoBarrio);
+                    FocoRegistro(data.Datos.StrIdBarrio);
+
+                    BarriosIrAConsulta();
+                    $("#PnlGestionBarrios").hide();
+                    //LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+                    DevExpress.ui.notify("Registro almacenado con éxito", 'success', 3000);
+
+                }, function (response) {
+                    $('#txtBarrio_Codigo').focus();
+                });
+            }
 		}
 		//Editar
 		if (Proceso == "Editar") {
@@ -465,7 +472,9 @@ app.controller('GestionBarriosController', function GestionBarriosController($sc
 
 				BarriosIrAConsulta();
 				$("#PnlGestionBarrios").hide();
-				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+			    //LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+				DevExpress.ui.notify("Registro actualizado con éxito", 'success', 3000);
+
 			}, function (response) {
 				$('#txtBarrio_Codigo').focus();
 			});

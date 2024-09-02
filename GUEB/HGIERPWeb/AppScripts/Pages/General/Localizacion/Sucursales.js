@@ -286,11 +286,12 @@ app.controller('GestionSucursalesController', function GestionSucursalesControll
 		            ]
 		        });
 		    }
-		}, onFocusOut: function (data) {
-			if (Proceso == "Nuevo") {
-				MaestroExiste(AlmacenSucursales, "StrIdSucursal", "StrDescripcion", data.component._changedValue);
-			}
-		}
+		},
+		//onFocusOut: function (data) {
+		//	if (Proceso == "Nuevo") {
+		//		MaestroExiste(AlmacenSucursales, "StrIdSucursal", "StrDescripcion", data.component._changedValue);
+		//	}
+		//}
 	}).dxValidator({
 		validationGroup: ValidarGestionSucursales,
 		validationRules: [{
@@ -437,24 +438,30 @@ app.controller('GestionSucursalesController', function GestionSucursalesControll
 
 			});
 
-			SrvSucursales.Guardar(ObjSucursal).then(function (data) {
+            var existe_sucursal = MaestroExiste(AlmacenSucursales, "StrIdSucursal", "StrDescripcion", Datos_Sucursal_StrIdSucursal);
 
-				var NuevoSucursal = [{
-					StrIdSucursal: Datos_Sucursal_StrIdSucursal,
-					StrDescripcion: Datos_Sucursal_StrDescripcion,
-					IntEstado: Datos_Sucursal_IntEstado,
+            if (!existe_sucursal) {
+    			SrvSucursales.Guardar(ObjSucursal).then(function (data) {
 
-				}];
-				CodigoSucursalGlobal = data.Datos.StrIdSucursal;
-				$rootScope.cargarSucursales(NuevoSucursal);
-				FocoRegistro(data.Datos.StrIdSucursal);
+				    var NuevoSucursal = [{
+					    StrIdSucursal: Datos_Sucursal_StrIdSucursal,
+					    StrDescripcion: Datos_Sucursal_StrDescripcion,
+					    IntEstado: Datos_Sucursal_IntEstado,
 
-				SucursalesIrAConsulta();
-				$("#PnlGestionSucursales").hide();
-				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
-			}, function (response) {
-				$('#txtStrIdSucursal').focus();
-			});
+				    }];
+				    CodigoSucursalGlobal = data.Datos.StrIdSucursal;
+				    $rootScope.cargarSucursales(NuevoSucursal);
+				    FocoRegistro(data.Datos.StrIdSucursal);
+
+				    SucursalesIrAConsulta();
+				    $("#PnlGestionSucursales").hide();
+				    //LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+                    DevExpress.ui.notify("Registro almacenado con éxito", 'success', 3000);
+
+			    }, function (response) {
+				    $('#txtStrIdSucursal').focus();
+			    });
+            }
 		}
 		//Editar
 		if (Proceso == "Editar") {
@@ -486,7 +493,9 @@ app.controller('GestionSucursalesController', function GestionSucursalesControll
 
 				SucursalesIrAConsulta();
 				$("#PnlGestionSucursales").hide();
-				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+				//LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+                DevExpress.ui.notify("Registro actualizado con éxito", 'success', 3000);
+
 			}, function (response) {
 				$('#txtStrIdSucursal').focus();
 			});

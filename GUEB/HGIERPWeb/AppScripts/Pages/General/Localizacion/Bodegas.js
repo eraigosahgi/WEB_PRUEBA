@@ -261,11 +261,12 @@ app.controller('GestionBodegasController', function GestionBodegasController($sc
 		            ]
 		        });
 		    }
-		}, onFocusOut: function (data) {
-			if (Proceso == "Nuevo") {
-				MaestroExiste(AlmacenBodegas, "IntIdBodega", "StrBodega", data.component._changedValue);
-			}
 		},
+		//onFocusOut: function (data) {
+		//	if (Proceso == "Nuevo") {
+		//		MaestroExiste(AlmacenBodegas, "IntIdBodega", "StrBodega", data.component._changedValue);
+		//	}
+		//},
 	}).dxValidator({
 	    validationGroup: ValidarGestionBodegas,
 	    validationRules: [{
@@ -490,26 +491,32 @@ app.controller('GestionBodegasController', function GestionBodegasController($sc
 				IntListaPrecio: Datos_Bodega_IntListaPrecio,
 			});
 
-			SrvBodegas.Guardar(ObjBodegas).then(function (data) {
-				data = data.Datos;
-				var NuevaBodega = [{
-					IntIdBodega: Datos_Bodega_IntIdBodega,
-					StrBodega: Datos_Bodega_StrBodega,
-					StrResponsable: Datos_Bodega_StrResponsable,
-					StrDireccion: Datos_Bodega_StrDireccion,
-					StrTelefono: Datos_Bodega_StrTelefono,
-					IntEstado: Datos_Bodega_IntEstado,
-					IntListaPrecio: Datos_Bodega_IntListaPrecio,
-				}];
-				CodigoBodegaGlobal = data.IntIdBodega;
-				$rootScope.cargarBodegas(NuevaBodega);
-				FocoRegistro(data.IntIdBodega);
+            var existe_bodega = MaestroExiste(AlmacenBodegas, "IntIdBodega", "StrBodega", Datos_Bodega_IntIdBodega);
 
-				BodegasIrAConsulta();
-				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
-			}, function (response) {
-				$('#txtIdBodega').focus();
-			});
+            if (!existe_bodega) {
+                SrvBodegas.Guardar(ObjBodegas).then(function (data) {
+                    data = data.Datos;
+                    var NuevaBodega = [{
+                        IntIdBodega: Datos_Bodega_IntIdBodega,
+                        StrBodega: Datos_Bodega_StrBodega,
+                        StrResponsable: Datos_Bodega_StrResponsable,
+                        StrDireccion: Datos_Bodega_StrDireccion,
+                        StrTelefono: Datos_Bodega_StrTelefono,
+                        IntEstado: Datos_Bodega_IntEstado,
+                        IntListaPrecio: Datos_Bodega_IntListaPrecio,
+                    }];
+                    CodigoBodegaGlobal = data.IntIdBodega;
+                    $rootScope.cargarBodegas(NuevaBodega);
+                    FocoRegistro(data.IntIdBodega);
+
+                    BodegasIrAConsulta();
+                    //LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+                    DevExpress.ui.notify("Registro almacenado con éxito", 'success', 3000);
+
+                }, function (response) {
+                    $('#txtIdBodega').focus();
+                });
+            }
 		}
 		//Editar
 		if (Proceso == "Editar") {
@@ -548,7 +555,9 @@ app.controller('GestionBodegasController', function GestionBodegasController($sc
 				FocoRegistro(data.IntIdBodega);
 
 				BodegasIrAConsulta();
-				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+			    //LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+				DevExpress.ui.notify("Registro actualizado con éxito", 'success', 3000);
+
 			}, function (response) {
 				$('#txtBodega_Descripcion').focus();
 			});

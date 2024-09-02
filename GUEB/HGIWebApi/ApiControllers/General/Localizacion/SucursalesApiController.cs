@@ -91,11 +91,6 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
 			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
 			catch (Exception e)
 			{
 				//Aqui debemos colocar el objeto con el que se va a responder
@@ -204,11 +199,6 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
 			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
 			catch (Exception e)
 			{
 				//Aqui debemos colocar el objeto con el que se va a responder
@@ -232,8 +222,10 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
 
 				Ctrl_Sucursales _objeto = new Ctrl_Sucursales(auth);
 
-				//Guardamos registro
-				TblSucursales datos = _objeto.Insertar(TblSucursales);
+                TblSucursales.StrIdSucursal = TblSucursales.StrIdSucursal.Trim();
+
+                //Guardamos registro
+                TblSucursales datos = _objeto.Insertar(TblSucursales);
 
 				//Generamos respuesta de la petición
 				var resultado = new
@@ -251,11 +243,6 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
 				};
 				//Respuesta correcta
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
 			}
 			catch (Exception e)
 			{
@@ -300,11 +287,6 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
 				};
 
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
 			}
 			catch (Exception e)
 			{
