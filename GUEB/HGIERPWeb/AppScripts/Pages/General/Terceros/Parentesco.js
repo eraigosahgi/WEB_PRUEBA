@@ -256,12 +256,11 @@ app.controller('GestionParentescoController', function GestionParentescoControll
                 });
             }
         },
-        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-        onFocusOut: function (data) {
-            if (Proceso == 'Nuevo') {
-                MaestroExiste_v2(AlmacenParentesco, 'StrIdParentesco', data.component._changedValue, 'Parentesco');
-            }
-        }
+        //onFocusOut: function (data) {
+        //    if (Proceso == 'Nuevo') {
+        //        MaestroExiste_v2(AlmacenParentesco, 'StrIdParentesco', data.component._changedValue, 'Parentesco');
+        //    }
+        //}
     }).dxValidator({
         validationGroup: ValidarGestionParentesco,
         validationRules: [
@@ -346,27 +345,31 @@ app.controller('GestionParentescoController', function GestionParentescoControll
 
             });
 
-            SrvParentesco.Guardar(ObjParentesco).then(function (data) {
-                data = data.Datos;
-                var NuevaParentesco = [{
-                    StrIdParentesco: data.StrIdParentesco,
-                    StrDescripcion: data.StrDescripcion,
+            var existe_parentesco = MaestroExiste_v2(AlmacenParentesco, 'StrIdParentesco', Datos_Parentesco_StrIdParentesco, 'Parentesco');
 
-                }];
+            if (!existe_parentesco) {
+                SrvParentesco.Guardar(ObjParentesco).then(function (data) {
+                    data = data.Datos;
+                    var NuevaParentesco = [{
+                        StrIdParentesco: data.StrIdParentesco,
+                        StrDescripcion: data.StrDescripcion,
 
-                CodigoParentescoGlobal = data.StrIdParentesco;
-                $rootScope.cargarParentesco(NuevaParentesco);
-                FocoRegistro(data.StrIdParentesco);
-                //$("#gridParentesco").dxDataGrid("instance").refresh();
-                //$("#gridParentesco").dxDataGrid("instance").focus();
+                    }];
 
-                ParentescoIrAConsulta();
-                LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+                    CodigoParentescoGlobal = data.StrIdParentesco;
+                    $rootScope.cargarParentesco(NuevaParentesco);
+                    FocoRegistro(data.StrIdParentesco);
+                    //$("#gridParentesco").dxDataGrid("instance").refresh();
+                    //$("#gridParentesco").dxDataGrid("instance").focus();
+
+                    ParentescoIrAConsulta();
+                    //LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+                    DevExpress.ui.notify("Registro almacenado con éxito", 'success', 3000);
+
+                }, function (response) {
+			        $('#Parentesco_StrIdParentesco').focus();
+			    });
             }
-			, function (response) {
-			    $('#Parentesco_StrIdParentesco').focus();
-			}
-			);
         }
 
         //Editar
@@ -398,7 +401,8 @@ app.controller('GestionParentescoController', function GestionParentescoControll
                 FocoRegistro(data.StrIdParentesco);
                 //$("#gridParentesco").dxDataGrid("instance").refresh();
                 //$("#gridParentesco").dxDataGrid("instance").focus();
-                LoadSwalBasic('success', 'Notificación', 'Registro actualizado correctamente.', 'btn btn-success', 'Aceptar');
+                //LoadSwalBasic('success', 'Notificación', 'Registro actualizado correctamente.', 'btn btn-success', 'Aceptar');
+                DevExpress.ui.notify("Registro actualizado con éxito", 'success', 3000);
 
                 ParentescoIrAConsulta();
             }, function (response) {

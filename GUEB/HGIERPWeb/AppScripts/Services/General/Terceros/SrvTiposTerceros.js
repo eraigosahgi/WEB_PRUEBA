@@ -36,8 +36,8 @@
     }
 
     //Actualizar registro
-    this.Editar = function (data, Unidad) {
-        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/TiposTerceros/Actualizar?Unidad=' + Unidad, data: data, method: 'Put' }).then(function (response) {
+    this.Editar = function (data, codigo) {
+        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/TiposTerceros/Actualizar?codigo=' + codigo, data: data, method: 'Put' }).then(function (response) {
             return response.data;
         }, function (response) {
             ErrorGeneral(response.data);
@@ -47,7 +47,7 @@
 
     //Eliminar registro
     this.Eliminar = function (data) {
-        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/TiposTerceros/Eliminar?StrIdUnidad=' + data, method: 'DELETE' }).then(function (response) {
+        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/TiposTerceros/Eliminar?codigo=' + data, method: 'DELETE' }).then(function (response) {
             //DevExpress.ui.notify("TiposTerceros Eliminada con exito", 'success', 3000);
             return response.data;
         }, function (response) {

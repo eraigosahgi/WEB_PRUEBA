@@ -268,12 +268,11 @@ app.controller('GestionTallasController', function GestionTallasController($scop
                 });
             }
         },
-        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-        onFocusOut: function (data) {
-            if (Proceso == 'Nuevo') {
-                MaestroExiste_v2(AlmacenTallas, 'StrIdTalla', data.component._changedValue, 'Tallas');
-            }
-        }
+        //onFocusOut: function (data) {
+        //    if (Proceso == 'Nuevo') {
+        //        MaestroExiste_v2(AlmacenTallas, 'StrIdTalla', data.component._changedValue, 'Tallas');
+        //    }
+        //}
     }).dxValidator({
         validationGroup: ValidarGestionTallas,
         validationRules: [
@@ -460,28 +459,32 @@ app.controller('GestionTallasController', function GestionTallasController($scop
 
             });
 
-            SrvTallas.Guardar(ObjTallas).then(function (data) {
-                data = data.Datos;
-                var NuevaTallas = [{
-                    StrIdTalla: data.StrIdTalla,
-                    StrDescripcion: data.StrDescripcion,
-                    IntOrden: data.IntOrden,
+            var existe_talla = MaestroExiste_v2(AlmacenTallas, 'StrIdTalla', Datos_Tallas_StrIdTalla, 'Tallas');
 
-                }];
+            if (!existe_talla) {
+                SrvTallas.Guardar(ObjTallas).then(function (data) {
+                    data = data.Datos;
+                    var NuevaTallas = [{
+                        StrIdTalla: data.StrIdTalla,
+                        StrDescripcion: data.StrDescripcion,
+                        IntOrden: data.IntOrden,
 
-                CodigoTallasGlobal = data.StrIdTalla;
-                $rootScope.cargarTallas(NuevaTallas);
-                FocoRegistro(data.StrIdTalla);
-                //$("#gridTallas").dxDataGrid("instance").refresh();
-                //$("#gridTallas").dxDataGrid("instance").focus();
+                    }];
 
-                TallasIrAConsulta();
-                LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+                    CodigoTallasGlobal = data.StrIdTalla;
+                    $rootScope.cargarTallas(NuevaTallas);
+                    FocoRegistro(data.StrIdTalla);
+                    //$("#gridTallas").dxDataGrid("instance").refresh();
+                    //$("#gridTallas").dxDataGrid("instance").focus();
+
+                    TallasIrAConsulta();
+                    //LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+                    DevExpress.ui.notify("Registro almacenado con éxito", 'success', 3000);
+
+                }, function (response) {
+			        $('#Tallas_StrIdTalla').focus();
+			    });
             }
-			, function (response) {
-			    $('#Tallas_StrIdTalla').focus();
-			}
-			);
         }
 
         //Editar
@@ -515,7 +518,8 @@ app.controller('GestionTallasController', function GestionTallasController($scop
                 FocoRegistro(data.StrIdTalla);
                 //$("#gridTallas").dxDataGrid("instance").refresh();
                 //$("#gridTallas").dxDataGrid("instance").focus();
-                LoadSwalBasic('success', 'Notificación', 'Registro actualizado correctamente.', 'btn btn-success', 'Aceptar');
+                //LoadSwalBasic('success', 'Notificación', 'Registro actualizado correctamente.', 'btn btn-success', 'Aceptar');
+                DevExpress.ui.notify("Registro actualizado con éxito", 'success', 3000);
 
                 TallasIrAConsulta();
             }, function (response) {

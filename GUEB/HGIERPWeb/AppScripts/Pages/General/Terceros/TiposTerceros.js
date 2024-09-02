@@ -330,11 +330,12 @@ app.controller('GestionTiposTercerosController', function GestionTiposTercerosCo
                     ]
                 });
             }
-        }, onFocusOut: function (data) {
-            if (Proceso == "Nuevo") {
-                MaestroExiste(AlmacenTiposTerceros, "IntIdTipoTercero", "StrDescripcion", data.component._changedValue);
-            }
-        }
+        }, 
+        //onFocusOut: function (data) {
+        //    if (Proceso == "Nuevo") {
+        //        MaestroExiste(AlmacenTiposTerceros, "IntIdTipoTercero", "StrDescripcion", data.component._changedValue);
+        //    }
+        //}
     }).dxValidator({
         validationGroup: ValidarGestionTiposTerceros,
         validationRules: [{
@@ -550,27 +551,33 @@ app.controller('GestionTiposTercerosController', function GestionTiposTercerosCo
 
             });
 
-            SrvTiposTerceros.Guardar(ObjTiposTerceros).then(function (data) {
+            var existe_tipotercero = MaestroExiste(AlmacenTiposTerceros, "IntIdTipoTercero", "StrDescripcion", Datos_TipoTercero_IntIdTipoTercero);
 
-                var nuevoTiposTerceros = [{
-                    IntIdTipoTercero: Datos_TipoTercero_IntIdTipoTercero,
-                    StrDescripcion: Datos_TipoTercero_StrDescripcion,
-                    IntPrecio: Datos_TiposTerceros_IntPrecio,
-                    IntDiasBloqueoCartera: Datos_TipoTercero_IntDiasBloqueoCartera,
-                    IdSeguridad: Datos_TipoTercero_IdSeguridad
+            if (!existe_tipotercero) {
+                SrvTiposTerceros.Guardar(ObjTiposTerceros).then(function (data) {
 
-                }];
+                    var nuevoTiposTerceros = [{
+                        IntIdTipoTercero: Datos_TipoTercero_IntIdTipoTercero,
+                        StrDescripcion: Datos_TipoTercero_StrDescripcion,
+                        IntPrecio: Datos_TiposTerceros_IntPrecio,
+                        IntDiasBloqueoCartera: Datos_TipoTercero_IntDiasBloqueoCartera,
+                        IdSeguridad: Datos_TipoTercero_IdSeguridad
 
-                CodigoTiposTercerosGlobal = data.Datos.IntIdTipoTercero;
-                $rootScope.cargarTiposTerceros(nuevoTiposTerceros);
-                FocoRegistro(data.Datos.IntIdTipoTercero);
+                    }];
 
-                $("#PnlgridTiposTerceros").show();
-                $("#PnlGestionTiposTerceros").hide();
-                LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
-            }, function (response) {
-                $('#txtIntIdTipoTercero').focus();
-            });
+                    CodigoTiposTercerosGlobal = data.Datos.IntIdTipoTercero;
+                    $rootScope.cargarTiposTerceros(nuevoTiposTerceros);
+                    FocoRegistro(data.Datos.IntIdTipoTercero);
+
+                    $("#PnlgridTiposTerceros").show();
+                    $("#PnlGestionTiposTerceros").hide();
+                    //LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+                    DevExpress.ui.notify("Registro almacenado con éxito", 'success', 3000);
+
+                }, function (response) {
+                    $('#txtIntIdTipoTercero').focus();
+                });
+            }
         }
         //Editar
         if (Proceso == "Editar") {
@@ -584,8 +591,6 @@ app.controller('GestionTiposTercerosController', function GestionTiposTercerosCo
                 IdSeguridad: Datos_TipoTercero_IdSeguridad
 
             });
-
-            console.log(ObjTiposTerceros)
 
             SrvTiposTerceros.Editar(ObjTiposTerceros, CodigoTiposTercerosGlobal).then(function (data) {
 
@@ -609,7 +614,9 @@ app.controller('GestionTiposTercerosController', function GestionTiposTercerosCo
 
                 $("#PnlgridTiposTerceros").show();
                 $("#PnlGestionTiposTerceros").hide();
-                LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+                //LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+                DevExpress.ui.notify("Registro actualizado con éxito", 'success', 3000);
+
             }, function (response) {
                 $('#txtIntIdTipoTercero').focus();
             });

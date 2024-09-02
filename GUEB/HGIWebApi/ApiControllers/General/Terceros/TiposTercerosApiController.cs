@@ -96,11 +96,6 @@ namespace HGIWebApi.ApiControllers
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
 			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
 			catch (Exception e)
 			{
 				//Aqui debemos colocar el objeto con el que se va a responder
@@ -201,11 +196,6 @@ namespace HGIWebApi.ApiControllers
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
 			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
 			catch (Exception e)
 			{
 				//Aqui debemos colocar el objeto con el que se va a responder
@@ -219,7 +209,7 @@ namespace HGIWebApi.ApiControllers
         [JwtAuthentication]
 		[HttpPost]
 		[Route("api/TiposTerceros/Insertar")]
-		public HttpResponseMessage Insertar(TblTiposTercero TblUnidad)
+		public HttpResponseMessage Insertar(TblTiposTercero TblTiposTercero)
 		{
 
 			try
@@ -231,8 +221,10 @@ namespace HGIWebApi.ApiControllers
 
 				HGICtrlGeneral.Terceros.Ctrl_TiposTercero _objeto = new HGICtrlGeneral.Terceros.Ctrl_TiposTercero(auth);
 
-				//Guardamos registro
-				TblTiposTercero d = _objeto.Insertar(TblUnidad);
+                TblTiposTercero.IntIdTipoTercero = TblTiposTercero.IntIdTipoTercero.Trim();
+
+                //Guardamos registro
+                TblTiposTercero d = _objeto.Insertar(TblTiposTercero);
 
 				//Generamos respuesta de la petición
 				var resultado = new
@@ -252,11 +244,6 @@ namespace HGIWebApi.ApiControllers
 				//Respuesta correcta
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
 			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
 			catch (Exception e)
 			{
 				//Aqui debemos colocar el objeto con el que se va a responder
@@ -268,7 +255,7 @@ namespace HGIWebApi.ApiControllers
 		[JwtAuthentication]
 		[HttpPut]
 		[Route("api/TiposTerceros/Actualizar")]
-		public HttpResponseMessage Actualizar(TblTiposTercero TblUnidad, string Unidad)
+		public HttpResponseMessage Actualizar(TblTiposTercero TblTiposTercero, string codigo)
 		{
 			try
 			{
@@ -279,7 +266,7 @@ namespace HGIWebApi.ApiControllers
 
 				HGICtrlGeneral.Terceros.Ctrl_TiposTercero _objeto = new HGICtrlGeneral.Terceros.Ctrl_TiposTercero(auth);
 
-				TblTiposTercero d = _objeto.Actualizar(TblUnidad, Unidad);
+				TblTiposTercero d = _objeto.Actualizar(TblTiposTercero, codigo);
 
 				var resultado = new
 				{
@@ -298,11 +285,6 @@ namespace HGIWebApi.ApiControllers
 
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
 			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
 			catch (Exception e)
 			{
 				//Aqui debemos colocar el objeto con el que se va a responder
@@ -315,7 +297,7 @@ namespace HGIWebApi.ApiControllers
 		[JwtAuthentication]
 		[HttpDelete]
 		[Route("api/TiposTerceros/Eliminar")]
-		public HttpResponseMessage Eliminar(string StrIdUnidad)
+		public HttpResponseMessage Eliminar(string codigo)
 		{
 			try
 			{
@@ -326,7 +308,7 @@ namespace HGIWebApi.ApiControllers
 
 				HGICtrlGeneral.Terceros.Ctrl_TiposTercero _objeto = new HGICtrlGeneral.Terceros.Ctrl_TiposTercero(auth);
 
-				TblTiposTercero d = _objeto.Consultar(StrIdUnidad);
+				TblTiposTercero d = _objeto.Consultar(codigo);
 
 				d = _objeto.Eliminar(d);
 
@@ -347,15 +329,17 @@ namespace HGIWebApi.ApiControllers
 
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
 			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
 			catch (Exception e)
 			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+                if (e.InnerException != null)
+                {
+                    if (e.InnerException.InnerException.Message.Contains("The DELETE statement conflicted with the REFERENCE"))
+                    {
+                        return Request.CreateResponse(HttpStatusCode.InternalServerError, "No se puede eliminar el tipo de tercero porque ya se encuentra asociado");
+                    }
+                }
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
 
 		}

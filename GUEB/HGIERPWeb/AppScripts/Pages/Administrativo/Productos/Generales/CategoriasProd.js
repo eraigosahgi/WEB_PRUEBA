@@ -300,12 +300,11 @@ app.controller('GestionCategoriasProdController', function GestionCategoriasProd
                 });
             }
         },
-        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-        onFocusOut: function (data) {
-            if (Proceso == 'Nuevo') {
-                MaestroExiste_v2(AlmacenCategoriasProd, 'StrIdCategoria', data.component._changedValue, 'CategoriasProd');
-            }
-        }
+        //onFocusOut: function (data) {
+        //    if (Proceso == 'Nuevo') {
+        //        MaestroExiste_v2(AlmacenCategoriasProd, 'StrIdCategoria', data.component._changedValue, 'CategoriasProd');
+        //    }
+        //}
     }).dxValidator({
         validationGroup: ValidarGestionCategoriasProd,
         validationRules: [
@@ -546,30 +545,34 @@ app.controller('GestionCategoriasProdController', function GestionCategoriasProd
 
             });
 
-            SrvCategoriasProd.Guardar(ObjCategoriasProd).then(function (data) {
-                data = data.Datos;
-                var NuevaCategoriasProd = [{
-                    StrIdCategoria: data.StrIdCategoria,
-                    StrDescripcion: data.StrDescripcion,
-                    StrIdCategoriaPadre: data.StrIdCategoriaPadre,
-                    IntEstado: data.IntEstado,
-                    IntMenu: data.IntMenu,
+            var existe_categ = MaestroExiste_v2(AlmacenCategoriasProd, 'StrIdCategoria', Datos_CategoriasProd_StrIdCategoria, 'CategoriasProd');
 
-                }];
+            if (!existe_categ) {
+                SrvCategoriasProd.Guardar(ObjCategoriasProd).then(function (data) {
+                    data = data.Datos;
+                    var NuevaCategoriasProd = [{
+                        StrIdCategoria: data.StrIdCategoria,
+                        StrDescripcion: data.StrDescripcion,
+                        StrIdCategoriaPadre: data.StrIdCategoriaPadre,
+                        IntEstado: data.IntEstado,
+                        IntMenu: data.IntMenu,
 
-                CodigoCategoriasProdGlobal = data.StrIdCategoria;
-                $rootScope.cargarCategoriasProd(NuevaCategoriasProd);
-                FocoRegistro(data.StrIdCategoria);
-                //$("#gridCategoriasProd").dxDataGrid("instance").refresh();
-                //$("#gridCategoriasProd").dxDataGrid("instance").focus();
+                    }];
 
-                CategoriasProdIrAConsulta();
-                LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+                    CodigoCategoriasProdGlobal = data.StrIdCategoria;
+                    $rootScope.cargarCategoriasProd(NuevaCategoriasProd);
+                    FocoRegistro(data.StrIdCategoria);
+                    //$("#gridCategoriasProd").dxDataGrid("instance").refresh();
+                    //$("#gridCategoriasProd").dxDataGrid("instance").focus();
+
+                    CategoriasProdIrAConsulta();
+                    //LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+                    DevExpress.ui.notify("Registro almacenado con éxito", 'success', 3000);
+
+                }, function (response) {
+                    $('#CategoriasProd_StrIdCategoria').focus();
+                });
             }
-			, function (response) {
-			    $('#CategoriasProd_StrIdCategoria').focus();
-			}
-			);
         }
 
         //Editar
@@ -607,7 +610,8 @@ app.controller('GestionCategoriasProdController', function GestionCategoriasProd
                 FocoRegistro(data.StrIdCategoria);
                 //$("#gridCategoriasProd").dxDataGrid("instance").refresh();
                 //$("#gridCategoriasProd").dxDataGrid("instance").focus();
-                LoadSwalBasic('success', 'Notificación', 'Registro actualizado correctamente.', 'btn btn-success', 'Aceptar');
+                //LoadSwalBasic('success', 'Notificación', 'Registro actualizado correctamente.', 'btn btn-success', 'Aceptar');
+                DevExpress.ui.notify("Registro actualizado con éxito", 'success', 3000);
 
                 CategoriasProdIrAConsulta();
             }, function (response) {

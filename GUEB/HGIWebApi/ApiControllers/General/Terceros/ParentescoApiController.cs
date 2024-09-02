@@ -74,6 +74,7 @@ namespace HGIWebApi.ApiControllers.General.Terceros
 
                 Ctrl_Parentesco _ctrl = new Ctrl_Parentesco(auth);
 
+                Objeto.StrIdParentesco = Objeto.StrIdParentesco.Trim();
 
                 //Guardamos registro
                 TblParentesco tabla = _ctrl.Insertar(Objeto);
@@ -88,11 +89,6 @@ namespace HGIWebApi.ApiControllers.General.Terceros
                 };
                 //Respuesta correcta
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
-            }
-            catch (ExcepcionHgi e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
             }
             catch (Exception e)
             {
@@ -127,11 +123,6 @@ namespace HGIWebApi.ApiControllers.General.Terceros
                 };
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
-            }
-            catch (ExcepcionHgi e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
             }
             catch (Exception e)
             {
@@ -170,13 +161,15 @@ namespace HGIWebApi.ApiControllers.General.Terceros
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }
-            catch (ExcepcionHgi e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-            }
             catch (Exception e)
             {
+                if (e.InnerException != null)
+                {
+                    if (e.InnerException.InnerException.Message.Contains("The DELETE statement conflicted with the REFERENCE"))
+                    {
+                        return Request.CreateResponse(HttpStatusCode.InternalServerError, "No se puede eliminar el parentesco porque ya se encuentra asociado");
+                    }
+                }
                 //Aqui debemos colocar el objeto con el que se va a responder
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
             }
@@ -213,11 +206,6 @@ namespace HGIWebApi.ApiControllers.General.Terceros
 
                 //Respuesta exitosa
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
-            }
-            catch (ExcepcionHgi e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
             }
             catch (Exception e)
             {

@@ -523,13 +523,12 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 			if (Datos_Tercero_Codigo != "" && Datos_Tercero_Codigo != undefined) {
 				CalcularDV();
 			}
-		}
-			, onFocusOut: function (data) {
-
-				if (Proceso == "Nuevo") {
-					MaestroExiste(AlmacenTerceros, "StrIdTercero", "StrNombre", data.component._changedValue);
-				}
-			}
+		}, 
+        //onFocusOut: function (data) {
+		//	if (Proceso == "Nuevo") {
+		//		MaestroExiste(AlmacenTerceros, "StrIdTercero", "StrNombre", data.component._changedValue);
+		//	}
+		//}
 	}).dxValidator({
 		validationGroup: GrupoValidarTerceroGestion,
 		validationRules: [{
@@ -1393,7 +1392,6 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 	});
 
 	SrvParametrosGenerales.Obtener().then(function (data) {
-        console.log(data.Datos)
 
         valorIdlabelT = (data.Datos.StrTerceroDato1 == "" || data.Datos.StrTerceroDato1 == null) ? "Dato 1" : data.Datos.StrTerceroDato1;
 	    document.querySelector('#dato1IdT').innerText = valorIdlabelT;
@@ -2223,84 +2221,89 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 				//IdSeguridad: Datos_Tercero_IdSeguridad
 
 			});
+            
+            var existe_tercero = MaestroExiste(AlmacenTerceros, "StrIdTercero", "StrNombre", Datos_Tercero_Codigo);
 
-			SrvTerceros.Guardar(ObjTercero).then(function (data) {
+            if (!existe_tercero) {
+                SrvTerceros.Guardar(ObjTercero).then(function (data) {
 
-				data = data.Datos;
+                    data = data.Datos;
 
-				var NuevoTercero = [{
-					IdSeguridad: data.IdSeguridad,
-					Identificacion: data.Identificacion,
-					StrIdTercero: data.StrIdTercero,
-					StrNombre: data.StrNombre,
-					StrApellido1: data.StrApellido1,
-					StrApellido2: data.StrApellido2,
-					StrNombre1: data.StrNombre1,
-					StrNombre2: data.StrNombre2,
-					StrNombreComercial: data.StrNombreComercial,
-					DatFechaIngreso: data.DatFechaIngreso,
-					StrDireccion: data.StrDireccion,
-					StrTelefono: data.StrTelefono,
-					StrCelular: data.StrCelular,
-					IntTipoPersona: data.IntTipoPersona,
-					StrActividadEco: data.StrActividadEco,
-					StrCiudad: data.StrCiudad,
-					IntTipoTercero: data.IntTipoTercero,
-					Nombre_ciudad: data.Nombre_ciudad,
-					StrTipoId: data.StrTipoId,
-					StrWeb: data.StrWeb,
-					StrFax: data.StrFax,
-					IntRegimen: data.IntRegimen,
-					StrMailFE: data.StrMailFE,
-					StrMail: data.StrMail,
-					StrCodPostal: data.StrCodPostal,
-					IntAutoRetenedor: data.IntAutoRetenedor,
-					IntGranContribuyente: data.IntGranContribuyente,
-					IntResp05: data.IntResp05,
-					IntResp07: data.IntResp07,
-					IntResp09: data.IntResp09,
-					IntResp35: data.IntResp35,
-					IntTEstado: data.IntTEstado,
-					StrLineaNegocio: data.StrLineaNegocio,
-					//Happgi Plus
-					StrSector: data.StrSector,
-					StrSucursal: data.StrSucursal,
-					StrVendedor: data.StrVendedor,
-					StrBarrio: data.StrBarrio,
-					StrEntidad: data.StrEntidad,
-					StrCiudadBanco: data.StrCiudadBanco,
-					StrCausaRetiro: data.StrCausaRetiro,
-					StrCuenta: data.StrCuenta,
-					IntTipoCuenta: data.IntTipoCuenta,
-					StrCodigoBanco: data.StrCodigoBanco,
-					IntDescuento: data.IntDescuento,
-					IntPorGenDocAux: data.IntPorGenDocAux,
-					StrDireccion2: data.StrDireccion2,
-					DatFechaRetiro: data.DatFechaRetiro,
-					IntRetenedorIca: data.IntRetenedorIca,
-					IntNoManejaBasesReteIva: data.IntNoManejaBasesReteIva,
-					IntNoManejaBases: data.IntNoManejaBases,
-					IntContratoEstabilidad: data.IntContratoEstabilidad,
-                    StrDato1: data.StrDato1,
-                    StrOtrosDatos: data.StrOtrosDatos,
-                    SrtParametro1: data.StrParametro1,
+                    var NuevoTercero = [{
+                        IdSeguridad: data.IdSeguridad,
+                        Identificacion: data.Identificacion,
+                        StrIdTercero: data.StrIdTercero,
+                        StrNombre: data.StrNombre,
+                        StrApellido1: data.StrApellido1,
+                        StrApellido2: data.StrApellido2,
+                        StrNombre1: data.StrNombre1,
+                        StrNombre2: data.StrNombre2,
+                        StrNombreComercial: data.StrNombreComercial,
+                        DatFechaIngreso: data.DatFechaIngreso,
+                        StrDireccion: data.StrDireccion,
+                        StrTelefono: data.StrTelefono,
+                        StrCelular: data.StrCelular,
+                        IntTipoPersona: data.IntTipoPersona,
+                        StrActividadEco: data.StrActividadEco,
+                        StrCiudad: data.StrCiudad,
+                        IntTipoTercero: data.IntTipoTercero,
+                        Nombre_ciudad: data.Nombre_ciudad,
+                        StrTipoId: data.StrTipoId,
+                        StrWeb: data.StrWeb,
+                        StrFax: data.StrFax,
+                        IntRegimen: data.IntRegimen,
+                        StrMailFE: data.StrMailFE,
+                        StrMail: data.StrMail,
+                        StrCodPostal: data.StrCodPostal,
+                        IntAutoRetenedor: data.IntAutoRetenedor,
+                        IntGranContribuyente: data.IntGranContribuyente,
+                        IntResp05: data.IntResp05,
+                        IntResp07: data.IntResp07,
+                        IntResp09: data.IntResp09,
+                        IntResp35: data.IntResp35,
+                        IntTEstado: data.IntTEstado,
+                        StrLineaNegocio: data.StrLineaNegocio,
+                        //Happgi Plus
+                        StrSector: data.StrSector,
+                        StrSucursal: data.StrSucursal,
+                        StrVendedor: data.StrVendedor,
+                        StrBarrio: data.StrBarrio,
+                        StrEntidad: data.StrEntidad,
+                        StrCiudadBanco: data.StrCiudadBanco,
+                        StrCausaRetiro: data.StrCausaRetiro,
+                        StrCuenta: data.StrCuenta,
+                        IntTipoCuenta: data.IntTipoCuenta,
+                        StrCodigoBanco: data.StrCodigoBanco,
+                        IntDescuento: data.IntDescuento,
+                        IntPorGenDocAux: data.IntPorGenDocAux,
+                        StrDireccion2: data.StrDireccion2,
+                        DatFechaRetiro: data.DatFechaRetiro,
+                        IntRetenedorIca: data.IntRetenedorIca,
+                        IntNoManejaBasesReteIva: data.IntNoManejaBasesReteIva,
+                        IntNoManejaBases: data.IntNoManejaBases,
+                        IntContratoEstabilidad: data.IntContratoEstabilidad,
+                        StrDato1: data.StrDato1,
+                        StrOtrosDatos: data.StrOtrosDatos,
+                        SrtParametro1: data.StrParametro1,
 
-				}];
+                    }];
 
-				CodigoTerceroGlobal = data.IdSeguridad;
-				//$rootScope.CargarTerceros(NuevoTercero);
-				//FocoRegistro(data.StrIdTercero);
+                    CodigoTerceroGlobal = data.IdSeguridad;
+                    //$rootScope.CargarTerceros(NuevoTercero);
+                    //FocoRegistro(data.StrIdTercero);
 
 
-				$("#gridTerceros").dxDataGrid("instance").refresh();
-				$("#gridTerceros").dxDataGrid("instance").focus();
+                    $("#gridTerceros").dxDataGrid("instance").refresh();
+                    $("#gridTerceros").dxDataGrid("instance").focus();
 
-				TercerosIrAConsulta();
-				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+                    TercerosIrAConsulta();
+                    //LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+                    DevExpress.ui.notify("Registro almacenado con éxito", 'success', 3000);
 
-			}, function (response) {
-				//$('#txtTercero_Id').focus();
-			});
+                }, function (response) {
+                    //$('#txtTercero_Id').focus();
+                });
+            }
 		}
 		//Editar
 		if (Proceso == "Editar") {
@@ -2364,8 +2367,6 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 				//IdSeguridad: Datos_Tercero_IdSeguridad
 
 			});
-
-            console.log(ObjTercero)
 
 			SrvTerceros.Editar(ObjTercero).then(function (data) {
 
@@ -2443,7 +2444,9 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 				$("#gridTerceros").dxDataGrid("instance").focus();
 
 				TercerosIrAConsulta();
-				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+			    //LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+				DevExpress.ui.notify("Registro actualizado con éxito", 'success', 3000);
+
 			}, function (response) {
 				//$('#txtTercero_Id').focus();
 			});

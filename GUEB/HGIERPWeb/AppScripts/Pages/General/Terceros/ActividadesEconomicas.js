@@ -265,12 +265,12 @@ app.controller('GestionActividadesEconomicasController', function GestionActivid
 		            ]
 		        });
 		    }
-		}, onFocusOut: function (data) {
-
-			if (Proceso == "Nuevo") {
-				MaestroExiste(AlmacenActividadesEconomicas, "StrIdActividadEco", "StrDescripcion", data.component._changedValue);
-			}
-		}
+		},
+		//onFocusOut: function (data) {
+		//	if (Proceso == "Nuevo") {
+		//		MaestroExiste(AlmacenActividadesEconomicas, "StrIdActividadEco", "StrDescripcion", data.component._changedValue);
+		//	}
+		//}
 	}).dxValidator({
 		validationGroup: ValidarGestionActividadesEconomicas,
 		validationRules: [{
@@ -361,25 +361,31 @@ app.controller('GestionActividadesEconomicasController', function GestionActivid
 				StrIdActividadEco: Datos_ActividadEconomica_StrIdActividadEco,
 				StrDescripcion: Datos_ActividadEconomica_StrDescripcion,
 			});
+            
+            var existe_acteco = MaestroExiste(AlmacenActividadesEconomicas, "StrIdActividadEco", "StrDescripcion", Datos_ActividadEconomica_StrIdActividadEco);
 
-			SrvActividadesEconomicas.Guardar(ObjActividadesEconomicas).then(function (data) {
-				data = data.Datos;
-				var NuevaActividadEconomica = [{
-					IntTarifaCree: data.IntTarifaCree,
-					StrIdActividadEco: data.StrIdActividadEco,
-					StrDescripcion: data.StrDescripcion,
-				}];
-				CodigoActividadEconomicaGlobal = data.StrIdActividadEco;
-				$rootScope.cargarActividadesEconomicas(NuevaActividadEconomica);
-				FocoRegistro(data.StrIdActividadEco);
-				//$("#gridActividadesEconomicas").dxDataGrid("instance").refresh();
-				//$("#gridActividadesEconomicas").dxDataGrid("instance").focus();
+            if (!existe_acteco) {
+    			SrvActividadesEconomicas.Guardar(ObjActividadesEconomicas).then(function (data) {
+				    data = data.Datos;
+				    var NuevaActividadEconomica = [{
+					    IntTarifaCree: data.IntTarifaCree,
+					    StrIdActividadEco: data.StrIdActividadEco,
+					    StrDescripcion: data.StrDescripcion,
+				    }];
+				    CodigoActividadEconomicaGlobal = data.StrIdActividadEco;
+				    $rootScope.cargarActividadesEconomicas(NuevaActividadEconomica);
+				    FocoRegistro(data.StrIdActividadEco);
+				    //$("#gridActividadesEconomicas").dxDataGrid("instance").refresh();
+				    //$("#gridActividadesEconomicas").dxDataGrid("instance").focus();
 
-				ActividadEcoIrAConsulta();
-				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');			
-			}, function (response) {
-				$('#txtStrIdActividadEco').focus();
-			});
+				    ActividadEcoIrAConsulta();
+				    //LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');	
+                    DevExpress.ui.notify("Registro almacenado con éxito", 'success', 3000);
+                    
+			    }, function (response) {
+				    $('#txtStrIdActividadEco').focus();
+			    });
+            }
 		}
 		//Editar
 		if (Proceso == "Editar") {
@@ -410,7 +416,8 @@ app.controller('GestionActividadesEconomicasController', function GestionActivid
 				FocoRegistro(data.StrIdActividadEco);
 				//$("#gridActividadesEconomicas").dxDataGrid("instance").refresh();
 				//$("#gridActividadesEconomicas").dxDataGrid("instance").focus();
-				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+				//LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+                DevExpress.ui.notify("Registro actualizado con éxito", 'success', 3000);
 
 				ActividadEcoIrAConsulta();
 			}, function (response) {

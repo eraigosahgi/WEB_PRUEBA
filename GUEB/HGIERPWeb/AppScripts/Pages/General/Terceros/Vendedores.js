@@ -318,12 +318,12 @@ app.controller('GestionVendedoresController', function GestionVendedoresControll
 		            ]
 		        });
 		    }
-		}
-		, onFocusOut: function (data) {
-			if (Proceso == "Nuevo") {
-				MaestroExiste(AlmacenVendedores, "StrIdVendedor", "StrNombre", data.component._changedValue);
-			}
-		}
+		}, 
+        //onFocusOut: function (data) {
+		//	if (Proceso == "Nuevo") {
+		//		MaestroExiste(AlmacenVendedores, "StrIdVendedor", "StrNombre", data.component._changedValue);
+		//	}
+		//}
 
 	}).dxValidator({
 		validationGroup: ValidarGestionVendedores,
@@ -633,33 +633,39 @@ app.controller('GestionVendedoresController', function GestionVendedoresControll
 				IdSeguridad: Datos_Vendedor_IdSeguridad
 			});
 
-			SrvVendedores.Guardar(ObjVendedores).then(function (data) {
+			var existe_vendedor = MaestroExiste(AlmacenVendedores, "StrIdVendedor", "StrNombre", Datos_Vendedor_StrIdVendedor);
 
-				var nuevoVendedores = [{
-					StrIdVendedor: data.Datos.StrIdVendedor,
-					StrNombre: data.Datos.StrNombre,
-					//StrCargo: data.Datos.StrCargo,
-					StrCargo: '0',
-					StrSupervisor: data.Datos.StrSupervisor,
-					IntListaPrecios: data.Datos.IntListaPrecios,
-					StrReferencia: data.Datos.StrReferencia,
-					StrVendDato1: data.Datos.StrVendDato1,
-					StrSucursal: data.Datos.StrSucursal,
-					StrPwd: data.Datos.StrPwd,
-					IntEstado: data.Datos.IntEstado,
-					IdSeguridad: data.Datos.IdSeguridad
-				}];
+			if (!existe_vendedor) {
+			    SrvVendedores.Guardar(ObjVendedores).then(function (data) {
 
-				CodigoVendedoresGlobal = data.Datos.StrIdVendedor;
-				$rootScope.cargarVendedores(nuevoVendedores);
-				FocoRegistro(data.Datos.StrIdVendedor);
+			        var nuevoVendedores = [{
+			            StrIdVendedor: data.Datos.StrIdVendedor,
+			            StrNombre: data.Datos.StrNombre,
+			            //StrCargo: data.Datos.StrCargo,
+			            StrCargo: '0',
+			            StrSupervisor: data.Datos.StrSupervisor,
+			            IntListaPrecios: data.Datos.IntListaPrecios,
+			            StrReferencia: data.Datos.StrReferencia,
+			            StrVendDato1: data.Datos.StrVendDato1,
+			            StrSucursal: data.Datos.StrSucursal,
+			            StrPwd: data.Datos.StrPwd,
+			            IntEstado: data.Datos.IntEstado,
+			            IdSeguridad: data.Datos.IdSeguridad
+			        }];
 
-				$("#PnlgridVendedores").show();
-				$("#PnlGestionVendedores").hide();
-				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
-			}, function (response) {
-				$('#txtVendedor_Codigo').focus();
-			});
+			        CodigoVendedoresGlobal = data.Datos.StrIdVendedor;
+			        $rootScope.cargarVendedores(nuevoVendedores);
+			        FocoRegistro(data.Datos.StrIdVendedor);
+
+			        $("#PnlgridVendedores").show();
+			        $("#PnlGestionVendedores").hide();
+			        //LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+                    DevExpress.ui.notify("Registro almacenado con éxito", 'success', 3000);
+
+			    }, function (response) {
+			        $('#txtVendedor_Codigo').focus();
+			    });
+			}
 		}
 		//Editar
 		if (Proceso == "Editar") {
@@ -714,7 +720,9 @@ app.controller('GestionVendedoresController', function GestionVendedoresControll
 
 				$("#PnlgridVendedores").show();
 				$("#PnlGestionVendedores").hide();
-				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+				//LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+                DevExpress.ui.notify("Registro actualizado con éxito", 'success', 3000);
+
 			}, function (response) {
 				$('#txtVendedor_Codigo').focus();
 			});

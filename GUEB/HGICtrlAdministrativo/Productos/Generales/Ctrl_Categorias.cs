@@ -137,12 +137,6 @@ namespace HGICtrlAdministrativo.Productos
 				if (objeto == null)
 					throw new ApplicationException("No se encontraron datos.");
 
-
-				#region Validar Edición 
-				//Si la edición es mayor a 1 entonces podemos actualizar ese campo, de lo contrario
-				//es mejor dejar el campo con su valor por defecto ya que la vista enviaria un null o undefined
-				//if (autenticacion.App_Edicion_Codigo < 1)
-				//{
 				objeto.StrIdCategoria = objeto.StrIdCategoria;
 				objeto.StrDescripcion = objeto.StrDescripcion;
 				objeto.StrIdCategoriaPadre = objeto.StrIdCategoriaPadre;
@@ -150,23 +144,14 @@ namespace HGICtrlAdministrativo.Productos
 				objeto.IntMenu = objeto.IntMenu;
 				objeto.IdSeguridad = Guid.NewGuid();
 
-				//}
-				#endregion
-
-
 				objeto_retorno = this.Add(objeto);
 			}
 			catch (Exception e)
 			{
-				string mensaje_adicional = string.Empty;
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
 
-				if (objeto != null)
-					mensaje_adicional = string.Format("Código '{0}'", objeto.StrIdCategoria);
-
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_AGREGAR, mensaje_adicional);
-			}
-
-			return objeto_retorno;
+            return objeto_retorno;
 		}
 
 		/// <summary>
@@ -190,12 +175,6 @@ namespace HGICtrlAdministrativo.Productos
 				if (objeto_retorno == null)
 					throw new ApplicationException("Registro No encontrado.");
 
-
-				#region Validar Edición 
-				//Si la edición es mayor a 1 entonces podemos actualizar ese campo, de lo contrario
-				//es mejor dejar el campo con su valor por defecto ya que la vista enviaria un null o undefined
-				//if (autenticacion.App_Edicion_Codigo >= 1)
-				//{
 				objeto_retorno.IntEstado = objeto.IntEstado;
 
 				objeto_retorno.StrDescripcion = objeto.StrDescripcion;
@@ -203,27 +182,12 @@ namespace HGICtrlAdministrativo.Productos
 				objeto_retorno.IntMenu = objeto.IntMenu;
 				objeto_retorno.IdSeguridad = objeto.IdSeguridad;
 
-				//}
-
-				#endregion
-
-
-
-
 				objeto_retorno = this.Edit(objeto_retorno);
-
-
-
 			}
 			catch (Exception e)
 			{
-				string mensaje_adicional = string.Empty;
-
-				if (objeto != null)
-					mensaje_adicional = string.Format("Código '{0}'", objeto.StrIdCategoria);
-
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
-			}
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
 
 			return objeto_retorno;
 		}
@@ -247,13 +211,8 @@ namespace HGICtrlAdministrativo.Productos
 			}
 			catch (Exception e)
 			{
-				string mensaje_adicional = string.Empty;
-
-				if (objeto != null)
-					mensaje_adicional = string.Format("Código '{0}'", objeto.StrIdCategoria);
-
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
-			}
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
 
 			return objeto_retorno;
 		}
