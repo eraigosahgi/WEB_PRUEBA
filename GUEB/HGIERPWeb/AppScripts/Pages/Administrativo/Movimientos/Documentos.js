@@ -189,6 +189,18 @@ var prod_maneja_lote = true;
 //Controlador de consulta de documentos
 app.controller('DocumentosConsultaController', function DocumentosConsultaController($scope, $rootScope, $location, SrvComboTabla, SrvListaGenerica, SrvDocumentos, SrvTransacciones, SrvConceptosNotasDIAN, SrvConceptosDocAdicionalDIAN, SrvDocumentosElectronicos, SrvParametrosAno) {
 
+    var lista_modulos = JSON.parse(sessionStorage.getItem("ListadoModulos"));
+    if (lista_modulos != undefined || lista_modulos != null) {
+
+        for (var i = 0; i < lista_modulos.length; i++) {
+            if (lista_modulos[i].AplicacionCodigo == sessionStorage.getItem("AplicacionCodigo")) {
+                $rootScope.Edicion = lista_modulos[i].EdicionAplicativo;
+                break;
+            }
+        }
+
+    }
+
     txtDocumento_Lista_Transacciones = "";
     txtDocumento_Numero_Documento = "";
     fecha_inicio = new Date().toDateString();
@@ -7063,12 +7075,19 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
         }
 
         // Fechas
-        mostrar_documento_fecha1(!datos.fechas_adicional);
-        mostrar_documento_fecha2(!datos.fechas_adicional);
-        mostrar_documento_fecha3(!datos.fechas_adicional);
-        mostrar_documento_fecha4(!datos.fechas_adicional);
+        if ($rootScope.Edicion >= 1) {
+            mostrar_documento_fecha1(!configuracion_transaccion_documento.fechas_adicional);
+            mostrar_documento_fecha2(!configuracion_transaccion_documento.fechas_adicional);
+            mostrar_documento_fecha3(!configuracion_transaccion_documento.fechas_adicional);
+            mostrar_documento_fecha4(!configuracion_transaccion_documento.fechas_adicional);
+        } else {
+            mostrar_documento_fecha1(true);
+            mostrar_documento_fecha2(true);
+            mostrar_documento_fecha3(true);
+            mostrar_documento_fecha4(true);
+        }
 
-        if (datos.fechas_adicional) {
+        if (configuracion_transaccion_documento.fechas_adicional && ($rootScope.Edicion >= 1)) {
             // Habilita pestaña
             ocultar_tab_ubicacion = false;
         }
@@ -8109,7 +8128,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                 }
 
                 // Fechas
-                if (configuracion_transaccion_documento.fechas_adicional) {
+                if (configuracion_transaccion_documento.fechas_adicional && ($rootScope.Edicion >= 1)) {
                     $("#txtDocumento_Fecha1").dxDateBox({ tabIndex: index });
                     index += 1;
                     $("#txtDocumento_Fecha2").dxDateBox({ tabIndex: index });
@@ -8208,7 +8227,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                 }
 
                 // Fechas
-                if (configuracion_transaccion_documento.fechas_adicional) {
+                if (configuracion_transaccion_documento.fechas_adicional && ($rootScope.Edicion >= 1)) {
                     $("#txtDocumento_Fecha1").dxDateBox({ tabIndex: index });
                     index += 1;
                     $("#txtDocumento_Fecha2").dxDateBox({ tabIndex: index });
@@ -8308,7 +8327,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                 }
 
                 // Fechas
-                if (configuracion_transaccion_documento.fechas_adicional) {
+                if (configuracion_transaccion_documento.fechas_adicional && ($rootScope.Edicion >= 1)) {
                     $("#txtDocumento_Fecha1").dxDateBox({ tabIndex: index });
                     index += 1;
                     $("#txtDocumento_Fecha2").dxDateBox({ tabIndex: index });
@@ -8403,7 +8422,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                 }
 
                 // Fechas
-                if (configuracion_transaccion_documento.fechas_adicional) {
+                if (configuracion_transaccion_documento.fechas_adicional && ($rootScope.Edicion >= 1)) {
                     $("#txtDocumento_Fecha1").dxDateBox({ tabIndex: index });
                     index += 1;
                     $("#txtDocumento_Fecha2").dxDateBox({ tabIndex: index });

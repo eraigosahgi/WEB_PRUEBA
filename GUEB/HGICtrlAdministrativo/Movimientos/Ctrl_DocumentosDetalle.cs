@@ -64,24 +64,9 @@ namespace HGICtrlAdministrativo.Movimientos
                 }
 
             }
-            catch (ExcepcionHgi e)
+            catch (Exception e)
             {
-                string mensaje_adicional = string.Empty;
-
-                //if (objeto != null)
-                //	mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", objeto.IntTransaccion, objeto.IntDocumento);
-
-                if (string.IsNullOrEmpty(e.Excepcion.Message))
-                {
-                    if (objeto != null)
-                        mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", objeto.IntTransaccion, objeto.IntDocumento);
-                }
-                else
-                {
-                    mensaje_adicional = e.Excepcion.Message;
-                }
-
-                ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+                throw new ApplicationException(e.Message, e.InnerException);
             }
 
             return objeto_retorno;
@@ -133,24 +118,9 @@ namespace HGICtrlAdministrativo.Movimientos
                 }
 
             }
-            catch (ExcepcionHgi e)
+            catch (Exception e)
             {
-                string mensaje_adicional = string.Empty;
-
-                //if (objeto != null)
-                //	mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", objeto.IntTransaccion, objeto.IntDocumento);
-
-                if (string.IsNullOrEmpty(e.Excepcion.Message))
-                {
-                    if (objeto != null)
-                        mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", objeto.IntTransaccion, objeto.IntDocumento);
-                }
-                else
-                {
-                    mensaje_adicional = e.Excepcion.Message;
-                }
-
-                ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+                throw new ApplicationException(e.Message, e.InnerException);
             }
 
             return objeto_retorno;
@@ -280,12 +250,7 @@ namespace HGICtrlAdministrativo.Movimientos
             }
             catch (Exception e)
             {
-                string mensaje_adicional = string.Empty;
-
-                if (objeto != null)
-                    mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", objeto.IntTransaccion, objeto.IntDocumento);
-
-                ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+                throw new ApplicationException(e.Message, e.InnerException);
             }
 
             return objeto;
@@ -435,12 +400,7 @@ namespace HGICtrlAdministrativo.Movimientos
             }
             catch (Exception e)
             {
-                string mensaje_adicional = string.Empty;
-
-                if (objeto != null)
-                    mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", objeto.IntTransaccion, objeto.IntDocumento);
-
-                ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+                throw new ApplicationException(e.Message, e.InnerException);
             }
 
             return objeto_bd;
@@ -477,25 +437,9 @@ namespace HGICtrlAdministrativo.Movimientos
                 }
 
             }
-            catch (ExcepcionHgi e)
+            catch (Exception e)
             {
-                string mensaje_adicional = string.Empty;
-
-                //if (objeto != null)
-                //	mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", objeto.IntTransaccion, objeto.IntDocumento);
-
-                if (string.IsNullOrEmpty(e.Excepcion.Message))
-                {
-                    if (objeto != null)
-                        mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", objeto.IntTransaccion, objeto.IntDocumento);
-                }
-                else
-                {
-                    mensaje_adicional = e.Excepcion.Message;
-                }
-
-
-                ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+                throw new ApplicationException(e.Message, e.InnerException);
             }
 
             return documento;
@@ -519,24 +463,9 @@ namespace HGICtrlAdministrativo.Movimientos
                 this.Delete(objeto);
                 objeto_retorno = objeto;
             }
-            catch (ExcepcionHgi e)
+            catch (Exception e)
             {
-                string mensaje_adicional = string.Empty;
-
-                //if (objeto != null)
-                //	mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", objeto.IntTransaccion, objeto.IntDocumento);
-
-                if (string.IsNullOrEmpty(e.Excepcion.Message))
-                {
-                    if (objeto != null)
-                        mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", objeto.IntTransaccion, objeto.IntDocumento);
-                }
-                else
-                {
-                    mensaje_adicional = e.Excepcion.Message;
-                }
-
-                ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+                throw new ApplicationException(e.Message, e.InnerException);
             }
 
             return objeto_retorno;
@@ -831,12 +760,7 @@ namespace HGICtrlAdministrativo.Movimientos
             }
             catch (Exception e)
             {
-                string mensaje_adicional = string.Empty;
-
-                if (objeto != null)
-                    mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", objeto.IntTransaccion, objeto.IntDocumento);
-
-                ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+                throw new ApplicationException(e.Message, e.InnerException);
             }
 
             return objeto;
