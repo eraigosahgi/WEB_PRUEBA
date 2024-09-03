@@ -247,19 +247,19 @@ app.controller('ConsultaReferenciasTerceroController', function ConsultaReferenc
                 {
                     caption: 'Producto',
                     dataField: 'StrProducto',
-                    lookup: {
-                        dataSource: DevExpress.data.AspNet.createStore({
-                            key: 'StrIdProducto',
-                            loadUrl: `${sessionStorage.getItem("RutaServicios")}api/Productos/Obtener?valida_permiso=false`,
-                            onBeforeSend(method, ajaxOptions) {
-                                ajaxOptions.headers = {
-                                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-                                };
-                            },
-                        }),
-                        valueExpr: 'StrIdProducto',
-                        displayExpr: 'StrDescripcion',
-                    }
+                    //lookup: {
+                    //    dataSource: DevExpress.data.AspNet.createStore({
+                    //        key: 'StrIdProducto',
+                    //        loadUrl: `${sessionStorage.getItem("RutaServicios")}api/Productos/Obtener?valida_permiso=false`,
+                    //        onBeforeSend(method, ajaxOptions) {
+                    //            ajaxOptions.headers = {
+                    //                'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                    //            };
+                    //        },
+                    //    }),
+                    //    valueExpr: 'StrIdProducto',
+                    //    displayExpr: 'StrDescripcion',
+                    //}
                 },
                 {
                     caption: 'Vendedor',
