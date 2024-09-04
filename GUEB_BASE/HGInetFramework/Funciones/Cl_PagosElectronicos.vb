@@ -1389,22 +1389,24 @@ Public Class Cl_PagosElectronicos
 
 									Dim PlantillaHtml As String = FormatoEmailDetallePlano()
 
-									Try
-										Dim LogoEmpresa As Object = Cl_FuncionesBD.GetEmpresaLogoByte(0, obj_variables_globales)
+									'Try
+									'	Dim LogoEmpresa As Object = Cl_FuncionesBD.GetEmpresaLogoByte(0, obj_variables_globales)
 
-										If Not IsNothing(LogoEmpresa) Then
+									'	If Not IsNothing(LogoEmpresa) Then
 
-											Dim Logo_B64 As String = Convert.ToBase64String(LogoEmpresa)
-											Dim Logo As String = "<img height='auto' src ='data:image/jpeg;base64," + Logo_B64 + "' style='border: none; border - radius:px; display: block; outline: none; text - decoration:none; height: auto; width: 100 %; font - size:13px;' width='200' />"
+									'		Dim Logo_B64 As String = Convert.ToBase64String(LogoEmpresa)
+									'		Dim Logo As String = "<img height='auto' src ='data:image/jpeg;base64," + Logo_B64 + "' style='border: none; border - radius:px; display: block; outline: none; text - decoration:none; height: auto; width: 100 %; font - size:13px;' width='200' />"
 
-											PlantillaHtml = PlantillaHtml.Replace("{LogoEmpresa}", Logo)
-										Else
-											PlantillaHtml = PlantillaHtml.Replace("{LogoEmpresa}", "")
-										End If
+									'		PlantillaHtml = PlantillaHtml.Replace("{LogoEmpresa}", Logo)
+									'	Else
+									'		PlantillaHtml = PlantillaHtml.Replace("{LogoEmpresa}", "")
+									'	End If
 
-									Catch ex As Exception
-										PlantillaHtml = PlantillaHtml.Replace("{LogoEmpresa}", "")
-									End Try
+									'Catch ex As Exception
+									'	PlantillaHtml = PlantillaHtml.Replace("{LogoEmpresa}", "")
+									'End Try
+
+									PlantillaHtml = PlantillaHtml.Replace("{LogoEmpresa}", "")
 
 									PlantillaHtml = PlantillaHtml.Replace("{TituloNotificacion}", "ANUNCIO DE PAGO")
 									PlantillaHtml = PlantillaHtml.Replace("{NombreCliente}", Nombre)
