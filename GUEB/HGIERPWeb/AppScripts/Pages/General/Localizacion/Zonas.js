@@ -263,7 +263,7 @@ app.controller('GestionZonasController', function GestionZonasController($scope,
 		    Datos_Zona_StrIdZona = data.value;
 
 		    // Validar campo vacío
-		    if (Datos_Zona_StrIdZona == '' || Datos_Zona_StrIdZona == null || Datos_Zona_StrIdZona > 50) {
+		    if (Datos_Zona_StrIdZona == '' || Datos_Zona_StrIdZona == null || Datos_Zona_StrIdZona.length > 50) {
 		        $('#txtZona_Codigo').dxTextBox({}).dxValidator({
 		            validationGroup: ValidarGestionZonas,
 		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
@@ -309,7 +309,7 @@ app.controller('GestionZonasController', function GestionZonasController($scope,
 		    Datos_Zona_StrDescripcion = data.value;
 
 		    // Validar campo vacío
-		    if (Datos_Zona_StrDescripcion == '' || Datos_Zona_StrDescripcion == null || Datos_Zona_StrDescripcion > 50) {
+		    if (Datos_Zona_StrDescripcion == '' || Datos_Zona_StrDescripcion == null || Datos_Zona_StrDescripcion.length > 50) {
 		        $('#txtZona_Descripcion').dxTextBox({}).dxValidator({
 		            validationGroup: ValidarGestionZonas,
 		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
@@ -351,7 +351,7 @@ app.controller('GestionZonasController', function GestionZonasController($scope,
 		onClick: function (e) {
 
 		    // Validar campo vacío
-		    if (Datos_Zona_StrIdZona == '' || Datos_Zona_StrIdZona == null || Datos_Zona_StrIdZona > 50) {
+		    if (Datos_Zona_StrIdZona == '' || Datos_Zona_StrIdZona == null || Datos_Zona_StrIdZona.length > 50) {
 		        $('#txtZona_Codigo').dxTextBox({}).dxValidator({
 		            validationGroup: ValidarGestionZonas,
 		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
@@ -371,7 +371,7 @@ app.controller('GestionZonasController', function GestionZonasController($scope,
 		    }
 
 		    // Validar campo vacío
-		    if (Datos_Zona_StrDescripcion == '' || Datos_Zona_StrDescripcion == null || Datos_Zona_StrDescripcion > 50) {
+		    if (Datos_Zona_StrDescripcion == '' || Datos_Zona_StrDescripcion == null || Datos_Zona_StrDescripcion.length > 50) {
 		        $('#txtZona_Descripcion').dxTextBox({}).dxValidator({
 		            validationGroup: ValidarGestionZonas,
 		            //VERIFICAR LAS VALIDACIONES DEL CAMPO

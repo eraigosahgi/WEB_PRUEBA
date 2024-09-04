@@ -243,7 +243,7 @@ app.controller('GestionBodegasController', function GestionBodegasController($sc
 		    Datos_Bodega_IntIdBodega = data.value;
 
 		    // Validar campo vacío
-		    if (Datos_Bodega_IntIdBodega == '' || Datos_Bodega_IntIdBodega == null || Datos_Bodega_IntIdBodega > 50) {
+		    if (Datos_Bodega_IntIdBodega == '' || Datos_Bodega_IntIdBodega == null || Datos_Bodega_IntIdBodega.length > 50) {
 		        $('#txtIdBodega').dxTextBox({}).dxValidator({
 		            validationGroup: ValidarGestionBodegas,
 		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
@@ -288,7 +288,7 @@ app.controller('GestionBodegasController', function GestionBodegasController($sc
 		    Datos_Bodega_StrBodega = data.value;
 
 		    // Validar campo vacío
-		    if (Datos_Bodega_StrBodega == '' || Datos_Bodega_StrBodega == null || Datos_Bodega_StrBodega > 50) {
+		    if (Datos_Bodega_StrBodega == '' || Datos_Bodega_StrBodega == null || Datos_Bodega_StrBodega.length > 50) {
 		        $('#txtBodega_Descripcion').dxTextBox({}).dxValidator({
 		            validationGroup: ValidarGestionBodegas,
 		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
@@ -421,7 +421,7 @@ app.controller('GestionBodegasController', function GestionBodegasController($sc
 		onClick: function (e) {
 
 		    // Validar campo vacío
-		    if (Datos_Bodega_IntIdBodega == '' || Datos_Bodega_IntIdBodega == null || Datos_Bodega_IntIdBodega > 50) {
+		    if (Datos_Bodega_IntIdBodega == '' || Datos_Bodega_IntIdBodega == null || Datos_Bodega_IntIdBodega.length > 50) {
 		        $('#txtIdBodega').dxTextBox({}).dxValidator({
 		            validationGroup: ValidarGestionBodegas,
 		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
@@ -441,7 +441,7 @@ app.controller('GestionBodegasController', function GestionBodegasController($sc
 		    }
 
 		    // Validar campo vacío
-		    if (Datos_Bodega_StrBodega == '' || Datos_Bodega_StrBodega == null || Datos_Bodega_StrBodega > 50) {
+		    if (Datos_Bodega_StrBodega == '' || Datos_Bodega_StrBodega == null || Datos_Bodega_StrBodega.length > 50) {
 		        $('#txtBodega_Descripcion').dxTextBox({}).dxValidator({
 		            validationGroup: ValidarGestionBodegas,
 		            //VERIFICAR LAS VALIDACIONES DEL CAMPO

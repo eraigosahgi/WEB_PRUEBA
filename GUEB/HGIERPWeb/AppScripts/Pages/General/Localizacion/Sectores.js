@@ -260,7 +260,7 @@ app.controller('GestionSectoresController', function GestionSectoresController($
 			Datos_Sector_StrIdSector = data.value;
 
             // Validar campo vacío
-			if (Datos_Sector_StrIdSector == '' || Datos_Sector_StrIdSector == null || Datos_Sector_StrIdSector > 50) {
+			if (Datos_Sector_StrIdSector == '' || Datos_Sector_StrIdSector == null || Datos_Sector_StrIdSector.length > 50) {
 			    $('#txtSector_Codigo').dxTextBox({}).dxValidator({
 			        validationGroup: ValidarGestionSectores,
 		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
@@ -306,7 +306,7 @@ app.controller('GestionSectoresController', function GestionSectoresController($
 		    Datos_Sector_StrDescripcion = data.value;
 
 		    // Validar campo vacío
-		    if (Datos_Sector_StrDescripcion == '' || Datos_Sector_StrDescripcion == null || Datos_Sector_StrDescripcion > 50) {
+		    if (Datos_Sector_StrDescripcion == '' || Datos_Sector_StrDescripcion == null || Datos_Sector_StrDescripcion.length > 50) {
 		        $('#txtSector_Descripcion').dxTextBox({}).dxValidator({
 		            validationGroup: ValidarGestionSectores,
 		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
@@ -348,7 +348,7 @@ app.controller('GestionSectoresController', function GestionSectoresController($
 		onClick: function (e) {
 
 		    // Validar campo vacío
-		    if (Datos_Sector_StrIdSector == '' || Datos_Sector_StrIdSector == null || Datos_Sector_StrIdSector > 50) {
+		    if (Datos_Sector_StrIdSector == '' || Datos_Sector_StrIdSector == null || Datos_Sector_StrIdSector.length > 50) {
 		        $('#txtSector_Codigo').dxTextBox({}).dxValidator({
 		            validationGroup: ValidarGestionSectores,
 		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
@@ -368,7 +368,7 @@ app.controller('GestionSectoresController', function GestionSectoresController($
 		    }
 
 		    // Validar campo vacío
-		    if (Datos_Sector_StrDescripcion == '' || Datos_Sector_StrDescripcion == null || Datos_Sector_StrDescripcion > 50) {
+		    if (Datos_Sector_StrDescripcion == '' || Datos_Sector_StrDescripcion == null || Datos_Sector_StrDescripcion.length > 50) {
 		        $('#txtSector_Descripcion').dxTextBox({}).dxValidator({
 		            validationGroup: ValidarGestionSectores,
 		            //VERIFICAR LAS VALIDACIONES DEL CAMPO

@@ -263,7 +263,7 @@ app.controller('GestionTarifasRetencionesController', function GestionTarifasRet
 			Datos_TarifaRetencion_IntIdRetencion = data.value;
 
             // Validar campo vacío
-			if (Datos_TarifaRetencion_IntIdRetencion == '' || Datos_TarifaRetencion_IntIdRetencion == null || Datos_TarifaRetencion_IntIdRetencion > 6) {
+			if (Datos_TarifaRetencion_IntIdRetencion == '' || Datos_TarifaRetencion_IntIdRetencion == null || Datos_TarifaRetencion_IntIdRetencion.length > 6) {
 			    $('#txtTarifasRetencion_Id').dxTextBox({}).dxValidator({
 			        validationGroup: ValidarGestionTarifasRetenciones,
 		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
@@ -308,7 +308,7 @@ app.controller('GestionTarifasRetencionesController', function GestionTarifasRet
 		    Datos_TarifaRetencion_StrDescripcion = data.value;
 
 		    // Validar campo vacío
-		    if (Datos_TarifaRetencion_StrDescripcion == '' || Datos_TarifaRetencion_StrDescripcion == null || Datos_TarifaRetencion_StrDescripcion > 50) {
+		    if (Datos_TarifaRetencion_StrDescripcion == '' || Datos_TarifaRetencion_StrDescripcion == null || Datos_TarifaRetencion_StrDescripcion.length > 50) {
 		        $('#txtTarifasRetencion_Descripcion').dxTextBox({}).dxValidator({
 		            validationGroup: ValidarGestionTarifasRetenciones,
 		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
@@ -422,7 +422,7 @@ app.controller('GestionTarifasRetencionesController', function GestionTarifasRet
 		onClick: function (e) {
 
 		    // Validar campo vacío
-		    if (Datos_TarifaRetencion_IntIdRetencion == '' || Datos_TarifaRetencion_IntIdRetencion == null || Datos_TarifaRetencion_IntIdRetencion > 6) {
+		    if (Datos_TarifaRetencion_IntIdRetencion == '' || Datos_TarifaRetencion_IntIdRetencion == null || Datos_TarifaRetencion_IntIdRetencion.length > 6) {
 		        $('#txtTarifasRetencion_Id').dxTextBox({}).dxValidator({
 		            validationGroup: ValidarGestionTarifasRetenciones,
 		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
@@ -442,7 +442,7 @@ app.controller('GestionTarifasRetencionesController', function GestionTarifasRet
 		    }
 
 		    // Validar campo vacío
-		    if (Datos_TarifaRetencion_StrDescripcion == '' || Datos_TarifaRetencion_StrDescripcion == null || Datos_TarifaRetencion_StrDescripcion > 50) {
+		    if (Datos_TarifaRetencion_StrDescripcion == '' || Datos_TarifaRetencion_StrDescripcion == null || Datos_TarifaRetencion_StrDescripcion.length > 50) {
 		        $('#txtTarifasRetencion_Descripcion').dxTextBox({}).dxValidator({
 		            validationGroup: ValidarGestionTarifasRetenciones,
 		            //VERIFICAR LAS VALIDACIONES DEL CAMPO

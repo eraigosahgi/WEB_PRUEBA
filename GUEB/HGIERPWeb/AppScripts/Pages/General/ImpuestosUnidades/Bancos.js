@@ -340,7 +340,7 @@ app.controller('GestionBancosController', function GestionBancosController($scop
             Datos_Bancos_StrIdBanco = data.value;
 
             // Validar campo vacío
-            if (Datos_Bancos_StrIdBanco == '' || Datos_Bancos_StrIdBanco == null || Datos_Bancos_StrIdBanco > 50) {
+            if (Datos_Bancos_StrIdBanco == '' || Datos_Bancos_StrIdBanco == null || Datos_Bancos_StrIdBanco.length > 50) {
                 $('#txtBancos_Codigo').dxTextBox({}).dxValidator({
                     validationGroup: ValidarGestionBancos,
                     //VERIFICAR LAS VALIDACIONES DEL CAMPO
@@ -386,7 +386,7 @@ app.controller('GestionBancosController', function GestionBancosController($scop
             Datos_Bancos_StrDescripcion = data.value;
 
             // Validar campo vacío
-            if (Datos_Bancos_StrDescripcion == '' || Datos_Bancos_StrDescripcion == null || Datos_Bancos_StrDescripcion > 50) {
+            if (Datos_Bancos_StrDescripcion == '' || Datos_Bancos_StrDescripcion == null || Datos_Bancos_StrDescripcion.length > 50) {
                 $('#txtBancos_Descripcion').dxTextBox({}).dxValidator({
                     validationGroup: ValidarGestionBancos,
                     //VERIFICAR LAS VALIDACIONES DEL CAMPO
@@ -466,7 +466,7 @@ app.controller('GestionBancosController', function GestionBancosController($scop
             Datos_Bancos_StrCuentaPCGA = data.value;
 
             //Validar campo vacio
-            if (Datos_Bancos_StrCuentaPCGA == '' || Datos_Bancos_StrCuentaPCGA == null || Datos_Bancos_StrCuentaPCGA > 50) {
+            if (Datos_Bancos_StrCuentaPCGA == '' || Datos_Bancos_StrCuentaPCGA == null || Datos_Bancos_StrCuentaPCGA.length > 50) {
                 $('#txtMaestroBancos_CuentaPCGA').dxLookup({}).dxValidator({
                     validationGroup: ValidarGestionBancos,
                     validationRules: [{
@@ -509,7 +509,7 @@ app.controller('GestionBancosController', function GestionBancosController($scop
             Datos_Bancos_StrCuentaNIIF = data.value;
 
             //Validar campo vacio
-            if (Datos_Bancos_StrCuentaNIIF == '' || Datos_Bancos_StrCuentaNIIF == null || Datos_Bancos_StrCuentaNIIF > 50) {
+            if (Datos_Bancos_StrCuentaNIIF == '' || Datos_Bancos_StrCuentaNIIF == null || Datos_Bancos_StrCuentaNIIF.length > 50) {
                 $('#txtMaestroBancos_CuentaNIIF').dxLookup({}).dxValidator({
                     validationGroup: ValidarGestionBancos,
                     validationRules: [{
@@ -598,7 +598,7 @@ app.controller('GestionBancosController', function GestionBancosController($scop
             Datos_Bancos_StrEntidad = data.value;
 
             //Validar campo vacio
-            if (Datos_Bancos_StrEntidad == '' || Datos_Bancos_StrEntidad == null || Datos_Bancos_StrEntidad > 50) {
+            if (Datos_Bancos_StrEntidad == '' || Datos_Bancos_StrEntidad == null || Datos_Bancos_StrEntidad.length > 50) {
                 $('#txtMaestroBancos_EntidadFin').dxLookup({}).dxValidator({
                     validationGroup: ValidarGestionBancos,
                     validationRules: [{
@@ -637,7 +637,7 @@ app.controller('GestionBancosController', function GestionBancosController($scop
             Datos_Bancos_StrTercero = data.value;
 
             //Validar campo vacio
-            if (Datos_Bancos_StrTercero == '' || Datos_Bancos_StrTercero == null || Datos_Bancos_StrTercero > 50) {
+            if (Datos_Bancos_StrTercero == '' || Datos_Bancos_StrTercero == null || Datos_Bancos_StrTercero.length > 50) {
                 $('#txtMaestroBancos_Tercero').dxLookup({}).dxValidator({
                     validationGroup: ValidarGestionBancos,
                     validationRules: [{
@@ -704,7 +704,7 @@ app.controller('GestionBancosController', function GestionBancosController($scop
             Datos_Bancos_StrCCosto = data.value;
 
             //Validar campo vacio
-            if (Datos_Bancos_StrCCosto == '' || Datos_Bancos_StrCCosto == null || Datos_Bancos_StrCCosto > 50) {
+            if (Datos_Bancos_StrCCosto == '' || Datos_Bancos_StrCCosto == null || Datos_Bancos_StrCCosto.length > 50) {
                 $('#txtMaestroBancos_CCosto').dxLookup({}).dxValidator({
                     validationGroup: ValidarGestionBancos,
                     validationRules: [{
@@ -758,7 +758,7 @@ app.controller('GestionBancosController', function GestionBancosController($scop
         onClick: function (e) {
 
             // Validar campo vacío
-            if (Datos_Bancos_StrIdBanco == '' || Datos_Bancos_StrIdBanco == null || Datos_Bancos_StrIdBanco > 50) {
+            if (Datos_Bancos_StrIdBanco == '' || Datos_Bancos_StrIdBanco == null || Datos_Bancos_StrIdBanco.length > 50) {
                 $('#txtBancos_Codigo').dxTextBox({}).dxValidator({
                     validationGroup: ValidarGestionBancos,
                     //VERIFICAR LAS VALIDACIONES DEL CAMPO
@@ -778,7 +778,7 @@ app.controller('GestionBancosController', function GestionBancosController($scop
             }
 
             // Validar campo vacío
-            if (Datos_Bancos_StrDescripcion == '' || Datos_Bancos_StrDescripcion == null || Datos_Bancos_StrDescripcion > 50) {
+            if (Datos_Bancos_StrDescripcion == '' || Datos_Bancos_StrDescripcion == null || Datos_Bancos_StrDescripcion.length > 50) {
                 $('#txtBancos_Descripcion').dxTextBox({}).dxValidator({
                     validationGroup: ValidarGestionBancos,
                     //VERIFICAR LAS VALIDACIONES DEL CAMPO

@@ -3689,7 +3689,9 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
                     StrTipoEvento: Datos_Eventos_StrTipoEvento,
                 });
 
+                imagen_de_carga = false;
                 SrvDetalleEventos.Guardar(ObjDetalleActividad, false).then(function (data) {
+                    imagen_de_carga = true;
                     estado_gestion = false;
                     CargarDetalleEvento(Datos_Casos_IntIdEvento, true)
 
@@ -3909,9 +3911,11 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
                     IntPrioridad: Datos_Eventos_IntPrioridad,
                 });
 
+                imagen_de_carga = false;
                 SrvCasos.Editar(ObjEventos, CodigoCasosGlobal).then(function (data) {
                     $("#gridCasos").dxDataGrid("instance").refresh();
                     data = data.Datos;
+                    imagen_de_carga = false;
                     SrvDetalleEventos.ObtenerActividadPendiente(Datos_Casos_IntIdEvento).then(function (activo) {
                         if (activo) {
                             var ObjDetalleActividad_Actualizar = ({
@@ -3924,8 +3928,9 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
                                 StrDetalle: Datos_Eventos_StrDetalle,
                                 StrActividad: Datos_Eventos_StrActividad
                             });
-
+                            imagen_de_carga = false;
                             SrvDetalleEventos.Editar(ObjDetalleActividad_Actualizar).then(function (data) {
+                                imagen_de_carga = true;
                                 CargarDetalleEvento(Datos_Casos_IntIdEvento, true)
                                 $("#gridCasos").dxDataGrid("instance").refresh();
                             });
@@ -3940,8 +3945,9 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
                                 StrTipoEvento: data.StrTipoEvento,
                                 StrDetalle: "Escalamiento"
                             });
-
+                            imagen_de_carga = false;
                             SrvDetalleEventos.Guardar(ObjDetalleActividad, true).then(function (data) {
+                                imagen_de_carga = true;
                                 CargarDetalleEvento(Datos_Casos_IntIdEvento, true)
                                 $("#gridCasos").dxDataGrid("instance").refresh();
                             });

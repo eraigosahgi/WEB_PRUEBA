@@ -281,7 +281,7 @@ app.controller('GestionCategoriasProdController', function GestionCategoriasProd
             Datos_CategoriasProd_StrIdCategoria = data.value;
 
             // Validar campo vacío
-            if (Datos_CategoriasProd_StrIdCategoria == '' || Datos_CategoriasProd_StrIdCategoria == null) {
+            if (Datos_CategoriasProd_StrIdCategoria == '' || Datos_CategoriasProd_StrIdCategoria == null || Datos_CategoriasProd_StrIdCategoria.length > 50) {
                 $('#txtCategoriasProd_StrIdCategoria').dxTextBox({}).dxValidator({
                     validationGroup: ValidarGestionCategoriasProd,
                     //VERIFICAR LAS VALIDACIONES DEL CAMPO
@@ -330,7 +330,7 @@ app.controller('GestionCategoriasProdController', function GestionCategoriasProd
             Datos_CategoriasProd_StrDescripcion = data.value;
 
             // Validar campo vacío
-            if (Datos_CategoriasProd_StrDescripcion == '' || Datos_CategoriasProd_StrDescripcion == null) {
+            if (Datos_CategoriasProd_StrDescripcion == '' || Datos_CategoriasProd_StrDescripcion == null || Datos_CategoriasProd_StrIdCategoria.length > 256) {
                 $('#txtCategoriasProd_StrDescripcion').dxTextBox({}).dxValidator({
                     validationGroup: ValidarGestionCategoriasProd,
                     //VERIFICAR LAS VALIDACIONES DEL CAMPO

@@ -316,7 +316,7 @@ app.controller('GestionConceptosPagoController', function GestionConceptosPagoCo
 			Datos_ConceptoPago_StrIdConceptoPago = data.value;
 
 		    // Validar campo vacío
-			if (Datos_ConceptoPago_StrIdConceptoPago == '' || Datos_ConceptoPago_StrIdConceptoPago == null || Datos_ConceptoPago_StrIdConceptoPago > 50) {
+			if (Datos_ConceptoPago_StrIdConceptoPago == '' || Datos_ConceptoPago_StrIdConceptoPago == null || Datos_ConceptoPago_StrIdConceptoPago.length > 50) {
 			    $('#txtStrIdConceptoPago').dxTextBox({}).dxValidator({
 			        validationGroup: ValidarGestionConceptosPago,
 			        //VERIFICAR LAS VALIDACIONES DEL CAMPO
@@ -362,7 +362,7 @@ app.controller('GestionConceptosPagoController', function GestionConceptosPagoCo
 		    Datos_ConceptoPago_StrDescripcion = data.value;
 
 		    // Validar campo vacío
-		    if (Datos_ConceptoPago_StrDescripcion == '' || Datos_ConceptoPago_StrDescripcion == null || Datos_ConceptoPago_StrDescripcion > 50) {
+		    if (Datos_ConceptoPago_StrDescripcion == '' || Datos_ConceptoPago_StrDescripcion == null || Datos_ConceptoPago_StrDescripcion.length > 50) {
 		        $('#txtConceptoPago_Descripcion').dxTextBox({}).dxValidator({
 		            validationGroup: ValidarGestionConceptosPago,
 		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
@@ -452,7 +452,7 @@ app.controller('GestionConceptosPagoController', function GestionConceptosPagoCo
             Datos_ConceptoPago_StrCuentaPCGA = data.value;
 
             //Validar campo vacio
-            if (Datos_ConceptoPago_StrCuentaPCGA == '' || Datos_ConceptoPago_StrCuentaPCGA == null || Datos_ConceptoPago_StrCuentaPCGA > 50) {
+            if (Datos_ConceptoPago_StrCuentaPCGA == '' || Datos_ConceptoPago_StrCuentaPCGA == null || Datos_ConceptoPago_StrCuentaPCGA.length > 50) {
                 $('#txtMaestroConceptosPago_CuentaPCGA').dxLookup({}).dxValidator({
                     validationGroup: ValidarGestionConceptosPago,
                     validationRules: [{
@@ -499,7 +499,7 @@ app.controller('GestionConceptosPagoController', function GestionConceptosPagoCo
             Datos_ConceptoPago_StrCuentaNIIF = data.value;
 
             //Validar campo vacio
-            if (Datos_ConceptoPago_StrCuentaNIIF == '' || Datos_ConceptoPago_StrCuentaNIIF == null || Datos_ConceptoPago_StrCuentaNIIF > 50) {
+            if (Datos_ConceptoPago_StrCuentaNIIF == '' || Datos_ConceptoPago_StrCuentaNIIF == null || Datos_ConceptoPago_StrCuentaNIIF.length > 50) {
                 $('#txtMaestroConceptosPago_CuentaNIIF').dxLookup({}).dxValidator({
                     validationGroup: ValidarGestionConceptosPago,
                     validationRules: [{
@@ -622,7 +622,7 @@ app.controller('GestionConceptosPagoController', function GestionConceptosPagoCo
 		onClick: function (e) {
 
 		    // Validar campo vacío
-		    if (Datos_ConceptoPago_StrIdConceptoPago == '' || Datos_ConceptoPago_StrIdConceptoPago == null || Datos_ConceptoPago_StrIdConceptoPago > 50) {
+		    if (Datos_ConceptoPago_StrIdConceptoPago == '' || Datos_ConceptoPago_StrIdConceptoPago == null || Datos_ConceptoPago_StrIdConceptoPago.length > 50) {
 		        $('#txtStrIdConceptoPago').dxTextBox({}).dxValidator({
 		            validationGroup: ValidarGestionConceptosPago,
 		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
@@ -642,7 +642,7 @@ app.controller('GestionConceptosPagoController', function GestionConceptosPagoCo
 		    }
 
 		    // Validar campo vacío
-		    if (Datos_ConceptoPago_StrDescripcion == '' || Datos_ConceptoPago_StrDescripcion == null || Datos_ConceptoPago_StrDescripcion > 50) {
+		    if (Datos_ConceptoPago_StrDescripcion == '' || Datos_ConceptoPago_StrDescripcion == null || Datos_ConceptoPago_StrDescripcion.length > 50) {
 		        $('#txtConceptoPago_Descripcion').dxTextBox({}).dxValidator({
 		            validationGroup: ValidarGestionConceptosPago,
 		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
@@ -662,7 +662,7 @@ app.controller('GestionConceptosPagoController', function GestionConceptosPagoCo
 		    }
 
 		    //Validar campo vacio
-		    if (Datos_ConceptoPago_StrCuentaPCGA == '' || Datos_ConceptoPago_StrCuentaPCGA == null || Datos_ConceptoPago_StrCuentaPCGA > 50) {
+		    if (Datos_ConceptoPago_StrCuentaPCGA == '' || Datos_ConceptoPago_StrCuentaPCGA == null || Datos_ConceptoPago_StrCuentaPCGA.length > 50) {
 		        $('#txtMaestroConceptosPago_CuentaPCGA').dxLookup({}).dxValidator({
 		            validationGroup: ValidarGestionConceptosPago,
 		            validationRules: [{
@@ -679,7 +679,7 @@ app.controller('GestionConceptosPagoController', function GestionConceptosPagoCo
 		    }
 
 		    //Validar campo vacio
-		    if (Datos_ConceptoPago_StrCuentaNIIF == '' || Datos_ConceptoPago_StrCuentaNIIF == null || Datos_ConceptoPago_StrCuentaNIIF > 50) {
+		    if (Datos_ConceptoPago_StrCuentaNIIF == '' || Datos_ConceptoPago_StrCuentaNIIF == null || Datos_ConceptoPago_StrCuentaNIIF.length > 50) {
 		        $('#txtMaestroConceptosPago_CuentaNIIF').dxLookup({}).dxValidator({
 		            validationGroup: ValidarGestionConceptosPago,
 		            validationRules: [{

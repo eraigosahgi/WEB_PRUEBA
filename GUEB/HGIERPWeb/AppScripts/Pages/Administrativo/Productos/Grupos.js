@@ -283,7 +283,7 @@ app.controller('GestionGruposController', function GestionGruposController($scop
             DatosGrupo_StrIdGrupo = data.value;
 
             // Validar campo vacío
-            if (DatosGrupo_StrIdGrupo == '' || DatosGrupo_StrIdGrupo == null || DatosGrupo_StrIdGrupo > 50) {
+            if (DatosGrupo_StrIdGrupo == '' || DatosGrupo_StrIdGrupo == null || DatosGrupo_StrIdGrupo.length > 50) {
                 $('#txtIdGrupo').dxTextBox({}).dxValidator({
                     validationGroup: ValidarGestionGrupos,
                     //VERIFICAR LAS VALIDACIONES DEL CAMPO
@@ -329,7 +329,7 @@ app.controller('GestionGruposController', function GestionGruposController($scop
             DatosGrupo_StrDescripcion = data.value;
 
             // Validar campo vacío
-            if (DatosGrupo_StrDescripcion == '' || DatosGrupo_StrDescripcion == null || DatosGrupo_StrDescripcion > 50) {
+            if (DatosGrupo_StrDescripcion == '' || DatosGrupo_StrDescripcion == null || DatosGrupo_StrDescripcion.length > 50) {
                 $('#txtGrupo_Descripcion').dxTextBox({}).dxValidator({
                     validationGroup: ValidarGestionGrupos,
                     //VERIFICAR LAS VALIDACIONES DEL CAMPO
@@ -373,7 +373,7 @@ app.controller('GestionGruposController', function GestionGruposController($scop
         onClick: function (e) {
 
             // Validar campo vacío
-            if (DatosGrupo_StrIdGrupo == '' || DatosGrupo_StrIdGrupo == null || DatosGrupo_StrIdGrupo > 50) {
+            if (DatosGrupo_StrIdGrupo == '' || DatosGrupo_StrIdGrupo == null || DatosGrupo_StrIdGrupo.length > 50) {
                 $('#txtIdGrupo').dxTextBox({}).dxValidator({
                     validationGroup: ValidarGestionGrupos,
                     //VERIFICAR LAS VALIDACIONES DEL CAMPO
@@ -393,7 +393,7 @@ app.controller('GestionGruposController', function GestionGruposController($scop
             }
 
             // Validar campo vacío
-            if (DatosGrupo_StrDescripcion == '' || DatosGrupo_StrDescripcion == null || DatosGrupo_StrDescripcion > 50) {
+            if (DatosGrupo_StrDescripcion == '' || DatosGrupo_StrDescripcion == null || DatosGrupo_StrDescripcion.length > 50) {
                 $('#txtGrupo_Descripcion').dxTextBox({}).dxValidator({
                     validationGroup: ValidarGestionGrupos,
                     //VERIFICAR LAS VALIDACIONES DEL CAMPO

@@ -269,7 +269,7 @@ app.controller('GestionCentrosCostosController', function GestionCentrosCostosCo
 		    Datos_CentroCosto_StrIdCCosto = data.value;
 
 		    // Validar campo vacío
-		    if (Datos_CentroCosto_StrIdCCosto == '' || Datos_CentroCosto_StrIdCCosto == null || Datos_CentroCosto_StrIdCCosto > 50) {
+		    if (Datos_CentroCosto_StrIdCCosto == '' || Datos_CentroCosto_StrIdCCosto == null || Datos_CentroCosto_StrIdCCosto.length > 50) {
 		        $('#txtCentroCosto_Codigo').dxTextBox({}).dxValidator({
 		            validationGroup: ValidarGestionCentrosCostos,
 		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
@@ -316,7 +316,7 @@ app.controller('GestionCentrosCostosController', function GestionCentrosCostosCo
 		    Datos_CentroCosto_StrDescripcion = data.value;
 
 		    // Validar campo vacío
-		    if (Datos_CentroCosto_StrDescripcion == '' || Datos_CentroCosto_StrDescripcion == null || Datos_CentroCosto_StrDescripcion > 50) {
+		    if (Datos_CentroCosto_StrDescripcion == '' || Datos_CentroCosto_StrDescripcion == null || Datos_CentroCosto_StrDescripcion.length > 50) {
 		        $('#txtCentroCosto_Descripcion').dxTextBox({}).dxValidator({
 		            validationGroup: ValidarGestionCentrosCostos,
 		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
@@ -372,7 +372,7 @@ app.controller('GestionCentrosCostosController', function GestionCentrosCostosCo
 		onClick: function (e) {
 
 		    // Validar campo vacío
-		    if (Datos_CentroCosto_StrIdCCosto == '' || Datos_CentroCosto_StrIdCCosto == null || Datos_CentroCosto_StrIdCCosto > 50) {
+		    if (Datos_CentroCosto_StrIdCCosto == '' || Datos_CentroCosto_StrIdCCosto == null || Datos_CentroCosto_StrIdCCosto.length > 50) {
 		        $('#txtCentroCosto_Codigo').dxTextBox({}).dxValidator({
 		            validationGroup: ValidarGestionCentrosCostos,
 		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
@@ -392,7 +392,7 @@ app.controller('GestionCentrosCostosController', function GestionCentrosCostosCo
 		    }
 
 		    // Validar campo vacío
-		    if (Datos_CentroCosto_StrDescripcion == '' || Datos_CentroCosto_StrDescripcion == null || Datos_CentroCosto_StrDescripcion > 50) {
+		    if (Datos_CentroCosto_StrDescripcion == '' || Datos_CentroCosto_StrDescripcion == null || Datos_CentroCosto_StrDescripcion.length > 50) {
 		        $('#txtCentroCosto_Descripcion').dxTextBox({}).dxValidator({
 		            validationGroup: ValidarGestionCentrosCostos,
 		            //VERIFICAR LAS VALIDACIONES DEL CAMPO

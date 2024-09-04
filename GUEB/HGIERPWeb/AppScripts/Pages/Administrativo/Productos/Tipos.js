@@ -287,7 +287,7 @@ app.controller('GestionTiposController', function GestionTiposController($scope,
 		    Datos_Tipo_StrIdTipo = data.value;
 
 		    // Validar campo vacío
-		    if (Datos_Tipo_StrIdTipo == '' || Datos_Tipo_StrIdTipo == null || Datos_Tipo_StrIdTipo > 50) {
+		    if (Datos_Tipo_StrIdTipo == '' || Datos_Tipo_StrIdTipo == null || Datos_Tipo_StrIdTipo.length > 50) {
 		        $('#txtIdTipo').dxTextBox({}).dxValidator({
 		            validationGroup: ValidarGestionTipos,
 		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
@@ -333,7 +333,7 @@ app.controller('GestionTiposController', function GestionTiposController($scope,
 		    Datos_Tipo_StrDescripcion = data.value;
 
 		    // Validar campo vacío
-		    if (Datos_Tipo_StrDescripcion == '' || Datos_Tipo_StrDescripcion == null || Datos_Tipo_StrDescripcion > 50) {
+		    if (Datos_Tipo_StrDescripcion == '' || Datos_Tipo_StrDescripcion == null || Datos_Tipo_StrDescripcion.length > 50) {
 		        $('#txtTipo_Descripcion').dxTextBox({}).dxValidator({
 		            validationGroup: ValidarGestionTipos,
 		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
@@ -412,7 +412,7 @@ app.controller('GestionTiposController', function GestionTiposController($scope,
 		onClick: function (e) {
 
 		    // Validar campo vacío
-		    if (Datos_Tipo_StrIdTipo == '' || Datos_Tipo_StrIdTipo == null || Datos_Tipo_StrIdTipo > 50) {
+		    if (Datos_Tipo_StrIdTipo == '' || Datos_Tipo_StrIdTipo == null || Datos_Tipo_StrIdTipo.length > 50) {
 		        $('#txtIdTipo').dxTextBox({}).dxValidator({
 		            validationGroup: ValidarGestionTipos,
 		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
@@ -432,7 +432,7 @@ app.controller('GestionTiposController', function GestionTiposController($scope,
 		    }
 
 		    // Validar campo vacío
-		    if (Datos_Tipo_StrDescripcion == '' || Datos_Tipo_StrDescripcion == null || Datos_Tipo_StrDescripcion > 50) {
+		    if (Datos_Tipo_StrDescripcion == '' || Datos_Tipo_StrDescripcion == null || Datos_Tipo_StrDescripcion.length > 50) {
 		        $('#txtTipo_Descripcion').dxTextBox({}).dxValidator({
 		            validationGroup: ValidarGestionTipos,
 		            //VERIFICAR LAS VALIDACIONES DEL CAMPO

@@ -273,7 +273,7 @@ app.controller('GestionTarifasCreeController', function GestionTarifasCreeContro
 		    Datos_TarifaCree_IntIdTarifaCree = data.value;
 
 		    // Validar campo vacío
-		    if (Datos_TarifaCree_IntIdTarifaCree == '' || Datos_TarifaCree_IntIdTarifaCree == null || Datos_TarifaCree_IntIdTarifaCree > 50) {
+		    if (Datos_TarifaCree_IntIdTarifaCree == '' || Datos_TarifaCree_IntIdTarifaCree == null || Datos_TarifaCree_IntIdTarifaCree.length > 50) {
 		        $('#txtTarifaCree_Id').dxNumberBox({}).dxValidator({
 		            validationGroup: ValidarGestionTarifasCree,
 		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
@@ -319,7 +319,7 @@ app.controller('GestionTarifasCreeController', function GestionTarifasCreeContro
 		    Datos_TarifaCree_StrDescripcion = data.value;
 
 		    // Validar campo vacío
-		    if (Datos_TarifaCree_StrDescripcion == '' || Datos_TarifaCree_StrDescripcion == null || Datos_TarifaCree_StrDescripcion > 50) {
+		    if (Datos_TarifaCree_StrDescripcion == '' || Datos_TarifaCree_StrDescripcion == null || Datos_TarifaCree_StrDescripcion.length > 50) {
 		        $('#txtTarifaCree_Descripcion').dxTextBox({}).dxValidator({
 		            validationGroup: ValidarGestionTarifasCree,
 		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
@@ -365,7 +365,7 @@ app.controller('GestionTarifasCreeController', function GestionTarifasCreeContro
 		    Datos_TarifaCree_IntPorTar = data.value;
 
 		    // Validar campo vacío
-		    if (Datos_TarifaCree_IntPorTar == '' || Datos_TarifaCree_IntPorTar == null || Datos_TarifaCree_IntPorTar > 17.5) {
+		    if (Datos_TarifaCree_IntPorTar == '' || Datos_TarifaCree_IntPorTar == null || Datos_TarifaCree_IntPorTar.length > 17.5) {
 		        $('#txtTarifaCree_PorTar').dxNumberBox({}).dxValidator({
 		            validationGroup: ValidarGestionTarifasCree,
 		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
@@ -399,7 +399,7 @@ app.controller('GestionTarifasCreeController', function GestionTarifasCreeContro
 		onClick: function (e) {
 
 		    // Validar campo vacío
-		    if (Datos_TarifaCree_IntIdTarifaCree == '' || Datos_TarifaCree_IntIdTarifaCree == null || Datos_TarifaCree_IntIdTarifaCree > 50) {
+		    if (Datos_TarifaCree_IntIdTarifaCree == '' || Datos_TarifaCree_IntIdTarifaCree == null || Datos_TarifaCree_IntIdTarifaCree.length > 50) {
 		        $('#txtTarifaCree_Id').dxNumberBox({}).dxValidator({
 		            validationGroup: ValidarGestionTarifasCree,
 		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
@@ -419,7 +419,7 @@ app.controller('GestionTarifasCreeController', function GestionTarifasCreeContro
 		    }
 
 		    // Validar campo vacío
-		    if (Datos_TarifaCree_StrDescripcion == '' || Datos_TarifaCree_StrDescripcion == null || Datos_TarifaCree_StrDescripcion > 50) {
+		    if (Datos_TarifaCree_StrDescripcion == '' || Datos_TarifaCree_StrDescripcion == null || Datos_TarifaCree_StrDescripcion.length > 50) {
 		        $('#txtTarifaCree_Descripcion').dxTextBox({}).dxValidator({
 		            validationGroup: ValidarGestionTarifasCree,
 		            //VERIFICAR LAS VALIDACIONES DEL CAMPO

@@ -245,7 +245,7 @@ app.controller('GestionTarifasIvaController', function GestionTarifasIvaControll
 			Datos_TarifaIva_IntIdIva = data.value;
 
             // Validar campo vacío
-			if (Datos_TarifaIva_IntIdIva == '' || Datos_TarifaIva_IntIdIva == null || Datos_TarifaIva_IntIdIva > 50) {
+			if (Datos_TarifaIva_IntIdIva == '' || Datos_TarifaIva_IntIdIva == null || Datos_TarifaIva_IntIdIva.length > 50) {
 			    $('#txtTarifaIva_Id').dxTextBox({}).dxValidator({
 			        validationGroup: ValidarGestionTarifasIva,
 		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
@@ -290,7 +290,7 @@ app.controller('GestionTarifasIvaController', function GestionTarifasIvaControll
 		    Datos_TarifaIva_StrDescripcion = data.value;
 
 		    // Validar campo vacío
-		    if (Datos_TarifaIva_StrDescripcion == '' || Datos_TarifaIva_StrDescripcion == null || Datos_TarifaIva_StrDescripcion > 50) {
+		    if (Datos_TarifaIva_StrDescripcion == '' || Datos_TarifaIva_StrDescripcion == null || Datos_TarifaIva_StrDescripcion.length > 50) {
 		        $('#txtTarifaIva_Descripcion').dxTextBox({}).dxValidator({
 		            validationGroup: ValidarGestionTarifasIva,
 		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
@@ -362,7 +362,7 @@ app.controller('GestionTarifasIvaController', function GestionTarifasIvaControll
 		onClick: function (e) {
 
 		    // Validar campo vacío
-		    if (Datos_TarifaIva_IntIdIva == '' || Datos_TarifaIva_IntIdIva == null || Datos_TarifaIva_IntIdIva > 50) {
+		    if (Datos_TarifaIva_IntIdIva == '' || Datos_TarifaIva_IntIdIva == null || Datos_TarifaIva_IntIdIva.length > 50) {
 		        $('#txtTarifaIva_Id').dxTextBox({}).dxValidator({
 		            validationGroup: ValidarGestionTarifasIva,
 		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
@@ -382,7 +382,7 @@ app.controller('GestionTarifasIvaController', function GestionTarifasIvaControll
 		    }
 
 		    // Validar campo vacío
-		    if (Datos_TarifaIva_StrDescripcion == '' || Datos_TarifaIva_StrDescripcion == null || Datos_TarifaIva_StrDescripcion > 50) {
+		    if (Datos_TarifaIva_StrDescripcion == '' || Datos_TarifaIva_StrDescripcion == null || Datos_TarifaIva_StrDescripcion.length > 50) {
 		        $('#txtTarifaIva_Descripcion').dxTextBox({}).dxValidator({
 		            validationGroup: ValidarGestionTarifasIva,
 		            //VERIFICAR LAS VALIDACIONES DEL CAMPO

@@ -234,7 +234,7 @@ app.controller('GestionLineasController', function GestionLineasController($scop
             Datos_Lineas_StrIdLinea = data.value;
 
             // Validar campo vacío
-            if (Datos_Lineas_StrIdLinea == '' || Datos_Lineas_StrIdLinea == null || Datos_Lineas_StrIdLinea > 50) {
+            if (Datos_Lineas_StrIdLinea == '' || Datos_Lineas_StrIdLinea == null || Datos_Lineas_StrIdLinea.length > 50) {
                 $('#txtIdLinea').dxTextBox({}).dxValidator({
                     validationGroup: ValidarGestionLineas,
                     //VERIFICAR LAS VALIDACIONES DEL CAMPO
@@ -280,7 +280,7 @@ app.controller('GestionLineasController', function GestionLineasController($scop
             Datos_Lineas_StrDescripcion = data.value;
 
             // Validar campo vacío
-            if (Datos_Lineas_StrDescripcion == '' || Datos_Lineas_StrDescripcion == null || Datos_Lineas_StrDescripcion > 50) {
+            if (Datos_Lineas_StrDescripcion == '' || Datos_Lineas_StrDescripcion == null || Datos_Lineas_StrDescripcion.length > 50) {
                 $('#txtLineas_Descripcion').dxTextBox({}).dxValidator({
                     validationGroup: ValidarGestionLineas,
                     //VERIFICAR LAS VALIDACIONES DEL CAMPO
@@ -357,7 +357,7 @@ app.controller('GestionLineasController', function GestionLineasController($scop
         onClick: function (e) {
 
             // Validar campo vacío
-            if (Datos_Lineas_StrIdLinea == '' || Datos_Lineas_StrIdLinea == null || Datos_Lineas_StrIdLinea > 50) {
+            if (Datos_Lineas_StrIdLinea == '' || Datos_Lineas_StrIdLinea == null || Datos_Lineas_StrIdLinea.length > 50) {
                 $('#txtIdLinea').dxTextBox({}).dxValidator({
                     validationGroup: ValidarGestionLineas,
                     //VERIFICAR LAS VALIDACIONES DEL CAMPO
@@ -377,7 +377,7 @@ app.controller('GestionLineasController', function GestionLineasController($scop
             }
 
             // Validar campo vacío
-            if (Datos_Lineas_StrDescripcion == '' || Datos_Lineas_StrDescripcion == null || Datos_Lineas_StrDescripcion > 50) {
+            if (Datos_Lineas_StrDescripcion == '' || Datos_Lineas_StrDescripcion == null || Datos_Lineas_StrDescripcion.length > 50) {
                 $('#txtLineas_Descripcion').dxTextBox({}).dxValidator({
                     validationGroup: ValidarGestionLineas,
                     //VERIFICAR LAS VALIDACIONES DEL CAMPO

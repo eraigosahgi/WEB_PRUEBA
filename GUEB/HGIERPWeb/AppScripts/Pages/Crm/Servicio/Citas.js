@@ -6,7 +6,7 @@ var AgregarCitas = false;
 var EditarCitas = false;
 var EliminarCitas = false;
 var CodigoCitasGlobal;
-var codpermiso_Citas = "1";
+var codpermiso_Citas = "2710213";
 
 app.controller('ConsultaCitasController', function ConsultaCitasController($scope, $rootScope, $location, SrvCitas, SrvUsuarios, SrvAgendaEstados, SrvVinculados) {
 

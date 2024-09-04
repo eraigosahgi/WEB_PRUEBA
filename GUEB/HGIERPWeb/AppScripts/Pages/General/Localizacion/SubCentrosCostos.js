@@ -269,7 +269,7 @@ app.controller('GestionSubCentrosCostosController', function GestionSubCentrosCo
 		    CodigoSubCentroCostoGlobal = Datos_SubCentroCosto_StrIdSubCCosto;
 
 		    // Validar campo vacío
-		    if (Datos_SubCentroCosto_StrIdSubCCosto == '' || Datos_SubCentroCosto_StrIdSubCCosto == null || Datos_SubCentroCosto_StrIdSubCCosto > 50) {
+		    if (Datos_SubCentroCosto_StrIdSubCCosto == '' || Datos_SubCentroCosto_StrIdSubCCosto == null || Datos_SubCentroCosto_StrIdSubCCosto.length > 50) {
 		        $('#txtSubCentroCosto_Codigo').dxTextBox({}).dxValidator({
 		            validationGroup: ValidarGestionSubCentrosCostos,
 		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
@@ -315,7 +315,7 @@ app.controller('GestionSubCentrosCostosController', function GestionSubCentrosCo
 		    Datos_SubCentroCosto_StrDescripcion = data.value;
 
 		    // Validar campo vacío
-		    if (Datos_SubCentroCosto_StrDescripcion == '' || Datos_SubCentroCosto_StrDescripcion == null || Datos_SubCentroCosto_StrDescripcion > 50) {
+		    if (Datos_SubCentroCosto_StrDescripcion == '' || Datos_SubCentroCosto_StrDescripcion == null || Datos_SubCentroCosto_StrDescripcion.length > 50) {
 		        $('#txtSubCentroCosto_Descripcion').dxTextBox({}).dxValidator({
 		            validationGroup: ValidarGestionSubCentrosCostos,
 		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
@@ -371,7 +371,7 @@ app.controller('GestionSubCentrosCostosController', function GestionSubCentrosCo
 		onClick: function (e) {
 
 		    // Validar campo vacío
-		    if (Datos_SubCentroCosto_StrIdSubCCosto == '' || Datos_SubCentroCosto_StrIdSubCCosto == null || Datos_SubCentroCosto_StrIdSubCCosto > 50) {
+		    if (Datos_SubCentroCosto_StrIdSubCCosto == '' || Datos_SubCentroCosto_StrIdSubCCosto == null || Datos_SubCentroCosto_StrIdSubCCosto.length > 50) {
 		        $('#txtSubCentroCosto_Codigo').dxTextBox({}).dxValidator({
 		            validationGroup: ValidarGestionSubCentrosCostos,
 		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
@@ -391,7 +391,7 @@ app.controller('GestionSubCentrosCostosController', function GestionSubCentrosCo
 		    }
 
 		    // Validar campo vacío
-		    if (Datos_SubCentroCosto_StrDescripcion == '' || Datos_SubCentroCosto_StrDescripcion == null || Datos_SubCentroCosto_StrDescripcion > 50) {
+		    if (Datos_SubCentroCosto_StrDescripcion == '' || Datos_SubCentroCosto_StrDescripcion == null || Datos_SubCentroCosto_StrDescripcion.length > 50) {
 		        $('#txtSubCentroCosto_Descripcion').dxTextBox({}).dxValidator({
 		            validationGroup: ValidarGestionSubCentrosCostos,
 		            //VERIFICAR LAS VALIDACIONES DEL CAMPO

@@ -226,7 +226,7 @@ app.controller('GestionTarifasImpto1Controller', function GestionTarifasImpto1Co
 		    Datos_TarifaImpuesto_IntIdCodigo = data.value;
 
 		    // Validar campo vacío
-		    if (Datos_TarifaImpuesto_IntIdCodigo == '' || Datos_TarifaImpuesto_IntIdCodigo == null || Datos_TarifaImpuesto_IntIdCodigo > 50) {
+		    if (Datos_TarifaImpuesto_IntIdCodigo == '' || Datos_TarifaImpuesto_IntIdCodigo == null || Datos_TarifaImpuesto_IntIdCodigo.length > 50) {
 		        $('#txtTarifaImpto1_Id').dxTextBox({}).dxValidator({
 		            validationGroup: ValidarGestionTarifasImpto1,
 		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
@@ -271,7 +271,7 @@ app.controller('GestionTarifasImpto1Controller', function GestionTarifasImpto1Co
 		    Datos_TarifaImpuesto_StrDescripcion = data.value;
 
 		    // Validar campo vacío
-		    if (Datos_TarifaImpuesto_StrDescripcion == '' || Datos_TarifaImpuesto_StrDescripcion == null || Datos_TarifaImpuesto_StrDescripcion > 50) {
+		    if (Datos_TarifaImpuesto_StrDescripcion == '' || Datos_TarifaImpuesto_StrDescripcion == null || Datos_TarifaImpuesto_StrDescripcion.length > 50) {
 		        $('#txtTarifaImpto1_Descripcion').dxTextBox({}).dxValidator({
 		            validationGroup: ValidarGestionTarifasImpto1,
 		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
@@ -317,7 +317,7 @@ app.controller('GestionTarifasImpto1Controller', function GestionTarifasImpto1Co
 		    Datos_TarifaImpuesto_intValor = data.value;
 
 		    // Validar campo vacío
-		    if (Datos_TarifaImpuesto_intValor == '' || Datos_TarifaImpuesto_intValor == null || Datos_TarifaImpuesto_intValor > 17.5) {
+		    if (Datos_TarifaImpuesto_intValor == '' || Datos_TarifaImpuesto_intValor == null || Datos_TarifaImpuesto_intValor.length > 17.5) {
 		        $('#txtTarifaImpto1_Porcentaje').dxNumberBox({}).dxValidator({
 		            validationGroup: ValidarGestionTarifasImpto1,
 		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
@@ -351,7 +351,7 @@ app.controller('GestionTarifasImpto1Controller', function GestionTarifasImpto1Co
 		onClick: function (e) {
 
 		    // Validar campo vacío
-		    if (Datos_TarifaImpuesto_IntIdCodigo == '' || Datos_TarifaImpuesto_IntIdCodigo == null || Datos_TarifaImpuesto_IntIdCodigo > 50) {
+		    if (Datos_TarifaImpuesto_IntIdCodigo == '' || Datos_TarifaImpuesto_IntIdCodigo == null || Datos_TarifaImpuesto_IntIdCodigo.length > 50) {
 		        $('#txtTarifaImpto1_Id').dxTextBox({}).dxValidator({
 		            validationGroup: ValidarGestionTarifasImpto1,
 		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
@@ -371,7 +371,7 @@ app.controller('GestionTarifasImpto1Controller', function GestionTarifasImpto1Co
 		    }
 
 		    // Validar campo vacío
-		    if (Datos_TarifaImpuesto_StrDescripcion == '' || Datos_TarifaImpuesto_StrDescripcion == null || Datos_TarifaImpuesto_StrDescripcion > 50) {
+		    if (Datos_TarifaImpuesto_StrDescripcion == '' || Datos_TarifaImpuesto_StrDescripcion == null || Datos_TarifaImpuesto_StrDescripcion.length > 50) {
 		        $('#txtTarifaImpto1_Descripcion').dxTextBox({}).dxValidator({
 		            validationGroup: ValidarGestionTarifasImpto1,
 		            //VERIFICAR LAS VALIDACIONES DEL CAMPO

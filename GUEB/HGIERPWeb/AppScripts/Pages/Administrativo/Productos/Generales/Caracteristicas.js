@@ -277,7 +277,7 @@ app.controller('GestionCaracteristicasController', function GestionCaracteristic
             Datos_Caracteristicas_StrIdCaracteristica = data.value;
 
             // Validar campo vacío
-            if (Datos_Caracteristicas_StrIdCaracteristica == '' || Datos_Caracteristicas_StrIdCaracteristica == null) {
+            if (Datos_Caracteristicas_StrIdCaracteristica == '' || Datos_Caracteristicas_StrIdCaracteristica == null || Datos_Caracteristicas_StrIdCaracteristica.length > 50) {
                 $('#txtCaracteristicas_StrIdCaracteristica').dxTextBox({}).dxValidator({
                     validationGroup: ValidarGestionCaracteristicas,
                     //VERIFICAR LAS VALIDACIONES DEL CAMPO
@@ -327,7 +327,7 @@ app.controller('GestionCaracteristicasController', function GestionCaracteristic
             Datos_Caracteristicas_StrDescripcion = data.value;
 
             // Validar campo vacío
-            if (Datos_Caracteristicas_StrDescripcion == '' || Datos_Caracteristicas_StrDescripcion == null) {
+            if (Datos_Caracteristicas_StrDescripcion == '' || Datos_Caracteristicas_StrDescripcion == null || Datos_Caracteristicas_StrDescripcion.length > 50) {
                 $('#txtCaracteristicas_StrDescripcion').dxTextBox({}).dxValidator({
                     validationGroup: ValidarGestionCaracteristicas,
                     //VERIFICAR LAS VALIDACIONES DEL CAMPO
@@ -491,7 +491,7 @@ app.controller('GestionCaracteristicasController', function GestionCaracteristic
         onClick: function (e) {
             
             // Validar campo vacío
-            if (Datos_Caracteristicas_StrIdCaracteristica == '' || Datos_Caracteristicas_StrIdCaracteristica == null) {
+            if (Datos_Caracteristicas_StrIdCaracteristica == '' || Datos_Caracteristicas_StrIdCaracteristica == null || Datos_Caracteristicas_StrIdCaracteristica.length > 50) {
                 $('#txtCaracteristicas_StrIdCaracteristica').dxTextBox({}).dxValidator({
                     validationGroup: ValidarGestionCaracteristicas,
                     //VERIFICAR LAS VALIDACIONES DEL CAMPO
@@ -511,7 +511,7 @@ app.controller('GestionCaracteristicasController', function GestionCaracteristic
             }
 
             // Validar campo vacío
-            if (Datos_Caracteristicas_StrDescripcion == '' || Datos_Caracteristicas_StrDescripcion == null) {
+            if (Datos_Caracteristicas_StrDescripcion == '' || Datos_Caracteristicas_StrDescripcion == null || Datos_Caracteristicas_StrDescripcion.length > 50) {
                 $('#txtCaracteristicas_StrDescripcion').dxTextBox({}).dxValidator({
                     validationGroup: ValidarGestionCaracteristicas,
                     //VERIFICAR LAS VALIDACIONES DEL CAMPO

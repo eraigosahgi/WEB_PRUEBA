@@ -237,7 +237,7 @@ app.controller('GestionParentescoController', function GestionParentescoControll
             Datos_Parentesco_StrIdParentesco = data.value;
 
             // Validar campo vacío
-            if (Datos_Parentesco_StrIdParentesco == '' || Datos_Parentesco_StrIdParentesco == null) {
+            if (Datos_Parentesco_StrIdParentesco == '' || Datos_Parentesco_StrIdParentesco == null || Datos_Parentesco_StrIdParentesco.length > 50) {
                 $('#txtParentesco_StrIdParentesco').dxTextBox({}).dxValidator({
                     validationGroup: ValidarGestionParentesco,
                     //VERIFICAR LAS VALIDACIONES DEL CAMPO
@@ -297,7 +297,7 @@ app.controller('GestionParentescoController', function GestionParentescoControll
     });
 
 
-
+    
     // Botón Guardar
     $("#BtnGuardarParentesco").dxButton({
         tabIndex: codpermiso_Parentesco + '2',

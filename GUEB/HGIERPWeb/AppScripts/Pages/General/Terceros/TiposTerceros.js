@@ -312,7 +312,7 @@ app.controller('GestionTiposTercerosController', function GestionTiposTercerosCo
             Datos_TipoTercero_IntIdTipoTercero = data.value;
 
             // Validar campo vacío
-            if (Datos_TipoTercero_IntIdTipoTercero == '' || Datos_TipoTercero_IntIdTipoTercero == null) {
+            if (Datos_TipoTercero_IntIdTipoTercero == '' || Datos_TipoTercero_IntIdTipoTercero == null || Datos_TipoTercero_IntIdTipoTercero.length > 50) {
                 $('#txtIntIdTipoTercero').dxTextBox({}).dxValidator({
                     validationGroup: ValidarGestionTiposTerceros,
                     //VERIFICAR LAS VALIDACIONES DEL CAMPO
@@ -359,7 +359,7 @@ app.controller('GestionTiposTercerosController', function GestionTiposTercerosCo
             Datos_TipoTercero_StrDescripcion = data.value;
 
             // Validar campo vacío
-            if (Datos_TipoTercero_StrDescripcion == '' || Datos_TipoTercero_StrDescripcion == null) {
+            if (Datos_TipoTercero_StrDescripcion == '' || Datos_TipoTercero_StrDescripcion == null || Datos_TipoTercero_StrDescripcion.length > 50) {
                 $('#txtTipoTerceros_Descripcion').dxTextBox({}).dxValidator({
                     validationGroup: ValidarGestionTiposTerceros,
                     //VERIFICAR LAS VALIDACIONES DEL CAMPO

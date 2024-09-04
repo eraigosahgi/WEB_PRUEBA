@@ -268,7 +268,7 @@ app.controller('GestionSucursalesController', function GestionSucursalesControll
 		    Datos_Sucursal_StrIdSucursal = data.value;
 
 		    // Validar campo vacío
-		    if (Datos_Sucursal_StrIdSucursal == '' || Datos_Sucursal_StrIdSucursal == null || Datos_Sucursal_StrIdSucursal > 50) {
+		    if (Datos_Sucursal_StrIdSucursal == '' || Datos_Sucursal_StrIdSucursal == null || Datos_Sucursal_StrIdSucursal.length > 50) {
 		        $('#txtStrIdSucursal').dxTextBox({}).dxValidator({
 		            validationGroup: ValidarGestionSucursales,
 		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
@@ -314,7 +314,7 @@ app.controller('GestionSucursalesController', function GestionSucursalesControll
 		    Datos_Sucursal_StrDescripcion = data.value;
 
 		    // Validar campo vacío
-		    if (Datos_Sucursal_StrDescripcion == '' || Datos_Sucursal_StrDescripcion == null || Datos_Sucursal_StrDescripcion > 50) {
+		    if (Datos_Sucursal_StrDescripcion == '' || Datos_Sucursal_StrDescripcion == null || Datos_Sucursal_StrDescripcion.length > 50) {
 		        $('#txtSucursales_Descripcion').dxTextBox({}).dxValidator({
 		            validationGroup: ValidarGestionSucursales,
 		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
@@ -370,7 +370,7 @@ app.controller('GestionSucursalesController', function GestionSucursalesControll
 		onClick: function (e) {
 
 		    // Validar campo vacío
-		    if (Datos_Sucursal_StrIdSucursal == '' || Datos_Sucursal_StrIdSucursal == null || Datos_Sucursal_StrIdSucursal > 50) {
+		    if (Datos_Sucursal_StrIdSucursal == '' || Datos_Sucursal_StrIdSucursal == null || Datos_Sucursal_StrIdSucursal.length > 50) {
 		        $('#txtStrIdSucursal').dxTextBox({}).dxValidator({
 		            validationGroup: ValidarGestionSucursales,
 		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
@@ -390,7 +390,7 @@ app.controller('GestionSucursalesController', function GestionSucursalesControll
 		    }
 
 		    // Validar campo vacío
-		    if (Datos_Sucursal_StrDescripcion == '' || Datos_Sucursal_StrDescripcion == null || Datos_Sucursal_StrDescripcion > 50) {
+		    if (Datos_Sucursal_StrDescripcion == '' || Datos_Sucursal_StrDescripcion == null || Datos_Sucursal_StrDescripcion.length > 50) {
 		        $('#txtSucursales_Descripcion').dxTextBox({}).dxValidator({
 		            validationGroup: ValidarGestionSucursales,
 		            //VERIFICAR LAS VALIDACIONES DEL CAMPO

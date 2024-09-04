@@ -6,11 +6,13 @@ var Editar = false;
 var Eliminar = false;
 var CodigoTerceroGlobal;
 var GrupoValidarTerceroGestion = "GrupoValidarTerceroGestion";
+var codpermiso_Terceros = 10122;
+
 
 Terceros_Storage = [];
 AlmacenTerceros = new DevExpress.data.ArrayStore({
-	key: "IdSeguridad",
-	data: Terceros_Storage
+    key: "IdSeguridad",
+    data: Terceros_Storage
 });
 
 var Desde = 0;
@@ -19,7 +21,7 @@ var TotalRegistros = 20;
 var CantRegCargados = 0;
 
 var
-Datos_Datos_Tercero_Codigo,
+Datos_Tercero_Codigo,
 Datos_Tercero_Nombre,
 Datos_Tercero_PApellido = "",
 Datos_Tercero_SApellido = "",
@@ -67,252 +69,252 @@ Proceso = "Nuevo";
 
 app.controller('ConsultaTercerosController', function ConsultaTercerosController($scope, $rootScope, $location, SrvComboTabla, SrvTerceros, SrvCiudades) {
 
-	var Permisos_Usuario;
+    var Permisos_Usuario;
 
-	SrvTerceros.ObtenerPermisos().then(function (permisos) {
+    SrvTerceros.ObtenerPermisos().then(function (permisos) {
 
-		Permisos_Usuario = permisos[0];
-		if (Permisos_Usuario.Activado) {
-			SrvCiudades.Obtener(false).then(function (ciudades) {
-				Lista_Ciudades = ciudades;
+        Permisos_Usuario = permisos[0];
+        if (Permisos_Usuario.Activado) {
+            SrvCiudades.Obtener(false).then(function (ciudades) {
+                Lista_Ciudades = ciudades;
 
-				var lista_modulos = JSON.parse(sessionStorage.getItem("ListadoModulos"));
-				if (lista_modulos != undefined || lista_modulos != null) {
+                var lista_modulos = JSON.parse(sessionStorage.getItem("ListadoModulos"));
+                if (lista_modulos != undefined || lista_modulos != null) {
 
-					for (var i = 0; i < lista_modulos.length; i++) {
-						if (lista_modulos[i].AplicacionCodigo == sessionStorage.getItem("AplicacionCodigo")) {
-							$rootScope.Edicion = lista_modulos[i].EdicionAplicativo;
-							break;
-						}
-					}
+                    for (var i = 0; i < lista_modulos.length; i++) {
+                        if (lista_modulos[i].AplicacionCodigo == sessionStorage.getItem("AplicacionCodigo")) {
+                            $rootScope.Edicion = lista_modulos[i].EdicionAplicativo;
+                            break;
+                        }
+                    }
 
-				}
+                }
 
-			    try {
-				    $rootScope.ValidaEdicionAplicativoTercero($rootScope.Edicion);
-			    } catch (e) {
+                try {
+                    $rootScope.ValidaEdicionAplicativoTercero($rootScope.Edicion);
+                } catch (e) {
 
-			    }
+                }
 
-				ConsultarTerceros();
+                ConsultarTerceros();
 
-			});
+            });
 
-		} else {
-			LoadSwalBasic('error', 'Notificación', " Acceso Denegado", 'btn btn-danger', 'Aceptar');
-		}
-	});
+        } else {
+            LoadSwalBasic('error', 'Notificación', " Acceso Denegado", 'btn btn-danger', 'Aceptar');
+        }
+    });
 
-	function ConsultarTerceros() {
-		$('#gridTerceros').dxDataGrid({
-			columnAutoWidth: true,
-			showColumnLines: true,
-			rowAlternationEnabled: true,
-			allowColumnResizing: true,
-			showBorders: true,
+    function ConsultarTerceros() {
+        $('#gridTerceros').dxDataGrid({
+            columnAutoWidth: true,
+            showColumnLines: true,
+            rowAlternationEnabled: true,
+            allowColumnResizing: true,
+            showBorders: true,
 
-			"export": {
-				enabled: true,
-				fileName: "Terceros",
-				id: "BtnExportar",
-				allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel" }
-			},
-			rowAlternationEnabled: true,
-			showRowLines: true,
-			showColumnLines: true,
-			showBorders: true,
-			focusedRowEnabled: true,
-			remoteOperations: true,
-			selection: { mode: 'single' },
-			focusedRowEnabled: true, export: {
-				enabled: true,
-				fileName: 'Maestro',
-				ignoreExcelErrors: true,
-				texts: {
-					exportAll: 'Exportar a Excel',
-					exportTo: 'Exportar'
-				},
-			},
-			filterPanel: { visible: true },
-			headerFilter: {
-				visible: true
-			},
-			pager: {
-				allowedPageSizes: [10, 15, 20],
-				infoText: 'Pagina {0} de {1} ({2} registros)',
-				showInfo: true,
-				showNavigationButtons: true,
-				showPageSizeSelector: true,
-				visible: true
-			},
-			columnChooser: {
-			    enabled: true,
-			    mode: "select",
-			    title: "Selector de columnas"
-			},
-			paging: {
-				enabled: true,
-				pageSize: 10
-			},
-			filterRow: {
-				visible: true,
-				applyFilter: 'auto'
-			},
-			onToolbarPreparing: function (e) {
-				datagrid_Clientes = e.component;
-				e.toolbarOptions.items.unshift({
-					location: 'after',
-					widget: 'dxButton',
-					options:
+            "export": {
+                enabled: true,
+                fileName: "Terceros",
+                id: "BtnExportar",
+                allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel" }
+            },
+            rowAlternationEnabled: true,
+            showRowLines: true,
+            showColumnLines: true,
+            showBorders: true,
+            focusedRowEnabled: true,
+            remoteOperations: true,
+            selection: { mode: 'single' },
+            focusedRowEnabled: true, export: {
+                enabled: true,
+                fileName: 'Maestro',
+                ignoreExcelErrors: true,
+                texts: {
+                    exportAll: 'Exportar a Excel',
+                    exportTo: 'Exportar'
+                },
+            },
+            filterPanel: { visible: true },
+            headerFilter: {
+                visible: true
+            },
+            pager: {
+                allowedPageSizes: [10, 15, 20],
+                infoText: 'Pagina {0} de {1} ({2} registros)',
+                showInfo: true,
+                showNavigationButtons: true,
+                showPageSizeSelector: true,
+                visible: true
+            },
+            columnChooser: {
+                enabled: true,
+                mode: "select",
+                title: "Selector de columnas"
+            },
+            paging: {
+                enabled: true,
+                pageSize: 10
+            },
+            filterRow: {
+                visible: true,
+                applyFilter: 'auto'
+            },
+            onToolbarPreparing: function (e) {
+                datagrid_Clientes = e.component;
+                e.toolbarOptions.items.unshift({
+                    location: 'after',
+                    widget: 'dxButton',
+                    options:
 						{
-							icon: 'refresh',
-							onClick: function () {
-								datagrid_Clientes.refresh();
-							}
+						    icon: 'refresh',
+						    onClick: function () {
+						        datagrid_Clientes.refresh();
+						    }
 						}
-				}, {
-					location: 'after',
-					widget: 'dxButton',
-					options:
+                }, {
+                    location: 'after',
+                    widget: 'dxButton',
+                    options:
 						{
-							icon: 'add',
-							visible: Permisos_Usuario.Ingresar,
-							onClick: function () {
-								TercerosIrAGestion();
-								$rootScope.NuevoTercero();
-							}
+						    icon: 'add',
+						    visible: Permisos_Usuario.Ingresar,
+						    onClick: function () {
+						        TercerosIrAGestion();
+						        $rootScope.NuevoTercero();
+						    }
 						},
-				});
-			},
-			dataSource: DevExpress.data.AspNet.createStore({
-				key: 'IdSeguridad',
-				loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Terceros/ObtenerGrid'
+                });
+            },
+            dataSource: DevExpress.data.AspNet.createStore({
+                key: 'IdSeguridad',
+                loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Terceros/ObtenerGrid'
 			, onBeforeSend: function (method, ajaxOptions) {
-				ajaxOptions.headers = {
-					'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-				};
+			    ajaxOptions.headers = {
+			        'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+			    };
 			}
-			}),
-			columns: [
+            }),
+            columns: [
 		{
-			caption: "Gestión",
-			width: "auto",
-            showInColumnChooser: false,
-			cellTemplate: function (container, options) {
+		    caption: "Gestión",
+		    width: "auto",
+		    showInColumnChooser: false,
+		    cellTemplate: function (container, options) {
 
-				Editar = Permisos_Usuario.Editar;
-				Eliminar = Permisos_Usuario.Eliminar;
+		        Editar = Permisos_Usuario.Editar;
+		        Eliminar = Permisos_Usuario.Eliminar;
 
-				Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
-				Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
+		        Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
+		        Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
 
-				$("<div>")
+		        $("<div>")
 					.append(
 						$("<a style='display: inline-block; text-decoration: none;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
-							elementAttr: { title: "Editar" },
-							onClick: function () {
-								TercerosIrAGestion();
-								$rootScope.editarTercero(options.data);
-							}
+						    elementAttr: { title: "Editar" },
+						    onClick: function () {
+						        TercerosIrAGestion();
+						        $rootScope.editarTercero(options.data);
+						    }
 						}).removeClass("dx-button dx-button-normal dx-widget")
 				)
 				.append(
 						$("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
-							elementAttr: { title: "Eliminar" },
-							onClick: function () {
-								LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ' + options.data.StrIdTercero + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarTercero, options.data.IdSeguridad);
-							}
+						    elementAttr: { title: "Eliminar" },
+						    onClick: function () {
+						        LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ' + options.data.StrIdTercero + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarTercero, options.data.IdSeguridad);
+						    }
 						}).removeClass("dx-button dx-button-normal dx-widget")
 				)
 					.append($(""))
 					.appendTo(container);
-			}
+		    }
 		},
 
 		{
-			caption: "Tipo Id.",
-			dataField: "StrTipoId",
-			dataType: "string",
-			//visible: false
+		    caption: "Tipo Id.",
+		    dataField: "StrTipoId",
+		    dataType: "string",
+		    //visible: false
 		}, {
-			dataField: "StrIdTercero",
-			caption: "Identificación",
-			dataType: "string"
+		    dataField: "StrIdTercero",
+		    caption: "Identificación",
+		    dataType: "string"
 		}, {
-			caption: "Nombre",
-			dataField: "StrNombre",
-			dataType: "string"
+		    caption: "Nombre",
+		    dataField: "StrNombre",
+		    dataType: "string"
 		}, {
-			caption: "Dirección",
-			dataField: "StrDireccion",
-			dataType: "string"
+		    caption: "Dirección",
+		    dataField: "StrDireccion",
+		    dataType: "string"
 		}, {
-			caption: "Teléfono",
-			dataField: "StrTelefono",
-			dataType: "string"
+		    caption: "Teléfono",
+		    dataField: "StrTelefono",
+		    dataType: "string"
 		},
 
 		{
-			caption: "Ciudad",
-			dataField: "StrCiudad",
-			lookup: {
-				dataSource: Lista_Ciudades,
-				valueExpr: "Codigo",
-				displayExpr: "Descripcion"
-			}
+		    caption: "Ciudad",
+		    dataField: "StrCiudad",
+		    lookup: {
+		        dataSource: Lista_Ciudades,
+		        valueExpr: "Codigo",
+		        displayExpr: "Descripcion"
+		    }
 		}, {
-			caption: "Email Fac. E",
-			dataField: "StrMailFE",
-			dataType: "string",
-			visible: true
+		    caption: "Email Fac. E",
+		    dataField: "StrMailFE",
+		    dataType: "string",
+		    visible: true
 		}
 		, {
-			caption: "Email",
-			dataField: "StrMail",
-			dataType: "string",
-			visible: true
+		    caption: "Email",
+		    dataField: "StrMail",
+		    dataType: "string",
+		    visible: true
 		}, {
-			caption: "Fecha Ingreso",
-			dataField: "DatFechaIngreso",
-			dataType: "datetime",
-			displayFormat: "yyyy-MM-dd HH:mm:ss",
-			visible: false
+		    caption: "Fecha Ingreso",
+		    dataField: "DatFechaIngreso",
+		    dataType: "datetime",
+		    displayFormat: "yyyy-MM-dd HH:mm:ss",
+		    visible: false
 		}, {
-			caption: "Fecha Actualización",
-			dataField: "DatFechaAct",
-			dataType: "date",
-			displayFormat: "yyyy-MM-dd HH:mm:ss",
-			visible: false
+		    caption: "Fecha Actualización",
+		    dataField: "DatFechaAct",
+		    dataType: "date",
+		    displayFormat: "yyyy-MM-dd HH:mm:ss",
+		    visible: false
 		}
 		, {
-			caption: "Tipo Persona",
-			dataField: "IntTipoPersona",
-			dataType: "string",
-			visible: false
+		    caption: "Tipo Persona",
+		    dataField: "IntTipoPersona",
+		    dataType: "string",
+		    visible: false
 		},
 		{
-			caption: "Estado",
-			dataField: "IntTEstado",
-			dataType: "string",
-			visible: false
+		    caption: "Estado",
+		    dataField: "IntTEstado",
+		    dataType: "string",
+		    visible: false
 		}
-			]
-		});
+            ]
+        });
 
-	}
+    }
 
-	//Eliminar Tercero
-	$rootScope.EliminarTercero = function (Tercero) {
-		SrvTerceros.Eliminar(Tercero).then(function (data) {
-			ConsultarTerceros();
-			//AlmacenTerceros.push([{
-			//	type: "remove",
-			//	key: Tercero
-			//}]);
+    //Eliminar Tercero
+    $rootScope.EliminarTercero = function (Tercero) {
+        SrvTerceros.Eliminar(Tercero).then(function (data) {
+            ConsultarTerceros();
+            //AlmacenTerceros.push([{
+            //	type: "remove",
+            //	key: Tercero
+            //}]);
 
-			//$("#gridTerceros").dxDataGrid("instance").refresh();
-		});
-	}
+            //$("#gridTerceros").dxDataGrid("instance").refresh();
+        });
+    }
 
 
 });
@@ -321,220 +323,238 @@ var txt_hgi_Tercero_FechaIng = new Date().toDateString();
 
 app.controller('GestionTercerosController', function GestionTercerosController($scope, $rootScope, $location, SrvTerceros, SrvContactos, SrvComboTabla, SrvListaGenerica, SrvDatosFijos, SrvSectores, SrvTiposTerceros, SrvSucursales, SrvBarrios, SrvVendedores, SrvEntidadesFinancieras, SrvCiudades, SrvCausas, SrvTerParametro1, SrvParametrosGenerales) {
 
-	$("#summary_Terceros").dxValidationSummary({
-		validationGroup: GrupoValidarTerceroGestion
-	});
+    $("#summary_Terceros").dxValidationSummary({
+        validationGroup: GrupoValidarTerceroGestion
+    });
 
-	$scope.Edicion;
+    $scope.Edicion;
 
-	//Validar Edición
-	$rootScope.ValidaEdicionAplicativoTercero = function (edicion) {
+    //Validar Edición
+    $rootScope.ValidaEdicionAplicativoTercero = function (edicion) {
 
-		$scope.Edicion = edicion;
-		//Controlar Tab según la edición del aplicativo		
-		switch (edicion) {
-			case -1: //Happgi Factura	
+        $scope.Edicion = edicion;
+        //Controlar Tab según la edición del aplicativo		
+        switch (edicion) {
+            case -1: //Happgi Factura	
 
-			    Campo_Requerido_TipoTercero("");
-			    Actualiza_TabIndex_TipoTercero(-1);
-                Actualiza_TabIndex_RegimenVentasTercero(21);
-				$("#txtTercero_Resp05").dxCheckBox({ tabIndex: 22 });
-				$("#txtTercero_Resp07").dxCheckBox({ tabIndex: 23 });
-				$("#txtTercero_Resp09").dxCheckBox({ tabIndex: 24 });
-				$("#txtTercero_Resp13").dxCheckBox({ tabIndex: 25 });
-				$("#txtTercero_Resp15").dxCheckBox({ tabIndex: 26 });
-				$("#txtTercero_Resp35").dxCheckBox({ tabIndex: 27 });
-				$("#txtTercero_RetenedorIca").dxCheckBox({ tabIndex: 28 });
-				$("#txtTercero_Actividad_Economica").dxLookup({ tabIndex: 29 });
-				$("#BtnGuardarTercero").dxButton({ tabIndex: 30 });
+                Campo_Requerido_TipoTercero("");
+                Actualiza_TabIndex_TipoTercero(-1);
+                Actualiza_TabIndex_RegimenVentasTercero(codpermiso_Terceros + 21);
+                $("#txtTercero_Resp05").dxCheckBox({ tabIndex: codpermiso_Terceros + 22 });
+                $("#txtTercero_Resp07").dxCheckBox({ tabIndex: codpermiso_Terceros + 23 });
+                $("#txtTercero_Resp09").dxCheckBox({ tabIndex: codpermiso_Terceros + 24 });
+                $("#txtTercero_Resp13").dxCheckBox({ tabIndex: codpermiso_Terceros + 25 });
+                $("#txtTercero_Resp15").dxCheckBox({ tabIndex: codpermiso_Terceros + 26 });
+                $("#txtTercero_Resp35").dxCheckBox({ tabIndex: codpermiso_Terceros + 27 });
+                $("#txtTercero_RetenedorIca").dxCheckBox({ tabIndex: codpermiso_Terceros + 28 });
+                $("#txtTercero_Actividad_Economica").dxLookup({ tabIndex: codpermiso_Terceros + 29 });
+                $("#BtnGuardarTercero").dxButton({ tabIndex: codpermiso_Terceros + 30 });
 
-				break;
+                break;
 
-			case 1://Happgi Plus
-				setTimeout(function () {
+            case 1://Happgi Plus
+                setTimeout(function () {
 
-					CargarTipoTercero(17);
-					Actualiza_TabIndex_Ciudad(18);
-					CargarSector(19);
-					CargarSucursal(20);
-					CargarBarrio(21);
-					CargarVendedor(22);
-					$("#txtTercero_Cuenta").dxTextBox({ tabIndex: 23 });
-					$("#txtTipo").dxSelectBox({ tabIndex: 24 });
-					CargarEntidad(25);
-					CargarCiudadBanco(26);
-					$("#txtTercero_CodigoBanco").dxTextBox({ tabIndex: 27 });
-					$("#txtTercero_LineaNegocio").dxTextBox({ tabIndex: 28 });
-					//$("#txtTercero_Descuento").dxNumberBox({ tabIndex: 29 });
-					//$("#txtTercero_DocumentoAuxiliar").dxNumberBox({ tabIndex: 30 });
-					CargarPostalCodigoDIAN(29);
-					$("#txtTercero_Direccion2").dxTextBox({ tabIndex: 30 });
-					$("#txtTercero_Estado").dxLookup({ tabIndex: 31 });
-					CargarCausaRetiro(32);
-					$("#txtTercero_FechaRetiro").dxDateBox({ tabIndex: 33 });
-					//$("#txtTercero_Marcado").dxCheckBox({ tabIndex: 34 });
-					//$("#txtTercero_ActualizaNombre").dxCheckBox({ tabIndex: 35 });
-					//$("#txtTercero_SMS").dxCheckBox({ tabIndex: 36 });
-					//$("#txtTercero_EmailHabeasData").dxCheckBox({ tabIndex: 37 });
-					//$("#txtTercero_TelefonoHabeasData").dxCheckBox({ tabIndex: 38 });
-					//$("#txtTercero_DireccionHabeasData").dxCheckBox({ tabIndex: 39 });
-					Actualiza_TabIndex_RegimenVentasTercero(34);
-					//$("#txtTercero_Regimen_Fiscal").dxSelectBox({ tabIndex: 41 });
-					$("#txtTercero_Resp05").dxCheckBox({ tabIndex: 35 });
-					$("#txtTercero_Resp07").dxCheckBox({ tabIndex: 36 });
-					$("#txtTercero_Resp09").dxCheckBox({ tabIndex: 37 });
-					$("#txtTercero_Resp13").dxCheckBox({ tabIndex: 38 });
-					$("#txtTercero_Resp15").dxCheckBox({ tabIndex: 39 });
-					$("#txtTercero_Resp35").dxCheckBox({ tabIndex: 40 });
-					$("#txtTercero_RetenedorIca").dxCheckBox({ tabIndex: 41 });
-					$("#txtTercero_NoManejaBaseReteIva").dxCheckBox({ tabIndex: 42 });
-					$("#txtTercero_NoManejaBaseReteFte").dxCheckBox({ tabIndex: 43 });
-					$("#txtTercero_ContratoEstabilidadJuridica").dxCheckBox({ tabIndex: 44 });
-					$("#txtTercero_Actividad_Economica").dxLookup({ tabIndex: 45 });
+                    CargarTipoTercero(codpermiso_Terceros + 17);
+                    Actualiza_TabIndex_Ciudad(codpermiso_Terceros + 18);
+                    CargarSector(codpermiso_Terceros + 19);
+                    CargarSucursal(codpermiso_Terceros + 20);
+                    CargarBarrio(codpermiso_Terceros + 21);
+                    CargarVendedor(codpermiso_Terceros + 22);
+                    $("#txtTercero_Cuenta").dxTextBox({ tabIndex: codpermiso_Terceros + 23 });
+                    $("#txtTipo").dxSelectBox({ tabIndex: codpermiso_Terceros + 24 });
+                    CargarEntidad(codpermiso_Terceros + 25);
+                    CargarCiudadBanco(codpermiso_Terceros + 26);
+                    $("#txtTercero_CodigoBanco").dxTextBox({ tabIndex: codpermiso_Terceros + 27 });
+                    $("#txtTercero_LineaNegocio").dxTextBox({ tabIndex: codpermiso_Terceros + 28 });
+                    //$("#txtTercero_Descuento").dxNumberBox({ tabIndex: 29 });
+                    //$("#txtTercero_DocumentoAuxiliar").dxNumberBox({ tabIndex: 30 });
+                    CargarPostalCodigoDIAN(codpermiso_Terceros + 29);
+                    $("#txtTercero_Direccion2").dxTextBox({ tabIndex: codpermiso_Terceros + 30 });
+                    $("#txtTercero_Estado").dxLookup({ tabIndex: codpermiso_Terceros + 31 });
+                    CargarCausaRetiro(codpermiso_Terceros + 32);
+                    $("#txtTercero_FechaRetiro").dxDateBox({ tabIndex: codpermiso_Terceros + 33 });
+                    //$("#txtTercero_Marcado").dxCheckBox({ tabIndex: 34 });
+                    //$("#txtTercero_ActualizaNombre").dxCheckBox({ tabIndex: 35 });
+                    //$("#txtTercero_SMS").dxCheckBox({ tabIndex: 36 });
+                    //$("#txtTercero_EmailHabeasData").dxCheckBox({ tabIndex: 37 });
+                    //$("#txtTercero_TelefonoHabeasData").dxCheckBox({ tabIndex: 38 });
+                    //$("#txtTercero_DireccionHabeasData").dxCheckBox({ tabIndex: 39 });
+                    Actualiza_TabIndex_RegimenVentasTercero(codpermiso_Terceros + 34);
+                    //$("#txtTercero_Regimen_Fiscal").dxSelectBox({ tabIndex: 41 });
+                    $("#txtTercero_Resp05").dxCheckBox({ tabIndex: codpermiso_Terceros + 35 });
+                    $("#txtTercero_Resp07").dxCheckBox({ tabIndex: codpermiso_Terceros + 36 });
+                    $("#txtTercero_Resp09").dxCheckBox({ tabIndex: codpermiso_Terceros + 37 });
+                    $("#txtTercero_Resp13").dxCheckBox({ tabIndex: codpermiso_Terceros + 38 });
+                    $("#txtTercero_Resp15").dxCheckBox({ tabIndex: codpermiso_Terceros + 39 });
+                    $("#txtTercero_Resp35").dxCheckBox({ tabIndex: codpermiso_Terceros + 40 });
+                    $("#txtTercero_RetenedorIca").dxCheckBox({ tabIndex: codpermiso_Terceros + 41 });
+                    $("#txtTercero_NoManejaBaseReteIva").dxCheckBox({ tabIndex: codpermiso_Terceros + 42 });
+                    $("#txtTercero_NoManejaBaseReteFte").dxCheckBox({ tabIndex: codpermiso_Terceros + 43 });
+                    $("#txtTercero_ContratoEstabilidadJuridica").dxCheckBox({ tabIndex: codpermiso_Terceros + 44 });
+                    $("#txtTercero_Actividad_Economica").dxLookup({ tabIndex: codpermiso_Terceros + 45 });
 
-					// Validar que hace...
-					//$('#ActividadEconomica').keydown(function (data) {
-					//	if (data.keyCode == 13 || data.keyCode == 113) {
-					//		CambiarTabTerceros("Parametros");
-					//		setTimeout(function (e) {
-					//			$("#TxtTerceros_Observaciones").focus();
-					//		}, 400);
+                    // Validar que hace...
+                    //$('#ActividadEconomica').keydown(function (data) {
+                    //	if (data.keyCode == 13 || data.keyCode == 113) {
+                    //		CambiarTabTerceros("Parametros");
+                    //		setTimeout(function (e) {
+                    //			$("#TxtTerceros_Observaciones").focus();
+                    //		}, 400);
 
-					//	}
-					//});
+                    //	}
+                    //});
 
-					$("#TxtTerceros_Observaciones").dxTextArea({ tabIndex: 46 });
-					//CargarParametro1(48);
-					$("#BtnGuardarTercero").dxButton({ tabIndex: 47 });
-				}, 500);
-				break;
-			case 3:
-				//CargarParametro1(21);
-
-
-				CargarTipoTercero(17);
-				Actualiza_TabIndex_Ciudad(18);
-				CargarSector(19);
-				CargarSucursal(20);
-				CargarBarrio(21);
-				CargarVendedor(22);
-				$("#txtTercero_Cuenta").dxTextBox({ tabIndex: 23 });
-				$("#txtTipo").dxSelectBox({ tabIndex: 24 });
-				CargarEntidad(25);
-				CargarCiudadBanco(26);
-				$("#txtTercero_CodigoBanco").dxTextBox({ tabIndex: 27 });
-				$("#txtTercero_LineaNegocio").dxTextBox({ tabIndex: 28 });
-			    $("#txtTercero_Descuento").dxNumberBox({ tabIndex: 29 });
-			    $("#txtTercero_DocumentoAuxiliar").dxNumberBox({ tabIndex: 30 });
-				CargarPostalCodigoDIAN(31);
-				$("#txtTercero_Direccion2").dxTextBox({ tabIndex: 32 });
-				$("#txtTercero_Estado").dxLookup({ tabIndex: 33 });
-				CargarCausaRetiro(34);
-				$("#txtTercero_FechaRetiro").dxDateBox({ tabIndex: 35 });
-			    //$("#txtTercero_Marcado").dxCheckBox({ tabIndex: 34 });
-			    //$("#txtTercero_ActualizaNombre").dxCheckBox({ tabIndex: 35 });
-			    //$("#txtTercero_SMS").dxCheckBox({ tabIndex: 36 });
-			    //$("#txtTercero_EmailHabeasData").dxCheckBox({ tabIndex: 37 });
-			    //$("#txtTercero_TelefonoHabeasData").dxCheckBox({ tabIndex: 38 });
-			    //$("#txtTercero_DireccionHabeasData").dxCheckBox({ tabIndex: 39 });
-				Actualiza_TabIndex_RegimenVentasTercero(36);
-			    //$("#txtTercero_Regimen_Fiscal").dxSelectBox({ tabIndex: 41 });
-				$("#txtTercero_Resp05").dxCheckBox({ tabIndex: 37 });
-				$("#txtTercero_Resp07").dxCheckBox({ tabIndex: 38 });
-				$("#txtTercero_Resp09").dxCheckBox({ tabIndex: 39 });
-				$("#txtTercero_Resp13").dxCheckBox({ tabIndex: 40 });
-				$("#txtTercero_Resp15").dxCheckBox({ tabIndex: 41 });
-				$("#txtTercero_Resp35").dxCheckBox({ tabIndex: 42 });
-				$("#txtTercero_RetenedorIca").dxCheckBox({ tabIndex: 43 });
-				$("#txtTercero_NoManejaBaseReteIva").dxCheckBox({ tabIndex: 44 });
-				$("#txtTercero_NoManejaBaseReteFte").dxCheckBox({ tabIndex: 45 });
-				$("#txtTercero_ContratoEstabilidadJuridica").dxCheckBox({ tabIndex: 46 });
-				$("#txtTercero_Actividad_Economica").dxLookup({ tabIndex: 47 });
-				$("#TxtTerceros_Observaciones").dxTextArea({ tabIndex: 48 });
-				CargarParametro1(49);
-				$("#TxtTerceros_Dato1").dxTextBox({ tabIndex: 50 });
-				$("#BtnGuardarTercero").dxButton({ tabIndex: 51 });
-			default:
-		}
+                    $("#TxtTerceros_Observaciones").dxTextArea({ tabIndex: codpermiso_Terceros + 46 });
+                    //CargarParametro1(48);
+                    $("#BtnGuardarTercero").dxButton({ tabIndex: codpermiso_Terceros + 47 });
+                }, 500);
+                break;
+            case 3:
+                //CargarParametro1(21);
 
 
-		//Funciones de Carga de maestros 
-		//Sector
-		function CargarSector(index) {
-			Campo_Requerido_Sector("GrupoValidarTerceroGestion");
-			Actualiza_TabIndex_Sector(index);
-		}
-		//TipoTercero
-		function CargarTipoTercero(index) {
-			Campo_Requerido_TipoTercero("GrupoValidarTerceroGestion");
-			Actualiza_TabIndex_TipoTercero(index);
-		}
-		//Sucursal
-		function CargarSucursal(index) {
-			Campo_Requerido_Sucursal("GrupoValidarTerceroGestion");
-			Actualiza_TabIndex_Sucursal(index);
-		}
-		//Barrio
-		function CargarBarrio(index) {
-			Campo_Requerido_Barrio("GrupoValidarTerceroGestion");
-			Actualiza_TabIndex_Barrio(index);
-		}
-		//Vendedor
-		function CargarVendedor(index) {
-			Campo_Requerido_Vendedor("GrupoValidarTerceroGestion");
-			Actualiza_TabIndex_Vendedor(index);
-		}
-		//CargarCiudadBanco
-		function CargarCiudadBanco(index) {
-			Campo_Requerido_CiudadBanco("GrupoValidarTerceroGestion");
-			Actualiza_TabIndex_CiudadBanco(index);
-		}
-		//Entidad Financiera
-		function CargarEntidad(index) {
-			Campo_Requerido_EntidadFinanciera("GrupoValidarTerceroGestion");
-			Actualiza_TabIndex_EntidadFinanciera(index);
-		}
-
-		//Causa Codigo Postal DIAN
-		function CargarPostalCodigoDIAN(index) {
-			
-			Actualiza_TabIndex_PostalCodigoDIAN(index);
-		}
-		//Causa Retiro
-		function CargarCausaRetiro(index) {
-			Campo_Requerido_CausaRetiro("GrupoValidarTerceroGestion");
-			Actualiza_TabIndex_CausaRetiro(index);
-		}
-        //Parametro 1
-		function CargarParametro1(index) {
-		    Campo_Requerido_Parametro1("GrupoValidarTerceroGestion");
-		    Actualiza_TabIndex_Parametro1(index);
+                CargarTipoTercero(codpermiso_Terceros + 17);
+                Actualiza_TabIndex_Ciudad(codpermiso_Terceros + 18);
+                CargarSector(codpermiso_Terceros + 19);
+                CargarSucursal(codpermiso_Terceros + 20);
+                CargarBarrio(codpermiso_Terceros + 21);
+                CargarVendedor(codpermiso_Terceros + 22);
+                $("#txtTercero_Cuenta").dxTextBox({ tabIndex: codpermiso_Terceros + 23 });
+                $("#txtTipo").dxSelectBox({ tabIndex: codpermiso_Terceros + 24 });
+                CargarEntidad(codpermiso_Terceros + 25);
+                CargarCiudadBanco(codpermiso_Terceros + 26);
+                $("#txtTercero_CodigoBanco").dxTextBox({ tabIndex: codpermiso_Terceros + 27 });
+                $("#txtTercero_LineaNegocio").dxTextBox({ tabIndex: codpermiso_Terceros + 28 });
+                $("#txtTercero_Descuento").dxNumberBox({ tabIndex: codpermiso_Terceros + 29 });
+                $("#txtTercero_DocumentoAuxiliar").dxNumberBox({ tabIndex: codpermiso_Terceros + 30 });
+                CargarPostalCodigoDIAN(codpermiso_Terceros + 31);
+                $("#txtTercero_Direccion2").dxTextBox({ tabIndex: codpermiso_Terceros + 32 });
+                $("#txtTercero_Estado").dxLookup({ tabIndex: codpermiso_Terceros + 33 });
+                CargarCausaRetiro(codpermiso_Terceros + 34);
+                $("#txtTercero_FechaRetiro").dxDateBox({ tabIndex: codpermiso_Terceros + 35 });
+                //$("#txtTercero_Marcado").dxCheckBox({ tabIndex: 34 });
+                //$("#txtTercero_ActualizaNombre").dxCheckBox({ tabIndex: 35 });
+                //$("#txtTercero_SMS").dxCheckBox({ tabIndex: 36 });
+                //$("#txtTercero_EmailHabeasData").dxCheckBox({ tabIndex: 37 });
+                //$("#txtTercero_TelefonoHabeasData").dxCheckBox({ tabIndex: 38 });
+                //$("#txtTercero_DireccionHabeasData").dxCheckBox({ tabIndex: 39 });
+                Actualiza_TabIndex_RegimenVentasTercero(codpermiso_Terceros + 36);
+                //$("#txtTercero_Regimen_Fiscal").dxSelectBox({ tabIndex: 41 });
+                $("#txtTercero_Resp05").dxCheckBox({ tabIndex: codpermiso_Terceros + 37 });
+                $("#txtTercero_Resp07").dxCheckBox({ tabIndex: codpermiso_Terceros + 38 });
+                $("#txtTercero_Resp09").dxCheckBox({ tabIndex: codpermiso_Terceros + 39 });
+                $("#txtTercero_Resp13").dxCheckBox({ tabIndex: codpermiso_Terceros + 40 });
+                $("#txtTercero_Resp15").dxCheckBox({ tabIndex: codpermiso_Terceros + 41 });
+                $("#txtTercero_Resp35").dxCheckBox({ tabIndex: codpermiso_Terceros + 42 });
+                $("#txtTercero_RetenedorIca").dxCheckBox({ tabIndex: codpermiso_Terceros + 43 });
+                $("#txtTercero_NoManejaBaseReteIva").dxCheckBox({ tabIndex: codpermiso_Terceros + 44 });
+                $("#txtTercero_NoManejaBaseReteFte").dxCheckBox({ tabIndex: codpermiso_Terceros + 45 });
+                $("#txtTercero_ContratoEstabilidadJuridica").dxCheckBox({ tabIndex: codpermiso_Terceros + 46 });
+                $("#txtTercero_Actividad_Economica").dxLookup({ tabIndex: codpermiso_Terceros + 47 });
+                $("#TxtTerceros_Observaciones").dxTextArea({ tabIndex: codpermiso_Terceros + 48 });
+                CargarParametro1(codpermiso_Terceros + 49);
+                $("#TxtTerceros_Dato1").dxTextBox({ tabIndex: codpermiso_Terceros + 50 });
+                $("#BtnGuardarTercero").dxButton({ tabIndex: codpermiso_Terceros + 51 });
+            default:
         }
-	}
 
-	//***********************************************
-	// Identificación
-	$("#txtTercero_Id").dxTextBox({
-		tabIndex: 1,
-		name: "controltxtTercero_Id",
-		onValueChanged: function (data) {
-			Datos_Tercero_Codigo = data.value;
 
-			if (Datos_Tercero_Codigo != "" && Datos_Tercero_Codigo != undefined) {
-				CalcularDV();
-			}
-		}, 
+        //Funciones de Carga de maestros 
+        //Sector
+        function CargarSector(index) {
+            Campo_Requerido_Sector("GrupoValidarTerceroGestion");
+            Actualiza_TabIndex_Sector(index);
+        }
+        //TipoTercero
+        function CargarTipoTercero(index) {
+            Campo_Requerido_TipoTercero("GrupoValidarTerceroGestion");
+            Actualiza_TabIndex_TipoTercero(index);
+        }
+        //Sucursal
+        function CargarSucursal(index) {
+            Campo_Requerido_Sucursal("GrupoValidarTerceroGestion");
+            Actualiza_TabIndex_Sucursal(index);
+        }
+        //Barrio
+        function CargarBarrio(index) {
+            Campo_Requerido_Barrio("GrupoValidarTerceroGestion");
+            Actualiza_TabIndex_Barrio(index);
+        }
+        //Vendedor
+        function CargarVendedor(index) {
+            Campo_Requerido_Vendedor("GrupoValidarTerceroGestion");
+            Actualiza_TabIndex_Vendedor(index);
+        }
+        //CargarCiudadBanco
+        function CargarCiudadBanco(index) {
+            Campo_Requerido_CiudadBanco("GrupoValidarTerceroGestion");
+            Actualiza_TabIndex_CiudadBanco(index);
+        }
+        //Entidad Financiera
+        function CargarEntidad(index) {
+            Campo_Requerido_EntidadFinanciera("GrupoValidarTerceroGestion");
+            Actualiza_TabIndex_EntidadFinanciera(index);
+        }
+
+        //Causa Codigo Postal DIAN
+        function CargarPostalCodigoDIAN(index) {
+
+            Actualiza_TabIndex_PostalCodigoDIAN(index);
+        }
+        //Causa Retiro
+        function CargarCausaRetiro(index) {
+            Campo_Requerido_CausaRetiro("GrupoValidarTerceroGestion");
+            Actualiza_TabIndex_CausaRetiro(index);
+        }
+        //Parametro 1
+        function CargarParametro1(index) {
+            Campo_Requerido_Parametro1("GrupoValidarTerceroGestion");
+            Actualiza_TabIndex_Parametro1(index);
+        }
+    }
+
+    //***********************************************
+    // Identificación
+    $("#txtTercero_Id").dxTextBox({
+        tabIndex: codpermiso_Terceros + 1,
+        name: "controltxtTercero_Id",
+        onValueChanged: function (data) {
+            Datos_Tercero_Codigo = data.value;
+
+            if (Datos_Tercero_Codigo != "" && Datos_Tercero_Codigo != undefined && Datos_Tercero_PApellido.length >= 6 && Datos_Tercero_PApellido.length <= 50) {
+                CalcularDV();
+            } else {
+                // Validar campo vacío
+                $('#txtTercero_Id').dxTextBox({}).dxValidator({
+                    validationGroup: GrupoValidarTerceroGestion,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: "La Identificación es requerida."
+                    },
+                    {
+                        type: "stringLength",
+                        max: 50,
+                        min: 6,
+                        message: "El número de identificación no puede ser mayor a 50 digitos ni menor a 6"
+                    }]
+                });
+
+            }
+        },
         //onFocusOut: function (data) {
-		//	if (Proceso == "Nuevo") {
-		//		MaestroExiste(AlmacenTerceros, "StrIdTercero", "StrNombre", data.component._changedValue);
-		//	}
-		//}
-	}).dxValidator({
-		validationGroup: GrupoValidarTerceroGestion,
-		validationRules: [{
-			type: "required",
-			message: "La Identificación es requerida."
-		},
+        //	if (Proceso == "Nuevo") {
+        //		MaestroExiste(AlmacenTerceros, "StrIdTercero", "StrNombre", data.component._changedValue);
+        //	}
+        //}
+    }).dxValidator({
+        validationGroup: GrupoValidarTerceroGestion,
+        validationRules: [{
+            type: "required",
+            message: "La Identificación es requerida."
+        },
 			//{
 			////Valida que el campo solo contenga números
 			//type: "pattern",
@@ -542,957 +562,1001 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 			//message: "El código no debe contener letras ni caracteres especiales."
 			//}, 
 		{
-			type: "stringLength",
-			max: 50,
-			min: 6,
-			message: "El número de identificación no puede ser mayor a 50 digitos ni menor a 6"
+		    type: "stringLength",
+		    max: 50,
+		    min: 6,
+		    message: "El número de identificación no puede ser mayor a 50 digitos ni menor a 6"
 		}]
-	});
+    });
 
-	// Digito de verificación
-	$("#txtTercero_Dv").dxTextBox({
-		//tabIndex: 1,
-		disabled: true,
-		name: "controltxtTercero_Dv",
-		onValueChanged: function (data) {
-			Datos_Tercero_Dv = data.value;
-		}
-	});
+    // Digito de verificación
+    $("#txtTercero_Dv").dxTextBox({
+        //tabIndex: 1,
+        disabled: true,
+        name: "controltxtTercero_Dv",
+        onValueChanged: function (data) {
+            Datos_Tercero_Dv = data.value;
+        }
+    });
 
-	// Nombre
-	$("#txtTercero_Nombre").dxTextBox({
-		//tabIndex: 2,
-		disabled: true,
-		name: "controltxtTercero_Nombre",
-		onValueChanged: function (data) {
-			Datos_Tercero_Nombre = data.value;
-		}
-	});
+    // Nombre
+    $("#txtTercero_Nombre").dxTextBox({
+        //tabIndex: 2,
+        disabled: true,
+        name: "controltxtTercero_Nombre",
+        onValueChanged: function (data) {
+            Datos_Tercero_Nombre = data.value;
+        }
+    });
 
-	// Tipo de identificación
-	SrvListaGenerica.ObtenerFiltro({
-		Titulo: 'Tipo de identificación',
-		Nombre: 'TipoIdTercero',
-		urlapi: 'api/DatosFijos/TipoIdentificacionNew/',
-		ValidarVacio: true,
-		index: 2,
-		LargoCodigo: 3,
-		LargoTexto: 9,
-		Campo_Codigo: "Codigo",
-		Campo_Descripcion: "Descripcion",
-		Grupo_Validacion: GrupoValidarTerceroGestion,
-	}).then(function (Datos) {
-		$scope.txtTercero_Tipo_Id = Datos;
-	});
+    // Tipo de identificación
+    SrvListaGenerica.ObtenerFiltro({
+        Titulo: 'Tipo de identificación',
+        Nombre: 'TipoIdTercero',
+        urlapi: 'api/DatosFijos/TipoIdentificacionNew/',
+        ValidarVacio: true,
+        index: codpermiso_Terceros + 2,
+        LargoCodigo: 3,
+        LargoTexto: 9,
+        Campo_Codigo: "Codigo",
+        Campo_Descripcion: "Descripcion",
+        Grupo_Validacion: GrupoValidarTerceroGestion,
+    }).then(function (Datos) {
+        $scope.txtTercero_Tipo_Id = Datos;
+    });
 
-	// Tipo de Persona
-	SrvListaGenerica.ObtenerFiltro({
-		Titulo: 'Tipo de persona',
-		Nombre: 'TipoPersonaTercero',
-		urlapi: '/api/DatosFijos/TipoPersonaNew/',
-		ValidarVacio: true,
-		index: 3,
-		LargoCodigo: 3,
-		LargoTexto: 9,
-		Campo_Codigo: "Codigo",
-		Campo_Descripcion: "Descripcion",
-		Grupo_Validacion: GrupoValidarTerceroGestion,
-		Nombre_Function: "TeclaEnterTerceroTipoPersona();",
-	}).then(function (Datos) {
-		$scope.txtTercero_Tipo_Persona = Datos;
-	});
+    // Tipo de Persona
+    SrvListaGenerica.ObtenerFiltro({
+        Titulo: 'Tipo de persona',
+        Nombre: 'TipoPersonaTercero',
+        urlapi: '/api/DatosFijos/TipoPersonaNew/',
+        ValidarVacio: true,
+        index: codpermiso_Terceros + 3,
+        LargoCodigo: 3,
+        LargoTexto: 9,
+        Campo_Codigo: "Codigo",
+        Campo_Descripcion: "Descripcion",
+        Grupo_Validacion: GrupoValidarTerceroGestion,
+        Nombre_Function: "TeclaEnterTerceroTipoPersona();",
+    }).then(function (Datos) {
+        $scope.txtTercero_Tipo_Persona = Datos;
+    });
 
-	// Primer apellido
-	$("#txtTercero_PApellido").dxTextBox({
-		tabIndex: 4,
-		name: "controltxtTercero_Tercero_PApellido",
-		onValueChanged: function (data) {
-			Datos_Tercero_PApellido = data.value;
-			Concatenar();
-		}
-	}).dxValidator({
-		validationGroup: GrupoValidarTerceroGestion,
-		validationRules: [{
-			type: "required",
-			message: "El primer Apellido es requerido."
+    // Primer apellido
+    $("#txtTercero_PApellido").dxTextBox({
+        tabIndex: codpermiso_Terceros + 4,
+        name: "controltxtTercero_Tercero_PApellido",
+        onValueChanged: function (data) {
+            Datos_Tercero_PApellido = data.value;
+            Concatenar();
 
-		},
+            // Validar campo vacío
+            if (Datos_Tercero_PApellido == '' || Datos_Tercero_PApellido == null || Datos_Tercero_PApellido.length > 150) {
+                $('#txtTercero_PApellido').dxTextBox({}).dxValidator({
+                    validationGroup: GrupoValidarTerceroGestion,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: "required",
+                        message: "El primer Apellido es requerido."
+
+                    },
+                    {
+                        type: "stringLength",
+                        max: 150,
+                        min: 0,
+                        message: "El primer apellido no puede ser mayor a los 150 caracteres"
+
+                    }]
+                });
+            }
+        }
+    }).dxValidator({
+        validationGroup: GrupoValidarTerceroGestion,
+        validationRules: [{
+            type: "required",
+            message: "El primer Apellido es requerido."
+
+        },
         {
-        	type: "stringLength",
-        	max: 150,
-        	min: 0,
-        	message: "El primer apellido no puede ser mayor a los 150 caracteres"
+            type: "stringLength",
+            max: 150,
+            min: 0,
+            message: "El primer apellido no puede ser mayor a los 150 caracteres"
 
         }]
-	});
+    });
 
-	// Segundo apellido
-	$("#txtTercero_SApellido").dxTextBox({
-		tabIndex: 5,
-		name: "controltxtTercero_Tercero_SApellido",
-		onValueChanged: function (data) {
-			Datos_Tercero_SApellido = data.value;
-			Concatenar();
-		}
-	}).dxValidator({
-		validationGroup: GrupoValidarTerceroGestion,
-		validationRules: [{
-			type: "stringLength",
-			max: 50,
-			min: 0,
-			message: "El segundo apellido no puede ser mayor a los 50 caracteres"
+    // Segundo apellido
+    $("#txtTercero_SApellido").dxTextBox({
+        tabIndex: codpermiso_Terceros + 5,
+        name: "controltxtTercero_Tercero_SApellido",
+        onValueChanged: function (data) {
+            Datos_Tercero_SApellido = data.value;
+            Concatenar();
+        }
+    }).dxValidator({
+        validationGroup: GrupoValidarTerceroGestion,
+        validationRules: [{
+            type: "stringLength",
+            max: 50,
+            min: 0,
+            message: "El segundo apellido no puede ser mayor a los 50 caracteres"
 
-		}]
-	});
-
-	// Primer nombre
-	$("#txtTercero_PNombre").dxTextBox({
-		tabIndex: 6,
-		name: "controltxtTercero_Tercero_PNombre",
-		onValueChanged: function (data) {
-			Datos_Tercero_PNombre = data.value;
-			Concatenar();
-		}
-	}).dxValidator({
-		validationGroup: GrupoValidarTerceroGestion,
-		validationRules: [{
-			type: 'custom', validationCallback: function (options) {
-				var nombre = $('input:text[name=controltxtTercero_Tercero_PNombre]').val();
-				if ((txt_hgi_TipoPersonaTercero == '1') && (nombre == '')) {
-					options.rule.message = "El primer Nombre es requerido.";
-					return false;
-				} else {
-					return true;
-				}
-			}
-		}]
-	});
-
-	// Segundo nombre
-	$("#txtTercero_SNombre").dxTextBox({
-		tabIndex: 7,
-		name: "controltxtTercero_Tercero_SNombre",
-		onValueChanged: function (data) {
-			Datos_Tercero_SNombre = data.value;
-			Concatenar();
-		}
-	}).dxValidator({
-		validationGroup: GrupoValidarTerceroGestion,
-		validationRules: [{
-			type: "stringLength",
-			max: 50,
-			min: 0,
-			message: "El segundo nombre no puede ser mayor a los 50 caracteres"
-		}]
-	});
-
-	// Nombre comercial
-	$("#txtTercero_NombreComercial").dxTextBox({
-		tabIndex: 8,
-		name: "controltxtTercero_Tercero_NombreComercial",
-		onValueChanged: function (data) {
-			Datos_Tercero_NombreCom = data.value;
-		}
-	}).dxValidator({
-		validationGroup: GrupoValidarTerceroGestion,
-		validationRules: [{
-			type: "stringLength",
-			max: 150,
-			min: 0,
-			message: "El nombre comercial no puede ser mayor a los 150 caracteres"
-		}]
-	});
-
-	// Fecha de ingreso
-	$("#txtTercero_FechaIng").dxDateBox({
-		value: txt_hgi_Tercero_FechaIng,
-		dataType: "date",
-		value: now,
-		accessKey: "txtTercero_FechaIng",
-		displayFormat: "yyyy-MM-dd",
-		tabIndex: 9,
-		onValueChanged: function (data) {
-			txt_hgi_Tercero_FechaIng = new Date(data.value).toDateString();
-		}
-	});
-
-	// Dirección
-	$("#txtTercero_Direccion").dxTextBox({
-		tabIndex: 10,
-		name: "controltxtTercero_Direccion",
-		onValueChanged: function (data) {
-			Datos_Tercero_Direccion = data.value;
-		}
-	}).dxValidator({
-		validationGroup: GrupoValidarTerceroGestion,
-		validationRules: [
-        {
-        	type: "stringLength",
-        	max: 80,        	
-        	message: "La dirección no puede ser mayor a los 80 caracteres."
         }]
-	});
+    });
 
-	// Celular
-	$("#txtTercero_Celular").dxNumberBox({
-		tabIndex: 11,
-		name: "controltxtTercero_Celular",
-		onValueChanged: function (data) {
-			Datos_Tercero_Celular = data.value;
-		}
-	}).dxValidator({
-		validationGroup: GrupoValidarTerceroGestion,
-		validationRules: [{
-			type: "stringLength",
-			max: 50,
-			min: 0,
-			message: "El celular no puede ser mayor a los 50 digitos"
-		}]
-	});
-
-	// Correo electrónico
-	$("#txtTercero_Email").dxTextBox({
-		tabIndex: 12,
-		name: "controltxtTercero_Email",
-		onValueChanged: function (data) {
-			Datos_Tercero_Email = data.value;
-		}
-	}).dxValidator({
-		validationGroup: GrupoValidarTerceroGestion,
-		validationRules: [{
-			type: "email",
-			message: "El  Email no tiene el formato correcto"
-		},
-        {
-        	type: "stringLength",
-        	max: 50,
-        	min: 0,
-        	message: "El Email no puede ser mayor a los 50 caracteres"
+    // Primer nombre
+    $("#txtTercero_PNombre").dxTextBox({
+        tabIndex: codpermiso_Terceros + 6,
+        name: "controltxtTercero_Tercero_PNombre",
+        onValueChanged: function (data) {
+            Datos_Tercero_PNombre = data.value;
+            Concatenar();
+            // Validar campo vacío
+            if (Datos_Tercero_PNombre == '' || Datos_Tercero_PNombre == null) {
+                $('#txtTercero_PNombre').dxTextBox({}).dxValidator({
+                    validationGroup: GrupoValidarTerceroGestion,
+                    validationRules: [{
+                        type: 'custom', validationCallback: function (options) {
+                            var nombre = $('input:text[name=controltxtTercero_Tercero_PNombre]').val();
+                            if ((txt_hgi_TipoPersonaTercero == '1') && (nombre == '')) {
+                                options.rule.message = "El primer Nombre es requerido.";
+                                return false;
+                            } else {
+                                return true;
+                            }
+                        }
+                    }]
+                });
+            }
+        }
+    }).dxValidator({
+        validationGroup: GrupoValidarTerceroGestion,
+        validationRules: [{
+            type: 'custom', validationCallback: function (options) {
+                var nombre = $('input:text[name=controltxtTercero_Tercero_PNombre]').val();
+                if ((txt_hgi_TipoPersonaTercero == '1') && (nombre == '')) {
+                    options.rule.message = "El primer Nombre es requerido.";
+                    return false;
+                } else {
+                    return true;
+                }
+            }
         }]
-	});
+    });
 
-	// Teléfono
-	$("#txtTercero_Telefono").dxTextBox({
-		tabIndex: 13,
-		name: "controltxtTercero_Telefono",
-		onValueChanged: function (data) {
-			Datos_Tercero_StrTelefono = data.value;
-		}
-	}).dxValidator({
-		validationGroup: GrupoValidarTerceroGestion,
-		validationRules: [
+    // Segundo nombre
+    $("#txtTercero_SNombre").dxTextBox({
+        tabIndex: codpermiso_Terceros + 7,
+        name: "controltxtTercero_Tercero_SNombre",
+        onValueChanged: function (data) {
+            Datos_Tercero_SNombre = data.value;
+            Concatenar();
+        }
+    }).dxValidator({
+        validationGroup: GrupoValidarTerceroGestion,
+        validationRules: [{
+            type: "stringLength",
+            max: 50,
+            min: 0,
+            message: "El segundo nombre no puede ser mayor a los 50 caracteres"
+        }]
+    });
+
+    // Nombre comercial
+    $("#txtTercero_NombreComercial").dxTextBox({
+        tabIndex: codpermiso_Terceros + 8,
+        name: "controltxtTercero_Tercero_NombreComercial",
+        onValueChanged: function (data) {
+            Datos_Tercero_NombreCom = data.value;
+        }
+    }).dxValidator({
+        validationGroup: GrupoValidarTerceroGestion,
+        validationRules: [{
+            type: "stringLength",
+            max: 150,
+            min: 0,
+            message: "El nombre comercial no puede ser mayor a los 150 caracteres"
+        }]
+    });
+
+    // Fecha de ingreso
+    $("#txtTercero_FechaIng").dxDateBox({
+        value: txt_hgi_Tercero_FechaIng,
+        dataType: "date",
+        value: now,
+        accessKey: "txtTercero_FechaIng",
+        displayFormat: "yyyy-MM-dd",
+        tabIndex: codpermiso_Terceros + 9,
+        onValueChanged: function (data) {
+            txt_hgi_Tercero_FechaIng = new Date(data.value).toDateString();
+        }
+    });
+
+    // Dirección
+    $("#txtTercero_Direccion").dxTextBox({
+        tabIndex: codpermiso_Terceros + 10,
+        name: "controltxtTercero_Direccion",
+        onValueChanged: function (data) {
+            Datos_Tercero_Direccion = data.value;
+        }
+    }).dxValidator({
+        validationGroup: GrupoValidarTerceroGestion,
+        validationRules: [
+        {
+            type: "stringLength",
+            max: 80,
+            message: "La dirección no puede ser mayor a los 80 caracteres."
+        }]
+    });
+
+    // Celular
+    $("#txtTercero_Celular").dxNumberBox({
+        tabIndex: codpermiso_Terceros + 11,
+        name: "controltxtTercero_Celular",
+        onValueChanged: function (data) {
+            Datos_Tercero_Celular = data.value;
+        }
+    }).dxValidator({
+        validationGroup: GrupoValidarTerceroGestion,
+        validationRules: [{
+            type: "stringLength",
+            max: 50,
+            min: 0,
+            message: "El celular no puede ser mayor a los 50 digitos"
+        }]
+    });
+
+    // Correo electrónico
+    $("#txtTercero_Email").dxTextBox({
+        tabIndex: codpermiso_Terceros + 12,
+        name: "controltxtTercero_Email",
+        onValueChanged: function (data) {
+            Datos_Tercero_Email = data.value;
+        }
+    }).dxValidator({
+        validationGroup: GrupoValidarTerceroGestion,
+        validationRules: [{
+            type: "email",
+            message: "El  Email no tiene el formato correcto"
+        },
+        {
+            type: "stringLength",
+            max: 50,
+            min: 0,
+            message: "El Email no puede ser mayor a los 50 caracteres"
+        }]
+    });
+
+    // Teléfono
+    $("#txtTercero_Telefono").dxTextBox({
+        tabIndex: codpermiso_Terceros + 13,
+        name: "controltxtTercero_Telefono",
+        onValueChanged: function (data) {
+            Datos_Tercero_StrTelefono = data.value;
+        }
+    }).dxValidator({
+        validationGroup: GrupoValidarTerceroGestion,
+        validationRules: [
         {
 
-        	type: "stringLength",
-        	max: 80,        	
-        	message: "El teléfono no puede ser mayor a los 80 caracteres."
+            type: "stringLength",
+            max: 80,
+            message: "El teléfono no puede ser mayor a los 80 caracteres."
         }]
-	});
+    });
 
-	// Fax
-	$("#txtTercero_Fax").dxTextBox({
-		tabIndex: 14,
-		name: "controltxtTercero_Fax",
-		onValueChanged: function (data) {
-			Datos_Tercero_Fax = data.value;
-		}
-	}).dxValidator({
-		validationGroup: GrupoValidarTerceroGestion,
-		validationRules: [{
-			type: "stringLength",
-			max: 50,
-			min: 0,
-			message: "El fax no puede ser mayor a los 50 caracteres."
-		}]
-	});
+    // Fax
+    $("#txtTercero_Fax").dxTextBox({
+        tabIndex: codpermiso_Terceros + 14,
+        name: "controltxtTercero_Fax",
+        onValueChanged: function (data) {
+            Datos_Tercero_Fax = data.value;
+        }
+    }).dxValidator({
+        validationGroup: GrupoValidarTerceroGestion,
+        validationRules: [{
+            type: "stringLength",
+            max: 50,
+            min: 0,
+            message: "El fax no puede ser mayor a los 50 caracteres."
+        }]
+    });
 
 
-	// Correo Facturación Electrónica
-	$("#txtTercero_EmailFE").dxTextBox({
-		tabIndex: 15,
-		name: "controltxtTercero_EmailFE",
-		onValueChanged: function (data) {
-			Datos_Tercero_EmailFE = data.value;
-		}
-	}).dxValidator({
-		validationGroup: GrupoValidarTerceroGestion,
-		validationRules: [
+    // Correo Facturación Electrónica
+    $("#txtTercero_EmailFE").dxTextBox({
+        tabIndex: codpermiso_Terceros + 15,
+        name: "controltxtTercero_EmailFE",
+        onValueChanged: function (data) {
+            Datos_Tercero_EmailFE = data.value;
+        }
+    }).dxValidator({
+        validationGroup: GrupoValidarTerceroGestion,
+        validationRules: [
 		{
-			type: "email",
-			message: "El Email de Factura Electrónica no tiene el formato correcto"
+		    type: "email",
+		    message: "El Email de Factura Electrónica no tiene el formato correcto"
 		}, {
 
-			type: "stringLength",
-			max: 200,
-			message: "El Email de Factura Electrónica no puede ser mayor a los 200 caracteres"
+		    type: "stringLength",
+		    max: 200,
+		    message: "El Email de Factura Electrónica no puede ser mayor a los 200 caracteres"
 
 		}]
-	});
+    });
 
 
-	// Sitio web
-	$("#txtTercero_Web").dxTextBox({
-		tabIndex: 16,
-		placeholder: "www.misitioweb.com",
-		elementAttr: { title: "Ingrese la dirección de su sitio web. Por ejemplo: www.misitioweb.com" },
-		name: "controltxtTercero_Web",
-		onValueChanged: function (data) {
-			Datos_Tercero_Web = data.value;
-		}
-	}).dxValidator({
-		validationGroup: GrupoValidarTerceroGestion,
-		validationRules: [{
-			type: "stringLength",
-			max: 200,
-			min: 0,
-			message: "La dirección del sitio web no puede ser mayor a los 200 caracteres."
-		}]
-	});
+    // Sitio web
+    $("#txtTercero_Web").dxTextBox({
+        tabIndex: codpermiso_Terceros + 16,
+        placeholder: "www.misitioweb.com",
+        elementAttr: { title: "Ingrese la dirección de su sitio web. Por ejemplo: www.misitioweb.com" },
+        name: "controltxtTercero_Web",
+        onValueChanged: function (data) {
+            Datos_Tercero_Web = data.value;
+        }
+    }).dxValidator({
+        validationGroup: GrupoValidarTerceroGestion,
+        validationRules: [{
+            type: "stringLength",
+            max: 200,
+            min: 0,
+            message: "La dirección del sitio web no puede ser mayor a los 200 caracteres."
+        }]
+    });
 
-	// Tipo de tercero
-	SrvListaGenerica.ObtenerFiltro({
-		Titulo: 'Tipo de tercero',
-		Nombre: 'TipoTercero',
-		urlapi: '/api/TiposTerceros/ConsultarNew?valida_permiso=false',
-		ValidarVacio: true,
-		index: 17,
-		LargoCodigo: 3,
-		LargoTexto: 9,
-		Campo_Codigo: "IntIdTipoTercero",
-		Campo_Descripcion: "StrDescripcion",
-		Grupo_Validacion: GrupoValidarTerceroGestion
-	}).then(function (Datos) {
-		$scope.txtTercero_TipoTercero = Datos;
-	});
+    // Tipo de tercero
+    SrvListaGenerica.ObtenerFiltro({
+        Titulo: 'Tipo de tercero',
+        Nombre: 'TipoTercero',
+        urlapi: '/api/TiposTerceros/ConsultarNew?valida_permiso=false',
+        ValidarVacio: true,
+        index: codpermiso_Terceros + 17,
+        LargoCodigo: 3,
+        LargoTexto: 9,
+        Campo_Codigo: "IntIdTipoTercero",
+        Campo_Descripcion: "StrDescripcion",
+        Grupo_Validacion: GrupoValidarTerceroGestion
+    }).then(function (Datos) {
+        $scope.txtTercero_TipoTercero = Datos;
+    });
 
-	// Ciudad
-	SrvListaGenerica.ObtenerFiltro({
-		Titulo: 'Ciudad',
-		Nombre: 'Ciudad',
-		urlapi: '/api/Ciudades/ConsultarNew?valida_permiso=false',
-		ValidarVacio: true,
-		index: 17,
-		LargoCodigo: 3,
-		LargoTexto: 9,
-		Campo_Codigo: "StrIdCiudad",
-		Campo_Descripcion: "StrDescripcion",
-		Grupo_Validacion: GrupoValidarTerceroGestion
-	}).then(function (Datos) {
-		$scope.txtTercero_Ciudad = Datos;
-	});
+    // Ciudad
+    SrvListaGenerica.ObtenerFiltro({
+        Titulo: 'Ciudad',
+        Nombre: 'Ciudad',
+        urlapi: '/api/Ciudades/ConsultarNew?valida_permiso=false',
+        ValidarVacio: true,
+        index: codpermiso_Terceros + 17,
+        LargoCodigo: 3,
+        LargoTexto: 9,
+        Campo_Codigo: "StrIdCiudad",
+        Campo_Descripcion: "StrDescripcion",
+        Grupo_Validacion: GrupoValidarTerceroGestion
+    }).then(function (Datos) {
+        $scope.txtTercero_Ciudad = Datos;
+    });
 
-	//Códigos Postales DIAN
-	SrvListaGenerica.ObtenerFiltro({
-		Titulo: 'Códigos Postales DIAN',
-		Nombre: 'PostalCodigoDIAN',
-		urlapi: '/api/FEListasApi/ConsultarListaNew?codigo_lista=1',
-		ValidarVacio: true,
-		index: 19,
-		LargoCodigo: 3,
-		LargoTexto: 9,
-		Campo_Codigo: "CodigoItem",
-		Campo_Descripcion: "CodigoItem",
-		//Grupo_Validacion: GrupoValidarTerceroGestion
-	}
+    //Códigos Postales DIAN
+    SrvListaGenerica.ObtenerFiltro({
+        Titulo: 'Códigos Postales DIAN',
+        Nombre: 'PostalCodigoDIAN',
+        urlapi: '/api/FEListasApi/ConsultarListaNew?codigo_lista=1',
+        ValidarVacio: true,
+        index: codpermiso_Terceros + 19,
+        LargoCodigo: 3,
+        LargoTexto: 9,
+        Campo_Codigo: "CodigoItem",
+        Campo_Descripcion: "CodigoItem",
+        //Grupo_Validacion: GrupoValidarTerceroGestion
+    }
 	).then(function (Datos) {
-		$scope.txtTercero_CodigoPostalDIAN = Datos;
+	    $scope.txtTercero_CodigoPostalDIAN = Datos;
 	});
 
-	//Campo Sector Edición Plus
-	SrvListaGenerica.ObtenerFiltro({
-		Titulo: 'Sector',
-		Nombre: 'Sector',
-		urlapi: 'api/Sectores/ConsultarNew?valida_permiso=false',
-		ValidarVacio: true,
-		index: 100,
-		LargoCodigo: 3,
-		LargoTexto: 9,
-		Campo_Codigo: "StrIdSector",
-		Campo_Descripcion: "StrDescripcion",
-		//Grupo_Validacion: GrupoValidarTerceroGestion
-	}).then(function (Datos) {
-		$scope.txtTercero_Sector = Datos;
-	});
+    //Campo Sector Edición Plus
+    SrvListaGenerica.ObtenerFiltro({
+        Titulo: 'Sector',
+        Nombre: 'Sector',
+        urlapi: 'api/Sectores/ConsultarNew?valida_permiso=false',
+        ValidarVacio: true,
+        index: codpermiso_Terceros + 100,
+        LargoCodigo: 3,
+        LargoTexto: 9,
+        Campo_Codigo: "StrIdSector",
+        Campo_Descripcion: "StrDescripcion",
+        //Grupo_Validacion: GrupoValidarTerceroGestion
+    }).then(function (Datos) {
+        $scope.txtTercero_Sector = Datos;
+    });
 
-	//Campo Sucursal Edición Plus
-	SrvListaGenerica.ObtenerFiltro({
-		Titulo: 'Sucursal',
-		Nombre: 'Sucursal',
-		urlapi: 'api/Sucursales/ObtenerLista?valida_permiso=false',
-		ValidarVacio: true,
-		index: 100,
-		LargoCodigo: 3,
-		LargoTexto: 9,
-		Campo_Codigo: "StrIdSucursal",
-		Campo_Descripcion: "StrDescripcion",
-		Grupo_Validacion: ($rootScope.Edicion >= 1) ? GrupoValidarTerceroGestion : ""
-	}).then(function (Datos) {
-		$scope.txtTercero_Sucursal = Datos;
-	});
+    //Campo Sucursal Edición Plus
+    SrvListaGenerica.ObtenerFiltro({
+        Titulo: 'Sucursal',
+        Nombre: 'Sucursal',
+        urlapi: 'api/Sucursales/ObtenerLista?valida_permiso=false',
+        ValidarVacio: true,
+        index: codpermiso_Terceros + 100,
+        LargoCodigo: 3,
+        LargoTexto: 9,
+        Campo_Codigo: "StrIdSucursal",
+        Campo_Descripcion: "StrDescripcion",
+        Grupo_Validacion: ($rootScope.Edicion >= 1) ? GrupoValidarTerceroGestion : ""
+    }).then(function (Datos) {
+        $scope.txtTercero_Sucursal = Datos;
+    });
 
-	//Campo Barrio Edición Plus
-	SrvListaGenerica.ObtenerFiltro({
-		Titulo: 'Barrio',
-		Nombre: 'Barrio',
-		urlapi: 'api/Barrios/ConsultarNew?valida_permiso=false',
-		ValidarVacio: true,
-		index: 100,
-		LargoCodigo: 3,
-		LargoTexto: 9,
-		Campo_Codigo: "StrIdBarrio",
-		Campo_Descripcion: "StrDescripcion",
-		Grupo_Validacion: ($rootScope.Edicion >= 1) ? GrupoValidarTerceroGestion : ""
-	}).then(function (Datos) {
-		$scope.txtTercero_Barrio = Datos;
-	});
+    //Campo Barrio Edición Plus
+    SrvListaGenerica.ObtenerFiltro({
+        Titulo: 'Barrio',
+        Nombre: 'Barrio',
+        urlapi: 'api/Barrios/ConsultarNew?valida_permiso=false',
+        ValidarVacio: true,
+        index: codpermiso_Terceros + 100,
+        LargoCodigo: 3,
+        LargoTexto: 9,
+        Campo_Codigo: "StrIdBarrio",
+        Campo_Descripcion: "StrDescripcion",
+        Grupo_Validacion: ($rootScope.Edicion >= 1) ? GrupoValidarTerceroGestion : ""
+    }).then(function (Datos) {
+        $scope.txtTercero_Barrio = Datos;
+    });
 
-	//Campo Vendedor Edición Plus
-	SrvListaGenerica.ObtenerFiltro({
-		Titulo: 'Vendedor',
-		Nombre: 'Vendedor',
-		urlapi: 'api/Vendedores/ObtenerLista?valida_permiso=false',
-		ValidarVacio: true,
-		index: 100,
-		LargoCodigo: 3,
-		LargoTexto: 9,
-		Campo_Codigo: "StrIdVendedor",
-		Campo_Descripcion: "StrNombre",
-		Grupo_Validacion: ($rootScope.Edicion >= 1) ? GrupoValidarTerceroGestion : ""
-	}).then(function (Datos) {
-		$scope.txtTercero_Vendedor = Datos;
-	});
+    //Campo Vendedor Edición Plus
+    SrvListaGenerica.ObtenerFiltro({
+        Titulo: 'Vendedor',
+        Nombre: 'Vendedor',
+        urlapi: 'api/Vendedores/ObtenerLista?valida_permiso=false',
+        ValidarVacio: true,
+        index: codpermiso_Terceros + 100,
+        LargoCodigo: 3,
+        LargoTexto: 9,
+        Campo_Codigo: "StrIdVendedor",
+        Campo_Descripcion: "StrNombre",
+        Grupo_Validacion: ($rootScope.Edicion >= 1) ? GrupoValidarTerceroGestion : ""
+    }).then(function (Datos) {
+        $scope.txtTercero_Vendedor = Datos;
+    });
 
-	//Campo Cuenta Edición Plus
-	$("#txtTercero_Cuenta").dxTextBox({
-		tabIndex: 100,
-		name: "controltxtTercero_Cuenta",
-		onValueChanged: function (data) {
-			Datos_Tercero_Cuenta = data.value;
-		}
-	}).dxValidator({
-		Grupo_Validacion: ($rootScope.Edicion >= 1) ? GrupoValidarTerceroGestion : "",
-		validationRules: [{
-			type: "stringLength",
-			max: 50,
-			min: 0,
-			message: "La cuenta no puede ser mayor a los 50 caracteres."
+    //Campo Cuenta Edición Plus
+    $("#txtTercero_Cuenta").dxTextBox({
+        tabIndex: codpermiso_Terceros + 100,
+        name: "controltxtTercero_Cuenta",
+        onValueChanged: function (data) {
+            Datos_Tercero_Cuenta = data.value;
+        }
+    }).dxValidator({
+        Grupo_Validacion: ($rootScope.Edicion >= 1) ? GrupoValidarTerceroGestion : "",
+        validationRules: [{
+            type: "stringLength",
+            max: 50,
+            min: 0,
+            message: "La cuenta no puede ser mayor a los 50 caracteres."
 
-		}]
-	});
+        }]
+    });
 
-	//Campo Tipo Edición Plus
-	SrvDatosFijos.TipoTercero().then(function (Datos) {
-		$("#txtTipo").dxSelectBox({
-			tabIndex: 100,
-			dataSource: Datos,
-			displayExpr: "Descripcion",
-			valueExpr: "Codigo",
-			value: 0,
-			searchEnabled: true,
-			onValueChanged: function (data) {
-				Datos_Tercero_Tipo = data.value;
+    //Campo Tipo Edición Plus
+    SrvDatosFijos.TipoTercero().then(function (Datos) {
+        $("#txtTipo").dxSelectBox({
+            tabIndex: codpermiso_Terceros + 100,
+            dataSource: Datos,
+            displayExpr: "Descripcion",
+            valueExpr: "Codigo",
+            value: 0,
+            searchEnabled: true,
+            onValueChanged: function (data) {
+                Datos_Tercero_Tipo = data.value;
 
-			}
-		});
-	});
+            }
+        });
+    });
 
-	//Campo Entidad Edición Plus
-	SrvListaGenerica.ObtenerFiltro({
-		Titulo: 'Entidad financiera',
-		Nombre: 'EntidadFinanciera',
-		urlapi: 'api/EntidadesFinancieras/ConsultarNew?valida_permiso=false',
-		ValidarVacio: true,
-		index: 100,
-		LargoCodigo: 3,
-		LargoTexto: 9,
-		Campo_Codigo: "StrIdEntidad",
-		Campo_Descripcion: "StrDescripcion",
-		Grupo_Validacion: ($rootScope.Edicion >= 1) ? GrupoValidarTerceroGestion : ""
-	}).then(function (Datos) {
-		$scope.txtTercero_Entidad = Datos;
-	});
+    //Campo Entidad Edición Plus
+    SrvListaGenerica.ObtenerFiltro({
+        Titulo: 'Entidad financiera',
+        Nombre: 'EntidadFinanciera',
+        urlapi: 'api/EntidadesFinancieras/ConsultarNew?valida_permiso=false',
+        ValidarVacio: true,
+        index: codpermiso_Terceros + 100,
+        LargoCodigo: 3,
+        LargoTexto: 9,
+        Campo_Codigo: "StrIdEntidad",
+        Campo_Descripcion: "StrDescripcion",
+        Grupo_Validacion: ($rootScope.Edicion >= 1) ? GrupoValidarTerceroGestion : ""
+    }).then(function (Datos) {
+        $scope.txtTercero_Entidad = Datos;
+    });
 
-	//Campo Ciudad Movimiento Edición Plus
-	SrvListaGenerica.ObtenerFiltro({
-		Titulo: 'Ciudad del banco',
-		Nombre: 'CiudadBanco',
-		urlapi: '/api/Ciudades/ConsultarNew?valida_permiso=false',
-		ValidarVacio: true,
-		index: 100,
-		LargoCodigo: 3,
-		LargoTexto: 9,
-		Campo_Codigo: "StrIdCiudad",
-		Campo_Descripcion: "StrDescripcion",
-		Grupo_Validacion: ($rootScope.Edicion >= 1) ? GrupoValidarTerceroGestion : ""
-	}).then(function (Datos) {
-		$scope.txtTercero_CiudadBanco = Datos;
-	});
+    //Campo Ciudad Movimiento Edición Plus
+    SrvListaGenerica.ObtenerFiltro({
+        Titulo: 'Ciudad del banco',
+        Nombre: 'CiudadBanco',
+        urlapi: '/api/Ciudades/ConsultarNew?valida_permiso=false',
+        ValidarVacio: true,
+        index: codpermiso_Terceros + 100,
+        LargoCodigo: 3,
+        LargoTexto: 9,
+        Campo_Codigo: "StrIdCiudad",
+        Campo_Descripcion: "StrDescripcion",
+        Grupo_Validacion: ($rootScope.Edicion >= 1) ? GrupoValidarTerceroGestion : ""
+    }).then(function (Datos) {
+        $scope.txtTercero_CiudadBanco = Datos;
+    });
 
-	//Campo CodigoBanco Edición Plus
-	$("#txtTercero_CodigoBanco").dxTextBox({
-		tabIndex: 100,
-		name: "controltxtTercero_CodigoBanco",
-		onValueChanged: function (data) {
-			Datos_Tercero_CodigoBanco = data.value;
-		}
-	}).dxValidator({
-		validationGroup: GrupoValidarTerceroGestion,
-		validationRules: [{
-			type: "stringLength",
-			max: 50,
-			min: 0,
-			message: "El código del Movimiento no puede ser mayor a los 50 caracteres."
+    //Campo CodigoBanco Edición Plus
+    $("#txtTercero_CodigoBanco").dxTextBox({
+        tabIndex: codpermiso_Terceros + 100,
+        name: "controltxtTercero_CodigoBanco",
+        onValueChanged: function (data) {
+            Datos_Tercero_CodigoBanco = data.value;
+        }
+    }).dxValidator({
+        validationGroup: GrupoValidarTerceroGestion,
+        validationRules: [{
+            type: "stringLength",
+            max: 50,
+            min: 0,
+            message: "El código del Movimiento no puede ser mayor a los 50 caracteres."
 
-		}]
-	});
+        }]
+    });
 
-	$("#txtTercero_LineaNegocio").dxTextBox({
-		tabIndex: 18,
-		name: "controltxtTercero_LineaNegocio",
-		inputAttr: {
-			id: "controltxtTercero_LineaNegocio",
-		},
-		onValueChanged: function (data) {
-			Datos_Tercero_LineaNegocio = data.value;
-		}
-	}).dxValidator({
-		validationGroup: GrupoValidarTerceroGestion,
-		validationRules: [{
-			type: "stringLength",
-			max: 50,
-			min: 0,
-			message: "La línea de negocio no puede ser mayor a los 50 caracteres."
-		}]
-	});
+    $("#txtTercero_LineaNegocio").dxTextBox({
+        tabIndex: codpermiso_Terceros + 18,
+        name: "controltxtTercero_LineaNegocio",
+        inputAttr: {
+            id: "controltxtTercero_LineaNegocio",
+        },
+        onValueChanged: function (data) {
+            Datos_Tercero_LineaNegocio = data.value;
+        }
+    }).dxValidator({
+        validationGroup: GrupoValidarTerceroGestion,
+        validationRules: [{
+            type: "stringLength",
+            max: 50,
+            min: 0,
+            message: "La línea de negocio no puede ser mayor a los 50 caracteres."
+        }]
+    });
 
-	//Campo Descuento Edición Plus
-	$("#txtTercero_Descuento").dxNumberBox({
-		tabIndex: 100,
-		value: 0,
-		max: 100,
-		min: 0,
-		format: {
-			type: "percent",
-			precision: ptro_gen_porcentaje_decimales,
-		},
-		onValueChanged: function (data) {
-			Datos_Tercero_Descuento = data.value;
-		}
-	}).dxValidator({
-		validationGroup: GrupoValidarTerceroGestion,
-		validationRules: [{
-			type: "stringLength",
-			max: 9,
-			min: 0,
-			message: "El descuento no puede tener más de 9 digitos."
-		}]
-	});
+    //Campo Descuento Edición Plus
+    $("#txtTercero_Descuento").dxNumberBox({
+        tabIndex: codpermiso_Terceros + 100,
+        value: 0,
+        max: 100,
+        min: 0,
+        format: {
+            type: "percent",
+            precision: ptro_gen_porcentaje_decimales,
+        },
+        onValueChanged: function (data) {
+            Datos_Tercero_Descuento = data.value;
+        }
+    }).dxValidator({
+        validationGroup: GrupoValidarTerceroGestion,
+        validationRules: [{
+            type: "stringLength",
+            max: 9,
+            min: 0,
+            message: "El descuento no puede tener más de 9 digitos."
+        }]
+    });
 
-	//Campo Documento Auxiliar Edición Plus
-	$("#txtTercero_DocumentoAuxiliar").dxNumberBox({
-		tabIndex: 100,
-		value: 0,
-		max: 100,
-		min: 0,
-		format: {
-			type: "percent",
-			precision: ptro_gen_porcentaje_decimales,
-		},
-		onValueChanged: function (data) {
-			Datos_Tercero_DocumentoAuxiliar = data.value;
-		}
-	}).dxValidator({
-		validationGroup: GrupoValidarTerceroGestion,
-		validationRules: [{
-			type: "stringLength",
-			max: 9,
-			min: 0,
-			message: "El documento auxiliar no puede tener más de 9 digitos."
-		}]
-	});
+    //Campo Documento Auxiliar Edición Plus
+    $("#txtTercero_DocumentoAuxiliar").dxNumberBox({
+        tabIndex: codpermiso_Terceros + 100,
+        value: 0,
+        max: 100,
+        min: 0,
+        format: {
+            type: "percent",
+            precision: ptro_gen_porcentaje_decimales,
+        },
+        onValueChanged: function (data) {
+            Datos_Tercero_DocumentoAuxiliar = data.value;
+        }
+    }).dxValidator({
+        validationGroup: GrupoValidarTerceroGestion,
+        validationRules: [{
+            type: "stringLength",
+            max: 9,
+            min: 0,
+            message: "El documento auxiliar no puede tener más de 9 digitos."
+        }]
+    });
 
-	//Campo Causa retiro Edición  1 Happgi Plus
-	SrvListaGenerica.ObtenerFiltro({
-		Titulo: 'Causa de retiro',
-		Nombre: 'CausaRetiro',
-		urlapi: '/api/Causas/ConsultarNew?valida_permiso=false',
-		ValidarVacio: true,
-		index: 32,
-		LargoCodigo: 3,
-		LargoTexto: 9,
-		Campo_Codigo: "StrIdCausa",
-		Campo_Descripcion: "StrDescripcion",
-		Grupo_Validacion: ($rootScope.Edicion >= 1) ? GrupoValidarTerceroGestion : ""
-	}).then(function (Datos) {
-		$scope.txtTercero_CausaRetiro = Datos;
-	});
+    //Campo Causa retiro Edición  1 Happgi Plus
+    SrvListaGenerica.ObtenerFiltro({
+        Titulo: 'Causa de retiro',
+        Nombre: 'CausaRetiro',
+        urlapi: '/api/Causas/ConsultarNew?valida_permiso=false',
+        ValidarVacio: true,
+        index: codpermiso_Terceros + 32,
+        LargoCodigo: 3,
+        LargoTexto: 9,
+        Campo_Codigo: "StrIdCausa",
+        Campo_Descripcion: "StrDescripcion",
+        Grupo_Validacion: ($rootScope.Edicion >= 1) ? GrupoValidarTerceroGestion : ""
+    }).then(function (Datos) {
+        $scope.txtTercero_CausaRetiro = Datos;
+    });
 
-	//Campo Dirección Alternativa Edición Plus
-	$("#txtTercero_Direccion2").dxTextBox({
-		tabIndex: 100,
-		name: "controltxtTercero_Direccion2",
-		onValueChanged: function (data) {
-			Datos_Tercero_Direccion2 = data.value;
-		}
-	}).dxValidator({
-		validationGroup: GrupoValidarTerceroGestion,
-		validationRules: [{
-			type: "stringLength",
-			max: 80,
-			min: 0,
-			message: "La dirección alternativa no puede ser mayor a los 80 caracteres."
-		}]
-	});
+    //Campo Dirección Alternativa Edición Plus
+    $("#txtTercero_Direccion2").dxTextBox({
+        tabIndex: codpermiso_Terceros + 100,
+        name: "controltxtTercero_Direccion2",
+        onValueChanged: function (data) {
+            Datos_Tercero_Direccion2 = data.value;
+        }
+    }).dxValidator({
+        validationGroup: GrupoValidarTerceroGestion,
+        validationRules: [{
+            type: "stringLength",
+            max: 80,
+            min: 0,
+            message: "La dirección alternativa no puede ser mayor a los 80 caracteres."
+        }]
+    });
 
-	// Estado
-	CargarListaLookup("/api/EstadoTerceros/ConsultarNew", "txtTercero_Estado", "", "IntIdEstado", "StrDescripcion", 20);
+    // Estado
+    CargarListaLookup("/api/EstadoTerceros/ConsultarNew", "txtTercero_Estado", "", "IntIdEstado", "StrDescripcion", codpermiso_Terceros + 20);
     $("#txtTercero_Estado").dxLookup({
-	    placeholder: '',
-	    dropDownOptions: {
-	        hideOnOutsideClick: true,
-	        showTitle: true,
-	    },
-	    onValueChanged: function (e) {
-	        txt_hgi_Estado = e.value;
+        placeholder: '',
+        dropDownOptions: {
+            hideOnOutsideClick: true,
+            showTitle: true,
+        },
+        onValueChanged: function (e) {
+            txt_hgi_Estado = e.value;
 
-	        if (txt_hgi_Estado == '' || txt_hgi_Estado == null) {
-	            $('#txtTercero_Estado').dxLookup({}).dxValidator({
-	                validationGroup: GrupoValidarTerceroGestion,
-	                validationRules: [{
-	                    type: "required",
-	                    message: "Estado requerido."
-	                }]
-	            });
-	        }
-	    },
-	    onClosed: function (e) {
-	        var index = $("#txtTercero_Estado").dxLookup("instance").option().tabIndex;
+            if (txt_hgi_Estado == '' || txt_hgi_Estado == null) {
+                $('#txtTercero_Estado').dxLookup({}).dxValidator({
+                    validationGroup: GrupoValidarTerceroGestion,
+                    validationRules: [{
+                        type: "required",
+                        message: "Estado requerido."
+                    }]
+                });
+            }
+        },
+        onClosed: function (e) {
+            var index = $("#txtTercero_Estado").dxLookup("instance").option().tabIndex;
 
-	        if ($scope.Edicion < 1) {
-	            CambiarTabTerceros("Tributaria");
-	            envia_foco_al_siguiente_campo(Number(index));
-	        } else {
-	            envia_foco_al_siguiente_campo(Number(index));
-	        }
-	    }
-	}).dxValidator({
-	    validationGroup: GrupoValidarTerceroGestion,
-	    validationRules: [{
-	        type: "required",
-	        message: "Estado requerido."
-	    }]
-	});
+            if ($scope.Edicion < 1) {
+                CambiarTabTerceros("Tributaria");
+                envia_foco_al_siguiente_campo(Number(index));
+            } else {
+                envia_foco_al_siguiente_campo(Number(index));
+            }
+        }
+    }).dxValidator({
+        validationGroup: GrupoValidarTerceroGestion,
+        validationRules: [{
+            type: "required",
+            message: "Estado requerido."
+        }]
+    });
 
-	//Campo Fecha Retiro Edición Plus
-	$("#txtTercero_FechaRetiro").dxDateBox({
-		value: txt_hgi_txtTercero_FechaRe,
-		dataType: "date",
-		accessKey: "txtTercero_FechaRetiro",
-		displayFormat: "yyyy-MM-dd",
-		tabIndex: 100,
-		onValueChanged: function (data) {
-			if (data.value == "") {
-				txt_hgi_txtTercero_FechaRe = "";
-			} else {
-				txt_hgi_txtTercero_FechaRe = new Date(data.value).toDateString();
-			}
-		},
-		onContentReady: function (e) {
-			$('#txtTercero_FechaRetiro').keydown(function (data) {
-				if (data.keyCode == 13 || data.keyCode == 113) {
-					CambiarTabTerceros("Tributaria");
-					setTimeout(function (e) {
-						$("#txt_filtro_RegimenVentasTercero").focus();
-					}, 400);
+    //Campo Fecha Retiro Edición Plus
+    $("#txtTercero_FechaRetiro").dxDateBox({
+        value: txt_hgi_txtTercero_FechaRe,
+        dataType: "date",
+        accessKey: "txtTercero_FechaRetiro",
+        displayFormat: "yyyy-MM-dd",
+        tabIndex: codpermiso_Terceros + 100,
+        onValueChanged: function (data) {
+            if (data.value == "") {
+                txt_hgi_txtTercero_FechaRe = "";
+            } else {
+                txt_hgi_txtTercero_FechaRe = new Date(data.value).toDateString();
+            }
+        },
+        onContentReady: function (e) {
+            $('#txtTercero_FechaRetiro').keydown(function (data) {
+                if (data.keyCode == 13 || data.keyCode == 113) {
+                    CambiarTabTerceros("Tributaria");
+                    setTimeout(function (e) {
+                        $("#txt_filtro_RegimenVentasTercero").focus();
+                    }, 400);
 
-				}
-			});
-		}
-	});
+                }
+            });
+        }
+    });
 
-	//Campo  Marcado Edición Plus
-	//$("#txtTercero_Marcado").dxCheckBox({
-	//    tabIndex: 100,
-	//    value: false,
-	//    text: 'Marcado',
-	//    onValueChanged: function (data) {
-	//        Datos_Tercero_Marcado = (data.value) ? 1 : 0;
-	//    }
-	//});
+    //Campo  Marcado Edición Plus
+    //$("#txtTercero_Marcado").dxCheckBox({
+    //    tabIndex: codpermiso_Terceros + 100,
+    //    value: false,
+    //    text: 'Marcado',
+    //    onValueChanged: function (data) {
+    //        Datos_Tercero_Marcado = (data.value) ? 1 : 0;
+    //    }
+    //});
 
-	////Campo  Actualiza Nombre Edición Plus
-	//$("#txtTercero_ActualizaNombre").dxCheckBox({
-	//    tabIndex: 100,
-	//    value: false,
-	//    text: 'Actualiza Nombre',
-	//    onValueChanged: function (data) {
-	//        Datos_Tercero_ActualizaNombre = (data.value) ? 1 : 0;
-	//    }
-	//});
+    ////Campo  Actualiza Nombre Edición Plus
+    //$("#txtTercero_ActualizaNombre").dxCheckBox({
+    //    tabIndex: codpermiso_Terceros + 100,
+    //    value: false,
+    //    text: 'Actualiza Nombre',
+    //    onValueChanged: function (data) {
+    //        Datos_Tercero_ActualizaNombre = (data.value) ? 1 : 0;
+    //    }
+    //});
 
-	//Habeas Data
-	//Campo SMS para la edición 1 de Happgi PLus 
-	$("#txtTercero_SMS").dxCheckBox({
-		tabIndex: 100,
-		value: false,
-		text: 'SMS',
-		onValueChanged: function (data) {
-			Datos_Tercero_SMS = (data.value) ? 1 : 0;
-		}
-	});
+    //Habeas Data
+    //Campo SMS para la edición 1 de Happgi PLus 
+    $("#txtTercero_SMS").dxCheckBox({
+        tabIndex: codpermiso_Terceros + 100,
+        value: false,
+        text: 'SMS',
+        onValueChanged: function (data) {
+            Datos_Tercero_SMS = (data.value) ? 1 : 0;
+        }
+    });
 
-	$("#txtTercero_EmailHabeasData").dxCheckBox({
-		tabIndex: 100,
-		value: false,
-		text: 'Email',
-		onValueChanged: function (data) {
-			Datos_Tercero_EmailHabeasData = (data.value) ? 1 : 0;
-		}
-	});
+    $("#txtTercero_EmailHabeasData").dxCheckBox({
+        tabIndex: codpermiso_Terceros + 100,
+        value: false,
+        text: 'Email',
+        onValueChanged: function (data) {
+            Datos_Tercero_EmailHabeasData = (data.value) ? 1 : 0;
+        }
+    });
 
-	$("#txtTercero_TelefonoHabeasData").dxCheckBox({
-		tabIndex: 100,
-		value: false,
-		text: 'Teléfono',
-		onValueChanged: function (data) {
-			Datos_Tercero_TelefonoHabeasData = (data.value) ? 1 : 0;
-		}
-	});
+    $("#txtTercero_TelefonoHabeasData").dxCheckBox({
+        tabIndex: codpermiso_Terceros + 100,
+        value: false,
+        text: 'Teléfono',
+        onValueChanged: function (data) {
+            Datos_Tercero_TelefonoHabeasData = (data.value) ? 1 : 0;
+        }
+    });
 
-	$("#txtTercero_DireccionHabeasData").dxCheckBox({
-		tabIndex: 100,
-		value: false,
-		text: 'Dirección',
-		onValueChanged: function (data) {
-			Datos_Tercero_DireccionHabeasData = (data.value) ? 1 : 0;
-		},
-		onContentReady: function (e) {
+    $("#txtTercero_DireccionHabeasData").dxCheckBox({
+        tabIndex: codpermiso_Terceros + 100,
+        value: false,
+        text: 'Dirección',
+        onValueChanged: function (data) {
+            Datos_Tercero_DireccionHabeasData = (data.value) ? 1 : 0;
+        },
+        onContentReady: function (e) {
 
-			$('#txtTercero_DireccionHabeasData').keydown(function (data) {
-				if (data.keyCode == 13 || data.keyCode == 113) {
-					CambiarTabTerceros("Tributaria");
-					setTimeout(function (e) {
-						$("#txt_filtro_RegimenVentasTercero").focus();
-					}, 400);
+            $('#txtTercero_DireccionHabeasData').keydown(function (data) {
+                if (data.keyCode == 13 || data.keyCode == 113) {
+                    CambiarTabTerceros("Tributaria");
+                    setTimeout(function (e) {
+                        $("#txt_filtro_RegimenVentasTercero").focus();
+                    }, 400);
 
-				}
-			});
+                }
+            });
 
-		}
-	});
+        }
+    });
 
-	/// Tab Información Administrativa
-	// Régimen de Ventas
-	SrvListaGenerica.ObtenerFiltro({
-		Titulo: 'Régimen de venta',
-		Nombre: 'RegimenVentasTercero',
-		urlapi: 'api/RegimenVentas/ConsultarNew?valida_permiso=false',
-		ValidarVacio: true,
-		index: 20,
-		LargoCodigo: 3,
-		LargoTexto: 9,
-		Campo_Codigo: "IntIdRegimen",
-		Campo_Descripcion: "StrDescripcion",
-		Grupo_Validacion: GrupoValidarTerceroGestion
-	}).then(function (Datos) {
-		$scope.txtTercero_Regimen_Ventas = Datos;
-	});
+    /// Tab Información Administrativa
+    // Régimen de Ventas
+    SrvListaGenerica.ObtenerFiltro({
+        Titulo: 'Régimen de venta',
+        Nombre: 'RegimenVentasTercero',
+        urlapi: 'api/RegimenVentas/ConsultarNew?valida_permiso=false',
+        ValidarVacio: true,
+        index: codpermiso_Terceros + 20,
+        LargoCodigo: 3,
+        LargoTexto: 9,
+        Campo_Codigo: "IntIdRegimen",
+        Campo_Descripcion: "StrDescripcion",
+        Grupo_Validacion: GrupoValidarTerceroGestion
+    }).then(function (Datos) {
+        $scope.txtTercero_Regimen_Ventas = Datos;
+    });
 
-	//Campo Regimen Fiscal Edición 1 Happgi Plus
-	//SrvDatosFijos.RegimenFiscal().then(function (Datos) {
-	//    $("#txtTercero_Regimen_Fiscal").dxSelectBox({
-	//        tabIndex: 100,
-	//        dataSource: Datos,
-	//        displayExpr: "Descripcion",
-	//        valueExpr: "Codigo",
-	//        value: 0,
-	//        searchEnabled: true,
-	//        onValueChanged: function (data) {
-	//            Datos_Tercero_RegimenFiscal = data.value;
-	//        }
-	//    });
-	//});
+    //Campo Regimen Fiscal Edición 1 Happgi Plus
+    //SrvDatosFijos.RegimenFiscal().then(function (Datos) {
+    //    $("#txtTercero_Regimen_Fiscal").dxSelectBox({
+    //        tabIndex: codpermiso_Terceros + 100,
+    //        dataSource: Datos,
+    //        displayExpr: "Descripcion",
+    //        valueExpr: "Codigo",
+    //        value: 0,
+    //        searchEnabled: true,
+    //        onValueChanged: function (data) {
+    //            Datos_Tercero_RegimenFiscal = data.value;
+    //        }
+    //    });
+    //});
 
-	$("#txtTercero_Resp05").dxCheckBox({
-		tabIndex: 21,
-		value: false,
-		text: '05 - Impto. renta y compl. régimen ordinario',
-		onValueChanged: function (data) {
-			Datos_Tercero_Resp05 = data.value;
-		}
-	});
+    $("#txtTercero_Resp05").dxCheckBox({
+        tabIndex: codpermiso_Terceros + 21,
+        value: false,
+        text: '05 - Impto. renta y compl. régimen ordinario',
+        onValueChanged: function (data) {
+            Datos_Tercero_Resp05 = data.value;
+        }
+    });
 
-	$("#txtTercero_Resp07").dxCheckBox({
-		tabIndex: 22,
-		value: false,
-		text: '07 - Retención en la fuente a título de renta',
-		onValueChanged: function (data) {
-			Datos_Tercero_Resp07 = data.value;
-		}
-	});
+    $("#txtTercero_Resp07").dxCheckBox({
+        tabIndex: codpermiso_Terceros + 22,
+        value: false,
+        text: '07 - Retención en la fuente a título de renta',
+        onValueChanged: function (data) {
+            Datos_Tercero_Resp07 = data.value;
+        }
+    });
 
-	$("#txtTercero_Resp09").dxCheckBox({
-		tabIndex: 23,
-		value: false,
-		text: '09 - Retención en la fuente en el IVA',
-		onValueChanged: function (data) {
-			Datos_Tercero_Resp09 = data.value;
-		}
-	});
+    $("#txtTercero_Resp09").dxCheckBox({
+        tabIndex: codpermiso_Terceros + 23,
+        value: false,
+        text: '09 - Retención en la fuente en el IVA',
+        onValueChanged: function (data) {
+            Datos_Tercero_Resp09 = data.value;
+        }
+    });
 
-	$("#txtTercero_Resp13").dxCheckBox({
-		tabIndex: 24,
-		value: false,
-		text: '13 - Gran Contribuyente',
-		onValueChanged: function (data) {
-			Datos_Tercero_Resp13 = data.value;
-		}
-	});
+    $("#txtTercero_Resp13").dxCheckBox({
+        tabIndex: codpermiso_Terceros + 24,
+        value: false,
+        text: '13 - Gran Contribuyente',
+        onValueChanged: function (data) {
+            Datos_Tercero_Resp13 = data.value;
+        }
+    });
 
-	$("#txtTercero_Resp15").dxCheckBox({
-		tabIndex: 25,
-		value: false,
-		text: '15 - Auto Retenedor',
-		onValueChanged: function (data) {
-			Datos_Tercero_Resp15 = data.value;
-		}
-	});
+    $("#txtTercero_Resp15").dxCheckBox({
+        tabIndex: codpermiso_Terceros + 25,
+        value: false,
+        text: '15 - Auto Retenedor',
+        onValueChanged: function (data) {
+            Datos_Tercero_Resp15 = data.value;
+        }
+    });
 
-	$("#txtTercero_Resp35").dxCheckBox({
-		tabIndex: 26,
-		value: false,
-		text: '35 - Impuesto sobre la renta para la equidad CREE',
-		onValueChanged: function (data) {
-			Datos_Tercero_Resp35 = data.value;
-		}
-	});
+    $("#txtTercero_Resp35").dxCheckBox({
+        tabIndex: codpermiso_Terceros + 26,
+        value: false,
+        text: '35 - Impuesto sobre la renta para la equidad CREE',
+        onValueChanged: function (data) {
+            Datos_Tercero_Resp35 = data.value;
+        }
+    });
 
-	$("#TxtTerceros_Observaciones").dxTextArea({
-		tabIndex: 20,
-		name: "control_Observaciones",
-		onValueChanged: function (data) {
-			Datos_Tercero_Observaciones = data.value;
-		},
-	});
+    $("#TxtTerceros_Observaciones").dxTextArea({
+        tabIndex: codpermiso_Terceros + 20,
+        name: "control_Observaciones",
+        onValueChanged: function (data) {
+            Datos_Tercero_Observaciones = data.value;
+        },
+    });
 
     //Campo Parametro 1
-	SrvListaGenerica.ObtenerFiltro({
-	    Titulo: 'Parametro 1',
-	    Nombre: 'Parametro1',
-	    urlapi: '/api/TerParametro1/ConsultarNew?valida_permiso=false',
-	    ValidarVacio: true,
-	    index: 21,
-	    LargoCodigo: 3,
-	    LargoTexto: 9,
-	    Campo_Codigo: "StrIdParametro",
-	    Campo_Descripcion: "StrDescripcion",
-	    //Grupo_Validacion: GrupoValidarTerceroGestion
-	}).then(function (Datos) {
-	    $scope.txtTercero_Parametro1 = Datos;
-	});
+    SrvListaGenerica.ObtenerFiltro({
+        Titulo: 'Parametro 1',
+        Nombre: 'Parametro1',
+        urlapi: '/api/TerParametro1/ConsultarNew?valida_permiso=false',
+        ValidarVacio: true,
+        index: codpermiso_Terceros + 21,
+        LargoCodigo: 3,
+        LargoTexto: 9,
+        Campo_Codigo: "StrIdParametro",
+        Campo_Descripcion: "StrDescripcion",
+        //Grupo_Validacion: GrupoValidarTerceroGestion
+    }).then(function (Datos) {
+        $scope.txtTercero_Parametro1 = Datos;
+    });
 
-	SrvParametrosGenerales.Obtener().then(function (data) {
+    SrvParametrosGenerales.Obtener().then(function (data) {
 
         valorIdlabelT = (data.Datos.StrTerceroDato1 == "" || data.Datos.StrTerceroDato1 == null) ? "Dato 1" : data.Datos.StrTerceroDato1;
-	    document.querySelector('#dato1IdT').innerText = valorIdlabelT;
+        document.querySelector('#dato1IdT').innerText = valorIdlabelT;
 
-	    valorIdLabelP1T = (data.Datos.StrTerceroParametro1 == "" || data.Datos.StrTerceroParametro1 == null) ? "Parametro 1" : data.Datos.StrTerceroParametro1;
-	    document.querySelector('#parametro1IdT').innerText = valorIdLabelP1T;
+        valorIdLabelP1T = (data.Datos.StrTerceroParametro1 == "" || data.Datos.StrTerceroParametro1 == null) ? "Parametro 1" : data.Datos.StrTerceroParametro1;
+        document.querySelector('#parametro1IdT').innerText = valorIdLabelP1T;
 
-	});
+    });
 
-	$("#TxtTerceros_Dato1").dxTextBox({
-	    tabIndex: 22,
-	    name: "parametros_dato1",
-	    onValueChanged: function (data) {
-	        Datos_Tercero_Dato1 = data.value;
-	    },
-	});
+    $("#TxtTerceros_Dato1").dxTextBox({
+        tabIndex: codpermiso_Terceros + 22,
+        name: "parametros_dato1",
+        onValueChanged: function (data) {
+            Datos_Tercero_Dato1 = data.value;
+        },
+    });
 
-	// Campos Edición 1 Happgi Plus
-	/**
+    // Campos Edición 1 Happgi Plus
+    /**
      * Pestaña Otros
      */
-	// Retención ICA
-	$("#txtTercero_RetenedorIca").dxCheckBox({
-		tabIndex: 100,
-		value: false,
-		text: 'Retención ICA',
-		//elementAttr: { title: "Retención del Impuesto de Industria y Comercio (ReteICA)" },
-		onValueChanged: function (data) {
-			Datos_Tercero_RetenedorIca = (data.value) ? 1 : 0;
-		}
-	});
+    // Retención ICA
+    $("#txtTercero_RetenedorIca").dxCheckBox({
+        tabIndex: codpermiso_Terceros + 100,
+        value: false,
+        text: 'Retención ICA',
+        //elementAttr: { title: "Retención del Impuesto de Industria y Comercio (ReteICA)" },
+        onValueChanged: function (data) {
+            Datos_Tercero_RetenedorIca = (data.value) ? 1 : 0;
+        }
+    });
 
-	// No maneja base ReteIVA
-	$("#txtTercero_NoManejaBaseReteIva").dxCheckBox({
-		tabIndex: 100,
-		value: false,
-		text: 'No maneja base ReteIVA',
-		onValueChanged: function (data) {
-			Datos_Tercero_NoManejaBaseReteIva = (data.value) ? 1 : 0;
-		}
-	});
+    // No maneja base ReteIVA
+    $("#txtTercero_NoManejaBaseReteIva").dxCheckBox({
+        tabIndex: codpermiso_Terceros + 100,
+        value: false,
+        text: 'No maneja base ReteIVA',
+        onValueChanged: function (data) {
+            Datos_Tercero_NoManejaBaseReteIva = (data.value) ? 1 : 0;
+        }
+    });
 
-	// No maneja base ReteFTE
-	$("#txtTercero_NoManejaBaseReteFte").dxCheckBox({
-		tabIndex: 100,
-		value: false,
-		text: 'No maneja base ReteFTE',
-		onValueChanged: function (data) {
-			Datos_Tercero_NoManejaBaseReteFte = (data.value) ? 1 : 0;
-		}
-	});
+    // No maneja base ReteFTE
+    $("#txtTercero_NoManejaBaseReteFte").dxCheckBox({
+        tabIndex: codpermiso_Terceros + 100,
+        value: false,
+        text: 'No maneja base ReteFTE',
+        onValueChanged: function (data) {
+            Datos_Tercero_NoManejaBaseReteFte = (data.value) ? 1 : 0;
+        }
+    });
 
-	// Contrato de Estabilidad Jurídica
-	$("#txtTercero_ContratoEstabilidadJuridica").dxCheckBox({
-		tabIndex: 100,
-		value: false,
-		text: 'Contrato de estabilidad jurídica',
-		onValueChanged: function (data) {
-			Datos_Tercero_ContratoEstabilidadJuridica = (data.value) ? 1 : 0;
-		}
-	});
+    // Contrato de Estabilidad Jurídica
+    $("#txtTercero_ContratoEstabilidadJuridica").dxCheckBox({
+        tabIndex: codpermiso_Terceros + 100,
+        value: false,
+        text: 'Contrato de estabilidad jurídica',
+        onValueChanged: function (data) {
+            Datos_Tercero_ContratoEstabilidadJuridica = (data.value) ? 1 : 0;
+        }
+    });
 
-	// Actividad económica
-	CargarListaLookup("/api/ActividadesEconomicas/ConsultarNew?valida_permiso=false", "txtTercero_Actividad_Economica", "", "StrIdActividadEco", "StrDescripcion", 27);
+    // Actividad económica
+    CargarListaLookup("/api/ActividadesEconomicas/ConsultarNew?valida_permiso=false", "txtTercero_Actividad_Economica", "", "StrIdActividadEco", "StrDescripcion", 27);
     $("#txtTercero_Actividad_Economica").dxLookup({
-	    placeholder: '',
-	    dropDownOptions: {
-	        hideOnOutsideClick: true,
-	        showTitle: true,
-	    },
-	    onValueChanged: function (e) {
-	        txt_hgi_ActividadEconomicaTercero = e.value;
+        placeholder: '',
+        dropDownOptions: {
+            hideOnOutsideClick: true,
+            showTitle: true,
+        },
+        onValueChanged: function (e) {
+            txt_hgi_ActividadEconomicaTercero = e.value;
 
-	        if (txt_hgi_ActividadEconomicaTercero == '' || txt_hgi_ActividadEconomicaTercero == null) {
-	            $('#txtTercero_Actividad_Economica').dxLookup({}).dxValidator({
-	                validationGroup: GrupoValidarTerceroGestion,
-	                validationRules: [{
-	                    type: "required",
-	                    message: "Actividad Economica requerido."
-	                }]
-	            });
-	        }
-	    },
-	    onClosed: function (e) {
-	        var index = $("#txtTercero_Actividad_Economica").dxLookup("instance").option().tabIndex;
+            if (txt_hgi_ActividadEconomicaTercero == '' || txt_hgi_ActividadEconomicaTercero == null) {
+                $('#txtTercero_Actividad_Economica').dxLookup({}).dxValidator({
+                    validationGroup: GrupoValidarTerceroGestion,
+                    validationRules: [{
+                        type: "required",
+                        message: "Actividad Economica requerido."
+                    }]
+                });
+            }
+        },
+        onClosed: function (e) {
+            var index = $("#txtTercero_Actividad_Economica").dxLookup("instance").option().tabIndex;
 
-	        if ($scope.Edicion > 1) {
-	            CambiarTabTerceros("Contactos");
-	            envia_foco_al_siguiente_campo(Number(index));
-	        } else {
-	            CambiarTabTerceros("Parametros");
-	            envia_foco_al_siguiente_campo(Number(index));
-	        }
-	    }
-	}).dxValidator({
-	    validationGroup: GrupoValidarTerceroGestion,
-	    validationRules: [{
-	        type: "required",
-	        message: "Actividad Economica requerido."
-	    }]
-	});
+            if ($scope.Edicion > 1) {
+                if (Proceso == "Nuevo") {
+                    CambiarTabTerceros("Parametros");
+                    envia_foco_al_siguiente_campo(Number(index));
+                } else {
+                    CambiarTabTerceros("Contactos");
+                }
+            } else if ($scope.Edicion == 1) {
+                CambiarTabTerceros("Parametros");
+                envia_foco_al_siguiente_campo(Number(index));
+            } else {
+                envia_foco_al_siguiente_campo(Number(index));
+            }
+        }
+    }).dxValidator({
+        validationGroup: GrupoValidarTerceroGestion,
+        validationRules: [{
+            type: "required",
+            message: "Actividad Economica requerido."
+        }]
+    });
 
 
     //Consultar Contactos
@@ -1606,16 +1670,16 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                 mode: 'single',
             },
             onContentReady: function (e) {
-                if(!limpia) {
+                if (!limpia) {
                     var data = $("#gridContactos").dxDataGrid("instance").getDataSource()._items;
-                    if (data.length > 0) { 
+                    if (data.length > 0) {
                         ConsultarContactosCargo(data[0].StrTercero, data[0].StrIdContacto)
                         ConsultarContactosReferencia(data[0].StrTercero, data[0].StrIdContacto)
                     } else {
                         $("#gridContactosCargo").dxDataGrid("instance").refresh();
                         $("#gridContactosReferencia").dxDataGrid("instance").refresh();
                     }
-                }  
+                }
             },
             onSelectionChanged: function (e) {
                 var data = e.selectedRowsData[0];
@@ -1631,8 +1695,8 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                     dataType: 'string',
                     validationRules: [
                         {
-                        type: 'required',
-                        message: 'Este campo es requerido',
+                            type: 'required',
+                            message: 'Este campo es requerido',
                         },
                         {
                             type: "stringLength",
@@ -2110,118 +2174,179 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 
     }
 
-	//Botón guardar
-	$("#BtnGuardarTercero").dxButton({
-		tabIndex: 28,
-		icon: 'save',
-		text: "Guardar",
-		type: "default",
-		validationGroup: GrupoValidarTerceroGestion,
-		onClick: function (e) {
-			var result = e.validationGroup.validate();
-			if (result.isValid) {
-				GuardarTercero();
-			}
-		}
+    //Botón guardar
+    $("#BtnGuardarTercero").dxButton({
+        tabIndex: codpermiso_Terceros + 28,
+        icon: 'save',
+        text: "Guardar",
+        type: "default",
+        validationGroup: GrupoValidarTerceroGestion,
+        onClick: function (e) {
 
-	});
+            if (Datos_Tercero_Codigo == "" || Datos_Tercero_Codigo == undefined || Datos_Tercero_Codigo.length >= 6 || Datos_Tercero_Codigo.length <= 50) {
+                // Validar campo vacío
+                $('#txtTercero_Id').dxTextBox({}).dxValidator({
+                    validationGroup: GrupoValidarTerceroGestion,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: "La Identificación es requerida."
+                    },
+                    {
+                        type: "stringLength",
+                        max: 50,
+                        min: 6,
+                        message: "El número de identificación no puede ser mayor a 50 digitos ni menor a 6"
+                    }]
+                });
+            }
 
-	$("#BtnCancelarTercero").dxButton({
-		icon: "close",
-		text: "Cerrar",
-		type: "normal",
-		onClick: function (e) {
-			TercerosIrAConsulta();
-		}
-	});
+            // Validar campo vacío
+            if (Datos_Tercero_PApellido == '' || Datos_Tercero_PApellido == null || Datos_Tercero_PApellido.length > 150) {
+                $('#txtTercero_PApellido').dxTextBox({}).dxValidator({
+                    validationGroup: GrupoValidarTerceroGestion,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: "required",
+                        message: "El primer Apellido es requerido."
 
-	function Concatenar() {
-		var nombre_tercero = Datos_Tercero_PApellido + " " + Datos_Tercero_SApellido + " " + Datos_Tercero_PNombre + " " + Datos_Tercero_SNombre;
+                    },
+                    {
+                        type: "stringLength",
+                        max: 150,
+                        min: 0,
+                        message: "El primer apellido no puede ser mayor a los 150 caracteres"
 
-		$("#txtTercero_Nombre").dxTextBox({
-			value: nombre_tercero
-		});
-	}
+                    }]
+                });
+            }
 
-	function CalcularDV() {
-		SrvTerceros.ObtenerDv(Datos_Tercero_Codigo).then(function (response) {
-			$("#txtTercero_Dv").dxTextBox({
-				value: response.dv
-			});
-		});
-	}
+            // Validar campo vacío
+            if (Datos_Tercero_PNombre == '' || Datos_Tercero_PNombre == null) {
+                $('#txtTercero_PNombre').dxTextBox({}).dxValidator({
+                    validationGroup: GrupoValidarTerceroGestion,
+                    validationRules: [{
+                        type: 'custom', validationCallback: function (options) {
+                            var nombre = $('input:text[name=controltxtTercero_Tercero_PNombre]').val();
+                            if ((txt_hgi_TipoPersonaTercero == '1') && (nombre == '')) {
+                                options.rule.message = "El primer Nombre es requerido.";
+                                return false;
+                            } else {
+                                return true;
+                            }
+                        }
+                    }]
+                });
+            }
 
-	function GuardarTercero() {
-		// Validar tipo de identificación sea NI si tipo de persona es jurídica
-		if (txt_hgi_TipoPersonaTercero === "2" && txt_hgi_TipoIdTercero != "NI") {
-			// Mostrar alerta
-			LoadSwalBasic('error', 'Notificación', 'Las personas jurídicas no deben de tener como tipo de documento una cédula.', 'btn btn-danger', 'Aceptar');
 
-			return;
-		}
+            var result = e.validationGroup.validate();
+            if (result.isValid) {
+                GuardarTercero();
+            }
+        }
 
-		//Nuevo
-		if (Proceso == "Nuevo") {
+    });
 
-			var ObjTercero = ({
+    $("#BtnCancelarTercero").dxButton({
+        icon: "close",
+        text: "Cerrar",
+        type: "normal",
+        onClick: function (e) {
+            $('.validation-summary-errors').remove();
+            TercerosIrAConsulta();
+        }
+    });
 
-				StrIdTercero: Datos_Tercero_Codigo,
-				IntDv: Datos_Tercero_Dv,
-				StrNombre: Datos_Tercero_Nombre,
-				StrApellido1: Datos_Tercero_PApellido,
-				StrApellido2: Datos_Tercero_SApellido,
-				StrNombre1: Datos_Tercero_PNombre,
-				StrNombre2: Datos_Tercero_SNombre,
-				StrNombreComercial: Datos_Tercero_NombreCom,
-				DatFechaIngreso: txt_hgi_Tercero_FechaIng,
-				StrDireccion: Datos_Tercero_Direccion,
-				StrTelefono: Datos_Tercero_StrTelefono,
-				StrCelular: Datos_Tercero_Celular,
-				IntTipoPersona: txt_hgi_TipoPersonaTercero,
-				StrActividadEco: txt_hgi_ActividadEconomicaTercero,
-				IntTipoTercero: txt_hgi_TipoTercero,
-				StrCiudad: txt_hgi_Ciudad,
-				StrTipoId: txt_hgi_TipoIdTercero,
-				StrWeb: Datos_Tercero_Web,
-				StrFax: Datos_Tercero_Fax,
-				IntRegimen: txt_hgi_RegimenVentasTercero,
-				StrMailFE: Datos_Tercero_EmailFE,
-				StrMail: Datos_Tercero_Email,
-				StrCodPostal: txt_hgi_PostalCodigoDIAN,
-				IntAutoRetenedor: (Datos_Tercero_Resp15 == true) ? 1 : 0,
-				IntGranContribuyente: (Datos_Tercero_Resp13 == true) ? 1 : 0,
-				IntResp05: (Datos_Tercero_Resp05 == true) ? 1 : 0,
-				IntResp07: (Datos_Tercero_Resp07 == true) ? 1 : 0,
-				IntResp09: (Datos_Tercero_Resp09 == true) ? 1 : 0,
-				IntResp35: (Datos_Tercero_Resp35 == true) ? 1 : 0,
-				IntTEstado: txt_hgi_Estado,
-				StrLineaNegocio: Datos_Tercero_LineaNegocio,
-				///Happgi Plus
-				StrSector: txt_hgi_Sector,
-				StrSucursal: txt_hgi_Sucursal,
-				StrBarrio: txt_hgi_Barrio,
-				StrVendedor: txt_hgi_Vendedor,
-				StrEntidad: txt_hgi_EntidadFinanciera,
-				StrCiudadBanco: txt_hgi_CiudadBanco,
-				StrCausaRetiro: txt_hgi_CausaRetiro,
+    function Concatenar() {
+        var nombre_tercero = Datos_Tercero_PApellido + " " + Datos_Tercero_SApellido + " " + Datos_Tercero_PNombre + " " + Datos_Tercero_SNombre;
+
+        $("#txtTercero_Nombre").dxTextBox({
+            value: nombre_tercero
+        });
+    }
+
+    function CalcularDV() {
+        SrvTerceros.ObtenerDv(Datos_Tercero_Codigo).then(function (response) {
+            $("#txtTercero_Dv").dxTextBox({
+                value: response.dv
+            });
+        });
+    }
+
+    function GuardarTercero() {
+        // Validar tipo de identificación sea NI si tipo de persona es jurídica
+        if (txt_hgi_TipoPersonaTercero === "2" && txt_hgi_TipoIdTercero != "NI") {
+            // Mostrar alerta
+            LoadSwalBasic('error', 'Notificación', 'Las personas jurídicas no deben de tener como tipo de documento una cédula.', 'btn btn-danger', 'Aceptar');
+
+            return;
+        }
+
+        //Nuevo
+        if (Proceso == "Nuevo") {
+
+            var ObjTercero = ({
+
+                StrIdTercero: Datos_Tercero_Codigo,
+                IntDv: Datos_Tercero_Dv,
+                StrNombre: Datos_Tercero_Nombre,
+                StrApellido1: Datos_Tercero_PApellido,
+                StrApellido2: Datos_Tercero_SApellido,
+                StrNombre1: Datos_Tercero_PNombre,
+                StrNombre2: Datos_Tercero_SNombre,
+                StrNombreComercial: Datos_Tercero_NombreCom,
+                DatFechaIngreso: txt_hgi_Tercero_FechaIng,
+                StrDireccion: Datos_Tercero_Direccion,
+                StrTelefono: Datos_Tercero_StrTelefono,
+                StrCelular: Datos_Tercero_Celular,
+                IntTipoPersona: txt_hgi_TipoPersonaTercero,
+                StrActividadEco: txt_hgi_ActividadEconomicaTercero,
+                IntTipoTercero: txt_hgi_TipoTercero,
+                StrCiudad: txt_hgi_Ciudad,
+                StrTipoId: txt_hgi_TipoIdTercero,
+                StrWeb: Datos_Tercero_Web,
+                StrFax: Datos_Tercero_Fax,
+                IntRegimen: txt_hgi_RegimenVentasTercero,
+                StrMailFE: Datos_Tercero_EmailFE,
+                StrMail: Datos_Tercero_Email,
+                StrCodPostal: txt_hgi_PostalCodigoDIAN,
+                IntAutoRetenedor: (Datos_Tercero_Resp15 == true) ? 1 : 0,
+                IntGranContribuyente: (Datos_Tercero_Resp13 == true) ? 1 : 0,
+                IntResp05: (Datos_Tercero_Resp05 == true) ? 1 : 0,
+                IntResp07: (Datos_Tercero_Resp07 == true) ? 1 : 0,
+                IntResp09: (Datos_Tercero_Resp09 == true) ? 1 : 0,
+                IntResp35: (Datos_Tercero_Resp35 == true) ? 1 : 0,
+                IntTEstado: txt_hgi_Estado,
+                StrLineaNegocio: Datos_Tercero_LineaNegocio,
+                ///Happgi Plus
+                StrSector: txt_hgi_Sector,
+                StrSucursal: txt_hgi_Sucursal,
+                StrBarrio: txt_hgi_Barrio,
+                StrVendedor: txt_hgi_Vendedor,
+                StrEntidad: txt_hgi_EntidadFinanciera,
+                StrCiudadBanco: txt_hgi_CiudadBanco,
+                StrCausaRetiro: txt_hgi_CausaRetiro,
                 StrParametro1: txt_hgi_Parametro1,
-				StrCuenta: Datos_Tercero_Cuenta,
-				IntTipoCuenta: Datos_Tercero_Tipo,
-				StrCodigoBanco: Datos_Tercero_CodigoBanco,
-				IntDescuento: Datos_Tercero_Descuento,
-				IntPorGenDocAux: Datos_Tercero_DocumentoAuxiliar,
-				StrDireccion2: Datos_Tercero_Direccion2,
-				DatFechaRetiro: txt_hgi_txtTercero_FechaRe,
-				IntRetenedorIca: Datos_Tercero_RetenedorIca,
-				IntNoManejaBasesReteIva: Datos_Tercero_NoManejaBaseReteIva,
-				IntNoManejaBases: Datos_Tercero_NoManejaBaseReteFte,
-				IntContratoEstabilidad: Datos_Tercero_ContratoEstabilidadJuridica,
-				StrDato1: Datos_Tercero_Dato1,
-				StrOtrosDatos: Datos_Tercero_Observaciones,
-				//IdSeguridad: Datos_Tercero_IdSeguridad
+                StrCuenta: Datos_Tercero_Cuenta,
+                IntTipoCuenta: Datos_Tercero_Tipo,
+                StrCodigoBanco: Datos_Tercero_CodigoBanco,
+                IntDescuento: Datos_Tercero_Descuento,
+                IntPorGenDocAux: Datos_Tercero_DocumentoAuxiliar,
+                StrDireccion2: Datos_Tercero_Direccion2,
+                DatFechaRetiro: txt_hgi_txtTercero_FechaRe,
+                IntRetenedorIca: Datos_Tercero_RetenedorIca,
+                IntNoManejaBasesReteIva: Datos_Tercero_NoManejaBaseReteIva,
+                IntNoManejaBases: Datos_Tercero_NoManejaBaseReteFte,
+                IntContratoEstabilidad: Datos_Tercero_ContratoEstabilidadJuridica,
+                StrDato1: Datos_Tercero_Dato1,
+                StrOtrosDatos: Datos_Tercero_Observaciones,
+                //IdSeguridad: Datos_Tercero_IdSeguridad
 
-			});
-            
+            });
+
             var existe_tercero = MaestroExiste(AlmacenTerceros, "StrIdTercero", "StrNombre", Datos_Tercero_Codigo);
 
             if (!existe_tercero) {
@@ -2304,1344 +2429,1345 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                     //$('#txtTercero_Id').focus();
                 });
             }
-		}
-		//Editar
-		if (Proceso == "Editar") {
+        }
+        //Editar
+        if (Proceso == "Editar") {
 
-			var ObjTercero = ({
+            var ObjTercero = ({
 
-				IdSeguridad: CodigoTerceroGlobal,
-				StrIdTercero: Datos_Tercero_Codigo,
-				IntDv: Datos_Tercero_Dv,
-				StrNombre: Datos_Tercero_Nombre,
-				StrApellido1: Datos_Tercero_PApellido,
-				StrApellido2: Datos_Tercero_SApellido,
-				StrNombre1: Datos_Tercero_PNombre,
-				StrNombre2: Datos_Tercero_SNombre,
-				StrNombreComercial: Datos_Tercero_NombreCom,
-				DatFechaIngreso: txt_hgi_Tercero_FechaIng,
-				StrDireccion: Datos_Tercero_Direccion,
-				StrTelefono: Datos_Tercero_StrTelefono,
-				StrCelular: Datos_Tercero_Celular,
-				IntTipoPersona: txt_hgi_TipoPersonaTercero,
-				StrActividadEco: txt_hgi_ActividadEconomicaTercero,
-				IntTipoTercero: txt_hgi_TipoTercero,
-				StrCiudad: txt_hgi_Ciudad,
-				StrTipoId: txt_hgi_TipoIdTercero,
-				StrWeb: Datos_Tercero_Web,
-				StrFax: Datos_Tercero_Fax,
-				IntRegimen: txt_hgi_RegimenVentasTercero,
-				StrMailFE: Datos_Tercero_EmailFE,
-				StrMail: Datos_Tercero_Email,
-				StrCodPostal: txt_hgi_PostalCodigoDIAN,
-				IntAutoRetenedor: (Datos_Tercero_Resp15 == true) ? 1 : 0,
-				IntGranContribuyente: (Datos_Tercero_Resp13 == true) ? 1 : 0,
-				IntResp05: (Datos_Tercero_Resp05 == true) ? 1 : 0,
-				IntResp07: (Datos_Tercero_Resp07 == true) ? 1 : 0,
-				IntResp09: (Datos_Tercero_Resp09 == true) ? 1 : 0,
-				IntResp35: (Datos_Tercero_Resp35 == true) ? 1 : 0,
-				IntTEstado: txt_hgi_Estado,
-				StrLineaNegocio: Datos_Tercero_LineaNegocio,
-				///Happgi Plus
-				StrSector: txt_hgi_Sector,
-				StrSucursal: txt_hgi_Sucursal,
-				StrBarrio: txt_hgi_Barrio,
-				StrVendedor: txt_hgi_Vendedor,
-				StrEntidad: txt_hgi_EntidadFinanciera,
-				StrCiudadBanco: txt_hgi_CiudadBanco,
-				StrCausaRetiro: txt_hgi_CausaRetiro,
+                IdSeguridad: CodigoTerceroGlobal,
+                StrIdTercero: Datos_Tercero_Codigo,
+                IntDv: Datos_Tercero_Dv,
+                StrNombre: Datos_Tercero_Nombre,
+                StrApellido1: Datos_Tercero_PApellido,
+                StrApellido2: Datos_Tercero_SApellido,
+                StrNombre1: Datos_Tercero_PNombre,
+                StrNombre2: Datos_Tercero_SNombre,
+                StrNombreComercial: Datos_Tercero_NombreCom,
+                DatFechaIngreso: txt_hgi_Tercero_FechaIng,
+                StrDireccion: Datos_Tercero_Direccion,
+                StrTelefono: Datos_Tercero_StrTelefono,
+                StrCelular: Datos_Tercero_Celular,
+                IntTipoPersona: txt_hgi_TipoPersonaTercero,
+                StrActividadEco: txt_hgi_ActividadEconomicaTercero,
+                IntTipoTercero: txt_hgi_TipoTercero,
+                StrCiudad: txt_hgi_Ciudad,
+                StrTipoId: txt_hgi_TipoIdTercero,
+                StrWeb: Datos_Tercero_Web,
+                StrFax: Datos_Tercero_Fax,
+                IntRegimen: txt_hgi_RegimenVentasTercero,
+                StrMailFE: Datos_Tercero_EmailFE,
+                StrMail: Datos_Tercero_Email,
+                StrCodPostal: txt_hgi_PostalCodigoDIAN,
+                IntAutoRetenedor: (Datos_Tercero_Resp15 == true) ? 1 : 0,
+                IntGranContribuyente: (Datos_Tercero_Resp13 == true) ? 1 : 0,
+                IntResp05: (Datos_Tercero_Resp05 == true) ? 1 : 0,
+                IntResp07: (Datos_Tercero_Resp07 == true) ? 1 : 0,
+                IntResp09: (Datos_Tercero_Resp09 == true) ? 1 : 0,
+                IntResp35: (Datos_Tercero_Resp35 == true) ? 1 : 0,
+                IntTEstado: txt_hgi_Estado,
+                StrLineaNegocio: Datos_Tercero_LineaNegocio,
+                ///Happgi Plus
+                StrSector: txt_hgi_Sector,
+                StrSucursal: txt_hgi_Sucursal,
+                StrBarrio: txt_hgi_Barrio,
+                StrVendedor: txt_hgi_Vendedor,
+                StrEntidad: txt_hgi_EntidadFinanciera,
+                StrCiudadBanco: txt_hgi_CiudadBanco,
+                StrCausaRetiro: txt_hgi_CausaRetiro,
                 StrParametro1: txt_hgi_Parametro1,
-				StrCuenta: Datos_Tercero_Cuenta,
-				IntTipoCuenta: Datos_Tercero_Tipo,
-				StrCodigoBanco: Datos_Tercero_CodigoBanco,
-				IntDescuento: Datos_Tercero_Descuento,
-				IntPorGenDocAux: Datos_Tercero_DocumentoAuxiliar,
-				StrDireccion2: Datos_Tercero_Direccion2,
-				DatFechaRetiro: txt_hgi_txtTercero_FechaRe,
-				IntRetenedorIca: Datos_Tercero_RetenedorIca,
-				IntNoManejaBasesReteIva: Datos_Tercero_NoManejaBaseReteIva,
-				IntNoManejaBases: Datos_Tercero_NoManejaBaseReteFte,
-				IntContratoEstabilidad: Datos_Tercero_ContratoEstabilidadJuridica,
+                StrCuenta: Datos_Tercero_Cuenta,
+                IntTipoCuenta: Datos_Tercero_Tipo,
+                StrCodigoBanco: Datos_Tercero_CodigoBanco,
+                IntDescuento: Datos_Tercero_Descuento,
+                IntPorGenDocAux: Datos_Tercero_DocumentoAuxiliar,
+                StrDireccion2: Datos_Tercero_Direccion2,
+                DatFechaRetiro: txt_hgi_txtTercero_FechaRe,
+                IntRetenedorIca: Datos_Tercero_RetenedorIca,
+                IntNoManejaBasesReteIva: Datos_Tercero_NoManejaBaseReteIva,
+                IntNoManejaBases: Datos_Tercero_NoManejaBaseReteFte,
+                IntContratoEstabilidad: Datos_Tercero_ContratoEstabilidadJuridica,
                 StrDato1: Datos_Tercero_Dato1,
-				StrOtrosDatos: Datos_Tercero_Observaciones,
-				//IdSeguridad: Datos_Tercero_IdSeguridad
+                StrOtrosDatos: Datos_Tercero_Observaciones,
+                //IdSeguridad: Datos_Tercero_IdSeguridad
 
-			});
+            });
 
-			SrvTerceros.Editar(ObjTercero).then(function (data) {
+            SrvTerceros.Editar(ObjTercero).then(function (data) {
 
-				data = data.Datos;
+                data = data.Datos;
 
-				var TerceroActualizada = {
-					IntDv: data.IntDv,
-					IdSeguridad: data.IdSeguridad,
-					Identificacion: data.Identificacion,
-					StrIdTercero: data.StrIdTercero,
-					StrNombre: data.StrNombre,
-					StrApellido1: data.StrApellido1,
-					StrApellido2: data.StrApellido2,
-					StrNombre1: data.StrNombre1,
-					StrNombre2: data.StrNombre2,
-					StrNombreComercial: data.StrNombreComercial,
-					DatFechaIngreso: data.DatFechaIngreso,
-					StrDireccion: data.StrDireccion,
-					StrTelefono: data.StrTelefono,
-					StrCelular: data.StrCelular,
-					IntTipoPersona: txt_hgi_TipoPersonaTercero,
-					StrActividadEco: txt_hgi_ActividadEconomicaTercero,
-					StrCiudad: txt_hgi_Ciudad,
-					IntTipoTercero: txt_hgi_TipoTercero,
-					Nombre_ciudad: data.Nombre_ciudad,
-					StrTipoId: data.StrTipoId,
-					StrWeb: data.StrWeb,
-					StrFax: data.StrFax,
-					IntRegimen: txt_hgi_RegimenVentasTercero,
-					StrMailFE: data.StrMailFE,
-					StrMail: data.StrMail,
-					StrCodPostal: data.StrCodPostal,
-					IntAutoRetenedor: data.IntAutoRetenedor,
-					IntGranContribuyente: data.IntGranContribuyente,
-					IntResp05: data.IntResp05,
-					IntResp07: data.IntResp07,
-					IntResp09: data.IntResp09,
-					IntResp35: data.IntResp35,
-					IntTEstado: data.IntTEstado,
-					StrLineaNegocio: data.StrLineaNegocio,
-					//Happgi Plus
-					StrSector: data.StrSector,
-					StrSucursal: data.StrSucursal,
-					StrVendedor: data.StrVendedor,
-					StrBarrio: data.StrBarrio,
-					StrEntidad: data.StrEntidad,
-					StrCiudadBanco: data.StrCiudadBanco,
-					StrCausaRetiro: data.StrCausaRetiro,
-					StrCuenta: data.StrCuenta,
-					IntTipoCuenta: data.IntTipoCuenta,
-					StrCodigoBanco: data.StrCodigoBanco,
-					IntDescuento: data.IntDescuento,
-					IntPorGenDocAux: data.IntPorGenDocAux,
-					StrDireccion2: data.StrDireccion2,
-					DatFechaRetiro: data.DatFechaRetiro,
-					IntRetenedorIca: data.IntRetenedorIca,
-					IntNoManejaBasesReteIva: data.IntNoManejaBasesReteIva,
-					IntNoManejaBases: data.IntNoManejaBases,
-					IntContratoEstabilidad: data.IntContratoEstabilidad,
+                var TerceroActualizada = {
+                    IntDv: data.IntDv,
+                    IdSeguridad: data.IdSeguridad,
+                    Identificacion: data.Identificacion,
+                    StrIdTercero: data.StrIdTercero,
+                    StrNombre: data.StrNombre,
+                    StrApellido1: data.StrApellido1,
+                    StrApellido2: data.StrApellido2,
+                    StrNombre1: data.StrNombre1,
+                    StrNombre2: data.StrNombre2,
+                    StrNombreComercial: data.StrNombreComercial,
+                    DatFechaIngreso: data.DatFechaIngreso,
+                    StrDireccion: data.StrDireccion,
+                    StrTelefono: data.StrTelefono,
+                    StrCelular: data.StrCelular,
+                    IntTipoPersona: txt_hgi_TipoPersonaTercero,
+                    StrActividadEco: txt_hgi_ActividadEconomicaTercero,
+                    StrCiudad: txt_hgi_Ciudad,
+                    IntTipoTercero: txt_hgi_TipoTercero,
+                    Nombre_ciudad: data.Nombre_ciudad,
+                    StrTipoId: data.StrTipoId,
+                    StrWeb: data.StrWeb,
+                    StrFax: data.StrFax,
+                    IntRegimen: txt_hgi_RegimenVentasTercero,
+                    StrMailFE: data.StrMailFE,
+                    StrMail: data.StrMail,
+                    StrCodPostal: data.StrCodPostal,
+                    IntAutoRetenedor: data.IntAutoRetenedor,
+                    IntGranContribuyente: data.IntGranContribuyente,
+                    IntResp05: data.IntResp05,
+                    IntResp07: data.IntResp07,
+                    IntResp09: data.IntResp09,
+                    IntResp35: data.IntResp35,
+                    IntTEstado: data.IntTEstado,
+                    StrLineaNegocio: data.StrLineaNegocio,
+                    //Happgi Plus
+                    StrSector: data.StrSector,
+                    StrSucursal: data.StrSucursal,
+                    StrVendedor: data.StrVendedor,
+                    StrBarrio: data.StrBarrio,
+                    StrEntidad: data.StrEntidad,
+                    StrCiudadBanco: data.StrCiudadBanco,
+                    StrCausaRetiro: data.StrCausaRetiro,
+                    StrCuenta: data.StrCuenta,
+                    IntTipoCuenta: data.IntTipoCuenta,
+                    StrCodigoBanco: data.StrCodigoBanco,
+                    IntDescuento: data.IntDescuento,
+                    IntPorGenDocAux: data.IntPorGenDocAux,
+                    StrDireccion2: data.StrDireccion2,
+                    DatFechaRetiro: data.DatFechaRetiro,
+                    IntRetenedorIca: data.IntRetenedorIca,
+                    IntNoManejaBasesReteIva: data.IntNoManejaBasesReteIva,
+                    IntNoManejaBases: data.IntNoManejaBases,
+                    IntContratoEstabilidad: data.IntContratoEstabilidad,
                     StrDato1: data.StrDato1,
                     StrOtrosDatos: data.StrOtrosDatos,
                     StrParametro1: data.StrParametro1,
-				};
+                };
 
-				//Si solo cambio datos de la unidad, entonces solo hacemos update
-				AlmacenTerceros.push([{
-					type: "update",
-					key: data.IdSeguridad,
-					data: TerceroActualizada
-				}]);
+                //Si solo cambio datos de la unidad, entonces solo hacemos update
+                AlmacenTerceros.push([{
+                    type: "update",
+                    key: data.IdSeguridad,
+                    data: TerceroActualizada
+                }]);
 
-				limpiarTercero();
-				FocoRegistro(data.StrIdTercero);
-				$("#gridTerceros").dxDataGrid("instance").refresh();
-				$("#gridTerceros").dxDataGrid("instance").focus();
+                limpiarTercero();
+                FocoRegistro(data.StrIdTercero);
+                $("#gridTerceros").dxDataGrid("instance").refresh();
+                $("#gridTerceros").dxDataGrid("instance").focus();
 
-				TercerosIrAConsulta();
-			    //LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
-				DevExpress.ui.notify("Registro actualizado con éxito", 'success', 3000);
+                TercerosIrAConsulta();
+                //LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+                DevExpress.ui.notify("Registro actualizado con éxito", 'success', 3000);
 
-			}, function (response) {
-				//$('#txtTercero_Id').focus();
-			});
-		}
-	}
+            }, function (response) {
+                //$('#txtTercero_Id').focus();
+            });
+        }
+    }
 
-	$rootScope.NuevoTercero = function () {
-		limpiarTercero();
-		Proceso = "Nuevo";
-		$('input[accesskey="StrIdTercero"]').attr('id', 'txtTercero_Id');
-		setTimeout(function () {
-			$("input[name=controltxtTercero_Id]").focus();
-		}, 300);
+    $rootScope.NuevoTercero = function () {
+        limpiarTercero();
+        Proceso = "Nuevo";
+        $('input[accesskey="StrIdTercero"]').attr('id', 'txtTercero_Id');
+        setTimeout(function () {
+            $("input[name=controltxtTercero_Id]").focus();
+        }, 300);
 
-		LimpiarMovimientos("");
-	    //Aqui debe ocultar el tab de Movimiento
+        LimpiarMovimientos("");
+        //Aqui debe ocultar el tab de Movimiento
 
-		$("#tabs_tercero_General").addClass("active");
-		$("#tabs_tercero_General").click();
+        $("#tabs_tercero_General").addClass("active");
+        $("#tabs_tercero_General").click();
 
-		$("#tabs_tercero_Tributaria").show();
-		$("#tabs_tercero_Tributaria").removeClass("active");
+        $("#tabs_tercero_Tributaria").show();
+        $("#tabs_tercero_Tributaria").removeClass("active");
 
-		$("#tabs_tercero_Contactos").hide();
-		$("#tabs_tercero_Contactos").removeClass("active");
+        $("#tabs_tercero_Contactos").hide();
+        $("#tabs_tercero_Contactos").removeClass("active");
 
-		$("#tabs_tercero_Parametros").show();
-		$("#tabs_tercero_Parametros").removeClass("active");
+        $("#tabs_tercero_Parametros").show();
+        $("#tabs_tercero_Parametros").removeClass("active");
 
-		$("#tabs_tercero_Mvto").hide();
-		$("#tabs_tercero_content_Mvto").removeClass("active");
+        $("#tabs_tercero_Mvto").hide();
+        $("#tabs_tercero_content_Mvto").removeClass("active");
 
         $("#tabs_tercero_Otros").hide();
         $("#tabs_tercero_Otros").removeClass("active");
 
-		//SubTabs
-		LimpiarProductos("");
-		LimpiarPagos("");
+        //SubTabs
+        LimpiarProductos("");
+        LimpiarPagos("");
 
-	}
+    }
 
-	$rootScope.editarTercero = function (data) {
+    $rootScope.editarTercero = function (data) {
 
-		try {
-			if (txt_Error_hgi_PostalCodigoDIAN != "") {
-				$("#lbl_Terceros_Error_Serial_Factura").text(txt_Error_hgi_PostalCodigoDIAN);
-			}
-		} catch (e) {
-			$("#lbl_Terceros_Error_Serial_Factura").text(txt_Error_hgi_PostalCodigoDIAN);
-		}
+        try {
+            if (txt_Error_hgi_PostalCodigoDIAN != "") {
+                $("#lbl_Terceros_Error_Serial_Factura").text(txt_Error_hgi_PostalCodigoDIAN);
+            }
+        } catch (e) {
+            $("#lbl_Terceros_Error_Serial_Factura").text(txt_Error_hgi_PostalCodigoDIAN);
+        }
 
-		CodigoTerceroGlobal = data.IdSeguridad;
+        CodigoTerceroGlobal = data.IdSeguridad;
 
 
-		Proceso = "Editar";
-		
-		//Deshabilitamos el control de cógido
-		$("#txtTercero_Id").dxTextBox({ disabled: true });
+        Proceso = "Editar";
 
-		// Proceso para limpiar el tab mvto
-		LimpiarMovimientos(data.StrIdTercero);
-		LimpiarProductos(data.StrIdTercero);
-		LimpiarPagos(data.StrIdTercero);
+        //Deshabilitamos el control de cógido
+        $("#txtTercero_Id").dxTextBox({ disabled: true, value: data.StrIdTercero });
+
+        // Proceso para limpiar el tab mvto
+        LimpiarMovimientos(data.StrIdTercero);
+        LimpiarProductos(data.StrIdTercero);
+        LimpiarPagos(data.StrIdTercero);
 
         //Consultar Contactos
-		ConsultarContactos(data.StrIdTercero, false);
+        ConsultarContactos(data.StrIdTercero, false);
 
         //Consultar cargos de contactos
-		ConsultarContactosCargo();
+        ConsultarContactosCargo();
 
-	    //Consultar referencias de contactos
-		ConsultarContactosReferencia();
+        //Consultar referencias de contactos
+        ConsultarContactosReferencia();
 
         //Consultar vinculados
-		consultarVinculados(data.StrIdTercero);
-		//Aqui debe mostrar el tab de movimiento
+        consultarVinculados(data.StrIdTercero);
+        //Aqui debe mostrar el tab de movimiento
 
-		$("#tabs_tercero_General").addClass("active");
-		$("#tabs_tercero_General").click();
+        $("#tabs_tercero_General").addClass("active");
+        $("#tabs_tercero_General").click();
 
-		$("#tabs_tercero_Tributaria").show();
-		$("#tabs_tercero_Tributaria").removeClass("active");
+        $("#tabs_tercero_Tributaria").show();
+        $("#tabs_tercero_Tributaria").removeClass("active");
 
-		$("#tabs_tercero_Contactos").show();
-		$("#tabs_tercero_Contactos").removeClass("active");
+        $("#tabs_tercero_Contactos").show();
+        $("#tabs_tercero_Contactos").removeClass("active");
 
-		$("#tabs_tercero_Parametros").show();
-		$("#tabs_tercero_Parametros").removeClass("active");
+        $("#tabs_tercero_Parametros").show();
+        $("#tabs_tercero_Parametros").removeClass("active");
 
-		$("#tabs_tercero_Mvto").show();
-		$("#tabs_tercero_Mvto").removeClass("active");
+        $("#tabs_tercero_Mvto").show();
+        $("#tabs_tercero_Mvto").removeClass("active");
 
-		$("#tabs_tercero_Otros").show();
-		$("#tabs_tercero_Otros").removeClass("active");
+        $("#tabs_tercero_Otros").show();
+        $("#tabs_tercero_Otros").removeClass("active");
 
-		//SubTabs
+        //SubTabs
 
-		$("#tabs_tercero_content_Productos").removeClass("active");
+        $("#tabs_tercero_content_Productos").removeClass("active");
 
-		$("#tabs_tercero_content_Pagos").removeClass("active");
+        $("#tabs_tercero_content_Pagos").removeClass("active");
 
-		if ($rootScope.Edicion >= 1) {
+        if ($rootScope.Edicion >= 1) {
 
-			Set_Sector(data.StrSector);
-			Set_Sucursal(data.StrSucursal);
-			Set_Barrio(data.StrBarrio);
-			Set_Vendedor(data.StrVendedor);
-			Set_EntidadFinanciera(data.StrEntidad);
-			Set_CiudadBanco((data.StrCiudadBanco == 0) ? "0" : data.StrCiudadBanco);
-			Set_CausaRetiro((data.StrCausaRetiro == 0) ? "0" : data.StrCausaRetiro);
-			$("#txtTipo").dxSelectBox({ value: data.IntTipoCuenta });
-			$("#txtTercero_CodigoBanco").dxTextBox({ value: data.StrCodigoBanco });
-			$("#txtTercero_Cuenta").dxTextBox({ value: data.StrCuenta });
-			$("#txtTercero_Descuento").dxNumberBox({ value: data.IntDescuento });
-			$("#txtTercero_DocumentoAuxiliar").dxNumberBox({ value: data.IntPorGenDocAux });
-			$("#txtTercero_Direccion2").dxTextBox({ value: data.StrDireccion2 });
-			$("#txtTercero_FechaRetiro").dxDateBox({ value: data.DatFechaRetiro });
+            Set_Sector(data.StrSector);
+            Set_Sucursal(data.StrSucursal);
+            Set_Barrio(data.StrBarrio);
+            Set_Vendedor(data.StrVendedor);
+            Set_EntidadFinanciera(data.StrEntidad);
+            Set_CiudadBanco((data.StrCiudadBanco == 0) ? "0" : data.StrCiudadBanco);
+            Set_CausaRetiro((data.StrCausaRetiro == 0) ? "0" : data.StrCausaRetiro);
+            $("#txtTipo").dxSelectBox({ value: data.IntTipoCuenta });
+            $("#txtTercero_CodigoBanco").dxTextBox({ value: data.StrCodigoBanco });
+            $("#txtTercero_Cuenta").dxTextBox({ value: data.StrCuenta });
+            $("#txtTercero_Descuento").dxNumberBox({ value: data.IntDescuento });
+            $("#txtTercero_DocumentoAuxiliar").dxNumberBox({ value: data.IntPorGenDocAux });
+            $("#txtTercero_Direccion2").dxTextBox({ value: data.StrDireccion2 });
+            $("#txtTercero_FechaRetiro").dxDateBox({ value: data.DatFechaRetiro });
 
-			$("#txtTercero_NoManejaBaseReteIva").dxCheckBox({ value: data.IntNoManejaBasesReteIva });
-			$("#txtTercero_NoManejaBaseReteFte").dxCheckBox({ value: data.IntNoManejaBases });
-			$("#txtTercero_ContratoEstabilidadJuridica").dxCheckBox({ value: data.IntContratoEstabilidad });		
-			$("#TxtTerceros_Observaciones").dxTextArea({ value: data.StrOtrosDatos });
+            $("#txtTercero_NoManejaBaseReteIva").dxCheckBox({ value: data.IntNoManejaBasesReteIva });
+            $("#txtTercero_NoManejaBaseReteFte").dxCheckBox({ value: data.IntNoManejaBases });
+            $("#txtTercero_ContratoEstabilidadJuridica").dxCheckBox({ value: data.IntContratoEstabilidad });
+            $("#TxtTerceros_Observaciones").dxTextArea({ value: data.StrOtrosDatos });
 
-		}
+        }
 
-		if ($rootScope.Edicion > 1) {
-		    $("#TxtTerceros_Dato1").dxTextBox({ value: data.StrDato1 });
-		    Set_Parametro1(data.StrParametro1);
-		}
+        if ($rootScope.Edicion > 1) {
+            $("#TxtTerceros_Dato1").dxTextBox({ value: data.StrDato1 });
+            Set_Parametro1(data.StrParametro1);
+        }
 
-		//Deshabilitamos el control de cogido
-		$("#txtTercero_RetenedorIca").dxCheckBox({ value: data.IntRetenedorIca });
-		$("#txtTercero_Id").dxTextBox({ disabled: true, value: data.StrIdTercero });
-		$("#txtTercero_Nombre").dxTextBox({ value: data.StrNombre });
-		$("#txtTercero_PApellido").dxTextBox({ value: data.StrApellido1 });
-		$("#txtTercero_PNombre").dxTextBox({ value: data.StrNombre1 });
-		$("#txtTercero_SApellido").dxTextBox({ value: data.StrApellido2 });
-		$("#txtTercero_SNombre").dxTextBox({ value: data.StrNombre2 });
-		$("#txtTercero_NombreComercial").dxTextBox({ value: data.StrNombreComercial });
-		Set_TipoIdTercero(data.StrTipoId);
-		Set_TipoTercero(data.IntTipoTercero.toString());
-		$("#txtTercero_Dv").dxTextBox({ value: data.IntDv });
-		$("#txtTercero_Direccion").dxTextBox({ value: data.StrDireccion });
-		$("#txtTercero_Telefono").dxTextBox({ value: data.StrTelefono });
-		$("#txtTercero_Celular").dxNumberBox({ value: data.StrCelular });
-		$("#txtTercero_FechaIng").dxDateBox({ value: data.DatFechaIngreso });
-		Set_TipoPersonaTercero(data.IntTipoPersona.toString());
-		$("#txtTercero_Fax").dxTextBox({ value: data.StrFax });
-		$("#txtTercero_Web").dxTextBox({ value: data.StrWeb });
-		Set_Ciudad(data.StrCiudad);
-		$("#txtTercero_Email").dxTextBox({ value: data.StrMail });
-		$("#txtTercero_EmailFE").dxTextBox({ value: data.StrMailFE });
-		$("#txtTercero_Actividad_Economica").dxLookup({ value: data.StrActividadEco });
-		Set_PostalCodigoDIAN((data.StrCodPostal != null) ? data.StrCodPostal.toString() : "");
-		Set_RegimenVentasTercero((data.IntRegimen == 0) ? 0 : data.IntRegimen);
-		$("#txtTercero_Resp05").dxCheckBox({ value: data.IntResp05 });
-		$("#txtTercero_Resp07").dxCheckBox({ value: data.IntResp07 });
-		$("#txtTercero_Resp09").dxCheckBox({ value: data.IntResp09 });
-		$("#txtTercero_Resp13").dxCheckBox({ value: data.IntGranContribuyente });
-		$("#txtTercero_Resp15").dxCheckBox({ value: data.IntAutoRetenedor });
-		$("#txtTercero_Resp35").dxCheckBox({ value: data.IntResp35 });
-		$("#txtTercero_Estado").dxLookup({ value: data.IntTEstado });
-		$("#txtTercero_LineaNegocio").dxTextBox({ value: data.StrLineaNegocio });
-
-
-		setTimeout(function () {
-			//Enviamos el foco a la descripción del registro
-			$("input[name=txt_filtro_TipoIdTercero]").focus();
-		}, 500);
+        //Deshabilitamos el control de cogido
+        $("#txtTercero_RetenedorIca").dxCheckBox({ value: data.IntRetenedorIca });
+        $("#txtTercero_Id").dxTextBox({ disabled: true, value: data.StrIdTercero });
+        $("#txtTercero_Nombre").dxTextBox({ value: data.StrNombre });
+        $("#txtTercero_PApellido").dxTextBox({ value: data.StrApellido1 });
+        $("#txtTercero_PNombre").dxTextBox({ value: data.StrNombre1 });
+        $("#txtTercero_SApellido").dxTextBox({ value: data.StrApellido2 });
+        $("#txtTercero_SNombre").dxTextBox({ value: data.StrNombre2 });
+        $("#txtTercero_NombreComercial").dxTextBox({ value: data.StrNombreComercial });
+        Set_TipoIdTercero(data.StrTipoId);
+        Set_TipoTercero(data.IntTipoTercero.toString());
+        $("#txtTercero_Dv").dxTextBox({ value: data.IntDv });
+        $("#txtTercero_Direccion").dxTextBox({ value: data.StrDireccion });
+        $("#txtTercero_Telefono").dxTextBox({ value: data.StrTelefono });
+        $("#txtTercero_Celular").dxNumberBox({ value: data.StrCelular });
+        $("#txtTercero_FechaIng").dxDateBox({ value: data.DatFechaIngreso });
+        Set_TipoPersonaTercero(data.IntTipoPersona.toString());
+        $("#txtTercero_Fax").dxTextBox({ value: data.StrFax });
+        $("#txtTercero_Web").dxTextBox({ value: data.StrWeb });
+        Set_Ciudad(data.StrCiudad);
+        $("#txtTercero_Email").dxTextBox({ value: data.StrMail });
+        $("#txtTercero_EmailFE").dxTextBox({ value: data.StrMailFE });
+        $("#txtTercero_Actividad_Economica").dxLookup({ value: data.StrActividadEco });
+        Set_PostalCodigoDIAN((data.StrCodPostal != null) ? data.StrCodPostal.toString() : "");
+        Set_RegimenVentasTercero((data.IntRegimen == 0) ? 0 : data.IntRegimen);
+        $("#txtTercero_Resp05").dxCheckBox({ value: data.IntResp05 });
+        $("#txtTercero_Resp07").dxCheckBox({ value: data.IntResp07 });
+        $("#txtTercero_Resp09").dxCheckBox({ value: data.IntResp09 });
+        $("#txtTercero_Resp13").dxCheckBox({ value: data.IntGranContribuyente });
+        $("#txtTercero_Resp15").dxCheckBox({ value: data.IntAutoRetenedor });
+        $("#txtTercero_Resp35").dxCheckBox({ value: data.IntResp35 });
+        $("#txtTercero_Estado").dxLookup({ value: data.IntTEstado });
+        $("#txtTercero_LineaNegocio").dxTextBox({ value: data.StrLineaNegocio });
 
 
-		//Validar Digito verificador
-		if (data.IntDv === null || data.IntDv === "" || data.IntDv === undefined) {
-			LoadSwalBasic('error', 'Notificación', 'El Tercero no tiene el dígito verificador, por favor grabar para actualizar esta información', 'btn btn-danger', 'Aceptar');
-			if (Datos_Tercero_Codigo != "" && Datos_Tercero_Codigo != undefined) {
-				CalcularDV();
-			}
-		}
-	}
-
-	limpiarTercero = function () {
-
-		$("#tabs_tercero_Mvto").hide();
-
-		//Valores por defecto de los campos en Parámetros Generales.
-		var Valores_Defecto = JSON.parse(sessionStorage.getItem("Valores_Defecto"));
-
-		if ($rootScope.Edicion >= 1) {
-
-			Set_Sector(Valores_Defecto.TblSectoresDef);
-			Set_Sucursal(Valores_Defecto.TblSucursalesDef);
-			Set_Barrio(Valores_Defecto.TblBarriosDef);
-			Set_Vendedor(Valores_Defecto.TblVendedoresDef);
-			Set_EntidadFinanciera(Valores_Defecto.TblEntidadesDef);
-			Set_CiudadBanco(Valores_Defecto.TblCiudadesDef);
-			Set_CausaRetiro("0");
-			$("#txtTipo").dxSelectBox({ value: 1 });
-			$("#txtTercero_CodigoBanco").dxTextBox({ value: "" });
-			$("#txtTercero_Cuenta").dxTextBox({ value: "" });
-			$("#txtTercero_Descuento").dxNumberBox({ value: "0" });
-			$("#txtTercero_DocumentoAuxiliar").dxNumberBox({ value: "0" });
-			$("#txtTercero_Direccion2").dxTextBox({ value: "" });
-			$("#txtTercero_FechaRetiro").dxDateBox({ value: "" });
-
-			$("#txtTercero_NoManejaBaseReteIva").dxCheckBox({ value: 0 });
-			$("#txtTercero_NoManejaBaseReteFte").dxCheckBox({ value: 0 });
-			$("#txtTercero_ContratoEstabilidadJuridica").dxCheckBox({ value: 0 });
-			$("#TxtTerceros_Observaciones").dxTextArea({ value: "" });
-		}
-
-		if ($rootScope.Edicion > 1) {
-		    $("#TxtTerceros_Dato1").dxTextBox({ value: "" });
-		    Set_Parametro1(Valores_Defecto.TblTerParametro1Def)
-		}
-
-		$("#txtTercero_RetenedorIca").dxCheckBox({ value: 0 });
-		$("#txtTercero_Id").dxTextBox({ disabled: false, value: "" });
-		$("#txtTercero_Nombre").dxTextBox({ value: "" });
-		$("#txtTercero_PApellido").dxTextBox({ value: "" });
-		$("#txtTercero_PNombre").dxTextBox({ value: "" });
-		$("#txtTercero_SApellido").dxTextBox({ value: "" });
-		$("#txtTercero_SNombre").dxTextBox({ value: "" });
-		$("#txtTercero_NombreComercial").dxTextBox({ value: "" });
-		Set_TipoIdTercero(Valores_Defecto.StrTerTipoIdDef);
-		Set_TipoTercero(Valores_Defecto.TblTiposDef);
-		$("#txtTercero_Dv").dxTextBox({ value: "" });		
-		$("#txtTercero_Telefono").dxTextBox({ value: Valores_Defecto.StrTerTelefonoDef });
-		$("#txtTercero_Celular").dxNumberBox({ value: "" });
-		$("#txtTercero_FechaIng").dxDateBox({ value: now });
-		Set_TipoPersonaTercero("1");
-		$("#txtTercero_Fax").dxTextBox({ value: "" });
-		$("#txtTercero_Web").dxTextBox({ value: "" });
-		Set_Ciudad(Valores_Defecto.TblCiudadesDef);
-		$("#txtTercero_Email").dxTextBox({ value: "" });
-		$("#txtTercero_Actividad_Economica").dxLookup({ value: "01" });
-		Set_PostalCodigoDIAN(Valores_Defecto.StrTerCodPostalDef);
-		Set_RegimenVentasTercero(0);
-		$("#txtTercero_Resp05").dxCheckBox({ value: "" });
-		$("#txtTercero_Resp07").dxCheckBox({ value: "" });
-		$("#txtTercero_Resp09").dxCheckBox({ value: "" });
-		$("#txtTercero_Resp13").dxCheckBox({ value: "" });
-		$("#txtTercero_Resp15").dxCheckBox({ value: "" });
-		$("#txtTercero_Resp35").dxCheckBox({ value: "" });
-		$("#txtTercero_Estado").dxLookup({ value: 1 });
-		$("#txtTercero_LineaNegocio").dxTextBox({ value: "" });
-
-		// Correo Facturación Electrónica
-		if (Valores_Defecto.IntTerMailDef) {
-			$("#txtTercero_EmailFE").dxTextBox({
-				tabIndex: 15,
-				value: Valores_Defecto.StrTerMailDef,
-				name: "controltxtTercero_EmailFE",
-				onValueChanged: function (data) {
-					Datos_Tercero_EmailFE = data.value;
-				}
-			}).dxValidator({
-				validationGroup: GrupoValidarTerceroGestion,
-				validationRules: [{
-					type: "required",
-					message: "El Email de Factura Electrónica es requerido."
-				}, {
-					type: "email",
-					message: "El Email de Factura Electrónica no tiene el formato correcto"
-				}, {
-
-					type: "stringLength",
-					max: 200,
-					message: "El Email de Factura Electrónica no puede ser mayor a los 200 caracteres"
-
-				}]
-			});
-
-		} else {
-			$("#txtTercero_EmailFE").dxTextBox({
-				tabIndex: 15,
-				value: Valores_Defecto.StrTerMailDef,
-				name: "controltxtTercero_EmailFE",
-				onValueChanged: function (data) {
-					Datos_Tercero_EmailFE = data.value;
-				}
-			}).dxValidator({
-				validationGroup: GrupoValidarTerceroGestion,
-				validationRules: [
-				{
-					type: "email",
-					message: "El Email de Factura Electrónica no tiene el formato correcto"
-				}, {
-
-					type: "stringLength",
-					max: 200,
-					message: "El Email de Factura Electrónica no puede ser mayor a los 200 caracteres"
-
-				}]
-			});
-		}
-
-		if (Valores_Defecto.IntTerDireccionDef) {
-			$("#txtTercero_Direccion").dxTextBox({
-				tabIndex: 10,
-				value: Valores_Defecto.StrTerDireccionDef,
-				name: "controltxtTercero_Direccion",
-				onValueChanged: function (data) {
-					Datos_Tercero_Direccion = data.value;
-				}
-			}).dxValidator({
-				validationGroup: GrupoValidarTerceroGestion,
-				validationRules: [{
-
-					type: "required",
-					message: "La dirección es requerida."
-				},
-				{
-					type: "stringLength",
-					max: 80,					
-					message: "La dirección no puede ser mayor a los 80 caracteres."
-				}]
-			});
-		} else {
-			$("#txtTercero_Direccion").dxTextBox({
-				tabIndex: 10,
-				value: Valores_Defecto.StrTerDireccionDef,
-				name: "controltxtTercero_Direccion",
-				onValueChanged: function (data) {
-					Datos_Tercero_Direccion = data.value;
-				}
-			}).dxValidator({
-				validationGroup: GrupoValidarTerceroGestion,
-				validationRules: [
-				{
-					type: "stringLength",
-					max: 80,					
-					message: "La dirección no puede ser mayor a los 80 caracteres."
-				}]
-			});
-		}
-
-		if (Valores_Defecto.IntTerTelefonoDef) {
-			// Teléfono
-			$("#txtTercero_Telefono").dxTextBox({
-				tabIndex: 13,
-				name: "controltxtTercero_Telefono",
-				onValueChanged: function (data) {
-					Datos_Tercero_StrTelefono = data.value;
-				}
-			}).dxValidator({
-				validationGroup: GrupoValidarTerceroGestion,
-				validationRules: [{
-					type: "required",
-					message: "El Teléfono es requerido."
-				},
-				{
-					type: "stringLength",
-					max: 80,					
-					message: "El teléfono no puede ser mayor a los 80 caracteres."
-				}]
-			});
-		} else {
-			// Teléfono
-			$("#txtTercero_Telefono").dxTextBox({
-				tabIndex: 13,
-				name: "controltxtTercero_Telefono",
-				onValueChanged: function (data) {
-					Datos_Tercero_StrTelefono = data.value;
-				}
-			}).dxValidator({
-				validationGroup: GrupoValidarTerceroGestion,
-				validationRules: [
-				{
-					type: "stringLength",
-					max: 80,					
-					message: "El teléfono no puede ser mayor a los 80 caracteres."
-				}]
-			});
-		}
-
-		//Validamos si el codigo postal es requerido
-		if (Valores_Defecto.IntTerCodPostalDef) {
-			Campo_Requerido_PostalCodigoDIAN("GrupoValidarTerceroGestion");
-		}
-
-		setTimeout(function () {
-			//Enviamos el foco a la descripción del registro
-			$("input[name=controltxtTercero_Id]").focus();
-		}, 100);
-
-		Proceso = "Nuevo";
-		$('.validation-summary-errors').remove();
-	}
+        setTimeout(function () {
+            //Enviamos el foco a la descripción del registro
+            $("input[name=txt_filtro_TipoIdTercero]").focus();
+        }, 500);
 
 
-	document.addEventListener('keyup', function (evt) {
-		//Validamos tecla F2 para actualizar
-		if (evt.key == 'F2' && Editar == "visibility") {
-			//Validamos si la clave primaria del maestro esta llena
-			if (CodigoTerceroGlobal != undefined && CodigoTerceroGlobal != "") {
-				AlmacenTerceros.byKey(CodigoTerceroGlobal)
+        //Validar Digito verificador
+        if (data.IntDv === null || data.IntDv === "" || data.IntDv === undefined) {
+            LoadSwalBasic('error', 'Notificación', 'El Tercero no tiene el dígito verificador, por favor grabar para actualizar esta información', 'btn btn-danger', 'Aceptar');
+            if (Datos_Tercero_Codigo != "" && Datos_Tercero_Codigo != undefined) {
+                CalcularDV();
+            }
+        }
+    }
+
+    limpiarTercero = function () {
+
+        $("#tabs_tercero_Mvto").hide();
+
+        //Valores por defecto de los campos en Parámetros Generales.
+        var Valores_Defecto = JSON.parse(sessionStorage.getItem("Valores_Defecto"));
+
+        if ($rootScope.Edicion >= 1) {
+
+            Set_Sector(Valores_Defecto.TblSectoresDef);
+            Set_Sucursal(Valores_Defecto.TblSucursalesDef);
+            Set_Barrio(Valores_Defecto.TblBarriosDef);
+            Set_Vendedor(Valores_Defecto.TblVendedoresDef);
+            Set_EntidadFinanciera(Valores_Defecto.TblEntidadesDef);
+            Set_CiudadBanco(Valores_Defecto.TblCiudadesDef);
+            Set_CausaRetiro("0");
+            $("#txtTipo").dxSelectBox({ value: 1 });
+            $("#txtTercero_CodigoBanco").dxTextBox({ value: "" });
+            $("#txtTercero_Cuenta").dxTextBox({ value: "" });
+            $("#txtTercero_Descuento").dxNumberBox({ value: "0" });
+            $("#txtTercero_DocumentoAuxiliar").dxNumberBox({ value: "0" });
+            $("#txtTercero_Direccion2").dxTextBox({ value: "" });
+            $("#txtTercero_FechaRetiro").dxDateBox({ value: "" });
+
+            $("#txtTercero_NoManejaBaseReteIva").dxCheckBox({ value: 0 });
+            $("#txtTercero_NoManejaBaseReteFte").dxCheckBox({ value: 0 });
+            $("#txtTercero_ContratoEstabilidadJuridica").dxCheckBox({ value: 0 });
+            $("#TxtTerceros_Observaciones").dxTextArea({ value: "" });
+        }
+
+        if ($rootScope.Edicion > 1) {
+            $("#TxtTerceros_Dato1").dxTextBox({ value: "" });
+            console.log(Valores_Defecto)
+            Set_Parametro1(Valores_Defecto.TblTerParametro1Def)
+        }
+
+        $("#txtTercero_RetenedorIca").dxCheckBox({ value: 0 });
+        $("#txtTercero_Id").dxTextBox({ disabled: false, value: "" }).dxValidator({ validationRules: [] });
+        $("#txtTercero_Nombre").dxTextBox({ value: "" });
+        $("#txtTercero_PApellido").dxTextBox({ value: "" }).dxValidator({ validationRules: [] });
+        $("#txtTercero_PNombre").dxTextBox({ value: "" }).dxValidator({ validationRules: [] });
+        $("#txtTercero_SApellido").dxTextBox({ value: "" });
+        $("#txtTercero_SNombre").dxTextBox({ value: "" });
+        $("#txtTercero_NombreComercial").dxTextBox({ value: "" });
+        Set_TipoIdTercero(Valores_Defecto.StrTerTipoIdDef);
+        Set_TipoTercero(Valores_Defecto.TblTiposDef);
+        $("#txtTercero_Dv").dxTextBox({ value: "" });
+        $("#txtTercero_Telefono").dxTextBox({ value: Valores_Defecto.StrTerTelefonoDef });
+        $("#txtTercero_Celular").dxNumberBox({ value: "" });
+        $("#txtTercero_FechaIng").dxDateBox({ value: now });
+        Set_TipoPersonaTercero("1");
+        $("#txtTercero_Fax").dxTextBox({ value: "" });
+        $("#txtTercero_Web").dxTextBox({ value: "" });
+        Set_Ciudad(Valores_Defecto.TblCiudadesDef);
+        $("#txtTercero_Email").dxTextBox({ value: "" });
+        $("#txtTercero_Actividad_Economica").dxLookup({ value: "01" });
+        Set_PostalCodigoDIAN(Valores_Defecto.StrTerCodPostalDef);
+        Set_RegimenVentasTercero(0);
+        $("#txtTercero_Resp05").dxCheckBox({ value: "" });
+        $("#txtTercero_Resp07").dxCheckBox({ value: "" });
+        $("#txtTercero_Resp09").dxCheckBox({ value: "" });
+        $("#txtTercero_Resp13").dxCheckBox({ value: "" });
+        $("#txtTercero_Resp15").dxCheckBox({ value: "" });
+        $("#txtTercero_Resp35").dxCheckBox({ value: "" });
+        $("#txtTercero_Estado").dxLookup({ value: 1 });
+        $("#txtTercero_LineaNegocio").dxTextBox({ value: "" });
+
+        // Correo Facturación Electrónica
+        if (Valores_Defecto.IntTerMailDef) {
+            $("#txtTercero_EmailFE").dxTextBox({
+                tabIndex: codpermiso_Terceros + 15,
+                value: Valores_Defecto.StrTerMailDef,
+                name: "controltxtTercero_EmailFE",
+                onValueChanged: function (data) {
+                    Datos_Tercero_EmailFE = data.value;
+                }
+            }).dxValidator({
+                validationGroup: GrupoValidarTerceroGestion,
+                validationRules: [{
+                    type: "required",
+                    message: "El Email de Factura Electrónica es requerido."
+                }, {
+                    type: "email",
+                    message: "El Email de Factura Electrónica no tiene el formato correcto"
+                }, {
+
+                    type: "stringLength",
+                    max: 200,
+                    message: "El Email de Factura Electrónica no puede ser mayor a los 200 caracteres"
+
+                }]
+            });
+
+        } else {
+            $("#txtTercero_EmailFE").dxTextBox({
+                tabIndex: codpermiso_Terceros + 15,
+                value: Valores_Defecto.StrTerMailDef,
+                name: "controltxtTercero_EmailFE",
+                onValueChanged: function (data) {
+                    Datos_Tercero_EmailFE = data.value;
+                }
+            }).dxValidator({
+                validationGroup: GrupoValidarTerceroGestion,
+                validationRules: [
+                {
+                    type: "email",
+                    message: "El Email de Factura Electrónica no tiene el formato correcto"
+                }, {
+
+                    type: "stringLength",
+                    max: 200,
+                    message: "El Email de Factura Electrónica no puede ser mayor a los 200 caracteres"
+
+                }]
+            });
+        }
+
+        if (Valores_Defecto.IntTerDireccionDef) {
+            $("#txtTercero_Direccion").dxTextBox({
+                tabIndex: codpermiso_Terceros + 10,
+                value: Valores_Defecto.StrTerDireccionDef,
+                name: "controltxtTercero_Direccion",
+                onValueChanged: function (data) {
+                    Datos_Tercero_Direccion = data.value;
+                }
+            }).dxValidator({
+                validationGroup: GrupoValidarTerceroGestion,
+                validationRules: [{
+
+                    type: "required",
+                    message: "La dirección es requerida."
+                },
+                {
+                    type: "stringLength",
+                    max: 80,
+                    message: "La dirección no puede ser mayor a los 80 caracteres."
+                }]
+            });
+        } else {
+            $("#txtTercero_Direccion").dxTextBox({
+                tabIndex: codpermiso_Terceros + 10,
+                value: Valores_Defecto.StrTerDireccionDef,
+                name: "controltxtTercero_Direccion",
+                onValueChanged: function (data) {
+                    Datos_Tercero_Direccion = data.value;
+                }
+            }).dxValidator({
+                validationGroup: GrupoValidarTerceroGestion,
+                validationRules: [
+                {
+                    type: "stringLength",
+                    max: 80,
+                    message: "La dirección no puede ser mayor a los 80 caracteres."
+                }]
+            });
+        }
+
+        if (Valores_Defecto.IntTerTelefonoDef) {
+            // Teléfono
+            $("#txtTercero_Telefono").dxTextBox({
+                tabIndex: codpermiso_Terceros + 13,
+                name: "controltxtTercero_Telefono",
+                onValueChanged: function (data) {
+                    Datos_Tercero_StrTelefono = data.value;
+                }
+            }).dxValidator({
+                validationGroup: GrupoValidarTerceroGestion,
+                validationRules: [{
+                    type: "required",
+                    message: "El Teléfono es requerido."
+                },
+                {
+                    type: "stringLength",
+                    max: 80,
+                    message: "El teléfono no puede ser mayor a los 80 caracteres."
+                }]
+            });
+        } else {
+            // Teléfono
+            $("#txtTercero_Telefono").dxTextBox({
+                tabIndex: codpermiso_Terceros + 13,
+                name: "controltxtTercero_Telefono",
+                onValueChanged: function (data) {
+                    Datos_Tercero_StrTelefono = data.value;
+                }
+            }).dxValidator({
+                validationGroup: GrupoValidarTerceroGestion,
+                validationRules: [
+                {
+                    type: "stringLength",
+                    max: 80,
+                    message: "El teléfono no puede ser mayor a los 80 caracteres."
+                }]
+            });
+        }
+
+        //Validamos si el codigo postal es requerido
+        if (Valores_Defecto.IntTerCodPostalDef) {
+            Campo_Requerido_PostalCodigoDIAN("GrupoValidarTerceroGestion");
+        }
+
+        setTimeout(function () {
+            //Enviamos el foco a la descripción del registro
+            $("input[name=controltxtTercero_Id]").focus();
+        }, 100);
+
+        Proceso = "Nuevo";
+        $('.validation-summary-errors').remove();
+    }
+
+
+    document.addEventListener('keyup', function (evt) {
+        //Validamos tecla F2 para actualizar
+        if (evt.key == 'F2' && Editar == "visibility") {
+            //Validamos si la clave primaria del maestro esta llena
+            if (CodigoTerceroGlobal != undefined && CodigoTerceroGlobal != "") {
+                AlmacenTerceros.byKey(CodigoTerceroGlobal)
                     .done(function (data) {
-                    	TercerosIrAGestion();
-                    	$rootScope.editarTercero(data);
+                        TercerosIrAGestion();
+                        $rootScope.editarTercero(data);
                     })
                     .fail(function (error) {
-                    	console.log(error);
+                        console.log(error);
                     });
-			}
-		}
-	});
+            }
+        }
+    });
 
 
 
-	$scope.TeclaEnterTerceroTipoPersonaCtrl = function (txt_hgi_TipoPersonaTercero) {
+    $scope.TeclaEnterTerceroTipoPersonaCtrl = function (txt_hgi_TipoPersonaTercero) {
 
-		$("#txtTercero_PNombre").dxValidator({
-			validationGroup: GrupoValidarTerceroGestion,
-			validationRules: [{
-				type: 'custom', validationCallback: function (options) {
-					var nombre = $('input:text[name=controltxtTercero_Tercero_PNombre]').val();
-					if ((txt_hgi_TipoPersonaTercero == '1') && (nombre == '')) {
-						options.rule.message = "El primer Nombre es requerido.";
-						return false;
-					} else {
-						return true;
-					}
-				}
-			}]
-		});
+        $("#txtTercero_PNombre").dxValidator({
+            validationGroup: GrupoValidarTerceroGestion,
+            validationRules: [{
+                type: 'custom', validationCallback: function (options) {
+                    var nombre = $('input:text[name=controltxtTercero_Tercero_PNombre]').val();
+                    if ((txt_hgi_TipoPersonaTercero == '1') && (nombre == '')) {
+                        options.rule.message = "El primer Nombre es requerido.";
+                        return false;
+                    } else {
+                        return true;
+                    }
+                }
+            }]
+        });
 
-	}
-
-
-	function CambiarTabTerceros(Tab) {
-
-		cerrarModal("panelfondoComboTabla");
-		$("#tabs_tercero_General").removeClass("active");
-		$("#tabs_tercero_content_General").removeClass("active");
-
-		$("#tabs_tercero_Tributaria").removeClass("active");
-		$("#tabs_tercero_content_Tributaria").removeClass("active");
-
-		$("#tabs_tercero_Contactos").removeClass("active");
-		$("#tabs_tercero_content_Contactos").removeClass("active");
-
-		$("#tabs_tercero_Parametros").removeClass("active");
-		$("#tabs_tercero_content_Parametros").removeClass("active");
-
-		$("#tabs_tercero_Mvto").removeClass("active");
-		$("#tabs_tercero_content_Mvto").removeClass("active");
+    }
 
 
-		$("#tabs_tercero_" + Tab).addClass("active");
-		$("#tabs_tercero_content_" + Tab).addClass("active");
-		$("#tabs_tercero_" + Tab).click();
+    function CambiarTabTerceros(Tab) {
 
-	}
+        cerrarModal("panelfondoComboTabla");
+        $("#tabs_tercero_General").removeClass("active");
+        $("#tabs_tercero_content_General").removeClass("active");
 
-	/**************************************************************/
+        $("#tabs_tercero_Tributaria").removeClass("active");
+        $("#tabs_tercero_content_Tributaria").removeClass("active");
 
-	// Tab Movimiento //
+        $("#tabs_tercero_Contactos").removeClass("active");
+        $("#tabs_tercero_content_Contactos").removeClass("active");
+
+        $("#tabs_tercero_Parametros").removeClass("active");
+        $("#tabs_tercero_content_Parametros").removeClass("active");
+
+        $("#tabs_tercero_Mvto").removeClass("active");
+        $("#tabs_tercero_content_Mvto").removeClass("active");
 
 
-	function LimpiarMovimientos(idTercero) {
-		Movimientos_Storage = [];
+        $("#tabs_tercero_" + Tab).addClass("active");
+        $("#tabs_tercero_content_" + Tab).addClass("active");
+        $("#tabs_tercero_" + Tab).click();
 
-		AlmacenMovimientos = new DevExpress.data.ArrayStore({
-			key: "StridSeguridad",
-			data: []
-		});
+    }
+
+    /**************************************************************/
+
+    // Tab Movimiento //
 
 
-		//Cargar Grid gridTerceros
-		$("#gridTercerosMvto").dxDataGrid({
-			dataSource: {
-				store: AlmacenMovimientos,
-				reshapeOnPush: true
-			},
-			selection: {
-				mode: 'single',
-			},
-			keyExpr: "IdSeguridad",
-			onSelectionChanged(selectedItems) {
-				const data = selectedItems.selectedRowsData[0];
-				if (data) {
-					console.log(data.Transaccion);
-					console.log(data.Documento);
-				}
-			},
-			onToolbarPreparing: function (e) {
-				var dataGrid = e.component;
+    function LimpiarMovimientos(idTercero) {
+        Movimientos_Storage = [];
 
-				e.toolbarOptions.items.unshift({
+        AlmacenMovimientos = new DevExpress.data.ArrayStore({
+            key: "StridSeguridad",
+            data: []
+        });
 
-					location: "after",
-					widget: "dxButton",
-					options: {
-						icon: "refresh", elementAttr: { title: "Actualizar" },
-						onClick: function () {
-							ObtenerMovimientos(idTercero);
-						}
-					}
-				})
-			},
 
-			columns: [
+        //Cargar Grid gridTerceros
+        $("#gridTercerosMvto").dxDataGrid({
+            dataSource: {
+                store: AlmacenMovimientos,
+                reshapeOnPush: true
+            },
+            selection: {
+                mode: 'single',
+            },
+            keyExpr: "IdSeguridad",
+            onSelectionChanged(selectedItems) {
+                const data = selectedItems.selectedRowsData[0];
+                if (data) {
+                    console.log(data.Transaccion);
+                    console.log(data.Documento);
+                }
+            },
+            onToolbarPreparing: function (e) {
+                var dataGrid = e.component;
+
+                e.toolbarOptions.items.unshift({
+
+                    location: "after",
+                    widget: "dxButton",
+                    options: {
+                        icon: "refresh", elementAttr: { title: "Actualizar" },
+                        onClick: function () {
+                            ObtenerMovimientos(idTercero);
+                        }
+                    }
+                })
+            },
+
+            columns: [
 
             {
-            	caption: "Transacción",
-            	dataField: "Transaccion",
-            	dataType: "int"
+                caption: "Transacción",
+                dataField: "Transaccion",
+                dataType: "int"
 
             }, {
-            	caption: "Descripción",
-            	dataField: "Descripcion",
-            	dataType: "string"
+                caption: "Descripción",
+                dataField: "Descripcion",
+                dataType: "string"
 
             }, {
-            	caption: "Documento",
-            	dataField: "Documento",
-            	dataType: "string"
+                caption: "Documento",
+                dataField: "Documento",
+                dataType: "string"
             }, {
-            	caption: "Doc Ref",
-            	dataField: "DocRef",
-            	dataType: "int"
-
-            }, {
-
-            	caption: "Fecha",
-            	dataField: "Fecha",
-            	dataType: "datetime",
-            	format: "yyyy-MM-dd"
+                caption: "Doc Ref",
+                dataField: "DocRef",
+                dataType: "int"
 
             }, {
 
-            	caption: "Valor",
-            	dataField: "Valor",
-            	dataType: "decimal"
+                caption: "Fecha",
+                dataField: "Fecha",
+                dataType: "datetime",
+                format: "yyyy-MM-dd"
 
             }, {
 
-            	caption: "Iva",
-            	dataField: "Iva",
-            	dataType: "decimal"
+                caption: "Valor",
+                dataField: "Valor",
+                dataType: "decimal"
 
             }, {
 
-            	caption: "Total",
-            	dataField: "Total",
-            	dataType: "decimal"
+                caption: "Iva",
+                dataField: "Iva",
+                dataType: "decimal"
+
+            }, {
+
+                caption: "Total",
+                dataField: "Total",
+                dataType: "decimal"
 
             }]
-		});
+        });
 
 
 
 
-		// Obtener información de la grid Movimientos
-		function ObtenerMovimientos(idTercero) {
-			Movimientos_Storage = [];
-			$("#tabs_tercero_content_Productos").addClass("active");
-			SrvTerceros.ObtenerMovimientos(idTercero).then(function (response) {
-				AlmacenMovimientos = new DevExpress.data.ArrayStore({
-					key: "IdSeguridad",
-					data: response
-				});
+        // Obtener información de la grid Movimientos
+        function ObtenerMovimientos(idTercero) {
+            Movimientos_Storage = [];
+            $("#tabs_tercero_content_Productos").addClass("active");
+            SrvTerceros.ObtenerMovimientos(idTercero).then(function (response) {
+                AlmacenMovimientos = new DevExpress.data.ArrayStore({
+                    key: "IdSeguridad",
+                    data: response
+                });
 
-				//Cargar Grid gridTerceros
-				$("#gridTercerosMvto").dxDataGrid({
-					selection: {
-						mode: 'single',
-					},
-					dataSource:
-					{
-						store: AlmacenMovimientos,
-						reshapeOnPush: true
-					},
-					"export": {
-						enabled: true,
-						fileName: "Movimiento",
-						id: "BtnExportar",
-						allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel" }
-					},
-					rowAlternationEnabled: true,
-					showRowLines: true,
-					showColumnLines: true,
-					showBorders: true,
-					focusedRowEnabled: true,
-					allowColumnResizing: true,
-					keyExpr: "IdSeguridad",
-					filterRow: {
-						visible: true,
-						applyFilter: "auto"
-					},
-					headerFilter: {
-						visible: true
-					},
-					paging: {
-						pageSize: 10
-					},
-					pager: {
-						showPageSizeSelector: true,
-						allowedPageSizes: [10, 15, 20],
-						showInfo: true
-					},
+                //Cargar Grid gridTerceros
+                $("#gridTercerosMvto").dxDataGrid({
+                    selection: {
+                        mode: 'single',
+                    },
+                    dataSource:
+                    {
+                        store: AlmacenMovimientos,
+                        reshapeOnPush: true
+                    },
+                    "export": {
+                        enabled: true,
+                        fileName: "Movimiento",
+                        id: "BtnExportar",
+                        allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel" }
+                    },
+                    rowAlternationEnabled: true,
+                    showRowLines: true,
+                    showColumnLines: true,
+                    showBorders: true,
+                    focusedRowEnabled: true,
+                    allowColumnResizing: true,
+                    keyExpr: "IdSeguridad",
+                    filterRow: {
+                        visible: true,
+                        applyFilter: "auto"
+                    },
+                    headerFilter: {
+                        visible: true
+                    },
+                    paging: {
+                        pageSize: 10
+                    },
+                    pager: {
+                        showPageSizeSelector: true,
+                        allowedPageSizes: [10, 15, 20],
+                        showInfo: true
+                    },
 
-					onCellPrepared: function (options) {
-						var fieldData = options.value,
+                    onCellPrepared: function (options) {
+                        var fieldData = options.value,
                         fieldHtml = "";
-						try {
+                        try {
 
-							if (options.column.dataField == "Valor" || options.column.dataField == "Iva" || options.column.dataField == "Total") {
-								if (fieldData != undefined) {
-									var resultado = FormatoHgi.monto(fieldData, ptro_gen_valor_decimales);
-									options.cellElement.html(resultado);
-								}
-							}
-						} catch (error) {
-						}
+                            if (options.column.dataField == "Valor" || options.column.dataField == "Iva" || options.column.dataField == "Total") {
+                                if (fieldData != undefined) {
+                                    var resultado = FormatoHgi.monto(fieldData, ptro_gen_valor_decimales);
+                                    options.cellElement.html(resultado);
+                                }
+                            }
+                        } catch (error) {
+                        }
 
-					},
-					onSelectionChanged(selectedItems) {
-						const data = selectedItems.selectedRowsData[0];
-						if (data) {
-							ObtenerProductos(data.Transaccion, data.Documento);
-							ObtenerPagos(data.Transaccion, data.Documento);
-						}
-					},
-					onToolbarPreparing: function (e) {
-						var dataGrid = e.component;
+                    },
+                    onSelectionChanged(selectedItems) {
+                        const data = selectedItems.selectedRowsData[0];
+                        if (data) {
+                            ObtenerProductos(data.Transaccion, data.Documento);
+                            ObtenerPagos(data.Transaccion, data.Documento);
+                        }
+                    },
+                    onToolbarPreparing: function (e) {
+                        var dataGrid = e.component;
 
-						e.toolbarOptions.items.unshift({
+                        e.toolbarOptions.items.unshift({
 
-							location: "after",
-							widget: "dxButton",
-							options: {
-								icon: "refresh", elementAttr: { title: "Actualizar" },
-								onClick: function () {
-									ObtenerMovimientos(idTercero);
-								}
-							}
-						})
-					},
-
-
+                            location: "after",
+                            widget: "dxButton",
+                            options: {
+                                icon: "refresh", elementAttr: { title: "Actualizar" },
+                                onClick: function () {
+                                    ObtenerMovimientos(idTercero);
+                                }
+                            }
+                        })
+                    },
 
 
 
-					columns: [
+
+
+                    columns: [
 
                     {
-                    	caption: "Transacción",
-                    	dataField: "Transaccion",
-                    	dataType: "int"
+                        caption: "Transacción",
+                        dataField: "Transaccion",
+                        dataType: "int"
 
                     }, {
-                    	caption: "Descripción",
-                    	dataField: "Descripcion",
-                    	dataType: "string"
+                        caption: "Descripción",
+                        dataField: "Descripcion",
+                        dataType: "string"
 
                     }, {
-                    	caption: "Documento",
-                    	dataField: "Documento",
-                    	dataType: "string"
+                        caption: "Documento",
+                        dataField: "Documento",
+                        dataType: "string"
 
                     }, {
-                    	caption: "Doc Ref",
-                    	dataField: "DocRef",
-                    	dataType: "int"
-
-                    }, {
-
-                    	caption: "Fecha",
-                    	dataField: "Fecha",
-                    	dataType: "datetime",
-                    	format: "yyyy-MM-dd"
+                        caption: "Doc Ref",
+                        dataField: "DocRef",
+                        dataType: "int"
 
                     }, {
 
-                    	caption: "Valor",
-                    	dataField: "Valor",
-                    	//dataType: "decimal",
-                    	alignment: 'right',
+                        caption: "Fecha",
+                        dataField: "Fecha",
+                        dataType: "datetime",
+                        format: "yyyy-MM-dd"
 
                     }, {
 
-                    	caption: "Iva",
-                    	dataField: "Iva",
-                    	//dataType: "decimal",
-                    	alignment: 'right',
+                        caption: "Valor",
+                        dataField: "Valor",
+                        //dataType: "decimal",
+                        alignment: 'right',
 
                     }, {
 
-                    	caption: "Total",
-                    	dataField: "Total",
-                    	//dataType: "decimal",
-                    	alignment: 'right',
+                        caption: "Iva",
+                        dataField: "Iva",
+                        //dataType: "decimal",
+                        alignment: 'right',
+
+                    }, {
+
+                        caption: "Total",
+                        dataField: "Total",
+                        //dataType: "decimal",
+                        alignment: 'right',
 
                     }]
 
-				});
+                });
 
 
-			});
+            });
 
-		}
+        }
 
-	}
+    }
 
-	//---------------------------------------------//
+    //---------------------------------------------//
 
-	// SubTab Productos
+    // SubTab Productos
 
 
-	function LimpiarProductos(idTercero) {
-		Productos_Storage = [];
+    function LimpiarProductos(idTercero) {
+        Productos_Storage = [];
 
-		AlmacenProductos = new DevExpress.data.ArrayStore({
-			key: "StridSeguridad",
-			data: []
-		});
+        AlmacenProductos = new DevExpress.data.ArrayStore({
+            key: "StridSeguridad",
+            data: []
+        });
 
-		//Cargar Grid Productos
-		$("#gridTercerosProductos").dxDataGrid({
-			dataSource: {
-				store: AlmacenProductos,
-				reshapeOnPush: true
-			},
-			//onToolbarPreparing: function (e) {
-			//	var dataGrid = e.component;
+        //Cargar Grid Productos
+        $("#gridTercerosProductos").dxDataGrid({
+            dataSource: {
+                store: AlmacenProductos,
+                reshapeOnPush: true
+            },
+            //onToolbarPreparing: function (e) {
+            //	var dataGrid = e.component;
 
-			//	e.toolbarOptions.items.unshift({
+            //	e.toolbarOptions.items.unshift({
 
-			//		location: "after",
-			//		widget: "dxButton",
-			//		options: {
-			//			icon: "refresh", elementAttr: { title: "Actualizar" },
-			//			onClick: function () {
-			//				ObtenerProductos(idTercero);
-			//			}
-			//		}
-			//	})
-			//},
+            //		location: "after",
+            //		widget: "dxButton",
+            //		options: {
+            //			icon: "refresh", elementAttr: { title: "Actualizar" },
+            //			onClick: function () {
+            //				ObtenerProductos(idTercero);
+            //			}
+            //		}
+            //	})
+            //},
 
-			columns: [
+            columns: [
 
             {
-            	caption: "Producto",
-            	dataField: "producto",
-            	dataType: "int"
+                caption: "Producto",
+                dataField: "producto",
+                dataType: "int"
 
             }, {
-            	caption: "Descripción",
-            	dataField: "descripcion",
-            	dataType: "string"
+                caption: "Descripción",
+                dataField: "descripcion",
+                dataType: "string"
 
             }, {
-            	caption: "Cantidad",
-            	dataField: "cantidad",
-            	dataType: "int"
+                caption: "Cantidad",
+                dataField: "cantidad",
+                dataType: "int"
 
             }, {
-            	caption: "Valor",
-            	dataField: "valor",
-            	dataType: "decimal"
+                caption: "Valor",
+                dataField: "valor",
+                dataType: "decimal"
 
             }, {
 
-            	caption: "Costo",
-            	dataField: "costo",
-            	dataType: "decimal"
+                caption: "Costo",
+                dataField: "costo",
+                dataType: "decimal"
 
             }]
-		});
+        });
 
-	}
+    }
 
-	// Obtener información de la grid Productos
-	function ObtenerProductos(transaccion, documento) {
-		Productos_Storage = [];
+    // Obtener información de la grid Productos
+    function ObtenerProductos(transaccion, documento) {
+        Productos_Storage = [];
 
-		SrvTerceros.ObtenerProductos(transaccion, documento).then(function (response) {
+        SrvTerceros.ObtenerProductos(transaccion, documento).then(function (response) {
 
-			AlmacenProductos = new DevExpress.data.ArrayStore({
-				key: "IdSeguridad",
-				data: response
-			});
+            AlmacenProductos = new DevExpress.data.ArrayStore({
+                key: "IdSeguridad",
+                data: response
+            });
 
-			//Cargar Grid gridTerceros
-			$("#gridTercerosProductos").dxDataGrid({
-				dataSource: {
-					store: AlmacenProductos,
-					reshapeOnPush: true
-				},
-				"export": {
-					enabled: true,
-					fileName: "Productos",
-					id: "BtnExportar",
-					allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel" }
-				},
-				rowAlternationEnabled: true,
-				showRowLines: true,
-				showColumnLines: true,
-				showBorders: true,
-				focusedRowEnabled: true,
-				allowColumnResizing: true,
-				keyExpr: "IdSeguridad",
-				filterRow: {
-					visible: true,
-					applyFilter: "auto"
-				},
-				headerFilter: {
-					visible: true
-				},
-				paging: {
-					pageSize: 10
-				},
-				pager: {
-					showPageSizeSelector: true,
-					allowedPageSizes: [10, 15, 20],
-					showInfo: true
-				},
+            //Cargar Grid gridTerceros
+            $("#gridTercerosProductos").dxDataGrid({
+                dataSource: {
+                    store: AlmacenProductos,
+                    reshapeOnPush: true
+                },
+                "export": {
+                    enabled: true,
+                    fileName: "Productos",
+                    id: "BtnExportar",
+                    allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel" }
+                },
+                rowAlternationEnabled: true,
+                showRowLines: true,
+                showColumnLines: true,
+                showBorders: true,
+                focusedRowEnabled: true,
+                allowColumnResizing: true,
+                keyExpr: "IdSeguridad",
+                filterRow: {
+                    visible: true,
+                    applyFilter: "auto"
+                },
+                headerFilter: {
+                    visible: true
+                },
+                paging: {
+                    pageSize: 10
+                },
+                pager: {
+                    showPageSizeSelector: true,
+                    allowedPageSizes: [10, 15, 20],
+                    showInfo: true
+                },
 
-				onCellPrepared: function (options) {
-					var fieldData = options.value,
+                onCellPrepared: function (options) {
+                    var fieldData = options.value,
                     fieldHtml = "";
-					try {
+                    try {
 
-						if (options.column.dataField == "valor" || options.column.dataField == "cantidad" || options.column.dataField == "costo") {
-							if (fieldData != undefined) {
-								var resultado = FormatoHgi.monto(fieldData, ptro_gen_valor_decimales);
-								options.cellElement.html(resultado);
-							}
-						}
-					} catch (error) {
-					}
+                        if (options.column.dataField == "valor" || options.column.dataField == "cantidad" || options.column.dataField == "costo") {
+                            if (fieldData != undefined) {
+                                var resultado = FormatoHgi.monto(fieldData, ptro_gen_valor_decimales);
+                                options.cellElement.html(resultado);
+                            }
+                        }
+                    } catch (error) {
+                    }
 
-				},
-				//onToolbarPreparing: function (e) {
-				//	var dataGrid = e.component;
+                },
+                //onToolbarPreparing: function (e) {
+                //	var dataGrid = e.component;
 
-				//	e.toolbarOptions.items.unshift({
+                //	e.toolbarOptions.items.unshift({
 
-				//		location: "after",
-				//		widget: "dxButton",
-				//		options: {
-				//			icon: "refresh", elementAttr: { title: "Actualizar" },
-				//			onClick: function () {
-				//				ObtenerProductos(transaccion, documento);
-				//			}
-				//		}
-				//	})
-				//},
+                //		location: "after",
+                //		widget: "dxButton",
+                //		options: {
+                //			icon: "refresh", elementAttr: { title: "Actualizar" },
+                //			onClick: function () {
+                //				ObtenerProductos(transaccion, documento);
+                //			}
+                //		}
+                //	})
+                //},
 
 
-				columns: [
+                columns: [
 
                         {
-                        	caption: "Producto",
-                        	dataField: "producto",
-                        	dataType: "int"
+                            caption: "Producto",
+                            dataField: "producto",
+                            dataType: "int"
 
                         }, {
-                        	caption: "Descripción",
-                        	dataField: "descripcion",
-                        	dataType: "string"
+                            caption: "Descripción",
+                            dataField: "descripcion",
+                            dataType: "string"
 
                         }, {
-                        	caption: "Cantidad",
-                        	dataField: "cantidad",
-                        	//dataType: "int",
-                        	alignment: 'right',
+                            caption: "Cantidad",
+                            dataField: "cantidad",
+                            //dataType: "int",
+                            alignment: 'right',
 
                         }, {
-                        	caption: "Valor",
-                        	dataField: "valor",
-                        	//dataType: "decimal"
-                        	alignment: 'right',
+                            caption: "Valor",
+                            dataField: "valor",
+                            //dataType: "decimal"
+                            alignment: 'right',
 
                         }, {
 
-                        	caption: "Costo",
-                        	dataField: "costo",
-                        	//dataType: "decimal"
-                        	alignment: 'right',
+                            caption: "Costo",
+                            dataField: "costo",
+                            //dataType: "decimal"
+                            alignment: 'right',
 
                         }]
 
-			});
+            });
 
 
-		});
+        });
 
-	}
-
-
-
-	//--------------------------------------------//
-
-	/// SubTab Pagos
+    }
 
 
-	function LimpiarPagos(idTercero) {
-		Pagos_Storage = [];
 
-		AlmacenPagos = new DevExpress.data.ArrayStore({
-			key: "StridSeguridad",
-			data: []
-		});
+    //--------------------------------------------//
 
-		//Cargar Grid Productos
-		$("#gridTercerosPagos").dxDataGrid({
-			dataSource: {
-				store: AlmacenPagos,
-				reshapeOnPush: true
-			},
-			//onToolbarPreparing: function (e) {
-			//	var dataGrid = e.component;
+    /// SubTab Pagos
 
-			//	e.toolbarOptions.items.unshift({
 
-			//		location: "after",
-			//		widget: "dxButton",
-			//		options: {
-			//			icon: "refresh", elementAttr: { title: "Actualizar" },
-			//			onClick: function () {
-			//				ObtenerPagos(idTercero);
-			//			}
-			//		}
-			//	})
-			//},
+    function LimpiarPagos(idTercero) {
+        Pagos_Storage = [];
 
-			columns: [
+        AlmacenPagos = new DevExpress.data.ArrayStore({
+            key: "StridSeguridad",
+            data: []
+        });
+
+        //Cargar Grid Productos
+        $("#gridTercerosPagos").dxDataGrid({
+            dataSource: {
+                store: AlmacenPagos,
+                reshapeOnPush: true
+            },
+            //onToolbarPreparing: function (e) {
+            //	var dataGrid = e.component;
+
+            //	e.toolbarOptions.items.unshift({
+
+            //		location: "after",
+            //		widget: "dxButton",
+            //		options: {
+            //			icon: "refresh", elementAttr: { title: "Actualizar" },
+            //			onClick: function () {
+            //				ObtenerPagos(idTercero);
+            //			}
+            //		}
+            //	})
+            //},
+
+            columns: [
 
             {
-            	caption: "Transacción",
-            	dataField: "transaccion",
-            	dataType: "int"
+                caption: "Transacción",
+                dataField: "transaccion",
+                dataType: "int"
 
             }, {
-            	caption: "Descripción",
-            	dataField: "descripcionn",
-            	dataType: "string"
+                caption: "Descripción",
+                dataField: "descripcionn",
+                dataType: "string"
 
             }, {
-            	caption: "Documento",
-            	dataField: "documentoo",
-            	dataType: "string"
+                caption: "Documento",
+                dataField: "documentoo",
+                dataType: "string"
 
             }, {
-            	caption: "Fecha",
-            	dataField: "fecha",
-            	dataType: "datetime",
-            	format: "yyyy-MM-dd"
+                caption: "Fecha",
+                dataField: "fecha",
+                dataType: "datetime",
+                format: "yyyy-MM-dd"
 
-
-            }, {
-
-            	caption: "Concepto",
-            	dataField: "conceptoo",
-            	dataType: "int"
 
             }, {
 
-            	caption: "Valor",
-            	dataField: "valorr",
-            	dataType: "decimal"
+                caption: "Concepto",
+                dataField: "conceptoo",
+                dataType: "int"
+
+            }, {
+
+                caption: "Valor",
+                dataField: "valorr",
+                dataType: "decimal"
 
             }]
-		});
+        });
 
-	}
+    }
 
-	// Obtener información de la grid Pagos
-	function ObtenerPagos(transaccion, documento) {
-		Pagos_Storage = [];
+    // Obtener información de la grid Pagos
+    function ObtenerPagos(transaccion, documento) {
+        Pagos_Storage = [];
 
-		SrvTerceros.ObtenerPagos(transaccion, documento).then(function (response) {
+        SrvTerceros.ObtenerPagos(transaccion, documento).then(function (response) {
 
-			AlmacenPagos = new DevExpress.data.ArrayStore({
-				key: "IdSeguridad",
-				data: response
-			});
+            AlmacenPagos = new DevExpress.data.ArrayStore({
+                key: "IdSeguridad",
+                data: response
+            });
 
-			//Cargar Grid gridTerceros
-			$("#gridTercerosPagos").dxDataGrid({
-				dataSource: {
-					store: AlmacenPagos,
-					reshapeOnPush: true
-				},
-				"export": {
-					enabled: true,
-					fileName: "Pagos",
-					id: "BtnExportar",
-					allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel" }
-				},
-				rowAlternationEnabled: true,
-				showRowLines: true,
-				showColumnLines: true,
-				showBorders: true,
-				focusedRowEnabled: true,
-				allowColumnResizing: true,
-				keyExpr: "IdSeguridad",
-				filterRow: {
-					visible: true,
-					applyFilter: "auto"
-				},
-				headerFilter: {
-					visible: true
-				},
-				paging: {
-					pageSize: 10
-				},
-				pager: {
-					showPageSizeSelector: true,
-					allowedPageSizes: [10, 15, 20],
-					showInfo: true
-				},
+            //Cargar Grid gridTerceros
+            $("#gridTercerosPagos").dxDataGrid({
+                dataSource: {
+                    store: AlmacenPagos,
+                    reshapeOnPush: true
+                },
+                "export": {
+                    enabled: true,
+                    fileName: "Pagos",
+                    id: "BtnExportar",
+                    allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel" }
+                },
+                rowAlternationEnabled: true,
+                showRowLines: true,
+                showColumnLines: true,
+                showBorders: true,
+                focusedRowEnabled: true,
+                allowColumnResizing: true,
+                keyExpr: "IdSeguridad",
+                filterRow: {
+                    visible: true,
+                    applyFilter: "auto"
+                },
+                headerFilter: {
+                    visible: true
+                },
+                paging: {
+                    pageSize: 10
+                },
+                pager: {
+                    showPageSizeSelector: true,
+                    allowedPageSizes: [10, 15, 20],
+                    showInfo: true
+                },
 
-				onCellPrepared: function (options) {
-					var fieldData = options.value,
+                onCellPrepared: function (options) {
+                    var fieldData = options.value,
                     fieldHtml = "";
-					try {
+                    try {
 
-						if (options.column.dataField == "valor") {
-							if (fieldData != undefined) {
-								var resultado = FormatoHgi.monto(fieldData, ptro_gen_valor_decimales);
-								options.cellElement.html(resultado);
-							}
-						}
-					} catch (error) {
-					}
+                        if (options.column.dataField == "valor") {
+                            if (fieldData != undefined) {
+                                var resultado = FormatoHgi.monto(fieldData, ptro_gen_valor_decimales);
+                                options.cellElement.html(resultado);
+                            }
+                        }
+                    } catch (error) {
+                    }
 
-				},
-				//onToolbarPreparing: function (e) {
-				//	var dataGrid = e.component;
+                },
+                //onToolbarPreparing: function (e) {
+                //	var dataGrid = e.component;
 
-				//	e.toolbarOptions.items.unshift({
+                //	e.toolbarOptions.items.unshift({
 
-				//		location: "after",
-				//		widget: "dxButton",
-				//		options: {
-				//			icon: "refresh", elementAttr: { title: "Actualizar" },
-				//			onClick: function () {
-				//				ObtenerPagos(transaccion, documento);
-				//			}
-				//		}
-				//	})
-				//},
+                //		location: "after",
+                //		widget: "dxButton",
+                //		options: {
+                //			icon: "refresh", elementAttr: { title: "Actualizar" },
+                //			onClick: function () {
+                //				ObtenerPagos(transaccion, documento);
+                //			}
+                //		}
+                //	})
+                //},
 
 
-				columns: [
+                columns: [
 
                      {
-                     	caption: "Transacción",
-                     	dataField: "transaccion",
-                     	//dataType: "int"
+                         caption: "Transacción",
+                         dataField: "transaccion",
+                         //dataType: "int"
 
                      }, {
 
-                     	caption: "Descripción",
-                     	dataField: "descripcion",
-                     	dataType: "string"
+                         caption: "Descripción",
+                         dataField: "descripcion",
+                         dataType: "string"
 
                      }, {
-                     	caption: "Documento",
-                     	dataField: "documento",
-                     	dataType: "string"
+                         caption: "Documento",
+                         dataField: "documento",
+                         dataType: "string"
 
                      }, {
-                     	caption: "Fecha",
-                     	dataField: "fecha",
-                     	dataType: "datetime",
-                     	format: "yyyy-MM-dd"
-
-                     }, {
-
-                     	caption: "Concepto",
-                     	dataField: "concepto",
-                     	dataType: "int"
+                         caption: "Fecha",
+                         dataField: "fecha",
+                         dataType: "datetime",
+                         format: "yyyy-MM-dd"
 
                      }, {
 
-                     	caption: "Valor",
-                     	dataField: "valor",
-                     	//dataType: "decimal"
-                     	alignment: 'right',
+                         caption: "Concepto",
+                         dataField: "concepto",
+                         dataType: "int"
+
+                     }, {
+
+                         caption: "Valor",
+                         dataField: "valor",
+                         //dataType: "decimal"
+                         alignment: 'right',
 
                      }]
 
-			});
+            });
 
 
-		});
+        });
 
-	}
+    }
 
     //Consultar Vinculados
-	function consultarVinculados(parametro_filtro) {
+    function consultarVinculados(parametro_filtro) {
 
-	    //Grid usuarios caja
-	    $("#gridTercerosVinculados").dxDataGrid({
-	        dataSource: DevExpress.data.AspNet.createStore({
-	            key: 'IdSeguridad',
-	            loadUrl: sessionStorage.getItem("RutaServicios") + 'api/Vinculados/ConsultarNew',
-	            insertUrl: sessionStorage.getItem("RutaServicios") + 'api/Vinculados/Insertar?param_filtro=' + parametro_filtro,
-	            updateUrl: sessionStorage.getItem("RutaServicios") + 'api/Vinculados/ActualizarNew',
-	            deleteUrl: sessionStorage.getItem("RutaServicios") + 'api/Vinculados/Eliminar',
-	            onBeforeSend: function (method, ajaxOptions) {
+        //Grid usuarios caja
+        $("#gridTercerosVinculados").dxDataGrid({
+            dataSource: DevExpress.data.AspNet.createStore({
+                key: 'IdSeguridad',
+                loadUrl: sessionStorage.getItem("RutaServicios") + 'api/Vinculados/ConsultarNew',
+                insertUrl: sessionStorage.getItem("RutaServicios") + 'api/Vinculados/Insertar?param_filtro=' + parametro_filtro,
+                updateUrl: sessionStorage.getItem("RutaServicios") + 'api/Vinculados/ActualizarNew',
+                deleteUrl: sessionStorage.getItem("RutaServicios") + 'api/Vinculados/Eliminar',
+                onBeforeSend: function (method, ajaxOptions) {
 
-	                ajaxOptions.data.filter = "['StrTercero','" + parametro_filtro + "']"
+                    ajaxOptions.data.filter = "['StrTercero','" + parametro_filtro + "']"
 
-	                ajaxOptions.headers = {
-	                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-	                };
-	            }
-	        }),
-	        sorting: {
-	            mode: 'multiple',
-	        },
+                    ajaxOptions.headers = {
+                        'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                    };
+                }
+            }),
+            sorting: {
+                mode: 'multiple',
+            },
             scrolling: {
                 mode: 'Standard',
                 showScrollbar: 'onHover'
             },
-	        keyboardNavigation: {
-	            enterKeyAction: 'startEdit',
-	            enterKeyDirection: 'row',
-	            editOnKeyPress: true,
-	        },
-	        editing: {
-	            mode: "row",
-	            startEditAction: 'dblClick',
-	            allowUpdating: true,
-	            allowAdding: true,
-	            allowDeleting: true,
-	            useIcons: true,
-	            newRowPosition: 'last',
-	            "texts": {
-	                addRow: "Agregar una fila",
-	                cancelAllChanges: "Descartar cambios",
-	                cancelRowChanges: "Cancelar",
-	                confirmDeleteMessage: "¿Está seguro que quiere eliminar este registro?",
-	                deleteRow: "Eliminar",
-	                editRow: "Editar",
-	                saveAllChanges: "Salvar cambios",
-	                saveRowChanges: "Salvar",
-	                undeleteRow: "Recuperar",
-	                validationCancelChanges: "Cancelar cambios"
-	            },
-	        },
-	        rowAlternationEnabled: true,
-	        showRowLines: true,
-	        showColumnLines: true,
-	        showBorders: true,
-	        focusedRowEnabled: true,
-	        key: ["IdSeguridad"],
-	        filterRow: {
-	            visible: true,
-	            //applyFilter: "auto"
-	        },
-	        headerFilter: {
-	            visible: true
-	        },
+            keyboardNavigation: {
+                enterKeyAction: 'startEdit',
+                enterKeyDirection: 'row',
+                editOnKeyPress: true,
+            },
+            editing: {
+                mode: "row",
+                startEditAction: 'dblClick',
+                allowUpdating: true,
+                allowAdding: true,
+                allowDeleting: true,
+                useIcons: true,
+                newRowPosition: 'last',
+                "texts": {
+                    addRow: "Agregar una fila",
+                    cancelAllChanges: "Descartar cambios",
+                    cancelRowChanges: "Cancelar",
+                    confirmDeleteMessage: "¿Está seguro que quiere eliminar este registro?",
+                    deleteRow: "Eliminar",
+                    editRow: "Editar",
+                    saveAllChanges: "Salvar cambios",
+                    saveRowChanges: "Salvar",
+                    undeleteRow: "Recuperar",
+                    validationCancelChanges: "Cancelar cambios"
+                },
+            },
+            rowAlternationEnabled: true,
+            showRowLines: true,
+            showColumnLines: true,
+            showBorders: true,
+            focusedRowEnabled: true,
+            key: ["IdSeguridad"],
+            filterRow: {
+                visible: true,
+                //applyFilter: "auto"
+            },
+            headerFilter: {
+                visible: true
+            },
 
-	        // Insertar
-	        onRowInserting: function (e) {
-	            $("#gridTercerosVinculados").dxDataGrid({ focusedRowKey: "" });
-	            DevExpress.ui.notify("Registro guardado", 'success', 3000);
+            // Insertar
+            onRowInserting: function (e) {
+                $("#gridTercerosVinculados").dxDataGrid({ focusedRowKey: "" });
+                DevExpress.ui.notify("Registro guardado", 'success', 3000);
 
-	            if (e.data.IntEstado != true) {
-	                e.data.IntEstado = 0;
-	            } else {
-	                e.data.IntEstado = 1;
-	            }
-	        },
+                if (e.data.IntEstado != true) {
+                    e.data.IntEstado = 0;
+                } else {
+                    e.data.IntEstado = 1;
+                }
+            },
 
-	        //Actualizar
-	        onRowUpdating: function (e) {
-	            DevExpress.ui.notify("Registro actualizado", 'success', 3000);
+            //Actualizar
+            onRowUpdating: function (e) {
+                DevExpress.ui.notify("Registro actualizado", 'success', 3000);
                 if (e.newData.IntEstado != undefined) {
-                        if (e.newData.IntEstado != true) {
-                            e.newData.IntEstado = 0;
-                        } else {
-                            e.newData.IntEstado = 1;
-                        }
+                    if (e.newData.IntEstado != true) {
+                        e.newData.IntEstado = 0;
+                    } else {
+                        e.newData.IntEstado = 1;
                     }
-	        },
+                }
+            },
 
-	        //Eliminar
-	        onRowRemoved: function (e) {
-	            DevExpress.ui.notify("Registro eliminado con éxito", 'success', 3000);
-	            var rows = $('#gridTercerosVinculados').dxDataGrid('instance').getVisibleRows();
-	            if (rows.length == 0) {
-	                $('#gridTercerosVinculados').dxDataGrid('instance').addRow();
-	            }
-	        },
+            //Eliminar
+            onRowRemoved: function (e) {
+                DevExpress.ui.notify("Registro eliminado con éxito", 'success', 3000);
+                var rows = $('#gridTercerosVinculados').dxDataGrid('instance').getVisibleRows();
+                if (rows.length == 0) {
+                    $('#gridTercerosVinculados').dxDataGrid('instance').addRow();
+                }
+            },
 
-	        onInitNewRow: function (e) {
-	            var rows = $('#gridTercerosVinculados').dxDataGrid('instance').getVisibleRows();
+            onInitNewRow: function (e) {
+                var rows = $('#gridTercerosVinculados').dxDataGrid('instance').getVisibleRows();
                 if (rows.length == 0) {
                     e.data = {
                         IntIdVinculado: 0,
@@ -3654,28 +3780,28 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                         IntTipoTercero: txt_hgi_TipoTercero,
                         IntEstado: true
                     }
-                    
+
                     setTimeout(function () {
                         $('#gridTercerosVinculados').dxDataGrid('instance').saveEditData()
                     }, 200);
                 }
-	        },
+            },
 
-	        onToolbarPreparing: function (e) {
-	            var dataGrid = e.component;
+            onToolbarPreparing: function (e) {
+                var dataGrid = e.component;
 
-	            e.toolbarOptions.items.unshift({
-	                location: "after",
-	                widget: "dxButton",
-	                options: {
-	                    icon: "refresh", elementAttr: { title: "Actualizar" },
-	                    onClick: function () {
-	                        $("#gridTercerosVinculados").dxDataGrid("instance").refresh();
-	                    }
-	                }
-	            })
-	        },
-	        columns: [
+                e.toolbarOptions.items.unshift({
+                    location: "after",
+                    widget: "dxButton",
+                    options: {
+                        icon: "refresh", elementAttr: { title: "Actualizar" },
+                        onClick: function () {
+                            $("#gridTercerosVinculados").dxDataGrid("instance").refresh();
+                        }
+                    }
+                })
+            },
+            columns: [
                 {
                     caption: 'StrTercero',
                     dataField: 'StrTercero',
@@ -3711,19 +3837,19 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                         }
                     ],
                 },
-	            {   
-	                caption: 'Direccion',
-	                dataField: 'StrDireccion',
-	                width: 100,
-	                validationRules: [
+                {
+                    caption: 'Direccion',
+                    dataField: 'StrDireccion',
+                    width: 100,
+                    validationRules: [
                         {
                             type: "stringLength",
                             max: 80,
                             min: 0,
                             message: "La direccion no puede tener mas de 80 caracteres."
                         }
-	                ],
-	            },
+                    ],
+                },
                 {
                     caption: 'Correo',
                     dataField: 'StrMail',
@@ -3977,20 +4103,20 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                     value: 0,
                     width: 80,
                 }
-	        ]
-	    });
-	}
+            ]
+        });
+    }
 
 });
 
 function FocoRegistro(registro) {
-	setTimeout(function () {
-		$("#gridTerceros").dxDataGrid({ focusedRowKey: registro });
-	}, 500);
+    setTimeout(function () {
+        $("#gridTerceros").dxDataGrid({ focusedRowKey: registro });
+    }, 500);
 }
 
 function TeclaEnterTerceroTipoPersona() {
-	angular.element('#GestionTercerosController').scope().TeclaEnterTerceroTipoPersonaCtrl(txt_hgi_TipoPersonaTercero);
+    angular.element('#GestionTercerosController').scope().TeclaEnterTerceroTipoPersonaCtrl(txt_hgi_TipoPersonaTercero);
 }
 
 const listaPerfiles = [{
@@ -4012,11 +4138,11 @@ const listaPerfiles = [{
 
 //Gestionar consulta y edición
 function TercerosIrAConsulta() {
-	$("#PnlGridTerceros").show();
-	$("#PnlGestionTerceros").hide();
+    $("#PnlGridTerceros").show();
+    $("#PnlGestionTerceros").hide();
 }
 
 function TercerosIrAGestion() {
-	$("#PnlGridTerceros").hide();
-	$("#PnlGestionTerceros").show();
+    $("#PnlGridTerceros").hide();
+    $("#PnlGestionTerceros").show();
 }

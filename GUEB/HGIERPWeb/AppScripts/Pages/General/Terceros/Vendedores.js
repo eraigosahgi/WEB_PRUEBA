@@ -300,7 +300,7 @@ app.controller('GestionVendedoresController', function GestionVendedoresControll
 		    Datos_Vendedor_StrIdVendedor = data.value;
 
 		    // Validar campo vacío
-		    if (Datos_Vendedor_StrIdVendedor == '' || Datos_Vendedor_StrIdVendedor == null || Datos_Vendedor_StrIdVendedor > 50) {
+		    if (Datos_Vendedor_StrIdVendedor == '' || Datos_Vendedor_StrIdVendedor == null || Datos_Vendedor_StrIdVendedor.length > 50) {
 		        $('#txtVendedor_Codigo').dxTextBox({}).dxValidator({
 		            validationGroup: ValidarGestionVendedores,
 		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
@@ -347,7 +347,7 @@ app.controller('GestionVendedoresController', function GestionVendedoresControll
 		    Datos_Vendedor_StrNombre = data.value;
 
 		    // Validar campo vacío
-		    if (Datos_Vendedor_StrNombre == '' || Datos_Vendedor_StrNombre == null || Datos_Vendedor_StrNombre > 50) {
+		    if (Datos_Vendedor_StrNombre == '' || Datos_Vendedor_StrNombre == null || Datos_Vendedor_StrNombre.length > 50) {
 		        $('#txtVendedores_Nombre').dxTextBox({}).dxValidator({
 		            validationGroup: ValidarGestionVendedores,
 		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
@@ -537,7 +537,7 @@ app.controller('GestionVendedoresController', function GestionVendedoresControll
 		onClick: function (e) {
 
 		    // Validar campo vacío
-		    if (Datos_Vendedor_StrIdVendedor == '' || Datos_Vendedor_StrIdVendedor == null || Datos_Vendedor_StrIdVendedor > 50) {
+		    if (Datos_Vendedor_StrIdVendedor == '' || Datos_Vendedor_StrIdVendedor == null || Datos_Vendedor_StrIdVendedor.length > 50) {
 		        $('#txtVendedor_Codigo').dxTextBox({}).dxValidator({
 		            validationGroup: ValidarGestionVendedores,
 		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
@@ -557,7 +557,7 @@ app.controller('GestionVendedoresController', function GestionVendedoresControll
 		    }
 
 		    // Validar campo vacío
-		    if (Datos_Vendedor_StrNombre == '' || Datos_Vendedor_StrNombre == null || Datos_Vendedor_StrNombre > 50) {
+		    if (Datos_Vendedor_StrNombre == '' || Datos_Vendedor_StrNombre == null || Datos_Vendedor_StrNombre.length > 50) {
 		        $('#txtVendedores_Nombre').dxTextBox({}).dxValidator({
 		            validationGroup: ValidarGestionVendedores,
 		            //VERIFICAR LAS VALIDACIONES DEL CAMPO

@@ -324,7 +324,7 @@ app.controller('GestionClasesController', function GestionClasesController($scop
 		    Datos_Clase_StrIdClase = data.value;
 
 		    // Validar campo vacío
-		    if (Datos_Clase_StrIdClase == '' || Datos_Clase_StrIdClase == null || Datos_Clase_StrIdClase > 50) {
+		    if (Datos_Clase_StrIdClase == '' || Datos_Clase_StrIdClase == null || Datos_Clase_StrIdClase.length > 50) {
 		        $('#txtStrIdClase').dxTextBox({}).dxValidator({
 		            validationGroup: ValidarGestionClases,
 		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
@@ -370,7 +370,7 @@ app.controller('GestionClasesController', function GestionClasesController($scop
 		    Datos_Clase_StrDescripcion = data.value;
 
 		    // Validar campo vacío
-		    if (Datos_Clase_StrDescripcion == '' || Datos_Clase_StrDescripcion == null || Datos_Clase_StrDescripcion > 50) {
+		    if (Datos_Clase_StrDescripcion == '' || Datos_Clase_StrDescripcion == null || Datos_Clase_StrDescripcion.length > 50) {
 		        $('#txtClase_Descripcion').dxTextBox({}).dxValidator({
 		            validationGroup: ValidarGestionClases,
 		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
@@ -541,7 +541,7 @@ app.controller('GestionClasesController', function GestionClasesController($scop
 		onClick: function (e) {
 
 		    // Validar campo vacío
-		    if (Datos_Clase_StrIdClase == '' || Datos_Clase_StrIdClase == null || Datos_Clase_StrIdClase > 50) {
+		    if (Datos_Clase_StrIdClase == '' || Datos_Clase_StrIdClase == null || Datos_Clase_StrIdClase.length > 50) {
 		        $('#txtStrIdClase').dxTextBox({}).dxValidator({
 		            validationGroup: ValidarGestionClases,
 		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
@@ -561,7 +561,7 @@ app.controller('GestionClasesController', function GestionClasesController($scop
 		    }
 
 		    // Validar campo vacío
-		    if (Datos_Clase_StrDescripcion == '' || Datos_Clase_StrDescripcion == null || Datos_Clase_StrDescripcion > 50) {
+		    if (Datos_Clase_StrDescripcion == '' || Datos_Clase_StrDescripcion == null || Datos_Clase_StrDescripcion.length > 50) {
 		        $('#txtClase_Descripcion').dxTextBox({}).dxValidator({
 		            validationGroup: ValidarGestionClases,
 		            //VERIFICAR LAS VALIDACIONES DEL CAMPO

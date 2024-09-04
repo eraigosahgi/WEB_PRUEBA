@@ -263,7 +263,7 @@ app.controller('GestionBarriosController', function GestionBarriosController($sc
 		    Datos_Barrio_StrIdBarrio = data.value;
 
 		    // Validar campo vacío
-		    if (Datos_Barrio_StrIdBarrio == '' || Datos_Barrio_StrIdBarrio == null || Datos_Barrio_StrIdBarrio > 50) {
+		    if (Datos_Barrio_StrIdBarrio == '' || Datos_Barrio_StrIdBarrio == null || Datos_Barrio_StrIdBarrio.length > 50) {
 		        $('#txtBarrio_Codigo').dxTextBox({}).dxValidator({
 		            validationGroup: ValidarGestionBarrios,
 		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
@@ -310,7 +310,7 @@ app.controller('GestionBarriosController', function GestionBarriosController($sc
 		    Datos_Barrio_StrDescripcion = data.value;
 
 		    // Validar campo vacío
-		    if (Datos_Barrio_StrDescripcion == '' || Datos_Barrio_StrDescripcion == null || Datos_Barrio_StrDescripcion > 50) {
+		    if (Datos_Barrio_StrDescripcion == '' || Datos_Barrio_StrDescripcion == null || Datos_Barrio_StrDescripcion.length > 50) {
 		        $('#txtBarrio_Descripcion').dxTextBox({}).dxValidator({
 		            validationGroup: ValidarGestionBarrios,
 		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
@@ -352,7 +352,7 @@ app.controller('GestionBarriosController', function GestionBarriosController($sc
 		onClick: function (e) {
 
 		    // Validar campo vacío
-		    if (Datos_Barrio_StrIdBarrio == '' || Datos_Barrio_StrIdBarrio == null || Datos_Barrio_StrIdBarrio > 50) {
+		    if (Datos_Barrio_StrIdBarrio == '' || Datos_Barrio_StrIdBarrio == null || Datos_Barrio_StrIdBarrio.length > 50) {
 		        $('#txtBarrio_Codigo').dxTextBox({}).dxValidator({
 		            validationGroup: ValidarGestionBarrios,
 		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
@@ -372,7 +372,7 @@ app.controller('GestionBarriosController', function GestionBarriosController($sc
 		    }
 
 		    // Validar campo vacío
-		    if (Datos_Barrio_StrDescripcion == '' || Datos_Barrio_StrDescripcion == null || Datos_Barrio_StrDescripcion > 50) {
+		    if (Datos_Barrio_StrDescripcion == '' || Datos_Barrio_StrDescripcion == null || Datos_Barrio_StrDescripcion.length > 50) {
 		        $('#txtBarrio_Descripcion').dxTextBox({}).dxValidator({
 		            validationGroup: ValidarGestionBarrios,
 		            //VERIFICAR LAS VALIDACIONES DEL CAMPO

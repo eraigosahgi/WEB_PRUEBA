@@ -247,7 +247,7 @@ app.controller('GestionActividadesEconomicasController', function GestionActivid
 		    Datos_ActividadEconomica_StrIdActividadEco = data.value;
 
 		    // Validar campo vacío
-		    if (Datos_ActividadEconomica_StrIdActividadEco == '' || Datos_ActividadEconomica_StrIdActividadEco == null || Datos_ActividadEconomica_StrIdActividadEco > 50) {
+		    if (Datos_ActividadEconomica_StrIdActividadEco == '' || Datos_ActividadEconomica_StrIdActividadEco == null || Datos_ActividadEconomica_StrIdActividadEco.length > 50) {
 		        $('#txtActividadEconomica_Id').dxTextBox({}).dxValidator({
 		            validationGroup: ValidarGestionActividadesEconomicas,
 		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
@@ -324,7 +324,7 @@ app.controller('GestionActividadesEconomicasController', function GestionActivid
 		onClick: function (e) {
 
 		    // Validar campo vacío
-		    if (Datos_ActividadEconomica_StrIdActividadEco == '' || Datos_ActividadEconomica_StrIdActividadEco == null || Datos_ActividadEconomica_StrIdActividadEco > 50) {
+		    if (Datos_ActividadEconomica_StrIdActividadEco == '' || Datos_ActividadEconomica_StrIdActividadEco == null || Datos_ActividadEconomica_StrIdActividadEco.length > 50) {
 		        $('#txtActividadEconomica_Id').dxTextBox({}).dxValidator({
 		            validationGroup: ValidarGestionActividadesEconomicas,
 		            //VERIFICAR LAS VALIDACIONES DEL CAMPO

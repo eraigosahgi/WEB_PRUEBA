@@ -272,7 +272,7 @@ app.controller('GestionEntidadesFinancierasController', function GestionEntidade
 			Datos_EntidadFinanciera_StrIdEntidad = data.value;
 
             // Validar campo vacío
-			if (Datos_EntidadFinanciera_StrIdEntidad == '' || Datos_EntidadFinanciera_StrIdEntidad == null || Datos_EntidadFinanciera_StrIdEntidad > 50) {
+			if (Datos_EntidadFinanciera_StrIdEntidad == '' || Datos_EntidadFinanciera_StrIdEntidad == null || Datos_EntidadFinanciera_StrIdEntidad.length > 50) {
 			    $('#txtStrIdSucursaltxtIdEntidad').dxTextBox({}).dxValidator({
 		            validationGroup: ValidarGestionEntidadesFinancieras,
 		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
@@ -319,7 +319,7 @@ app.controller('GestionEntidadesFinancierasController', function GestionEntidade
 		    Datos_EntidadFinanciera_StrDescripcion = data.value;
 
 		    // Validar campo vacío
-		    if (Datos_EntidadFinanciera_StrDescripcion == '' || Datos_EntidadFinanciera_StrDescripcion == null || Datos_EntidadFinanciera_StrDescripcion > 50) {
+		    if (Datos_EntidadFinanciera_StrDescripcion == '' || Datos_EntidadFinanciera_StrDescripcion == null || Datos_EntidadFinanciera_StrDescripcion.length > 50) {
 		        $('#txtEntidadFinanciera_Descripcion').dxTextBox({}).dxValidator({
 		            validationGroup: ValidarGestionEntidadesFinancieras,
 		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
@@ -396,7 +396,7 @@ app.controller('GestionEntidadesFinancierasController', function GestionEntidade
 		onClick: function (e) {
 
 		    // Validar campo vacío
-		    if (Datos_EntidadFinanciera_StrIdEntidad == '' || Datos_EntidadFinanciera_StrIdEntidad == null || Datos_EntidadFinanciera_StrIdEntidad > 50) {
+		    if (Datos_EntidadFinanciera_StrIdEntidad == '' || Datos_EntidadFinanciera_StrIdEntidad == null || Datos_EntidadFinanciera_StrIdEntidad.length > 50) {
 		        $('#txtIdEntidad').dxTextBox({}).dxValidator({
 		            validationGroup: ValidarGestionEntidadesFinancieras,
 		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
@@ -416,7 +416,7 @@ app.controller('GestionEntidadesFinancierasController', function GestionEntidade
 		    }
 
 		    // Validar campo vacío
-		    if (Datos_EntidadFinanciera_StrDescripcion == '' || Datos_EntidadFinanciera_StrDescripcion == null || Datos_EntidadFinanciera_StrDescripcion > 50) {
+		    if (Datos_EntidadFinanciera_StrDescripcion == '' || Datos_EntidadFinanciera_StrDescripcion == null || Datos_EntidadFinanciera_StrDescripcion.length > 50) {
 		        $('#txtEntidadFinanciera_Descripcion').dxTextBox({}).dxValidator({
 		            validationGroup: ValidarGestionEntidadesFinancieras,
 		            //VERIFICAR LAS VALIDACIONES DEL CAMPO
