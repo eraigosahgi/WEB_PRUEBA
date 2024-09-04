@@ -151,6 +151,7 @@ namespace HGICtrlAdministrativo
                 }
 
                 objeto_retorno.StrVendedorExterno = objeto.StrVendedorExterno;
+                objeto_retorno.IntListaPrecio = objeto.IntListaPrecio;
 
                 objeto_retorno = this.Add(objeto_retorno);
 

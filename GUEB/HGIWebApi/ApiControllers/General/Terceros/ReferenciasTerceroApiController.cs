@@ -356,6 +356,7 @@ namespace HGIWebApi.ApiControllers
                 res.IntVinculado,
                 res.IntValorContrato,
                 res.StrVendedorExterno,
+                res.IntListaPrecio
             });
 
             return resultado;
@@ -390,6 +391,8 @@ namespace HGIWebApi.ApiControllers
                 res.IntVinculado,
                 res.IntValorContrato,
                 res.StrVendedorExterno,
+                res.IntListaPrecio
+
             };
 
             return resultado;

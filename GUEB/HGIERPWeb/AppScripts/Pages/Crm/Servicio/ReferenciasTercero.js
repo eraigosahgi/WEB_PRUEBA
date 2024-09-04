@@ -341,6 +341,11 @@ app.controller('ConsultaReferenciasTerceroController', function ConsultaReferenc
                     dataType: "date",
                 },
                 {
+                    caption: "Lista Precios",
+                    dataField: "IntListaPrecio",
+                    dataType: "number",
+                },
+                {
                     caption: 'Documento',
                     dataField: 'IntDocumento',
                     visible: false
@@ -427,6 +432,36 @@ app.controller('ConsultaReferenciasTerceroController', function ConsultaReferenc
 //Controlador de gestión de la ReferenciasTercero
 app.controller('GestionReferenciasTerceroController', function GestionReferenciasTerceroController($scope, $rootScope, $location, SrvComboTabla, SrvListaGenerica, SrvReferenciasTercero) {
 
+    const listaPreciosB = [{
+        ID : 0,
+        Descripcion: 'Ninguno',
+    }, {
+        ID : 1,
+        Descripcion: 'Precio 1',
+    }, {
+        ID : 2,
+        Descripcion: 'Precio 2',
+    }, {
+        ID : 3,
+        Descripcion: 'Precio 3',
+    }, {
+        ID : 4,
+        Descripcion: 'Precio 4',
+    }, {
+        ID : 5,
+        Descripcion: 'Precio 5',
+    }, {
+        ID : 6,
+        Descripcion: 'Precio 6',
+    }, {
+        ID : 7,
+        Descripcion: 'Precio 7',
+    }, {
+        ID : 8,
+        Descripcion: 'Precio 8',
+    }];
+
+
     var Datos_ReferenciasTercero_IntEmpresa,
         Datos_ReferenciasTercero_StrReferencia,
         Datos_ReferenciasTercero_StrTercero,
@@ -445,6 +480,7 @@ app.controller('GestionReferenciasTerceroController', function GestionReferencia
         Datos_ReferenciasTercero_IntVinculado,
         Datos_ReferenciasTercero_IntValorContrato,
         Datos_ReferenciasTercero_StrVendedorExterno,
+        Datos_ReferenciasTercero_IntListaPrecio,
 
 		Proceso = "Nuevo";
 
@@ -496,7 +532,7 @@ app.controller('GestionReferenciasTerceroController', function GestionReferencia
     });
 
     $('#txtReferenciasTercero_StrCodLic').dxTextBox({
-        tabIndex: codpermiso_ReferenciasTercero + '04',
+        tabIndex: codpermiso_ReferenciasTercero + '05',
         label: 'Código Licencia',
         accessKey: 'ReferenciasTercero_StrCodLic',
         onValueChanged: function (data) {
@@ -506,7 +542,7 @@ app.controller('GestionReferenciasTerceroController', function GestionReferencia
     });
 
     $('#txtReferenciasTercero_IntDocumento').dxNumberBox({
-        tabIndex: codpermiso_ReferenciasTercero + '05',
+        tabIndex: codpermiso_ReferenciasTercero + '06',
         label: 'Documento',
         accessKey: 'ReferenciasTercero_IntDocumento',
         onValueChanged: function (data) {
@@ -517,7 +553,7 @@ app.controller('GestionReferenciasTerceroController', function GestionReferencia
 
     CargarListaLookup("api/Referencias/ObtenerLista?valida_permiso=false", "txtReferenciasTercero_StrReferencia", "Referencias", "StrIdReferencia", "StrDescripcion", codpermiso_ReferenciasTercero);
     $('#txtReferenciasTercero_StrReferencia').dxLookup({
-        tabIndex: codpermiso_ReferenciasTercero + '06',
+        tabIndex: codpermiso_ReferenciasTercero + '07',
         label: 'Referencia',
         accessKey: 'ReferenciasTercero_StrReferencia',
         dropDownOptions: {
@@ -558,7 +594,7 @@ app.controller('GestionReferenciasTerceroController', function GestionReferencia
 
     CargarListaLookup("api/Productos/Obtener?valida_permiso=false", "txtReferenciasTercero_StrProducto", "Productos", "StrIdProducto", "StrDescripcion", codpermiso_ReferenciasTercero);
     $('#txtReferenciasTercero_StrProducto').dxLookup({
-        tabIndex: codpermiso_ReferenciasTercero + '07',
+        tabIndex: codpermiso_ReferenciasTercero + '08',
         label: 'Producto',
         accessKey: 'ReferenciasTercero_StrProducto',
         dropDownOptions: {
@@ -599,7 +635,7 @@ app.controller('GestionReferenciasTerceroController', function GestionReferencia
 
     CargarListaLookup("api/Vendedores/ObtenerListaActivos", "txtReferenciasTercero_StrVendedor", "Vendedores", "StrIdVendedor", "StrNombre", codpermiso_ReferenciasTercero);
     $('#txtReferenciasTercero_StrVendedor').dxLookup({
-        tabIndex: codpermiso_ReferenciasTercero + '08',
+        tabIndex: codpermiso_ReferenciasTercero + '09',
         label: 'Vendedor',
         accessKey: 'ReferenciasTercero_StrVendedor',
         dropDownOptions: {
@@ -640,7 +676,7 @@ app.controller('GestionReferenciasTerceroController', function GestionReferencia
 
     CargarListaLookup("api/Terceros/Obtener?valida_permiso=false", "txtReferenciasTercero_StrVendedorExterno", "Terceros", "StrIdTercero", "StrNombre", codpermiso_ReferenciasTercero);
     $('#txtReferenciasTercero_StrVendedorExterno').dxLookup({
-        tabIndex: codpermiso_ReferenciasTercero + '09',
+        tabIndex: codpermiso_ReferenciasTercero + '10',
         label: 'Vendedor Externo',
         accessKey: 'ReferenciasTercero_StrVendedorExterno',
         dropDownOptions: {
@@ -679,8 +715,51 @@ app.controller('GestionReferenciasTerceroController', function GestionReferencia
         ]
     });
 
+    $('#txtReferenciasTercero_IntListaPrecio').dxLookup({
+        dropDownOptions: {
+            showTitle: false,
+            hideOnOutsideClick: true,
+        },
+        items: listaPreciosB,
+        placeholder: '[Vacío]',
+        valueExpr: 'ID',
+        displayExpr: 'Descripcion',
+        tabIndex: codpermiso_ReferenciasTercero + '14',
+        label: "Lista de Precios",
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_ReferenciasTercero_IntListaPrecio = data.value;
+
+            // Validar campo vacío
+            if (Datos_ReferenciasTercero_IntListaPrecio == '' || Datos_ReferenciasTercero_IntListaPrecio == null) {
+                $('#txtReferenciasTercero_IntListaPrecio').dxLookup({}).dxValidator({
+                    validationGroup: ValidarGestionReferenciasTercero,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Lista precios requerido(a)'
+                    },
+                    ]
+                });
+            }
+        },
+        onClosed: function (re) {
+            var index = Number($("#txtReferenciasTercero_IntListaPrecio").dxLookup("instance").option().tabIndex);
+            envia_foco_al_siguiente_campo(index)
+        }
+    }).dxValidator({
+        validationGroup: ValidarGestionReferenciasTercero,
+        validationRules: [
+        {
+            type: 'required',
+            message: 'Lista precios requerido(a)'
+        },
+        ]
+    });
+
     $('#txtReferenciasTercero_IntCantidad').dxNumberBox({
-        tabIndex: codpermiso_ReferenciasTercero + '10',
+        tabIndex: codpermiso_ReferenciasTercero + '11',
         label: 'Cantidad',
         accessKey: 'ReferenciasTercero_IntCantidad',
         min: 0,
@@ -691,7 +770,7 @@ app.controller('GestionReferenciasTerceroController', function GestionReferencia
     });
 
     $('#txtReferenciasTercero_IntPorcentaje').dxNumberBox({
-        tabIndex: codpermiso_ReferenciasTercero + '11',
+        tabIndex: codpermiso_ReferenciasTercero + '12',
         label: 'Porcentaje',
         accessKey: 'ReferenciasTercero_IntPorcentaje',
         min: 0,
@@ -706,7 +785,7 @@ app.controller('GestionReferenciasTerceroController', function GestionReferencia
     });
 
     $('#txtReferenciasTercero_IntMes').dxNumberBox({
-        tabIndex: codpermiso_ReferenciasTercero + '12',
+        tabIndex: codpermiso_ReferenciasTercero + '13',
         label: 'Meses',
         min: 0,
         accessKey: 'ReferenciasTercero_IntMes',
@@ -717,7 +796,7 @@ app.controller('GestionReferenciasTerceroController', function GestionReferencia
     });
 
     $('#txtReferenciasTercero_IntRenovacion').dxCheckBox({
-        tabIndex: codpermiso_ReferenciasTercero + '13',
+        tabIndex: codpermiso_ReferenciasTercero + '04',
         accessKey: 'ReferenciasTercero_IntRenovacion',
         text: "Renovación",
         value: false,
@@ -728,32 +807,104 @@ app.controller('GestionReferenciasTerceroController', function GestionReferencia
     });
 
     $('#txtReferenciasTercero_DatFechaI').dxDateBox({
-        tabIndex: codpermiso_ReferenciasTercero + '14',
+        tabIndex: codpermiso_ReferenciasTercero + '15',
         label: 'Inicia',
         accessKey: 'ReferenciasTercero_DatFechaI',
         dataType: "date",
         displayFormat: "yyyy-MM-dd",
+        useMaskBehavior: true,
         onValueChanged: function (data) {
             // Obtener valor campo
             Datos_ReferenciasTercero_DatFechaI = data.value;
+
+            // Validar campo vacío
+            if (Datos_ReferenciasTercero_DatFechaI == '' || Datos_ReferenciasTercero_DatFechaI == null) {
+                $('#txtReferenciasTercero_DatFechaI').dxDateBox({}).dxValidator({
+                    validationGroup: ValidarGestionReferenciasTercero,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Fecha Inicial requerido(a)'
+                    },
+                    ]
+                });
+            }
         },
+        onKeyDown: function (e) {
+            if (e.event.key === "Enter") {
+                const dateBox = e.component;
+                const inputElement = e.event.target;
+                const caretPosition = inputElement.selectionStart;
+                var index = Number($("#txtReferenciasTercero_DatFechaI").dxDateBox("instance").option().tabIndex);
+
+                if (caretPosition == 10 || caretPosition == 8) {
+                    envia_foco_al_siguiente_campo(index)
+                    e.event.preventDefault();
+                }
+            }
+        }
+    }).dxValidator({
+        validationGroup: ValidarGestionReferenciasTercero,
+        validationRules: [
+        {
+            type: 'required',
+            message: 'Fecha Inicial requerido(a)'
+        },
+        ]
     });
 
     $('#txtReferenciasTercero_DatFechaF').dxDateBox({
-        tabIndex: codpermiso_ReferenciasTercero + '15',
+        tabIndex: codpermiso_ReferenciasTercero + '16',
         label: 'Termina',
         accessKey: 'ReferenciasTercero_DatFechaF',
         dataType: "date",
         displayFormat: "yyyy-MM-dd",
+        useMaskBehavior: true,
         onValueChanged: function (data) {
             // Obtener valor campo
             Datos_ReferenciasTercero_DatFechaF = data.value;
+
+            // Validar campo vacío
+            if (Datos_ReferenciasTercero_DatFechaF == '' || Datos_ReferenciasTercero_DatFechaF == null) {
+                $('#txtReferenciasTercero_DatFechaF').dxDateBox({}).dxValidator({
+                    validationGroup: ValidarGestionReferenciasTercero,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Fecha Final requerido(a)'
+                    },
+                    ]
+                });
+            }
         },
+        onKeyDown: function (e) {
+            if (e.event.key === "Enter") {
+                const dateBox = e.component;
+                const inputElement = e.event.target;
+                const caretPosition = inputElement.selectionStart;
+                var index = Number($("#txtReferenciasTercero_DatFechaF").dxDateBox("instance").option().tabIndex);
+
+                if (caretPosition == 10 || caretPosition == 8) {
+                    envia_foco_al_siguiente_campo(index)
+                    e.event.preventDefault();
+                }
+            }
+        }
+    }).dxValidator({
+        validationGroup: ValidarGestionReferenciasTercero,
+        validationRules: [
+        {
+            type: 'required',
+            message: 'Fecha Final requerido(a)'
+        },
+        ]
     });
 
 
     $('#txtReferenciasTercero_StrComentario').dxTextArea({
-        tabIndex: codpermiso_ReferenciasTercero + '16',
+        tabIndex: codpermiso_ReferenciasTercero + '17',
         label: 'Observaciones',
         accessKey: 'ReferenciasTercero_StrComentario',
         height: 70,
@@ -790,7 +941,7 @@ app.controller('GestionReferenciasTerceroController', function GestionReferencia
 
     // Botón Guardar
     $("#BtnGuardarReferenciasTercero").dxButton({
-        tabIndex: codpermiso_ReferenciasTercero + '17',
+        tabIndex: codpermiso_ReferenciasTercero + '18',
         icon: 'save',
         text: "Guardar",
         type: "default",
@@ -867,6 +1018,49 @@ app.controller('GestionReferenciasTerceroController', function GestionReferencia
                 });
             }
 
+
+            // Validar campo vacío
+            if (Datos_ReferenciasTercero_IntListaPrecio == '' || Datos_ReferenciasTercero_IntListaPrecio == null) {
+                $('#txtReferenciasTercero_IntListaPrecio').dxLookup({ }).dxValidator({
+                    validationGroup: ValidarGestionReferenciasTercero,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Lista Precios requerido(a)'
+                    },
+                    ]
+                });
+            }
+
+            // Validar campo vacío
+            if (Datos_ReferenciasTercero_DatFechaI == '' || Datos_ReferenciasTercero_DatFechaI == null) {
+                $('#txtReferenciasTercero_DatFechaI').dxDateBox({}).dxValidator({
+                    validationGroup: ValidarGestionReferenciasTercero,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Fecha Inicial requerido(a)'
+                    },
+                    ]
+                });
+            }
+
+            // Validar campo vacío
+            if (Datos_ReferenciasTercero_DatFechaF == '' || Datos_ReferenciasTercero_DatFechaF == null) {
+                $('#txtReferenciasTercero_DatFechaF').dxDateBox({}).dxValidator({
+                    validationGroup: ValidarGestionReferenciasTercero,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Fecha Final requerido(a)'
+                    },
+                    ]
+                });
+            }
+            
             // Validar longitud de campo
             if (Datos_ReferenciasTercero_StrComentario != null) {
                 if (Datos_ReferenciasTercero_StrComentario.length > 50) {
@@ -915,6 +1109,7 @@ app.controller('GestionReferenciasTerceroController', function GestionReferencia
                 IntVinculado: Datos_ReferenciasTercero_IntVinculado,
                 IntValorContrato: Datos_ReferenciasTercero_IntValorContrato,
                 StrVendedorExterno: Datos_ReferenciasTercero_StrVendedorExterno,
+                IntListaPrecio: Datos_ReferenciasTercero_IntListaPrecio
 
             });
 
@@ -939,7 +1134,8 @@ app.controller('GestionReferenciasTerceroController', function GestionReferencia
                     IntVinculado: data.IntVinculado,
                     IntValorContrato: data.IntValorContrato,
                     StrVendedorExterno: data.StrVendedorExterno,
-
+                    IntListaPrecio: data.IntListaPrecio,
+                    IdSeguridad: data.IdSeguridad
                 }];
 
                 CodigoReferenciasTerceroGlobal = data.IdSeguridad;
@@ -949,7 +1145,9 @@ app.controller('GestionReferenciasTerceroController', function GestionReferencia
                 //$("#gridReferenciasTercero").dxDataGrid("instance").focus();
 
                 ReferenciasTerceroIrAConsulta();
-                LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+                //LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+                DevExpress.ui.notify("Registro almacenado con éxito", 'success', 3000);
+
             }
 			, function (response) {
 			    $('#ReferenciasTercero_IdSeguridad').focus();
@@ -979,6 +1177,7 @@ app.controller('GestionReferenciasTerceroController', function GestionReferencia
                 IntVinculado: Datos_ReferenciasTercero_IntVinculado,
                 IntValorContrato: Datos_ReferenciasTercero_IntValorContrato,
                 StrVendedorExterno: Datos_ReferenciasTercero_StrVendedorExterno,
+                IntListaPrecio: Datos_ReferenciasTercero_IntListaPrecio,
                 IdSeguridad: CodigoReferenciasTerceroGlobal
             });
 
@@ -1005,7 +1204,10 @@ app.controller('GestionReferenciasTerceroController', function GestionReferencia
                     IntVinculado: data.IntVinculado,
                     IntValorContrato: data.IntValorContrato,
                     StrVendedorExterno: data.StrVendedorExterno,
+                    IntListaPrecio: data.IntListaPrecio,
                 };
+
+                CodigoReferenciasTerceroGlobal = data.IdSeguridad;
 
                 //Si solo cambio datos de la ReferenciasTercero, entonces solo hacemos update
                 AlmacenReferenciasTercero.push([{
@@ -1014,12 +1216,12 @@ app.controller('GestionReferenciasTerceroController', function GestionReferencia
                     data: ReferenciasTerceroActualizada
                 }]);
 
-                CodigoReferenciasTerceroGlobal = data.IdSeguridad;
                 limpiarReferenciasTercero();
                 FocoRegistro(data.IdSeguridad);
                 //$("#gridReferenciasTercero").dxDataGrid("instance").refresh();
                 //$("#gridReferenciasTercero").dxDataGrid("instance").focus();
-                LoadSwalBasic('success', 'Notificación', 'Registro actualizado correctamente.', 'btn btn-success', 'Aceptar');
+                //LoadSwalBasic('success', 'Notificación', 'Registro actualizado correctamente.', 'btn btn-success', 'Aceptar');
+                DevExpress.ui.notify("Registro actualizado con éxito", 'success', 3000);
 
                 ReferenciasTerceroIrAConsulta();
             }, function (response) {
@@ -1068,6 +1270,7 @@ app.controller('GestionReferenciasTerceroController', function GestionReferencia
         Set_ReferenciasTercero_IntVinculado(data.IntVinculado, true);
         Set_ReferenciasTercero_IntValorContrato(data.IntValorContrato, true);
         Set_ReferenciasTercero_StrVendedorExterno(data.StrVendedorExterno, false);
+        Set_ReferenciasTercero_IntListaPrecio(data.IntListaPrecio, false);
 
 
         Proceso = "Editar";
@@ -1097,7 +1300,7 @@ app.controller('GestionReferenciasTerceroController', function GestionReferencia
         Set_ReferenciasTercero_IntVinculado('', false);
         Set_ReferenciasTercero_IntValorContrato('', false);
         Set_ReferenciasTercero_StrVendedorExterno('', false);
-
+        Set_ReferenciasTercero_IntListaPrecio('', false);
 
         Proceso = "Nuevo";
         $('.validation-summary-errors').remove();
@@ -1200,6 +1403,10 @@ function Set_ReferenciasTercero_IntValorContrato(IntValorContrato_ReferenciasTer
 
 function Set_ReferenciasTercero_StrVendedorExterno(StrVendedorExterno_ReferenciasTercero, deshabilitado) {
     $('#txtReferenciasTercero_StrVendedorExterno').dxLookup({ value: StrVendedorExterno_ReferenciasTercero, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+}
+
+function Set_ReferenciasTercero_IntListaPrecio(IntListaPrecio_ReferenciasTercero, deshabilitado) {
+    $('#txtReferenciasTercero_IntListaPrecio').dxLookup({ value: IntListaPrecio_ReferenciasTercero, disabled: deshabilitado }).dxValidator({ validationRules: []});
 }
 
 
