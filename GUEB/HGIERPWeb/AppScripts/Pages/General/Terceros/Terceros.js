@@ -29,6 +29,16 @@ Datos_Tercero_PNombre = "",
 Datos_Tercero_SNombre = "",
 Datos_Tercero_NombreCom = "",
 Datos_Tercero_Dv,
+Datos_Tercero_TipoIden,
+Datos_Tercero_TipoPersona,
+Datos_Tercero_TipoTercero,
+Datos_Tercero_Ciudad,
+Datos_Tercero_Sector,
+Datos_Tercero_Sucursal,
+Datos_Tercero_Barrio,
+Datos_Tercero_Vendedor,
+Datos_Tercero_Entidad,
+Datos_Tercero_CiudadBanco,
 Datos_Tercero_FechaIng,
 Datos_Tercero_Direccion,
 Datos_Tercero_StrTelefono,
@@ -46,7 +56,7 @@ Datos_Tercero_Resp35,
 Datos_Tercero_Dato1,
 Datos_Tercero_Observaciones,
 Datos_Tercero_Estado,
-Datos_Tercero_LineaNegocio = "";
+Datos_Tercero_LineaNegocio = "",
 Datos_Tercero_RetenedorIca = 0,
 Datos_Tercero_NoManejaBaseReteIva = 0,
 Datos_Tercero_NoManejaBaseReteFte = 0,
@@ -54,13 +64,17 @@ Datos_Tercero_ContratoEstabilidadJuridica = 0,
 Datos_Tercero_CodigoBanco = "",
 Datos_Tercero_Cuenta = "",
 Datos_Tercero_Direccion2 = "",
-Datos_Tercero_Tipo = "";
-Datos_Tercero_Descuento = 0;
-Datos_Tercero_DocumentoAuxiliar = 0;
-Datos_Tercero_LineaNegocio = "";
+Datos_Tercero_Tipo = "",
+Datos_Tercero_Descuento = 0,
+Datos_Tercero_DocumentoAuxiliar = 0,
+Datos_Tercero_CodigoPostalDIAN,
+Datos_Tercero_CausaRetiro,
+Datos_Tercero_RegimenVentas,
+Datos_Tercero_LineaNegocio = "",
 Datos_Tercero_IdSeguridad = "",
-txt_hgi_Tercero_FechaIng = new Date().toDateString();
-txt_hgi_txtTercero_FechaRe = new Date().toDateString();
+Datos_Tercero_Parametro1 = "",
+txt_hgi_Tercero_FechaIng = new Date().toDateString(),
+txt_hgi_txtTercero_FechaRe = null;
 
 
 var now = new Date().toDateString();
@@ -323,6 +337,8 @@ var txt_hgi_Tercero_FechaIng = new Date().toDateString();
 
 app.controller('GestionTercerosController', function GestionTercerosController($scope, $rootScope, $location, SrvTerceros, SrvContactos, SrvComboTabla, SrvListaGenerica, SrvDatosFijos, SrvSectores, SrvTiposTerceros, SrvSucursales, SrvBarrios, SrvVendedores, SrvEntidadesFinancieras, SrvCiudades, SrvCausas, SrvTerParametro1, SrvParametrosGenerales) {
 
+    var Valores_Defecto = JSON.parse(sessionStorage.getItem("Valores_Defecto"));
+
     $("#summary_Terceros").dxValidationSummary({
         validationGroup: GrupoValidarTerceroGestion
     });
@@ -337,9 +353,17 @@ app.controller('GestionTercerosController', function GestionTercerosController($
         switch (edicion) {
             case -1: //Happgi Factura	
 
-                Campo_Requerido_TipoTercero("");
-                Actualiza_TabIndex_TipoTercero(-1);
-                Actualiza_TabIndex_RegimenVentasTercero(codpermiso_Terceros + 21);
+                $("#txtTercero_TipoTercero").dxLookup({ tabIndex: -1 }).dxValidator({ validationRules: [] });
+                $("#txtTercero_Sector").dxLookup({ tabIndex: -1 }).dxValidator({ validationRules: [] });
+                $("#txtTercero_Sucursal").dxLookup({ tabIndex: -1 }).dxValidator({ validationRules: [] });
+                $("#txtTercero_Barrio").dxLookup({ tabIndex: -1 }).dxValidator({ validationRules: [] });
+                $("#txtTercero_Vendedor").dxLookup({ tabIndex: -1 }).dxValidator({ validationRules: [] });
+                $("#txtTercero_Entidad").dxLookup({ tabIndex: -1 }).dxValidator({ validationRules: [] });
+                $("#txtTercero_CiudadBanco").dxLookup({ tabIndex: -1 }).dxValidator({ validationRules: [] });
+                $("#txtTercero_CausaRetiro").dxLookup({ tabIndex: -1 }).dxValidator({ validationRules: [] });
+
+
+                $("#txtTercero_Regimen_Ventas").dxLookup({ tabIndex: codpermiso_Terceros + 21 });
                 $("#txtTercero_Resp05").dxCheckBox({ tabIndex: codpermiso_Terceros + 22 });
                 $("#txtTercero_Resp07").dxCheckBox({ tabIndex: codpermiso_Terceros + 23 });
                 $("#txtTercero_Resp09").dxCheckBox({ tabIndex: codpermiso_Terceros + 24 });
@@ -354,25 +378,24 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 
             case 1://Happgi Plus
                 setTimeout(function () {
-
-                    CargarTipoTercero(codpermiso_Terceros + 17);
-                    Actualiza_TabIndex_Ciudad(codpermiso_Terceros + 18);
-                    CargarSector(codpermiso_Terceros + 19);
-                    CargarSucursal(codpermiso_Terceros + 20);
-                    CargarBarrio(codpermiso_Terceros + 21);
-                    CargarVendedor(codpermiso_Terceros + 22);
+                    $("#txtTercero_TipoTercero").dxLookup({ tabIndex: codpermiso_Terceros + 17 });
+                    $("#txtTercero_Ciudad").dxLookup({ tabIndex: codpermiso_Terceros + 18 });
+                    $("#txtTercero_Sector").dxLookup({ tabIndex: codpermiso_Terceros + 19 });
+                    $("#txtTercero_Sucursal").dxLookup({ tabIndex: codpermiso_Terceros + 20 });
+                    $("#txtTercero_Barrio").dxLookup({ tabIndex: codpermiso_Terceros + 21 });
+                    $("#txtTercero_Vendedor").dxLookup({ tabIndex: codpermiso_Terceros + 22 });
                     $("#txtTercero_Cuenta").dxTextBox({ tabIndex: codpermiso_Terceros + 23 });
-                    $("#txtTipo").dxSelectBox({ tabIndex: codpermiso_Terceros + 24 });
-                    CargarEntidad(codpermiso_Terceros + 25);
-                    CargarCiudadBanco(codpermiso_Terceros + 26);
+                    $("#txtTipo").dxLookup({ tabIndex: codpermiso_Terceros + 24 });
+                    $("#txtTercero_Entidad").dxLookup({ tabIndex: codpermiso_Terceros + 25 });
+                    $("#txtTercero_CiudadBanco").dxLookup({ tabIndex: codpermiso_Terceros + 26 });
                     $("#txtTercero_CodigoBanco").dxTextBox({ tabIndex: codpermiso_Terceros + 27 });
                     $("#txtTercero_LineaNegocio").dxTextBox({ tabIndex: codpermiso_Terceros + 28 });
                     //$("#txtTercero_Descuento").dxNumberBox({ tabIndex: 29 });
                     //$("#txtTercero_DocumentoAuxiliar").dxNumberBox({ tabIndex: 30 });
-                    CargarPostalCodigoDIAN(codpermiso_Terceros + 29);
+                    $("#txtTercero_CodigoPostalDIAN").dxLookup({ tabIndex: codpermiso_Terceros + 29 });
                     $("#txtTercero_Direccion2").dxTextBox({ tabIndex: codpermiso_Terceros + 30 });
                     $("#txtTercero_Estado").dxLookup({ tabIndex: codpermiso_Terceros + 31 });
-                    CargarCausaRetiro(codpermiso_Terceros + 32);
+                    $("#txtTercero_CausaRetiro").dxLookup({ tabIndex: codpermiso_Terceros + 32 });
                     $("#txtTercero_FechaRetiro").dxDateBox({ tabIndex: codpermiso_Terceros + 33 });
                     //$("#txtTercero_Marcado").dxCheckBox({ tabIndex: 34 });
                     //$("#txtTercero_ActualizaNombre").dxCheckBox({ tabIndex: 35 });
@@ -380,7 +403,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                     //$("#txtTercero_EmailHabeasData").dxCheckBox({ tabIndex: 37 });
                     //$("#txtTercero_TelefonoHabeasData").dxCheckBox({ tabIndex: 38 });
                     //$("#txtTercero_DireccionHabeasData").dxCheckBox({ tabIndex: 39 });
-                    Actualiza_TabIndex_RegimenVentasTercero(codpermiso_Terceros + 34);
+                    $("#txtTercero_Regimen_Ventas").dxLookup({ tabIndex: codpermiso_Terceros + 34 });
                     //$("#txtTercero_Regimen_Fiscal").dxSelectBox({ tabIndex: 41 });
                     $("#txtTercero_Resp05").dxCheckBox({ tabIndex: codpermiso_Terceros + 35 });
                     $("#txtTercero_Resp07").dxCheckBox({ tabIndex: codpermiso_Terceros + 36 });
@@ -393,45 +416,29 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                     $("#txtTercero_NoManejaBaseReteFte").dxCheckBox({ tabIndex: codpermiso_Terceros + 43 });
                     $("#txtTercero_ContratoEstabilidadJuridica").dxCheckBox({ tabIndex: codpermiso_Terceros + 44 });
                     $("#txtTercero_Actividad_Economica").dxLookup({ tabIndex: codpermiso_Terceros + 45 });
-
-                    // Validar que hace...
-                    //$('#ActividadEconomica').keydown(function (data) {
-                    //	if (data.keyCode == 13 || data.keyCode == 113) {
-                    //		CambiarTabTerceros("Parametros");
-                    //		setTimeout(function (e) {
-                    //			$("#TxtTerceros_Observaciones").focus();
-                    //		}, 400);
-
-                    //	}
-                    //});
-
                     $("#TxtTerceros_Observaciones").dxTextArea({ tabIndex: codpermiso_Terceros + 46 });
-                    //CargarParametro1(48);
                     $("#BtnGuardarTercero").dxButton({ tabIndex: codpermiso_Terceros + 47 });
                 }, 500);
                 break;
             case 3:
-                //CargarParametro1(21);
-
-
-                CargarTipoTercero(codpermiso_Terceros + 17);
-                Actualiza_TabIndex_Ciudad(codpermiso_Terceros + 18);
-                CargarSector(codpermiso_Terceros + 19);
-                CargarSucursal(codpermiso_Terceros + 20);
-                CargarBarrio(codpermiso_Terceros + 21);
-                CargarVendedor(codpermiso_Terceros + 22);
+                $("#txtTercero_TipoTercero").dxLookup({ tabIndex: codpermiso_Terceros + 17 });
+                $("#txtTercero_Ciudad").dxLookup({ tabIndex: codpermiso_Terceros + 18 });
+                $("#txtTercero_Sector").dxLookup({ tabIndex: codpermiso_Terceros + 19 });
+                $("#txtTercero_Sucursal").dxLookup({ tabIndex: codpermiso_Terceros + 20 });
+                $("#txtTercero_Barrio").dxLookup({ tabIndex: codpermiso_Terceros + 21 });
+                $("#txtTercero_Vendedor").dxLookup({ tabIndex: codpermiso_Terceros + 22 });
                 $("#txtTercero_Cuenta").dxTextBox({ tabIndex: codpermiso_Terceros + 23 });
-                $("#txtTipo").dxSelectBox({ tabIndex: codpermiso_Terceros + 24 });
-                CargarEntidad(codpermiso_Terceros + 25);
-                CargarCiudadBanco(codpermiso_Terceros + 26);
+                $("#txtTipo").dxLookup({ tabIndex: codpermiso_Terceros + 24 });
+                $("#txtTercero_Entidad").dxLookup({ tabIndex: codpermiso_Terceros + 25 });
+                $("#txtTercero_CiudadBanco").dxLookup({ tabIndex: codpermiso_Terceros + 26 });
                 $("#txtTercero_CodigoBanco").dxTextBox({ tabIndex: codpermiso_Terceros + 27 });
                 $("#txtTercero_LineaNegocio").dxTextBox({ tabIndex: codpermiso_Terceros + 28 });
                 $("#txtTercero_Descuento").dxNumberBox({ tabIndex: codpermiso_Terceros + 29 });
                 $("#txtTercero_DocumentoAuxiliar").dxNumberBox({ tabIndex: codpermiso_Terceros + 30 });
-                CargarPostalCodigoDIAN(codpermiso_Terceros + 31);
+                $("#txtTercero_CodigoPostalDIAN").dxLookup({ tabIndex: codpermiso_Terceros + 31 });
                 $("#txtTercero_Direccion2").dxTextBox({ tabIndex: codpermiso_Terceros + 32 });
                 $("#txtTercero_Estado").dxLookup({ tabIndex: codpermiso_Terceros + 33 });
-                CargarCausaRetiro(codpermiso_Terceros + 34);
+                $("#txtTercero_CausaRetiro").dxLookup({ tabIndex: codpermiso_Terceros + 34 });
                 $("#txtTercero_FechaRetiro").dxDateBox({ tabIndex: codpermiso_Terceros + 35 });
                 //$("#txtTercero_Marcado").dxCheckBox({ tabIndex: 34 });
                 //$("#txtTercero_ActualizaNombre").dxCheckBox({ tabIndex: 35 });
@@ -439,7 +446,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                 //$("#txtTercero_EmailHabeasData").dxCheckBox({ tabIndex: 37 });
                 //$("#txtTercero_TelefonoHabeasData").dxCheckBox({ tabIndex: 38 });
                 //$("#txtTercero_DireccionHabeasData").dxCheckBox({ tabIndex: 39 });
-                Actualiza_TabIndex_RegimenVentasTercero(codpermiso_Terceros + 36);
+                $("#txtTercero_Regimen_Ventas").dxLookup({ tabIndex: codpermiso_Terceros + 36 });
                 //$("#txtTercero_Regimen_Fiscal").dxSelectBox({ tabIndex: 41 });
                 $("#txtTercero_Resp05").dxCheckBox({ tabIndex: codpermiso_Terceros + 37 });
                 $("#txtTercero_Resp07").dxCheckBox({ tabIndex: codpermiso_Terceros + 38 });
@@ -453,76 +460,24 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                 $("#txtTercero_ContratoEstabilidadJuridica").dxCheckBox({ tabIndex: codpermiso_Terceros + 46 });
                 $("#txtTercero_Actividad_Economica").dxLookup({ tabIndex: codpermiso_Terceros + 47 });
                 $("#TxtTerceros_Observaciones").dxTextArea({ tabIndex: codpermiso_Terceros + 48 });
-                CargarParametro1(codpermiso_Terceros + 49);
+                $("#txtTercero_Parametro1").dxLookup({ tabIndex: codpermiso_Terceros + 49 });
                 $("#TxtTerceros_Dato1").dxTextBox({ tabIndex: codpermiso_Terceros + 50 });
                 $("#BtnGuardarTercero").dxButton({ tabIndex: codpermiso_Terceros + 51 });
             default:
         }
 
-
-        //Funciones de Carga de maestros 
-        //Sector
-        function CargarSector(index) {
-            Campo_Requerido_Sector("GrupoValidarTerceroGestion");
-            Actualiza_TabIndex_Sector(index);
-        }
-        //TipoTercero
-        function CargarTipoTercero(index) {
-            Campo_Requerido_TipoTercero("GrupoValidarTerceroGestion");
-            Actualiza_TabIndex_TipoTercero(index);
-        }
-        //Sucursal
-        function CargarSucursal(index) {
-            Campo_Requerido_Sucursal("GrupoValidarTerceroGestion");
-            Actualiza_TabIndex_Sucursal(index);
-        }
-        //Barrio
-        function CargarBarrio(index) {
-            Campo_Requerido_Barrio("GrupoValidarTerceroGestion");
-            Actualiza_TabIndex_Barrio(index);
-        }
-        //Vendedor
-        function CargarVendedor(index) {
-            Campo_Requerido_Vendedor("GrupoValidarTerceroGestion");
-            Actualiza_TabIndex_Vendedor(index);
-        }
-        //CargarCiudadBanco
-        function CargarCiudadBanco(index) {
-            Campo_Requerido_CiudadBanco("GrupoValidarTerceroGestion");
-            Actualiza_TabIndex_CiudadBanco(index);
-        }
-        //Entidad Financiera
-        function CargarEntidad(index) {
-            Campo_Requerido_EntidadFinanciera("GrupoValidarTerceroGestion");
-            Actualiza_TabIndex_EntidadFinanciera(index);
-        }
-
-        //Causa Codigo Postal DIAN
-        function CargarPostalCodigoDIAN(index) {
-
-            Actualiza_TabIndex_PostalCodigoDIAN(index);
-        }
-        //Causa Retiro
-        function CargarCausaRetiro(index) {
-            Campo_Requerido_CausaRetiro("GrupoValidarTerceroGestion");
-            Actualiza_TabIndex_CausaRetiro(index);
-        }
-        //Parametro 1
-        function CargarParametro1(index) {
-            Campo_Requerido_Parametro1("GrupoValidarTerceroGestion");
-            Actualiza_TabIndex_Parametro1(index);
-        }
     }
 
     //***********************************************
     // Identificación
     $("#txtTercero_Id").dxTextBox({
+        label: "Identificación",
         tabIndex: codpermiso_Terceros + 1,
         name: "controltxtTercero_Id",
         onValueChanged: function (data) {
             Datos_Tercero_Codigo = data.value;
 
-            if (Datos_Tercero_Codigo != "" && Datos_Tercero_Codigo != undefined && Datos_Tercero_PApellido.length >= 6 && Datos_Tercero_PApellido.length <= 50) {
+            if (Datos_Tercero_Codigo != "" && Datos_Tercero_Codigo != undefined && Datos_Tercero_Codigo.length >= 6 && Datos_Tercero_Codigo.length <= 50) {
                 CalcularDV();
             } else {
                 // Validar campo vacío
@@ -551,27 +506,11 @@ app.controller('GestionTercerosController', function GestionTercerosController($
         //}
     }).dxValidator({
         validationGroup: GrupoValidarTerceroGestion,
-        validationRules: [{
-            type: "required",
-            message: "La Identificación es requerida."
-        },
-			//{
-			////Valida que el campo solo contenga números
-			//type: "pattern",
-			//pattern: "^[0-9]+$",
-			//message: "El código no debe contener letras ni caracteres especiales."
-			//}, 
-		{
-		    type: "stringLength",
-		    max: 50,
-		    min: 6,
-		    message: "El número de identificación no puede ser mayor a 50 digitos ni menor a 6"
-		}]
     });
 
     // Digito de verificación
     $("#txtTercero_Dv").dxTextBox({
-        //tabIndex: 1,
+        label: "Dígito Verificación",
         disabled: true,
         name: "controltxtTercero_Dv",
         onValueChanged: function (data) {
@@ -581,7 +520,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 
     // Nombre
     $("#txtTercero_Nombre").dxTextBox({
-        //tabIndex: 2,
+        label: "Nombre",
         disabled: true,
         name: "controltxtTercero_Nombre",
         onValueChanged: function (data) {
@@ -590,40 +529,71 @@ app.controller('GestionTercerosController', function GestionTercerosController($
     });
 
     // Tipo de identificación
-    SrvListaGenerica.ObtenerFiltro({
-        Titulo: 'Tipo de identificación',
-        Nombre: 'TipoIdTercero',
-        urlapi: 'api/DatosFijos/TipoIdentificacionNew/',
-        ValidarVacio: true,
-        index: codpermiso_Terceros + 2,
-        LargoCodigo: 3,
-        LargoTexto: 9,
-        Campo_Codigo: "Codigo",
-        Campo_Descripcion: "Descripcion",
-        Grupo_Validacion: GrupoValidarTerceroGestion,
-    }).then(function (Datos) {
-        $scope.txtTercero_Tipo_Id = Datos;
+    CargarListaLookup("api/DatosFijos/TipoIdentificacionNew/", "txtTercero_Tipo_Id", "Tipo de identificación", "Codigo", "Descripcion", codpermiso_Terceros + 2);
+    $("#txtTercero_Tipo_Id").dxLookup({
+        label: "Tipo de identificación",
+        placeholder: '',
+        dropDownOptions: {
+            hideOnOutsideClick: true,
+            showTitle: true,
+        },
+        onValueChanged: function (e) {
+            Datos_Tercero_TipoIden = e.value;
+
+            if (Datos_Tercero_TipoIden == '' || Datos_Tercero_TipoIden == null) {
+                $('#txtTercero_Tipo_Id').dxLookup({}).dxValidator({
+                    validationGroup: GrupoValidarTerceroGestion,
+                    validationRules: [{
+                        type: "required",
+                        message: "Tipo de identificación requerido."
+                    }]
+                });
+            }
+        },
+    }).dxValidator({
+        validationGroup: GrupoValidarTerceroGestion,
+        validationRules: [{
+            type: "required",
+            message: "Tipo de identificación requerido."
+        }]
     });
 
     // Tipo de Persona
-    SrvListaGenerica.ObtenerFiltro({
-        Titulo: 'Tipo de persona',
-        Nombre: 'TipoPersonaTercero',
-        urlapi: '/api/DatosFijos/TipoPersonaNew/',
-        ValidarVacio: true,
-        index: codpermiso_Terceros + 3,
-        LargoCodigo: 3,
-        LargoTexto: 9,
-        Campo_Codigo: "Codigo",
-        Campo_Descripcion: "Descripcion",
-        Grupo_Validacion: GrupoValidarTerceroGestion,
-        Nombre_Function: "TeclaEnterTerceroTipoPersona();",
-    }).then(function (Datos) {
-        $scope.txtTercero_Tipo_Persona = Datos;
+    CargarListaLookup("/api/DatosFijos/TipoPersonaNew/", "txtTercero_Tipo_Persona", "Tipo de persona", "Codigo", "Descripcion", codpermiso_Terceros + 3);
+    $("#txtTercero_Tipo_Persona").dxLookup({
+        label: "Tipo de persona",
+        placeholder: '',
+        dropDownOptions: {
+            hideOnOutsideClick: true,
+            showTitle: true,
+        },
+        onValueChanged: function (e) {
+            Datos_Tercero_TipoPersona = e.value;
+
+            TeclaEnterTerceroTipoPersona();
+
+            if (Datos_Tercero_TipoPersona == '' || Datos_Tercero_TipoPersona == null) {
+                $('#txtTercero_Tipo_Persona').dxLookup({}).dxValidator({
+                    validationGroup: GrupoValidarTerceroGestion,
+                    validationRules: [{
+                        type: "required",
+                        message: "Tipo de persona requerido."
+                    }]
+                });
+            }
+        },
+    }).dxValidator({
+        validationGroup: GrupoValidarTerceroGestion,
+        validationRules: [{
+            type: "required",
+            message: "Tipo de persona requerido."
+        }]
     });
+
 
     // Primer apellido
     $("#txtTercero_PApellido").dxTextBox({
+        label: "Primer apellido / Razón social",
         tabIndex: codpermiso_Terceros + 4,
         name: "controltxtTercero_Tercero_PApellido",
         onValueChanged: function (data) {
@@ -653,22 +623,11 @@ app.controller('GestionTercerosController', function GestionTercerosController($
         }
     }).dxValidator({
         validationGroup: GrupoValidarTerceroGestion,
-        validationRules: [{
-            type: "required",
-            message: "El primer Apellido es requerido."
-
-        },
-        {
-            type: "stringLength",
-            max: 150,
-            min: 0,
-            message: "El primer apellido no puede ser mayor a los 150 caracteres"
-
-        }]
     });
 
     // Segundo apellido
     $("#txtTercero_SApellido").dxTextBox({
+        label: "Segundo apellido",
         tabIndex: codpermiso_Terceros + 5,
         name: "controltxtTercero_Tercero_SApellido",
         onValueChanged: function (data) {
@@ -688,6 +647,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 
     // Primer nombre
     $("#txtTercero_PNombre").dxTextBox({
+        label: "Primer nombre",
         tabIndex: codpermiso_Terceros + 6,
         name: "controltxtTercero_Tercero_PNombre",
         onValueChanged: function (data) {
@@ -700,7 +660,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                     validationRules: [{
                         type: 'custom', validationCallback: function (options) {
                             var nombre = $('input:text[name=controltxtTercero_Tercero_PNombre]').val();
-                            if ((txt_hgi_TipoPersonaTercero == '1') && (nombre == '')) {
+                            if ((Datos_Tercero_TipoPersona == '1') && (nombre == '')) {
                                 options.rule.message = "El primer Nombre es requerido.";
                                 return false;
                             } else {
@@ -713,21 +673,11 @@ app.controller('GestionTercerosController', function GestionTercerosController($
         }
     }).dxValidator({
         validationGroup: GrupoValidarTerceroGestion,
-        validationRules: [{
-            type: 'custom', validationCallback: function (options) {
-                var nombre = $('input:text[name=controltxtTercero_Tercero_PNombre]').val();
-                if ((txt_hgi_TipoPersonaTercero == '1') && (nombre == '')) {
-                    options.rule.message = "El primer Nombre es requerido.";
-                    return false;
-                } else {
-                    return true;
-                }
-            }
-        }]
     });
 
     // Segundo nombre
     $("#txtTercero_SNombre").dxTextBox({
+        label: "Segundo nombre",
         tabIndex: codpermiso_Terceros + 7,
         name: "controltxtTercero_Tercero_SNombre",
         onValueChanged: function (data) {
@@ -746,6 +696,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 
     // Nombre comercial
     $("#txtTercero_NombreComercial").dxTextBox({
+        label: "Nombre comercial",
         tabIndex: codpermiso_Terceros + 8,
         name: "controltxtTercero_Tercero_NombreComercial",
         onValueChanged: function (data) {
@@ -761,21 +712,56 @@ app.controller('GestionTercerosController', function GestionTercerosController($
         }]
     });
 
+    let enterCount_fechaIng = 0;
+
     // Fecha de ingreso
     $("#txtTercero_FechaIng").dxDateBox({
+        label: "Fecha de ingreso",
         value: txt_hgi_Tercero_FechaIng,
         dataType: "date",
+        useMaskBehavior: true,
         value: now,
         accessKey: "txtTercero_FechaIng",
         displayFormat: "yyyy-MM-dd",
         tabIndex: codpermiso_Terceros + 9,
         onValueChanged: function (data) {
             txt_hgi_Tercero_FechaIng = new Date(data.value).toDateString();
+        },
+        onFocusIn: function (e) {
+            const inputElement = e.component._input().get(0);
+            if (inputElement) {
+                inputElement.setSelectionRange(0, 4);
+            }
+        },
+        onKeyDown: function (e) {
+            if (e.event.key === "Enter") {
+                const inputElement = e.event.target;
+                const startPosition = inputElement.selectionStart;
+                const endPosition = inputElement.selectionEnd;
+                var index = Number($("#txtTercero_FechaIng").dxDateBox("instance").option().tabIndex);
+
+                if (endPosition == 10 || startPosition == 8) {
+                    if (enterCount_fechaIng === 0) {
+                        enterCount_fechaIng++;
+                        e.event.preventDefault();
+                    } else if (enterCount_fechaIng === 1) {
+                        envia_foco_al_siguiente_campo(index);
+                        enterCount_fechaIng = 0;
+                        e.event.preventDefault();
+                    }
+                    else {
+                        enterCount_fechaIng = 0;
+                        e.event.stopPropagation();
+                        e.event.preventDefault();
+                    }
+                }
+            }
         }
     });
 
     // Dirección
     $("#txtTercero_Direccion").dxTextBox({
+        label: "Dirección",
         tabIndex: codpermiso_Terceros + 10,
         name: "controltxtTercero_Direccion",
         onValueChanged: function (data) {
@@ -793,8 +779,10 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 
     // Celular
     $("#txtTercero_Celular").dxNumberBox({
+        label: "Celular",
         tabIndex: codpermiso_Terceros + 11,
         name: "controltxtTercero_Celular",
+        min: 0,
         onValueChanged: function (data) {
             Datos_Tercero_Celular = data.value;
         }
@@ -810,6 +798,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 
     // Correo electrónico
     $("#txtTercero_Email").dxTextBox({
+        label: "Correo electrónico principal",
         tabIndex: codpermiso_Terceros + 12,
         name: "controltxtTercero_Email",
         onValueChanged: function (data) {
@@ -830,9 +819,11 @@ app.controller('GestionTercerosController', function GestionTercerosController($
     });
 
     // Teléfono
-    $("#txtTercero_Telefono").dxTextBox({
+    $("#txtTercero_Telefono").dxNumberBox({
+        label: "Teléfono",
         tabIndex: codpermiso_Terceros + 13,
         name: "controltxtTercero_Telefono",
+        min: 0,
         onValueChanged: function (data) {
             Datos_Tercero_StrTelefono = data.value;
         }
@@ -848,8 +839,10 @@ app.controller('GestionTercerosController', function GestionTercerosController($
     });
 
     // Fax
-    $("#txtTercero_Fax").dxTextBox({
+    $("#txtTercero_Fax").dxNumberBox({
+        label: "Fax",
         tabIndex: codpermiso_Terceros + 14,
+        min: 0,
         name: "controltxtTercero_Fax",
         onValueChanged: function (data) {
             Datos_Tercero_Fax = data.value;
@@ -867,6 +860,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 
     // Correo Facturación Electrónica
     $("#txtTercero_EmailFE").dxTextBox({
+        label: "Correo Facturación Electrónica",
         tabIndex: codpermiso_Terceros + 15,
         name: "controltxtTercero_EmailFE",
         onValueChanged: function (data) {
@@ -890,6 +884,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 
     // Sitio web
     $("#txtTercero_Web").dxTextBox({
+        label: "Sitio web",
         tabIndex: codpermiso_Terceros + 16,
         placeholder: "www.misitioweb.com",
         elementAttr: { title: "Ingrese la dirección de su sitio web. Por ejemplo: www.misitioweb.com" },
@@ -908,120 +903,202 @@ app.controller('GestionTercerosController', function GestionTercerosController($
     });
 
     // Tipo de tercero
-    SrvListaGenerica.ObtenerFiltro({
-        Titulo: 'Tipo de tercero',
-        Nombre: 'TipoTercero',
-        urlapi: '/api/TiposTerceros/ConsultarNew?valida_permiso=false',
-        ValidarVacio: true,
-        index: codpermiso_Terceros + 17,
-        LargoCodigo: 3,
-        LargoTexto: 9,
-        Campo_Codigo: "IntIdTipoTercero",
-        Campo_Descripcion: "StrDescripcion",
-        Grupo_Validacion: GrupoValidarTerceroGestion
-    }).then(function (Datos) {
-        $scope.txtTercero_TipoTercero = Datos;
+    CargarListaLookup("/api/TiposTerceros/ConsultarNew?valida_permiso=false", "txtTercero_TipoTercero", "Tipo de tercero", "IntIdTipoTercero", "StrDescripcion", codpermiso_Terceros + 17);
+    $("#txtTercero_TipoTercero").dxLookup({
+        label: "Tipo de tercero",
+        placeholder: '',
+        dropDownOptions: {
+            hideOnOutsideClick: true,
+            showTitle: true,
+        },
+        onValueChanged: function (e) {
+            Datos_Tercero_TipoTercero = e.value;
+
+            if (Datos_Tercero_TipoTercero == '' || Datos_Tercero_TipoTercero == null) {
+                $('#txtTercero_TipoTercero').dxLookup({}).dxValidator({
+                    validationGroup: GrupoValidarTerceroGestion,
+                    validationRules: [{
+                        type: "required",
+                        message: "Tipo de tercero requerido."
+                    }]
+                });
+            }
+        },
+    }).dxValidator({
+        validationGroup: GrupoValidarTerceroGestion,
+        validationRules: [{
+            type: "required",
+            message: "Tipo de tercero requerido."
+        }]
     });
 
     // Ciudad
-    SrvListaGenerica.ObtenerFiltro({
-        Titulo: 'Ciudad',
-        Nombre: 'Ciudad',
-        urlapi: '/api/Ciudades/ConsultarNew?valida_permiso=false',
-        ValidarVacio: true,
-        index: codpermiso_Terceros + 17,
-        LargoCodigo: 3,
-        LargoTexto: 9,
-        Campo_Codigo: "StrIdCiudad",
-        Campo_Descripcion: "StrDescripcion",
-        Grupo_Validacion: GrupoValidarTerceroGestion
-    }).then(function (Datos) {
-        $scope.txtTercero_Ciudad = Datos;
+    CargarListaLookup("/api/Ciudades/ConsultarNew?valida_permiso=false", "txtTercero_Ciudad", "Ciudad", "StrIdCiudad", "StrDescripcion", codpermiso_Terceros + 17);
+    $("#txtTercero_Ciudad").dxLookup({
+        label: "Ciudad",
+        placeholder: '',
+        dropDownOptions: {
+            hideOnOutsideClick: true,
+            showTitle: true,
+        },
+        onValueChanged: function (e) {
+            Datos_Tercero_Ciudad = e.value;
+
+            if (Datos_Tercero_Ciudad == '' || Datos_Tercero_Ciudad == null) {
+                $('#txtTercero_Ciudad').dxLookup({}).dxValidator({
+                    validationGroup: GrupoValidarTerceroGestion,
+                    validationRules: [{
+                        type: "required",
+                        message: "Ciudad es requerido."
+                    }]
+                });
+            }
+        },
+    }).dxValidator({
+        validationGroup: GrupoValidarTerceroGestion,
+        validationRules: [{
+            type: "required",
+            message: "Ciudad es requerido."
+        }]
     });
 
     //Códigos Postales DIAN
-    SrvListaGenerica.ObtenerFiltro({
-        Titulo: 'Códigos Postales DIAN',
-        Nombre: 'PostalCodigoDIAN',
-        urlapi: '/api/FEListasApi/ConsultarListaNew?codigo_lista=1',
-        ValidarVacio: true,
-        index: codpermiso_Terceros + 19,
-        LargoCodigo: 3,
-        LargoTexto: 9,
-        Campo_Codigo: "CodigoItem",
-        Campo_Descripcion: "CodigoItem",
-        //Grupo_Validacion: GrupoValidarTerceroGestion
-    }
-	).then(function (Datos) {
-	    $scope.txtTercero_CodigoPostalDIAN = Datos;
-	});
+    CargarListaLookup("/api/FEListasApi/ConsultarListaNew?codigo_lista=1", "txtTercero_CodigoPostalDIAN", "Códigos Postales DIAN", "CodigoItem", "CodigoItem", codpermiso_Terceros + 19);
+    $("#txtTercero_CodigoPostalDIAN").dxLookup({
+        label: "Código Postal",
+        placeholder: '',
+        dropDownOptions: {
+            hideOnOutsideClick: true,
+            showTitle: true,
+        },
+        onValueChanged: function (e) {
+            Datos_Tercero_CodigoPostalDIAN = e.value;
+        },
+    });
 
     //Campo Sector Edición Plus
-    SrvListaGenerica.ObtenerFiltro({
-        Titulo: 'Sector',
-        Nombre: 'Sector',
-        urlapi: 'api/Sectores/ConsultarNew?valida_permiso=false',
-        ValidarVacio: true,
-        index: codpermiso_Terceros + 100,
-        LargoCodigo: 3,
-        LargoTexto: 9,
-        Campo_Codigo: "StrIdSector",
-        Campo_Descripcion: "StrDescripcion",
-        //Grupo_Validacion: GrupoValidarTerceroGestion
-    }).then(function (Datos) {
-        $scope.txtTercero_Sector = Datos;
+    CargarListaLookup("api/Sectores/ConsultarNew?valida_permiso=false", "txtTercero_Sector", "Sector", "StrIdSector", "StrDescripcion", codpermiso_Terceros + 100);
+    $("#txtTercero_Sector").dxLookup({
+        label: "Sector",
+        placeholder: '',
+        dropDownOptions: {
+            hideOnOutsideClick: true,
+            showTitle: true,
+        },
+        onValueChanged: function (e) {
+            Datos_Tercero_Sector = e.value;
+
+            if (Datos_Tercero_Sector == '' || Datos_Tercero_Sector == null) {
+                $('#txtTercero_Sector').dxLookup({}).dxValidator({
+                    validationGroup: GrupoValidarTerceroGestion,
+                    validationRules: [{
+                        type: "required",
+                        message: "Sector es requerido."
+                    }]
+                });
+            }
+        },
+    }).dxValidator({
+        validationGroup: GrupoValidarTerceroGestion,
+        validationRules: [{
+            type: "required",
+            message: "Sector es requerido."
+        }]
     });
 
     //Campo Sucursal Edición Plus
-    SrvListaGenerica.ObtenerFiltro({
-        Titulo: 'Sucursal',
-        Nombre: 'Sucursal',
-        urlapi: 'api/Sucursales/ObtenerLista?valida_permiso=false',
-        ValidarVacio: true,
-        index: codpermiso_Terceros + 100,
-        LargoCodigo: 3,
-        LargoTexto: 9,
-        Campo_Codigo: "StrIdSucursal",
-        Campo_Descripcion: "StrDescripcion",
-        Grupo_Validacion: ($rootScope.Edicion >= 1) ? GrupoValidarTerceroGestion : ""
-    }).then(function (Datos) {
-        $scope.txtTercero_Sucursal = Datos;
+    CargarListaLookup("api/Sucursales/ObtenerLista?valida_permiso=false", "txtTercero_Sucursal", "Sucursal", "StrIdSucursal", "StrDescripcion", codpermiso_Terceros + 100);
+    $("#txtTercero_Sucursal").dxLookup({
+        label: "Sucursal",
+        placeholder: '',
+        dropDownOptions: {
+            hideOnOutsideClick: true,
+            showTitle: true,
+        },
+        onValueChanged: function (e) {
+            Datos_Tercero_Sucursal = e.value;
+
+            if (Datos_Tercero_Sucursal == '' || Datos_Tercero_Sucursal == null) {
+                $('#txtTercero_Sucursal').dxLookup({}).dxValidator({
+                    validationGroup: GrupoValidarTerceroGestion,
+                    validationRules: [{
+                        type: "required",
+                        message: "Sucursal es requerido."
+                    }]
+                });
+            }
+        },
+    }).dxValidator({
+        validationGroup: GrupoValidarTerceroGestion,
+        validationRules: [{
+            type: "required",
+            message: "Sucursal es requerido."
+        }]
     });
 
     //Campo Barrio Edición Plus
-    SrvListaGenerica.ObtenerFiltro({
-        Titulo: 'Barrio',
-        Nombre: 'Barrio',
-        urlapi: 'api/Barrios/ConsultarNew?valida_permiso=false',
-        ValidarVacio: true,
-        index: codpermiso_Terceros + 100,
-        LargoCodigo: 3,
-        LargoTexto: 9,
-        Campo_Codigo: "StrIdBarrio",
-        Campo_Descripcion: "StrDescripcion",
-        Grupo_Validacion: ($rootScope.Edicion >= 1) ? GrupoValidarTerceroGestion : ""
-    }).then(function (Datos) {
-        $scope.txtTercero_Barrio = Datos;
+    CargarListaLookup("api/Barrios/ConsultarNew?valida_permiso=false", "txtTercero_Barrio", "Barrio", "StrIdBarrio", "StrDescripcion", codpermiso_Terceros + 100);
+    $("#txtTercero_Barrio").dxLookup({
+        label: "Barrio",
+        placeholder: '',
+        dropDownOptions: {
+            hideOnOutsideClick: true,
+            showTitle: true,
+        },
+        onValueChanged: function (e) {
+            Datos_Tercero_Barrio = e.value;
+
+            if (Datos_Tercero_Barrio == '' || Datos_Tercero_Barrio == null) {
+                $('#txtTercero_Barrio').dxLookup({}).dxValidator({
+                    validationGroup: GrupoValidarTerceroGestion,
+                    validationRules: [{
+                        type: "required",
+                        message: "Barrio es requerido."
+                    }]
+                });
+            }
+        },
+    }).dxValidator({
+        validationGroup: GrupoValidarTerceroGestion,
+        validationRules: [{
+            type: "required",
+            message: "Barrio es requerido."
+        }]
     });
 
     //Campo Vendedor Edición Plus
-    SrvListaGenerica.ObtenerFiltro({
-        Titulo: 'Vendedor',
-        Nombre: 'Vendedor',
-        urlapi: 'api/Vendedores/ObtenerLista?valida_permiso=false',
-        ValidarVacio: true,
-        index: codpermiso_Terceros + 100,
-        LargoCodigo: 3,
-        LargoTexto: 9,
-        Campo_Codigo: "StrIdVendedor",
-        Campo_Descripcion: "StrNombre",
-        Grupo_Validacion: ($rootScope.Edicion >= 1) ? GrupoValidarTerceroGestion : ""
-    }).then(function (Datos) {
-        $scope.txtTercero_Vendedor = Datos;
+    CargarListaLookup("api/Vendedores/ObtenerLista?valida_permiso=false", "txtTercero_Vendedor", "Vendedor", "StrIdVendedor", "StrNombre", codpermiso_Terceros + 100);
+    $("#txtTercero_Vendedor").dxLookup({
+        label: "Vendedor",
+        placeholder: '',
+        dropDownOptions: {
+            hideOnOutsideClick: true,
+            showTitle: true,
+        },
+        onValueChanged: function (e) {
+            Datos_Tercero_Vendedor = e.value;
+
+            if (Datos_Tercero_Vendedor == '' || Datos_Tercero_Vendedor == null) {
+                $('#txtTercero_Vendedor').dxLookup({}).dxValidator({
+                    validationGroup: GrupoValidarTerceroGestion,
+                    validationRules: [{
+                        type: "required",
+                        message: "Vendedor es requerido."
+                    }]
+                });
+            }
+        },
+    }).dxValidator({
+        validationGroup: GrupoValidarTerceroGestion,
+        validationRules: [{
+            type: "required",
+            message: "Vendedor es requerido."
+        }]
     });
 
     //Campo Cuenta Edición Plus
     $("#txtTercero_Cuenta").dxTextBox({
+        label: "Cuenta",
         tabIndex: codpermiso_Terceros + 100,
         name: "controltxtTercero_Cuenta",
         onValueChanged: function (data) {
@@ -1038,56 +1115,90 @@ app.controller('GestionTercerosController', function GestionTercerosController($
         }]
     });
 
-    //Campo Tipo Edición Plus
-    SrvDatosFijos.TipoTercero().then(function (Datos) {
-        $("#txtTipo").dxSelectBox({
-            tabIndex: codpermiso_Terceros + 100,
-            dataSource: Datos,
-            displayExpr: "Descripcion",
-            valueExpr: "Codigo",
-            value: 0,
-            searchEnabled: true,
-            onValueChanged: function (data) {
-                Datos_Tercero_Tipo = data.value;
 
-            }
-        });
+    //Campo Tipo Edición Plus
+    CargarListaLookupC("", "txtTipo", "", "ID", "Descripcion", codpermiso_Terceros + 100);
+    $("#txtTipo").dxLookup({
+        label: "Tipo",
+        dropDownOptions: {
+            hideOnOutsideClick: true,
+            showTitle: true,
+        },
+        tabIndex: codpermiso_Terceros + 100,
+        items: tipo_tercero_cuenta,
+        displayExpr: "Descripcion",
+        valueExpr: "ID",
+        value: 1,
+        searchEnabled: true,
+        onValueChanged: function (data) {
+            Datos_Tercero_Tipo = data.value;
+        },
     });
 
     //Campo Entidad Edición Plus
-    SrvListaGenerica.ObtenerFiltro({
-        Titulo: 'Entidad financiera',
-        Nombre: 'EntidadFinanciera',
-        urlapi: 'api/EntidadesFinancieras/ConsultarNew?valida_permiso=false',
-        ValidarVacio: true,
-        index: codpermiso_Terceros + 100,
-        LargoCodigo: 3,
-        LargoTexto: 9,
-        Campo_Codigo: "StrIdEntidad",
-        Campo_Descripcion: "StrDescripcion",
-        Grupo_Validacion: ($rootScope.Edicion >= 1) ? GrupoValidarTerceroGestion : ""
-    }).then(function (Datos) {
-        $scope.txtTercero_Entidad = Datos;
+    CargarListaLookup("api/EntidadesFinancieras/ConsultarNew?valida_permiso=false", "txtTercero_Entidad", "Entidad financiera", "StrIdEntidad", "StrDescripcion", codpermiso_Terceros + 100);
+    $("#txtTercero_Entidad").dxLookup({
+        label: "Entidad financiera",
+        placeholder: '',
+        dropDownOptions: {
+            hideOnOutsideClick: true,
+            showTitle: true,
+        },
+        onValueChanged: function (e) {
+            Datos_Tercero_Entidad = e.value;
+
+            if (Datos_Tercero_Entidad == '' || Datos_Tercero_Entidad == null) {
+                $('#txtTercero_Entidad').dxLookup({}).dxValidator({
+                    validationGroup: GrupoValidarTerceroGestion,
+                    validationRules: [{
+                        type: "required",
+                        message: "Entidad financiera es requerido."
+                    }]
+                });
+            }
+        },
+    }).dxValidator({
+        validationGroup: GrupoValidarTerceroGestion,
+        validationRules: [{
+            type: "required",
+            message: "Entidad financiera es requerido."
+        }]
     });
 
     //Campo Ciudad Movimiento Edición Plus
-    SrvListaGenerica.ObtenerFiltro({
-        Titulo: 'Ciudad del banco',
-        Nombre: 'CiudadBanco',
-        urlapi: '/api/Ciudades/ConsultarNew?valida_permiso=false',
-        ValidarVacio: true,
-        index: codpermiso_Terceros + 100,
-        LargoCodigo: 3,
-        LargoTexto: 9,
-        Campo_Codigo: "StrIdCiudad",
-        Campo_Descripcion: "StrDescripcion",
-        Grupo_Validacion: ($rootScope.Edicion >= 1) ? GrupoValidarTerceroGestion : ""
-    }).then(function (Datos) {
-        $scope.txtTercero_CiudadBanco = Datos;
+    CargarListaLookup("/api/Ciudades/ConsultarNew?valida_permiso=false", "txtTercero_CiudadBanco", "Ciudad", "StrIdCiudad", "StrDescripcion", codpermiso_Terceros + 100);
+    $("#txtTercero_CiudadBanco").dxLookup({
+        label: "Ciudad del banco",
+        placeholder: '',
+        dropDownOptions: {
+            hideOnOutsideClick: true,
+            showTitle: true,
+        },
+        onValueChanged: function (e) {
+            Datos_Tercero_CiudadBanco = e.value;
+
+            if (Datos_Tercero_CiudadBanco == '' || Datos_Tercero_CiudadBanco == null) {
+                $('#txtTercero_CiudadBanco').dxLookup({}).dxValidator({
+                    validationGroup: GrupoValidarTerceroGestion,
+                    validationRules: [{
+                        type: "required",
+                        message: "Ciudad del banco es requerido."
+                    }]
+                });
+            }
+        },
+    }).dxValidator({
+        validationGroup: GrupoValidarTerceroGestion,
+        validationRules: [{
+            type: "required",
+            message: "Ciudad del banco es requerido."
+        }]
     });
+
 
     //Campo CodigoBanco Edición Plus
     $("#txtTercero_CodigoBanco").dxTextBox({
+        label: "Código del banco",
         tabIndex: codpermiso_Terceros + 100,
         name: "controltxtTercero_CodigoBanco",
         onValueChanged: function (data) {
@@ -1105,6 +1216,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
     });
 
     $("#txtTercero_LineaNegocio").dxTextBox({
+        label: "Línea de negocio",
         tabIndex: codpermiso_Terceros + 18,
         name: "controltxtTercero_LineaNegocio",
         inputAttr: {
@@ -1125,6 +1237,8 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 
     //Campo Descuento Edición Plus
     $("#txtTercero_Descuento").dxNumberBox({
+        label: "Descuento",
+        hint: "Porcentaje de descuento (porcentual) permanente que se le van a realizar a las transacciones relacionadas con el Tercero.",
         tabIndex: codpermiso_Terceros + 100,
         value: 0,
         max: 100,
@@ -1148,6 +1262,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 
     //Campo Documento Auxiliar Edición Plus
     $("#txtTercero_DocumentoAuxiliar").dxNumberBox({
+        label: "Porcentaje documento auxiliar",
         tabIndex: codpermiso_Terceros + 100,
         value: 0,
         max: 100,
@@ -1170,23 +1285,40 @@ app.controller('GestionTercerosController', function GestionTercerosController($
     });
 
     //Campo Causa retiro Edición  1 Happgi Plus
-    SrvListaGenerica.ObtenerFiltro({
-        Titulo: 'Causa de retiro',
-        Nombre: 'CausaRetiro',
-        urlapi: '/api/Causas/ConsultarNew?valida_permiso=false',
-        ValidarVacio: true,
-        index: codpermiso_Terceros + 32,
-        LargoCodigo: 3,
-        LargoTexto: 9,
-        Campo_Codigo: "StrIdCausa",
-        Campo_Descripcion: "StrDescripcion",
-        Grupo_Validacion: ($rootScope.Edicion >= 1) ? GrupoValidarTerceroGestion : ""
-    }).then(function (Datos) {
-        $scope.txtTercero_CausaRetiro = Datos;
+    CargarListaLookup("/api/Causas/ConsultarNew?valida_permiso=false", "txtTercero_CausaRetiro", "Causas", "StrIdCausa", "StrDescripcion", codpermiso_Terceros + 32);
+    $("#txtTercero_CausaRetiro").dxLookup({
+        label: "Causa de retiro",
+        placeholder: '',
+        dropDownOptions: {
+            hideOnOutsideClick: true,
+            showTitle: true,
+        },
+        onValueChanged: function (e) {
+            Datos_Tercero_CausaRetiro = e.value;
+
+            if (Datos_Tercero_CausaRetiro == '' || Datos_Tercero_CausaRetiro == null) {
+                $('#txtTercero_CausaRetiro').dxLookup({}).dxValidator({
+                    validationGroup: GrupoValidarTerceroGestion,
+                    validationRules: [{
+                        type: "required",
+                        message: "Causa de retiro es requerido."
+                    }]
+                });
+            }
+        },
+    }).dxValidator({
+        validationGroup: GrupoValidarTerceroGestion,
+        validationRules: [{
+            type: "required",
+            message: "Causa de retiro es requerido."
+        }]
     });
+
+
 
     //Campo Dirección Alternativa Edición Plus
     $("#txtTercero_Direccion2").dxTextBox({
+        label: "Dirección alternativa",
         tabIndex: codpermiso_Terceros + 100,
         name: "controltxtTercero_Direccion2",
         onValueChanged: function (data) {
@@ -1205,6 +1337,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
     // Estado
     CargarListaLookup("/api/EstadoTerceros/ConsultarNew", "txtTercero_Estado", "", "IntIdEstado", "StrDescripcion", codpermiso_Terceros + 20);
     $("#txtTercero_Estado").dxLookup({
+        label: "Estado",
         placeholder: '',
         dropDownOptions: {
             hideOnOutsideClick: true,
@@ -1243,28 +1376,45 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 
     //Campo Fecha Retiro Edición Plus
     $("#txtTercero_FechaRetiro").dxDateBox({
-        value: txt_hgi_txtTercero_FechaRe,
+        label: "Fecha de retiro",
         dataType: "date",
+        useMaskBehavior: true,
         accessKey: "txtTercero_FechaRetiro",
         displayFormat: "yyyy-MM-dd",
         tabIndex: codpermiso_Terceros + 100,
         onValueChanged: function (data) {
-            if (data.value == "") {
-                txt_hgi_txtTercero_FechaRe = "";
+            console.log(data.value)
+            if (data.value == "" || data.value == null) {
+                txt_hgi_txtTercero_FechaRe = null;
             } else {
                 txt_hgi_txtTercero_FechaRe = new Date(data.value).toDateString();
             }
         },
-        onContentReady: function (e) {
-            $('#txtTercero_FechaRetiro').keydown(function (data) {
-                if (data.keyCode == 13 || data.keyCode == 113) {
-                    CambiarTabTerceros("Tributaria");
-                    setTimeout(function (e) {
-                        $("#txt_filtro_RegimenVentasTercero").focus();
-                    }, 400);
+        onFocusIn: function(e) {
+            const inputElement = e.component._input().get(0);
+            if (inputElement) {
+                inputElement.setSelectionRange(0, 4);
+            }
+        },
+        onKeyDown: function (e) {
+            if (e.event.key === "Enter") {
+                const inputElement = e.event.target;
+                const startPosition = inputElement.selectionStart;
+                const endPosition = inputElement.selectionEnd;
+                var index = Number($("#txtTercero_FechaRetiro").dxDateBox("instance").option().tabIndex);
 
+                if (endPosition == 0 && startPosition == 0) {
+                    CambiarTabTerceros("Tributaria");
+                    envia_foco_al_siguiente_campo(index);
+                    e.event.preventDefault();
                 }
-            });
+
+                if (endPosition == 10 && startPosition == 8) {
+                    CambiarTabTerceros("Tributaria");
+                    envia_foco_al_siguiente_campo(index);
+                    e.event.preventDefault();
+                }
+            }
         }
     });
 
@@ -1341,20 +1491,39 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 
     /// Tab Información Administrativa
     // Régimen de Ventas
-    SrvListaGenerica.ObtenerFiltro({
-        Titulo: 'Régimen de venta',
-        Nombre: 'RegimenVentasTercero',
-        urlapi: 'api/RegimenVentas/ConsultarNew?valida_permiso=false',
-        ValidarVacio: true,
-        index: codpermiso_Terceros + 20,
-        LargoCodigo: 3,
-        LargoTexto: 9,
-        Campo_Codigo: "IntIdRegimen",
-        Campo_Descripcion: "StrDescripcion",
-        Grupo_Validacion: GrupoValidarTerceroGestion
-    }).then(function (Datos) {
-        $scope.txtTercero_Regimen_Ventas = Datos;
+    CargarListaLookup("api/RegimenVentas/ConsultarNew?valida_permiso=false", "txtTercero_Regimen_Ventas", "Régimen de venta", "IntIdRegimen", "StrDescripcion", codpermiso_Terceros + 20);
+    $("#txtTercero_Regimen_Ventas").dxLookup({
+        label: "Régimen de venta",
+        placeholder: '',
+        dropDownOptions: {
+            hideOnOutsideClick: true,
+            showTitle: true,
+        },
+        onValueChanged: function (e) {
+            Datos_Tercero_RegimenVentas = e.value;
+
+            if (Datos_Tercero_RegimenVentas == '' || Datos_Tercero_RegimenVentas == null) {
+                $('#txtTercero_Regimen_Ventas').dxLookup({}).dxValidator({
+                    validationGroup: GrupoValidarTerceroGestion,
+                    validationRules: [{
+                        type: "required",
+                        message: "Régimen de venta es requerido."
+                    }]
+                });
+            }
+        },
+        onClosed: function (e) {
+            var index = $("#txtTercero_Regimen_Ventas").dxLookup("instance").option().tabIndex;
+            envia_foco_al_siguiente_campo(Number(index));
+        }
+    }).dxValidator({
+        validationGroup: GrupoValidarTerceroGestion,
+        validationRules: [{
+            type: "required",
+            message: "Régimen de venta es requerido."
+        }]
     });
+
 
     //Campo Regimen Fiscal Edición 1 Happgi Plus
     //SrvDatosFijos.RegimenFiscal().then(function (Datos) {
@@ -1426,6 +1595,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
     });
 
     $("#TxtTerceros_Observaciones").dxTextArea({
+        label: "Observaciones",
         tabIndex: codpermiso_Terceros + 20,
         name: "control_Observaciones",
         onValueChanged: function (data) {
@@ -1434,32 +1604,38 @@ app.controller('GestionTercerosController', function GestionTercerosController($
     });
 
     //Campo Parametro 1
-    SrvListaGenerica.ObtenerFiltro({
-        Titulo: 'Parametro 1',
-        Nombre: 'Parametro1',
-        urlapi: '/api/TerParametro1/ConsultarNew?valida_permiso=false',
-        ValidarVacio: true,
-        index: codpermiso_Terceros + 21,
-        LargoCodigo: 3,
-        LargoTexto: 9,
-        Campo_Codigo: "StrIdParametro",
-        Campo_Descripcion: "StrDescripcion",
-        //Grupo_Validacion: GrupoValidarTerceroGestion
-    }).then(function (Datos) {
-        $scope.txtTercero_Parametro1 = Datos;
+    CargarListaLookup("/api/TerParametro1/ConsultarNew?valida_permiso=false", "txtTercero_Parametro1", "", "StrIdParametro", "StrDescripcion", codpermiso_Terceros + 21);
+    $("#txtTercero_Parametro1").dxLookup({
+        label: (Valores_Defecto.StrTerceroDato1 == "" || Valores_Defecto.StrTerceroDato1 == null) ? "Dato 1" : Valores_Defecto.StrTerceroDato1,
+        placeholder: '',
+        dropDownOptions: {
+            hideOnOutsideClick: true,
+            showTitle: true,
+        },
+        onValueChanged: function (e) {
+            Datos_Tercero_Parametro1 = e.value;
+
+            if (Datos_Tercero_Parametro1 == '' || Datos_Tercero_Parametro1 == null) {
+                $('#txtTercero_Parametro1').dxLookup({}).dxValidator({
+                    validationGroup: GrupoValidarTerceroGestion,
+                    validationRules: [{
+                        type: "required",
+                        message: ((Valores_Defecto.StrTerceroParametro1 == "" || Valores_Defecto.StrTerceroParametro1 == null) ? "Parametro 1" : Valores_Defecto.StrTerceroParametro1) + " requerido."
+                    }]
+                });
+            }
+        },
+        onClosed: function (e) {
+            var index = $("#txtTercero_Parametro1").dxLookup("instance").option().tabIndex;
+            envia_foco_al_siguiente_campo(Number(index));
+        }
+    }).dxValidator({
+        validationGroup: GrupoValidarTerceroGestion,
     });
 
-    SrvParametrosGenerales.Obtener().then(function (data) {
-
-        valorIdlabelT = (data.Datos.StrTerceroDato1 == "" || data.Datos.StrTerceroDato1 == null) ? "Dato 1" : data.Datos.StrTerceroDato1;
-        document.querySelector('#dato1IdT').innerText = valorIdlabelT;
-
-        valorIdLabelP1T = (data.Datos.StrTerceroParametro1 == "" || data.Datos.StrTerceroParametro1 == null) ? "Parametro 1" : data.Datos.StrTerceroParametro1;
-        document.querySelector('#parametro1IdT').innerText = valorIdLabelP1T;
-
-    });
 
     $("#TxtTerceros_Dato1").dxTextBox({
+        label: (Valores_Defecto.StrTerceroParametro1 == "" || Valores_Defecto.StrTerceroParametro1 == null) ? "Parametro 1" : Valores_Defecto.StrTerceroParametro1,
         tabIndex: codpermiso_Terceros + 22,
         name: "parametros_dato1",
         onValueChanged: function (data) {
@@ -1515,6 +1691,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
     // Actividad económica
     CargarListaLookup("/api/ActividadesEconomicas/ConsultarNew?valida_permiso=false", "txtTercero_Actividad_Economica", "", "StrIdActividadEco", "StrDescripcion", 27);
     $("#txtTercero_Actividad_Economica").dxLookup({
+        label: "Actividad económica",
         placeholder: '',
         dropDownOptions: {
             hideOnOutsideClick: true,
@@ -2230,7 +2407,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                     validationRules: [{
                         type: 'custom', validationCallback: function (options) {
                             var nombre = $('input:text[name=controltxtTercero_Tercero_PNombre]').val();
-                            if ((txt_hgi_TipoPersonaTercero == '1') && (nombre == '')) {
+                            if ((Datos_Tercero_TipoPersona == '1') && (nombre == '')) {
                                 options.rule.message = "El primer Nombre es requerido.";
                                 return false;
                             } else {
@@ -2255,7 +2432,6 @@ app.controller('GestionTercerosController', function GestionTercerosController($
         text: "Cerrar",
         type: "normal",
         onClick: function (e) {
-            $('.validation-summary-errors').remove();
             TercerosIrAConsulta();
         }
     });
@@ -2278,7 +2454,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 
     function GuardarTercero() {
         // Validar tipo de identificación sea NI si tipo de persona es jurídica
-        if (txt_hgi_TipoPersonaTercero === "2" && txt_hgi_TipoIdTercero != "NI") {
+        if (Datos_Tercero_TipoPersona === "2" && Datos_Tercero_TipoIden != "NI") {
             // Mostrar alerta
             LoadSwalBasic('error', 'Notificación', 'Las personas jurídicas no deben de tener como tipo de documento una cédula.', 'btn btn-danger', 'Aceptar');
 
@@ -2302,17 +2478,17 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                 StrDireccion: Datos_Tercero_Direccion,
                 StrTelefono: Datos_Tercero_StrTelefono,
                 StrCelular: Datos_Tercero_Celular,
-                IntTipoPersona: txt_hgi_TipoPersonaTercero,
+                IntTipoPersona: Datos_Tercero_TipoPersona,
                 StrActividadEco: txt_hgi_ActividadEconomicaTercero,
-                IntTipoTercero: txt_hgi_TipoTercero,
-                StrCiudad: txt_hgi_Ciudad,
-                StrTipoId: txt_hgi_TipoIdTercero,
+                IntTipoTercero: Datos_Tercero_TipoTercero,
+                StrCiudad: Datos_Tercero_Ciudad,
+                StrTipoId: Datos_Tercero_TipoIden,
                 StrWeb: Datos_Tercero_Web,
                 StrFax: Datos_Tercero_Fax,
-                IntRegimen: txt_hgi_RegimenVentasTercero,
+                IntRegimen: Datos_Tercero_RegimenVentas,
                 StrMailFE: Datos_Tercero_EmailFE,
                 StrMail: Datos_Tercero_Email,
-                StrCodPostal: txt_hgi_PostalCodigoDIAN,
+                StrCodPostal: Datos_Tercero_CodigoPostalDIAN,
                 IntAutoRetenedor: (Datos_Tercero_Resp15 == true) ? 1 : 0,
                 IntGranContribuyente: (Datos_Tercero_Resp13 == true) ? 1 : 0,
                 IntResp05: (Datos_Tercero_Resp05 == true) ? 1 : 0,
@@ -2322,14 +2498,14 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                 IntTEstado: txt_hgi_Estado,
                 StrLineaNegocio: Datos_Tercero_LineaNegocio,
                 ///Happgi Plus
-                StrSector: txt_hgi_Sector,
-                StrSucursal: txt_hgi_Sucursal,
-                StrBarrio: txt_hgi_Barrio,
-                StrVendedor: txt_hgi_Vendedor,
-                StrEntidad: txt_hgi_EntidadFinanciera,
-                StrCiudadBanco: txt_hgi_CiudadBanco,
-                StrCausaRetiro: txt_hgi_CausaRetiro,
-                StrParametro1: txt_hgi_Parametro1,
+                StrSector: Datos_Tercero_Sector,
+                StrSucursal: Datos_Tercero_Sucursal,
+                StrBarrio: Datos_Tercero_Barrio,
+                StrVendedor: Datos_Tercero_Vendedor,
+                StrEntidad: Datos_Tercero_Entidad,
+                StrCiudadBanco: Datos_Tercero_CiudadBanco,
+                StrCausaRetiro: Datos_Tercero_CausaRetiro,
+                StrParametro1: Datos_Tercero_Parametro1,
                 StrCuenta: Datos_Tercero_Cuenta,
                 IntTipoCuenta: Datos_Tercero_Tipo,
                 StrCodigoBanco: Datos_Tercero_CodigoBanco,
@@ -2448,17 +2624,17 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                 StrDireccion: Datos_Tercero_Direccion,
                 StrTelefono: Datos_Tercero_StrTelefono,
                 StrCelular: Datos_Tercero_Celular,
-                IntTipoPersona: txt_hgi_TipoPersonaTercero,
+                IntTipoPersona: Datos_Tercero_TipoPersona,
                 StrActividadEco: txt_hgi_ActividadEconomicaTercero,
-                IntTipoTercero: txt_hgi_TipoTercero,
-                StrCiudad: txt_hgi_Ciudad,
-                StrTipoId: txt_hgi_TipoIdTercero,
+                IntTipoTercero: Datos_Tercero_TipoTercero,
+                StrCiudad: Datos_Tercero_Ciudad,
+                StrTipoId: Datos_Tercero_TipoIden,
                 StrWeb: Datos_Tercero_Web,
                 StrFax: Datos_Tercero_Fax,
-                IntRegimen: txt_hgi_RegimenVentasTercero,
+                IntRegimen: Datos_Tercero_RegimenVentas,
                 StrMailFE: Datos_Tercero_EmailFE,
                 StrMail: Datos_Tercero_Email,
-                StrCodPostal: txt_hgi_PostalCodigoDIAN,
+                StrCodPostal: Datos_Tercero_CodigoPostalDIAN,
                 IntAutoRetenedor: (Datos_Tercero_Resp15 == true) ? 1 : 0,
                 IntGranContribuyente: (Datos_Tercero_Resp13 == true) ? 1 : 0,
                 IntResp05: (Datos_Tercero_Resp05 == true) ? 1 : 0,
@@ -2468,14 +2644,14 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                 IntTEstado: txt_hgi_Estado,
                 StrLineaNegocio: Datos_Tercero_LineaNegocio,
                 ///Happgi Plus
-                StrSector: txt_hgi_Sector,
-                StrSucursal: txt_hgi_Sucursal,
-                StrBarrio: txt_hgi_Barrio,
-                StrVendedor: txt_hgi_Vendedor,
-                StrEntidad: txt_hgi_EntidadFinanciera,
-                StrCiudadBanco: txt_hgi_CiudadBanco,
-                StrCausaRetiro: txt_hgi_CausaRetiro,
-                StrParametro1: txt_hgi_Parametro1,
+                StrSector: Datos_Tercero_Sector,
+                StrSucursal: Datos_Tercero_Sucursal,
+                StrBarrio: Datos_Tercero_Barrio,
+                StrVendedor: Datos_Tercero_Vendedor,
+                StrEntidad: Datos_Tercero_Entidad,
+                StrCiudadBanco: Datos_Tercero_CiudadBanco,
+                StrCausaRetiro: Datos_Tercero_CausaRetiro,
+                StrParametro1: Datos_Tercero_Parametro1,
                 StrCuenta: Datos_Tercero_Cuenta,
                 IntTipoCuenta: Datos_Tercero_Tipo,
                 StrCodigoBanco: Datos_Tercero_CodigoBanco,
@@ -2512,15 +2688,15 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                     StrDireccion: data.StrDireccion,
                     StrTelefono: data.StrTelefono,
                     StrCelular: data.StrCelular,
-                    IntTipoPersona: txt_hgi_TipoPersonaTercero,
-                    StrActividadEco: txt_hgi_ActividadEconomicaTercero,
-                    StrCiudad: txt_hgi_Ciudad,
-                    IntTipoTercero: txt_hgi_TipoTercero,
+                    IntTipoPersona: data.IntTipoPersona,
+                    StrActividadEco: data.StrActividadEco,
+                    StrCiudad: data.StrCiudad,
+                    IntTipoTercero: data.IntTipoTercero,
                     Nombre_ciudad: data.Nombre_ciudad,
                     StrTipoId: data.StrTipoId,
                     StrWeb: data.StrWeb,
                     StrFax: data.StrFax,
-                    IntRegimen: txt_hgi_RegimenVentasTercero,
+                    IntRegimen: data.IntRegimen,
                     StrMailFE: data.StrMailFE,
                     StrMail: data.StrMail,
                     StrCodPostal: data.StrCodPostal,
@@ -2615,21 +2791,18 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 
     $rootScope.editarTercero = function (data) {
 
-        try {
-            if (txt_Error_hgi_PostalCodigoDIAN != "") {
-                $("#lbl_Terceros_Error_Serial_Factura").text(txt_Error_hgi_PostalCodigoDIAN);
-            }
-        } catch (e) {
-            $("#lbl_Terceros_Error_Serial_Factura").text(txt_Error_hgi_PostalCodigoDIAN);
-        }
+        //try {
+        //    if (txt_Error_hgi_PostalCodigoDIAN != "") {
+        //        $("#lbl_Terceros_Error_Serial_Factura").text(txt_Error_hgi_PostalCodigoDIAN);
+        //    }
+        //} catch (e) {
+        //    $("#lbl_Terceros_Error_Serial_Factura").text(txt_Error_hgi_PostalCodigoDIAN);
+        //}
 
         CodigoTerceroGlobal = data.IdSeguridad;
 
 
         Proceso = "Editar";
-
-        //Deshabilitamos el control de cógido
-        $("#txtTercero_Id").dxTextBox({ disabled: true, value: data.StrIdTercero });
 
         // Proceso para limpiar el tab mvto
         LimpiarMovimientos(data.StrIdTercero);
@@ -2675,21 +2848,20 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 
         if ($rootScope.Edicion >= 1) {
 
-            Set_Sector(data.StrSector);
-            Set_Sucursal(data.StrSucursal);
-            Set_Barrio(data.StrBarrio);
-            Set_Vendedor(data.StrVendedor);
-            Set_EntidadFinanciera(data.StrEntidad);
-            Set_CiudadBanco((data.StrCiudadBanco == 0) ? "0" : data.StrCiudadBanco);
-            Set_CausaRetiro((data.StrCausaRetiro == 0) ? "0" : data.StrCausaRetiro);
-            $("#txtTipo").dxSelectBox({ value: data.IntTipoCuenta });
+            $("#txtTercero_Sector").dxLookup({ value: data.StrSector });
+            $("#txtTercero_Sucursal").dxLookup({ value: data.StrSucursal });
+            $("#txtTercero_Barrio").dxLookup({ value: data.StrBarrio });
+            $("#txtTercero_Vendedor").dxLookup({ value: data.StrVendedor });
+            $("#txtTercero_Entidad").dxLookup({ value: data.StrEntidad });
+            $("#txtTercero_CiudadBanco").dxLookup({ value: (data.StrCiudadBanco == 0) ? "0" : data.StrCiudadBanco });
+            $("#txtTercero_CausaRetiro").dxLookup({ value: (data.StrCausaRetiro == 0) ? "0" : data.StrCausaRetiro });
+            $("#txtTipo").dxLookup({ value: data.IntTipoCuenta });
             $("#txtTercero_CodigoBanco").dxTextBox({ value: data.StrCodigoBanco });
             $("#txtTercero_Cuenta").dxTextBox({ value: data.StrCuenta });
             $("#txtTercero_Descuento").dxNumberBox({ value: data.IntDescuento });
             $("#txtTercero_DocumentoAuxiliar").dxNumberBox({ value: data.IntPorGenDocAux });
             $("#txtTercero_Direccion2").dxTextBox({ value: data.StrDireccion2 });
             $("#txtTercero_FechaRetiro").dxDateBox({ value: data.DatFechaRetiro });
-
             $("#txtTercero_NoManejaBaseReteIva").dxCheckBox({ value: data.IntNoManejaBasesReteIva });
             $("#txtTercero_NoManejaBaseReteFte").dxCheckBox({ value: data.IntNoManejaBases });
             $("#txtTercero_ContratoEstabilidadJuridica").dxCheckBox({ value: data.IntContratoEstabilidad });
@@ -2699,34 +2871,34 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 
         if ($rootScope.Edicion > 1) {
             $("#TxtTerceros_Dato1").dxTextBox({ value: data.StrDato1 });
-            Set_Parametro1(data.StrParametro1);
+            $("#txtTercero_Parametro1").dxLookup({ value: data.StrParametro1 });
         }
 
         //Deshabilitamos el control de cogido
         $("#txtTercero_RetenedorIca").dxCheckBox({ value: data.IntRetenedorIca });
-        $("#txtTercero_Id").dxTextBox({ disabled: true, value: data.StrIdTercero });
+        $("#txtTercero_Id").dxTextBox({ value: data.StrIdTercero, disabled: true });
         $("#txtTercero_Nombre").dxTextBox({ value: data.StrNombre });
         $("#txtTercero_PApellido").dxTextBox({ value: data.StrApellido1 });
         $("#txtTercero_PNombre").dxTextBox({ value: data.StrNombre1 });
         $("#txtTercero_SApellido").dxTextBox({ value: data.StrApellido2 });
         $("#txtTercero_SNombre").dxTextBox({ value: data.StrNombre2 });
         $("#txtTercero_NombreComercial").dxTextBox({ value: data.StrNombreComercial });
-        Set_TipoIdTercero(data.StrTipoId);
-        Set_TipoTercero(data.IntTipoTercero.toString());
+        $("#txtTercero_Tipo_Id").dxLookup({ value: data.StrTipoId });
+        $("#txtTercero_TipoTercero").dxLookup({ value: data.IntTipoTercero.toString() });
         $("#txtTercero_Dv").dxTextBox({ value: data.IntDv });
         $("#txtTercero_Direccion").dxTextBox({ value: data.StrDireccion });
-        $("#txtTercero_Telefono").dxTextBox({ value: data.StrTelefono });
+        $("#txtTercero_Telefono").dxNumberBox({ value: data.StrTelefono });
         $("#txtTercero_Celular").dxNumberBox({ value: data.StrCelular });
         $("#txtTercero_FechaIng").dxDateBox({ value: data.DatFechaIngreso });
-        Set_TipoPersonaTercero(data.IntTipoPersona.toString());
-        $("#txtTercero_Fax").dxTextBox({ value: data.StrFax });
+        $("#txtTercero_Tipo_Persona").dxLookup({ value: data.IntTipoPersona.toString() });
+        $("#txtTercero_Fax").dxNumberBox({ value: data.StrFax });
         $("#txtTercero_Web").dxTextBox({ value: data.StrWeb });
-        Set_Ciudad(data.StrCiudad);
+        $("#txtTercero_Ciudad").dxLookup({ value: data.StrCiudad });
         $("#txtTercero_Email").dxTextBox({ value: data.StrMail });
         $("#txtTercero_EmailFE").dxTextBox({ value: data.StrMailFE });
         $("#txtTercero_Actividad_Economica").dxLookup({ value: data.StrActividadEco });
-        Set_PostalCodigoDIAN((data.StrCodPostal != null) ? data.StrCodPostal.toString() : "");
-        Set_RegimenVentasTercero((data.IntRegimen == 0) ? 0 : data.IntRegimen);
+        $("#txtTercero_CodigoPostalDIAN").dxLookup({ value: (data.StrCodPostal != null) ? data.StrCodPostal.toString() : "" });
+        $("#txtTercero_Regimen_Ventas").dxLookup({ value: (data.IntRegimen == 0) ? 0 : data.IntRegimen });
         $("#txtTercero_Resp05").dxCheckBox({ value: data.IntResp05 });
         $("#txtTercero_Resp07").dxCheckBox({ value: data.IntResp07 });
         $("#txtTercero_Resp09").dxCheckBox({ value: data.IntResp09 });
@@ -2739,7 +2911,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 
         setTimeout(function () {
             //Enviamos el foco a la descripción del registro
-            $("input[name=txt_filtro_TipoIdTercero]").focus();
+            $("#txtTercero_Tipo_Id").dxLookup("instance").focus();
         }, 500);
 
 
@@ -2761,14 +2933,14 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 
         if ($rootScope.Edicion >= 1) {
 
-            Set_Sector(Valores_Defecto.TblSectoresDef);
-            Set_Sucursal(Valores_Defecto.TblSucursalesDef);
-            Set_Barrio(Valores_Defecto.TblBarriosDef);
-            Set_Vendedor(Valores_Defecto.TblVendedoresDef);
-            Set_EntidadFinanciera(Valores_Defecto.TblEntidadesDef);
-            Set_CiudadBanco(Valores_Defecto.TblCiudadesDef);
-            Set_CausaRetiro("0");
-            $("#txtTipo").dxSelectBox({ value: 1 });
+            $("#txtTercero_Sector").dxLookup({ value: Valores_Defecto.TblSectoresDef });
+            $("#txtTercero_Sucursal").dxLookup({ value: Valores_Defecto.TblSucursalesDef });
+            $("#txtTercero_Barrio").dxLookup({ value: Valores_Defecto.TblBarriosDef });
+            $("#txtTercero_Vendedor").dxLookup({ value: Valores_Defecto.TblVendedoresDef });
+            $("#txtTercero_Entidad").dxLookup({ value: Valores_Defecto.TblEntidadesDef });
+            $("#txtTercero_CiudadBanco").dxLookup({ value: Valores_Defecto.TblCiudadesDef });
+            $("#txtTercero_CausaRetiro").dxLookup({ value: "0" });
+            $("#txtTipo").dxLookup({ value: 1 });
             $("#txtTercero_CodigoBanco").dxTextBox({ value: "" });
             $("#txtTercero_Cuenta").dxTextBox({ value: "" });
             $("#txtTercero_Descuento").dxNumberBox({ value: "0" });
@@ -2784,32 +2956,31 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 
         if ($rootScope.Edicion > 1) {
             $("#TxtTerceros_Dato1").dxTextBox({ value: "" });
-            console.log(Valores_Defecto)
-            Set_Parametro1(Valores_Defecto.TblTerParametro1Def)
+            $("#txtTercero_Parametro1").dxLookup({ value: "0" });
         }
 
         $("#txtTercero_RetenedorIca").dxCheckBox({ value: 0 });
-        $("#txtTercero_Id").dxTextBox({ disabled: false, value: "" }).dxValidator({ validationRules: [] });
+        $("#txtTercero_Id").dxTextBox({ value: "", disabled: false, });
         $("#txtTercero_Nombre").dxTextBox({ value: "" });
         $("#txtTercero_PApellido").dxTextBox({ value: "" }).dxValidator({ validationRules: [] });
         $("#txtTercero_PNombre").dxTextBox({ value: "" }).dxValidator({ validationRules: [] });
         $("#txtTercero_SApellido").dxTextBox({ value: "" });
         $("#txtTercero_SNombre").dxTextBox({ value: "" });
         $("#txtTercero_NombreComercial").dxTextBox({ value: "" });
-        Set_TipoIdTercero(Valores_Defecto.StrTerTipoIdDef);
-        Set_TipoTercero(Valores_Defecto.TblTiposDef);
+        $("#txtTercero_Tipo_Id").dxLookup({ value: Valores_Defecto.StrTerTipoIdDef });
+        $("#txtTercero_TipoTercero").dxLookup({ value: Valores_Defecto.TblTiposDef });
         $("#txtTercero_Dv").dxTextBox({ value: "" });
-        $("#txtTercero_Telefono").dxTextBox({ value: Valores_Defecto.StrTerTelefonoDef });
+        $("#txtTercero_Telefono").dxNumberBox({ value: Valores_Defecto.StrTerTelefonoDef });
         $("#txtTercero_Celular").dxNumberBox({ value: "" });
         $("#txtTercero_FechaIng").dxDateBox({ value: now });
-        Set_TipoPersonaTercero("1");
-        $("#txtTercero_Fax").dxTextBox({ value: "" });
+        $("#txtTercero_Tipo_Persona").dxLookup({ value: "1" });
+        $("#txtTercero_Fax").dxNumberBox({ value: "" });
         $("#txtTercero_Web").dxTextBox({ value: "" });
-        Set_Ciudad(Valores_Defecto.TblCiudadesDef);
+        $("#txtTercero_Ciudad").dxLookup({ value: Valores_Defecto.TblCiudadesDef });
         $("#txtTercero_Email").dxTextBox({ value: "" });
         $("#txtTercero_Actividad_Economica").dxLookup({ value: "01" });
-        Set_PostalCodigoDIAN(Valores_Defecto.StrTerCodPostalDef);
-        Set_RegimenVentasTercero(0);
+        $("#txtTercero_CodigoPostalDIAN").dxLookup({ value: Valores_Defecto.StrTerCodPostalDef });
+        $("#txtTercero_Regimen_Ventas").dxLookup({ value: 0 });
         $("#txtTercero_Resp05").dxCheckBox({ value: "" });
         $("#txtTercero_Resp07").dxCheckBox({ value: "" });
         $("#txtTercero_Resp09").dxCheckBox({ value: "" });
@@ -2911,9 +3082,10 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 
         if (Valores_Defecto.IntTerTelefonoDef) {
             // Teléfono
-            $("#txtTercero_Telefono").dxTextBox({
+            $("#txtTercero_Telefono").dxNumberBox({
                 tabIndex: codpermiso_Terceros + 13,
                 name: "controltxtTercero_Telefono",
+                min: 0,
                 onValueChanged: function (data) {
                     Datos_Tercero_StrTelefono = data.value;
                 }
@@ -2931,9 +3103,10 @@ app.controller('GestionTercerosController', function GestionTercerosController($
             });
         } else {
             // Teléfono
-            $("#txtTercero_Telefono").dxTextBox({
+            $("#txtTercero_Telefono").dxNumberBox({
                 tabIndex: codpermiso_Terceros + 13,
                 name: "controltxtTercero_Telefono",
+                min: 0,
                 onValueChanged: function (data) {
                     Datos_Tercero_StrTelefono = data.value;
                 }
@@ -2950,7 +3123,58 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 
         //Validamos si el codigo postal es requerido
         if (Valores_Defecto.IntTerCodPostalDef) {
-            Campo_Requerido_PostalCodigoDIAN("GrupoValidarTerceroGestion");
+            $("#txtTercero_CodigoPostalDIAN").dxLookup({
+                label: "Código Postal",
+                placeholder: '',
+                dropDownOptions: {
+                    hideOnOutsideClick: true,
+                    showTitle: true,
+                },
+                onValueChanged: function (e) {
+                    Datos_Tercero_CodigoPostalDIAN = e.value;
+
+                    if (Datos_Tercero_CodigoPostalDIAN == '' || Datos_Tercero_CodigoPostalDIAN == null) {
+                        $('#txtTercero_CodigoPostalDIAN').dxLookup({}).dxValidator({
+                            validationGroup: GrupoValidarTerceroGestion,
+                            validationRules: [{
+                                type: "required",
+                                message: "Códigos Postal es requerido."
+                            }]
+                        });
+                    }
+                },
+                onClosed: function (e) {
+                    var index = $("#txtTercero_CodigoPostalDIAN").dxLookup("instance").option().tabIndex;                  
+                    let itemSeleccionado = e.component._options._optionManager._options.value;
+                    if (itemSeleccionado) {
+                        envia_foco_al_siguiente_campo(Number(index));
+                        return;
+                    }
+                    envia_foco_al_siguiente_campo(Number(index) - 1);
+                }
+            }).dxValidator({
+                validationGroup: GrupoValidarTerceroGestion,
+                validationRules: [{
+                    type: "required",
+                    message: "Códigos Postal es requerido."
+                }]
+            });
+        } else {
+            $("#txtTercero_CodigoPostalDIAN").dxLookup({
+                label: "Código Postal",
+                placeholder: '',
+                dropDownOptions: {
+                    hideOnOutsideClick: true,
+                    showTitle: true,
+                },
+                onValueChanged: function (e) {
+                    Datos_Tercero_CodigoPostalDIAN = e.value;
+                },
+                onClosed: function (e) {
+                    var index = $("#txtTercero_CodigoPostalDIAN").dxLookup("instance").option().tabIndex;
+                    envia_foco_al_siguiente_campo(Number(index));
+                }
+            });
         }
 
         setTimeout(function () {
@@ -2982,14 +3206,14 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 
 
 
-    $scope.TeclaEnterTerceroTipoPersonaCtrl = function (txt_hgi_TipoPersonaTercero) {
+    $scope.TeclaEnterTerceroTipoPersonaCtrl = function (Datos_Tercero_TipoPersona) {
 
         $("#txtTercero_PNombre").dxValidator({
             validationGroup: GrupoValidarTerceroGestion,
             validationRules: [{
                 type: 'custom', validationCallback: function (options) {
                     var nombre = $('input:text[name=controltxtTercero_Tercero_PNombre]').val();
-                    if ((txt_hgi_TipoPersonaTercero == '1') && (nombre == '')) {
+                    if ((Datos_Tercero_TipoPersona == '1') && (nombre == '')) {
                         options.rule.message = "El primer Nombre es requerido.";
                         return false;
                     } else {
@@ -3777,7 +4001,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                         StrSector: txt_hgi_Sector,
                         StrBarrio: txt_hgi_Barrio,
                         StrVendedor: txt_hgi_Vendedor,
-                        IntTipoTercero: txt_hgi_TipoTercero,
+                        IntTipoTercero: Datos_Tercero_TipoTercero,
                         IntEstado: true
                     }
 
@@ -4116,7 +4340,7 @@ function FocoRegistro(registro) {
 }
 
 function TeclaEnterTerceroTipoPersona() {
-    angular.element('#GestionTercerosController').scope().TeclaEnterTerceroTipoPersonaCtrl(txt_hgi_TipoPersonaTercero);
+    angular.element('#GestionTercerosController').scope().TeclaEnterTerceroTipoPersonaCtrl(Datos_Tercero_TipoPersona);
 }
 
 const listaPerfiles = [{
@@ -4134,6 +4358,17 @@ const listaPerfiles = [{
 }, {
     ID: 4,
     Descripcion: 'Contacto Soporte',
+}];
+
+const tipo_tercero_cuenta = [{
+    ID: 1,
+    Descripcion: 'Corriente',
+}, {
+    ID: 2,
+    Descripcion: 'Ahorros',
+}, {
+    ID: 3,
+    Descripcion: 'Virtual',
 }];
 
 //Gestionar consulta y edición

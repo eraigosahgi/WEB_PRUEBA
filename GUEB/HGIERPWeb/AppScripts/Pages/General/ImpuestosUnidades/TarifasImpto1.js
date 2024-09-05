@@ -237,9 +237,9 @@ app.controller('GestionTarifasImpto1Controller', function GestionTarifasImpto1Co
                     },
                     {
                         type: 'stringLength',
-                        max: 6,
+                        max: 50,
                         min: 1,
-                        message: 'El código no puede ser mayor a 6 caracteres.'
+                        message: 'El código no puede ser mayor a 50 caracteres.'
                     }
 		            ]
 		        });
@@ -364,7 +364,7 @@ app.controller('GestionTarifasImpto1Controller', function GestionTarifasImpto1Co
                         type: 'stringLength',
                         max: 6,
                         min: 1,
-                        message: 'El código no puede ser mayor a 6 caracteres.'
+                        message: 'El código no puede ser mayor a 50 caracteres.'
                     }
 		            ]
 		        });
