@@ -225,6 +225,7 @@
     <Content Include="AppEmails\plantilla_notificacion_estado_pedido_hgi_store.html" />
     <Content Include="AppEmails\plantilla_notificacion_vendedor_hgi_store.html" />
     <Content Include="AppEmails\plantilla_restablecer_clave.html" />
+    <Content Include="AppEmails\plantilla_restablecer_clave_erp_web.html" />
     <Content Include="AppEmails\plantilla_verificar_correo_ecommerce.html" />
     <Content Include="AppScripts\HGIServiciosWeb\img\Logo-HGI.png" />
     <Content Include="AppScripts\HGIServiciosWeb\img\LogoHGIServiciosWeb-Blanco.png" />

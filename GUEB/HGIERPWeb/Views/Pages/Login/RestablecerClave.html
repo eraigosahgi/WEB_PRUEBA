@@ -1,31 +1,25 @@
 ﻿<!DOCTYPE html>
 <html>
 <head>
-	<title>Happgi</title>
-
-
+	<title></title>
 	<!--Plantilla-->
-
 	<meta charset="utf-8">
 	<meta http-equiv="X-UA-Compatible" content="IE=edge">
 	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 
-
 	<link href="https://fonts.googleapis.com/css?family=Roboto:400,300,100,500,700,900" rel="stylesheet" type="text/css">
 	<link href="../../../../global_assets/css/icons/icomoon/styles.min.css" rel="stylesheet" type="text/css">
-	<link href="../../../assets/css/bootstrap.min.css" rel="stylesheet" type="text/css">
+
 	<link href="../../../assets/css/bootstrap_limitless.min.css" rel="stylesheet" type="text/css">
 	<link href="../../../assets/css/layout.min.css" rel="stylesheet" type="text/css">
-	<link href="../../../assets/css/components.min.css" rel="stylesheet" type="text/css">
-	<link href="../../../assets/css/colors.min.css" rel="stylesheet" type="text/css">
-	<link href="../../../assets/css/style_happgi.css" rel="stylesheet" />
-	<link href="../../../assets/css/dx_happgi.css" rel="stylesheet" />
+
+	<!--<link href="../../../assets/css/colors.min.css" rel="stylesheet" type="text/css">-->
+
 
 	<script src="../../../../global_assets/js/main/jquery.min.js"></script>
 	<script src="../../../../global_assets/js/main/bootstrap.bundle.min.js"></script>
 	<script src="../../../../global_assets/js/plugins/loaders/blockui.min.js"></script>
 	<script src="../../../../global_assets/js/plugins/ui/slinky.min.js"></script>
-
 
 	<script src="../../../../global_assets/js/plugins/visualization/d3/d3.min.js"></script>
 	<script src="../../../../global_assets/js/plugins/visualization/d3/d3_tooltip.js"></script>
@@ -33,7 +27,6 @@
 	<script src="../../../../global_assets/js/plugins/ui/moment/moment.min.js"></script>
 	<script src="../../../../global_assets/js/plugins/pickers/daterangepicker.js"></script>
 	<script src="../../../../global_assets/js/plugins/notifications/sweet_alert.min.js"></script>
-
 
 	<script src="../../../../global_assets/js/demo_pages/dashboard.js"></script>
 	<script src="../../../../global_assets/js/demo_charts/pages/dashboard/light/streamgraph.js"></script>
@@ -47,19 +40,19 @@
 	<script src="../../../../global_assets/js/demo_charts/pages/dashboard/light/bullets.js"></script>
 
 
-	<link rel="stylesheet" type="text/css" href="https://cdn3.devexpress.com/jslib/19.2.5/css/dx.common.css" />
-	<link rel="stylesheet" type="text/css" href="https://cdn3.devexpress.com/jslib/19.2.5/css/dx.carmine.css" />
+	<link href="../../../assets/css/dx.common.css" rel="stylesheet" />
 	<link href="../../../Content/dx.common.css" rel="stylesheet" />
-	<link href="../../../Content/dx.carmine.css" rel="stylesheet" />
+
+	<link id="estilos" rel="stylesheet">
+	<link id="estilos2" href="../../../assets/css/components.min.css" rel="stylesheet" type="text/css">
+	<link id="estilos3" href="../../../assets/css/bootstrap.min.css" rel="stylesheet" type="text/css">
+	<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css">
+
 	<script src="../../../assets/js/jquery.min.js"></script>
-
-
-	<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
-	<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular-route.js"></script>
-	<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.2/jszip.min.js"></script>
-	<!--<script src="https://cdn3.devexpress.com/jslib/19.2.5/js/dx.all.js"></script>-->
+	<script src="../../../Scripts/angular.js"></script>
+	<script src="../../../assets/js/angular-route.js"></script>
+	<script src="../../../assets/js/jszip.min.js"></script>
 	<script src="../../../Scripts/dx.all.js"></script>
-	<!--<script src="https://cdn3.devexpress.com/jslib/19.1.6/js/localization/dx.messages.es.js"></script>-->
 
 	<script src="../../../AppScripts/Config.js?vjs2020710"></script>
 	<script src="../../../AppScripts/Services/Interceptor.js?vjs2020710"></script>
@@ -67,14 +60,141 @@
 
 	<script src="../../../AppScripts/Services/Registro/SrvLicenciamiento.js?vjs2020710"></script>
 	<script src="../../../AppScripts/Services/Login/SrvRestablecerClave.js?vjs2020710"></script>
+
+	<script src="../../../assets/js/bootstrap.min.js"></script>
+
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-8Q9FGDP5NN"></script>
+
+	<!--<script src="https://stackpath.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js" integrity="sha384-aJ21OjlMXNL5UyIl/XNwTMqvzeRMZH2w8c5cRVpzpU8Y5bApTppSuUkhZXN0VxHd" crossorigin="anonymous"></script>-->
+	<script src="../../../assets/js/bootstrap.min.js"></script>
+
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-8Q9FGDP5NN"></script>
+	<script>
+
+
+
+
+		window.dataLayer = window.dataLayer || [];
+		function gtag() { dataLayer.push(arguments); }
+		gtag('js', new Date());
+
+		gtag('config', 'G-8Q9FGDP5NN');
+	</script>
+
+	<style>
+		.dx-button-content {
+			display: flex;
+			justify-content: center;
+		}
+
+		@media (max-width: 3840px) {
+			.floatd {
+				display: block;
+			}
+
+			.floatm {
+				display: none;
+			}
+		}
+
+		@media (max-width: 1024px) {
+			.floatd {
+				display: none;
+			}
+
+			.floatm {
+				display: block;
+			}
+		}
+
+		.floatd {
+			position: fixed;
+			width: 45px;
+			height: 45px;
+			bottom: 5px;
+			left: 1%;
+			background-color: #25d366;
+			color: #FFF;
+			border-radius: 50px;
+			text-align: center;
+			font-size: 30px;
+			box-shadow: 2px 2px 3px #999;
+			z-index: 100;
+		}
+
+			.floatd:hover {
+				text-decoration: none;
+				color: #25d366;
+				background-color: #fff;
+			}
+
+		.floatm {
+			position: fixed;
+			width: 45px;
+			height: 45px;
+			bottom: 5px;
+			left: 1%;
+			background-color: #25d366;
+			color: #FFF;
+			border-radius: 50px;
+			text-align: center;
+			font-size: 30px;
+			box-shadow: 2px 2px 3px #999;
+			z-index: 100;
+		}
+
+			.floatm:hover {
+				text-decoration: none;
+				color: #25d366;
+				background-color: #fff;
+			}
+
+		.whats_text {
+			display: block;
+			top: 30%;
+			left: 110%;
+			width: 60px;
+			margin-right: 10px;
+			margin-top: 7px;
+			transform: translateY(-50%);
+			position: absolute;
+			background-color: #fff;
+			border-radius: 20px;
+			box-shadow: 2px 2px 3px #999;
+			font-size: 12px;
+			font-family: Arial, Helvetica, sans-serif;
+			color: #43474e;
+			line-height: 1.5;
+			padding: 5px;
+			letter-spacing: -.03em;
+		}
+
+			.whats_text:hover {
+				background-color: #25d366;
+				color: #fff;
+			}
+
+		:fullscreen {
+			.floatd;
+
+		{
+			display: none;
+		}
+
+		}
+
+		#modalTmp_nuevo_canal_soporte {
+			background-color: rgba(0,0,0, 0.5) !important;
+		}
+	</style>
 </head>
 
-<body style="background:url(../../../assets/img/FondoLogin.jpg); no-repeat; background-size: unset; -moz-background-size: cover; -webkit-background-size: cover; -o-background-size: cover;" ng-app="AppRestablecerClave" ng-controller="ControllerRestablecerClave">
+<body id="cuerpologin" style="no-repeat; background-size: unset; -moz-background-size: cover; -webkit-background-size: cover; -o-background-size: cover;" ng-app="AppRestablecerClave" ng-controller="ControllerRestablecerClave">
 
 	<div id="wait" style="display: none; z-index: 9999;">
 		<div class="modal" style="opacity: 0.4; display: block;"></div>
 		<div>
-			<img class="divImgLoading" style="position: absolute; left: 43%; top: 30%; z-index: 9999; width: 10%; height: auto;" src="../../../assets/img/Loading.gif" />
+			<img id="divImgLoading" class="divImgLoading" style="position: absolute; left: 43%; top: 30%; z-index: 9999; width: 10%; height: auto;" src="../../../assets/img/Loading.gif" />
 		</div>
 	</div>
 
@@ -93,7 +213,7 @@
 						<div class="card-body">
 							<div class="text-center mb-3">
 
-								<img src="../../../assets/img/LogoAplicacion.png" class="img-responsive" style="width: 70%; height: 70%; margin-left: 15%; margin-right: 15%;" />
+								<img id="logoaplicacion" class="img-responsive" style="width: 70%; height: 70%; margin-left: 15%; margin-right: 15%;" />
 								<h5 class="mb-0"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Restablecimiento de Contraseña</font></font></h5>
 							</div>
 
@@ -122,7 +242,6 @@
 
 			</div>
 			<!-- /content area -->
-
 		</div>
 		<!-- /main content -->
 

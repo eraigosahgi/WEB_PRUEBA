@@ -78,7 +78,6 @@ namespace HGICtrlUtilidades
 		}
 
 
-
 		public static string ObtenerSerialAplicacion(int id_aplicativo)
 		{
 			string serial_app = string.Empty;
@@ -132,6 +131,10 @@ namespace HGICtrlUtilidades
 					case 26:
 					case 27:
 					case 28:
+					case 33:
+					case 34:
+					case 35:
+					case 36:
 						serial_app = "5824e879-008c-4688-b7aa-28702ca37a4f"; break;
 
 					default:
@@ -215,6 +218,21 @@ namespace HGICtrlUtilidades
 
 					case 28:
 						aplicativo = "WMS"; break;
+
+					case 30:
+						aplicativo = "HGI Store"; break;
+
+					case 33:
+						aplicativo = "ERP Web"; break;
+
+					case 34:
+						aplicativo = "ERP Web Contable"; break;
+
+					case 35:
+						aplicativo = "ERP Web Nómina"; break;
+
+					case 36:
+						aplicativo = "ERP Web Pos"; break;
 
 					default:
 						throw new Exception(string.Format("El aplicativo con id {0} no se encuentra registrado.", id_aplicativo));
@@ -384,6 +402,17 @@ namespace HGICtrlUtilidades
 					case 28:
 						aplicativo = "Happgi__"; break;
 
+					case 30:
+						aplicativo = "Happgi__"; break;
+					case 33:
+						aplicativo = "Happgi__"; break;
+					case 34:
+						aplicativo = "Happgi__"; break;
+					case 35:
+						aplicativo = "Happgi__"; break;
+					case 36:
+						aplicativo = "Happgi__"; break;
+
 					default:
 						throw new Exception(string.Format("El aplicativo con id {0} no se encuentra registrado.", id_aplicativo));
 				}
@@ -395,7 +424,6 @@ namespace HGICtrlUtilidades
 
 			return aplicativo;
 		}
-
 
 
 		public static void EstablecerConfiguracionRegional()

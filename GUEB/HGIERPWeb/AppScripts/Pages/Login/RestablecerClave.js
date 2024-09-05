@@ -3,7 +3,7 @@
 
 var empresa_identificacion = "", usuario_id_seguridad = "", usuario_codigo = "", usuario_clave = "", usuario_clave_confirmacion = "";
 var datos_licencia;
-app_restablecer_clave.controller("ControllerRestablecerClave", function ($scope, $http, $location, SrvLicenciamiento, SrvRestablecerClave) {
+app_restablecer_clave.controller("ControllerRestablecerClave", function ($scope, $rootScope, $http, $location, SrvLicenciamiento, SrvRestablecerClave) {
 
 	$('#wait').show();
 	$('#ContenidoFrmCambioClave').hide();
@@ -15,14 +15,48 @@ app_restablecer_clave.controller("ControllerRestablecerClave", function ($scope,
 		"TxtClave": ""
 	};
 
+	//Validacion ERP o happgi
+	//#ff5100 -> Happgi
+	//#001689 -> HGI
+	var URLactual = window.location;
+	let happgi = URLactual.href.includes("happgi");
+
+	if (true) {
+		$rootScope.Aplicativo = 1;
+		newPageTitle = 'Happgi';
+		document.title = newPageTitle;
+		$scope.color_aplicativo = "#ff5100";
+		document.getElementById('estilos').href = 'https://cdn3.devexpress.com/jslib/22.2.4/css/dx.carmine.css';
+
+		document.getElementById('cuerpologin').background = '../../../assets/img/FondoLogin.jpg';
+		document.getElementById('logoaplicacion').src = '../../../assets/img/LogoAplicacion.png';
+		document.getElementById('divImgLoading').src = '../../../assets/img/Loading.gif';
+
+		/*$(document).ready(function () {
+			abrirModal('modalTmp_nuevo_canal_soporte');
+		});*/
+
+	} else {
+		$rootScope.Aplicativo = 0;
+		newPageTitle = 'HGI ERP ';
+		document.title = newPageTitle;
+		$scope.color_aplicativo = "#001689";
+		document.getElementById('estilos').href = 'https://cdn3.devexpress.com/jslib/21.2.3/css/dx.light.css';
+		document.getElementById('estilos2').href = '../../../assets/css/components.min.hgi.css';
+		document.getElementById('estilos3').href = '../../../assets/css/bootstrap.min.hgi.css';
+
+		document.getElementById('cuerpologin').background = '../../../assets/img/FondoLoginERP.jpg';
+		document.getElementById('logoaplicacion').src = '../../../assets/img/LogoAplicacionERP.png';
+		document.getElementById('divImgLoading').src = '../../../assets/img/LoadingERP.gif';
+	}
+
+
 	try {
 
 		if (location.search.indexOf("Nit") > -1)
 			empresa_identificacion = ObtenerParametroGet('Nit');
 		else
 			throw new Error("Identificación de la empresa inválida");
-
-
 
 		if (location.search.indexOf("Id") > -1) {
 			usuario_id_seguridad = ObtenerParametroGet('Id');
@@ -58,7 +92,7 @@ app_restablecer_clave.controller("ControllerRestablecerClave", function ($scope,
 											tabIndex: 0,
 											mode: "password",
 											inputAttr: {
-												id: "TxtClavePrincipal_cursor_",												
+												id: "TxtClavePrincipal_cursor_",
 											},
 											placeholder: "Contraseña",
 											onValueChanged: function (data) {
@@ -69,11 +103,11 @@ app_restablecer_clave.controller("ControllerRestablecerClave", function ($scope,
 													e.component.focus();
 												}, 0);
 											},
-											onKeyUp: function (data) {											
+											onKeyUp: function (data) {
 												var datos = $('#TxtClavePrincipal_cursor_').val();
 												if (datos.includes('+')) {
 													$('#TxtClavePrincipal_cursor_').val("");
-													DevExpress.ui.notify("El caracter '+' no esta permitido", 'error', 6000);													
+													DevExpress.ui.notify("El caracter '+' no esta permitido", 'error', 6000);
 												}
 												if (datos.includes('&')) {
 													$('#TxtClavePrincipal_cursor_').val("");

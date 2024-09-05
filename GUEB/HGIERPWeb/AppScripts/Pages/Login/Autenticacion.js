@@ -26,7 +26,7 @@ app_registro.controller("ControllerAutenticacion", function ($scope, $http, $loc
 	var URLactual = window.location;
 	let happgi = URLactual.href.includes("happgi");
 
-	if (happgi) {
+	if (true) {
 		$rootScope.Aplicativo = 1;
 		newPageTitle = 'Happgi';
 		document.title = newPageTitle;
@@ -347,7 +347,7 @@ app_registro.controller("ControllerAutenticacion", function ($scope, $http, $loc
 
 						var url_redireccion = location.origin + '/Views/Pages/Login/RestablecerClave.Html';
 
-						SrvRestablecerClave.UsuarioSolicitarCambioClave(response, doc_empresa, cod_usuario, url_redireccion).then(function (response) {
+						SrvRestablecerClave.UsuarioSolicitarCambioClave(response, doc_empresa, cod_usuario, url_redireccion, $rootScope.Aplicativo).then(function (response) {
 							cerrarModal("modal_solicitar_cambio_clave");
 							swal.fire({
 								title: 'Solicitud Éxitosa', text: 'Se ha enviado un correo electrónico a la siguiente dirección: "' + response[0].StrMail + '" para el restablecimiento de la contraseña de su cuenta.', type: 'success', buttonsStyling: false, confirmButtonClass: 'btn btn-success',

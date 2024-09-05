@@ -67,7 +67,19 @@ namespace HGICtrlUtilidades
 		HappgiWMS = 28,
 
 		[Description("HGI Store")]
-        HGIEcommerce = 30,
+		HGIEcommerce = 30,
 
-    }
+		[Description("ERP Web")]
+        ErpWebAdmin = 33,
+
+		[Description("ERP Web Contable")]
+		ErpWebContable = 34,
+
+		[Description("ERP Web Nómina")]
+		ErpWebNomina = 35,
+
+		[Description("ERP Web Pos")]
+		ErpWebPos = 36,
+
+	}
 }
