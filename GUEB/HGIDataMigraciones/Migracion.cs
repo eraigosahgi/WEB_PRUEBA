@@ -515,6 +515,12 @@ namespace HGIDataMigraciones
 				ProcesosGenerales.PermisosXPerfilAdmin(auth, 27, "01", true);
 				ProcesosGenerales.PermisosXPerfilAdmin(auth, 28, "01", true);
 			}
+
+			//Version 2024.3 Rev4 (20243104)
+			/*if (Version < 20243104)
+			{
+				EjcutarMigracion(empresa_identificacion, string.Empty, "20243104", conexion_sql, Version);
+			}*/
 		}
 
 		/// <summary>
