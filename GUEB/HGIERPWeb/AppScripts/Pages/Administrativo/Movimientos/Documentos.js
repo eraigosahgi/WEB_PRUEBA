@@ -1238,7 +1238,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                 $scope.TeclaEnterDocumentoTransaccionesCtrl(txt_hgi_Documento_Transaccion);
 
                 // Enfocar siguiente campo
-                envia_foco_al_siguiente_campo(indexTransaccion);
+                //envia_foco_al_siguiente_campo(indexTransaccion);
             }
         },
     });
@@ -7920,9 +7920,9 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
             //$("#Documento_Tercero").dxLookup({ focus: true });                                                    // ADD
             //var listaDocumentoTercero = $("#Documento_Tercero").dxLookup("instance");
             //listaDocumentoTercero.focus();
-            var indexTransacciones = $("#Documento_Transaccion").dxLookup("instance").option().tabIndex;
 
-            envia_foco_al_siguiente_campo(indexTransacciones);
+            //var indexTransacciones = $("#Documento_Transaccion").dxLookup("instance").option().tabIndex;
+            //envia_foco_al_siguiente_campo(indexTransacciones);
 
             //Validamos que la transacción no este vacia para ir a buscar la configuración
             if (codigo_transaccion != undefined && codigo_transaccion != "") {
@@ -7970,6 +7970,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                     consecutivoProducto = 0;
                     ConsultarDetalleProductos("");
 
+                    /*
                     ////Edición del formulario desde la lista de documentos
                     //if (documento != "" && documento != undefined) {
                     //	txt_hgi_Documento_idSeguridad = documento.IdSeguridad;
@@ -7982,7 +7983,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                     //	try {
                     //		LlenarEncabezado_Documento(documento);
                     //	} catch (e) { }
-                    //}
+                    //}*/
 
                     //Configura los indices de los campos
                     ConfigurarIndexDocumento();
@@ -7990,10 +7991,10 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                     // Enfocar campo lista Terceros
                     //$('#txt_filtro_Documento_Tercero').focus();
                     //setTimeout(function () { $('#txt_filtro_Documento_Tercero').focus(); }, 1000);
-                    var indexTransacciones = $("#Documento_Transaccion").dxLookup("instance").option().tabIndex;
 
+                    var indexTransacciones = $("#Documento_Transaccion").dxLookup("instance").option().tabIndex;
                     envia_foco_al_siguiente_campo(indexTransacciones);
-                    setTimeout(function () { envia_foco_al_siguiente_campo(indexTransacciones); act_ubi = true }, 1000);
+                    //setTimeout(function () { envia_foco_al_siguiente_campo(indexTransacciones); act_ubi = true }, 1000);
 
                     //$("#Documento_Tercero").dxLookup({ focus: true });
                     //var listaDocumentoTercero = $("#Documento_Tercero").dxLookup("instance");
@@ -8002,7 +8003,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
             }
 
             //setTimeout(function () { $('#txt_filtro_Documento_Tercero').focus(); }, 1000);
-            envia_foco_al_siguiente_campo(indexTransacciones);
+            //envia_foco_al_siguiente_campo(indexTransacciones);
         } else {
             //Se coloca nuevamente esta variable en true para que se pueda consultar la transacción
             Tecla_Enter_Transaccion = true;
