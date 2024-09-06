@@ -701,6 +701,10 @@ namespace HGICtrlAdministrativo.Movimientos
                     {
                         Ctrl_ParametrosAnyo _ctrparamanyos = new Ctrl_ParametrosAnyo(autenticacion);
                         TblAnos parametros_anyo = _ctrparamanyos.Consultar(autenticacion.App_Parametros.UsuarioAnyo);
+                        if (parametros_anyo == null)
+                        {
+                            throw new ApplicationException("No se encontró registrado el año " + autenticacion.App_Parametros.UsuarioAnyo);
+                        }
                         decimal factor = 0.00005m;
                         objeto.IntValorImpPlastico = objeto.IntCantidad * producto.IntPeso * factor * parametros_anyo.IntUvt;
                         objeto.IntValorImpPlastico = decimal.Round((objeto.IntValorImpPlastico), decimales_detalle, MidpointRounding.AwayFromZero);
