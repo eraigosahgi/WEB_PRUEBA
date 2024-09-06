@@ -58,20 +58,19 @@ namespace HGIWebApi.ApiControllers
 		[AllowAnonymous]
 		[HttpPut]
 		[Route("api/Usuarios/SolicitarCambioClave")]
-		public HttpResponseMessage SolicitarCambioClave(RespuestaLicenciaHappgi respuesta_licenciamiento, string empresa_identificacion, string usuario_codigo, string url_plataforma)
+		public HttpResponseMessage SolicitarCambioClave(RespuestaLicenciaHappgi respuesta_licenciamiento, string empresa_identificacion, string usuario_codigo, string url_plataforma, int app_origen = 1)
 		{
 			try
 			{
-
 				ModeloAutenticacion authentication = ConstruirModelo(respuesta_licenciamiento, usuario_codigo);
 
 				HGIDataMigraciones.Migracion.ValidarCambios(authentication.Empresa_Identificacion, authentication.BD_Servidor, authentication.BD_Nombre, authentication.BD_Usuario, authentication.BD_Clave, authentication.App_Codigo, authentication.App_Edicion_Codigo, authentication.App_Usuario);
 
-				HGICtrlGeneral.Usuarios.Ctrl_Usuarios ctrl_usuarios = new HGICtrlGeneral.Usuarios.Ctrl_Usuarios(authentication);
+				Ctrl_Usuarios ctrl_usuarios = new Ctrl_Usuarios(authentication);
 
 				string mail_defecto = Cl_InfoConfiguracionServer.ObtenerAppSettings("MailDefectoApp");
 
-				TblUsuarios datos_usuario = ctrl_usuarios.SolicitarCambioClave(empresa_identificacion, usuario_codigo, url_plataforma, mail_defecto);
+				TblUsuarios datos_usuario = ctrl_usuarios.SolicitarCambioClave(empresa_identificacion, usuario_codigo, url_plataforma, mail_defecto, app_origen);
 
 				List<TblUsuarios> lista_usuarios = new List<TblUsuarios>();
 
