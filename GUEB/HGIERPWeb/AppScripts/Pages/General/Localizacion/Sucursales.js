@@ -198,19 +198,11 @@ app.controller('ConsultaSucursalesController', function ConsultaSucursalesContro
 		});
 	}
 
-	function CargarSucursales(data) {
-		if (data != "") {
-			data.forEach(function (d) {
-				Documentos = d;
-				AlmacenSucursales.push([{ type: "insert", data: Documentos }]);
-			});
-		}
-	}
-
 	$scope.CodigoSucursal;
 	//Consultar Sucursales
 	$rootScope.consultarSucursales = function (data) {
-		Sucursales = data;
+	    Sucursales = data;
+	    console.log(Sucursales)
 		$rootScope.cargarSucursales(Sucursales);
 		$("#gridSucursales").dxDataGrid({
 			dataSource: {
@@ -442,16 +434,16 @@ app.controller('GestionSucursalesController', function GestionSucursalesControll
 
             if (!existe_sucursal) {
     			SrvSucursales.Guardar(ObjSucursal).then(function (data) {
-
+    			    data = data.Datos;
 				    var NuevoSucursal = [{
-					    StrIdSucursal: Datos_Sucursal_StrIdSucursal,
-					    StrDescripcion: Datos_Sucursal_StrDescripcion,
-					    IntEstado: Datos_Sucursal_IntEstado,
+					    StrIdSucursal: data.StrIdSucursal,
+					    StrDescripcion: data.StrDescripcion,
+					    IntEstado: data.IntEstado,
 
 				    }];
-				    CodigoSucursalGlobal = data.Datos.StrIdSucursal;
+				    CodigoSucursalGlobal = data.StrIdSucursal;
 				    $rootScope.cargarSucursales(NuevoSucursal);
-				    FocoRegistro(data.Datos.StrIdSucursal);
+				    FocoRegistro(data.StrIdSucursal);
 
 				    SucursalesIrAConsulta();
 				    $("#PnlGestionSucursales").hide();

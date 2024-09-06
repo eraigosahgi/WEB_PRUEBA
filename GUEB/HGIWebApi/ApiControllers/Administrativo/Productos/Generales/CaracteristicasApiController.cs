@@ -61,6 +61,14 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos.Generales
             }
             catch (Exception e)
             {
+                if (e.InnerException != null)
+                {
+                    if (e.InnerException.InnerException.Message.Contains("FK_TblCaracteristicas_TblListaChequeo"))
+                    {
+                        return Request.CreateResponse(HttpStatusCode.InternalServerError, "Lista de chequeo no válida");
+                    }
+                }
+
                 //Aqui debemos colocar el objeto con el que se va a responder
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
             }
@@ -105,7 +113,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos.Generales
         [JwtAuthentication]
         [HttpDelete]
         //VERIFICAR EL TIPO DE VARIABLE DEL PARAMETRO
-        public HttpResponseMessage Eliminar(string StrIdCaracteristica)
+        public HttpResponseMessage Eliminar(Guid codigo)
         {
             try
             {
@@ -114,7 +122,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos.Generales
 
                 Ctrl_Caracteristicas _ctrl = new Ctrl_Caracteristicas(auth);
 
-                TblCaracteristicas tabla = _ctrl.Consultar(StrIdCaracteristica);
+                TblCaracteristicas tabla = _ctrl.Consultar(codigo);
 
                 tabla = _ctrl.Eliminar(tabla);
 

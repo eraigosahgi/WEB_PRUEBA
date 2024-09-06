@@ -45,7 +45,7 @@ app.service('SrvCaracteristicas', function ($http, $location, $q) {
 
     // Eliminar Caracteristicas
     this.Eliminar = function (datos) {
-        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Caracteristicas/Eliminar?StrIdCaracteristica=' + datos, method: 'DELETE' }).then(function (response) {
+        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Caracteristicas/Eliminar?codigo=' + datos, method: 'DELETE' }).then(function (response) {
             return response.data;
         }, function (response) {
             ErrorGeneral(response.data);

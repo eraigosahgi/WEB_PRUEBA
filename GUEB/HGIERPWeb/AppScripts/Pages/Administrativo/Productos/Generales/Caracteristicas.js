@@ -161,7 +161,7 @@ app.controller('ConsultaCaracteristicasController', function ConsultaCaracterist
 							        elementAttr: { title: "Eliminar" },
 							        onClick: function () {
 							            //Eliminar
-							            LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ' + options.data.StrIdCaracteristica + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarCaracteristicas, options.data.StrIdCaracteristica);
+							            LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ' + options.data.StrIdCaracteristica + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarCaracteristicas, options.data.IdSeguridad);
 							        }
 							    }).removeClass("dx-button dx-button-normal dx-widget")
 					    )
@@ -225,7 +225,7 @@ app.controller('ConsultaCaracteristicasController', function ConsultaCaracterist
                 key: Caracteristicas
             }]);
 
-            DevExpress.ui.notify("Registro eliminado con éxito", 'success', 3000);
+            DevExpress.ui.notify("Registro eliminado con éxito", 'success', 3000);        
         });
     }
 
@@ -612,7 +612,7 @@ app.controller('GestionCaracteristicasController', function GestionCaracteristic
                     IntItem: data.IntItem,
                     StrDescripcion: data.StrDescripcion,
                     IntCaracteristica: data.IntCaracteristica,
-
+                    IdSeguridad: data.IdSeguridad
                 }];
 
                 CodigoCaracteristicasGlobal = data.IdSeguridad;
@@ -639,7 +639,7 @@ app.controller('GestionCaracteristicasController', function GestionCaracteristic
                 IntItem: Datos_Caracteristicas_IntItem,
                 StrDescripcion: Datos_Caracteristicas_StrDescripcion,
                 IntCaracteristica: Datos_Caracteristicas_IntCaracteristica,
-
+                IdSeguridad: CodigoCaracteristicasGlobal
             });
 
             SrvCaracteristicas.Editar(ObjCaracteristicas, CodigoCaracteristicasGlobal).then(function (data) {
@@ -650,7 +650,7 @@ app.controller('GestionCaracteristicasController', function GestionCaracteristic
                     IntItem: data.IntItem,
                     StrDescripcion: data.StrDescripcion,
                     IntCaracteristica: data.IntCaracteristica,
-
+                    IdSeguridad: data.IdSeguridad
                 };
 
                 //Si solo cambio datos de la Caracteristicas, entonces solo hacemos update

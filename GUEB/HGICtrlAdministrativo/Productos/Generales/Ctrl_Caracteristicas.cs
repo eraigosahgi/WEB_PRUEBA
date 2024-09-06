@@ -143,6 +143,19 @@ namespace HGICtrlAdministrativo
 
             return datos;
         }
+        /// <summary>
+        /// Consultar por guid de seguridad
+        /// </summary>
+        /// <param name="StrIdCaracteristica"></param>
+        /// <returns></returns>
+        public TblCaracteristicas Consultar(Guid codigo)
+        {
+            var datos = (from item in context.TblCaracteristicas
+                         where item.IdSeguridad.Equals(codigo)
+                         select item).FirstOrDefault();
+
+            return datos;
+        }
 
         /// <summary>
 		/// Obtiene la lista de categorías de Base de datos.
