@@ -434,8 +434,8 @@ app.controller('GestionGruposController', function GestionGruposController($scop
             if (!existe_grupo) {
                 SrvGrupos.Guardar(ObjGrupo).then(function (data) {
                     var nuevoGrupo = [{
-                        StrIdGrupo: DatosGrupo_StrIdGrupo,
-                        StrDescripcion: DatosGrupo_StrDescripcion,
+                        StrIdGrupo: data.Datos.StrIdGrupo,
+                        StrDescripcion: data.Datos.StrDescripcion,
                     }];
                     CodigoGrupoGlobal = data.Datos.StrIdGrupo;
                     $rootScope.cargarGrupos(nuevoGrupo);

@@ -446,10 +446,9 @@ app.controller('GestionCentrosCostosController', function GestionCentrosCostosCo
 			    SrvCentrosCostos.Guardar(ObjCentroCosto).then(function (data) {
 
 			        var NuevoCentroCosto = [{
-			            StrIdCCosto: Datos_CentroCosto_StrIdCCosto,
-			            StrDescripcion: Datos_CentroCosto_StrDescripcion,
-			            IntEstado: Datos_CentroCosto_IntEstado,
-
+			            StrIdCCosto: data.Datos.StrIdCCosto,
+			            StrDescripcion: data.Datos.StrDescripcion,
+			            IntEstado: data.Datos.IntEstado,
 			        }];
 			        CodigoCentroCostoGlobal = data.Datos.StrIdCCosto;
 			        $rootScope.cargarCentrosCostos(NuevoCentroCosto);

@@ -448,11 +448,10 @@ app.controller('GestionSubCentrosCostosController', function GestionSubCentrosCo
                     SrvSubCentrosCostos.Guardar(ObjSubCentroCosto).then(function (data) {
 
                         var NuevoSubCentroCosto = [{
-                            StrIdSubCCosto: Datos_SubCentroCosto_StrIdSubCCosto,
-                            StrDescripcion: Datos_SubCentroCosto_StrDescripcion,
-                            IntEstado: Datos_SubCentroCosto_IntEstado,
+                            StrIdSubCCosto: data.Datos.StrIdSubCCosto,
+                            StrDescripcion: data.Datos.StrDescripcion,
+                            IntEstado: data.Datos.IntEstado,
                             IdSeguridad: data.Datos.IdSeguridad
-
                         }];
 
                         CodigoSubCentroCostoGlobal = data.Datos.StrIdSubCCosto;

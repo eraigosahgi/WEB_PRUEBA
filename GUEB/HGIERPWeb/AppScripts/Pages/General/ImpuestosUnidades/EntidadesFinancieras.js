@@ -472,11 +472,11 @@ app.controller('GestionEntidadesFinancierasController', function GestionEntidade
 			    SrvEntidadesFinancieras.Guardar(ObjEntidadesFinancieras).then(function (data) {
 
 			        var nuevoEntidadFinanciera = [{
-			            StrIdEntidad: Datos_EntidadFinanciera_StrIdEntidad,
-			            StrDescripcion: Datos_EntidadFinanciera_StrDescripcion,
-			            StrCodigoAch: Datos_EntidadFinanciera_StrCodigoAch,
-			            StrCodigoAch1: Datos_EntidadFinanciera_StrCodigoAch1,
-			            IdSeguridad: Datos_EntidadFinanciera_IdSeguridad
+			            StrIdEntidad: data.Datos.StrIdEntidad,
+			            StrDescripcion: data.Datos.StrDescripcion,
+			            StrCodigoAch: data.Datos.StrCodigoAch,
+			            StrCodigoAch1: data.Datos.StrCodigoAch1,
+			            IdSeguridad: data.Datos.IdSeguridad
 			        }];
 
 			        CodigoEntidadesFinancierasGlobal = data.Datos.StrIdEntidad;

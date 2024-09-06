@@ -425,9 +425,8 @@ app.controller('GestionBarriosController', function GestionBarriosController($sc
                 SrvBarrios.Guardar(ObjBarrio).then(function (data) {
 
                     var NuevoBarrio = [{
-                        StrIdBarrio: Datos_Barrio_StrIdBarrio,
-                        StrDescripcion: Datos_Barrio_StrDescripcion,
-
+                        StrIdBarrio: data.Datos.StrIdBarrio,
+                        StrDescripcion: data.Datos.StrDescripcion,
                     }];
 
                     CodigoBarrioGlobal = data.Datos.StrIdBarrio;

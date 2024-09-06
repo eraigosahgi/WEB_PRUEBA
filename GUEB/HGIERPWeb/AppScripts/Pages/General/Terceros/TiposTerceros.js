@@ -557,11 +557,11 @@ app.controller('GestionTiposTercerosController', function GestionTiposTercerosCo
                 SrvTiposTerceros.Guardar(ObjTiposTerceros).then(function (data) {
 
                     var nuevoTiposTerceros = [{
-                        IntIdTipoTercero: Datos_TipoTercero_IntIdTipoTercero,
-                        StrDescripcion: Datos_TipoTercero_StrDescripcion,
-                        IntPrecio: Datos_TiposTerceros_IntPrecio,
-                        IntDiasBloqueoCartera: Datos_TipoTercero_IntDiasBloqueoCartera,
-                        IdSeguridad: Datos_TipoTercero_IdSeguridad
+                        IntIdTipoTercero: data.Datos.IntIdTipoTercero,
+                        StrDescripcion: data.Datos.StrDescripcion,
+                        IntPrecio: data.Datos.IntPrecio,
+                        IntDiasBloqueoCartera: data.Datos.IntDiasBloqueoCartera,
+                        IdSeguridad: data.Datos.IdSeguridad
 
                     }];
 

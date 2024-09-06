@@ -633,14 +633,14 @@ app.controller('GestionClasesController', function GestionClasesController($scop
     			SrvClases.Guardar(ObjClase).then(function (data) {
 
 				var nuevoClase = [{
-					StrIdClase: Datos_Clase_StrIdClase,
-					StrDescripcion: Datos_Clase_StrDescripcion,
-					StrConcepto: Datos_Clase_StrConcepto,
-					StrCuentaPCGA: txt_hgi_txtMaestroClases_Cuenta,
-					IntTipo: Datos_Clase_IntTipo,
-					StrIdBanco: txt_hgi_txtMaestroClases_Banco,
-					StrIdBancoTCredito: txt_hgi_txtMaestroClases_BancoTCredito,
-					IdSeguridad: Datos_Clase_IdSeguridad
+				    StrIdClase: data.Datos.StrIdClase,
+					StrDescripcion: data.Datos.StrDescripcion,
+					StrConcepto: data.Datos.StrConcepto,
+					StrCuentaPCGA: data.Datos.StrCuentaPCGA,
+					IntTipo: data.Datos.IntTipo,
+					StrIdBanco: data.Datos.StrIdBanco,
+					StrIdBancoTCredito: data.Datos.StrIdBancoTCredito,
+					IdSeguridad: data.Datos.IdSeguridad
 				}];
 
 				CodigoClaseGlobal = data.Datos.StrIdClase;

@@ -424,8 +424,8 @@ app.controller('GestionZonasController', function GestionZonasController($scope,
     			SrvZonas.Guardar(ObjZona).then(function (data) {
 
 				    var NuevoZona = [{
-					    StrIdZona: Datos_Zona_StrIdZona,
-					    StrDescripcion: Datos_Zona_StrDescripcion,
+				        StrIdZona: data.Datos.StrIdZona,
+					    StrDescripcion: data.Datos.StrDescripcion,
 				    }];
 
 				    CodigoZonaGlobal = data.Datos.StrIdZona;

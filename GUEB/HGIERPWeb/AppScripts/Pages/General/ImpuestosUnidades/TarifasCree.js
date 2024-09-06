@@ -474,11 +474,10 @@ app.controller('GestionTarifasCreeController', function GestionTarifasCreeContro
                 SrvTarifasCree.Guardar(ObjTarifasCree).then(function (data) {
 
                     var nuevoTarifaCree = [{
-                        IntIdTarifaCree: Datos_TarifaCree_IntIdTarifaCree,
-                        StrDescripcion: Datos_TarifaCree_StrDescripcion,
-                        IntPorTar: Datos_TarifaCree_IntPorTar,
-                        IdSeguridad: Datos_TarifaCree_IdSeguridad
-
+                        IntIdTarifaCree: data.Datos.IntIdTarifaCree,
+                        StrDescripcion: data.Datos.StrDescripcion,
+                        IntPorTar: data.Datos.IntPorTar,
+                        IdSeguridad: data.Datos.IdSeguridad
                     }];
 
                     CodigoTarifasCreeGlobal = data.Datos.IntIdTarifaCree;

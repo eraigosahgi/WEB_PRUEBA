@@ -738,18 +738,18 @@ app.controller('GestionConceptosPagoController', function GestionConceptosPagoCo
             if (!existe_concepto) {
                 SrvConceptosPago.Guardar(ObjConceptosPago).then(function (data) {
                     var nuevoConceptosPago = [{
-                        StrIdConceptoPago: Datos_ConceptoPago_StrIdConceptoPago,
-                        StrDescripcion: Datos_ConceptoPago_StrDescripcion,
-                        IntTipoConcepto: Datos_ConceptoPago_IntTipoConcepto,
-                        StrCuentaNIIF: Datos_ConceptoPago_StrCuentaNIIF,
-                        StrCuentaPCGA: Datos_ConceptoPago_StrCuentaPCGA,
-                        IntValor: Datos_ConceptoPago_IntValor,
-                        IntCartera: Datos_ConceptoPago_IntCartera,
-                        IntActualizaValor: Datos_ConceptoPago_IntActualizaValor,
-                        IntValidasaldocartera: Datos_ConceptoPago_IntValidasaldocartera,
-                        IntOperacion: Datos_ConceptoPago_IntOperacion,
-                        IntComision: Datos_ConceptoPago_IntComision,
-                        IdSeguridad: Datos_ConceptoPago_IdSeguridad
+                        StrIdConceptoPago: data.Datos.StrIdConceptoPago,
+                        StrDescripcion: data.Datos.StrDescripcion,
+                        IntTipoConcepto: data.Datos.IntTipoConcepto,
+                        StrCuentaNIIF: data.Datos.StrCuentaNIIF,
+                        StrCuentaPCGA: data.Datos.StrCuentaPCGA,
+                        IntValor: data.Datos.IntValor,
+                        IntCartera: data.Datos.IntCartera,
+                        IntActualizaValor: data.Datos.IntActualizaValor,
+                        IntValidasaldocartera: data.Datos.IntValidasaldocartera,
+                        IntOperacion: data.Datos.IntOperacion,
+                        IntComision: data.Datos.IntComision,
+                        IdSeguridad: data.Datos.IdSeguridad
                     }];
 
                     CodigoConceptosPagoGlobal = data.Datos.StrIdConceptoPago;

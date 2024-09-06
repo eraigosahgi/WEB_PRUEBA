@@ -421,9 +421,8 @@ app.controller('GestionSectoresController', function GestionSectoresController($
 			    SrvSectores.Guardar(ObjSector).then(function (data) {
 
 			        var NuevoSector = [{
-			            StrIdSector: Datos_Sector_StrIdSector,
-			            StrDescripcion: Datos_Sector_StrDescripcion,
-
+			            StrIdSector: data.Datos.StrIdSector,
+			            StrDescripcion: data.Datos.StrDescripcion,
 			        }];
 
 			        CodigoSectorGlobal = data.Datos.StrIdSector;

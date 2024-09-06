@@ -497,13 +497,13 @@ app.controller('GestionBodegasController', function GestionBodegasController($sc
                 SrvBodegas.Guardar(ObjBodegas).then(function (data) {
                     data = data.Datos;
                     var NuevaBodega = [{
-                        IntIdBodega: Datos_Bodega_IntIdBodega,
-                        StrBodega: Datos_Bodega_StrBodega,
-                        StrResponsable: Datos_Bodega_StrResponsable,
-                        StrDireccion: Datos_Bodega_StrDireccion,
-                        StrTelefono: Datos_Bodega_StrTelefono,
-                        IntEstado: Datos_Bodega_IntEstado,
-                        IntListaPrecio: Datos_Bodega_IntListaPrecio,
+                        IntIdBodega: data.IntIdBodega,
+                        StrBodega: data.StrBodega,
+                        StrResponsable: data.StrResponsable,
+                        StrDireccion: data.StrDireccion,
+                        StrTelefono: data.StrTelefono,
+                        IntEstado: data.IntEstado,
+                        IntListaPrecio: data.IntListaPrecio,
                     }];
                     CodigoBodegaGlobal = data.IntIdBodega;
                     $rootScope.cargarBodegas(NuevaBodega);

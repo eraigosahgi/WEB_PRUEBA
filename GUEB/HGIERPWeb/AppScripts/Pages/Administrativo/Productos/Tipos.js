@@ -487,10 +487,10 @@ app.controller('GestionTiposController', function GestionTiposController($scope,
 			    SrvTipos.Guardar(ObjTipo).then(function (data) {
 
 			        var NuevoTipo = [{
-			            StrIdTipo: Datos_Tipo_StrIdTipo,
-			            StrDescripcion: Datos_Tipo_StrDescripcion,
-			            StrConcepto: Datos_Tipo_StrConcepto,
-			            StrConceptoAux: Datos_Tipo_StrConcepto
+			            StrIdTipo: data.Datos.StrIdTipo,
+			            StrDescripcion: data.Datos.StrDescripcion,
+			            StrConcepto: data.Datos.StrConcepto,
+			            StrConceptoAux: data.Datos.StrConcepto
 			        }];
 
 			        CodigoTipoGlobal = data.Datos.StrIdTipo;
