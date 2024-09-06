@@ -59,7 +59,7 @@ namespace HGICtrlGeneral.Reportes
         /// </summary>
         /// <param name="loadOptions"></param>
         /// <returns>resultado</returns>
-        public LoadResult Obtener(DataSourceLoadOptions loadOptions, string reporte, bool interno)
+        public LoadResult Obtener(DataSourceLoadOptions loadOptions, string reporte)
         {
             try
             {
@@ -67,14 +67,7 @@ namespace HGICtrlGeneral.Reportes
                 context.Configuration.LazyLoadingEnabled = false;
                 try
                 {
-                    if (interno)
-                    {
-                        resultado = DataSourceLoader.Load(context.TblPlantillasReportes.Where(item => item.StrIdReporte.Equals(reporte) && item.IntTipo == 0), loadOptions);
-                    }
-                    else
-                    {
-                        resultado = DataSourceLoader.Load(context.TblPlantillasReportes.Where(item => item.StrIdReporte.Equals(reporte) && item.IntTipo == 1), loadOptions);
-                    }
+                    resultado = DataSourceLoader.Load(context.TblPlantillasReportes.Where(item => item.StrIdReporte.Equals(reporte) && item.IntTipo == 0), loadOptions);
 
                     return resultado;
                 }

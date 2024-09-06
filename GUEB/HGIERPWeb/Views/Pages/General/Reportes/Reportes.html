@@ -8,18 +8,8 @@
         max-height: 528px;
     }
 
-    .editor_personalizado {
-        height: 28px;
-        margin-bottom: 12px;
-    }
-
-    .dx-editor-outlined.dx-texteditor-with-label.dx-invalid .dx-texteditor-label .dx-label span::after,
-    .dx-editor-outlined.dx-texteditor-with-label .dx-texteditor-label .dx-label span,
-    .dx-editor-outlined.dx-texteditor-with-label .dx-texteditor-label .dx-label span {
-        font-size: 12px !important;
-        margin-top: -2px !important;
-        top: -2px !important;
-        color: black !important;
+    .dx-field-value-static, .dx-field-value:not(.dx-switch):not(.dx-checkbox):not(.dx-button) {
+        width: 100% !important
     }
 
     .dx-datagrid .dx-row.par {
@@ -58,7 +48,7 @@
         <!-- Generación de informes -->
         <div class="row" style="margin-left: -5px; margin-right: -5px;">
             <div class="col-md-5" style="padding-left: 5px; padding-right: 5px; margin-bottom: 5px;">
-                <div style="border: solid; padding: 10px 10px 0px 5px; border-width: 1px; border-color: gainsboro;">
+                <div style="border: solid; padding: 10px 10px 0px 5px !important; border-width: 1px; border-color: gainsboro;">
                     <div class="row">
                         <div class="col-md-6">
                             <div class="dx-field">
@@ -66,7 +56,7 @@
                             </div>
                         </div>
 
-                        <div class="col-md-6" ng-show="Edicion>=1">
+                        <div class="col-md-6">
                             <div class="dx-field">
                                 <div class="editor_personalizado" id="_rpt99_Lista_Plantillas"></div>
                             </div>
@@ -74,7 +64,7 @@
                             <div class="dx-field">
                                 <!--<div class="dx-field-label">Gestionar plantilla</div>-->
                                 <div class="dx-field-value" style="width: 100%; margin-top: -10px; display: flex; flex-wrap: nowrap; flex-direction: row-reverse;">
-                                    <div class="plantilla_existe" id="_rpt99_BtnCargarPlantillaDefecto" style="margin-left: 8px;"></div>
+                                    <!--<div class="plantilla_existe" id="_rpt99_BtnCargarPlantillaDefecto" style="margin-left: 8px;"></div>-->
                                     <div class="plantilla_existe" id="_rpt99_BtnCopiarPlantilla" style="margin-left: 8px;"></div>
                                     <div class="plantilla_existe" id="_rpt99_BtnEliminarPlantilla" style="margin-left: 8px;"></div>
                                     <div class="plantilla_existe" id="_rpt99_BtnGuardarPlantilla" style="margin-left: 8px;"></div>

@@ -606,6 +606,9 @@ app.controller('GestionReportesController', function GestionReportesController($
         $("#tabs_reportes_Aplicativos").hide();
         $("#tabs_reportes_Aplicativos").removeClass("active");
 
+        $("#tabs_reportes_Reportes").hide();
+        $("#tabs_reportes_Reportes").removeClass("active");
+
         $("#btnreporte_disenio").dxButton({ disabled: true });
         $('input[accesskey="ReportesAplicativo"]').attr('id', 'MaestroReportes_Aplicativo');
         setTimeout(function () {
@@ -638,6 +641,9 @@ app.controller('GestionReportesController', function GestionReportesController($
         $("#tabs_reportes_Aplicativos").show();
         $("#tabs_reportes_Aplicativos").removeClass("active");
 
+        $("#tabs_reportes_Reportes").show();
+        $("#tabs_reportes_Reportes").removeClass("active");
+
         //Deshabilitamos el control de cogido
         $("#txtIdReporte").dxTextBox({ disabled: true });
         setTimeout(function () {
@@ -647,6 +653,7 @@ app.controller('GestionReportesController', function GestionReportesController($
 
         ObtenerCamposdelReporte(data.StrIdReporte);
         ObtenerAplicativosdelReporte(data.StrIdReporte);
+        ObtenerPlantillasdelReporte(data.StrIdReporte)
     }
 
     //Limpia la pantalla para crear nuevo registro
@@ -859,7 +866,7 @@ app.controller('GestionReportesController', function GestionReportesController($
         });
     }
 
-    /////////////Gestion de los campos del reporte
+    /////////////Gestion de los aplicativos del reporte
     function ObtenerAplicativosdelReporte(reporte) {
 
         //Cargar Grid
@@ -1025,6 +1032,105 @@ app.controller('GestionReportesController', function GestionReportesController($
         });
     }
 
+        /////////////Gestion de las plantillas del reporte
+    function ObtenerPlantillasdelReporte(reporte) {
+
+        //Cargar Grid
+        $("#Grid_Reportes_Plantillas").dxDataGrid({
+            editing: {
+                mode: 'row',
+                allowUpdating: true,
+                allowDeleting: true,
+                allowAdding: true,
+                useIcons: true,
+            },
+            dataSource: DevExpress.data.AspNet.createStore({
+                key: 'IdSeguridad',
+                loadUrl: sessionStorage.getItem("RutaServicios") + "/api/PlantillaReportes/ObtenerNew?reporte=" + reporte,
+                //updateUrl: sessionStorage.getItem("RutaServicios") + "api/ReportesAplicacion/ActualizarNew?reporte=" + reporte,
+                //insertUrl: sessionStorage.getItem("RutaServicios") + "api/ReportesAplicacion/InsertarNew?reporte=" + reporte,
+                //deleteUrl: sessionStorage.getItem("RutaServicios") + "api/ReportesAplicacion/EliminarNew?reporte=" + reporte,
+                onBeforeSend(method, ajaxOptions) {
+                    ajaxOptions.headers = {
+                        'Authorization': 'Bearer ' + sessionStorage.getItem("Token")
+                    }
+                },
+            }),
+            columnAutoWidth: true,
+            showBorders: true,
+            hoverStateEnabled: true,
+            headerFilter: {
+                visible: true
+            },
+            allowColumnResizing: true,
+            allowColumnReordering: true,
+            rowAlternationEnabled: true,
+            showRowLines: true,
+            showColumnLines: true,
+            showBorders: true,
+            focusedRowEnabled: false,
+            keyExpr: "IdSeguridad",
+            filterRow: {
+                visible: true,
+                applyFilter: "auto"
+            },
+            headerFilter: {
+                visible: true
+            },
+            paging: {
+                pageSize: 10
+            },
+            pager: {
+                showPageSizeSelector: true,
+                allowedPageSizes: [10, 15, 20],
+                showInfo: true
+            },
+            onToolbarPreparing: function (e) {
+                var dataGrid = e.component;
+
+                e.toolbarOptions.items.unshift({
+                    location: "after",
+                    widget: "dxButton",
+                    visible: Agregar,
+                    options: {
+                        icon: "refresh", elementAttr: { title: "Actualizar" },
+                        onClick: function () {
+                            ObtenerPlantillasdelReporte(reporte);
+                        }
+                    }
+                })
+            },
+            columns: [
+                {
+                    dataField: "Aplicacion",
+                    caption: "Aplicativo",
+                    lookup: {
+                        dataSource: MaestroReportes_Aplicativos,
+                        displayExpr: 'Descripcion',
+                        valueExpr: 'Aplicacion',
+                        searchExpr: ['Aplicacion', 'Descripcion'],
+                    },
+                    validationRules: [{
+                        type: 'required',
+                        message: 'Este campo es requerido',
+                    }],
+                },
+                {
+                    dataField: "StrUsuario",
+                    caption: "Usuario",
+                },
+                {
+                    dataField: "StrPlantilla",
+                    caption: "Nombre",
+                },
+                {
+                    dataField: "IntVisible",
+                    caption: "Visible",
+                    dataType: "boolean",
+                    value: false
+                }]
+        });
+    }
     // 
     Tipos_de_Datos = [
 	    {

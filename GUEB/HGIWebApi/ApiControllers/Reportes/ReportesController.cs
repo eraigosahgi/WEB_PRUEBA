@@ -1,6 +1,8 @@
 ﻿using DevExpress.DataAccess.ConnectionParameters;
 using DevExpress.DataAccess.Native.Sql;
 using DevExpress.DataAccess.Sql;
+using DevExtreme.AspNet.Data;
+using DevExtreme.AspNet.Mvc;
 using FworkHgi;
 using HGICtrlGeneral.Configuracion;
 using HGICtrlGeneral.Reportes;
@@ -34,7 +36,7 @@ namespace HGIWebApi.ApiControllers.Reportes
     public class ReportesController : ApiController
     {
 
-        private string CodigoOpcion = CodigosPermisos.Happgi;
+        private string CodigoOpcion = CodigosPermisos.Reportes;
 
 
         /// <summary>
@@ -46,14 +48,23 @@ namespace HGIWebApi.ApiControllers.Reportes
 
             switch (aplicacion)
             {
+                case 28:
+                    CodigoOpcion = CodigosPermisos.WmsReportes;             //Permiso WMS
+                    break;
                 case 27:
-                    CodigoOpcion = CodigosPermisos.Crm;             //Permiso CRM
+                    CodigoOpcion = CodigosPermisos.CrmReportes;             //Permiso CRM
                     break;
                 case 26:
-                    CodigoOpcion = CodigosPermisos.Pos;             //Permiso POS
+                    CodigoOpcion = CodigosPermisos.PosReportes;             //Permiso POS
+                    break;
+                case 25:
+                    CodigoOpcion = CodigosPermisos.NomReportes;             //Permiso Nomina
+                    break;
+                case 24:
+                    CodigoOpcion = CodigosPermisos.ConReportes;             //Permiso Contabilidad
                     break;
                 default:
-                    CodigoOpcion = CodigosPermisos.Happgi;          //Permiso administrativo
+                    CodigoOpcion = CodigosPermisos.Reportes;                //Permiso administrativo
                     break;
             }
         }
@@ -1316,9 +1327,7 @@ namespace HGIWebApi.ApiControllers.Reportes
         }
 
 
-        //***************************************************PLANTILLAS
-
-
+        //***************************************************   PLANTILLAS  ***************************************************//
 
         [JwtAuthentication]
         [HttpGet]
@@ -1332,20 +1341,28 @@ namespace HGIWebApi.ApiControllers.Reportes
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
 
+                var edicion = auth.App_Edicion_Codigo;
 
                 Ctrl_PlantillasReportes Ctrl = new Ctrl_PlantillasReportes(auth);
 
                 var reportes = Ctrl.Consultar(reporte, auth.App_Usuario);
 
-                var resultado = reportes.Select(d => new
+                var Datos = reportes.Select(d => new
                 {
                     d.StrIdReporte,
                     Plantilla = d.StrPlantilla,
                     d.StrUsuario,
                     d.StrPlantillaCampos,
                     d.StrPlantillaFiltros,
-                    d.IdSeguridad
+                    d.IdSeguridad,
+                    d.IntTipo
                 });
+
+                var resultado = new
+                {
+                    Datos,
+                    edicion
+                };
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
 
@@ -1520,7 +1537,6 @@ namespace HGIWebApi.ApiControllers.Reportes
 
         }
 
-
         [JwtAuthentication]
         [HttpDelete]
         [Route("api/PlantillaReportes/EliminarReportesPlantillas")]
@@ -1675,6 +1691,47 @@ namespace HGIWebApi.ApiControllers.Reportes
 
         }
 
+        //Centralizado
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/PlantillaReportes/ObtenerNew")]
+        public HttpResponseMessage ObtenerNew(DataSourceLoadOptions loadOptions, string reporte, int skip, int take, bool valida_permiso = false)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ObtenerModeloReportes();
+
+                Ctrl_PlantillasReportes _objeto = new Ctrl_PlantillasReportes(auth);
+                var resultado = _objeto.Obtener(loadOptions, reporte);
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        //Centralizado
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/PlantillaReportes/ObtenerNew")]
+        public HttpResponseMessage ObtenerNew(DataSourceLoadOptions loadOptions, string reporte, bool valida_permiso = false)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ObtenerModeloReportes();
+
+                Ctrl_PlantillasReportes _objeto = new Ctrl_PlantillasReportes(auth);
+
+                    var resultado = _objeto.Obtener(loadOptions, reporte);
+                    return Request.CreateResponse(HttpStatusCode.OK, resultado);
+
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
 
         /// <summary>
         /// Retorna el modelo de autenticacion para el manejo de los reportes
@@ -1696,12 +1753,6 @@ namespace HGIWebApi.ApiControllers.Reportes
             return auth;
 
         }
-
-
-
-
-
-
 
 
         #region Campos Reportes
@@ -1747,9 +1798,6 @@ namespace HGIWebApi.ApiControllers.Reportes
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
             }
         }
-
-
-
 
         /// <summary>
         /// Retorna el tipo de dato segun el formato
@@ -1829,7 +1877,6 @@ namespace HGIWebApi.ApiControllers.Reportes
 
         }
 
-
         public string ObtenerTipoDatoSegunTipo(string tipo)
         {
             switch (tipo)
@@ -1852,7 +1899,6 @@ namespace HGIWebApi.ApiControllers.Reportes
             }
 
         }
-
 
         public string ObtenerAlineacionSegunTipoDato(string tipo)
         {
@@ -1999,7 +2045,6 @@ namespace HGIWebApi.ApiControllers.Reportes
 
         }
 
-
         [JwtAuthentication]
         [HttpPut]
         [Route("api/srvReportesCampos/ActualizarOrden")]
@@ -2073,7 +2118,6 @@ namespace HGIWebApi.ApiControllers.Reportes
 
         }
 
-
         [JwtAuthentication]
         [HttpDelete]
         [Route("api/srvReportesCampos/srvEliminarColumnadelReporte")]
@@ -2108,9 +2152,6 @@ namespace HGIWebApi.ApiControllers.Reportes
             }
 
         }
-
-
-
 
         [AllowAnonymous]
         [HttpGet]
@@ -2166,6 +2207,7 @@ namespace HGIWebApi.ApiControllers.Reportes
                     campo.dataType = ObtenerTipoDatoSegunTipo(item.StrTipo);
                     campo.alignment = ObtenerAlineacionSegunTipoDato(item.StrTipo);
                     campo.visible = item.IntVisible;
+
 
                     if (item.StrTipo == "price" || item.StrTipo == "currency" || item.StrTipo == "number" || item.StrTipo == "percent")
                     {

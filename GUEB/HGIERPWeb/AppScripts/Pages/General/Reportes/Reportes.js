@@ -461,7 +461,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                                 icon: "plus",
                                 elementAttr: { id: "" + reporteKey + "_CrearPlantillaInterno" },
                                 //type: "success",
-                                hint: 'Crear Plantilla',
+                                hint: 'Crear Reporte',
                                 onClick: function () {
                                     $("#" + reporteKey + "_Lista_Plantillas").dxLookup("instance").close();
                                     abrirModal(reporteKey + "_ModalCrearPlantilla");
@@ -485,7 +485,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                 dropDownOptions: {
                     hideOnOutsideClick: true,
                     showTitle: true,
-                    title: 'Plantillas'
+                    title: 'Reportes'
                 }
             });
 
@@ -638,7 +638,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
     // Botón Crear plantilla
     $("#" + reporteKey + "_BtnCrearPlantilla").dxButton({
         icon: "plus",
-        hint: "Crear plantilla",
+        hint: "Crear Reporte",
         onClick: function (e) {
             abrirModal(reporteKey + "_ModalCrearPlantilla");
             setTimeout(function () {
@@ -650,14 +650,14 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
     // Botón Guardar plantilla
     $("#" + reporteKey + "_BtnGuardarPlantilla").dxButton({
         icon: "save",
-        hint: "Actualizar plantilla",
+        hint: "Actualizar Reporte",
         onClick: function (e) {
             variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla'] = $("#" + reporteKey + "_Lista_Plantillas").dxLookup('instance').option('value');
 
             if (!variablesDinamicas['txt_hgi_' + reporteKey + '_Reporte'])
-                LoadSwalBasic('error', 'Notificación', "Debe seleccionar un Reporte para guardar la plantilla.", 'btn btn-danger', 'Aceptar');
+                LoadSwalBasic('error', 'Notificación', "Debe seleccionar un origen de datos para guardar el reporte.", 'btn btn-danger', 'Aceptar');
             else if (!variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla']) {
-                LoadSwalConfirm('error', 'Notificación', 'Debe seleccionar una plantilla para continuar.', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $("#" + reporteKey + "_SlbListaPlantillas").focus(), '');
+                LoadSwalConfirm('error', 'Notificación', 'Debe seleccionar un reporte para continuar.', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $("#" + reporteKey + "_SlbListaPlantillas").focus(), '');
             }
             else {
 
@@ -693,14 +693,14 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
     // Botón Eliminar plantilla
     $("#" + reporteKey + "_BtnEliminarPlantilla").dxButton({
         icon: "clear",
-        hint: "Eliminar plantilla",
+        hint: "Eliminar Reporte",
         onClick: function (e) {
             variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla'] = $("#" + reporteKey + "_Lista_Plantillas").dxLookup('instance').option('value');
 
             if (!variablesDinamicas['txt_hgi_' + reporteKey + '_Reporte'])
-                LoadSwalBasic('error', 'Notificación', "Debe seleccionar un Reporte para eliminar la plantilla.", 'btn btn-danger', 'Aceptar');
+                LoadSwalBasic('error', 'Notificación', "Debe seleccionar un origen de datos para eliminar el reporte.", 'btn btn-danger', 'Aceptar');
             else if (!variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla'])
-                LoadSwalBasic('error', 'Notificación', "Debe seleccionar una plantilla para continuar.", 'btn btn-danger', 'Aceptar');
+                LoadSwalBasic('error', 'Notificación', "Debe seleccionar un reporte para continuar.", 'btn btn-danger', 'Aceptar');
             else {
                 SrvPlantillasReportes.Eliminar(variablesDinamicas['txt_hgi_' + reporteKey + '_Reporte'], variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla']).then(function (result) {
                     variablesDinamicas[reporteKey + '_Evento_Lista']();
@@ -714,14 +714,14 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
     // Botón Copiar plantilla
     $("#" + reporteKey + "_BtnCopiarPlantilla").dxButton({
         icon: "copy",
-        hint: "Copiar plantilla",
+        hint: "Copiar Reporte",
         onClick: function (e) {
             variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla'] = $("#" + reporteKey + "_Lista_Plantillas").dxLookup('instance').option('value');
 
             if (!variablesDinamicas['txt_hgi_' + reporteKey + '_Reporte'])
-                LoadSwalBasic('error', 'Notificación', "Debe seleccionar un Reporte para copiar la plantilla.", 'btn btn-danger', 'Aceptar');
+                LoadSwalBasic('error', 'Notificación', "Debe seleccionar un origen de datos para copiar el reporte.", 'btn btn-danger', 'Aceptar');
             else if (!variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla'])
-                LoadSwalBasic('error', 'Notificación', "Debe seleccionar una plantilla para continuar.", 'btn btn-danger', 'Aceptar');
+                LoadSwalBasic('error', 'Notificación', "Debe seleccionar un reporte para continuar.", 'btn btn-danger', 'Aceptar');
             else {
                 abrirModal(reporteKey + "_ModalCopiarPlantilla");
             }
@@ -855,16 +855,36 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
 
         SrvPlantillasReportes.ObtenerPlantillaReportes(variablesDinamicas['txt_hgi_' + reporteKey + '_Reporte']).then(function (result) {
 
+            console.log(result)
+            var datos = result.Datos;
+
+            var custom_result = datos.map(item => {
+                if (item.IntTipo === 0) {
+                    item.groupName = "1. SISTEMA";
+                } else if (item.IntTipo === 1) {
+                    item.groupName = "2. COMPARTIDAS";
+                } else {
+                    item.groupName = "3. PROPIAS";
+                }
+                return item;
+            });
+
             $("#" + reporteKey + "_Lista_Plantillas").dxLookup({
-                placeholder: "Seleccione una plantilla",
-                dataSource: new DevExpress.data.ArrayStore({
-                    data: result,
-                    key: "Plantilla"
+                placeholder: "Seleccione un reporte",
+                dataSource: new DevExpress.data.DataSource({
+                    store: new DevExpress.data.ArrayStore({
+                        data: custom_result,
+                        key: 'Plantilla'
+                    }),
+                    group: {
+                        selector: 'groupName',
+                    }
                 }),
                 dropDownOptions: {
                     hideOnOutsideClick: true,
                     showTitle: true,
                 },
+                grouped: true,
                 displayExpr: "Plantilla",
                 valueExpr: "Plantilla",
                 acceptCustomValue: false,
@@ -875,29 +895,38 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                 },
                 onValueChanged: function (data) {
 
-                    if (data.value != undefined && data.value != "") {
+                    var selectedItem = data.component.option('dataSource').store().byKey(data.value);
 
-                        $('.plantilla_existe').show();
-                        variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla'] = data.value;
+                    selectedItem.then(function (item) {
+                        if (data.value != undefined && data.value != "") {
 
-                        try {
-                            variablesDinamicas[reporteKey + '_ActivarAutoguardado']();
-                        } catch (e) {
+                            if (item.IntTipo == 0 || item.IntTipo == 1) {
+                                $('.plantilla_existe').hide();
+                            } else {
+                                $('.plantilla_existe').show();
+                            }
 
+                            variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla'] = data.value;
+
+                            try {
+                                variablesDinamicas[reporteKey + '_ActivarAutoguardado']();
+                            } catch (e) {
+
+                            }
+
+                            $("#" + reporteKey + "_TituloReporte").dxTextBox({ value: variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla'] });
+
+                            datos_item = data.component.option('selectedItem');
+
+                            if (datos_item != null) {
+                                variablesDinamicas[reporteKey + '_CargarPlantilla'](datos_item);
+                            }
+
+                        } else {
+                            $('.plantilla_existe').hide();
                         }
-
-                        $("#" + reporteKey + "_TituloReporte").dxTextBox({ value: variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla'] });
-
-                        datos_item = data.component.option('selectedItem');
-
-                        if (datos_item != null) {
-                            variablesDinamicas[reporteKey + '_CargarPlantilla'](datos_item);
-                        }
-
-                    } else {
-                        $('.plantilla_existe').hide();
-                    }
-                }
+                    });
+                },
             });
 
             variablesDinamicas[reporteKey + '_ActivarAutoguardado']();
@@ -1300,7 +1329,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                 }
             },
             columnResizingMode: "widget",
-            columnAutoWidth: false,
+            columnAutoWidth: true,
             rowAlternationEnabled: false,
             showRowLines: true,
             showColumnLines: true,
@@ -1343,7 +1372,6 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                 sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', JSON.stringify(storedState));
             },
             onRowPrepared: function (e) {
-                console.log(e)
                 if (e.rowType === "group" && e.isExpanded == true) {
 
                     var key = e.key
@@ -1469,15 +1497,15 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
             },
             customizeColumns: function (columns) {
                 columns.forEach(function (column) {
-                    if (column.dataField == "Tercero" || column.dataField == "StrTercero") {
-                        column.width = 350
-                    } else {
-                        if (column.dataType == "datetime") {
-                            column.width = 150
-                        } else {
-                            column.width = 120
-                        }
-                    }
+                    //if (column.dataField == "Tercero" || column.dataField == "StrTercero") {
+                    //    column.width = 350
+                    //} else {
+                    //    if (column.dataType == "datetime") {
+                    //        column.width = 150
+                    //    } else {
+                    //        column.width = 120
+                    //    }
+                    //}
                     column.groupCellTemplate = groupCellTemplate;
                 });
             },
