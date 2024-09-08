@@ -7,6 +7,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
 
     // Instanciar variables globales
     variablesDinamicas['txt_hgi_' + reporteKey + '_Usuario'];
+    variablesDinamicas['txt_hgi_' + reporteKey + '_Tipo_Reporte']; //99 Sistema, 1 Compartido, 0 Propios
     variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla'];
     variablesDinamicas['txt_hgi_' + reporteKey + '_Reporte'];
     variablesDinamicas['txt_hgi_' + reporteKey + '_TituloReporte'];
@@ -442,6 +443,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
 
     //Consultar lista de " + reporteKey + " a los que tiene permiso	
     SrvReportes.ObtenerReportesXSubGrupo(reporteKey).then(function (result) {
+        console.log(result.Ingresar);
         if (result.Datos.length > 0) {
 
             $("#" + reporteKey + "_columnaMedio").css("display", "block");
@@ -462,6 +464,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                                 elementAttr: { id: "" + reporteKey + "_CrearPlantillaInterno" },
                                 //type: "success",
                                 hint: 'Crear Reporte',
+                                visible: result.Ingresar, //Solo es visible si la edicion es erp, o happgi plus si el usuario tiene perfil administrador
                                 onClick: function () {
                                     $("#" + reporteKey + "_Lista_Plantillas").dxLookup("instance").close();
                                     abrirModal(reporteKey + "_ModalCrearPlantilla");
@@ -859,12 +862,12 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
             var datos = result.Datos;
 
             var custom_result = datos.map(item => {
-                if (item.IntTipo === 0) {
+                if (item.IntTipo === 99) {
                     item.groupName = "1. SISTEMA";
                 } else if (item.IntTipo === 1) {
-                    item.groupName = "2. COMPARTIDAS";
+                    item.groupName = "2. COMPARTIDOS";
                 } else {
-                    item.groupName = "3. PROPIAS";
+                    item.groupName = "3. MIS REPORTES";
                 }
                 return item;
             });
@@ -894,13 +897,17 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                     id: "" + reporteKey + "_SlbListaPlantillas",
                 },
                 onValueChanged: function (data) {
-
+                    console.log("Prueba ", data);
                     var selectedItem = data.component.option('dataSource').store().byKey(data.value);
 
                     selectedItem.then(function (item) {
                         if (data.value != undefined && data.value != "") {
 
-                            if (item.IntTipo == 0 || item.IntTipo == 1) {
+                            datos_item = data.component.option('selectedItem');
+
+                            variablesDinamicas['txt_hgi_' + reporteKey + '_Tipo_Reporte'] = datos_item.IntTipo;
+
+                            if (item.IntTipo == 99 || item.IntTipo == 1) {
                                 $('.plantilla_existe').hide();
                             } else {
                                 $('.plantilla_existe').show();
@@ -916,7 +923,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
 
                             $("#" + reporteKey + "_TituloReporte").dxTextBox({ value: variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla'] });
 
-                            datos_item = data.component.option('selectedItem');
+                            datos_item = data.component.option('selectedItem');                            
 
                             if (datos_item != null) {
                                 variablesDinamicas[reporteKey + '_CargarPlantilla'](datos_item);
@@ -935,7 +942,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
 
     variablesDinamicas[reporteKey + '_ActivarAutoguardado'] = function () {
         if (variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla'] != undefined) {
-            SrvPlantillasReportes.ConsultarCamposPlantilla(variablesDinamicas['txt_hgi_' + reporteKey + '_Reporte'], variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla']).then(function (filtros_columnas) {
+            SrvPlantillasReportes.ConsultarCamposPlantilla(variablesDinamicas['txt_hgi_' + reporteKey + '_Reporte'], variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla'], variablesDinamicas['txt_hgi_' + reporteKey + '_Tipo_Reporte']).then(function (filtros_columnas) {
 
                 $('#wait').hide();
                 sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', filtros_columnas);
@@ -1141,7 +1148,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                     variablesDinamicas[reporteKey + '_LimpiarConsulta']();
 
                     if (variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla'] != "" && variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla'] != undefined) {
-                        SrvPlantillasReportes.ConsultarCamposPlantilla(variablesDinamicas['txt_hgi_' + reporteKey + '_Reporte'], variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla']).then(function (filtros_columnas) {
+                        SrvPlantillasReportes.ConsultarCamposPlantilla(variablesDinamicas['txt_hgi_' + reporteKey + '_Reporte'], variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla'], variablesDinamicas['txt_hgi_' + reporteKey + '_Tipo_Reporte']).then(function (filtros_columnas) {
                             $('#wait').hide();
                             variablesDinamicas[reporteKey + '_ConsultaDatos'](datos, filtros_columnas);
                         });
@@ -1338,7 +1345,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
             headerFilter: {
                 visible: true
             },
-            onRowExpanded: function (e) {              
+            onRowExpanded: function (e) {
                 var key = e.key
                 var expandstorage = JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')).expandedRowKeys;
                 var expandVar = variablesDinamicas['expandedRowKeys_' + reporteKey];
@@ -1350,12 +1357,12 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                 const inStorage = expandVar.some(subarray =>
                     JSON.stringify(subarray) === JSON.stringify(key)
                 );
-                
+
                 if (!inExpand && !inStorage) {
-                        variablesDinamicas['expandedRowKeys_' + reporteKey].push(e.key);
-                        var storedState = JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')) || {};
-                        storedState.expandedRowKeys = variablesDinamicas['expandedRowKeys_' + reporteKey];
-                        sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', JSON.stringify(storedState));
+                    variablesDinamicas['expandedRowKeys_' + reporteKey].push(e.key);
+                    var storedState = JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')) || {};
+                    storedState.expandedRowKeys = variablesDinamicas['expandedRowKeys_' + reporteKey];
+                    sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', JSON.stringify(storedState));
                 }
             },
             onRowCollapsed: function (e) {
@@ -1514,7 +1521,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
         }).dxDataGrid('instance');
     }
 
-    variablesDinamicas[reporteKey + '_SendStorageRequest'] = function (reporte, plantilla_usuario, dataType, method, data) {
+    variablesDinamicas[reporteKey + '_SendStorageRequest'] = function (reporte, plantilla_usuario, dataType, method, data) {        
         var deferred = new $.Deferred;
         var storageRequestSettings = {
             url: sessionStorage.getItem("RutaServicios") + '/api/PlantillaReportes/Storage?reporte=' + reporte + '&plantilla_usuario=' + plantilla_usuario,
@@ -1535,8 +1542,10 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
         return deferred.promise();
     }
 
+
     //******************************Estado del Filtro
     variablesDinamicas[reporteKey + '_ConsultarCamposPlantilla'] = function (reporte, plantilla_usuario, dataType, method, data) {
+
         var storageRequestSettings = {
             url: sessionStorage.getItem("RutaServicios") + '/api/PlantillaReportes/Storage?reporte=' + reporte + '&plantilla_usuario=' + plantilla_usuario,
             headers:
@@ -1555,6 +1564,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
 
         $.ajax(storageRequestSettings);
     }
+
 
     variablesDinamicas[reporteKey + '_ActualizarCamposPlantilla'] = function (reporte, plantilla_usuario, dataType, method, datos) {
 

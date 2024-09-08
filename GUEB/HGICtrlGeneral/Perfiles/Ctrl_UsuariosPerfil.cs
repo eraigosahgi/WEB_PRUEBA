@@ -21,6 +21,25 @@ namespace HGICtrlGeneral.Perfiles
         #region Consultar
 
         /// <summary>
+        /// Obtiene un perfil de un usuario
+        /// </summary>
+        /// <param name="usuario"></param>
+        /// <param name="perfil"></param>
+        /// <returns></returns>
+        public TblUsuariosXPerfil ConsultarPerfilUsuario(string usuario, string perfil)
+        {
+            var datos = (from item in context.TblUsuariosXPerfil
+                         where item.Usuario.Equals(usuario)
+                         && item.Perfil.Equals(perfil)
+                         select item).FirstOrDefault();
+
+            return datos;
+        }
+
+
+
+
+        /// <summary>
         /// Obtiene todos los datos
         /// </summary>
         /// <returns>objetos</returns>
@@ -37,7 +56,7 @@ namespace HGICtrlGeneral.Perfiles
         /// </summary>
         /// <param name="codigo">código</param>
         /// <returns>objeto</returns>
-        public List<TblUsuariosXPerfil>Consultar_Perfil(string codigo)
+        public List<TblUsuariosXPerfil> Consultar_Perfil(string codigo)
         {
             if (string.IsNullOrEmpty(codigo))
                 throw new ApplicationException("No se encontró el código.");

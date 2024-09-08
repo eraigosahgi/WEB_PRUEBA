@@ -823,11 +823,11 @@ app.controller('GestionReportesController', function GestionReportesController($
 			    disabled: true
 			},
             {
-            	caption: "Visible",
-            	dataField: "IntVisible",
-            	dataType: "boolean",
+                caption: "Visible",
+                dataField: "IntVisible",
+                dataType: "boolean",
                 value: false,
-            	width: "10%",
+                width: "10%",
             },
 			{
 			    caption: "Tipo",
@@ -1032,7 +1032,7 @@ app.controller('GestionReportesController', function GestionReportesController($
         });
     }
 
-        /////////////Gestion de las plantillas del reporte
+    /////////////Gestion de las plantillas del reporte
     function ObtenerPlantillasdelReporte(reporte) {
 
         //Cargar Grid
@@ -1047,9 +1047,9 @@ app.controller('GestionReportesController', function GestionReportesController($
             dataSource: DevExpress.data.AspNet.createStore({
                 key: 'IdSeguridad',
                 loadUrl: sessionStorage.getItem("RutaServicios") + "/api/PlantillaReportes/ObtenerNew?reporte=" + reporte,
-                //updateUrl: sessionStorage.getItem("RutaServicios") + "api/ReportesAplicacion/ActualizarNew?reporte=" + reporte,
-                //insertUrl: sessionStorage.getItem("RutaServicios") + "api/ReportesAplicacion/InsertarNew?reporte=" + reporte,
-                //deleteUrl: sessionStorage.getItem("RutaServicios") + "api/ReportesAplicacion/EliminarNew?reporte=" + reporte,
+                updateUrl: sessionStorage.getItem("RutaServicios") + "api/PlantillaReportes/ActualizarNew?reporte=" + reporte,
+                insertUrl: sessionStorage.getItem("RutaServicios") + "api/PlantillaReportes/InsertarNew?reporte=" + reporte,
+                deleteUrl: sessionStorage.getItem("RutaServicios") + "api/PlantillaReportes/EliminarNew?reporte=" + reporte,
                 onBeforeSend(method, ajaxOptions) {
                     ajaxOptions.headers = {
                         'Authorization': 'Bearer ' + sessionStorage.getItem("Token")
@@ -1118,6 +1118,7 @@ app.controller('GestionReportesController', function GestionReportesController($
                 {
                     dataField: "StrUsuario",
                     caption: "Usuario",
+                    disabled: true
                 },
                 {
                     dataField: "StrPlantilla",

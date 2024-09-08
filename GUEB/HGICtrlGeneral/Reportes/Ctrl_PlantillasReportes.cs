@@ -11,48 +11,99 @@ using System.Threading.Tasks;
 
 namespace HGICtrlGeneral.Reportes
 {
-	public class Ctrl_PlantillasReportes : BaseObject<TblPlantillasReportes>
-	{
-		#region Constructores 
+    public class Ctrl_PlantillasReportes : BaseObject<TblPlantillasReportes>
+    {
+        #region Constructores 
 
-		public Ctrl_PlantillasReportes(ModeloAutenticacion autenticacion) : base(autenticacion) { }
+        public Ctrl_PlantillasReportes(ModeloAutenticacion autenticacion) : base(autenticacion) { }
 
-		#endregion
+        #endregion
 
-		#region Consultar
+        #region Consultar
 
-		/// <summary>
-		/// Obtiene todos los datos
-		/// </summary>
-		/// <returns>objetos</returns>
-		public List<TblPlantillasReportes> Consultar(string reporte, string usuario)
-		{
-			var datos = (from item in context.TblPlantillasReportes
-						 where item.StrIdReporte == reporte
-						 && item.StrUsuario.Equals(usuario)
-						 && item.Aplicacion == autenticacion.App_Codigo
-						 select item).ToList();
+        /// <summary>
+        /// Obtiene todos los datos
+        /// </summary>
+        /// <returns>objetos</returns>
+        public List<TblPlantillasReportes> Consultar(string reporte, string usuario)
+        {
+            var datos = (from item in context.TblPlantillasReportes
+                         where item.StrIdReporte == reporte
+                         && item.StrUsuario.Equals(usuario)
+                         && item.Aplicacion == autenticacion.App_Codigo
+                         && item.IntTipo != 99
+                         select item).ToList();
 
-			return datos;
-		}
+            return datos;
+        }
 
-		/// <summary>
-		/// Obtiene datos por código
-		/// </summary>
-		/// <param name="codigo">código</param>
-		/// <returns>objeto</returns>
-		public TblPlantillasReportes Consultar(string codigo, string plantilla, string usuario, int aplicacion)
-		{
+        /// <summary>
+        /// Obtiene la plantilla del reporte por id de seguridad
+        /// </summary>
+        /// <param name="idseguridad"></param>
+        /// <returns></returns>
+        public TblPlantillasReportes Consultar(Guid idseguridad)
+        {
+            var datos = (from item in context.TblPlantillasReportes
+                         where item.IdSeguridad == idseguridad
+                         select item).FirstOrDefault();
 
-			var datos = (from item in context.TblPlantillasReportes
-						 where item.StrIdReporte.Equals(codigo)
-						 && item.StrPlantilla.Equals(plantilla)
-						 && item.StrUsuario.Equals(usuario)
-						 && item.Aplicacion == aplicacion
-						 select item).FirstOrDefault();
+            return datos;
+        }
 
-			return datos;
-		}
+        /// <summary>
+        /// Obtiene la lista de plantillas de ese reporte u origen de datos que sean publicos
+        /// </summary>
+        /// <param name="reporte">Id del reporte</param>
+        /// <returns></returns>
+        public List<TblPlantillasReportes> ConsultarCentralizado(string reporte, int aplicacion)
+        {
+            var datos = (from item in context.TblPlantillasReportes
+                         where item.StrIdReporte == reporte
+                         && item.Aplicacion == aplicacion
+                         && item.IntVisible == true
+                         && item.IntTipo == 99
+                         select item).ToList();
+
+            return datos;
+        }
+
+        /// <summary>
+        /// Obtiene la plantilla del reporte seleccionado en el modulo central
+        /// </summary>
+        /// <param name="reporte"></param>
+        /// <param name="plantilla"></param>
+        /// <param name="aplicacion"></param>
+        /// <returns></returns>
+        public TblPlantillasReportes ConsultarCentralizado(string reporte, string plantilla, int aplicacion)
+        {
+
+            var datos = (from item in context.TblPlantillasReportes
+                         where item.StrIdReporte.Equals(reporte)
+                         && item.StrPlantilla.Equals(plantilla)
+                         && item.IntTipo == 99
+                         && item.Aplicacion == aplicacion
+                         select item).FirstOrDefault();
+
+            return datos;
+        }
+        /// <summary>
+        /// Obtiene datos por código
+        /// </summary>
+        /// <param name="codigo">código</param>
+        /// <returns>objeto</returns>
+        public TblPlantillasReportes Consultar(string codigo, string plantilla, string usuario, int aplicacion)
+        {
+
+            var datos = (from item in context.TblPlantillasReportes
+                         where item.StrIdReporte.Equals(codigo)
+                         && item.StrPlantilla.Equals(plantilla)
+                         && item.StrUsuario.Equals(usuario)
+                         && item.Aplicacion == aplicacion
+                         select item).FirstOrDefault();
+
+            return datos;
+        }
 
         /// <summary>
         /// Consulta Generica por devexpress de filtros y paginacion
@@ -92,99 +143,99 @@ namespace HGICtrlGeneral.Reportes
         /// <param name="objeto">datos del objeto</param>
         /// <returns>objeto</returns>
         public TblPlantillasReportes Insertar(TblPlantillasReportes objeto)
-		{
-			TblPlantillasReportes objeto_retorno = null;
+        {
+            TblPlantillasReportes objeto_retorno = null;
 
-			try
-			{
-				if (objeto == null)
-					throw new ApplicationException("No se encontraron datos.");
-
-
-				objeto_retorno = this.Add(objeto);
-			}
-			catch (Exception e)
-			{
-				throw e;
-			}
-
-			return objeto_retorno;
-		}
-
-		#endregion Insertar
-
-		#region Actualizar
-		/// <summary>
-		/// Actualizar
-		/// </summary>
-		/// <param name="objeto">datos del objeto</param>
-		/// <param name="codigo">código actual</param>
-		/// <returns>objeto</returns>
-		public TblPlantillasReportes Actualizar(TblPlantillasReportes objeto)
-		{
-			TblPlantillasReportes objeto_retorno = null;
-
-			try
-			{
-				if (objeto == null)
-					throw new ApplicationException("No se encontraron datos.");
-
-				objeto_retorno = Consultar(objeto.StrIdReporte, objeto.StrPlantilla, objeto.StrUsuario, objeto.Aplicacion);
-
-				if (objeto_retorno == null)
-					throw new ApplicationException("Registro No encontrado.");
-
-				//objeto_retorno.StrPlantilla = objeto.StrPlantilla;
-				//objeto_retorno.StrTitulo = objeto.StrPlantilla;
-				//objeto_retorno.StrPlantillaCampos = objeto.StrPlantillaCampos;
-				//objeto_retorno.StrPlantillaFiltros = objeto.StrPlantillaFiltros;
-				objeto_retorno.IdSeguridad = Guid.NewGuid();
-				//objeto_retorno.StrUsuario = objeto.StrUsuario;
-				//objeto_retorno.Aplicacion = objeto.Aplicacion;
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
 
 
-				objeto_retorno = this.Edit(objeto_retorno);
+                objeto_retorno = this.Add(objeto);
+            }
+            catch (Exception e)
+            {
+                throw e;
+            }
 
-			}
-			catch (Exception e)
-			{
-				throw e;
+            return objeto_retorno;
+        }
 
-			}
+        #endregion Insertar
 
-			return objeto_retorno;
-		}
+        #region Actualizar
+        /// <summary>
+        /// Actualizar
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <param name="codigo">código actual</param>
+        /// <returns>objeto</returns>
+        public TblPlantillasReportes Actualizar(TblPlantillasReportes objeto)
+        {
+            TblPlantillasReportes objeto_retorno = null;
 
-		#endregion Actualizar
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
 
-		#region Eliminar
-		/// <summary>
-		/// Eliminar
-		/// </summary>
-		/// <param name="objeto">datos del objeto</param>
-		/// <returns>objeto</returns>
-		public TblPlantillasReportes Eliminar(TblPlantillasReportes objeto)
-		{
-			TblPlantillasReportes objeto_retorno = null;
+                objeto_retorno = Consultar(objeto.StrIdReporte, objeto.StrPlantilla, objeto.StrUsuario, objeto.Aplicacion);
 
-			try
-			{
-				if (objeto == null)
-					throw new ApplicationException("No se encontraron datos.");
+                if (objeto_retorno == null)
+                    throw new ApplicationException("Registro No encontrado.");
 
-				this.Delete(objeto);
-				objeto_retorno = objeto;
-			}
-			catch (Exception e)
-			{
-				throw e;
-			}
-
-			return objeto_retorno;
-		}
-
-		#endregion Eliminar
+                //objeto_retorno.StrPlantilla = objeto.StrPlantilla;
+                //objeto_retorno.StrTitulo = objeto.StrPlantilla;
+                //objeto_retorno.StrPlantillaCampos = objeto.StrPlantillaCampos;
+                //objeto_retorno.StrPlantillaFiltros = objeto.StrPlantillaFiltros;
+                objeto_retorno.IdSeguridad = Guid.NewGuid();
+                //objeto_retorno.StrUsuario = objeto.StrUsuario;
+                //objeto_retorno.Aplicacion = objeto.Aplicacion;
 
 
-	}
+                objeto_retorno = this.Edit(objeto_retorno);
+
+            }
+            catch (Exception e)
+            {
+                throw e;
+
+            }
+
+            return objeto_retorno;
+        }
+
+        #endregion Actualizar
+
+        #region Eliminar
+        /// <summary>
+        /// Eliminar
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <returns>objeto</returns>
+        public TblPlantillasReportes Eliminar(TblPlantillasReportes objeto)
+        {
+            TblPlantillasReportes objeto_retorno = null;
+
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
+
+                this.Delete(objeto);
+                objeto_retorno = objeto;
+            }
+            catch (Exception e)
+            {
+                throw e;
+            }
+
+            return objeto_retorno;
+        }
+
+        #endregion Eliminar
+
+
+    }
 }

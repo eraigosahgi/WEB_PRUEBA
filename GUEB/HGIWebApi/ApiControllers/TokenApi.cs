@@ -739,8 +739,11 @@ namespace HGIWebApi.ApiControllers
 
 				try
 				{
-					//Si desde la licencia, viene el usuario o la clave en null, se coloca la clave generica de base de datos de hgi
-					if (string.IsNullOrWhiteSpace(respuesta_licenciamiento.InfoServidor.UsuarioBd))
+
+                    Utilitario.Almacenar("Datos: ","8888");
+
+                    //Si desde la licencia, viene el usuario o la clave en null, se coloca la clave generica de base de datos de hgi
+                    if (string.IsNullOrWhiteSpace(respuesta_licenciamiento.InfoServidor.UsuarioBd))
 					{
 						respuesta_licenciamiento.InfoServidor.UsuarioBd = "Hgi";
 					}
@@ -758,14 +761,15 @@ namespace HGIWebApi.ApiControllers
 
 				//Se valida si tiene algun proceso de actualizacion pendiente
 				HGIDataMigraciones.Migracion.ValidarCambios(authentication.Empresa_Identificacion, authentication.BD_Servidor, authentication.BD_Nombre, authentication.BD_Usuario, authentication.BD_Clave, authentication.App_Codigo, authentication.App_Edicion_Codigo, authentication.App_Usuario);
-				//Se valida autenticacion y se crea el token
-				AutenticacionRespuesta respuesta_token = JwtManager.GenerateToken(respuesta_licenciamiento, empresa_identificacion, usuario_codigo, usuario_clave, string.Empty, true);
+                Utilitario.Almacenar("Paso MIgracion: ", "8888");
+                //Se valida autenticacion y se crea el token
+                AutenticacionRespuesta respuesta_token = JwtManager.GenerateToken(respuesta_licenciamiento, empresa_identificacion, usuario_codigo, usuario_clave, string.Empty, true);
 				return Request.CreateResponse(HttpStatusCode.OK, respuesta_token);
 
 			}
 			catch (Exception excepcion)
 			{
-                Utilitario.Almacenar("Error: ", excepcion.StackTrace);
+                Utilitario.Almacenar(excepcion.StackTrace,"8888");
                 return Request.CreateResponse(HttpStatusCode.Unauthorized, excepcion.Message);
 			}
 		}
@@ -777,7 +781,9 @@ namespace HGIWebApi.ApiControllers
 		{
 			try
 			{
-				if (respuesta_licenciamiento == null)
+                Utilitario.Almacenar("Api/AuthenticationEcommerce ", "8888");
+
+                if (respuesta_licenciamiento == null)
 					throw new ApplicationException("No se encontró la licencia de uso del producto.");
 
 				AutenticacionRespuesta respuesta_token = JwtManager.GenerateTokenEcommerce(respuesta_licenciamiento, true);
@@ -786,7 +792,8 @@ namespace HGIWebApi.ApiControllers
 			}
 			catch (Exception excepcion)
 			{
-				return Request.CreateResponse(HttpStatusCode.Unauthorized, excepcion.Message);
+                Utilitario.Almacenar("Error: Api/AuthenticationEcommerce " + excepcion.StackTrace, "8888");
+                return Request.CreateResponse(HttpStatusCode.Unauthorized, excepcion.Message);
 			}
 		}
 

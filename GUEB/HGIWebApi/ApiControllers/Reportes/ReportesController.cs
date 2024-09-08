@@ -5,6 +5,7 @@ using DevExtreme.AspNet.Data;
 using DevExtreme.AspNet.Mvc;
 using FworkHgi;
 using HGICtrlGeneral.Configuracion;
+using HGICtrlGeneral.Perfiles;
 using HGICtrlGeneral.Reportes;
 using HGICtrlGeneral.Usuarios;
 using HGICtrlUtilidades;
@@ -384,8 +385,24 @@ namespace HGIWebApi.ApiControllers.Reportes
                 string reporte_url = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_url");
 
                 object obj_retorno;
+                //Validamos si el usuario tiene perfil administrador, pero solo en la edicion de happgi plus,
+                //En la edicion erp web sabemos que debe tener permisos, sin importar el perfil
+                //En la edición de happgi Lite, no tiene permisos para crear plantillas
+                bool administrador = false;
+                //Validamos si es happgi Plus
+                if (autenticacion.App_Edicion_Codigo == 1)
+                {
+                    Ctrl_UsuariosPerfil ctrl = new Ctrl_UsuariosPerfil(autenticacion);
+                    var datos = ctrl.ConsultarPerfilUsuario(autenticacion.App_Usuario, "01");
 
-                Cl_ClienteRest<object> cliente_rest = new Cl_ClienteRest<object>(string.Format("{0}/api/Reportes/ConsultarListaReportesXSubGrupo?sub_grupo={1}&edicion={2}&empresa_identificacion={3}", reporte_url, sub_grupo, autenticacion.App_Edicion_Codigo, reporte_empresa_identificacion), 1, "");
+                    if (datos != null)
+                    {
+                        administrador = true;
+                    }
+                }
+
+
+                Cl_ClienteRest<object> cliente_rest = new Cl_ClienteRest<object>(string.Format("{0}/api/Reportes/ConsultarListaReportesXSubGrupo?sub_grupo={1}&edicion={2}&empresa_identificacion={3}&administrador={4}", reporte_url, sub_grupo, autenticacion.App_Edicion_Codigo, reporte_empresa_identificacion, administrador), 1, "");
                 try
                 {
                     obj_retorno = cliente_rest.GET();
@@ -412,7 +429,7 @@ namespace HGIWebApi.ApiControllers.Reportes
         [AllowAnonymous]
         [HttpGet]
         [Route("api/Reportes/ConsultarListaReportesXSubGrupo")]
-        public HttpResponseMessage ConsultarListaReportesXSubGrupo(string sub_grupo, int edicion, string empresa_identificacion = "8890")
+        public HttpResponseMessage ConsultarListaReportesXSubGrupo(string sub_grupo, int edicion, string empresa_identificacion = "8890", bool administrador = true)
         {
 
             try
@@ -437,11 +454,22 @@ namespace HGIWebApi.ApiControllers.Reportes
                     reportes = Ctrl.ConsultarActivosXSubGrupo(sub_grupo, edicion);
                 }
 
-
+                //Se valida si segun la edición o el perfil del usuario, se tendran permisos para agregar nuevas plantillas
+                bool permite_crear = false;
+                //Si la edicion es mayor a 1, entonces es ERP Web y debe tener el permiso de crear plantillas
+                if (edicion > 1)
+                {
+                    permite_crear = true;
+                }
+                //Si es happgi plus, pero tiene perfil 01 administrador, entonces puede crear plantillas
+                if (edicion == 1 && administrador)
+                {
+                    permite_crear = true;
+                }
 
                 var resultado = new
                 {
-                    Ingresar = true,
+                    Ingresar = permite_crear,
                     Editar = true,
                     Eliminar = true,
                     Imprimir = true,
@@ -1328,7 +1356,7 @@ namespace HGIWebApi.ApiControllers.Reportes
 
 
         //***************************************************   PLANTILLAS  ***************************************************//
-
+        //Local
         [JwtAuthentication]
         [HttpGet]
         [Route("api/PlantillaReportes/ConsultarReportesPlantillas")]
@@ -1343,9 +1371,30 @@ namespace HGIWebApi.ApiControllers.Reportes
 
                 var edicion = auth.App_Edicion_Codigo;
 
+                string reporte_empresa_identificacion = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_empresa_identificacion");
+
+                string reporte_url = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_url");
+
+                List<TblPlantillasReportes> obj_retorno = new List<TblPlantillasReportes>();
+
+                Cl_ClienteRest<List<TblPlantillasReportes>> cliente_rest = new Cl_ClienteRest<List<TblPlantillasReportes>>(string.Format("{0}/api/PlantillaReportes/ConsultarReportesPlantillasCentralizado?reporte={1}&aplicacion={2}", reporte_url, reporte, auth.App_Codigo), 1, "");
+                try
+                {
+                    obj_retorno = cliente_rest.GET();
+                }
+                catch (Exception ex)
+                {
+                }
+
                 Ctrl_PlantillasReportes Ctrl = new Ctrl_PlantillasReportes(auth);
 
-                var reportes = Ctrl.Consultar(reporte, auth.App_Usuario);
+                List<TblPlantillasReportes> reportes = new List<TblPlantillasReportes>();
+                //Si es happgi lite, solo puede ver las plantillas del sistema
+                if (edicion > 0)
+                {
+                    reportes = Ctrl.Consultar(reporte, auth.App_Usuario);
+                }
+                reportes.AddRange(obj_retorno);
 
                 var Datos = reportes.Select(d => new
                 {
@@ -1365,6 +1414,33 @@ namespace HGIWebApi.ApiControllers.Reportes
                 };
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
+
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+
+        //Centralizado
+        [AllowAnonymous]
+        [HttpGet]
+        [Route("api/PlantillaReportes/ConsultarReportesPlantillasCentralizado")]
+        public HttpResponseMessage ConsultarReportesPlantillasCentralizado(string reporte, int aplicacion)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ObtenerModeloReportes();
+
+                var edicion = auth.App_Edicion_Codigo;
+
+                Ctrl_PlantillasReportes Ctrl = new Ctrl_PlantillasReportes(auth);
+
+                var reportes = Ctrl.ConsultarCentralizado(reporte, aplicacion);
+
+                return Request.CreateResponse(HttpStatusCode.OK, reportes);
 
             }
             catch (Exception e)
@@ -1651,13 +1727,10 @@ namespace HGIWebApi.ApiControllers.Reportes
         [JwtAuthentication]
         [HttpGet]
         [Route("api/PlantillaReportes/Storage")]
-        public HttpResponseMessage GET(string reporte, string plantilla_usuario)
+        public HttpResponseMessage GET(string reporte, string plantilla_usuario, int tipo = 0)
         {
             try
             {
-
-                //ActualizarPermisoAplicacion();
-
                 if (plantilla_usuario != null)
                 {
 
@@ -1667,11 +1740,69 @@ namespace HGIWebApi.ApiControllers.Reportes
 
                     TblPlantillasReportes plantilla = new TblPlantillasReportes();
 
-                    plantilla = Ctrl.Consultar(reporte, plantilla_usuario, auth.App_Usuario, auth.App_Codigo);
+                    if (tipo == 99)
+                    {
+                        string reporte_url = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_url");
+
+                        Cl_ClienteRest<TblPlantillasReportes> cliente_rest = new Cl_ClienteRest<TblPlantillasReportes>(string.Format("{0}/api/PlantillaReportes/ConsultasPlantillasDelSistema?reporte={1}&plantilla_usuario={2}&aplicacion={3}", reporte_url, reporte, plantilla_usuario, auth.App_Codigo), 1, "");
+                        try
+                        {
+                            plantilla = cliente_rest.GET();
+                        }
+                        catch (Exception ex)
+                        {
+                            var cod = cliente_rest.CodHttp;
+                            throw new ApplicationException(ex.Message, ex.InnerException);
+                        }
+                    }
+                    else
+                    {
+                        plantilla = Ctrl.Consultar(reporte, plantilla_usuario, auth.App_Usuario, auth.App_Codigo);
+                    }
 
                     if (plantilla != null)
                     {
                         return Request.CreateResponse(HttpStatusCode.OK, plantilla.StrPlantillaCampos);
+                    }
+
+                    return Request.CreateResponse(HttpStatusCode.OK, "");
+                }
+                return Request.CreateResponse(HttpStatusCode.OK, "");
+
+            }
+            catch (OutOfMemoryException e)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, "La información que intenta consultar tiene muchos registros, por favor intente colocar algunos filtros.");
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+        //Centralizado para consultar plantillas
+        [AllowAnonymous]
+        [HttpGet]
+        [Route("api/PlantillaReportes/ConsultasPlantillasDelSistema")]
+        public HttpResponseMessage ConsultasPlantillasDelSistema(string reporte, string plantilla_usuario, int aplicacion)
+        {
+            try
+            {
+                if (plantilla_usuario != null)
+                {
+
+                    ModeloAutenticacion auth = ObtenerModeloReportes();
+
+                    Ctrl_PlantillasReportes Ctrl = new Ctrl_PlantillasReportes(auth);
+
+                    TblPlantillasReportes plantilla = new TblPlantillasReportes();
+
+                    plantilla = Ctrl.ConsultarCentralizado(reporte, plantilla_usuario, aplicacion);
+
+                    if (plantilla != null)
+                    {
+                        return Request.CreateResponse(HttpStatusCode.OK, plantilla);
                     }
 
                     return Request.CreateResponse(HttpStatusCode.OK, "");
@@ -1723,8 +1854,8 @@ namespace HGIWebApi.ApiControllers.Reportes
 
                 Ctrl_PlantillasReportes _objeto = new Ctrl_PlantillasReportes(auth);
 
-                    var resultado = _objeto.Obtener(loadOptions, reporte);
-                    return Request.CreateResponse(HttpStatusCode.OK, resultado);
+                var resultado = _objeto.Obtener(loadOptions, reporte);
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
 
             }
             catch (Exception ex)
@@ -2292,7 +2423,150 @@ namespace HGIWebApi.ApiControllers.Reportes
 
         #endregion
 
+        #region Plantillas Centralizadas
+        [JwtAuthentication]
+        [HttpPut]
+        [Route("api/PlantillaReportes/ActualizarNew")]
+        public HttpResponseMessage ActualizarNew(FormDataCollection form, string reporte, bool valida_permiso = false)
+        {
 
+            try
+            {
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+
+                var IdSeguridad = form.Get("key");
+
+                var values = form.Get("values");
+
+                Ctrl_PlantillasReportes _ctrl = new Ctrl_PlantillasReportes(auth);
+
+                // Consultar archivo por medio del ID de seguridad
+                TblPlantillasReportes data = _ctrl.Consultar(Guid.Parse(IdSeguridad));
+
+                if (data == null)
+                {
+                    throw new ApplicationException("No se encontro registro");
+                }
+
+                JsonConvert.PopulateObject(values, data);
+
+                _ctrl.Edit(data);
+
+                return Request.CreateResponse(HttpStatusCode.OK);
+            }
+            catch (Exception e)
+            {
+
+                if (e.Message != null)
+                {
+                    if (e.Message.Contains("PRIMARY KEY"))
+                    {
+                        //Aqui debemos colocar el objeto con el que se va a responder
+                        return Request.CreateResponse(HttpStatusCode.InternalServerError, "Reporte ya se encuentra asociado a este aplicativo, grupo y subgrupo");
+                    }
+                    else
+                    {
+                        return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+                    }
+                }
+                else
+                {
+                    //Aqui debemos colocar el objeto con el que se va a responder
+                    return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+
+                }
+            }
+
+        }
+
+        [JwtAuthentication]
+        [HttpPost]
+        [Route("api/PlantillaReportes/InsertarNew")]
+        public HttpResponseMessage InsertarNew(FormDataCollection form, string reporte, bool valida_permiso = false)
+        {
+
+            try
+            {
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+
+                Ctrl_PlantillasReportes _ctrl = new Ctrl_PlantillasReportes(auth);
+
+                var values = form.Get("values");
+
+                var newRegistro = new TblPlantillasReportes();
+
+                newRegistro.StrIdReporte = reporte;
+                newRegistro.IntTipo = 99; //Plantilla Centralizada
+                newRegistro.StrUsuario = auth.App_Usuario;
+
+                JsonConvert.PopulateObject(values, newRegistro);
+
+                _ctrl.Add(newRegistro);
+
+                return Request.CreateResponse(HttpStatusCode.OK);
+            }
+            catch (Exception e)
+            {
+                if (e.InnerException != null)
+                {
+                    if (e.InnerException.InnerException.Message.Contains("PRIMARY KEY"))
+                    {
+                        //Aqui debemos colocar el objeto con el que se va a responder
+                        return Request.CreateResponse(HttpStatusCode.InternalServerError, "Reporte ya se encuentra asociado a este aplicativo, grupo y subgrupo");
+                    }
+                    else
+                    {
+                        return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+                    }
+                }
+                else
+                {
+                    //Aqui debemos colocar el objeto con el que se va a responder
+                    return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+
+                }
+            }
+
+        }
+
+        [JwtAuthentication]
+        [HttpDelete]
+        [Route("api/PlantillaReportes/EliminarNew")]
+        public HttpResponseMessage EliminarNew(FormDataCollection form, string reporte)
+        {
+            // Obtener ID de seguridad anexo
+            var IdSeguridad = form.Get("key");
+
+            // Validar datos vacíos
+            if (string.IsNullOrEmpty(IdSeguridad))
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, "No se pudo eliminar el registro");
+            }
+
+            try
+            {
+                // Validar permisos
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+
+                // Instanciar objeto
+                Ctrl_PlantillasReportes _ctrl = new Ctrl_PlantillasReportes(auth);
+
+                // Consultar archivo por medio del ID de seguridad
+                TblPlantillasReportes data = _ctrl.Consultar(Guid.Parse(IdSeguridad));
+
+                // Invocar método para eliminar en BD
+                _ctrl.Eliminar(data);
+
+                return Request.CreateResponse(HttpStatusCode.OK, "OK");
+            }
+            catch (Exception e)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
+        #endregion
 
 
     }

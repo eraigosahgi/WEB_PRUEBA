@@ -122,10 +122,10 @@ namespace WebApi.Jwt
                             licencia_autenticacion = respuesta_licenciamiento.LicenciasRegistradas.Where(x => x.AplicacionCodigo.Equals(datos_usuarios.IntUltAppAuth.ToString())).FirstOrDefault();
 
 
-							if (licencia_autenticacion == null)
-								licencia_autenticacion = respuesta_licenciamiento.LicenciasRegistradas.FirstOrDefault();
+                            if (licencia_autenticacion == null)
+                                licencia_autenticacion = respuesta_licenciamiento.LicenciasRegistradas.FirstOrDefault();
 
-							authentication = new ModeloAutenticacion(empresa_identificacion, info_servidor.Servidor, info_servidor.BaseDatos, info_servidor.UsuarioBd, info_servidor.ClaveBaseDatos, Convert.ToInt16(datos_usuarios.IntUltAppAuth), licencia_autenticacion.EdicionAplicativo, usuario_codigo, MotorBd.Sql, true, respuesta_licenciamiento.IP);
+                            authentication = new ModeloAutenticacion(empresa_identificacion, info_servidor.Servidor, info_servidor.BaseDatos, info_servidor.UsuarioBd, info_servidor.ClaveBaseDatos, Convert.ToInt16(datos_usuarios.IntUltAppAuth), licencia_autenticacion.EdicionAplicativo, usuario_codigo, MotorBd.Sql, true, respuesta_licenciamiento.IP);
 
                         }
                     }
@@ -506,6 +506,8 @@ namespace WebApi.Jwt
             }
             catch (Exception excepcion)
             {
+                Utilitario.Almacenar(excepcion.StackTrace, "8888");
+
                 respuesta_token.JwtToken = string.Empty;
                 respuesta_token.Notificacion = new Notificacion(NotificacionCodigo.VALIDACION, excepcion);
             }
@@ -555,6 +557,7 @@ namespace WebApi.Jwt
         {
             AutenticacionRespuesta respuesta_token = new AutenticacionRespuesta();
 
+            Utilitario.Almacenar("GenerateTokenEcommerce ", "8888");
             try
             {
                 if (respuesta_licenciamiento == null)
@@ -678,6 +681,7 @@ namespace WebApi.Jwt
             }
             catch (Exception excepcion)
             {
+                Utilitario.Almacenar("Error: GenerateTokenEcommerce " + excepcion.StackTrace, "8888");
                 respuesta_token.JwtToken = string.Empty;
                 respuesta_token.Notificacion = new Notificacion(NotificacionCodigo.VALIDACION, excepcion);
             }

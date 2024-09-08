@@ -119,7 +119,7 @@ namespace HGIWebApi.ApiControllers
             try
             {
 
-                ModeloAutenticacion auth = ObtenerModeloReportes();
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
 
                 Ctrl_ReportesAplicacion _ctrl = new Ctrl_ReportesAplicacion(auth);
 
@@ -192,7 +192,7 @@ namespace HGIWebApi.ApiControllers
 
         }
 
-        //Centralizado
+        //Local pero solo funciona desde el centralizado Centralizado con NIT 8890
         [JwtAuthentication]
         [HttpPut]
         public HttpResponseMessage ActualizarNew(FormDataCollection form, string reporte, bool valida_permiso = false)
@@ -201,7 +201,7 @@ namespace HGIWebApi.ApiControllers
             try
             {
 
-                ModeloAutenticacion auth = ObtenerModeloReportes();
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
 
                 var IdSeguridad = form.Get("key");
 
@@ -301,7 +301,7 @@ namespace HGIWebApi.ApiControllers
             try
             {
                 // Validar permisos
-                ModeloAutenticacion auth = ObtenerModeloReportes();
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
 
                 // Instanciar objeto
                 Ctrl_ReportesAplicacion _ctrl = new Ctrl_ReportesAplicacion(auth);
