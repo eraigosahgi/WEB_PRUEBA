@@ -286,5 +286,23 @@ namespace HGIDataMigraciones
 			return sql;
 		}
 
+
+		public static string GetScript_20243104(ObjAutenticacion auth)
+		{
+			string sql = @"
+				/**************************************** VERSIÓN 2024.3 Rev4 ****************************************/
+
+				/*Se Inahiblitan todos los trigger de la tabla*/
+				ALTER TABLE Tblopciones DISABLE TRIGGER ALL;"
+
+				+ GestionPermisos.PermisosHappgiAdministrativo(auth)
+				+ GestionPermisos.PermisosHappgiNomina(auth)
+
+			+ @"/*Se Inahiblitan todos los trigger de la tabla*/
+				ALTER TABLE TblOpciones ENABLE TRIGGER ALL; ";
+
+			return sql;
+		}
+
 	}
 }

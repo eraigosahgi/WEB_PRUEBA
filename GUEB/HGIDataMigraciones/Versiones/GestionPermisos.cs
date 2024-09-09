@@ -1835,8 +1835,8 @@ namespace HGIDataMigraciones
 				script += GestionPermisoBD(23, "231061", "Conciliación Bancaria", "UGConciliacion", "Ppal", 2, "Conciliación Bancaria", "23106", 0, 1);
 				script += GestionPermisoBD(23, "2310611", "Extractos", "UCBExtracto", "Ppal", 2, "Extractos Bancarios", "231061", 1, 1);
 				script += GestionPermisoBD(23, "2310612", "Conciliación", "UCBConciliacion", "Ppal", 2, "Conciliación Bancaria", "231061", 1, 0);
-				script += GestionPermisoBD(23, "231062", "Tesorería", "UGTesoreria", "Ppal", -1, "Tesorería", "23106", 0, 1, "icon-primitive-dot");
-				script += GestionPermisoBD(23, "2310621", "Dispersión de Fondos", "UTPagos", "Ppal", -1, "Pago Electrónicos", "231062", 1, 0, "fas fa-file-invoice-dollar", "DispersionFondosAd");
+				script += GestionPermisoBD(23, "231062", "Tesorería", "UGTesoreria", "Ppal", 1, "Tesorería", "23106", 0, 1, "icon-primitive-dot");
+				script += GestionPermisoBD(23, "2310621", "Dispersión de Fondos", "UTPagos", "Ppal", 1, "Pago Electrónicos", "231062", 1, 0, "fas fa-file-invoice-dollar", "DispersionFondosAd");
 				script += GestionPermisoBD(23, "2310622", "Recaudo Empresarial", "URecaudoEmpresarial", "Ppal", 3, "Recaudo Empresarial", "231062", 1, 0);
 				script += GestionPermisoBD(23, "2310623", "Programación Pagos", "UProgramacionPagos", "Ppal", 3, "Programación de Pagos a Proveedores", "231062", 1, 1);
 				script += GestionPermisoBD(23, "231063", "Utilidades", "UGUTilidades", "Ppal", -1, "Utilidades", "23106", 0, 1, "icon-primitive-dot");
@@ -2343,10 +2343,10 @@ namespace HGIDataMigraciones
 				// Utilitarios
 
 				//Utilitarios
-				script += GestionPermisoBD(25, "25306", "Utilitarios", "Utilitarios", "Ppal", -1, "", "25", 0, 1, "icon-primitive-dot");
-				script += GestionPermisoBD(25, "253061", "Generar Datos", "UGGenerarDatos", "Ppal", -1, "Exportar Datos", "25306", 0, 0, "icon-primitive-dot");
+				script += GestionPermisoBD(25, "25306", "Utilitarios", "Utilitarios", "Ppal", 1, "", "25", 0, 1, "icon-primitive-dot");
+				script += GestionPermisoBD(25, "253061", "Generar Datos", "UGGenerarDatos", "Ppal", 1, "Exportar Datos", "25306", 0, 0, "icon-primitive-dot");
 				// script += ConstruirInsert(25, "2530611", "Planilla Unica", "UPlanillaU", "Ppal", 1, "Planilla Unica", "253061", 1, 0)
-				script += GestionPermisoBD(25, "2530612", "Dispersión de Fondos", "UPagosElectronicos", "Ppal", -1, "Pagos Electronicos", "253061", 1, 0, "fas fa-file-invoice", "DispersionFondos");
+				script += GestionPermisoBD(25, "2530612", "Dispersión de Fondos", "UPagosElectronicos", "Ppal", 1, "Pagos Electronicos", "253061", 1, 0, "fas fa-file-invoice", "DispersionFondos");
 				// script += ConstruirInsert(25, "2530613", "UGPP", "UPlanillaUGPP", "Ppal", 3, "Genera Archivos UGPP", "253061", 1, 0)
 				// script += ConstruirInsert(25, "253062", "Utilitarios", "UGUtilitarios", "Ppal", 3, "Utilitarios", "25306", 0, 0)
 				// script += ConstruirInsert(25, "2530621", "Cambio Movimiento", "UCambioMvto", "Ppal", 1, "Cambio de Movimiento", "253062", 1, 0)

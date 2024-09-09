@@ -21,6 +21,9 @@ namespace HGIDataMigraciones
 			string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(bd_servidor, bd_nombre, 1, bd_usuario, bd_clave, 1, app_usuario);
 			string codigo_version = Cl_FuncionesBD.GetCampoTablaString("TblRegistro", "IntVersionBd", string.Empty, conexion_sql);
 
+			if (string.IsNullOrWhiteSpace(codigo_version))
+				throw new ApplicationException("No se pudo obtener la versión de la base de datos, por favor valide los datos de conexión.");
+
 			int Version = Convert.ToInt32(codigo_version);
 
 			//PROCESO VALIDACIÓN PARA CREACIÓN DE PERMISOS
@@ -517,10 +520,11 @@ namespace HGIDataMigraciones
 			}
 
 			//Version 2024.3 Rev4 (20243104)
-			/*if (Version < 20243104)
+			if (Version < 20243104)
 			{
-				EjcutarMigracion(empresa_identificacion, string.Empty, "20243104", conexion_sql, Version);
-			}*/
+				string sql = Version20243100.GetScript_20243103(auth);
+				EjcutarMigracion(empresa_identificacion, sql, "20243104", conexion_sql, Version);
+			}
 		}
 
 		/// <summary>
