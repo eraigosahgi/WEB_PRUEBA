@@ -333,7 +333,7 @@ app.controller('GestionBancosController', function GestionBancosController($scop
     /*Campos del maestro con sus validaciones*/
     // Código
     $("#txtBancos_Codigo").dxTextBox({
-        tabIndex: 23101490,
+        tabIndex: 1014900,
         label: "Código",
         accessKey: "StrIdBanco",
         onValueChanged: function (data) {
@@ -379,7 +379,7 @@ app.controller('GestionBancosController', function GestionBancosController($scop
 
     // Descripción
     $("#txtBancos_Descripcion").dxTextBox({
-        tabIndex: 23101491,
+        tabIndex: 1014901,
         label: "Descripción",
         name: "controlDescripcion",
         onValueChanged: function (data) {
@@ -423,7 +423,7 @@ app.controller('GestionBancosController', function GestionBancosController($scop
     /////////////// Bancos //////////////////
     // Consecutivo
     $("#txtBancos_Consecutivo").dxNumberBox({
-        tabIndex: 23101492,
+        tabIndex: 1014902,
         name: "Consecutivo",
         label: "Consecutivo",
         onValueChanged: function (data) {
@@ -441,7 +441,7 @@ app.controller('GestionBancosController', function GestionBancosController($scop
 
     // Autoincremento
     $("#txtBancos_AutoIncremento").dxCheckBox({
-        tabIndex: 23101493,
+        tabIndex: 1014903,
         text: 'AutoIncremento',
         onValueChanged: function (data) {
             if (data.value == true)
@@ -454,7 +454,7 @@ app.controller('GestionBancosController', function GestionBancosController($scop
 
     CargarListaLookup("/api/PlanContable/ConsultarPCGANew?cuenta_movimiento=true&valida_permiso=false", "txtMaestroBancos_CuentaPCGA", "", "IdCuenta", "Descripcion");
     $("#txtMaestroBancos_CuentaPCGA").dxLookup({
-        tabIndex: 23101494,
+        tabIndex: 1014904,
         label: "Cuenta PCGA",
         accessKey: "txtMaestroBancos_CuentaPCGA",
         placeholder: '',
@@ -479,7 +479,7 @@ app.controller('GestionBancosController', function GestionBancosController($scop
             }
         },
         onClosed: function (data) {
-            envia_foco_al_siguiente_campo(23101494);
+            envia_foco_al_siguiente_campo(1014904);
         },
     }).dxValidator({
         validationGroup: ValidarGestionBancos,
@@ -487,17 +487,17 @@ app.controller('GestionBancosController', function GestionBancosController($scop
             type: "required",
             message: "Cuenta PCGA requerida."
         },
-                    {
-                        type: "stringLength",
-                        max: 50,
-                        min: 1,
-                        message: "Cuenta PCGA permite máximo 50 caracteres."
-                    }]
+        {
+            type: "stringLength",
+            max: 50,
+            min: 1,
+            message: "Cuenta PCGA permite máximo 50 caracteres."
+        }]
     });
 
     CargarListaLookup("/api/PlanContable/ConsultarNIIFNew?cuenta_movimiento=true&valida_permiso=false", "txtMaestroBancos_CuentaNIIF", "", "IdCuenta", "Descripcion");
     $("#txtMaestroBancos_CuentaNIIF").dxLookup({
-        tabIndex: 23101495,
+        tabIndex: 1014905,
         label: "Cuenta NIIF",
         accessKey: "txtMaestroBancos_CuentaNIIF",
         placeholder: '',
@@ -522,7 +522,7 @@ app.controller('GestionBancosController', function GestionBancosController($scop
             }
         },
         onClosed: function (data) {
-            envia_foco_al_siguiente_campo(23101495);
+            envia_foco_al_siguiente_campo(1014905);
         },
     }).dxValidator({
         validationGroup: ValidarGestionBancos,
@@ -538,6 +538,7 @@ app.controller('GestionBancosController', function GestionBancosController($scop
                     }]
     });
 
+    CargarListaLookup("", "txtBancos_Tipo", "", "ID", "Descripcion");
     $('#txtBancos_Tipo').dxLookup({
         dropDownOptions: {
             showTitle: false,
@@ -546,7 +547,7 @@ app.controller('GestionBancosController', function GestionBancosController($scop
         placeholder: '[Vacío]',
         valueExpr: 'ID',
         displayExpr: 'Descripcion',
-        tabIndex: 23101496,
+        tabIndex: 1014906,
         label: "Tipo de Cuenta",
         accessKey: 'txtBancos_Tipo',
         onValueChanged: function (data) {
@@ -560,7 +561,7 @@ app.controller('GestionBancosController', function GestionBancosController($scop
             }
         },
         onClosed: function (data) {
-            envia_foco_al_siguiente_campo(23101496);
+            envia_foco_al_siguiente_campo(1014906);
         },
     }).dxValidator({
         validationGroup: ValidarGestionBancos
@@ -568,7 +569,7 @@ app.controller('GestionBancosController', function GestionBancosController($scop
 
     // Número Cuenta
     $("#txtBancos_NroCuenta").dxNumberBox({
-        tabIndex: 23101497,
+        tabIndex: 1014907,
         label: "Número Cuenta",
         name: "Número Cuenta",
         onValueChanged: function (data) {
@@ -586,7 +587,7 @@ app.controller('GestionBancosController', function GestionBancosController($scop
 
     CargarListaLookup("api/EntidadesFinancieras/ConsultarNew?cuenta_movimiento=true&valida_permiso=false", "txtMaestroBancos_EntidadFin", "", "StrIdEntidad", "StrDescripcion");
     $("#txtMaestroBancos_EntidadFin").dxLookup({
-        tabIndex: 23101498,
+        tabIndex: 1014908,
         label: "Entidad Financiera",
         accessKey: "txtMaestroBancos_EntidadFin",
         placeholder: '',
@@ -611,7 +612,7 @@ app.controller('GestionBancosController', function GestionBancosController($scop
             }
         },
         onClosed: function (data) {
-            envia_foco_al_siguiente_campo(23101498);
+            envia_foco_al_siguiente_campo(1014908);
         },
     }).dxValidator({
         validationGroup: ValidarGestionBancos,
@@ -625,7 +626,7 @@ app.controller('GestionBancosController', function GestionBancosController($scop
 
     CargarListaLookup("api/Terceros/Obtener?cuenta_movimiento=true&valida_permiso=false", "txtMaestroBancos_Tercero", "", "StrIdTercero", "StrNombre");
     $("#txtMaestroBancos_Tercero").dxLookup({
-        tabIndex: 23101499,
+        tabIndex: 1014909,
         label: "Tercero",
         accessKey: "txtMaestroBancos_Tercero",
         placeholder: '',
@@ -650,7 +651,7 @@ app.controller('GestionBancosController', function GestionBancosController($scop
             }
         },
         onClosed: function (data) {
-            envia_foco_al_siguiente_campo(23101499);
+            envia_foco_al_siguiente_campo(1014909);
         },
     }).dxValidator({
         validationGroup: ValidarGestionBancos,
@@ -662,6 +663,7 @@ app.controller('GestionBancosController', function GestionBancosController($scop
         }]
     });
 
+    CargarListaLookup("", "txtBancos_Formato", "", "ID", "Descripcion");
     $('#txtBancos_Formato').dxLookup({
         dropDownOptions: {
             showTitle: false,
@@ -670,7 +672,7 @@ app.controller('GestionBancosController', function GestionBancosController($scop
         placeholder: '[Vacío]',
         valueExpr: 'ID',
         displayExpr: 'Descripcion',
-        tabIndex: 231014910,
+        tabIndex: 1014910,
         label: "Formato",
         accessKey: 'txtBancos_Formato',
         onValueChanged: function (data) {
@@ -684,7 +686,7 @@ app.controller('GestionBancosController', function GestionBancosController($scop
             }
         },
         onClosed: function (data) {
-            envia_foco_al_siguiente_campo(231014910);
+            envia_foco_al_siguiente_campo(1014910);
         },
     }).dxValidator({
         validationGroup: ValidarGestionBancos
@@ -692,7 +694,7 @@ app.controller('GestionBancosController', function GestionBancosController($scop
 
     CargarListaLookup("api/CentrosCostos/ObtenerLista?cuenta_movimiento=true&valida_permiso=false", "txtMaestroBancos_CCosto", "", "StrIdCCosto", "StrDescripcion");
     $("#txtMaestroBancos_CCosto").dxLookup({
-        tabIndex: 231014911,
+        tabIndex: 1014911,
         label: "Centro de costo",
         accessKey: "txtMaestroBancos_CCosto",
         placeholder: '',
@@ -717,7 +719,7 @@ app.controller('GestionBancosController', function GestionBancosController($scop
             }
         },
         onClosed: function (data) {
-            envia_foco_al_siguiente_campo(231014911);
+            envia_foco_al_siguiente_campo(1014911);
         },
     }).dxValidator({
         validationGroup: ValidarGestionBancos,
@@ -731,7 +733,7 @@ app.controller('GestionBancosController', function GestionBancosController($scop
 
     //// RED
     $("#txtBancos_Red").dxRadioGroup({
-        tabIndex: 231014912,
+        tabIndex: 1014912,
         items: datos_bancos_IntAch,
         layout: "vertical",
         displayExpr: "Descripcion",
@@ -750,7 +752,7 @@ app.controller('GestionBancosController', function GestionBancosController($scop
 
     //Botón guardar
     $("#BtnActualizarBanco").dxButton({
-        tabIndex: 231014913,
+        tabIndex: 1014913,
         icon: 'save',
         text: "Guardar",
         type: "default",
@@ -805,7 +807,7 @@ app.controller('GestionBancosController', function GestionBancosController($scop
     });
 
     $("#BtnCancelarBanco").dxButton({
-        tabIndex: 231014914,
+        tabIndex: 1014914,
         icon: "close",
         text: "Cerrar",
         type: "normal",

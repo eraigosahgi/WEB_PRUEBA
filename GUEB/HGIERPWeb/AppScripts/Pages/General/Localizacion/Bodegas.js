@@ -371,6 +371,7 @@ app.controller('GestionBodegasController', function GestionBodegasController($sc
 		}]
 	});
 
+	CargarListaLookup("", "txtBodega_ListaPrecios", "", "ID", "Descripcion");
     $('#txtBodega_ListaPrecios').dxLookup({
 	    dropDownOptions: {
 	        showTitle: false,

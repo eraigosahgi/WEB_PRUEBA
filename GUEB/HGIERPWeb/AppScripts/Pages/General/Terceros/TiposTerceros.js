@@ -410,6 +410,7 @@ app.controller('GestionTiposTercerosController', function GestionTiposTercerosCo
 
     //});
 
+    CargarListaLookup("", "txtTiposTerceros_IntPrecio", "", "ID", "Descripcion");
     $('#txtTiposTerceros_IntPrecio').dxLookup({
         dropDownOptions: {
             showTitle: false,
@@ -439,7 +440,11 @@ app.controller('GestionTiposTercerosController', function GestionTiposTercerosCo
             }
         },
         onClosed: function (data) {
-            envia_foco_al_siguiente_campo(23101212);
+            if ($scope.Edicion == 1) {
+                envia_foco_al_siguiente_campo(23101213);
+            } else {
+                envia_foco_al_siguiente_campo(23101212);
+            }
         },
     }).dxValidator({
         validationGroup: ValidarGestionTiposTerceros,

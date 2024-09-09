@@ -7,7 +7,7 @@ var Editar = false;
 var Eliminar = false;
 var CodigoTallasGlobal;
 //MODIFICAR CODIGO DE PERMISO SEGUN EL CASO
-var codpermiso_Tallas = "2310119";
+var codpermiso_Tallas = 210119;
 
 Tallas_Storage = [];
 AlmacenTallas = new DevExpress.data.ArrayStore({
@@ -241,7 +241,7 @@ app.controller('GestionTallasController', function GestionTallasController($scop
 
     // Código
     $('#txtTallas_StrIdTalla').dxTextBox({
-        tabIndex: codpermiso_Tallas + '0',
+        tabIndex: codpermiso_Tallas + 01,
         label: "Código",
         accessKey: 'Tallas_StrIdTalla',
         onValueChanged: function (data) {
@@ -290,7 +290,7 @@ app.controller('GestionTallasController', function GestionTallasController($scop
     });
 
     $('#txtTallas_StrDescripcion').dxTextBox({
-        tabIndex: codpermiso_Tallas + '1',
+        tabIndex: codpermiso_Tallas + 02,
         label: "Descripción",
         accessKey: 'Tallas_StrDescripcion',
         onValueChanged: function (data) {
@@ -334,7 +334,7 @@ app.controller('GestionTallasController', function GestionTallasController($scop
     });
 
     $('#txtTallas_IntOrden').dxTextBox({
-        tabIndex: codpermiso_Tallas + '2',
+        tabIndex: codpermiso_Tallas + 03,
         label: "Orden",
         accessKey: 'Tallas_IntOrden',
         onValueChanged: function (data) {
@@ -375,7 +375,7 @@ app.controller('GestionTallasController', function GestionTallasController($scop
 
     // Botón Guardar
     $("#BtnGuardarTallas").dxButton({
-        tabIndex: codpermiso_Tallas + '3',
+        tabIndex: codpermiso_Tallas + 04,
         icon: 'save',
         text: "Guardar",
         type: "default",
@@ -589,7 +589,7 @@ app.controller('GestionTallasController', function GestionTallasController($scop
     }
 
     $("#BtnCancelarTallas").dxButton({
-        tabIndex: codpermiso_Tallas + '4',
+        tabIndex: codpermiso_Tallas + 05,
         icon: "close",
         text: "Cerrar",
         type: "normal",

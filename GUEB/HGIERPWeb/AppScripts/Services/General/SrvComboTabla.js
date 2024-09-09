@@ -646,6 +646,7 @@ function CargarListaLookup(url, Nombre, titulo, codigo, descripcion, index) {
             },
             dropDownOptions: {
                 title: titulo,
+                hideOnOutsideClick: true,
             },
             itemTemplate: function (datos) {
                 try {
@@ -762,6 +763,7 @@ function CargarListaLookup(url, Nombre, titulo, codigo, descripcion, index) {
             },
             dropDownOptions: {
                 title: titulo,
+                hideOnOutsideClick: true,
             },
             itemTemplate: function (datos) {
                 try {
@@ -865,6 +867,7 @@ function CargarListaLookupC(url, Nombre, titulo, codigo, descripcion, index) {
             },
             dropDownOptions: {
                 title: titulo,
+                hideOnOutsideClick: true,
             },
             itemTemplate: function (datos) {
                 try {
@@ -979,6 +982,7 @@ function CargarListaLookupC(url, Nombre, titulo, codigo, descripcion, index) {
 
             dropDownOptions: {
                 title: titulo,
+                hideOnOutsideClick: true,
             },
             itemTemplate: function (datos) {
                 try {

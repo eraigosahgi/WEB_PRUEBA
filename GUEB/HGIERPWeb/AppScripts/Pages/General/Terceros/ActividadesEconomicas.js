@@ -312,6 +312,9 @@ app.controller('GestionActividadesEconomicasController', function GestionActivid
                 });
             }
         },
+        onClosed: function (data) {
+            envia_foco_al_siguiente_campo(23101272);
+        },
     });
 
 	//Botón guardar

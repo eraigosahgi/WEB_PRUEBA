@@ -72,6 +72,11 @@ namespace HGIWebApi.ApiControllers
                 tabla_real.StrDescripcion = Objeto.StrDescripcion;
                 tabla_real.StrIdColor = Objeto.StrIdColor.Trim();
 
+                if (Objeto.Color == null)
+                {
+                    Objeto.Color = "rgba(255, 255, 255, 1)";
+                }
+
                 var color = validarColor(Objeto.Color);
                 var rr = Color.FromArgb(color.R, color.G, color.B);
                 var d = rr.ToArgb();

@@ -365,11 +365,11 @@ app.controller('GestionTiposController', function GestionTiposController($scope,
 		}]
 	});
 
-	CargarListaLookup("/api/ConceptosPago/ConsultarNew?valida_permiso=false", "txtClases_StrConcepto", "", "StrIdConceptoPago", "StrDescripcion", 23101142);
-	$("#txtClases_StrConcepto").dxLookup({
+	CargarListaLookup("/api/ConceptosPago/ConsultarNew?valida_permiso=false", "txtMaestroTipo_Concepto", "", "StrIdConceptoPago", "StrDescripcion", 23101142);
+	$("#txtMaestroTipo_Concepto").dxLookup({
 	    label: "Concepto",
 	    displayExpr: "StrDescripcion",
-	    accessKey: "txtClases_StrConcepto",
+	    accessKey: "txtMaestroTipo_Concepto",
 	    placeholder: '',
 	    dropDownOptions: {
 	        hideOnOutsideClick: true,
@@ -379,10 +379,13 @@ app.controller('GestionTiposController', function GestionTiposController($scope,
 	        Datos_Tipo_StrConcepto = data.value;
 
 	        if (Datos_Tipo_StrConcepto == '' || Datos_Tipo_StrConcepto == null) {
-	            $('#txtClases_StrConcepto').dxLookup({}).dxValidator({
+	            $('#txtMaestroTipo_Concepto').dxLookup({}).dxValidator({
 	                validationGroup: ValidarGestionTipos
 	            });
 	        }
+	    },
+	    onClosed: function (data) {
+	        envia_foco_al_siguiente_campo(23101142);
 	    },
 	});
         
@@ -629,7 +632,7 @@ function Set_Tipos_StrDescripcion(StrDescripcion_Tipos, deshabilitado) {
 }
 
 function Set_Tipos_StrConcepto(StrConcepto_Tipos, deshabilitado) {
-    $('#txtClases_StrConcepto').dxLookup({ value: StrConcepto_Tipos, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+    $('#txtMaestroTipo_Concepto').dxLookup({ value: StrConcepto_Tipos, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
 //Gestionar consulta y edición

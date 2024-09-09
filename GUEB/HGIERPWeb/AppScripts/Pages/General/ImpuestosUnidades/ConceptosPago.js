@@ -394,6 +394,7 @@ app.controller('GestionConceptosPagoController', function GestionConceptosPagoCo
 		}]
 	});
 
+	CargarListaLookup("", "txtConceptoPago_Tipo", "", "ID", "Descripcion");
     $('#txtConceptoPago_Tipo').dxLookup({
 	    dropDownOptions: {
 	        showTitle: false,

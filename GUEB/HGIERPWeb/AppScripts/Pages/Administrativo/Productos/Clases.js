@@ -1,7 +1,6 @@
 ﻿Clases_Storage = [];
 AlmacenClases = new DevExpress.data.ArrayStore({
 	key: "StrIdClase",
-
 	data: Clases_Storage
 });
 //Cotrolador de Consulta de Grid
@@ -421,6 +420,9 @@ app.controller('GestionClasesController', function GestionClasesController($scop
 	            });
 	        }
 	    },
+	    onClosed: function (data) {
+	        envia_foco_al_siguiente_campo(23101132);
+	    },
 	});
 
 	// Cuenta
@@ -491,6 +493,7 @@ app.controller('GestionClasesController', function GestionClasesController($scop
 	//	});
 	//});
 
+    CargarListaLookup("", "txtClases_IntTipo", "", "ID", "Descripcion");
 	$('#txtClases_IntTipo').dxLookup({
 	    dropDownOptions: {
 	        showTitle: false,
@@ -519,7 +522,7 @@ app.controller('GestionClasesController', function GestionClasesController($scop
 	        }
 	    },
 	    onClosed: function (data) {
-	        setTimeout(function () { $('#BtnActualizarClases').focus(); }, 100);
+            envia_foco_al_siguiente_campo(23101133);
 	    },
 	}).dxValidator({
 	    validationGroup: ValidarGestionClases,

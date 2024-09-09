@@ -7,7 +7,7 @@ var Editar = false;
 var Eliminar = false;
 var CodigoCategoriasProdGlobal;
 //MODIFICAR CODIGO DE PERMISO SEGUN EL CASO
-var codpermiso_CategoriasProd = "2310118";
+var codpermiso_CategoriasProd = 2310118;
 
 CategoriasProd_Storage = [];
 AlmacenCategoriasProd = new DevExpress.data.ArrayStore({
@@ -273,7 +273,7 @@ app.controller('GestionCategoriasProdController', function GestionCategoriasProd
 
     // Código
     $('#txtCategoriasProd_StrIdCategoria').dxTextBox({
-        tabIndex: codpermiso_CategoriasProd + '0',
+        tabIndex: codpermiso_CategoriasProd + 0,
         label: "Código",
         accessKey: 'CategoriasProd_StrIdCategoria',
         onValueChanged: function (data) {
@@ -322,7 +322,7 @@ app.controller('GestionCategoriasProdController', function GestionCategoriasProd
     });
 
     $('#txtCategoriasProd_StrDescripcion').dxTextBox({
-        tabIndex: codpermiso_CategoriasProd + '1',
+        tabIndex: codpermiso_CategoriasProd + 1,
         label: "Descripción",
         accessKey: 'CategoriasProd_StrDescripcion',
         onValueChanged: function (data) {
@@ -367,7 +367,7 @@ app.controller('GestionCategoriasProdController', function GestionCategoriasProd
 
     CargarListaLookup("/api/CategoriasProd/ConsultarNew?valida_permiso=false", "txtMaestroCategorias_CodigoPadre", "", "StrIdCategoria", "StrDescripcion");
     $("#txtMaestroCategorias_CodigoPadre").dxLookup({
-        tabIndex: codpermiso_CategoriasProd + '2',
+        tabIndex: codpermiso_CategoriasProd + 2,
         label: "Código Padre",
         placeholder: '',
         dropDownOptions: {
@@ -411,7 +411,7 @@ app.controller('GestionCategoriasProdController', function GestionCategoriasProd
     });
 
     $('#txtCategoriasProd_IntEstado').dxCheckBox({
-        tabIndex: codpermiso_CategoriasProd + '3',
+        tabIndex: codpermiso_CategoriasProd + 3,
         text: "Estado",
         accessKey: 'CategoriasProd_IntEstado',
         onValueChanged: function (data) {
@@ -443,7 +443,7 @@ app.controller('GestionCategoriasProdController', function GestionCategoriasProd
     });
 
     $('#txtCategoriasProd_IntMenu').dxCheckBox({
-        tabIndex: codpermiso_CategoriasProd + '4',
+        tabIndex: codpermiso_CategoriasProd + 4,
         text: "En menu",
         accessKey: 'CategoriasProd_IntMenu',
         onValueChanged: function (data) {
@@ -478,7 +478,7 @@ app.controller('GestionCategoriasProdController', function GestionCategoriasProd
 
     // Botón Guardar
     $("#BtnGuardarCategoriasProd").dxButton({
-        tabIndex: codpermiso_CategoriasProd + '5',
+        tabIndex: codpermiso_CategoriasProd + 5,
         icon: 'save',
         text: "Guardar",
         type: "default",
@@ -688,7 +688,7 @@ app.controller('GestionCategoriasProdController', function GestionCategoriasProd
     }
 
     $("#BtnCancelarCategoriasProd").dxButton({
-        tabIndex: codpermiso_CategoriasProd + '6',
+        tabIndex: codpermiso_CategoriasProd + 6,
         icon: "close",
         text: "Cerrar",
         type: "normal",

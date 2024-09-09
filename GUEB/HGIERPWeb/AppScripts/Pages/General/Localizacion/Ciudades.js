@@ -292,7 +292,7 @@ app.controller('GestionCiudadesController', function GestionCiudadesController($
 
     // Código Dane
 	$("#txtCiudad_Dane_Codigo").dxTextBox({
-		tabIndex: 23101334,
+		tabIndex: -1,
 		onValueChanged: function (data) {
 			Datos_Ciudad_StrMunicipio = data.value;
 		}
@@ -304,7 +304,7 @@ app.controller('GestionCiudadesController', function GestionCiudadesController($
 		Titulo: 'Departamento',
 		urlapi: 'api/Ciudades/ConsultarDepartamentosNew',
 		ValidarVacio: true,
-		index: opcion_permiso + 1007,
+		index: -1,
 		LargoCodigo: 3,
 		LargoTexto: 9,
 		Campo_Codigo: "StrIdCodigo",
@@ -315,7 +315,7 @@ app.controller('GestionCiudadesController', function GestionCiudadesController($
 
     // País
 	$("#txtCiudad_Dane_Pais").dxTextBox({
-		tabIndex: 23101335,
+		tabIndex: 23101334,
 		onValueChanged: function (data) {
 			Datos_Ciudad_StrPais = data.value;
 		}
@@ -327,7 +327,7 @@ app.controller('GestionCiudadesController', function GestionCiudadesController($
 		Titulo: 'País Dane',
 		urlapi: '/api/FEListasApi/ConsultarListaNew?codigo_lista=3',
 		ValidarVacio: true,
-		index: 23101336,
+		index: 23101335,
 		LargoCodigo: 3,
 		LargoTexto: 9,
 		Campo_Codigo: "CodigoItem",
@@ -338,7 +338,7 @@ app.controller('GestionCiudadesController', function GestionCiudadesController($
 
 	//Botón guardar
 	$("#BtnGuardarCiudad").dxButton({
-		tabIndex: 23101337,
+		tabIndex: 23101336,
 		icon: 'save',
 		text: "Guardar",
 		type: "default",

@@ -440,6 +440,7 @@ app.controller('GestionCaracteristicasController', function GestionCaracteristic
         ]
     });
 
+    CargarListaLookup("", "txtCaracteristicas_IntCaracteristica", "", "ID", "Descripcion");
     $('#txtCaracteristicas_IntCaracteristica').dxLookup({
         dropDownOptions: {
             showTitle: false,

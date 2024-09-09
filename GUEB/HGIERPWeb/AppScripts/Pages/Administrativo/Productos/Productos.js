@@ -1430,7 +1430,8 @@ app.controller('GestionProductosController', function GestionProductosController
             style: "text-align:right;",
         },
     });
-    
+ 
+    CargarListaLookup("", "txtMaestroProductos_Captura", "", "ID", "Descripcion");
     $("#txtMaestroProductos_Captura").dxLookup({
         dropDownOptions: {
             showTitle: false,
@@ -1471,6 +1472,7 @@ app.controller('GestionProductosController', function GestionProductosController
         ]
     });
 
+    CargarListaLookup("", "txtMaestroProductos_AIU", "", "ID", "Descripcion");
     $('#txtMaestroProductos_AIU').dxLookup({
         dropDownOptions: {
             showTitle: false,
