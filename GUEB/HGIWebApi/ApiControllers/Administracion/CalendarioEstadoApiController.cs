@@ -25,6 +25,9 @@ namespace HGIWebApi.ApiControllers.Administracion
 
 			switch (aplicacion)
 			{
+                case 28:
+                    CodigoOpcion = CodigosPermisos.WmsAbrirPeriodo;//Permiso WMS
+                    break;
                 case 26:
                     CodigoOpcion = CodigosPermisos.PosAbrirPeriodo;//Permiso POS
                     break;

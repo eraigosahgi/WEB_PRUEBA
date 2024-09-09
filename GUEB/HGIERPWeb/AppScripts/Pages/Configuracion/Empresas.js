@@ -65,7 +65,7 @@ app.controller('ConsultaEmpresasController', function ConsultaEmpresasController
 	//Consultar Empresas
 
 	$rootScope.consultarEmpresas = function (data) {
-
+        Edicion = data.Edicion;
 		Agregar = data.Ingresar;
 		Editar = data.Editar;
 		Eliminar = data.Eliminar;
@@ -129,7 +129,7 @@ app.controller('ConsultaEmpresasController', function ConsultaEmpresasController
 				}, {
 					location: "after",
 					widget: "dxButton",
-					visible: Agregar,
+					visible: Edicion = (Edicion > 1) ? Agregar : false,
 					options: {
 						icon: "add", elementAttr: { title: "Nuevo" },
 						onClick: function () {
@@ -154,11 +154,11 @@ app.controller('ConsultaEmpresasController', function ConsultaEmpresasController
 				cellTemplate: function (container, options) {
 
 					Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
-					Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
+					Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";					
 
 				    $("<div style='text-align: center;'>")
                         .append(
-                                    $("<a style='color:#0f0f0f; scale: 1.2; padding: 0px 10px 0px 0px; display: inline-block; text-decoration: none;  margin-right:10px; visibility:visibility'  title='Ver' class='dx-link dx-link-edit dx-icon-info'></a>&nbsp;&nbsp; ").dxButton({
+                                    $("<a style='color:#0f0f0f; scale: 1.2; padding: 0px 10px 0px 0px; display: inline-block; text-decoration: none;  margin-right:10px; visibility:visibility '  title='Ver' class='dx-link dx-link-edit dx-icon-info'></a>&nbsp;&nbsp; ").dxButton({
                                         elementAttr: { title: "Ver" },
                                         onClick: function () {
                                             EmpresasIrAGestion();

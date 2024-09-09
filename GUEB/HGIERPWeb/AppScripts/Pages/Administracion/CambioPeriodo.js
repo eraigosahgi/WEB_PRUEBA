@@ -1,12 +1,15 @@
 ﻿
 app.controller('CambioPeriodoController', function CambioPeriodoController($scope, $rootScope, $location, SrvComboTabla, SrvListaGenerica, SrvUsuarios, SrvCalendario, SrvCalendarioNom) {
 
+    var codigo_app = JSON.parse(sessionStorage.getItem("AplicacionCodigo"));
+    var edicion = JSON.parse(sessionStorage.getItem("ListadoModulos")).find(x => x.AplicacionCodigo == codigo_app);
+
+    $scope.Edicion = edicion.EdicionAplicativo;
+
     //Se definen titulos para la pagina y su ubicación
     var datos_usuario = JSON.parse(sessionStorage.getItem("DatosUsuario"));
-    console.log(datos_usuario[0].IntModoCo)
 
     var datos_defecto = JSON.parse(sessionStorage.getItem("Valores_Defecto"));
-    console.log(datos_defecto.IntModoGral)
 
     var fecha_nueva = new Date(datos_usuario[0].IntAnoAd, datos_usuario[0].IntPeriodoAd, 01);
 
@@ -270,44 +273,15 @@ app.controller('CambioPeriodoController', function CambioPeriodoController($scop
         type: "normal",
         onClick: function (e) {
 
-            var cod_app = sessionStorage.getItem("AplicacionCodigo"), codigo_permiso = "2310531";
-
-            SrvUsuarios.CambioEmpresa(txt_hgi_Anyo, txt_hgi_Periodo, txt_hgi_Empresa, txt_hgi_Modo, Datos_StrMoneda, cod_app).then(function (data) {
-
-                if (data != null) {
-                    if (data.JwtToken != null && data.JwtToken != "") {
-                        SessionStorageToken(data);
-                        $rootScope.ListaTabsMenu('2310524', 'Cambio Periodo', 'CambioPeriodo', true);
-                    }
-                }
+            var cod_app = sessionStorage.getItem("AplicacionCodigo"), codigo_permiso = "2310524";
 
                 if (cod_app == null) {
                     var datos_usuario = JSON.parse(sessionStorage.getItem("DatosUsuario"));
                     cod_app = datos_usuario[0].Aplicacion;
                 }
 
-                switch (cod_app) {
-                    case "23":
-                        //Administración
-                        codigo_permiso = "2310531";
-                        break;
-                    case "24":
-                        //Contabilidad
-                        codigo_permiso = "2420531";
-                        break;
-                    case "25":
-                        //Nómina
-                        codigo_permiso = "2530531";
-                        break;
-                    case "26":
-                        //POS
-                        codigo_permiso = "2640531";
-                        break;
-                }
-
                 $rootScope.ListaTabsMenu(codigo_permiso, 'Cambio Periodo', 'CambioPeriodo', true);
 
-            });
         }
     });
 

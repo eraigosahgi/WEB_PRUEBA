@@ -523,11 +523,11 @@ app.controller('DocumentosElectronicosConsultaController', function DocumentosEl
 					width: "auto",
 					cellTemplate: function (container, options) {
 
-						var linkPDF = (options.data.StrRutaPDF != null && options.data.StrRutaPDF != "") ? '<a style="margin-top:2px; margin-left:10px; display: inline-block;"   class="icon-file-pdf" title="ver PDF"></a>' : ""
+					    var linkPDF = (options.data.StrRutaPDF != null && options.data.StrRutaPDF != "") ? '<a style="margin-top:2px; display: inline-block; cursor: pointer;"   class="icon-file-pdf" title="ver PDF"></a>' : ""
 
-						var linkXML = (options.data.StrRutaXML != null && options.data.StrRutaXML != "") ? '<a style="margin-top:2px; margin-left:10px; display: inline-block;"    class="icon-file-xml" title="ver XML"></a>' : ""
+						var linkXML = (options.data.StrRutaXML != null && options.data.StrRutaXML != "") ? '<a style="margin-top:2px; margin-left:12px; display: inline-block; cursor: pointer;"    class="icon-file-xml" title="ver XML"></a>' : ""
 
-						var linkAud = (options.data.StrUrlAuditoria != null && options.data.StrUrlAuditoria != "") ? '<a style="margin-top:2px; margin-left:10px; display: inline-block;"   href="' + options.data.StrUrlAuditoria + '" target="_blank" class="icon-copy" title="ver Auditoria"></a>' : ""
+						var linkAud = (options.data.StrUrlAuditoria != null && options.data.StrUrlAuditoria != "") ? '<a style="margin-top:2px; margin-left:12px; display: inline-block;"   href="' + options.data.StrUrlAuditoria + '" target="_blank" class="icon-copy" title="ver Auditoria"></a>' : ""
 
 
 						$("<div>")

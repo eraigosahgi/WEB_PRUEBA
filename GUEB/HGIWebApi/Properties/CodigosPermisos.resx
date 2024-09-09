@@ -1056,4 +1056,7 @@
   <data name="WmsReportes" xml:space="preserve">
     <value>28500</value>
   </data>
+  <data name="WmsAbrirPeriodo" xml:space="preserve">
+    <value>2810531</value>
+  </data>
 </root>

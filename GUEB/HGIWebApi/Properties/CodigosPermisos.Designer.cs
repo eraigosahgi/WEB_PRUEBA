@@ -2707,6 +2707,15 @@ namespace HGIWebApi.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 2810531.
+        /// </summary>
+        internal static string WmsAbrirPeriodo {
+            get {
+                return ResourceManager.GetString("WmsAbrirPeriodo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 2810109.
         /// </summary>
         internal static string WmsActividadesEco {
