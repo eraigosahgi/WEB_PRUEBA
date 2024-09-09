@@ -1571,7 +1571,7 @@ namespace HGIWebApi.ApiControllers.Reportes
                 copia_plantilla.StrPlantillaCampos = plantilla.StrPlantillaCampos;
                 copia_plantilla.StrPlantillaFiltros = plantilla.StrPlantillaFiltros;
                 copia_plantilla.StrUsuario = usuario;
-
+                copia_plantilla.IntTipo = 1;
 
                 try
                 {
@@ -1830,7 +1830,7 @@ namespace HGIWebApi.ApiControllers.Reportes
         {
             try
             {
-                ModeloAutenticacion auth = ObtenerModeloReportes();
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
 
                 Ctrl_PlantillasReportes _objeto = new Ctrl_PlantillasReportes(auth);
                 var resultado = _objeto.Obtener(loadOptions, reporte);
@@ -1850,7 +1850,7 @@ namespace HGIWebApi.ApiControllers.Reportes
         {
             try
             {
-                ModeloAutenticacion auth = ObtenerModeloReportes();
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
 
                 Ctrl_PlantillasReportes _objeto = new Ctrl_PlantillasReportes(auth);
 
@@ -2489,7 +2489,7 @@ namespace HGIWebApi.ApiControllers.Reportes
             try
             {
 
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
                 Ctrl_PlantillasReportes _ctrl = new Ctrl_PlantillasReportes(auth);
 
@@ -2497,6 +2497,7 @@ namespace HGIWebApi.ApiControllers.Reportes
 
                 var newRegistro = new TblPlantillasReportes();
 
+                newRegistro.IdSeguridad = Guid.NewGuid();
                 newRegistro.StrIdReporte = reporte;
                 newRegistro.IntTipo = 99; //Plantilla Centralizada
                 newRegistro.StrUsuario = auth.App_Usuario;

@@ -118,7 +118,7 @@ namespace HGICtrlGeneral.Reportes
                 context.Configuration.LazyLoadingEnabled = false;
                 try
                 {
-                    resultado = DataSourceLoader.Load(context.TblPlantillasReportes.Where(item => item.StrIdReporte.Equals(reporte) && item.IntTipo == 0), loadOptions);
+                    resultado = DataSourceLoader.Load(context.TblPlantillasReportes.Where(item => item.StrIdReporte.Equals(reporte) && item.IntTipo == 99), loadOptions);
 
                     return resultado;
                 }

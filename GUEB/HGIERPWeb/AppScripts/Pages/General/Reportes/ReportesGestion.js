@@ -1115,11 +1115,12 @@ app.controller('GestionReportesController', function GestionReportesController($
                         message: 'Este campo es requerido',
                     }],
                 },
-                {
-                    dataField: "StrUsuario",
-                    caption: "Usuario",
-                    disabled: true
-                },
+                //{
+                //    dataField: "StrUsuario",
+                //    caption: "Usuario",
+                //    disabled: true,
+                //    readOnly: true
+                //},
                 {
                     dataField: "StrPlantilla",
                     caption: "Nombre",

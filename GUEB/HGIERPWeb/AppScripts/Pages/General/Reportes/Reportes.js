@@ -277,7 +277,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
     variablesDinamicas[reporteKey + '_ModalCopiarPlantilla_BtnGuardarCopiaPlantilla'] = $("#" + reporteKey + "_ModalCopiarPlantilla_BtnGuardarCopiaPlantilla").dxButton({
         tabIndex: CodigoPermiso + 1,
         icon: "copy",
-        text: "Copiar",
+        text: "Compartir",
         type: "default",
         validationGroup: variablesDinamicas[reporteKey + '_ResumenValidacion'],
         onClick: function (e) {
@@ -289,7 +289,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
 
                 // Copiar plantilla
                 SrvPlantillasReportes.CopiarPlantilla(variablesDinamicas['txt_hgi_' + reporteKey + '_Reporte'], variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla'], variablesDinamicas['txt_hgi_' + reporteKey + '_Usuario']).then(function (result) {
-                    LoadSwalBasic('success', 'Notificación', "Plantilla copiada con éxito para el usuario " + variablesDinamicas['txt_hgi_' + reporteKey + '_Usuario'], 'btn btn-success', 'Aceptar');
+                    LoadSwalBasic('success', 'Notificación', "Rrporte copiado con éxito para el usuario " + variablesDinamicas['txt_hgi_' + reporteKey + '_Usuario'], 'btn btn-success', 'Aceptar');
                 });
             } else {
                 // Enfocar campo Usuario
@@ -435,7 +435,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
     $("#" + reporteKey + "_TituloReporte").dxTextBox({
         value: "",
         showClearButton: true,
-        placeholder: "Nombre para guardar la plantilla",
+        placeholder: "Nombre para guardar el reporte",
         onValueChanged: function (data) {
             variablesDinamicas['txt_hgi_' + reporteKey + '_TituloReporte'] = data.value;
         }
@@ -456,7 +456,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                     titleTemplate: function (container, options) {
                         $("<div class='dx-toolbar-items-container' style='display:flex;justify-content: space-between; height: 28px'>")
                         .append(
-                            $("<p style='font-size:18px; padding-top: 2px;'>Plantillas</p>")
+                            $("<p style='font-size:18px; padding-top: 2px;'>Reportes</p>")
                         )
                         .append(
                             $("<a style='display: inline-block; text-decoration: none; margin: 2px 0px 0px 2px;'></a>").dxButton({
@@ -717,12 +717,12 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
     // Botón Copiar plantilla
     $("#" + reporteKey + "_BtnCopiarPlantilla").dxButton({
         icon: "copy",
-        hint: "Copiar Reporte",
+        hint: "Compartir Reporte",
         onClick: function (e) {
             variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla'] = $("#" + reporteKey + "_Lista_Plantillas").dxLookup('instance').option('value');
 
             if (!variablesDinamicas['txt_hgi_' + reporteKey + '_Reporte'])
-                LoadSwalBasic('error', 'Notificación', "Debe seleccionar un origen de datos para copiar el reporte.", 'btn btn-danger', 'Aceptar');
+                LoadSwalBasic('error', 'Notificación', "Debe seleccionar un origen de datos para compartir el reporte.", 'btn btn-danger', 'Aceptar');
             else if (!variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla'])
                 LoadSwalBasic('error', 'Notificación', "Debe seleccionar un reporte para continuar.", 'btn btn-danger', 'Aceptar');
             else {
@@ -734,10 +734,10 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
     // Botón Cargar plantilla por defecto
     $("#" + reporteKey + "_BtnCargarPlantillaDefecto").dxButton({
         icon: "refresh",
-        hint: "Cargar plantilla por defecto",
+        hint: "Cargar reporte por defecto",
         onClick: function (e) {
             if (!variablesDinamicas['txt_hgi_' + reporteKey + '_Reporte'])
-                LoadSwalBasic('error', 'Notificación', "Debe seleccionar un Reporte para copiar la plantilla.", 'btn btn-danger', 'Aceptar');
+                LoadSwalBasic('error', 'Notificación', "Debe seleccionar un Origen para compartir el reporte.", 'btn btn-danger', 'Aceptar');
             else {
                 variablesDinamicas[reporteKey + '_Evento_Lista']();
             }
