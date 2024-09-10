@@ -312,6 +312,7 @@ app.controller('GestionFormasPagoController', function GestionFormasPagoControll
 		LargoTexto: 9,
 		Campo_Codigo: "Codigo",
 		Campo_Descripcion: "Descripcion",
+		Grupo_Validacion: ValidarGestionFormasPago
 	}).then(function (Datos) {
 		$scope.txtFormaPago_Grupo = Datos;
 	});

@@ -30,7 +30,7 @@ namespace HGICtrlGeneral.Perfiles
                              where opciones_por_Perfil.Perfil.Equals(Perfil)
                              && opciones.Aplicacion == this.autenticacion.App_Codigo // opción de aplicación relacionada
                              && opciones.Edicion <= this.autenticacion.App_Edicion_Codigo // edición de la aplicación en ejecución
-                             && !string.IsNullOrEmpty(opciones.StrClaseCss)
+                             //&& !string.IsNullOrEmpty(opciones.StrClaseCss)
                              select new
                              {
                                  Codigo = opciones.IdOpcion,

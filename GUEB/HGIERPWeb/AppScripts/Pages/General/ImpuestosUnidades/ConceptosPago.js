@@ -289,19 +289,19 @@ app.controller('ConsultaConceptosPagoController', function ConsultaConceptosPago
 
 //Controlador de gestión del ConceptosPago
 app.controller('GestionConceptosPagoController', function GestionConceptosPagoController($scope, $rootScope, $location, SrvConceptosPago, SrvComboTabla, SrvListaGenerica, SrvDatosFijos) {
-	var
-        Datos_ConceptoPago_StrIdConceptoPago = "",
+	
+    var Datos_ConceptoPago_StrIdConceptoPago = "",
         Datos_ConceptoPago_StrDescripcion = "",
         Datos_ConceptoPago_IntTipoConcepto = 0,
         Datos_ConceptoPago_StrCuentaNIIF = "",
-        Datos_ConceptoPago_StrCuentaPCGA = "";
-	Datos_ConceptoPago_IntValor = 0;
-	Datos_ConceptoPago_IntCartera = 0;
-	Datos_ConceptoPago_IntActualizaValor = 0;
-	Datos_ConceptoPago_IntValidasaldocartera = 0;
-	Datos_ConceptoPago_IntComision = 0;
-	Datos_ConceptoPago_IntOperacion = 0;
-	Datos_ConceptoPago_IdSeguridad = "";
+        Datos_ConceptoPago_StrCuentaPCGA = "",
+	    Datos_ConceptoPago_IntValor = 0,
+	    Datos_ConceptoPago_IntCartera = 0,
+	    Datos_ConceptoPago_IntActualizaValor = 0,
+	    Datos_ConceptoPago_IntValidasaldocartera = 0;
+	    Datos_ConceptoPago_IntComision = 0,
+	    Datos_ConceptoPago_IntOperacion = 0,
+	    Datos_ConceptoPago_IdSeguridad = "";
 
 
 	var ValidarGestionConceptosPago = "ValidarGestionConceptosPago";
@@ -412,7 +412,12 @@ app.controller('GestionConceptosPagoController', function GestionConceptosPagoCo
 	        // Validar campo vacío
 	        if (Datos_ConceptoPago_IntTipoConcepto == '' || Datos_ConceptoPago_IntTipoConcepto == null) {
 	            $('#txtConceptoPago_Tipo').dxLookup({}).dxValidator({
-	                validationGroup: ValidarGestionConceptosPago
+	                validationGroup: ValidarGestionConceptosPago,
+	                validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Debe indicar el tipo de Conceptos de Pago.'
+                    }]
 	            });
 	        }
 	    },
@@ -420,7 +425,12 @@ app.controller('GestionConceptosPagoController', function GestionConceptosPagoCo
 	        envia_foco_al_siguiente_campo(23101442);
 	    },
 	}).dxValidator({
-	    validationGroup: ValidarGestionConceptosPago
+	    validationGroup: ValidarGestionConceptosPago,
+	    validationRules: [
+        {
+            type: 'required',
+            message: 'Debe indicar el tipo de Conceptos de Pago.'
+        }]
 	});
 
     // Valor
@@ -662,6 +672,17 @@ app.controller('GestionConceptosPagoController', function GestionConceptosPagoCo
 		        });
 		    }
 
+		    if (Datos_ConceptoPago_IntTipoConcepto == '' || Datos_ConceptoPago_IntTipoConcepto == null) {
+		        $('#txtConceptoPago_Tipo').dxLookup({}).dxValidator({
+		            validationGroup: ValidarGestionConceptosPago,
+		            validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Debe indicar el tipo de Conceptos de Pago.'
+                    }]
+		        });
+		    }
+
 		    //Validar campo vacio
 		    if (Datos_ConceptoPago_StrCuentaPCGA == '' || Datos_ConceptoPago_StrCuentaPCGA == null || Datos_ConceptoPago_StrCuentaPCGA.length > 50) {
 		        $('#txtMaestroConceptosPago_CuentaPCGA').dxLookup({}).dxValidator({
@@ -886,7 +907,7 @@ app.controller('GestionConceptosPagoController', function GestionConceptosPagoCo
 	LimpiarConceptosPago = function () {
 	    Set_ConceptosPago_StrIdConceptoPago('', false);
 	    Set_ConceptosPago_StrDescripcion('', false)
-	    $("#txtConceptoPago_Tipo").dxLookup({ value: "", disabled: false });
+	    $("#txtConceptoPago_Tipo").dxLookup({ value: "", disabled: false }).dxValidator({ validationRules: [] });
 	    $("#txtConceptoPago_Valor").dxNumberBox({ value: "", disabled: false });
 	    Set_ConceptosPago_StrCuentaPCGA('', false);
 	    Set_ConceptosPago_StrCuentaNIIF('', false);
