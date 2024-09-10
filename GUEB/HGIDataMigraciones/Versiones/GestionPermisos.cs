@@ -1869,7 +1869,7 @@ namespace HGIDataMigraciones
 				// script += ConstruirInsert(1, "231063121", "Elimina Documentos Temporales", "UEliminaDocumentosTmp", "Ppal", 1, "Elimina Documentos Temporales", "2310631", 1, 0)
 				// script += ConstruirInsert(1, "231063122", "Crea Cuota Generica", "UCreaCuotas", "Ppal", 1, "Crea Cuota Generica", "2310631", 1, 0)
 
-				script += GestionPermisoBD(23, "2310632", "Cambio Movimiento", "UCambioMvto", "Ppal", 1, "Cambio de Datos en tablas de movimiento", "231063", 1, 0);
+				//script += GestionPermisoBD(23, "2310632", "Cambio Movimiento", "UCambioMvto", "Ppal", 1, "Cambio de Datos en tablas de movimiento", "231063", 1, 0);
 				//script += GestionPermisoBD(23, "2310633", "Transporte Datos", "UTransporteDatos", "Ppal", 2, "Transporte de Datos", "231063", 1, 0);
 				script += GestionPermisoBD(23, "2310634", "Activar", "UActivaDocumentos", "Ppal", 1, "Activación de Documentos", "231063", 1, 0, "icon-switch", "Activar");
 				//script += GestionPermisoBD(23, "2310635", "Asignar Precios", "UAsingnarPreciosVenta", "Ppal", 2, "Asignar Precios de Venta", "231063", 1, 0);
