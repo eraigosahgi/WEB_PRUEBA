@@ -2658,10 +2658,10 @@ namespace HGIDataMigraciones
 
 				if (seguridad_campos == 1)
 				{
-					script += GestionPermisoBD(23, "27101012", "CupoCredito", "CupoCredito", "CupoCredito", 1, "CupoCredito", "271010", 2, 0);
-					script += GestionPermisoBD(23, "27101013", "Descuento", "Descuento", "Descuento", 1, "Descuento", "271010", 2, 0);
-					script += GestionPermisoBD(23, "27101014", "Plazo", "Plazo", "Plazo", 1, "Plazo", "271010", 2, 0);
-					script += GestionPermisoBD(23, "27101015", "Precios", "Precios", "Precios", 1, "Precios", "271010", 2, 0);
+					//script += GestionPermisoBD(27, "27101012", "CupoCredito", "CupoCredito", "CupoCredito", 1, "CupoCredito", "271010", 2, 0);
+					//script += GestionPermisoBD(27, "27101013", "Descuento", "Descuento", "Descuento", 1, "Descuento", "271010", 2, 0);
+					//script += GestionPermisoBD(27, "27101014", "Plazo", "Plazo", "Plazo", 1, "Plazo", "271010", 2, 0);
+					//script += GestionPermisoBD(27, "27101015", "Precios", "Precios", "Precios", 1, "Precios", "271010", 2, 0);
 				}
 
 				script += GestionPermisoBD(27, "2710102", "Vendedores", "AVendedores", "Ppal", 3, "Maestro de Vendedores", "271010", 1, 1, "icon-user-tie", "Vendedores");
