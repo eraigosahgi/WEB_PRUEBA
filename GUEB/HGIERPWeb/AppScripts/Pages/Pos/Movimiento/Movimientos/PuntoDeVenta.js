@@ -12842,7 +12842,7 @@ app.controller('PuntoDeVenta_F4LotesController', function PuntoDeVenta_F4LotesCo
             imagen_de_carga = false;
             SrvLotes.ObtenerExistencia(codigo_producto, Codigo).then(function (resp) {
                 if (resp == "no existe" || resp == "no asociado") {
-                    $('#txtPuntoDeVenta_Detalle_Lote_cursor_' + documento_idControlProducto_PuntoVenta).focus();
+                    //$('#txtPuntoDeVenta_Detalle_Lote_cursor_' + documento_idControlProducto_PuntoVenta).focus();
 
                     if (cant_busquedas_lote_pv == 0) {
                         LoadSwalConfirm('warning', 'Notificacion', 'Lote no existe, ¿Desea crearlo?', 'btn btn-warning', 'Aceptar', 'btn btn-light', 'Cancelar', AbrirModalLotepuntoVenta, Codigo, CancelarAlertaLotePuntoVenta);
@@ -12876,10 +12876,12 @@ app.controller('PuntoDeVenta_F4LotesController', function PuntoDeVenta_F4LotesCo
 
     function CancelarAlertaLotePuntoVenta() {
         cant_busquedas_lote_pv = 0;
+        $('#txtPuntoDeVenta_Detalle_Lote_cursor_' + documento_idControlProducto_PuntoVenta).focus();
+
     }
 
     function AbrirModalLotepuntoVenta(codigo_lote) {
-        cant_busquedas_lote_pv = 0;
+        //cant_busquedas_lote_pv = 0;
         var codigo_producto = $('#txtPuntoDeVenta_Detalle_Producto_cursor_' + documento_idControlProducto_PuntoVenta).val()
         var fechafab_nuevoLote = new Date();
         var fechavence_nuevoLote = new Date();
@@ -12931,11 +12933,9 @@ app.controller('PuntoDeVenta_F4LotesController', function PuntoDeVenta_F4LotesCo
                 });
 
                 SrvLotes.Guardar(ObjNewLote_puntoVenta).then(function (res) {
-
+                    cant_busquedas_lote_pv = 0;
                     popup_crearlote_puntoVenta.hide();
-
                     $("#txtPuntoDeVenta_Detalle_Lote_" + documento_idControlProducto_PuntoVenta).dxTextBox({ value: res.StrLote });
-
                     DevExpress.ui.notify("Lote creado exitosamente", 'success', 3000);
 
                     if (configuracion_transaccion_puntoventa.det_mostrar_talla && Valores_Defecto.IntInvTalla) {
@@ -12979,6 +12979,7 @@ app.controller('PuntoDeVenta_F4LotesController', function PuntoDeVenta_F4LotesCo
             text: "Cancelar",
             type: "normal",
             onClick: function (e) {
+                cant_busquedas_lote_pv = 0;
                 popup_crearlote_puntoVenta.hide();
                 $('#txtPuntoDeVenta_Detalle_Lote_cursor_' + documento_idControlProducto_PuntoVenta).focus();
             }

@@ -10252,7 +10252,7 @@ app.controller('F4LotesController', function F4LotesController($scope, $rootScop
             SrvLotes.ObtenerExistencia(codigo_producto, Codigo).then(function (resp) {
                 if (resp == "no existe" || resp == "no asociado") {
 
-                    $('#txtDocumento_Detalle_Lote_cursor_' + documento_idControlProducto).focus();
+                    //$('#txtDocumento_Detalle_Lote_cursor_' + documento_idControlProducto).focus();
                     if (cant_busquedas_lote == 0) {
                         LoadSwalConfirm('warning', 'Notificacion', 'Lote no existe, ¿Desea crearlo?', 'btn btn-warning', 'Aceptar', 'btn btn-light', 'Cancelar', AbrirModalLoteDocumento, Codigo, CancelarAlertaLote);
                         cant_busquedas_lote++
@@ -10287,10 +10287,12 @@ app.controller('F4LotesController', function F4LotesController($scope, $rootScop
 
     function CancelarAlertaLote() {
         cant_busquedas_lote = 0;
+        $('#txtDocumento_Detalle_Lote_cursor_' + documento_idControlProducto).focus();
+
     }
 
     function AbrirModalLoteDocumento(codigo_lote) {
-        cant_busquedas_lote = 0;
+        //cant_busquedas_lote = 0;
         var codigo_producto = $('#txtDocumento_Detalle_Producto_cursor_' + documento_idControlProducto).val()
         var fechafab_nuevoLote = new Date();
         var fechavence_nuevoLote = new Date();
@@ -10342,11 +10344,9 @@ app.controller('F4LotesController', function F4LotesController($scope, $rootScop
                 });
 
                 SrvLotes.Guardar(ObjNewLote).then(function (res) {
-
+                    cant_busquedas_lote = 0;
                     popup_crearlote_documentos.hide();
-
                     $("#txtDocumento_Detalle_Lote_" + documento_idControlProducto).dxTextBox({ value: res.StrLote });
-
                     DevExpress.ui.notify("Lote creado exitosamente", 'success', 3000);
 
                     if (configuracion_transaccion_documento.det_mostrar_talla && Valores_Defecto.IntInvTalla) {
@@ -10390,6 +10390,7 @@ app.controller('F4LotesController', function F4LotesController($scope, $rootScop
             text: "Cancelar",
             type: "normal",
             onClick: function (e) {
+                cant_busquedas_lote = 0;
                 popup_crearlote_documentos.hide();
                 $('#txtDocumento_Detalle_Lote_cursor_' + documento_idControlProducto).focus();
             }
