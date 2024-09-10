@@ -380,12 +380,14 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
 
                 var nombre_plantilla = $("#" + reporteKey + "_ModalCrearPlantilla_Nombre").dxTextBox('instance').option('value');
 
+
                 var plantilla_usuario =
                 {
                     StrIdReporte: variablesDinamicas['txt_hgi_' + reporteKey + '_Reporte'],
                     StrPlantilla: nombre_plantilla,
                     StrPlantillaFiltros: filtros,
-                    StrPlantillaCampos: ''
+                    StrPlantillaCampos: '',
+                    IntTipo: variablesDinamicas['txt_hgi_' + reporteKey + '_Tipo_Reporte']
                 };
 
                 SrvPlantillasReportes.Guardar(plantilla_usuario).then(function (result) {
@@ -404,6 +406,9 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                     cerrarModal(reporteKey + '_ModalCrearPlantilla');
 
                     $("#" + reporteKey + "_ModalCrearPlantilla_Nombre").dxTextBox({ value: '' }).dxValidator({ validationRules: [] })
+
+                    //Al crear un reporte o plantilla, debe activar los botones
+                    $('.plantilla_existe').show();
 
                 });
 
@@ -443,7 +448,11 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
 
     //Consultar lista de " + reporteKey + " a los que tiene permiso	
     SrvReportes.ObtenerReportesXSubGrupo(reporteKey).then(function (result) {
-        console.log(result.Ingresar);
+        if (!result.Ingresar) {
+            //Si no tiene permisos para crear, tampoco puede editar, o eliminar ningun reporte, ya que segun esto,
+            //Tiene permisos a mirar las del sistema o las copartidas, dependiendo de la edición
+            $('.plantilla_existe').hide();
+        }
         if (result.Datos.length > 0) {
 
             $("#" + reporteKey + "_columnaMedio").css("display", "block");
@@ -675,7 +684,8 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
 				    StrIdReporte: variablesDinamicas['txt_hgi_' + reporteKey + '_Reporte'],
 				    StrPlantilla: variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla'],
 				    StrPlantillaFiltros: filstros,
-				    StrPlantillaCampos: ''
+				    StrPlantillaCampos: '',
+				    IntTipo: variablesDinamicas['txt_hgi_' + reporteKey + '_Tipo_Reporte']
 				};
 
                 SrvPlantillasReportes.Guardar(plantilla_usuario).then(function (result) {
@@ -897,7 +907,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                     id: "" + reporteKey + "_SlbListaPlantillas",
                 },
                 onValueChanged: function (data) {
-                    console.log("Prueba ", data);
+
                     var selectedItem = data.component.option('dataSource').store().byKey(data.value);
 
                     selectedItem.then(function (item) {
@@ -908,8 +918,19 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                             variablesDinamicas['txt_hgi_' + reporteKey + '_Tipo_Reporte'] = datos_item.IntTipo;
 
                             if (item.IntTipo == 99 || item.IntTipo == 1) {
-                                $('.plantilla_existe').hide();
+                                if (item.IntTipo == 99 && sessionStorage.getItem("NitEmpresa") == '811021438') {
+                                    $("#" + reporteKey + "_BtnEliminarPlantilla").dxButton({ visible: false });
+                                    $("#" + reporteKey + "_BtnCopiarPlantilla").dxButton({ visible: false });
+
+
+                                    $('.plantilla_existe').show();
+                                } else {
+                                    $('.plantilla_existe').hide();
+                                }
+
                             } else {
+                                $("#" + reporteKey + "_BtnEliminarPlantilla").dxButton({ visible: true });
+                                $("#" + reporteKey + "_BtnCopiarPlantilla").dxButton({ visible: true });
                                 $('.plantilla_existe').show();
                             }
 
@@ -923,7 +944,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
 
                             $("#" + reporteKey + "_TituloReporte").dxTextBox({ value: variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla'] });
 
-                            datos_item = data.component.option('selectedItem');                            
+                            datos_item = data.component.option('selectedItem');
 
                             if (datos_item != null) {
                                 variablesDinamicas[reporteKey + '_CargarPlantilla'](datos_item);
@@ -1521,7 +1542,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
         }).dxDataGrid('instance');
     }
 
-    variablesDinamicas[reporteKey + '_SendStorageRequest'] = function (reporte, plantilla_usuario, dataType, method, data) {        
+    variablesDinamicas[reporteKey + '_SendStorageRequest'] = function (reporte, plantilla_usuario, dataType, method, data) {
         var deferred = new $.Deferred;
         var storageRequestSettings = {
             url: sessionStorage.getItem("RutaServicios") + '/api/PlantillaReportes/Storage?reporte=' + reporte + '&plantilla_usuario=' + plantilla_usuario,

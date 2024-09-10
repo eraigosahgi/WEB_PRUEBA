@@ -1460,8 +1460,8 @@ namespace HGIWebApi.ApiControllers.Reportes
             try
             {
 
-                //ActualizarPermisoAplicacion();
-
+                List<TblPlantillasReportes> reportes = new List<TblPlantillasReportes>();
+                TblPlantillasReportes reporte = new TblPlantillasReportes();
                 if (plantilla_usuario == null)
                 {
                     throw new ApplicationException("No se encontraron datos");
@@ -1469,6 +1469,117 @@ namespace HGIWebApi.ApiControllers.Reportes
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
 
+                if (plantilla_usuario.IntTipo == 99)
+                {
+                    string reporte_empresa_identificacion = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_empresa_identificacion");
+
+                    if (reporte_empresa_identificacion != "8890")
+                    {
+                        throw new ApplicationException("No tiene permisos para modificar un reporte del sistema");
+                    }
+
+                    string reporte_url = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_url");
+
+                    Cl_ClienteRest<TblPlantillasReportes> cliente_rest = new Cl_ClienteRest<TblPlantillasReportes>(string.Format("{0}/api/PlantillaReportes/GuardarReportesPlantillasCentralizado", reporte_url), 1, "");
+                    try
+                    {
+                        reporte = cliente_rest.POST(plantilla_usuario);
+                        reportes.Add(reporte);
+                    }
+                    catch (Exception ex)
+                    {
+                        var cod = cliente_rest.CodHttp;
+                        throw new ApplicationException(ex.Message, ex.InnerException);
+                    }
+                }
+                else
+                {
+                    Ctrl_PlantillasReportes Ctrl = new Ctrl_PlantillasReportes(auth);
+                    TblPlantillasReportes plantilla = new TblPlantillasReportes();
+
+                    plantilla.Aplicacion = auth.App_Codigo;
+                    plantilla.IdSeguridad = Guid.NewGuid();
+                    plantilla.StrUsuario = auth.App_Usuario;
+                    plantilla.StrIdReporte = plantilla_usuario.StrIdReporte;
+                    plantilla.StrPlantilla = plantilla_usuario.StrPlantilla;
+                    plantilla.StrPlantillaFiltros = plantilla_usuario.StrPlantillaFiltros;
+                    plantilla.StrPlantillaCampos = plantilla_usuario.StrPlantillaCampos;
+                    plantilla.IntTipo = plantilla_usuario.IntTipo;
+
+                    try
+                    {
+                        plantilla = Ctrl.Insertar(plantilla);
+                    }
+                    catch (Exception ex)
+                    {
+                        //Validamos si estan intentanto actualizar la plantilla
+                        if (ex.InnerException.InnerException.Message.Contains("Cannot insert duplicate key"))
+                        {
+                            try
+                            {
+                                Ctrl.Delete(plantilla);
+                            }
+                            catch (Exception)
+                            {
+                            }
+
+                            var plantilla2 = Ctrl.Consultar(plantilla_usuario.StrIdReporte, plantilla_usuario.StrPlantilla, auth.App_Usuario, auth.App_Codigo);
+
+                            try
+                            {
+                                Ctrl.Delete(plantilla2);
+                            }
+                            catch (Exception)
+                            {
+                            }
+                            plantilla.IntVisible = plantilla2.IntVisible;
+                            //Actualizamos la plantilla
+                            plantilla = Ctrl.Insertar(plantilla);
+                        }
+                    }
+                    reportes = Ctrl.Consultar(plantilla.StrIdReporte, auth.App_Usuario);
+
+                }
+
+
+
+                var resultado = reportes.Select(d => new
+                {
+                    d.StrIdReporte,
+                    Plantilla = d.StrPlantilla,
+                    d.StrUsuario,
+                    d.StrPlantillaCampos,
+                    d.StrPlantillaFiltros,
+                    d.IdSeguridad
+                });
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+
+
+        //Centralizado
+        [AllowAnonymous]
+        [HttpPost]
+        [Route("api/PlantillaReportes/GuardarReportesPlantillasCentralizado")]
+        public HttpResponseMessage GuardarReportesPlantillasCentralizado(TblPlantillasReportes plantilla_usuario)
+        {
+            try
+            {
+
+                ModeloAutenticacion auth = ObtenerModeloReportes();
+
+                if (plantilla_usuario == null)
+                {
+                    throw new ApplicationException("No se encontraron datos");
+                }
 
                 Ctrl_PlantillasReportes Ctrl = new Ctrl_PlantillasReportes(auth);
 
@@ -1481,7 +1592,7 @@ namespace HGIWebApi.ApiControllers.Reportes
                 plantilla.StrPlantilla = plantilla_usuario.StrPlantilla;
                 plantilla.StrPlantillaFiltros = plantilla_usuario.StrPlantillaFiltros;
                 plantilla.StrPlantillaCampos = plantilla_usuario.StrPlantillaCampos;
-
+                plantilla.IntTipo = plantilla_usuario.IntTipo;
 
                 try
                 {
@@ -1509,22 +1620,23 @@ namespace HGIWebApi.ApiControllers.Reportes
                         catch (Exception)
                         {
                         }
+                        plantilla.IntVisible = plantilla2.IntVisible;
                         //Actualizamos la plantilla
                         plantilla = Ctrl.Insertar(plantilla);
                     }
                 }
 
-                var reportes = Ctrl.Consultar(plantilla.StrIdReporte, auth.App_Usuario);
+                var reportes = Ctrl.Consultar(plantilla.IdSeguridad);
 
-                var resultado = reportes.Select(d => new
+                var resultado = new
                 {
-                    d.StrIdReporte,
-                    Plantilla = d.StrPlantilla,
-                    d.StrUsuario,
-                    d.StrPlantillaCampos,
-                    d.StrPlantillaFiltros,
-                    d.IdSeguridad
-                });
+                    reportes.StrIdReporte,
+                    Plantilla = reportes.StrPlantilla,
+                    reportes.StrUsuario,
+                    reportes.StrPlantillaCampos,
+                    reportes.StrPlantillaFiltros,
+                    reportes.IdSeguridad
+                };
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
 
@@ -1536,6 +1648,8 @@ namespace HGIWebApi.ApiControllers.Reportes
             }
 
         }
+
+
 
         [JwtAuthentication]
         [HttpPost]
@@ -2572,3 +2686,4 @@ namespace HGIWebApi.ApiControllers.Reportes
 
     }
 }
+
