@@ -211,6 +211,8 @@ namespace HGIDataMigraciones
 		/// <returns></returns>
 		public static string GetScript_20243103(ObjAutenticacion auth)
 		{
+			string codigos_opciones_eliminar = "'231011501','231011502','231011503','231011504','2310116','23101112','23101113','23101114','231012201','231012202','231012203','231012204','2310128','23101311','23101391','2310146','23101492','23102111','23102112','23102113','23102115','2310222','2310223','2310224','2310225','2310226','231024','2310244','2310314','231032','2310321','2310322','231040','2310401','23104011','23104012','2310421','23104211','23104212','23104213','2310423','231043','2310431','23104311','23104312','23104313','23104314','23104315','23104316','23104317','23104318','2310432','23104321','23104322','2310433','23104331','23104332','231044','2310441','23104411','23104412','23104413','23104414','23104415','23104416','231045','2310451','23104511','231046','2310461','231049','2310491','23104911','23104912','23104913','23104914','23104915','23104916','23104919','2310513','2310524','2310535','2310536','2310537','2310538','2310539','23105391','2310542','231061','2310611','2310612','2310622','2310623','2310633','2310635','2310636','2310637','2310638','2310639','231064','2310641','2310642','2310643','231065','2310651','2310652','2310653','2310654','23108','231081','2310811','2310812','2310813','2310814','2310815','231082','2310821','2310822','2310823','2420116','2420411','24204111','24204112','24204113','24204123','24204124','24204125','24204126','24204127','2420535'";
+
 			string sql = @"
 				/**************************************** VERSIÓN 2024.3 Rev3 ****************************************/
 
@@ -250,7 +252,12 @@ namespace HGIDataMigraciones
 				DELETE FROM TblOpcXPerfil WHERE Opcion like'25500%'
 				DELETE FROM TblOpcXPerfil WHERE Opcion like'26500%'
 				DELETE FROM TblOpcXPerfil WHERE Opcion like'23108%'
-				ALTER TABLE TblOpcXPerfil ENABLE TRIGGER ALL
+
+				/*Se eliminan opciones que aún no tienen uso dentro del aplicativo*/
+				DELETE FROM TblOpcXPerfil
+				WHERE Opcion IN (" + codigos_opciones_eliminar + ")" +
+
+				@"ALTER TABLE TblOpcXPerfil ENABLE TRIGGER ALL
 
 				ALTER TABLE TblOpcXUsuario DISABLE TRIGGER ALL
 				DELETE FROM TblOpcXUsuario WHERE Aplicacion = 27 or Aplicacion = 28
@@ -259,16 +266,31 @@ namespace HGIDataMigraciones
 				DELETE FROM TblOpcXUsuario WHERE Opcion like'25500%'
 				DELETE FROM TblOpcXUsuario WHERE Opcion like'26500%'
 				DELETE FROM TblOpcXUsuario WHERE Opcion like'23108%'
-				ALTER TABLE TblOpcXUsuario ENABLE TRIGGER ALL
 
-				ALTER TABLE TblOpciones DISABLE TRIGGER ALL
+				/*Se eliminan opciones que aún no tienen uso dentro del aplicativo*/
+				DELETE FROM TblOpcXUsuario
+				WHERE Opcion IN (" + codigos_opciones_eliminar + ")" +
+
+				@"ALTER TABLE TblOpcXUsuario ENABLE TRIGGER ALL
+
+				ALTER TABLE TblOpciones DISABLE TRIGGER ALL;
 				DELETE FROM TblOpciones WHERE Aplicacion = 27 or Aplicacion = 28
 				DELETE FROM TblOpciones WHERE IdOpcion like'23500%'
 				DELETE FROM TblOpciones WHERE IdOpcion like'24500%'
 				DELETE FROM TblOpciones WHERE IdOpcion like'25500%'
 				DELETE FROM TblOpciones WHERE IdOpcion like'26500%'
 				DELETE FROM TblOpciones WHERE IdOpcion like'23108%'
-				ALTER TABLE TblOpciones ENABLE TRIGGER ALL
+
+				/*Se eliminan opciones que aún no tienen uso dentro del aplicativo*/
+				DELETE FROM TblOpciones
+				WHERE IdOpcion IN (" + codigos_opciones_eliminar + ")" +
+
+				@"UPDATE TblOpciones
+				SET Edicion = 1 
+				WHERE IdOpcion IN ('231062','2310621','25306','253061','2530612')
+
+				ALTER TABLE TblOpciones ENABLE TRIGGER ALL;
+
 
 				/*Se Inahiblitan todos los trigger de la tabla*/
 				ALTER TABLE Tblopciones DISABLE TRIGGER ALL;"
@@ -279,24 +301,6 @@ namespace HGIDataMigraciones
 				+ GestionPermisos.PermisosHappgiPos(auth)
 				+ GestionPermisos.PermisosHappgiCRM(auth)
 				+ GestionPermisos.PermisosHappgiWMS(auth)
-
-			+ @"/*Se Inahiblitan todos los trigger de la tabla*/
-				ALTER TABLE TblOpciones ENABLE TRIGGER ALL; ";
-
-			return sql;
-		}
-
-
-		public static string GetScript_20243104(ObjAutenticacion auth)
-		{
-			string sql = @"
-				/**************************************** VERSIÓN 2024.3 Rev4 ****************************************/
-
-				/*Se Inahiblitan todos los trigger de la tabla*/
-				ALTER TABLE Tblopciones DISABLE TRIGGER ALL;"
-
-				+ GestionPermisos.PermisosHappgiAdministrativo(auth)
-				+ GestionPermisos.PermisosHappgiNomina(auth)
 
 			+ @"/*Se Inahiblitan todos los trigger de la tabla*/
 				ALTER TABLE TblOpciones ENABLE TRIGGER ALL; ";

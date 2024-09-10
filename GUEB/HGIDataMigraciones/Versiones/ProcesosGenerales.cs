@@ -155,9 +155,9 @@ namespace HGIDataMigraciones
 					SELECT TblOpciones.Aplicacion, TblOpciones.IdOpcion, TblPerfiles.IdPerfil
 					FROM TblOpciones, TblPerfiles
 					WHERE(CAST(TblOpciones.Aplicacion as nvarchar) + '-'+CAST(TblOpciones.IdOpcion as nvarchar) + '-'+  TblPerfiles.IdPerfil)
-					NOT IN(Select CAST(Aplicacion as nvarchar) +'-' +CAST(Opcion as nvarchar) +'-' +Perfil From TblOpcXPerfil) AND TblOpciones.Aplicacion =" + auth.app_codigo
+					NOT IN(Select CAST(Aplicacion as nvarchar) +'-' +CAST(Opcion as nvarchar) +'-' +Perfil From TblOpcXPerfil)"
 					+ Environment.NewLine
-					+ @"UPDATE TblOpcXPerfil SET activado =1, ingresar = 1, editar=1, eliminar=1, anular=1, imprimir=1, gestion=1 WHERE perfil ='01' AND Aplicacion = " + auth.app_codigo
+					+ @"UPDATE TblOpcXPerfil SET activado =1, ingresar = 1, editar=1, eliminar=1, anular=1, imprimir=1, gestion=1 WHERE perfil ='01'"
 					+ Environment.NewLine
 
 					+ @"/*Se habilitan todos los trigger de la tabla*/
