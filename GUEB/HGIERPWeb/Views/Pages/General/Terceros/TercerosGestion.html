@@ -41,9 +41,13 @@
                             <!--General-->
                             <div class="tab-pane p-0 active" id="tabs_tercero_content_General">
                                 <div class="row">
-                                    <div class="col-md-6">
+                                    <div class="col-md-4">
                                         <div class="dx-field">
                                             <div class="editor_personalizado" id="txtTercero_Tipo_Id"></div>
+                                        </div>
+
+                                        <div class="dx-field">
+                                            <div class="editor_personalizado" id="txtTercero_Tipo_Persona"></div>
                                         </div>
 
                                         <div class="dx-field">
@@ -51,7 +55,15 @@
                                         </div>
 
                                         <div class="dx-field">
+                                            <div class="editor_personalizado" id="txtTercero_SApellido"></div>
+                                        </div>
+
+                                        <div class="dx-field">
                                             <div class="editor_personalizado" id="txtTercero_PNombre"></div>
+                                        </div>
+
+                                        <div class="dx-field">
+                                            <div class="editor_personalizado" id="txtTercero_SNombre"></div>
                                         </div>
 
                                         <div class="dx-field">
@@ -59,15 +71,52 @@
                                         </div>
 
                                         <div class="dx-field">
+                                            <div class="editor_personalizado" id="txtTercero_FechaIng"></div>
+                                        </div>
+
+                                        <div class="dx-field">
                                             <div class="editor_personalizado" id="txtTercero_Direccion"></div>
+                                        </div>
+
+                                        <div class="dx-field">
+                                            <div class="editor_personalizado" id="txtTercero_Celular"></div>
                                         </div>
 
                                         <div class="dx-field">
                                             <div class="editor_personalizado" id="txtTercero_Email"></div>
                                         </div>
 
+                                        <!--<div class="dx-field">
+                                            <div class="row">
+                                                <div class="col-6">
+                                                    <div class="editor_personalizado" id="txtTercero_Telefono"></div>
+                                                </div>
+                                                <div class="col-6">
+                                                    <div class="editor_personalizado" id="txtTercero_Fax"></div>
+                                                </div>
+                                            </div>
+                                        </div>-->
+
+                                        <div class="dx-field">
+                                            <div class="editor_personalizado" id="txtTercero_Telefono"></div>
+                                        </div>
+
+                                        <div class="dx-field">
+                                            <div class="editor_personalizado" id="txtTercero_Fax"></div>
+                                        </div>
+
+
+
+
+                                    </div>
+
+                                    <div class="col-md-4">
                                         <div class="dx-field">
                                             <div class="editor_personalizado" id="txtTercero_EmailFE"></div>
+                                        </div>
+
+                                        <div class="dx-field">
+                                            <div class="editor_personalizado" id="txtTercero_Web"></div>
                                         </div>
 
                                         <div class="dx-field" ng-show="Edicion>=1">
@@ -124,58 +173,20 @@
                                         </div>
                                     </div>
 
-                                    <div class="col-md-6">
-                                        <div class="dx-field">
-                                            <div class="editor_personalizado" id="txtTercero_Tipo_Persona"></div>
-                                        </div>
-
-                                        <div class="dx-field">
-                                            <div class="editor_personalizado" id="txtTercero_SApellido"></div>
-                                        </div>
-
-                                        <div class="dx-field">
-                                            <div class="editor_personalizado" id="txtTercero_SNombre"></div>
-                                        </div>
-
-                                        <div class="dx-field">
-                                            <div class="editor_personalizado" id="txtTercero_FechaIng"></div>
-                                        </div>
-
-                                        <div class="dx-field">
-                                            <div class="editor_personalizado" id="txtTercero_Celular"></div>
-                                        </div>
-
-                                        <div class="dx-field">
-                                            <div class="row">
-                                                <div class="col-6">
-                                                    <div class="editor_personalizado" id="txtTercero_Telefono"></div>
-                                                </div>
-                                                <div class="col-6">
-                                                    <div class="editor_personalizado" id="txtTercero_Fax"></div>
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                        <div class="dx-field">
-                                            <div class="editor_personalizado" id="txtTercero_Web"></div>
-                                        </div>
-
-                                        <br />
-
+                                    <div class="col-md-4">
                                         <div ng-show="Edicion>1">
                                             <label class="font-weight-semibold">Condiciones comerciales</label>
-                                            <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
+                                            <div class="dropdown-divider" style="margin: 4px 0 15px;"></div>
 
                                             <div class="dx-field">
                                                 <div class="editor_personalizado" id="txtTercero_Descuento"></div>
                                             </div>
 
                                             <div class="dx-field">
-                                                <div class="editor_personalizado" id="txtTercero_DocumentoAuxiliar"></div>
+                                                <div class="editor_personalizado" style="margin-bottom:0px !important" id="txtTercero_DocumentoAuxiliar"></div>
                                             </div>
                                         </div>
-                                        <br />
-                                        <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
+                                        <div ng-show="Edicion>1" class="dropdown-divider" style="margin: 28px 0 26px;"></div>
 
                                         <div class="dx-field">
                                             <div class="editor_personalizado" id="txtTercero_CodigoPostalDIAN"></div>
@@ -187,6 +198,7 @@
                                                 <div class="editor_personalizado" id="txtTercero_Direccion2"></div>
                                             </div>
                                         </div>
+
 
                                         <div class="dx-field">
                                             <div class="editor_personalizado" id="txtTercero_Estado"></div>
@@ -209,48 +221,48 @@
                                                 <div id="txtTercero_ActualizaNombre"></div>
                                             </div>-->
                                         </div>
-                                    </div>
 
-                                    <!--<div ng-class="(Edicion>=1)?'col-md-5':'col-md-6', " margin-bottom 160px; float right;">
+                                        <!--<div ng-class="(Edicion>=1)?'col-md-5':'col-md-6', " margin-bottom 160px; float right;">
                                         <!--<div ng-show="Edicion>=1" >
                                             <div style="margin-bottom: 160px; float: right;" ng-show="Edicion>=1">
 
                                                 <!--Imágen-->
-                                    <!--<div class="col-md-6" id="panel_imagen_tercero">
-                                                <img style="border-color: white;  border-style: solid;" id="imagen_tercero_blanco" />
-                                                <div style="border-color: blue;  border-style: solid; height: 220px; width:150px;" id="imagen_tercero">
-                                                    <p style="padding-top: 35%;   padding-left: 30%;">IMAGEN</p>
-                                                </div>
-                                                <br />
-                                                <div class="col-md-12" style="margin-top: 0px; margin-left: -20px;">
-                                                    <div class="file-uploader-block" style="float: right;">
-                                                        <div id="logo_tercero"></div>
+                                        <!--<div class="col-md-6" id="panel_imagen_tercero">
+                                                    <img style="border-color: white;  border-style: solid;" id="imagen_tercero_blanco" />
+                                                    <div style="border-color: blue;  border-style: solid; height: 220px; width:150px;" id="imagen_tercero">
+                                                        <p style="padding-top: 35%;   padding-left: 30%;">IMAGEN</p>
+                                                    </div>
+                                                    <br />
+                                                    <div class="col-md-12" style="margin-top: 0px; margin-left: -20px;">
+                                                        <div class="file-uploader-block" style="float: right;">
+                                                            <div id="logo_tercero"></div>
+                                                        </div>
                                                     </div>
                                                 </div>
+
+
+                                                <label class="font-weight-semibold">Habeas Data</label>
+                                                <div class="dropdown-divider mb-2" style="margin-top:-2%"></div>
+                                                <div id="txtTercero_SMS"></div>
+                                                <br />
+                                                <br />
+                                                <div id="txtTercero_EmailHabeasData"></div>
+                                                <br />
+                                                <br />
+                                                <div id="txtTercero_TelefonoHabeasData"></div>
+                                                <br />
+                                                <br />
+                                                <div id="txtTercero_DireccionHabeasData"></div>
                                             </div>
-
-
-                                            <label class="font-weight-semibold">Habeas Data</label>
-                                            <div class="dropdown-divider mb-2" style="margin-top:-2%"></div>
-                                            <div id="txtTercero_SMS"></div>
-                                            <br />
-                                            <br />
-                                            <div id="txtTercero_EmailHabeasData"></div>
-                                            <br />
-                                            <br />
-                                            <div id="txtTercero_TelefonoHabeasData"></div>
-                                            <br />
-                                            <br />
-                                            <div id="txtTercero_DireccionHabeasData"></div>
-                                        </div>
-                                    </div>-->
+                                        </div>-->
+                                    </div>
                                 </div>
                             </div>
 
                             <!--terceros-->
                             <div class="tab-pane" id="tabs_tercero_content_Tributaria">
                                 <div class="row">
-                                    <div class="col-md-6">
+                                    <div class="col-md-4">
                                         <label class="font-weight-semibold">Responsabilidades</label>
                                         <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
 
@@ -293,7 +305,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="col-md-6">
+                                    <div class="col-md-4">
                                         <label class="font-weight-semibold">Otros</label>
                                         <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
 
@@ -350,11 +362,11 @@
                             <div class="tab-pane p-0" id="tabs_tercero_content_Parametros">
                                 <div class="row">
 
-                                    <div class="col-md-6">
+                                    <div class="col-md-4">
                                         <div class="editor_personalizado" id="TxtTerceros_Observaciones" style="height:150px;"></div>
                                     </div>
 
-                                    <div class="col-md-3" ng-show="Edicion>1">
+                                    <div class="col-md-4" ng-show="Edicion>1">
 
                                         <div class="dx-field">
                                             <div class="editor_personalizado" id="txtTercero_Parametro1"></div>

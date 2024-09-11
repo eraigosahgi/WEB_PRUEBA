@@ -1,84 +1,62 @@
-﻿
+﻿<div class="demo-container" ng-app="app" ng-controller="GestionCiudadesController" id="GestionCiudadesController">
 
-<div class="demo-container" ng-app="app" ng-controller="GestionCiudadesController" id="GestionCiudadesController">
+    <form id="frmCiudad">
+        <div class="card">
+            <div class="dx-fieldset">
 
-	<form id="frmCiudad">
-		<div class="card">
-			<div class="dx-fieldset">
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="editor_personalizado" id="txtCiudad_Id"></div>
+                    </div>
 
-				<div class="dx-field">
-					<div class="dx-field-label">Ciudad</div>
-					<div class="dx-field-value">
-						<div id="txtCiudad_Id"></div>
-					</div>
-				</div>
+                    <div class="col-md-4">
+                        <div class="editor_personalizado" id="txtCiudad_Descripcion"></div>
+                    </div>
 
-				<div class="dx-field">
-					<div class="dx-field-label">Descripción</div>
-					<div class="dx-field-value">
-						<div id="txtCiudad_Descripcion"></div>
-					</div>
-				</div>
-
-                <div class="dx-field">
-					<div class="dx-field-label">Zonas</div>
-					<div class="dx-field-value">
-						<div data-hgi-combo="txtCiudad_Zonas"></div>
-					</div>
-				</div>
-
-                <div class="dx-field">
-                    <div id="txtCiudad_Defecto"></div>
+                    <div class="col-md-4">
+                        <div class="editor_personalizado" id="txtCiudad_Zonas"></div>
+                    </div>
                 </div>
 
-				<label class="font-weight-semibold">Códigos Dane</label>
-				<div class="dropdown-divider" style="margin: 0 0 12px;"></div>
+                <!--<div class="dx-field">
+                    <div id="txtCiudad_Defecto"></div>
+                </div>-->
 
-				<div class="dx-field">
-					<div class="dx-field-label">Ciudad</div>
-					<div class="dx-field-value">
-						<div data-hgi-combo="txtCiudad_Dane_Ciudad"></div>
-					</div>
-				</div>
+                <label class="font-weight-semibold">Códigos Dane</label>
+                <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
 
-				<div class="dx-field">
-					<div class="dx-field-label">Código Dane</div>
-					<div class="dx-field-value">
-						<div id="txtCiudad_Dane_Codigo"></div>
-					</div>
-				</div>
 
-				<div class="dx-field">
-					<div class="dx-field-label">Departamento</div>
-					<div class="dx-field-value">
-						<div data-hgi-combo="txtCiudad_Dane_Departamento"></div>
-					</div>
-				</div>
+                <div class="row">
 
-				<div class="dx-field">
-					<div class="dx-field-label">País</div>
-					<div class="dx-field-value">
-						<div id="txtCiudad_Dane_Pais"></div>
-					</div>
-				</div>
+                    <div class="col-md-4">
+                        <div class="editor_personalizado" id="txtCiudad_Dane_Ciudad"></div>
+                        <div class="editor_personalizado" id="txtCiudad_Dane_Departamento"></div>
+                    </div>
 
-				<div class="dx-field">
-					<div class="dx-field-label">País ISO</div>
-					<div class="dx-field-value">
-						<div data-hgi-combo="txtCiudad_Dane_PaisIso"></div>
-					</div>
+                    <div class="col-md-4">
+                        <div class="editor_personalizado" id="txtCiudad_Dane_Pais"></div>
+                        <div class="editor_personalizado" id="txtCiudad_Dane_Codigo"></div>
 
-					<label id="lbl_PaisIsoDane_Error_Serial_Factura" style="margin:10px"></label>
-				</div>
+                    </div>
 
-				<div id="summary_Ciudades"></div>
-				<div class="dx-field">
-					<div class="col-md-12 text-right" style="z-index: 9; margin-top:20px;">
-						<div id="BtnCancelarCiudad" onclick="cerrarModal('modal_Ciudades');"></div>
-						<div id="BtnGuardarCiudad"></div>
-					</div>
-				</div>
-			</div>
-		</div>
-	</form>
+                    <div class="col-md-4">
+                        <div class="editor_personalizado" id="txtCiudad_Dane_PaisIso"></div>
+
+                        <div class="col-md-12" style="z-index: 9; display: flex; gap: 5px; flex-wrap: wrap-reverse; justify-content: flex-end;">
+                            <div id="BtnCancelarCiudad" onclick="cerrarModal('modal_Ciudades');"></div>
+                            <div id="BtnGuardarCiudad"></div>
+                        </div>
+                    </div>
+
+                    <label id="lbl_PaisIsoDane_Error_Serial_Factura" style="margin:10px"></label>
+                </div>
+
+                <div style="margin-top: 5px;" class="row">
+                    <div class="col-md-12">
+                        <div id="summary_Ciudades"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
 </div>
