@@ -56,12 +56,12 @@ namespace HGICtrlGeneral.Reportes
         /// </summary>
         /// <param name="reporte">Id del reporte</param>
         /// <returns></returns>
-        public List<TblPlantillasReportes> ConsultarCentralizado(string reporte, int aplicacion)
+        public List<TblPlantillasReportes> ConsultarCentralizado(string reporte, int aplicacion, string identificacion)
         {
             var datos = (from item in context.TblPlantillasReportes
                          where item.StrIdReporte == reporte
                          && item.Aplicacion == aplicacion
-                         && item.IntVisible == true
+                         && (item.IntVisible == true || identificacion.Equals("8890"))
                          && item.IntTipo == 99
                          select item).ToList();
 
