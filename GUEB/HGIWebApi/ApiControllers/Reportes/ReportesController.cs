@@ -1497,48 +1497,56 @@ namespace HGIWebApi.ApiControllers.Reportes
                     Ctrl_PlantillasReportes Ctrl = new Ctrl_PlantillasReportes(auth);
                     TblPlantillasReportes plantilla = new TblPlantillasReportes();
 
-                    plantilla.Aplicacion = auth.App_Codigo;
-                    plantilla.IdSeguridad = Guid.NewGuid();
-                    plantilla.StrUsuario = auth.App_Usuario;
-                    plantilla.StrIdReporte = plantilla_usuario.StrIdReporte;
-                    plantilla.StrPlantilla = plantilla_usuario.StrPlantilla;
-                    plantilla.StrPlantillaFiltros = plantilla_usuario.StrPlantillaFiltros;
-                    plantilla.StrPlantillaCampos = plantilla_usuario.StrPlantillaCampos;
-                    plantilla.IntTipo = plantilla_usuario.IntTipo;
-
-                    try
+                    plantilla = Ctrl.Consultar(plantilla_usuario.IdSeguridad);
+                    if (plantilla != null)
                     {
-                        plantilla = Ctrl.Insertar(plantilla);
+                        plantilla.StrPlantillaFiltros = plantilla_usuario.StrPlantillaFiltros;
+                        plantilla.StrPlantillaCampos = plantilla_usuario.StrPlantillaCampos;
+                        plantilla = Ctrl.Edit(plantilla);
                     }
-                    catch (Exception ex)
+                    else
                     {
-                        //Validamos si estan intentanto actualizar la plantilla
-                        if (ex.InnerException.InnerException.Message.Contains("Cannot insert duplicate key"))
+                        plantilla = new TblPlantillasReportes();
+                        plantilla.Aplicacion = auth.App_Codigo;
+                        plantilla.IdSeguridad = Guid.NewGuid();
+                        plantilla.StrUsuario = auth.App_Usuario;
+                        plantilla.StrIdReporte = plantilla_usuario.StrIdReporte;
+                        plantilla.StrPlantilla = plantilla_usuario.StrPlantilla;
+                        plantilla.IntTipo = plantilla_usuario.IntTipo;
+
+                        try
                         {
-                            try
-                            {
-                                Ctrl.Delete(plantilla);
-                            }
-                            catch (Exception)
-                            {
-                            }
-
-                            var plantilla2 = Ctrl.Consultar(plantilla_usuario.StrIdReporte, plantilla_usuario.StrPlantilla, auth.App_Usuario, auth.App_Codigo);
-
-                            try
-                            {
-                                Ctrl.Delete(plantilla2);
-                            }
-                            catch (Exception)
-                            {
-                            }
-                            plantilla.IntVisible = plantilla2.IntVisible;
-                            //Actualizamos la plantilla
                             plantilla = Ctrl.Insertar(plantilla);
+                        }
+                        catch (Exception ex)
+                        {
+                            //Validamos si estan intentanto actualizar la plantilla
+                            if (ex.InnerException.InnerException.Message.Contains("Cannot insert duplicate key"))
+                            {
+                                try
+                                {
+                                    Ctrl.Delete(plantilla);
+                                }
+                                catch (Exception)
+                                {
+                                }
+
+                                var plantilla2 = Ctrl.Consultar(plantilla_usuario.StrIdReporte, plantilla_usuario.StrPlantilla, auth.App_Usuario, auth.App_Codigo);
+
+                                try
+                                {
+                                    Ctrl.Delete(plantilla2);
+                                }
+                                catch (Exception)
+                                {
+                                }
+                                plantilla.IntVisible = plantilla2.IntVisible;
+                                //Actualizamos la plantilla
+                                plantilla = Ctrl.Insertar(plantilla);
+                            }
                         }
                     }
                     reportes = Ctrl.Consultar(plantilla.StrIdReporte, auth.App_Usuario);
-
                 }
 
 
@@ -1550,7 +1558,8 @@ namespace HGIWebApi.ApiControllers.Reportes
                     d.StrUsuario,
                     d.StrPlantillaCampos,
                     d.StrPlantillaFiltros,
-                    d.IdSeguridad
+                    d.IdSeguridad,
+                    d.IntTipo
                 });
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);

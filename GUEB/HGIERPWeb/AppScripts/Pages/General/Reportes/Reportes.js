@@ -394,14 +394,19 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
 
                 SrvPlantillasReportes.Guardar(plantilla_usuario).then(function (result) {
 
+                    const resultado = result.find(obj => obj.Plantilla === nombre_plantilla);
+
+                    variablesDinamicas['txt_hgi_' + reporteKey + '_IdSeguridad'] = resultado.IdSeguridad;
+                    variablesDinamicas['txt_hgi_' + reporteKey + '_Tipo_Reporte'] = resultado.IntTipo;                    
+
                     $('#wait').show();
 
                     variablesDinamicas[reporteKey + '_SendStorageRequest'](variablesDinamicas['txt_hgi_' + reporteKey + '_IdSeguridad'], variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla'], variablesDinamicas['txt_hgi_' + reporteKey + '_Tipo_Reporte'], "text", "PUT", sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing'));
                     //Si la plantilla es 99, es porque se esta actualizando la plantilla y no se debe volver a consultar las plantillas
                     if (variablesDinamicas['txt_hgi_' + reporteKey + '_Tipo_Reporte'] != 99) {
-                        variablesDinamicas[reporteKey + '_CargarPlantillasReporte']();
+                        variablesDinamicas[reporteKey + '_CargarPlantillasReporte'](nombre_plantilla);
 
-                        $("#" + reporteKey + "_Lista_Plantillas").dxLookup({ value: nombre_plantilla });
+                        //$("#" + reporteKey + "_Lista_Plantillas").dxLookup({ value: nombre_plantilla });
 
                         $('#wait').hide();
 
@@ -868,11 +873,11 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
         }
     }
 
-    variablesDinamicas[reporteKey + '_CargarPlantillasReporte'] = function () {
+    variablesDinamicas[reporteKey + '_CargarPlantillasReporte'] = function (nombre_plantilla) {
 
         SrvPlantillasReportes.ObtenerPlantillaReportes(variablesDinamicas['txt_hgi_' + reporteKey + '_Reporte']).then(function (result) {
 
-            console.log(result)
+
             var datos = result.Datos;
 
             var custom_result = datos.map(item => {
@@ -961,6 +966,10 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                     });
                 },
             });
+
+            if (nombre_plantilla != undefined) {
+                $("#" + reporteKey + "_Lista_Plantillas").dxLookup({ value: nombre_plantilla });
+            }
 
             variablesDinamicas[reporteKey + '_ActivarAutoguardado']();
         });
