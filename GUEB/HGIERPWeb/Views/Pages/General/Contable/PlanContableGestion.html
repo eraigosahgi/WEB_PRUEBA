@@ -1,23 +1,20 @@
 ﻿<div class="demo-container" ng-app="app" ng-controller="PlanContableGestionController">
 
-	<form id="frmPlanContable">
-		<div class="card" >
+    <form id="frmPlanContable">
+        <div class="card">
             <div class="dx-fieldset">
-                <div class="dx-field">
-                    <div class="dx-field-label">Código</div>
-                    <div class="dx-field-value">
-                        <div id="TxtPlanContable_Codigo"></div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="editor_personalizado" id="TxtPlanContable_Codigo"></div>
+
+                    </div>
+                    <div class="col-md-6">
+                        <div class="editor_personalizado" id="TxtPlanContable_Descripcion"></div>
+
                     </div>
                 </div>
 
-                <div class="dx-field">
-                    <div class="dx-field-label">Descripción</div>
-                    <div class="dx-field-value">
-                        <div id="TxtPlanContable_Descripcion"></div>
-                    </div>
-                </div>
-
-                <div id="summary_PlanContable"></div>
+                <div id="summary_PlanContable" style="margin-bottom:10px"></div>
 
                 <!--Panel Encabezado del documento-->
                 <div class="menu dropdown-content wmin-xl- show">
@@ -25,7 +22,7 @@
                     <ul class="nav nav-tabs ">
                         <li class="nav-item"><a href="!#General" class="nav-link border-left-0 active" data-toggle="tab"><i class="icon-compose mr-2"></i> General</a></li>
                         <!--<li class="nav-item"><a href="!#Presentacion" class="nav-link border-right-0" data-toggle="tab"><i class="icon-list3 mr-2"></i> Presentación</a></li>
-                <li class="nav-item"><a href="!#Control" class="nav-link border-right-0" data-toggle="tab"><i class="icon-list3 mr-2"></i> Control</a></li>-->
+                        <li class="nav-item"><a href="!#Control" class="nav-link border-right-0" data-toggle="tab"><i class="icon-list3 mr-2"></i> Control</a></li>-->
                     </ul>
 
                     <div class="tab-content">
@@ -66,33 +63,19 @@
                                     </div>
                                 </div>
 
-                                <div class="row" style="margin-top: 1%;">
+                                <div class="row">
                                     <div class="col-md-6">
-                                        <div class="dx-field">
-                                            <div class="dx-field">
-                                                <div id="TxtPlancontable_Estado"></div>
-                                            </div>
-                                        </div>
+                                        <div id="TxtPlancontable_Estado" style="margin-bottom: 22px"></div>
                                     </div>
 
-                                    <div class="col-md-3">
-                                        <div class="dx-field">
-                                            <div class="dx-field-label">Porcentaje base</div>
-                                            <div class="dx-field-value">
-                                                <div id="TxtPlancontable_PorcentajeBase"></div>
-                                            </div>
-                                        </div>
+                                    <div class="col-md-6">
+                                        <div class="editor_personalizado" id="TxtPlancontable_PorcentajeBase"></div>
                                     </div>
                                 </div>
-                            
+
                                 <div class="row">
                                     <div class="col-md-6" style="margin-top: 5px;">
-                                        <div class="dx-field">
-                                            <div class="dx-field-label">Cuenta equivalente</div>
-                                            <div class="dx-field-value">
-                                                <div data-hgi-combo="TxtPlancontable_CuentaEQ"></div>
-                                            </div>
-                                        </div>
+                                        <div class="editor_personalizado" id="TxtPlancontable_CuentaEQ"></div>
                                     </div>
 
                                     <div id="summary_PlanContable"></div>
@@ -111,6 +94,6 @@
                     </div>
                 </div>
             </div>
-		</div>
-	</form>
+        </div>
+    </form>
 </div>

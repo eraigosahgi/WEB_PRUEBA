@@ -784,6 +784,10 @@ app.controller('GestionFormasPagoController', function GestionFormasPagoControll
             $('input[name="controlDescripcion"]').focus();
         }, 500);
 
+        $("#BtnGuardarFormaPago").dxButton({
+            visible: !solo_ver//Se agrega este proceso para validar si el usuario le dio ver o editar
+        });
+
     }
 
     limpiarFormaPago = function () {
@@ -804,6 +808,10 @@ app.controller('GestionFormasPagoController', function GestionFormasPagoControll
 
         Proceso = "Nuevo";
         $('.validation-summary-errors').remove();
+
+        $("#BtnGuardarFormaPago").dxButton({
+            visible: true
+        });
     }
 
     $("#BtnCancelarFormaPago").dxButton({

@@ -123,12 +123,12 @@ app.controller('ConsultaUnidadesController', function ConsultaUnidadesController
 			    showInColumnChooser: false,
 			    cellTemplate: function (container, options) {
 
-			        Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
-			        Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
+			        Editar = (Editar == true || Editar == "inline-block") ? "inline-block" : "none";
+			        Eliminar = (Eliminar == true || Eliminar == "inline-block") ? "inline-block" : "none";
 
-			        $("<div style='text-align: center;'>")
+			        $("<div style='display: flex; justify-content: space-around; flex-wrap: nowrap;'>")
                         .append(
-                            $("<a style='color:#0f0f0f; scale: 1.2; padding: 0px 10px 0px 0px; display: inline-block; text-decoration: none;  margin-right:10px; visibility:visibility'  title='Ver' class='dx-link dx-link-edit dx-icon-info'></a>&nbsp;&nbsp; ").dxButton({
+                            $("<a style='color:#0f0f0f; scale: 1.2; display: inline-block; text-decoration: none;  margin-right:10px; displa:inline-block'  title='Ver' class='dx-link dx-link-edit dx-icon-info'></a>&nbsp;&nbsp; ").dxButton({
                                 elementAttr: { title: "Ver" },
                                 onClick: function () {
                                     UnidadesIrAGestion();
@@ -137,7 +137,7 @@ app.controller('ConsultaUnidadesController', function ConsultaUnidadesController
                             }).removeClass("dx-button dx-button-normal dx-widget")
                         )
 						.append(
-							$("<a style='display: inline-block; scale: 1.2; padding: 0px 10px 0px 0px; text-decoration: none;  margin-right:10px; text-decoration: none; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+							$("<a style='display: inline-block; scale: 1.2; text-decoration: none;  margin-right:10px; text-decoration: none; display:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
 							    elementAttr: { title: "Editar" },
 							    onClick: function () {
 							        UnidadesIrAGestion();
@@ -146,7 +146,7 @@ app.controller('ConsultaUnidadesController', function ConsultaUnidadesController
 							}).removeClass("dx-button dx-button-normal dx-widget")
 					)
 					.append(
-							$("<a style='color:red; scale: 1.2; display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
+							$("<a style='color: red; scale: 1.2; display: inline-block; text-decoration: none; display:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
 							    elementAttr: { title: "Eliminar" },
 							    onClick: function () {
 							        //Eliminar
@@ -529,6 +529,10 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
             //Enviamos el foco a la descripción del registro
             $('input[name="txtUnidad_Descripcion"]').focus();
         }, 500);
+
+        $("#BtnGuardarUnidad").dxButton({
+            visible: !solo_ver//Se agrega este proceso para validar si el usuario le dio ver o editar
+        });
     }
 
     limpiarUnidad = function () {
@@ -541,6 +545,10 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
         }
         Proceso = "Nuevo";
         $('.validation-summary-errors').remove();
+
+        $("#BtnGuardarUnidad").dxButton({
+            visible: true
+        });
     }
 
     $("#BtnCancelarUnidad").dxButton({

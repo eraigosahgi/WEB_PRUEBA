@@ -603,6 +603,10 @@ app.controller('GestionCiudadesController', function GestionCiudadesController($
 
         Proceso = "Nuevo";
         $('.validation-summary-errors').remove();
+
+        $("#BtnGuardarCiudad").dxButton({
+            visible: true
+        });
     }
 
     $("#BtnCancelarCiudad").dxButton({
