@@ -122,9 +122,9 @@ app.controller('ConsultaLineasController', function ConsultaLineasController($sc
                         Editar = (Editar == true || Editar == "inline-block") ? "inline-block" : "none";
                         Eliminar = (Eliminar == true || Eliminar == "inline-block") ? "inline-block" : "none";
 
-			        $("<div style='display: flex; justify-content: space-around; flex-wrap: nowrap;'>")
+			            $("<div style='display: flex; justify-content: space-around; flex-wrap: nowrap;'>")
                               .append(
-                                $("<a style='color:#0f0f0f; scale: 1.2; padding: 0px 10px 0px 0px; display: inline-block; text-decoration: none;  margin-right:10px; display:inline-block'  title='Ver' class='dx-link dx-link-edit dx-icon-info'></a>&nbsp;&nbsp; ").dxButton({
+                                $("<a style='scale: 1.2; text-decoration: none; margin-right:10px; display:inline-block' title='Ver' class='dx-link dx-link-edit dx-icon-info dx-ver-gestion'></a>&nbsp;&nbsp; ").dxButton({
                                     elementAttr: { title: "Ver" },
                                     onClick: function () {
                                         LineasIrAGestion();
@@ -139,7 +139,7 @@ app.controller('ConsultaLineasController', function ConsultaLineasController($sc
                                 }).removeClass("dx-button dx-button-normal dx-widget")
                         )
                             .append(
-                                $("<a style='display: inline-block; scale: 1.2; padding: 0px 10px 0px 0px; text-decoration: none;  margin-right:10px; display:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+                                $("<a style='scale: 1.2; text-decoration: none; margin-right:10px; display:" + Editar + " ' title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
                                     elementAttr: { title: "Editar" },
                                     onClick: function () {
                                         LineasIrAGestion();
@@ -154,7 +154,7 @@ app.controller('ConsultaLineasController', function ConsultaLineasController($sc
                                 }).removeClass("dx-button dx-button-normal dx-widget")
                         )
                         .append(
-                                $("<a style='color:red ; scale: 1.2; display: inline-block; text-decoration: none; display:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
+                                $("<a style='scale: 1.2; text-decoration: none; display:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash dx-eliminar-gestion'></a>&nbsp;&nbsp;").dxButton({
                                     elementAttr: { title: "Eliminar" },
                                     onClick: function () {
                                         LoadSwalConfirm('error', 'Eliminar', '¿Desea eliminar el registro ' + options.data.StrIdLinea + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarLinea, options.data.StrIdLinea);
@@ -557,7 +557,7 @@ app.controller('GestionLineasController', function GestionLineasController($scop
 
     document.addEventListener('keyup', function (evt) {
         //Validamos tecla F2 para actualizar
-        if (evt.key == 'F2' && Editar == "visibility") {
+        if (evt.key == 'F2' && Editar == "inline-block") {
             //Validamos si la clave primaria del maestro esta llena
             if (CodigoLineaGlobal != undefined && CodigoLineaGlobal != "") {
                 AlmacenLineas.byKey(CodigoLineaGlobal).done(function (data) {

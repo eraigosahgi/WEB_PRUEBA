@@ -153,13 +153,13 @@ app.controller('ConsultaEmpresasController', function ConsultaEmpresasController
 				showInColumnChooser: false,
 				cellTemplate: function (container, options) {
 
-					Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
-					Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";					
+				    Editar = (Editar == true || Editar == "inline-block") ? "inline-block" : "none";
+				    Eliminar = (Eliminar == true || Eliminar == "inline-block") ? "inline-block" : "none";
 
-				    $("<div style='text-align: center;'>")
-                        .append(
-                                    $("<a style='color:#0f0f0f; scale: 1.2; padding: 0px 10px 0px 0px; display: inline-block; text-decoration: none;  margin-right:10px; visibility:visibility '  title='Ver' class='dx-link dx-link-edit dx-icon-info'></a>&nbsp;&nbsp; ").dxButton({
-                                        elementAttr: { title: "Ver" },
+				    $("<div style='display: flex; justify-content: space-around; flex-wrap: nowrap;'>")
+                    .append(
+                                $("<a style='scale: 1.2; text-decoration: none; margin-right:10px; display:inline-block' title='Ver' class='dx-link dx-link-edit dx-icon-info dx-ver-gestion'></a>&nbsp;&nbsp; ").dxButton({
+                                    elementAttr: { title: "Ver" },
                                         onClick: function () {
                                             EmpresasIrAGestion();
                                             var data = {
@@ -192,7 +192,7 @@ app.controller('ConsultaEmpresasController', function ConsultaEmpresasController
                                     }).removeClass("dx-button dx-button-normal dx-widget")
                             )
 						.append(
-							$("<a style='display: inline-block; scale: 1.2; padding: 0px 10px 0px 0px; text-decoration: none;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+                                $("<a style='scale: 1.2; text-decoration: none; margin-right:10px; display:" + Editar + " ' title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
 								elementAttr: { title: "Editar" },
 								onClick: function () {
 									EmpresasIrAGestion();
@@ -201,8 +201,8 @@ app.controller('ConsultaEmpresasController', function ConsultaEmpresasController
 							}).removeClass("dx-button dx-button-normal dx-widget")
 					)
 					.append(
-							$("<a style='color:red; scale: 1.2; display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
-								elementAttr: { title: "Eliminar" },
+                                $("<a style='scale: 1.2; text-decoration: none; display:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash dx-eliminar-gestion'></a>&nbsp;&nbsp;").dxButton({
+                                    elementAttr: { title: "Eliminar" },
 								onClick: function () {
 									LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ' + options.data.IntIdEmpresa + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarEmpresa, options.data.IntIdEmpresa);
 								}

@@ -219,95 +219,95 @@ app.controller('ConsultaTercerosController', function ConsultaTercerosController
 		        Editar = Permisos_Usuario.Editar;
 		        Eliminar = Permisos_Usuario.Eliminar;
 
-		        Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
-		        Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
+		        Editar = (Editar == true || Editar == "inline-block") ? "inline-block" : "none";
+		        Eliminar = (Eliminar == true || Eliminar == "inline-block") ? "inline-block" : "none";
 
-		        $("<div style='text-align: center;'>")
+		        $("<div style='display: flex; justify-content: space-around; flex-wrap: nowrap;'>")
                     .append(
-                                $("<a style='color:#0f0f0f; scale: 1.2; padding: 0px 10px 0px 0px; display: inline-block; text-decoration: none;  margin-right:10px; visibility:visibility'  title='Ver' class='dx-link dx-link-edit dx-icon-info'></a>&nbsp;&nbsp; ").dxButton({
-                                    elementAttr: { title: "Ver" },
-                                    onClick: function () {
-                                        TercerosIrAGestion();
-                                        var data =
-                                        {
-                                            StrIdTercero: options.data.SrtIdTercero,
-                                            IntDv: options.data.IntDv,
-                                            StrNombre: options.data.StrNombre,
-                                            StrTipoId: options.data.StrTipoId,
-                                            StrApellido1: options.data.StrApellido1,
-                                            StrNombre1: options.data.StrNombre1,
-                                            StrNombreComercial: options.data.StrNombreComercial,
-                                            StrDireccion: options.data.StrDireccion,
-                                            StrMail: options.data.StrMail,
-                                            StrMailFE: options.data.StrMailFE,
-                                            IntTipoTercero: options.data.IntTipoTercero,
-                                            StrCiudad: options.data.StrCiudad,
-                                            StrSector: options.data.StrSector,
-                                            StrSucursal: options.data.StrSucursal,
-                                            StrBarrio: options.data.StrBarrio,
-                                            StrVendedor: options.data.StrVendedor,
-                                            StrCuenta: options.data.StrCuenta,
-                                            IntTipoCuenta: options.data.IntTipoCuenta,
-                                            StrEntidad: options.data.StrEntidad,
-                                            StrCiudadBanco: options.data.StrCiudadBanco,
-                                            StrCodigoBanco: options.data.StrCodigoBanco,
-                                            StrLineaNegocio: options.data.StrLineaNegocio,
-                                            IntTipoPersona: options.data.IntTipoPersona,
-                                            StrApellido2: options.data.StrApellido2,
-                                            StrNombre2: options.data.StrNombre2,
-                                            DatFechaIngreso: options.data.DatFechaIngreso,
-                                            StrCelular: options.data.StrCelular,
-                                            StrTelefono: options.data.StrTelefono,
-                                            StrFax: options.data.StrFax,
-                                            StrWeb: options.data.StrWeb,
-                                            IntDescuento: options.data.IntDescuento,
-                                            IntPorGenDocAux: options.data.IntPorGenDocAux,
-                                            StrCodPostal: options.data.StrCodPostal,
-                                            StrDireccion2: options.data.StrDireccion2,
-                                            IntTEstado: options.data.IntTEstado,
-                                            StrCausaRetiro: options.data.StrCausaRetiro,
-                                            DatFechaRetiro: options.data.DatFechaRetiro,
-                                            IntRegimen: options.data.IntRegimen,
-                                            IntResp05: options.data.IntResp05,
-                                            IntResp07: options.data.IntResp07,
-                                            IntResp09: options.data.IntResp09,
-                                            IntGranContribuyente: options.data.IntGranContribuyente,
-                                            IntAutoRetenedor: options.data.IntAutoRetenedor,
-                                            IntResp35: options.data.IntResp35,
-                                            IntRetenedorIca: options.data.IntRetenedorIca,
-                                            IntNoManejaBasesReteIva: options.data.IntNoManejaBasesReteIva,
-                                            IntNoManejaBases: options.data.IntNoManejaBases,
-                                            IntContratoEstabilidad: options.data.IntContratoEstabilidad,
-                                            StrActividadEco: options.data.StrActividadEco,
-                                            StrOtrosDatos: options.data.StrOtrosDatos,
-                                            StrParametro1: options.data.StrParametro1,
-                                            StrDato1: options.data.StrDato1
-                                    };
-		                            $rootScope.editarTercero(data, true);
-		                        }
-		                    }).removeClass("dx-button dx-button-normal dx-widget")
-                        )
-        .append(
-            $("<a style='display: inline-block; scale: 1.2; padding: 0px 10px 0px 0px; text-decoration: none;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
-                elementAttr: { title: "Editar" },
-                onClick: function () {
-                    TercerosIrAGestion();
-                    $rootScope.editarTercero(options.data);
-                }
-            }).removeClass("dx-button dx-button-normal dx-widget")
-    )
-    .append(
-            $("<a style='color:red; scale: 1.2; display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
-                elementAttr: { title: "Eliminar" },
-                onClick: function () {
-                    LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ' + options.data.StrIdTercero + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarTercero, options.data.IdSeguridad);
-                }
-            }).removeClass("dx-button dx-button-normal dx-widget")
-    )
-        .append($(""))
-        .appendTo(container);
-    }
-},
+                        $("<a style='scale: 1.2; text-decoration: none; margin-right:10px; display:inline-block' title='Ver' class='dx-link dx-link-edit dx-icon-info dx-ver-gestion'></a>&nbsp;&nbsp; ").dxButton({
+                            elementAttr: { title: "Ver" },
+                            onClick: function () {
+                                TercerosIrAGestion();
+                                var data =
+                                {
+                                    StrIdTercero: options.data.SrtIdTercero,
+                                    IntDv: options.data.IntDv,
+                                    StrNombre: options.data.StrNombre,
+                                    StrTipoId: options.data.StrTipoId,
+                                    StrApellido1: options.data.StrApellido1,
+                                    StrNombre1: options.data.StrNombre1,
+                                    StrNombreComercial: options.data.StrNombreComercial,
+                                    StrDireccion: options.data.StrDireccion,
+                                    StrMail: options.data.StrMail,
+                                    StrMailFE: options.data.StrMailFE,
+                                    IntTipoTercero: options.data.IntTipoTercero,
+                                    StrCiudad: options.data.StrCiudad,
+                                    StrSector: options.data.StrSector,
+                                    StrSucursal: options.data.StrSucursal,
+                                    StrBarrio: options.data.StrBarrio,
+                                    StrVendedor: options.data.StrVendedor,
+                                    StrCuenta: options.data.StrCuenta,
+                                    IntTipoCuenta: options.data.IntTipoCuenta,
+                                    StrEntidad: options.data.StrEntidad,
+                                    StrCiudadBanco: options.data.StrCiudadBanco,
+                                    StrCodigoBanco: options.data.StrCodigoBanco,
+                                    StrLineaNegocio: options.data.StrLineaNegocio,
+                                    IntTipoPersona: options.data.IntTipoPersona,
+                                    StrApellido2: options.data.StrApellido2,
+                                    StrNombre2: options.data.StrNombre2,
+                                    DatFechaIngreso: options.data.DatFechaIngreso,
+                                    StrCelular: options.data.StrCelular,
+                                    StrTelefono: options.data.StrTelefono,
+                                    StrFax: options.data.StrFax,
+                                    StrWeb: options.data.StrWeb,
+                                    IntDescuento: options.data.IntDescuento,
+                                    IntPorGenDocAux: options.data.IntPorGenDocAux,
+                                    StrCodPostal: options.data.StrCodPostal,
+                                    StrDireccion2: options.data.StrDireccion2,
+                                    IntTEstado: options.data.IntTEstado,
+                                    StrCausaRetiro: options.data.StrCausaRetiro,
+                                    DatFechaRetiro: options.data.DatFechaRetiro,
+                                    IntRegimen: options.data.IntRegimen,
+                                    IntResp05: options.data.IntResp05,
+                                    IntResp07: options.data.IntResp07,
+                                    IntResp09: options.data.IntResp09,
+                                    IntGranContribuyente: options.data.IntGranContribuyente,
+                                    IntAutoRetenedor: options.data.IntAutoRetenedor,
+                                    IntResp35: options.data.IntResp35,
+                                    IntRetenedorIca: options.data.IntRetenedorIca,
+                                    IntNoManejaBasesReteIva: options.data.IntNoManejaBasesReteIva,
+                                    IntNoManejaBases: options.data.IntNoManejaBases,
+                                    IntContratoEstabilidad: options.data.IntContratoEstabilidad,
+                                    StrActividadEco: options.data.StrActividadEco,
+                                    StrOtrosDatos: options.data.StrOtrosDatos,
+                                    StrParametro1: options.data.StrParametro1,
+                                    StrDato1: options.data.StrDato1
+                                };
+                                $rootScope.editarTercero(data, true);
+                            }
+                        }).removeClass("dx-button dx-button-normal dx-widget")
+                    )
+                    .append(
+                        $("<a style='scale: 1.2; text-decoration: none; margin-right:10px; display:" + Editar + " ' title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+                            elementAttr: { title: "Editar" },
+                            onClick: function () {
+                                TercerosIrAGestion();
+                                $rootScope.editarTercero(options.data);
+                            }
+                        }).removeClass("dx-button dx-button-normal dx-widget")
+                    )
+                    .append(
+                        $("<a style='scale: 1.2; text-decoration: none; display:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash dx-eliminar-gestion'></a>&nbsp;&nbsp;").dxButton({
+                            elementAttr: { title: "Eliminar" },
+                            onClick: function () {
+                                LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ' + options.data.StrIdTercero + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarTercero, options.data.IdSeguridad);
+                            }
+                        }).removeClass("dx-button dx-button-normal dx-widget")
+                    )
+                    .append($(""))
+                    .appendTo(container);
+		    }
+		},
 
 		{
 		    caption: "Tipo Id.",
@@ -376,23 +376,23 @@ app.controller('ConsultaTercerosController', function ConsultaTercerosController
 		    dataType: "string",
 		    visible: false
 		}
-]
-});
+            ]
+        });
 
-}
+    }
 
-//Eliminar Tercero
-$rootScope.EliminarTercero = function (Tercero) {
-    SrvTerceros.Eliminar(Tercero).then(function (data) {
-        ConsultarTerceros();
-        //AlmacenTerceros.push([{
-        //	type: "remove",
-        //	key: Tercero
-        //}]);
+    //Eliminar Tercero
+    $rootScope.EliminarTercero = function (Tercero) {
+        SrvTerceros.Eliminar(Tercero).then(function (data) {
+            ConsultarTerceros();
+            //AlmacenTerceros.push([{
+            //	type: "remove",
+            //	key: Tercero
+            //}]);
 
-        //$("#gridTerceros").dxDataGrid("instance").refresh();
-    });
-}
+            //$("#gridTerceros").dxDataGrid("instance").refresh();
+        });
+    }
 
 
 });

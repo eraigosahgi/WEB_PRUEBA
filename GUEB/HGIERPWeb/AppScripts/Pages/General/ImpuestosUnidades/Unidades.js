@@ -128,7 +128,7 @@ app.controller('ConsultaUnidadesController', function ConsultaUnidadesController
 
 			        $("<div style='display: flex; justify-content: space-around; flex-wrap: nowrap;'>")
                         .append(
-                            $("<a style='color:#0f0f0f; scale: 1.2; display: inline-block; text-decoration: none;  margin-right:10px; displa:inline-block'  title='Ver' class='dx-link dx-link-edit dx-icon-info'></a>&nbsp;&nbsp; ").dxButton({
+                                $("<a style='scale: 1.2; text-decoration: none; margin-right:10px; display:inline-block' title='Ver' class='dx-link dx-link-edit dx-icon-info dx-ver-gestion'></a>&nbsp;&nbsp; ").dxButton({
                                 elementAttr: { title: "Ver" },
                                 onClick: function () {
                                     UnidadesIrAGestion();
@@ -137,7 +137,7 @@ app.controller('ConsultaUnidadesController', function ConsultaUnidadesController
                             }).removeClass("dx-button dx-button-normal dx-widget")
                         )
 						.append(
-							$("<a style='display: inline-block; scale: 1.2; text-decoration: none;  margin-right:10px; text-decoration: none; display:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+                                $("<a style='scale: 1.2; text-decoration: none; margin-right:10px; display:" + Editar + " ' title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
 							    elementAttr: { title: "Editar" },
 							    onClick: function () {
 							        UnidadesIrAGestion();
@@ -146,7 +146,7 @@ app.controller('ConsultaUnidadesController', function ConsultaUnidadesController
 							}).removeClass("dx-button dx-button-normal dx-widget")
 					)
 					.append(
-							$("<a style='color: red; scale: 1.2; display: inline-block; text-decoration: none; display:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
+                                $("<a style='scale: 1.2; text-decoration: none; display:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash dx-eliminar-gestion'></a>&nbsp;&nbsp;").dxButton({
 							    elementAttr: { title: "Eliminar" },
 							    onClick: function () {
 							        //Eliminar
