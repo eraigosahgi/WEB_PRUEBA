@@ -190,6 +190,7 @@ namespace HGICtrlUtilidades
 	{
 		public int LicenciaCodigo { get; set; }
 		public string AplicacionCodigo { get; set; }
+		public string AplicacionInicialCodigo { get; set; }
 		public string AplicacionDescripcion { get; set; }
 		public int EdicionAplicativo { get; set; }
 		public string EdicionDescripcion { get; set; }
