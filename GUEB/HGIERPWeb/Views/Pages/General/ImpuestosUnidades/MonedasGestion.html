@@ -1,68 +1,62 @@
 ﻿<div class="demo-container" ng-app="app" ng-controller="GestionMonedasController">
 
-	<form id="frmMoneda">
-		<div class="card">
+    <form id="frmMoneda">
+        <div class="card">
             <div class="dx-fieldset">
+                <div class="row">
 
-                <div class="dx-field">
-                    <div class="dx-field-label">Código</div>
-                    <div class="dx-field-value">
-                        <div id="txtMoneda_Id"></div>
-                    </div>
-                </div>
 
-                <div class="dx-field">
-                    <div class="dx-field-label">Descripción</div>
-                    <div class="dx-field-value">
-                        <div id="txtMoneda_Descripcion"></div>
+                    <div class="col-md-4">
+                        <div class="editor_personalizado" id="txtMoneda_Id"></div>
                     </div>
-                </div>
 
-                <div class="dx-field">
-                    <div class="dx-field-label">Código ISO</div>
-                    <div class="dx-field-value">
-                        <div data-hgi-combo="txtMoneda_CodigoFE_ISO"></div>
+                    <div class="col-md-4">
+                        <div class="editor_personalizado" id="txtMoneda_Descripcion"></div>
                     </div>
-                    <label id="lbl_MonedasISO_Error_Serial_Factura" style="margin:10px"></label>
+
+                    <div class="col-md-4">
+                        <div class="editor_personalizado" id="txtMoneda_CodigoFE_ISO"></div>
+                    </div>
+
                 </div>
 
                 <div id="summary_monedas"></div>
 
                 <br />
-                    <div class="row" id="contenedor_tabs_monedas">
-                        <div class="col-md-12">
-                            <!--Panel Encabezado -->
-                            <div class="menu dropdown-content wmin-xl- show">
+                <div class="row" id="contenedor_tabs_monedas">
+                    <div class="col-md-12">
+                        <!--Panel Encabezado -->
+                        <div class="menu dropdown-content wmin-xl- show">
 
-                                <ul class="nav nav-tabs ">
-                                    <li class="nav-item"><a href="!#tabs_CambioMonedas_content_Cambio" id="tabs_CambioMonedas_Cambio" class="nav-link border-left-0 active" data-toggle="tab"><i class="icon-compose mr-2"></i>Cambio</a></li>
-                                </ul>
+                            <ul class="nav nav-tabs ">
+                                <li class="nav-item"><a href="!#tabs_CambioMonedas_content_Cambio" id="tabs_CambioMonedas_Cambio" class="nav-link border-left-0 active" data-toggle="tab"><i class="icon-compose mr-2"></i>Cambio</a></li>
+                            </ul>
 
-                                <div class="tab-content">
-                                    <!--tabs_CambioMonedas_content_Cambio-->
-                                    <div class="tab-pane p-0 active" id="tabs_CambioMonedas_content_Cambio">
-                                        <div class="demo-container">
-                                            <div class="card-body" style="margin-top:-20px;">
-                                                <div class="col-md-6" id="gridMonedaCambio"></div>
-                                            </div>
+                            <div class="tab-content">
+                                <!--tabs_CambioMonedas_content_Cambio-->
+                                <div class="tab-pane p-0 active" id="tabs_CambioMonedas_content_Cambio">
+                                    <div class="demo-container">
+                                        <div class="card-body" style="margin-top:-20px;">
+                                            <div class="col-md-6" id="gridMonedaCambio"></div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
+                </div>
 
-                    <div class="dx-field">
-                        <div class="col-md-12 text-right" style="z-index: 9; margin-bottom:20px;">
-                            <div id="BtnCancelarMoneda" onclick="MonedasIrAConsulta();"></div>
-                            <div id="BtnGuardarMoneda"></div>
-                        </div>
+                <div class="dx-field">
+                    <div class="col-md-12 text-right" style="z-index: 9; margin-bottom:20px;">
+                        <div id="BtnCancelarMoneda" onclick="MonedasIrAConsulta();"></div>
+                        <div id="BtnGuardarMoneda"></div>
                     </div>
-                
+                </div>
+
 
             </div>
-		</div>
-	</form>
+        </div>
+    </form>
 </div>
 
 

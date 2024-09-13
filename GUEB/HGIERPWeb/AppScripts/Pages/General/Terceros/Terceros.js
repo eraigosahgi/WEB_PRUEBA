@@ -228,62 +228,7 @@ app.controller('ConsultaTercerosController', function ConsultaTercerosController
                             elementAttr: { title: "Ver" },
                             onClick: function () {
                                 TercerosIrAGestion();
-                                var data =
-                                {
-                                    StrIdTercero: options.data.SrtIdTercero,
-                                    IntDv: options.data.IntDv,
-                                    StrNombre: options.data.StrNombre,
-                                    StrTipoId: options.data.StrTipoId,
-                                    StrApellido1: options.data.StrApellido1,
-                                    StrNombre1: options.data.StrNombre1,
-                                    StrNombreComercial: options.data.StrNombreComercial,
-                                    StrDireccion: options.data.StrDireccion,
-                                    StrMail: options.data.StrMail,
-                                    StrMailFE: options.data.StrMailFE,
-                                    IntTipoTercero: options.data.IntTipoTercero,
-                                    StrCiudad: options.data.StrCiudad,
-                                    StrSector: options.data.StrSector,
-                                    StrSucursal: options.data.StrSucursal,
-                                    StrBarrio: options.data.StrBarrio,
-                                    StrVendedor: options.data.StrVendedor,
-                                    StrCuenta: options.data.StrCuenta,
-                                    IntTipoCuenta: options.data.IntTipoCuenta,
-                                    StrEntidad: options.data.StrEntidad,
-                                    StrCiudadBanco: options.data.StrCiudadBanco,
-                                    StrCodigoBanco: options.data.StrCodigoBanco,
-                                    StrLineaNegocio: options.data.StrLineaNegocio,
-                                    IntTipoPersona: options.data.IntTipoPersona,
-                                    StrApellido2: options.data.StrApellido2,
-                                    StrNombre2: options.data.StrNombre2,
-                                    DatFechaIngreso: options.data.DatFechaIngreso,
-                                    StrCelular: options.data.StrCelular,
-                                    StrTelefono: options.data.StrTelefono,
-                                    StrFax: options.data.StrFax,
-                                    StrWeb: options.data.StrWeb,
-                                    IntDescuento: options.data.IntDescuento,
-                                    IntPorGenDocAux: options.data.IntPorGenDocAux,
-                                    StrCodPostal: options.data.StrCodPostal,
-                                    StrDireccion2: options.data.StrDireccion2,
-                                    IntTEstado: options.data.IntTEstado,
-                                    StrCausaRetiro: options.data.StrCausaRetiro,
-                                    DatFechaRetiro: options.data.DatFechaRetiro,
-                                    IntRegimen: options.data.IntRegimen,
-                                    IntResp05: options.data.IntResp05,
-                                    IntResp07: options.data.IntResp07,
-                                    IntResp09: options.data.IntResp09,
-                                    IntGranContribuyente: options.data.IntGranContribuyente,
-                                    IntAutoRetenedor: options.data.IntAutoRetenedor,
-                                    IntResp35: options.data.IntResp35,
-                                    IntRetenedorIca: options.data.IntRetenedorIca,
-                                    IntNoManejaBasesReteIva: options.data.IntNoManejaBasesReteIva,
-                                    IntNoManejaBases: options.data.IntNoManejaBases,
-                                    IntContratoEstabilidad: options.data.IntContratoEstabilidad,
-                                    StrActividadEco: options.data.StrActividadEco,
-                                    StrOtrosDatos: options.data.StrOtrosDatos,
-                                    StrParametro1: options.data.StrParametro1,
-                                    StrDato1: options.data.StrDato1
-                                };
-                                $rootScope.editarTercero(data, true);
+                                $rootScope.editarTercero(options.data, true);
                             }
                         }).removeClass("dx-button dx-button-normal dx-widget")
                     )
@@ -2243,2131 +2188,1063 @@ app.controller('GestionTercerosController', function GestionTercerosController($
             solo_ver = false;
         }
 
-        //Se agrega validacion para bloquear listas genericas y grids al ver 
-        if (solo_ver == true) {
 
-            //Consultar Contactos
-            function ConsultarContactos(parametro_filtro, limpia) {
+        //Consultar Contactos
+        function ConsultarContactos(parametro_filtro, limpia, solo_ver) {
 
-                //Grid Contactos
-                $("#gridContactos").dxDataGrid({
-                    dataSource: DevExpress.data.AspNet.createStore({
-                        key: 'IdSeguridad',
-                        loadUrl: sessionStorage.getItem("RutaServicios") + 'api/Contactos/ConsultarNew',
-                        insertUrl: sessionStorage.getItem("RutaServicios") + 'api/Contactos/Insertar?param_filtro=' + parametro_filtro,
-                        updateUrl: sessionStorage.getItem("RutaServicios") + 'api/Contactos/ActualizarNew',
-                        deleteUrl: sessionStorage.getItem("RutaServicios") + 'api/Contactos/Eliminar',
-                        onBeforeSend: function (method, ajaxOptions) {
+            //Grid Contactos
+            $("#gridContactos").dxDataGrid({
+                dataSource: DevExpress.data.AspNet.createStore({
+                    key: 'IdSeguridad',
+                    loadUrl: sessionStorage.getItem("RutaServicios") + 'api/Contactos/ConsultarNew',
+                    insertUrl: sessionStorage.getItem("RutaServicios") + 'api/Contactos/Insertar?param_filtro=' + parametro_filtro,
+                    updateUrl: sessionStorage.getItem("RutaServicios") + 'api/Contactos/ActualizarNew',
+                    deleteUrl: sessionStorage.getItem("RutaServicios") + 'api/Contactos/Eliminar',
+                    onBeforeSend: function (method, ajaxOptions) {
 
-                            ajaxOptions.data.filter = "['StrTercero','" + parametro_filtro + "']"
+                        ajaxOptions.data.filter = "['StrTercero','" + parametro_filtro + "']"
 
-                            ajaxOptions.headers = {
-                                'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-                            };
-                        }
-                    }),
-                    sorting: {
-                        mode: 'multiple',
+                        ajaxOptions.headers = {
+                            'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                        };
+                    }
+                }),
+                sorting: {
+                    mode: 'multiple',
+                },
+                keyboardNavigation: {
+                    enterKeyAction: 'startEdit',
+                    enterKeyDirection: 'row',
+                    editOnKeyPress: true,
+                },
+                editing: {
+                    mode: "row",
+                    startEditAction: 'dblClick',
+                    allowUpdating: !solo_ver,
+                    allowAdding: !solo_ver,
+                    allowDeleting: !solo_ver,
+                    useIcons: true,
+                    newRowPosition: 'last',
+                    "texts": {
+                        addRow: "Agregar una fila",
+                        cancelAllChanges: "Descartar cambios",
+                        cancelRowChanges: "Cancelar",
+                        confirmDeleteMessage: "¿Está seguro que quiere eliminar este registro?",
+                        deleteRow: "Eliminar",
+                        editRow: "Editar",
+                        saveAllChanges: "Salvar cambios",
+                        saveRowChanges: "Salvar",
+                        undeleteRow: "Recuperar",
+                        validationCancelChanges: "Cancelar cambios"
                     },
-                    keyboardNavigation: {
-                        enterKeyAction: 'startEdit',
-                        enterKeyDirection: 'row',
-                        editOnKeyPress: true,
-                    },
-                    editing: {
-                        mode: "row",
-                        startEditAction: 'dblClick',
-                        allowUpdating: false,
-                        allowAdding: false,
-                        allowDeleting: false,
-                        useIcons: true,
-                        newRowPosition: 'last',
-                        "texts": {
-                            addRow: "Agregar una fila",
-                            cancelAllChanges: "Descartar cambios",
-                            cancelRowChanges: "Cancelar",
-                            confirmDeleteMessage: "¿Está seguro que quiere eliminar este registro?",
-                            deleteRow: "Eliminar",
-                            editRow: "Editar",
-                            saveAllChanges: "Salvar cambios",
-                            saveRowChanges: "Salvar",
-                            undeleteRow: "Recuperar",
-                            validationCancelChanges: "Cancelar cambios"
-                        },
-                    },
-                    rowAlternationEnabled: true,
-                    showRowLines: true,
-                    showColumnLines: true,
-                    showBorders: true,
-                    focusedRowEnabled: true,
-                    key: ["IdSeguridad"],
-                    filterRow: {
-                        visible: true,
-                        //applyFilter: "auto"
-                    },
-                    headerFilter: {
-                        visible: true
-                    },
+                },
+                rowAlternationEnabled: true,
+                showRowLines: true,
+                showColumnLines: true,
+                showBorders: true,
+                focusedRowEnabled: true,
+                key: ["IdSeguridad"],
+                filterRow: {
+                    visible: true,
+                    //applyFilter: "auto"
+                },
+                headerFilter: {
+                    visible: true
+                },
 
-                    // Insertar
-                    onRowInserting: function (e) {
-                        $("#gridContactos").dxDataGrid({ focusedRowKey: "" });
-                        DevExpress.ui.notify("Registro guardado", 'success', 3000);
-                    },
+                // Insertar
+                onRowInserting: function (e) {
+                    $("#gridContactos").dxDataGrid({ focusedRowKey: "" });
+                    DevExpress.ui.notify("Registro guardado", 'success', 3000);
+                },
 
-                    //Actualizar
-                    onRowUpdating: function (e) {
-                        DevExpress.ui.notify("Registro actualizado", 'success', 3000);
-                    },
+                //Actualizar
+                onRowUpdating: function (e) {
+                    DevExpress.ui.notify("Registro actualizado", 'success', 3000);
+                },
 
-                    //Eliminar
-                    onRowRemoved: function (e) {
-                        DevExpress.ui.notify("Registro eliminado con éxito", 'success', 3000);
-                    },
-                    onEditorPreparing(e) {
+                //Eliminar
+                onRowRemoved: function (e) {
+                    DevExpress.ui.notify("Registro eliminado con éxito", 'success', 3000);
+                },
+                onEditorPreparing(e) {
 
-                        if (e.parentType === 'dataRow' && e.dataField === "StrIdContacto") {
-                            $('#gridContactos').dxDataGrid('instance').columnOption('StrIdContacto', 'validationRules', [{ type: 'required', message: 'Contacto es requerido.' }]);
-                        }
+                    if (e.parentType === 'dataRow' && e.dataField === "StrIdContacto") {
+                        $('#gridContactos').dxDataGrid('instance').columnOption('StrIdContacto', 'validationRules', [{ type: 'required', message: 'Contacto es requerido.' }]);
+                    }
 
-                        if (e.parentType === 'dataRow' && e.dataField === "StrMail") {
-                            $('#gridContactos').dxDataGrid('instance').columnOption('StrMail', 'validationRules', [{ type: 'required', message: 'Email es requerido.' }]);
-                        }
+                    if (e.parentType === 'dataRow' && e.dataField === "StrMail") {
+                        $('#gridContactos').dxDataGrid('instance').columnOption('StrMail', 'validationRules', [{ type: 'required', message: 'Email es requerido.' }]);
+                    }
 
-                        //if (e.parentType === 'dataRow' && e.dataField === "IntPerfil") {
-                        //    $('#gridContactos').dxDataGrid('instance').columnOption('IntPerfil', 'validationRules', [{ type: 'required', message: 'Perfil es requerido.' }]);
-                        //}
+                    //if (e.parentType === 'dataRow' && e.dataField === "IntPerfil") {
+                    //    $('#gridContactos').dxDataGrid('instance').columnOption('IntPerfil', 'validationRules', [{ type: 'required', message: 'Perfil es requerido.' }]);
+                    //}
 
-                    },
-                    onToolbarPreparing: function (e) {
-                        var dataGrid = e.component;
+                },
+                onToolbarPreparing: function (e) {
+                    var dataGrid = e.component;
 
-                        e.toolbarOptions.items.unshift({
-                            location: "after",
-                            widget: "dxButton",
-                            options: {
-                                icon: "refresh", elementAttr: { title: "Actualizar" },
-                                onClick: function () {
-                                    $("#gridContactos").dxDataGrid("instance").refresh();
-                                }
-                            }
-                        })
-                    },
-                    selection: {
-                        mode: 'single',
-                    },
-                    onContentReady: function (e) {
-                        if (!limpia) {
-                            var data = $("#gridContactos").dxDataGrid("instance").getDataSource()._items;
-                            if (data.length > 0) {
-                                ConsultarContactosCargo(data[0].StrTercero, data[0].StrIdContacto)
-                                ConsultarContactosReferencia(data[0].StrTercero, data[0].StrIdContacto)
-                            } else {
-                                $("#gridContactosCargo").dxDataGrid("instance").refresh();
-                                $("#gridContactosReferencia").dxDataGrid("instance").refresh();
+                    e.toolbarOptions.items.unshift({
+                        location: "after",
+                        widget: "dxButton",
+                        options: {
+                            icon: "refresh", elementAttr: { title: "Actualizar" },
+                            onClick: function () {
+                                $("#gridContactos").dxDataGrid("instance").refresh();
                             }
                         }
-                    },
-                    onSelectionChanged: function (e) {
-                        var data = e.selectedRowsData[0];
-                        if (data) {
-                            ConsultarContactosCargo(data.StrTercero, data.StrIdContacto)
-                            ConsultarContactosReferencia(data.StrTercero, data.StrIdContacto)
-                        }
-                    },
-                    columns: [
-                        {
-                            caption: 'Contacto',
-                            dataField: 'StrIdContacto',
-                            dataType: 'string',
-                            validationRules: [
-                                {
-                                    type: 'required',
-                                    message: 'Este campo es requerido',
-                                },
-                                {
-                                    type: "stringLength",
-                                    max: 50,
-                                    message: "Contacto no puede ser mayor a 50 caracteres."
-                                }
-                            ],
-                        },
-                        {
-                            caption: 'Apellidos',
-                            dataField: 'StrApellidos',
-                            dataType: 'string',
-                            validationRules: [
-                                {
-                                    type: "stringLength",
-                                    max: 100,
-                                    message: "Apellidos no puede ser mayor a 100 caracteres."
-                                }
-                            ],
-                        },
-                        {
-                            caption: 'Nombres',
-                            dataField: 'StrNombres',
-                            dataType: 'string',
-                            validationRules: [
-                                {
-                                    type: "stringLength",
-                                    max: 100,
-                                    message: "Nombres no puede ser mayor a 100 caracteres."
-                                }
-                            ],
-                        },
-                        {
-                            caption: 'Fecha Nac',
-                            dataField: 'DatFechaNac',
-                            dataType: 'datetime'
-                        },
-                        {
-                            caption: 'Cargo',
-                            dataField: 'StrCargo',
-                            dataType: 'string',
-                            validationRules: [
-                                {
-                                    type: "stringLength",
-                                    max: 50,
-                                    message: "Cargo no puede ser mayor a 50 caracteres."
-                                }
-                            ],
-                            visible: false
-                        },
-                        {
-                            caption: 'Profesion',
-                            dataField: 'StrProfesion',
-                            dataType: 'string',
-                            setCellValue(rowData, value) {
-                                rowData.StrProfesion = value;
-                            },
-                            lookup: {
-                                dataSource: DevExpress.data.AspNet.createStore({
-                                    key: 'IntIdProfesion',
-                                    loadUrl: `${sessionStorage.getItem("RutaServicios")}api/Profesiones/ConsultarNew`,
-                                    onBeforeSend(method, ajaxOptions) {
-                                        ajaxOptions.headers = {
-                                            'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-                                        };
-                                    },
-                                }),
-                                valueExpr: 'IntIdProfesion',
-                                displayExpr: 'Strnombre',
-                                searchExpr: ['IntIdProfesion', 'Strnombre']
-                            },
-                            validationRules: [
-                                {
-                                    type: "stringLength",
-                                    max: 50,
-                                    message: "Profesion no puede ser mayor a 50 caracteres."
-                                }
-                            ],
-
-                        },
-                        {
-                            caption: 'Parentesco',
-                            dataField: 'StrParentesco',
-                            dataType: 'string',
-                            setCellValue(rowData, value) {
-                                rowData.StrParentesco = value;
-                            },
-                            lookup: {
-                                dataSource: DevExpress.data.AspNet.createStore({
-                                    key: 'StrIdParentesco',
-                                    loadUrl: `${sessionStorage.getItem("RutaServicios")}api/Parentesco/ConsultarNew`,
-                                    onBeforeSend(method, ajaxOptions) {
-                                        ajaxOptions.headers = {
-                                            'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-                                        };
-                                    },
-                                }),
-                                valueExpr: 'StrIdParentesco',
-                                displayExpr: 'StrDescripcion',
-                                searchExpr: ['StrIdParentesco', 'StrDescripcion']
-                            },
-                            validationRules: [
-                                {
-                                    type: "stringLength",
-                                    max: 50,
-                                    message: "Parentesco no puede ser mayor a 50 caracteres."
-                                }
-                            ],
-
-                        },
-                        {
-                            caption: 'Direccion',
-                            dataField: 'StrDireccion',
-                            dataType: 'string',
-                            validationRules: [
-                                {
-                                    type: "stringLength",
-                                    max: 80,
-                                    message: "Dirección no puede ser mayor a 80 caracteres."
-                                }
-                            ],
-                        },
-                        {
-                            caption: 'Ciudad',
-                            dataField: 'StrCiudad',
-                            dataType: 'string',
-                            validationRules: [
-                                {
-                                    type: "stringLength",
-                                    max: 50,
-                                    message: "Ciudad no puede ser mayor a 50 caracteres."
-                                }
-                            ],
-                        },
-                        {
-                            caption: 'Teléfono',
-                            dataField: 'StrTelefono',
-                            dataType: 'string',
-                            validationRules: [
-                                {
-                                    type: "stringLength",
-                                    max: 50,
-                                    message: "Teléfono no puede ser mayor a 50 caracteres."
-                                }
-                            ],
-                        },
-                        {
-                            caption: 'Celular',
-                            dataField: 'StrCelular',
-                            dataType: 'string',
-                            validationRules: [
-                                {
-                                    type: "stringLength",
-                                    max: 50,
-                                    message: "Celular no puede ser mayor a 50 caracteres."
-                                }
-                            ],
-                        },
-                        {
-                            caption: 'Mail',
-                            dataField: 'StrMail',
-                            dataType: 'string',
-                            validationRules: [
-                                {
-                                    type: "stringLength",
-                                    max: 200,
-                                    message: "Emial no puede ser mayor a 200 caracteres."
-                                }
-                            ],
-                        },
-                        {
-                            caption: 'Perfil',
-                            dataField: 'IntPerfil',
-                            dataType: 'number'
-                        }
-                    ]
-                });
-
-            }
-
-            //Consutlar Cargos de contactos
-            function ConsultarContactosCargo(parametro_filtro, parametro_filtro2) {
-
-                //Grid Contactos
-                $("#gridContactosCargo").dxDataGrid({
-                    dataSource: DevExpress.data.AspNet.createStore({
-                        key: 'IdSeguridad',
-                        loadUrl: sessionStorage.getItem("RutaServicios") + 'api/ContactosCargo/ConsultarNew',
-                        insertUrl: sessionStorage.getItem("RutaServicios") + 'api/ContactosCargo/Insertar?param_filtro=' + parametro_filtro + '&param_filtro2=' + parametro_filtro2,
-                        updateUrl: sessionStorage.getItem("RutaServicios") + 'api/ContactosCargo/ActualizarNew',
-                        deleteUrl: sessionStorage.getItem("RutaServicios") + 'api/ContactosCargo/Eliminar',
-                        onBeforeSend: function (method, ajaxOptions) {
-
-                            ajaxOptions.data.filter = "['StrTercero','" + parametro_filtro + "']"
-
-                            ajaxOptions.data.filter = "['StrContacto','" + parametro_filtro2 + "']"
-
-                            ajaxOptions.headers = {
-                                'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-                            };
-                        }
-                    }),
-                    sorting: {
-                        mode: 'multiple',
-                    },
-                    keyboardNavigation: {
-                        enterKeyAction: 'startEdit',
-                        enterKeyDirection: 'row',
-                        editOnKeyPress: true,
-                    },
-                    editing: {
-                        mode: "row",
-                        startEditAction: 'dblClick',
-                        allowUpdating: false,
-                        allowAdding: false,
-                        allowDeleting: false,
-                        useIcons: true,
-                        newRowPosition: 'last',
-                        "texts": {
-                            addRow: "Agregar una fila",
-                            cancelAllChanges: "Descartar cambios",
-                            cancelRowChanges: "Cancelar",
-                            confirmDeleteMessage: "¿Está seguro que quiere eliminar este registro?",
-                            deleteRow: "Eliminar",
-                            editRow: "Editar",
-                            saveAllChanges: "Salvar cambios",
-                            saveRowChanges: "Salvar",
-                            undeleteRow: "Recuperar",
-                            validationCancelChanges: "Cancelar cambios"
-                        },
-                    },
-                    rowAlternationEnabled: true,
-                    showRowLines: true,
-                    showColumnLines: true,
-                    showBorders: true,
-                    focusedRowEnabled: true,
-                    key: ["IdSeguridad"],
-                    filterRow: {
-                        visible: true,
-                        //applyFilter: "auto"
-                    },
-                    headerFilter: {
-                        visible: true
-                    },
-
-                    // Insertar
-                    onRowInserting: function (e) {
-                        $("#gridContactosCargo").dxDataGrid({ focusedRowKey: "" });
-                        DevExpress.ui.notify("Registro guardado", 'success', 3000);
-                    },
-
-                    //Actualizar
-                    onRowUpdating: function (e) {
-                        DevExpress.ui.notify("Registro actualizado", 'success', 3000);
-                    },
-
-                    //Eliminar
-                    onRowRemoved: function (e) {
-                        DevExpress.ui.notify("Registro eliminado con éxito", 'success', 3000);
-                    },
-
-                    onToolbarPreparing: function (e) {
-                        var dataGrid = e.component;
-
-                        e.toolbarOptions.items.unshift({
-                            location: "after",
-                            widget: "dxButton",
-                            options: {
-                                icon: "refresh", elementAttr: { title: "Actualizar" },
-                                onClick: function () {
-                                    $("#gridContactosCargo").dxDataGrid("instance").refresh();
-                                }
-                            }
-                        })
-                    },
-                    columns: [
-                        {
-                            caption: 'Cargo',
-                            dataField: 'StrCargo',
-                            dataType: 'string',
-                            setCellValue(rowData, value) {
-                                rowData.StrCargo = value;
-                            },
-                            lookup: {
-                                dataSource: DevExpress.data.AspNet.createStore({
-                                    key: 'StrIdCargo',
-                                    loadUrl: `${sessionStorage.getItem("RutaServicios")}api/Cargos/ConsultarNew?valida_permiso=false`,
-                                    onBeforeSend(method, ajaxOptions) {
-                                        ajaxOptions.headers = {
-                                            'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-                                        };
-                                    },
-                                }),
-                                valueExpr: 'StrIdCargo',
-                                displayExpr: 'StrNombre',
-                                searchExpr: ['StrIdCargo', 'StrNombre']
-                            },
-                            validationRules: [
-                                {
-                                    type: "stringLength",
-                                    max: 50,
-                                    message: "Cargo no puede ser mayor a 50 caracteres."
-                                }
-                            ],
-
-                        }
-                    ]
-                });
-
-            }
-
-            //Consutlar referencias de contactos
-            function ConsultarContactosReferencia(parametro_filtro, parametro_filtro2) {
-
-                //Grid Contactos
-                $("#gridContactosReferencia").dxDataGrid({
-                    dataSource: DevExpress.data.AspNet.createStore({
-                        key: 'IdSeguridad',
-                        loadUrl: sessionStorage.getItem("RutaServicios") + 'api/ContactosReferencia/ConsultarNew',
-                        insertUrl: sessionStorage.getItem("RutaServicios") + 'api/ContactosReferencia/Insertar?param_filtro1=' + parametro_filtro + '&param_filtro2=' + parametro_filtro2,
-                        updateUrl: sessionStorage.getItem("RutaServicios") + 'api/ContactosReferencia/ActualizarNew',
-                        deleteUrl: sessionStorage.getItem("RutaServicios") + 'api/ContactosReferencia/Eliminar',
-                        onBeforeSend: function (method, ajaxOptions) {
-
-                            ajaxOptions.data.filter = "['StrTercero','" + parametro_filtro + "']"
-
-                            ajaxOptions.data.filter = "['StrContacto','" + parametro_filtro2 + "']"
-
-                            ajaxOptions.headers = {
-                                'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-                            };
-                        }
-                    }),
-                    sorting: {
-                        mode: 'multiple',
-                    },
-                    keyboardNavigation: {
-                        enterKeyAction: 'startEdit',
-                        enterKeyDirection: 'row',
-                        editOnKeyPress: true,
-                    },
-                    editing: {
-                        mode: "row",
-                        startEditAction: 'dblClick',
-                        allowUpdating: false,
-                        allowAdding: false,
-                        allowDeleting: false,
-                        useIcons: true,
-                        newRowPosition: 'last',
-                        "texts": {
-                            addRow: "Agregar una fila",
-                            cancelAllChanges: "Descartar cambios",
-                            cancelRowChanges: "Cancelar",
-                            confirmDeleteMessage: "¿Está seguro que quiere eliminar este registro?",
-                            deleteRow: "Eliminar",
-                            editRow: "Editar",
-                            saveAllChanges: "Salvar cambios",
-                            saveRowChanges: "Salvar",
-                            undeleteRow: "Recuperar",
-                            validationCancelChanges: "Cancelar cambios"
-                        },
-                    },
-                    rowAlternationEnabled: true,
-                    showRowLines: true,
-                    showColumnLines: true,
-                    showBorders: true,
-                    focusedRowEnabled: true,
-                    key: ["IdSeguridad"],
-                    filterRow: {
-                        visible: true,
-                        //applyFilter: "auto"
-                    },
-                    headerFilter: {
-                        visible: true
-                    },
-
-                    // Insertar
-                    onRowInserting: function (e) {
-                        $("#gridContactosReferencia").dxDataGrid({ focusedRowKey: "" });
-                        DevExpress.ui.notify("Registro guardado", 'success', 3000);
-                    },
-
-                    //Actualizar
-                    onRowUpdating: function (e) {
-                        DevExpress.ui.notify("Registro actualizado", 'success', 3000);
-                    },
-
-                    //Eliminar
-                    onRowRemoved: function (e) {
-                        DevExpress.ui.notify("Registro eliminado con éxito", 'success', 3000);
-                    },
-                    onEditorPreparing(e) {
-
-                        if (e.parentType === 'dataRow' && e.dataField === "IntChequeo2") {
-                            $('#gridContactosReferencia').dxDataGrid('instance').columnOption('IntChequeo2', 'validationRules', [{ type: 'required', message: 'Perfil es requerido.' }]);
-                        }
-
-                    },
-
-                    onToolbarPreparing: function (e) {
-                        var dataGrid = e.component;
-
-                        e.toolbarOptions.items.unshift({
-                            location: "after",
-                            widget: "dxButton",
-                            options: {
-                                icon: "refresh", elementAttr: { title: "Actualizar" },
-                                onClick: function () {
-                                    $("#gridContactosReferencia").dxDataGrid("instance").refresh();
-                                }
-                            }
-                        })
-                    },
-                    columns: [
-                        {
-                            caption: 'Referencias',
-                            dataField: 'StrReferencia',
-                            dataType: 'string',
-                            setCellValue(rowData, value) {
-                                rowData.StrReferencia = value;
-                            },
-                            lookup: {
-                                dataSource: DevExpress.data.AspNet.createStore({
-                                    key: 'StrIdReferencia',
-                                    loadUrl: `${sessionStorage.getItem("RutaServicios")}api/Referencias/ObtenerLista`,
-                                    onBeforeSend(method, ajaxOptions) {
-                                        ajaxOptions.headers = {
-                                            'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-                                        };
-                                    },
-                                }),
-                                valueExpr: 'StrIdReferencia',
-                                displayExpr: 'StrDescripcion',
-                                searchExpr: ['StrIdReferencia', 'StrDescripcion']
-                            },
-                            validationRules: [
-                                {
-                                    type: 'required',
-                                    message: 'Referencia requerida.'
-                                },
-                                {
-                                    type: "stringLength",
-                                    max: 50,
-                                    message: "Referencia no puede ser mayor a 50 caracteres."
-                                }
-                            ]
-                        },
-                        {
-                            caption: 'Cap',
-                            dataField: 'IntChequeo1',
-                            dataType: 'number'
-                        },
-                        {
-                            caption: 'Fecha C',
-                            dataField: 'DatFecha1',
-                            dataType: 'datetime'
-                        },
-                        {
-                            caption: 'Fecha',
-                            dataField: 'DatFecha2',
-                            dataType: 'datetime'
-                        },
-                        {
-                            caption: 'Perfil',
-                            dataField: 'IntChequeo2',
-                            dataType: 'number',
-                            lookup: {
-                                dataSource: listaPerfiles,
-                                valueExpr: 'ID',
-                                displayExpr: 'Descripcion'
-                            }
-                        },
-                    ]
-                });
-
-            }
-
-            //Consultar Vinculados
-            function consultarVinculados(parametro_filtro) {
-
-                //Grid usuarios caja
-                $("#gridTercerosVinculados").dxDataGrid({
-                    dataSource: DevExpress.data.AspNet.createStore({
-                        key: 'IdSeguridad',
-                        loadUrl: sessionStorage.getItem("RutaServicios") + 'api/Vinculados/ConsultarNew',
-                        insertUrl: sessionStorage.getItem("RutaServicios") + 'api/Vinculados/Insertar?param_filtro=' + parametro_filtro,
-                        updateUrl: sessionStorage.getItem("RutaServicios") + 'api/Vinculados/ActualizarNew',
-                        deleteUrl: sessionStorage.getItem("RutaServicios") + 'api/Vinculados/Eliminar',
-                        onBeforeSend: function (method, ajaxOptions) {
-
-                            ajaxOptions.data.filter = "['StrTercero','" + parametro_filtro + "']"
-
-                            ajaxOptions.headers = {
-                                'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-                            };
-                        }
-                    }),
-                    sorting: {
-                        mode: 'multiple',
-                    },
-                    scrolling: {
-                        mode: 'Standard',
-                        showScrollbar: 'onHover'
-                    },
-                    keyboardNavigation: {
-                        enterKeyAction: 'startEdit',
-                        enterKeyDirection: 'row',
-                        editOnKeyPress: true,
-                    },
-                    editing: {
-                        mode: "row",
-                        startEditAction: 'dblClick',
-                        allowUpdating: false,
-                        allowAdding: false,
-                        allowDeleting: false,
-                        useIcons: true,
-                        newRowPosition: 'last',
-                        "texts": {
-                            addRow: "Agregar una fila",
-                            cancelAllChanges: "Descartar cambios",
-                            cancelRowChanges: "Cancelar",
-                            confirmDeleteMessage: "¿Está seguro que quiere eliminar este registro?",
-                            deleteRow: "Eliminar",
-                            editRow: "Editar",
-                            saveAllChanges: "Salvar cambios",
-                            saveRowChanges: "Salvar",
-                            undeleteRow: "Recuperar",
-                            validationCancelChanges: "Cancelar cambios"
-                        },
-                    },
-                    rowAlternationEnabled: true,
-                    showRowLines: true,
-                    showColumnLines: true,
-                    showBorders: true,
-                    focusedRowEnabled: true,
-                    key: ["IdSeguridad"],
-                    filterRow: {
-                        visible: true,
-                        //applyFilter: "auto"
-                    },
-                    headerFilter: {
-                        visible: true
-                    },
-
-                    // Insertar
-                    onRowInserting: function (e) {
-                        $("#gridTercerosVinculados").dxDataGrid({ focusedRowKey: "" });
-                        DevExpress.ui.notify("Registro guardado", 'success', 3000);
-
-                        if (e.data.IntEstado != true) {
-                            e.data.IntEstado = 0;
+                    })
+                },
+                selection: {
+                    mode: 'single',
+                },
+                onContentReady: function (e) {
+                    if (!limpia) {
+                        var data = $("#gridContactos").dxDataGrid("instance").getDataSource()._items;
+                        if (data.length > 0) {
+                            ConsultarContactosCargo(data[0].StrTercero, data[0].StrIdContacto, solo_ver)
+                            ConsultarContactosReferencia(data[0].StrTercero, data[0].StrIdContacto, solo_ver)
                         } else {
-                            e.data.IntEstado = 1;
+                            $("#gridContactosCargo").dxDataGrid("instance").refresh();
+                            $("#gridContactosReferencia").dxDataGrid("instance").refresh();
                         }
-                    },
-
-                    //Actualizar
-                    onRowUpdating: function (e) {
-                        DevExpress.ui.notify("Registro actualizado", 'success', 3000);
-                        if (e.newData.IntEstado != undefined) {
-                            if (e.newData.IntEstado != true) {
-                                e.newData.IntEstado = 0;
-                            } else {
-                                e.newData.IntEstado = 1;
+                    }
+                },
+                onSelectionChanged: function (e) {
+                    var data = e.selectedRowsData[0];
+                    if (data) {
+                        ConsultarContactosCargo(data.StrTercero, data.StrIdContacto, solo_ver)
+                        ConsultarContactosReferencia(data.StrTercero, data.StrIdContacto, solo_ver)
+                    }
+                },
+                columns: [
+                    {
+                        caption: 'Contacto',
+                        dataField: 'StrIdContacto',
+                        dataType: 'string',
+                        validationRules: [
+                            {
+                                type: 'required',
+                                message: 'Este campo es requerido',
+                            },
+                            {
+                                type: "stringLength",
+                                max: 50,
+                                message: "Contacto no puede ser mayor a 50 caracteres."
                             }
-                        }
+                        ],
                     },
-
-                    //Eliminar
-                    onRowRemoved: function (e) {
-                        DevExpress.ui.notify("Registro eliminado con éxito", 'success', 3000);
-                        var rows = $('#gridTercerosVinculados').dxDataGrid('instance').getVisibleRows();
-                        if (rows.length == 0) {
-                            $('#gridTercerosVinculados').dxDataGrid('instance').addRow();
-                        }
-                    },
-
-                    onInitNewRow: function (e) {
-                        var rows = $('#gridTercerosVinculados').dxDataGrid('instance').getVisibleRows();
-                        if (rows.length == 0) {
-                            e.data = {
-                                IntIdVinculado: 0,
-                                StrNombre: "Dependencia",
-                                StrBodega: "0",
-                                StrZona: "0",
-                                StrSector: txt_hgi_Sector,
-                                StrBarrio: txt_hgi_Barrio,
-                                StrVendedor: txt_hgi_Vendedor,
-                                IntTipoTercero: Datos_Tercero_TipoTercero,
-                                IntEstado: true
+                    {
+                        caption: 'Apellidos',
+                        dataField: 'StrApellidos',
+                        dataType: 'string',
+                        validationRules: [
+                            {
+                                type: "stringLength",
+                                max: 100,
+                                message: "Apellidos no puede ser mayor a 100 caracteres."
                             }
-
-                            setTimeout(function () {
-                                $('#gridTercerosVinculados').dxDataGrid('instance').saveEditData()
-                            }, 200);
-                        }
+                        ],
                     },
-
-                    onToolbarPreparing: function (e) {
-                        var dataGrid = e.component;
-
-                        e.toolbarOptions.items.unshift({
-                            location: "after",
-                            widget: "dxButton",
-                            options: {
-                                icon: "refresh", elementAttr: { title: "Actualizar" },
-                                onClick: function () {
-                                    $("#gridTercerosVinculados").dxDataGrid("instance").refresh();
-                                }
+                    {
+                        caption: 'Nombres',
+                        dataField: 'StrNombres',
+                        dataType: 'string',
+                        validationRules: [
+                            {
+                                type: "stringLength",
+                                max: 100,
+                                message: "Nombres no puede ser mayor a 100 caracteres."
                             }
-                        })
+                        ],
                     },
-                    columns: [
-                        {
-                            caption: 'StrTercero',
-                            dataField: 'StrTercero',
-                            visible: false
+                    {
+                        caption: 'Fecha Nac',
+                        dataField: 'DatFechaNac',
+                        dataType: 'datetime'
+                    },
+                    {
+                        caption: 'Cargo',
+                        dataField: 'StrCargo',
+                        dataType: 'string',
+                        validationRules: [
+                            {
+                                type: "stringLength",
+                                max: 50,
+                                message: "Cargo no puede ser mayor a 50 caracteres."
+                            }
+                        ],
+                        visible: false
+                    },
+                    {
+                        caption: 'Profesion',
+                        dataField: 'StrProfesion',
+                        dataType: 'string',
+                        setCellValue(rowData, value) {
+                            rowData.StrProfesion = value;
                         },
-                        {
-                            caption: 'Codigo',
-                            dataField: 'IntIdVinculado',
-                            width: 80,
-                            validationRules: [
-                                {
-                                    type: 'required',
-                                    message: 'Este campo es requerido.',
+                        lookup: {
+                            dataSource: DevExpress.data.AspNet.createStore({
+                                key: 'IntIdProfesion',
+                                loadUrl: `${sessionStorage.getItem("RutaServicios")}api/Profesiones/ConsultarNew`,
+                                onBeforeSend(method, ajaxOptions) {
+                                    ajaxOptions.headers = {
+                                        'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                    };
                                 },
-                                {
-                                    type: "stringLength",
-                                    max: 50,
-                                    min: 1,
-                                    message: "El codigo no puede tener mas de 50 caracteres."
-                                }
-                            ],
+                            }),
+                            valueExpr: 'IntIdProfesion',
+                            displayExpr: 'Strnombre',
+                            searchExpr: ['IntIdProfesion', 'Strnombre']
                         },
-                        {
-                            caption: 'Descripcion',
-                            dataField: 'StrNombre',
-                            width: 100,
-                            validationRules: [
-                                {
-                                    type: "stringLength",
-                                    max: 150,
-                                    min: 0,
-                                    message: "La descripcion no puede tener mas de 150 caracteres."
-                                }
-                            ],
-                        },
-                        {
-                            caption: 'Direccion',
-                            dataField: 'StrDireccion',
-                            width: 100,
-                            validationRules: [
-                                {
-                                    type: "stringLength",
-                                    max: 80,
-                                    min: 0,
-                                    message: "La direccion no puede tener mas de 80 caracteres."
-                                }
-                            ],
-                        },
-                        {
-                            caption: 'Correo',
-                            dataField: 'StrMail',
-                            width: 80,
-                            validationRules: [
-                                {
-                                    type: "stringLength",
-                                    max: 50,
-                                    min: 0,
-                                    message: "El correo no puede tener mas de 50 caracteres."
-                                }
-                            ],
-                        },
-                        {
-                            caption: 'Contacto',
-                            dataField: 'StrContacto',
-                            width: 100,
-                            validationRules: [
-                                {
-                                    type: "stringLength",
-                                    max: 50,
-                                    min: 0,
-                                    message: "El correo no puede tener mas de 50 caracteres."
-                                }
-                            ],
-                        },
-                        {
-                            caption: 'Telefono',
-                            dataField: 'StrTelefono',
-                            width: 100,
-                            validationRules: [
-                                {
-                                    type: "stringLength",
-                                    max: 50,
-                                    min: 0,
-                                    message: "El telefono no puede tener mas de 50 caracteres."
-                                }
-                            ],
-                        },
-                        {
-                            caption: 'Bodega',
-                            dataField: 'StrBodega',
-                            width: 80,
-                            lookup: {
-                                dataSource: DevExpress.data.AspNet.createStore({
-                                    key: 'IntIdBodega',
-                                    loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Bodegas/ObtenerListaNew',
+                        validationRules: [
+                            {
+                                type: "stringLength",
+                                max: 50,
+                                message: "Profesion no puede ser mayor a 50 caracteres."
+                            }
+                        ],
 
-                                    onBeforeSend(method, ajaxOptions) {
-
-                                        ajaxOptions.headers = {
-                                            'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-                                        };
-                                    },
-                                }),
-                                valueExpr: 'IntIdBodega',
-                                displayExpr: 'StrBodega',
-                                searchExpr: ['IntIdBodega', 'StrBodega']
-                            },
-                            validationRules: [
-                                {
-                                    type: 'required',
-                                    message: 'Este campo es requerido.',
+                    },
+                    {
+                        caption: 'Parentesco',
+                        dataField: 'StrParentesco',
+                        dataType: 'string',
+                        setCellValue(rowData, value) {
+                            rowData.StrParentesco = value;
+                        },
+                        lookup: {
+                            dataSource: DevExpress.data.AspNet.createStore({
+                                key: 'StrIdParentesco',
+                                loadUrl: `${sessionStorage.getItem("RutaServicios")}api/Parentesco/ConsultarNew`,
+                                onBeforeSend(method, ajaxOptions) {
+                                    ajaxOptions.headers = {
+                                        'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                    };
                                 },
-                                {
-                                    type: "stringLength",
-                                    max: 50,
-                                    min: 1,
-                                    message: "La bodega no puede tener mas de 50 caracteres."
-                                }
-                            ],
+                            }),
+                            valueExpr: 'StrIdParentesco',
+                            displayExpr: 'StrDescripcion',
+                            searchExpr: ['StrIdParentesco', 'StrDescripcion']
                         },
-                        {
-                            caption: 'Ciudad',
-                            dataField: 'StrZona',
-                            width: 80,
-                            lookup: {
-                                dataSource: DevExpress.data.AspNet.createStore({
-                                    key: 'StrIdZona',
-                                    loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Zonas/ConsultarNew',
-
-                                    onBeforeSend(method, ajaxOptions) {
-
-                                        ajaxOptions.headers = {
-                                            'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-                                        };
-                                    },
-                                }),
-                                valueExpr: 'StrIdZona',
-                                displayExpr: 'StrDescripcion',
-                                searchExpr: ['StrIdZona', 'StrDescripcion']
-                            },
-                            validationRules: [
-                                {
-                                    type: "stringLength",
-                                    max: 50,
-                                    min: 0,
-                                    message: "La zona no puede tener mas de 50 caracteres."
-                                }
-                            ],
-                        },
-                        {
-                            caption: 'Sector',
-                            dataField: 'StrSector',
-                            width: 80,
-                            lookup: {
-                                dataSource: DevExpress.data.AspNet.createStore({
-                                    key: 'StrIdSector',
-                                    loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Sectores/ConsultarNew',
-
-                                    onBeforeSend(method, ajaxOptions) {
-
-                                        ajaxOptions.headers = {
-                                            'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-                                        };
-                                    },
-                                }),
-                                valueExpr: 'StrIdSector',
-                                displayExpr: 'StrDescripcion',
-                                searchExpr: ['StrIdSector', 'StrDescripcion']
-                            },
-                            validationRules: [
-                                {
-                                    type: "stringLength",
-                                    max: 50,
-                                    min: 0,
-                                    message: "El sector no puede tener mas de 50 caracteres."
-                                }
-                            ],
-                        },
-                        {
-                            caption: 'Barrio',
-                            dataField: 'StrBarrio',
-                            width: 80,
-                            lookup: {
-                                dataSource: DevExpress.data.AspNet.createStore({
-                                    key: 'StrIdBarrio',
-                                    loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Barrios/ConsultarNew',
-
-                                    onBeforeSend(method, ajaxOptions) {
-
-                                        ajaxOptions.headers = {
-                                            'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-                                        };
-                                    },
-                                }),
-                                valueExpr: 'StrIdBarrio',
-                                displayExpr: 'StrDescripcion',
-                                searchExpr: ['StrIdBarrio', 'StrDescripcion']
-                            },
-                            validationRules: [
-                                {
-                                    type: "stringLength",
-                                    max: 50,
-                                    min: 0,
-                                    message: "El barrio no puede tener mas de 50 caracteres."
-                                }
-                            ],
-                        },
-                        {
-                            caption: 'Vendedor',
-                            dataField: 'StrVendedor',
-                            width: 100,
-                            lookup: {
-                                dataSource: DevExpress.data.AspNet.createStore({
-                                    key: 'StrIdVendedor',
-                                    loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Vendedores/ObtenerLista',
-
-                                    onBeforeSend(method, ajaxOptions) {
-
-                                        ajaxOptions.headers = {
-                                            'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-                                        };
-                                    },
-                                }),
-                                valueExpr: 'StrIdVendedor',
-                                displayExpr: 'StrNombre',
-                                searchExpr: ['StrIdVendedor', 'StrNombre']
-                            },
-                            validationRules: [
-                                {
-                                    type: "stringLength",
-                                    max: 50,
-                                    min: 0,
-                                    message: "El vendedor no puede tener mas de 50 caracteres."
-                                }
-                            ],
-                        },
-                        {
-                            caption: 'Ean',
-                            dataField: 'StrEan',
-                            width: 60,
-                            validationRules: [
-                                {
-                                    type: "stringLength",
-                                    max: 50,
-                                    min: 0,
-                                    message: "El Ean no puede tener mas de 50 caracteres."
-                                }
-                            ],
-                        },
-                        {
-                            caption: 'Cupo',
-                            dataField: 'IntCupo',
-                            width: 80,
-                            format: {
-                                type: "fixedPoint",
-                                precision: ptro_gen_porcentaje_decimales,
-                            },
-                            editorOptions: {
-                                format: {
-                                    type: "fixedPoint",
-                                    precision: ptro_gen_porcentaje_decimales,
-                                }
+                        validationRules: [
+                            {
+                                type: "stringLength",
+                                max: 50,
+                                message: "Parentesco no puede ser mayor a 50 caracteres."
                             }
-                        },
-
-                        {
-                            caption: 'Tipo Tercero',
-                            dataField: 'IntTipoTercero',
-                            width: 100,
-                            lookup: {
-                                dataSource: DevExpress.data.AspNet.createStore({
-                                    key: 'IntIdTipoTercero',
-                                    loadUrl: sessionStorage.getItem("RutaServicios") + '/api/TiposTerceros/ConsultarNew',
-
-                                    onBeforeSend(method, ajaxOptions) {
-
-                                        ajaxOptions.headers = {
-                                            'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-                                        };
-                                    },
-                                }),
-                                valueExpr: 'IntIdTipoTercero',
-                                displayExpr: 'StrDescripcion',
-                                searchExpr: ['IntIdTipoTercero', 'StrDescripcion']
-                            },
-                            validationRules: [
-                                {
-                                    type: "stringLength",
-                                    max: 50,
-                                    min: 0,
-                                    message: "El tipo de tercero no puede tener mas de 50 caracteres."
-                                }
-                            ],
-                        },
-                        {
-                            caption: 'Estado',
-                            dataField: 'IntEstado',
-                            dataType: 'boolean',
-                            value: 0,
-                            width: 80,
-                        }
-                    ]
-                });
-            }
-
-        } else {
-
-            //Consultar Contactos
-            function ConsultarContactos(parametro_filtro, limpia) {
-
-                //Grid Contactos
-                $("#gridContactos").dxDataGrid({
-                    dataSource: DevExpress.data.AspNet.createStore({
-                        key: 'IdSeguridad',
-                        loadUrl: sessionStorage.getItem("RutaServicios") + 'api/Contactos/ConsultarNew',
-                        insertUrl: sessionStorage.getItem("RutaServicios") + 'api/Contactos/Insertar?param_filtro=' + parametro_filtro,
-                        updateUrl: sessionStorage.getItem("RutaServicios") + 'api/Contactos/ActualizarNew',
-                        deleteUrl: sessionStorage.getItem("RutaServicios") + 'api/Contactos/Eliminar',
-                        onBeforeSend: function (method, ajaxOptions) {
-
-                            ajaxOptions.data.filter = "['StrTercero','" + parametro_filtro + "']"
-
-                            ajaxOptions.headers = {
-                                'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-                            };
-                        }
-                    }),
-                    sorting: {
-                        mode: 'multiple',
-                    },
-                    keyboardNavigation: {
-                        enterKeyAction: 'startEdit',
-                        enterKeyDirection: 'row',
-                        editOnKeyPress: true,
-                    },
-                    editing: {
-                        mode: "row",
-                        startEditAction: 'dblClick',
-                        allowUpdating: true,
-                        allowAdding: true,
-                        allowDeleting: true,
-                        useIcons: true,
-                        newRowPosition: 'last',
-                        "texts": {
-                            addRow: "Agregar una fila",
-                            cancelAllChanges: "Descartar cambios",
-                            cancelRowChanges: "Cancelar",
-                            confirmDeleteMessage: "¿Está seguro que quiere eliminar este registro?",
-                            deleteRow: "Eliminar",
-                            editRow: "Editar",
-                            saveAllChanges: "Salvar cambios",
-                            saveRowChanges: "Salvar",
-                            undeleteRow: "Recuperar",
-                            validationCancelChanges: "Cancelar cambios"
-                        },
-                    },
-                    rowAlternationEnabled: true,
-                    showRowLines: true,
-                    showColumnLines: true,
-                    showBorders: true,
-                    focusedRowEnabled: true,
-                    key: ["IdSeguridad"],
-                    filterRow: {
-                        visible: true,
-                        //applyFilter: "auto"
-                    },
-                    headerFilter: {
-                        visible: true
-                    },
-
-                    // Insertar
-                    onRowInserting: function (e) {
-                        $("#gridContactos").dxDataGrid({ focusedRowKey: "" });
-                        DevExpress.ui.notify("Registro guardado", 'success', 3000);
-                    },
-
-                    //Actualizar
-                    onRowUpdating: function (e) {
-                        DevExpress.ui.notify("Registro actualizado", 'success', 3000);
-                    },
-
-                    //Eliminar
-                    onRowRemoved: function (e) {
-                        DevExpress.ui.notify("Registro eliminado con éxito", 'success', 3000);
-                    },
-                    onEditorPreparing(e) {
-
-                        if (e.parentType === 'dataRow' && e.dataField === "StrIdContacto") {
-                            $('#gridContactos').dxDataGrid('instance').columnOption('StrIdContacto', 'validationRules', [{ type: 'required', message: 'Contacto es requerido.' }]);
-                        }
-
-                        if (e.parentType === 'dataRow' && e.dataField === "StrMail") {
-                            $('#gridContactos').dxDataGrid('instance').columnOption('StrMail', 'validationRules', [{ type: 'required', message: 'Email es requerido.' }]);
-                        }
-
-                        //if (e.parentType === 'dataRow' && e.dataField === "IntPerfil") {
-                        //    $('#gridContactos').dxDataGrid('instance').columnOption('IntPerfil', 'validationRules', [{ type: 'required', message: 'Perfil es requerido.' }]);
-                        //}
+                        ],
 
                     },
-                    onToolbarPreparing: function (e) {
-                        var dataGrid = e.component;
-
-                        e.toolbarOptions.items.unshift({
-                            location: "after",
-                            widget: "dxButton",
-                            options: {
-                                icon: "refresh", elementAttr: { title: "Actualizar" },
-                                onClick: function () {
-                                    $("#gridContactos").dxDataGrid("instance").refresh();
-                                }
+                    {
+                        caption: 'Direccion',
+                        dataField: 'StrDireccion',
+                        dataType: 'string',
+                        validationRules: [
+                            {
+                                type: "stringLength",
+                                max: 80,
+                                message: "Dirección no puede ser mayor a 80 caracteres."
                             }
-                        })
+                        ],
                     },
-                    selection: {
-                        mode: 'single',
-                    },
-                    onContentReady: function (e) {
-                        if (!limpia) {
-                            var data = $("#gridContactos").dxDataGrid("instance").getDataSource()._items;
-                            if (data.length > 0) {
-                                ConsultarContactosCargo(data[0].StrTercero, data[0].StrIdContacto)
-                                ConsultarContactosReferencia(data[0].StrTercero, data[0].StrIdContacto)
-                            } else {
-                                $("#gridContactosCargo").dxDataGrid("instance").refresh();
-                                $("#gridContactosReferencia").dxDataGrid("instance").refresh();
+                    {
+                        caption: 'Ciudad',
+                        dataField: 'StrCiudad',
+                        dataType: 'string',
+                        validationRules: [
+                            {
+                                type: "stringLength",
+                                max: 50,
+                                message: "Ciudad no puede ser mayor a 50 caracteres."
                             }
-                        }
+                        ],
                     },
-                    onSelectionChanged: function (e) {
-                        var data = e.selectedRowsData[0];
-                        if (data) {
-                            ConsultarContactosCargo(data.StrTercero, data.StrIdContacto)
-                            ConsultarContactosReferencia(data.StrTercero, data.StrIdContacto)
-                        }
-                    },
-                    columns: [
-                        {
-                            caption: 'Contacto',
-                            dataField: 'StrIdContacto',
-                            dataType: 'string',
-                            validationRules: [
-                                {
-                                    type: 'required',
-                                    message: 'Este campo es requerido',
-                                },
-                                {
-                                    type: "stringLength",
-                                    max: 50,
-                                    message: "Contacto no puede ser mayor a 50 caracteres."
-                                }
-                            ],
-                        },
-                        {
-                            caption: 'Apellidos',
-                            dataField: 'StrApellidos',
-                            dataType: 'string',
-                            validationRules: [
-                                {
-                                    type: "stringLength",
-                                    max: 100,
-                                    message: "Apellidos no puede ser mayor a 100 caracteres."
-                                }
-                            ],
-                        },
-                        {
-                            caption: 'Nombres',
-                            dataField: 'StrNombres',
-                            dataType: 'string',
-                            validationRules: [
-                                {
-                                    type: "stringLength",
-                                    max: 100,
-                                    message: "Nombres no puede ser mayor a 100 caracteres."
-                                }
-                            ],
-                        },
-                        {
-                            caption: 'Fecha Nac',
-                            dataField: 'DatFechaNac',
-                            dataType: 'datetime'
-                        },
-                        {
-                            caption: 'Cargo',
-                            dataField: 'StrCargo',
-                            dataType: 'string',
-                            validationRules: [
-                                {
-                                    type: "stringLength",
-                                    max: 50,
-                                    message: "Cargo no puede ser mayor a 50 caracteres."
-                                }
-                            ],
-                            visible: false
-                        },
-                        {
-                            caption: 'Profesion',
-                            dataField: 'StrProfesion',
-                            dataType: 'string',
-                            setCellValue(rowData, value) {
-                                rowData.StrProfesion = value;
-                            },
-                            lookup: {
-                                dataSource: DevExpress.data.AspNet.createStore({
-                                    key: 'IntIdProfesion',
-                                    loadUrl: `${sessionStorage.getItem("RutaServicios")}api/Profesiones/ConsultarNew`,
-                                    onBeforeSend(method, ajaxOptions) {
-                                        ajaxOptions.headers = {
-                                            'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-                                        };
-                                    },
-                                }),
-                                valueExpr: 'IntIdProfesion',
-                                displayExpr: 'Strnombre',
-                                searchExpr: ['IntIdProfesion', 'Strnombre']
-                            },
-                            validationRules: [
-                                {
-                                    type: "stringLength",
-                                    max: 50,
-                                    message: "Profesion no puede ser mayor a 50 caracteres."
-                                }
-                            ],
-
-                        },
-                        {
-                            caption: 'Parentesco',
-                            dataField: 'StrParentesco',
-                            dataType: 'string',
-                            setCellValue(rowData, value) {
-                                rowData.StrParentesco = value;
-                            },
-                            lookup: {
-                                dataSource: DevExpress.data.AspNet.createStore({
-                                    key: 'StrIdParentesco',
-                                    loadUrl: `${sessionStorage.getItem("RutaServicios")}api/Parentesco/ConsultarNew`,
-                                    onBeforeSend(method, ajaxOptions) {
-                                        ajaxOptions.headers = {
-                                            'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-                                        };
-                                    },
-                                }),
-                                valueExpr: 'StrIdParentesco',
-                                displayExpr: 'StrDescripcion',
-                                searchExpr: ['StrIdParentesco', 'StrDescripcion']
-                            },
-                            validationRules: [
-                                {
-                                    type: "stringLength",
-                                    max: 50,
-                                    message: "Parentesco no puede ser mayor a 50 caracteres."
-                                }
-                            ],
-
-                        },
-                        {
-                            caption: 'Direccion',
-                            dataField: 'StrDireccion',
-                            dataType: 'string',
-                            validationRules: [
-                                {
-                                    type: "stringLength",
-                                    max: 80,
-                                    message: "Dirección no puede ser mayor a 80 caracteres."
-                                }
-                            ],
-                        },
-                        {
-                            caption: 'Ciudad',
-                            dataField: 'StrCiudad',
-                            dataType: 'string',
-                            validationRules: [
-                                {
-                                    type: "stringLength",
-                                    max: 50,
-                                    message: "Ciudad no puede ser mayor a 50 caracteres."
-                                }
-                            ],
-                        },
-                        {
-                            caption: 'Teléfono',
-                            dataField: 'StrTelefono',
-                            dataType: 'string',
-                            validationRules: [
-                                {
-                                    type: "stringLength",
-                                    max: 50,
-                                    message: "Teléfono no puede ser mayor a 50 caracteres."
-                                }
-                            ],
-                        },
-                        {
-                            caption: 'Celular',
-                            dataField: 'StrCelular',
-                            dataType: 'string',
-                            validationRules: [
-                                {
-                                    type: "stringLength",
-                                    max: 50,
-                                    message: "Celular no puede ser mayor a 50 caracteres."
-                                }
-                            ],
-                        },
-                        {
-                            caption: 'Mail',
-                            dataField: 'StrMail',
-                            dataType: 'string',
-                            validationRules: [
-                                {
-                                    type: "stringLength",
-                                    max: 200,
-                                    message: "Emial no puede ser mayor a 200 caracteres."
-                                }
-                            ],
-                        },
-                        {
-                            caption: 'Perfil',
-                            dataField: 'IntPerfil',
-                            dataType: 'number'
-                        }
-                    ]
-                });
-
-            }
-
-            //Consutlar Cargos de contactos
-            function ConsultarContactosCargo(parametro_filtro, parametro_filtro2) {
-
-                //Grid Contactos
-                $("#gridContactosCargo").dxDataGrid({
-                    dataSource: DevExpress.data.AspNet.createStore({
-                        key: 'IdSeguridad',
-                        loadUrl: sessionStorage.getItem("RutaServicios") + 'api/ContactosCargo/ConsultarNew',
-                        insertUrl: sessionStorage.getItem("RutaServicios") + 'api/ContactosCargo/Insertar?param_filtro=' + parametro_filtro + '&param_filtro2=' + parametro_filtro2,
-                        updateUrl: sessionStorage.getItem("RutaServicios") + 'api/ContactosCargo/ActualizarNew',
-                        deleteUrl: sessionStorage.getItem("RutaServicios") + 'api/ContactosCargo/Eliminar',
-                        onBeforeSend: function (method, ajaxOptions) {
-
-                            ajaxOptions.data.filter = "['StrTercero','" + parametro_filtro + "']"
-
-                            ajaxOptions.data.filter = "['StrContacto','" + parametro_filtro2 + "']"
-
-                            ajaxOptions.headers = {
-                                'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-                            };
-                        }
-                    }),
-                    sorting: {
-                        mode: 'multiple',
-                    },
-                    keyboardNavigation: {
-                        enterKeyAction: 'startEdit',
-                        enterKeyDirection: 'row',
-                        editOnKeyPress: true,
-                    },
-                    editing: {
-                        mode: "row",
-                        startEditAction: 'dblClick',
-                        allowUpdating: true,
-                        allowAdding: true,
-                        allowDeleting: true,
-                        useIcons: true,
-                        newRowPosition: 'last',
-                        "texts": {
-                            addRow: "Agregar una fila",
-                            cancelAllChanges: "Descartar cambios",
-                            cancelRowChanges: "Cancelar",
-                            confirmDeleteMessage: "¿Está seguro que quiere eliminar este registro?",
-                            deleteRow: "Eliminar",
-                            editRow: "Editar",
-                            saveAllChanges: "Salvar cambios",
-                            saveRowChanges: "Salvar",
-                            undeleteRow: "Recuperar",
-                            validationCancelChanges: "Cancelar cambios"
-                        },
-                    },
-                    rowAlternationEnabled: true,
-                    showRowLines: true,
-                    showColumnLines: true,
-                    showBorders: true,
-                    focusedRowEnabled: true,
-                    key: ["IdSeguridad"],
-                    filterRow: {
-                        visible: true,
-                        //applyFilter: "auto"
-                    },
-                    headerFilter: {
-                        visible: true
-                    },
-
-                    // Insertar
-                    onRowInserting: function (e) {
-                        $("#gridContactosCargo").dxDataGrid({ focusedRowKey: "" });
-                        DevExpress.ui.notify("Registro guardado", 'success', 3000);
-                    },
-
-                    //Actualizar
-                    onRowUpdating: function (e) {
-                        DevExpress.ui.notify("Registro actualizado", 'success', 3000);
-                    },
-
-                    //Eliminar
-                    onRowRemoved: function (e) {
-                        DevExpress.ui.notify("Registro eliminado con éxito", 'success', 3000);
-                    },
-
-                    onToolbarPreparing: function (e) {
-                        var dataGrid = e.component;
-
-                        e.toolbarOptions.items.unshift({
-                            location: "after",
-                            widget: "dxButton",
-                            options: {
-                                icon: "refresh", elementAttr: { title: "Actualizar" },
-                                onClick: function () {
-                                    $("#gridContactosCargo").dxDataGrid("instance").refresh();
-                                }
+                    {
+                        caption: 'Teléfono',
+                        dataField: 'StrTelefono',
+                        dataType: 'string',
+                        validationRules: [
+                            {
+                                type: "stringLength",
+                                max: 50,
+                                message: "Teléfono no puede ser mayor a 50 caracteres."
                             }
-                        })
+                        ],
                     },
-                    columns: [
-                        {
-                            caption: 'Cargo',
-                            dataField: 'StrCargo',
-                            dataType: 'string',
-                            setCellValue(rowData, value) {
-                                rowData.StrCargo = value;
-                            },
-                            lookup: {
-                                dataSource: DevExpress.data.AspNet.createStore({
-                                    key: 'StrIdCargo',
-                                    loadUrl: `${sessionStorage.getItem("RutaServicios")}api/Cargos/ConsultarNew?valida_permiso=false`,
-                                    onBeforeSend(method, ajaxOptions) {
-                                        ajaxOptions.headers = {
-                                            'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-                                        };
-                                    },
-                                }),
-                                valueExpr: 'StrIdCargo',
-                                displayExpr: 'StrNombre',
-                                searchExpr: ['StrIdCargo', 'StrNombre']
-                            },
-                            validationRules: [
-                                {
-                                    type: "stringLength",
-                                    max: 50,
-                                    message: "Cargo no puede ser mayor a 50 caracteres."
-                                }
-                            ],
-
-                        }
-                    ]
-                });
-
-            }
-
-            //Consutlar referencias de contactos
-            function ConsultarContactosReferencia(parametro_filtro, parametro_filtro2) {
-
-                //Grid Contactos
-                $("#gridContactosReferencia").dxDataGrid({
-                    dataSource: DevExpress.data.AspNet.createStore({
-                        key: 'IdSeguridad',
-                        loadUrl: sessionStorage.getItem("RutaServicios") + 'api/ContactosReferencia/ConsultarNew',
-                        insertUrl: sessionStorage.getItem("RutaServicios") + 'api/ContactosReferencia/Insertar?param_filtro1=' + parametro_filtro + '&param_filtro2=' + parametro_filtro2,
-                        updateUrl: sessionStorage.getItem("RutaServicios") + 'api/ContactosReferencia/ActualizarNew',
-                        deleteUrl: sessionStorage.getItem("RutaServicios") + 'api/ContactosReferencia/Eliminar',
-                        onBeforeSend: function (method, ajaxOptions) {
-
-                            ajaxOptions.data.filter = "['StrTercero','" + parametro_filtro + "']"
-
-                            ajaxOptions.data.filter = "['StrContacto','" + parametro_filtro2 + "']"
-
-                            ajaxOptions.headers = {
-                                'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-                            };
-                        }
-                    }),
-                    sorting: {
-                        mode: 'multiple',
-                    },
-                    keyboardNavigation: {
-                        enterKeyAction: 'startEdit',
-                        enterKeyDirection: 'row',
-                        editOnKeyPress: true,
-                    },
-                    editing: {
-                        mode: "row",
-                        startEditAction: 'dblClick',
-                        allowUpdating: true,
-                        allowAdding: true,
-                        allowDeleting: true,
-                        useIcons: true,
-                        newRowPosition: 'last',
-                        "texts": {
-                            addRow: "Agregar una fila",
-                            cancelAllChanges: "Descartar cambios",
-                            cancelRowChanges: "Cancelar",
-                            confirmDeleteMessage: "¿Está seguro que quiere eliminar este registro?",
-                            deleteRow: "Eliminar",
-                            editRow: "Editar",
-                            saveAllChanges: "Salvar cambios",
-                            saveRowChanges: "Salvar",
-                            undeleteRow: "Recuperar",
-                            validationCancelChanges: "Cancelar cambios"
-                        },
-                    },
-                    rowAlternationEnabled: true,
-                    showRowLines: true,
-                    showColumnLines: true,
-                    showBorders: true,
-                    focusedRowEnabled: true,
-                    key: ["IdSeguridad"],
-                    filterRow: {
-                        visible: true,
-                        //applyFilter: "auto"
-                    },
-                    headerFilter: {
-                        visible: true
-                    },
-
-                    // Insertar
-                    onRowInserting: function (e) {
-                        $("#gridContactosReferencia").dxDataGrid({ focusedRowKey: "" });
-                        DevExpress.ui.notify("Registro guardado", 'success', 3000);
-                    },
-
-                    //Actualizar
-                    onRowUpdating: function (e) {
-                        DevExpress.ui.notify("Registro actualizado", 'success', 3000);
-                    },
-
-                    //Eliminar
-                    onRowRemoved: function (e) {
-                        DevExpress.ui.notify("Registro eliminado con éxito", 'success', 3000);
-                    },
-                    onEditorPreparing(e) {
-
-                        if (e.parentType === 'dataRow' && e.dataField === "IntChequeo2") {
-                            $('#gridContactosReferencia').dxDataGrid('instance').columnOption('IntChequeo2', 'validationRules', [{ type: 'required', message: 'Perfil es requerido.' }]);
-                        }
-
-                    },
-
-                    onToolbarPreparing: function (e) {
-                        var dataGrid = e.component;
-
-                        e.toolbarOptions.items.unshift({
-                            location: "after",
-                            widget: "dxButton",
-                            options: {
-                                icon: "refresh", elementAttr: { title: "Actualizar" },
-                                onClick: function () {
-                                    $("#gridContactosReferencia").dxDataGrid("instance").refresh();
-                                }
+                    {
+                        caption: 'Celular',
+                        dataField: 'StrCelular',
+                        dataType: 'string',
+                        validationRules: [
+                            {
+                                type: "stringLength",
+                                max: 50,
+                                message: "Celular no puede ser mayor a 50 caracteres."
                             }
-                        })
+                        ],
                     },
-                    columns: [
-                        {
-                            caption: 'Referencias',
-                            dataField: 'StrReferencia',
-                            dataType: 'string',
-                            setCellValue(rowData, value) {
-                                rowData.StrReferencia = value;
-                            },
-                            lookup: {
-                                dataSource: DevExpress.data.AspNet.createStore({
-                                    key: 'StrIdReferencia',
-                                    loadUrl: `${sessionStorage.getItem("RutaServicios")}api/Referencias/ObtenerLista`,
-                                    onBeforeSend(method, ajaxOptions) {
-                                        ajaxOptions.headers = {
-                                            'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-                                        };
-                                    },
-                                }),
-                                valueExpr: 'StrIdReferencia',
-                                displayExpr: 'StrDescripcion',
-                                searchExpr: ['StrIdReferencia', 'StrDescripcion']
-                            },
-                            validationRules: [
-                                {
-                                    type: 'required',
-                                    message: 'Referencia requerida.'
-                                },
-                                {
-                                    type: "stringLength",
-                                    max: 50,
-                                    message: "Referencia no puede ser mayor a 50 caracteres."
-                                }
-                            ]
-                        },
-                        {
-                            caption: 'Cap',
-                            dataField: 'IntChequeo1',
-                            dataType: 'number'
-                        },
-                        {
-                            caption: 'Fecha C',
-                            dataField: 'DatFecha1',
-                            dataType: 'datetime'
-                        },
-                        {
-                            caption: 'Fecha',
-                            dataField: 'DatFecha2',
-                            dataType: 'datetime'
-                        },
-                        {
-                            caption: 'Perfil',
-                            dataField: 'IntChequeo2',
-                            dataType: 'number',
-                            lookup: {
-                                dataSource: listaPerfiles,
-                                valueExpr: 'ID',
-                                displayExpr: 'Descripcion'
+                    {
+                        caption: 'Mail',
+                        dataField: 'StrMail',
+                        dataType: 'string',
+                        validationRules: [
+                            {
+                                type: "stringLength",
+                                max: 200,
+                                message: "Emial no puede ser mayor a 200 caracteres."
                             }
-                        },
-                    ]
-                });
-
-            }
-
-            //Consultar Vinculados
-            function consultarVinculados(parametro_filtro) {
-
-                //Grid usuarios caja
-                $("#gridTercerosVinculados").dxDataGrid({
-                    dataSource: DevExpress.data.AspNet.createStore({
-                        key: 'IdSeguridad',
-                        loadUrl: sessionStorage.getItem("RutaServicios") + 'api/Vinculados/ConsultarNew',
-                        insertUrl: sessionStorage.getItem("RutaServicios") + 'api/Vinculados/Insertar?param_filtro=' + parametro_filtro,
-                        updateUrl: sessionStorage.getItem("RutaServicios") + 'api/Vinculados/ActualizarNew',
-                        deleteUrl: sessionStorage.getItem("RutaServicios") + 'api/Vinculados/Eliminar',
-                        onBeforeSend: function (method, ajaxOptions) {
-
-                            ajaxOptions.data.filter = "['StrTercero','" + parametro_filtro + "']"
-
-                            ajaxOptions.headers = {
-                                'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-                            };
-                        }
-                    }),
-                    sorting: {
-                        mode: 'multiple',
+                        ],
                     },
-                    scrolling: {
-                        mode: 'Standard',
-                        showScrollbar: 'onHover'
-                    },
-                    keyboardNavigation: {
-                        enterKeyAction: 'startEdit',
-                        enterKeyDirection: 'row',
-                        editOnKeyPress: true,
-                    },
-                    editing: {
-                        mode: "row",
-                        startEditAction: 'dblClick',
-                        allowUpdating: true,
-                        allowAdding: true,
-                        allowDeleting: true,
-                        useIcons: true,
-                        newRowPosition: 'last',
-                        "texts": {
-                            addRow: "Agregar una fila",
-                            cancelAllChanges: "Descartar cambios",
-                            cancelRowChanges: "Cancelar",
-                            confirmDeleteMessage: "¿Está seguro que quiere eliminar este registro?",
-                            deleteRow: "Eliminar",
-                            editRow: "Editar",
-                            saveAllChanges: "Salvar cambios",
-                            saveRowChanges: "Salvar",
-                            undeleteRow: "Recuperar",
-                            validationCancelChanges: "Cancelar cambios"
-                        },
-                    },
-                    rowAlternationEnabled: true,
-                    showRowLines: true,
-                    showColumnLines: true,
-                    showBorders: true,
-                    focusedRowEnabled: true,
-                    key: ["IdSeguridad"],
-                    filterRow: {
-                        visible: true,
-                        //applyFilter: "auto"
-                    },
-                    headerFilter: {
-                        visible: true
-                    },
-
-                    // Insertar
-                    onRowInserting: function (e) {
-                        $("#gridTercerosVinculados").dxDataGrid({ focusedRowKey: "" });
-                        DevExpress.ui.notify("Registro guardado", 'success', 3000);
-
-                        if (e.data.IntEstado != true) {
-                            e.data.IntEstado = 0;
-                        } else {
-                            e.data.IntEstado = 1;
-                        }
-                    },
-
-                    //Actualizar
-                    onRowUpdating: function (e) {
-                        DevExpress.ui.notify("Registro actualizado", 'success', 3000);
-                        if (e.newData.IntEstado != undefined) {
-                            if (e.newData.IntEstado != true) {
-                                e.newData.IntEstado = 0;
-                            } else {
-                                e.newData.IntEstado = 1;
-                            }
-                        }
-                    },
-
-                    //Eliminar
-                    onRowRemoved: function (e) {
-                        DevExpress.ui.notify("Registro eliminado con éxito", 'success', 3000);
-                        var rows = $('#gridTercerosVinculados').dxDataGrid('instance').getVisibleRows();
-                        if (rows.length == 0) {
-                            $('#gridTercerosVinculados').dxDataGrid('instance').addRow();
-                        }
-                    },
-
-                    onInitNewRow: function (e) {
-                        var rows = $('#gridTercerosVinculados').dxDataGrid('instance').getVisibleRows();
-                        if (rows.length == 0) {
-                            e.data = {
-                                IntIdVinculado: 0,
-                                StrNombre: "Dependencia",
-                                StrBodega: "0",
-                                StrZona: "0",
-                                StrSector: txt_hgi_Sector,
-                                StrBarrio: txt_hgi_Barrio,
-                                StrVendedor: txt_hgi_Vendedor,
-                                IntTipoTercero: Datos_Tercero_TipoTercero,
-                                IntEstado: true
-                            }
-
-                            setTimeout(function () {
-                                $('#gridTercerosVinculados').dxDataGrid('instance').saveEditData()
-                            }, 200);
-                        }
-                    },
-
-                    onToolbarPreparing: function (e) {
-                        var dataGrid = e.component;
-
-                        e.toolbarOptions.items.unshift({
-                            location: "after",
-                            widget: "dxButton",
-                            options: {
-                                icon: "refresh", elementAttr: { title: "Actualizar" },
-                                onClick: function () {
-                                    $("#gridTercerosVinculados").dxDataGrid("instance").refresh();
-                                }
-                            }
-                        })
-                    },
-                    columns: [
-                        {
-                            caption: 'StrTercero',
-                            dataField: 'StrTercero',
-                            visible: false
-                        },
-                        {
-                            caption: 'Codigo',
-                            dataField: 'IntIdVinculado',
-                            width: 80,
-                            validationRules: [
-                                {
-                                    type: 'required',
-                                    message: 'Este campo es requerido.',
-                                },
-                                {
-                                    type: "stringLength",
-                                    max: 50,
-                                    min: 1,
-                                    message: "El codigo no puede tener mas de 50 caracteres."
-                                }
-                            ],
-                        },
-                        {
-                            caption: 'Descripcion',
-                            dataField: 'StrNombre',
-                            width: 100,
-                            validationRules: [
-                                {
-                                    type: "stringLength",
-                                    max: 150,
-                                    min: 0,
-                                    message: "La descripcion no puede tener mas de 150 caracteres."
-                                }
-                            ],
-                        },
-                        {
-                            caption: 'Direccion',
-                            dataField: 'StrDireccion',
-                            width: 100,
-                            validationRules: [
-                                {
-                                    type: "stringLength",
-                                    max: 80,
-                                    min: 0,
-                                    message: "La direccion no puede tener mas de 80 caracteres."
-                                }
-                            ],
-                        },
-                        {
-                            caption: 'Correo',
-                            dataField: 'StrMail',
-                            width: 80,
-                            validationRules: [
-                                {
-                                    type: "stringLength",
-                                    max: 50,
-                                    min: 0,
-                                    message: "El correo no puede tener mas de 50 caracteres."
-                                }
-                            ],
-                        },
-                        {
-                            caption: 'Contacto',
-                            dataField: 'StrContacto',
-                            width: 100,
-                            validationRules: [
-                                {
-                                    type: "stringLength",
-                                    max: 50,
-                                    min: 0,
-                                    message: "El correo no puede tener mas de 50 caracteres."
-                                }
-                            ],
-                        },
-                        {
-                            caption: 'Telefono',
-                            dataField: 'StrTelefono',
-                            width: 100,
-                            validationRules: [
-                                {
-                                    type: "stringLength",
-                                    max: 50,
-                                    min: 0,
-                                    message: "El telefono no puede tener mas de 50 caracteres."
-                                }
-                            ],
-                        },
-                        {
-                            caption: 'Bodega',
-                            dataField: 'StrBodega',
-                            width: 80,
-                            lookup: {
-                                dataSource: DevExpress.data.AspNet.createStore({
-                                    key: 'IntIdBodega',
-                                    loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Bodegas/ObtenerListaNew',
-
-                                    onBeforeSend(method, ajaxOptions) {
-
-                                        ajaxOptions.headers = {
-                                            'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-                                        };
-                                    },
-                                }),
-                                valueExpr: 'IntIdBodega',
-                                displayExpr: 'StrBodega',
-                                searchExpr: ['IntIdBodega', 'StrBodega']
-                            },
-                            validationRules: [
-                                {
-                                    type: 'required',
-                                    message: 'Este campo es requerido.',
-                                },
-                                {
-                                    type: "stringLength",
-                                    max: 50,
-                                    min: 1,
-                                    message: "La bodega no puede tener mas de 50 caracteres."
-                                }
-                            ],
-                        },
-                        {
-                            caption: 'Ciudad',
-                            dataField: 'StrZona',
-                            width: 80,
-                            lookup: {
-                                dataSource: DevExpress.data.AspNet.createStore({
-                                    key: 'StrIdZona',
-                                    loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Zonas/ConsultarNew',
-
-                                    onBeforeSend(method, ajaxOptions) {
-
-                                        ajaxOptions.headers = {
-                                            'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-                                        };
-                                    },
-                                }),
-                                valueExpr: 'StrIdZona',
-                                displayExpr: 'StrDescripcion',
-                                searchExpr: ['StrIdZona', 'StrDescripcion']
-                            },
-                            validationRules: [
-                                {
-                                    type: "stringLength",
-                                    max: 50,
-                                    min: 0,
-                                    message: "La zona no puede tener mas de 50 caracteres."
-                                }
-                            ],
-                        },
-                        {
-                            caption: 'Sector',
-                            dataField: 'StrSector',
-                            width: 80,
-                            lookup: {
-                                dataSource: DevExpress.data.AspNet.createStore({
-                                    key: 'StrIdSector',
-                                    loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Sectores/ConsultarNew',
-
-                                    onBeforeSend(method, ajaxOptions) {
-
-                                        ajaxOptions.headers = {
-                                            'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-                                        };
-                                    },
-                                }),
-                                valueExpr: 'StrIdSector',
-                                displayExpr: 'StrDescripcion',
-                                searchExpr: ['StrIdSector', 'StrDescripcion']
-                            },
-                            validationRules: [
-                                {
-                                    type: "stringLength",
-                                    max: 50,
-                                    min: 0,
-                                    message: "El sector no puede tener mas de 50 caracteres."
-                                }
-                            ],
-                        },
-                        {
-                            caption: 'Barrio',
-                            dataField: 'StrBarrio',
-                            width: 80,
-                            lookup: {
-                                dataSource: DevExpress.data.AspNet.createStore({
-                                    key: 'StrIdBarrio',
-                                    loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Barrios/ConsultarNew',
-
-                                    onBeforeSend(method, ajaxOptions) {
-
-                                        ajaxOptions.headers = {
-                                            'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-                                        };
-                                    },
-                                }),
-                                valueExpr: 'StrIdBarrio',
-                                displayExpr: 'StrDescripcion',
-                                searchExpr: ['StrIdBarrio', 'StrDescripcion']
-                            },
-                            validationRules: [
-                                {
-                                    type: "stringLength",
-                                    max: 50,
-                                    min: 0,
-                                    message: "El barrio no puede tener mas de 50 caracteres."
-                                }
-                            ],
-                        },
-                        {
-                            caption: 'Vendedor',
-                            dataField: 'StrVendedor',
-                            width: 100,
-                            lookup: {
-                                dataSource: DevExpress.data.AspNet.createStore({
-                                    key: 'StrIdVendedor',
-                                    loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Vendedores/ObtenerLista',
-
-                                    onBeforeSend(method, ajaxOptions) {
-
-                                        ajaxOptions.headers = {
-                                            'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-                                        };
-                                    },
-                                }),
-                                valueExpr: 'StrIdVendedor',
-                                displayExpr: 'StrNombre',
-                                searchExpr: ['StrIdVendedor', 'StrNombre']
-                            },
-                            validationRules: [
-                                {
-                                    type: "stringLength",
-                                    max: 50,
-                                    min: 0,
-                                    message: "El vendedor no puede tener mas de 50 caracteres."
-                                }
-                            ],
-                        },
-                        {
-                            caption: 'Ean',
-                            dataField: 'StrEan',
-                            width: 60,
-                            validationRules: [
-                                {
-                                    type: "stringLength",
-                                    max: 50,
-                                    min: 0,
-                                    message: "El Ean no puede tener mas de 50 caracteres."
-                                }
-                            ],
-                        },
-                        {
-                            caption: 'Cupo',
-                            dataField: 'IntCupo',
-                            width: 80,
-                            format: {
-                                type: "fixedPoint",
-                                precision: ptro_gen_porcentaje_decimales,
-                            },
-                            editorOptions: {
-                                format: {
-                                    type: "fixedPoint",
-                                    precision: ptro_gen_porcentaje_decimales,
-                                }
-                            }
-                        },
-
-                        {
-                            caption: 'Tipo Tercero',
-                            dataField: 'IntTipoTercero',
-                            width: 100,
-                            lookup: {
-                                dataSource: DevExpress.data.AspNet.createStore({
-                                    key: 'IntIdTipoTercero',
-                                    loadUrl: sessionStorage.getItem("RutaServicios") + '/api/TiposTerceros/ConsultarNew',
-
-                                    onBeforeSend(method, ajaxOptions) {
-
-                                        ajaxOptions.headers = {
-                                            'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-                                        };
-                                    },
-                                }),
-                                valueExpr: 'IntIdTipoTercero',
-                                displayExpr: 'StrDescripcion',
-                                searchExpr: ['IntIdTipoTercero', 'StrDescripcion']
-                            },
-                            validationRules: [
-                                {
-                                    type: "stringLength",
-                                    max: 50,
-                                    min: 0,
-                                    message: "El tipo de tercero no puede tener mas de 50 caracteres."
-                                }
-                            ],
-                        },
-                        {
-                            caption: 'Estado',
-                            dataField: 'IntEstado',
-                            dataType: 'boolean',
-                            value: 0,
-                            width: 80,
-                        }
-                    ]
-                });
-            }
+                    {
+                        caption: 'Perfil',
+                        dataField: 'IntPerfil',
+                        dataType: 'number'
+                    }
+                ]
+            });
 
         }
-        //try {
-        //    if (txt_Error_hgi_PostalCodigoDIAN != "") {
-        //        $("#lbl_Terceros_Error_Serial_Factura").text(txt_Error_hgi_PostalCodigoDIAN);
-        //    }
-        //} catch (e) {
-        //    $("#lbl_Terceros_Error_Serial_Factura").text(txt_Error_hgi_PostalCodigoDIAN);
-        //}
+
+        //Consutlar Cargos de contactos
+        function ConsultarContactosCargo(parametro_filtro, parametro_filtro2, solo_ver) {
+
+            //Grid Contactos
+            $("#gridContactosCargo").dxDataGrid({
+                dataSource: DevExpress.data.AspNet.createStore({
+                    key: 'IdSeguridad',
+                    loadUrl: sessionStorage.getItem("RutaServicios") + 'api/ContactosCargo/ConsultarNew',
+                    insertUrl: sessionStorage.getItem("RutaServicios") + 'api/ContactosCargo/Insertar?param_filtro=' + parametro_filtro + '&param_filtro2=' + parametro_filtro2,
+                    updateUrl: sessionStorage.getItem("RutaServicios") + 'api/ContactosCargo/ActualizarNew',
+                    deleteUrl: sessionStorage.getItem("RutaServicios") + 'api/ContactosCargo/Eliminar',
+                    onBeforeSend: function (method, ajaxOptions) {
+
+                        ajaxOptions.data.filter = "['StrTercero','" + parametro_filtro + "']"
+
+                        ajaxOptions.data.filter = "['StrContacto','" + parametro_filtro2 + "']"
+
+                        ajaxOptions.headers = {
+                            'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                        };
+                    }
+                }),
+                sorting: {
+                    mode: 'multiple',
+                },
+                keyboardNavigation: {
+                    enterKeyAction: 'startEdit',
+                    enterKeyDirection: 'row',
+                    editOnKeyPress: true,
+                },
+                editing: {
+                    mode: "row",
+                    startEditAction: 'dblClick',
+                    allowUpdating: !solo_ver,
+                    allowAdding: !solo_ver,
+                    allowDeleting: !solo_ver,
+                    useIcons: true,
+                    newRowPosition: 'last',
+                    "texts": {
+                        addRow: "Agregar una fila",
+                        cancelAllChanges: "Descartar cambios",
+                        cancelRowChanges: "Cancelar",
+                        confirmDeleteMessage: "¿Está seguro que quiere eliminar este registro?",
+                        deleteRow: "Eliminar",
+                        editRow: "Editar",
+                        saveAllChanges: "Salvar cambios",
+                        saveRowChanges: "Salvar",
+                        undeleteRow: "Recuperar",
+                        validationCancelChanges: "Cancelar cambios"
+                    },
+                },
+                rowAlternationEnabled: true,
+                showRowLines: true,
+                showColumnLines: true,
+                showBorders: true,
+                focusedRowEnabled: true,
+                key: ["IdSeguridad"],
+                filterRow: {
+                    visible: true,
+                    //applyFilter: "auto"
+                },
+                headerFilter: {
+                    visible: true
+                },
+
+                // Insertar
+                onRowInserting: function (e) {
+                    $("#gridContactosCargo").dxDataGrid({ focusedRowKey: "" });
+                    DevExpress.ui.notify("Registro guardado", 'success', 3000);
+                },
+
+                //Actualizar
+                onRowUpdating: function (e) {
+                    DevExpress.ui.notify("Registro actualizado", 'success', 3000);
+                },
+
+                //Eliminar
+                onRowRemoved: function (e) {
+                    DevExpress.ui.notify("Registro eliminado con éxito", 'success', 3000);
+                },
+
+                onToolbarPreparing: function (e) {
+                    var dataGrid = e.component;
+
+                    e.toolbarOptions.items.unshift({
+                        location: "after",
+                        widget: "dxButton",
+                        options: {
+                            icon: "refresh", elementAttr: { title: "Actualizar" },
+                            onClick: function () {
+                                $("#gridContactosCargo").dxDataGrid("instance").refresh();
+                            }
+                        }
+                    })
+                },
+                columns: [
+                    {
+                        caption: 'Cargo',
+                        dataField: 'StrCargo',
+                        dataType: 'string',
+                        setCellValue(rowData, value) {
+                            rowData.StrCargo = value;
+                        },
+                        lookup: {
+                            dataSource: DevExpress.data.AspNet.createStore({
+                                key: 'StrIdCargo',
+                                loadUrl: `${sessionStorage.getItem("RutaServicios")}api/Cargos/ConsultarNew?valida_permiso=false`,
+                                onBeforeSend(method, ajaxOptions) {
+                                    ajaxOptions.headers = {
+                                        'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                    };
+                                },
+                            }),
+                            valueExpr: 'StrIdCargo',
+                            displayExpr: 'StrNombre',
+                            searchExpr: ['StrIdCargo', 'StrNombre']
+                        },
+                        validationRules: [
+                            {
+                                type: "stringLength",
+                                max: 50,
+                                message: "Cargo no puede ser mayor a 50 caracteres."
+                            }
+                        ],
+
+                    }
+                ]
+            });
+
+        }
+
+        //Consutlar referencias de contactos
+        function ConsultarContactosReferencia(parametro_filtro, parametro_filtro2, solo_ver) {
+
+            //Grid Contactos
+            $("#gridContactosReferencia").dxDataGrid({
+                dataSource: DevExpress.data.AspNet.createStore({
+                    key: 'IdSeguridad',
+                    loadUrl: sessionStorage.getItem("RutaServicios") + 'api/ContactosReferencia/ConsultarNew',
+                    insertUrl: sessionStorage.getItem("RutaServicios") + 'api/ContactosReferencia/Insertar?param_filtro1=' + parametro_filtro + '&param_filtro2=' + parametro_filtro2,
+                    updateUrl: sessionStorage.getItem("RutaServicios") + 'api/ContactosReferencia/ActualizarNew',
+                    deleteUrl: sessionStorage.getItem("RutaServicios") + 'api/ContactosReferencia/Eliminar',
+                    onBeforeSend: function (method, ajaxOptions) {
+
+                        ajaxOptions.data.filter = "['StrTercero','" + parametro_filtro + "']"
+
+                        ajaxOptions.data.filter = "['StrContacto','" + parametro_filtro2 + "']"
+
+                        ajaxOptions.headers = {
+                            'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                        };
+                    }
+                }),
+                sorting: {
+                    mode: 'multiple',
+                },
+                keyboardNavigation: {
+                    enterKeyAction: 'startEdit',
+                    enterKeyDirection: 'row',
+                    editOnKeyPress: true,
+                },
+                editing: {
+                    mode: "row",
+                    startEditAction: 'dblClick',
+                    allowUpdating: !solo_ver,
+                    allowAdding: !solo_ver,
+                    allowDeleting: !solo_ver,
+                    useIcons: true,
+                    newRowPosition: 'last',
+                    "texts": {
+                        addRow: "Agregar una fila",
+                        cancelAllChanges: "Descartar cambios",
+                        cancelRowChanges: "Cancelar",
+                        confirmDeleteMessage: "¿Está seguro que quiere eliminar este registro?",
+                        deleteRow: "Eliminar",
+                        editRow: "Editar",
+                        saveAllChanges: "Salvar cambios",
+                        saveRowChanges: "Salvar",
+                        undeleteRow: "Recuperar",
+                        validationCancelChanges: "Cancelar cambios"
+                    },
+                },
+                rowAlternationEnabled: true,
+                showRowLines: true,
+                showColumnLines: true,
+                showBorders: true,
+                focusedRowEnabled: true,
+                key: ["IdSeguridad"],
+                filterRow: {
+                    visible: true,
+                    //applyFilter: "auto"
+                },
+                headerFilter: {
+                    visible: true
+                },
+
+                // Insertar
+                onRowInserting: function (e) {
+                    $("#gridContactosReferencia").dxDataGrid({ focusedRowKey: "" });
+                    DevExpress.ui.notify("Registro guardado", 'success', 3000);
+                },
+
+                //Actualizar
+                onRowUpdating: function (e) {
+                    DevExpress.ui.notify("Registro actualizado", 'success', 3000);
+                },
+
+                //Eliminar
+                onRowRemoved: function (e) {
+                    DevExpress.ui.notify("Registro eliminado con éxito", 'success', 3000);
+                },
+                onEditorPreparing(e) {
+
+                    if (e.parentType === 'dataRow' && e.dataField === "IntChequeo2") {
+                        $('#gridContactosReferencia').dxDataGrid('instance').columnOption('IntChequeo2', 'validationRules', [{ type: 'required', message: 'Perfil es requerido.' }]);
+                    }
+
+                },
+
+                onToolbarPreparing: function (e) {
+                    var dataGrid = e.component;
+
+                    e.toolbarOptions.items.unshift({
+                        location: "after",
+                        widget: "dxButton",
+                        options: {
+                            icon: "refresh", elementAttr: { title: "Actualizar" },
+                            onClick: function () {
+                                $("#gridContactosReferencia").dxDataGrid("instance").refresh();
+                            }
+                        }
+                    })
+                },
+                columns: [
+                    {
+                        caption: 'Referencias',
+                        dataField: 'StrReferencia',
+                        dataType: 'string',
+                        setCellValue(rowData, value) {
+                            rowData.StrReferencia = value;
+                        },
+                        lookup: {
+                            dataSource: DevExpress.data.AspNet.createStore({
+                                key: 'StrIdReferencia',
+                                loadUrl: `${sessionStorage.getItem("RutaServicios")}api/Referencias/ObtenerLista`,
+                                onBeforeSend(method, ajaxOptions) {
+                                    ajaxOptions.headers = {
+                                        'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                    };
+                                },
+                            }),
+                            valueExpr: 'StrIdReferencia',
+                            displayExpr: 'StrDescripcion',
+                            searchExpr: ['StrIdReferencia', 'StrDescripcion']
+                        },
+                        validationRules: [
+                            {
+                                type: 'required',
+                                message: 'Referencia requerida.'
+                            },
+                            {
+                                type: "stringLength",
+                                max: 50,
+                                message: "Referencia no puede ser mayor a 50 caracteres."
+                            }
+                        ]
+                    },
+                    {
+                        caption: 'Cap',
+                        dataField: 'IntChequeo1',
+                        dataType: 'number'
+                    },
+                    {
+                        caption: 'Fecha C',
+                        dataField: 'DatFecha1',
+                        dataType: 'datetime'
+                    },
+                    {
+                        caption: 'Fecha',
+                        dataField: 'DatFecha2',
+                        dataType: 'datetime'
+                    },
+                    {
+                        caption: 'Perfil',
+                        dataField: 'IntChequeo2',
+                        dataType: 'number',
+                        lookup: {
+                            dataSource: listaPerfiles,
+                            valueExpr: 'ID',
+                            displayExpr: 'Descripcion'
+                        }
+                    },
+                ]
+            });
+
+        }
+
+        //Consultar Vinculados
+        function consultarVinculados(parametro_filtro, solo_ver) {
+
+            //Grid usuarios caja
+            $("#gridTercerosVinculados").dxDataGrid({
+                dataSource: DevExpress.data.AspNet.createStore({
+                    key: 'IdSeguridad',
+                    loadUrl: sessionStorage.getItem("RutaServicios") + 'api/Vinculados/ConsultarNew',
+                    insertUrl: sessionStorage.getItem("RutaServicios") + 'api/Vinculados/Insertar?param_filtro=' + parametro_filtro,
+                    updateUrl: sessionStorage.getItem("RutaServicios") + 'api/Vinculados/ActualizarNew',
+                    deleteUrl: sessionStorage.getItem("RutaServicios") + 'api/Vinculados/Eliminar',
+                    onBeforeSend: function (method, ajaxOptions) {
+
+                        ajaxOptions.data.filter = "['StrTercero','" + parametro_filtro + "']"
+
+                        ajaxOptions.headers = {
+                            'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                        };
+                    }
+                }),
+                sorting: {
+                    mode: 'multiple',
+                },
+                scrolling: {
+                    mode: 'Standard',
+                    showScrollbar: 'onHover'
+                },
+                keyboardNavigation: {
+                    enterKeyAction: 'startEdit',
+                    enterKeyDirection: 'row',
+                    editOnKeyPress: true,
+                },
+                editing: {
+                    mode: "row",
+                    startEditAction: 'dblClick',
+                    allowUpdating: false,
+                    allowAdding: false,
+                    allowDeleting: false,
+                    useIcons: true,
+                    newRowPosition: 'last',
+                    "texts": {
+                        addRow: "Agregar una fila",
+                        cancelAllChanges: "Descartar cambios",
+                        cancelRowChanges: "Cancelar",
+                        confirmDeleteMessage: "¿Está seguro que quiere eliminar este registro?",
+                        deleteRow: "Eliminar",
+                        editRow: "Editar",
+                        saveAllChanges: "Salvar cambios",
+                        saveRowChanges: "Salvar",
+                        undeleteRow: "Recuperar",
+                        validationCancelChanges: "Cancelar cambios"
+                    },
+                },
+                rowAlternationEnabled: true,
+                showRowLines: true,
+                showColumnLines: true,
+                showBorders: true,
+                focusedRowEnabled: true,
+                key: ["IdSeguridad"],
+                filterRow: {
+                    visible: true,
+                    //applyFilter: "auto"
+                },
+                headerFilter: {
+                    visible: true
+                },
+
+                // Insertar
+                onRowInserting: function (e) {
+                    $("#gridTercerosVinculados").dxDataGrid({ focusedRowKey: "" });
+                    DevExpress.ui.notify("Registro guardado", 'success', 3000);
+
+                    if (e.data.IntEstado != true) {
+                        e.data.IntEstado = 0;
+                    } else {
+                        e.data.IntEstado = 1;
+                    }
+                },
+
+                //Actualizar
+                onRowUpdating: function (e) {
+                    DevExpress.ui.notify("Registro actualizado", 'success', 3000);
+                    if (e.newData.IntEstado != undefined) {
+                        if (e.newData.IntEstado != true) {
+                            e.newData.IntEstado = 0;
+                        } else {
+                            e.newData.IntEstado = 1;
+                        }
+                    }
+                },
+
+                //Eliminar
+                onRowRemoved: function (e) {
+                    DevExpress.ui.notify("Registro eliminado con éxito", 'success', 3000);
+                    var rows = $('#gridTercerosVinculados').dxDataGrid('instance').getVisibleRows();
+                    if (rows.length == 0) {
+                        $('#gridTercerosVinculados').dxDataGrid('instance').addRow();
+                    }
+                },
+
+                onInitNewRow: function (e) {
+                    var rows = $('#gridTercerosVinculados').dxDataGrid('instance').getVisibleRows();
+                    if (rows.length == 0) {
+                        e.data = {
+                            IntIdVinculado: 0,
+                            StrNombre: "Dependencia",
+                            StrBodega: "0",
+                            StrZona: "0",
+                            StrSector: txt_hgi_Sector,
+                            StrBarrio: txt_hgi_Barrio,
+                            StrVendedor: txt_hgi_Vendedor,
+                            IntTipoTercero: Datos_Tercero_TipoTercero,
+                            IntEstado: true
+                        }
+
+                        setTimeout(function () {
+                            $('#gridTercerosVinculados').dxDataGrid('instance').saveEditData()
+                        }, 200);
+                    }
+                },
+
+                onToolbarPreparing: function (e) {
+                    var dataGrid = e.component;
+
+                    e.toolbarOptions.items.unshift({
+                        location: "after",
+                        widget: "dxButton",
+                        options: {
+                            icon: "refresh", elementAttr: { title: "Actualizar" },
+                            onClick: function () {
+                                $("#gridTercerosVinculados").dxDataGrid("instance").refresh();
+                            }
+                        }
+                    })
+                },
+                columns: [
+                    {
+                        caption: 'StrTercero',
+                        dataField: 'StrTercero',
+                        visible: false
+                    },
+                    {
+                        caption: 'Codigo',
+                        dataField: 'IntIdVinculado',
+                        width: 80,
+                        validationRules: [
+                            {
+                                type: 'required',
+                                message: 'Este campo es requerido.',
+                            },
+                            {
+                                type: "stringLength",
+                                max: 50,
+                                min: 1,
+                                message: "El codigo no puede tener mas de 50 caracteres."
+                            }
+                        ],
+                    },
+                    {
+                        caption: 'Descripcion',
+                        dataField: 'StrNombre',
+                        width: 100,
+                        validationRules: [
+                            {
+                                type: "stringLength",
+                                max: 150,
+                                min: 0,
+                                message: "La descripcion no puede tener mas de 150 caracteres."
+                            }
+                        ],
+                    },
+                    {
+                        caption: 'Direccion',
+                        dataField: 'StrDireccion',
+                        width: 100,
+                        validationRules: [
+                            {
+                                type: "stringLength",
+                                max: 80,
+                                min: 0,
+                                message: "La direccion no puede tener mas de 80 caracteres."
+                            }
+                        ],
+                    },
+                    {
+                        caption: 'Correo',
+                        dataField: 'StrMail',
+                        width: 80,
+                        validationRules: [
+                            {
+                                type: "stringLength",
+                                max: 50,
+                                min: 0,
+                                message: "El correo no puede tener mas de 50 caracteres."
+                            }
+                        ],
+                    },
+                    {
+                        caption: 'Contacto',
+                        dataField: 'StrContacto',
+                        width: 100,
+                        validationRules: [
+                            {
+                                type: "stringLength",
+                                max: 50,
+                                min: 0,
+                                message: "El correo no puede tener mas de 50 caracteres."
+                            }
+                        ],
+                    },
+                    {
+                        caption: 'Telefono',
+                        dataField: 'StrTelefono',
+                        width: 100,
+                        validationRules: [
+                            {
+                                type: "stringLength",
+                                max: 50,
+                                min: 0,
+                                message: "El telefono no puede tener mas de 50 caracteres."
+                            }
+                        ],
+                    },
+                    {
+                        caption: 'Bodega',
+                        dataField: 'StrBodega',
+                        width: 80,
+                        lookup: {
+                            dataSource: DevExpress.data.AspNet.createStore({
+                                key: 'IntIdBodega',
+                                loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Bodegas/ObtenerListaNew',
+
+                                onBeforeSend(method, ajaxOptions) {
+
+                                    ajaxOptions.headers = {
+                                        'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                    };
+                                },
+                            }),
+                            valueExpr: 'IntIdBodega',
+                            displayExpr: 'StrBodega',
+                            searchExpr: ['IntIdBodega', 'StrBodega']
+                        },
+                        validationRules: [
+                            {
+                                type: 'required',
+                                message: 'Este campo es requerido.',
+                            },
+                            {
+                                type: "stringLength",
+                                max: 50,
+                                min: 1,
+                                message: "La bodega no puede tener mas de 50 caracteres."
+                            }
+                        ],
+                    },
+                    {
+                        caption: 'Ciudad',
+                        dataField: 'StrZona',
+                        width: 80,
+                        lookup: {
+                            dataSource: DevExpress.data.AspNet.createStore({
+                                key: 'StrIdZona',
+                                loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Zonas/ConsultarNew',
+
+                                onBeforeSend(method, ajaxOptions) {
+
+                                    ajaxOptions.headers = {
+                                        'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                    };
+                                },
+                            }),
+                            valueExpr: 'StrIdZona',
+                            displayExpr: 'StrDescripcion',
+                            searchExpr: ['StrIdZona', 'StrDescripcion']
+                        },
+                        validationRules: [
+                            {
+                                type: "stringLength",
+                                max: 50,
+                                min: 0,
+                                message: "La zona no puede tener mas de 50 caracteres."
+                            }
+                        ],
+                    },
+                    {
+                        caption: 'Sector',
+                        dataField: 'StrSector',
+                        width: 80,
+                        lookup: {
+                            dataSource: DevExpress.data.AspNet.createStore({
+                                key: 'StrIdSector',
+                                loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Sectores/ConsultarNew',
+
+                                onBeforeSend(method, ajaxOptions) {
+
+                                    ajaxOptions.headers = {
+                                        'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                    };
+                                },
+                            }),
+                            valueExpr: 'StrIdSector',
+                            displayExpr: 'StrDescripcion',
+                            searchExpr: ['StrIdSector', 'StrDescripcion']
+                        },
+                        validationRules: [
+                            {
+                                type: "stringLength",
+                                max: 50,
+                                min: 0,
+                                message: "El sector no puede tener mas de 50 caracteres."
+                            }
+                        ],
+                    },
+                    {
+                        caption: 'Barrio',
+                        dataField: 'StrBarrio',
+                        width: 80,
+                        lookup: {
+                            dataSource: DevExpress.data.AspNet.createStore({
+                                key: 'StrIdBarrio',
+                                loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Barrios/ConsultarNew',
+
+                                onBeforeSend(method, ajaxOptions) {
+
+                                    ajaxOptions.headers = {
+                                        'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                    };
+                                },
+                            }),
+                            valueExpr: 'StrIdBarrio',
+                            displayExpr: 'StrDescripcion',
+                            searchExpr: ['StrIdBarrio', 'StrDescripcion']
+                        },
+                        validationRules: [
+                            {
+                                type: "stringLength",
+                                max: 50,
+                                min: 0,
+                                message: "El barrio no puede tener mas de 50 caracteres."
+                            }
+                        ],
+                    },
+                    {
+                        caption: 'Vendedor',
+                        dataField: 'StrVendedor',
+                        width: 100,
+                        lookup: {
+                            dataSource: DevExpress.data.AspNet.createStore({
+                                key: 'StrIdVendedor',
+                                loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Vendedores/ObtenerLista',
+
+                                onBeforeSend(method, ajaxOptions) {
+
+                                    ajaxOptions.headers = {
+                                        'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                    };
+                                },
+                            }),
+                            valueExpr: 'StrIdVendedor',
+                            displayExpr: 'StrNombre',
+                            searchExpr: ['StrIdVendedor', 'StrNombre']
+                        },
+                        validationRules: [
+                            {
+                                type: "stringLength",
+                                max: 50,
+                                min: 0,
+                                message: "El vendedor no puede tener mas de 50 caracteres."
+                            }
+                        ],
+                    },
+                    {
+                        caption: 'Ean',
+                        dataField: 'StrEan',
+                        width: 60,
+                        validationRules: [
+                            {
+                                type: "stringLength",
+                                max: 50,
+                                min: 0,
+                                message: "El Ean no puede tener mas de 50 caracteres."
+                            }
+                        ],
+                    },
+                    {
+                        caption: 'Cupo',
+                        dataField: 'IntCupo',
+                        width: 80,
+                        format: {
+                            type: "fixedPoint",
+                            precision: ptro_gen_porcentaje_decimales,
+                        },
+                        editorOptions: {
+                            format: {
+                                type: "fixedPoint",
+                                precision: ptro_gen_porcentaje_decimales,
+                            }
+                        }
+                    },
+
+                    {
+                        caption: 'Tipo Tercero',
+                        dataField: 'IntTipoTercero',
+                        width: 100,
+                        lookup: {
+                            dataSource: DevExpress.data.AspNet.createStore({
+                                key: 'IntIdTipoTercero',
+                                loadUrl: sessionStorage.getItem("RutaServicios") + '/api/TiposTerceros/ConsultarNew',
+
+                                onBeforeSend(method, ajaxOptions) {
+
+                                    ajaxOptions.headers = {
+                                        'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                    };
+                                },
+                            }),
+                            valueExpr: 'IntIdTipoTercero',
+                            displayExpr: 'StrDescripcion',
+                            searchExpr: ['IntIdTipoTercero', 'StrDescripcion']
+                        },
+                        validationRules: [
+                            {
+                                type: "stringLength",
+                                max: 50,
+                                min: 0,
+                                message: "El tipo de tercero no puede tener mas de 50 caracteres."
+                            }
+                        ],
+                    },
+                    {
+                        caption: 'Estado',
+                        dataField: 'IntEstado',
+                        dataType: 'boolean',
+                        value: 0,
+                        width: 80,
+                    }
+                ]
+            });
+        }
+
 
         CodigoTerceroGlobal = data.IdSeguridad;
 
@@ -4380,16 +3257,16 @@ app.controller('GestionTercerosController', function GestionTercerosController($
         LimpiarPagos(data.StrIdTercero);
 
         //Consultar Contactos
-        ConsultarContactos(data.StrIdTercero, false);
+        ConsultarContactos(data.StrIdTercero, false, solo_ver);
 
         //Consultar cargos de contactos
-        ConsultarContactosCargo();
+        ConsultarContactosCargo("","", solo_ver);
 
         //Consultar referencias de contactos
-        ConsultarContactosReferencia();
+        ConsultarContactosReferencia("", "", solo_ver);
 
         //Consultar vinculados
-        consultarVinculados(data.StrIdTercero);
+        consultarVinculados(data.StrIdTercero, solo_ver);
         //Aqui debe mostrar el tab de movimiento
 
         $("#tabs_tercero_General").addClass("active");

@@ -145,42 +145,36 @@ app.controller('ConsultaMonedasController', function ConsultaMonedasController($
             columns: [
 			{
 			    caption: "Gestión",
-			    width: "auto",
+			    width: "100",
 			    cellTemplate: function (container, options) {
 
-			        Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
-			        Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
+			        Editar = (Editar == true || Editar == "inline-block") ? "inline-block" : "none";
+			        Eliminar = (Eliminar == true || Eliminar == "inline-block") ? "inline-block" : "none";
 
-			        $("<div>")
-						.append(
-							$("<a style='display: inline-block; text-decoration: none;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+			        $("<div style='display: flex; justify-content: space-around; flex-wrap: nowrap;'>")
+                        .append(
+                                $("<a style='scale: 1.2; text-decoration: none; margin-right:10px; display:inline-block' title='Ver' class='dx-link dx-link-edit dx-icon-info dx-ver-gestion'></a>&nbsp;&nbsp; ").dxButton({
+                                    elementAttr: { title: "Ver" },
+                                    onClick: function () {
+                                        MonedasIrAGestion();
+                                        $rootScope.editarMoneda(options.data, true);
+                                    }
+                                }).removeClass("dx-button dx-button-normal dx-widget")
+                        )
+                    .append(
+                                $("<a style='scale: 1.2; text-decoration: none; margin-right:10px; display:" + Editar + " ' title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
 							    elementAttr: { title: "Editar" },
 							    onClick: function () {
 							        MonedasIrAGestion();
 
-							        try {
-							            if (txt_Error_hgi_MonedasISO != "") {
-							                $("#lbl_MonedasISO_Error_Serial_Factura").text(txt_Error_hgi_MonedasISO);
-							            }
-							        } catch (e) {
-							            $("#lbl_MonedasISO_Error_Serial_Factura").text(txt_Error_hgi_MonedasISO);
-							        }
-
 							        $rootScope.editarMoneda(options.data);
-							        //$rootScope.CargarCambiosMoneda(options.data.CambiosMoneda);
 							        CambioMonedas_NuevaMoneda.StrMoneda = options.data.StrIdMoneda;
 							        AlmacenCambiosMoneda.push([{ type: "insert", data: CambioMonedas_NuevaMoneda }]);
-							        //$("#tabs_CambioMonedas_Cambio").removeClass("active");
-							        //$("#tabs_CambioMonedas_content_Cambio").removeClass("active");
-
-							        //$("#tabs_CambioMonedas_General").addClass("active");
-							        //$("#tabs_CambioMonedas_content_General").addClass("active");
-							        //$('#tabs_CambioMonedas_General').click();
 							    }
 							}).removeClass("dx-button dx-button-normal dx-widget")
 					)
 					.append(
-							$("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
+                                $("<a style='scale: 1.2; text-decoration: none; display:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash dx-eliminar-gestion'></a>&nbsp;&nbsp;").dxButton({
 							    elementAttr: { title: "Eliminar" },
 							    onClick: function () {
 							        //Eliminar
@@ -275,7 +269,7 @@ app.controller('GestionMonedasController', function GestionMonedasController($sc
 	});
 
     // Carga la grid del formulario con los detalles del objeto
-    function consultarCambioMonedas(parametro_filtro) {
+    function consultarCambioMonedas(parametro_filtro, solo_ver) {
 
         //AlmacenCambiosMoneda = new DevExpress.data.ArrayStore({
         //	key: "DatFecha",
@@ -312,9 +306,9 @@ app.controller('GestionMonedasController', function GestionMonedasController($sc
             editing: {
                 mode: "row",
                 startEditAction: 'dblClick',
-                allowUpdating: true,
-                allowAdding: true,
-                allowDeleting: true,
+                allowUpdating: !solo_ver,
+                allowAdding: !solo_ver,
+                allowDeleting: !solo_ver,
                 useIcons: true,
                 newRowPosition: 'last',
                 "texts": {
@@ -409,6 +403,7 @@ app.controller('GestionMonedasController', function GestionMonedasController($sc
 
     // Código
     $("#txtMoneda_Id").dxTextBox({
+        label: "Código",
         tabIndex: 23101450,
         name: "controlCodigo",
         accessKey: "StrIdMoneda",
@@ -450,7 +445,9 @@ app.controller('GestionMonedasController', function GestionMonedasController($sc
 
     // Descripción
     $("#txtMoneda_Descripcion").dxTextBox({
+        label: "Descripción",
         tabIndex: 23101451,
+        name: "controlDescripcion",
         onValueChanged: function (data) {
             Datos_Moneda_StrDescripcion = data.value;
 
@@ -488,20 +485,44 @@ app.controller('GestionMonedasController', function GestionMonedasController($sc
     });
 
     //Monedas ISO
-    SrvListaGenerica.ObtenerFiltro({
-        Titulo: "Monedas",
-        Nombre: 'MonedasISO',
-        urlapi: '/api/FEListasApi/ConsultarListaNew?codigo_lista=7',
-        ValidarVacio: true,
-        index: 23101452,
-        LargoCodigo: 3,
-        LargoTexto: 9,
-        Campo_Codigo: "CodigoItem",
-        Campo_Descripcion: "DescripcionItem",
-    }
-	).then(function (Datos) {
-	    $scope.txtMoneda_CodigoFE_ISO = Datos;
-	});
+    CargarListaLookup("/api/FEListasApi/ConsultarListaNew?codigo_lista=7", "txtMoneda_CodigoFE_ISO", "", "CodigoItem", "DescripcionItem", 23101452);
+    $("#txtMoneda_CodigoFE_ISO").dxLookup({
+        label: "Código ISO",
+        tabIndex: 23101452,
+        dropDownOptions: {
+            hideOnOutsideClick: true,
+            showTitle: true,
+        },
+        onValueChanged: function (e) {
+            // Obtener valor del campo
+            Datos_Moneda_StrCodigoMonedaIso = e.value;
+
+            // Validar campo vacío
+            if (Datos_Moneda_StrCodigoMonedaIso == '' || Datos_Moneda_StrCodigoMonedaIso == null) {
+                $('#txtMoneda_CodigoFE_ISO').dxLookup({}).dxValidator({
+                    validationGroup: ValidarGestionMonedas,
+                    validationRules: [
+                        {
+                            type: 'required',
+                            message: 'Debe seleccionar Codigo ISO'
+                        },
+                    ]
+                });
+            }
+        },
+        onClosed: function (data) {
+            var index = $("#txtMoneda_CodigoFE_ISO").dxLookup("instance").option().tabIndex;
+            envia_foco_al_siguiente_campo(Number(index));
+        },
+    }).dxValidator({
+        validationGroup: ValidarGestionMonedas,
+        validationRules: [
+            {
+                type: 'required',
+                message: 'Debe seleccionar Codigo ISO'
+            },
+        ]
+    });
 
     //Botón guardar
     $("#BtnGuardarMoneda").dxButton({
@@ -551,10 +572,19 @@ app.controller('GestionMonedasController', function GestionMonedasController($sc
                 });
             }
 
-            if (txt_hgi_MonedasISO == '' || txt_hgi_MonedasISO == null) {
-                Campo_Requerido_MonedasISO("ValidarGestionMonedas");
+            // Validar campo vacío
+            if (Datos_Moneda_StrCodigoMonedaIso == '' || Datos_Moneda_StrCodigoMonedaIso == null) {
+                $('#txtMoneda_CodigoFE_ISO').dxLookup({}).dxValidator({
+                    validationGroup: ValidarGestionMonedas,
+                    validationRules: [
+                        {
+                            type: 'required',
+                            message: 'Debe seleccionar Codigo ISO'
+                        },
+                    ]
+                });
             }
-
+            
             var result = e.validationGroup.validate();
             if (result.isValid) {
                 GuardarMoneda();
@@ -571,7 +601,7 @@ app.controller('GestionMonedasController', function GestionMonedasController($sc
             var ObjMonedas = ({
                 StrIdMoneda: Datos_Moneda_StrIdMoneda,
                 StrDescripcion: Datos_Moneda_StrDescripcion,
-                StrCodigoMonedaIso: txt_hgi_MonedasISO
+                StrCodigoMonedaIso: Datos_Moneda_StrCodigoMonedaIso
             });
 
             var existe_moneda = MaestroExiste(AlmacenMonedas, "StrIdMoneda", "StrDescripcion", Datos_Moneda_StrIdMoneda);
@@ -606,7 +636,7 @@ app.controller('GestionMonedasController', function GestionMonedasController($sc
             var ObjMonedas = ({
                 StrIdMoneda: Datos_Moneda_StrIdMoneda,
                 StrDescripcion: Datos_Moneda_StrDescripcion,
-                StrCodigoMonedaIso: txt_hgi_MonedasISO
+                StrCodigoMonedaIso: Datos_Moneda_StrCodigoMonedaIso
             });
 
             SrvMonedas.Editar(ObjMonedas, CodigoMonedaGlobal).then(function (data) {
@@ -672,22 +702,27 @@ app.controller('GestionMonedasController', function GestionMonedasController($sc
         //$("#tabs_CambioMonedas_Cambio").removeClass("active");
     }
     //Editar
-    $rootScope.editarMoneda = function (data) {
+    $rootScope.editarMoneda = function (data, solo_ver) {
+
+        //Se agrega este proceso para validar si el usuario le dio ver o editar
+        if (solo_ver == undefined) {
+            solo_ver = false;
+        }
+
         CodigoMonedaGlobal = data.StrIdMoneda;
-        $("#txtMoneda_Id").dxTextBox({ value: data.StrIdMoneda });
-        $("#txtMoneda_Descripcion").dxTextBox({ value: data.StrDescripcion });
-        Set_MonedasISO(data.StrCodigoMonedaIso);
+        $("#txtMoneda_Id").dxTextBox({ value: data.StrIdMoneda, disabled: true });
+        $("#txtMoneda_Descripcion").dxTextBox({ value: data.StrDescripcion, disabled: solo_ver });
+        $("#txtMoneda_CodigoFE_ISO").dxLookup({ value: data.StrCodigoMonedaIso, disabled: solo_ver });
+
         Proceso = "Editar";
         $('input[accesskey="StrIdMoneda"]').attr('id', 'txtStrIdMoneda');
 
         setTimeout(function () {
             //Enviamos el foco a la descripción del registro
-            $('input[name="controlCodigo"]').focus();
+            $('input[name="controlDescripcion"]').focus();
         }, 500);
 
-        consultarCambioMonedas(data.StrIdMoneda);
-
-        //if ($rootScope.Edicion => -1) {
+        consultarCambioMonedas(data.StrIdMoneda, solo_ver);
 
         $("#contenedor_tabs_monedas").show();
 
@@ -695,22 +730,26 @@ app.controller('GestionMonedasController', function GestionMonedasController($sc
         $("#tabs_CambioMonedas_Cambio").show();
         $("#tabs_CambioMonedas_Cambio").addClass("active");
 
-        //} else {
-
-        //    $("#contenedor_tabs_monedas").hide();
-
-        //    $("#tabs_CambioMonedas_Cambio").hide();
-        //    $("#tabs_CambioMonedas_Cambio").removeClass("active");
-
-        //}
+        $("#BtnGuardarMoneda").dxButton({
+            visible: !solo_ver
+        });
     }
 
     limpiarMoneda = function () {
-        $("#txtMoneda_Id").dxTextBox({ value: "" }).dxValidator({ validationRules: [] });
-        $("#txtMoneda_Descripcion").dxTextBox({ value: "" }).dxValidator({ validationRules: [] });
-        Set_MonedasISO("");
+        $("#txtMoneda_Id").dxTextBox({ value: "", disabled: false }).dxValidator({ validationRules: [] });
+        $("#txtMoneda_Descripcion").dxTextBox({ value: "", disabled: false }).dxValidator({ validationRules: [] });
+        $("#txtMoneda_CodigoFE_ISO").dxLookup({ value: "", disabled: false }).dxValidator({ validationRules: [] });
+
         Proceso = "Nuevo";
         $('.validation-summary-errors').remove();
+
+        $("#contenedor_tabs_monedas").hide();
+
+
+        $("#BtnGuardarMoneda").dxButton({
+            visible: true
+        });
+
     }
 
     $("#BtnCancelarMoneda").dxButton({
@@ -729,14 +768,6 @@ app.controller('GestionMonedasController', function GestionMonedasController($sc
             if (CodigoMonedaGlobal != undefined && CodigoMonedaGlobal != "") {
                 AlmacenMonedas.byKey(CodigoMonedaGlobal).done(function (data) {
                     MonedasIrAGestion();
-
-                    try {
-                        if (txt_Error_hgi_MonedasISO != "") {
-                            $("#lbl_MonedasISO_Error_Serial_Factura").text(txt_Error_hgi_MonedasISO);
-                        }
-                    } catch (e) {
-                        $("#lbl_MonedasISO_Error_Serial_Factura").text(txt_Error_hgi_MonedasISO);
-                    }
 
                     $rootScope.editarMoneda(data);
                     //$rootScope.CargarCambiosMoneda(data.CambiosMoneda);
