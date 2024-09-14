@@ -23,147 +23,132 @@ using WebApi.Jwt.Filters;
 namespace HGIWebApi.ApiControllers
 {
 	[Route("api/NovedadesDocumentos/{action}")]
-    public class NovedadesDocumentosApiController : ApiController
-    {
+	public class NovedadesDocumentosApiController : ApiController
+	{
 
 		//VERIFICAR QUE EXISTA EL CODIGO DE PERMISO
 		//En caso de no existir crearlo con el nombre del controlador
-        private string CodigoOpcion = CodigosPermisos.NovedadesPH;
+		private string CodigoOpcion = CodigosPermisos.NovedadesPH;
 
 
-        #region Insertar
-        [JwtAuthentication]
-        [HttpPost]        
-        public HttpResponseMessage Insertar(TblNovedadesDocumentos Objeto)
-        {
+		#region Insertar
+		[JwtAuthentication]
+		[HttpPost]
+		public HttpResponseMessage Insertar(TblNovedadesDocumentos Objeto)
+		{
 
-            try
-            {
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
-                Ctrl_NovedadesDocumentos _ctrl = new Ctrl_NovedadesDocumentos(auth);
+				Ctrl_NovedadesDocumentos _ctrl = new Ctrl_NovedadesDocumentos(auth);
 
-                Objeto.StrVinculado = "0";
+				Objeto.StrVinculado = "0";
 
-                //Guardamos registro
-                TblNovedadesDocumentos tabla = _ctrl.Insertar(Objeto);
-               
-                //Generamos respuesta de la petición
-                var resultado = new
-                {
-                    auth.App_Opcion_Usuario.Ingresar,
-                    auth.App_Opcion_Usuario.Editar,
-                    auth.App_Opcion_Usuario.Eliminar,
-                    Datos = Convertir(tabla)
-                };
-                //Respuesta correcta
-                return Request.CreateResponse(HttpStatusCode.OK, resultado);
-            }
-            catch (ExcepcionHgi e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-            }
-            catch (Exception e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-            }
+				//Guardamos registro
+				TblNovedadesDocumentos tabla = _ctrl.Insertar(Objeto);
 
-        }
-        #endregion
+				//Generamos respuesta de la petición
+				var resultado = new
+				{
+					auth.App_Opcion_Usuario.Ingresar,
+					auth.App_Opcion_Usuario.Editar,
+					auth.App_Opcion_Usuario.Eliminar,
+					Datos = Convertir(tabla)
+				};
+				//Respuesta correcta
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
 
-        #region Actualizar
-        [JwtAuthentication]
-        [HttpPut]        
-        public HttpResponseMessage Actualizar(TblNovedadesDocumentos Objeto)
-        {
-            try
-            {
+		}
+		#endregion
 
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+		#region Actualizar
+		[JwtAuthentication]
+		[HttpPut]
+		public HttpResponseMessage Actualizar(TblNovedadesDocumentos Objeto)
+		{
+			try
+			{
 
-                Ctrl_NovedadesDocumentos _ctrl = new Ctrl_NovedadesDocumentos(auth);
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
 
-                TblNovedadesDocumentos tabla = _ctrl.Actualizar(Objeto);
+				Ctrl_NovedadesDocumentos _ctrl = new Ctrl_NovedadesDocumentos(auth);
 
-                var resultado = new
-                {
-                    auth.App_Opcion_Usuario.Ingresar,
-                    auth.App_Opcion_Usuario.Editar,
-                    auth.App_Opcion_Usuario.Eliminar,
-                    Datos = Convertir(tabla)
-                };
+				TblNovedadesDocumentos tabla = _ctrl.Actualizar(Objeto);
 
-                return Request.CreateResponse(HttpStatusCode.OK, resultado);
-            }
-            catch (ExcepcionHgi e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-            }
-            catch (Exception e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-            }
+				var resultado = new
+				{
+					auth.App_Opcion_Usuario.Ingresar,
+					auth.App_Opcion_Usuario.Editar,
+					auth.App_Opcion_Usuario.Eliminar,
+					Datos = Convertir(tabla)
+				};
 
-        }
-        #endregion
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
 
-        #region Eliminar
-        [JwtAuthentication]
-        [HttpDelete]        
+		}
+		#endregion
+
+		#region Eliminar
+		[JwtAuthentication]
+		[HttpDelete]
 		//VERIFICAR EL TIPO DE VARIABLE DEL PARAMETRO
-        public HttpResponseMessage Eliminar(Guid codigo_ctrl)
-        {
-            try
-            {
+		public HttpResponseMessage Eliminar(Guid codigo_ctrl)
+		{
+			try
+			{
 
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
 
-                Ctrl_NovedadesDocumentos _ctrl = new Ctrl_NovedadesDocumentos(auth);
+				Ctrl_NovedadesDocumentos _ctrl = new Ctrl_NovedadesDocumentos(auth);
 
-                TblNovedadesDocumentos tabla = _ctrl.Consultar(codigo_ctrl);
+				TblNovedadesDocumentos tabla = _ctrl.Consultar(codigo_ctrl);
 
-                tabla = _ctrl.Eliminar(tabla);
+				tabla = _ctrl.Eliminar(tabla);
 
-                var resultado = new
-                {
-                    auth.App_Opcion_Usuario.Ingresar,
-                    auth.App_Opcion_Usuario.Editar,
-                    auth.App_Opcion_Usuario.Eliminar,
-                    Datos = Convertir(tabla)
-                };
+				var resultado = new
+				{
+					auth.App_Opcion_Usuario.Ingresar,
+					auth.App_Opcion_Usuario.Editar,
+					auth.App_Opcion_Usuario.Eliminar,
+					Datos = Convertir(tabla)
+				};
 
-                return Request.CreateResponse(HttpStatusCode.OK, resultado);
-            }
-            catch (ExcepcionHgi e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-            }
-            catch (Exception e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-            }
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
 
-        }
-        #endregion
+		}
+		#endregion
 
-        #region Consultar
-        [JwtAuthentication]
-        [HttpGet]        
-        public HttpResponseMessage Consultar(bool valida_permiso = true)
-        {
-            try
-            {
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+		#region Consultar
+		[JwtAuthentication]
+		[HttpGet]
+		public HttpResponseMessage Consultar(bool valida_permiso = true)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
-                Ctrl_NovedadesDocumentos _ctrl = new Ctrl_NovedadesDocumentos(auth);
+				Ctrl_NovedadesDocumentos _ctrl = new Ctrl_NovedadesDocumentos(auth);
 
-                List<TblNovedadesDocumentos> datos = _ctrl.Consultar();
+				List<TblNovedadesDocumentos> datos = _ctrl.Consultar();
 
 				object resultado;
 
@@ -176,194 +161,184 @@ namespace HGIWebApi.ApiControllers
 				};
 
 
-                //Respuesta exitosa
-                return Request.CreateResponse(HttpStatusCode.OK, resultado);
-            }
-            catch (ExcepcionHgi e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-            }
-            catch (Exception e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-            }
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
 
 
-        }
-       
+		}
+
 		[JwtAuthentication]
-        [HttpGet]
-        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = true)
-        {
-            try
-            {
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
-                Ctrl_NovedadesDocumentos _objeto = new Ctrl_NovedadesDocumentos(auth);
-                var resultado = _objeto.Obtener(loadOptions);
-                return Request.CreateResponse(HttpStatusCode.OK, resultado);
-            }
-            catch (Exception ex)
-            {
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
-            }
-        }
-     
-	 
+		[HttpGet]
+		public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = true)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+				Ctrl_NovedadesDocumentos _objeto = new Ctrl_NovedadesDocumentos(auth);
+				var resultado = _objeto.Obtener(loadOptions);
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (Exception ex)
+			{
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+			}
+		}
+
+
 		[JwtAuthentication]
-        [HttpGet]
-        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, bool valida_permiso = true)
-        {
-            try
-            {
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
-                Ctrl_NovedadesDocumentos _objeto = new Ctrl_NovedadesDocumentos(auth);
-                var resultado = _objeto.Obtener(loadOptions);
-                return Request.CreateResponse(HttpStatusCode.OK, resultado);
-            }
-            catch (Exception ex)
-            {
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
-            }
-        }
+		[HttpGet]
+		public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, bool valida_permiso = true)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+				Ctrl_NovedadesDocumentos _objeto = new Ctrl_NovedadesDocumentos(auth);
+				var resultado = _objeto.Obtener(loadOptions);
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (Exception ex)
+			{
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+			}
+		}
 
-        [JwtAuthentication]
-        [HttpGet]
-        public HttpResponseMessage ConsultaNovedadesDocumentos(int origen)
-        {
-            try
-            {
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+		[JwtAuthentication]
+		[HttpGet]
+		public HttpResponseMessage ConsultaNovedadesDocumentos(int origen)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
-                Ctrl_NovedadesDocumentos _ctrl = new Ctrl_NovedadesDocumentos(auth);
+				Ctrl_NovedadesDocumentos _ctrl = new Ctrl_NovedadesDocumentos(auth);
 
-                List<TblNovedadesDocumentos> datos = _ctrl.ConsultaNovedadesDocumentos(origen);
+				List<TblNovedadesDocumentos> datos = _ctrl.ConsultaNovedadesDocumentos(origen);
 
-                object resultado;
-                //Resultado de validación con permisos
-                resultado = new
-                {
+				object resultado;
+				//Resultado de validación con permisos
+				resultado = new
+				{
 
-                    auth.App_Opcion_Usuario.Ingresar,
-                    auth.App_Opcion_Usuario.Editar,
-                    auth.App_Opcion_Usuario.Eliminar,
-                    auth.App_Opcion_Usuario.Imprimir,
-                    Datos = Convertir(datos)
-                };
-            
+					auth.App_Opcion_Usuario.Ingresar,
+					auth.App_Opcion_Usuario.Editar,
+					auth.App_Opcion_Usuario.Eliminar,
+					auth.App_Opcion_Usuario.Imprimir,
+					Datos = Convertir(datos)
+				};
 
-            //Respuesta exitosa
-                return Request.CreateResponse(HttpStatusCode.OK, resultado);
-        }
-            catch (ExcepcionHgi e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-            }
-            catch (Exception e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-            }
-        }
-        #endregion
 
-        //Convertir
-        #region Convertir
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+		#endregion
 
-        /// <summary>
-        /// Crea el objeto de retorno para la API
-        /// </summary>
-        /// <param name="result">Lista de TblNovedadesDocumentos</param>
-        /// <returns>Objeto de retorno de API</returns>
-        private static object Convertir(List<TblNovedadesDocumentos> result)
-        {
+		//Convertir
+		#region Convertir
 
-            object resultado = result.Select(res => new
-            {
-                res.Tipo,
-res.IntEmpresa,
-res.StrTercero,
-res.StrVinculado,
-res.StrDoc,
-res.StrProducto,
-res.StrLote,
-res.StrSerie,
-res.StrSerie1,
-res.StrDocumentoRef,
-res.IntCantidad,
-res.IntFactor,
-res.IntCantidadAgrupada,
-res.IntValorUnitario,
-res.IntBase,
-res.IntEdad,
-res.DatFecha,
-res.DatFechaI,
-res.DatFechaf,
-res.StrVendedor,
-res.StrDescripcion,
-res.IntOrigen,
-res.StrMoneda,
-res.IntDescuento,
-res.StrObservaciones,
-res.IdSeguridad,
-res.StrVendedorExterno,
-res.IntSubTotal,
-res.IntIva,                
-            });
+		/// <summary>
+		/// Crea el objeto de retorno para la API
+		/// </summary>
+		/// <param name="result">Lista de TblNovedadesDocumentos</param>
+		/// <returns>Objeto de retorno de API</returns>
+		private static object Convertir(List<TblNovedadesDocumentos> result)
+		{
 
-            return resultado;
-        }
+			object resultado = result.Select(res => new
+			{
+				res.Tipo,
+				res.IntEmpresa,
+				res.StrTercero,
+				res.StrVinculado,
+				res.StrDoc,
+				res.StrProducto,
+				res.StrLote,
+				res.StrSerie,
+				res.StrSerie1,
+				res.StrDocumentoRef,
+				res.IntCantidad,
+				res.IntFactor,
+				res.IntCantidadAgrupada,
+				res.IntValorUnitario,
+				res.IntBase,
+				res.IntEdad,
+				res.DatFecha,
+				res.DatFechaI,
+				res.DatFechaf,
+				res.StrVendedor,
+				res.StrDescripcion,
+				res.IntOrigen,
+				res.StrMoneda,
+				res.IntDescuento,
+				res.StrObservaciones,
+				res.IdSeguridad,
+				res.StrVendedorExterno,
+				res.IntSubTotal,
+				res.IntIva,
+			});
 
-        /// <summary>
-        /// Crea el objeto de retorno para la API
-        /// </summary>
-        /// <param name="result">TblNovedadesDocumentos</param>
-        /// <returns>Objeto de retorno de API</returns>
-        private static object Convertir(TblNovedadesDocumentos res)
-        {
+			return resultado;
+		}
 
-            object resultado = new
-            {
-                res.Tipo,
-res.IntEmpresa,
-res.StrTercero,
-res.StrVinculado,
-res.StrDoc,
-res.StrProducto,
-res.StrLote,
-res.StrSerie,
-res.StrSerie1,
-res.StrDocumentoRef,
-res.IntCantidad,
-res.IntFactor,
-res.IntCantidadAgrupada,
-res.IntValorUnitario,
-res.IntBase,
-res.IntEdad,
-res.DatFecha,
-res.DatFechaI,
-res.DatFechaf,
-res.StrVendedor,
-res.StrDescripcion,
-res.IntOrigen,
-res.StrMoneda,
-res.IntDescuento,
-res.StrObservaciones,
-res.IdSeguridad,
-res.StrVendedorExterno,
-res.IntSubTotal,
-res.IntIva,               
-            };
+		/// <summary>
+		/// Crea el objeto de retorno para la API
+		/// </summary>
+		/// <param name="result">TblNovedadesDocumentos</param>
+		/// <returns>Objeto de retorno de API</returns>
+		private static object Convertir(TblNovedadesDocumentos res)
+		{
 
-            return resultado;
-        }
+			object resultado = new
+			{
+				res.Tipo,
+				res.IntEmpresa,
+				res.StrTercero,
+				res.StrVinculado,
+				res.StrDoc,
+				res.StrProducto,
+				res.StrLote,
+				res.StrSerie,
+				res.StrSerie1,
+				res.StrDocumentoRef,
+				res.IntCantidad,
+				res.IntFactor,
+				res.IntCantidadAgrupada,
+				res.IntValorUnitario,
+				res.IntBase,
+				res.IntEdad,
+				res.DatFecha,
+				res.DatFechaI,
+				res.DatFechaf,
+				res.StrVendedor,
+				res.StrDescripcion,
+				res.IntOrigen,
+				res.StrMoneda,
+				res.IntDescuento,
+				res.StrObservaciones,
+				res.IdSeguridad,
+				res.StrVendedorExterno,
+				res.IntSubTotal,
+				res.IntIva,
+			};
 
-        #endregion
-		
-		
+			return resultado;
+		}
 
-    }
+		#endregion
+
+
+
+	}
 
 }

@@ -95,11 +95,6 @@ namespace HGIWebApi.ApiControllers.Nomina.Procesos
 				//Proceso de liquidar periodo
 				return Request.CreateResponse(HttpStatusCode.OK, Datos);
 			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
 			catch (Exception e)
 			{
 
@@ -166,11 +161,6 @@ namespace HGIWebApi.ApiControllers.Nomina.Procesos
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
 			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
 			catch (Exception e)
 			{
 				//Aqui debemos colocar el objeto con el que se va a responder
@@ -217,11 +207,6 @@ namespace HGIWebApi.ApiControllers.Nomina.Procesos
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, result);
 			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
 			catch (Exception e)
 			{
 				//Aqui debemos colocar el objeto con el que se va a responder
@@ -253,10 +238,6 @@ namespace HGIWebApi.ApiControllers.Nomina.Procesos
 
 				return Request.CreateResponse(HttpStatusCode.OK, numero_doc);
 			}
-			catch (ExcepcionHgi e)
-			{
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
 			catch (Exception e)
 			{
 				string datos = e.Message.Replace("\r\n", "<br>");
@@ -285,10 +266,6 @@ namespace HGIWebApi.ApiControllers.Nomina.Procesos
 				long numero_doc = Cl_FuncionesBD.GetPagoDocF(PTransaccion, fecha_actual, ref obj_variables_globales);
 
 				return Request.CreateResponse(HttpStatusCode.OK, numero_doc);
-			}
-			catch (ExcepcionHgi e)
-			{
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
 			}
 			catch (Exception e)
 			{
@@ -355,11 +332,6 @@ namespace HGIWebApi.ApiControllers.Nomina.Procesos
 				//Respuesta correcta
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
 			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
 			catch (Exception e)
 			{
 				//Aqui debemos colocar el objeto con el que se va a responder
@@ -416,11 +388,6 @@ namespace HGIWebApi.ApiControllers.Nomina.Procesos
 				};
 
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
 			}
 			catch (Exception e)
 			{
@@ -481,11 +448,6 @@ namespace HGIWebApi.ApiControllers.Nomina.Procesos
 
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
 			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
 			catch (Exception e)
 			{
 				//Aqui debemos colocar el objeto con el que se va a responder
@@ -537,11 +499,6 @@ namespace HGIWebApi.ApiControllers.Nomina.Procesos
 				});
 
 				return Request.CreateResponse(HttpStatusCode.OK, result);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
 			}
 			catch (Exception e)
 			{
@@ -627,11 +584,6 @@ namespace HGIWebApi.ApiControllers.Nomina.Procesos
 				return Request.CreateResponse(HttpStatusCode.OK, RutaPublicaServicios);
 
 			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
 			catch (Exception e)
 			{
 
@@ -689,11 +641,6 @@ namespace HGIWebApi.ApiControllers.Nomina.Procesos
 
 				//Proceso de liquidar periodo
 				return Request.CreateResponse(HttpStatusCode.OK, true);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
 			}
 			catch (Exception e)
 			{
@@ -776,10 +723,6 @@ namespace HGIWebApi.ApiControllers.Nomina.Procesos
 
 				//Proceso de liquidar periodo
 				return Request.CreateResponse(HttpStatusCode.OK, result);
-			}
-			catch (ExcepcionHgi e)
-			{
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
 			}
 			catch (Exception e)
 			{

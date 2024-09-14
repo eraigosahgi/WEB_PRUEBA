@@ -116,7 +116,7 @@ namespace HGIWebApi.ApiControllers.General.Interfaz
                     //Se llena variables globales necesarias para los procesos del ERP
                     administrativo.ConexionBD(auth.App_Codigo, auth.Empresa_Identificacion, auth.App_Parametros.UsuarioCodigoEmpresa, auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo, auth.App_Usuario, auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, "1");
                 }
-                catch (ExcepcionHgi e)
+                catch (Exception e)
                 {
                 }
 
@@ -182,11 +182,6 @@ namespace HGIWebApi.ApiControllers.General.Interfaz
 
                 return Request.CreateResponse(HttpStatusCode.OK, Mensaje);
 
-            }
-            catch (ExcepcionHgi e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
             }
             catch (Exception e)
             {

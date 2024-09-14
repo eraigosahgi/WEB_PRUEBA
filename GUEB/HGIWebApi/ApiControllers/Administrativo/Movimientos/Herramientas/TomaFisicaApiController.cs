@@ -103,11 +103,6 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos.Herramientas
                 //Respuesta exitosa
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }
-            catch (ExcepcionHgi e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-            }
             catch (Exception e)
             {
                 //Aqui debemos colocar el objeto con el que se va a responder
@@ -159,11 +154,6 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos.Herramientas
 
                 //Respuesta exitosa
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
-            }
-            catch (ExcepcionHgi e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
             }
             catch (Exception e)
             {
@@ -219,11 +209,6 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos.Herramientas
                 //Respuesta correcta
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }
-            catch (ExcepcionHgi e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-            }
             catch (Exception e)
             {
                 //Aqui debemos colocar el objeto con el que se va a responder
@@ -272,11 +257,6 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos.Herramientas
                 };
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
-            }
-            catch (ExcepcionHgi e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
             }
             catch (Exception e)
             {
@@ -333,11 +313,6 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos.Herramientas
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }
-            catch (ExcepcionHgi e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-            }
             catch (Exception e)
             {
                 //Aqui debemos colocar el objeto con el que se va a responder
@@ -372,11 +347,6 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos.Herramientas
                 }
 
                 return Request.CreateResponse(HttpStatusCode.OK, datos);
-            }
-            catch (ExcepcionHgi e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
             }
             catch (Exception e)
             {
@@ -423,13 +393,6 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos.Herramientas
                 return Request.CreateResponse(HttpStatusCode.OK, Mensaje);
 
 
-            }
-
-
-            catch (ExcepcionHgi e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
             }
             catch (Exception e)
             {

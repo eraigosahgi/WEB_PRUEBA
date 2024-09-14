@@ -58,11 +58,6 @@ namespace HGIWebApi.ApiControllers
                 //Respuesta correcta
                 return Request.CreateResponse(HttpStatusCode.OK);
             }
-            catch (ExcepcionHgi e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-            }
             catch (Exception e)
             {
                 //Aqui debemos colocar el objeto con el que se va a responder
@@ -95,11 +90,6 @@ namespace HGIWebApi.ApiControllers
                 };
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
-            }
-            catch (ExcepcionHgi e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
             }
             catch (Exception e)
             {
@@ -136,11 +126,6 @@ namespace HGIWebApi.ApiControllers
 
                 return Request.CreateResponse(HttpStatusCode.OK);
             }
-            catch (ExcepcionHgi e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-            }
             catch (Exception e)
             {
                 //Aqui debemos colocar el objeto con el que se va a responder
@@ -156,29 +141,24 @@ namespace HGIWebApi.ApiControllers
         //VERIFICAR EL TIPO DE VARIABLE DEL PARAMETRO
         public HttpResponseMessage Eliminar(FormDataCollection form)
         {
-            try
-            {
+			try
+			{
 
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
 
-                Ctrl_VendedoresCaja _ctrl = new Ctrl_VendedoresCaja(auth);
+				Ctrl_VendedoresCaja _ctrl = new Ctrl_VendedoresCaja(auth);
 
-                var key = Guid.Parse(form.Get("key"));
+				var key = Guid.Parse(form.Get("key"));
 
-                _ctrl.Eliminar(key);
+				_ctrl.Eliminar(key);
 
-                return Request.CreateResponse(HttpStatusCode.OK);
-            }
-            catch (ExcepcionHgi e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-            }
-            catch (Exception e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-            }
+				return Request.CreateResponse(HttpStatusCode.OK);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
 
         }
         #endregion
@@ -209,11 +189,6 @@ namespace HGIWebApi.ApiControllers
 
                 //Respuesta exitosa
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
-            }
-            catch (ExcepcionHgi e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
             }
             catch (Exception e)
             {

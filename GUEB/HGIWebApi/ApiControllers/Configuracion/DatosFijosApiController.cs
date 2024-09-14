@@ -50,11 +50,6 @@ namespace HGIWebApi.ApiControllers.Configuracion
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
 			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
 			catch (Exception e)
 			{
 				//Aqui debemos colocar el objeto con el que se va a responder
@@ -149,11 +144,6 @@ namespace HGIWebApi.ApiControllers.Configuracion
 
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
 			}
 			catch (Exception e)
 			{
@@ -250,11 +240,6 @@ namespace HGIWebApi.ApiControllers.Configuracion
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
 			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
 			catch (Exception e)
 			{
 				//Aqui debemos colocar el objeto con el que se va a responder
@@ -349,11 +334,6 @@ namespace HGIWebApi.ApiControllers.Configuracion
 
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
 			}
 			catch (Exception e)
 			{
@@ -482,11 +462,6 @@ namespace HGIWebApi.ApiControllers.Configuracion
 
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
 			}
 			catch (Exception e)
 			{
@@ -639,11 +614,6 @@ namespace HGIWebApi.ApiControllers.Configuracion
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
 			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
 			catch (Exception e)
 			{
 				//Aqui debemos colocar el objeto con el que se va a responder
@@ -738,11 +708,6 @@ namespace HGIWebApi.ApiControllers.Configuracion
 
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
 			}
 			catch (Exception e)
 			{
@@ -843,11 +808,6 @@ namespace HGIWebApi.ApiControllers.Configuracion
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
 			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
 			catch (Exception e)
 			{
 				//Aqui debemos colocar el objeto con el que se va a responder
@@ -879,11 +839,6 @@ namespace HGIWebApi.ApiControllers.Configuracion
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
 			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
 			catch (Exception e)
 			{
 				//Aqui debemos colocar el objeto con el que se va a responder
@@ -912,11 +867,6 @@ namespace HGIWebApi.ApiControllers.Configuracion
 
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, AIU);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
 			}
 			catch (Exception e)
 			{
@@ -947,11 +897,6 @@ namespace HGIWebApi.ApiControllers.Configuracion
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
 			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
 			catch (Exception e)
 			{
 				//Aqui debemos colocar el objeto con el que se va a responder
@@ -980,11 +925,6 @@ namespace HGIWebApi.ApiControllers.Configuracion
 
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
 			}
 			catch (Exception e)
 			{
@@ -1015,11 +955,6 @@ namespace HGIWebApi.ApiControllers.Configuracion
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
 			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
 			catch (Exception e)
 			{
 				//Aqui debemos colocar el objeto con el que se va a responder
@@ -1048,11 +983,6 @@ namespace HGIWebApi.ApiControllers.Configuracion
 
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
 			}
 			catch (Exception e)
 			{
@@ -1149,11 +1079,6 @@ namespace HGIWebApi.ApiControllers.Configuracion
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
 			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
 			catch (Exception e)
 			{
 				//Aqui debemos colocar el objeto con el que se va a responder
@@ -1248,11 +1173,6 @@ namespace HGIWebApi.ApiControllers.Configuracion
 
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
 			}
 			catch (Exception e)
 			{
@@ -1349,11 +1269,6 @@ namespace HGIWebApi.ApiControllers.Configuracion
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
 			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
 			catch (Exception e)
 			{
 				//Aqui debemos colocar el objeto con el que se va a responder
@@ -1382,11 +1297,6 @@ namespace HGIWebApi.ApiControllers.Configuracion
 
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
 			}
 			catch (Exception e)
 			{
@@ -1417,11 +1327,6 @@ namespace HGIWebApi.ApiControllers.Configuracion
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
 			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
 			catch (Exception e)
 			{
 				//Aqui debemos colocar el objeto con el que se va a responder
@@ -1429,73 +1334,73 @@ namespace HGIWebApi.ApiControllers.Configuracion
 			}
 		}
 
-        /// <summary>
+		/// <summary>
 		/// Método para obtener la lista de Tipos de Formatos con paginación.
 		/// </summary>
 		/// <returns></returns>
 		[JwtAuthentication]
-        [HttpGet]
-        [Route("api/DatosFijos/TipoFormatoNew")]
-        public HttpResponseMessage TipoFormato(DataSourceLoadOptions loadOptions, int skip, int take)
-        {
-            try
-            {
-                List<ObjDatosFijos> tipoFormato = new List<ObjDatosFijos>();
-                ObjDatosFijos item = new ObjDatosFijos();
+		[HttpGet]
+		[Route("api/DatosFijos/TipoFormatoNew")]
+		public HttpResponseMessage TipoFormato(DataSourceLoadOptions loadOptions, int skip, int take)
+		{
+			try
+			{
+				List<ObjDatosFijos> tipoFormato = new List<ObjDatosFijos>();
+				ObjDatosFijos item = new ObjDatosFijos();
 
-                foreach (var value in Enum.GetValues(typeof(TipoFormato)))
-                {
-                    string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<TipoFormato>((int)value)))).Split(',');
-                    item = new ObjDatosFijos();
-                    item.Codigo = datos_enum[0].ToString();
-                    item.Descripcion = datos_enum[1].ToString();
-                    tipoFormato.Add(item);
-                }
+				foreach (var value in Enum.GetValues(typeof(TipoFormato)))
+				{
+					string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<TipoFormato>((int)value)))).Split(',');
+					item = new ObjDatosFijos();
+					item.Codigo = datos_enum[0].ToString();
+					item.Descripcion = datos_enum[1].ToString();
+					tipoFormato.Add(item);
+				}
 
-                var resultado = Obtener(loadOptions, tipoFormato);
+				var resultado = Obtener(loadOptions, tipoFormato);
 
-                return Request.CreateResponse(HttpStatusCode.OK, resultado);
-            }
-            catch (Exception ex)
-            {
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
-            }
-        }
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (Exception ex)
+			{
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+			}
+		}
 
-        /// <summary>
-        /// Método para obtener la lista de Tipos de Formatos sin paginación.
-        /// </summary>
-        /// <returns></returns>
-        [JwtAuthentication]
-        [HttpGet]
-        [Route("api/DatosFijos/TipoFormatoNew")]
-        public HttpResponseMessage TipoFormato(DataSourceLoadOptions loadOptions)
-        {
-            try
-            {
-                List<ObjDatosFijos> tipoFormato = new List<ObjDatosFijos>();
-                ObjDatosFijos item = new ObjDatosFijos();
+		/// <summary>
+		/// Método para obtener la lista de Tipos de Formatos sin paginación.
+		/// </summary>
+		/// <returns></returns>
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/DatosFijos/TipoFormatoNew")]
+		public HttpResponseMessage TipoFormato(DataSourceLoadOptions loadOptions)
+		{
+			try
+			{
+				List<ObjDatosFijos> tipoFormato = new List<ObjDatosFijos>();
+				ObjDatosFijos item = new ObjDatosFijos();
 
-                foreach (var value in Enum.GetValues(typeof(TipoFormato)))
-                {
-                    string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<TipoFormato>((int)value)))).Split(',');
-                    item = new ObjDatosFijos();
-                    item.Codigo = datos_enum[0].ToString();
-                    item.Descripcion = datos_enum[1].ToString();
-                    tipoFormato.Add(item);
-                }
+				foreach (var value in Enum.GetValues(typeof(TipoFormato)))
+				{
+					string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<TipoFormato>((int)value)))).Split(',');
+					item = new ObjDatosFijos();
+					item.Codigo = datos_enum[0].ToString();
+					item.Descripcion = datos_enum[1].ToString();
+					tipoFormato.Add(item);
+				}
 
-                var resultado = Obtener(loadOptions, tipoFormato);
+				var resultado = Obtener(loadOptions, tipoFormato);
 
-                return Request.CreateResponse(HttpStatusCode.OK, resultado);
-            }
-            catch (Exception ex)
-            {
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
-            }
-        }
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (Exception ex)
+			{
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+			}
+		}
 
-        [JwtAuthentication]
+		[JwtAuthentication]
 		[HttpGet]
 		[Route("api/DatosFijos/InterfazAdmTrValor")]
 		public HttpResponseMessage InterfazAdmTrValor()
@@ -1517,11 +1422,6 @@ namespace HGIWebApi.ApiControllers.Configuracion
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
 			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
 			catch (Exception e)
 			{
 				//Aqui debemos colocar el objeto con el que se va a responder
@@ -1529,73 +1429,73 @@ namespace HGIWebApi.ApiControllers.Configuracion
 			}
 		}
 
-        /// <summary>
+		/// <summary>
 		/// Método para obtener la lista de Valores Contables con paginación.
 		/// </summary>
 		/// <returns></returns>
 		[JwtAuthentication]
-        [HttpGet]
-        [Route("api/DatosFijos/InterfazAdmTrValorNew")]
-        public HttpResponseMessage InterfazAdmTrValor(DataSourceLoadOptions loadOptions, int skip, int take)
-        {
-            try
-            {
-                List<ObjDatosFijos> valorContable = new List<ObjDatosFijos>();
-                ObjDatosFijos item = new ObjDatosFijos();
+		[HttpGet]
+		[Route("api/DatosFijos/InterfazAdmTrValorNew")]
+		public HttpResponseMessage InterfazAdmTrValor(DataSourceLoadOptions loadOptions, int skip, int take)
+		{
+			try
+			{
+				List<ObjDatosFijos> valorContable = new List<ObjDatosFijos>();
+				ObjDatosFijos item = new ObjDatosFijos();
 
-                foreach (var value in Enum.GetValues(typeof(InterfazAdmTrValor)))
-                {
-                    string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<InterfazAdmTrValor>((int)value)))).Split(',');
-                    item = new ObjDatosFijos();
-                    item.Codigo = datos_enum[0].ToString();
-                    item.Descripcion = datos_enum[1].ToString();
-                    valorContable.Add(item);
-                }
+				foreach (var value in Enum.GetValues(typeof(InterfazAdmTrValor)))
+				{
+					string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<InterfazAdmTrValor>((int)value)))).Split(',');
+					item = new ObjDatosFijos();
+					item.Codigo = datos_enum[0].ToString();
+					item.Descripcion = datos_enum[1].ToString();
+					valorContable.Add(item);
+				}
 
-                var resultado = Obtener(loadOptions, valorContable);
+				var resultado = Obtener(loadOptions, valorContable);
 
-                return Request.CreateResponse(HttpStatusCode.OK, resultado);
-            }
-            catch (Exception ex)
-            {
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
-            }
-        }
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (Exception ex)
+			{
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+			}
+		}
 
-        /// <summary>
-        /// Método para obtener la lista de Valores Contables sin paginación.
-        /// </summary>
-        /// <returns></returns>
-        [JwtAuthentication]
-        [HttpGet]
-        [Route("api/DatosFijos/InterfazAdmTrValorNew")]
-        public HttpResponseMessage InterfazAdmTrValor(DataSourceLoadOptions loadOptions)
-        {
-            try
-            {
-                List<ObjDatosFijos> valorContable = new List<ObjDatosFijos>();
-                ObjDatosFijos item = new ObjDatosFijos();
+		/// <summary>
+		/// Método para obtener la lista de Valores Contables sin paginación.
+		/// </summary>
+		/// <returns></returns>
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/DatosFijos/InterfazAdmTrValorNew")]
+		public HttpResponseMessage InterfazAdmTrValor(DataSourceLoadOptions loadOptions)
+		{
+			try
+			{
+				List<ObjDatosFijos> valorContable = new List<ObjDatosFijos>();
+				ObjDatosFijos item = new ObjDatosFijos();
 
-                foreach (var value in Enum.GetValues(typeof(InterfazAdmTrValor)))
-                {
-                    string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<InterfazAdmTrValor>((int)value)))).Split(',');
-                    item = new ObjDatosFijos();
-                    item.Codigo = datos_enum[0].ToString();
-                    item.Descripcion = datos_enum[1].ToString();
-                    valorContable.Add(item);
-                }
+				foreach (var value in Enum.GetValues(typeof(InterfazAdmTrValor)))
+				{
+					string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<InterfazAdmTrValor>((int)value)))).Split(',');
+					item = new ObjDatosFijos();
+					item.Codigo = datos_enum[0].ToString();
+					item.Descripcion = datos_enum[1].ToString();
+					valorContable.Add(item);
+				}
 
-                var resultado = Obtener(loadOptions, valorContable);
+				var resultado = Obtener(loadOptions, valorContable);
 
-                return Request.CreateResponse(HttpStatusCode.OK, resultado);
-            }
-            catch (Exception ex)
-            {
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
-            }
-        }
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (Exception ex)
+			{
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+			}
+		}
 
-        [JwtAuthentication]
+		[JwtAuthentication]
 		[HttpGet]
 		[Route("api/DatosFijos/Naturaleza")]
 		public HttpResponseMessage Naturaleza()
@@ -1617,11 +1517,6 @@ namespace HGIWebApi.ApiControllers.Configuracion
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
 			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
 			catch (Exception e)
 			{
 				//Aqui debemos colocar el objeto con el que se va a responder
@@ -1629,77 +1524,77 @@ namespace HGIWebApi.ApiControllers.Configuracion
 			}
 		}
 
-        /// <summary>
-        /// Método para obtener la lista de la Naturaleza de las Cuentas con paginación.
-        /// </summary>
-        /// <param name="loadOptions"></param>
-        /// <param name="skip"></param>
-        /// <param name="take"></param>
-        /// <returns></returns>
+		/// <summary>
+		/// Método para obtener la lista de la Naturaleza de las Cuentas con paginación.
+		/// </summary>
+		/// <param name="loadOptions"></param>
+		/// <param name="skip"></param>
+		/// <param name="take"></param>
+		/// <returns></returns>
 		[JwtAuthentication]
-        [HttpGet]
-        [Route("api/DatosFijos/NaturalezaNew")]
-        public HttpResponseMessage Naturaleza(DataSourceLoadOptions loadOptions, int skip, int take)
-        {
-            try
-            {
-                List<ObjDatosFijos> naturaleza = new List<ObjDatosFijos>();
-                ObjDatosFijos item = new ObjDatosFijos();
+		[HttpGet]
+		[Route("api/DatosFijos/NaturalezaNew")]
+		public HttpResponseMessage Naturaleza(DataSourceLoadOptions loadOptions, int skip, int take)
+		{
+			try
+			{
+				List<ObjDatosFijos> naturaleza = new List<ObjDatosFijos>();
+				ObjDatosFijos item = new ObjDatosFijos();
 
-                foreach (var value in Enum.GetValues(typeof(Naturaleza)))
-                {
-                    string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<Naturaleza>((int)value)))).Split(',');
-                    item = new ObjDatosFijos();
-                    item.Codigo = datos_enum[0].ToString();
-                    item.Descripcion = datos_enum[1].ToString();
-                    naturaleza.Add(item);
-                }
+				foreach (var value in Enum.GetValues(typeof(Naturaleza)))
+				{
+					string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<Naturaleza>((int)value)))).Split(',');
+					item = new ObjDatosFijos();
+					item.Codigo = datos_enum[0].ToString();
+					item.Descripcion = datos_enum[1].ToString();
+					naturaleza.Add(item);
+				}
 
-                var resultado = Obtener(loadOptions, naturaleza);
+				var resultado = Obtener(loadOptions, naturaleza);
 
-                return Request.CreateResponse(HttpStatusCode.OK, resultado);
-            }
-            catch (Exception ex)
-            {
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
-            }
-        }
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (Exception ex)
+			{
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+			}
+		}
 
-        /// <summary>
-        /// Método para obtener la lista de la Naturaleza de las Cuentas sin paginación.
-        /// </summary>
-        /// <param name="loadOptions"></param>
-        /// <returns></returns>
-        [JwtAuthentication]
-        [HttpGet]
-        [Route("api/DatosFijos/NaturalezaNew")]
-        public HttpResponseMessage Naturaleza(DataSourceLoadOptions loadOptions)
-        {
-            try
-            {
-                List<ObjDatosFijos> naturaleza = new List<ObjDatosFijos>();
-                ObjDatosFijos item = new ObjDatosFijos();
+		/// <summary>
+		/// Método para obtener la lista de la Naturaleza de las Cuentas sin paginación.
+		/// </summary>
+		/// <param name="loadOptions"></param>
+		/// <returns></returns>
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/DatosFijos/NaturalezaNew")]
+		public HttpResponseMessage Naturaleza(DataSourceLoadOptions loadOptions)
+		{
+			try
+			{
+				List<ObjDatosFijos> naturaleza = new List<ObjDatosFijos>();
+				ObjDatosFijos item = new ObjDatosFijos();
 
-                foreach (var value in Enum.GetValues(typeof(Naturaleza)))
-                {
-                    string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<Naturaleza>((int)value)))).Split(',');
-                    item = new ObjDatosFijos();
-                    item.Codigo = datos_enum[0].ToString();
-                    item.Descripcion = datos_enum[1].ToString();
-                    naturaleza.Add(item);
-                }
+				foreach (var value in Enum.GetValues(typeof(Naturaleza)))
+				{
+					string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<Naturaleza>((int)value)))).Split(',');
+					item = new ObjDatosFijos();
+					item.Codigo = datos_enum[0].ToString();
+					item.Descripcion = datos_enum[1].ToString();
+					naturaleza.Add(item);
+				}
 
-                var resultado = Obtener(loadOptions, naturaleza);
+				var resultado = Obtener(loadOptions, naturaleza);
 
-                return Request.CreateResponse(HttpStatusCode.OK, resultado);
-            }
-            catch (Exception ex)
-            {
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
-            }
-        }
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (Exception ex)
+			{
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+			}
+		}
 
-        [JwtAuthentication]
+		[JwtAuthentication]
 		[HttpGet]
 		[Route("api/DatosFijos/NaturalezaPorCodigo")]
 		public HttpResponseMessage NaturalezaPorCodigo(string codigo)
@@ -1727,11 +1622,6 @@ namespace HGIWebApi.ApiControllers.Configuracion
 
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
 			}
 			catch (Exception e)
 			{
@@ -1762,11 +1652,6 @@ namespace HGIWebApi.ApiControllers.Configuracion
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
 			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
 			catch (Exception e)
 			{
 				//Aqui debemos colocar el objeto con el que se va a responder
@@ -1774,77 +1659,77 @@ namespace HGIWebApi.ApiControllers.Configuracion
 			}
 		}
 
-        /// <summary>
-        /// Método para obtener la lista de Documentos con paginación.
-        /// </summary>
-        /// <param name="loadOptions"></param>
-        /// <param name="skip"></param>
-        /// <param name="take"></param>
-        /// <returns></returns>
+		/// <summary>
+		/// Método para obtener la lista de Documentos con paginación.
+		/// </summary>
+		/// <param name="loadOptions"></param>
+		/// <param name="skip"></param>
+		/// <param name="take"></param>
+		/// <returns></returns>
 		[JwtAuthentication]
-        [HttpGet]
-        [Route("api/DatosFijos/InterfazDocumentoNew")]
-        public HttpResponseMessage InterfazDocumento(DataSourceLoadOptions loadOptions, int skip, int take)
-        {
-            try
-            {
-                List<ObjDatosFijos> documento = new List<ObjDatosFijos>();
-                ObjDatosFijos item = new ObjDatosFijos();
+		[HttpGet]
+		[Route("api/DatosFijos/InterfazDocumentoNew")]
+		public HttpResponseMessage InterfazDocumento(DataSourceLoadOptions loadOptions, int skip, int take)
+		{
+			try
+			{
+				List<ObjDatosFijos> documento = new List<ObjDatosFijos>();
+				ObjDatosFijos item = new ObjDatosFijos();
 
-                foreach (var value in Enum.GetValues(typeof(InterfazDocumento)))
-                {
-                    string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<InterfazDocumento>((int)value)))).Split(',');
-                    item = new ObjDatosFijos();
-                    item.Codigo = datos_enum[0].ToString();
-                    item.Descripcion = datos_enum[1].ToString();
-                    documento.Add(item);
-                }
+				foreach (var value in Enum.GetValues(typeof(InterfazDocumento)))
+				{
+					string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<InterfazDocumento>((int)value)))).Split(',');
+					item = new ObjDatosFijos();
+					item.Codigo = datos_enum[0].ToString();
+					item.Descripcion = datos_enum[1].ToString();
+					documento.Add(item);
+				}
 
-                var resultado = Obtener(loadOptions, documento);
+				var resultado = Obtener(loadOptions, documento);
 
-                return Request.CreateResponse(HttpStatusCode.OK, resultado);
-            }
-            catch (Exception ex)
-            {
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
-            }
-        }
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (Exception ex)
+			{
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+			}
+		}
 
-        /// <summary>
-        /// Método para obtener la lista de Documentos sin paginación.
-        /// </summary>
-        /// <param name="loadOptions"></param>
-        /// <returns></returns>
-        [JwtAuthentication]
-        [HttpGet]
-        [Route("api/DatosFijos/InterfazDocumentoNew")]
-        public HttpResponseMessage InterfazDocumento(DataSourceLoadOptions loadOptions)
-        {
-            try
-            {
-                List<ObjDatosFijos> documento = new List<ObjDatosFijos>();
-                ObjDatosFijos item = new ObjDatosFijos();
+		/// <summary>
+		/// Método para obtener la lista de Documentos sin paginación.
+		/// </summary>
+		/// <param name="loadOptions"></param>
+		/// <returns></returns>
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/DatosFijos/InterfazDocumentoNew")]
+		public HttpResponseMessage InterfazDocumento(DataSourceLoadOptions loadOptions)
+		{
+			try
+			{
+				List<ObjDatosFijos> documento = new List<ObjDatosFijos>();
+				ObjDatosFijos item = new ObjDatosFijos();
 
-                foreach (var value in Enum.GetValues(typeof(InterfazDocumento)))
-                {
-                    string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<InterfazDocumento>((int)value)))).Split(',');
-                    item = new ObjDatosFijos();
-                    item.Codigo = datos_enum[0].ToString();
-                    item.Descripcion = datos_enum[1].ToString();
-                    documento.Add(item);
-                }
+				foreach (var value in Enum.GetValues(typeof(InterfazDocumento)))
+				{
+					string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<InterfazDocumento>((int)value)))).Split(',');
+					item = new ObjDatosFijos();
+					item.Codigo = datos_enum[0].ToString();
+					item.Descripcion = datos_enum[1].ToString();
+					documento.Add(item);
+				}
 
-                var resultado = Obtener(loadOptions, documento);
+				var resultado = Obtener(loadOptions, documento);
 
-                return Request.CreateResponse(HttpStatusCode.OK, resultado);
-            }
-            catch (Exception ex)
-            {
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
-            }
-        }
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (Exception ex)
+			{
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+			}
+		}
 
-        [JwtAuthentication]
+		[JwtAuthentication]
 		[HttpGet]
 		[Route("api/DatosFijos/InterfazAdmTercero")]
 		public HttpResponseMessage InterfazAdmTercero()
@@ -1866,11 +1751,6 @@ namespace HGIWebApi.ApiControllers.Configuracion
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
 			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
 			catch (Exception e)
 			{
 				//Aqui debemos colocar el objeto con el que se va a responder
@@ -1878,77 +1758,77 @@ namespace HGIWebApi.ApiControllers.Configuracion
 			}
 		}
 
-        /// <summary>
-        /// Método para obtener la lista de Terceros con paginación.
-        /// </summary>
-        /// <param name="loadOptions"></param>
-        /// <param name="skip"></param>
-        /// <param name="take"></param>
-        /// <returns></returns>
+		/// <summary>
+		/// Método para obtener la lista de Terceros con paginación.
+		/// </summary>
+		/// <param name="loadOptions"></param>
+		/// <param name="skip"></param>
+		/// <param name="take"></param>
+		/// <returns></returns>
 		[JwtAuthentication]
-        [HttpGet]
-        [Route("api/DatosFijos/InterfazAdmTerceroNew")]
-        public HttpResponseMessage InterfazAdmTercero(DataSourceLoadOptions loadOptions, int skip, int take)
-        {
-            try
-            {
-                List<ObjDatosFijos> tercero = new List<ObjDatosFijos>();
-                ObjDatosFijos item = new ObjDatosFijos();
+		[HttpGet]
+		[Route("api/DatosFijos/InterfazAdmTerceroNew")]
+		public HttpResponseMessage InterfazAdmTercero(DataSourceLoadOptions loadOptions, int skip, int take)
+		{
+			try
+			{
+				List<ObjDatosFijos> tercero = new List<ObjDatosFijos>();
+				ObjDatosFijos item = new ObjDatosFijos();
 
-                foreach (var value in Enum.GetValues(typeof(InterfazAdmTercero)))
-                {
-                    string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<InterfazAdmTercero>((int)value)))).Split(',');
-                    item = new ObjDatosFijos();
-                    item.Codigo = datos_enum[0].ToString();
-                    item.Descripcion = datos_enum[1].ToString();
-                    tercero.Add(item);
-                }
+				foreach (var value in Enum.GetValues(typeof(InterfazAdmTercero)))
+				{
+					string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<InterfazAdmTercero>((int)value)))).Split(',');
+					item = new ObjDatosFijos();
+					item.Codigo = datos_enum[0].ToString();
+					item.Descripcion = datos_enum[1].ToString();
+					tercero.Add(item);
+				}
 
-                var resultado = Obtener(loadOptions, tercero);
+				var resultado = Obtener(loadOptions, tercero);
 
-                return Request.CreateResponse(HttpStatusCode.OK, resultado);
-            }
-            catch (Exception ex)
-            {
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
-            }
-        }
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (Exception ex)
+			{
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+			}
+		}
 
-        /// <summary>
-        /// Método para obtener la lista de Terceros sin paginación.
-        /// </summary>
-        /// <param name="loadOptions"></param>
-        /// <returns></returns>
-        [JwtAuthentication]
-        [HttpGet]
-        [Route("api/DatosFijos/InterfazAdmTerceroNew")]
-        public HttpResponseMessage InterfazAdmTercero(DataSourceLoadOptions loadOptions)
-        {
-            try
-            {
-                List<ObjDatosFijos> tercero = new List<ObjDatosFijos>();
-                ObjDatosFijos item = new ObjDatosFijos();
+		/// <summary>
+		/// Método para obtener la lista de Terceros sin paginación.
+		/// </summary>
+		/// <param name="loadOptions"></param>
+		/// <returns></returns>
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/DatosFijos/InterfazAdmTerceroNew")]
+		public HttpResponseMessage InterfazAdmTercero(DataSourceLoadOptions loadOptions)
+		{
+			try
+			{
+				List<ObjDatosFijos> tercero = new List<ObjDatosFijos>();
+				ObjDatosFijos item = new ObjDatosFijos();
 
-                foreach (var value in Enum.GetValues(typeof(InterfazAdmTercero)))
-                {
-                    string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<InterfazAdmTercero>((int)value)))).Split(',');
-                    item = new ObjDatosFijos();
-                    item.Codigo = datos_enum[0].ToString();
-                    item.Descripcion = datos_enum[1].ToString();
-                    tercero.Add(item);
-                }
+				foreach (var value in Enum.GetValues(typeof(InterfazAdmTercero)))
+				{
+					string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<InterfazAdmTercero>((int)value)))).Split(',');
+					item = new ObjDatosFijos();
+					item.Codigo = datos_enum[0].ToString();
+					item.Descripcion = datos_enum[1].ToString();
+					tercero.Add(item);
+				}
 
-                var resultado = Obtener(loadOptions, tercero);
+				var resultado = Obtener(loadOptions, tercero);
 
-                return Request.CreateResponse(HttpStatusCode.OK, resultado);
-            }
-            catch (Exception ex)
-            {
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
-            }
-        }
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (Exception ex)
+			{
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+			}
+		}
 
-        [JwtAuthentication]
+		[JwtAuthentication]
 		[HttpGet]
 		[Route("api/DatosFijos/InterfazBase")]
 		public HttpResponseMessage InterfazBase()
@@ -1970,11 +1850,6 @@ namespace HGIWebApi.ApiControllers.Configuracion
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
 			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
 			catch (Exception e)
 			{
 				//Aqui debemos colocar el objeto con el que se va a responder
@@ -1982,77 +1857,77 @@ namespace HGIWebApi.ApiControllers.Configuracion
 			}
 		}
 
-        /// <summary>
-        /// Método para obtener la lista de Bases con paginación.
-        /// </summary>
-        /// <param name="loadOptions"></param>
-        /// <param name="skip"></param>
-        /// <param name="take"></param>
-        /// <returns></returns>
+		/// <summary>
+		/// Método para obtener la lista de Bases con paginación.
+		/// </summary>
+		/// <param name="loadOptions"></param>
+		/// <param name="skip"></param>
+		/// <param name="take"></param>
+		/// <returns></returns>
 		[JwtAuthentication]
-        [HttpGet]
-        [Route("api/DatosFijos/InterfazBaseNew")]
-        public HttpResponseMessage InterfazBase(DataSourceLoadOptions loadOptions, int skip, int take)
-        {
-            try
-            {
-                List<ObjDatosFijos> _base = new List<ObjDatosFijos>();
-                ObjDatosFijos item = new ObjDatosFijos();
+		[HttpGet]
+		[Route("api/DatosFijos/InterfazBaseNew")]
+		public HttpResponseMessage InterfazBase(DataSourceLoadOptions loadOptions, int skip, int take)
+		{
+			try
+			{
+				List<ObjDatosFijos> _base = new List<ObjDatosFijos>();
+				ObjDatosFijos item = new ObjDatosFijos();
 
-                foreach (var value in Enum.GetValues(typeof(InterfazBase)))
-                {
-                    string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<InterfazBase>((int)value)))).Split(',');
-                    item = new ObjDatosFijos();
-                    item.Codigo = datos_enum[0].ToString();
-                    item.Descripcion = datos_enum[1].ToString();
-                    _base.Add(item);
-                }
+				foreach (var value in Enum.GetValues(typeof(InterfazBase)))
+				{
+					string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<InterfazBase>((int)value)))).Split(',');
+					item = new ObjDatosFijos();
+					item.Codigo = datos_enum[0].ToString();
+					item.Descripcion = datos_enum[1].ToString();
+					_base.Add(item);
+				}
 
-                var resultado = Obtener(loadOptions, _base);
+				var resultado = Obtener(loadOptions, _base);
 
-                return Request.CreateResponse(HttpStatusCode.OK, resultado);
-            }
-            catch (Exception ex)
-            {
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
-            }
-        }
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (Exception ex)
+			{
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+			}
+		}
 
-        /// <summary>
-        /// Método para obtener la lista de Bases sin paginación.
-        /// </summary>
-        /// <param name="loadOptions"></param>
-        /// <returns></returns>
-        [JwtAuthentication]
-        [HttpGet]
-        [Route("api/DatosFijos/InterfazBaseNew")]
-        public HttpResponseMessage InterfazBase(DataSourceLoadOptions loadOptions)
-        {
-            try
-            {
-                List<ObjDatosFijos> _base = new List<ObjDatosFijos>();
-                ObjDatosFijos item = new ObjDatosFijos();
+		/// <summary>
+		/// Método para obtener la lista de Bases sin paginación.
+		/// </summary>
+		/// <param name="loadOptions"></param>
+		/// <returns></returns>
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/DatosFijos/InterfazBaseNew")]
+		public HttpResponseMessage InterfazBase(DataSourceLoadOptions loadOptions)
+		{
+			try
+			{
+				List<ObjDatosFijos> _base = new List<ObjDatosFijos>();
+				ObjDatosFijos item = new ObjDatosFijos();
 
-                foreach (var value in Enum.GetValues(typeof(InterfazBase)))
-                {
-                    string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<InterfazBase>((int)value)))).Split(',');
-                    item = new ObjDatosFijos();
-                    item.Codigo = datos_enum[0].ToString();
-                    item.Descripcion = datos_enum[1].ToString();
-                    _base.Add(item);
-                }
+				foreach (var value in Enum.GetValues(typeof(InterfazBase)))
+				{
+					string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<InterfazBase>((int)value)))).Split(',');
+					item = new ObjDatosFijos();
+					item.Codigo = datos_enum[0].ToString();
+					item.Descripcion = datos_enum[1].ToString();
+					_base.Add(item);
+				}
 
-                var resultado = Obtener(loadOptions, _base);
+				var resultado = Obtener(loadOptions, _base);
 
-                return Request.CreateResponse(HttpStatusCode.OK, resultado);
-            }
-            catch (Exception ex)
-            {
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
-            }
-        }
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (Exception ex)
+			{
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+			}
+		}
 
-        [JwtAuthentication]
+		[JwtAuthentication]
 		[HttpGet]
 		[Route("api/DatosFijos/InterfazDetalle")]
 		public HttpResponseMessage InterfazDetalle()
@@ -2073,11 +1948,6 @@ namespace HGIWebApi.ApiControllers.Configuracion
 
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
 			}
 			catch (Exception e)
 			{
@@ -2114,11 +1984,6 @@ namespace HGIWebApi.ApiControllers.Configuracion
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, result);
 			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
 			catch (Exception e)
 			{
 				//Aqui debemos colocar el objeto con el que se va a responder
@@ -2148,11 +2013,6 @@ namespace HGIWebApi.ApiControllers.Configuracion
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
 			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
 			catch (Exception e)
 			{
 				//Aqui debemos colocar el objeto con el que se va a responder
@@ -2160,77 +2020,77 @@ namespace HGIWebApi.ApiControllers.Configuracion
 			}
 		}
 
-        /// <summary>
-        /// Método para obtener la lista de Agrupaciones con paginación.
-        /// </summary>
-        /// <param name="loadOptions"></param>
-        /// <param name="skip"></param>
-        /// <param name="take"></param>
-        /// <returns></returns>
+		/// <summary>
+		/// Método para obtener la lista de Agrupaciones con paginación.
+		/// </summary>
+		/// <param name="loadOptions"></param>
+		/// <param name="skip"></param>
+		/// <param name="take"></param>
+		/// <returns></returns>
 		[JwtAuthentication]
-        [HttpGet]
-        [Route("api/DatosFijos/InterfazAgruparNew")]
-        public HttpResponseMessage InterfazAgrupar(DataSourceLoadOptions loadOptions, int skip, int take)
-        {
-            try
-            {
-                List<ObjDatosFijos> _agrupacion = new List<ObjDatosFijos>();
-                ObjDatosFijos item = new ObjDatosFijos();
+		[HttpGet]
+		[Route("api/DatosFijos/InterfazAgruparNew")]
+		public HttpResponseMessage InterfazAgrupar(DataSourceLoadOptions loadOptions, int skip, int take)
+		{
+			try
+			{
+				List<ObjDatosFijos> _agrupacion = new List<ObjDatosFijos>();
+				ObjDatosFijos item = new ObjDatosFijos();
 
-                foreach (var value in Enum.GetValues(typeof(InterfazAgrupar)))
-                {
-                    string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<InterfazAgrupar>((int)value)))).Split(',');
-                    item = new ObjDatosFijos();
-                    item.Codigo = datos_enum[0].ToString();
-                    item.Descripcion = datos_enum[1].ToString();
-                    _agrupacion.Add(item);
-                }
+				foreach (var value in Enum.GetValues(typeof(InterfazAgrupar)))
+				{
+					string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<InterfazAgrupar>((int)value)))).Split(',');
+					item = new ObjDatosFijos();
+					item.Codigo = datos_enum[0].ToString();
+					item.Descripcion = datos_enum[1].ToString();
+					_agrupacion.Add(item);
+				}
 
-                var resultado = Obtener(loadOptions, _agrupacion);
+				var resultado = Obtener(loadOptions, _agrupacion);
 
-                return Request.CreateResponse(HttpStatusCode.OK, resultado);
-            }
-            catch (Exception ex)
-            {
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
-            }
-        }
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (Exception ex)
+			{
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+			}
+		}
 
-        /// <summary>
-        /// Método para obtener la lista de Agrupaciones sin paginación.
-        /// </summary>
-        /// <param name="loadOptions"></param>
-        /// <returns></returns>
-        [JwtAuthentication]
-        [HttpGet]
-        [Route("api/DatosFijos/InterfazAgruparNew")]
-        public HttpResponseMessage InterfazAgrupar(DataSourceLoadOptions loadOptions)
-        {
-            try
-            {
-                List<ObjDatosFijos> _agrupacion = new List<ObjDatosFijos>();
-                ObjDatosFijos item = new ObjDatosFijos();
+		/// <summary>
+		/// Método para obtener la lista de Agrupaciones sin paginación.
+		/// </summary>
+		/// <param name="loadOptions"></param>
+		/// <returns></returns>
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/DatosFijos/InterfazAgruparNew")]
+		public HttpResponseMessage InterfazAgrupar(DataSourceLoadOptions loadOptions)
+		{
+			try
+			{
+				List<ObjDatosFijos> _agrupacion = new List<ObjDatosFijos>();
+				ObjDatosFijos item = new ObjDatosFijos();
 
-                foreach (var value in Enum.GetValues(typeof(InterfazAgrupar)))
-                {
-                    string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<InterfazAgrupar>((int)value)))).Split(',');
-                    item = new ObjDatosFijos();
-                    item.Codigo = datos_enum[0].ToString();
-                    item.Descripcion = datos_enum[1].ToString();
-                    _agrupacion.Add(item);
-                }
+				foreach (var value in Enum.GetValues(typeof(InterfazAgrupar)))
+				{
+					string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<InterfazAgrupar>((int)value)))).Split(',');
+					item = new ObjDatosFijos();
+					item.Codigo = datos_enum[0].ToString();
+					item.Descripcion = datos_enum[1].ToString();
+					_agrupacion.Add(item);
+				}
 
-                var resultado = Obtener(loadOptions, _agrupacion);
+				var resultado = Obtener(loadOptions, _agrupacion);
 
-                return Request.CreateResponse(HttpStatusCode.OK, resultado);
-            }
-            catch (Exception ex)
-            {
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
-            }
-        }
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (Exception ex)
+			{
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+			}
+		}
 
-        [JwtAuthentication]
+		[JwtAuthentication]
 		[HttpGet]
 		[Route("api/DatosFijos/DocRefDian")]
 		public HttpResponseMessage DocRefDian()
@@ -2251,11 +2111,6 @@ namespace HGIWebApi.ApiControllers.Configuracion
 
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
 			}
 			catch (Exception e)
 			{
@@ -2421,11 +2276,6 @@ namespace HGIWebApi.ApiControllers.Configuracion
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, result);
 			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
 			catch (Exception e)
 			{
 				//Aqui debemos colocar el objeto con el que se va a responder
@@ -2460,11 +2310,6 @@ namespace HGIWebApi.ApiControllers.Configuracion
 				});
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, result);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
 			}
 			catch (Exception e)
 			{
@@ -2501,11 +2346,6 @@ namespace HGIWebApi.ApiControllers.Configuracion
 
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, result);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
 			}
 			catch (Exception e)
 			{
@@ -2544,11 +2384,6 @@ namespace HGIWebApi.ApiControllers.Configuracion
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, result);
 			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
 			catch (Exception e)
 			{
 				//Aqui debemos colocar el objeto con el que se va a responder
@@ -2585,11 +2420,6 @@ namespace HGIWebApi.ApiControllers.Configuracion
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, result);
 			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
 			catch (Exception e)
 			{
 				//Aqui debemos colocar el objeto con el que se va a responder
@@ -2625,11 +2455,6 @@ namespace HGIWebApi.ApiControllers.Configuracion
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, result);
 			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
 			catch (Exception e)
 			{
 				//Aqui debemos colocar el objeto con el que se va a responder
@@ -2664,11 +2489,6 @@ namespace HGIWebApi.ApiControllers.Configuracion
 
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, result);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
 			}
 			catch (Exception e)
 			{
@@ -2707,11 +2527,6 @@ namespace HGIWebApi.ApiControllers.Configuracion
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, result);
 			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
 			catch (Exception e)
 			{
 				//Aqui debemos colocar el objeto con el que se va a responder
@@ -2748,11 +2563,6 @@ namespace HGIWebApi.ApiControllers.Configuracion
 
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, result);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
 			}
 			catch (Exception e)
 			{
@@ -2791,11 +2601,6 @@ namespace HGIWebApi.ApiControllers.Configuracion
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, result);
 			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
 			catch (Exception e)
 			{
 				//Aqui debemos colocar el objeto con el que se va a responder
@@ -2831,11 +2636,6 @@ namespace HGIWebApi.ApiControllers.Configuracion
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, result);
 			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
 			catch (Exception e)
 			{
 				//Aqui debemos colocar el objeto con el que se va a responder
@@ -2865,11 +2665,6 @@ namespace HGIWebApi.ApiControllers.Configuracion
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
 			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
 			catch (Exception e)
 			{
 				//Aqui debemos colocar el objeto con el que se va a responder
@@ -2877,77 +2672,77 @@ namespace HGIWebApi.ApiControllers.Configuracion
 			}
 		}
 
-        /// <summary>
-        /// Método para obtener lista de Tipos de Ausentismo con paginación.
-        /// </summary>
-        /// <param name="loadOptions"></param>
-        /// <param name="skip"></param>
-        /// <param name="take"></param>
-        /// <returns></returns>
+		/// <summary>
+		/// Método para obtener lista de Tipos de Ausentismo con paginación.
+		/// </summary>
+		/// <param name="loadOptions"></param>
+		/// <param name="skip"></param>
+		/// <param name="take"></param>
+		/// <returns></returns>
 		[JwtAuthentication]
-        [HttpGet]
-        [Route("api/DatosFijos/ConsultarTipoAusentismoNew")]
-        public HttpResponseMessage ConsultarTipoAusentismo(DataSourceLoadOptions loadOptions, int skip, int take)
-        {
-            try
-            {
-                List<ObjDatosFijos> _tipoAusentismo = new List<ObjDatosFijos>();
-                ObjDatosFijos item = new ObjDatosFijos();
+		[HttpGet]
+		[Route("api/DatosFijos/ConsultarTipoAusentismoNew")]
+		public HttpResponseMessage ConsultarTipoAusentismo(DataSourceLoadOptions loadOptions, int skip, int take)
+		{
+			try
+			{
+				List<ObjDatosFijos> _tipoAusentismo = new List<ObjDatosFijos>();
+				ObjDatosFijos item = new ObjDatosFijos();
 
-                foreach (var value in Enum.GetValues(typeof(TipoAusentismo)))
-                {
-                    string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<TipoAusentismo>((int)value)))).Split(',');
-                    item = new ObjDatosFijos();
-                    item.Codigo = datos_enum[0].ToString();
-                    item.Descripcion = datos_enum[1].ToString();
-                    _tipoAusentismo.Add(item);
-                }
+				foreach (var value in Enum.GetValues(typeof(TipoAusentismo)))
+				{
+					string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<TipoAusentismo>((int)value)))).Split(',');
+					item = new ObjDatosFijos();
+					item.Codigo = datos_enum[0].ToString();
+					item.Descripcion = datos_enum[1].ToString();
+					_tipoAusentismo.Add(item);
+				}
 
-                var resultado = Obtener(loadOptions, _tipoAusentismo);
+				var resultado = Obtener(loadOptions, _tipoAusentismo);
 
-                return Request.CreateResponse(HttpStatusCode.OK, resultado);
-            }
-            catch (Exception ex)
-            {
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
-            }
-        }
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (Exception ex)
+			{
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+			}
+		}
 
-        /// <summary>
-        /// Método para obtener lista de Tipos de Ausentismo sin paginación.
-        /// </summary>
-        /// <param name="loadOptions"></param>
-        /// <returns></returns>
-        [JwtAuthentication]
-        [HttpGet]
-        [Route("api/DatosFijos/ConsultarTipoAusentismoNew")]
-        public HttpResponseMessage ConsultarTipoAusentismo(DataSourceLoadOptions loadOptions)
-        {
-            try
-            {
-                List<ObjDatosFijos> _tipoAusentismo = new List<ObjDatosFijos>();
-                ObjDatosFijos item = new ObjDatosFijos();
+		/// <summary>
+		/// Método para obtener lista de Tipos de Ausentismo sin paginación.
+		/// </summary>
+		/// <param name="loadOptions"></param>
+		/// <returns></returns>
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/DatosFijos/ConsultarTipoAusentismoNew")]
+		public HttpResponseMessage ConsultarTipoAusentismo(DataSourceLoadOptions loadOptions)
+		{
+			try
+			{
+				List<ObjDatosFijos> _tipoAusentismo = new List<ObjDatosFijos>();
+				ObjDatosFijos item = new ObjDatosFijos();
 
-                foreach (var value in Enum.GetValues(typeof(TipoAusentismo)))
-                {
-                    string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<TipoAusentismo>((int)value)))).Split(',');
-                    item = new ObjDatosFijos();
-                    item.Codigo = datos_enum[0].ToString();
-                    item.Descripcion = datos_enum[1].ToString();
-                    _tipoAusentismo.Add(item);
-                }
+				foreach (var value in Enum.GetValues(typeof(TipoAusentismo)))
+				{
+					string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<TipoAusentismo>((int)value)))).Split(',');
+					item = new ObjDatosFijos();
+					item.Codigo = datos_enum[0].ToString();
+					item.Descripcion = datos_enum[1].ToString();
+					_tipoAusentismo.Add(item);
+				}
 
-                var resultado = Obtener(loadOptions, _tipoAusentismo);
+				var resultado = Obtener(loadOptions, _tipoAusentismo);
 
-                return Request.CreateResponse(HttpStatusCode.OK, resultado);
-            }
-            catch (Exception ex)
-            {
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
-            }
-        }
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (Exception ex)
+			{
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+			}
+		}
 
-        [JwtAuthentication]
+		[JwtAuthentication]
 		[HttpGet]
 		[Route("api/DatosFijos/ConsultarGrupoLiquidacion")]
 		public HttpResponseMessage ConsultarGrupoLiquidacion()
@@ -2969,11 +2764,6 @@ namespace HGIWebApi.ApiControllers.Configuracion
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
 			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
 			catch (Exception e)
 			{
 				//Aqui debemos colocar el objeto con el que se va a responder
@@ -2981,77 +2771,77 @@ namespace HGIWebApi.ApiControllers.Configuracion
 			}
 		}
 
-        /// <summary>
-        /// Método para obtener lista de Grupos de Liquidación con paginación.
-        /// </summary>
-        /// <param name="loadOptions"></param>
-        /// <param name="skip"></param>
-        /// <param name="take"></param>
-        /// <returns></returns>
+		/// <summary>
+		/// Método para obtener lista de Grupos de Liquidación con paginación.
+		/// </summary>
+		/// <param name="loadOptions"></param>
+		/// <param name="skip"></param>
+		/// <param name="take"></param>
+		/// <returns></returns>
 		[JwtAuthentication]
-        [HttpGet]
-        [Route("api/DatosFijos/ConsultarGrupoLiquidacionNew")]
-        public HttpResponseMessage ConsultarGrupoLiquidacion(DataSourceLoadOptions loadOptions, int skip, int take)
-        {
-            try
-            {
-                List<ObjDatosFijos> _grupoLiquidacion = new List<ObjDatosFijos>();
-                ObjDatosFijos item = new ObjDatosFijos();
+		[HttpGet]
+		[Route("api/DatosFijos/ConsultarGrupoLiquidacionNew")]
+		public HttpResponseMessage ConsultarGrupoLiquidacion(DataSourceLoadOptions loadOptions, int skip, int take)
+		{
+			try
+			{
+				List<ObjDatosFijos> _grupoLiquidacion = new List<ObjDatosFijos>();
+				ObjDatosFijos item = new ObjDatosFijos();
 
-                foreach (var value in Enum.GetValues(typeof(GrupoLiquidacion)))
-                {
-                    string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<GrupoLiquidacion>((int)value)))).Split(',');
-                    item = new ObjDatosFijos();
-                    item.Codigo = datos_enum[0].ToString();
-                    item.Descripcion = datos_enum[1].ToString();
-                    _grupoLiquidacion.Add(item);
-                }
+				foreach (var value in Enum.GetValues(typeof(GrupoLiquidacion)))
+				{
+					string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<GrupoLiquidacion>((int)value)))).Split(',');
+					item = new ObjDatosFijos();
+					item.Codigo = datos_enum[0].ToString();
+					item.Descripcion = datos_enum[1].ToString();
+					_grupoLiquidacion.Add(item);
+				}
 
-                var resultado = Obtener(loadOptions, _grupoLiquidacion);
+				var resultado = Obtener(loadOptions, _grupoLiquidacion);
 
-                return Request.CreateResponse(HttpStatusCode.OK, resultado);
-            }
-            catch (Exception ex)
-            {
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
-            }
-        }
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (Exception ex)
+			{
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+			}
+		}
 
-        /// <summary>
-        /// Método para obtener lista de Grupos de Liquidación sin paginación.
-        /// </summary>
-        /// <param name="loadOptions"></param>
-        /// <returns></returns>
-        [JwtAuthentication]
-        [HttpGet]
-        [Route("api/DatosFijos/ConsultarGrupoLiquidacionNew")]
-        public HttpResponseMessage ConsultarGrupoLiquidacion(DataSourceLoadOptions loadOptions)
-        {
-            try
-            {
-                List<ObjDatosFijos> _grupoLiquidacion = new List<ObjDatosFijos>();
-                ObjDatosFijos item = new ObjDatosFijos();
+		/// <summary>
+		/// Método para obtener lista de Grupos de Liquidación sin paginación.
+		/// </summary>
+		/// <param name="loadOptions"></param>
+		/// <returns></returns>
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/DatosFijos/ConsultarGrupoLiquidacionNew")]
+		public HttpResponseMessage ConsultarGrupoLiquidacion(DataSourceLoadOptions loadOptions)
+		{
+			try
+			{
+				List<ObjDatosFijos> _grupoLiquidacion = new List<ObjDatosFijos>();
+				ObjDatosFijos item = new ObjDatosFijos();
 
-                foreach (var value in Enum.GetValues(typeof(GrupoLiquidacion)))
-                {
-                    string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<GrupoLiquidacion>((int)value)))).Split(',');
-                    item = new ObjDatosFijos();
-                    item.Codigo = datos_enum[0].ToString();
-                    item.Descripcion = datos_enum[1].ToString();
-                    _grupoLiquidacion.Add(item);
-                }
+				foreach (var value in Enum.GetValues(typeof(GrupoLiquidacion)))
+				{
+					string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<GrupoLiquidacion>((int)value)))).Split(',');
+					item = new ObjDatosFijos();
+					item.Codigo = datos_enum[0].ToString();
+					item.Descripcion = datos_enum[1].ToString();
+					_grupoLiquidacion.Add(item);
+				}
 
-                var resultado = Obtener(loadOptions, _grupoLiquidacion);
+				var resultado = Obtener(loadOptions, _grupoLiquidacion);
 
-                return Request.CreateResponse(HttpStatusCode.OK, resultado);
-            }
-            catch (Exception ex)
-            {
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
-            }
-        }
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (Exception ex)
+			{
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+			}
+		}
 
-        [JwtAuthentication]
+		[JwtAuthentication]
 		[HttpGet]
 		[Route("api/DatosFijos/ConsultarPeriodicidad")]
 		public HttpResponseMessage ConsultarPeriodicidad()
@@ -3073,11 +2863,6 @@ namespace HGIWebApi.ApiControllers.Configuracion
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
 			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
 			catch (Exception e)
 			{
 				//Aqui debemos colocar el objeto con el que se va a responder
@@ -3085,77 +2870,77 @@ namespace HGIWebApi.ApiControllers.Configuracion
 			}
 		}
 
-        /// <summary>
-        /// Método para obtener lista de Periodicidad con paginación.
-        /// </summary>
-        /// <param name="loadOptions"></param>
-        /// <param name="skip"></param>
-        /// <param name="take"></param>
-        /// <returns></returns>
+		/// <summary>
+		/// Método para obtener lista de Periodicidad con paginación.
+		/// </summary>
+		/// <param name="loadOptions"></param>
+		/// <param name="skip"></param>
+		/// <param name="take"></param>
+		/// <returns></returns>
 		[JwtAuthentication]
-        [HttpGet]
-        [Route("api/DatosFijos/ConsultarPeriodicidadNew")]
-        public HttpResponseMessage ConsultarPeriodicidad(DataSourceLoadOptions loadOptions, int skip, int take)
-        {
-            try
-            {
-                List<ObjDatosFijos> _periodicidad = new List<ObjDatosFijos>();
-                ObjDatosFijos item = new ObjDatosFijos();
+		[HttpGet]
+		[Route("api/DatosFijos/ConsultarPeriodicidadNew")]
+		public HttpResponseMessage ConsultarPeriodicidad(DataSourceLoadOptions loadOptions, int skip, int take)
+		{
+			try
+			{
+				List<ObjDatosFijos> _periodicidad = new List<ObjDatosFijos>();
+				ObjDatosFijos item = new ObjDatosFijos();
 
-                foreach (var value in Enum.GetValues(typeof(Periodicidad)))
-                {
-                    string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<Periodicidad>((int)value)))).Split(',');
-                    item = new ObjDatosFijos();
-                    item.Codigo = datos_enum[0].ToString();
-                    item.Descripcion = datos_enum[1].ToString();
-                    _periodicidad.Add(item);
-                }
+				foreach (var value in Enum.GetValues(typeof(Periodicidad)))
+				{
+					string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<Periodicidad>((int)value)))).Split(',');
+					item = new ObjDatosFijos();
+					item.Codigo = datos_enum[0].ToString();
+					item.Descripcion = datos_enum[1].ToString();
+					_periodicidad.Add(item);
+				}
 
-                var resultado = Obtener(loadOptions, _periodicidad);
+				var resultado = Obtener(loadOptions, _periodicidad);
 
-                return Request.CreateResponse(HttpStatusCode.OK, resultado);
-            }
-            catch (Exception ex)
-            {
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
-            }
-        }
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (Exception ex)
+			{
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+			}
+		}
 
-        /// <summary>
-        /// Método para obtener lista de Periodicidad sin paginación.
-        /// </summary>
-        /// <param name="loadOptions"></param>
-        /// <returns></returns>
-        [JwtAuthentication]
-        [HttpGet]
-        [Route("api/DatosFijos/ConsultarPeriodicidadNew")]
-        public HttpResponseMessage ConsultarPeriodicidad(DataSourceLoadOptions loadOptions)
-        {
-            try
-            {
-                List<ObjDatosFijos> _periodicidad = new List<ObjDatosFijos>();
-                ObjDatosFijos item = new ObjDatosFijos();
+		/// <summary>
+		/// Método para obtener lista de Periodicidad sin paginación.
+		/// </summary>
+		/// <param name="loadOptions"></param>
+		/// <returns></returns>
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/DatosFijos/ConsultarPeriodicidadNew")]
+		public HttpResponseMessage ConsultarPeriodicidad(DataSourceLoadOptions loadOptions)
+		{
+			try
+			{
+				List<ObjDatosFijos> _periodicidad = new List<ObjDatosFijos>();
+				ObjDatosFijos item = new ObjDatosFijos();
 
-                foreach (var value in Enum.GetValues(typeof(Periodicidad)))
-                {
-                    string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<Periodicidad>((int)value)))).Split(',');
-                    item = new ObjDatosFijos();
-                    item.Codigo = datos_enum[0].ToString();
-                    item.Descripcion = datos_enum[1].ToString();
-                    _periodicidad.Add(item);
-                }
+				foreach (var value in Enum.GetValues(typeof(Periodicidad)))
+				{
+					string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<Periodicidad>((int)value)))).Split(',');
+					item = new ObjDatosFijos();
+					item.Codigo = datos_enum[0].ToString();
+					item.Descripcion = datos_enum[1].ToString();
+					_periodicidad.Add(item);
+				}
 
-                var resultado = Obtener(loadOptions, _periodicidad);
+				var resultado = Obtener(loadOptions, _periodicidad);
 
-                return Request.CreateResponse(HttpStatusCode.OK, resultado);
-            }
-            catch (Exception ex)
-            {
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
-            }
-        }
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (Exception ex)
+			{
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+			}
+		}
 
-        [JwtAuthentication]
+		[JwtAuthentication]
 		[HttpGet]
 		[Route("api/DatosFijos/ConsultarTipoConcepto")]
 		public HttpResponseMessage ConsultarTipoConcepto()
@@ -3177,11 +2962,6 @@ namespace HGIWebApi.ApiControllers.Configuracion
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
 			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
 			catch (Exception e)
 			{
 				//Aqui debemos colocar el objeto con el que se va a responder
@@ -3189,77 +2969,77 @@ namespace HGIWebApi.ApiControllers.Configuracion
 			}
 		}
 
-        /// <summary>
-        /// Método para obtener la lista de Tipos de Concepto con paginación.
-        /// </summary>
-        /// <param name="loadOptions"></param>
-        /// <param name="skip"></param>
-        /// <param name="take"></param>
-        /// <returns></returns>
+		/// <summary>
+		/// Método para obtener la lista de Tipos de Concepto con paginación.
+		/// </summary>
+		/// <param name="loadOptions"></param>
+		/// <param name="skip"></param>
+		/// <param name="take"></param>
+		/// <returns></returns>
 		[JwtAuthentication]
-        [HttpGet]
-        [Route("api/DatosFijos/ConsultarTipoConceptoNew")]
-        public HttpResponseMessage ConsultarTipoConcepto(DataSourceLoadOptions loadOptions, int skip, int take)
-        {
-            try
-            {
-                List<ObjDatosFijos> tipoConcepto = new List<ObjDatosFijos>();
-                ObjDatosFijos item = new ObjDatosFijos();
+		[HttpGet]
+		[Route("api/DatosFijos/ConsultarTipoConceptoNew")]
+		public HttpResponseMessage ConsultarTipoConcepto(DataSourceLoadOptions loadOptions, int skip, int take)
+		{
+			try
+			{
+				List<ObjDatosFijos> tipoConcepto = new List<ObjDatosFijos>();
+				ObjDatosFijos item = new ObjDatosFijos();
 
-                foreach (var value in Enum.GetValues(typeof(TipoConcepto)))
-                {
-                    string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<TipoConcepto>((int)value)))).Split(',');
-                    item = new ObjDatosFijos();
-                    item.Codigo = datos_enum[0].ToString();
-                    item.Descripcion = datos_enum[1].ToString();
-                    tipoConcepto.Add(item);
-                }
+				foreach (var value in Enum.GetValues(typeof(TipoConcepto)))
+				{
+					string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<TipoConcepto>((int)value)))).Split(',');
+					item = new ObjDatosFijos();
+					item.Codigo = datos_enum[0].ToString();
+					item.Descripcion = datos_enum[1].ToString();
+					tipoConcepto.Add(item);
+				}
 
-                var resultado = Obtener(loadOptions, tipoConcepto);
+				var resultado = Obtener(loadOptions, tipoConcepto);
 
-                return Request.CreateResponse(HttpStatusCode.OK, resultado);
-            }
-            catch (Exception ex)
-            {
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
-            }
-        }
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (Exception ex)
+			{
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+			}
+		}
 
-        /// <summary>
-        /// Método para obtener la lista de Tipos de Concepto sin paginación.
-        /// </summary>
-        /// <param name="loadOptions"></param>
-        /// <returns></returns>
-        [JwtAuthentication]
-        [HttpGet]
-        [Route("api/DatosFijos/ConsultarTipoConceptoNew")]
-        public HttpResponseMessage ConsultarTipoConcepto(DataSourceLoadOptions loadOptions)
-        {
-            try
-            {
-                List<ObjDatosFijos> tipoConcepto = new List<ObjDatosFijos>();
-                ObjDatosFijos item = new ObjDatosFijos();
+		/// <summary>
+		/// Método para obtener la lista de Tipos de Concepto sin paginación.
+		/// </summary>
+		/// <param name="loadOptions"></param>
+		/// <returns></returns>
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/DatosFijos/ConsultarTipoConceptoNew")]
+		public HttpResponseMessage ConsultarTipoConcepto(DataSourceLoadOptions loadOptions)
+		{
+			try
+			{
+				List<ObjDatosFijos> tipoConcepto = new List<ObjDatosFijos>();
+				ObjDatosFijos item = new ObjDatosFijos();
 
-                foreach (var value in Enum.GetValues(typeof(TipoConcepto)))
-                {
-                    string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<TipoConcepto>((int)value)))).Split(',');
-                    item = new ObjDatosFijos();
-                    item.Codigo = datos_enum[0].ToString();
-                    item.Descripcion = datos_enum[1].ToString();
-                    tipoConcepto.Add(item);
-                }
+				foreach (var value in Enum.GetValues(typeof(TipoConcepto)))
+				{
+					string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<TipoConcepto>((int)value)))).Split(',');
+					item = new ObjDatosFijos();
+					item.Codigo = datos_enum[0].ToString();
+					item.Descripcion = datos_enum[1].ToString();
+					tipoConcepto.Add(item);
+				}
 
-                var resultado = Obtener(loadOptions, tipoConcepto);
+				var resultado = Obtener(loadOptions, tipoConcepto);
 
-                return Request.CreateResponse(HttpStatusCode.OK, resultado);
-            }
-            catch (Exception ex)
-            {
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
-            }
-        }
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (Exception ex)
+			{
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+			}
+		}
 
-        [JwtAuthentication]
+		[JwtAuthentication]
 		[HttpGet]
 		[Route("api/DatosFijos/ConsultarTipoLiquidacion")]
 		public HttpResponseMessage ConsultarTipoLiquidacion()
@@ -3288,11 +3068,6 @@ namespace HGIWebApi.ApiControllers.Configuracion
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
 			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
 			catch (Exception e)
 			{
 				//Aqui debemos colocar el objeto con el que se va a responder
@@ -3300,91 +3075,91 @@ namespace HGIWebApi.ApiControllers.Configuracion
 			}
 		}
 
-        /// <summary>
-        /// Método para obtener la lista de Tipos de Liquidación con paginación.
-        /// </summary>
-        /// <param name="loadOptions"></param>
-        /// <param name="skip"></param>
-        /// <param name="take"></param>
-        /// <returns></returns>
+		/// <summary>
+		/// Método para obtener la lista de Tipos de Liquidación con paginación.
+		/// </summary>
+		/// <param name="loadOptions"></param>
+		/// <param name="skip"></param>
+		/// <param name="take"></param>
+		/// <returns></returns>
 		[JwtAuthentication]
-        [HttpGet]
-        [Route("api/DatosFijos/ConsultarTipoLiquidacionNew")]
-        public HttpResponseMessage ConsultarTipoLiquidacion(DataSourceLoadOptions loadOptions, int skip, int take)
-        {
-            try
-            {
-                List<ObjDatosFijos> tipoLiquidacion = new List<ObjDatosFijos>();
-                ObjDatosFijos item = new ObjDatosFijos();
+		[HttpGet]
+		[Route("api/DatosFijos/ConsultarTipoLiquidacionNew")]
+		public HttpResponseMessage ConsultarTipoLiquidacion(DataSourceLoadOptions loadOptions, int skip, int take)
+		{
+			try
+			{
+				List<ObjDatosFijos> tipoLiquidacion = new List<ObjDatosFijos>();
+				ObjDatosFijos item = new ObjDatosFijos();
 
-                foreach (var value in Enum.GetValues(typeof(TipoLiquidacion)))
-                {
+				foreach (var value in Enum.GetValues(typeof(TipoLiquidacion)))
+				{
 
-                    FieldInfo fi = value.GetType().GetField(value.ToString());
-                    AmbientValueAttribute[] ambiente = (AmbientValueAttribute[])fi.GetCustomAttributes(typeof(AmbientValueAttribute), false);
+					FieldInfo fi = value.GetType().GetField(value.ToString());
+					AmbientValueAttribute[] ambiente = (AmbientValueAttribute[])fi.GetCustomAttributes(typeof(AmbientValueAttribute), false);
 
-                    if (ambiente[0].Value.ToString() == "publico")
-                    {
-                        string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<TipoLiquidacion>((int)value)))).Split(',');
-                        item = new ObjDatosFijos();
-                        item.Codigo = datos_enum[0].ToString();
-                        item.Descripcion = datos_enum[1].ToString();
-                        tipoLiquidacion.Add(item);
-                    }
-                }
+					if (ambiente[0].Value.ToString() == "publico")
+					{
+						string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<TipoLiquidacion>((int)value)))).Split(',');
+						item = new ObjDatosFijos();
+						item.Codigo = datos_enum[0].ToString();
+						item.Descripcion = datos_enum[1].ToString();
+						tipoLiquidacion.Add(item);
+					}
+				}
 
-                var resultado = Obtener(loadOptions, tipoLiquidacion);
+				var resultado = Obtener(loadOptions, tipoLiquidacion);
 
-                return Request.CreateResponse(HttpStatusCode.OK, resultado);
-            }
-            catch (Exception ex)
-            {
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
-            }
-        }
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (Exception ex)
+			{
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+			}
+		}
 
-        /// <summary>
-        /// Método para obtener la lista de Tipos de Liquidación sin paginación.
-        /// </summary>
-        /// <param name="loadOptions"></param>
-        /// <returns></returns>
-        [JwtAuthentication]
-        [HttpGet]
-        [Route("api/DatosFijos/ConsultarTipoLiquidacionNew")]
-        public HttpResponseMessage ConsultarTipoLiquidacion(DataSourceLoadOptions loadOptions)
-        {
-            try
-            {
-                List<ObjDatosFijos> tipoLiquidacion = new List<ObjDatosFijos>();
-                ObjDatosFijos item = new ObjDatosFijos();
+		/// <summary>
+		/// Método para obtener la lista de Tipos de Liquidación sin paginación.
+		/// </summary>
+		/// <param name="loadOptions"></param>
+		/// <returns></returns>
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/DatosFijos/ConsultarTipoLiquidacionNew")]
+		public HttpResponseMessage ConsultarTipoLiquidacion(DataSourceLoadOptions loadOptions)
+		{
+			try
+			{
+				List<ObjDatosFijos> tipoLiquidacion = new List<ObjDatosFijos>();
+				ObjDatosFijos item = new ObjDatosFijos();
 
-                foreach (var value in Enum.GetValues(typeof(TipoLiquidacion)))
-                {
+				foreach (var value in Enum.GetValues(typeof(TipoLiquidacion)))
+				{
 
-                    FieldInfo fi = value.GetType().GetField(value.ToString());
-                    AmbientValueAttribute[] ambiente = (AmbientValueAttribute[])fi.GetCustomAttributes(typeof(AmbientValueAttribute), false);
+					FieldInfo fi = value.GetType().GetField(value.ToString());
+					AmbientValueAttribute[] ambiente = (AmbientValueAttribute[])fi.GetCustomAttributes(typeof(AmbientValueAttribute), false);
 
-                    if (ambiente[0].Value.ToString() == "publico")
-                    {
-                        string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<TipoLiquidacion>((int)value)))).Split(',');
-                        item = new ObjDatosFijos();
-                        item.Codigo = datos_enum[0].ToString();
-                        item.Descripcion = datos_enum[1].ToString();
-                        tipoLiquidacion.Add(item);
-                    }
-                }
+					if (ambiente[0].Value.ToString() == "publico")
+					{
+						string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<TipoLiquidacion>((int)value)))).Split(',');
+						item = new ObjDatosFijos();
+						item.Codigo = datos_enum[0].ToString();
+						item.Descripcion = datos_enum[1].ToString();
+						tipoLiquidacion.Add(item);
+					}
+				}
 
-                var resultado = Obtener(loadOptions, tipoLiquidacion);
+				var resultado = Obtener(loadOptions, tipoLiquidacion);
 
-                return Request.CreateResponse(HttpStatusCode.OK, resultado);
-            }
-            catch (Exception ex)
-            {
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
-            }
-        }
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (Exception ex)
+			{
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+			}
+		}
 
-        [JwtAuthentication]
+		[JwtAuthentication]
 		[HttpGet]
 		[Route("api/DatosFijos/ConsultarValorBaseConceptoNom")]
 		public HttpResponseMessage ConsultarValorBaseConceptoNom()
@@ -3406,11 +3181,6 @@ namespace HGIWebApi.ApiControllers.Configuracion
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
 			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
 			catch (Exception e)
 			{
 				//Aqui debemos colocar el objeto con el que se va a responder
@@ -3418,77 +3188,77 @@ namespace HGIWebApi.ApiControllers.Configuracion
 			}
 		}
 
-        /// <summary>
-        /// Método para obtener la lista Valor Base Concepto Nómina con paginación.
-        /// </summary>
-        /// <param name="loadOptions"></param>
-        /// <param name="skip"></param>
-        /// <param name="take"></param>
-        /// <returns></returns>
+		/// <summary>
+		/// Método para obtener la lista Valor Base Concepto Nómina con paginación.
+		/// </summary>
+		/// <param name="loadOptions"></param>
+		/// <param name="skip"></param>
+		/// <param name="take"></param>
+		/// <returns></returns>
 		[JwtAuthentication]
-        [HttpGet]
-        [Route("api/DatosFijos/ConsultarValorBaseConceptoNomNew")]
-        public HttpResponseMessage ConsultarValorBaseConceptoNom(DataSourceLoadOptions loadOptions, int skip, int take)
-        {
-            try
-            {
-                List<ObjDatosFijos> valorBaseConceptoNom = new List<ObjDatosFijos>();
-                ObjDatosFijos item = new ObjDatosFijos();
+		[HttpGet]
+		[Route("api/DatosFijos/ConsultarValorBaseConceptoNomNew")]
+		public HttpResponseMessage ConsultarValorBaseConceptoNom(DataSourceLoadOptions loadOptions, int skip, int take)
+		{
+			try
+			{
+				List<ObjDatosFijos> valorBaseConceptoNom = new List<ObjDatosFijos>();
+				ObjDatosFijos item = new ObjDatosFijos();
 
-                foreach (var value in Enum.GetValues(typeof(ValorBaseConceptoNom)))
-                {
-                    string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<ValorBaseConceptoNom>((int)value)))).Split(',');
-                    item = new ObjDatosFijos();
-                    item.Codigo = datos_enum[0].ToString();
-                    item.Descripcion = datos_enum[1].ToString();
-                    valorBaseConceptoNom.Add(item);
-                }
+				foreach (var value in Enum.GetValues(typeof(ValorBaseConceptoNom)))
+				{
+					string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<ValorBaseConceptoNom>((int)value)))).Split(',');
+					item = new ObjDatosFijos();
+					item.Codigo = datos_enum[0].ToString();
+					item.Descripcion = datos_enum[1].ToString();
+					valorBaseConceptoNom.Add(item);
+				}
 
-                var resultado = Obtener(loadOptions, valorBaseConceptoNom);
+				var resultado = Obtener(loadOptions, valorBaseConceptoNom);
 
-                return Request.CreateResponse(HttpStatusCode.OK, resultado);
-            }
-            catch (Exception ex)
-            {
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
-            }
-        }
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (Exception ex)
+			{
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+			}
+		}
 
-        /// <summary>
-        /// Método para obtener la lista Valor Base Concepto Nómina sin paginación.
-        /// </summary>
-        /// <param name="loadOptions"></param>
-        /// <returns></returns>
-        [JwtAuthentication]
-        [HttpGet]
-        [Route("api/DatosFijos/ConsultarValorBaseConceptoNomNew")]
-        public HttpResponseMessage ConsultarValorBaseConceptoNom(DataSourceLoadOptions loadOptions)
-        {
-            try
-            {
-                List<ObjDatosFijos> valorBaseConceptoNom = new List<ObjDatosFijos>();
-                ObjDatosFijos item = new ObjDatosFijos();
+		/// <summary>
+		/// Método para obtener la lista Valor Base Concepto Nómina sin paginación.
+		/// </summary>
+		/// <param name="loadOptions"></param>
+		/// <returns></returns>
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/DatosFijos/ConsultarValorBaseConceptoNomNew")]
+		public HttpResponseMessage ConsultarValorBaseConceptoNom(DataSourceLoadOptions loadOptions)
+		{
+			try
+			{
+				List<ObjDatosFijos> valorBaseConceptoNom = new List<ObjDatosFijos>();
+				ObjDatosFijos item = new ObjDatosFijos();
 
-                foreach (var value in Enum.GetValues(typeof(ValorBaseConceptoNom)))
-                {
-                    string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<ValorBaseConceptoNom>((int)value)))).Split(',');
-                    item = new ObjDatosFijos();
-                    item.Codigo = datos_enum[0].ToString();
-                    item.Descripcion = datos_enum[1].ToString();
-                    valorBaseConceptoNom.Add(item);
-                }
+				foreach (var value in Enum.GetValues(typeof(ValorBaseConceptoNom)))
+				{
+					string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<ValorBaseConceptoNom>((int)value)))).Split(',');
+					item = new ObjDatosFijos();
+					item.Codigo = datos_enum[0].ToString();
+					item.Descripcion = datos_enum[1].ToString();
+					valorBaseConceptoNom.Add(item);
+				}
 
-                var resultado = Obtener(loadOptions, valorBaseConceptoNom);
+				var resultado = Obtener(loadOptions, valorBaseConceptoNom);
 
-                return Request.CreateResponse(HttpStatusCode.OK, resultado);
-            }
-            catch (Exception ex)
-            {
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
-            }
-        }
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (Exception ex)
+			{
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+			}
+		}
 
-        [JwtAuthentication]
+		[JwtAuthentication]
 		[HttpGet]
 		[Route("api/DatosFijos/ConsultarPlantillaCorreo")]
 		public HttpResponseMessage ConsultarPlantillaCorreo()
@@ -3509,11 +3279,6 @@ namespace HGIWebApi.ApiControllers.Configuracion
 
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
 			}
 			catch (Exception e)
 			{
@@ -3544,11 +3309,6 @@ namespace HGIWebApi.ApiControllers.Configuracion
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
 			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
 			catch (Exception e)
 			{
 				//Aqui debemos colocar el objeto con el que se va a responder
@@ -3578,11 +3338,6 @@ namespace HGIWebApi.ApiControllers.Configuracion
 
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
 			}
 			catch (Exception e)
 			{
@@ -3622,11 +3377,6 @@ namespace HGIWebApi.ApiControllers.Configuracion
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
 			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
 			catch (Exception e)
 			{
 				//Aqui debemos colocar el objeto con el que se va a responder
@@ -3659,11 +3409,6 @@ namespace HGIWebApi.ApiControllers.Configuracion
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
 			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
 			catch (Exception e)
 			{
 				//Aqui debemos colocar el objeto con el que se va a responder
@@ -3693,11 +3438,6 @@ namespace HGIWebApi.ApiControllers.Configuracion
 
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
 			}
 			catch (Exception e)
 			{
@@ -3762,11 +3502,6 @@ namespace HGIWebApi.ApiControllers.Configuracion
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
 			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
 			catch (Exception e)
 			{
 				//Aqui debemos colocar el objeto con el que se va a responder
@@ -3803,11 +3538,6 @@ namespace HGIWebApi.ApiControllers.Configuracion
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, result);
 			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
 			catch (Exception e)
 			{
 				//Aqui debemos colocar el objeto con el que se va a responder
@@ -3836,11 +3566,6 @@ namespace HGIWebApi.ApiControllers.Configuracion
 
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
 			}
 			catch (Exception e)
 			{
@@ -3872,11 +3597,6 @@ namespace HGIWebApi.ApiControllers.Configuracion
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
 			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
 			catch (Exception e)
 			{
 				//Aqui debemos colocar el objeto con el que se va a responder
@@ -3884,71 +3604,71 @@ namespace HGIWebApi.ApiControllers.Configuracion
 			}
 		}
 
-        /// <summary>
+		/// <summary>
 		/// Método para obtener la lista de Tipos Anexo Formato con paginación.
 		/// </summary>
 		/// <returns></returns>
 		[JwtAuthentication]
-        [HttpGet]
-        [Route("api/DatosFijos/TipoAnexoFormatoNew")]
-        public HttpResponseMessage TipoAnexoFormato(DataSourceLoadOptions loadOptions, int skip, int take)
-        {
-            try
-            {
-                List<ObjDatosFijos> tipoAnexoFormato= new List<ObjDatosFijos>();
-                ObjDatosFijos item = new ObjDatosFijos();
+		[HttpGet]
+		[Route("api/DatosFijos/TipoAnexoFormatoNew")]
+		public HttpResponseMessage TipoAnexoFormato(DataSourceLoadOptions loadOptions, int skip, int take)
+		{
+			try
+			{
+				List<ObjDatosFijos> tipoAnexoFormato = new List<ObjDatosFijos>();
+				ObjDatosFijos item = new ObjDatosFijos();
 
-                foreach (var value in Enum.GetValues(typeof(TipoAnexoFormato)))
-                {
-                    string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<TipoAnexoFormato>((int)value)))).Split(',');
-                    item = new ObjDatosFijos();
-                    item.Codigo = datos_enum[0].ToString();
-                    item.Descripcion = datos_enum[1].ToString();
-                    tipoAnexoFormato.Add(item);
-                }
+				foreach (var value in Enum.GetValues(typeof(TipoAnexoFormato)))
+				{
+					string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<TipoAnexoFormato>((int)value)))).Split(',');
+					item = new ObjDatosFijos();
+					item.Codigo = datos_enum[0].ToString();
+					item.Descripcion = datos_enum[1].ToString();
+					tipoAnexoFormato.Add(item);
+				}
 
-                var resultado = Obtener(loadOptions, tipoAnexoFormato);
+				var resultado = Obtener(loadOptions, tipoAnexoFormato);
 
-                return Request.CreateResponse(HttpStatusCode.OK, resultado);
-            }
-            catch (Exception ex)
-            {
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
-            }
-        }
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (Exception ex)
+			{
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+			}
+		}
 
-        /// <summary>
-        /// Método para obtener la lista de Tipos Anexo Formato sin paginación.
-        /// </summary>
-        /// <returns></returns>
-        [JwtAuthentication]
-        [HttpGet]
-        [Route("api/DatosFijos/TipoAnexoFormatoNew")]
-        public HttpResponseMessage TipoAnexoFormato(DataSourceLoadOptions loadOptions)
-        {
-            try
-            {
-                List<ObjDatosFijos> tipoAnexoFormato = new List<ObjDatosFijos>();
-                ObjDatosFijos item = new ObjDatosFijos();
+		/// <summary>
+		/// Método para obtener la lista de Tipos Anexo Formato sin paginación.
+		/// </summary>
+		/// <returns></returns>
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/DatosFijos/TipoAnexoFormatoNew")]
+		public HttpResponseMessage TipoAnexoFormato(DataSourceLoadOptions loadOptions)
+		{
+			try
+			{
+				List<ObjDatosFijos> tipoAnexoFormato = new List<ObjDatosFijos>();
+				ObjDatosFijos item = new ObjDatosFijos();
 
-                foreach (var value in Enum.GetValues(typeof(TipoAnexoFormato)))
-                {
-                    string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<TipoAnexoFormato>((int)value)))).Split(',');
-                    item = new ObjDatosFijos();
-                    item.Codigo = datos_enum[0].ToString();
-                    item.Descripcion = datos_enum[1].ToString();
-                    tipoAnexoFormato.Add(item);
-                }
+				foreach (var value in Enum.GetValues(typeof(TipoAnexoFormato)))
+				{
+					string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<TipoAnexoFormato>((int)value)))).Split(',');
+					item = new ObjDatosFijos();
+					item.Codigo = datos_enum[0].ToString();
+					item.Descripcion = datos_enum[1].ToString();
+					tipoAnexoFormato.Add(item);
+				}
 
-                var resultado = Obtener(loadOptions, tipoAnexoFormato);
+				var resultado = Obtener(loadOptions, tipoAnexoFormato);
 
-                return Request.CreateResponse(HttpStatusCode.OK, resultado);
-            }
-            catch (Exception ex)
-            {
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
-            }
-        }
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (Exception ex)
+			{
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+			}
+		}
 
 
 		[JwtAuthentication]

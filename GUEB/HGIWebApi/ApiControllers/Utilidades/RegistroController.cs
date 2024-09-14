@@ -119,10 +119,6 @@ namespace HGIWebApi.ApiControllers.Utilidades
 
 				return authentication;
 			}
-			catch (ExcepcionHgi e)
-			{
-				throw e;
-			}
 			catch (Exception excepcion)
 			{
 				throw new ApplicationException(excepcion.Message, excepcion.InnerException);

@@ -134,11 +134,6 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                 //Respuesta exitosa
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }
-            catch (ExcepcionHgi e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-            }
             catch (Exception e)
             {
                 //Aqui debemos colocar el objeto con el que se va a responder
@@ -163,11 +158,6 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                 List<Guid> lista_de_guid = _documento.ActualizarContabilizados(lista_de_documentos);
 
                 return Request.CreateResponse(HttpStatusCode.OK, lista_de_guid);
-            }
-            catch (ExcepcionHgi e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
             }
             catch (Exception e)
             {
@@ -254,11 +244,6 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
                 //Respuesta exitosa
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
-            }
-            catch (ExcepcionHgi e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
             }
             catch (Exception e)
             {

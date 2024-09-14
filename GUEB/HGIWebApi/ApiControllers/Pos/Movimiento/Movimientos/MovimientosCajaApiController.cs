@@ -233,37 +233,32 @@ namespace HGIWebApi.ApiControllers
         //VERIFICAR EL TIPO DE VARIABLE DEL PARAMETRO
         public HttpResponseMessage Eliminar(int codigo_ctrl)
         {
-            try
-            {
+			try
+			{
 
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
 
-                Ctrl_MovimientosCaja _ctrl = new Ctrl_MovimientosCaja(auth);
+				Ctrl_MovimientosCaja _ctrl = new Ctrl_MovimientosCaja(auth);
 
-                TblMovimientosCaja tabla = _ctrl.Consultar(codigo_ctrl);
+				TblMovimientosCaja tabla = _ctrl.Consultar(codigo_ctrl);
 
-                tabla = _ctrl.Eliminar(tabla);
+				tabla = _ctrl.Eliminar(tabla);
 
-                var resultado = new
-                {
-                    auth.App_Opcion_Usuario.Ingresar,
-                    auth.App_Opcion_Usuario.Editar,
-                    auth.App_Opcion_Usuario.Eliminar,
-                    Datos = Convertir(tabla)
-                };
+				var resultado = new
+				{
+					auth.App_Opcion_Usuario.Ingresar,
+					auth.App_Opcion_Usuario.Editar,
+					auth.App_Opcion_Usuario.Eliminar,
+					Datos = Convertir(tabla)
+				};
 
-                return Request.CreateResponse(HttpStatusCode.OK, resultado);
-            }
-            catch (ExcepcionHgi e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-            }
-            catch (Exception e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-            }
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
 
         }
         #endregion

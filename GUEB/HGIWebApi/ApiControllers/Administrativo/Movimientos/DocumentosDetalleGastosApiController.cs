@@ -106,11 +106,6 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				//Respuesta correcta
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
 			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
 			catch (Exception e)
 			{
 				//Aqui debemos colocar el objeto con el que se va a responder
@@ -157,11 +152,6 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				var resultado = ConvertirCausacion(documento, "", auth, habilitar_documento);
 				//Respuesta correcta
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
 			}
 			catch (Exception e)
 			{
@@ -229,11 +219,6 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				//Respuesta correcta
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
 			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
 			catch (Exception e)
 			{
 				//Aqui debemos colocar el objeto con el que se va a responder
@@ -271,11 +256,6 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, result);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
 			}
 			catch (Exception e)
 			{
@@ -315,11 +295,6 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, "Pedido Cargado");
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
 			}
 			catch (Exception e)
 			{

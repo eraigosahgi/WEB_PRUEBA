@@ -29,8 +29,8 @@ namespace HGIWebApi.ApiControllers.Configuracion
 			int aplicacion = ValidacionesToken.ObtenerAplicacion(User);
 
 			switch (aplicacion)
-			{	
-                case 24:
+			{
+				case 24:
 					CodigoOpcion = CodigosPermisos.ConEmpresas;//Permiso Contable
 					break;
 				case 25:
@@ -90,14 +90,15 @@ namespace HGIWebApi.ApiControllers.Configuracion
 				}
 				catch (Exception e)
 				{
-					throw new ExcepcionHgi(string.Format("Error al obtener la licencia de la empresa con identificación '{0}' en '{1}'.", auth.Empresa_Identificacion, url_plataforma), e);
+					string mensaje_adicional = string.Format("Error al obtener la licencia de la empresa con identificación '{0}' en '{1}'.", auth.Empresa_Identificacion, url_plataforma);
+					throw new ApplicationException(string.Format("", e.Message, mensaje_adicional), e.InnerException);
 				}
 
 				if (respuesta_licencia == null)
-					throw new ExcepcionHgi(string.Format("Error al obtener la licencia de la empresa con identificación '{0}' en '{1}'.", auth.Empresa_Identificacion, url_plataforma));
+					throw new ApplicationException(string.Format("Error al obtener la licencia de la empresa con identificación '{0}' en '{1}'.", auth.Empresa_Identificacion, url_plataforma));
 
 				if (respuesta_licencia.DatosAdicionales == null)
-					throw new ExcepcionHgi(string.Format("Error al obtener los datos adicionales de la licencia de la empresa con identificación '{0}' en '{1}'.", auth.Empresa_Identificacion, url_plataforma));
+					throw new ApplicationException(string.Format("Error al obtener los datos adicionales de la licencia de la empresa con identificación '{0}' en '{1}'.", auth.Empresa_Identificacion, url_plataforma));
 
 				//Guardamos registro
 				TblEmpresas empresa = _empresa.Insertar(TblEmpresa, respuesta_licencia.DatosAdicionales.NumeroEmpresasApp);
@@ -147,11 +148,6 @@ namespace HGIWebApi.ApiControllers.Configuracion
 
 				//Respuesta correcta
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
 			}
 			catch (Exception e)
 			{
@@ -221,10 +217,31 @@ namespace HGIWebApi.ApiControllers.Configuracion
 
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
 			}
-			catch (ExcepcionHgi e)
+			catch (Exception e)
 			{
 				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+		}
+
+		[JwtAuthentication]
+		[HttpPut]
+		[Route("api/Empresas/EliminarLogo")]
+		public HttpResponseMessage EliminarLogo(int id_empresa)
+		{
+			try
+			{
+
+				ActualizarPermisoAplicacion();
+
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+
+				HGICtrlGeneral.Ctrl_Empresas _empresa = new HGICtrlGeneral.Ctrl_Empresas(auth);
+
+				_empresa.ActualizarLogo(id_empresa, null);
+
+				return Request.CreateResponse(HttpStatusCode.OK, true);
 			}
 			catch (Exception e)
 			{
@@ -234,33 +251,7 @@ namespace HGIWebApi.ApiControllers.Configuracion
 
 		}
 
-        [JwtAuthentication]
-        [HttpPut]
-        [Route("api/Empresas/EliminarLogo")]
-        public HttpResponseMessage EliminarLogo(int id_empresa)
-        {
-            try
-            {
-
-                ActualizarPermisoAplicacion();
-
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
-
-                HGICtrlGeneral.Ctrl_Empresas _empresa = new HGICtrlGeneral.Ctrl_Empresas(auth);
-
-                _empresa.ActualizarLogo(id_empresa, null);
-
-                return Request.CreateResponse(HttpStatusCode.OK, true);
-            }
-            catch (Exception e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-            }
-
-        }
-
-        [JwtAuthentication]
+		[JwtAuthentication]
 		[HttpPost]
 		[Route("api/Empresas/SubirLogo")]
 		public HttpResponseMessage SubirLogo(int id_empresa)
@@ -373,11 +364,6 @@ namespace HGIWebApi.ApiControllers.Configuracion
 				};
 
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
 			}
 			catch (Exception e)
 			{
@@ -919,7 +905,7 @@ namespace HGIWebApi.ApiControllers.Configuracion
 							d.StrTransaccionDocEcommerce,
 							d.StrTerceroDocEcommerce,
 							d.StrBodegaDocEcommerce,
-							d.StrVendedorDocEcommerce,						
+							d.StrVendedorDocEcommerce,
 						})
 					};
 
@@ -936,11 +922,6 @@ namespace HGIWebApi.ApiControllers.Configuracion
 
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
 			}
 			catch (Exception e)
 			{
@@ -1011,11 +992,6 @@ namespace HGIWebApi.ApiControllers.Configuracion
 
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
 			}
 			catch (Exception e)
 			{
@@ -1123,20 +1099,15 @@ namespace HGIWebApi.ApiControllers.Configuracion
 					empresa.StrBodegaDocEcommerce,
 					empresa.StrVendedorDocEcommerce,
 
-                    // Etiqueta fechas caso
-                    empresa.StrDesFecha1,
-                    empresa.StrDesFecha2,
-                    empresa.StrDesFecha3,
-                    empresa.StrDesFecha4,
-                };
+					// Etiqueta fechas caso
+					empresa.StrDesFecha1,
+					empresa.StrDesFecha2,
+					empresa.StrDesFecha3,
+					empresa.StrDesFecha4,
+				};
 
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
 			}
 			catch (Exception e)
 			{
@@ -1167,11 +1138,6 @@ namespace HGIWebApi.ApiControllers.Configuracion
 
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
 			}
 			catch (Exception e)
 			{
@@ -1225,8 +1191,8 @@ namespace HGIWebApi.ApiControllers.Configuracion
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
 			}
 		}
-        
-        #endregion
 
-    }
+		#endregion
+
+	}
 }
