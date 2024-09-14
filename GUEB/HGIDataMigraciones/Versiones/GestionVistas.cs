@@ -22,7 +22,7 @@ namespace HGIDataMigraciones
 			string Strsql = string.Empty;
 			string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(auth.bd_servidor, auth.bd_nombre, 1, auth.bd_usuario, auth.bd_clave, 1, auth.app_usuario);
 			try
-			{						
+			{
 				Cl_Version.EstablecerConfiguracionRegional();
 
 				Strsql = "SELECT  o.name AS Tabla" + Environment.NewLine;
@@ -37,7 +37,7 @@ namespace HGIDataMigraciones
 			{
 				string datos_validacion = string.Format("Mensaje QryCampos: {0} - ConexionBD: {1} - Script {2}", exception.Message, conexion_sql, Strsql);
 				Almacenar(datos_validacion, auth.empresa_identificacion);
-			}			
+			}
 		}
 
 		/// <summary>
@@ -108,14 +108,22 @@ namespace HGIDataMigraciones
 		public static void QryDetalleDocumentosInv(ObjAutenticacion auth)
 		{
 			string Strsql = string.Empty;
-			Cl_Version.EstablecerConfiguracionRegional();
-
-			Strsql = "select *  from TblDetalleDocumentos" + Environment.NewLine;
-			Strsql += "where IntTransaccion <> '0'" + Environment.NewLine;
-			Strsql += "or (inttransaccion = '0' and StrSerie in ('0','2'))" + Environment.NewLine;
-
 			string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(auth.bd_servidor, auth.bd_nombre, 1, auth.bd_usuario, auth.bd_clave, 1, auth.app_usuario);
-			Cl_FuncionesBD.ActualizaConsulta("QryDetalleDocumentosInv", Strsql, conexion_sql);
+			try
+			{
+				Cl_Version.EstablecerConfiguracionRegional();
+
+				Strsql = "select *  from TblDetalleDocumentos" + Environment.NewLine;
+				Strsql += "where IntTransaccion <> '0'" + Environment.NewLine;
+				Strsql += "or (inttransaccion = '0' and StrSerie in ('0','2'))" + Environment.NewLine;
+
+				Cl_FuncionesBD.ActualizaConsulta("QryDetalleDocumentosInv", Strsql, conexion_sql);
+			}
+			catch (Exception exception)
+			{
+				string datos_validacion = string.Format("Mensaje QryDetalleDocumentosInv: {0} - ConexionBD: {1} - Script {2}", exception.Message, conexion_sql, Strsql);
+				Almacenar(datos_validacion, auth.empresa_identificacion);
+			}
 		}
 
 		/// <summary>
@@ -125,59 +133,67 @@ namespace HGIDataMigraciones
 		public static void QryDocumentos(ObjAutenticacion auth)
 		{
 			string Strsql = string.Empty;
-			Cl_Version.EstablecerConfiguracionRegional();
-
-			Strsql = "select 1 as Tipo";
-			Strsql += ",IntEmpresa" + Environment.NewLine;
-			Strsql += ",IntTransaccion" + Environment.NewLine;
-			Strsql += ",IntDocumento" + Environment.NewLine;
-			Strsql += ",IntAno" + Environment.NewLine;
-			Strsql += ",IntPeriodo" + Environment.NewLine;
-			Strsql += ",StrTercero" + Environment.NewLine;
-			Strsql += ",IntCaja" + Environment.NewLine;
-			Strsql += ",DatFecha" + Environment.NewLine;
-			Strsql += ",StrUsuarioGra as StrUsuario" + Environment.NewLine;
-			Strsql += ",DatFechaGra as DatFechaGra" + Environment.NewLine;
-			Strsql += ",IntTotal as IntValor" + Environment.NewLine;
-			Strsql += ",IntNeto as IntNeto" + Environment.NewLine;
-
-			Strsql += "from TblDocumentos" + Environment.NewLine;
-			Strsql += "union all" + Environment.NewLine;
-
-			Strsql += "Select 2 as Tipo" + Environment.NewLine;
-			Strsql += ",TblForPagos.IntEmpresa" + Environment.NewLine;
-			Strsql += ",TblForPagos.IntTipoRecibo as IntTransaccion" + Environment.NewLine;
-			Strsql += ",TblForPagos.IntRecibo as IntDocumento" + Environment.NewLine;
-			Strsql += ",TblDocPagos.IntAno" + Environment.NewLine;
-			Strsql += ",TblDocPagos.IntPeriodo" + Environment.NewLine;
-			Strsql += ",TblDocPagos.StrTercero" + Environment.NewLine;
-			Strsql += ",IntCaja" + Environment.NewLine;
-			Strsql += ",TblDocPagos.DatFecha" + Environment.NewLine;
-			Strsql += ",StrUsuarioGra as StrUsuario" + Environment.NewLine;
-			Strsql += ",DatFechaGra as DatFechaGra" + Environment.NewLine;
-
-			// Strsql += "--,Sum(TblForPagos.IntValor) as IntTotal"
-			// Strsql += "--,Sum(CASE TblForPagos.IntNaturaleza When 1 THEN (IntValor)  ELSE 0 END) AS 'Debito'"
-			Strsql += ",Sum(CASE TblForPagos.IntNaturaleza When 1 THEN (IntValor)  ELSE (IntValor * -1) END) AS 'IntValor'" + Environment.NewLine;
-			Strsql += ",Sum(CASE TblForPagos.IntNaturaleza When 1 THEN (IntValor)  ELSE (IntValor * -1) END) AS 'IntNeto'" + Environment.NewLine;
-			Strsql += "from TblForPagos" + Environment.NewLine;
-			Strsql += "Inner Join TblDocPagos on  TblForPagos.IntEmpresa = tblDocPagos.IntEmpresa and TblForPagos.IntTipoRecibo = tblDocPagos.IntTipoRecibo and TblForPagos.IntRecibo = tblDocPagos.IntRecibo" + Environment.NewLine;
-			Strsql += "Inner Join TblTransacciones ON TblDocPagos.IntEmpresa = TblTransacciones.IntEmpresa AND TblDocPagos.IntTipoRecibo = TblTransacciones.IntIdTransaccion" + Environment.NewLine;
-			Strsql += "WHERE (TblTransacciones.IntCausacion = 2)" + Environment.NewLine;
-			Strsql += "Group by" + Environment.NewLine;
-			Strsql += "TblForPagos.IntEmpresa" + Environment.NewLine;
-			Strsql += ",TblForPagos.IntTipoRecibo" + Environment.NewLine;
-			Strsql += ",TblForPagos.IntRecibo" + Environment.NewLine;
-			Strsql += ",TblDocPagos.IntAno" + Environment.NewLine;
-			Strsql += ",TblDocPagos.IntPeriodo" + Environment.NewLine;
-			Strsql += ",TblDocPagos.StrTercero" + Environment.NewLine;
-			Strsql += ",IntCaja" + Environment.NewLine;
-			Strsql += ",TblDocPagos.DatFecha" + Environment.NewLine;
-			Strsql += ",StrUsuarioGra" + Environment.NewLine;
-			Strsql += ",DatFechaGra" + Environment.NewLine;
-
 			string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(auth.bd_servidor, auth.bd_nombre, 1, auth.bd_usuario, auth.bd_clave, 1, auth.app_usuario);
-			Cl_FuncionesBD.ActualizaConsulta("QryDocumentos", Strsql, conexion_sql);
+			try
+			{
+				Cl_Version.EstablecerConfiguracionRegional();
+
+				Strsql = "select 1 as Tipo";
+				Strsql += ",IntEmpresa" + Environment.NewLine;
+				Strsql += ",IntTransaccion" + Environment.NewLine;
+				Strsql += ",IntDocumento" + Environment.NewLine;
+				Strsql += ",IntAno" + Environment.NewLine;
+				Strsql += ",IntPeriodo" + Environment.NewLine;
+				Strsql += ",StrTercero" + Environment.NewLine;
+				Strsql += ",IntCaja" + Environment.NewLine;
+				Strsql += ",DatFecha" + Environment.NewLine;
+				Strsql += ",StrUsuarioGra as StrUsuario" + Environment.NewLine;
+				Strsql += ",DatFechaGra as DatFechaGra" + Environment.NewLine;
+				Strsql += ",IntTotal as IntValor" + Environment.NewLine;
+				Strsql += ",IntNeto as IntNeto" + Environment.NewLine;
+
+				Strsql += "from TblDocumentos" + Environment.NewLine;
+				Strsql += "union all" + Environment.NewLine;
+
+				Strsql += "Select 2 as Tipo" + Environment.NewLine;
+				Strsql += ",TblForPagos.IntEmpresa" + Environment.NewLine;
+				Strsql += ",TblForPagos.IntTipoRecibo as IntTransaccion" + Environment.NewLine;
+				Strsql += ",TblForPagos.IntRecibo as IntDocumento" + Environment.NewLine;
+				Strsql += ",TblDocPagos.IntAno" + Environment.NewLine;
+				Strsql += ",TblDocPagos.IntPeriodo" + Environment.NewLine;
+				Strsql += ",TblDocPagos.StrTercero" + Environment.NewLine;
+				Strsql += ",IntCaja" + Environment.NewLine;
+				Strsql += ",TblDocPagos.DatFecha" + Environment.NewLine;
+				Strsql += ",StrUsuarioGra as StrUsuario" + Environment.NewLine;
+				Strsql += ",DatFechaGra as DatFechaGra" + Environment.NewLine;
+
+				// Strsql += "--,Sum(TblForPagos.IntValor) as IntTotal"
+				// Strsql += "--,Sum(CASE TblForPagos.IntNaturaleza When 1 THEN (IntValor)  ELSE 0 END) AS 'Debito'"
+				Strsql += ",Sum(CASE TblForPagos.IntNaturaleza When 1 THEN (IntValor)  ELSE (IntValor * -1) END) AS 'IntValor'" + Environment.NewLine;
+				Strsql += ",Sum(CASE TblForPagos.IntNaturaleza When 1 THEN (IntValor)  ELSE (IntValor * -1) END) AS 'IntNeto'" + Environment.NewLine;
+				Strsql += "from TblForPagos" + Environment.NewLine;
+				Strsql += "Inner Join TblDocPagos on  TblForPagos.IntEmpresa = tblDocPagos.IntEmpresa and TblForPagos.IntTipoRecibo = tblDocPagos.IntTipoRecibo and TblForPagos.IntRecibo = tblDocPagos.IntRecibo" + Environment.NewLine;
+				Strsql += "Inner Join TblTransacciones ON TblDocPagos.IntEmpresa = TblTransacciones.IntEmpresa AND TblDocPagos.IntTipoRecibo = TblTransacciones.IntIdTransaccion" + Environment.NewLine;
+				Strsql += "WHERE (TblTransacciones.IntCausacion = 2)" + Environment.NewLine;
+				Strsql += "Group by" + Environment.NewLine;
+				Strsql += "TblForPagos.IntEmpresa" + Environment.NewLine;
+				Strsql += ",TblForPagos.IntTipoRecibo" + Environment.NewLine;
+				Strsql += ",TblForPagos.IntRecibo" + Environment.NewLine;
+				Strsql += ",TblDocPagos.IntAno" + Environment.NewLine;
+				Strsql += ",TblDocPagos.IntPeriodo" + Environment.NewLine;
+				Strsql += ",TblDocPagos.StrTercero" + Environment.NewLine;
+				Strsql += ",IntCaja" + Environment.NewLine;
+				Strsql += ",TblDocPagos.DatFecha" + Environment.NewLine;
+				Strsql += ",StrUsuarioGra" + Environment.NewLine;
+				Strsql += ",DatFechaGra" + Environment.NewLine;
+
+				Cl_FuncionesBD.ActualizaConsulta("QryDocumentos", Strsql, conexion_sql);
+			}
+			catch (Exception exception)
+			{
+				string datos_validacion = string.Format("Mensaje QryDocumentos: {0} - ConexionBD: {1} - Script {2}", exception.Message, conexion_sql, Strsql);
+				Almacenar(datos_validacion, auth.empresa_identificacion);
+			}
 		}
 
 		/// <summary>
@@ -187,58 +203,65 @@ namespace HGIDataMigraciones
 		public static void QryDocumentosTurno(ObjAutenticacion auth)
 		{
 			string Strsql = string.Empty;
-
-			int EmpresaActual = 1;
+			string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(auth.bd_servidor, auth.bd_nombre, 1, auth.bd_usuario, auth.bd_clave, 1, auth.app_usuario);
 			try
 			{
-				DataTable dt_empresa = GestionPermisos.ObtenerEmpresaUsuario(auth);
-				EmpresaActual = System.Convert.ToByte(dt_empresa.Rows[0]["IntIdEmpresa"]);
+				int EmpresaActual = 1;
+				try
+				{
+					DataTable dt_empresa = GestionPermisos.ObtenerEmpresaUsuario(auth);
+					EmpresaActual = System.Convert.ToByte(dt_empresa.Rows[0]["IntIdEmpresa"]);
+				}
+				catch (Exception) { EmpresaActual = 1; }
+
+				Strsql = "Select IdDetReg";
+				Strsql += ",IntIdRegCaja";
+				Strsql += ",StrIdUsuario";
+				Strsql += ",DatFecha";
+				Strsql += ",IntDocumento";
+				Strsql += ",IntTipo";
+				Strsql += ",IntValor";
+				Strsql += ",StrObs" + Environment.NewLine;
+				Strsql += "From TblDetalleMovCaja" + Environment.NewLine;
+
+				Strsql += "union all " + Environment.NewLine;
+				Strsql += "Select 1";
+				Strsql += ",IntTurno ";
+				Strsql += ",StrUsuarioGra";
+				Strsql += ",DatFecha";
+				Strsql += ",'0'";
+				Strsql += ",3";
+				Strsql += ",Sum(IntTotal)";
+				Strsql += ",'0'" + Environment.NewLine;
+				Strsql += "From TblDocumentos" + Environment.NewLine;
+				Strsql += "Where IntEmpresa = " + EmpresaActual + Environment.NewLine;
+				Strsql += "And IntCartera = 0" + Environment.NewLine;
+				Strsql += "Group by intturno,StrUsuarioGra" + Environment.NewLine;
+				Strsql += ",DatFecha" + Environment.NewLine;
+
+				Strsql += "union all " + Environment.NewLine;
+				Strsql += "Select 1";
+				Strsql += ",IntTurno ";
+				Strsql += ",StrUsuarioGra";
+				Strsql += ",DatFecha";
+				Strsql += ",'0'";
+				Strsql += ",4";
+				Strsql += ",Sum(IntValor * TblTransacciones.IntCuadre) ";
+				Strsql += ",'0'" + Environment.NewLine;
+				Strsql += "From TblForPagos" + Environment.NewLine;
+				Strsql += "Inner Join TblDocPagos On TblForPagos.IntEmpresa = TblDocPagos.IntEmpresa and TblForPagos.IntTipoRecibo = TblDocPagos.IntTipoRecibo and TblForPagos.IntRecibo = TblDocPagos.IntRecibo" + Environment.NewLine;
+				Strsql += "Inner Join TblTransacciones On TblDocPagos.IntEmpresa = TblTransacciones.IntEmpresa And  TblDocPagos.IntTipoRecibo = TblTransacciones.IntIdTransaccion" + Environment.NewLine;
+				Strsql += "Where TblForPagos.IntEmpresa = " + EmpresaActual + Environment.NewLine;
+				Strsql += "Group by intturno,StrUsuarioGra";
+				Strsql += ",DatFecha";
+
+				Cl_FuncionesBD.ActualizaConsulta("QryDocumentosTurno", Strsql, conexion_sql);
 			}
-			catch (Exception) { EmpresaActual = 1; }
-
-			Strsql = "Select IdDetReg";
-			Strsql += ",IntIdRegCaja";
-			Strsql += ",StrIdUsuario";
-			Strsql += ",DatFecha";
-			Strsql += ",IntDocumento";
-			Strsql += ",IntTipo";
-			Strsql += ",IntValor";
-			Strsql += ",StrObs" + Environment.NewLine;
-			Strsql += "From TblDetalleMovCaja" + Environment.NewLine;
-
-			Strsql += "union all " + Environment.NewLine;
-			Strsql += "Select 1";
-			Strsql += ",IntTurno ";
-			Strsql += ",StrUsuarioGra";
-			Strsql += ",DatFecha";
-			Strsql += ",'0'";
-			Strsql += ",3";
-			Strsql += ",Sum(IntTotal)";
-			Strsql += ",'0'" + Environment.NewLine;
-			Strsql += "From TblDocumentos" + Environment.NewLine;
-			Strsql += "Where IntEmpresa = " + EmpresaActual + Environment.NewLine;
-			Strsql += "And IntCartera = 0" + Environment.NewLine;
-			Strsql += "Group by intturno,StrUsuarioGra" + Environment.NewLine;
-			Strsql += ",DatFecha" + Environment.NewLine;
-
-			Strsql += "union all " + Environment.NewLine;
-			Strsql += "Select 1";
-			Strsql += ",IntTurno ";
-			Strsql += ",StrUsuarioGra";
-			Strsql += ",DatFecha";
-			Strsql += ",'0'";
-			Strsql += ",4";
-			Strsql += ",Sum(IntValor * TblTransacciones.IntCuadre) ";
-			Strsql += ",'0'" + Environment.NewLine;
-			Strsql += "From TblForPagos" + Environment.NewLine;
-			Strsql += "Inner Join TblDocPagos On TblForPagos.IntEmpresa = TblDocPagos.IntEmpresa and TblForPagos.IntTipoRecibo = TblDocPagos.IntTipoRecibo and TblForPagos.IntRecibo = TblDocPagos.IntRecibo" + Environment.NewLine;
-			Strsql += "Inner Join TblTransacciones On TblDocPagos.IntEmpresa = TblTransacciones.IntEmpresa And  TblDocPagos.IntTipoRecibo = TblTransacciones.IntIdTransaccion" + Environment.NewLine;
-			Strsql += "Where TblForPagos.IntEmpresa = " + EmpresaActual + Environment.NewLine;
-			Strsql += "Group by intturno,StrUsuarioGra";
-			Strsql += ",DatFecha";
-
-			string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(auth.bd_servidor, auth.bd_nombre, 1, auth.bd_usuario, auth.bd_clave, 1, auth.app_usuario);
-			Cl_FuncionesBD.ActualizaConsulta("QryDocumentosTurno", Strsql, conexion_sql);
+			catch (Exception exception)
+			{
+				string datos_validacion = string.Format("Mensaje QryDocumentosTurno: {0} - ConexionBD: {1} - Script {2}", exception.Message, conexion_sql, Strsql);
+				Almacenar(datos_validacion, auth.empresa_identificacion);
+			}
 		}
 
 		/// <summary>
@@ -248,22 +271,29 @@ namespace HGIDataMigraciones
 		public static void QryDocumentosSinDet(ObjAutenticacion auth)
 		{
 			string Strsql = string.Empty;
-			string StrCast;
-			StrCast = "Cast(IntEmpresa as VarChar)+ '-' + Cast(IntTransaccion as VarChar) + '-' + Cast(IntDocumento as VarChar)" + Environment.NewLine;
-			Strsql = "select  * " + Environment.NewLine;
-			Strsql += "from tbldocumentos" + Environment.NewLine;
-			Strsql += "where " + StrCast + Environment.NewLine;
-			Strsql += "not in (Select " + StrCast + Environment.NewLine;
-			Strsql += "From TblDetalleDocumentos)" + Environment.NewLine;
-
-			// Strsql = "select  * " & vbCrLf
-			// Strsql += "from tbldocumentos" & vbCrLf
-			// Strsql += "where IntEmpresa + '-' + IntTransaccion + '-' + IntDocumento" & vbCrLf
-			// Strsql += "not in (Select IntEmpresa + '-' + IntTransaccion + '-' + IntDocumento" & vbCrLf
-			// Strsql += "From TblDetalleDocumentos)" & vbCrLf
-
 			string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(auth.bd_servidor, auth.bd_nombre, 1, auth.bd_usuario, auth.bd_clave, 1, auth.app_usuario);
-			Cl_FuncionesBD.ActualizaConsulta("QryDocumentosSinDet", Strsql, conexion_sql);
+			try
+			{
+				string StrCast;
+				StrCast = "Cast(IntEmpresa as VarChar)+ '-' + Cast(IntTransaccion as VarChar) + '-' + Cast(IntDocumento as VarChar)" + Environment.NewLine;
+				Strsql = "select  * " + Environment.NewLine;
+				Strsql += "from tbldocumentos" + Environment.NewLine;
+				Strsql += "where " + StrCast + Environment.NewLine;
+				Strsql += "not in (Select " + StrCast + Environment.NewLine;
+				Strsql += "From TblDetalleDocumentos)" + Environment.NewLine;
+
+				// Strsql = "select  * " & vbCrLf
+				// Strsql += "from tbldocumentos" & vbCrLf
+				// Strsql += "where IntEmpresa + '-' + IntTransaccion + '-' + IntDocumento" & vbCrLf
+				// Strsql += "not in (Select IntEmpresa + '-' + IntTransaccion + '-' + IntDocumento" & vbCrLf
+				// Strsql += "From TblDetalleDocumentos)" & vbCrLf		
+				Cl_FuncionesBD.ActualizaConsulta("QryDocumentosSinDet", Strsql, conexion_sql);
+			}
+			catch (Exception exception)
+			{
+				string datos_validacion = string.Format("Mensaje QryDocumentosSinDet: {0} - ConexionBD: {1} - Script {2}", exception.Message, conexion_sql, Strsql);
+				Almacenar(datos_validacion, auth.empresa_identificacion);
+			}
 		}
 
 		/// <summary>
@@ -273,62 +303,70 @@ namespace HGIDataMigraciones
 		public static void QryDocumentosPago(ObjAutenticacion auth)
 		{
 			string Strsql = string.Empty;
-			Cl_Version.EstablecerConfiguracionRegional();
-
-			Strsql = "Select IntEmpresa" + Environment.NewLine;
-			Strsql += ",IntTransaccion" + Environment.NewLine;
-			Strsql += ",IntDocumento" + Environment.NewLine;
-			Strsql += ",StrDocRef" + Environment.NewLine;
-			Strsql += ",IntAno" + Environment.NewLine;
-			Strsql += ",IntPeriodo" + Environment.NewLine;
-			Strsql += ",IntForPago" + Environment.NewLine;
-			Strsql += ",DatFecha" + Environment.NewLine;
-
-			Strsql += ",Sum(IntValor) As IntValor" + Environment.NewLine;
-			Strsql += ",Sum(IntPago) As IntPago" + Environment.NewLine;
-			Strsql += "From (";
-
-			Strsql += "Select TblDocumentos.IntEmpresa" + Environment.NewLine;
-			Strsql += ",TblDocumentos.IntTransaccion" + Environment.NewLine;
-			Strsql += ",TblDocumentos.IntDocumento" + Environment.NewLine;
-			Strsql += ",'0' as StrDocRef" + Environment.NewLine;
-			Strsql += ",TblDocumentos.IntAno" + Environment.NewLine;
-			Strsql += ",TblDocumentos.IntPeriodo" + Environment.NewLine;
-
-			Strsql += ",0 as IntForPago" + Environment.NewLine;
-			Strsql += ",TblDocumentos.DatFecha" + Environment.NewLine;
-			Strsql += ",TblDocumentos.IntTotal as IntValor" + Environment.NewLine;
-			// Strsql += ",0 as IntPago" & vbCrLf
-			Strsql += ",(TblDocumentos.IntCambio * -1) as IntPago" + Environment.NewLine;
-
-			Strsql += "From TblDocumentos" + Environment.NewLine;
-
-			Strsql += "Union all" + Environment.NewLine;
-			Strsql += "Select TblDocumentosPago.IntEmpresa" + Environment.NewLine;
-			Strsql += ",TblDocumentosPago.IntTransaccion" + Environment.NewLine;
-			Strsql += ",TblDocumentosPago.IntDocumento" + Environment.NewLine;
-			Strsql += ",TblDocumentosPago.StrDocRef" + Environment.NewLine;
-			Strsql += ",TblDocumentos.IntAno" + Environment.NewLine;
-			Strsql += ",TblDocumentos.IntPeriodo" + Environment.NewLine;
-			Strsql += ",TblDocumentosPago.IntForPago" + Environment.NewLine;
-			Strsql += ",TblDocumentos.DatFecha" + Environment.NewLine;
-			Strsql += ",0 as IntValor" + Environment.NewLine;
-			// Strsql += ",(TblDocumentosPago.IntValor - TblDocumentos.IntCambio) as IntPago" & vbCrLf
-			Strsql += ",(TblDocumentosPago.IntValor ) as IntPago" + Environment.NewLine;
-			Strsql += "from TblDocumentosPago" + Environment.NewLine;
-			Strsql += "left join TblDocumentos on TblDocumentosPago.IntEmpresa = TblDocumentos.intEmpresa and TblDocumentosPago.IntTransaccion = TblDocumentos.intTransaccion And TblDocumentosPago.IntDocumento = TblDocumentos.intDocumento" + Environment.NewLine;
-			Strsql += ") Tabla" + Environment.NewLine;
-			Strsql += "Group by  IntEmpresa" + Environment.NewLine;
-			Strsql += ",IntTransaccion" + Environment.NewLine;
-			Strsql += ",IntDocumento" + Environment.NewLine;
-			Strsql += ",IntAno" + Environment.NewLine;
-			Strsql += ",IntPeriodo" + Environment.NewLine;
-			Strsql += ",IntForPago" + Environment.NewLine;
-			Strsql += ",DatFecha" + Environment.NewLine;
-			Strsql += ",StrDocRef" + Environment.NewLine;
-
 			string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(auth.bd_servidor, auth.bd_nombre, 1, auth.bd_usuario, auth.bd_clave, 1, auth.app_usuario);
-			Cl_FuncionesBD.ActualizaConsulta("QryDocumentosPago", Strsql, conexion_sql);
+			try
+			{
+				Cl_Version.EstablecerConfiguracionRegional();
+
+				Strsql = "Select IntEmpresa" + Environment.NewLine;
+				Strsql += ",IntTransaccion" + Environment.NewLine;
+				Strsql += ",IntDocumento" + Environment.NewLine;
+				Strsql += ",StrDocRef" + Environment.NewLine;
+				Strsql += ",IntAno" + Environment.NewLine;
+				Strsql += ",IntPeriodo" + Environment.NewLine;
+				Strsql += ",IntForPago" + Environment.NewLine;
+				Strsql += ",DatFecha" + Environment.NewLine;
+
+				Strsql += ",Sum(IntValor) As IntValor" + Environment.NewLine;
+				Strsql += ",Sum(IntPago) As IntPago" + Environment.NewLine;
+				Strsql += "From (";
+
+				Strsql += "Select TblDocumentos.IntEmpresa" + Environment.NewLine;
+				Strsql += ",TblDocumentos.IntTransaccion" + Environment.NewLine;
+				Strsql += ",TblDocumentos.IntDocumento" + Environment.NewLine;
+				Strsql += ",'0' as StrDocRef" + Environment.NewLine;
+				Strsql += ",TblDocumentos.IntAno" + Environment.NewLine;
+				Strsql += ",TblDocumentos.IntPeriodo" + Environment.NewLine;
+
+				Strsql += ",0 as IntForPago" + Environment.NewLine;
+				Strsql += ",TblDocumentos.DatFecha" + Environment.NewLine;
+				Strsql += ",TblDocumentos.IntTotal as IntValor" + Environment.NewLine;
+				// Strsql += ",0 as IntPago" & vbCrLf
+				Strsql += ",(TblDocumentos.IntCambio * -1) as IntPago" + Environment.NewLine;
+
+				Strsql += "From TblDocumentos" + Environment.NewLine;
+
+				Strsql += "Union all" + Environment.NewLine;
+				Strsql += "Select TblDocumentosPago.IntEmpresa" + Environment.NewLine;
+				Strsql += ",TblDocumentosPago.IntTransaccion" + Environment.NewLine;
+				Strsql += ",TblDocumentosPago.IntDocumento" + Environment.NewLine;
+				Strsql += ",TblDocumentosPago.StrDocRef" + Environment.NewLine;
+				Strsql += ",TblDocumentos.IntAno" + Environment.NewLine;
+				Strsql += ",TblDocumentos.IntPeriodo" + Environment.NewLine;
+				Strsql += ",TblDocumentosPago.IntForPago" + Environment.NewLine;
+				Strsql += ",TblDocumentos.DatFecha" + Environment.NewLine;
+				Strsql += ",0 as IntValor" + Environment.NewLine;
+				// Strsql += ",(TblDocumentosPago.IntValor - TblDocumentos.IntCambio) as IntPago" & vbCrLf
+				Strsql += ",(TblDocumentosPago.IntValor ) as IntPago" + Environment.NewLine;
+				Strsql += "from TblDocumentosPago" + Environment.NewLine;
+				Strsql += "left join TblDocumentos on TblDocumentosPago.IntEmpresa = TblDocumentos.intEmpresa and TblDocumentosPago.IntTransaccion = TblDocumentos.intTransaccion And TblDocumentosPago.IntDocumento = TblDocumentos.intDocumento" + Environment.NewLine;
+				Strsql += ") Tabla" + Environment.NewLine;
+				Strsql += "Group by  IntEmpresa" + Environment.NewLine;
+				Strsql += ",IntTransaccion" + Environment.NewLine;
+				Strsql += ",IntDocumento" + Environment.NewLine;
+				Strsql += ",IntAno" + Environment.NewLine;
+				Strsql += ",IntPeriodo" + Environment.NewLine;
+				Strsql += ",IntForPago" + Environment.NewLine;
+				Strsql += ",DatFecha" + Environment.NewLine;
+				Strsql += ",StrDocRef" + Environment.NewLine;
+
+				Cl_FuncionesBD.ActualizaConsulta("QryDocumentosPago", Strsql, conexion_sql);
+			}
+			catch (Exception exception)
+			{
+				string datos_validacion = string.Format("Mensaje QryDocumentosPago: {0} - ConexionBD: {1} - Script {2}", exception.Message, conexion_sql, Strsql);
+				Almacenar(datos_validacion, auth.empresa_identificacion);
+			}
 		}
 
 		/// <summary>
@@ -339,874 +377,1021 @@ namespace HGIDataMigraciones
 		{
 			string Strsql = string.Empty;
 			string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(auth.bd_servidor, auth.bd_nombre, 1, auth.bd_usuario, auth.bd_clave, 1, auth.app_usuario);
-			Cl_Version.EstablecerConfiguracionRegional();
+			try
+			{
+				Cl_Version.EstablecerConfiguracionRegional();
 
-			Strsql = "SELECT TblDetalleDocumentos.IntEmpresa" + Environment.NewLine;
-			Strsql += ",TblDetalleDocumentos.IntTransaccion" + Environment.NewLine;
-			Strsql += ",TblDetalleDocumentos.IntDocumento" + Environment.NewLine;
-			Strsql += ",TblDocumentos.IntAno" + Environment.NewLine;
-			Strsql += ",TblDocumentos.IntPeriodo" + Environment.NewLine;
-			Strsql += ",TblDocumentos.DatFecha" + Environment.NewLine;
-			Strsql += ",Sum(TblDetalleDocumentos.IntValorCosto) AS IntCosto " + Environment.NewLine;
-			Strsql += ",Sum(TblDetalleDocumentos.IntValorTotal - TblDetalleDocumentos.IntValorDescuento) AS IntSubTotal " + Environment.NewLine;
-			Strsql += ",Sum(TblDetalleDocumentos.IntVrImpuesto2) AS IntVrImpuesto2 " + Environment.NewLine;
-			Strsql += "FROM TblDetalleDocumentos" + Environment.NewLine;
-			Strsql += "INNER JOIN TblDocumentos ON TblDetalleDocumentos.IntEmpresa = TblDocumentos.IntEmpresa  AND TblDetalleDocumentos.IntTransaccion = TblDocumentos.IntTransaccion  And TblDetalleDocumentos.IntDocumento = TblDocumentos.IntDocumento " + Environment.NewLine;
-			Strsql += "GROUP BY TblDetalleDocumentos.IntEmpresa" + Environment.NewLine;
-			Strsql += ",TblDetalleDocumentos.IntTransaccion" + Environment.NewLine;
-			Strsql += ",TblDetalleDocumentos.IntDocumento" + Environment.NewLine;
-			Strsql += ",TblDocumentos.IntAno" + Environment.NewLine;
-			Strsql += ",TblDocumentos.IntPeriodo" + Environment.NewLine;
-			Strsql += ",TblDocumentos.DatFecha" + Environment.NewLine;
-			
-			Cl_FuncionesBD.ActualizaConsulta("QryDocumentosDetalle", Strsql, conexion_sql);
+				Strsql = "SELECT TblDetalleDocumentos.IntEmpresa" + Environment.NewLine;
+				Strsql += ",TblDetalleDocumentos.IntTransaccion" + Environment.NewLine;
+				Strsql += ",TblDetalleDocumentos.IntDocumento" + Environment.NewLine;
+				Strsql += ",TblDocumentos.IntAno" + Environment.NewLine;
+				Strsql += ",TblDocumentos.IntPeriodo" + Environment.NewLine;
+				Strsql += ",TblDocumentos.DatFecha" + Environment.NewLine;
+				Strsql += ",Sum(TblDetalleDocumentos.IntValorCosto) AS IntCosto " + Environment.NewLine;
+				Strsql += ",Sum(TblDetalleDocumentos.IntValorTotal - TblDetalleDocumentos.IntValorDescuento) AS IntSubTotal " + Environment.NewLine;
+				Strsql += ",Sum(TblDetalleDocumentos.IntVrImpuesto2) AS IntVrImpuesto2 " + Environment.NewLine;
+				Strsql += "FROM TblDetalleDocumentos" + Environment.NewLine;
+				Strsql += "INNER JOIN TblDocumentos ON TblDetalleDocumentos.IntEmpresa = TblDocumentos.IntEmpresa  AND TblDetalleDocumentos.IntTransaccion = TblDocumentos.IntTransaccion  And TblDetalleDocumentos.IntDocumento = TblDocumentos.IntDocumento " + Environment.NewLine;
+				Strsql += "GROUP BY TblDetalleDocumentos.IntEmpresa" + Environment.NewLine;
+				Strsql += ",TblDetalleDocumentos.IntTransaccion" + Environment.NewLine;
+				Strsql += ",TblDetalleDocumentos.IntDocumento" + Environment.NewLine;
+				Strsql += ",TblDocumentos.IntAno" + Environment.NewLine;
+				Strsql += ",TblDocumentos.IntPeriodo" + Environment.NewLine;
+				Strsql += ",TblDocumentos.DatFecha" + Environment.NewLine;
+
+				Cl_FuncionesBD.ActualizaConsulta("QryDocumentosDetalle", Strsql, conexion_sql);
+			}
+			catch (Exception exception)
+			{
+				string datos_validacion = string.Format("Mensaje QryDocumentosDetalle: {0} - ConexionBD: {1} - Script {2}", exception.Message, conexion_sql, Strsql);
+				Almacenar(datos_validacion, auth.empresa_identificacion);
+			}
 		}
 
 		public static void QrySubtotalXPonceptoPago(ObjAutenticacion auth)
 		{
 			string Strsql = string.Empty;
-			Cl_Version.EstablecerConfiguracionRegional();
-
-			Strsql = "Select  det.Intempresa, det.IntTransaccion, Det.IntDocumento, sum (IntValorTotal - IntValorDescuento) as Subtotal , Prod.StrConceptoPago " + Environment.NewLine;
-			Strsql += " From TblDetalleDocumentos det " + Environment.NewLine;
-			Strsql += " Inner Join  TblProductos Prod On   det.StrProducto = prod.StrIdProducto " + Environment.NewLine;
-			Strsql += " where  Prod.StrTipo <> '2' " + Environment.NewLine;
-			Strsql += " Group by det.Intempresa, det.IntTransaccion, Det.IntDocumento, Prod.StrConceptoPago " + Environment.NewLine;
-
 			string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(auth.bd_servidor, auth.bd_nombre, 1, auth.bd_usuario, auth.bd_clave, 1, auth.app_usuario);
-			Cl_FuncionesBD.ActualizaConsulta("QrySubtotalXPonceptoPago", Strsql, conexion_sql);
+			try
+			{
+				Cl_Version.EstablecerConfiguracionRegional();
+
+				Strsql = "Select  det.Intempresa, det.IntTransaccion, Det.IntDocumento, sum (IntValorTotal - IntValorDescuento) as Subtotal , Prod.StrConceptoPago " + Environment.NewLine;
+				Strsql += " From TblDetalleDocumentos det " + Environment.NewLine;
+				Strsql += " Inner Join  TblProductos Prod On   det.StrProducto = prod.StrIdProducto " + Environment.NewLine;
+				Strsql += " where  Prod.StrTipo <> '2' " + Environment.NewLine;
+				Strsql += " Group by det.Intempresa, det.IntTransaccion, Det.IntDocumento, Prod.StrConceptoPago " + Environment.NewLine;
+
+				Cl_FuncionesBD.ActualizaConsulta("QrySubtotalXPonceptoPago", Strsql, conexion_sql);
+			}
+			catch (Exception exception)
+			{
+				string datos_validacion = string.Format("Mensaje QrySubtotalXPonceptoPago: {0} - ConexionBD: {1} - Script {2}", exception.Message, conexion_sql, Strsql);
+				Almacenar(datos_validacion, auth.empresa_identificacion);
+			}
 		}
 
 		public static void QryPagos(ObjAutenticacion auth)
 		{
 			string Strsql = string.Empty;
-			Cl_Version.EstablecerConfiguracionRegional();
-
-			Strsql = "SELECT 0 AS Origen" + Environment.NewLine;
-			Strsql += ",Tblforpagos.IntRegistro AS Id" + Environment.NewLine;
-			Strsql += ",Tblforpagos.IntEmpresa AS Empresa" + Environment.NewLine;
-			Strsql += ",Tblforpagos.IntTipoRecibo AS TrPago" + Environment.NewLine;
-			Strsql += ",Tblforpagos.IntRecibo AS DocPago" + Environment.NewLine;
-			Strsql += ",Tblforpagos.IntForPago AS ForPago" + Environment.NewLine;
-			Strsql += ",Tblforpagos.StrBanco AS Banco" + Environment.NewLine;
-			Strsql += ",'0' AS Transaccion" + Environment.NewLine;
-			Strsql += ",0 AS Documento" + Environment.NewLine;
-			Strsql += ",0 AS Cuota" + Environment.NewLine;
-
-			Strsql += ",0 AS Cuotas" + Environment.NewLine;
-			Strsql += ",'0' AS Concepto" + Environment.NewLine;
-			Strsql += ",'0' AS Grupo" + Environment.NewLine;
-			Strsql += ",Tblforpagos.IntNaturaleza AS Naturaleza" + Environment.NewLine;
-			Strsql += ",Tblforpagos.IntValor AS Valor" + Environment.NewLine;
-			Strsql += ",Tblforpagos.StrDocumento AS DocRef" + Environment.NewLine;
-			Strsql += ",'0' as Local" + Environment.NewLine;
-			Strsql += ",'0' as Referencia" + Environment.NewLine;
-			Strsql += ",TblDocPagos.StrTercero  AS Tercero" + Environment.NewLine;
-			// Strsql += ",CAST(TblDocPagos.StrTercero AS VarChar) AS Tercero" & vbCrLf
-			Strsql += ",TblBancos.strCuentaNIIF as CuentaNIIF" + Environment.NewLine;
-			Strsql += ",TblBancos.strCuentaPCGA as CuentaPCGA" + Environment.NewLine;
-			Strsql += ", 0 as Base" + Environment.NewLine;
-			Strsql += ",'0' as Sucursal" + Environment.NewLine;
-			Strsql += ",'0' as CCosto" + Environment.NewLine;
-			Strsql += ",'0' as SubCCosto" + Environment.NewLine;
-			Strsql += ",'' as Detalle" + Environment.NewLine;
-			Strsql += ",TblBancos.StrIdBanco as BancoCon" + Environment.NewLine;
-			Strsql += ",TblBancos.StrDescripcion as BancoConDes" + Environment.NewLine;
-
-			Strsql += "FROM Tblforpagos " + Environment.NewLine;
-			Strsql += "INNER JOIN TblDocPagos ON Tblforpagos.IntEmpresa = TblDocPagos.IntEmpresa AND Tblforpagos.IntTipoRecibo = TblDocPagos.IntTipoRecibo AND Tblforpagos.IntRecibo = TblDocPagos.IntRecibo " + Environment.NewLine;
-			Strsql += "INNER JOIN TblBancos ON Tblforpagos.StrBanco = TblBancos.StrIdBanco" + Environment.NewLine;
-			Strsql += "union" + Environment.NewLine;
-			Strsql += "SELECT 1 as Origen";
-			Strsql += ", TblDetallePagos.IntRegistro AS Id" + Environment.NewLine;
-			Strsql += ",TblDetallePagos.IntEmpresa as Empresa" + Environment.NewLine;
-			Strsql += ", TblDetallePagos.IntTipoRecibo as TrPago" + Environment.NewLine;
-			Strsql += ", TblDetallePagos.IntRecibo as DocPago" + Environment.NewLine;
-			Strsql += ", 0 as ForPago" + Environment.NewLine;
-			Strsql += ", '0' as Banco" + Environment.NewLine;
-			Strsql += ", TblDetallePagos.IntTransaccion as Transaccion" + Environment.NewLine;
-			Strsql += ", TblDetallePagos.IntDocumento as Documento" + Environment.NewLine;
-			Strsql += ", TblDetallePagos.IntCuota as Cuota" + Environment.NewLine;
-			Strsql += ", TblDocumentos.IntCuotas as Cuotas" + Environment.NewLine;
-			Strsql += ", TblDetallePagos.StrConcepto as Concepto" + Environment.NewLine;
-			Strsql += ", TblDetallePagos.StrGrupo as Grupo" + Environment.NewLine;
-			Strsql += ", TblDetallePagos.IntNaturaleza as Naturaleza" + Environment.NewLine;
-			Strsql += ", TblDetallePagos.IntPago as Valor" + Environment.NewLine;
-			Strsql += ", TblDetallePagos.IntDocRef as DocRef" + Environment.NewLine;
-			Strsql += ", TblDocumentos.StrLocal as Local" + Environment.NewLine;
-			Strsql += ", TblDocumentos.StrReferencia as Referencia" + Environment.NewLine;
-			Strsql += ", TblDetallePagos.StrTercero as Tercero" + Environment.NewLine;
-
-			Strsql += ", TblDetallePagos.StrCuentaNIIF as CuentaNIIF" + Environment.NewLine;
-			Strsql += ", TblDetallePagos.StrCuentaPCGA as CuentaPCGA" + Environment.NewLine;
-			Strsql += ", TblDetallePagos.IntBase as Base" + Environment.NewLine;
-			Strsql += ", TblDetallePagos.StrSucursal as Sucursal" + Environment.NewLine;
-			Strsql += ", TblDetallePagos.StrCCosto as StrCCosto" + Environment.NewLine;
-			Strsql += ", TblDetallePagos.StrSubCCosto as StrSubCCosto" + Environment.NewLine;
-			Strsql += ", TblDetallePagos.StrDetalle as Detalle" + Environment.NewLine;
-			Strsql += ",TblConceptosPago.StrIdConceptoPago as BancoCon" + Environment.NewLine;
-			Strsql += ",TblConceptosPago.StrDescripcion as BancoConDes" + Environment.NewLine;
-
-			Strsql += "FROM TblDetallePagos " + Environment.NewLine;
-			Strsql += "INNER JOIN TblDocPagos ON TblDetallePagos.IntEmpresa = TblDocPagos.IntEmpresa AND TblDetallePagos.IntTipoRecibo = TblDocPagos.IntTipoRecibo AND  TblDetallePagos.IntRecibo = TblDocPagos.IntRecibo" + Environment.NewLine;
-			Strsql += "Left JOIN TblDocumentos ON TblDetallePagos.IntEmpresa = TblDocumentos.IntEmpresa AND TblDetallePagos.IntTransaccion = TblDocumentos.IntTransaccion AND  TblDetallePagos.IntDocumento = TblDocumentos.IntDocumento" + Environment.NewLine;
-			Strsql += "INNER JOIN TblConceptosPago ON TblDetallePagos.StrConcepto = TblConceptosPago.StrIdConceptoPago" + Environment.NewLine;
-
 			string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(auth.bd_servidor, auth.bd_nombre, 1, auth.bd_usuario, auth.bd_clave, 1, auth.app_usuario);
-			Cl_FuncionesBD.ActualizaConsulta("QryPagos", Strsql, conexion_sql);
+			try
+			{
+				Cl_Version.EstablecerConfiguracionRegional();
+
+				Strsql = "SELECT 0 AS Origen" + Environment.NewLine;
+				Strsql += ",Tblforpagos.IntRegistro AS Id" + Environment.NewLine;
+				Strsql += ",Tblforpagos.IntEmpresa AS Empresa" + Environment.NewLine;
+				Strsql += ",Tblforpagos.IntTipoRecibo AS TrPago" + Environment.NewLine;
+				Strsql += ",Tblforpagos.IntRecibo AS DocPago" + Environment.NewLine;
+				Strsql += ",Tblforpagos.IntForPago AS ForPago" + Environment.NewLine;
+				Strsql += ",Tblforpagos.StrBanco AS Banco" + Environment.NewLine;
+				Strsql += ",'0' AS Transaccion" + Environment.NewLine;
+				Strsql += ",0 AS Documento" + Environment.NewLine;
+				Strsql += ",0 AS Cuota" + Environment.NewLine;
+
+				Strsql += ",0 AS Cuotas" + Environment.NewLine;
+				Strsql += ",'0' AS Concepto" + Environment.NewLine;
+				Strsql += ",'0' AS Grupo" + Environment.NewLine;
+				Strsql += ",Tblforpagos.IntNaturaleza AS Naturaleza" + Environment.NewLine;
+				Strsql += ",Tblforpagos.IntValor AS Valor" + Environment.NewLine;
+				Strsql += ",Tblforpagos.StrDocumento AS DocRef" + Environment.NewLine;
+				Strsql += ",'0' as Local" + Environment.NewLine;
+				Strsql += ",'0' as Referencia" + Environment.NewLine;
+				Strsql += ",TblDocPagos.StrTercero  AS Tercero" + Environment.NewLine;
+				// Strsql += ",CAST(TblDocPagos.StrTercero AS VarChar) AS Tercero" & vbCrLf
+				Strsql += ",TblBancos.strCuentaNIIF as CuentaNIIF" + Environment.NewLine;
+				Strsql += ",TblBancos.strCuentaPCGA as CuentaPCGA" + Environment.NewLine;
+				Strsql += ", 0 as Base" + Environment.NewLine;
+				Strsql += ",'0' as Sucursal" + Environment.NewLine;
+				Strsql += ",'0' as CCosto" + Environment.NewLine;
+				Strsql += ",'0' as SubCCosto" + Environment.NewLine;
+				Strsql += ",'' as Detalle" + Environment.NewLine;
+				Strsql += ",TblBancos.StrIdBanco as BancoCon" + Environment.NewLine;
+				Strsql += ",TblBancos.StrDescripcion as BancoConDes" + Environment.NewLine;
+
+				Strsql += "FROM Tblforpagos " + Environment.NewLine;
+				Strsql += "INNER JOIN TblDocPagos ON Tblforpagos.IntEmpresa = TblDocPagos.IntEmpresa AND Tblforpagos.IntTipoRecibo = TblDocPagos.IntTipoRecibo AND Tblforpagos.IntRecibo = TblDocPagos.IntRecibo " + Environment.NewLine;
+				Strsql += "INNER JOIN TblBancos ON Tblforpagos.StrBanco = TblBancos.StrIdBanco" + Environment.NewLine;
+				Strsql += "union" + Environment.NewLine;
+				Strsql += "SELECT 1 as Origen";
+				Strsql += ", TblDetallePagos.IntRegistro AS Id" + Environment.NewLine;
+				Strsql += ",TblDetallePagos.IntEmpresa as Empresa" + Environment.NewLine;
+				Strsql += ", TblDetallePagos.IntTipoRecibo as TrPago" + Environment.NewLine;
+				Strsql += ", TblDetallePagos.IntRecibo as DocPago" + Environment.NewLine;
+				Strsql += ", 0 as ForPago" + Environment.NewLine;
+				Strsql += ", '0' as Banco" + Environment.NewLine;
+				Strsql += ", TblDetallePagos.IntTransaccion as Transaccion" + Environment.NewLine;
+				Strsql += ", TblDetallePagos.IntDocumento as Documento" + Environment.NewLine;
+				Strsql += ", TblDetallePagos.IntCuota as Cuota" + Environment.NewLine;
+				Strsql += ", TblDocumentos.IntCuotas as Cuotas" + Environment.NewLine;
+				Strsql += ", TblDetallePagos.StrConcepto as Concepto" + Environment.NewLine;
+				Strsql += ", TblDetallePagos.StrGrupo as Grupo" + Environment.NewLine;
+				Strsql += ", TblDetallePagos.IntNaturaleza as Naturaleza" + Environment.NewLine;
+				Strsql += ", TblDetallePagos.IntPago as Valor" + Environment.NewLine;
+				Strsql += ", TblDetallePagos.IntDocRef as DocRef" + Environment.NewLine;
+				Strsql += ", TblDocumentos.StrLocal as Local" + Environment.NewLine;
+				Strsql += ", TblDocumentos.StrReferencia as Referencia" + Environment.NewLine;
+				Strsql += ", TblDetallePagos.StrTercero as Tercero" + Environment.NewLine;
+
+				Strsql += ", TblDetallePagos.StrCuentaNIIF as CuentaNIIF" + Environment.NewLine;
+				Strsql += ", TblDetallePagos.StrCuentaPCGA as CuentaPCGA" + Environment.NewLine;
+				Strsql += ", TblDetallePagos.IntBase as Base" + Environment.NewLine;
+				Strsql += ", TblDetallePagos.StrSucursal as Sucursal" + Environment.NewLine;
+				Strsql += ", TblDetallePagos.StrCCosto as StrCCosto" + Environment.NewLine;
+				Strsql += ", TblDetallePagos.StrSubCCosto as StrSubCCosto" + Environment.NewLine;
+				Strsql += ", TblDetallePagos.StrDetalle as Detalle" + Environment.NewLine;
+				Strsql += ",TblConceptosPago.StrIdConceptoPago as BancoCon" + Environment.NewLine;
+				Strsql += ",TblConceptosPago.StrDescripcion as BancoConDes" + Environment.NewLine;
+
+				Strsql += "FROM TblDetallePagos " + Environment.NewLine;
+				Strsql += "INNER JOIN TblDocPagos ON TblDetallePagos.IntEmpresa = TblDocPagos.IntEmpresa AND TblDetallePagos.IntTipoRecibo = TblDocPagos.IntTipoRecibo AND  TblDetallePagos.IntRecibo = TblDocPagos.IntRecibo" + Environment.NewLine;
+				Strsql += "Left JOIN TblDocumentos ON TblDetallePagos.IntEmpresa = TblDocumentos.IntEmpresa AND TblDetallePagos.IntTransaccion = TblDocumentos.IntTransaccion AND  TblDetallePagos.IntDocumento = TblDocumentos.IntDocumento" + Environment.NewLine;
+				Strsql += "INNER JOIN TblConceptosPago ON TblDetallePagos.StrConcepto = TblConceptosPago.StrIdConceptoPago" + Environment.NewLine;
+
+				Cl_FuncionesBD.ActualizaConsulta("QryPagos", Strsql, conexion_sql);
+			}
+			catch (Exception exception)
+			{
+				string datos_validacion = string.Format("Mensaje QryPagos: {0} - ConexionBD: {1} - Script {2}", exception.Message, conexion_sql, Strsql);
+				Almacenar(datos_validacion, auth.empresa_identificacion);
+			}
 		}
 
 		public static void QryPagosDoc(ObjAutenticacion auth)
 		{
 			string Strsql = string.Empty;
-			Cl_Version.EstablecerConfiguracionRegional();
-
-			Strsql = "Select tblDetallePagos.IntEmpresa" + Environment.NewLine;
-			Strsql += ",IntTransaccion" + Environment.NewLine;
-			Strsql += ",IntDocumento" + Environment.NewLine;
-			Strsql += ",Max(TblDocPagos.DatFecha) as DatFecha" + Environment.NewLine;
-			// Strsql += ",TblDetallePagos.IntTipoRecibo" & vbCrLf
-			// Strsql += ",TblDetallePagos.IntRecibo" & vbCrLf
-			Strsql += ",sum(CASE TblDetallePagos.IntNaturaleza When TblTransacciones.IntTipoPago THEN TblDetallePagos.IntPago * -1 ELSE TblDetallePagos.IntPago END) as IntPago" + Environment.NewLine;
-
-			Strsql += "from TblDetallePagos" + Environment.NewLine;
-			Strsql += "Inner Join TblTransacciones on TblDetallePagos.IntEmpresa = TblTransacciones.IntEmpresa and TblDetallePagos.IntTipoRecibo = TblTransacciones.IntidTransaccion" + Environment.NewLine;
-			Strsql += "Inner Join TblDocPagos on TblDetallePagos.IntEmpresa = TblDocPagos.IntEmpresa and TblDetallePagos.IntTipoRecibo = TblDocPagos.IntTipoRecibo and TblDetallePagos.IntRecibo = TblDocPagos.IntRecibo" + Environment.NewLine;
-			Strsql += "Where TblTransacciones.IntComision = 1" + Environment.NewLine;
-			Strsql += "Group by tblDetallePagos.IntEmpresa,tblDetallePagos.IntTransaccion,TblDetallePagos.IntDocumento" + Environment.NewLine;
-			// Strsql += ",TblDetallePagos.IntTipoRecibo,TblDetallePagos.IntRecibo" & vbCrLf
-
 			string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(auth.bd_servidor, auth.bd_nombre, 1, auth.bd_usuario, auth.bd_clave, 1, auth.app_usuario);
-			Cl_FuncionesBD.ActualizaConsulta("QryPagosDoc", Strsql, conexion_sql);
+			try
+			{
+				Cl_Version.EstablecerConfiguracionRegional();
+
+				Strsql = "Select tblDetallePagos.IntEmpresa" + Environment.NewLine;
+				Strsql += ",IntTransaccion" + Environment.NewLine;
+				Strsql += ",IntDocumento" + Environment.NewLine;
+				Strsql += ",Max(TblDocPagos.DatFecha) as DatFecha" + Environment.NewLine;
+				// Strsql += ",TblDetallePagos.IntTipoRecibo" & vbCrLf
+				// Strsql += ",TblDetallePagos.IntRecibo" & vbCrLf
+				Strsql += ",sum(CASE TblDetallePagos.IntNaturaleza When TblTransacciones.IntTipoPago THEN TblDetallePagos.IntPago * -1 ELSE TblDetallePagos.IntPago END) as IntPago" + Environment.NewLine;
+
+				Strsql += "from TblDetallePagos" + Environment.NewLine;
+				Strsql += "Inner Join TblTransacciones on TblDetallePagos.IntEmpresa = TblTransacciones.IntEmpresa and TblDetallePagos.IntTipoRecibo = TblTransacciones.IntidTransaccion" + Environment.NewLine;
+				Strsql += "Inner Join TblDocPagos on TblDetallePagos.IntEmpresa = TblDocPagos.IntEmpresa and TblDetallePagos.IntTipoRecibo = TblDocPagos.IntTipoRecibo and TblDetallePagos.IntRecibo = TblDocPagos.IntRecibo" + Environment.NewLine;
+				Strsql += "Where TblTransacciones.IntComision = 1" + Environment.NewLine;
+				Strsql += "Group by tblDetallePagos.IntEmpresa,tblDetallePagos.IntTransaccion,TblDetallePagos.IntDocumento" + Environment.NewLine;
+				// Strsql += ",TblDetallePagos.IntTipoRecibo,TblDetallePagos.IntRecibo" & vbCrLf
+
+				Cl_FuncionesBD.ActualizaConsulta("QryPagosDoc", Strsql, conexion_sql);
+			}
+			catch (Exception exception)
+			{
+				string datos_validacion = string.Format("Mensaje QryPagosDoc: {0} - ConexionBD: {1} - Script {2}", exception.Message, conexion_sql, Strsql);
+				Almacenar(datos_validacion, auth.empresa_identificacion);
+			}
 		}
 
 		public static void QryPagosDocPago(ObjAutenticacion auth)
 		{
 			string Strsql = string.Empty;
-
-			Strsql = "Select tblDetallePagos.IntEmpresa" + Environment.NewLine;
-			Strsql += ",IntTransaccion" + Environment.NewLine;
-			Strsql += ",IntDocumento" + Environment.NewLine;
-			Strsql += ",Max(TblDocPagos.DatFecha) as DatFecha" + Environment.NewLine;
-			Strsql += ",TblDetallePagos.IntTipoRecibo" + Environment.NewLine;
-			Strsql += ",TblDetallePagos.IntRecibo" + Environment.NewLine;
-			Strsql += ",sum(CASE TblDetallePagos.IntNaturaleza When TblTransacciones.IntTipoPago THEN TblDetallePagos.IntPago * -1 ELSE TblDetallePagos.IntPago END) as IntPago" + Environment.NewLine;
-
-			Strsql += "from TblDetallePagos" + Environment.NewLine;
-			Strsql += "Inner Join TblTransacciones on TblDetallePagos.IntEmpresa = TblTransacciones.IntEmpresa and TblDetallePagos.IntTipoRecibo = TblTransacciones.IntidTransaccion" + Environment.NewLine;
-			Strsql += "Inner Join TblDocPagos on TblDetallePagos.IntEmpresa = TblDocPagos.IntEmpresa and TblDetallePagos.IntTipoRecibo = TblDocPagos.IntTipoRecibo and TblDetallePagos.IntRecibo = TblDocPagos.IntRecibo" + Environment.NewLine;
-			Strsql += "Where TblTransacciones.IntComision = 1" + Environment.NewLine;
-			Strsql += "Group by tblDetallePagos.IntEmpresa,tblDetallePagos.IntTransaccion,TblDetallePagos.IntDocumento" + Environment.NewLine;
-			Strsql += ",TblDetallePagos.IntTipoRecibo,TblDetallePagos.IntRecibo" + Environment.NewLine;
-
 			string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(auth.bd_servidor, auth.bd_nombre, 1, auth.bd_usuario, auth.bd_clave, 1, auth.app_usuario);
-			Cl_FuncionesBD.ActualizaConsulta("QryPagosDocPago", Strsql, conexion_sql);
+			try
+			{
+				Strsql = "Select tblDetallePagos.IntEmpresa" + Environment.NewLine;
+				Strsql += ",IntTransaccion" + Environment.NewLine;
+				Strsql += ",IntDocumento" + Environment.NewLine;
+				Strsql += ",Max(TblDocPagos.DatFecha) as DatFecha" + Environment.NewLine;
+				Strsql += ",TblDetallePagos.IntTipoRecibo" + Environment.NewLine;
+				Strsql += ",TblDetallePagos.IntRecibo" + Environment.NewLine;
+				Strsql += ",sum(CASE TblDetallePagos.IntNaturaleza When TblTransacciones.IntTipoPago THEN TblDetallePagos.IntPago * -1 ELSE TblDetallePagos.IntPago END) as IntPago" + Environment.NewLine;
+
+				Strsql += "from TblDetallePagos" + Environment.NewLine;
+				Strsql += "Inner Join TblTransacciones on TblDetallePagos.IntEmpresa = TblTransacciones.IntEmpresa and TblDetallePagos.IntTipoRecibo = TblTransacciones.IntidTransaccion" + Environment.NewLine;
+				Strsql += "Inner Join TblDocPagos on TblDetallePagos.IntEmpresa = TblDocPagos.IntEmpresa and TblDetallePagos.IntTipoRecibo = TblDocPagos.IntTipoRecibo and TblDetallePagos.IntRecibo = TblDocPagos.IntRecibo" + Environment.NewLine;
+				Strsql += "Where TblTransacciones.IntComision = 1" + Environment.NewLine;
+				Strsql += "Group by tblDetallePagos.IntEmpresa,tblDetallePagos.IntTransaccion,TblDetallePagos.IntDocumento" + Environment.NewLine;
+				Strsql += ",TblDetallePagos.IntTipoRecibo,TblDetallePagos.IntRecibo" + Environment.NewLine;
+
+				Cl_FuncionesBD.ActualizaConsulta("QryPagosDocPago", Strsql, conexion_sql);
+			}
+			catch (Exception exception)
+			{
+				string datos_validacion = string.Format("Mensaje QryPagosDocPago: {0} - ConexionBD: {1} - Script {2}", exception.Message, conexion_sql, Strsql);
+				Almacenar(datos_validacion, auth.empresa_identificacion);
+			}
 		}
 
 		public static void QrySaldosInvCosto(ObjAutenticacion auth)
 		{
-			DataTable dt_empresa = null;
-			short CostoXBodega = 1;
-			byte PCostoXLote = 0;
-			try
-			{
-				dt_empresa = GestionPermisos.ObtenerEmpresaUsuario(auth);
-				CostoXBodega = System.Convert.ToInt16(dt_empresa.Rows[0]["IntCostoBodega"]);
-				PCostoXLote = System.Convert.ToByte(dt_empresa.Rows[0]["IntCostoLote"]);
-			}
-			catch (Exception) { }
-
 			string Strsql = string.Empty;
 			string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(auth.bd_servidor, auth.bd_nombre, 1, auth.bd_usuario, auth.bd_clave, 1, auth.app_usuario);
-
-			Strsql = "Select * From (Select " + Environment.NewLine;
-			Strsql += "TblDetalleDocumentos.IntEmpresa" + Environment.NewLine;
-			Strsql += ",TblDocumentos.IntAno" + Environment.NewLine;
-			Strsql += ",TblDocumentos.IntPeriodo" + Environment.NewLine;
-			Strsql += ",TblDetalleDocumentos.StrProducto" + Environment.NewLine;
-
-			// Strsql += ",TblDetalleDocumentos.IntBodega" & vbCrLf
-			// ****Cambiar por el parametro de Bodega
-			if (CostoXBodega == 1)
-				Strsql += ",TblDetalleDocumentos.IntBodega" + Environment.NewLine;
-
-			if (PCostoXLote == 1)
-				Strsql += ",TblDetalleDocumentos.StrLote" + Environment.NewLine;
-			Strsql += ",0 as IntSaldoI" + Environment.NewLine;
-			Strsql += ",0 AS IntEntradas" + Environment.NewLine;
-			Strsql += ",0 AS IntSalidas" + Environment.NewLine;
-			Strsql += ",0 AS IntSalidasT" + Environment.NewLine;
-			Strsql += ",(TblDetalleDocumentos.IntSaldoF) as IntCantidadFinal" + Environment.NewLine;
-			Strsql += ",TblDetalleDocumentos.IntVUSaldoF  as IntValorFinal" + Environment.NewLine;
-			Strsql += ",ROW_NUMBER() Over (partition by  TblDetalleDocumentos.IntEmpresa,TblDocumentos.IntAno ,TblDocumentos.IntPeriodo, TblDetalleDocumentos.StrProducto" + Environment.NewLine;
-
-			// Strsql += ",TblDetalleDocumentos.IntBodega" & vbCrLf
-			// ****Cambiar por el parametro de Bodega
-			if (CostoXBodega == 1)
-				Strsql += ",TblDetalleDocumentos.IntBodega" + Environment.NewLine;
-
-			if (PCostoXLote == 1)
-				Strsql += ",TblDetalleDocumentos.StrLote" + Environment.NewLine;
-			Strsql += "ORDER BY TblDetalleDocumentos.IntEmpresa Desc" + Environment.NewLine;
-			Strsql += ",TblDocumentos.IntAno Desc" + Environment.NewLine;
-			Strsql += ",TblDocumentos.IntPeriodo Desc" + Environment.NewLine;
-			Strsql += ",TblDetalleDocumentos.StrProducto Desc" + Environment.NewLine;
-
-			// Strsql += ",TblDetalleDocumentos.IntBodega Desc" & vbCrLf
-			// ****Cambiar por el parametro de Bodega
-			if (CostoXBodega == 1)
-				Strsql += ",TblDetalleDocumentos.IntBodega Desc" + Environment.NewLine;
-
-			if (PCostoXLote == 1)
-				Strsql += ",TblDetalleDocumentos.StrLote Desc" + Environment.NewLine;
-
-			Strsql += ",TblDocumentos.DatFecha Desc" + Environment.NewLine;
-
-			if (Convert.ToInt16(dt_empresa.Rows[0]["IntProcesaPEntradas"]) == 0)
-				Strsql += ",TblDocumentos.DatFechaGra Desc" + Environment.NewLine;
-
-			Strsql += ",TblTransacciones.IntTipoTransaccion Desc" + Environment.NewLine;
-			Strsql += ",TblDocumentos.IntTransaccion Desc" + Environment.NewLine;
-			Strsql += ",TblDocumentos.IntDocumento  Desc" + Environment.NewLine;
-			Strsql += ",TblDetalleDocumentos.StrSerie Desc" + Environment.NewLine;
-			Strsql += ",TblDetalleDocumentos.StrSerie1 Desc" + Environment.NewLine;
-			Strsql += ")  NroReg" + Environment.NewLine;
-			Strsql += "FROM QryDetalleDocumentosCosto as TblDetalleDocumentos" + Environment.NewLine;
-			Strsql += "inner join TblDocumentos on TblDetalleDocumentos.IntEmpresa = tblDocumentos.intEmpresa And TblDetalleDocumentos.IntTransaccion = tblDocumentos.intTransaccion And TblDetalleDocumentos.IntDocumento = tblDocumentos.intDocumento" + Environment.NewLine;
-			Strsql += "INNER JOIN TblTransacciones ON TblDocumentos.IntEmpresa = TblTransacciones.IntEmpresa and TblDocumentos.IntTransaccion = TblTransacciones.IntIdTransaccion " + Environment.NewLine;
-			Strsql += "INNER JOIN TblTerceros ON TblDocumentos.StrTercero = TblTerceros.StrIdTercero" + Environment.NewLine;
-			Strsql += "INNER JOIN TblProductos ON TblDetalleDocumentos.StrProducto = TblProductos.StrIdProducto" + Environment.NewLine;
-			Strsql += "INNER JOIN TblBodegas ON TblDetalleDocumentos.IntBodega = TblBodegas.IntIdBodega" + Environment.NewLine;
-			Strsql += "Where(TblProductos.intKardex = 1)" + Environment.NewLine;
-			Strsql += "And TblTransacciones.IntTipoTransaccion in (0,1,4,20)" + Environment.NewLine;
-			// Strsql += "And (TblDetalleDocumentos.IntTransaccion <> '0'" & vbCrLf
-			// Strsql += "or (TblDetalleDocumentos.IntTransaccion = '0' and TblDetalleDocumentos.StrSerie in ('0','1')))" & vbCrLf
-
-			Strsql += ") Q" + Environment.NewLine;
-			Strsql += "Where nroreg = 1" + Environment.NewLine;
-
-			Cl_FuncionesBD.ActualizaConsulta("QrySaldosInvCosto1", Strsql, conexion_sql);
-
-			Strsql = "Select " + Environment.NewLine;
-			Strsql += "TblDetalleDocumentos.IntEmpresa" + Environment.NewLine;
-			Strsql += ",TblDocumentos.IntAno" + Environment.NewLine;
-			Strsql += ",TblDocumentos.IntPeriodo" + Environment.NewLine;
-			Strsql += ",TblDetalleDocumentos.StrProducto" + Environment.NewLine;
-			// Strsql += ",TblDetalleDocumentos.IntBodega" & vbCrLf
-			// ****Cambiar por el parametro de Bodega
-
-			if (CostoXBodega == 1)
-				Strsql += ",TblDetalleDocumentos.IntBodega" + Environment.NewLine;
-			if (PCostoXLote == 1)
-				Strsql += ",TblDetalleDocumentos.StrLote" + Environment.NewLine;
-
-			Strsql += ",sum(CASE TblTransacciones.IntTipoTransaccion When 0 THEN TblDetalleDocumentos.IntCantidad  ELSE 0 END) AS  IntSaldoI" + Environment.NewLine;
-			Strsql += ",sum(CASE TblTransacciones.IntTipoTransaccion When 1 THEN TblDetalleDocumentos.IntCantidad  ELSE 0 END) AS  IntEntradas" + Environment.NewLine;
-			Strsql += ",sum(CASE TblTransacciones.IntTipoTransaccion When 20 THEN TblDetalleDocumentos.IntCantidad  ELSE 0 END) AS  IntSalidas" + Environment.NewLine;
-			Strsql += ",sum(CASE TblTransacciones.IntTipoTransaccion When 4 THEN TblDetalleDocumentos.IntCantidad  ELSE 0 END) AS  IntSalidasT" + Environment.NewLine;
-			Strsql += ",0 as IntCantidadFinal" + Environment.NewLine;
-			Strsql += ",0 as IntValorFinal" + Environment.NewLine;
-			Strsql += ",0 as NroReg" + Environment.NewLine;
-
-			Strsql += "FROM QryDetalleDocumentosCosto as TblDetalleDocumentos" + Environment.NewLine;
-			Strsql += "inner join TblDocumentos on TblDetalleDocumentos.IntEmpresa = tblDocumentos.intEmpresa And TblDetalleDocumentos.IntTransaccion = tblDocumentos.intTransaccion And TblDetalleDocumentos.IntDocumento = tblDocumentos.intDocumento" + Environment.NewLine;
-			Strsql += "INNER JOIN TblTransacciones ON TblDocumentos.IntEmpresa = TblTransacciones.IntEmpresa and TblDocumentos.IntTransaccion = TblTransacciones.IntIdTransaccion " + Environment.NewLine;
-			Strsql += "INNER JOIN TblTerceros ON TblDocumentos.StrTercero = TblTerceros.StrIdTercero" + Environment.NewLine;
-			Strsql += "INNER JOIN TblProductos ON TblDetalleDocumentos.StrProducto = TblProductos.StrIdProducto" + Environment.NewLine;
-			Strsql += "INNER JOIN TblBodegas ON TblDetalleDocumentos.IntBodega = TblBodegas.IntIdBodega" + Environment.NewLine;
-			Strsql += "Where(TblProductos.intKardex = 1)" + Environment.NewLine;
-			Strsql += "And TblTransacciones.IntTipoTransaccion in (0,1,4,20)" + Environment.NewLine;
-			// Strsql += "And (TblDetalleDocumentos.IntTransaccion <> '0'" & vbCrLf
-			// Strsql += "or (TblDetalleDocumentos.IntTransaccion = '0' and TblDetalleDocumentos.StrSerie in ('0','1')))" & vbCrLf
-			Strsql += "Group by TblDetalleDocumentos.IntEmpresa" + Environment.NewLine;
-			Strsql += ",TblDocumentos.IntAno" + Environment.NewLine;
-			Strsql += ",TblDocumentos.IntPeriodo" + Environment.NewLine;
-			Strsql += ",TblDetalleDocumentos.StrProducto" + Environment.NewLine;
-			// Strsql += ",TblDetalleDocumentos.IntBodega" & vbCrLf
-			// ****Cambiar por el parametro de Bodega
-
-			if (CostoXBodega == 1)
-				Strsql += ",TblDetalleDocumentos.IntBodega" + Environment.NewLine;
-			if (PCostoXLote == 1)
-				Strsql += ",TblDetalleDocumentos.StrLote" + Environment.NewLine;
-
-			Cl_FuncionesBD.ActualizaConsulta("QrySaldosInvCosto2", Strsql, conexion_sql);
-
-			Strsql = "Select IntEmpresa" + Environment.NewLine;
-			Strsql += ",intano" + Environment.NewLine;
-			Strsql += ",intperiodo" + Environment.NewLine;
-			Strsql += ",StrProducto" + Environment.NewLine;
-			// Strsql += ",intBodega" & vbCrLf
-			// ****Cambiar por el parametro de Bodega
-			if (CostoXBodega == 1)
-				Strsql += ",intBodega" + Environment.NewLine;
-
-			if (PCostoXLote == 1)
-				Strsql += ",StrLote" + Environment.NewLine;
-
-			Strsql += ",0 as IntSaldoI" + Environment.NewLine;
-			Strsql += ",0 as IntEntradas" + Environment.NewLine;
-			Strsql += ",0 as IntSalidas" + Environment.NewLine;
-			Strsql += ",0 as IntSaldoF" + Environment.NewLine;
-			Strsql += ",IntValorFinal" + Environment.NewLine;
-			Strsql += "from QrySaldosInvCosto1" + Environment.NewLine;
-
-			Strsql += "Union all" + Environment.NewLine;
-
-			Strsql += "Select IntEmpresa" + Environment.NewLine;
-			Strsql += ",intano" + Environment.NewLine;
-			Strsql += ",intperiodo" + Environment.NewLine;
-			Strsql += ",StrProducto" + Environment.NewLine;
-			// Strsql += ",intBodega" & vbCrLf
-			// ****Cambiar por el parametro de Bodega
-
-			if (CostoXBodega == 1)
-				Strsql += ",intBodega" + Environment.NewLine;
-
-			if (PCostoXLote == 1)
-				Strsql += ",StrLote" + Environment.NewLine;
-
-			Strsql += ",IntSaldoI" + Environment.NewLine;
-			Strsql += ",IntEntradas" + Environment.NewLine;
-			Strsql += ",IntSalidas + IntSalidasT as IntSalidas" + Environment.NewLine;
-			Strsql += ",IntSaldoI + IntEntradas - IntSalidas - IntSalidasT as IntSaldoF" + Environment.NewLine;
-			Strsql += ",0 as IntValorFinal" + Environment.NewLine;
-			Strsql += "from QrySaldosInvCosto2" + Environment.NewLine;
-			Cl_FuncionesBD.ActualizaConsulta("QrySaldosInvCosto3", Strsql, conexion_sql);
-
-			Strsql = "Select IntEmpresa" + Environment.NewLine;
-			Strsql += ",IntAno" + Environment.NewLine;
-			Strsql += ",IntPeriodo" + Environment.NewLine;
-			Strsql += ",StrProducto" + Environment.NewLine;
-			// Strsql += ",IntBodega" & vbCrLf
-			// ****Cambiar por el parametro de Bodega
-			if (CostoXBodega == 1)
-				Strsql += ",intBodega" + Environment.NewLine;
-			if (PCostoXLote == 1)
-				Strsql += ",StrLote" + Environment.NewLine;
-			Strsql += ",SUM(IntSaldoI) as IntSaldoI" + Environment.NewLine;
-			Strsql += ",SUM(IntEntradas) as IntEntradas" + Environment.NewLine;
-			Strsql += ",SUM(IntSalidas) as IntSalidas" + Environment.NewLine;
-			Strsql += ",SUM(IntSaldof) as IntCantidadFinal" + Environment.NewLine;
-			Strsql += ",SUM(IntValorFinal) as IntValorFinal" + Environment.NewLine;
-			Strsql += ",SUM(IntSaldof) * SUM(IntValorFinal) as IntValorTotalFinal" + Environment.NewLine;
-			Strsql += "From QrySaldosInvCosto3" + Environment.NewLine;
-			Strsql += "Group by IntEmpresa" + Environment.NewLine;
-			Strsql += ",IntAno" + Environment.NewLine;
-			Strsql += ",IntPeriodo" + Environment.NewLine;
-			Strsql += ",StrProducto" + Environment.NewLine;
-			// Strsql += ",IntBodega" & vbCrLf
-			// ****Cambiar por el parametro de Bodega
-			if (CostoXBodega == 1)
-				Strsql += ",IntBodega" + Environment.NewLine;
-			if (PCostoXLote == 1)
-				Strsql += ",StrLote" + Environment.NewLine;
-			Cl_FuncionesBD.ActualizaConsulta("QrySaldosInvCosto4", Strsql, conexion_sql);
-
-			Strsql = "Select IntEmpresa" + Environment.NewLine;
-			Strsql += ",IntAno" + Environment.NewLine;
-			Strsql += ",IntPeriodo" + Environment.NewLine;
-			Strsql += ",StrProducto" + Environment.NewLine;
-			// Strsql += ",IntBodega" & vbCrLf
-			// ****Cambiar por el parametro de Bodega
-			if (CostoXBodega == 1)
-				Strsql += ",IntBodega" + Environment.NewLine;
-			if (PCostoXLote == 1)
-				Strsql += ",StrLote" + Environment.NewLine;
-			Strsql += ",IntSaldoI" + Environment.NewLine;
-			Strsql += ",IntEntradas" + Environment.NewLine;
-			Strsql += ",IntSalidas" + Environment.NewLine;
-			Strsql += ",IntCantidadFinal" + Environment.NewLine;
-			Strsql += ",IntValorFinal" + Environment.NewLine;
-			Strsql += ",IntValorTotalFinal" + Environment.NewLine;
-			Strsql += "From QrySaldosInvCosto4" + Environment.NewLine;
-			Strsql += "Where IntCantidadFinal >= 0" + Environment.NewLine;
-
-			Strsql += "Union all" + Environment.NewLine;
-
-			Strsql += "Select IntEmpresa" + Environment.NewLine;
-			Strsql += ",IntAno" + Environment.NewLine;
-			Strsql += ",IntPeriodo" + Environment.NewLine;
-			Strsql += ",StrProducto" + Environment.NewLine;
-			// Strsql += ",IntBodega" & vbCrLf
-			// ****Cambiar por el parametro de Bodega
-
-			if (CostoXBodega == 1)
-				Strsql += ",IntBodega" + Environment.NewLine;
-
-			if (PCostoXLote == 1)
-				Strsql += ",StrLote" + Environment.NewLine;
-
-			Strsql += ",IntSaldoI" + Environment.NewLine;
-			Strsql += ",IntEntradas" + Environment.NewLine;
-			Strsql += ",IntSalidas" + Environment.NewLine;
-			Strsql += ",IntCantidadFinal" + Environment.NewLine;
-
-			if (Convert.ToByte(dt_empresa.Rows[0]["IntCostoSaldoNegativo"]) == 0)
+			try
 			{
-				Strsql += ",0" + Environment.NewLine;
-				Strsql += ",0" + Environment.NewLine;
-			}
-			else
-			{
+				DataTable dt_empresa = null;
+				short CostoXBodega = 1;
+				byte PCostoXLote = 0;
+				try
+				{
+					dt_empresa = GestionPermisos.ObtenerEmpresaUsuario(auth);
+					CostoXBodega = System.Convert.ToInt16(dt_empresa.Rows[0]["IntCostoBodega"]);
+					PCostoXLote = System.Convert.ToByte(dt_empresa.Rows[0]["IntCostoLote"]);
+				}
+				catch (Exception) { }
+
+				Strsql = "Select * From (Select " + Environment.NewLine;
+				Strsql += "TblDetalleDocumentos.IntEmpresa" + Environment.NewLine;
+				Strsql += ",TblDocumentos.IntAno" + Environment.NewLine;
+				Strsql += ",TblDocumentos.IntPeriodo" + Environment.NewLine;
+				Strsql += ",TblDetalleDocumentos.StrProducto" + Environment.NewLine;
+
+				// Strsql += ",TblDetalleDocumentos.IntBodega" & vbCrLf
+				// ****Cambiar por el parametro de Bodega
+				if (CostoXBodega == 1)
+					Strsql += ",TblDetalleDocumentos.IntBodega" + Environment.NewLine;
+
+				if (PCostoXLote == 1)
+					Strsql += ",TblDetalleDocumentos.StrLote" + Environment.NewLine;
+				Strsql += ",0 as IntSaldoI" + Environment.NewLine;
+				Strsql += ",0 AS IntEntradas" + Environment.NewLine;
+				Strsql += ",0 AS IntSalidas" + Environment.NewLine;
+				Strsql += ",0 AS IntSalidasT" + Environment.NewLine;
+				Strsql += ",(TblDetalleDocumentos.IntSaldoF) as IntCantidadFinal" + Environment.NewLine;
+				Strsql += ",TblDetalleDocumentos.IntVUSaldoF  as IntValorFinal" + Environment.NewLine;
+				Strsql += ",ROW_NUMBER() Over (partition by  TblDetalleDocumentos.IntEmpresa,TblDocumentos.IntAno ,TblDocumentos.IntPeriodo, TblDetalleDocumentos.StrProducto" + Environment.NewLine;
+
+				// Strsql += ",TblDetalleDocumentos.IntBodega" & vbCrLf
+				// ****Cambiar por el parametro de Bodega
+				if (CostoXBodega == 1)
+					Strsql += ",TblDetalleDocumentos.IntBodega" + Environment.NewLine;
+
+				if (PCostoXLote == 1)
+					Strsql += ",TblDetalleDocumentos.StrLote" + Environment.NewLine;
+				Strsql += "ORDER BY TblDetalleDocumentos.IntEmpresa Desc" + Environment.NewLine;
+				Strsql += ",TblDocumentos.IntAno Desc" + Environment.NewLine;
+				Strsql += ",TblDocumentos.IntPeriodo Desc" + Environment.NewLine;
+				Strsql += ",TblDetalleDocumentos.StrProducto Desc" + Environment.NewLine;
+
+				// Strsql += ",TblDetalleDocumentos.IntBodega Desc" & vbCrLf
+				// ****Cambiar por el parametro de Bodega
+				if (CostoXBodega == 1)
+					Strsql += ",TblDetalleDocumentos.IntBodega Desc" + Environment.NewLine;
+
+				if (PCostoXLote == 1)
+					Strsql += ",TblDetalleDocumentos.StrLote Desc" + Environment.NewLine;
+
+				Strsql += ",TblDocumentos.DatFecha Desc" + Environment.NewLine;
+
+				if (Convert.ToInt16(dt_empresa.Rows[0]["IntProcesaPEntradas"]) == 0)
+					Strsql += ",TblDocumentos.DatFechaGra Desc" + Environment.NewLine;
+
+				Strsql += ",TblTransacciones.IntTipoTransaccion Desc" + Environment.NewLine;
+				Strsql += ",TblDocumentos.IntTransaccion Desc" + Environment.NewLine;
+				Strsql += ",TblDocumentos.IntDocumento  Desc" + Environment.NewLine;
+				Strsql += ",TblDetalleDocumentos.StrSerie Desc" + Environment.NewLine;
+				Strsql += ",TblDetalleDocumentos.StrSerie1 Desc" + Environment.NewLine;
+				Strsql += ")  NroReg" + Environment.NewLine;
+				Strsql += "FROM QryDetalleDocumentosCosto as TblDetalleDocumentos" + Environment.NewLine;
+				Strsql += "inner join TblDocumentos on TblDetalleDocumentos.IntEmpresa = tblDocumentos.intEmpresa And TblDetalleDocumentos.IntTransaccion = tblDocumentos.intTransaccion And TblDetalleDocumentos.IntDocumento = tblDocumentos.intDocumento" + Environment.NewLine;
+				Strsql += "INNER JOIN TblTransacciones ON TblDocumentos.IntEmpresa = TblTransacciones.IntEmpresa and TblDocumentos.IntTransaccion = TblTransacciones.IntIdTransaccion " + Environment.NewLine;
+				Strsql += "INNER JOIN TblTerceros ON TblDocumentos.StrTercero = TblTerceros.StrIdTercero" + Environment.NewLine;
+				Strsql += "INNER JOIN TblProductos ON TblDetalleDocumentos.StrProducto = TblProductos.StrIdProducto" + Environment.NewLine;
+				Strsql += "INNER JOIN TblBodegas ON TblDetalleDocumentos.IntBodega = TblBodegas.IntIdBodega" + Environment.NewLine;
+				Strsql += "Where(TblProductos.intKardex = 1)" + Environment.NewLine;
+				Strsql += "And TblTransacciones.IntTipoTransaccion in (0,1,4,20)" + Environment.NewLine;
+				// Strsql += "And (TblDetalleDocumentos.IntTransaccion <> '0'" & vbCrLf
+				// Strsql += "or (TblDetalleDocumentos.IntTransaccion = '0' and TblDetalleDocumentos.StrSerie in ('0','1')))" & vbCrLf
+
+				Strsql += ") Q" + Environment.NewLine;
+				Strsql += "Where nroreg = 1" + Environment.NewLine;
+
+				Cl_FuncionesBD.ActualizaConsulta("QrySaldosInvCosto1", Strsql, conexion_sql);
+
+				Strsql = "Select " + Environment.NewLine;
+				Strsql += "TblDetalleDocumentos.IntEmpresa" + Environment.NewLine;
+				Strsql += ",TblDocumentos.IntAno" + Environment.NewLine;
+				Strsql += ",TblDocumentos.IntPeriodo" + Environment.NewLine;
+				Strsql += ",TblDetalleDocumentos.StrProducto" + Environment.NewLine;
+				// Strsql += ",TblDetalleDocumentos.IntBodega" & vbCrLf
+				// ****Cambiar por el parametro de Bodega
+
+				if (CostoXBodega == 1)
+					Strsql += ",TblDetalleDocumentos.IntBodega" + Environment.NewLine;
+				if (PCostoXLote == 1)
+					Strsql += ",TblDetalleDocumentos.StrLote" + Environment.NewLine;
+
+				Strsql += ",sum(CASE TblTransacciones.IntTipoTransaccion When 0 THEN TblDetalleDocumentos.IntCantidad  ELSE 0 END) AS  IntSaldoI" + Environment.NewLine;
+				Strsql += ",sum(CASE TblTransacciones.IntTipoTransaccion When 1 THEN TblDetalleDocumentos.IntCantidad  ELSE 0 END) AS  IntEntradas" + Environment.NewLine;
+				Strsql += ",sum(CASE TblTransacciones.IntTipoTransaccion When 20 THEN TblDetalleDocumentos.IntCantidad  ELSE 0 END) AS  IntSalidas" + Environment.NewLine;
+				Strsql += ",sum(CASE TblTransacciones.IntTipoTransaccion When 4 THEN TblDetalleDocumentos.IntCantidad  ELSE 0 END) AS  IntSalidasT" + Environment.NewLine;
+				Strsql += ",0 as IntCantidadFinal" + Environment.NewLine;
+				Strsql += ",0 as IntValorFinal" + Environment.NewLine;
+				Strsql += ",0 as NroReg" + Environment.NewLine;
+
+				Strsql += "FROM QryDetalleDocumentosCosto as TblDetalleDocumentos" + Environment.NewLine;
+				Strsql += "inner join TblDocumentos on TblDetalleDocumentos.IntEmpresa = tblDocumentos.intEmpresa And TblDetalleDocumentos.IntTransaccion = tblDocumentos.intTransaccion And TblDetalleDocumentos.IntDocumento = tblDocumentos.intDocumento" + Environment.NewLine;
+				Strsql += "INNER JOIN TblTransacciones ON TblDocumentos.IntEmpresa = TblTransacciones.IntEmpresa and TblDocumentos.IntTransaccion = TblTransacciones.IntIdTransaccion " + Environment.NewLine;
+				Strsql += "INNER JOIN TblTerceros ON TblDocumentos.StrTercero = TblTerceros.StrIdTercero" + Environment.NewLine;
+				Strsql += "INNER JOIN TblProductos ON TblDetalleDocumentos.StrProducto = TblProductos.StrIdProducto" + Environment.NewLine;
+				Strsql += "INNER JOIN TblBodegas ON TblDetalleDocumentos.IntBodega = TblBodegas.IntIdBodega" + Environment.NewLine;
+				Strsql += "Where(TblProductos.intKardex = 1)" + Environment.NewLine;
+				Strsql += "And TblTransacciones.IntTipoTransaccion in (0,1,4,20)" + Environment.NewLine;
+				// Strsql += "And (TblDetalleDocumentos.IntTransaccion <> '0'" & vbCrLf
+				// Strsql += "or (TblDetalleDocumentos.IntTransaccion = '0' and TblDetalleDocumentos.StrSerie in ('0','1')))" & vbCrLf
+				Strsql += "Group by TblDetalleDocumentos.IntEmpresa" + Environment.NewLine;
+				Strsql += ",TblDocumentos.IntAno" + Environment.NewLine;
+				Strsql += ",TblDocumentos.IntPeriodo" + Environment.NewLine;
+				Strsql += ",TblDetalleDocumentos.StrProducto" + Environment.NewLine;
+				// Strsql += ",TblDetalleDocumentos.IntBodega" & vbCrLf
+				// ****Cambiar por el parametro de Bodega
+
+				if (CostoXBodega == 1)
+					Strsql += ",TblDetalleDocumentos.IntBodega" + Environment.NewLine;
+				if (PCostoXLote == 1)
+					Strsql += ",TblDetalleDocumentos.StrLote" + Environment.NewLine;
+
+				Cl_FuncionesBD.ActualizaConsulta("QrySaldosInvCosto2", Strsql, conexion_sql);
+
+				Strsql = "Select IntEmpresa" + Environment.NewLine;
+				Strsql += ",intano" + Environment.NewLine;
+				Strsql += ",intperiodo" + Environment.NewLine;
+				Strsql += ",StrProducto" + Environment.NewLine;
+				// Strsql += ",intBodega" & vbCrLf
+				// ****Cambiar por el parametro de Bodega
+				if (CostoXBodega == 1)
+					Strsql += ",intBodega" + Environment.NewLine;
+
+				if (PCostoXLote == 1)
+					Strsql += ",StrLote" + Environment.NewLine;
+
+				Strsql += ",0 as IntSaldoI" + Environment.NewLine;
+				Strsql += ",0 as IntEntradas" + Environment.NewLine;
+				Strsql += ",0 as IntSalidas" + Environment.NewLine;
+				Strsql += ",0 as IntSaldoF" + Environment.NewLine;
+				Strsql += ",IntValorFinal" + Environment.NewLine;
+				Strsql += "from QrySaldosInvCosto1" + Environment.NewLine;
+
+				Strsql += "Union all" + Environment.NewLine;
+
+				Strsql += "Select IntEmpresa" + Environment.NewLine;
+				Strsql += ",intano" + Environment.NewLine;
+				Strsql += ",intperiodo" + Environment.NewLine;
+				Strsql += ",StrProducto" + Environment.NewLine;
+				// Strsql += ",intBodega" & vbCrLf
+				// ****Cambiar por el parametro de Bodega
+
+				if (CostoXBodega == 1)
+					Strsql += ",intBodega" + Environment.NewLine;
+
+				if (PCostoXLote == 1)
+					Strsql += ",StrLote" + Environment.NewLine;
+
+				Strsql += ",IntSaldoI" + Environment.NewLine;
+				Strsql += ",IntEntradas" + Environment.NewLine;
+				Strsql += ",IntSalidas + IntSalidasT as IntSalidas" + Environment.NewLine;
+				Strsql += ",IntSaldoI + IntEntradas - IntSalidas - IntSalidasT as IntSaldoF" + Environment.NewLine;
+				Strsql += ",0 as IntValorFinal" + Environment.NewLine;
+				Strsql += "from QrySaldosInvCosto2" + Environment.NewLine;
+				Cl_FuncionesBD.ActualizaConsulta("QrySaldosInvCosto3", Strsql, conexion_sql);
+
+				Strsql = "Select IntEmpresa" + Environment.NewLine;
+				Strsql += ",IntAno" + Environment.NewLine;
+				Strsql += ",IntPeriodo" + Environment.NewLine;
+				Strsql += ",StrProducto" + Environment.NewLine;
+				// Strsql += ",IntBodega" & vbCrLf
+				// ****Cambiar por el parametro de Bodega
+				if (CostoXBodega == 1)
+					Strsql += ",intBodega" + Environment.NewLine;
+				if (PCostoXLote == 1)
+					Strsql += ",StrLote" + Environment.NewLine;
+				Strsql += ",SUM(IntSaldoI) as IntSaldoI" + Environment.NewLine;
+				Strsql += ",SUM(IntEntradas) as IntEntradas" + Environment.NewLine;
+				Strsql += ",SUM(IntSalidas) as IntSalidas" + Environment.NewLine;
+				Strsql += ",SUM(IntSaldof) as IntCantidadFinal" + Environment.NewLine;
+				Strsql += ",SUM(IntValorFinal) as IntValorFinal" + Environment.NewLine;
+				Strsql += ",SUM(IntSaldof) * SUM(IntValorFinal) as IntValorTotalFinal" + Environment.NewLine;
+				Strsql += "From QrySaldosInvCosto3" + Environment.NewLine;
+				Strsql += "Group by IntEmpresa" + Environment.NewLine;
+				Strsql += ",IntAno" + Environment.NewLine;
+				Strsql += ",IntPeriodo" + Environment.NewLine;
+				Strsql += ",StrProducto" + Environment.NewLine;
+				// Strsql += ",IntBodega" & vbCrLf
+				// ****Cambiar por el parametro de Bodega
+				if (CostoXBodega == 1)
+					Strsql += ",IntBodega" + Environment.NewLine;
+				if (PCostoXLote == 1)
+					Strsql += ",StrLote" + Environment.NewLine;
+				Cl_FuncionesBD.ActualizaConsulta("QrySaldosInvCosto4", Strsql, conexion_sql);
+
+				Strsql = "Select IntEmpresa" + Environment.NewLine;
+				Strsql += ",IntAno" + Environment.NewLine;
+				Strsql += ",IntPeriodo" + Environment.NewLine;
+				Strsql += ",StrProducto" + Environment.NewLine;
+				// Strsql += ",IntBodega" & vbCrLf
+				// ****Cambiar por el parametro de Bodega
+				if (CostoXBodega == 1)
+					Strsql += ",IntBodega" + Environment.NewLine;
+				if (PCostoXLote == 1)
+					Strsql += ",StrLote" + Environment.NewLine;
+				Strsql += ",IntSaldoI" + Environment.NewLine;
+				Strsql += ",IntEntradas" + Environment.NewLine;
+				Strsql += ",IntSalidas" + Environment.NewLine;
+				Strsql += ",IntCantidadFinal" + Environment.NewLine;
 				Strsql += ",IntValorFinal" + Environment.NewLine;
 				Strsql += ",IntValorTotalFinal" + Environment.NewLine;
-			}
+				Strsql += "From QrySaldosInvCosto4" + Environment.NewLine;
+				Strsql += "Where IntCantidadFinal >= 0" + Environment.NewLine;
 
-			Strsql += "From QrySaldosInvCosto4" + Environment.NewLine;
-			Strsql += "Where IntCantidadFinal < 0" + Environment.NewLine;
-			Cl_FuncionesBD.ActualizaConsulta("QrySaldosInvCosto", Strsql, conexion_sql);
+				Strsql += "Union all" + Environment.NewLine;
+
+				Strsql += "Select IntEmpresa" + Environment.NewLine;
+				Strsql += ",IntAno" + Environment.NewLine;
+				Strsql += ",IntPeriodo" + Environment.NewLine;
+				Strsql += ",StrProducto" + Environment.NewLine;
+				// Strsql += ",IntBodega" & vbCrLf
+				// ****Cambiar por el parametro de Bodega
+
+				if (CostoXBodega == 1)
+					Strsql += ",IntBodega" + Environment.NewLine;
+
+				if (PCostoXLote == 1)
+					Strsql += ",StrLote" + Environment.NewLine;
+
+				Strsql += ",IntSaldoI" + Environment.NewLine;
+				Strsql += ",IntEntradas" + Environment.NewLine;
+				Strsql += ",IntSalidas" + Environment.NewLine;
+				Strsql += ",IntCantidadFinal" + Environment.NewLine;
+
+				if (Convert.ToByte(dt_empresa.Rows[0]["IntCostoSaldoNegativo"]) == 0)
+				{
+					Strsql += ",0" + Environment.NewLine;
+					Strsql += ",0" + Environment.NewLine;
+				}
+				else
+				{
+					Strsql += ",IntValorFinal" + Environment.NewLine;
+					Strsql += ",IntValorTotalFinal" + Environment.NewLine;
+				}
+
+				Strsql += "From QrySaldosInvCosto4" + Environment.NewLine;
+				Strsql += "Where IntCantidadFinal < 0" + Environment.NewLine;
+				Cl_FuncionesBD.ActualizaConsulta("QrySaldosInvCosto", Strsql, conexion_sql);
+			}
+			catch (Exception exception)
+			{
+				string datos_validacion = string.Format("Mensaje QrySaldosInvCosto: {0} - ConexionBD: {1} - Script {2}", exception.Message, conexion_sql, Strsql);
+				Almacenar(datos_validacion, auth.empresa_identificacion);
+			}
 		}
 
 		public static void QrySaldosInv(ObjAutenticacion auth)
 		{
-			DataTable dt_empresa = null;
-			short CostoXBodega = 1;
-			byte PCostoXLote = 0;
-
-			try
-			{
-				dt_empresa = GestionPermisos.ObtenerEmpresaUsuario(auth);
-				CostoXBodega = System.Convert.ToInt16(dt_empresa.Rows[0]["IntCostoBodega"]);
-				PCostoXLote = System.Convert.ToByte(dt_empresa.Rows[0]["IntCostoLote"]);
-			}
-			catch (Exception) { }
-
 			string Strsql = string.Empty;
 			string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(auth.bd_servidor, auth.bd_nombre, 1, auth.bd_usuario, auth.bd_clave, 1, auth.app_usuario);
+			try
+			{
+				DataTable dt_empresa = null;
+				short CostoXBodega = 1;
+				byte PCostoXLote = 0;
 
-			Strsql = "Select " + Environment.NewLine;
-			Strsql += "TblDetalleDocumentos.IntEmpresa" + Environment.NewLine;
-			Strsql += ",TblDocumentos.IntAno" + Environment.NewLine;
-			Strsql += ",TblDocumentos.IntPeriodo" + Environment.NewLine;
-			Strsql += ",TblDetalleDocumentos.StrProducto" + Environment.NewLine;
-			Strsql += ",TblDetalleDocumentos.IntBodega" + Environment.NewLine;
-			Strsql += ",TblDetalleDocumentos.StrLote" + Environment.NewLine;
-			Strsql += ",TblDetalleDocumentos.StrTalla" + Environment.NewLine;
-			Strsql += ",TblDetalleDocumentos.StrColor" + Environment.NewLine;
-			Strsql += ",TblDetalleDocumentos.StrUbicacion" + Environment.NewLine;
+				try
+				{
+					dt_empresa = GestionPermisos.ObtenerEmpresaUsuario(auth);
+					CostoXBodega = System.Convert.ToInt16(dt_empresa.Rows[0]["IntCostoBodega"]);
+					PCostoXLote = System.Convert.ToByte(dt_empresa.Rows[0]["IntCostoLote"]);
+				}
+				catch (Exception) { }
 
-			Strsql += ",sum(CASE TblTransacciones.IntTipoTransaccion When 0 THEN TblDetalleDocumentos.IntCantidad  ELSE 0 END) AS  IntSaldoI" + Environment.NewLine;
-			Strsql += ",sum(CASE TblTransacciones.IntTipoTransaccion When 1 THEN TblDetalleDocumentos.IntCantidad  ELSE 0 END) AS  IntEntradas" + Environment.NewLine;
-			Strsql += ",sum(CASE TblTransacciones.IntTipoTransaccion When 20 THEN TblDetalleDocumentos.IntCantidad  ELSE 0 END) AS  IntSalidas" + Environment.NewLine;
-			Strsql += ",sum(CASE TblTransacciones.IntTipoTransaccion When 4 THEN TblDetalleDocumentos.IntCantidad  ELSE 0 END) AS  IntSalidasT" + Environment.NewLine;
-			// Strsql += ",0 as IntCantidadFinal" & vbCrLf
-			// Strsql += ",0 as IntValorFinal" & vbCrLf
-			// Strsql += ",0 as NroReg" & vbCrLf
+				Strsql = "Select " + Environment.NewLine;
+				Strsql += "TblDetalleDocumentos.IntEmpresa" + Environment.NewLine;
+				Strsql += ",TblDocumentos.IntAno" + Environment.NewLine;
+				Strsql += ",TblDocumentos.IntPeriodo" + Environment.NewLine;
+				Strsql += ",TblDetalleDocumentos.StrProducto" + Environment.NewLine;
+				Strsql += ",TblDetalleDocumentos.IntBodega" + Environment.NewLine;
+				Strsql += ",TblDetalleDocumentos.StrLote" + Environment.NewLine;
+				Strsql += ",TblDetalleDocumentos.StrTalla" + Environment.NewLine;
+				Strsql += ",TblDetalleDocumentos.StrColor" + Environment.NewLine;
+				Strsql += ",TblDetalleDocumentos.StrUbicacion" + Environment.NewLine;
+
+				Strsql += ",sum(CASE TblTransacciones.IntTipoTransaccion When 0 THEN TblDetalleDocumentos.IntCantidad  ELSE 0 END) AS  IntSaldoI" + Environment.NewLine;
+				Strsql += ",sum(CASE TblTransacciones.IntTipoTransaccion When 1 THEN TblDetalleDocumentos.IntCantidad  ELSE 0 END) AS  IntEntradas" + Environment.NewLine;
+				Strsql += ",sum(CASE TblTransacciones.IntTipoTransaccion When 20 THEN TblDetalleDocumentos.IntCantidad  ELSE 0 END) AS  IntSalidas" + Environment.NewLine;
+				Strsql += ",sum(CASE TblTransacciones.IntTipoTransaccion When 4 THEN TblDetalleDocumentos.IntCantidad  ELSE 0 END) AS  IntSalidasT" + Environment.NewLine;
+				// Strsql += ",0 as IntCantidadFinal" & vbCrLf
+				// Strsql += ",0 as IntValorFinal" & vbCrLf
+				// Strsql += ",0 as NroReg" & vbCrLf
 
 
-			Strsql += "FROM QryDetalleDocumentosInv as TblDetalleDocumentos" + Environment.NewLine;
-			Strsql += "inner join TblDocumentos on TblDetalleDocumentos.IntEmpresa = tblDocumentos.intEmpresa And TblDetalleDocumentos.IntTransaccion = tblDocumentos.intTransaccion And TblDetalleDocumentos.IntDocumento = tblDocumentos.intDocumento" + Environment.NewLine;
-			Strsql += "INNER JOIN TblTransacciones ON TblDocumentos.IntEmpresa = TblTransacciones.IntEmpresa and TblDocumentos.IntTransaccion = TblTransacciones.IntIdTransaccion " + Environment.NewLine;
-			// Strsql += "INNER JOIN TblTerceros ON TblDocumentos.StrTercero = TblTerceros.StrIdTercero" & vbCrLf
-			Strsql += "INNER JOIN TblProductos ON TblDetalleDocumentos.StrProducto = TblProductos.StrIdProducto" + Environment.NewLine;
-			// Strsql += "INNER JOIN TblBodegas ON TblDetalleDocumentos.IntBodega = TblBodegas.IntIdBodega" & vbCrLf
-			Strsql += "Where(TblProductos.intKardex = 1)" + Environment.NewLine;
-			Strsql += "And TblTransacciones.IntTipoTransaccion in (0,1,4,20)" + Environment.NewLine;
-			// Strsql += "And (TblDetalleDocumentos.IntTransaccion <> '0'" & vbCrLf
-			// 'Strsql += "or (TblDetalleDocumentos.IntTransaccion = '0' and TblDetalleDocumentos.StrSerie = '0')" & vbCrLf
-			// Strsql += "or (TblDetalleDocumentos.IntTransaccion = '0' and TblDetalleDocumentos.StrSerie in ('0','2')))" & vbCrLf
+				Strsql += "FROM QryDetalleDocumentosInv as TblDetalleDocumentos" + Environment.NewLine;
+				Strsql += "inner join TblDocumentos on TblDetalleDocumentos.IntEmpresa = tblDocumentos.intEmpresa And TblDetalleDocumentos.IntTransaccion = tblDocumentos.intTransaccion And TblDetalleDocumentos.IntDocumento = tblDocumentos.intDocumento" + Environment.NewLine;
+				Strsql += "INNER JOIN TblTransacciones ON TblDocumentos.IntEmpresa = TblTransacciones.IntEmpresa and TblDocumentos.IntTransaccion = TblTransacciones.IntIdTransaccion " + Environment.NewLine;
+				// Strsql += "INNER JOIN TblTerceros ON TblDocumentos.StrTercero = TblTerceros.StrIdTercero" & vbCrLf
+				Strsql += "INNER JOIN TblProductos ON TblDetalleDocumentos.StrProducto = TblProductos.StrIdProducto" + Environment.NewLine;
+				// Strsql += "INNER JOIN TblBodegas ON TblDetalleDocumentos.IntBodega = TblBodegas.IntIdBodega" & vbCrLf
+				Strsql += "Where(TblProductos.intKardex = 1)" + Environment.NewLine;
+				Strsql += "And TblTransacciones.IntTipoTransaccion in (0,1,4,20)" + Environment.NewLine;
+				// Strsql += "And (TblDetalleDocumentos.IntTransaccion <> '0'" & vbCrLf
+				// 'Strsql += "or (TblDetalleDocumentos.IntTransaccion = '0' and TblDetalleDocumentos.StrSerie = '0')" & vbCrLf
+				// Strsql += "or (TblDetalleDocumentos.IntTransaccion = '0' and TblDetalleDocumentos.StrSerie in ('0','2')))" & vbCrLf
 
-			Strsql += "Group by TblDetalleDocumentos.IntEmpresa" + Environment.NewLine;
-			Strsql += ",TblDocumentos.IntAno" + Environment.NewLine;
-			Strsql += ",TblDocumentos.IntPeriodo" + Environment.NewLine;
-			Strsql += ",TblDetalleDocumentos.StrProducto" + Environment.NewLine;
-			Strsql += ",TblDetalleDocumentos.IntBodega" + Environment.NewLine;
-			Strsql += ",TblDetalleDocumentos.StrLote" + Environment.NewLine;
-			Strsql += ",TblDetalleDocumentos.StrTalla" + Environment.NewLine;
-			Strsql += ",TblDetalleDocumentos.StrColor" + Environment.NewLine;
-			Strsql += ",TblDetalleDocumentos.Strubicacion" + Environment.NewLine;
-			Cl_FuncionesBD.ActualizaConsulta("QrySaldosInv1", Strsql, conexion_sql);
+				Strsql += "Group by TblDetalleDocumentos.IntEmpresa" + Environment.NewLine;
+				Strsql += ",TblDocumentos.IntAno" + Environment.NewLine;
+				Strsql += ",TblDocumentos.IntPeriodo" + Environment.NewLine;
+				Strsql += ",TblDetalleDocumentos.StrProducto" + Environment.NewLine;
+				Strsql += ",TblDetalleDocumentos.IntBodega" + Environment.NewLine;
+				Strsql += ",TblDetalleDocumentos.StrLote" + Environment.NewLine;
+				Strsql += ",TblDetalleDocumentos.StrTalla" + Environment.NewLine;
+				Strsql += ",TblDetalleDocumentos.StrColor" + Environment.NewLine;
+				Strsql += ",TblDetalleDocumentos.Strubicacion" + Environment.NewLine;
+				Cl_FuncionesBD.ActualizaConsulta("QrySaldosInv1", Strsql, conexion_sql);
 
-			Strsql = "Select IntEmpresa" + Environment.NewLine;
-			Strsql += ",intano" + Environment.NewLine;
-			Strsql += ",intperiodo" + Environment.NewLine;
-			Strsql += ",StrProducto" + Environment.NewLine;
-			Strsql += ",intBodega" + Environment.NewLine;
-			Strsql += ",StrLote" + Environment.NewLine;
-			Strsql += ",StrTalla" + Environment.NewLine;
-			Strsql += ",StrColor" + Environment.NewLine;
-			Strsql += ",StrUbicacion" + Environment.NewLine;
-			Strsql += ",IntSaldoI" + Environment.NewLine;
-			Strsql += ",IntEntradas" + Environment.NewLine;
-			Strsql += ",IntSalidas + IntSalidasT as IntSalidas" + Environment.NewLine;
-			// Strsql += ",IntSaldoI + IntEntradas - IntSalidas - IntSalidasT as IntSaldoF" & vbCrLf
-			Strsql += ",IntSaldoI + IntEntradas - IntSalidas - IntSalidasT as IntCantidadFinal" + Environment.NewLine;
-			// Strsql += ",0 as IntValorFinal" & vbCrLf
-			Strsql += "from QrySaldosInv1" + Environment.NewLine;
-			Cl_FuncionesBD.ActualizaConsulta("QrySaldosInvCant", Strsql, conexion_sql);
+				Strsql = "Select IntEmpresa" + Environment.NewLine;
+				Strsql += ",intano" + Environment.NewLine;
+				Strsql += ",intperiodo" + Environment.NewLine;
+				Strsql += ",StrProducto" + Environment.NewLine;
+				Strsql += ",intBodega" + Environment.NewLine;
+				Strsql += ",StrLote" + Environment.NewLine;
+				Strsql += ",StrTalla" + Environment.NewLine;
+				Strsql += ",StrColor" + Environment.NewLine;
+				Strsql += ",StrUbicacion" + Environment.NewLine;
+				Strsql += ",IntSaldoI" + Environment.NewLine;
+				Strsql += ",IntEntradas" + Environment.NewLine;
+				Strsql += ",IntSalidas + IntSalidasT as IntSalidas" + Environment.NewLine;
+				// Strsql += ",IntSaldoI + IntEntradas - IntSalidas - IntSalidasT as IntSaldoF" & vbCrLf
+				Strsql += ",IntSaldoI + IntEntradas - IntSalidas - IntSalidasT as IntCantidadFinal" + Environment.NewLine;
+				// Strsql += ",0 as IntValorFinal" & vbCrLf
+				Strsql += "from QrySaldosInv1" + Environment.NewLine;
+				Cl_FuncionesBD.ActualizaConsulta("QrySaldosInvCant", Strsql, conexion_sql);
 
-			Strsql = "Select Cant.IntEmpresa" + Environment.NewLine;
-			Strsql += ",Cant.IntAno" + Environment.NewLine;
-			Strsql += ",Cant.IntPeriodo" + Environment.NewLine;
-			Strsql += ",Cant.StrProducto" + Environment.NewLine;
-			Strsql += ",Cant.IntBodega" + Environment.NewLine;
-			Strsql += ",Cant.StrLote" + Environment.NewLine;
-			Strsql += ",Cant.StrTalla" + Environment.NewLine;
-			Strsql += ",Cant.StrColor" + Environment.NewLine;
-			Strsql += ",Cant.StrUbicacion" + Environment.NewLine;
-			Strsql += ",SUM(Cant.IntSaldoI) as IntSaldoI" + Environment.NewLine;
-			Strsql += ",SUM(Cant.IntEntradas) as IntEntradas" + Environment.NewLine;
-			Strsql += ",SUM(Cant.IntSalidas) as IntSalidas" + Environment.NewLine;
-			Strsql += ",SUM(Cant.IntCantidadFinal) as IntCantidadFinal" + Environment.NewLine;
-			Strsql += ",SUM(Costo.IntValorFinal) as IntValorFinal" + Environment.NewLine;
-			Strsql += ",SUM(Cant.IntCantidadFinal) * SUM(Costo.IntValorFinal) as IntValorTotalFinal" + Environment.NewLine;
-			Strsql += "From QrySaldosInvCant as cant" + Environment.NewLine;
-			// Strsql += "Inner join QrySaldosInvCosto as Costo" & vbCrLf
-			Strsql += "Left join QrySaldosInvCosto as Costo" + Environment.NewLine;
-			Strsql += "On Cant.IntEmpresa = Costo.IntEmpresa" + Environment.NewLine;
-			Strsql += "And Cant.IntAno = Costo.IntAno" + Environment.NewLine;
-			Strsql += "And Cant.IntPeriodo = Costo.IntPeriodo" + Environment.NewLine;
-			Strsql += "And Cant.StrProducto = Costo.StrProducto" + Environment.NewLine;
-			// Strsql += "And Cant.IntBodega = Costo.IntBodega" & vbCrLf
+				Strsql = "Select Cant.IntEmpresa" + Environment.NewLine;
+				Strsql += ",Cant.IntAno" + Environment.NewLine;
+				Strsql += ",Cant.IntPeriodo" + Environment.NewLine;
+				Strsql += ",Cant.StrProducto" + Environment.NewLine;
+				Strsql += ",Cant.IntBodega" + Environment.NewLine;
+				Strsql += ",Cant.StrLote" + Environment.NewLine;
+				Strsql += ",Cant.StrTalla" + Environment.NewLine;
+				Strsql += ",Cant.StrColor" + Environment.NewLine;
+				Strsql += ",Cant.StrUbicacion" + Environment.NewLine;
+				Strsql += ",SUM(Cant.IntSaldoI) as IntSaldoI" + Environment.NewLine;
+				Strsql += ",SUM(Cant.IntEntradas) as IntEntradas" + Environment.NewLine;
+				Strsql += ",SUM(Cant.IntSalidas) as IntSalidas" + Environment.NewLine;
+				Strsql += ",SUM(Cant.IntCantidadFinal) as IntCantidadFinal" + Environment.NewLine;
+				Strsql += ",SUM(Costo.IntValorFinal) as IntValorFinal" + Environment.NewLine;
+				Strsql += ",SUM(Cant.IntCantidadFinal) * SUM(Costo.IntValorFinal) as IntValorTotalFinal" + Environment.NewLine;
+				Strsql += "From QrySaldosInvCant as cant" + Environment.NewLine;
+				// Strsql += "Inner join QrySaldosInvCosto as Costo" & vbCrLf
+				Strsql += "Left join QrySaldosInvCosto as Costo" + Environment.NewLine;
+				Strsql += "On Cant.IntEmpresa = Costo.IntEmpresa" + Environment.NewLine;
+				Strsql += "And Cant.IntAno = Costo.IntAno" + Environment.NewLine;
+				Strsql += "And Cant.IntPeriodo = Costo.IntPeriodo" + Environment.NewLine;
+				Strsql += "And Cant.StrProducto = Costo.StrProducto" + Environment.NewLine;
+				// Strsql += "And Cant.IntBodega = Costo.IntBodega" & vbCrLf
 
-			if (CostoXBodega == 1)
-				Strsql += "And Cant.IntBodega = Costo.IntBodega" + Environment.NewLine;
+				if (CostoXBodega == 1)
+					Strsql += "And Cant.IntBodega = Costo.IntBodega" + Environment.NewLine;
 
-			if (PCostoXLote == 1)
-				Strsql += "And Cant.StrLote = Costo.StrLote" + Environment.NewLine;
+				if (PCostoXLote == 1)
+					Strsql += "And Cant.StrLote = Costo.StrLote" + Environment.NewLine;
 
-			Strsql += "Group by Cant.IntEmpresa" + Environment.NewLine;
-			Strsql += ",Cant.IntAno" + Environment.NewLine;
-			Strsql += ",Cant.IntPeriodo" + Environment.NewLine;
-			Strsql += ",Cant.StrProducto" + Environment.NewLine;
-			Strsql += ",Cant.IntBodega" + Environment.NewLine;
-			Strsql += ",Cant.StrLote" + Environment.NewLine;
-			Strsql += ",Cant.StrTalla" + Environment.NewLine;
-			Strsql += ",Cant.StrColor" + Environment.NewLine;
-			Strsql += ",Cant.StrUbicacion" + Environment.NewLine;
-			Cl_FuncionesBD.ActualizaConsulta("QrySaldosInv", Strsql, conexion_sql);
+				Strsql += "Group by Cant.IntEmpresa" + Environment.NewLine;
+				Strsql += ",Cant.IntAno" + Environment.NewLine;
+				Strsql += ",Cant.IntPeriodo" + Environment.NewLine;
+				Strsql += ",Cant.StrProducto" + Environment.NewLine;
+				Strsql += ",Cant.IntBodega" + Environment.NewLine;
+				Strsql += ",Cant.StrLote" + Environment.NewLine;
+				Strsql += ",Cant.StrTalla" + Environment.NewLine;
+				Strsql += ",Cant.StrColor" + Environment.NewLine;
+				Strsql += ",Cant.StrUbicacion" + Environment.NewLine;
+				Cl_FuncionesBD.ActualizaConsulta("QrySaldosInv", Strsql, conexion_sql);
 
-			Strsql = "select IntEmpresa,Intano,IntPeriodo,StrProducto" + Environment.NewLine;
-			Strsql += ",sum(IntSaldoI) as IntSaldoI" + Environment.NewLine;
-			Strsql += ",sum(IntEntradas) as IntEntradas" + Environment.NewLine;
-			Strsql += ",sum(IntSalidas) as IntSalidas" + Environment.NewLine;
-			Strsql += ",sum(IntCantidadFinal) as IntCantidadFinal" + Environment.NewLine;
-			Strsql += "from QrySaldosInvCant" + Environment.NewLine;
-			Strsql += "Group by  IntEmpresa,Intano,IntPeriodo,StrProducto" + Environment.NewLine;
-			Cl_FuncionesBD.ActualizaConsulta("QrySaldosInvCantGeneral", Strsql, conexion_sql);
+				Strsql = "select IntEmpresa,Intano,IntPeriodo,StrProducto" + Environment.NewLine;
+				Strsql += ",sum(IntSaldoI) as IntSaldoI" + Environment.NewLine;
+				Strsql += ",sum(IntEntradas) as IntEntradas" + Environment.NewLine;
+				Strsql += ",sum(IntSalidas) as IntSalidas" + Environment.NewLine;
+				Strsql += ",sum(IntCantidadFinal) as IntCantidadFinal" + Environment.NewLine;
+				Strsql += "from QrySaldosInvCant" + Environment.NewLine;
+				Strsql += "Group by  IntEmpresa,Intano,IntPeriodo,StrProducto" + Environment.NewLine;
+				Cl_FuncionesBD.ActualizaConsulta("QrySaldosInvCantGeneral", Strsql, conexion_sql);
+			}
+			catch (Exception exception)
+			{
+				string datos_validacion = string.Format("Mensaje QrySaldosInv: {0} - ConexionBD: {1} - Script {2}", exception.Message, conexion_sql, Strsql);
+				Almacenar(datos_validacion, auth.empresa_identificacion);
+			}
 		}
 
-		///// <summary>
-		///// crea una vista con la informacion deel qryinventario pero por el año y el periodo en el que esta el usuario
-		///// </summary>
-		///// <param name="auth"></param>
-		//public static void QrySaldosInvP(ObjAutenticacion auth)
-		//{
-		//	string Strsql = string.Empty;
+		/// <summary>
+		/// crea una vista con la informacion deel qryinventario pero por el año y el periodo en el que esta el usuario
+		/// </summary>
+		/// <param name="auth"></param>
+		public static void QrySaldosInvP(ObjAutenticacion auth)
+		{
+			string Strsql = string.Empty;
+			string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(auth.bd_servidor, auth.bd_nombre, 1, auth.bd_usuario, auth.bd_clave, 1, auth.app_usuario);
+			try
+			{
+				Cl_EjecutarSQL Cmd = new Cl_EjecutarSQL(1, auth.bd_servidor, auth.bd_nombre, 1, auth.bd_usuario, auth.bd_clave, auth.app_codigo, auth.app_usuario);
 
-		//	int EmpresaActual = Cl_VariablesGlobales.EmpresaActual;
-		//	byte InformacionXEmpresa = Cl_VariablesGlobales.InformacionXEmpresa;
-		//	int AgnoActual = Cl_VariablesGlobales.AgnoActual;
-		//	int PeriodoActual = Cl_VariablesGlobales.PeriodoActual;
-		//	string usuario_vista = Cl_VariablesGlobales.Usuario.Usuario;
+				string script = "SELECT * FROM TblUsuarios Where StrIdUsuario=" + auth.app_usuario;
+				DataTable dt_usuario = new DataTable();
 
-		//	if (!IsNothing(obj_variables_globales))
-		//	{
-		//		EmpresaActual = obj_variables_globales.EmpresaActual;
-		//		InformacionXEmpresa = obj_variables_globales.InformacionXEmpresa;
-		//		AgnoActual = obj_variables_globales.AgnoActual;
-		//		PeriodoActual = obj_variables_globales.PeriodoActual;
-		//		usuario_vista = obj_variables_globales.Usuario.Usuario;
-		//	}
+				int EmpresaActual = 1;
+				int AgnoActual = DateTime.Now.Month;
+				int PeriodoActual = DateTime.Now.Month;
+				string usuario_vista = auth.app_usuario;
+				byte InformacionXEmpresa = 0;
 
-		//	Strsql = "Select * From QrySaldosInv" + Environment.NewLine;
-		//	if (InformacionXEmpresa == 1)
-		//	{
-		//		Strsql += "Where IntEmpresa = " + EmpresaActual + Environment.NewLine;
-		//		Strsql += "And IntAno = " + AgnoActual + Environment.NewLine;
-		//	}
-		//	else
-		//		Strsql += "Where IntAno = " + AgnoActual + Environment.NewLine;
-		//	Strsql += "And IntPeriodo = " + PeriodoActual + Environment.NewLine;
+				if (auth.app_codigo == CodigosAplicativo.HGInetAdministrativ.GetHashCode() || auth.app_codigo == CodigosAplicativo.Happgi.GetHashCode() || auth.app_codigo == CodigosAplicativo.HappgiCRM.GetHashCode() || auth.app_codigo == CodigosAplicativo.HappgiWMS.GetHashCode())
+				{
+					EmpresaActual = Convert.ToByte(dt_usuario.Rows[0]["IntEmpresaAd"]);
+					AgnoActual = Convert.ToInt32(dt_usuario.Rows[0]["IntAnoAd"]);
+					PeriodoActual = Convert.ToInt32(dt_usuario.Rows[0]["IntPeriodoAd"]);
+				}
+				else if (auth.app_codigo == CodigosAplicativo.HGInetContable.GetHashCode() || auth.app_codigo == CodigosAplicativo.HappgiContable.GetHashCode())
+				{
+					EmpresaActual = Convert.ToByte(dt_usuario.Rows[0]["IntEmpresaCo"]);
+					AgnoActual = Convert.ToInt32(dt_usuario.Rows[0]["IntAnoCo"]);
+					PeriodoActual = Convert.ToInt32(dt_usuario.Rows[0]["IntPeriodoCo"]);
+				}
+				else if (auth.app_codigo == CodigosAplicativo.HGInetNomina.GetHashCode() || auth.app_codigo == CodigosAplicativo.HappgiNomina.GetHashCode())
+				{
+					EmpresaActual = Convert.ToByte(dt_usuario.Rows[0]["IntEmpresaNo"]);
+					AgnoActual = Convert.ToInt32(dt_usuario.Rows[0]["IntAnoNo"]);
+					PeriodoActual = Convert.ToInt32(dt_usuario.Rows[0]["IntPeriodoNo"]);
+				}
+				else if (auth.app_codigo == CodigosAplicativo.HGInetPOS.GetHashCode() || auth.app_codigo == CodigosAplicativo.HappgiPos.GetHashCode())
+				{
+					EmpresaActual = Convert.ToByte(dt_usuario.Rows[0]["IntEmpresaPo"]);
+					AgnoActual = Convert.ToInt32(dt_usuario.Rows[0]["IntAnoPo"]);
+					PeriodoActual = Convert.ToInt32(dt_usuario.Rows[0]["IntPeriodoPo"]);
+				}
 
-		//	try
-		//	{
-		//		usuario_vista = usuario_vista.Replace(".", "");
-		//		usuario_vista = usuario_vista.Split("@").FirstOrDefault();
-		//	}
-		//	catch (Exception ex)
-		//	{
-		//	}
+				script = "SELECT * FROM TblEmpresas Where IntIdEmpresa=" + EmpresaActual;
+				DataTable dt_empresa = new DataTable();
+				dt_empresa = Cmd.SelectSqlDataSet(script, "TB1").Tables[0];
 
-		//	Cl_FuncionesBD.ActualizaConsulta("QrySaldosInvP" + usuario_vista, Strsql, ref obj_variables_globales);
-		//}
+				InformacionXEmpresa = Convert.ToByte(dt_usuario.Rows[0]["IntInformacionXempresa"]);
 
-		///// <summary>
-		///// crea una vista con la informacion de los productos y el saldo inicial del periodo
-		///// </summary>
-		///// <param name="auth"></param>
-		//public static void QrySaldosInvSaldoInicial(ObjAutenticacion auth)
-		//{
-		//	string Strsql = string.Empty;
-		//	try
-		//	{
-		//		Strsql = @"Select * From (Select TblDetalleDocumentos.IntEmpresa
-  //                  , TblDocumentos.IntAno 
-  //                  , TblDocumentos.IntPeriodo 
-  //                  ,TblDetalleDocumentos.StrProducto 
-  //                  ,TblDetalleDocumentos.IntBodega
-  //                  ,TblDetalleDocumentos.StrSerie
-  //                  ,TblDetalleDocumentos.StrSerie1
-  //                  ,(TblDetalleDocumentos.IntSaldoI) as SaldoI
-  //                  ,(TblDetalleDocumentos.IntVUSaldoI) as VUSaldoI
-  //                  ,(TblDetalleDocumentos.IntSaldoI * TblDetalleDocumentos.IntVUSaldoI) as VTSaldoI
+				Strsql = "Select * From QrySaldosInv" + Environment.NewLine;
+				if (InformacionXEmpresa == 1)
+				{
+					Strsql += "Where IntEmpresa = " + EmpresaActual + Environment.NewLine;
+					Strsql += "And IntAno = " + AgnoActual + Environment.NewLine;
+				}
+				else
+					Strsql += "Where IntAno = " + AgnoActual + Environment.NewLine;
+				Strsql += "And IntPeriodo = " + PeriodoActual + Environment.NewLine;
 
-  //                  ,ROW_NUMBER() Over (partition by TblDocumentos.IntAno  
-  //                  , TblDocumentos.IntPeriodo, TblDetalleDocumentos.StrProducto
-  //                  ,TblDetalleDocumentos.IntBodega
-  //                   ORDER BY TblProductos.StrIdProducto Asc 
-  //                  ,TblDetalleDocumentos.IntBodega Asc 
-  //                  ,cast(left(TblDocumentos.DatFecha,11) as datetime) Asc 
-  //                  ,TblTransacciones.IntTipoTransaccion Asc 
-  //                  ,TblDocumentos.IntTransaccion Asc 
-  //                  ,TblDocumentos.IntDocumento  Asc 
-  //                  ,TblDetalleDocumentos.StrSerie Asc 
-  //                  ,TblDetalleDocumentos.StrSerie1 Asc 
+				try
+				{
+					usuario_vista = usuario_vista.Replace(".", "");
+					usuario_vista = usuario_vista.Split('@').FirstOrDefault();
+				}
+				catch (Exception ex) { }
 
-  //                  )  NroReg
-  //                  FROM QryDetalleDocumentosCosto as TblDetalleDocumentos
-  //                  inner join TblDocumentos on TblDetalleDocumentos.IntEmpresa = tblDocumentos.intEmpresa And TblDetalleDocumentos.IntTransaccion = tblDocumentos.intTransaccion And TblDetalleDocumentos.IntDocumento = tblDocumentos.intDocumento
-  //                  INNER JOIN TblTransacciones ON TblDocumentos.IntEmpresa = TblTransacciones.IntEmpresa and TblDocumentos.IntTransaccion = TblTransacciones.IntIdTransaccion
-  //                  INNER JOIN TblProductos ON TblDetalleDocumentos.StrProducto = TblProductos.StrIdProducto
-  //                  INNER JOIN TblBodegas ON TblDetalleDocumentos.IntBodega = TblBodegas.IntIdBodega
-  //                  WHERE  TblProductos.intKardex = 1
-  //                  And TblTransacciones.IntTipoTransaccion in (0,1,4,20)
-  //                  ) Q
-  //                  Where nroreg = 1  ";
-		//		Cl_FuncionesBD.ActualizaConsulta("QrySaldosInvSaldoInicial", Strsql);
-		//	}
-		//	catch (Exception ex)
-		//	{
-		//	}
-		//}
+				Cl_FuncionesBD.ActualizaConsulta("QrySaldosInvP" + usuario_vista, Strsql, conexion_sql);
+			}
+			catch (Exception exception)
+			{
+				string datos_validacion = string.Format("Mensaje QrySaldosInvP: {0} - ConexionBD: {1} - Script {2}", exception.Message, conexion_sql, Strsql);
+				Almacenar(datos_validacion, auth.empresa_identificacion);
+			}
+		}
 
-		//public static void QryComVentasVendedorTipo(ObjAutenticacion auth)
-		//{
-		//	string Strsql = string.Empty;
-		//	Strsql = "Select strVendedor" + Environment.NewLine;
-		//	Strsql += ",StrTipo " + Environment.NewLine;
-		//	Strsql += ",Sum(IntValorVentas) as IntVentas " + Environment.NewLine;
-		//	Strsql += "from tblcomisiones" + Environment.NewLine;
-		//	Strsql += "Group by strVendedor,StrTipo    " + Environment.NewLine;
-		//	Cl_FuncionesBD.ActualizaConsulta("QryComVentasVendedorTipo", Strsql);
-		//}
+		/// <summary>
+		/// crea una vista con la informacion de los productos y el saldo inicial del periodo
+		/// </summary>
+		/// <param name="auth"></param>
+		public static void QrySaldosInvSaldoInicial(ObjAutenticacion auth)
+		{
+			string Strsql = string.Empty;
+			string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(auth.bd_servidor, auth.bd_nombre, 1, auth.bd_usuario, auth.bd_clave, 1, auth.app_usuario);
+			try
+			{
+				Strsql = @"Select * From (Select TblDetalleDocumentos.IntEmpresa
+                    , TblDocumentos.IntAno 
+                    , TblDocumentos.IntPeriodo 
+                    ,TblDetalleDocumentos.StrProducto 
+                    ,TblDetalleDocumentos.IntBodega
+                    ,TblDetalleDocumentos.StrSerie
+                    ,TblDetalleDocumentos.StrSerie1
+                    ,(TblDetalleDocumentos.IntSaldoI) as SaldoI
+                    ,(TblDetalleDocumentos.IntVUSaldoI) as VUSaldoI
+                    ,(TblDetalleDocumentos.IntSaldoI * TblDetalleDocumentos.IntVUSaldoI) as VTSaldoI
 
-		//public static void QryPuntos(ObjAutenticacion auth)
-		//{
-		//	string Strsql = string.Empty;
+                    ,ROW_NUMBER() Over (partition by TblDocumentos.IntAno  
+                    , TblDocumentos.IntPeriodo, TblDetalleDocumentos.StrProducto
+                    ,TblDetalleDocumentos.IntBodega
+                     ORDER BY TblProductos.StrIdProducto Asc 
+                    ,TblDetalleDocumentos.IntBodega Asc 
+                    ,cast(left(TblDocumentos.DatFecha,11) as datetime) Asc 
+                    ,TblTransacciones.IntTipoTransaccion Asc 
+                    ,TblDocumentos.IntTransaccion Asc 
+                    ,TblDocumentos.IntDocumento  Asc 
+                    ,TblDetalleDocumentos.StrSerie Asc 
+                    ,TblDetalleDocumentos.StrSerie1 Asc 
 
-		//	Strsql = "Select IntTransaccion" + Environment.NewLine;
-		//	Strsql += ",intdocumento" + Environment.NewLine;
-		//	Strsql += ",StrTercero" + Environment.NewLine;
-		//	Strsql += ",IntPuntos" + Environment.NewLine;
-		//	Strsql += "From TblDocumentos" + Environment.NewLine;
-		//	Strsql += "Where IntPuntos <> 0" + Environment.NewLine;
+                    )  NroReg
+                    FROM QryDetalleDocumentosCosto as TblDetalleDocumentos
+                    inner join TblDocumentos on TblDetalleDocumentos.IntEmpresa = tblDocumentos.intEmpresa And TblDetalleDocumentos.IntTransaccion = tblDocumentos.intTransaccion And TblDetalleDocumentos.IntDocumento = tblDocumentos.intDocumento
+                    INNER JOIN TblTransacciones ON TblDocumentos.IntEmpresa = TblTransacciones.IntEmpresa and TblDocumentos.IntTransaccion = TblTransacciones.IntIdTransaccion
+                    INNER JOIN TblProductos ON TblDetalleDocumentos.StrProducto = TblProductos.StrIdProducto
+                    INNER JOIN TblBodegas ON TblDetalleDocumentos.IntBodega = TblBodegas.IntIdBodega
+                    WHERE  TblProductos.intKardex = 1
+                    And TblTransacciones.IntTipoTransaccion in (0,1,4,20)
+                    ) Q
+                    Where nroreg = 1  ";
 
-		//	Strsql = "Select StrTercero" + Environment.NewLine;
-		//	Strsql += ",Sum(IntPuntos) as IntPuntos" + Environment.NewLine;
-		//	Strsql += "From TblDocumentos" + Environment.NewLine;
-		//	Strsql += "Group by StrTercero" + Environment.NewLine;
-		//	Strsql += "Having Sum(IntPuntos) <> 0" + Environment.NewLine;
+				Cl_FuncionesBD.ActualizaConsulta("QrySaldosInvSaldoInicial", Strsql, conexion_sql);
+			}
+			catch (Exception exception)
+			{
+				string datos_validacion = string.Format("Mensaje QrySaldosInvSaldoInicial: {0} - ConexionBD: {1} - Script {2}", exception.Message, conexion_sql, Strsql);
+				Almacenar(datos_validacion, auth.empresa_identificacion);
+			}
+		}
 
+		public static void QryComVentasVendedorTipo(ObjAutenticacion auth)
+		{
+			string Strsql = string.Empty;
+			string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(auth.bd_servidor, auth.bd_nombre, 1, auth.bd_usuario, auth.bd_clave, 1, auth.app_usuario);
+			try
+			{
+				Strsql = "Select strVendedor" + Environment.NewLine;
+				Strsql += ",StrTipo " + Environment.NewLine;
+				Strsql += ",Sum(IntValorVentas) as IntVentas " + Environment.NewLine;
+				Strsql += "from tblcomisiones" + Environment.NewLine;
+				Strsql += "Group by strVendedor,StrTipo    " + Environment.NewLine;
 
-		//	Cl_FuncionesBD.ActualizaConsulta("QryPuntos", Strsql);
-		//}
+				Cl_FuncionesBD.ActualizaConsulta("QryComVentasVendedorTipo", Strsql, conexion_sql);
+			}
+			catch (Exception exception)
+			{
+				string datos_validacion = string.Format("Mensaje QryComVentasVendedorTipo: {0} - ConexionBD: {1} - Script {2}", exception.Message, conexion_sql, Strsql);
+				Almacenar(datos_validacion, auth.empresa_identificacion);
+			}
+		}
 
-		//public static void QrySaldosPuntos(ObjAutenticacion auth)
-		//{
-		//	string Strsql = string.Empty;
+		public static void QryPuntos(ObjAutenticacion auth)
+		{
+			string Strsql = string.Empty;
+			string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(auth.bd_servidor, auth.bd_nombre, 1, auth.bd_usuario, auth.bd_clave, 1, auth.app_usuario);
+			try
+			{
+				Strsql = "Select IntTransaccion" + Environment.NewLine;
+				Strsql += ",intdocumento" + Environment.NewLine;
+				Strsql += ",StrTercero" + Environment.NewLine;
+				Strsql += ",IntPuntos" + Environment.NewLine;
+				Strsql += "From TblDocumentos" + Environment.NewLine;
+				Strsql += "Where IntPuntos <> 0" + Environment.NewLine;
 
-		//	Strsql = "Select IntEmpresa" + Environment.NewLine;
-		//	Strsql += ",IntAno" + Environment.NewLine;
-		//	Strsql += ",IntPeriodo" + Environment.NewLine;
-		//	Strsql += ",StrTercero" + Environment.NewLine;
-		//	Strsql += ",sum(IntsaldoInicial) as IntsaldoInicial" + Environment.NewLine;
-		//	Strsql += ",sum(IntPuntosPeriodo) as IntPuntosPeriodo" + Environment.NewLine;
-		//	Strsql += ",sum(IntPuntosRedimidos) as IntPuntosRedimidos" + Environment.NewLine;
-		//	Strsql += ",sum(IntPuntosvencidos) as IntPuntosvencidos" + Environment.NewLine;
-		//	Strsql += ",(sum(IntsaldoInicial)+sum(IntPuntosPeriodo)-sum (IntPuntosRedimidos)-sum (IntPuntosvencidos))as saldoFinal" + Environment.NewLine;
-		//	Strsql += "from TblPuntos" + Environment.NewLine;
-		//	Strsql += "group by IntEmpresa" + Environment.NewLine;
-		//	Strsql += ",IntAno" + Environment.NewLine;
-		//	Strsql += ",IntPeriodo" + Environment.NewLine;
-		//	Strsql += ",StrTercero" + Environment.NewLine;
-		//	Cl_FuncionesBD.ActualizaConsulta("QrySaldosPuntos", Strsql);
-		//}
+				Strsql = "Select StrTercero" + Environment.NewLine;
+				Strsql += ",Sum(IntPuntos) as IntPuntos" + Environment.NewLine;
+				Strsql += "From TblDocumentos" + Environment.NewLine;
+				Strsql += "Group by StrTercero" + Environment.NewLine;
+				Strsql += "Having Sum(IntPuntos) <> 0" + Environment.NewLine;
 
-		//public static void QryTerceros(ObjAutenticacion auth)
-		//{
-		//	string Strsql = string.Empty;
+				Cl_FuncionesBD.ActualizaConsulta("QryPuntos", Strsql, conexion_sql);
+			}
+			catch (Exception exception)
+			{
+				string datos_validacion = string.Format("Mensaje QryPuntos: {0} - ConexionBD: {1} - Script {2}", exception.Message, conexion_sql, Strsql);
+				Almacenar(datos_validacion, auth.empresa_identificacion);
+			}
+		}
 
-		//	Strsql = " SELECT TblDocumentos.StrTercero, TblDocumentos.DatFecha";
-		//	Strsql += "From TblDocumentos";
-		//	Strsql += "GROUP BY TblDocumentos.StrTercero, TblDocumentos.DatFecha";
-		//	Strsql += "ORDER BY TblDocumentos.StrTercero, TblDocumentos.DatFecha";
+		public static void QrySaldosPuntos(ObjAutenticacion auth)
+		{
+			string Strsql = string.Empty;
+			string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(auth.bd_servidor, auth.bd_nombre, 1, auth.bd_usuario, auth.bd_clave, 1, auth.app_usuario);
+			try
+			{
+				Strsql = "Select IntEmpresa" + Environment.NewLine;
+				Strsql += ",IntAno" + Environment.NewLine;
+				Strsql += ",IntPeriodo" + Environment.NewLine;
+				Strsql += ",StrTercero" + Environment.NewLine;
+				Strsql += ",sum(IntsaldoInicial) as IntsaldoInicial" + Environment.NewLine;
+				Strsql += ",sum(IntPuntosPeriodo) as IntPuntosPeriodo" + Environment.NewLine;
+				Strsql += ",sum(IntPuntosRedimidos) as IntPuntosRedimidos" + Environment.NewLine;
+				Strsql += ",sum(IntPuntosvencidos) as IntPuntosvencidos" + Environment.NewLine;
+				Strsql += ",(sum(IntsaldoInicial)+sum(IntPuntosPeriodo)-sum (IntPuntosRedimidos)-sum (IntPuntosvencidos))as saldoFinal" + Environment.NewLine;
+				Strsql += "from TblPuntos" + Environment.NewLine;
+				Strsql += "group by IntEmpresa" + Environment.NewLine;
+				Strsql += ",IntAno" + Environment.NewLine;
+				Strsql += ",IntPeriodo" + Environment.NewLine;
+				Strsql += ",StrTercero" + Environment.NewLine;
 
-		//	Strsql = " INSERT INTO QryTercerosFecha ( StrTercero, DatFecha )";
-		//	Strsql = Strsql + " SELECT QryTercerosFech.StrTercero, Max(QryTercerosFech.DatFecha) AS ÚltimoDeDatFecha";
-		//	Strsql = Strsql + " From QryTercerosFech";
-		//	Strsql = Strsql + " GROUP BY QryTercerosFech.StrTercero";
+				Cl_FuncionesBD.ActualizaConsulta("QrySaldosPuntos", Strsql, conexion_sql);
+			}
+			catch (Exception exception)
+			{
+				string datos_validacion = string.Format("Mensaje QrySaldosPuntos: {0} - ConexionBD: {1} - Script {2}", exception.Message, conexion_sql, Strsql);
+				Almacenar(datos_validacion, auth.empresa_identificacion);
+			}
+		}
 
+		public static void QryTerceros(ObjAutenticacion auth)
+		{
+			string Strsql = string.Empty;
+			string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(auth.bd_servidor, auth.bd_nombre, 1, auth.bd_usuario, auth.bd_clave, 1, auth.app_usuario);
+			try
+			{
+				Strsql = " SELECT TblDocumentos.StrTercero, TblDocumentos.DatFecha";
+				Strsql += "From TblDocumentos";
+				Strsql += "GROUP BY TblDocumentos.StrTercero, TblDocumentos.DatFecha";
+				Strsql += "ORDER BY TblDocumentos.StrTercero, TblDocumentos.DatFecha";
 
-		//	Strsql = "SELECT TblDocumentos.StrTercero as StrTercero, Max(TblDocumentos.DatFecha) as DatFechaUn" + Environment.NewLine;
-		//	Strsql += "From TblDocumentos" + Environment.NewLine;
-		//	Strsql += "GROUP BY TblDocumentos.StrTercero" + Environment.NewLine;
-		//	Cl_FuncionesBD.ActualizaConsulta("QryTerceros" + Cl_VariablesGlobales.Usuario.Usuario, Strsql);
-		//}
-
-		//public static void QryConDetalleDocumentos(byte PModo, ObjAutenticacion auth)
-		//{
-		//	string Strsql = string.Empty;
-
-		//	Strsql = "SELECT TblConDocumentos.IntEmpresa";
-		//	if (Cl_VariablesGlobales.IdAplicativo == 7)
-		//		Strsql += ",TblConDetalleDocumentos.Id as IntId";
-		//	else
-		//		Strsql += ",TblConDetalleDocumentos.IntId";
-
-		//	Strsql += ",TblConDocumentos.IntAno";
-		//	Strsql += ",TblConDocumentos.IntPeriodo" + Environment.NewLine;
-		//	Strsql += ",TblConDetalleDocumentos.StrComprobante" + Environment.NewLine;
-		//	Strsql += ",TblConDetalleDocumentos.IntDocumento" + Environment.NewLine;
-		//	if (PModo == 1)
-		//		Strsql += ",TblConDetalleDocumentos.StrCuentaNIIF as StrCuenta" + Environment.NewLine;
-		//	else
-		//		Strsql += ",TblConDetalleDocumentos.StrCuentaPCGA as StrCuenta" + Environment.NewLine;
-		//	Strsql += ",TblConDetalleDocumentos.StrCuentaNIIF as StrCuentaNIIF" + Environment.NewLine;
-		//	Strsql += ",TblConDetalleDocumentos.StrCuentaPCGA as StrCuentaPCGA" + Environment.NewLine;
-		//	Strsql += ",TblConDocumentos.DatFecha AS DatFechaDoc" + Environment.NewLine;
-		//	Strsql += ",TblConDetalleDocumentos.DatFecha AS DatFecha" + Environment.NewLine;
-		//	Strsql += ",TblConDetalleDocumentos.StrTercero" + Environment.NewLine;
-		//	Strsql += ",TblConDetalleDocumentos.StrTercero2" + Environment.NewLine;
-		//	Strsql += ",TblConDetalleDocumentos.StrReferencia" + Environment.NewLine;
-		//	Strsql += ",TblConDetalleDocumentos.StrSucursal" + Environment.NewLine;
-		//	Strsql += ",TblConDetalleDocumentos.StrCCosto" + Environment.NewLine;
-		//	Strsql += ",TblConDetalleDocumentos.StrSubCCosto" + Environment.NewLine;
-		//	Strsql += ",TblConDetalleDocumentos.StrActivo " + Environment.NewLine;
-		//	Strsql += ",(TblConDetalleDocumentos.StrDetalle) AS StrDetalle" + Environment.NewLine;
-		//	Strsql += ",(TblConDetalleDocumentos.IntSaldoAnt) AS IntSaldoAnt" + Environment.NewLine;
-		//	Strsql += ",(TblConDetalleDocumentos.IntDebito) AS IntDebito" + Environment.NewLine;
-		//	Strsql += ",(TblConDetalleDocumentos.IntCredito) AS IntCredito" + Environment.NewLine;
-		//	Strsql += ",(TblConDetalleDocumentos.IntSaldoAnt + TblConDetalleDocumentos.IntDebito - TblConDetalleDocumentos.IntCredito) AS IntSaldo" + Environment.NewLine;
-		//	Strsql += ",(TblConDetalleDocumentos.IntDebito - TblConDetalleDocumentos.IntCredito) AS IntValor" + Environment.NewLine;
-		//	// Strsql += ",TblConDetalleDocumentos.IntBase  AS IntBase" & vbCrLf
-		//	// Strsql += ",TblConDetalleDocumentos.IntBase2  AS IntBase2" & vbCrLf
-		//	Strsql += ",CASE IntDebito When  0 THEN (TblConDetalleDocumentos.IntBase)  ELSE TblConDetalleDocumentos.IntBase * -1  END AS 'IntBase'" + Environment.NewLine;
-		//	Strsql += ",CASE IntDebito When  0 THEN (TblConDetalleDocumentos.IntBase2)  ELSE TblConDetalleDocumentos.IntBase2 * -1  END AS 'IntBase2'" + Environment.NewLine;
-		//	Strsql += "FROM TblConDetalleDocumentos" + Environment.NewLine;
-		//	Strsql += "INNER JOIN TblConDocumentos ON  TblConDocumentos.IntEmpresa = TblConDetalleDocumentos.IntEmpresa AND TblConDocumentos.StrComprobante = TblConDetalleDocumentos.StrComprobante AND TblConDocumentos.IntDocumento = TblConDetalleDocumentos.IntDocumento" + Environment.NewLine;
-		//	if (PModo == 1)
-		//	{
-		//		Strsql += "INNER JOIN TblPlanContableNIIF as TblPlanContable ON TblConDetalleDocumentos.Intempresa = TblPlancontable.Intempresa and TblPlanContable.StrIdCuenta = TblConDetalleDocumentos.StrCuentaNIIF" + Environment.NewLine;
-		//		Strsql += "Where TblConDetalleDocumentos.StrCuentaNIIF <> '0'" + Environment.NewLine;
-		//		Cl_FuncionesBD.ActualizaConsulta("QryConDetalleDocumentosNIIF", Strsql);
-		//	}
-		//	else
-		//	{
-		//		Strsql += "INNER JOIN TblPlanContablePCGA as TblPlanContable ON TblConDetalleDocumentos.Intempresa = TblPlancontable.Intempresa and TblPlanContable.StrIdCuenta = TblConDetalleDocumentos.StrCuentaPCGA" + Environment.NewLine;
-		//		Strsql += "Where TblConDetalleDocumentos.StrCuentaPCGA <> '0'" + Environment.NewLine;
-		//		Cl_FuncionesBD.ActualizaConsulta("QryConDetalleDocumentosPCGA", Strsql);
-		//	}
-		//}
-
-		//public static void QryConSaldos(byte PModo, ObjAutenticacion auth)
-		//{
-		//	string Strsql = string.Empty;
-
+				Strsql = " INSERT INTO QryTercerosFecha ( StrTercero, DatFecha )";
+				Strsql = Strsql + " SELECT QryTercerosFech.StrTercero, Max(QryTercerosFech.DatFecha) AS ÚltimoDeDatFecha";
+				Strsql = Strsql + " From QryTercerosFech";
+				Strsql = Strsql + " GROUP BY QryTercerosFech.StrTercero";
 
 
-		//	Strsql = "SELECT TblConDocumentos.IntEmpresa" + Environment.NewLine;
-		//	Strsql += ",TblConDocumentos.IntAno" + Environment.NewLine;
-		//	Strsql += ",TblConDocumentos.IntPeriodo" + Environment.NewLine;
-		//	Strsql += ",TblConDetalleDocumentos.StrComprobante" + Environment.NewLine;
-		//	Strsql += ",TblConDetalleDocumentos.IntDocumento" + Environment.NewLine;
-		//	if (PModo == 1)
-		//		Strsql += ",TblConDetalleDocumentos.StrCuentaNIIF as StrCuenta" + Environment.NewLine;
-		//	else
-		//		Strsql += ",TblConDetalleDocumentos.StrCuentaPCGA as StrCuenta" + Environment.NewLine;
+				Strsql = "SELECT TblDocumentos.StrTercero as StrTercero, Max(TblDocumentos.DatFecha) as DatFechaUn" + Environment.NewLine;
+				Strsql += "From TblDocumentos" + Environment.NewLine;
+				Strsql += "GROUP BY TblDocumentos.StrTercero" + Environment.NewLine;
+				Cl_FuncionesBD.ActualizaConsulta("QryTerceros" + auth.app_usuario, Strsql, conexion_sql);
+			}
+			catch (Exception exception)
+			{
+				string datos_validacion = string.Format("Mensaje QryTerceros: {0} - ConexionBD: {1} - Script {2}", exception.Message, conexion_sql, Strsql);
+				Almacenar(datos_validacion, auth.empresa_identificacion);
+			}
+		}
 
-		//	Strsql += ",(TblConDocumentos.DatFecha) AS DatFechaDoc" + Environment.NewLine;
-		//	Strsql += ",(TblConDetalleDocumentos.DatFecha) AS DatFecha" + Environment.NewLine;
-		//	Strsql += ",(CASE TblPlancontable.IntSaldoTercero When 0 THEN '0' ELSE TblConDetalleDocumentos.StrTercero END) AS StrTercero" + Environment.NewLine;
-		//	Strsql += ",(CASE TblPlancontable.IntSaldoTercero2 When 0 THEN '0' ELSE TblConDetalleDocumentos.StrTercero2 END) AS StrTercero2" + Environment.NewLine;
-		//	Strsql += ",(CASE TblPlancontable.IntSaldoRef When 0 THEN '0' ELSE TblConDetalleDocumentos.strReferencia END) AS StrReferencia" + Environment.NewLine;
-		//	Strsql += ",(CASE TblPlancontable.IntSucursal When 0 THEN '0' ELSE TblConDetalleDocumentos.StrSucursal END) AS StrSucursal" + Environment.NewLine;
-		//	Strsql += ",(CASE TblPlancontable.IntCCosto When 0 THEN '0' ELSE TblConDetalleDocumentos.StrCCosto END) AS StrCCosto" + Environment.NewLine;
-		//	Strsql += ",(CASE TblPlancontable.IntSubCCosto When 0 THEN '0' ELSE TblConDetalleDocumentos.StrSubCCosto END) AS StrSubCCosto" + Environment.NewLine;
-		//	Strsql += ",(CASE TblPlancontable.IntActivoFijo When 0 THEN '0' ELSE TblConDetalleDocumentos.StrActivo END) AS StrActivo" + Environment.NewLine;
-		//	Strsql += ",(TblConDetalleDocumentos.StrDetalle) AS StrDetalle" + Environment.NewLine;
-		//	Strsql += ",(TblConDetalleDocumentos.IntSaldoAnt) AS IntSaldoAnt" + Environment.NewLine;
-		//	Strsql += ",(TblConDetalleDocumentos.IntDebito) AS IntDebito" + Environment.NewLine;
-		//	Strsql += ",(TblConDetalleDocumentos.IntCredito) AS IntCredito" + Environment.NewLine;
-		//	Strsql += ",(TblConDetalleDocumentos.IntSaldoAnt + TblConDetalleDocumentos.IntDebito - TblConDetalleDocumentos.IntCredito) AS IntSaldo" + Environment.NewLine;
-		//	Strsql += ",(TblConDetalleDocumentos.IntDebito - TblConDetalleDocumentos.IntCredito) AS IntValor" + Environment.NewLine;
-		//	Strsql += ",TblConDetalleDocumentos.IntBase  AS IntBase" + Environment.NewLine;
-		//	Strsql += ",TblConDetalleDocumentos.IntBase2  AS IntBase2" + Environment.NewLine;
+		public static void QryConDetalleDocumentos(byte PModo, ObjAutenticacion auth)
+		{
+			string Strsql = string.Empty;
+			string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(auth.bd_servidor, auth.bd_nombre, 1, auth.bd_usuario, auth.bd_clave, 1, auth.app_usuario);
+			try
+			{
+				Strsql = "SELECT TblConDocumentos.IntEmpresa";
 
+				if (auth.app_codigo == 7)
+					Strsql += ",TblConDetalleDocumentos.Id as IntId";
+				else
+					Strsql += ",TblConDetalleDocumentos.IntId";
 
-		//	Strsql += "FROM TblConDetalleDocumentos" + Environment.NewLine;
-		//	Strsql += "INNER JOIN TblConDocumentos ON  TblConDocumentos.IntEmpresa = TblConDetalleDocumentos.IntEmpresa AND TblConDocumentos.StrComprobante = TblConDetalleDocumentos.StrComprobante AND TblConDocumentos.IntDocumento = TblConDetalleDocumentos.IntDocumento" + Environment.NewLine;
-		//	if (PModo == 1)
-		//	{
-		//		Strsql += "INNER JOIN TblPlanContableNIIF as TblPlanContable ON  TblConDetalleDocumentos.Intempresa = TblPlancontable.Intempresa and TblPlanContable.StrIdCuenta = TblConDetalleDocumentos.StrCuentaNIIF" + Environment.NewLine;
+				Strsql += ",TblConDocumentos.IntAno";
+				Strsql += ",TblConDocumentos.IntPeriodo" + Environment.NewLine;
+				Strsql += ",TblConDetalleDocumentos.StrComprobante" + Environment.NewLine;
+				Strsql += ",TblConDetalleDocumentos.IntDocumento" + Environment.NewLine;
+				if (PModo == 1)
+					Strsql += ",TblConDetalleDocumentos.StrCuentaNIIF as StrCuenta" + Environment.NewLine;
+				else
+					Strsql += ",TblConDetalleDocumentos.StrCuentaPCGA as StrCuenta" + Environment.NewLine;
+				Strsql += ",TblConDetalleDocumentos.StrCuentaNIIF as StrCuentaNIIF" + Environment.NewLine;
+				Strsql += ",TblConDetalleDocumentos.StrCuentaPCGA as StrCuentaPCGA" + Environment.NewLine;
+				Strsql += ",TblConDocumentos.DatFecha AS DatFechaDoc" + Environment.NewLine;
+				Strsql += ",TblConDetalleDocumentos.DatFecha AS DatFecha" + Environment.NewLine;
+				Strsql += ",TblConDetalleDocumentos.StrTercero" + Environment.NewLine;
+				Strsql += ",TblConDetalleDocumentos.StrTercero2" + Environment.NewLine;
+				Strsql += ",TblConDetalleDocumentos.StrReferencia" + Environment.NewLine;
+				Strsql += ",TblConDetalleDocumentos.StrSucursal" + Environment.NewLine;
+				Strsql += ",TblConDetalleDocumentos.StrCCosto" + Environment.NewLine;
+				Strsql += ",TblConDetalleDocumentos.StrSubCCosto" + Environment.NewLine;
+				Strsql += ",TblConDetalleDocumentos.StrActivo " + Environment.NewLine;
+				Strsql += ",(TblConDetalleDocumentos.StrDetalle) AS StrDetalle" + Environment.NewLine;
+				Strsql += ",(TblConDetalleDocumentos.IntSaldoAnt) AS IntSaldoAnt" + Environment.NewLine;
+				Strsql += ",(TblConDetalleDocumentos.IntDebito) AS IntDebito" + Environment.NewLine;
+				Strsql += ",(TblConDetalleDocumentos.IntCredito) AS IntCredito" + Environment.NewLine;
+				Strsql += ",(TblConDetalleDocumentos.IntSaldoAnt + TblConDetalleDocumentos.IntDebito - TblConDetalleDocumentos.IntCredito) AS IntSaldo" + Environment.NewLine;
+				Strsql += ",(TblConDetalleDocumentos.IntDebito - TblConDetalleDocumentos.IntCredito) AS IntValor" + Environment.NewLine;
+				// Strsql += ",TblConDetalleDocumentos.IntBase  AS IntBase" & vbCrLf
+				// Strsql += ",TblConDetalleDocumentos.IntBase2  AS IntBase2" & vbCrLf
+				Strsql += ",CASE IntDebito When  0 THEN (TblConDetalleDocumentos.IntBase)  ELSE TblConDetalleDocumentos.IntBase * -1  END AS 'IntBase'" + Environment.NewLine;
+				Strsql += ",CASE IntDebito When  0 THEN (TblConDetalleDocumentos.IntBase2)  ELSE TblConDetalleDocumentos.IntBase2 * -1  END AS 'IntBase2'" + Environment.NewLine;
+				Strsql += "FROM TblConDetalleDocumentos" + Environment.NewLine;
+				Strsql += "INNER JOIN TblConDocumentos ON  TblConDocumentos.IntEmpresa = TblConDetalleDocumentos.IntEmpresa AND TblConDocumentos.StrComprobante = TblConDetalleDocumentos.StrComprobante AND TblConDocumentos.IntDocumento = TblConDetalleDocumentos.IntDocumento" + Environment.NewLine;
+				if (PModo == 1)
+				{
+					Strsql += "INNER JOIN TblPlanContableNIIF as TblPlanContable ON TblConDetalleDocumentos.Intempresa = TblPlancontable.Intempresa and TblPlanContable.StrIdCuenta = TblConDetalleDocumentos.StrCuentaNIIF" + Environment.NewLine;
+					Strsql += "Where TblConDetalleDocumentos.StrCuentaNIIF <> '0'" + Environment.NewLine;
+					Cl_FuncionesBD.ActualizaConsulta("QryConDetalleDocumentosNIIF", Strsql, conexion_sql);
+				}
+				else
+				{
+					Strsql += "INNER JOIN TblPlanContablePCGA as TblPlanContable ON TblConDetalleDocumentos.Intempresa = TblPlancontable.Intempresa and TblPlanContable.StrIdCuenta = TblConDetalleDocumentos.StrCuentaPCGA" + Environment.NewLine;
+					Strsql += "Where TblConDetalleDocumentos.StrCuentaPCGA <> '0'" + Environment.NewLine;
+					Cl_FuncionesBD.ActualizaConsulta("QryConDetalleDocumentosPCGA", Strsql, conexion_sql);
+				}
+			}
+			catch (Exception exception)
+			{
+				string datos_validacion = string.Format("Mensaje QryConDetalleDocumentos: {0} - ConexionBD: {1} - Script {2}", exception.Message, conexion_sql, Strsql);
+				Almacenar(datos_validacion, auth.empresa_identificacion);
+			}
+		}
 
-		//		Cl_FuncionesBD.ActualizaConsulta("QryConDetalleDocumentosSalNIIF", Strsql);
-		//	}
-		//	else
-		//	{
-		//		Strsql += "INNER JOIN TblPlanContablePCGA as TblPlanContable ON TblConDetalleDocumentos.Intempresa = TblPlancontable.Intempresa and TblPlanContable.StrIdCuenta = TblConDetalleDocumentos.StrCuentaPCGA" + Environment.NewLine;
-		//		Cl_FuncionesBD.ActualizaConsulta("QryConDetalleDocumentosSalPCGA", Strsql);
-		//	}
+		public static void QryConSaldos(byte PModo, ObjAutenticacion auth)
+		{
+			string Strsql = string.Empty;
+			string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(auth.bd_servidor, auth.bd_nombre, 1, auth.bd_usuario, auth.bd_clave, 1, auth.app_usuario);
+			try
+			{
+				Strsql = "SELECT TblConDocumentos.IntEmpresa" + Environment.NewLine;
+				Strsql += ",TblConDocumentos.IntAno" + Environment.NewLine;
+				Strsql += ",TblConDocumentos.IntPeriodo" + Environment.NewLine;
+				Strsql += ",TblConDetalleDocumentos.StrComprobante" + Environment.NewLine;
+				Strsql += ",TblConDetalleDocumentos.IntDocumento" + Environment.NewLine;
+				if (PModo == 1)
+					Strsql += ",TblConDetalleDocumentos.StrCuentaNIIF as StrCuenta" + Environment.NewLine;
+				else
+					Strsql += ",TblConDetalleDocumentos.StrCuentaPCGA as StrCuenta" + Environment.NewLine;
 
+				Strsql += ",(TblConDocumentos.DatFecha) AS DatFechaDoc" + Environment.NewLine;
+				Strsql += ",(TblConDetalleDocumentos.DatFecha) AS DatFecha" + Environment.NewLine;
+				Strsql += ",(CASE TblPlancontable.IntSaldoTercero When 0 THEN '0' ELSE TblConDetalleDocumentos.StrTercero END) AS StrTercero" + Environment.NewLine;
+				Strsql += ",(CASE TblPlancontable.IntSaldoTercero2 When 0 THEN '0' ELSE TblConDetalleDocumentos.StrTercero2 END) AS StrTercero2" + Environment.NewLine;
+				Strsql += ",(CASE TblPlancontable.IntSaldoRef When 0 THEN '0' ELSE TblConDetalleDocumentos.strReferencia END) AS StrReferencia" + Environment.NewLine;
+				Strsql += ",(CASE TblPlancontable.IntSucursal When 0 THEN '0' ELSE TblConDetalleDocumentos.StrSucursal END) AS StrSucursal" + Environment.NewLine;
+				Strsql += ",(CASE TblPlancontable.IntCCosto When 0 THEN '0' ELSE TblConDetalleDocumentos.StrCCosto END) AS StrCCosto" + Environment.NewLine;
+				Strsql += ",(CASE TblPlancontable.IntSubCCosto When 0 THEN '0' ELSE TblConDetalleDocumentos.StrSubCCosto END) AS StrSubCCosto" + Environment.NewLine;
+				Strsql += ",(CASE TblPlancontable.IntActivoFijo When 0 THEN '0' ELSE TblConDetalleDocumentos.StrActivo END) AS StrActivo" + Environment.NewLine;
+				Strsql += ",(TblConDetalleDocumentos.StrDetalle) AS StrDetalle" + Environment.NewLine;
+				Strsql += ",(TblConDetalleDocumentos.IntSaldoAnt) AS IntSaldoAnt" + Environment.NewLine;
+				Strsql += ",(TblConDetalleDocumentos.IntDebito) AS IntDebito" + Environment.NewLine;
+				Strsql += ",(TblConDetalleDocumentos.IntCredito) AS IntCredito" + Environment.NewLine;
+				Strsql += ",(TblConDetalleDocumentos.IntSaldoAnt + TblConDetalleDocumentos.IntDebito - TblConDetalleDocumentos.IntCredito) AS IntSaldo" + Environment.NewLine;
+				Strsql += ",(TblConDetalleDocumentos.IntDebito - TblConDetalleDocumentos.IntCredito) AS IntValor" + Environment.NewLine;
+				Strsql += ",TblConDetalleDocumentos.IntBase  AS IntBase" + Environment.NewLine;
+				Strsql += ",TblConDetalleDocumentos.IntBase2  AS IntBase2" + Environment.NewLine;
 
+				Strsql += "FROM TblConDetalleDocumentos" + Environment.NewLine;
+				Strsql += "INNER JOIN TblConDocumentos ON  TblConDocumentos.IntEmpresa = TblConDetalleDocumentos.IntEmpresa AND TblConDocumentos.StrComprobante = TblConDetalleDocumentos.StrComprobante AND TblConDocumentos.IntDocumento = TblConDetalleDocumentos.IntDocumento" + Environment.NewLine;
 
-		//	Strsql = "SELECT IntEmpresa, IntAno, IntPeriodo, Strcuenta,StrTercero,StrTercero2,strReferencia,strSucursal,strCCosto,strSubCCosto,strActivo, min(DatFecha) AS DatFecha";
-		//	Strsql += ",Sum(IntSaldoAnt) AS IntSaldoAnt";
-		//	Strsql += ", Sum(IntDebito) AS IntDebito";
-		//	Strsql += ", Sum(IntCredito) AS IntCredito";
-		//	// Strsql += ", Sum(IntSaldo) AS IntSaldo"
-		//	Strsql += ", Sum(IntSaldoAnt) + Sum(IntDebito) - Sum(IntCredito) AS IntSaldo";
-		//	Strsql += ", Sum(IntValor) AS IntValor" + Environment.NewLine;
-		//	Strsql += ", Sum(IntBase) AS IntBase" + Environment.NewLine;
-		//	Strsql += ", Sum(IntBase2) AS IntBase2" + Environment.NewLine;
-		//	if (PModo == 1)
-		//		Strsql += "FROM QryConDetalleDocumentosSalNIIF" + Environment.NewLine;
-		//	else
-		//		Strsql += "FROM QryConDetalleDocumentosSalPCGA" + Environment.NewLine;
-		//	Strsql += "Where StrCuenta <> '0'" + Environment.NewLine;
-		//	Strsql += "GROUP BY IntEmpresa, IntAno, IntPeriodo, strcuenta,StrTercero,StrTercero2,strSucursal,strCCosto,strSubCCosto,strReferencia,strActivo" + Environment.NewLine;
+				if (PModo == 1)
+				{
+					Strsql += "INNER JOIN TblPlanContableNIIF as TblPlanContable ON  TblConDetalleDocumentos.Intempresa = TblPlancontable.Intempresa and TblPlanContable.StrIdCuenta = TblConDetalleDocumentos.StrCuentaNIIF" + Environment.NewLine;
+					Cl_FuncionesBD.ActualizaConsulta("QryConDetalleDocumentosSalNIIF", Strsql, conexion_sql);
+				}
+				else
+				{
+					Strsql += "INNER JOIN TblPlanContablePCGA as TblPlanContable ON TblConDetalleDocumentos.Intempresa = TblPlancontable.Intempresa and TblPlanContable.StrIdCuenta = TblConDetalleDocumentos.StrCuentaPCGA" + Environment.NewLine;
+					Cl_FuncionesBD.ActualizaConsulta("QryConDetalleDocumentosSalPCGA", Strsql, conexion_sql);
+				}
 
-		//	if (PModo == 1)
-		//		Cl_FuncionesBD.ActualizaConsulta("QryConSaldosNIIF", Strsql);
-		//	else
-		//		Cl_FuncionesBD.ActualizaConsulta("QryConSaldosPCGA", Strsql);
-		//}
+				Strsql = "SELECT IntEmpresa, IntAno, IntPeriodo, Strcuenta,StrTercero,StrTercero2,strReferencia,strSucursal,strCCosto,strSubCCosto,strActivo, min(DatFecha) AS DatFecha";
+				Strsql += ",Sum(IntSaldoAnt) AS IntSaldoAnt";
+				Strsql += ", Sum(IntDebito) AS IntDebito";
+				Strsql += ", Sum(IntCredito) AS IntCredito";
+				// Strsql += ", Sum(IntSaldo) AS IntSaldo"
+				Strsql += ", Sum(IntSaldoAnt) + Sum(IntDebito) - Sum(IntCredito) AS IntSaldo";
+				Strsql += ", Sum(IntValor) AS IntValor" + Environment.NewLine;
+				Strsql += ", Sum(IntBase) AS IntBase" + Environment.NewLine;
+				Strsql += ", Sum(IntBase2) AS IntBase2" + Environment.NewLine;
+				if (PModo == 1)
+					Strsql += "FROM QryConDetalleDocumentosSalNIIF" + Environment.NewLine;
+				else
+					Strsql += "FROM QryConDetalleDocumentosSalPCGA" + Environment.NewLine;
+				Strsql += "Where StrCuenta <> '0'" + Environment.NewLine;
+				Strsql += "GROUP BY IntEmpresa, IntAno, IntPeriodo, strcuenta,StrTercero,StrTercero2,strSucursal,strCCosto,strSubCCosto,strReferencia,strActivo" + Environment.NewLine;
 
-		//public static void QryPlanContableND(byte PModo, ObjAutenticacion auth)
-		//{
-		//	string Strsql = string.Empty;
+				if (PModo == 1)
+					Cl_FuncionesBD.ActualizaConsulta("QryConSaldosNIIF", Strsql, conexion_sql);
+				else
+					Cl_FuncionesBD.ActualizaConsulta("QryConSaldosPCGA", Strsql, conexion_sql);
+			}
+			catch (Exception exception)
+			{
+				string datos_validacion = string.Format("Mensaje QryConSaldos: {0} - ConexionBD: {1} - Script {2}", exception.Message, conexion_sql, Strsql);
+				Almacenar(datos_validacion, auth.empresa_identificacion);
+			}
+		}
 
-		//	int EmpresaActual = Cl_VariablesGlobales.EmpresaActual;
-		//	if (!IsNothing(obj_variables_globales))
-		//		EmpresaActual = obj_variables_globales.EmpresaActual;
+		public static void QryPlanContableND(byte PModo, ObjAutenticacion auth)
+		{
+			string Strsql = string.Empty;
+			string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(auth.bd_servidor, auth.bd_nombre, 1, auth.bd_usuario, auth.bd_clave, 1, auth.app_usuario);
+			try
+			{
 
-		//	Strsql = "Select left(StrIdCuenta,len(stridcuenta) - 2) as Cuenta" + Environment.NewLine;
-		//	if (PModo == 1)
-		//		Strsql += "From TblPlanContableNIIF" + Environment.NewLine;
-		//	else
-		//		Strsql += "From TblPlanContablePCGA" + Environment.NewLine;
+				int EmpresaActual = 1;
+				try
+				{
+					DataTable dt_empresa = GestionPermisos.ObtenerEmpresaUsuario(auth);
+					EmpresaActual = System.Convert.ToByte(dt_empresa.Rows[0]["IntIdEmpresa"]);
+				}
+				catch (Exception) { EmpresaActual = 1; }
 
-		//	Strsql += "Where Len(stridcuenta) > 2" + Environment.NewLine;
-		//	Strsql += "and  IntEmpresa = " + EmpresaActual + Environment.NewLine;
-		//	Strsql += "Group by  left(StrIdCuenta,len(stridcuenta) - 2)" + Environment.NewLine;
-		//	if (PModo == 1)
-		//		Cl_FuncionesBD.ActualizaConsulta("QryPlanContableNDNIIF", Strsql,conexion_sql);
-		//	else
-		//		Cl_FuncionesBD.ActualizaConsulta("QryPlanContableNDPCGA", Strsql, conexion_sql);
-		//}
+				Strsql = "Select left(StrIdCuenta,len(stridcuenta) - 2) as Cuenta" + Environment.NewLine;
+				if (PModo == 1)
+					Strsql += "From TblPlanContableNIIF" + Environment.NewLine;
+				else
+					Strsql += "From TblPlanContablePCGA" + Environment.NewLine;
 
-
+				Strsql += "Where Len(stridcuenta) > 2" + Environment.NewLine;
+				Strsql += "and  IntEmpresa = " + EmpresaActual + Environment.NewLine;
+				Strsql += "Group by  left(StrIdCuenta,len(stridcuenta) - 2)" + Environment.NewLine;
+				if (PModo == 1)
+					Cl_FuncionesBD.ActualizaConsulta("QryPlanContableNDNIIF", Strsql, conexion_sql);
+				else
+					Cl_FuncionesBD.ActualizaConsulta("QryPlanContableNDPCGA", Strsql, conexion_sql);
+			}
+			catch (Exception exception)
+			{
+				string datos_validacion = string.Format("Mensaje QryPlanContableND: {0} - ConexionBD: {1} - Script {2}", exception.Message, conexion_sql, Strsql);
+				Almacenar(datos_validacion, auth.empresa_identificacion);
+			}			
+		}
 
 
 
