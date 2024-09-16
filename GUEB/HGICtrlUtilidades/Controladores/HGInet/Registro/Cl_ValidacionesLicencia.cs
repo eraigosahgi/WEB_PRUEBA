@@ -362,7 +362,6 @@ namespace HGICtrlUtilidades
                 if (!Cl_Directorio.ValidarExistencia(ruta_licencia))
                     Cl_Directorio.CrearDirectorio(ruta_licencia);
 
-
                 string json_licencia = JsonConvert.SerializeObject(respuesta_licencia);
 
                 //Almacena el archivo en los dms
@@ -372,7 +371,6 @@ namespace HGICtrlUtilidades
             }
             catch (Exception)
             {
-
                 throw;
             }
         }

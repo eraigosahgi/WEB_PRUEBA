@@ -1208,8 +1208,8 @@ namespace HGICtrlGeneral.Usuarios
                 if (opcion_usuario != null)
                     mensaje_adicional = string.Format("Código '{0}'", opcion_usuario.Usuario);
 
-                ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_AGREGAR, mensaje_adicional);
-            }
+				throw new ApplicationException(string.Format("{0} {1}", mensaje_adicional, e.Message), e.InnerException);
+			}
             return opcion_usuario;
         }
 
@@ -1233,8 +1233,8 @@ namespace HGICtrlGeneral.Usuarios
                 if (opcion_usuario != null)
                     mensaje_adicional = string.Format("Código '{0}'", opcion_usuario.Usuario);
 
-                ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_ELIMINAR, mensaje_adicional);
-            }
+				throw new ApplicationException(string.Format("{0} {1}", mensaje_adicional, e.Message), e.InnerException);
+			}
             return true;
         }
 

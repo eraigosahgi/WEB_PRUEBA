@@ -43,8 +43,8 @@ namespace HGICtrlGeneral
 			catch (Exception e)
 			{
 				string mensaje_adicional = string.Format("Error al ejecutar el script: {0}", monto_escrito);
-				
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_NO_CONTROLADO, mensaje_adicional);
+
+				throw new ApplicationException(string.Format("{0} {1}", mensaje_adicional, e.Message), e.InnerException);
 			}
 
 			return monto_escrito;

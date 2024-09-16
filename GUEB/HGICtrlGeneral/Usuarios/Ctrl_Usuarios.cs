@@ -679,8 +679,8 @@ namespace HGICtrlGeneral.Usuarios
 			}
 			catch (Exception e)
 			{
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EN_SERVIDOR, "Error en la solicitud.");
-				throw excepcion;
+				//ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EN_SERVIDOR, "Error en la solicitud.");
+				throw new ApplicationException(e.Message, e.InnerException);
 			}
 		}
 
@@ -833,7 +833,7 @@ namespace HGICtrlGeneral.Usuarios
 				if (objeto != null)
 					mensaje_adicional = string.Format("Código '{0}'", objeto.StrIdUsuario);
 
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+				throw new ApplicationException(string.Format("{0} {1}", mensaje_adicional, e.Message), e.InnerException);
 			}
 
 			return objeto_retorno;
@@ -977,7 +977,7 @@ namespace HGICtrlGeneral.Usuarios
 				if (datos_usuario != null)
 					mensaje_adicional = string.Format("Código '{0}'", datos_usuario.StrIdUsuario);
 
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+				throw new ApplicationException(string.Format("{0} {1}", mensaje_adicional, e.Message), e.InnerException);
 			}
 			return objeto_retorno;
 		}
@@ -1076,8 +1076,7 @@ namespace HGICtrlGeneral.Usuarios
 					mensaje_adicional = string.Format("Código '{0}'", objeto_retorno);
 				}
 
-
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_ELIMINAR, mensaje_adicional);
+				throw new ApplicationException(string.Format("{0} {1}", mensaje_adicional, e.Message), e.InnerException);
 			}
 
 			return objeto_retorno;

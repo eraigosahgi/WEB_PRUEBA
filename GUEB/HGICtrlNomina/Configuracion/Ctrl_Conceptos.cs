@@ -50,7 +50,7 @@ namespace HGICtrlNomina.Configuracion
 				if (objeto != null)
 					mensaje_adicional = string.Format("Código '{0}'", objeto.StrIdConcepto);
 
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+				throw new ApplicationException(string.Format("{0} {1}", mensaje_adicional, e.Message), e.InnerException);
 			}
 
 			return objeto_retorno;
@@ -110,7 +110,7 @@ namespace HGICtrlNomina.Configuracion
 				if (objeto != null)
 					mensaje_adicional = string.Format("Código '{0}'", objeto.StrIdConcepto);
 
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+				throw new ApplicationException(string.Format("{0} {1}", mensaje_adicional, e.Message), e.InnerException);
 			}
 
 			return objeto_retorno;
@@ -163,7 +163,7 @@ namespace HGICtrlNomina.Configuracion
 				if (IdSeguridad != null)
 					mensaje_adicional = string.Format("Código '{0}'", objeto_retorno);
 
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_ELIMINAR, mensaje_adicional);
+				throw new ApplicationException(string.Format("{0} {1}", mensaje_adicional, e.Message), e.InnerException);
 			}
 
 			return objeto_retorno;

@@ -46,7 +46,7 @@ namespace HGICtrlAdministrativo
 			}
 			catch (Exception e)
 			{
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_AGREGAR);
+				throw new ApplicationException(e.Message, e.InnerException);
 			}
 			return lista_retorno;
 		}
@@ -69,7 +69,7 @@ namespace HGICtrlAdministrativo
 			}
 			catch (Exception e)
 			{
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_AGREGAR);
+				throw new ApplicationException(e.Message, e.InnerException);
 			}
 
 			return lista_retorno;

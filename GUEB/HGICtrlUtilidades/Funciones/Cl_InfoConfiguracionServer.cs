@@ -113,7 +113,8 @@ namespace HGICtrlUtilidades
             catch (Exception excepcion)
 			{
                 Utilitario.Almacenar("Error ObtenerAppSettings: " + excepcion.Message, parametro_nombre);
-                throw new ExcepcionHgi(excepcion, NotificacionCodigo.ERROR_EN_SERVIDOR, string.Format("Error al obtener el parámetro '{0}'.", parametro_nombre));
+				//throw new ExcepcionHgi(excepcion, NotificacionCodigo.ERROR_EN_SERVIDOR, string.Format("Error al obtener el parámetro '{0}'.", parametro_nombre));
+				throw new ApplicationException(string.Format("Error al obtener el parámetro '{0}' - {1}", parametro_nombre, excepcion.Message), excepcion.InnerException);
 			}
 
 			return parametro_valor;
