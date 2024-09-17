@@ -32,23 +32,32 @@
 	}
 
 
-    //Ontener todos los Usuarios sin permisos
+	//Ontener todos los Usuarios sin permisos
 	this.ObtenerSinPermiso = function () {
-	    return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Usuarios/Consultar?valida_permiso=false').then(function (response) {
-	        return response.data;
-	    }, function (response) {
-	        ErrorGeneral(response.data);
-	        return $q.reject(response.data);
-	    });
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Usuarios/Consultar?valida_permiso=false').then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
 	}
 
 	this.ObtenerPorCodigo = function (codigo_usuario) {
-	    return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Usuarios/ConsultarPorCodigo?codigo_usuario=' + codigo_usuario).then(function (response) {
-	        return response.data;
-	    }, function (response) {
-	        ErrorGeneral(response.data);
-	        return $q.reject(response.data);
-	    });
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Usuarios/ConsultarPorCodigo?codigo_usuario=' + codigo_usuario).then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+
+	this.ObtenerPorCodigoPermiso = function (codigo_usuario, valida_permiso) {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Usuarios/ConsultarPorCodigo?codigo_usuario=' + codigo_usuario + '&valida_permiso=' + valida_permiso).then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
 	}
 
 
@@ -99,12 +108,12 @@
 	}
 
 	this.NumUsuariosConectados = function () {
-	    return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Usuarios/NumUsuariosConectados').then(function (response) {
-	        return response.data;
-	    }, function (response) {
-	        ErrorGeneral(response.data);
-	        return $q.reject(response.data);
-	    });
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Usuarios/NumUsuariosConectados').then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
 	}
 
 

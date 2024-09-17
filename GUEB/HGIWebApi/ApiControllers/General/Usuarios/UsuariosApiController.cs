@@ -450,14 +450,14 @@ namespace HGIWebApi.ApiControllers
 		[JwtAuthentication]
 		[HttpGet]
 		[Route("api/Usuarios/ConsultarPorCodigo")]
-		public HttpResponseMessage ConsultarPorCodigo(string codigo_usuario)
+		public HttpResponseMessage ConsultarPorCodigo(string codigo_usuario, bool valida_permiso = true)
 		{
 			try
 			{
 
 				ActualizarPermisoAplicacion();
 
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
 				Ctrl_Usuarios _usuario = new Ctrl_Usuarios(auth);
 
