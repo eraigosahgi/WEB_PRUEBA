@@ -543,8 +543,9 @@ namespace HGICtrlGeneral.Configuracion
                     objeto_retorno.IntManSerie1 = objeto.IntManSerie1;
                     objeto_retorno.IntManSerie2 = objeto.IntManSerie2;
                     objeto_retorno.IntManSerie3 = objeto.IntManSerie3;
-
-
+                    objeto_retorno.IntFecha1 = objeto.IntFecha1;
+                    objeto_retorno.IntFecha2 = objeto.IntFecha2;
+                    objeto_retorno.IntManDocRefD = objeto.IntManDocRefD;
 
                     //Cartera
                     objeto_retorno.IntDescuentoAplicacion = objeto.IntDescuentoAplicacion;
@@ -728,7 +729,7 @@ namespace HGICtrlGeneral.Configuracion
                     objeto.IntTerceroDet = 0;
                     objeto.IntVinculadoDet = 0;
                     objeto.IntBodegaDet = 0;
-                    objeto.IntManDocRefD = 0;
+                    //objeto.IntManDocRefD = 0;
 
                     //-- Tributarios
                     objeto.IntBasesTerceroReferencia = 0;

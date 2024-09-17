@@ -214,6 +214,8 @@ namespace HGIWebApi.ApiControllers
                             transaccion.IntEditableValor4,
                             transaccion.IntManPresupuesto,
                             transaccion.IntImpPlastico,
+                            transaccion.IntFecha1,
+                            transaccion.IntFecha2,
 
 
                             //CARTERA
@@ -1018,6 +1020,8 @@ namespace HGIWebApi.ApiControllers
                         transaccion.IntEditableValor4,
                         transaccion.IntManPresupuesto,
                         transaccion.IntImpPlastico,
+                        transaccion.IntFecha1,
+                        transaccion.IntFecha2,
 
                         //CARTERA
                         transaccion.IntDefaultCartera,
@@ -1437,6 +1441,9 @@ namespace HGIWebApi.ApiControllers
                     det_mostrar_serie1 = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntManSerie1 == 1) ? true : false,
                     det_mostrar_serie2 = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntManSerie2 == 1) ? true : false,
                     det_mostrar_serie3 = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntManSerie3 == 1) ? true : false,
+                    det_mostrar_manejadocref = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntManDocRefD == 1) ? true : false,
+                    det_mostrar_intfecha1 = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntFecha1 == 1) ? true : false,
+                    det_mostrar_intfecha2 = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntFecha2 == 1) ? true : false,
                     maneja_incremento_serie = (auth.App_Edicion_Codigo < 1) ? true : (transaccion.IntIncrementaSerie == 1) ? true : false,
                     fecha_inicial_periodo = calendario.DatFechaInicial,
                     fecha_final_periodo = calendario.DatFechaFinal,
@@ -1719,6 +1726,8 @@ namespace HGIWebApi.ApiControllers
                             transaccion.IntEditableValor4,
                             transaccion.IntManPresupuesto,
                             transaccion.IntImpPlastico,
+                            transaccion.IntFecha1,
+                            transaccion.IntFecha2,
 
                             //CARTERA
                             transaccion.IntDefaultCartera,
@@ -2052,6 +2061,8 @@ namespace HGIWebApi.ApiControllers
                             transaccion.IntEditableValor4,
                             transaccion.IntManPresupuesto,
                             transaccion.IntImpPlastico,
+                            transaccion.IntFecha1,
+                            transaccion.IntFecha2,
 
                             //CARTERA
                             transaccion.IntDefaultCartera,
@@ -2380,6 +2391,8 @@ namespace HGIWebApi.ApiControllers
                             transaccion.IntEditableValor4,
                             transaccion.IntManPresupuesto,
                             transaccion.IntImpPlastico,
+                            transaccion.IntFecha1,
+                            transaccion.IntFecha2,
 
                             //CARTERA
                             transaccion.IntDefaultCartera,
