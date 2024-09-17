@@ -245,11 +245,11 @@ namespace HGICtrlAdministrativo.Movimientos
 				//	_facturae = new Ctrl_DocumentosElectronicos(autenticacion);
 				//	_facturae.Actualizar(respuesta_Fe, transaccion, e.MensajeResultado);
 				//}
-				catch (ExcepcionHgi e)
+				catch (Exception e)
 				{
 					string mensaje_adicional = string.Empty;
 
-					if (string.IsNullOrWhiteSpace(e.MensajeAdicional))
+					/*if (string.IsNullOrWhiteSpace(e.MensajeAdicional))
 					{
 						_facturae = new Ctrl_DocumentosElectronicos(autenticacion);
 						_facturae.Actualizar(respuesta_Fe, transaccion, e.Message);
@@ -257,12 +257,13 @@ namespace HGICtrlAdministrativo.Movimientos
 					else
 					{
 						mensaje_adicional = string.Format("{0}- Detalle: {1}", e.Excepcion.Message, e.MensajeAdicional);
-					}
+					}*/
 
 					//if (objeto != null)
 					//	mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", objeto.IntTransaccion, objeto.IntDocumento);
 
-					ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+					//ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+					throw new ApplicationException(e.Message, e.InnerException);
 				}
 			}
 
@@ -326,9 +327,14 @@ namespace HGICtrlAdministrativo.Movimientos
 
 			TipoDocumentoElectronico tipo_doc = Cl_Enumeracion.GetEnumObjectByValue<TipoDocumentoElectronico>(transaccion.IntTipoDocumentoElectronico);
 
+
+			//string identificacion_integrador = Cl_InfoConfiguracionServer.ObtenerAppSettings("IdentificacionIntegradorFE");
+
 			if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.Factura.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.ContingenciaFactura.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.FacturaExportacion.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.DocumentoSoporte.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.POSelectronico.GetHashCode())
 			{
 				documento_obj = new Factura();
+				//documento_obj.IdentificacionIntegrador = identificacion_integrador;
+
 				documento_obj.FechaVence = documento.DatVencimiento;
 				documento_obj.Plazo = !string.IsNullOrEmpty(documento.StrPlazo) ? Convert.ToInt16(documento.StrPlazo) : 0;
 				//Se debe agregar la Forma que el cliente indique la opcion segun listados de la DIAN
@@ -409,6 +415,7 @@ namespace HGICtrlAdministrativo.Movimientos
 			else if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaCredito.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaDocumetoSoporte.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaCreditoNoReferenciada.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaPOSelectronico.GetHashCode())
 			{
 				documento_obj = new NotaCredito();
+				//documento_obj.IdentificacionIntegrador = identificacion_integrador;
 
 				//Consultar documento Auxiliar para obtener CUFE y Fecha de generacion
 				TblDocumentos doc_factura = ConsultarPorCodigo(documento.IntTranAux, Convert.ToInt32(documento.IntDocRef));
@@ -480,6 +487,7 @@ namespace HGICtrlAdministrativo.Movimientos
 			else if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaDebito.GetHashCode())
 			{
 				documento_obj = new NotaDebito();
+				//documento_obj.IdentificacionIntegrador = identificacion_integrador;
 
 				//Consultar documento Auxiliar para obtener CUFE y Fecha de generacion
 				TblDocumentos doc_factura = ConsultarPorCodigo(documento.IntTranAux, Convert.ToInt32(documento.IntDocRef));
@@ -684,9 +692,7 @@ namespace HGICtrlAdministrativo.Movimientos
 				if (documento != null)
 					mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", documento.IntTransaccion, documento.IntDocumento);
 
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
-
-				throw excepcion;
+				throw new ApplicationException(string.Format("{0} {1}", mensaje_adicional, e.Message), e.InnerException);
 			}
 
 
@@ -960,9 +966,7 @@ namespace HGICtrlAdministrativo.Movimientos
 				if (detalle_obj != null)
 					mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}' - Producto '{2}' - Item '{3}'", documento.IntTransaccion, documento.IntDocumento, detalle_obj.ProductoCodigo, detalle_obj.Codigo);
 
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
-
-				throw excepcion;
+				throw new ApplicationException(string.Format("{0} {1}", mensaje_adicional, e.Message), e.InnerException);
 			}
 
 			//*************Falta agregar -'Se hace validacion si se maneja el Val1 para el calculo de AIU
@@ -1123,8 +1127,7 @@ namespace HGICtrlAdministrativo.Movimientos
 				if (tercero_bd != null)
 					mensaje_adicional = string.Format("Error al convertir el tercero '{0}' - {1}", tercero_bd.StrIdTercero, e.Message);
 
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
-				throw excepcion;
+				throw new ApplicationException(string.Format("{0} {1}", mensaje_adicional, e.Message), e.InnerException);
 			}
 
 			return Tercero_obj;
@@ -1256,22 +1259,12 @@ namespace HGICtrlAdministrativo.Movimientos
 				return ConvertirFeEncabezado(documento, transaccion, obligado, empresa, empresaFormato);
 
 			}
-			catch (ExcepcionHgi e)
+			catch (Exception e)
 			{
-				string mensaje_adicional = string.Empty;
-				if (string.IsNullOrEmpty(e.MensajeAdicional))
-				{
-					mensaje_adicional = string.Format("No se procesaron los documentos de la Transacción {0}", transaccion.IntIdTransaccion);
-				}
-				else
-				{
-					mensaje_adicional = string.Format("No se procesaron los documentos de la Transacción {0} - {1}", transaccion.IntIdTransaccion, e.MensajeAdicional);
-				}
+				string mensaje_adicional = string.Format("No se procesaron los documentos de la Transacción {0}", transaccion.IntIdTransaccion);
 
-
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
-				return false;
-				throw excepcion;
+				throw new ApplicationException(string.Format("{0} {1}", mensaje_adicional, e.Message), e.InnerException);
+				//return false;
 			}
 		}
 		#endregion

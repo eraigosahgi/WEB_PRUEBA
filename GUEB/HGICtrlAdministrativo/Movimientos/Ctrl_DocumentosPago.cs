@@ -22,10 +22,10 @@ namespace HGICtrlAdministrativo.Movimientos
 
 		public Ctrl_DocumentosPago(ModeloAutenticacion autenticacion) : base(autenticacion) { }
 
-        #endregion
+		#endregion
 
-        #region Insertar
-        public TblDocumentosPago Insertar(TblDocumentosPago objeto)
+		#region Insertar
+		public TblDocumentosPago Insertar(TblDocumentosPago objeto)
 		{
 			TblDocumentosPago objeto_retorno = null;
 
@@ -55,7 +55,7 @@ namespace HGICtrlAdministrativo.Movimientos
 
 					_ProcesosAdmin.CrearPagoxFormaPago(documento);
 
-				}	 
+				}
 
 			}
 			catch (ExcepcionHgi e)
@@ -74,19 +74,19 @@ namespace HGICtrlAdministrativo.Movimientos
 					mensaje_adicional = e.Excepcion.Message;
 				}
 
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+				throw new ApplicationException(string.Format("{0} {1}", mensaje_adicional, e.Message), e.InnerException);
 			}
 
 			return objeto_retorno;
-		}        
+		}
 
-        /// <summary>
-        /// Inserta un pago
-        /// </summary>
-        /// <param name="obj_pago">objeto pasarela pagos PI</param>
-        /// <param name="documento">TblDocumento</param>
-        /// <returns>TblDocumentoPago</returns>
-        public TblDocumentosPago InsertarPagoEcommerce(TblPasarelaPagosPI obj_pago, TblDocumentos documento)
+		/// <summary>
+		/// Inserta un pago
+		/// </summary>
+		/// <param name="obj_pago">objeto pasarela pagos PI</param>
+		/// <param name="documento">TblDocumento</param>
+		/// <returns>TblDocumentoPago</returns>
+		public TblDocumentosPago InsertarPagoEcommerce(TblPasarelaPagosPI obj_pago, TblDocumentos documento)
 		{
 			try
 			{
@@ -153,11 +153,11 @@ namespace HGICtrlAdministrativo.Movimientos
 			{
 				throw new ApplicationException(excepcion.Message, excepcion.InnerException);
 			}
-		}        
-        #endregion Insertar
+		}
+		#endregion Insertar
 
-        #region Consultar
-        public List<TblDocumentosPago> ConsultarPagosPos(string codigo_transaccion, int documento)
+		#region Consultar
+		public List<TblDocumentosPago> ConsultarPagosPos(string codigo_transaccion, int documento)
 		{
 			var datos = (from item in context.TblDocumentosPago
 						 where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
@@ -168,81 +168,81 @@ namespace HGICtrlAdministrativo.Movimientos
 			return datos;
 		}
 
-        /// <summary>
-        /// Obtiene lista de pagos por documento y transacción
-        /// </summary>
-        /// <param name="loadOptions">Opciones de carga</param>
-        /// <param name="codigo_transaccion">ID de la transacción</param>
-        /// <param name="documento">ID del documento</param>
-        /// <returns></returns>
-        public LoadResult ConsultarPagosPos(DataSourceLoadOptions loadOptions, string codigo_transaccion, int documento)
-        {
-            try
-            {
-                LoadResult resultado = new LoadResult();
-                context.Configuration.LazyLoadingEnabled = false;
-                try
-                {
-                    //resultado = DataSourceLoader.Load(context.TblPresentacion, loadOptions);
-                    resultado = DataSourceLoader.Load(context.TblDocumentosPago.Where(x => x.IntTransaccion.Equals(codigo_transaccion) && x.IntDocumento == documento), loadOptions);
+		/// <summary>
+		/// Obtiene lista de pagos por documento y transacción
+		/// </summary>
+		/// <param name="loadOptions">Opciones de carga</param>
+		/// <param name="codigo_transaccion">ID de la transacción</param>
+		/// <param name="documento">ID del documento</param>
+		/// <returns></returns>
+		public LoadResult ConsultarPagosPos(DataSourceLoadOptions loadOptions, string codigo_transaccion, int documento)
+		{
+			try
+			{
+				LoadResult resultado = new LoadResult();
+				context.Configuration.LazyLoadingEnabled = false;
+				try
+				{
+					//resultado = DataSourceLoader.Load(context.TblPresentacion, loadOptions);
+					resultado = DataSourceLoader.Load(context.TblDocumentosPago.Where(x => x.IntTransaccion.Equals(codigo_transaccion) && x.IntDocumento == documento), loadOptions);
 
-                    return resultado;
-                }
-                catch (Exception e)
-                {
-                    throw new ApplicationException(e.Message, e.InnerException);
-                }
-            }
-            catch (Exception e)
-            {
-                throw new ApplicationException(e.Message, e.InnerException);
-            }
-        }
+					return resultado;
+				}
+				catch (Exception e)
+				{
+					throw new ApplicationException(e.Message, e.InnerException);
+				}
+			}
+			catch (Exception e)
+			{
+				throw new ApplicationException(e.Message, e.InnerException);
+			}
+		}
 
-        /// <summary>
-        /// Obtiene pagos por ID de seguridad
-        /// </summary>
-        /// <param name="id_seguridad">ID de seguridad</param>
-        /// <returns>Objeto con datos del pago</returns>
-        public TblDocumentosPago ConsultarPorCodigo(Guid id_seguridad)
-        {
-            var datos = (from item in context.TblDocumentosPago
-                         where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
-                               && item.IdSeguridad == id_seguridad
-                         select item).FirstOrDefault();
+		/// <summary>
+		/// Obtiene pagos por ID de seguridad
+		/// </summary>
+		/// <param name="id_seguridad">ID de seguridad</param>
+		/// <returns>Objeto con datos del pago</returns>
+		public TblDocumentosPago ConsultarPorCodigo(Guid id_seguridad)
+		{
+			var datos = (from item in context.TblDocumentosPago
+						 where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+							   && item.IdSeguridad == id_seguridad
+						 select item).FirstOrDefault();
 
-            return datos;
-        }
+			return datos;
+		}
 
-        /// <summary>
-        /// Obtiene lista de pagos por documento y transacción
-        /// </summary>
-        /// <param name="codigo_transaccion">Transacción</param>
-        /// <param name="documento">Documento</param>
-        /// <returns></returns>
-        public int ConsultarDocPagoConsecutivo(string codigo_transaccion, int documento)
-        {
+		/// <summary>
+		/// Obtiene lista de pagos por documento y transacción
+		/// </summary>
+		/// <param name="codigo_transaccion">Transacción</param>
+		/// <param name="documento">Documento</param>
+		/// <returns></returns>
+		public int ConsultarDocPagoConsecutivo(string codigo_transaccion, int documento)
+		{
 
-            var datos = (from item in context.TblDocumentosPago
-                         where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
-                              && item.IntTransaccion.Equals(codigo_transaccion)
-                              && item.IntDocumento == documento
-                         select item).OrderByDescending(x => x.IdRegistro).Take(1).FirstOrDefault();
+			var datos = (from item in context.TblDocumentosPago
+						 where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+							  && item.IntTransaccion.Equals(codigo_transaccion)
+							  && item.IntDocumento == documento
+						 select item).OrderByDescending(x => x.IdRegistro).Take(1).FirstOrDefault();
 
-            if (datos != null)
-            {
-                return datos.IdRegistro;
-            }
-            else
-            {
-                return 0;
-            }
+			if (datos != null)
+			{
+				return datos.IdRegistro;
+			}
+			else
+			{
+				return 0;
+			}
 
-        }
-        #endregion Consultar
+		}
+		#endregion Consultar
 
-        #region Actualizar
-        public TblDocumentosPago Actualizar(TblDocumentosPago objeto)
+		#region Actualizar
+		public TblDocumentosPago Actualizar(TblDocumentosPago objeto)
 		{
 
 			TblDocumentosPago objeto_bd = null;
@@ -294,11 +294,11 @@ namespace HGICtrlAdministrativo.Movimientos
 
 				}
 			}
-			catch (ExcepcionHgi e)
+			catch (Exception e)
 			{
 				string mensaje_adicional = string.Empty;
 
-				if (string.IsNullOrEmpty(e.Excepcion.Message))
+				/*if (string.IsNullOrEmpty(e.Excepcion.Message))
 				{
 					if (objeto != null)
 						mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", objeto.IntTransaccion, objeto.IntDocumento);
@@ -308,23 +308,25 @@ namespace HGICtrlAdministrativo.Movimientos
 				else
 				{
 					mensaje_adicional = e.Excepcion.Message;
-				}
+				}*/
 
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+				mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", objeto.IntTransaccion, objeto.IntDocumento);
+				Cl_RegistroLog.Guardar(string.Format("{0}-{1}", objeto.IntTransaccion, objeto.IntDocumento), "documentos", e.Message, e.InnerException.Message);
+				throw new ApplicationException(string.Format("{0} {1}", mensaje_adicional, e.Message), e.InnerException);
 			}
 
 			return objeto_bd;
 
 		}
-        #endregion Actualizar
+		#endregion Actualizar
 
-        #region Eliminar
-        /// <summary>
-        /// Eliminar
-        /// </summary>
-        /// <param name="objeto">datos del objeto</param>
-        /// <returns>objeto</returns>
-        public void Eliminar(TblDocumentosPago objeto)
+		#region Eliminar
+		/// <summary>
+		/// Eliminar
+		/// </summary>
+		/// <param name="objeto">datos del objeto</param>
+		/// <returns>objeto</returns>
+		public void Eliminar(TblDocumentosPago objeto)
 		{
 			try
 			{
@@ -353,11 +355,11 @@ namespace HGICtrlAdministrativo.Movimientos
 				}
 
 			}
-			catch (ExcepcionHgi e)
+			catch (Exception e)
 			{
 				string mensaje_adicional = string.Empty;
 
-				if (string.IsNullOrEmpty(e.Excepcion.Message))
+				/*if (string.IsNullOrEmpty(e.Excepcion.Message))
 				{
 					if (objeto != null)
 						mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", objeto.IntTransaccion, objeto.IntDocumento);
@@ -367,39 +369,43 @@ namespace HGICtrlAdministrativo.Movimientos
 				else
 				{
 					mensaje_adicional = e.Excepcion.Message;
-				}
+				}*/
 
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+				if (objeto != null)
+					mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", objeto.IntTransaccion, objeto.IntDocumento);
+
+				Cl_RegistroLog.Guardar(string.Format("{0}-{1}", objeto.IntTransaccion, objeto.IntDocumento), "documentos", e.Message, e.InnerException.Message);
+				throw new ApplicationException(string.Format("{0} {1}", mensaje_adicional, e.Message), e.InnerException);
 			}
 		}
 
-        /// <summary>
-        /// Elimina pagos del documento por medio del ID de seguridad
-        /// </summary>
-        /// <param name="IdSeguridad">ID de seguridad del pago a eliminar</param>
-        /// <returns>Objeto con datos del pago eliminado</returns>
-        public TblDocumentosPago Eliminar(Guid IdSeguridad)
-        {
-            TblDocumentosPago objeto_retorno = null;
+		/// <summary>
+		/// Elimina pagos del documento por medio del ID de seguridad
+		/// </summary>
+		/// <param name="IdSeguridad">ID de seguridad del pago a eliminar</param>
+		/// <returns>Objeto con datos del pago eliminado</returns>
+		public TblDocumentosPago Eliminar(Guid IdSeguridad)
+		{
+			TblDocumentosPago objeto_retorno = null;
 
-            try
-            {
-                // Consultar pago
-                objeto_retorno = ConsultarPorCodigo(IdSeguridad);
+			try
+			{
+				// Consultar pago
+				objeto_retorno = ConsultarPorCodigo(IdSeguridad);
 
-                if (objeto_retorno == null)
-                    throw new ApplicationException("No se encontraron datos.");
+				if (objeto_retorno == null)
+					throw new ApplicationException("No se encontraron datos.");
 
-                // Eliminar pago
-                this.Delete(objeto_retorno);
-            }
-            catch (Exception e)
-            {
-                throw new ApplicationException(e.Message, e.InnerException);
-            }
+				// Eliminar pago
+				this.Delete(objeto_retorno);
+			}
+			catch (Exception e)
+			{
+				throw new ApplicationException(e.Message, e.InnerException);
+			}
 
-            return objeto_retorno;
-        }
-        #endregion Eliminar
-    }
+			return objeto_retorno;
+		}
+		#endregion Eliminar
+	}
 }

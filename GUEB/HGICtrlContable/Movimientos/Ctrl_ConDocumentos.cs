@@ -161,7 +161,7 @@ namespace HGICtrlContable.Movimientos
 			{
 				string mensaje_adicional = string.Empty;
 
-				if (string.IsNullOrEmpty(e.Message))
+				/*if (string.IsNullOrEmpty(e.Message))
 				{
 					if (objeto != null)
 						mensaje_adicional = string.Format("Comprobante '{0}' - Documento '{1}'", objeto.StrComprobante, objeto.IntDocumento);
@@ -171,9 +171,12 @@ namespace HGICtrlContable.Movimientos
 				else
 				{
 					mensaje_adicional = e.Message;
-				}
+				}*/
+				if (objeto != null)
+					mensaje_adicional = string.Format("Comprobante '{0}' - Documento '{1}'", objeto.StrComprobante, objeto.IntDocumento);
 
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+				Cl_RegistroLog.Guardar(string.Format("{0}-{1}", objeto.StrComprobante, objeto.IntDocumento), "documentos", e.Message, e.InnerException.Message);
+				throw new ApplicationException(string.Format("{0} {1}", mensaje_adicional, e.Message), e.InnerException);
 			}
 
 			return objeto_retorno;
@@ -211,7 +214,7 @@ namespace HGICtrlContable.Movimientos
 			{
 				string mensaje_adicional = string.Empty;
 
-				if (string.IsNullOrEmpty(e.Message))
+				/*if (string.IsNullOrEmpty(e.Message))
 				{
 					if (objeto != null)
 						mensaje_adicional = string.Format("Comprobante '{0}' - Documento '{1}'", objeto.StrComprobante, objeto.IntDocumento);
@@ -221,9 +224,13 @@ namespace HGICtrlContable.Movimientos
 				else
 				{
 					mensaje_adicional = e.Message;
-				}
+				}*/
 
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+				if (objeto != null)
+					mensaje_adicional = string.Format("Comprobante '{0}' - Documento '{1}'", objeto.StrComprobante, objeto.IntDocumento);
+
+				Cl_RegistroLog.Guardar(string.Format("{0}-{1}", objeto.StrComprobante, objeto.IntDocumento), "documentos", e.Message, e.InnerException.Message);
+				throw new ApplicationException(string.Format("{0} {1}", mensaje_adicional, e.Message), e.InnerException);
 			}
 
 			return objeto;
@@ -326,7 +333,7 @@ namespace HGICtrlContable.Movimientos
 			{
 				string mensaje_adicional = string.Empty;
 
-				if (string.IsNullOrEmpty(e.Message))
+				/*if (string.IsNullOrEmpty(e.Message))
 				{
 					if (objeto != null)
 						mensaje_adicional = string.Format("Comprobante '{0}' - Documento '{1}'", objeto.StrComprobante, objeto.IntDocumento);
@@ -336,9 +343,12 @@ namespace HGICtrlContable.Movimientos
 				else
 				{
 					mensaje_adicional = e.Message;
-				}
+				}*/
+				if (objeto != null)
+					mensaje_adicional = string.Format("Comprobante '{0}' - Documento '{1}'", objeto.StrComprobante, objeto.IntDocumento);
 
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+				Cl_RegistroLog.Guardar(string.Format("{0}-{1}", objeto.StrComprobante, objeto.IntDocumento), "documentos", e.Message, e.InnerException.Message);
+				throw new ApplicationException(string.Format("{0} {1}", mensaje_adicional, e.Message), e.InnerException);
 			}
 
 
@@ -367,7 +377,7 @@ namespace HGICtrlContable.Movimientos
 			{
 				string mensaje_adicional = string.Empty;
 
-				if (string.IsNullOrEmpty(e.Message))
+				/*if (string.IsNullOrEmpty(e.Message))
 				{
 					if (objeto != null)
 						mensaje_adicional = string.Format("Comprobante '{0}' - Documento '{1}'", objeto.StrComprobante, objeto.IntDocumento);
@@ -377,9 +387,13 @@ namespace HGICtrlContable.Movimientos
 				else
 				{
 					mensaje_adicional = e.Message;
-				}
+				}*/
 
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+				if (objeto != null)
+					mensaje_adicional = string.Format("Comprobante '{0}' - Documento '{1}'", objeto.StrComprobante, objeto.IntDocumento);
+
+				Cl_RegistroLog.Guardar(string.Format("{0}-{1}", objeto.StrComprobante, objeto.IntDocumento), "documentos", e.Message, e.InnerException.Message);
+				throw new ApplicationException(string.Format("{0} {1}", mensaje_adicional, e.Message), e.InnerException);
 			}
 
 		}

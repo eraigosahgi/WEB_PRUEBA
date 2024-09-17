@@ -46,11 +46,11 @@ namespace HGICtrlGeneral.Configuracion
 				this.Edit(objeto_bd);
 
 			}
-			catch (ExcepcionHgi e)
+			catch (Exception e)
 			{
 				string mensaje_adicional = string.Empty;
 
-				if (string.IsNullOrEmpty(e.Excepcion.Message))
+				/*if (string.IsNullOrEmpty(e.Excepcion.Message))
 				{
 					if (objeto != null)
 						mensaje_adicional = string.Format("Parametro Comprobante '{0}'", objeto.StrDescripcion);
@@ -60,9 +60,12 @@ namespace HGICtrlGeneral.Configuracion
 				else
 				{
 					mensaje_adicional = e.Excepcion.Message;
-				}
+				}*/
+				if (objeto != null)
+					mensaje_adicional = string.Format("Parametro Comprobante '{0}'", objeto.StrDescripcion);
 
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+				Cl_RegistroLog.Guardar(string.Format("{0}", objeto.StrIdComprobante), "Parametro Comprobante", e.Message, e.InnerException.Message);
+				throw new ApplicationException(string.Format("{0} {1}", mensaje_adicional, e.Message), e.InnerException);
 			}
 
 			//TblComprobantes objeto_bd2 = ConsultarPorCodigo(objeto_bd.IntTransaccion, objeto_bd.IntDocumento);
@@ -114,7 +117,7 @@ namespace HGICtrlGeneral.Configuracion
 					if (objeto != null)
 						mensaje_adicional = string.Format("Código '{0}'", objeto.StrIdComprobante);
 
-					ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+					throw new ApplicationException(string.Format("{0} {1}", mensaje_adicional, e.Message), e.InnerException);
 				}
 			}
 
@@ -149,7 +152,7 @@ namespace HGICtrlGeneral.Configuracion
 				if (objeto_retorno != null)
 					mensaje_adicional = string.Format("Código '{0}'", objeto_retorno.StrIdComprobante);
 
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_ELIMINAR, mensaje_adicional);
+				throw new ApplicationException(string.Format("{0} {1}", mensaje_adicional, e.Message), e.InnerException);
 			}
 
 			return objeto_retorno;
@@ -290,7 +293,7 @@ namespace HGICtrlGeneral.Configuracion
 
 				Cl_RegistroLog.Guardar(objeto.StrIdComprobante, "Comprobantes", e.Message, e.InnerException.Message);
 
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+				throw new ApplicationException(string.Format("{0} {1}", mensaje_adicional, e.Message), e.InnerException);
 			}
 
 			return objeto;

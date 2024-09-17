@@ -61,11 +61,11 @@ namespace HGICtrlAdministrativo.Movimientos
 				}
 
 			}
-			catch (ExcepcionHgi e)
+			catch (Exception e)
 			{
 				string mensaje_adicional = string.Empty;
 
-				if (string.IsNullOrEmpty(e.Excepcion.Message))
+				/*if (string.IsNullOrEmpty(e.Excepcion.Message))
 				{
 					if (objeto != null)
 						mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", objeto.IntTransaccion, objeto.IntDocumento);
@@ -73,9 +73,9 @@ namespace HGICtrlAdministrativo.Movimientos
 				else
 				{
 					mensaje_adicional = e.Excepcion.Message;
-				}
-
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+				}*/
+				mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", objeto.IntTransaccion, objeto.IntDocumento);
+				throw new ApplicationException(string.Format("{0} {1}", mensaje_adicional, e.Message), e.InnerException);
 			}
 
 			return objeto_retorno;
@@ -121,7 +121,7 @@ namespace HGICtrlAdministrativo.Movimientos
 				if (objeto != null)
 					mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", objeto.IntTransaccion, objeto.IntDocumento);
 
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+				throw new ApplicationException(string.Format("{0} {1}", mensaje_adicional, e.Message), e.InnerException);
 			}
 
 			return objeto;
@@ -169,7 +169,7 @@ namespace HGICtrlAdministrativo.Movimientos
 				if (objeto != null)
 					mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", objeto.IntTransaccion, objeto.IntDocumento);
 
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+				throw new ApplicationException(string.Format("{0} {1}", mensaje_adicional, e.Message), e.InnerException);
 			}
 
 			return objeto_bd;
@@ -227,7 +227,7 @@ namespace HGICtrlAdministrativo.Movimientos
 				//if (objeto != null)
 				//	mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", objeto.IntTransaccion, objeto.IntDocumento);
 
-				if (string.IsNullOrEmpty(e.Excepcion.Message))
+				/*if (string.IsNullOrEmpty(e.Excepcion.Message))
 				{
 					if (objeto != null)
 						mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", objeto.IntTransaccion, objeto.IntDocumento);
@@ -235,10 +235,10 @@ namespace HGICtrlAdministrativo.Movimientos
 				else
 				{
 					mensaje_adicional = e.Excepcion.Message;
-				}
+				}*/
 
-
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+				mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", objeto.IntTransaccion, objeto.IntDocumento);
+				throw new ApplicationException(string.Format("{0} {1}", mensaje_adicional, e.Message), e.InnerException);
 			}
 
 			return documento;
@@ -279,7 +279,8 @@ namespace HGICtrlAdministrativo.Movimientos
 					mensaje_adicional = e.Excepcion.Message;
 				}
 
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+				mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", objeto.IntTransaccion, objeto.IntDocumento);
+				throw new ApplicationException(string.Format("{0} {1}", mensaje_adicional, e.Message), e.InnerException);
 			}
 
 			return objeto_retorno;
@@ -534,7 +535,7 @@ namespace HGICtrlAdministrativo.Movimientos
 				if (objeto != null)
 					mensaje_adicional = string.Format("Transaccion '{0}' - Documento '{1}'", objeto.IntTransaccion, objeto.IntDocumento);
 
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+				throw new ApplicationException(string.Format("{0} {1}", mensaje_adicional, e.Message), e.InnerException);
 			}
 
 			return objeto;

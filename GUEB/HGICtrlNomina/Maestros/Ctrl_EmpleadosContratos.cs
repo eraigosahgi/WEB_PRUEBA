@@ -90,8 +90,8 @@ namespace HGICtrlNomina.Maestros
                 if (objeto != null)
                     mensaje_adicional = string.Format("Código '{0}'", objeto.IntContrato);
 
-                ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
-            }
+				throw new ApplicationException(string.Format("{0} {1}", mensaje_adicional, e.Message), e.InnerException);
+			}
 
             return objeto;
         }
@@ -140,8 +140,8 @@ namespace HGICtrlNomina.Maestros
                 if (objeto != null)
                     mensaje_adicional = string.Format("Código '{0}'", objeto.IntContrato);
 
-                ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
-            }
+				throw new ApplicationException(string.Format("{0} {1}", mensaje_adicional, e.Message), e.InnerException);
+			}
 
             return objeto_retorno;
         }
@@ -175,8 +175,8 @@ namespace HGICtrlNomina.Maestros
                 if (objeto != null)
                     mensaje_adicional = string.Format("Codigo '{0}''{1}'", objeto.IntContrato, objeto.StrEmpleado);
 
-                ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
-            }
+				throw new ApplicationException(string.Format("{0} {1}", mensaje_adicional, e.Message), e.InnerException);
+			}
 
             return objeto_retorno;
         }
@@ -226,8 +226,8 @@ namespace HGICtrlNomina.Maestros
                 if (objeto != null)
                     mensaje_adicional = string.Format("Código '{0}'", objeto.IntContrato);
 
-                ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
-            }
+				throw new ApplicationException(string.Format("{0} {1}", mensaje_adicional, e.Message), e.InnerException);
+			}
 
             return objeto;
 

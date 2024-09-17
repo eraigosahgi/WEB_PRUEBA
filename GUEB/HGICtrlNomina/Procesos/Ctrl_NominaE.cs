@@ -50,13 +50,13 @@ namespace HGICtrlNomina.Procesos
 
 				nominaE.ValidaConceptosNull(obj_variables_globales);
 			}
-			catch (ExcepcionHgi e)
+			catch (Exception e)
 			{
-				string mensaje_adicional = string.Format("No es posible la generación de la nómina electrónica del periodo. Detalle: {0}", e.Excepcion.Message);
+				string mensaje_adicional = string.Format("No es posible la generación de la nómina electrónica del periodo. Detalle: {0}", e.Message);
 
-				Cl_RegistroLog.Guardar(string.Format("{0}-{1}", autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo), "NominaE", e.MensajeAdicional, e.Excepcion.Message);
+				Cl_RegistroLog.Guardar(string.Format("{0}-{1}", autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo), "Nomina", e.Message, mensaje_adicional);
 
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+				throw new ApplicationException(mensaje_adicional, e.InnerException);
 			}
 
 		}
@@ -90,13 +90,11 @@ namespace HGICtrlNomina.Procesos
 
 				Query_Sql = nominaE.ConsultaDataTablePendientes(ref obj_variables_globales);
 			}
-			catch (ExcepcionHgi e)
+			catch (Exception e)
 			{
-				string mensaje_adicional = string.Format("No es posible la consulta de los documentos pendientes para nómina electrónica del periodo. Detalle: {0}", e.Excepcion.Message);
-
-				Cl_RegistroLog.Guardar(string.Format("{0}-{1}", autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo), "NominaE", e.MensajeAdicional, e.Excepcion.Message);
-
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+				string mensaje_adicional = string.Format("No es posible la consulta de los documentos pendientes para nómina electrónica del periodo. Detalle: {0}", e.Message);
+				Cl_RegistroLog.Guardar(string.Format("{0}-{1}", autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo), "NominaE", e.Message, mensaje_adicional);
+				throw new ApplicationException(mensaje_adicional, e.InnerException);
 			}
 
 			return Query_Sql;
@@ -132,13 +130,11 @@ namespace HGICtrlNomina.Procesos
 
 				Query_Sql = nominaE.QueryDataTablePendientes(ref obj_variables_globales);
 			}
-			catch (ExcepcionHgi e)
+			catch (Exception e)
 			{
-				string mensaje_adicional = string.Format("No es posible la consulta de los documentos pendientes para nómina electrónica del periodo. Detalle: {0}", e.Excepcion.Message);
-
-				Cl_RegistroLog.Guardar(string.Format("{0}-{1}", autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo), "NominaE", e.MensajeAdicional, e.Excepcion.Message);
-
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+				string mensaje_adicional = string.Format("No es posible la consulta de los documentos pendientes para nómina electrónica del periodo. Detalle: {0}", e.Message);
+				Cl_RegistroLog.Guardar(string.Format("{0}-{1}", autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo), "NominaE", e.Message, mensaje_adicional);
+				throw new ApplicationException(mensaje_adicional, e.InnerException);
 			}
 
 			return Query_Sql;
@@ -178,11 +174,9 @@ namespace HGICtrlNomina.Procesos
 			}
 			catch (ExcepcionHgi e)
 			{
-				string mensaje_adicional = string.Format("No es posible la consulta de los documentos enviados de la nómina electrónica del periodo. Detalle: {0}", e.Excepcion.Message);
-
-				Cl_RegistroLog.Guardar(string.Format("{0}-{1}", autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo), "NominaE", e.MensajeAdicional, e.Excepcion.Message);
-
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+				string mensaje_adicional = string.Format("No es posible la consulta de los documentos enviados de la nómina electrónica del periodo. Detalle: {0}", e.Message);
+				Cl_RegistroLog.Guardar(string.Format("{0}-{1}", autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo), "NominaE", e.Message, mensaje_adicional);
+				throw new ApplicationException(mensaje_adicional, e.InnerException);
 			}
 
 			return Query_Sql;
@@ -225,13 +219,11 @@ namespace HGICtrlNomina.Procesos
 
 				nominaE.Enviar(datos_deleccionados, tipo_doc, IdsetDian, ambiente, ref obj_variables_globales);
 			}
-			catch (ExcepcionHgi e)
+			catch (Exception e)
 			{
-				string mensaje_adicional = string.Format("No es posible el envio de la nómina electrónica del periodo. Detalle: {0}", e.Excepcion.Message);
-
-				Cl_RegistroLog.Guardar(string.Format("{0}-{1}", autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo), "NominaE", e.MensajeAdicional, e.Excepcion.Message);
-
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+				string mensaje_adicional = string.Format("No es posible el envio de la nómina electrónica del periodo. Detalle: {0}", e.Message);
+				Cl_RegistroLog.Guardar(string.Format("{0}-{1}", autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo), "NominaE", e.Message, mensaje_adicional);
+				throw new ApplicationException(mensaje_adicional, e.InnerException);
 			}
 		}
 
@@ -264,13 +256,12 @@ namespace HGICtrlNomina.Procesos
 
 				Query_Sql = nominaE.ActualizarAjuste(datos_deleccionados, ref obj_variables_globales);
 			}
-			catch (ExcepcionHgi e)
+			catch (Exception e)
 			{
-				string mensaje_adicional = string.Format("No es posible la consulta de los documentos enviados de la nómina electrónica del periodo. Detalle: {0}", e.Excepcion.Message);
+				string mensaje_adicional = string.Format("No es posible la consulta de los documentos enviados de la nómina electrónica del periodo. Detalle: {0}", e.Message);
+				Cl_RegistroLog.Guardar(string.Format("{0}-{1}", autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo), "NominaE", e.Message, mensaje_adicional);
+				throw new ApplicationException(mensaje_adicional, e.InnerException);
 
-				Cl_RegistroLog.Guardar(string.Format("{0}-{1}", autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo), "NominaE", e.MensajeAdicional, e.Excepcion.Message);
-
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
 			}
 
 			return Query_Sql;

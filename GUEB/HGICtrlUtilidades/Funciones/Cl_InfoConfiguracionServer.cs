@@ -94,13 +94,32 @@ namespace HGICtrlUtilidades
 			return info;
 		}
 
+
+		private static readonly object _lock = new object();
+
+		public static string ObtenerAppSettings(string parametro_nombre)
+		{
+			try
+			{
+				lock (_lock)
+				{
+					return ConfigurationManager.AppSettings[parametro_nombre];
+				}
+			}
+			catch (Exception excepcion)
+			{
+				Utilitario.Almacenar("Error ObtenerAppSettings: " + excepcion.Message, parametro_nombre);
+				throw new ApplicationException(string.Format("Error al obtener el parámetro '{0}' - {1}", parametro_nombre, excepcion.Message), excepcion.InnerException);
+			}			
+		}
+
 		/// <summary>
 		/// Obtiene el valor del archivo de configuración en AppSettings
 		/// ConfigurationManager.AppSettings["ParametroNombre"].ToString();
 		/// </summary>
 		/// <param name="parametro_nombre">nombre del parámetro</param>
 		/// <returns>calor del parámetro indicado</returns>
-		public static string ObtenerAppSettings(string parametro_nombre)
+		public static string ObtenerAppSettings2(string parametro_nombre)
 		{
 			string parametro_valor = string.Empty;
 

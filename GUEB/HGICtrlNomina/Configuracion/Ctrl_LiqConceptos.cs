@@ -37,7 +37,7 @@ namespace HGICtrlNomina.Configuracion
 				if (objeto != null)
 					mensaje_adicional = string.Format("Código '{0}' - '{1}'", objeto.StrConceptoPPal, objeto.StrConceptoLiq);
 
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_AGREGAR, mensaje_adicional);
+				throw new ApplicationException(string.Format("{0} {1}", mensaje_adicional, e.Message), e.InnerException);
 			}
 
 			return objeto_retorno;
@@ -101,7 +101,7 @@ namespace HGICtrlNomina.Configuracion
 					if (lista_liq_conceptos != null)
 						mensaje_adicional = string.Format("Código '{0}'", codigo_concepto_ppal);
 
-					ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+					throw new ApplicationException(string.Format("{0} {1}", mensaje_adicional, e.Message), e.InnerException);
 				}
 			}
 
@@ -131,7 +131,7 @@ namespace HGICtrlNomina.Configuracion
 				if (objeto != null)
 					mensaje_adicional = string.Format("Código '{0}' - '{1}'", objeto.StrConceptoPPal, objeto.StrConceptoLiq);
 
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_ELIMINAR, mensaje_adicional);
+				throw new ApplicationException(string.Format("{0} {1}", mensaje_adicional, e.Message), e.InnerException);
 			}
 
 			return objeto_retorno;

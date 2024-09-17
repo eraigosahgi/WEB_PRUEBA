@@ -38,8 +38,8 @@ namespace HGICtrlGeneral.Correos
 			}
 			catch (Exception e)
 			{
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_NO_CONTROLADO, "Error al obtener los parámetros del correo (TblParametrosCorreo).");
-				throw excepcion;
+				string mensaje_adicional = "Error al obtener los parámetros del correo (TblParametrosCorreo).";
+				throw new ApplicationException(string.Format("{0} {1}", mensaje_adicional, e.Message), e.InnerException);
 			}
 		}
 
@@ -82,8 +82,7 @@ namespace HGICtrlGeneral.Correos
 			}
 			catch (Exception e)
 			{
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_NO_CONTROLADO, e.Message);
-				throw excepcion;
+				throw new ApplicationException(e.Message, e.InnerException);
 			}
 		}
 
@@ -103,8 +102,8 @@ namespace HGICtrlGeneral.Correos
 		{
 			try
 			{
-               
-                string id_aplicacion_cloud = "";
+
+				string id_aplicacion_cloud = "";
 
 				try
 				{
@@ -113,18 +112,18 @@ namespace HGICtrlGeneral.Correos
 				catch (Exception e)
 				{
 					string mensaje_adicional = "Error al obtener la configuración: 'AplicacionPlataformaServicios'";
-					ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EN_SERVIDOR, mensaje_adicional);
+					throw new ApplicationException(string.Format("{0} {1}", mensaje_adicional, e.Message), e.InnerException);
 				}
 
-               
-                //Valida el correo origen
-                //Valida que el correo no este en la lista de bloqueados
 
-                //Obtener parametros de correo
-                Ctrl_Empresas ctrl_empresas = new Ctrl_Empresas(autenticacion);
+				//Valida el correo origen
+				//Valida que el correo no este en la lista de bloqueados
+
+				//Obtener parametros de correo
+				Ctrl_Empresas ctrl_empresas = new Ctrl_Empresas(autenticacion);
 				TblEmpresas datos_empresa = ctrl_empresas.Consultar(codigo_empresa);
-               
-                if (datos_empresa == null)
+
+				if (datos_empresa == null)
 					throw new ApplicationException("No se encontraron los datos de la empresa.");
 
 				TblParametrosCorreo parametros_correo = Consultar(datos_empresa.IntIdEmpresa, "*");
@@ -210,7 +209,7 @@ namespace HGICtrlGeneral.Correos
 					catch (Exception e)
 					{
 						string mensaje_adicional = "Error al obtener la configuración: 'SerialPlataformaServicios'";
-						ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EN_SERVIDOR, mensaje_adicional);
+						throw new ApplicationException(string.Format("{0} {1}", mensaje_adicional, e.Message), e.InnerException);
 					}
 
 					lista_destinatarios.Add(remitente_mail);
@@ -223,10 +222,10 @@ namespace HGICtrlGeneral.Correos
 			}
 			catch (Exception e)
 			{
-                Utilitario.Almacenar("Paso 18", "900802574");
-                Utilitario.Almacenar(e.Message, "900802574");
-                ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EN_SERVIDOR, "Error al enviar el correo electrónico.");
-				throw excepcion;
+				Utilitario.Almacenar("Paso 18", "900802574");
+				Utilitario.Almacenar(e.Message, "900802574");
+				string mensaje_adicional = "Error al enviar el correo electrónico.";
+				throw new ApplicationException(string.Format("{0} {1}", mensaje_adicional, e.Message), e.InnerException);
 			}
 		}
 
@@ -295,8 +294,7 @@ namespace HGICtrlGeneral.Correos
 			}
 			catch (Exception e)
 			{
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EN_SERVIDOR, "Error en el envío de correo");
-				throw excepcion;
+				throw new ApplicationException(e.Message, e.InnerException);
 			}
 		}
 
@@ -340,8 +338,7 @@ namespace HGICtrlGeneral.Correos
 			}
 			catch (Exception e)
 			{
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EN_SERVIDOR, "Error al enviar el correo electrónico.");
-				throw excepcion;
+				throw new ApplicationException(e.Message, e.InnerException);
 			}
 
 		}

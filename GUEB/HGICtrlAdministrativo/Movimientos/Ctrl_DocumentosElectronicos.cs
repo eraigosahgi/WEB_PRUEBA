@@ -41,16 +41,16 @@ namespace HGICtrlAdministrativo.Movimientos
 
 
 			}
-			catch (ExcepcionHgi e)
+			catch (Exception e)
 			{
 				try
 				{
-					Cl_RegistroLog.Guardar(string.Format(list_id_documento.FirstOrDefault().ToString()), "documentos", e.MensajeAdicional, e.MensajeResultado);
+					Cl_RegistroLog.Guardar(string.Format(list_id_documento.FirstOrDefault().ToString()), "documentos", e.Message, "");
 				}
 				catch (Exception)
 				{ }
 
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, e.MensajeAdicional);
+				throw new ApplicationException(e.Message, e.InnerException);
 			}
 
 			return objeto_retorno;
@@ -85,7 +85,7 @@ namespace HGICtrlAdministrativo.Movimientos
 
 				Cl_RegistroLog.Guardar(string.Format("{0}-{1}", objeto.IntTransaccion, objeto.IntDocumento), "documentos", e.Message, e.InnerException.Message);
 
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+				throw new ApplicationException(string.Format("{0} {1}", mensaje_adicional, e.Message), e.InnerException);
 			}
 
 			return objeto_retorno;
@@ -122,7 +122,7 @@ namespace HGICtrlAdministrativo.Movimientos
 
 				Cl_RegistroLog.Guardar(string.Format("{0}-{1}", documento.IntTransaccion, documento.IntDocumento), "documentos", e.Message, e.InnerException.Message);
 
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+				throw new ApplicationException(string.Format("{0} {1}", mensaje_adicional, e.Message), e.InnerException);
 			}
 
 			return objeto;
@@ -359,11 +359,7 @@ namespace HGICtrlAdministrativo.Movimientos
 					mensaje_adicional = e.Message;
 				}
 
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
-
-				throw excepcion;
-
-
+				throw new ApplicationException(string.Format("{0} {1}", mensaje_adicional, e.Message), e.InnerException);
 			}
 		}
 
@@ -540,7 +536,7 @@ namespace HGICtrlAdministrativo.Movimientos
 					Cl_RegistroLog.Guardar(idtransaccion, "documentos_electronicos", e.Message, e.Message);
 				}
 
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+				throw new ApplicationException(e.Message, e.InnerException);
 			}
 
 			return objeto_retorno;
