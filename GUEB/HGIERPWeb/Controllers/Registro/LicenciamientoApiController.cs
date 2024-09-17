@@ -46,7 +46,7 @@ namespace HGIERPWeb.Controllers.Registro
                 Cl_ValidacionesLicencia ctl_licencia = new Cl_ValidacionesLicencia();
 
                 //Se valida para que siempre elimine el archivo ya que estamos teniendo inconveniente con la renovacion de los contratos
-                RespuestaLicenciaHappgi respuesta_licencia = ctl_licencia.ProcesarLicenciaHappgi(objeto_peticion, datos_licencia, ruta_plataforma_servicios, ruta_fisica, eliminar_archivo);
+                RespuestaLicenciaHappgi respuesta_licencia = ctl_licencia.ProcesarLicenciaHappgi(objeto_peticion, datos_licencia, ruta_plataforma_servicios, ruta_fisica, false);
 
                 if (DateTime.Now > respuesta_licencia.FechaVencimientoGracia && respuesta_licencia.Notificacion.Codigo == NotificacionCodigo.OK)
                 {
