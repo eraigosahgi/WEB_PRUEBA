@@ -97,7 +97,7 @@ namespace HGICtrlUtilidades
 
 		private static readonly object _lock = new object();
 
-		public static string ObtenerAppSettings(string parametro_nombre)
+		public static string ObtenerAppSettings2(string parametro_nombre)
 		{
 			try
 			{
@@ -119,7 +119,7 @@ namespace HGICtrlUtilidades
 		/// </summary>
 		/// <param name="parametro_nombre">nombre del parámetro</param>
 		/// <returns>calor del parámetro indicado</returns>
-		public static string ObtenerAppSettings2(string parametro_nombre)
+		public static string ObtenerAppSettings(string parametro_nombre)
 		{
 			string parametro_valor = string.Empty;
 
