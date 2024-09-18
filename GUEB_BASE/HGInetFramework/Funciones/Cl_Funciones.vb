@@ -3285,7 +3285,7 @@ Public Class Cl_Funciones
 		Dim Cmd As New Cl_EjecutarSQL()
 		Dim IdAplicativo As Integer = Cl_VariablesGlobales.IdAplicativo
 		If Not IsNothing(obj_variables_globales) Then
-			Cmd.CerrarConexionSQL()
+			Cmd.CerrarConexionSQL(obj_variables_globales)
 			Cmd = New Cl_EjecutarSQL(obj_variables_globales)
 			IdAplicativo = obj_variables_globales.IdAplicativo
 		End If
@@ -6007,19 +6007,19 @@ Public Class Cl_Funciones
 			IdAplicativo = obj_variables_globales.IdAplicativo
 		End If
 
-		Cl_Funciones.PararBarraProgreso()
+		'Cl_Funciones.PararBarraProgreso()
 		If PAplicacion = IdAplicativo And IdAplicativo < 23 Then
-			MsgBox("el periodo " & PPeriodo & " de " & PAno & " Esta Guardado", MsgBoxStyle.Exclamation)
+			MsgBox("El periodo " & PPeriodo & " de " & PAno & " Esta Guardado", MsgBoxStyle.Exclamation)
 		Else
 			Select Case PAplicacion
 				Case 1
-					MsgBox("el periodo Administrativo " & PPeriodo & " de " & PAno & " Esta Guardado", MsgBoxStyle.Exclamation)
+					MsgBox("El periodo Administrativo " & PPeriodo & " de " & PAno & " Esta Guardado", MsgBoxStyle.Exclamation)
 				Case 2
-					MsgBox("el periodo Contable " & PPeriodo & " de " & PAno & " Esta Guardado", MsgBoxStyle.Exclamation)
+					MsgBox("El periodo Contable " & PPeriodo & " de " & PAno & " Esta Guardado", MsgBoxStyle.Exclamation)
 				Case 23
-					Throw New ApplicationException("el periodo Administrativo " & PPeriodo & " de " & PAno & " Esta Guardado")
+					Throw New ApplicationException("El periodo Administrativo " & PPeriodo & " de " & PAno & " Esta Guardado")
 				Case 24
-					Throw New ApplicationException("el periodo Contable " & PPeriodo & " de " & PAno & " Esta Guardado")
+					Throw New ApplicationException("El periodo Contable " & PPeriodo & " de " & PAno & " Esta Guardado")
 				Case Else
 
 
@@ -6081,7 +6081,7 @@ Public Class Cl_Funciones
 	''' </see></remarks>
 	Public Shared Sub DesplegarError(ByRef ControlError As System.Exception, Optional Psql As String = "", Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing)
 		Dim ErrorFinal As String
-		Cl_Funciones.PararBarraProgreso()
+		'Cl_Funciones.PararBarraProgreso()
 		Cl_VariablesGlobales.HayError = True
 		Dim Aplicativo_externo As Boolean = False
 

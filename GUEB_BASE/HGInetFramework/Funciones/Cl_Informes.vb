@@ -3133,7 +3133,8 @@ Public Class Cl_Informes
 				Reporte.CreateDocument()
 				DesplegarFormato(Reporte, destino, Mostrardialogo, Ndoc, False, PTransaccion, Nothing, Formato)
 			Else
-				Cl_FuncionesForms.MensajeAdvertencia("El Documento no tiene datos")
+				'Cl_FuncionesForms.MensajeAdvertencia("El Documento no tiene datos")
+				Throw New ApplicationException("El Documento no tiene datos")
 			End If
 		Catch ex As Exception
 			Throw ex
@@ -3604,7 +3605,7 @@ Public Class Cl_Informes
 			Throw ex
 			'Cl_Funciones.DesplegarError(ex)
 		End Try
-		Cl_Funciones.PararBarraProgreso()
+		'Cl_Funciones.PararBarraProgreso()
 	End Sub
 	''' <summary>
 	''' Muestra el informe segun el destino.

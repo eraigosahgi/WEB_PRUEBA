@@ -864,13 +864,13 @@ Public Class Cl_FuncionesGenerales
 				NroEstacion = obj_variables_globales.NroEstacion
 
 				If Not IsNothing(cmdBanco) Then
-					cmdBanco.CerrarConexionSQL()
+					cmdBanco.CerrarConexionSQL(obj_variables_globales)
 				End If
 
 				cmdBanco = New Cl_EjecutarSQL(obj_variables_globales)
 
 				If Not IsNothing(CmdDetallePago) Then
-					CmdDetallePago.CerrarConexionSQL()
+					CmdDetallePago.CerrarConexionSQL(obj_variables_globales)
 				End If
 				CmdDetallePago = New Cl_EjecutarSQL(obj_variables_globales)
 
@@ -964,17 +964,17 @@ Public Class Cl_FuncionesGenerales
 	''' </summary>
 	''' <returns></returns>
 	''' <remarks></remarks>
-	Public Shared Function GetSqlImprimePago(ByRef PDocPagos As TblDocPagos, ByVal IntFormato As Integer) As String
+	Public Shared Function GetSqlImprimePago(ByRef PDocPagos As TblDocPagos, ByVal IntFormato As Integer, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing) As String
 		Try
 
-			Return Cl_FuncionesFormatos.GetSqlPago(PDocPagos.IntTipoRecibo, PDocPagos.IntRecibo, IntFormato)
+			Return Cl_FuncionesFormatos.GetSqlPago(PDocPagos.IntTipoRecibo, PDocPagos.IntRecibo, IntFormato, obj_variables_globales)
 		Catch ex As Exception
-			Return ""
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 	End Function
-	Public Shared Function GetSqlAnexo(ByVal NumRep As Byte, ByVal PintFormato As Integer, ByVal Transaccion As String, ByVal PDocumento As Long) As String
+	Public Shared Function GetSqlAnexo(ByVal NumRep As Byte, ByVal PintFormato As Integer, ByVal Transaccion As String, ByVal PDocumento As Long, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing) As String
 
-		Return Cl_FuncionesFormatos.GetSqlAnexo(Nothing, NumRep, PintFormato, Transaccion, PDocumento)
+		Return Cl_FuncionesFormatos.GetSqlAnexo(Nothing, NumRep, PintFormato, Transaccion, PDocumento, obj_variables_globales)
 	End Function
 
 	Public Shared Function ValidaFechaDocumento(ByVal Transaccion As String, ByVal Intdocumento As Integer, ByVal Fecha As Date, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing) As String

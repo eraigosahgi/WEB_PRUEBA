@@ -66,8 +66,8 @@ Public Class Cl_FuncionesBD
 		Try
 			Cantidad = Cl_VariablesGlobales.RetornaSql(Strsql, True, obj_variables_globales)
 		Catch ex As Exception
-			Cl_Funciones.DesplegarError(ex)
-			Cantidad = 0
+			Throw New ApplicationException(ex.Message, ex.InnerException)
+			'Cantidad = 0
 		End Try
 		If Cantidad > 0 Then
 			Return True
@@ -146,8 +146,7 @@ Public Class Cl_FuncionesBD
 		Try
 			Return Cl_VariablesGlobales.RetornaSql(Strsql, True, obj_variables_globales)
 		Catch ex As Exception
-			Cl_Funciones.DesplegarError(ex, "", obj_variables_globales)
-			Return 0
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 	End Function
 	Public Shared Function GetFormatoCampoBoolean(ByVal PCodigo As Integer, ByVal Pcampo As String, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing) As Boolean
@@ -157,8 +156,7 @@ Public Class Cl_FuncionesBD
 		Try
 			Return Cl_VariablesGlobales.RetornaSql(Strsql, True, obj_variables_globales)
 		Catch ex As Exception
-			Cl_Funciones.DesplegarError(ex, "", obj_variables_globales)
-			Return False
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 	End Function
 
@@ -171,8 +169,7 @@ Public Class Cl_FuncionesBD
 		Try
 			obj = Cl_VariablesGlobales.RetornaSql(Strsql, True, obj_variables_globales)
 		Catch ex As Exception
-			Cl_Funciones.DesplegarError(ex, "", obj_variables_globales)
-			obj = Nothing
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 		If IsDBNull(obj) Then
 			Return Nothing
@@ -888,12 +885,7 @@ Public Class Cl_FuncionesBD
 		Try
 			Return Cl_VariablesGlobales.RetornaSql(Strsql, True, obj_variables_globales)
 		Catch ex As Exception
-			If IdAplicativo = 10 Or IdAplicativo = 11 Or (IdAplicativo >= 23 And IdAplicativo < 30) Then
-			Else
-				Cl_Funciones.DesplegarError(ex, Strsql)
-			End If
-
-			Return 0
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 	End Function
 
@@ -902,7 +894,7 @@ Public Class Cl_FuncionesBD
 		Dim cmd As New Cl_EjecutarSQL
 		Dim EmpresaActual As Integer = Cl_VariablesGlobales.EmpresaActual
 		If Not IsNothing(obj_variables_globales) Then
-			cmd.CerrarConexionSQL()
+			cmd.CerrarConexionSQL(obj_variables_globales)
 			cmd = New Cl_EjecutarSQL(obj_variables_globales)
 			EmpresaActual = obj_variables_globales.EmpresaActual
 		End If
@@ -912,8 +904,9 @@ Public Class Cl_FuncionesBD
 		Try
 			Return Cl_VariablesGlobales.RetornaSql(Strsql, True, obj_variables_globales)
 		Catch ex As Exception
-			Cl_Funciones.DesplegarError(ex, "", obj_variables_globales)
-			Return 0
+			'Cl_Funciones.DesplegarError(ex, "", obj_variables_globales)
+			'Return 0
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 
 
@@ -935,8 +928,8 @@ Public Class Cl_FuncionesBD
 		Try
 			Return Cl_VariablesGlobales.RetornaSql(Strsql, True, obj_variables_globales)
 		Catch ex As Exception
-			Cl_Funciones.DesplegarError(ex, "", obj_variables_globales)
-			Return ""
+			'Cl_Funciones.DesplegarError(ex, "", obj_variables_globales)
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 
 	End Function
@@ -1125,21 +1118,14 @@ Public Class Cl_FuncionesBD
 			IdAplicativo = obj_variables_globales.IdAplicativo
 		End If
 
-
 		Strsql = "SELECT isnull(" & Pcampo & ",0)" & vbCrLf
 		Strsql += "FROM TblEmpresas" & vbCrLf
 		Strsql += "Where IntIdEmpresa = " & EmpresaActual & vbCrLf
 		Try
 			Return Cl_VariablesGlobales.RetornaSql(Strsql, True, obj_variables_globales)
 		Catch ex As Exception
-
-			If IdAplicativo <> 6 Then
-				Cl_Funciones.DesplegarError(ex)
-			End If
-			Return 0
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
-
-
 	End Function
 	Public Shared Function GetEmpresaCampoBoolean(ByVal Pcampo As String, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing) As Boolean
 		Dim Strsql As String
@@ -1214,8 +1200,7 @@ Public Class Cl_FuncionesBD
 				Return Cl_VariablesGlobales.RetornaSql(Strsql, True, obj_variables_globales)
 			End If
 		Catch ex As Exception
-			Cl_Funciones.DesplegarError(ex, "", obj_variables_globales)
-			Return 0
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 
 	End Function
@@ -1234,8 +1219,7 @@ Public Class Cl_FuncionesBD
 		Try
 			Return Cl_VariablesGlobales.RetornaSql(Strsql, True, obj_variables_globales)
 		Catch ex As Exception
-			Cl_Funciones.DesplegarError(ex, "", obj_variables_globales)
-			Return ""
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 
 	End Function
@@ -2464,7 +2448,7 @@ Public Class Cl_FuncionesBD
 		Try
 			Return Cl_VariablesGlobales.RetornaSql(Strsql, True, obj_variables_globales)
 		Catch ex As Exception
-			Return 0
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 	End Function
 
@@ -2585,7 +2569,7 @@ Public Class Cl_FuncionesBD
 		Try
 			Return Cl_VariablesGlobales.RetornaSql(Strsql, True, obj_variables_globales)
 		Catch ex As Exception
-			Return ""
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 	End Function
 
@@ -2607,7 +2591,8 @@ Public Class Cl_FuncionesBD
 			Return Cl_VariablesGlobales.RetornaSql(Strsql, True, obj_variables_globales)
 		Catch ex As Exception
 			' Cl_Funciones.DesplegarError(ex)
-			Return Cl_VariablesGlobales.FechaNula
+			'Return Cl_VariablesGlobales.FechaNula
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 	End Function
 
@@ -2665,7 +2650,7 @@ Public Class Cl_FuncionesBD
 		Try
 			Return Cl_VariablesGlobales.RetornaSql(Strsql, True, obj_variables_globales)
 		Catch ex As Exception
-
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 	End Function
 
@@ -3165,7 +3150,7 @@ Public Class Cl_FuncionesBD
 		Try
 			Return Cl_VariablesGlobales.RetornaSql(Strsql, True, obj_variables_globales)
 		Catch ex As Exception
-			Return ""
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 	End Function
 	Public Shared Function GetDocPagosCampoInteger(ByVal PTransaccion As String, ByVal PDocumento As Long, ByVal PCampo As String, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing) As Integer
@@ -3184,7 +3169,7 @@ Public Class Cl_FuncionesBD
 		Try
 			Return CInt(Cl_VariablesGlobales.RetornaSql(Strsql, True, obj_variables_globales))
 		Catch ex As Exception
-			Return 0
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 	End Function
 
@@ -3607,11 +3592,8 @@ Public Class Cl_FuncionesBD
 		Try
 			Return Cl_VariablesGlobales.RetornaSql(Strsql, True, obj_variables_globales)
 		Catch ex As Exception
-			Return 0
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
-
-
-
 	End Function
 	Public Shared Function GetPagoDocI(ByVal PTransaccion As String, ByVal PFecha As Date, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing) As Long
 		Dim Strsql As String
@@ -4441,9 +4423,9 @@ Public Class Cl_FuncionesBD
 		Try
 			IntTipo = Cl_VariablesGlobales.RetornaSql(Strsql, True, obj_variables_globales)
 		Catch ex As Exception
-			IntTipo = 0
+			'IntTipo = 0
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
-
 
 		Strsql = "SELECT IntOperacionDoc FROM TblTransacciones "
 		Strsql = Strsql & " Where IntIdTransaccion = '" & PTransaccion & "'"
@@ -4453,11 +4435,6 @@ Public Class Cl_FuncionesBD
 		Catch ex As Exception
 			IntOperacion = 0
 		End Try
-
-
-
-
-
 
 		If IntTipo = 2 Then
 			IntTipo = -1
@@ -4479,12 +4456,6 @@ Public Class Cl_FuncionesBD
 		Else
 			GetTransaccionNaturaleza = IntNat
 		End If
-
-
-
-
-
-
 	End Function
 	Public Shared Function GetRetencionDocumento(ByVal PTransaccion As String, ByVal PDocumento As Long, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing) As Double
 		Dim Strsql As String
@@ -5968,7 +5939,7 @@ Public Class Cl_FuncionesBD
 				Return False
 			End If
 		Catch ex As Exception
-			Return False
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 	End Function
 	Public Shared Function ValidaDocPago(ByVal PTransaccion As String, ByVal PDocumento As Long, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing) As Boolean
@@ -6734,7 +6705,7 @@ Public Class Cl_FuncionesBD
 		Try
 			Return Cl_VariablesGlobales.RetornaSql(Strsql, True, obj_variables_globales)
 		Catch ex As Exception
-			Return 0
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 
 	End Function
@@ -7005,8 +6976,7 @@ Public Class Cl_FuncionesBD
 		Try
 			Return Cl_VariablesGlobales.RetornaSql(Strsql, True, obj_variables_globales)
 		Catch ex As Exception
-			Cl_Funciones.DesplegarError(ex, "", obj_variables_globales)
-			Return ""
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 
 	End Function
@@ -7418,8 +7388,7 @@ Public Class Cl_FuncionesBD
 		Try
 			StrResultado = Cl_VariablesGlobales.RetornaSql(Strsql, True, obj_variables_globales)
 		Catch ex As Exception
-			Cl_Funciones.DesplegarError(ex)
-			StrResultado = ""
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 
 		Select Case PCampo
@@ -7787,8 +7756,6 @@ Public Class Cl_FuncionesBD
 		Else
 			Return False
 		End If
-
-
 	End Function
 	Public Shared Function CrearContratosReferencias() As Boolean
 		Dim Strsql As String
@@ -8368,7 +8335,7 @@ Public Class Cl_FuncionesBD
 		Try
 			PCuenta = Trim(PCuenta)
 		Catch ex As Exception
-			PCuenta = ""
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 
 		Longitud = Len(PCuenta)
@@ -8443,7 +8410,7 @@ Public Class Cl_FuncionesBD
 			If PMensaje = True Then
 				Dim StrMsg As String
 				StrMsg = Mensaje & vbCrLf & PCuenta
-				Cl_FuncionesForms.MensajeCritico(StrMsg, obj_variables_globales)
+				Throw New ApplicationException(StrMsg)
 			End If
 		Else
 			Mensaje = ""
@@ -9661,27 +9628,26 @@ Public Class Cl_FuncionesBD
 	End Function
 	Public Shared Function EliminaDocumentoCon(ByVal PComprobante As String, ByVal PDocumento As Long, ByVal PbolConfirma As Boolean, ByVal PbolMensajeCerrado As Boolean, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing) As Boolean
 		Dim Strsql As String
+		Dim EmpresaActual As Integer = Cl_VariablesGlobales.EmpresaActual
 		Dim AgnoActual As Integer = Cl_VariablesGlobales.AgnoActual
 		Dim PeriodoActual As Integer = Cl_VariablesGlobales.PeriodoActual
+
 		If Not IsNothing(obj_variables_globales) Then
 			AgnoActual = obj_variables_globales.AgnoActual
 			PeriodoActual = obj_variables_globales.PeriodoActual
 		End If
 
-		If PbolConfirma Then
-			If Cl_FuncionesForms.MensajeInterrogacion("Esta seguro de eliminar el documento " & PDocumento, False) = DialogResult.No Then
-				Exit Function
-			End If
-		End If
+		'If PbolConfirma Then
+		'	If Cl_FuncionesForms.MensajeInterrogacion("Esta seguro de eliminar el documento " & PDocumento, False) = DialogResult.No Then
+		'		Exit Function
+		'	End If
+		'End If
 
 		If Cl_FuncionesBD.GetEstadoAplicacion(False, AgnoActual, PeriodoActual, 2, 0, obj_variables_globales) = 1 Then
 			If PbolMensajeCerrado Then
 				Call Cl_Funciones.MensajePeriodoGuardado(AgnoActual, PeriodoActual, 2, obj_variables_globales)
 			End If
-
-
 			Exit Function
-
 		End If
 
 		If Cl_FuncionesBD.ValidaDocCon(PComprobante, PDocumento, obj_variables_globales) = False Then
@@ -9692,20 +9658,14 @@ Public Class Cl_FuncionesBD
 			Return False
 		End If
 
-
-
 		EliminaDocumentoCon = False
 		Strsql = "delete  from TblConDocumentos" & vbCrLf
-		Strsql += "where IntEmpresa = " & Cl_VariablesGlobales.EmpresaActual & vbCrLf
+		Strsql += "where IntEmpresa = " & EmpresaActual & vbCrLf
 		Strsql += "And StrComprobante = '" & PComprobante & "'" & vbCrLf
 		Strsql += "And intdocumento = " & PDocumento & vbCrLf
-		If Cl_Funciones.EjecutaInstruccion(Strsql, 1) = "OK" Then
+		If Cl_Funciones.EjecutaInstruccion(Strsql, 1, obj_variables_globales) = "OK" Then
 			EliminaDocumentoCon = True
-
 		End If
-
-
-
 
 	End Function
 
@@ -10636,15 +10596,19 @@ Public Class Cl_FuncionesBD
 		Strsql = "Create View " & PstrTabla & vbCrLf
 		Strsql += "As" & vbCrLf
 		Strsql += pstrSQL & vbCrLf
-		If Cl_Funciones.EjecutaInstruccion(Strsql, 1, obj_variables_globales) = "OK" Then
-			CrearVista = True
-		Else
-			'Validacion Happgi			
-			If IsNothing(obj_variables_globales) Then
-				MsgBox(PstrTabla)
-			End If
+		'If Cl_Funciones.EjecutaInstruccion(Strsql, 1, obj_variables_globales) = "OK" Then
+		'	CrearVista = True
+		'Else
+		'	'Validacion Happgi			
+		'	If IsNothing(obj_variables_globales) Then
+		'		MsgBox(PstrTabla)
+		'	End If
 
-		End If
+		'End If
+		Cl_Funciones.EjecutaInstruccion(Strsql, 1, obj_variables_globales)
+		CrearVista = True
+
+
 	End Function
 	Public Shared Function ReemplazarVista(ByVal PstrTabla As String, ByVal pstrSQL As String, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing) As Boolean
 		Try
@@ -10673,7 +10637,7 @@ Public Class Cl_FuncionesBD
 
 			End If
 		Catch ex As Exception
-			ReemplazarVista = False
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 
 	End Function
@@ -11392,7 +11356,7 @@ Public Class Cl_FuncionesBD
 		PFecha = PFecha.Date
 		If PFecha < PFechaInicial Or PFecha > PFechaFinal Then
 			If PbolMensaje Then
-				Cl_FuncionesForms.MensajeCritico("Fecha no pertenece al Periodo")
+				Throw New ApplicationException("Fecha no pertenece al Periodo")
 			End If
 
 			Return False
@@ -11918,7 +11882,7 @@ Public Class Cl_FuncionesBD
 			PeriodoActual = obj_variables_globales.PeriodoActual
 		End If
 
-		If ValidaDocCon(PComprobante, PDocumento) = False Then
+		If ValidaDocCon(PComprobante, PDocumento, obj_variables_globales) = False Then
 			If PMensaje Then
 				'Cl_FuncionesForms.MensajeCritico( "Documento no Válido")
 			End If
@@ -11928,7 +11892,8 @@ Public Class Cl_FuncionesBD
 			Return True
 		Else
 			If PMensaje Then
-				Cl_FuncionesForms.MensajeCritico("Documento Contable no Pertenece al Periodo", obj_variables_globales)
+				'Cl_FuncionesForms.MensajeCritico("Documento Contable no Pertenece al Periodo", obj_variables_globales)
+				Throw New ApplicationException("Documento Contable no Pertenece al Periodo")
 			End If
 			Return False
 		End If
@@ -17105,7 +17070,7 @@ Public Class Cl_FuncionesBD
 		Try
 			Cambio = Cl_VariablesGlobales.RetornaSql(Strsql, True, obj_variables_globales)
 		Catch ex As Exception
-			Cambio = 0
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 		If Cambio = 0 Then
 			If PMensaje Then
@@ -17115,7 +17080,7 @@ Public Class Cl_FuncionesBD
 				'StrMsg = "No hay Cambio para la moneda" & vbCrLf
 				'StrMsg += "Moneda: " & PMoneda & vbCr
 				'StrMsg += "Fecha:  " & PFecha & vbCr
-				Cl_FuncionesForms.MensajeCritico(StrMsg, obj_variables_globales)
+				'Cl_FuncionesForms.MensajeCritico(StrMsg, obj_variables_globales)
 
 			End If
 
@@ -26234,7 +26199,7 @@ Public Class Cl_FuncionesBD
 			CreaDocumentoAuxiliarPago = True
 
 		Catch ex As Exception
-			Cl_Funciones.DesplegarError(ex)
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 	End Function
 	''' <summary>
@@ -26360,12 +26325,12 @@ Public Class Cl_FuncionesBD
 					Cl_Funciones.EjecutaInstruccion(StrSql1, 1, obj_variables_globales)
 
 				Catch ex As Exception
-
+					Throw New ApplicationException(ex.Message, ex.InnerException)
 				End Try
 			Next
 
 		Catch ex As Exception
-
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 	End Sub
 	''' <summary>
@@ -26461,7 +26426,8 @@ Public Class Cl_FuncionesBD
 
 					StrMsg = "Diferencia por cambio de tasa: " & Lector.Rows(J)("Valor") * PintVlrMonedaDif & vbCrLf
 					StrMsg += "Se realizará el ajuste" & vbCr
-					Cl_FuncionesForms.MensajeCritico(StrMsg, obj_variables_globales)
+					'Cl_FuncionesForms.MensajeCritico(StrMsg, obj_variables_globales)
+					Throw New ApplicationException(StrMsg)
 					Dim ConceptoDif As String
 
 					'Se agrega para que dependiendo de la diferencia, lleve la cuenta del concepto de credito o del concepto de debito
@@ -28403,7 +28369,7 @@ Public Class Cl_FuncionesBD
 
 		Dim cmd As Cl_EjecutarSQL = New Cl_EjecutarSQL(1)
 		If Not IsNothing(obj_variables_globales) Then
-			cmd.CerrarConexionSQL()
+			cmd.CerrarConexionSQL(obj_variables_globales)
 			cmd = New Cl_EjecutarSQL(obj_variables_globales)
 		End If
 		Dt = cmd.SelectSqlDataSet(Strsql, "TB1", True, obj_variables_globales).Tables("TB1")

@@ -8825,7 +8825,7 @@ Public Class Cl_Versiones
 			Case Else
 		End Select
 
-		dt = cmd.SelectSql(sql)
+		dt = cmd.SelectSql(sql, obj_variables_globales)
 		n = dt.Rows.Count
 		If n > 0 Then
 
@@ -8839,7 +8839,7 @@ Public Class Cl_Versiones
 					End If
 
 				Catch ex As Exception
-					Cl_Funciones.DesplegarError(ex)
+					Throw New ApplicationException(ex.Message, ex.InnerException)
 				End Try
 			Next
 

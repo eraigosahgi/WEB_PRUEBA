@@ -669,8 +669,6 @@ Public Class Cl_EjecutarSQL
 	''' <remarks></remarks>
 	Public Function CerrarConexionSQL(Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing) As Boolean
 		Try
-
-
 			If Me.objconexionSQL.State.Equals(ConnectionState.Open) Then
 				objconexionSQL.Close()
 				Try
@@ -678,13 +676,10 @@ Public Class Cl_EjecutarSQL
 				Catch ex As Exception
 					Cl_VariablesGlobales.NroConexionesCerradas = 0
 				End Try
-
-
 			End If
-
 			Return True
 		Catch ex As Exception
-			Cl_Funciones.DesplegarError(ex, "", obj_variables_globales)
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 			Return False
 		End Try
 	End Function
@@ -878,14 +873,14 @@ Public Class Cl_EjecutarSQL
 				da = New SqlDataAdapter(commandoSQL)
 				dt.Reset()
 				da.Fill(dt)
-				CerrarConexionSQL()
+				CerrarConexionSQL(obj_variables_globales)
 				Return dt
 
 			Catch ex As Exception
 				' ojo 
-				Cl_Funciones.DesplegarError(ex)
-				CerrarConexionSQL()
-				Return dt
+				'Cl_Funciones.DesplegarError(ex)
+				CerrarConexionSQL(obj_variables_globales)
+				Throw New ApplicationException(ex.Message, ex.InnerException)
 			End Try
 		Else
 			Return dt

@@ -181,14 +181,13 @@ Public Class Cl_Contabilizacion
 
 			Else
 				If IdAplicativo < 8 And Proceso_Happgiweb = False Then
-					Cl_Funciones.PararBarraProgreso()
+					'Cl_Funciones.PararBarraProgreso()
 					Cl_FuncionesForms.MensajeCritico("La Contabilidad ya  Esta Guardada", obj_variables_globales)
 				ElseIf Proceso_Happgiweb = True Then
 					Throw New ApplicationException("La Contabilidad ya Esta Guardada")
 				End If
 
 			End If
-
 
 
 
@@ -203,7 +202,7 @@ Public Class Cl_Contabilizacion
 
 			Dim Cmd As New Cl_EjecutarSQL(1)
 			If Not IsNothing(obj_variables_globales) Then
-				Cmd.CerrarConexionSQL()
+				Cmd.CerrarConexionSQL(obj_variables_globales)
 				Cmd = New Cl_EjecutarSQL(obj_variables_globales)
 			End If
 
@@ -233,10 +232,7 @@ Public Class Cl_Contabilizacion
 								Cl_Funciones.PararBarraProgreso()
 								Cl_FuncionesForms.MensajeCritico(a)
 							End If
-
-
 						End If
-
 
 						If Cl_FuncionesBD.GetEmpresaCampoByte("IntDescuadreInterfaz", obj_variables_globales) Then
 							Cl_FuncionesBD.EliminaDocumentoCon(Lector.Rows(J)("Comprobante"), Lector.Rows(J)("Documento"), False, True, obj_variables_globales)
@@ -338,8 +334,6 @@ Public Class Cl_Contabilizacion
 			Strsql += "Where StrUsuario = '" & Usuario & "'" & vbCrLf
 			Cl_Funciones.EjecutaInstruccion(Strsql, 1, obj_variables_globales)
 
-
-
 			Select Case PApl
 				Case 1
 					Strsql = " select  IntEmpresa as Empresa" & vbCrLf
@@ -352,7 +346,6 @@ Public Class Cl_Contabilizacion
 					Strsql += ",IntRegimenTercero as Regimen" & vbCrLf
 					Strsql += ",StrParametro1Tercero as TerParametro1" & vbCrLf
 					Strsql += ",StrTarActividad as TarActividad" & vbCrLf
-
 					Strsql += ",StrLinea as Clase" & vbCrLf
 					Strsql += ",StrCartera as Cartera" & vbCrLf
 					Strsql += ",StrVendedor as Vendedor" & vbCrLf
@@ -394,7 +387,6 @@ Public Class Cl_Contabilizacion
 					Strsql += ",StrSucursal as Sucursal" & vbCrLf
 					Strsql += ",StrCCosto as CCosto" & vbCrLf
 					Strsql += ",StrSubCCosto as SubCCosto" & vbCrLf
-
 					Strsql += ",IntPorcentaje as Porcentaje" & vbCrLf
 					Strsql += ",StrNaturaleza as Naturaleza" & vbCrLf
 					'Strsql += ",isnull(StrCuenta,'') as Cuenta" & vbCrLf
@@ -406,7 +398,6 @@ Public Class Cl_Contabilizacion
 					Strsql += ",StrSucursalCon as SucursalCon" & vbCrLf
 					Strsql += ",StrCCostoCon as CCostoCon" & vbCrLf
 					Strsql += ",StrSubCCostoCon as SubCCostoCon" & vbCrLf
-
 					Strsql += ",StrDetalle as Detalle" & vbCrLf
 					Strsql += ",IntBase as Base" & vbCrLf
 					Strsql += ",StrAgrupar as Agrupar" & vbCrLf
@@ -420,24 +411,16 @@ Public Class Cl_Contabilizacion
 						Case 2
 							Strsql += "And intTipo in(3)" & vbCrLf
 					End Select
-
-
 			End Select
-
-
-
-
 
 			Cmd = New Cl_EjecutarSQL(1)
 			If Not IsNothing(obj_variables_globales) Then
-				Cmd.CerrarConexionSQL()
+				Cmd.CerrarConexionSQL(obj_variables_globales)
 				Cmd = New Cl_EjecutarSQL(obj_variables_globales)
 			End If
 
 			Lector = New DataTable
 			Lector = Cmd.SelectSql(Strsql, obj_variables_globales)
-
-
 			J = 0
 
 			For J = 0 To Lector.Rows.Count - 1
@@ -573,11 +556,7 @@ Public Class Cl_Contabilizacion
 			'    MensajeCritico("Proceso no generado")
 			'End If
 		Catch ex As Exception
-			If Proceso_Happgiweb = True Then
-				Throw New ApplicationException(ex.Message)
-			Else
-				Cl_Funciones.DesplegarError(ex)
-			End If
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 	End Sub
 
@@ -616,10 +595,8 @@ Public Class Cl_Contabilizacion
 
 			MintTipo = 0
 			BytCabeza = Lector.Rows(J)("Cabeza")
-
-
-
 			MstrSucursal1 = "'" & Lector.Rows(J)("Sucursal") & "'"
+
 			Select Case Lector.Rows(J)("Sucursal")
 				Case "="
 					Select Case BytCabeza
@@ -632,9 +609,7 @@ Public Class Cl_Contabilizacion
 					End Select
 				Case "=C"
 					MstrSucursal1 = "TblDocumentos.StrSucursal"
-
 			End Select
-
 
 			Select Case Lector.Rows(J)("Documento")
 				Case "Fecha"
@@ -645,7 +620,6 @@ Public Class Cl_Contabilizacion
 					AgrDocFec = True
 				Case Else
 					IntEstado = "max(IntEstado)"
-
 			End Select
 
 			MstrCCosto = "TblDocumentos.StrCCosto"
@@ -660,11 +634,7 @@ Public Class Cl_Contabilizacion
 					End Select
 				Case "=C"
 					MstrCCosto = "TblDocumentos.StrCCosto"
-
-
-
 			End Select
-
 
 			MstrSubCCosto = "'" & Lector.Rows(J)("SubCCosto") & "'"
 			Select Case Lector.Rows(J)("SubCCosto")
@@ -677,11 +647,9 @@ Public Class Cl_Contabilizacion
 					End Select
 				Case "=C"
 					MstrSubCCosto = "TblDocumentos.StrSubCCosto"
-
 			End Select
 
 			MstrActivo = "0"
-
 			If BytCabeza = 0 Then
 				MstrActivo = "LTRIM(RTRIM(TblDetalleDocumentos.StrActivoFijo))"
 			Else
@@ -696,13 +664,8 @@ Public Class Cl_Contabilizacion
 			MstrValorA = 0
 			PintMensaje = 0
 			Select Case BytCabeza
-
 				Case 0, 1
-
-
 					Select Case Lector.Rows(J)("Valor")
-
-
 						Case "Valor"
 							MstrValorA = "Sum(TblDetalleDocumentos.IntValorTotal)"
 							If BytCabeza = 1 Then
@@ -713,8 +676,6 @@ Public Class Cl_Contabilizacion
 							'    MstrValorA = "Sum(QryDocumentosPago.IntPago)"
 							'    MintTipo = 2
 							'End If
-
-
 						Case "Descuento"
 							MstrValorA = "Sum(TblDetalleDocumentos.IntValorDescuento)"
 							'If (Len(LarrRegistro(5)) = 0 And Len(LarrRegistro(23)) = 0) Or MintCabeza = 1 Then
@@ -722,8 +683,6 @@ Public Class Cl_Contabilizacion
 								MstrValorA = "Sum(TblDocumentos.InTDDescuento)"
 								MintTipo = 1
 							End If
-
-
 						Case "Descuento Fin"
 							MstrValorA = "0"
 							If BytCabeza = 1 Then
@@ -1514,11 +1473,7 @@ Public Class Cl_Contabilizacion
 
 
 		Catch ex As Exception
-			If Proceso_Happgiweb = True Then
-				Throw New ApplicationException(ex.Message)
-			Else
-				Cl_Funciones.DesplegarError(ex)
-			End If
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 	End Sub
 
@@ -1643,7 +1598,7 @@ Public Class Cl_Contabilizacion
 			MstrBanco = "0"
 			MstrConceptoPago = PConcepto
 			IntEstado = "0"
-			Strsql = GetQryInterfaz(PAno, PPeriodo, 2, IntSeccion)
+			Strsql = GetQryInterfaz(PAno, PPeriodo, 2, IntSeccion, obj_variables_globales)
 
 			'Strsql = Strsql & " FROM ((TblEmpleados INNER JOIN TblLiquidacion ON TblEmpleados.StrIdEmpleado = TblLiquidacion.StrEmpleado) INNER JOIN TblFondos AS TblFondoPensiones ON TblEmpleados.StrFondoPensiones = TblFondoPensiones.StrIdFondo) INNER JOIN TblFondos AS TblFondoSalud ON TblEmpleados.StrFondoSalud = TblFondoSalud.StrIdFondo"
 			Strsql += "FROM TblLiquidacion" & vbCrLf
@@ -1737,7 +1692,7 @@ Public Class Cl_Contabilizacion
 
 
 		Catch ex As Exception
-			Cl_Funciones.DesplegarError(ex)
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 
 	End Sub
@@ -1918,7 +1873,7 @@ Public Class Cl_Contabilizacion
 				ErrorExportacion(4)
 			End If
 		Catch ex As Exception
-
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 	End Sub
 
@@ -1994,7 +1949,8 @@ Public Class Cl_Contabilizacion
 				Case "MinE"
 					MstrValorA = "Sum(Abs(TblPlu2.IntCotMen))"
 				Case Else
-					Cl_FuncionesForms.MensajeCritico("Concepto no Valido " & Lector.Rows(J)("Concepto"), obj_variables_globales)
+					Throw New ApplicationException("Concepto no Valido " & Lector.Rows(J)("Concepto"))
+					'Cl_FuncionesForms.MensajeCritico("Concepto no Valido " & Lector.Rows(J)("Concepto"), obj_variables_globales)
 
 			End Select
 
@@ -2154,7 +2110,7 @@ Public Class Cl_Contabilizacion
 			End If
 
 		Catch ex As Exception
-
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 	End Sub
 
@@ -2406,11 +2362,12 @@ Public Class Cl_Contabilizacion
 
 
 		Catch ex As Exception
-			If Proceso_Happgiweb = True Then
-				Throw New ApplicationException(ex.Message)
-			Else
-				Cl_Funciones.DesplegarError(ex)
-			End If
+			'If Proceso_Happgiweb = True Then
+			'	Throw New ApplicationException(ex.Message)
+			'Else
+			'	Cl_Funciones.DesplegarError(ex)
+			'End If
+			Throw New ApplicationException(ex.Message)
 		End Try
 
 	End Sub
@@ -2578,7 +2535,7 @@ Public Class Cl_Contabilizacion
 			End Select
 
 		End If
-		EvaluaTerceroTransacciones(3, 1)
+		EvaluaTerceroTransacciones(3, 1, obj_variables_globales)
 		MstrValorA = "(" & MstrValorA & ") *" & Lector.Rows(J)("Porcentaje")
 		'MstrValor = "Round(" & MstrValor & "," & GintDecimalesCon & ")"
 		'MstrBase1 = "Round(" & MstrBase1 & "," & GintDecimalesCon & ")"
@@ -3078,7 +3035,7 @@ Public Class Cl_Contabilizacion
 			End Select
 			MstrFecha1 = "TblDocPagos.DatFecha"
 		Catch ex As Exception
-			Cl_Funciones.DesplegarError(ex)
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 
 	End Sub
@@ -3767,6 +3724,7 @@ Public Class Cl_Contabilizacion
 		msg = "Las Siguientes Cuentas no Pueden ingresarse a la contabilidad PCGA" & vbCrLf
 		msg += "La Cuenta no es de Detalle" & vbCrLf
 		msg += "Favor Revisar y Realizar las correcciones del caso" & vbCrLf
+
 		If IsNothing(Hapdetalle_proceso) And Proceso_Happgiweb = False Then
 			If Cl_FuncionesForms.MensajedeInconsistencia(strsql, msg, True, obj_variables_globales) = False Then
 				Exit Function
@@ -3804,13 +3762,12 @@ Public Class Cl_Contabilizacion
 		msg = "Las Siguientes Cuentas no Pueden ingresarse a la contabilidad NIIF" & vbCrLf
 		msg += "La Cuenta no es de Detalle" & vbCrLf
 		msg += "Favor Revisar y Realizar las correcciones del caso" & vbCrLf
-		If IsNothing(Hapdetalle_proceso) And Proceso_Happgiweb = False Then
 
+		If IsNothing(Hapdetalle_proceso) And Proceso_Happgiweb = False Then
 			If Cl_FuncionesForms.MensajedeInconsistencia(strsql, msg, True, obj_variables_globales) = False Then
 				Exit Function
 			End If
 		Else
-
 			Dim mensaje As String = ""
 			If (Proceso_Happgiweb = True) Then
 				mensaje = Cl_FuncionesForms.MensajeInconsistenciaHappgi(strsql, msg, "Comprobante", "Documento", "CuentaNIIF", obj_variables_globales)
@@ -3824,11 +3781,7 @@ Public Class Cl_Contabilizacion
 					Hapdetalle_proceso("Resultado") = String.Format("{0} - {1}", Hapdetalle_proceso("Resultado"), msg1)
 				End If
 			End If
-
 		End If
-
-
-
 
 		strsql = " select StrComprobante as Comprobante,IntDocumento as Documento, Strtercero as Tercero" & vbCrLf
 		strsql += "From TblInterfaz" & vbCrLf
@@ -3841,6 +3794,7 @@ Public Class Cl_Contabilizacion
 		msg = "Los Siguientes Terceros no Pueden ingresase a la contabilidad" & vbCrLf
 		msg += "Bien porque no estan Creadas o porque no son Terceros Activos" & vbCrLf
 		msg += "Favor Revisar y Realizar las correcciones del caso" & vbCrLf
+
 		If IsNothing(Hapdetalle_proceso) And Proceso_Happgiweb = False Then
 			If Cl_FuncionesForms.MensajedeInconsistencia(strsql, msg, True, obj_variables_globales) = False Then
 				Exit Function
@@ -3868,8 +3822,6 @@ Public Class Cl_Contabilizacion
 			'End If
 		End If
 
-
-
 		strsql = "Delete from tblCondocumentos" & vbCrLf
 		strsql += "Where IntEmpresa = " & EmpresaActual & vbCrLf
 		strsql += "And IntAno = " & PintAno & vbCrLf
@@ -3880,9 +3832,6 @@ Public Class Cl_Contabilizacion
 		strsql += "WHERE StrUsuario = '" & Usuario & "') " & vbCrLf
 		Call Cl_Funciones.EjecutaInstruccion(strsql, 1, obj_variables_globales)
 
-
-
-
 		strsql = "select intEmpresa as Empresa,StrComprobante as Comprobante ,IntDocumento as Documento,intano as ano,intperiodo as Periodo" & vbCrLf
 		strsql += "From TblConDocumentos" & vbCrLf
 		strsql += "Where cast(IntEmpresa as nvarchar) + '-' +  cast(StrComprobante as nvarchar) + '-' + cast(IntDocumento as nvarchar) " & vbCrLf
@@ -3892,6 +3841,7 @@ Public Class Cl_Contabilizacion
 
 		msg = "Los Siguientes Documentos Existen en otro periodo contable" & vbCrLf
 		msg += "Favor Revisar y Realizar las correcciones del caso" & vbCrLf
+
 		If IsNothing(Hapdetalle_proceso) And Proceso_Happgiweb = False Then
 			If Cl_FuncionesForms.MensajedeInconsistencia(strsql, msg, True, obj_variables_globales) = False Then
 				Exit Function
@@ -3935,6 +3885,7 @@ Public Class Cl_Contabilizacion
 
 		msg = "Las Siguientes Transacciones tienen parametrizado El mismo Comprobante Contable" & vbCrLf
 		msg += "Favor Revisar y Realizar las correcciones del caso" & vbCrLf
+
 		If IsNothing(Hapdetalle_proceso) And Proceso_Happgiweb = False Then
 			If Cl_FuncionesForms.MensajedeInconsistencia(strsql, msg, True, obj_variables_globales) = False Then
 				Exit Function
@@ -4025,8 +3976,6 @@ Public Class Cl_Contabilizacion
 			If mensaje <> "OK" And Not IsNothing(Hapdetalle_proceso) Then
 				Hapdetalle_proceso("Resultado") = String.Format("{0} - {1}", Hapdetalle_proceso("Resultado"), mensaje)
 			End If
-
-
 
 			strsql = "INSERT INTO TblConDetalleDocumentos (IntEmpresa, StrComprobante, IntDocumento, StrCuentaPCGA,StrCuentaNIIF, StrReferencia, StrTercero,StrTercero2, StrSucursal,StrCCosto,StrSubCCosto,IntBase, StrDetalle, IntDebito, IntCredito, StrActivo, DatFecha,IntBase2 )" & vbCrLf
 			strsql += "SELECT IntEmpresa, StrComprobante, IntDocumento" & vbCrLf
@@ -4393,7 +4342,7 @@ Public Class Cl_Contabilizacion
 		Dim J As Integer
 		Cmd = New Cl_EjecutarSQL(1)
 		If Not IsNothing(obj_variables_globales) Then
-			Cmd.CerrarConexionSQL()
+			Cmd.CerrarConexionSQL(obj_variables_globales)
 			Cmd = New Cl_EjecutarSQL(obj_variables_globales)
 		End If
 
@@ -4460,7 +4409,7 @@ Public Class Cl_Contabilizacion
 
 					PPlano.WriteLine(Linea)
 					PPlano.Flush()
-					Cl_VariablesGlobales.BarraProgresoMensaje2 = J & " Registros"
+					'Cl_VariablesGlobales.BarraProgresoMensaje2 = J & " Registros"
 				Catch ex As Exception
 
 				End Try
@@ -4525,12 +4474,8 @@ Public Class Cl_Contabilizacion
 					Case Else
 						mStrTercero = "0"
 				End Select
-
-
 			Case Else
 				mStrTercero = "'" & Lector.Rows(J)("Tercero") & "'"
-
-
 		End Select
 
 		mStrTercero2 = "0"
@@ -4557,8 +4502,6 @@ Public Class Cl_Contabilizacion
 			Case "TerceroDet2"
 				mStrTercero2 = "TblDetalleDocumentosGastos.StrTercero2"
 			Case Else
-
-
 		End Select
 		MStrCuentaPCGA = "''"
 		MStrCuentaNIIF = "''"
@@ -4594,15 +4537,10 @@ Public Class Cl_Contabilizacion
 			Case "Tercero"
 				StrDocumento = "TblTerceros.StrIdTercero"
 				MstrDocumentoAg = "TblTerceros.StrIdTercero"
-
 			Case "Documento"
-
 				StrDocumento = "TblDocumentos.IntDocumento"
 				MstrDocumentoAg = "TblDocumentos.IntDocumento"
 				MstrFecha1 = "TblDocumentos.DatFecha"
-
-
-
 			Case "Periodo"
 				StrDocumento = AgnoActual & PeriodoActual
 				MstrDocumentoAg = ""
@@ -4616,8 +4554,6 @@ Public Class Cl_Contabilizacion
 				StrDocumento = "TblDocumentos.StrLocal"
 				MstrDocumentoAg = "TblDocumentos.StrLocal"
 			Case Else
-
-
 		End Select
 
 
@@ -4704,18 +4640,20 @@ Public Class Cl_Contabilizacion
 
 			a += "Transacción: " & Lector.Rows(J)("Transaccion") & vbCrLf
 
-			If Proceso_Happgiweb = True Then
-				Throw New ApplicationException(a)
-			Else
-				Cl_FuncionesForms.MensajeCritico(a)
-			End If
+			'If Proceso_Happgiweb = True Then
+			'	Throw New ApplicationException(a)
+			'Else
+			'	Cl_FuncionesForms.MensajeCritico(a)
+			'End If
+			Throw New ApplicationException(a)
 
 		Catch ex As Exception
-			If Proceso_Happgiweb = True Then
-				Throw New ApplicationException(ex.Message)
-			Else
-				Cl_Funciones.DesplegarError(ex)
-			End If
+			Throw New ApplicationException(ex.Message)
+			'If Proceso_Happgiweb = True Then
+			'	Throw New ApplicationException(ex.Message)
+			'Else
+			'	Cl_Funciones.DesplegarError(ex)
+			'End If
 		End Try
 
 	End Sub
@@ -4808,10 +4746,10 @@ Public Class Cl_Contabilizacion
 
 			End Select
 
-
-			Cl_FuncionesForms.MensajeCritico(a)
+			Throw New ApplicationException(a)
+			'Cl_FuncionesForms.MensajeCritico(a)
 		Catch ex As Exception
-			Cl_Funciones.DesplegarError(ex)
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 
 

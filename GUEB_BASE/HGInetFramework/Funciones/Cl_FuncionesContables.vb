@@ -3,11 +3,11 @@
 ''' </summary>
 ''' <remarks></remarks>
 Public Class Cl_FuncionesContables
-    Dim Forma As Form
-    Dim FuncionesBd As Cl_FuncionesBD
-    Dim GintDecimalesCon As Integer = 0
+	Dim Forma As Form
+	Dim FuncionesBd As Cl_FuncionesBD
+	Dim GintDecimalesCon As Integer = 0
 
-    ''' <summary>
+	''' <summary>
 	''' Indica si un comprobante maneja consecutivo
 	''' </summary>
 	''' <param name="pComprobante">Código del comprobante</param>
@@ -87,10 +87,10 @@ Public Class Cl_FuncionesContables
 
 		End If
 
-        If Cl_FuncionesBD.GetPeriodoAbierto(PintAno, PintPeriodo, False, True) = False Then
+		If Cl_FuncionesBD.GetPeriodoAbierto(PintAno, PintPeriodo, False, True) = False Then
 
-            Return False
-        End If
+			Return False
+		End If
 
 		If PbytSaldoAnterior = 1 Then
 			Call CargaSaldos(PintAno, PintPeriodo)
@@ -196,107 +196,107 @@ Public Class Cl_FuncionesContables
 	''' </see></remarks>
 	Public Sub CargaSaldos(ByVal PintAno As Integer, ByVal PintPeriodo As Integer)
 		Dim Strsql As String
-        Dim MintDocumento As Long
-        Dim HabTg As Boolean
+		Dim MintDocumento As Long
+		Dim HabTg As Boolean
 		MintDocumento = PintAno & Format(PintPeriodo, "00")
 
-        HabTg = Cl_FuncionesBD.Triggerhabilitado("TblConDetalleDocumentos")
-        If HabTg Then
-            Cl_FuncionesBD.DesactivaTrigger("TblConDocumentos")
-            Cl_FuncionesBD.DesactivaTrigger("TblConDetalleDocumentos")
-        End If
+		HabTg = Cl_FuncionesBD.Triggerhabilitado("TblConDetalleDocumentos")
+		If HabTg Then
+			Cl_FuncionesBD.DesactivaTrigger("TblConDocumentos")
+			Cl_FuncionesBD.DesactivaTrigger("TblConDetalleDocumentos")
+		End If
 
 
-        Strsql = "Delete FROM TblConDocumentos" & vbCrLf
-        Strsql += "WHERE TblConDocumentos.StrComprobante = '0'" & vbCrLf
-        Strsql += "AND TblConDocumentos.IntEmpresa = " & Cl_VariablesGlobales.EmpresaActual & vbCrLf
-        Strsql += "AND TblConDocumentos.IntAno = " & PintAno & vbCrLf
-        Strsql += "AND TblConDocumentos.IntPeriodo = " & PintPeriodo & vbCrLf
-        Cl_Funciones.EjecutaInstruccion(Strsql, 1)
-
-
-
-        Strsql = "INSERT INTO TblConDocumentos ( IntEmpresa, StrComprobante, IntDocumento, IntAno, IntPeriodo, DatFecha, IntTipo )" & vbCrLf
-        Strsql += "SELECT " & Cl_VariablesGlobales.EmpresaActual & " AS Expr1" & vbCrLf
-        Strsql += ",'0' AS Expr2" & vbCrLf
-        Strsql += "," & MintDocumento & vbCrLf
-        Strsql += "," & PintAno & vbCrLf
-        Strsql += "," & PintPeriodo & vbCrLf
-        Strsql += ",'" & Cl_FuncionesBD.GetCalendarioAdmCampoDate(PintAno, PintPeriodo, "DatFechaInicial") & "'" & vbCrLf
-        Strsql += ",0" & vbCrLf
-        Cl_Funciones.EjecutaInstruccion(Strsql, 1)
-
-
-        If PintPeriodo = 1 Then
-            Strsql = "INSERT INTO TblConDetalleDocumentos ( IntEmpresa, StrComprobante, IntDocumento, StrCuentaNIIF, StrTercero,StrTercero2, StrSucursal,StrCCosto,StrSubCCosto, StrReferencia, IntSaldoAnt, StrDetalle,  StrActivo,DatFecha)" & vbCrLf
-            Strsql += "SELECT TblConSaldos.IntEmpresa, 0 AS Expr1," & MintDocumento & vbCrLf
-            Strsql += ", TblConSaldos.StrCuenta, TblConSaldos.StrTercero, TblConSaldos.StrTercero2, TblConSaldos.StrSucursal,TblConSaldos.StrCCosto,TblConSaldos.StrSubCCosto, TblConSaldos.StrReferencia, Sum(TblConSaldos.IntSaldo) AS SumaDeIntSaldo, 'Saldo Inicial '  AS Expr2,  TblConSaldos.StrActivo, TblConSaldos.DatFecha" & vbCrLf
-            Strsql += "FROM QryConsaldosNIIF  as TblConsaldos" & vbCrLf
-            Strsql += "INNER JOIN TblPlanContableNIIF as TblPlanContable  ON Tblconsaldos.Intempresa = TblPlancontable.Intempresa and TblPlanContable.StrIdCuenta = TblConSaldos.StrCuenta" & vbCrLf
-            Strsql += "INNER JOIN TblCalendarioAdm  ON TblCalendarioAdm.IntPeriodo + " & Cl_FuncionesBD.GetAnoPeriodosAno(PintAno, Cl_VariablesGlobales.IdAplicativo) - 1 & " = TblConSaldos.IntPeriodo AND TblCalendarioAdm.IntAno - 1 = TblConSaldos.IntAno" & vbCrLf
-
-            Strsql += "Where TblCalendarioAdm.IntAno = " & PintAno & vbCrLf
-            Strsql += "And TblCalendarioAdm.IntPeriodo = " & PintPeriodo & vbCrLf
-            Strsql += "And TblConSaldos.IntSaldo <> 0" & vbCrLf
-            Strsql += "And TblConSaldos.IntEmpresa = " & Cl_VariablesGlobales.EmpresaActual & vbCrLf
-            Strsql += "GROUP BY TblConSaldos.IntEmpresa,   TblConSaldos.StrCuenta, TblConSaldos.StrTercero,TblConSaldos.StrTercero2, TblConSaldos.StrSucursal,TblConSaldos.StrCCosto,TblConSaldos.StrSubCCosto, TblConSaldos.StrReferencia, TblConSaldos.StrActivo, TblConSaldos.DatFecha" & vbCrLf
-            Cl_Funciones.EjecutaInstruccion(Strsql, 1)
-
-            Strsql = "INSERT INTO TblConDetalleDocumentos ( IntEmpresa, StrComprobante, IntDocumento, StrCuentaPCGA, StrTercero,StrTercero2, StrSucursal,StrCCosto,StrSubCCosto, StrReferencia, IntSaldoAnt, StrDetalle,  StrActivo,DatFecha)" & vbCrLf
-            Strsql += "SELECT TblConSaldos.IntEmpresa, 0 AS Expr1," & MintDocumento & vbCrLf
-            Strsql += ", TblConSaldos.StrCuenta, TblConSaldos.StrTercero, TblConSaldos.StrTercero2, TblConSaldos.StrSucursal,TblConSaldos.StrCCosto,TblConSaldos.StrSubCCosto, TblConSaldos.StrReferencia, Sum(TblConSaldos.IntSaldo) AS SumaDeIntSaldo, 'Saldo Inicial '  AS Expr2,  TblConSaldos.StrActivo, TblConSaldos.DatFecha" & vbCrLf
-            Strsql += "FROM QryConsaldosPCGA  as TblConsaldos" & vbCrLf
-            Strsql += "INNER JOIN TblPlanContablePCGA as TblPlanContable  ON Tblconsaldos.Intempresa = TblPlancontable.Intempresa and TblPlanContable.StrIdCuenta = TblConSaldos.StrCuenta" & vbCrLf
-            Strsql += "INNER JOIN TblCalendarioAdm  ON TblCalendarioAdm.IntPeriodo + " & Cl_FuncionesBD.GetAnoPeriodosAno(PintAno, Cl_VariablesGlobales.IdAplicativo) - 1 & " = TblConSaldos.IntPeriodo AND TblCalendarioAdm.IntAno - 1 = TblConSaldos.IntAno" & vbCrLf
-
-            Strsql += "Where TblCalendarioAdm.IntAno = " & PintAno & vbCrLf
-            Strsql += "And TblCalendarioAdm.IntPeriodo = " & PintPeriodo & vbCrLf
-            Strsql += "And TblConSaldos.IntSaldo <> 0" & vbCrLf
-            Strsql += "And TblConSaldos.IntEmpresa = " & Cl_VariablesGlobales.EmpresaActual & vbCrLf
-            Strsql += "GROUP BY TblConSaldos.IntEmpresa,   TblConSaldos.StrCuenta, TblConSaldos.StrTercero,TblConSaldos.StrTercero2, TblConSaldos.StrSucursal,TblConSaldos.StrCCosto,TblConSaldos.StrSubCCosto, TblConSaldos.StrReferencia, TblConSaldos.StrActivo, TblConSaldos.DatFecha" & vbCrLf
-            Cl_Funciones.EjecutaInstruccion(Strsql, 1)
-
-
-        Else
-
-            Strsql = "INSERT INTO TblConDetalleDocumentos ( IntEmpresa, StrComprobante, IntDocumento, StrCuentaPCGA, StrTercero,StrTercero2, StrSucursal,StrCCosto,StrSubCCosto, StrReferencia, IntSaldoAnt, StrDetalle,  StrActivo, DatFecha )" & vbCrLf
-            Strsql += "SELECT TblConSaldos.IntEmpresa, 0 AS Expr1," & MintDocumento & vbCrLf
-            Strsql += ",TblConSaldos.StrCuenta, TblConSaldos.StrTercero,TblConSaldos.StrTercero2, TblConSaldos.StrSucursal,TblConSaldos.StrCCosto,TblConSaldos.StrSubCCosto, TblConSaldos.StrReferencia, Sum(TblConSaldos.IntSaldo) AS SumaDeIntSaldo, 'Saldo Inicial' AS Expr2, TblConSaldos.StrActivo, TblConSaldos.DatFecha" & vbCrLf
-            Strsql += "FROM QryConsaldosPCGA as TblConsaldos" & vbCrLf
-            Strsql += "INNER JOIN TblPlanContablePCGA as  TblPlanContable ON Tblconsaldos.Intempresa = TblPlancontable.Intempresa and TblPlanContable.StrIdCuenta = TblConSaldos.StrCuenta" & vbCrLf
-            Strsql += "INNER JOIN TblCalendarioAdm ON TblCalendarioAdm.IntAno = TblConSaldos.IntAno And TblConSaldos.IntPeriodo = TblCalendarioAdm.IntPeriodo -1" & vbCrLf
-            Strsql += "Where TblCalendarioAdm.IntAno = " & PintAno & vbCrLf
-            Strsql += "And TblCalendarioAdm.IntPeriodo = " & PintPeriodo & vbCrLf
-            Strsql += "And TblConSaldos.IntSaldo <> 0" & vbCrLf
-            Strsql += "And TblConSaldos.IntEmpresa = " & Cl_VariablesGlobales.EmpresaActual & vbCrLf
-            Strsql += "GROUP BY TblConSaldos.IntEmpresa,   TblConSaldos.StrCuenta, TblConSaldos.StrTercero,TblConSaldos.StrTercero2, TblConSaldos.StrSucursal,TblConSaldos.StrCCosto,TblConSaldos.StrSubCCosto, TblConSaldos.StrReferencia, TblConSaldos.StrActivo, TblConSaldos.DatFecha" & vbCrLf
-            Cl_Funciones.EjecutaInstruccion(Strsql, 1)
-
-
-            Strsql = "INSERT INTO TblConDetalleDocumentos ( IntEmpresa, StrComprobante, IntDocumento, StrCuentaNIIF, StrTercero,StrTercero2, StrSucursal,StrCCosto,StrSubCCosto, StrReferencia, IntSaldoAnt, StrDetalle,  StrActivo, DatFecha )" & vbCrLf
-            Strsql += "SELECT TblConSaldos.IntEmpresa, 0 AS Expr1," & MintDocumento & vbCrLf
-            Strsql += ",TblConSaldos.StrCuenta, TblConSaldos.StrTercero,TblConSaldos.StrTercero2, TblConSaldos.StrSucursal,TblConSaldos.StrCCosto,TblConSaldos.StrSubCCosto, TblConSaldos.StrReferencia, Sum(TblConSaldos.IntSaldo) AS SumaDeIntSaldo, 'Saldo Inicial' AS Expr2, TblConSaldos.StrActivo, TblConSaldos.DatFecha" & vbCrLf
-            Strsql += "FROM QryConsaldosNIIF as TblConsaldos" & vbCrLf
-            Strsql += "INNER JOIN TblPlanContableNIIF as  TblPlanContable ON Tblconsaldos.Intempresa = TblPlancontable.Intempresa and TblPlanContable.StrIdCuenta = TblConSaldos.StrCuenta" & vbCrLf
-            Strsql += "INNER JOIN TblCalendarioAdm ON TblCalendarioAdm.IntAno = TblConSaldos.IntAno And TblConSaldos.IntPeriodo = TblCalendarioAdm.IntPeriodo -1" & vbCrLf
-            Strsql += "Where TblCalendarioAdm.IntAno = " & PintAno & vbCrLf
-            Strsql += "And TblCalendarioAdm.IntPeriodo = " & PintPeriodo & vbCrLf
-            Strsql += "And TblConSaldos.IntSaldo <> 0" & vbCrLf
-            Strsql += "And TblConSaldos.IntEmpresa = " & Cl_VariablesGlobales.EmpresaActual & vbCrLf
-            Strsql += "GROUP BY TblConSaldos.IntEmpresa,   TblConSaldos.StrCuenta, TblConSaldos.StrTercero,TblConSaldos.StrTercero2, TblConSaldos.StrSucursal,TblConSaldos.StrCCosto,TblConSaldos.StrSubCCosto, TblConSaldos.StrReferencia, TblConSaldos.StrActivo, TblConSaldos.DatFecha" & vbCrLf
-            Cl_Funciones.EjecutaInstruccion(Strsql, 1)
-        End If
-
-        If HabTg Then
-            Cl_FuncionesBD.ActivaTrigger("TblConDocumentos")
-            Cl_FuncionesBD.ActivaTrigger("TblConDetalleDocumentos")
-        End If
+		Strsql = "Delete FROM TblConDocumentos" & vbCrLf
+		Strsql += "WHERE TblConDocumentos.StrComprobante = '0'" & vbCrLf
+		Strsql += "AND TblConDocumentos.IntEmpresa = " & Cl_VariablesGlobales.EmpresaActual & vbCrLf
+		Strsql += "AND TblConDocumentos.IntAno = " & PintAno & vbCrLf
+		Strsql += "AND TblConDocumentos.IntPeriodo = " & PintPeriodo & vbCrLf
+		Cl_Funciones.EjecutaInstruccion(Strsql, 1)
 
 
 
+		Strsql = "INSERT INTO TblConDocumentos ( IntEmpresa, StrComprobante, IntDocumento, IntAno, IntPeriodo, DatFecha, IntTipo )" & vbCrLf
+		Strsql += "SELECT " & Cl_VariablesGlobales.EmpresaActual & " AS Expr1" & vbCrLf
+		Strsql += ",'0' AS Expr2" & vbCrLf
+		Strsql += "," & MintDocumento & vbCrLf
+		Strsql += "," & PintAno & vbCrLf
+		Strsql += "," & PintPeriodo & vbCrLf
+		Strsql += ",'" & Cl_FuncionesBD.GetCalendarioAdmCampoDate(PintAno, PintPeriodo, "DatFechaInicial") & "'" & vbCrLf
+		Strsql += ",0" & vbCrLf
+		Cl_Funciones.EjecutaInstruccion(Strsql, 1)
 
 
-    End Sub
+		If PintPeriodo = 1 Then
+			Strsql = "INSERT INTO TblConDetalleDocumentos ( IntEmpresa, StrComprobante, IntDocumento, StrCuentaNIIF, StrTercero,StrTercero2, StrSucursal,StrCCosto,StrSubCCosto, StrReferencia, IntSaldoAnt, StrDetalle,  StrActivo,DatFecha)" & vbCrLf
+			Strsql += "SELECT TblConSaldos.IntEmpresa, 0 AS Expr1," & MintDocumento & vbCrLf
+			Strsql += ", TblConSaldos.StrCuenta, TblConSaldos.StrTercero, TblConSaldos.StrTercero2, TblConSaldos.StrSucursal,TblConSaldos.StrCCosto,TblConSaldos.StrSubCCosto, TblConSaldos.StrReferencia, Sum(TblConSaldos.IntSaldo) AS SumaDeIntSaldo, 'Saldo Inicial '  AS Expr2,  TblConSaldos.StrActivo, TblConSaldos.DatFecha" & vbCrLf
+			Strsql += "FROM QryConsaldosNIIF  as TblConsaldos" & vbCrLf
+			Strsql += "INNER JOIN TblPlanContableNIIF as TblPlanContable  ON Tblconsaldos.Intempresa = TblPlancontable.Intempresa and TblPlanContable.StrIdCuenta = TblConSaldos.StrCuenta" & vbCrLf
+			Strsql += "INNER JOIN TblCalendarioAdm  ON TblCalendarioAdm.IntPeriodo + " & Cl_FuncionesBD.GetAnoPeriodosAno(PintAno, Cl_VariablesGlobales.IdAplicativo) - 1 & " = TblConSaldos.IntPeriodo AND TblCalendarioAdm.IntAno - 1 = TblConSaldos.IntAno" & vbCrLf
+
+			Strsql += "Where TblCalendarioAdm.IntAno = " & PintAno & vbCrLf
+			Strsql += "And TblCalendarioAdm.IntPeriodo = " & PintPeriodo & vbCrLf
+			Strsql += "And TblConSaldos.IntSaldo <> 0" & vbCrLf
+			Strsql += "And TblConSaldos.IntEmpresa = " & Cl_VariablesGlobales.EmpresaActual & vbCrLf
+			Strsql += "GROUP BY TblConSaldos.IntEmpresa,   TblConSaldos.StrCuenta, TblConSaldos.StrTercero,TblConSaldos.StrTercero2, TblConSaldos.StrSucursal,TblConSaldos.StrCCosto,TblConSaldos.StrSubCCosto, TblConSaldos.StrReferencia, TblConSaldos.StrActivo, TblConSaldos.DatFecha" & vbCrLf
+			Cl_Funciones.EjecutaInstruccion(Strsql, 1)
+
+			Strsql = "INSERT INTO TblConDetalleDocumentos ( IntEmpresa, StrComprobante, IntDocumento, StrCuentaPCGA, StrTercero,StrTercero2, StrSucursal,StrCCosto,StrSubCCosto, StrReferencia, IntSaldoAnt, StrDetalle,  StrActivo,DatFecha)" & vbCrLf
+			Strsql += "SELECT TblConSaldos.IntEmpresa, 0 AS Expr1," & MintDocumento & vbCrLf
+			Strsql += ", TblConSaldos.StrCuenta, TblConSaldos.StrTercero, TblConSaldos.StrTercero2, TblConSaldos.StrSucursal,TblConSaldos.StrCCosto,TblConSaldos.StrSubCCosto, TblConSaldos.StrReferencia, Sum(TblConSaldos.IntSaldo) AS SumaDeIntSaldo, 'Saldo Inicial '  AS Expr2,  TblConSaldos.StrActivo, TblConSaldos.DatFecha" & vbCrLf
+			Strsql += "FROM QryConsaldosPCGA  as TblConsaldos" & vbCrLf
+			Strsql += "INNER JOIN TblPlanContablePCGA as TblPlanContable  ON Tblconsaldos.Intempresa = TblPlancontable.Intempresa and TblPlanContable.StrIdCuenta = TblConSaldos.StrCuenta" & vbCrLf
+			Strsql += "INNER JOIN TblCalendarioAdm  ON TblCalendarioAdm.IntPeriodo + " & Cl_FuncionesBD.GetAnoPeriodosAno(PintAno, Cl_VariablesGlobales.IdAplicativo) - 1 & " = TblConSaldos.IntPeriodo AND TblCalendarioAdm.IntAno - 1 = TblConSaldos.IntAno" & vbCrLf
+
+			Strsql += "Where TblCalendarioAdm.IntAno = " & PintAno & vbCrLf
+			Strsql += "And TblCalendarioAdm.IntPeriodo = " & PintPeriodo & vbCrLf
+			Strsql += "And TblConSaldos.IntSaldo <> 0" & vbCrLf
+			Strsql += "And TblConSaldos.IntEmpresa = " & Cl_VariablesGlobales.EmpresaActual & vbCrLf
+			Strsql += "GROUP BY TblConSaldos.IntEmpresa,   TblConSaldos.StrCuenta, TblConSaldos.StrTercero,TblConSaldos.StrTercero2, TblConSaldos.StrSucursal,TblConSaldos.StrCCosto,TblConSaldos.StrSubCCosto, TblConSaldos.StrReferencia, TblConSaldos.StrActivo, TblConSaldos.DatFecha" & vbCrLf
+			Cl_Funciones.EjecutaInstruccion(Strsql, 1)
+
+
+		Else
+
+			Strsql = "INSERT INTO TblConDetalleDocumentos ( IntEmpresa, StrComprobante, IntDocumento, StrCuentaPCGA, StrTercero,StrTercero2, StrSucursal,StrCCosto,StrSubCCosto, StrReferencia, IntSaldoAnt, StrDetalle,  StrActivo, DatFecha )" & vbCrLf
+			Strsql += "SELECT TblConSaldos.IntEmpresa, 0 AS Expr1," & MintDocumento & vbCrLf
+			Strsql += ",TblConSaldos.StrCuenta, TblConSaldos.StrTercero,TblConSaldos.StrTercero2, TblConSaldos.StrSucursal,TblConSaldos.StrCCosto,TblConSaldos.StrSubCCosto, TblConSaldos.StrReferencia, Sum(TblConSaldos.IntSaldo) AS SumaDeIntSaldo, 'Saldo Inicial' AS Expr2, TblConSaldos.StrActivo, TblConSaldos.DatFecha" & vbCrLf
+			Strsql += "FROM QryConsaldosPCGA as TblConsaldos" & vbCrLf
+			Strsql += "INNER JOIN TblPlanContablePCGA as  TblPlanContable ON Tblconsaldos.Intempresa = TblPlancontable.Intempresa and TblPlanContable.StrIdCuenta = TblConSaldos.StrCuenta" & vbCrLf
+			Strsql += "INNER JOIN TblCalendarioAdm ON TblCalendarioAdm.IntAno = TblConSaldos.IntAno And TblConSaldos.IntPeriodo = TblCalendarioAdm.IntPeriodo -1" & vbCrLf
+			Strsql += "Where TblCalendarioAdm.IntAno = " & PintAno & vbCrLf
+			Strsql += "And TblCalendarioAdm.IntPeriodo = " & PintPeriodo & vbCrLf
+			Strsql += "And TblConSaldos.IntSaldo <> 0" & vbCrLf
+			Strsql += "And TblConSaldos.IntEmpresa = " & Cl_VariablesGlobales.EmpresaActual & vbCrLf
+			Strsql += "GROUP BY TblConSaldos.IntEmpresa,   TblConSaldos.StrCuenta, TblConSaldos.StrTercero,TblConSaldos.StrTercero2, TblConSaldos.StrSucursal,TblConSaldos.StrCCosto,TblConSaldos.StrSubCCosto, TblConSaldos.StrReferencia, TblConSaldos.StrActivo, TblConSaldos.DatFecha" & vbCrLf
+			Cl_Funciones.EjecutaInstruccion(Strsql, 1)
+
+
+			Strsql = "INSERT INTO TblConDetalleDocumentos ( IntEmpresa, StrComprobante, IntDocumento, StrCuentaNIIF, StrTercero,StrTercero2, StrSucursal,StrCCosto,StrSubCCosto, StrReferencia, IntSaldoAnt, StrDetalle,  StrActivo, DatFecha )" & vbCrLf
+			Strsql += "SELECT TblConSaldos.IntEmpresa, 0 AS Expr1," & MintDocumento & vbCrLf
+			Strsql += ",TblConSaldos.StrCuenta, TblConSaldos.StrTercero,TblConSaldos.StrTercero2, TblConSaldos.StrSucursal,TblConSaldos.StrCCosto,TblConSaldos.StrSubCCosto, TblConSaldos.StrReferencia, Sum(TblConSaldos.IntSaldo) AS SumaDeIntSaldo, 'Saldo Inicial' AS Expr2, TblConSaldos.StrActivo, TblConSaldos.DatFecha" & vbCrLf
+			Strsql += "FROM QryConsaldosNIIF as TblConsaldos" & vbCrLf
+			Strsql += "INNER JOIN TblPlanContableNIIF as  TblPlanContable ON Tblconsaldos.Intempresa = TblPlancontable.Intempresa and TblPlanContable.StrIdCuenta = TblConSaldos.StrCuenta" & vbCrLf
+			Strsql += "INNER JOIN TblCalendarioAdm ON TblCalendarioAdm.IntAno = TblConSaldos.IntAno And TblConSaldos.IntPeriodo = TblCalendarioAdm.IntPeriodo -1" & vbCrLf
+			Strsql += "Where TblCalendarioAdm.IntAno = " & PintAno & vbCrLf
+			Strsql += "And TblCalendarioAdm.IntPeriodo = " & PintPeriodo & vbCrLf
+			Strsql += "And TblConSaldos.IntSaldo <> 0" & vbCrLf
+			Strsql += "And TblConSaldos.IntEmpresa = " & Cl_VariablesGlobales.EmpresaActual & vbCrLf
+			Strsql += "GROUP BY TblConSaldos.IntEmpresa,   TblConSaldos.StrCuenta, TblConSaldos.StrTercero,TblConSaldos.StrTercero2, TblConSaldos.StrSucursal,TblConSaldos.StrCCosto,TblConSaldos.StrSubCCosto, TblConSaldos.StrReferencia, TblConSaldos.StrActivo, TblConSaldos.DatFecha" & vbCrLf
+			Cl_Funciones.EjecutaInstruccion(Strsql, 1)
+		End If
+
+		If HabTg Then
+			Cl_FuncionesBD.ActivaTrigger("TblConDocumentos")
+			Cl_FuncionesBD.ActivaTrigger("TblConDetalleDocumentos")
+		End If
+
+
+
+
+
+	End Sub
 
 	''' <summary>
 	''' !!!
@@ -455,7 +455,7 @@ Public Class Cl_FuncionesContables
 		Try
 			Return Cl_VariablesGlobales.RetornaSql(Strsql, True, obj_variables_globales)
 		Catch ex As Exception
-			Return 0
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 	End Function
 
@@ -484,7 +484,7 @@ Public Class Cl_FuncionesContables
 		Try
 			Return Cl_VariablesGlobales.RetornaSql(Strsql, True, obj_variables_globales)
 		Catch ex As Exception
-			Return 0
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 	End Function
 
@@ -498,8 +498,8 @@ Public Class Cl_FuncionesContables
 	'''    Cl_FuncionesBD
 	''' </see></remarks>
 	Public Sub New(PForma As Form)
-        Forma = PForma
-        FuncionesBd = New Cl_FuncionesBD(Forma)
+		Forma = PForma
+		FuncionesBd = New Cl_FuncionesBD(Forma)
 
-    End Sub
+	End Sub
 End Class

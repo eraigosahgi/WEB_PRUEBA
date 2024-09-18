@@ -1488,7 +1488,8 @@ Public Class Cl_FuncionesFormatos
 					Return "SELECT '' AS UNIDAD, '' AS [MES 1],'' AS [MES 2],'' AS [MES 3],'' AS [MES 4]"
 				End Try
 			Case Else
-				Cl_FuncionesForms.MensajeCritico("Anexo no Configurado")
+				'Cl_FuncionesForms.MensajeCritico("Anexo no Configurado")
+				Throw New ApplicationException("Anexo no Configurado")
 		End Select
 
 		Return StrSql
@@ -1537,7 +1538,7 @@ Public Class Cl_FuncionesFormatos
 	''' <returns></returns>
 	''' <remarks></remarks>
 	Public Shared Function GetDataSetAnexo(ByVal sql As String, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing) As DataSet
-		Dim cmd As New Cl_EjecutarSQL
+		Dim cmd As New Cl_EjecutarSQL(obj_variables_globales)
 		Return cmd.SelectSqlDataSet(sql, "Anexo", True, obj_variables_globales)
 	End Function
 
@@ -1734,7 +1735,7 @@ Public Class Cl_FuncionesFormatos
 
 			Return Strsql
 		Catch ex As Exception
-			Return ""
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 
 	End Function
