@@ -2010,10 +2010,12 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                             //    caption: 'StrParametro4',
                             //    dataField: 'StrParametro4'
                             //},
-                            //{
-                            //    caption: 'IntPorAvance',
-                            //    dataField: 'IntPorAvance'
-                            //},
+                            {
+                                caption: 'IntPorAvance',
+                                dataField: 'IntPorAvance',
+                                visible: false,
+                                showInColumnChooser: false,
+                            },
                         ],
                         masterDetail: {
                             enabled: false,
@@ -2138,7 +2140,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
         Datos_Eventos_StrUsuarioAsignado = "",
         Datos_Eventos_StrArea = "",
         Datos_Eventos_StrVersion = "",
-        Datos_Eventos_IntPorAvance,
+        Datos_Eventos_IntPorAvance = 0,
         Datos_Eventos_StrSolucion = "",
         Datos_Eventos_DatFechaInicio,
         Datos_Eventos_DatFechaProy,
@@ -2146,9 +2148,9 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
         Datos_Eventos_DatFecha3,
         Datos_Eventos_DatFecha4,
 
-        Datos_Eventos_IntReqAccion,
-        Datos_Eventos_IntAccion,
-        Datos_Eventos_IntSatisfaccion,
+        Datos_Eventos_IntReqAccion = 0,
+        Datos_Eventos_IntAccion = 0,
+        Datos_Eventos_IntSatisfaccion = 0,
 
         Datos_Eventos_IntEmpresa,
         Datos_Eventos_IntTransaccion,
@@ -3202,7 +3204,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
         },
         onValueChanged: function (data) {
             // Obtener valor campo
-            Datos_Eventos_IntReqAccion = data.value;
+            Datos_Eventos_IntReqAccion = (data.value == true) ? 1 : 0;
         }
     });
 
@@ -3217,7 +3219,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
         },
         onValueChanged: function (data) {
             // Obtener valor campo
-            Datos_Eventos_IntSatisfaccion = data.value;
+            Datos_Eventos_IntSatisfaccion = (data.value == true) ? 1 : 0;
         }
     });
 

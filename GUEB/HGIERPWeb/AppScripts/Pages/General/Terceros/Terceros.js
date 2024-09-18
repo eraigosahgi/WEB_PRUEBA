@@ -61,6 +61,7 @@ Datos_Tercero_RetenedorIca = 0,
 Datos_Tercero_NoManejaBaseReteIva = 0,
 Datos_Tercero_NoManejaBaseReteFte = 0,
 Datos_Tercero_ContratoEstabilidadJuridica = 0,
+Datos_Tercero_ActividadEconomicaTercero = "",
 Datos_Tercero_CodigoBanco = "",
 Datos_Tercero_Cuenta = "",
 Datos_Tercero_Direccion2 = "",
@@ -1707,9 +1708,9 @@ app.controller('GestionTercerosController', function GestionTercerosController($
             showTitle: true,
         },
         onValueChanged: function (e) {
-            txt_hgi_ActividadEconomicaTercero = e.value;
+            Datos_Tercero_ActividadEconomicaTercero = e.value;
 
-            if (txt_hgi_ActividadEconomicaTercero == '' || txt_hgi_ActividadEconomicaTercero == null) {
+            if (Datos_Tercero_ActividadEconomicaTercero == '' || Datos_Tercero_ActividadEconomicaTercero == null) {
                 $('#txtTercero_Actividad_Economica').dxLookup({}).dxValidator({
                     validationGroup: GrupoValidarTerceroGestion,
                     validationRules: [{
@@ -1872,7 +1873,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                 StrTelefono: Datos_Tercero_StrTelefono,
                 StrCelular: Datos_Tercero_Celular,
                 IntTipoPersona: Datos_Tercero_TipoPersona,
-                StrActividadEco: txt_hgi_ActividadEconomicaTercero,
+                StrActividadEco: Datos_Tercero_ActividadEconomicaTercero,
                 IntTipoTercero: Datos_Tercero_TipoTercero,
                 StrCiudad: Datos_Tercero_Ciudad,
                 StrTipoId: Datos_Tercero_TipoIden,
@@ -2018,7 +2019,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                 StrTelefono: Datos_Tercero_StrTelefono,
                 StrCelular: Datos_Tercero_Celular,
                 IntTipoPersona: Datos_Tercero_TipoPersona,
-                StrActividadEco: txt_hgi_ActividadEconomicaTercero,
+                StrActividadEco: Datos_Tercero_ActividadEconomicaTercero,
                 IntTipoTercero: Datos_Tercero_TipoTercero,
                 StrCiudad: Datos_Tercero_Ciudad,
                 StrTipoId: Datos_Tercero_TipoIden,
@@ -3343,7 +3344,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
         $("#txtTercero_Ciudad").dxLookup({ value: data.StrCiudad, disabled: solo_ver });
         $("#txtTercero_Email").dxTextBox({ value: data.StrMail, disabled: solo_ver });
         $("#txtTercero_EmailFE").dxTextBox({ value: data.StrMailFE, disabled: solo_ver });
-        $("#txtTercero_Actividad_Economica").dxLookup({ value: data.StrActividadEc, disabled: solo_ver });
+        $("#txtTercero_Actividad_Economica").dxLookup({ value: data.StrActividadEco, disabled: solo_ver });
         $("#txtTercero_CodigoPostalDIAN").dxLookup({ value: (data.StrCodPostal != null) ? data.StrCodPostal.toString() : "", disabled: solo_ver });
         $("#txtTercero_Regimen_Ventas").dxLookup({ value: (data.IntRegimen == 0) ? 0 : data.IntRegimen, disabled: solo_ver });
         $("#txtTercero_Resp05").dxCheckBox({ value: data.IntResp05, disabled: solo_ver });
