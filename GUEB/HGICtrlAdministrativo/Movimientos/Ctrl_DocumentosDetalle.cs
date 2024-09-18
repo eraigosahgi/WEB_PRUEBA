@@ -318,6 +318,9 @@ namespace HGICtrlAdministrativo.Movimientos
                 objeto_bd.StrTalla = objeto.StrTalla;
                 objeto_bd.StrColor = objeto.StrColor;
                 objeto_bd.IntFactor = objeto.IntFactor;
+                objeto_bd.IntDocRefD = objeto.IntDocRefD;
+                objeto_bd.DatFecha1 = objeto.DatFecha1;
+                objeto_bd.DatFecha2 = objeto.DatFecha2;
 
                 Ctrl_Transacciones ctrl = new Ctrl_Transacciones(autenticacion);
                 TblTransacciones transaccion = ctrl.Consultar(objeto_bd.IntTransaccion);
