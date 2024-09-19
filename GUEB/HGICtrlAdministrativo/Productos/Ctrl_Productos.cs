@@ -869,7 +869,7 @@ namespace HGICtrlAdministrativo.Productos
                     Utilitario.Almacenar("ConsultarEcommerce Productos:" + productos.Count(), "8888");
                 }
                 catch (Exception)
-                {                    
+                {
                 }
 
                 List<TblProductos> productos_filtro = new List<TblProductos>();
@@ -1264,7 +1264,7 @@ namespace HGICtrlAdministrativo.Productos
         {
             try
             {
-
+                Utilitario.Almacenar("ConsultarEcommercePlugin", "8888");
                 if (descripcion_url_ecomerce.Equals("undefined") || descripcion_url_ecomerce.Equals(""))
                 {
                     descripcion_url_ecomerce = "*";
@@ -1349,6 +1349,13 @@ namespace HGICtrlAdministrativo.Productos
                                  select producto).ToList();
                 }
 
+                try
+                {
+                    Utilitario.Almacenar("ConsultarEcommercePlugin productos: " + productos.Count(), "8888");
+                }
+                catch (Exception)
+                {
+                }
                 List<TblProductos> productos_filtro = new List<TblProductos>();
 
                 // validación para filtros del tipo  (1020&1021&999 donde el producto esté en todas las categorías indicadas
@@ -1729,6 +1736,8 @@ namespace HGICtrlAdministrativo.Productos
             }
             catch (Exception excepcion)
             {
+                Utilitario.Almacenar("Error: ConsultarEcommercePlugin" + excepcion.Message, "8888");
+                Utilitario.Almacenar("Error: ConsultarEcommercePlugin" + excepcion.StackTrace, "8888");
                 string msg_inner = (excepcion.InnerException != null) ? excepcion.InnerException.Message : string.Empty;
                 string stack = (excepcion.StackTrace != null) ? excepcion.StackTrace : string.Empty;
                 string mensaje_exc = string.Format("{0} - {1} - {2}", excepcion.Message, msg_inner, stack);

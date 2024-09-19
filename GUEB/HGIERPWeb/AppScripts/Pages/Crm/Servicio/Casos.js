@@ -3911,50 +3911,57 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
                     IntAccion: Datos_Eventos_IntAccion,
                     IntSatisfaccion: Datos_Eventos_IntSatisfaccion,
                     IntPrioridad: Datos_Eventos_IntPrioridad,
+                    Datos_Eventos_StrDetalle: Datos_Eventos_StrDetalle,
+                    Datos_Eventos_StrActividad: Datos_Eventos_StrActividad,
                 });
 
                 imagen_de_carga = false;
                 SrvCasos.Editar(ObjEventos, CodigoCasosGlobal).then(function (data) {
                     $("#gridCasos").dxDataGrid("instance").refresh();
                     data = data.Datos;
-                    imagen_de_carga = false;
-                    SrvDetalleEventos.ObtenerActividadPendiente(Datos_Casos_IntIdEvento).then(function (activo) {
-                        if (activo) {
-                            var ObjDetalleActividad_Actualizar = ({
-                                IntEvento: data.IntIdEvento,
-                                IntTransaccion: data.IntTransaccion,
-                                IntDocumento: data.IntDocumento,
-                                IntEstadoEvento: data.IntEstado,
-                                IntNivel: data.IntNivel,
-                                StrTipoEvento: data.StrTipoEvento,
-                                StrDetalle: Datos_Eventos_StrDetalle,
-                                StrActividad: Datos_Eventos_StrActividad
-                            });
-                            imagen_de_carga = false;
-                            SrvDetalleEventos.Editar(ObjDetalleActividad_Actualizar).then(function (data) {
-                                imagen_de_carga = true;
-                                CargarDetalleEvento(Datos_Casos_IntIdEvento, true)
-                                $("#gridCasos").dxDataGrid("instance").refresh();
-                            });
+                    imagen_de_carga = true;
 
-                        } else {
-                            var ObjDetalleActividad = ({
-                                IntEvento: data.IntIdEvento,
-                                IntTransaccion: data.IntTransaccion,
-                                IntDocumento: data.IntDocumento,
-                                IntEstadoEvento: data.IntEstado,
-                                IntNivel: data.IntNivel,
-                                StrTipoEvento: data.StrTipoEvento,
-                                StrDetalle: "Escalamiento"
-                            });
-                            imagen_de_carga = false;
-                            SrvDetalleEventos.Guardar(ObjDetalleActividad, true).then(function (data) {
-                                imagen_de_carga = true;
-                                CargarDetalleEvento(Datos_Casos_IntIdEvento, true)
-                                $("#gridCasos").dxDataGrid("instance").refresh();
-                            });
-                        }
-                    });
+                    CargarDetalleEvento(Datos_Casos_IntIdEvento, true)
+                    $("#gridCasos").dxDataGrid("instance").refresh();
+
+                    //SrvDetalleEventos.ObtenerActividadPendiente(Datos_Casos_IntIdEvento).then(function (activo) {
+                    //    if (activo) {
+                    //        var ObjDetalleActividad_Actualizar = ({
+                    //            IntEvento: data.IntIdEvento,
+                    //            IntTransaccion: data.IntTransaccion,
+                    //            IntDocumento: data.IntDocumento,
+                    //            IntEstadoEvento: data.IntEstado,
+                    //            IntNivel: data.IntNivel,
+                    //            StrTipoEvento: data.StrTipoEvento,
+                    //            StrDetalle: Datos_Eventos_StrDetalle,
+                    //            StrActividad: Datos_Eventos_StrActividad
+                    //        });
+                    //        imagen_de_carga = false;
+                    //        SrvDetalleEventos.Editar(ObjDetalleActividad_Actualizar).then(function (data) {
+                    //            imagen_de_carga = true;
+                    //            CargarDetalleEvento(Datos_Casos_IntIdEvento, true)
+                    //            $("#gridCasos").dxDataGrid("instance").refresh();
+                    //        });
+
+                    //    } else {
+                    //        var ObjDetalleActividad = ({
+                    //            IntEvento: data.IntIdEvento,
+                    //            IntTransaccion: data.IntTransaccion,
+                    //            IntDocumento: data.IntDocumento,
+                    //            IntEstadoEvento: data.IntEstado,
+                    //            IntNivel: data.IntNivel,
+                    //            StrTipoEvento: data.StrTipoEvento,
+                    //            StrDetalle: "Escalamiento"
+                    //        });
+                    //        imagen_de_carga = false;
+                    //        SrvDetalleEventos.Guardar(ObjDetalleActividad, true).then(function (data) {
+                    //            imagen_de_carga = true;
+                    //            CargarDetalleEvento(Datos_Casos_IntIdEvento, true)
+                    //            $("#gridCasos").dxDataGrid("instance").refresh();
+                    //        });
+                    //    }
+                    //});
+
                 });
             }
         }

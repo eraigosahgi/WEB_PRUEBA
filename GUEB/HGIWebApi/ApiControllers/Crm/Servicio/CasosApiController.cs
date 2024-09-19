@@ -18,6 +18,7 @@ using HGICtrlAdministrativo.Movimientos;
 using HGICtrlAdministrativo;
 using HGICtrlCrm;
 using HGICtrlGeneral.Terceros;
+using Newtonsoft.Json;
 
 namespace HGIWebApi.ApiControllers
 {
@@ -92,7 +93,8 @@ namespace HGIWebApi.ApiControllers
                 TblEventos datos = _ctrl.Consultar(codigo_caso);
 
                 // Validar si se obtuvieron atos
-                if (datos == null) {
+                if (datos == null)
+                {
                     // Respuesta exitosa
                     return Request.CreateResponse(HttpStatusCode.OK, datos);
                 }
@@ -180,7 +182,7 @@ namespace HGIWebApi.ApiControllers
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
             }
         }
-    
+
         /// <summary>
         /// Consulta lista de casos del tercero por medio del número de identificación de forma paginada.
         /// </summary>
@@ -270,7 +272,7 @@ namespace HGIWebApi.ApiControllers
             {
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
             }
-        }              
+        }
 
         /// <summary>
         /// Obtiene los permisos del usuario actual
@@ -376,7 +378,7 @@ namespace HGIWebApi.ApiControllers
                     };
 
                     _evrela.Insertar(datos_rela);
-                }           
+                }
 
                 // Generar respuesta
                 var resultado = new
@@ -412,7 +414,7 @@ namespace HGIWebApi.ApiControllers
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
                 // Instanciar objeto del controlador
-                Ctrl_ProcesosCrm _ctrl_crm  = new Ctrl_ProcesosCrm(auth);
+                Ctrl_ProcesosCrm _ctrl_crm = new Ctrl_ProcesosCrm(auth);
 
                 var resultado = _ctrl_crm.CreaCaso(Objeto.StrDescripcion, Objeto.StrTercero, Objeto.StrTipoEvento, Objeto.StrReferencia, Objeto.StrSolicito, "0", 0, 0, "", DateTime.MinValue, Objeto.IntIdEvento, true);
 
@@ -507,32 +509,72 @@ namespace HGIWebApi.ApiControllers
 
         [JwtAuthentication]
         [HttpPut]
-        public HttpResponseMessage Actualizar(TblEventos Objeto)
+        public HttpResponseMessage Actualizar(TblEventosFinalizar Objeto)
         {
             try
             {
-
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
 
                 Ctrl_Casos _ctrl = new Ctrl_Casos(auth);
 
-                //Ctrl_Referencias _ctrlRef = new Ctrl_Referencias(auth);
-                //var referencia_valida = _ctrlRef.TerceroReferenciaValida(Objeto.StrTercero, Objeto.StrReferencia);
+                Ctrl_Referencias _ctrlRef = new Ctrl_Referencias(auth);
+                var referencia_valida = _ctrlRef.TerceroReferenciaValida(Objeto.StrTercero, Objeto.StrReferencia);
                 //Ctrl_ProcesosAdmin _ctrl_admin = new Ctrl_ProcesosAdmin(auth);
                 //var referencia_valida = _ctrl_admin.TerceroReferenciaValida(Objeto.StrTercero, Objeto.StrReferencia, DateTime.Now);
-                //if (!referencia_valida)
-                //{
-                //    throw new ApplicationException("Tercero Referencia Invalido.");
-                //}
+                if (!referencia_valida)
+                {
+                    throw new ApplicationException("Tercero Referencia Invalido.");
+                }
 
-                TblEventos tabla = _ctrl.Actualizar(Objeto);
+                string objeto = JsonConvert.SerializeObject(Objeto);
+
+                TblEventos evento = new TblEventos();
+
+                JsonConvert.PopulateObject(objeto, evento);
+
+                TblEventos data = _ctrl.Actualizar(evento);
+
+                Ctrl_DetalleEventos _ctrlDE = new Ctrl_DetalleEventos(auth);
+
+                var sin_finalizar = _ctrlDE.ConsultarSinFinalizar(data.IntIdEvento);
+
+                TblDetalleEventos detalle = new TblDetalleEventos();
+                if (sin_finalizar)
+                {
+                    detalle.IntEvento = data.IntIdEvento;
+                    detalle.IntTransaccion = data.IntTransaccion;
+                    detalle.IntDocumento = data.IntDocumento;
+                    detalle.IntEstadoEvento = data.IntEstado;
+                    detalle.IntNivel = data.IntNivel;
+                    detalle.StrTipoEvento = data.StrTipoEvento;
+                    detalle.StrDetalle = Objeto.Datos_Eventos_StrDetalle;
+                    detalle.StrActividad = Objeto.Datos_Eventos_StrActividad;
+
+                    detalle = _ctrlDE.Actualizar(detalle);
+                }
+                else
+                {
+                    {
+                        detalle.IntEvento = data.IntIdEvento;
+                        detalle.IntTransaccion = data.IntTransaccion;
+                        detalle.IntDocumento = data.IntDocumento;
+                        detalle.IntEstadoEvento = data.IntEstado;
+                        detalle.IntNivel = data.IntNivel;
+                        detalle.StrTipoEvento = data.StrTipoEvento;
+                        detalle.StrDetalle = "Escalamiento";
+                        detalle.StrActividad = Objeto.Datos_Eventos_StrActividad;
+
+                        detalle = _ctrlDE.Insertar(detalle);
+                    }
+                }
+
 
                 var resultado = new
                 {
                     auth.App_Opcion_Usuario.Ingresar,
                     auth.App_Opcion_Usuario.Editar,
                     auth.App_Opcion_Usuario.Eliminar,
-                    Datos = Convertir(tabla)
+                    Datos = Convertir(data)
                 };
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
@@ -542,6 +584,57 @@ namespace HGIWebApi.ApiControllers
                 //Aqui debemos colocar el objeto con el que se va a responder
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
             }
+        }
+
+        //
+        public class TblEventosFinalizar
+        {
+            public short IntEmpresa { get; set; }
+            public int IntIdEvento { get; set; }
+            public string IntTransaccion { get; set; }
+            public int IntDocumento { get; set; }
+            public Nullable<System.DateTime> DatFecha { get; set; }
+            public string StrTercero { get; set; }
+            public string Oportunidad { get; set; }
+            public string StrSolicito { get; set; }
+            public string StrRecibio { get; set; }
+            public string StrAtendio { get; set; }
+            public string StrUsuarioAsignado { get; set; }
+            public string StrUsuarioCerro { get; set; }
+            public Nullable<System.DateTime> DatFechaSol { get; set; }
+            public string StrReferencia { get; set; }
+            public string StrTipoEventoI { get; set; }
+            public string StrDescripcion { get; set; }
+            public string StrDiagnostico { get; set; }
+            public Nullable<System.DateTime> DatFechaDiagnostico { get; set; }
+            public Nullable<System.DateTime> DatFechaCerro { get; set; }
+            public Nullable<System.DateTime> DatFechaUltAct { get; set; }
+            public Nullable<System.DateTime> DatFechaProy { get; set; }
+            public Nullable<System.DateTime> DatFecha2 { get; set; }
+            public Nullable<System.DateTime> DatFecha3 { get; set; }
+            public Nullable<System.DateTime> DatFecha4 { get; set; }
+            public string StrSolucion { get; set; }
+            public string StrCausa { get; set; }
+            public string StrArea { get; set; }
+            public string StrTiempo { get; set; }
+            public Nullable<decimal> IntValor { get; set; }
+            public Nullable<short> IntActualizado { get; set; }
+            public Nullable<short> IntPrioridad { get; set; }
+            public string StrTipoEvento { get; set; }
+            public Nullable<short> IntNivel { get; set; }
+            public string IntEstado { get; set; }
+            public string StrVersion { get; set; }
+            public Nullable<short> IntReqAccion { get; set; }
+            public Nullable<int> IntAccion { get; set; }
+            public Nullable<short> IntSatisfaccion { get; set; }
+            public Nullable<short> IntEnvioEmail { get; set; }
+            public int IntEventoOrigen { get; set; }
+            public System.Guid IdSeguridad { get; set; }
+            public Nullable<System.DateTime> DatFechaInicio { get; set; }
+            public string StrParametro4 { get; set; }
+            public Nullable<int> IntPorAvance { get; set; }
+            public string Datos_Eventos_StrDetalle { get; set; }
+            public string Datos_Eventos_StrActividad { get; set; }
 
         }
 
