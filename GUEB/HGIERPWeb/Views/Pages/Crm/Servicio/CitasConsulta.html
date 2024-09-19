@@ -34,9 +34,10 @@
         background-image: repeating-linear-gradient( 135deg, rgba(128, 128, 128, 0.5), rgba(128, 128, 128, 0.5) 4px, transparent 4px, transparent 9px );
     }
 
-    /*.dx-scheduler-all-day-appointment {
-        height: 25px !important
-    }*/
+    .dx-scheduler-appointment-collector.dx-button.dx-button-default, .dx-scheduler-appointment-collector.dx-state-hover::before {
+        background-color: #7a7a7a !important;
+    }
+
 </style>
 
 <div class="row">
@@ -267,7 +268,7 @@
         <div class="row">
             <div class="col-12">
                 <div>
-                    <div class="editor_personalizado" id='txtCitas_ObservacionesNew'></div>
+                    <div id='txtCitas_ObservacionesNew'></div>
                 </div>
             </div>
         </div>
@@ -360,7 +361,7 @@
         <div class="row">
             <div class="col-12">
                 <div>
-                    <div class="editor_personalizado" id='txtCitas_ObservacionesAct'></div>
+                    <div id='txtCitas_ObservacionesAct'></div>
                 </div>
             </div>
         </div>

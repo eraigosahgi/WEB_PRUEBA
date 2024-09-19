@@ -200,6 +200,13 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
                 reshapeOnPush: true,
                 pushAggregationTimeout: 100,
             },
+            onContentReady: function (e) {
+                if (e.component.option("currentView") === "day") {
+                    $(".dx-scheduler-cell-sizes-horizontal").css({ width: 300 })
+                    $(".dx-scheduler-group-header").css({ width: 300 });
+                }
+
+            },
             showAllDayPanel: true,
             adaptivityEnabled: false,
             allDayPanelMode: 'allDay',
@@ -593,9 +600,20 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
                     element.addClass('dx-scheduler-date-table-cell-text');
                 }
 
+                if (this.option("currentView") === "day") {
+                    $(".dx-scheduler-cell-sizes-horizontal").css({ width: 300 })
+                    $(".dx-scheduler-group-header").css({ width: 300 });
+                }
+
                 return itemElement.append(element);
             },
             resourceCellTemplate(cellData) {
+
+                if (this.option("currentView") === "day") {
+                    $(".dx-scheduler-cell-sizes-horizontal").css({ width: 300 })
+                    $(".dx-scheduler-group-header").css({ width: 300 });
+                }
+
                 const name = $('<div>')
                   .addClass('name')
                   .css({ backgroundColor: cellData.color })
@@ -606,7 +624,6 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
 
             },
             onAppointmentFormOpening: function (e) {
-
                 if (AgregarCitas == false || cancela_form == true) {
                     e.cancel = true;
                 } else {
@@ -662,6 +679,11 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
                             //$('#AgendaCitas').dxScheduler('instance').repaint()
                         });
                     }                
+                }
+
+                if (e.component.option("currentView") === "day") {
+                    $(".dx-scheduler-cell-sizes-horizontal").css({ width: 300 })
+                    $(".dx-scheduler-group-header").css({ width: 300 });
                 }
             },
             onAppointmentClick: function (e) {
@@ -721,10 +743,10 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
                 var color_e = data_estados.find(color => color.Tipo == 2 && color.Codigo == data.IntEstado);
                 var color_estado = (color_e == undefined) ? ("gray") : (color_e.Color);
 
-                if (currentView !== "month") {
-                    e.cancel = true;
-                    AbrirTooltip(data, color_estado, color_categoria)
-                }
+                //if (currentView !== "month") {
+                //    e.cancel = true;
+                //    AbrirTooltip(data, color_estado, color_categoria)
+                //}
             },
         }).dxScheduler('instance');
     }
