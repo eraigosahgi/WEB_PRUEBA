@@ -38,7 +38,7 @@ namespace HGICtrlGeneral.Terceros
                 if (objeto == null)
                     throw new ApplicationException("No se encontraron datos.");
 
-                if(objeto.DatFechaControl == null)
+                if (objeto.DatFechaControl == null)
                     objeto.DatFechaControl = DateTime.Now;
 
                 if (objeto.DatFecha == null)
@@ -201,6 +201,42 @@ namespace HGICtrlGeneral.Terceros
 
             return datos;
         }
+
+        public bool TerceroReferenciaValida(string StrTercero, string StrReferencia)
+        {
+            TblReferencias Referencias = Consultar(StrReferencia);
+            DateTime PdatFecha = DateTime.Now;
+            string resultado = "";
+            if (Referencias.IntValidacion == 1)
+            {
+                resultado = (from referencias in context.TblReferenciasTercero
+                             where referencias.StrTercero == StrTercero
+                             && referencias.StrReferencia == StrReferencia
+                             && referencias.DatFechaI <= PdatFecha
+                             && referencias.DatFechaF >= PdatFecha
+                             select referencias.StrReferencia).FirstOrDefault();
+
+            }
+
+            if (Referencias.IntValidacion == 2)
+            {
+                resultado = (from aplicativos in context.TblAplicativos
+                             where aplicativos.StrTercero == StrTercero
+                             && aplicativos.IntAplicativo == StrReferencia
+                             select aplicativos.IntAplicativo).FirstOrDefault();
+
+            }
+
+            if (resultado == "1")
+            {
+                return true;
+            }
+            else
+            {
+                return false;
+            }
+        }
+
     }
     #endregion
 }

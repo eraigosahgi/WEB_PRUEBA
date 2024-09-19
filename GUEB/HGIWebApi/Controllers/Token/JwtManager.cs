@@ -681,6 +681,7 @@ namespace WebApi.Jwt
             }
             catch (Exception excepcion)
             {
+                Utilitario.Almacenar("Error: GenerateTokenEcommerce " + excepcion.Message, "8888");
                 Utilitario.Almacenar("Error: GenerateTokenEcommerce " + excepcion.StackTrace, "8888");
                 respuesta_token.JwtToken = string.Empty;
                 respuesta_token.Notificacion = new Notificacion(NotificacionCodigo.VALIDACION, excepcion);
@@ -779,7 +780,7 @@ namespace WebApi.Jwt
             }
             catch (Exception excepcion)
             {
-                respuesta_token.JwtToken = string.Empty;
+                respuesta_token.JwtToken = excepcion.StackTrace;
                 respuesta_token.Notificacion = new Notificacion(NotificacionCodigo.VALIDACION, excepcion);
             }
             return respuesta_token;

@@ -17,6 +17,7 @@ using HGICtrlGeneral;
 using HGICtrlAdministrativo.Movimientos;
 using HGICtrlAdministrativo;
 using HGICtrlCrm;
+using HGICtrlGeneral.Terceros;
 
 namespace HGIWebApi.ApiControllers
 {
@@ -515,15 +516,14 @@ namespace HGIWebApi.ApiControllers
 
                 Ctrl_Casos _ctrl = new Ctrl_Casos(auth);
 
-                Ctrl_ProcesosAdmin _ctrl_admin = new Ctrl_ProcesosAdmin(auth);
-
-                var referencia_valida = _ctrl_admin.TerceroReferenciaValida(Objeto.StrTercero, Objeto.StrReferencia, DateTime.Now);
-
-                if (!referencia_valida)
-                {
-                    throw new ApplicationException("Tercero Referencia Invalido.");
-                }
-
+                //Ctrl_Referencias _ctrlRef = new Ctrl_Referencias(auth);
+                //var referencia_valida = _ctrlRef.TerceroReferenciaValida(Objeto.StrTercero, Objeto.StrReferencia);
+                //Ctrl_ProcesosAdmin _ctrl_admin = new Ctrl_ProcesosAdmin(auth);
+                //var referencia_valida = _ctrl_admin.TerceroReferenciaValida(Objeto.StrTercero, Objeto.StrReferencia, DateTime.Now);
+                //if (!referencia_valida)
+                //{
+                //    throw new ApplicationException("Tercero Referencia Invalido.");
+                //}
 
                 TblEventos tabla = _ctrl.Actualizar(Objeto);
 

@@ -33,10 +33,19 @@ namespace HGICtrlGeneral.Terceros
 				context.Configuration.LazyLoadingEnabled = false;
 				try
 				{
+                    using (var transaction = context.Database.BeginTransaction(System.Data.IsolationLevel.ReadUncommitted))
+                    {
+                        resultado = DataSourceLoader.Load(
+                            context.TblTerceros.Where(x => x.IntTEstado != 0),
+                            loadOptions
+                        );
 
-					//if ("Condicion")
-					//{
-					resultado = DataSourceLoader.Load(context.TblTerceros.Where(x => x.IntTEstado != 0), loadOptions);
+                        transaction.Commit();
+                    }
+
+                    //if ("Condicion")
+                    //{
+                    //resultado = DataSourceLoader.Load(context.TblTerceros.Where(x => x.IntTEstado != 0), loadOptions);
 					//}
 					//else
 					//{

@@ -973,6 +973,9 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
         {
             try
             {
+
+                Utilitario.Almacenar("api/Productos/ConsultarEcommerce", "8888");
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Consultar, User);
 
                 HGICtrlAdministrativo.Productos.Ctrl_Productos _producto = new HGICtrlAdministrativo.Productos.Ctrl_Productos(auth);
@@ -984,6 +987,8 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
             }
             catch (Exception e)
             {
+                Utilitario.Almacenar("Error: api/Productos/ConsultarEcommerce" + e.Message, "8888");
+                Utilitario.Almacenar("Error: api/Productos/ConsultarEcommerce" + e.StackTrace, "8888");
                 //Aqui debemos colocar el objeto con el que se va a responder
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
             }
