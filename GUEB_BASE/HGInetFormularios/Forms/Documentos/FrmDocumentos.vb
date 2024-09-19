@@ -2548,26 +2548,26 @@ Public Class FrmDocumentos
 
 			Dim BProducto As String
 			BProducto = ""
-			Select Case PTipo
-				Case 0
-					If IsNothing(obj_variables_globales) Then 'If IdAplicativo <> 23 Then
-						a = MsgBox("Desea Cargar El Pedido", vbYesNo)
-					End If
-				Case 1
-					If IsNothing(obj_variables_globales) Then 'If IdAplicativo <> 23 Then
-						a = MsgBox("Desea Cargar Los Pedidos del Tercero", vbYesNo)
-					End If
-				Case 2
-					Cl_FuncionesForms.CargarTabla("TblProductos", BProducto, "Selección de Producto")
-					If Len(BProducto) = 0 Then
-						Exit Sub
+			'Select Case PTipo
+			'	Case 0
+			'		If IsNothing(obj_variables_globales) Then 'If IdAplicativo <> 23 Then
+			'			a = MsgBox("Desea Cargar El Pedido", vbYesNo)
+			'		End If
+			'	Case 1
+			'		If IsNothing(obj_variables_globales) Then 'If IdAplicativo <> 23 Then
+			'			a = MsgBox("Desea Cargar Los Pedidos del Tercero", vbYesNo)
+			'		End If
+			'	Case 2
+			'		Cl_FuncionesForms.CargarTabla("TblProductos", BProducto, "Selección de Producto")
+			'		If Len(BProducto) = 0 Then
+			'			Exit Sub
 
-					End If
-					If IsNothing(obj_variables_globales) Then 'If IdAplicativo <> 23 Then
-						a = MsgBox("Desea Cargar Los Pedidos del Tercero para el producto", vbYesNo)
-					End If
+			'		End If
+			'		If IsNothing(obj_variables_globales) Then 'If IdAplicativo <> 23 Then
+			'			a = MsgBox("Desea Cargar Los Pedidos del Tercero para el producto", vbYesNo)
+			'		End If
 
-			End Select
+			'End Select
 
 			If Not IsNothing(obj_variables_globales) Then 'If IdAplicativo = 23 Then 'Se agrega la condición de happgi para que no tenga que hacer la pregunta cuando viene del erp
 				a = 6
