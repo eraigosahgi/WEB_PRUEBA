@@ -857,14 +857,14 @@ namespace HGIWebApi.ApiControllers
 				datos_licencia.IdentificacionEmpresa = empresa_identificacion;
 
 				// obtiene el parámetro de configuración para consultar la URL de Plataforma
-				string ruta_plataforma_servicios = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPlataformaServicios");
+				string url_plataforma_licencia = Cl_InfoConfiguracionServer.ObtenerAppSettings("UrlPortalLicenciamiento");
 
 				// obtiene el parámetro de configuración para almacenar los archivos físicos
 				string ruta_fisica = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaFisicaPlataforma");
 
 				Cl_ValidacionesLicencia ctl_licencia = new Cl_ValidacionesLicencia();
 
-				respuesta_licencia = ctl_licencia.ProcesarLicenciaHappgi(objeto_peticion, datos_licencia, ruta_plataforma_servicios, ruta_fisica);
+				respuesta_licencia = ctl_licencia.ProcesarLicenciaHappgi(objeto_peticion, datos_licencia, url_plataforma_licencia, ruta_fisica);
 
 				AutenticacionRespuesta respuesta_token = JwtManager.GenerateToken(respuesta_licencia, empresa_identificacion, usuario_codigo, usuario_clave, string.Empty, true);
 

@@ -838,17 +838,16 @@ namespace WebApi.Jwt
                 datos_licencia.FechaConsulta = Cl_Fecha.GetFecha();
                 datos_licencia.IdentificacionEmpresa = identificacion_empresa;
 
-                // obtiene el parámetro de configuración para consultar la URL de Plataforma
-                string ruta_plataforma_servicios = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPlataformaServicios");
+				// obtiene el parámetro de configuración para consultar la URL de Plataforma
+				string url_plataforma_licencia = Cl_InfoConfiguracionServer.ObtenerAppSettings("UrlPortalLicenciamiento");
 
 
-
-                // obtiene el parámetro de configuración para almacenar los archivos físicos
-                string ruta_fisica = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaFisicaPlataforma");
+				// obtiene el parámetro de configuración para almacenar los archivos físicos
+				string ruta_fisica = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaFisicaPlataforma");
 
                 Cl_ValidacionesLicencia ctl_licencia = new Cl_ValidacionesLicencia();
 
-                RespuestaLicenciaHappgi respuesta_licencia = ctl_licencia.ProcesarLicenciaHappgi(objeto_peticion, datos_licencia, ruta_plataforma_servicios, ruta_fisica);
+                RespuestaLicenciaHappgi respuesta_licencia = ctl_licencia.ProcesarLicenciaHappgi(objeto_peticion, datos_licencia, url_plataforma_licencia, ruta_fisica);
 
                 return respuesta_licencia;
             }

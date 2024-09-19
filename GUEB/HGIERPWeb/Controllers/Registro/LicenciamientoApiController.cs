@@ -37,16 +37,16 @@ namespace HGIERPWeb.Controllers.Registro
                 datos_licencia.FechaConsulta = Cl_Fecha.GetFecha();
                 datos_licencia.IdentificacionEmpresa = identificacion_empresa;
 
-                // obtiene el parámetro de configuración para consultar la URL de Plataforma
-                string ruta_plataforma_servicios = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPlataformaServicios");
+				// obtiene el parámetro de configuración para consultar la URL de Plataforma
+				string url_plataforma_licencia = Cl_InfoConfiguracionServer.ObtenerAppSettings("UrlPortalLicenciamiento");
 
-                // obtiene el parámetro de configuración para almacenar los archivos físicos
-                string ruta_fisica = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaFisicaPlataforma");
+				// obtiene el parámetro de configuración para almacenar los archivos físicos
+				string ruta_fisica = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaFisicaPlataforma");
 
                 Cl_ValidacionesLicencia ctl_licencia = new Cl_ValidacionesLicencia();
 
                 //Se valida para que siempre elimine el archivo ya que estamos teniendo inconveniente con la renovacion de los contratos
-                RespuestaLicenciaHappgi respuesta_licencia = ctl_licencia.ProcesarLicenciaHappgi(objeto_peticion, datos_licencia, ruta_plataforma_servicios, ruta_fisica, true);
+                RespuestaLicenciaHappgi respuesta_licencia = ctl_licencia.ProcesarLicenciaHappgi(objeto_peticion, datos_licencia, url_plataforma_licencia, ruta_fisica, true);
 
                 if (DateTime.Now > respuesta_licencia.FechaVencimientoGracia && respuesta_licencia.Notificacion.Codigo == NotificacionCodigo.OK)
                 {
