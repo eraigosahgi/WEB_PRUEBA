@@ -1,6 +1,8 @@
 using DevExtreme.AspNet.Data;
 using DevExtreme.AspNet.Data.ResponseModel;
 using DevExtreme.AspNet.Mvc;
+using HGICtrlCrm.Servicio;
+using HGICtrlGeneral;
 using HGICtrlUtilidades;
 using HGICtrlUtilidades.Funciones;
 using HGIData.ControllerSql;
@@ -25,6 +27,70 @@ namespace HGICtrlCrm
         #endregion
 
         #region Insertar
+
+
+        public TblDetalleEventos Guardar(TblDetalleEventos Objeto, bool completo)
+        {
+
+            try
+            {
+
+                Ctrl_Casos _ctrl_caso = new Ctrl_Casos(autenticacion);
+
+                if (!completo)
+                {
+                    var sin_atender = _ctrl_caso.ConsultarSinAtender(Objeto.IntEvento);
+
+                    if (sin_atender)
+                    {
+                        throw new ApplicationException("Evento sin atender");
+                    }
+                }
+
+                var sin_finalizar = ConsultarSinFinalizar(Objeto.IntEvento);
+
+                if (sin_finalizar)
+                {
+                    throw new ApplicationException("Evento con actividades pendientes");
+                }
+
+                Ctrl_Empresas _empresa = new Ctrl_Empresas(autenticacion);
+
+                var empresa = _empresa.Consultar(autenticacion.App_Parametros.UsuarioCodigoEmpresa);
+
+                int consecutivoId = 0;
+
+                // Obtener consecutivo
+                consecutivoId = ConsultarUltimo();
+
+                // Actualizar consecutivo
+                Objeto.IntId = consecutivoId + 1;
+
+                Objeto.IntEmpresa = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
+                Objeto.StrActividad = empresa.TblActividadDef;
+                Objeto.DatFecha = DateTime.Now;
+                Objeto.StrAtendio = autenticacion.App_Usuario;
+
+                if (completo)
+                {
+                    Objeto.DatFechaF = DateTime.Now;
+                }
+
+                //Guardamos registro
+                TblDetalleEventos tabla = Insertar(Objeto);
+
+                return tabla;
+            }
+            catch (Exception e)
+            {
+                throw e;
+            }
+
+        }
+
+
+
+
         /// <summary>
         /// Agrega un nuevo registro en TblDetalleEventos
         /// </summary>
@@ -153,7 +219,7 @@ namespace HGICtrlCrm
         public int ConsultarUltimo()
         {
             var id = (from item in context.TblDetalleEventos
-                        select item).OrderByDescending(x => x.IntId).Take(1).FirstOrDefault();
+                      select item).OrderByDescending(x => x.IntId).Take(1).FirstOrDefault();
 
             if (id != null)
             {

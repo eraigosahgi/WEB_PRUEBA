@@ -564,7 +564,7 @@ namespace HGIWebApi.ApiControllers
                         detalle.StrDetalle = "Escalamiento";
                         detalle.StrActividad = Objeto.Datos_Eventos_StrActividad;
 
-                        detalle = _ctrlDE.Insertar(detalle);
+                        detalle = _ctrlDE.Guardar(detalle, true);
                     }
                 }
 
