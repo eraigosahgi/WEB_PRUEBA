@@ -3,6 +3,15 @@ app.config(function ($httpProvider) {
 })
 app.service('SrvOportunidades', function ($http, $location, $q) {
 
+    this.ObtenerPermisos = function () {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Oportunidades/ObtenerPermisos').then(function (response) {
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
+
     // Obtener todo
     this.Obtener = function () {
         return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Oportunidades/Consultar').then(function (response) {

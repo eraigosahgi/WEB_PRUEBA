@@ -199,6 +199,41 @@ namespace HGICtrlCrm
         }
 
         /// <summary>
+        /// Consulta Generica por devexpress de filtros y paginacion
+        /// </summary>
+        /// <param name="loadOptions"></param>
+        /// <returns>resultado</returns>
+        public LoadResult ObtenerGrid(DataSourceLoadOptions loadOptions, bool otros_usuarios)
+        {
+            try
+            {
+                LoadResult resultado = new LoadResult();
+                context.Configuration.LazyLoadingEnabled = false;
+                try
+                {
+                    if (otros_usuarios)
+                    {
+                        resultado = DataSourceLoader.Load(context.TblOportunidades, loadOptions);
+                    }
+                    else
+                    {
+                        resultado = DataSourceLoader.Load(context.TblOportunidades.Where(item => item.Usuario.Equals(autenticacion.App_Usuario)), loadOptions);
+                    }
+                    return resultado;
+                }
+                catch (Exception e)
+                {
+                    throw new ApplicationException(e.Message, e.InnerException);
+                }
+            }
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
+        }
+
+
+        /// <summary>
         /// Obtiene datos por cÃ³digo
         /// </summary>
         /// <param name="codigo">cÃ³digo</param>

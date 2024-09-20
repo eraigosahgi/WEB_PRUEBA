@@ -18,7 +18,17 @@ var bloquear_usuario = false;
 
 app.controller('ConsultaOportunidadesController', function ConsultaOportunidadesController($scope, $rootScope, $location, SrvOportunidades, SrvUsuarios) {
 
-    Maestro_Oportunidades_Obtener();
+    var Permisos_Oportunidades;
+
+    SrvOportunidades.ObtenerPermisos().then(function (permisos) {
+
+        Permisos_Oportunidades = permisos[0];
+        if (Permisos_Oportunidades.Activado) {
+            Maestro_Oportunidades_Obtener();
+        } else {
+            LoadSwalBasic('error', 'Notificación', " Acceso Denegado", 'btn btn-danger', 'Aceptar');
+        }
+    });
 
     function Maestro_Oportunidades_Obtener() {
 
@@ -35,14 +45,10 @@ app.controller('ConsultaOportunidadesController', function ConsultaOportunidades
         SrvUsuarios.ObtenerPorCodigoPermiso("", false).then(function (params) {
             if (params.Datos.OtrosUsuarios) {
                 bloquear_usuario = false;
-                SrvOportunidades.Obtener().then(function (response) {
-                    $rootScope.consultarOportunidades(response);
-                });
+                $rootScope.consultarOportunidades(true);
             } else {
                 bloquear_usuario = true;
-                SrvOportunidades.ObtenerPorUsuario().then(function (response) {
-                    $rootScope.consultarOportunidades(response);
-                });
+                $rootScope.consultarOportunidades(false);
             }
 
         });
@@ -51,24 +57,22 @@ app.controller('ConsultaOportunidadesController', function ConsultaOportunidades
 
     $scope.CodigoOportunidades;
     //Consultar Oportunidades
-    $rootScope.consultarOportunidades = function (data) {
-
-        console.log(data)
-
-        Agregar = data.Ingresar;
-        Editar = data.Editar;
-        Eliminar = data.Eliminar;
-
-        data = data.Datos;
-        Oportunidades = data;
-
-        $rootScope.cargarOportunidades(Oportunidades);
+    $rootScope.consultarOportunidades = function (otros_usuarios) {
         $("#gridOportunidades").dxDataGrid({
-            dataSource: {
-                store: AlmacenOportunidades,
-                reshapeOnPush: true,
-                pushAggregationTimeout: 100,
-            },
+            //dataSource: {
+            //    store: AlmacenOportunidades,
+            //    reshapeOnPush: true,
+            //    pushAggregationTimeout: 100,
+            //},
+            dataSource: DevExpress.data.AspNet.createStore({
+                key: 'IdSeguridad',
+                loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Oportunidades/ConsultarGrid?otros_usuarios=' + otros_usuarios,
+                onBeforeSend: function (method, ajaxOptions) {
+			        ajaxOptions.headers = {
+			            'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+			        };
+			    }
+            }),
             "export": {
                 enabled: true,
                 fileName: "Oportunidades",
@@ -81,6 +85,7 @@ app.controller('ConsultaOportunidadesController', function ConsultaOportunidades
             showBorders: true,
             allowColumnResizing: true,
             focusedRowEnabled: true,
+            remoteOperations: true,
             key: ["IdOportunidad"],
             filterRow: {
                 visible: true,
@@ -105,7 +110,7 @@ app.controller('ConsultaOportunidadesController', function ConsultaOportunidades
             },
             pager: {
                 showPageSizeSelector: true,
-                allowedPageSizes: [15, 20, 25],
+                allowedPageSizes: [20, 50, 100],
                 showInfo: true
             },
             columnChooser: {
@@ -123,14 +128,14 @@ app.controller('ConsultaOportunidadesController', function ConsultaOportunidades
                     options: {
                         icon: "refresh", elementAttr: { title: "Actualizar" },
                         onClick: function () {
-                            Maestro_Oportunidades_Obtener();
+                            $("#gridOportunidades").dxDataGrid("instance").refresh();
                         }
                     }
                 },
 				{
 				    location: "after",
 				    widget: "dxButton",
-				    visible: Agregar,
+				    visible: Permisos_Oportunidades.Ingresar,
 				    options: {
 				        icon: "add", elementAttr: { title: "Nuevo" },
 				        onClick: function () {
@@ -154,6 +159,9 @@ app.controller('ConsultaOportunidadesController', function ConsultaOportunidades
 			        showInColumnChooser: false,
 			        allowExporting: false,
 			        cellTemplate: function (container, options) {
+
+			            Editar = Permisos_Oportunidades.Editar;
+			            Eliminar = Permisos_Oportunidades.Eliminar;
 
 			            Editar = (Editar == true || Editar == "inline-block") ? "inline-block" : "none";
 			            Eliminar = (Eliminar == true || Eliminar == "inline-block") ? "inline-block" : "none";
@@ -505,7 +513,7 @@ app.controller('ConsultaOportunidadesController', function ConsultaOportunidades
     $("#BtnActualizarOportunidades").dxButton({
         icon: "refresh", elementAttr: { title: "Actualizar" },
         onClick: function (e) {
-            Maestro_Oportunidades_Obtener();
+            $("#gridOportunidades").dxDataGrid("instance").refresh();
         }
     });
 
@@ -2899,8 +2907,8 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
 
                     LoadSwalConfirm('success', 'Notificación', 'Registro almacenado correctamente. <br /><br /> <b style="font-size: large;"> ¿Desea agendar una cita? </b>', 'btn btn-success', 'Aceptar', 'btn btn-light', 'Cancelar', AceptaCrearAgenda, NuevaOportunidades, CancelaCrearAgenda, NuevaOportunidades);
                 }, function (response) {
-			        $('#Oportunidades_IdOportunidad').focus();
-			    });
+                    $('#Oportunidades_IdOportunidad').focus();
+                });
             }
         }
 
@@ -3028,9 +3036,12 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
 
     function CancelaCrearAgenda(NuevaOportunidades) {
 
-        CodigoOportunidadesGlobal = NuevaOportunidades[0].IdOportunidad;
-        $rootScope.cargarOportunidades(NuevaOportunidades);
-        FocoRegistro(NuevaOportunidades[0].IdOportunidad);
+        //CodigoOportunidadesGlobal = NuevaOportunidades[0].IdOportunidad;
+        //$rootScope.cargarOportunidades(NuevaOportunidades);
+        //FocoRegistro(NuevaOportunidades[0].IdOportunidad);
+
+        $("#gridOportunidades").dxDataGrid("instance").refresh();
+        $("#gridOportunidades").dxDataGrid("instance").focus();
 
         OportunidadesIrAConsulta();
     }

@@ -61,6 +61,14 @@ namespace HGIWebApi.ApiControllers
             }
             catch (Exception e)
             {
+                if (e.InnerException != null)
+                {
+                    if (e.InnerException.InnerException.Message.Contains("Violation of PRIMARY KEY"))
+                    {
+                        return Request.CreateResponse(HttpStatusCode.InternalServerError, "Ya existe un registro con código '" + Objeto.IdOportunidad + "'.");
+                    }
+                }
+
                 //Aqui debemos colocar el objeto con el que se va a responder
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
             }
@@ -243,6 +251,65 @@ namespace HGIWebApi.ApiControllers
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
                 Ctrl_Oportunidades _objeto = new Ctrl_Oportunidades(auth);
                 var resultado = _objeto.Obtener(loadOptions);
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpGet]
+        public HttpResponseMessage ConsultarGrid(DataSourceLoadOptions loadOptions, int skip, int take, bool otros_usuarios, bool valida_permiso = true)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+                Ctrl_Oportunidades _objeto = new Ctrl_Oportunidades(auth);
+                var resultado = _objeto.ObtenerGrid(loadOptions, otros_usuarios);
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+
+        [JwtAuthentication]
+        [HttpGet]
+        public HttpResponseMessage ConsultarGrid(DataSourceLoadOptions loadOptions, bool otros_usuarios, bool valida_permiso = true)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+                Ctrl_Oportunidades _objeto = new Ctrl_Oportunidades(auth);
+                var resultado = _objeto.ObtenerGrid(loadOptions, otros_usuarios);
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Metodos para obtener permisos del usuario autenticado
+        /// </summary>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        public HttpResponseMessage ObtenerPermisos()
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+
+                Ctrl_Permisos ctrl = new Ctrl_Permisos(auth);
+
+                var resultado = ctrl.ConsultarPorUsuario(auth.App_Usuario, CodigoOpcion, auth.Periodo_de_gracia);
+
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }
             catch (Exception ex)
