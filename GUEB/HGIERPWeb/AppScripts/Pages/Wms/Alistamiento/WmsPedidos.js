@@ -842,6 +842,10 @@ app.controller('ConsultaWmsPedidosController', function ConsultaWmsPedidosContro
                                              caption: "Total",
                                          },
                                          {
+                                             dataField: "StrDescripcion1",
+                                             caption: "Descripcion1",
+                                         },                                         
+                                         {
                                              dataField: "StrUbicacion",
                                              caption: "Ubicación",
                                              width: '150px',

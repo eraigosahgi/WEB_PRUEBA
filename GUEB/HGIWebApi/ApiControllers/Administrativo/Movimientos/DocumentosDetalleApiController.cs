@@ -1,6 +1,7 @@
 ﻿using HGICtrlAdministrativo.Informes;
 using HGICtrlAdministrativo.Movimientos;
 using HGICtrlAdministrativo.Productos;
+using HGICtrlGeneral.Configuracion;
 using HGICtrlUtilidades;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
@@ -649,6 +650,10 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                 lista_detalle = _detalle.Consultar(codigo_transaccion, codigo_documento);
                 Ctrl_Productos _producto = new Ctrl_Productos(auth);
 
+                //bool existencia = true;
+                //Ctrl_Transacciones _trans = new Ctrl_Transacciones(auth);
+                //existencia = _trans.Consultar(codigo_transaccion);
+
                 Ctrl_Inventarios ctrl_inventarios = new Ctrl_Inventarios(auth);
 
                 var result = lista_detalle.Select(det => new
@@ -690,6 +695,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                     det.DatFecha1,
                     det.DatFecha2,
                     det.IntDocRefD,
+                    det.StrDescripcion1,
                     IntTotal = (det.IntValorTotal) + (det.IntValorIva + det.IntVrImpuesto1 + det.IntVrImpuesto2) - det.IntValorDescuento                    
                 });
 

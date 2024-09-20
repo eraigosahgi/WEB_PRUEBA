@@ -749,6 +749,10 @@ app.controller('ConsultaWmsPickingController', function ConsultaWmsPickingContro
                                              dataField: "IntTotal",
                                              caption: "Total",
                                          },
+                                         {
+                                             dataField: "StrDescripcion1",
+                                             caption: "Descripcion1",
+                                         },
                                           {
                                               caption: "",
                                               width: '120px',

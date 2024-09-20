@@ -650,11 +650,7 @@ app.controller('AgregarCasosController', function AgregarCasosController($scope,
             showBorders: true,
             focusedRowEnabled: true,
             //key: ["IntIdEvento"],
-            remoteOperations: {
-                paging: true,
-                filtering: true,
-                sorting: true,
-            },
+            remoteOperations: true,
             key: "IdSeguridad",
             filterRow: {
                 visible: true,
@@ -1466,9 +1462,15 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                                     filtros.push(["IntIdEvento", "=", txt_hgi_Casos_FiltroCaso]);
                                 }
 
-
                                 if (filtros.length > 0) {
-                                    ajaxOptions.data.filter = JSON.stringify(filtros);
+                                    if (ajaxOptions.data.filter != '' && ajaxOptions.data.filter != undefined) {
+                                        filtros.push("and");
+                                        filtros.push(JSON.parse(ajaxOptions.data.filter));
+                                        ajaxOptions.data.filter = JSON.stringify(filtros);
+                                    } else {
+                                        ajaxOptions.data.filter = JSON.stringify(filtros);
+                                    }
+
                                 }
 
                             }
@@ -1479,10 +1481,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                         showColumnLines: true,
                         showBorders: true,
                         focusedRowEnabled: (limpia) ? false : true,
-                        remoteOperations: {
-                            filtering: false,
-                            sorting: false
-                        },
+                        remoteOperations: true,
                         key: "IdSeguridad",
                         filterRow: {
                             visible: true,
