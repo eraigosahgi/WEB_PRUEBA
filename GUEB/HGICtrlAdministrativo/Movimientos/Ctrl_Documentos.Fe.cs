@@ -328,12 +328,12 @@ namespace HGICtrlAdministrativo.Movimientos
 			TipoDocumentoElectronico tipo_doc = Cl_Enumeracion.GetEnumObjectByValue<TipoDocumentoElectronico>(transaccion.IntTipoDocumentoElectronico);
 
 
-			//string identificacion_integrador = Cl_InfoConfiguracionServer.ObtenerAppSettings("IdentificacionIntegradorFE");
+			string identificacion_integrador = Cl_InfoConfiguracionServer.ObtenerAppSettings("IdentificacionIntegradorFE");
 
 			if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.Factura.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.ContingenciaFactura.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.FacturaExportacion.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.DocumentoSoporte.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.POSelectronico.GetHashCode())
 			{
 				documento_obj = new Factura();
-				//documento_obj.IdentificacionIntegrador = identificacion_integrador;
+				documento_obj.IdentificacionIntegrador = identificacion_integrador;
 
 				documento_obj.FechaVence = documento.DatVencimiento;
 				documento_obj.Plazo = !string.IsNullOrEmpty(documento.StrPlazo) ? Convert.ToInt16(documento.StrPlazo) : 0;
@@ -415,7 +415,7 @@ namespace HGICtrlAdministrativo.Movimientos
 			else if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaCredito.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaDocumetoSoporte.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaCreditoNoReferenciada.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaPOSelectronico.GetHashCode())
 			{
 				documento_obj = new NotaCredito();
-				//documento_obj.IdentificacionIntegrador = identificacion_integrador;
+				documento_obj.IdentificacionIntegrador = identificacion_integrador;
 
 				//Consultar documento Auxiliar para obtener CUFE y Fecha de generacion
 				TblDocumentos doc_factura = ConsultarPorCodigo(documento.IntTranAux, Convert.ToInt32(documento.IntDocRef));
@@ -487,7 +487,7 @@ namespace HGICtrlAdministrativo.Movimientos
 			else if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaDebito.GetHashCode())
 			{
 				documento_obj = new NotaDebito();
-				//documento_obj.IdentificacionIntegrador = identificacion_integrador;
+				documento_obj.IdentificacionIntegrador = identificacion_integrador;
 
 				//Consultar documento Auxiliar para obtener CUFE y Fecha de generacion
 				TblDocumentos doc_factura = ConsultarPorCodigo(documento.IntTranAux, Convert.ToInt32(documento.IntDocRef));
