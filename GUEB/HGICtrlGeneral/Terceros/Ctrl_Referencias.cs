@@ -227,7 +227,7 @@ namespace HGICtrlGeneral.Terceros
 
             }
 
-            if (resultado == "1" || Referencias.IntValidacion == 0)
+            if (!string.IsNullOrEmpty(resultado) || Referencias.IntValidacion == 0)
             {
                 return true;
             }
