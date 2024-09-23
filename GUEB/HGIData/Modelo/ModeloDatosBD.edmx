@@ -1118,7 +1118,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
           <Property Name="IntEmpresa" Type="smallint" Nullable="false" />
           <Property Name="StrComprobante" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="IntDocumento" Type="int" Nullable="false" />
-          <Property Name="IntId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="IntId" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="StrCuentaPCGA" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="StrCuentaNIIF" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="StrReferencia" Type="varchar" MaxLength="50" Nullable="false" />
@@ -6776,6 +6776,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
           <Property Name="StrSubGrupo" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="IntEdicion" Type="int" />
           <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
+          <Property Name="IdSeguridadPlantilla" Type="uniqueidentifier" Nullable="false" />
         </EntityType>
         <EntityType Name="TblReportesCampos">
           <Key>
@@ -8037,6 +8038,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
           <Property Name="IntValidaPrecioMaximo" Type="smallint" Nullable="false" />
           <Property Name="IntListaPreciosMaximo" Type="smallint" Nullable="false" />
           <Property Name="StrTerceroAuxDef" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="StrCodPrestadorSalud" Type="varchar" MaxLength="50" />
         </EntityType>
         <EntityType Name="TblTransaccionesCaja">
           <Key>
@@ -22326,6 +22328,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <Property Name="IntEdicion" Type="Int32" />
           <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
           <NavigationProperty Name="TblReportes" Relationship="Self.FK_TblReportesAplicacion_TblReportes" FromRole="TblReportesAplicacion" ToRole="TblReportes" />
+          <Property Name="IdSeguridadPlantilla" Type="Guid" Nullable="false" />
         </EntityType>
         <EntityType Name="TblReportesCampos">
           <Key>
@@ -23686,6 +23689,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <NavigationProperty Name="TblTransaccionesCaja" Relationship="Self.FK_TblTransaccionesCaja_TblTransacciones" FromRole="TblTransacciones" ToRole="TblTransaccionesCaja" />
           <NavigationProperty Name="TblTransaccionesRestriccion" Relationship="Self.FK_TblTransaccionesRestriccion_TblTransacciones" FromRole="TblTransacciones" ToRole="TblTransaccionesRestriccion" />
           <NavigationProperty Name="TblTransaccionUsuario" Relationship="Self.FK_TblTransaccionUsuario_TblTransacciones" FromRole="TblTransacciones" ToRole="TblTransaccionUsuario" />
+          <Property Name="StrCodPrestadorSalud" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
         </EntityType>
         <EntityType Name="TblTransaccionesCaja">
           <Key>
@@ -37418,6 +37422,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <EntitySetMapping Name="TblReportesAplicacion">
             <EntityTypeMapping TypeName="ModelBD.TblReportesAplicacion">
               <MappingFragment StoreEntitySet="TblReportesAplicacion">
+                <ScalarProperty Name="IdSeguridadPlantilla" ColumnName="IdSeguridadPlantilla" />
                 <ScalarProperty Name="StrIdReporte" ColumnName="StrIdReporte" />
                 <ScalarProperty Name="Aplicacion" ColumnName="Aplicacion" />
                 <ScalarProperty Name="StrGrupo" ColumnName="StrGrupo" />
@@ -38326,6 +38331,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <EntitySetMapping Name="TblTransacciones">
             <EntityTypeMapping TypeName="ModelBD.TblTransacciones">
               <MappingFragment StoreEntitySet="TblTransacciones">
+                <ScalarProperty Name="StrCodPrestadorSalud" ColumnName="StrCodPrestadorSalud" />
                 <ScalarProperty Name="IntEmpresa" ColumnName="IntEmpresa" />
                 <ScalarProperty Name="IntIdTransaccion" ColumnName="IntIdTransaccion" />
                 <ScalarProperty Name="StrDescripcion" ColumnName="StrDescripcion" />

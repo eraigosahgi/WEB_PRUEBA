@@ -308,5 +308,77 @@ namespace HGIDataMigraciones
 			return sql;
 		}
 
+		/// <summary>
+		/// Script versión 2024.3 Rev5
+		/// Código Versión: 20243105
+		/// </summary>
+		/// <param name="auth"></param>
+		/// <returns></returns>
+		public static string GetScript_20243105()
+		{
+			string sql = @"
+				/**************************************** VERSIÓN 2024.3 Rev5 ****************************************/
+
+				/********** CASO 780802 Actualización Campo **********/
+				IF EXISTS(SELECT sys.objects.name,*
+				FROM sys.stats inner join sys.objects on sys.stats.object_id = sys.objects.object_id
+				WHERE sys.stats.name = ('IntId') and sys.objects.name='TblConDetalleDocumentos')
+				BEGIN
+					Drop statistics TblConDetalleDocumentos.IntId
+				END;
+
+				/*Se elimina clave primaria*/
+				ALTER TABLE TblConDetalleDocumentos
+				DROP CONSTRAINT PK_TblConDetalleDocumentos;
+
+				/*Se actualiza campo IntId*/				
+				IF exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'IntId' AND TABLE_NAME = 'TblConDetalleDocumentos')
+				BEGIN
+					ALTER TABLE TblConDetalleDocumentos
+					ALTER COLUMN IntId bigint;
+				END	
+				/*Se añade clave primaria en tabla*/
+				ALTER TABLE TblConDetalleDocumentos
+				ADD CONSTRAINT PK_TblConDetalleDocumentos PRIMARY KEY (IntEmpresa,StrComprobante,IntDocumento,IntId);
+
+
+				/********** CASO 781322 Nuevo Campo - TblTransacciones **********/
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'StrCodPrestadorSalud' AND TABLE_NAME = 'TblTransacciones')
+				BEGIN
+					ALTER TABLE TblTransacciones
+					ADD StrCodPrestadorSalud varchar(50) NULL;
+				END
+				";
+
+			return sql;
+		}
+
+		/// <summary>
+		/// Script versión 2024.3 Rev6
+		/// Código Versión: 20243106
+		/// </summary>
+		/// <param name="auth"></param>
+		/// <returns></returns>
+		public static string GetScript_20243106()
+		{
+			string sql = @"
+				/**************************************** VERSIÓN 2024.3 Rev6 ****************************************/
+
+				/********** Nuevo Campo - TblReportesAplicacion **********/
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'IdSeguridadPlantilla' AND TABLE_NAME = 'TblReportesAplicacion')
+				BEGIN
+					ALTER TABLE TblReportesAplicacion
+					ADD IdSeguridadPlantilla uniqueidentifier NOT NULL default(newid())
+				END	
+				";
+
+			return sql;
+		}
 	}
 }

@@ -382,6 +382,7 @@ namespace HGIData.Modelo
         public short IntValidaPrecioMaximo { get; set; }
         public short IntListaPreciosMaximo { get; set; }
         public string StrTerceroAuxDef { get; set; }
+        public string StrCodPrestadorSalud { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblDocPagos> TblDocPagos { get; set; }

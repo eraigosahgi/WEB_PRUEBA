@@ -20,6 +20,7 @@ namespace HGIData.Modelo
         public string StrSubGrupo { get; set; }
         public Nullable<int> IntEdicion { get; set; }
         public System.Guid IdSeguridad { get; set; }
+        public System.Guid IdSeguridadPlantilla { get; set; }
     
         public virtual TblReportes TblReportes { get; set; }
     }
