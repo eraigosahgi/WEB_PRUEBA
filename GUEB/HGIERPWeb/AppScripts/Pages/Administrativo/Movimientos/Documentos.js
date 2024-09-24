@@ -3438,7 +3438,6 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			                },
 			                onKeyDown: function (data) {
 			                    if (data.event.key == "Enter") {
-
 			                        var cantidad_doc = parseFloat(data.event.target.value.replace(",", "."));
 			                        var det_cantidad_minima = parseFloat(configuracion_transaccion_documento.det_cantidad_minima);
 
@@ -10151,6 +10150,9 @@ app.controller('F4ProductosController', function F4ProductosController($scope, $
                 $("#txtDocumento_Detalle_Producto_" + documento_idControlProducto).dxTextBox({ value: Datos_F4_Producto[i].Codigo });
                 $('#txtDocumento_Detalle_Descripcion_' + documento_idControlProducto).text(Datos_F4_Producto[i].Descripcion.toString());
                 $("#txtDocumento_Detalle_Cantidad_" + documento_idControlProducto).dxNumberBox({ value: configuracion_transaccion_documento.det_cantidad_minima });
+                $("#txtDocumento_Detalle_Fecha1_" + documento_idControlProducto).dxDateBox({ value: new Date(txt_hgi_Documento_fecha).toDateString() });
+                $("#txtDocumento_Detalle_Fecha2_" + documento_idControlProducto).dxDateBox({ value: new Date(txt_hgi_Documento_fecha).toDateString() });
+
 
                 if (Codigo.Precio != undefined && configuracion_transaccion_documento.det_origen_valor_unitario == 3) {
                     $("#txtDocumento_Detalle_ValorUnitario_" + documento_idControlProducto).dxNumberBox({ value: Codigo.Precio });
@@ -11278,7 +11280,8 @@ function CrearNuevoDetalle(data) {
             d.StrDescripcion = "";
             d.IntGratis = 0;
             d.IntBienCubierto = 0;
-            d.IntCantidad = (configuracion_transaccion_documento.det_asume_cantidad == 0) ? 0 : (configuracion_transaccion_documento.det_cantidad_minima == 0) ? 1 : configuracion_transaccion_documento.det_cantidad_minima;
+            //d.IntCantidad = (configuracion_transaccion_documento.det_asume_cantidad == 0) ? 0 : (configuracion_transaccion_documento.det_cantidad_minima == 0) ? 1 : configuracion_transaccion_documento.det_cantidad_minima;
+            d.IntCantidad = 0;
             d.IntValorUnitario = 0;
             d.IntValorUnitarioSin = 0;
             d.IntValorTotal = 0;
@@ -11302,8 +11305,8 @@ function CrearNuevoDetalle(data) {
             d.StrSerie2 = "0";
             d.StrSerie3 = "0";
             d.IntDocRefD = 0;
-            d.DatFecha1 = new Date(txt_hgi_Documento_fecha).toDateString();;
-            d.DatFecha2 = new Date(txt_hgi_Documento_fecha).toDateString();;
+            d.DatFecha1 = "";
+            d.DatFecha2 = "";
 
             //d.IntValorCosto = 0;
 
