@@ -552,6 +552,11 @@ namespace HGICtrlGeneral.Configuracion
                     objeto_retorno.IntDescuentoPrioridad1 = objeto.IntDescuentoPrioridad1;
                     objeto_retorno.IntDescuentoPrioridad2 = objeto.IntDescuentoPrioridad2;
                     objeto_retorno.IntDescuentoPrioridad3 = objeto.IntDescuentoPrioridad3;
+                    objeto_retorno.IntManCuotas = objeto.IntManCuotas;
+                    objeto_retorno.IntIntervaloCuotas = objeto.IntIntervaloCuotas;
+                    objeto_retorno.IntCapPorIntereses = objeto.IntCapPorIntereses;
+                    objeto_retorno.IntManInteres = objeto.IntManInteres;
+
 
                     //Inventarios
                     objeto_retorno.IntManFactor = objeto.IntManFactor;
@@ -560,6 +565,13 @@ namespace HGICtrlGeneral.Configuracion
                     objeto_retorno.IntNoCantidadFactor = objeto.IntNoCantidadFactor;
                     objeto_retorno.IntAsignaFactor = objeto.IntAsignaFactor;
                     objeto_retorno.IntCantidadxFactor = objeto.IntCantidadxFactor;
+
+                    //Parametros
+                    objeto_retorno.IntTerceroRfcia = objeto.IntTerceroRfcia;
+                    objeto_retorno.StrNombreTerceroRef = objeto.StrNombreTerceroRef;
+
+                    //Defecto
+                    objeto_retorno.StrTerceroAuxDef = objeto.StrTerceroAuxDef;
 
 
                 }
@@ -779,8 +791,8 @@ namespace HGICtrlGeneral.Configuracion
                     objeto.IntAlfaRef2 = 0;
                     objeto.IntAlfaRef3 = 0;
                     objeto.IntMuestraTexto1 = 0;
-                    objeto.IntTerceroRfcia = 0;
-                    objeto.StrNombreTerceroRef = "0";
+                    //objeto.IntTerceroRfcia = 0;
+                    //objeto.StrNombreTerceroRef = "0";
                     objeto.IntSmartPdfAdjunto = 0;
 
                     //pagos
@@ -789,6 +801,9 @@ namespace HGICtrlGeneral.Configuracion
                     objeto.IntManCartera = 0;
                     objeto.StrPagoAbr = "0";
                     objeto.IntFormaPagoCap = 0;
+
+                    //Defecto
+                    objeto.StrTerceroAuxDef = (string.IsNullOrEmpty(objeto.StrTerceroAuxDef) ? "0" : objeto.StrTerceroAuxDef );
                 }
 
                 if (autenticacion.App_Edicion_Codigo == 1)
@@ -901,6 +916,9 @@ namespace HGICtrlGeneral.Configuracion
                     objeto.StrPagoAbr = "0";
                     objeto.IntFormaPagoCap = 0;
 
+                    //Defecto
+                    objeto.StrTerceroAuxDef = "0";
+
                 };
 
                 if (autenticacion.App_Edicion_Codigo == -1)
@@ -939,6 +957,13 @@ namespace HGICtrlGeneral.Configuracion
                     //Inventarios
                     objeto.StrFactorTexto = "Factor";
 
+                    //Parametros
+                    objeto.IntTerceroRfcia = 0;
+                    objeto.StrNombreTerceroRef = "0";
+
+                    //Defecto
+                    objeto.StrTerceroAuxDef = "0";
+
                 };
 
                 //Documentos
@@ -957,7 +982,7 @@ namespace HGICtrlGeneral.Configuracion
                 objeto.IntEditableValor4 = 0;
                 objeto.IntManPresupuesto = 0;
                 //objeto.IntImpPlastico = 0;
-                objeto.StrTerceroAuxDef = "0";
+                //objeto.StrTerceroAuxDef = "0";
 
                 //Cartera
                 //objeto.IntDefaultCartera = 1;

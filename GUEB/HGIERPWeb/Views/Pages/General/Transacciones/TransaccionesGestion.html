@@ -550,6 +550,22 @@
                                                 <div id="TxtTransaccion_Cartera_CarteraPredeterm"></div>
                                             </div>
 
+                                            <div class="dx-field" ng-show="Edicion>1">
+                                                <div class="mb-3" id="TxtTransaccion_Cartera_IntManCuotas"></div>
+                                            </div>
+
+                                            <div class="dx-field" ng-show="Edicion>1">
+                                                <div class="editor_personalizado" id="TxtTransaccion_Cartera_IntIntervaloCuotas"></div>
+                                            </div>
+
+                                            <div class="dx-field" ng-show="Edicion>1">
+                                                <div class="editor_personalizado" id="TxtTransaccion_Cartera_IntCapPorIntereses"></div>
+                                            </div>
+
+                                            <div class="dx-field" ng-show="Edicion>1">
+                                                <div class="editor_personalizado" id="TxtTransaccion_Cartera_IntManInteres"></div>
+                                            </div>
+
                                             <div class="dx-field">
                                                 <div id="TxtTransaccion_Cartera_TotalNeto"></div>
                                             </div>
@@ -989,7 +1005,7 @@
                             <div class="tab-pane p-0" id="tabs_transaccion_content_Parametros">
 
                                 <div class="row">
-                                    <div class="col-md-6 col-lg-4">
+                                    <div class="col-md-4">
 
                                         <div class="row">
                                             <div class="col-md-5 col-lg-4">
@@ -1037,7 +1053,7 @@
                                         </div>
                                         <!--<hr />-->
                                     </div>
-                                    <div class="col-md-6 col-lg-4" ng-show="Edicion>=1">
+                                    <div class="col-md-4" ng-show="Edicion>=1">
                                         <div class="dx-field">
                                             <div class="mb-3 mt-1" id="TxtTransaccion_Parametros_Fechas"></div>
                                         </div>
@@ -1062,6 +1078,17 @@
 
                                     </div>
 
+                                    <div class="col-md-4" ng-show="Edicion>1">
+                                        <div class="dx-field">
+                                            <div class="mb-3" id="TxtTransaccion_TerceroRefCia"></div>
+                                        </div>
+
+                                        <div class="dx-field">
+                                            <div class="editor_personalizado" id="TxtTransaccion_TextoNombre"></div>
+                                        </div>
+
+                                    </div>
+
                                     <!--<div class="col-md-2">
                                     <div class="dx-field">
                                         <div class="dx-field-label">Texto Doc</div>
@@ -1069,20 +1096,6 @@
                                             <div id="TxtTransaccion_Texto_Doc"></div>
                                         </div>
                                     </div>
-
-
-                                    <div class="dx-field">
-                                        <div id="TxtTransaccion_TerceroRefCia"></div>
-                                    </div>
-
-                                    <div class="dx-field">
-                                        <div class="dx-field-label">Texto</div>
-                                        <div class="dx-field-value">
-                                            <div id="TxtTransaccion_TextoNombre"></div>
-                                        </div>
-                                    </div>
-
-
 
                                     <hr />
 
@@ -1247,6 +1260,10 @@
                                         <div ng-show="Edicion>=1">
                                             <div class="dx-field">
                                                 <div class="editor_personalizado" id="TxtTransaccion_TerceroDef"></div>
+                                            </div>
+
+                                            <div class="dx-field" ng-show="Edicion>1">
+                                                <div class="editor_personalizado" id="TxtTransaccion_TerceroAuxDef"></div>
                                             </div>
 
                                             <!--<div class="dx-field">

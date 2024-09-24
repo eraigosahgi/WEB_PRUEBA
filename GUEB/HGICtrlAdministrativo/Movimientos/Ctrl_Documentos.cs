@@ -361,7 +361,7 @@ namespace HGICtrlAdministrativo.Movimientos
 					objeto.IntBodega = "0";
 
 				objeto.IntVinculado = "0";
-				objeto.StrTerceroAux = "0";
+				objeto.StrTerceroAux = (!string.IsNullOrWhiteSpace(objeto.StrTerceroAux)) ? objeto.StrTerceroAux : "0";
 				objeto.StrProductoP = "0";
 				objeto.StrLoteP = "0";
 				objeto.StrUsuarioGra = this.autenticacion.App_Usuario;
@@ -486,8 +486,8 @@ namespace HGICtrlAdministrativo.Movimientos
 					objeto.IntBodega = "0";
 
 				objeto.IntVinculado = "0";
-				objeto.StrTerceroAux = "0";
-				objeto.StrProductoP = "0";
+                objeto.StrTerceroAux = (!string.IsNullOrWhiteSpace(objeto.StrTerceroAux)) ? objeto.StrTerceroAux : "0";
+                objeto.StrProductoP = "0";
 				objeto.StrLoteP = "0";
 				objeto.StrUsuarioGra = this.autenticacion.App_Usuario;
 				objeto.StrTipoCartera = "0";
@@ -625,7 +625,8 @@ namespace HGICtrlAdministrativo.Movimientos
 				if (Validaciones_documento(objeto, objeto.IntTransaccion, 1, 1) == true)
 				{
 					objeto_bd.StrTercero = objeto.StrTercero;
-					objeto_bd.IntTranAux = objeto.IntTranAux;
+                    objeto_bd.StrTerceroAux = objeto.StrTerceroAux;
+                    objeto_bd.IntTranAux = objeto.IntTranAux;
 					objeto_bd.IntDocRef = objeto.IntDocRef;
 					objeto_bd.DatFecha = objeto.DatFecha;
 					objeto_bd.DatVencimiento = objeto.DatVencimiento;
@@ -651,6 +652,8 @@ namespace HGICtrlAdministrativo.Movimientos
 					objeto_bd.StrSucursal = objeto.StrSucursal;
 					objeto_bd.StrCCosto = objeto.StrCCosto;
 					objeto_bd.StrSubCCosto = objeto.StrSubCCosto;
+                    objeto_bd.IntCuotas = objeto.IntCuotas;
+                    objeto_bd.IntIntervaloCuotas = objeto.IntIntervaloCuotas;
 					objeto_bd.IntRetFte = (objeto.IntRetFte > 0 && objeto.IntTotalesManual == 1) ? objeto.IntRetFte : 0;
 					objeto_bd.IntRetIva = (objeto.IntRetIva > 0 && objeto.IntTotalesManual == 1) ? objeto.IntRetIva : 0;
 					objeto_bd.IntTotalesManual = objeto.IntTotalesManual;

@@ -245,6 +245,10 @@ namespace HGIWebApi.ApiControllers
                             transaccion.IntDescuentoPrioridad1,
                             transaccion.IntDescuentoPrioridad2,
                             transaccion.IntDescuentoPrioridad3,
+                            transaccion.IntManCuotas,
+                            transaccion.IntIntervaloCuotas,
+                            transaccion.IntCapPorIntereses,
+                            transaccion.IntManInteres,
 
                             //INVENTARIOS
                             transaccion.IntTipoTransaccion,
@@ -306,6 +310,7 @@ namespace HGIWebApi.ApiControllers
                             transaccion.IntEstadoFacturaE,
                             transaccion.StrIdSetDian,
                             transaccion.IntOpcionEnvioDianPos,
+
                             //PARAMETROS
                             transaccion.IntManReferencia1,
                             transaccion.StrTextoReferencia1,
@@ -385,6 +390,7 @@ namespace HGIWebApi.ApiControllers
 
                             //DEFECTO
                             transaccion.StrTerceroDef,
+                            transaccion.StrTerceroAuxDef,
                             transaccion.StrClaseDef,
                             transaccion.StrFPAnticiposDef,
                             transaccion.StrBodegaDef,
@@ -1050,6 +1056,10 @@ namespace HGIWebApi.ApiControllers
                         transaccion.IntDescuentoPrioridad1,
                         transaccion.IntDescuentoPrioridad2,
                         transaccion.IntDescuentoPrioridad3,
+                        transaccion.IntManCuotas,
+                        transaccion.IntIntervaloCuotas,
+                        transaccion.IntCapPorIntereses,
+                        transaccion.IntManInteres,
 
                         //INVENTARIOS
                         transaccion.IntTipoTransaccion,
@@ -1187,6 +1197,7 @@ namespace HGIWebApi.ApiControllers
 
                         //DEFECTO
                         transaccion.StrTerceroDef,
+                        transaccion.StrTerceroAuxDef,
                         transaccion.StrClaseDef,
                         transaccion.StrFPAnticiposDef,
                         transaccion.StrBodegaDef,
@@ -1463,6 +1474,10 @@ namespace HGIWebApi.ApiControllers
                     encabezado_pedido_transaccion = transaccion.IntTransaccionPedido,
                     encabezado_captura_cartera = (transaccion.IntCapCartera == 1) ? true : false,
                     encabezado_cartera_predeterminada = (transaccion.IntDefaultCartera == 1) ? true : false,
+                    encabezado_cartera_mancuotas = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntManCuotas == 1) ? true: false,
+                    encabezado_cartera_intervalocuotas = transaccion.IntIntervaloCuotas,
+                    encabezado_cartera_origeninteres = transaccion.IntCapPorIntereses,
+                    encabezado_cartera_manintereses = transaccion.IntManInteres,
                     encabezado_totales_manuales = (transaccion.IntTotalesManual == 1) ? true : false,
                     encabezado_carga_documento_F8 = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntCargarF8 == 1) ? true : false,
                     det_mostrar_factor = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntManFactor == 1) ? true : false,
@@ -1471,10 +1486,14 @@ namespace HGIWebApi.ApiControllers
                     transaccion_maneja_IntCantidadxFactor = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntCantidadxFactor == 1) ? true : false,
                     asigna_factor = (auth.App_Edicion_Codigo < 1) ? 0 : transaccion.IntAsignaFactor,
 
+                    //Parametros
+                    encabezado_maneja_terceroRfcia = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntTerceroRfcia == 1) ? true : false,
+                    encabezado_nombre_terceroRfcia = transaccion.StrNombreTerceroRef,
 
                     //Defecto
                     defecto_doc_adicional = transaccion.StrConceptoDocAdicionalDef,
                     defecto_tercero = transaccion.StrTerceroDef,
+                    defecto_terceroAux = transaccion.StrTerceroAuxDef,
                     defecto_Clase = transaccion.StrClaseDef,
                     defecto_FPAnticipos = transaccion.StrFPAnticiposDef,
                     defecto_bodega = transaccion.StrBodegaDef,
@@ -1487,6 +1506,7 @@ namespace HGIWebApi.ApiControllers
                     defecto_concepto_doc_adicional = transaccion.StrConceptoDocAdicionalDef,
                     //Indica si es un documento o pago(1 - 2) para el proceso de impresion si es de plataforma de FE o con reportes diseñados
                     tipo_transaccion = transaccion.IntCausacion,
+
                     /////////Pagos
                     pagos_tipo_pago = (transaccion.IntTipoPago == 1) ? true : false,
                     pagos_maneja_tercero = (transaccion.IntNit == 1) ? true : false,
@@ -1495,6 +1515,7 @@ namespace HGIWebApi.ApiControllers
                     pagos_maneja_detalle = (transaccion.IntDetalle == 1) ? true : false,
                     modo_contable_usuario = (datos_empresa.IntModoGral == 2) ? auth.App_Parametros.UsuarioModoContable : datos_empresa.IntModoGral,
                     modo_contable_empresa = datos_empresa.IntModoGral,
+
                     //Documento Tipo POS(Punto de Venta)
                     punto_venta = ((transaccion.IntPuntoVenta == 1) && (auth.App_Edicion_Codigo >= 1)) ? true : false,
                     banco_en_pos = (datos_empresa.IntMostrarBanco == 1) ? true : false,
@@ -1756,6 +1777,10 @@ namespace HGIWebApi.ApiControllers
                             transaccion.IntDescuentoPrioridad1,
                             transaccion.IntDescuentoPrioridad2,
                             transaccion.IntDescuentoPrioridad3,
+                            transaccion.IntManCuotas,
+                            transaccion.IntIntervaloCuotas,
+                            transaccion.IntCapPorIntereses,
+                            transaccion.IntManInteres,
 
                             //INVENTARIOS
                             transaccion.IntTipoTransaccion,
@@ -1895,6 +1920,7 @@ namespace HGIWebApi.ApiControllers
 
                             //DEFECTO
                             transaccion.StrTerceroDef,
+                            transaccion.StrTerceroAuxDef,
                             transaccion.StrClaseDef,
                             transaccion.StrFPAnticiposDef,
                             transaccion.StrBodegaDef,
@@ -2091,6 +2117,10 @@ namespace HGIWebApi.ApiControllers
                             transaccion.IntDescuentoPrioridad1,
                             transaccion.IntDescuentoPrioridad2,
                             transaccion.IntDescuentoPrioridad3,
+                            transaccion.IntManCuotas,
+                            transaccion.IntIntervaloCuotas,
+                            transaccion.IntCapPorIntereses,
+                            transaccion.IntManInteres,
 
                             //INVENTARIOS
                             transaccion.IntTipoTransaccion,
@@ -2228,6 +2258,7 @@ namespace HGIWebApi.ApiControllers
                             }),
                             //DEFECTO
                             transaccion.StrTerceroDef,
+                            transaccion.StrTerceroAuxDef,
                             transaccion.StrClaseDef,
                             transaccion.StrFPAnticiposDef,
                             transaccion.StrBodegaDef,
@@ -2421,6 +2452,10 @@ namespace HGIWebApi.ApiControllers
                             transaccion.IntDescuentoPrioridad1,
                             transaccion.IntDescuentoPrioridad2,
                             transaccion.IntDescuentoPrioridad3,
+                            transaccion.IntManCuotas,
+                            transaccion.IntIntervaloCuotas,
+                            transaccion.IntCapPorIntereses,
+                            transaccion.IntManInteres,
 
                             //INVENTARIOS
                             transaccion.IntTipoTransaccion,
@@ -2560,6 +2595,7 @@ namespace HGIWebApi.ApiControllers
 
                             //DEFECTO
                             transaccion.StrTerceroDef,
+                            transaccion.StrTerceroAuxDef,
                             transaccion.StrClaseDef,
                             transaccion.StrFPAnticiposDef,
                             transaccion.StrBodegaDef,
