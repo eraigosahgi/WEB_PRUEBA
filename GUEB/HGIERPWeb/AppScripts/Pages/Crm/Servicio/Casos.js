@@ -1392,7 +1392,9 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                             key: 'IdSeguridad',
                             loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Casos/Obtener',
                             onBeforeSend: function (method, ajaxOptions) {
-                                ajaxOptions.data.sort = "[{ 'selector': 'IntIdEvento', 'desc': false }]";
+                                if (ajaxOptions.data.sort == '[{"selector":"IdSeguridad","desc":false}]') {
+                                    ajaxOptions.data.sort = "[{ 'selector': 'IntIdEvento', 'desc': false }]";
+                                };
                                 ajaxOptions.headers = {
                                     'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
                                 };
