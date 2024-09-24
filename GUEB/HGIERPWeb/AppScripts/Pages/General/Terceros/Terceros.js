@@ -2511,6 +2511,8 @@ app.controller('GestionTercerosController', function GestionTercerosController($
         //Consutlar Cargos de contactos
         function ConsultarContactosCargo(parametro_filtro, parametro_filtro2, solo_ver) {
 
+            console.log(parametro_filtro)
+
             //Grid Contactos
             $("#gridContactosCargo").dxDataGrid({
                 dataSource: DevExpress.data.AspNet.createStore({
@@ -2521,9 +2523,13 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                     deleteUrl: sessionStorage.getItem("RutaServicios") + 'api/ContactosCargo/Eliminar',
                     onBeforeSend: function (method, ajaxOptions) {
 
-                        ajaxOptions.data.filter = "['StrTercero','" + parametro_filtro + "']"
+                        var filtros = [
+                            ['StrTercero', '=', parametro_filtro],
+                            'and',
+                            ['StrContacto', '=', parametro_filtro2]
+                        ];
 
-                        ajaxOptions.data.filter = "['StrContacto','" + parametro_filtro2 + "']"
+                        ajaxOptions.data.filter = JSON.stringify(filtros);
 
                         ajaxOptions.headers = {
                             'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
@@ -2652,9 +2658,13 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                     deleteUrl: sessionStorage.getItem("RutaServicios") + 'api/ContactosReferencia/Eliminar',
                     onBeforeSend: function (method, ajaxOptions) {
 
-                        ajaxOptions.data.filter = "['StrTercero','" + parametro_filtro + "']"
+                        var filtros = [
+                            ['StrTercero', '=', parametro_filtro],
+                            'and',
+                            ['StrContacto', '=', parametro_filtro2]
+                        ];
 
-                        ajaxOptions.data.filter = "['StrContacto','" + parametro_filtro2 + "']"
+                        ajaxOptions.data.filter = JSON.stringify(filtros);
 
                         ajaxOptions.headers = {
                             'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
