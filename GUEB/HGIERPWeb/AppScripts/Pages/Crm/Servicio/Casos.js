@@ -1492,6 +1492,9 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                         headerFilter: {
                             visible: true
                         },
+                        searchPanel: {
+                            visible: true,
+                        },
                         paging: {
                             enabled: true,
                             pageSize: 20
@@ -1507,26 +1510,13 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                             mode: "select",
                             title: "Selector de columnas",
                         },
+                        toolbar: {
+                            items: [{ name: 'searchPanel', location: 'before' }, { name: 'columnChooserButton', location: 'after' }]
+                        },
                         onToolbarPreparing: function (e) {
                             var dataGrid = e.component;
 
-                            e.toolbarOptions.items.unshift(
-                                //{
-                                //    location: "before",
-                                //    widget: "dxButton",
-                                //    options: {
-                                //        //element: CasosConsulta_BtnFiltrar,
-                                //        width: '100%',
-                                //        stylingMode: 'contained',
-                                //        text: "Consultar",
-                                //        type: 'success',
-                                //        onClick: function () {
-                                //            // Lógica de tu botón personalizado
-                                //            Maestro_Casos_Obtener(false, false);
-                                //            $("#CasosConsulta_FiltroCaso").dxNumberBox({ value: null });
-                                //        }
-                                //    }
-                                //},
+                            e.toolbarOptions.items.unshift(                           
                                 {
                                     location: "after",
                                     widget: "dxButton",
@@ -1685,6 +1675,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                                 dataField: 'IntIdEvento',
                                 dataType: 'number',
                                 alignment: 'center',
+                                width: 120,
                                 showInColumnChooser: false,
                             },
                             {
@@ -1792,7 +1783,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                                 dataField: 'StrTercero',
                                 dataType: 'string',
                                 alignment: 'center',
-                                width: 'auto',
+                                allowSearch: false,  //se bloquea para que el search panel no tenga error en la busqueda
                                 lookup: {
                                     dataSource: DevExpress.data.AspNet.createStore({
                                         key: 'StrIdTercero',
@@ -1804,8 +1795,8 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                                             };
                                         },
                                     }),
-                                    searchMode: "contains",
-                                    searchExpr: ['StrIdTercero', 'StrNombre'],
+                                    //searchMode: "contains",
+                                    //searchExpr: ['StrIdTercero', 'StrNombre'],
                                     valueExpr: 'StrIdTercero',
                                     displayExpr: function (item) {
                                         if (!item) {
@@ -1840,7 +1831,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                                 caption: 'Tiempo transcurrido',
                                 dataField: 'StrTiempo',
                                 alignment: 'center',
-                                visible: false,
+                                allowSearch: false,  //se bloquea para que el search panel no tenga error en la busqueda
                                 calculateDisplayValue: function (rowData) {
                                     // Obtener fechas del caso
                                     let fechaFinCaso = rowData.DatFechaCerro ? rowData.DatFechaCerro : new Date();
@@ -1947,10 +1938,10 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                             //    caption: 'StrUsuarioCerro',
                             //    dataField: 'StrUsuarioCerro'
                             //},                              
-                            //{
-                            //    caption: 'StrDescripcion',
-                            //    dataField: 'StrDescripcion'
-                            //},
+                            {
+                                caption: 'Síntoma',
+                                dataField: 'StrDescripcion'
+                            },
                             //{
                             //    caption: 'StrDiagnostico',
                             //    dataField: 'StrDiagnostico'
@@ -2016,6 +2007,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                                 dataField: 'IntPorAvance',
                                 visible: false,
                                 showInColumnChooser: false,
+                                allowSearch: false,  //se bloquea para que el search panel no tenga error en la busqueda
                             },
                         ],
                         masterDetail: {
@@ -2893,6 +2885,21 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
                     ]
                 });
             }
+
+            // Consultar lista de contactos del tercero
+            SrvCasos.ContactosReferencia(Datos_Eventos_StrTercero, Datos_Eventos_StrReferencia).then(function (response) {
+                let listaContactos = response;
+
+                // Limpiar campo Solicita                
+                $("#CasosGestion_Perfiles").dxSelectBox({ value: null });
+
+                // Limpiar lista de contactos
+                $("#CasosGestion_Perfiles").dxSelectBox({ dataSource: null });
+                $("#CasosGestion_Perfiles").dxSelectBox('instance').option('items', null);
+
+                // Actualizar lista Solicita
+                CasosGestion_Perfiles.option('items', listaContactos);
+            });
 
             if (Valores_Defecto.IntCasoValidaContrato) {
                 SrvReferencias.ValidaContrato(Datos_Eventos_StrTercero, Datos_Eventos_StrReferencia).then(function (response) {
