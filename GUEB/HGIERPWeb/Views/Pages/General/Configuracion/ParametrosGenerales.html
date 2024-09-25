@@ -653,7 +653,9 @@
                                     <ul class="nav nav-tabs ">
                                         <li class="nav-item"><a href="!#tabs_parametrosAdmin_content_General" id="tabs_parametrosAdmin_General" class="nav-link border-left-0 active" data-toggle="tab"><i class="icon-compose mr-2"></i> General</a></li>
                                         <li class="nav-item" ng-show="Edicion>=1"><a href="!#tabs_parametrosAdmin_content_Inventarios" id="tabs_parametrosAdmin_Inventarios" class="nav-link  border-right-0" data-toggle="tab"><i class="icon-file-text mr-2"></i> Inventarios</a></li>
+                                        <li class="nav-item" ng-show="Edicion>1"><a href="!#tabs_parametrosAdmin_content_Cartera" id="tabs_parametrosAdmin_Cartera" class="nav-link  border-right-0" data-toggle="tab"><i class="icon-files-empty2 mr-2"></i> Cartera</a></li>
                                         <li class="nav-item"><a href="!#tabs_parametrosAdmin_content_Documentos" id="tabs_parametrosAdmin_Documentos" class="nav-link  border-right-0" data-toggle="tab"><i class="icon-files-empty2 mr-2"></i> Documentos</a></li>
+
                                         <!--<li class="nav-item"><a href="!#tabs_parametrosAdmin_content_Formato" id="tabs_parametrosAdmin_Formato" class="nav-link border-right-0" data-toggle="tab"><i class="icon-users4 mr-2"></i> Formato</a></li>-->
                                         <!--<li class="nav-item" ng-show="Edicion==1"><a href="!#tabs_parametrosAdmin_content_Pos" id="tabs_parametrosAdmin_Pos" class="nav-link border-right-0" data-toggle="tab"><i class="mi-store-mall-directory mr-2"></i> POS</a></li>-->
                                     </ul>
@@ -952,6 +954,25 @@
                                 <!--Administrativo/Cartera-->
                                 <div class="tab-pane p-0" id="tabs_parametrosAdmin_content_Cartera" ng-show="Edicion>1">
                                     <div class="row">
+                                        <div class="col-md-3">
+                                            <label class="font-weight-semibold">Forma CxC</label>
+                                            <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
+
+                                            <div class="dx-field">
+                                                <div id="TxtParametrosGenerales_CarteraFormaCxC"></div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <label class="font-weight-semibold">Forma CxP</label>
+                                            <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
+
+                                            <div class="dx-field">
+                                                <div id="TxtParametrosGenerales_CarteraFormaCxP"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!--<div class="row">
                                         <div class="col-md-2">
                                             <label class="font-weight-semibold">Control Dias</label>
                                             <div class="dropdown-divider" style="margin: 0 0 6px;"></div>
@@ -967,7 +988,7 @@
                                                 </div>
                                             </div>
                                         </div>
-                                    </div>
+                                    </div>-->
                                 </div>
 
                                 <!--Administrativo/Documentos-->

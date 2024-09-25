@@ -741,6 +741,8 @@ namespace HGICtrlGeneral
                     objeto_retorno.IntCasoValidaContrato = objeto.IntCasoValidaContrato;
 
                     //Campos pestaña Admin/Cartera
+                    objeto_retorno.IntCalculaCartera = objeto.IntCalculaCartera;
+                    objeto_retorno.IntFormaCarteraCXP = objeto.IntFormaCarteraCXP;
                     objeto_retorno.IntControlDiasCartera = objeto.IntControlDiasCartera;
                     objeto_retorno.IntDiasBloqueoCartera = objeto.IntDiasBloqueoCartera;
 

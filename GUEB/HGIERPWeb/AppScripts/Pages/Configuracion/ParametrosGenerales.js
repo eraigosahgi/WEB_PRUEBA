@@ -128,6 +128,8 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
         Datos_IntDecimalesCan,
         Datos_IntDecimalesPorcentaje,
         Datos_IntCasoValidaContrato,
+        Datos_IntCalculaCartera,
+        Datos_IntFormaCarteraCXP, 
         Datos_IntControlDiasCartera,
         Datos_IntDiasBloqueoCartera,
         Datos_StrCrmParametro1,
@@ -691,7 +693,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
         Nombre: 'PG_TipoTercero',
         urlapi: 'api/TiposTerceros/ConsultarNew?valida_permiso=false',
         ValidarVacio: true,
-        index: 10532802,
+        index: 105328002,
         LargoCodigo: 3,
         LargoTexto: 9,
         Campo_Codigo: "IntIdTipoTercero",
@@ -709,7 +711,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
         Nombre: 'PG_Vendedor',
         urlapi: 'api/Vendedores/ObtenerLista?valida_permiso=false',
         ValidarVacio: true,
-        index: 10532812,
+        index: 105328012,
         LargoCodigo: 3,
         LargoTexto: 9,
         Campo_Codigo: "StrIdVendedor",
@@ -727,7 +729,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
         Nombre: 'PG_Ciudad',
         urlapi: 'api/Ciudades/ConsultarNew?valida_permiso=false',
         ValidarVacio: true,
-        index: 10532813,
+        index: 105328013,
         LargoCodigo: 3,
         LargoTexto: 9,
         Campo_Codigo: "StrIdCiudad",
@@ -745,7 +747,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
         Nombre: 'PG_Sector',
         urlapi: 'api/Sectores/ConsultarNew?valida_permiso=false',
         ValidarVacio: true,
-        index: 10532814,
+        index: 105328014,
         LargoCodigo: 3,
         LargoTexto: 9,
         Campo_Codigo: "StrIdSector",
@@ -763,7 +765,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
         Nombre: 'PG_Barrio',
         urlapi: 'api/Barrios/ConsultarNew?valida_permiso=false',
         ValidarVacio: true,
-        index: 10532815,
+        index: 105328015,
         LargoCodigo: 3,
         LargoTexto: 9,
         Campo_Codigo: "StrIdBarrio",
@@ -781,7 +783,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
         Nombre: 'PG_Entidad',
         urlapi: 'api/EntidadesFinancieras/ConsultarNew?valida_permiso=false',
         ValidarVacio: true,
-        index: 10532816,
+        index: 105328016,
         LargoCodigo: 3,
         LargoTexto: 9,
         Campo_Codigo: "StrIdEntidad",
@@ -799,7 +801,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
         Nombre: 'PG_TipoIdDefecto',
         urlapi: 'api/DatosFijos/TipoIdentificacionNew/',
         ValidarVacio: true,
-        index: 10532803,
+        index: 105328003,
         LargoCodigo: 3,
         LargoTexto: 9,
         Campo_Codigo: "Codigo",
@@ -810,7 +812,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 
     // Teléfono
     $("#PG_TelefonoDef").dxTextBox({
-        tabIndex: 10532804,
+        tabIndex: 105328004,
         name: "controlPG_TelefonoDef",
         onValueChanged: function (data) {
             Datos_PG_TelefonoDef = data.value;
@@ -819,7 +821,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 
     // Dirección
     $("#PG_DireccionDef").dxTextBox({
-        tabIndex: 10532806,
+        tabIndex: 105328006,
         name: "controlPG_DireccionDef",
         onValueChanged: function (data) {
             Datos_PG_DireccionDef = data.value;
@@ -832,7 +834,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
         Nombre: 'PG_Sucursal',
         urlapi: 'api/Sucursales/ObtenerLista?valida_permiso=false',
         ValidarVacio: true,
-        index: 10532817,
+        index: 105328017,
         LargoCodigo: 3,
         LargoTexto: 9,
         Campo_Codigo: "StrIdSucursal",
@@ -850,7 +852,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
         Nombre: 'PG_CCosto',
         urlapi: 'api/CentrosCostos/ObtenerLista?valida_permiso=false',
         ValidarVacio: true,
-        index: 10532818,
+        index: 105328018,
         LargoCodigo: 3,
         LargoTexto: 9,
         Campo_Codigo: "StrIdCCosto",
@@ -868,7 +870,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
         Nombre: 'PG_SubCCosto',
         urlapi: 'api/SubCentrosCostos/ObtenerLista?valida_permiso=false',
         ValidarVacio: true,
-        index: 10532819,
+        index: 105328019,
         LargoCodigo: 3,
         LargoTexto: 9,
         Campo_Codigo: "StrIdSubCCosto",
@@ -886,7 +888,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
         Nombre: 'PG_Linea',
         urlapi: 'api/Lineas/ConsultarNew?valida_permiso=false',
         ValidarVacio: true,
-        index: 10532820,
+        index: 105328020,
         LargoCodigo: 3,
         LargoTexto: 9,
         Campo_Codigo: "StrIdLinea",
@@ -904,7 +906,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
         Nombre: 'PG_Grupo',
         urlapi: 'api/Grupos/Obtener?valida_permiso=false',
         ValidarVacio: true,
-        index: 10532821,
+        index: 105328021,
         LargoCodigo: 3,
         LargoTexto: 9,
         Campo_Codigo: "StrIdGrupo",
@@ -922,7 +924,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
         Nombre: 'PG_Unidad',
         urlapi: 'api/Unidades/ObtenerLista?valida_permiso=false',
         ValidarVacio: true,
-        index: 10532822,
+        index: 105328022,
         LargoCodigo: 3,
         LargoTexto: 9,
         Campo_Codigo: "StrIdUnidad",
@@ -959,7 +961,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
         Nombre: 'PG_CodPostalDIANDef',
         urlapi: '/api/FEListasApi/ConsultarListaNew?codigo_lista=1',
         ValidarVacio: true,
-        index: 10532808,
+        index: 105328008,
         LargoCodigo: 3,
         LargoTexto: 9,
         Campo_Codigo: "CodigoItem",
@@ -970,7 +972,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 
     //Email Factura Electronica def
     $("#txtPG_EmailFE").dxTextBox({
-        tabIndex: 10532810,
+        tabIndex: 105328010,
         name: "controlPG_EmailFEDef",
         onValueChanged: function (data) {
             Datos_PG_EmailFEDef = data.value;
@@ -3060,6 +3062,52 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 }
             });
 
+            //Cartera Formca CXC
+            $("#TxtParametrosGenerales_CarteraFormaCxC").dxRadioGroup({
+                items: datos_FormaCartera,
+                layout: "vertical",
+                displayExpr: "Descripcion",
+                valueExpr: "Codigo",
+                disabled: true,
+                tabIndex: 0000,
+                value: datos_FormaCartera[SeleccionarItem(datos_FormaCartera, datos.IntCalculaCartera)].Codigo,
+                onValueChanged: function (data) {
+                    Datos_IntCalculaCartera = data.value;
+                },
+                onContentReady: function (data) {
+                    Datos_IntCalculaCartera = datos_FormaCartera[SeleccionarItem(datos_FormaCartera, datos.IntCalculaCartera)].Codigo;
+
+                    $('#TxtParametrosGenerales_CarteraFormaCxC').keydown(function (data) {
+                        if (data.keyCode == 13 || data.keyCode == 113) {
+                            TeclaEnterParametrosGenerales("TxtParametrosGenerales_CarteraFormaCxC");
+                        }
+                    });
+                }
+            });
+
+            //Cartera Forma CxP
+            $("#TxtParametrosGenerales_CarteraFormaCxP").dxRadioGroup({
+                items: datos_FormaCartera,
+                layout: "vertical",
+                displayExpr: "Descripcion",
+                valueExpr: "Codigo",
+                disabled: true,
+                tabIndex: 0000,
+                value: datos_FormaCartera[SeleccionarItem(datos_FormaCartera, datos.IntFormaCarteraCXP)].Codigo,
+                onValueChanged: function (data) {
+                    Datos_IntFormaCarteraCXP = data.value;
+                },
+                onContentReady: function (data) {
+                    Datos_IntFormaCarteraCXP = datos_FormaCartera[SeleccionarItem(datos_FormaCartera, datos.IntFormaCarteraCXP)].Codigo;
+
+                    $('#TxtParametrosGenerales_CarteraFormaCxP').keydown(function (data) {
+                        if (data.keyCode == 13 || data.keyCode == 113) {
+                            TeclaEnterParametrosGenerales("TxtParametrosGenerales_CarteraFormaCxP");
+                        }
+                    });
+                }
+            });
+
             $("#TxtParametrosGenerales_ControlDias").dxRadioGroup({
                 items: datos_controlDias,
                 layout: "vertical",
@@ -3869,7 +3917,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
             //}, 1400);
 
             Datos_TblIvasDef = datos.TblIvasDef;
-            CargarListaLookup("/api/TarifasIva/ObtenerLista?true&valida_permiso=false", "txtPG_TarifaIva", "", "IntIdIva", "StrDescripcion", 10532823);
+            CargarListaLookup("/api/TarifasIva/ObtenerLista?true&valida_permiso=false", "txtPG_TarifaIva", "", "IntIdIva", "StrDescripcion", 105328023);
             $("#txtPG_TarifaIva").dxLookup({
                 dropDownOptions: {
                     hideOnOutsideClick: true,
@@ -3890,7 +3938,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
             });
 
             Datos_TblFormasDePAgoDef = datos.TblFormasDePAgoDef;
-            CargarListaLookup("/api/FormasPago/ConsultarNew", "txtPG_FormasDePagoDef", "", "IntIdFormaPago", "StrDescripcion", 10532824);
+            CargarListaLookup("/api/FormasPago/ConsultarNew", "txtPG_FormasDePagoDef", "", "IntIdFormaPago", "StrDescripcion", 105328024);
             $("#txtPG_FormasDePagoDef").dxLookup({
                 dropDownOptions: {
                     hideOnOutsideClick: true,
@@ -4088,7 +4136,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
             $("#TxtParametrosGenerales_IntTerDireccionDef").dxCheckBox({
                 text: 'Requerido?',
                 value: datos.IntTerDireccionDef,
-                tabIndex: 10532807,
+                tabIndex: 105328007,
                 disabled: true,
                 onValueChanged: function (data) {
                     if (data.value == true)
@@ -4110,7 +4158,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
             $("#TxtParametrosGenerales_IntTerCodPostalDef").dxCheckBox({
                 text: 'Requerido?',
                 value: datos.IntTerCodPostalDef,
-                tabIndex: 10532809,
+                tabIndex: 105328009,
                 disabled: true,
                 onValueChanged: function (data) {
                     if (data.value == true)
@@ -4132,7 +4180,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
             $("#TxtParametrosGenerales_IntTerTelefonoDef").dxCheckBox({
                 text: 'Requerido?',
                 value: datos.IntTerTelefonoDef,
-                tabIndex: 10532805,
+                tabIndex: 105328005,
                 disabled: true,
                 onValueChanged: function (data) {
                     if (data.value == true)
@@ -4154,7 +4202,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
             $("#TxtParametrosGenerales_IntTerMailDef").dxCheckBox({
                 text: 'Requerido?',
                 value: datos.IntTerMailDef,
-                tabIndex: 10532811,
+                tabIndex: 105328011,
                 disabled: true,
                 onValueChanged: function (data) {
                     if (data.value == true)
@@ -5148,6 +5196,8 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
             $("#TxtParametrosGenerales_IntFactorLote").dxCheckBox({ disabled: false });
 
             // Campos pestaña Administrativo/Cartera
+            $("#TxtParametrosGenerales_CarteraFormaCxC").dxRadioGroup({ disabled: false });
+            $("#TxtParametrosGenerales_CarteraFormaCxP").dxRadioGroup({ disabled: false });
             $("#TxtParametrosGenerales_ControlDias").dxRadioGroup({ disabled: false });
             $("#TxtParametrosGenerales_DiasBloqueo").dxNumberBox({ disabled: false });
 
@@ -5737,8 +5787,6 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
             $("#TxtParametrosGenerales_ActualizacionAutomatica").dxCheckBox({ disabled: true });
             $("#TxtParametrosGenerales_Redondear").dxSelectBox({ disabled: true });
             $("#TxtParametrosGenerales_StrIvaGeneral").dxLookup({ disabled: true });
-            $("#TxtParametrosGenerales_ControlDias").dxRadioGroup({ disabled: true });
-            $("#TxtParametrosGenerales_DiasBloqueo").dxNumberBox({ disabled: true });
 
             //Nuevos campos edicion >1
             $("#TxtParametrosGenerales_IntInventarioLote").dxCheckBox({ disabled: true });
@@ -5755,6 +5803,11 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
             $("#TxtParametrosGenerales_StrDescSerie1").dxTextBox({ disabled: true });
             $("#TxtParametrosGenerales_StrDescSerie2").dxTextBox({ disabled: true });
             $("#TxtParametrosGenerales_StrDescSerie3").dxTextBox({ disabled: true });
+            //Administrativo Cartera
+            $("#TxtParametrosGenerales_CarteraFormaCxC").dxRadioGroup({ disabled: true });
+            $("#TxtParametrosGenerales_CarteraFormaCxP").dxRadioGroup({ disabled: true });
+            $("#TxtParametrosGenerales_ControlDias").dxRadioGroup({ disabled: true });
+            $("#TxtParametrosGenerales_DiasBloqueo").dxNumberBox({ disabled: true });
 
             // Campos pestaña Administrativo - POS
 
@@ -6041,6 +6094,8 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 IntCasoValidaContrato: Datos_IntCasoValidaContrato,
                 IntControlDiasCartera: Datos_IntControlDiasCartera,
                 IntDiasBloqueoCartera: Datos_IntDiasBloqueoCartera,
+                IntCalculaCartera: Datos_IntCalculaCartera,
+                IntFormaCarteraCXP: Datos_IntFormaCarteraCXP,
                 StrCrmParametro1: Datos_StrCrmParametro1,
                 StrCrmParametro2: Datos_StrCrmParametro2,
                 IntMostrarTransDoc: Datos_IntMostrarTransDoc,
@@ -6788,7 +6843,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                     } else {
                         if (sessionStorage.getItem("AplicacionCodigo") == 23) {
                             CambiarTab("Defecto");
-                            envia_foco_al_siguiente_campo(10532801)
+                            envia_foco_al_siguiente_campo(105328001)
                         }
                         if (sessionStorage.getItem("AplicacionCodigo") == 24) {
                             CambiarTab("Contable");
@@ -6905,11 +6960,8 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 
                 case "TxtParametrosGenerales_Redondear":
                     if ($rootScope.Edicion > 1) {
-                        CambiarTabAdmin("Documentos", $rootScope.Edicion);
-                        //setTimeout(function () { $('input[accesskey="TxtParametrosGenerales_IntDescLista"]').focus(); }, intervalo_cambio);
-                        $("#TxtParametrosGenerales_IntDescLista").dxCheckBox({ tabIndex: 10532232 });
-                        //$("#TxtParametrosGenerales_StrIvaGeneral").dxLookup({ tabIndex: 10532230 });
-                        envia_foco_al_siguiente_campo(10532231)
+                        CambiarTabAdmin("Cartera", $rootScope.Edicion);
+                        setTimeout(function () { $('#TxtParametrosGenerales_CarteraFormaCxC').focus(); }, intervalo_cambio);
                         break;
                     }
                     else if ($rootScope.Edicion == 1) {
@@ -6918,6 +6970,20 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                         setTimeout(function () { $('#TxtParametrosGenerales_StrIvaGeneral').focus(); }, intervalo_cambio);
                         break;
                     }
+
+                case "TxtParametrosGenerales_CarteraFormaCxC":
+                    if ($rootScope.Edicion > 1) {
+                        setTimeout(function () { $('#TxtParametrosGenerales_CarteraFormaCxP').focus(); }, intervalo_cambio);
+                    }
+                    break;
+
+                case "TxtParametrosGenerales_CarteraFormaCxP":
+                    if ($rootScope.Edicion > 1) {
+                        CambiarTabAdmin("Documentos", $rootScope.Edicion);
+                        $("#TxtParametrosGenerales_IntDescLista").dxCheckBox({ tabIndex: 10532232 });
+                        envia_foco_al_siguiente_campo(10532231)
+                    }
+                    break;
 
                 case "TxtParametrosGenerales_IntDescLista":
                     if ($rootScope.Edicion > 1) {
@@ -7123,10 +7189,10 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                         CambiarTabNomina("General");
                         setTimeout(function () { $('#TxtPrm_Nomina_IntInTerValo').focus(); }, intervalo_cambio);
                     } else {
-                        $("#TxtPrm_Contable_IntFormatoDocumentoCon").dxLookup({ tabIndex: 10532801 });
+                        $("#TxtPrm_Contable_IntFormatoDocumentoCon").dxLookup({ tabIndex: 105328001 });
                         CambiarTab("Defecto");
                         //setTimeout(function () { $('#txt_filtro_PG_TipoTercero').focus(); }, intervalo_cambio);
-                        envia_foco_al_siguiente_campo(10532801)
+                        envia_foco_al_siguiente_campo(105328001)
 
                     }
                     break;
@@ -7178,7 +7244,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                         setTimeout(function () { $('input[accesskey="TxtParametrosGenerales_Pos_Parametro1"]').focus(); }, intervalo_cambio);
                         break;
                     } else if ($rootScope.Edicion == 1) {
-                        $("#TxtParametrosGenerales_Pos_IntTempxUsuario").dxCheckBox({ tabIndex: 10532801 });
+                        $("#TxtParametrosGenerales_Pos_IntTempxUsuario").dxCheckBox({ tabIndex: 105328001 });
                         CambiarTab("Defecto");
                         setTimeout(function () { $('#txt_filtro_PG_TipoTercero').focus(); }, intervalo_cambio);
                         break;
@@ -7213,7 +7279,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                         break;
                     } else {
                         //setTimeout(function () { $('#txtPG_FormasDePagoDef').focus(); }, intervalo_cambio);
-                        envia_foco_al_siguiente_campo(10532823)
+                        envia_foco_al_siguiente_campo(105328023)
                         break;
                     }
 
@@ -7250,24 +7316,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                     break;
                 case "TxtParametrosGenerales_ValidaCaso":
                     if($rootScope.Edicion > 1) {
-                        $("#TxtPrm_AdminPos_Banco").dxCheckBox({ tabIndex: 0000 });
-                        $("#TxtPrm_AdminCRM_Parametro1").dxTextBox({ tabIndex: 0000 });
-                        $("#TxtPrm_AdminCRM_Parametro2").dxTextBox({ tabIndex: 0000 });
-                        $("#TxtPrm_AdminCrm_MostrarTransDoc").dxCheckBox({ tabIndex: 0000 });
-                        $("#TxtPrm_AdminCrm_MostrarFecVen").dxCheckBox({ tabIndex: 0000 });
-                        $("#TxtPrm_AdminCrm_ModFechas").dxCheckBox({ tabIndex: 0000 });
-                        $("#TxtPrm_AdminCrm_Fecha1").dxCheckBox({ tabIndex: 0000 });
-                        $("#TxtPrm_AdminCRM_DesFecha1").dxTextBox({ tabIndex: 0000 });
-                        $("#TxtPrm_AdminCrm_Fecha2").dxCheckBox({ tabIndex: 0000 });
-                        $("#TxtPrm_AdminCRM_DesFecha2").dxTextBox({ tabIndex: 0000 });
-                        $("#TxtPrm_AdminCrm_Fecha3").dxCheckBox({ tabIndex: 0000 });
-                        $("#TxtPrm_AdminCRM_DesFecha3").dxTextBox({ tabIndex: 0000 });
-                        $("#TxtPrm_AdminCrm_Fecha4").dxCheckBox({ tabIndex: 0000 });
-                        $("#TxtPrm_AdminCRM_DesFecha4").dxTextBox({ tabIndex: 0000 });
-                        $("#TxtPrm_AdminCRM_Parametro3").dxTextBox({ tabIndex: 0000 });
-                        $("#TxtPrm_AdminCRM_Parametro4").dxTextBox({ tabIndex: 0000 });
-                        $("#TxtPrm_AdminCrm_ColorEstado").dxSelectBox({ tabIndex: 0000 });
-                        $("#TxtParametrosGenerales_ValidaCaso").dxCheckBox({ tabIndex: 10532801 });
+                        $("#TxtParametrosGenerales_ValidaCaso").dxCheckBox({ tabIndex: 105328001 });
                         CambiarTab("Defecto");
                         setTimeout(function () { $('#txt_filtro_PG_TipoTercero').focus(); }, intervalo_cambio);
                         break;
@@ -7824,6 +7873,14 @@ var datos_costeo = [
 { Codigo: 0, Descripcion: 'Desactivo', },
 { Codigo: 1, Descripcion: 'Registro', },
 { Codigo: 2, Descripcion: 'Documento', },
+
+];
+
+var datos_FormaCartera = [
+{ Codigo: 0, Descripcion: 'General', },
+{ Codigo: 1, Descripcion: 'Cuotas', },
+{ Codigo: 2, Descripcion: 'Grupo', },
+{ Codigo: 3, Descripcion: 'Tipo', },
 
 ];
 
