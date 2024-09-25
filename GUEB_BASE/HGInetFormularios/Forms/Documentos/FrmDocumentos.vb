@@ -2086,10 +2086,22 @@ Public Class FrmDocumentos
 	''' <param name="Tercero">Tercero</param>
 	''' <param name="TransaccionFacturaE">TransaccionFacturaE</param>
 	''' <param name="Bodega">Bodega</param>
-	Public Sub Pedido_Compartido_KeyDown(CboPedido_ReadOnly As Boolean, TransaccionG_IntTransaccionPedido As String, Pedido As String, KeyCode As String, TransaccionG_IntTipoPedido As Short, Transaccion As String, Documento As String, Tercero As String, TransaccionFacturaE As Boolean, Bodega As String)
+	Public Sub Pedido_Compartido_KeyDown(CboPedido_ReadOnly As Boolean, TransaccionG_IntTransaccionPedido As String, Pedido As String, KeyCode As String, TransaccionG_IntTipoPedido As Short, Transaccion As String, Documento As String, Tercero As String, TransaccionFacturaE As Boolean, Bodega As String, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing)
 
 		Dim ValidacionDocumento As Boolean = False
 		Dim Condicion As String
+
+		Dim EmpresaActual As Integer = Cl_VariablesGlobales.EmpresaActual
+		Dim IdAplicativo As Integer = Cl_VariablesGlobales.IdAplicativo
+		Dim PedidosSoloTercero As Boolean = Cl_VariablesGlobales.PedidosSoloTercero
+
+		If Not IsNothing(obj_variables_globales) Then
+			EmpresaActual = obj_variables_globales.EmpresaActual
+			IdAplicativo = obj_variables_globales.IdAplicativo
+			PedidosSoloTercero = obj_variables_globales.PedidosSoloTercero
+		End If
+
+
 		If CboPedido_ReadOnly = False Then
 			Condicion = "WHERE IntEmpresa=" & Cl_VariablesGlobales.EmpresaActual & vbCrLf
 			Condicion += "And IntTransaccion = '" & TransaccionG_IntTransaccionPedido & "'" & vbCrLf
@@ -2098,11 +2110,11 @@ Public Class FrmDocumentos
 			'CargarDetallePedido(TblTransaccion.TxtClave.Text, TxtDocumento.Text, Cl_FuncionesBD.GetTransaccionCampoString(TblTransaccion.TxtClave.Text, "intTransaccionPedido"))
 			'End If
 
-			If Cl_VariablesGlobales.IdAplicativo = 23 Then 'Si es happgi, debe ingresar a cargar estos datos
-				Dim Trn As DataTable = Cl_FuncionesBD.GetTabla("TblTransacciones", Transaccion)
+			If IdAplicativo = 23 Then 'Si es happgi, debe ingresar a cargar estos datos
+				Dim Trn As DataTable = Cl_FuncionesBD.GetTabla("TblTransacciones", Transaccion, 0, obj_variables_globales)
 				'convierte el DataTable al objeto
 				TransaccionG = Trn.DataTableToList(Of TblTransacciones)().FirstOrDefault()
-				Dim Doc As DataTable = Cl_FuncionesBD.GetTabla("TblDocumentos", Transaccion, Documento)
+				Dim Doc As DataTable = Cl_FuncionesBD.GetTabla("TblDocumentos", Transaccion, Documento, obj_variables_globales)
 				'convierte el DataTable al objeto
 				DocumentoG = Doc.DataTableToList(Of TblDocumentos)().FirstOrDefault()
 				TblTercero.TxtClave.Text = Tercero
@@ -2112,19 +2124,20 @@ Public Class FrmDocumentos
 				TxtDocumento.Text = Documento
 			End If
 			'se valida si el documento ya fue sincronizado a la Dian
-			If Cl_FuncionesBD.ValidaModificarDocumento(TblTransaccion.TxtClave.Text, TxtDocumento.Text) Then
+			If Cl_FuncionesBD.ValidaModificarDocumento(TblTransaccion.TxtClave.Text, TxtDocumento.Text, obj_variables_globales) Then
 				Select Case KeyCode
 
 					Case Keys.F8
 
 						'Valida si la transaccion de pedidos tiene el parametro de gestion
-						If Cl_FuncionesBD.GetTransaccionCampoByte(TransaccionG_IntTransaccionPedido, "IntGestionPedidos") = 1 Then
+						If Cl_FuncionesBD.GetTransaccionCampoByte(TransaccionG_IntTransaccionPedido, "IntGestionPedidos", obj_variables_globales) = 1 Then
 							'se valida si el pedido tiene gestion en 1, esta activo el parametro de gestion y el tipo de pedido es descarga o cancelacion.
 							'para poder descargar el pedido.
-							If ValidarPedido(TransaccionG_IntTransaccionPedido, Pedido) = "1" And (TransaccionG_IntTipoPedido = 3 Or TransaccionG_IntTipoPedido = 2) Then
+							If ValidarPedido(TransaccionG_IntTransaccionPedido, Pedido, obj_variables_globales) = "1" And (TransaccionG_IntTipoPedido = 3 Or TransaccionG_IntTipoPedido = 2) Then
 								ValidacionDocumento = True
 							Else
-								MsgBox("El Pedido aun no ha sido gestionado", vbOK)
+								'MsgBox("El Pedido aun no ha sido gestionado", vbOK)
+								Throw New ApplicationException("El Pedido aun no ha sido gestionado")
 							End If
 						Else
 							ValidacionDocumento = True
@@ -2132,37 +2145,38 @@ Public Class FrmDocumentos
 
 						If ValidacionDocumento = True Then
 							'se valida si el parametro esta activo que controla descargar pedidos por tercero.
-							If Cl_VariablesGlobales.PedidosSoloTercero Then
+							If PedidosSoloTercero Then
 								'Se valida que el tercero del pedido sea igual al tercero de documento
-								If Cl_FuncionesBD.GetCampoTablaString("TblDocumentos", "StrTercero", Condicion) = Tercero Then
+								If Cl_FuncionesBD.GetCampoTablaString("TblDocumentos", "StrTercero", Condicion, obj_variables_globales) = Tercero Then
 
-									CargarDetallePedido(Transaccion, Documento, TransaccionG_IntTransaccionPedido, 0)
+									CargarDetallePedido(Transaccion, Documento, TransaccionG_IntTransaccionPedido, 0, obj_variables_globales)
 									'asigna el valor 1 en el campo impresiones de la transacción de pedidos
-									Cl_FuncionesBD.SetDocumentoCampoInteger(TransaccionG_IntTransaccionPedido, Pedido, "Impresiones", Cl_FuncionesBD.GetDocumentoCampoInteger(TransaccionG_IntTransaccionPedido, Pedido, "Impresiones") + 1)
+									Cl_FuncionesBD.SetDocumentoCampoInteger(TransaccionG_IntTransaccionPedido, Pedido, "Impresiones", Cl_FuncionesBD.GetDocumentoCampoInteger(TransaccionG_IntTransaccionPedido, Pedido, "Impresiones", obj_variables_globales) + 1, obj_variables_globales)
 									'actualiza los valores del detalle con el recalculo segun la paramatrizacion de la transaccion
 									If TransaccionFacturaE Then
-										If Cl_VariablesGlobales.IdAplicativo <> 23 Then 'Si es happgi,no debe ingresar a este metodo
+										If IdAplicativo <> 23 Then 'Si es happgi,no debe ingresar a este metodo
 											ActualizaDetalleDoc()
 										End If
 									End If
 									'se valida si es happgi para que no realice este proceso
-									If Cl_VariablesGlobales.IdAplicativo <> 23 Then
-										CtrlForma.LeerDetalle(TblTransaccion.TxtClave.Text, TxtDocumento.Text, True)
+									If IdAplicativo <> 23 Then
+										CtrlForma.LeerDetalle(TblTransaccion.TxtClave.Text, TxtDocumento.Text, True, obj_variables_globales)
 									End If
 								Else
-									Cl_FuncionesForms.MensajeAdvertencia("El Pedido no pertenece al tercero.")
+									Throw New ApplicationException("El Pedido no pertenece al tercero.")
+									'Cl_FuncionesForms.MensajeAdvertencia("El Pedido no pertenece al tercero.")
 								End If
 							Else
-								CargarDetallePedido(Transaccion, Documento, TransaccionG_IntTransaccionPedido, 0)
+								CargarDetallePedido(Transaccion, Documento, TransaccionG_IntTransaccionPedido, 0, obj_variables_globales)
 								'asigna el valor 1 en el campo impresiones de la transacción de pedidos
-								Cl_FuncionesBD.SetDocumentoCampoInteger(TransaccionG_IntTransaccionPedido, Pedido, "Impresiones", Cl_FuncionesBD.GetDocumentoCampoInteger(TransaccionG_IntTransaccionPedido, Pedido, "Impresiones") + 1)
+								Cl_FuncionesBD.SetDocumentoCampoInteger(TransaccionG_IntTransaccionPedido, Pedido, "Impresiones", Cl_FuncionesBD.GetDocumentoCampoInteger(TransaccionG_IntTransaccionPedido, Pedido, "Impresiones", obj_variables_globales) + 1, obj_variables_globales)
 								'actualiza los valores del detalle con el recalculo segun la paramatrizacion de la transaccion
 								If TransaccionFacturaE Then
 									'JAFM Validar si es necesario hacer esto aqui con happgi ActualizaDetalleDoc()
 								End If
 								'se valida si es happgi para que no realice este proceso
-								If Cl_VariablesGlobales.IdAplicativo <> 23 Then
-									CtrlForma.LeerDetalle(TblTransaccion.TxtClave.Text, TxtDocumento.Text, True)
+								If IdAplicativo <> 23 Then
+									CtrlForma.LeerDetalle(TblTransaccion.TxtClave.Text, TxtDocumento.Text, True, obj_variables_globales)
 								End If
 
 							End If
@@ -2171,30 +2185,31 @@ Public Class FrmDocumentos
 						End If
 
 					Case Keys.F9
-						CargarDetallePedido(Transaccion, Documento, TransaccionG_IntTransaccionPedido, 1)
+						CargarDetallePedido(Transaccion, Documento, TransaccionG_IntTransaccionPedido, 1, obj_variables_globales)
 						'se valida si es happgi para que no realice este proceso
-						If Cl_VariablesGlobales.IdAplicativo <> 23 Then
-							CtrlForma.LeerDetalle(TblTransaccion.TxtClave.Text, TxtDocumento.Text, True)
+						If IdAplicativo <> 23 Then
+							CtrlForma.LeerDetalle(TblTransaccion.TxtClave.Text, TxtDocumento.Text, True, obj_variables_globales)
 						End If
 
 					Case Keys.F10
 
-						CargarDetallePedido(Transaccion, Documento, TransaccionG_IntTransaccionPedido, 2)
+						CargarDetallePedido(Transaccion, Documento, TransaccionG_IntTransaccionPedido, 2, obj_variables_globales)
 						'se valida si es happgi para que no realice este proceso
-						If Cl_VariablesGlobales.IdAplicativo <> 23 Then
-							CtrlForma.LeerDetalle(TblTransaccion.TxtClave.Text, TxtDocumento.Text, True)
+						If IdAplicativo <> 23 Then
+							CtrlForma.LeerDetalle(TblTransaccion.TxtClave.Text, TxtDocumento.Text, True, obj_variables_globales)
 						End If
 					Case Keys.F11
-						ActualizarDocumentoPedidoDetalle()
+						ActualizarDocumentoPedidoDetalle(obj_variables_globales)
 						'se valida si es happgi para que no realice este proceso
-						If Cl_VariablesGlobales.IdAplicativo <> 23 Then
-							CtrlForma.LeerDetalle(TblTransaccion.TxtClave.Text, TxtDocumento.Text, True)
+						If IdAplicativo <> 23 Then
+							CtrlForma.LeerDetalle(TblTransaccion.TxtClave.Text, TxtDocumento.Text, True, obj_variables_globales)
 						End If
 				End Select
 
 			Else
-				If Cl_VariablesGlobales.IdAplicativo <> 23 Then
-					Cl_FuncionesForms.MensajeAdvertencia("El documento ya fue sincronizado a la DIAN")
+				If IdAplicativo <> 23 Then
+					Throw New ApplicationException("El documento ya fue sincronizado a la DIAN")
+					'Cl_FuncionesForms.MensajeAdvertencia("El documento ya fue sincronizado a la DIAN")
 				End If
 
 			End If
@@ -3112,23 +3127,29 @@ Public Class FrmDocumentos
 		End Try
 	End Sub
 
-	Sub ActualizarDocumentoPedidoDetalle()
+	Sub ActualizarDocumentoPedidoDetalle(Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing)
 		Dim StrSql As String = ""
 
 		Try
-			If MsgBox("Desea Actualizar el número de  pedido a todo el documento", vbYesNo) = MsgBoxResult.Yes Then
-				StrSql = "UPDATE TblDetalleDocumentos Set IntDocRefD = " & CboPedido.Text & vbCrLf
-				StrSql += "Where Intempresa = " & Cl_VariablesGlobales.EmpresaActual & vbCrLf
-				StrSql += "And  Inttransaccion = '" & DocumentoG.IntTransaccion & "'" & vbCrLf
-				StrSql += "And Intdocumento = " & DocumentoG.IntDocumento & vbCrLf
+			Dim EmpresaActual As Integer = Cl_VariablesGlobales.EmpresaActual
+
+			If Not IsNothing(obj_variables_globales) Then
+				EmpresaActual = obj_variables_globales.EmpresaActual
 			End If
 
-			If Cl_Funciones.EjecutaInstruccion(StrSql, 1) = "OK" Then
-				CtrlForma.LeerDetalle(TblTransaccion.TxtClave.Text, TxtDocumento.Text, True)
+			'If MsgBox("Desea Actualizar el número de  pedido a todo el documento", vbYesNo) = MsgBoxResult.Yes Then
+			StrSql = "UPDATE TblDetalleDocumentos Set IntDocRefD = " & CboPedido.Text & vbCrLf
+			StrSql += "Where Intempresa = " & EmpresaActual & vbCrLf
+			StrSql += "And  Inttransaccion = '" & DocumentoG.IntTransaccion & "'" & vbCrLf
+			StrSql += "And Intdocumento = " & DocumentoG.IntDocumento & vbCrLf
+			'End If
+
+			If Cl_Funciones.EjecutaInstruccion(StrSql, 1, obj_variables_globales) = "OK" Then
+				CtrlForma.LeerDetalle(TblTransaccion.TxtClave.Text, TxtDocumento.Text, True, obj_variables_globales)
 			End If
 
 		Catch ex As Exception
-			Cl_FuncionesForms.MensajeCritico(ex.Message)
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 	End Sub
 	Sub Trcalculavalores()

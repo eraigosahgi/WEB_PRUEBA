@@ -680,7 +680,7 @@ Public Class Cl_EjecutarSQL
 			Return True
 		Catch ex As Exception
 			Throw New ApplicationException(ex.Message, ex.InnerException)
-			Return False
+			'Return False
 		End Try
 	End Function
 	Public Function CerrarConexionModelo() As Boolean
@@ -961,18 +961,19 @@ Public Class Cl_EjecutarSQL
 		Catch ex As Exception
 			'Se realiza la validación para saber el proceso de donde los estan llamado
 			'True=ERP y False=HGINetCrons
-			If Cl_VariablesGlobales.BarraProgresoMostrarTiempo Then
-				Cl_Funciones.PararBarraProgreso()
-				If Pmensaje Then
-					Cl_Funciones.DesplegarError(ex)
-				Else
-					Cl_Funciones.DesplegarError(ex)
+			'If Cl_VariablesGlobales.BarraProgresoMostrarTiempo Then
+			'	Cl_Funciones.PararBarraProgreso()
+			'	If Pmensaje Then
+			'		Cl_Funciones.DesplegarError(ex)
+			'	Else
+			'		Cl_Funciones.DesplegarError(ex)
 
-				End If
-			End If
+			'	End If
+			'End If
 
-			CerrarConexionSQL()
-			Return ds
+			'CerrarConexionSQL()
+			'Return ds
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 
 	End Function

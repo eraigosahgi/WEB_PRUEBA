@@ -6905,8 +6905,9 @@ Public Class Cl_FuncionesBD
 		Try
 			Return Cl_VariablesGlobales.RetornaSql(Strsql, True, obj_variables_globales)
 		Catch ex As Exception
-			Cl_Funciones.DesplegarError(ex, "", obj_variables_globales)
-			Return ""
+			'Cl_Funciones.DesplegarError(ex, "", obj_variables_globales)
+			'Return ""
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 
 	End Function
@@ -24617,7 +24618,7 @@ Public Class Cl_FuncionesBD
 
 		Dim Cmd As New Cl_EjecutarSQL(1)
 		If Not IsNothing(obj_variables_globales) Then
-			Cmd.CerrarConexionSQL()
+			Cmd.CerrarConexionSQL(obj_variables_globales)
 			Cmd = New Cl_EjecutarSQL(obj_variables_globales)
 		End If
 
@@ -24640,7 +24641,7 @@ Public Class Cl_FuncionesBD
 				DP += Cl_FuncionesBD.GetContactoCampoString(PTercero, Contacto, "StrApellidos", obj_variables_globales)
 
 			Catch ex As Exception
-
+				Throw New ApplicationException(ex.Message, ex.InnerException)
 
 			End Try
 

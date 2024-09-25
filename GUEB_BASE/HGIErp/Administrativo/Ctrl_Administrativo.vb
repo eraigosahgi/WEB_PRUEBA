@@ -262,10 +262,10 @@ Public Class Ctrl_Administrativo
 	''' <param name="Tercero"></param>
 	''' <param name="TransaccionFacturaE"></param>
 	''' <param name="Bodega"></param>
-	Public Shared Sub Pedido_Compartido_KeyDown(CboPedido_ReadOnly As Boolean, TransaccionG_IntTransaccionPedido As String, CboPedido As String, KeyCode As String, TransaccionG_IntTipoPedido As Short, Transaccion As String, Documento As String, Tercero As String, TransaccionFacturaE As Boolean, Bodega As String)
+	Public Shared Sub Pedido_Compartido_KeyDown(CboPedido_ReadOnly As Boolean, TransaccionG_IntTransaccionPedido As String, CboPedido As String, KeyCode As String, TransaccionG_IntTipoPedido As Short, Transaccion As String, Documento As String, Tercero As String, TransaccionFacturaE As Boolean, Bodega As String, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing)
 		Dim formulario = New FrmDocumentos(Transaccion, Documento)
 		Cl_Versiones.EstablecerConfiguracionRegional()
-		formulario.Pedido_Compartido_KeyDown(CboPedido_ReadOnly, TransaccionG_IntTransaccionPedido, CboPedido, KeyCode, TransaccionG_IntTipoPedido, Transaccion, Documento, Tercero, TransaccionFacturaE, Bodega)
+		formulario.Pedido_Compartido_KeyDown(CboPedido_ReadOnly, TransaccionG_IntTransaccionPedido, CboPedido, KeyCode, TransaccionG_IntTipoPedido, Transaccion, Documento, Tercero, TransaccionFacturaE, Bodega, obj_variables_globales)
 	End Sub
 
 	Public Sub GeneraSaldoPedidos(ByVal PintAno As Integer, ByVal PintPeriodo As Integer)

@@ -6020,6 +6020,10 @@ Public Class Cl_Funciones
 					Throw New ApplicationException("El periodo Administrativo " & PPeriodo & " de " & PAno & " Esta Guardado")
 				Case 24
 					Throw New ApplicationException("El periodo Contable " & PPeriodo & " de " & PAno & " Esta Guardado")
+				Case 25
+					Throw New ApplicationException("El periodo " & PPeriodo & " de " & PAno & " Esta Guardado")
+				Case 26
+					Throw New ApplicationException("El periodo " & PPeriodo & " de " & PAno & " Esta Guardado")
 				Case Else
 
 
