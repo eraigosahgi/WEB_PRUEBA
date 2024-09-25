@@ -1608,6 +1608,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                                                 // Mostrar formulario de gestión de casos
                                                 CasosIrAGestion();
 
+                                                console.log(options.data)
                                                 // Cargar datos del caso
                                                 $rootScope.editarCaso(options.data);
                                             }
@@ -1638,10 +1639,8 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                             {
                                 caption: 'Prioridad',
                                 dataField: 'IntPrioridad',
-                                width: 120,
-                                alignment: (Valores_Defecto.IntColorEstado == 2) ? 'left' : 'center',
-                                //visible: (NitEmpresa == "811021438" || NitEmpresa == "8897") ? true : false,
-                                //showInColumnChooser: (NitEmpresa == "811021438" || NitEmpresa == "8897") ? true : false,
+                                width: 100,
+                                alignment: 'center',
                                 cellTemplate: function (container, options) {
 
                                     // Obtener prioridad
@@ -1657,15 +1656,15 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                                     container.context.title = txtPrioridad;
 
                                     if (Valores_Defecto.IntColorEstado == 2) {
-                                        $("<div class='d-inline-flex justify-content-center align-items-center' style='padding-left: 5px;'>")
+                                        $("<div class='d-inline-flex justify-content-center align-items-center'>")
                                             .append($("<div title='" + txtPrioridad + "' style='height: 20px; width: 20px; text-align: center; line-height: 20px; border-radius: 50%; font-weight: bold; color:" + txtColor + "; background-color:" + colorBgPrioridad + ";'>" + prioridadCaso + "</div>"))
-                                            .append($("<div class='ml-1'>-</div>"))
-                                            .append($("<div class='ml-1'>" + datos.StrDescripcion + "</div>"))
+                                            //.append($("<div class='ml-1'>-</div>"))
+                                            //.append($("<div class='ml-1'>" + datos.StrDescripcion + "</div>"))
                                             .appendTo(container);
 
                                     } else {
                                         $("<div class='d-inline-flex justify-content-center align-items-center'>")
-                                            .append($("<div>" + datos.StrDescripcion + "</div>"))
+                                            .append($("<div>" + prioridadCaso + "</div>"))
                                             .appendTo(container);
                                     }
                                 },
@@ -1675,7 +1674,6 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                                 dataField: 'IntIdEvento',
                                 dataType: 'number',
                                 alignment: 'center',
-                                width: 120,
                                 showInColumnChooser: false,
                             },
                             {
@@ -1782,7 +1780,8 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                                 caption: 'Tercero',
                                 dataField: 'StrTercero',
                                 dataType: 'string',
-                                alignment: 'center',
+                                alignment: 'left',
+                                width: 250,
                                 allowSearch: false,  //se bloquea para que el search panel no tenga error en la busqueda
                                 lookup: {
                                     dataSource: DevExpress.data.AspNet.createStore({
@@ -1940,7 +1939,8 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                             //},                              
                             {
                                 caption: 'Síntoma',
-                                dataField: 'StrDescripcion'
+                                dataField: 'StrDescripcion',
+                                width: 250,
                             },
                             //{
                             //    caption: 'StrDiagnostico',

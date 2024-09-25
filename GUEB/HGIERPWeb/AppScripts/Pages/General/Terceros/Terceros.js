@@ -1393,7 +1393,6 @@ app.controller('GestionTercerosController', function GestionTercerosController($
         displayFormat: "yyyy-MM-dd",
         tabIndex: codpermiso_Terceros + 100,
         onValueChanged: function (data) {
-            console.log(data.value)
             if (data.value == "" || data.value == null) {
                 txt_hgi_txtTercero_FechaRe = null;
             } else {
@@ -2510,8 +2509,6 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 
         //Consutlar Cargos de contactos
         function ConsultarContactosCargo(parametro_filtro, parametro_filtro2, solo_ver) {
-
-            console.log(parametro_filtro)
 
             //Grid Contactos
             $("#gridContactosCargo").dxDataGrid({
@@ -3745,8 +3742,8 @@ app.controller('GestionTercerosController', function GestionTercerosController($
             onSelectionChanged(selectedItems) {
                 const data = selectedItems.selectedRowsData[0];
                 if (data) {
-                    console.log(data.Transaccion);
-                    console.log(data.Documento);
+                    //console.log(data.Transaccion);
+                    //console.log(data.Documento);
                 }
             },
             onToolbarPreparing: function (e) {
