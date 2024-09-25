@@ -1608,7 +1608,6 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                                                 // Mostrar formulario de gestión de casos
                                                 CasosIrAGestion();
 
-                                                console.log(options.data)
                                                 // Cargar datos del caso
                                                 $rootScope.editarCaso(options.data);
                                             }
