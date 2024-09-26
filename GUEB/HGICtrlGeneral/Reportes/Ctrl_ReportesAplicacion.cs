@@ -152,6 +152,16 @@ namespace HGICtrlAdministrativo
         }
 
 
+        public List<TblReportesAplicacion> ConsultarXIdSeguridad(Guid plantilla)
+        {
+            var datos = (from item in context.TblReportesAplicacion
+                         where item.IdSeguridadPlantilla == plantilla
+                         select item).ToList();
+
+            return datos;
+        }
+
+
         /// <summary>
         /// Consulta Generica por devexpress de filtros y paginacion
         /// </summary>
@@ -221,6 +231,33 @@ namespace HGICtrlAdministrativo
                          where item.IdSeguridad == codigo
                          select item).FirstOrDefault();
 
+            return datos;
+        }
+
+        /// <summary>
+        /// Obtiene el id del origen de datos(Reporte), segun el grupo
+        /// </summary>
+        /// <param name="grupo">StrGrupo</param>
+        /// <returns>StrIdReporte</returns>
+        public string ConsultarReporteSubXGrupo(string grupo)
+        {
+            var datos = (from item in context.TblReportesAplicacion
+                         where item.StrSubGrupo.Equals(grupo)
+                         select item.StrIdReporte).FirstOrDefault();
+
+            return datos;
+        }
+
+        /// <summary>
+        /// Obtiene la lista de guid de Reportes aplicativos por Subgrupo
+        /// </summary>
+        /// <param name="subgrupo">subgrupo</param>
+        /// <returns>List<Guid></returns>
+        public List<Guid> ObtenerXSubGrupo(string subgrupo)
+        {
+            List<Guid> datos = (from item in context.TblReportesAplicacion
+                                                 where item.StrSubGrupo.Equals(subgrupo)
+                                                 select item.IdSeguridadPlantilla).ToList();
             return datos;
         }
 

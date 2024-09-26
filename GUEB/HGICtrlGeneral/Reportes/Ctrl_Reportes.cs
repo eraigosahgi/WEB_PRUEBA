@@ -8,43 +8,53 @@ using System.Threading.Tasks;
 
 namespace HGICtrlGeneral.Reportes
 {
-	public class Ctrl_Reportes : BaseObject<TblReportes>
-	{
+    public class Ctrl_Reportes : BaseObject<TblReportes>
+    {
 
-		#region Constructores 
+        #region Constructores 
 
-		public Ctrl_Reportes(ModeloAutenticacion autenticacion) : base(autenticacion) { }
+        public Ctrl_Reportes(ModeloAutenticacion autenticacion) : base(autenticacion) { }
 
-		
-		#endregion
 
-		#region Consultar
+        #endregion
 
-		/// <summary>
-		/// Obtiene todos los datos
-		/// </summary>
-		/// <returns>objetos</returns>
-		public TblReportes Consultar(string reporte)
-		{
-			var datos = (from item in context.TblReportes
-						 where item.StrIdReporte == reporte
-						 select item).FirstOrDefault();
+        #region Consultar
 
-			return datos;
-		}
+        /// <summary>
+        /// Obtiene todos los datos
+        /// </summary>
+        /// <returns>objetos</returns>
+        public TblReportes Consultar(string reporte)
+        {
+            var datos = (from item in context.TblReportes
+                         where item.StrIdReporte == reporte
+                         select item).FirstOrDefault();
 
-		/// <summary>
+            return datos;
+        }
+
+        /// <summary>
         /// Obtiene los reportes de un subgrupo
         /// </summary>
         /// <param name="sub_grupo"></param>
         /// <returns></returns>
-        public List<TblReportes> ConsultarXSubGrupo(string sub_grupo,int edicion)
+        public List<TblReportes> ConsultarXSubGrupo(string sub_grupo, int edicion)
         {
 
-            var datos = (from repo in context.TblReportes join item in context.TblReportesAplicacion on repo.StrIdReporte equals item.StrIdReporte
+            var datos = (from repo in context.TblReportes
+                         join item in context.TblReportesAplicacion on repo.StrIdReporte equals item.StrIdReporte
                          where item.StrSubGrupo.Equals(sub_grupo)
                          && item.IntEdicion <= edicion
                          select repo).ToList();
+
+            return datos;
+        }
+
+        public TblReportes ConsultarXOrigen(string sub_grupo)
+        {
+            var datos = (from repo in context.TblReportes
+                         where repo.StrIdReporte.Equals(sub_grupo)
+                         select repo).FirstOrDefault();
 
             return datos;
         }
@@ -53,7 +63,8 @@ namespace HGICtrlGeneral.Reportes
         public List<TblReportes> ConsultarActivosXSubGrupo(string sub_grupo, int edicion)
         {
 
-            var datos = (from repo in context.TblReportes join item in context.TblReportesAplicacion on repo.StrIdReporte equals item.StrIdReporte
+            var datos = (from repo in context.TblReportes
+                         join item in context.TblReportesAplicacion on repo.StrIdReporte equals item.StrIdReporte
                          where repo.Activado == 1
                          && item.StrSubGrupo.Equals(sub_grupo)
                          && item.IntEdicion <= edicion
@@ -68,137 +79,137 @@ namespace HGICtrlGeneral.Reportes
 		/// <param name="IdSeguridad">IdSeguridad</param>
 		/// <returns>TblReportes</returns>
 		public TblReportes Consultar(Guid IdSeguridad)
-		{
-			var datos = (from item in context.TblReportes
-						 where item.IdSeguridad == IdSeguridad
-						 select item).FirstOrDefault();
+        {
+            var datos = (from item in context.TblReportes
+                         where item.IdSeguridad == IdSeguridad
+                         select item).FirstOrDefault();
 
-			return datos;
-		}
+            return datos;
+        }
 
-		/// <summary>
-		/// Obtiene datos por código
-		/// </summary>
-		/// <param name="codigo">código</param>
-		/// <returns>objeto</returns>
-		public List<TblReportes> Consultar()
-		{
+        /// <summary>
+        /// Obtiene datos por código
+        /// </summary>
+        /// <param name="codigo">código</param>
+        /// <returns>objeto</returns>
+        public List<TblReportes> Consultar()
+        {
 
-			var datos = (from item in context.TblReportes
-						 select item).ToList();
+            var datos = (from item in context.TblReportes
+                         select item).ToList();
 
-			return datos;
-		}
-
-
-		public List<TblReportes> ConsultarActivos()
-		{
-
-			var datos = (from item in context.TblReportes
-						 where item.Activado == 1
-						 select item).ToList();
-
-			return datos;
-		}
-
-		#endregion Consular
-
-		#region Insertar
-
-		/// <summary>
-		/// Crear
-		/// </summary>
-		/// <param name="objeto">datos del objeto</param>
-		/// <returns>objeto</returns>
-		public TblReportes Insertar(TblReportes objeto)
-		{
-			TblReportes objeto_retorno = null;
-
-			try
-			{
-				if (objeto == null)
-					throw new ApplicationException("No se encontraron datos.");
+            return datos;
+        }
 
 
-				objeto_retorno = this.Add(objeto);
-			}
-			catch (Exception e)
-			{
-				throw e;
-			}
+        public List<TblReportes> ConsultarActivos()
+        {
 
-			return objeto_retorno;
-		}
+            var datos = (from item in context.TblReportes
+                         where item.Activado == 1
+                         select item).ToList();
 
-		#endregion Insertar
+            return datos;
+        }
 
-		#region Actualizar
-		/// <summary>
-		/// Actualizar
-		/// </summary>
-		/// <param name="objeto">datos del objeto</param>
-		/// <param name="codigo">código actual</param>
-		/// <returns>objeto</returns>
-		public TblReportes Actualizar(TblReportes objeto)
-		{
-			TblReportes objeto_retorno = null;
+        #endregion Consular
 
-			try
-			{
-				if (objeto == null)
-					throw new ApplicationException("No se encontraron datos.");
+        #region Insertar
 
-				objeto_retorno = Consultar(objeto.StrIdReporte);
+        /// <summary>
+        /// Crear
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <returns>objeto</returns>
+        public TblReportes Insertar(TblReportes objeto)
+        {
+            TblReportes objeto_retorno = null;
 
-				if (objeto_retorno == null)
-					throw new ApplicationException("Registro No encontrado.");
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
+
+
+                objeto_retorno = this.Add(objeto);
+            }
+            catch (Exception e)
+            {
+                throw e;
+            }
+
+            return objeto_retorno;
+        }
+
+        #endregion Insertar
+
+        #region Actualizar
+        /// <summary>
+        /// Actualizar
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <param name="codigo">código actual</param>
+        /// <returns>objeto</returns>
+        public TblReportes Actualizar(TblReportes objeto)
+        {
+            TblReportes objeto_retorno = null;
+
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
+
+                objeto_retorno = Consultar(objeto.StrIdReporte);
+
+                if (objeto_retorno == null)
+                    throw new ApplicationException("Registro No encontrado.");
 
                 objeto_retorno.StrGrupo = objeto.StrGrupo;
                 objeto_retorno.StrSubGrupo = objeto.StrSubGrupo;
-				objeto_retorno.Activado = objeto.Activado;
-				objeto_retorno.StrDescripcion = objeto.StrDescripcion;
-				objeto_retorno.StrReporte = objeto.StrReporte;
+                objeto_retorno.Activado = objeto.Activado;
+                objeto_retorno.StrDescripcion = objeto.StrDescripcion;
+                objeto_retorno.StrReporte = objeto.StrReporte;
 
-				objeto_retorno = this.Edit(objeto_retorno);
+                objeto_retorno = this.Edit(objeto_retorno);
 
-			}
-			catch (Exception e)
-			{
-				throw e;
+            }
+            catch (Exception e)
+            {
+                throw e;
 
-			}
+            }
 
-			return objeto_retorno;
-		}
+            return objeto_retorno;
+        }
 
-		#endregion Actualizar
+        #endregion Actualizar
 
-		#region Eliminar
-		/// <summary>
-		/// Eliminar
-		/// </summary>
-		/// <param name="objeto">datos del objeto</param>
-		/// <returns>objeto</returns>
-		public TblReportes Eliminar(TblReportes objeto)
-		{
-			TblReportes objeto_retorno = null;
+        #region Eliminar
+        /// <summary>
+        /// Eliminar
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <returns>objeto</returns>
+        public TblReportes Eliminar(TblReportes objeto)
+        {
+            TblReportes objeto_retorno = null;
 
-			try
-			{
-				if (objeto == null)
-					throw new ApplicationException("No se encontraron datos.");
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
 
-				this.Delete(objeto);
-				objeto_retorno = objeto;
-			}
-			catch (Exception e)
-			{
-				throw e;
-			}
+                this.Delete(objeto);
+                objeto_retorno = objeto;
+            }
+            catch (Exception e)
+            {
+                throw e;
+            }
 
-			return objeto_retorno;
-		}
+            return objeto_retorno;
+        }
 
-		#endregion Eliminar
-	}
+        #endregion Eliminar
+    }
 }

@@ -1,4 +1,15 @@
-﻿<div class="demo-container" ng-app="app" ng-controller="GestionReportesController">
+﻿
+<style>
+    .dx-master-detail-cell {
+        width: 100% !important; /* Asegura que ocupe el ancho completo */
+        padding: 20px !important; /* Elimina el padding si es necesario */
+        margin: 20px !important;
+        background-color: white !important;
+    }
+    
+</style>
+
+<div class="demo-container" ng-app="app" ng-controller="GestionReportesController">
     <form id="frmReportes">
         <div class="card">
             <div class="dx-fieldset">
@@ -43,9 +54,8 @@
                 <div class="menu dropdown-content wmin-xl- show">
                     <ul class="nav nav-tabs ">
                         <li class="nav-item"><a href="!#tabs_reportes_content_General" id="tabs_reportes_General" class="nav-link border-left-0 active" data-toggle="tab"><i class="icon-compose mr-2"></i> General</a></li>
-                        <li class="nav-item"><a href="!#tabs_reportes_content_Aplicativos" id="tabs_reportes_Aplicativos" class="nav-link border-right-0" data-toggle="tab"><i class="icon-list2 mr-2"></i> Aplicativos</a></li>
                         <li class="nav-item"><a href="!#tabs_reportes_content_Reportes" id="tabs_reportes_Reportes" class="nav-link border-right-0" data-toggle="tab"><i class="icon-books mr-2"></i> Reportes</a></li>
-
+                        <!--<li class="nav-item"><a href="!#tabs_reportes_content_Aplicativos" id="tabs_reportes_Aplicativos" class="nav-link border-right-0" data-toggle="tab"><i class="icon-list2 mr-2"></i> Aplicativos</a></li>-->
 
                     </ul>
                     <div class="tab-content">

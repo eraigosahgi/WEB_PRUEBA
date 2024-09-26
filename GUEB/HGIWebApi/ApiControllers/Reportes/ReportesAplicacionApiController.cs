@@ -20,6 +20,7 @@ using System.Web.Http;
 using WebApi.Jwt.Filters;
 using System.Net.Http.Formatting;
 using Newtonsoft.Json.Linq;
+using HGICtrlGeneral.Reportes;
 
 namespace HGIWebApi.ApiControllers
 {
@@ -119,7 +120,7 @@ namespace HGIWebApi.ApiControllers
             try
             {
 
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
                 Ctrl_ReportesAplicacion _ctrl = new Ctrl_ReportesAplicacion(auth);
 
@@ -127,9 +128,16 @@ namespace HGIWebApi.ApiControllers
 
                 var newRegistro = new TblReportesAplicacion();
 
-                newRegistro.StrIdReporte = reporte;
-
+                newRegistro.IdSeguridad = Guid.NewGuid();
+                
+                newRegistro.IdSeguridadPlantilla = Guid.Parse(reporte);
                 JsonConvert.PopulateObject(values, newRegistro);
+
+
+                Ctrl_PlantillasReportes ctr = new Ctrl_PlantillasReportes(auth);
+                TblPlantillasReportes plantilla = ctr.Consultar(Guid.Parse(reporte));
+
+                newRegistro.StrIdReporte = plantilla.StrIdReporte;
 
                 _ctrl.Add(newRegistro);
 
@@ -322,6 +330,36 @@ namespace HGIWebApi.ApiControllers
         #endregion
 
         #region Consultar
+
+        [JwtAuthentication]
+        [HttpGet]
+        public HttpResponseMessage ConsultarXIdSeguridad(Guid IdSeguridad)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+
+                Ctrl_ReportesAplicacion _ctrl = new Ctrl_ReportesAplicacion(auth);
+
+                List<TblReportesAplicacion> datos = _ctrl.ConsultarXIdSeguridad(IdSeguridad);
+
+                object resultado;
+
+                resultado = new
+                {
+                    Datos = Convertir(datos)
+                };
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
+
         [JwtAuthentication]
         [HttpGet]
         public HttpResponseMessage Consultar(string reporte)
@@ -375,7 +413,7 @@ namespace HGIWebApi.ApiControllers
         //Centralizado
         [JwtAuthentication]
         [HttpGet]
-        public HttpResponseMessage ObtenerNew(DataSourceLoadOptions loadOptions,string reporte, bool valida_permiso = false)
+        public HttpResponseMessage ObtenerNew(DataSourceLoadOptions loadOptions, string reporte, bool valida_permiso = false)
         {
             try
             {
@@ -445,6 +483,7 @@ namespace HGIWebApi.ApiControllers
                 res.StrSubGrupo,
                 res.IntEdicion,
                 res.IdSeguridad,
+                res.IdSeguridadPlantilla
             });
 
             return resultado;

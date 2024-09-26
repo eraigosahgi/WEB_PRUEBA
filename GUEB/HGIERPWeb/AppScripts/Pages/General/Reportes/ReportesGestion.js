@@ -1101,20 +1101,20 @@ app.controller('GestionReportesController', function GestionReportesController($
                 })
             },
             columns: [
-                {
-                    dataField: "Aplicacion",
-                    caption: "Aplicativo",
-                    lookup: {
-                        dataSource: MaestroReportes_Aplicativos,
-                        displayExpr: 'Descripcion',
-                        valueExpr: 'Aplicacion',
-                        searchExpr: ['Aplicacion', 'Descripcion'],
-                    },
-                    validationRules: [{
-                        type: 'required',
-                        message: 'Este campo es requerido',
-                    }],
-                },
+                //{
+                //    dataField: "Aplicacion",
+                //    caption: "Aplicativo",
+                //    lookup: {
+                //        dataSource: MaestroReportes_Aplicativos,
+                //        displayExpr: 'Descripcion',
+                //        valueExpr: 'Aplicacion',
+                //        searchExpr: ['Aplicacion', 'Descripcion'],
+                //    },
+                //    validationRules: [{
+                //        type: 'required',
+                //        message: 'Este campo es requerido',
+                //    }],
+                //},
                 //{
                 //    dataField: "StrUsuario",
                 //    caption: "Usuario",
@@ -1130,8 +1130,185 @@ app.controller('GestionReportesController', function GestionReportesController($
                     caption: "Visible",
                     dataType: "boolean",
                     value: false
-                }]
+                }
+            ],
+            masterDetail: {
+                enabled: true,
+                template(container, options) {
+                    //const currentEmployeeData = options.data;
+                    //container.append($(`<div class="employeeInfo"><img class="employeePhoto" alt="Employee photo" src="${currentEmployeeData.Picture}" /><p class="employeeNotes">${currentEmployeeData.Notes}</p></div>`));
+                    const Reporte = options.data;
+                    console.log(Reporte.IdSeguridad);
+                    $("<div>").dxDataGrid({
+                        editing: {
+                            mode: 'row',
+                            allowUpdating: true,
+                            allowDeleting: true,
+                            allowAdding: true,
+                            useIcons: true,
+                        },
+                        dataSource: DevExpress.data.AspNet.createStore({
+                            key: 'IdSeguridad',
+                            loadUrl: sessionStorage.getItem("RutaServicios") + "/api/ReportesAplicacion/ConsultarNew",
+                            updateUrl: sessionStorage.getItem("RutaServicios") + "api/ReportesAplicacion/ActualizarNew?reporte=" + Reporte.IdSeguridad,
+                            insertUrl: sessionStorage.getItem("RutaServicios") + "api/ReportesAplicacion/InsertarNew?reporte=" + Reporte.IdSeguridad,
+                            deleteUrl: sessionStorage.getItem("RutaServicios") + "api/ReportesAplicacion/EliminarNew?reporte=" + Reporte.IdSeguridad,
+                            onBeforeSend(method, ajaxOptions) {
+                                ajaxOptions.data.filter = "['IdSeguridadPlantilla','" + Reporte.IdSeguridad + "']"
+                                ajaxOptions.headers = {
+                                    'Authorization': 'Bearer ' + sessionStorage.getItem("Token")
+                                }
+                            },
+                        }),
+                        columnAutoWidth: true,  // Habilitar ancho automático de columnas
+                        columnResizingMode: "widget",  // Permitir que las columnas se ajusten con el widget                        
+                        showBorders: true,
+                        hoverStateEnabled: true,
+                        headerFilter: {
+                            visible: true
+                        },
+                        allowColumnResizing: true,
+                        allowColumnReordering: true,
+                        rowAlternationEnabled: true,
+                        showRowLines: true,
+                        showColumnLines: true,
+                        showBorders: true,
+                        focusedRowEnabled: false,
+                        keyExpr: "IdSeguridad",
+                        //filterRow: {
+                        //    visible: true,
+                        //    applyFilter: "auto"
+                        //},
+                        //headerFilter: {
+                        //    visible: true
+                        //},
+                        paging: {
+                            pageSize: 10
+                        },
+                        pager: {
+                            showPageSizeSelector: true,
+                            allowedPageSizes: [10, 15, 20],
+                            showInfo: true
+                        },
+                        onToolbarPreparing: function (e) {
+                            var dataGrid = e.component;
+
+                            e.toolbarOptions.items.unshift({
+                                location: "after",
+                                widget: "dxButton",
+                                visible: Agregar,
+                                options: {
+                                    icon: "refresh", elementAttr: { title: "Actualizar" },
+                                    onClick: function () {
+                                        ObtenerAplicativosdelReporte(reporte);
+                                    }
+                                }
+                            })
+                        },
+                        columns: [
+                            {
+                                dataField: "Aplicacion",
+                                caption: "Aplicativo",
+                                width: 300,
+                                setCellValue(rowData, value) {
+                                    console.log(value)
+                                    rowData.Aplicacion = value;
+                                    rowData.StrGrupo = null;
+                                    rowData.StrSubGrupo = null;
+                                },
+                                lookup: {
+                                    dataSource: MaestroReportes_Aplicativos,
+                                    displayExpr: 'Descripcion',
+                                    valueExpr: 'Aplicacion',
+                                    searchExpr: ['Aplicacion', 'Descripcion'],
+                                },
+                                validationRules: [{
+                                    type: 'required',
+                                    message: 'Este campo es requerido',
+                                }],
+                            },
+                            {
+                                dataField: "StrGrupo",
+                                caption: "Grupo",
+                                width: 300,
+                                setCellValue(rowData, value) {
+                                    rowData.StrGrupo = value;
+                                    rowData.StrSubGrupo = null;
+                                },
+                                lookup: {
+                                    dataSource: function (options) {
+                                        return {
+                                            store: DevExpress.data.AspNet.createStore({
+                                                key: 'IdOpcion',
+                                                loadUrl: sessionStorage.getItem("RutaServicios") + 'api/Opciones/Obtener',
+                                                loadParams: { select: "['IdOpcion','Descripcion']" },
+                                                onBeforeSend: function (method, ajaxOptions) {
+                                                    ajaxOptions.headers = {
+                                                        'Authorization': 'Bearer ' + sessionStorage.getItem("Token")
+                                                    };
+                                                }
+                                            }),
+                                            filter: options.data ? ['OpcionPadre', '=', options.data.Aplicacion + '500'] : null,
+                                        };
+                                    },
+                                    valueExpr: 'IdOpcion',
+                                    displayExpr: 'Descripcion',
+                                    searchExpr: ['IdOpcion', 'Descripcion']
+
+                                },
+                                validationRules: [{
+                                    type: 'required',
+                                    message: 'Este campo es requerido',
+                                }],
+                            },
+                            {
+                                dataField: "StrSubGrupo",
+                                caption: "Subgrupo",
+                                width: 300,
+                                lookup: {
+                                    dataSource: function (options) {
+                                        return {
+                                            store: DevExpress.data.AspNet.createStore({
+                                                key: 'IdOpcion',
+                                                loadUrl: sessionStorage.getItem("RutaServicios") + 'api/Opciones/Obtener',
+                                                loadParams: { select: "['IdOpcion','Descripcion']" },
+                                                onBeforeSend: function (method, ajaxOptions) {
+                                                    ajaxOptions.headers = {
+                                                        'Authorization': 'Bearer ' + sessionStorage.getItem("Token")
+                                                    };
+                                                }
+                                            }),
+                                            filter: options.data ? ['OpcionPadre', '=', options.data.StrGrupo] : null,
+                                        };
+                                    },
+                                    valueExpr: 'IdOpcion',
+                                    displayExpr: 'Descripcion',
+                                    searchExpr: ['IdOpcion', 'Descripcion']
+                                },
+                                validationRules: [{
+                                    type: 'required',
+                                    message: 'Este campo es requerido',
+                                }],
+                            },
+                            {
+                                dataField: "IntEdicion",
+                                caption: "Edición",
+                                width: 300,
+                                lookup: {
+                                    dataSource: Ediciones,
+                                    displayExpr: 'DESCRIPCION',
+                                    valueExpr: 'ID',
+                                },
+                                validationRules: [{
+                                    type: 'required',
+                                    message: 'Este campo es requerido',
+                                }],
+                            }]
+                    }).appendTo(container);
+                },
+            }
         });
+
     }
     // 
     Tipos_de_Datos = [

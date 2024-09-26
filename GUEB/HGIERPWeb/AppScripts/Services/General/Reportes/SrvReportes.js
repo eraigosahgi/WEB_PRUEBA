@@ -39,7 +39,18 @@ app.service('SrvReportes', function ($http, $location, $q) {
 			ErrorGeneral(response.data);
 			return $q.reject(response.data);
 		});
-	}
+     }
+
+      this.ObtenerOrigen = function (origen) {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Reportes/ConsultarOrigen?origen=' + origen).then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+     }
+
+     
 
 	//Obtener todos los Reportes
 	this.ObtenerReportesTodos = function () {

@@ -25,12 +25,12 @@ namespace HGICtrlGeneral.Reportes
         /// Obtiene todos los datos
         /// </summary>
         /// <returns>objetos</returns>
-        public List<TblPlantillasReportes> Consultar(string reporte, string usuario)
+        public List<TblPlantillasReportes> Consultar(int reporte, string usuario)
         {
             var datos = (from item in context.TblPlantillasReportes
-                         where item.StrIdReporte == reporte
-                         && item.StrUsuario.Equals(usuario)
-                         && item.Aplicacion == autenticacion.App_Codigo
+                             //where //item.StrIdReporte == reporte
+                         where item.StrUsuario.Equals(usuario)
+                         && item.Aplicacion == reporte
                          && item.IntTipo != 99
                          select item).ToList();
 
@@ -56,17 +56,20 @@ namespace HGICtrlGeneral.Reportes
         /// </summary>
         /// <param name="reporte">Id del reporte</param>
         /// <returns></returns>
-        public List<TblPlantillasReportes> ConsultarCentralizado(string reporte, int aplicacion, string identificacion)
+        public List<TblPlantillasReportes> ConsultarCentralizado(string reporte, int aplicacion, string identificacion, List<Guid> lista)
         {
             var datos = (from item in context.TblPlantillasReportes
-                         where item.StrIdReporte == reporte
-                         && item.Aplicacion == aplicacion
-                         && (item.IntVisible == true || identificacion.Equals("8890"))
+                             //where item.StrIdReporte == reporte
+                             //&& item.Aplicacion == aplicacion
+                         where (item.IntVisible == true || identificacion.Equals("8890"))
                          && item.IntTipo == 99
+                         && lista.Contains(item.IdSeguridad)
                          select item).ToList();
 
             return datos;
         }
+
+
 
         /// <summary>
         /// Obtiene la plantilla del reporte seleccionado en el modulo central
