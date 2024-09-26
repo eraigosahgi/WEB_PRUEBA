@@ -212,7 +212,6 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
             //Reiniciamos la lista de " + reporteKey + "
             sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', '{}');
 
-
             //datos_item = data.component.option('selectedItem');
 
             Ingresar = result.Ingresar;
@@ -456,10 +455,10 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                     }
                 },
                 customSave: function (state) {
-                    sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', JSON.stringify(state));
-                    var storedState = JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')) || {};
-                    storedState.expandedRowKeys = variablesDinamicas['expandedRowKeys_' + reporteKey];
-                    sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', JSON.stringify(storedState));
+                    //sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', JSON.stringify(state));
+                    //var storedState = JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')) || {};
+                    //storedState.expandedRowKeys = variablesDinamicas['expandedRowKeys_' + reporteKey];
+                    //sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', JSON.stringify(storedState));
                 }
             },
             groupPanel: {
@@ -634,7 +633,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
 
                 // Copiar plantilla
                 SrvPlantillasReportes.CopiarPlantilla(variablesDinamicas['txt_hgi_' + reporteKey + '_IdSeguridad'], variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla'], variablesDinamicas['txt_hgi_' + reporteKey + '_Usuario']).then(function (result) {
-                    LoadSwalBasic('success', 'Notificación', "Rerporte copiado con éxito para el usuario " + variablesDinamicas['txt_hgi_' + reporteKey + '_Usuario'], 'btn btn-success', 'Aceptar');
+                    LoadSwalBasic('success', 'Notificación', "Reporte copiado con éxito para el usuario " + variablesDinamicas['txt_hgi_' + reporteKey + '_Usuario'], 'btn btn-success', 'Aceptar');
                 });
             } else {
                 // Enfocar campo Usuario
@@ -1154,7 +1153,6 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
 
         variablesDinamicas[reporteKey + '_LimpiarConsulta']();
 
-
         //Consultar Los filtros
         $.ajax({
             url: sessionStorage.getItem("RutaServicios") + '/api/Reportes/ConsultarFiltros?reporte=' + variablesDinamicas['txt_hgi_' + reporteKey + '_Reporte'], type: 'GET',
@@ -1335,6 +1333,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
 
                 $('#wait').hide();
                 sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', filtros_columnas);
+
                 gridDatos = $("#" + reporteKey + "_GridReportes").dxDataGrid({
 
                     calculateSortValue: function (row) {
@@ -1366,10 +1365,10 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                             }
                         },
                         customSave: function (state) {
-                            sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', JSON.stringify(state));
-                            var storedState = JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')) || {};
-                            storedState.expandedRowKeys = variablesDinamicas['expandedRowKeys_' + reporteKey];
-                            sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', JSON.stringify(storedState));
+                            //sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', JSON.stringify(state));
+                            //var storedState = JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')) || {};
+                            //storedState.expandedRowKeys = variablesDinamicas['expandedRowKeys_' + reporteKey];
+                            //sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', JSON.stringify(storedState));
                         }
                     },
                     groupPanel: {
@@ -1503,6 +1502,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
         width: 120,
         onClick: function (e) {
             sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', '{}');
+
             variablesDinamicas[reporteKey + '_GenerarReporte']();
         }
     });
@@ -1534,7 +1534,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                 },
                 success: function (datos) {
 
-                    //variablesDinamicas[reporteKey + '_LimpiarConsulta']();
+                    variablesDinamicas[reporteKey + '_LimpiarConsulta']();
 
                     if (variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla'] != "" && variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla'] != undefined) {
                         SrvPlantillasReportes.ConsultarCamposPlantilla(variablesDinamicas['txt_hgi_' + reporteKey + '_IdSeguridad'], variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla'], variablesDinamicas['txt_hgi_' + reporteKey + '_Tipo_Reporte']).then(function (filtros_columnas) {
@@ -1740,7 +1740,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
             },
             onRowExpanded: function (e) {
                 var key = e.key
-                var expandstorage = JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')).expandedRowKeys;
+                var expandstorage = (JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')).expandedRowKeys) ? (JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')).expandedRowKeys) : [] ;
                 var expandVar = variablesDinamicas['expandedRowKeys_' + reporteKey];
 
                 const inExpand = expandstorage.some(subarray =>
