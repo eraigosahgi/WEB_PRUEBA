@@ -55,8 +55,8 @@ app.service('SrvPlantillasReportes', function ($http, $location, $q) {
     }
 
     //Eliminar Reportes
-    this.Eliminar = function (reporte, plantilla_usuario) {
-        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/PlantillaReportes/EliminarReportesPlantillas?reporte=' + reporte + '&plantilla_usuario=' + plantilla_usuario, method: 'DELETE' }).then(function (response) {
+    this.Eliminar = function (codigo) {
+        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/PlantillaReportes/EliminarReportesPlantillas?codigo=' + codigo, method: 'DELETE' }).then(function (response) {
             //DevExpress.ui.notify("Producto Eliminado con exito", 'success', 3000);
             return response.data;
         }, function (response) {

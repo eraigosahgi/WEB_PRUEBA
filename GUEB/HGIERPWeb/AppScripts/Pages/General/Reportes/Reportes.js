@@ -6,6 +6,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
     var variablesDinamicas = {};
 
     // Instanciar variables globales
+    variablesDinamicas['txt_hgi_' + reporteKey + '_paginacionReporte'] = true;
     variablesDinamicas['txt_hgi_' + reporteKey + '_Usuario'];
     variablesDinamicas['txt_hgi_' + reporteKey + '_Tipo_Reporte']; //99 Sistema, 1 Compartido, 0 Propios
     variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla'];
@@ -61,11 +62,17 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                 },
                 onValueChanged: function (data) {
 
+                    variablesDinamicas[reporteKey + '_LimpiarConsulta']();
+
+                    variablesDinamicas['txt_hgi_' + reporteKey + '_Reporte'] = "";
+
                     var selectedItem = data.component.option('dataSource').store().byKey(data.value);
                     $("#" + reporteKey + "_BtnCrearPlantilla").dxButton({ visible: false });
                     $("#" + reporteKey + "_BtnGuardarPlantilla").dxButton({ visible: false });
                     $("#" + reporteKey + "_BtnEliminarPlantilla").dxButton({ visible: false });
                     $("#" + reporteKey + "_BtnCopiarPlantilla").dxButton({ visible: false });
+
+                    variablesDinamicas['txt_hgi_' + reporteKey + '_paginacionReporte'] == true,
 
                     selectedItem.then(function (item) {
                         if (data.value != undefined && data.value != "") {
@@ -105,15 +112,18 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
 
                             datos_item = data.component.option('selectedItem');
 
-                            variablesDinamicas[reporteKey + '_ObtenerDatosReporte'](datos_item);
-                            
+                            if (datos_item != null) {
+                                variablesDinamicas[reporteKey + '_ObtenerDatosReporte'](datos_item);
+                            }
+
+
 
                         } else {
                             $('.plantilla_existe').hide();
                             $("#" + reporteKey + "_BtnCrearPlantilla").dxButton({ visible: false });
                         }
 
-                       
+
                     });
 
 
@@ -136,8 +146,11 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
     variablesDinamicas[reporteKey + '_ObtenerDatosReporte'] = function (datos_item) {
         variablesDinamicas['txt_hgi_' + reporteKey + '_Reporte'] = datos_item.StrIdReporte;
         SrvReportes.ObtenerOrigen(datos_item.StrIdReporte).then(function (result) {
+
+            variablesDinamicas[reporteKey + '_ActivarAutoguardado']();
+
             variablesDinamicas[reporteKey + '_Evento_Lista'](datos_item);
-                       
+
             $('.plantilla_existe').show();
             if (!result.Ingresar) {
                 //Si no tiene permisos para crear, tampoco puede editar, o eliminar ningun reporte, ya que segun esto,
@@ -210,7 +223,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
             //    onSelectionChanged: function (data) {
 
             //Reiniciamos la lista de " + reporteKey + "
-            sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', '{}');
+            //sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', '{}');
 
             //datos_item = data.component.option('selectedItem');
 
@@ -424,6 +437,12 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
 
     variablesDinamicas[reporteKey + '_LimpiarConsulta'] = function () {
 
+        if (variablesDinamicas['txt_hgi_' + reporteKey + '_paginacionReporte'] == false) {
+            $("#" + reporteKey + "_GridReportes").addClass("GridReportes");
+        } else {
+            $("#" + reporteKey + "_GridReportes").removeClass("GridReportes");
+        }
+
         gridDatos = $('#' + reporteKey + '_GridReportes').dxDataGrid({
 
             calculateSortValue: function (row) {
@@ -455,10 +474,10 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                     }
                 },
                 customSave: function (state) {
-                    //sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', JSON.stringify(state));
-                    //var storedState = JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')) || {};
-                    //storedState.expandedRowKeys = variablesDinamicas['expandedRowKeys_' + reporteKey];
-                    //sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', JSON.stringify(storedState));
+                    sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', JSON.stringify(state));
+                    var storedState = JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')) || {};
+                    storedState.expandedRowKeys = variablesDinamicas['expandedRowKeys_' + reporteKey];
+                    sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', JSON.stringify(storedState));
                 }
             },
             groupPanel: {
@@ -480,11 +499,11 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
             scrolling: {
                 scrollByContent: true,
                 scrollByThumb: true,
-                showScrollbar: "always",
+                showScrollbar: "always", 
                 preloadEnabled: false,
                 renderAsync: false,
                 useNative: false,
-                mode: 'virtual',
+                mode: (variablesDinamicas['txt_hgi_' + reporteKey + '_paginacionReporte'] == false) ? 'virtual' : 'standard',
             },
             columnChooser: {
                 enabled: true,
@@ -501,13 +520,13 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
             //    visible: true,
             //},
             paging: {
-                pageSize: 20000000,
+                pageSize: (variablesDinamicas['txt_hgi_' + reporteKey + '_paginacionReporte'] == false) ? 20000000 : 20,
             },
-            //pager: {
-            //    showPageSizeSelector: true,
-            //    allowedPageSizes: [20, 50, 100],
-            //    showInfo: true
-            //},
+            pager: {
+                showPageSizeSelector: (variablesDinamicas['txt_hgi_' + reporteKey + '_paginacionReporte'] == false) ? false : true,
+                allowedPageSizes: [20, 50, 100],
+                showInfo: (variablesDinamicas['txt_hgi_' + reporteKey + '_paginacionReporte'] == false) ? false : true
+            },
             onToolbarPreparing: function (e) {
                 e.toolbarOptions.items.unshift(
                 {
@@ -525,6 +544,19 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                             }).then(() => {
                                 doc.save('Customers.pdf');
                             });
+                        },
+                    }
+                },
+                {
+                    location: "after",
+                    locateInMenu: "auto",
+                    widget: "dxCheckBox",
+                    options: {
+                        text: 'Paginación',
+                        visible: true,
+                        value: variablesDinamicas['txt_hgi_' + reporteKey + '_paginacionReporte'],
+                        onValueChanged: function (data) {
+                            variablesDinamicas['txt_hgi_' + reporteKey + '_paginacionReporte'] = data.value;
                         },
                     }
                 },
@@ -561,6 +593,10 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
             //*************************************
         }).dxDataGrid('instance');
 
+        gridDatos.clearFilter();
+        gridDatos.clearGrouping();
+        gridDatos.clearSorting();
+        gridDatos.clearSelection();
     }
 
     $('#' + reporteKey + '_Lista').dxLookup({ //Se pone con intencion que sea lookup para que pueda cargar correctamente luego y se convierta en el selectbox con la data que consulta.
@@ -749,7 +785,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                     //Si la plantilla es 99, es porque se esta actualizando la plantilla y no se debe volver a consultar las plantillas
                     if (variablesDinamicas['txt_hgi_' + reporteKey + '_Tipo_Reporte'] != 99) {
 
-                        variablesDinamicas[reporteKey + '_CargarPlantillas'](nombre_plantilla);                        
+                        variablesDinamicas[reporteKey + '_CargarPlantillas'](nombre_plantilla);
 
                         $('#wait').hide();
 
@@ -1046,8 +1082,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
 
                     variablesDinamicas[reporteKey + '_SendStorageRequest'](variablesDinamicas['txt_hgi_' + reporteKey + '_IdSeguridad'], variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla'], variablesDinamicas['txt_hgi_' + reporteKey + '_Tipo_Reporte'], "text", "PUT", sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing'));
                     if (variablesDinamicas['txt_hgi_' + reporteKey + '_IdSeguridad'] == "" || variablesDinamicas['txt_hgi_' + reporteKey + '_IdSeguridad'] == undefined) {
-                        variablesDinamicas[reporteKey + '_CargarPlantillasReporte']();
-
+                        variablesDinamicas[reporteKey + '_CargarPlantillas']();
                         $("#" + reporteKey + "_Lista_Plantillas").dxLookup({ value: variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla'] });
                     }
                     $('#wait').hide();
@@ -1068,9 +1103,11 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
             else if (!variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla'])
                 LoadSwalBasic('error', 'Notificación', "Debe seleccionar un reporte para continuar.", 'btn btn-danger', 'Aceptar');
             else {
-                SrvPlantillasReportes.Eliminar(variablesDinamicas['txt_hgi_' + reporteKey + '_Reporte'], variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla']).then(function (result) {
+
+                SrvPlantillasReportes.Eliminar(variablesDinamicas['txt_hgi_' + reporteKey + '_IdSeguridad']).then(function (result) {
                     variablesDinamicas[reporteKey + '_Evento_Lista']();
                     $("#" + reporteKey + "_GridReportes").dxDataGrid({ dataSource: null });
+                    variablesDinamicas[reporteKey + '_CargarPlantillas']();
                     $("#" + reporteKey + "_Lista_Plantillas").dxLookup({ value: '' });
                 });
             }
@@ -1334,6 +1371,12 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                 $('#wait').hide();
                 sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', filtros_columnas);
 
+                if (variablesDinamicas['txt_hgi_' + reporteKey + '_paginacionReporte'] == false) {
+                    $("#" + reporteKey + "_GridReportes").addClass("GridReportes");
+                } else {
+                    $("#" + reporteKey + "_GridReportes").removeClass("GridReportes");
+                }
+
                 gridDatos = $("#" + reporteKey + "_GridReportes").dxDataGrid({
 
                     calculateSortValue: function (row) {
@@ -1365,10 +1408,10 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                             }
                         },
                         customSave: function (state) {
-                            //sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', JSON.stringify(state));
-                            //var storedState = JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')) || {};
-                            //storedState.expandedRowKeys = variablesDinamicas['expandedRowKeys_' + reporteKey];
-                            //sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', JSON.stringify(storedState));
+                            sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', JSON.stringify(state));
+                            var storedState = JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')) || {};
+                            storedState.expandedRowKeys = variablesDinamicas['expandedRowKeys_' + reporteKey];
+                            sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', JSON.stringify(storedState));
                         }
                     },
                     groupPanel: {
@@ -1390,11 +1433,11 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                     scrolling: {
                         scrollByContent: true,
                         scrollByThumb: true,
-                        showScrollbar: "always",
+                        showScrollbar: "always", 
                         preloadEnabled: false,
                         renderAsync: false,
                         useNative: false,
-                        mode: 'virtual',
+                        mode: (variablesDinamicas['txt_hgi_' + reporteKey + '_paginacionReporte'] == false) ? 'virtual' : 'standard',
                     },
                     columnChooser: {
                         enabled: true,
@@ -1411,13 +1454,13 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                     //    visible: true,
                     //},
                     paging: {
-                        pageSize: 20000000,
+                        pageSize: (variablesDinamicas['txt_hgi_' + reporteKey + '_paginacionReporte'] == false) ? 20000000 : 20,
                     },
-                    //pager: {
-                    //    showPageSizeSelector: true,
-                    //    allowedPageSizes: [20, 50, 100],
-                    //    showInfo: true
-                    //},
+                    pager: {
+                        showPageSizeSelector: (variablesDinamicas['txt_hgi_' + reporteKey + '_paginacionReporte'] == false) ? false : true,
+                        allowedPageSizes: [20, 50, 100],
+                        showInfo: (variablesDinamicas['txt_hgi_' + reporteKey + '_paginacionReporte'] == false) ? false : true
+                    },
                     onToolbarPreparing: function (e) {
                         e.toolbarOptions.items.unshift(
                         {
@@ -1435,6 +1478,19 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                                     }).then(() => {
                                         doc.save('Customers.pdf');
                                     });
+                                },
+                            }
+                        },
+                        {
+                            location: "after",
+                            locateInMenu: "auto",
+                            widget: "dxCheckBox",
+                            options: {
+                                text: 'Paginación',
+                                visible: true,
+                                value: variablesDinamicas['txt_hgi_' + reporteKey + '_paginacionReporte'],
+                                onValueChanged: function (data) {
+                                    variablesDinamicas['txt_hgi_' + reporteKey + '_paginacionReporte'] = data.value;
                                 },
                             }
                         },
@@ -1481,7 +1537,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
         } catch (e) {
 
         }
-      
+
         $("#" + reporteKey + "_FilterBuilder").dxFilterBuilder('instance').option('value', datos);
 
         $("#" + reporteKey + "_GridReportes").dxDataGrid({ dataSource: '' });
@@ -1535,6 +1591,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                 success: function (datos) {
 
                     variablesDinamicas[reporteKey + '_LimpiarConsulta']();
+                    variablesDinamicas[reporteKey + '_ActivarAutoguardado']();
 
                     if (variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla'] != "" && variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla'] != undefined) {
                         SrvPlantillasReportes.ConsultarCamposPlantilla(variablesDinamicas['txt_hgi_' + reporteKey + '_IdSeguridad'], variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla'], variablesDinamicas['txt_hgi_' + reporteKey + '_Tipo_Reporte']).then(function (filtros_columnas) {
@@ -1578,6 +1635,10 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
         element.text(info.text + '  (' + conteo + ')');
     }
 
+    function groupCellTemplatePaginado(element, info) {
+        element.text(info.text);
+    }
+
     variablesDinamicas['expandedRowKeys_' + reporteKey] = [];
 
     variablesDinamicas[reporteKey + '_ConsultaDatos'] = function (datos, filtros_columnas) {
@@ -1585,6 +1646,12 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
         variablesDinamicas['expandedRowKeys_' + reporteKey] = [];
 
         sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', filtros_columnas);
+
+        if (variablesDinamicas['txt_hgi_' + reporteKey + '_paginacionReporte'] == false) {
+            $("#" + reporteKey + "_GridReportes").addClass("GridReportes");
+        } else {
+            $("#" + reporteKey + "_GridReportes").removeClass("GridReportes");
+        }
 
         gridDatos = $("#" + reporteKey + "_GridReportes").dxDataGrid({
 
@@ -1740,7 +1807,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
             },
             onRowExpanded: function (e) {
                 var key = e.key
-                var expandstorage = (JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')).expandedRowKeys) ? (JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')).expandedRowKeys) : [] ;
+                var expandstorage = (JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')).expandedRowKeys) ? (JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')).expandedRowKeys) : [];
                 var expandVar = variablesDinamicas['expandedRowKeys_' + reporteKey];
 
                 const inExpand = expandstorage.some(subarray =>
@@ -1775,7 +1842,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                 if (e.rowType === "group" && e.isExpanded == true) {
 
                     var key = e.key
-                    var expandstorage = JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')).expandedRowKeys;
+                    var expandstorage = (JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')).expandedRowKeys) ? (JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')).expandedRowKeys) : [];
                     var expandVar = variablesDinamicas['expandedRowKeys_' + reporteKey];
 
                     const inExpand = expandstorage.some(subarray =>
@@ -1808,7 +1875,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                 preloadEnabled: false,
                 renderAsync: false,
                 useNative: false,
-                mode: 'virtual',
+                mode: (variablesDinamicas['txt_hgi_' + reporteKey + '_paginacionReporte'] == false) ? 'virtual' : 'standard',
             },
             columnChooser: {
                 enabled: true,
@@ -1825,13 +1892,13 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
             //    visible: true,
             //},
             paging: {
-                pageSize: 20000000,
+                pageSize: (variablesDinamicas['txt_hgi_' + reporteKey + '_paginacionReporte'] == false) ? 20000000 : 20,
             },
-            //pager: {
-            //    showPageSizeSelector: true,
-            //    allowedPageSizes: [20, 50, 100],
-            //    showInfo: true
-            //},
+            pager: {
+                showPageSizeSelector: (variablesDinamicas['txt_hgi_' + reporteKey + '_paginacionReporte'] == false) ? false : true,
+                allowedPageSizes: [20, 50, 100],
+                showInfo: (variablesDinamicas['txt_hgi_' + reporteKey + '_paginacionReporte'] == false) ? false : true
+            },
             onToolbarPreparing: function (e) {
                 e.toolbarOptions.items.unshift(
                 {
@@ -1849,6 +1916,19 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                             }).then(() => {
                                 doc.save('Customers.pdf');
                             });
+                        },
+                    }
+                },
+                {
+                    location: "after",
+                    locateInMenu: "auto",
+                    widget: "dxCheckBox",
+                    options: {
+                        text: 'Paginación',
+                        visible: true,
+                        value: variablesDinamicas['txt_hgi_' + reporteKey + '_paginacionReporte'],
+                        onValueChanged: function (data) {
+                            variablesDinamicas['txt_hgi_' + reporteKey + '_paginacionReporte'] = data.value;
                         },
                     }
                 },
@@ -1906,9 +1986,14 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                     //        column.width = 120
                     //    }
                     //}
-                    column.groupCellTemplate = groupCellTemplate;
+                    if (variablesDinamicas['txt_hgi_' + reporteKey + '_paginacionReporte'] == false) {
+                        column.groupCellTemplate = groupCellTemplate;
+
+                    } else {
+                        column.groupCellTemplate = groupCellTemplatePaginado;
+                    }
                 });
-            },
+            }
             //columns: cargar_columnas
             //*************************************
         }).dxDataGrid('instance');

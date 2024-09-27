@@ -1857,42 +1857,30 @@ namespace HGIWebApi.ApiControllers.Reportes
         [JwtAuthentication]
         [HttpDelete]
         [Route("api/PlantillaReportes/EliminarReportesPlantillas")]
-        public HttpResponseMessage EliminarReportesPlantillas(string reporte, string plantilla_usuario)
+        public HttpResponseMessage EliminarReportesPlantillas(Guid codigo)
         {
             try
             {
 
                 ActualizarPermisoAplicacion();
 
-                if (plantilla_usuario == null)
+                if (codigo == null)
                 {
                     throw new ApplicationException("No se encontraron datos");
                 }
 
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
 
 
                 Ctrl_PlantillasReportes Ctrl = new Ctrl_PlantillasReportes(auth);
 
                 TblPlantillasReportes plantilla = new TblPlantillasReportes();
 
-                plantilla = Ctrl.Consultar(reporte, plantilla_usuario, auth.App_Usuario, auth.App_Codigo);
+                plantilla = Ctrl.Consultar(codigo);
 
                 Ctrl.Delete(plantilla);
 
-                var reportes = Ctrl.Consultar(Convert.ToInt32(plantilla.StrIdReporte), auth.App_Usuario);
-
-                var resultado = reportes.Select(d => new
-                {
-                    d.StrIdReporte,
-                    Plantilla = d.StrPlantilla,
-                    d.StrUsuario,
-                    d.StrPlantillaCampos,
-                    d.StrPlantillaFiltros,
-                    d.IdSeguridad
-                });
-
-                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+                return Request.CreateResponse(HttpStatusCode.OK, "OK");
 
             }
             catch (Exception e)
@@ -1943,7 +1931,7 @@ namespace HGIWebApi.ApiControllers.Reportes
                 }
                 else
                 {
-                    ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+                    ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Actualizar, User);
 
 
                     Ctrl_PlantillasReportes Ctrl = new Ctrl_PlantillasReportes(auth);
