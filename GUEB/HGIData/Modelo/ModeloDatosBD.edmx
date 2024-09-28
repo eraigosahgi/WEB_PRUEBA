@@ -6765,10 +6765,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
         </EntityType>
         <EntityType Name="TblReportesAplicacion">
           <Key>
-            <PropertyRef Name="StrIdReporte" />
-            <PropertyRef Name="Aplicacion" />
-            <PropertyRef Name="StrGrupo" />
-            <PropertyRef Name="StrSubGrupo" />
+            <PropertyRef Name="IdSeguridad" />
           </Key>
           <Property Name="StrIdReporte" Type="nvarchar" MaxLength="3" Nullable="false" />
           <Property Name="Aplicacion" Type="int" Nullable="false" />

@@ -1539,7 +1539,7 @@ namespace HGIDataMigraciones
 				script += GestionPermisoBD(23, "23", "Administración", "HgiNetAdmin", "Ppal", -1, "", "0", 0, 1, "icon-primitive-dot");
 
 				// Menu principal archivo
-				script += GestionPermisoBD(23, "23101", "Archivos", "Archivos", "Ppal", -1, "", "23", 0, 1, "icon-primitive-dot");
+				script += GestionPermisoBD(23, "23101", "Maestros", "Maestros", "Ppal", -1, "", "23", 0, 1, "icon-primitive-dot");
 
 				// GRUPO DE MAESTROS
 				script += GestionPermisoBD(23, "231011", "Productos y/o Servicios", "AGMaestros", "Ppal", -1, "", "23101", 0, 1, "fas fa-box-open");
@@ -1958,7 +1958,7 @@ namespace HGIDataMigraciones
 
 				script += GestionPermisoBD(0, "0", "Opciones", "Opciones", "Ppal", -1, "", "0", 0, 1);
 				script += GestionPermisoBD(24, "24", "Contabilidad", "HgiNetContable", "Ppal", -1, "", "0", 0, 1, "icon-primitive-dot");
-				script += GestionPermisoBD(24, "24201", "Archivos", "Archivos", "Ppal", -1, "", "24", 0, 1, "icon-primitive-dot");
+				script += GestionPermisoBD(24, "24201", "Maestros", "Maestros", "Ppal", -1, "", "24", 0, 1, "icon-primitive-dot");
 
 				// GRUPO DE MAESTROS
 				script += GestionPermisoBD(24, "242011", "Maestros", "AGMaestros", "Ppal", -1, "", "24201", 0, 1, "icon-primitive-dot");
@@ -2170,7 +2170,7 @@ namespace HGIDataMigraciones
 
 				script += GestionPermisoBD(0, "0", "Opciones", "Opciones", "Ppal", -1, "", "0", 0, 1);
 				script += GestionPermisoBD(25, "25", "Nómina", "HgiNetNomina", "Ppal", -1, "", "0", 0, 1, "icon-primitive-dot");
-				script += GestionPermisoBD(25, "25301", "Archivos", "Archivos", "Ppal", -1, "", "25", 0, 1, "icon-primitive-dot");
+				script += GestionPermisoBD(25, "25301", "Maestros", "Maestros", "Ppal", -1, "", "25", 0, 1, "icon-primitive-dot");
 
 				// GRUPO DE MAESTROS
 				script += GestionPermisoBD(25, "253011", "Maestros", "AGMaestros", "Ppal", -1, "", "25301", 0, 1, "icon-primitive-dot");
@@ -2436,7 +2436,7 @@ namespace HGIDataMigraciones
 				//HGI Pos
 				script += GestionPermisoBD(0, "0", "Opciones", "Opciones", "Ppal", 1, "", "0", 0, 1);
 				script += GestionPermisoBD(26, "26", "Pos", "HgiNetPos", "Ppal", 1, "", "0", 0, 1, "icon-primitive-dot");
-				script += GestionPermisoBD(26, "26401", "Archivos", "Archivos", "Ppal", 1, "", "26", 0, 1, "icon-primitive-dot");
+				script += GestionPermisoBD(26, "26401", "Maestros", "Maestros", "Ppal", 1, "", "26", 0, 1, "icon-primitive-dot");
 
 				//GRUPO DE MAESTROS
 				script += GestionPermisoBD(26, "264011", "Productos y/o Servicios", "GProductos", "Ppal", 1, "", "26401", 0, 1, "fas fa-box-open");
@@ -2649,7 +2649,7 @@ namespace HGIDataMigraciones
 
 				script += GestionPermisoBD(0, "0", "Opciones", "Opciones", "Ppal", 3, "", "0", 0, 1);
 				script += GestionPermisoBD(27, "27", "CRM", "HgiCrm", "Ppal", 3, "", "0", 0, 1, "icon-primitive-dot");
-				script += GestionPermisoBD(27, "27101", "Archivos", "Crm", "Ppal", 3, "", "27", 0, 1, "icon-primitive-dot");
+				script += GestionPermisoBD(27, "27101", "Maestros", "Crm", "Ppal", 3, "", "27", 0, 1, "icon-primitive-dot");
 
 				// GRUPO DE TERCEROS
 				script += GestionPermisoBD(27, "271010", "Terceros", "AGTerceros", "Ppal", 3, "", "27101", 0, 1, "icon-primitive-dot");
@@ -2825,7 +2825,7 @@ namespace HGIDataMigraciones
 				script += GestionPermisoBD(28, "28", "WMS", "HgiNetWms", "Ppal", 3, "", "0", 0, 1, "icon-truck");
 
 
-				script += GestionPermisoBD(28, "280", "Archivos", "Crm", "Ppal", 3, "", "28", 0, 1, "icon-primitive-dot");
+				script += GestionPermisoBD(28, "280", "Maestros", "Wms", "Ppal", 3, "", "28", 0, 1, "icon-primitive-dot");
 
 				// GRUPO DE TERCEROS
 				script += GestionPermisoBD(28, "281010", "Terceros", "AGTerceros", "Ppal", 3, "", "280", 0, 1, "icon-primitive-dot");

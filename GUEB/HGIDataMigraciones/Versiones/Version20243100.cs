@@ -363,7 +363,7 @@ namespace HGIDataMigraciones
 		/// </summary>
 		/// <param name="auth"></param>
 		/// <returns></returns>
-		public static string GetScript_20243106()
+		public static string GetScript_20243106(ObjAutenticacion auth)
 		{
 			string sql = @"
 				/**************************************** VERSIÓN 2024.3 Rev6 ****************************************/
@@ -375,8 +375,30 @@ namespace HGIDataMigraciones
 				BEGIN
 					ALTER TABLE TblReportesAplicacion
 					ADD IdSeguridadPlantilla uniqueidentifier NOT NULL default(newid())
-				END	
-				";
+				END
+
+				/********** Cambio Clave Primaria - TblReportesAplicacion **********/
+				/*Se elimina clave primaria*/
+				ALTER TABLE TblReportesAplicacion
+				DROP CONSTRAINT PK_TblReportesAplicacion;
+
+				/*Se añade clave primaria en tabla*/
+				ALTER TABLE TblReportesAplicacion
+				ADD CONSTRAINT PK_TblReportesAplicacion PRIMARY KEY (IdSeguridad);
+
+
+				/*Se Inahiblitan todos los trigger de la tabla*/
+				ALTER TABLE Tblopciones DISABLE TRIGGER ALL;"
+
+				+ GestionPermisos.PermisosHappgiAdministrativo(auth)
+				+ GestionPermisos.PermisosHappgiContable(auth)
+				+ GestionPermisos.PermisosHappgiNomina(auth)
+				+ GestionPermisos.PermisosHappgiPos(auth)
+				+ GestionPermisos.PermisosHappgiCRM(auth)
+				+ GestionPermisos.PermisosHappgiWMS(auth)
+
+			+ @"/*Se Inahiblitan todos los trigger de la tabla*/
+				ALTER TABLE TblOpciones ENABLE TRIGGER ALL;";
 
 			return sql;
 		}
