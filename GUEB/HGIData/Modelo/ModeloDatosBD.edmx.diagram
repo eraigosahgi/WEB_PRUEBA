@@ -331,7 +331,6 @@
         <EntityTypeShape EntityType="ModelBD.TblRegimenTrib" Width="1.5" PointX="47.75" PointY="74.375" IsExpanded="true" />
         <EntityTypeShape EntityType="ModelBD.TblRegistro" Width="1.5" PointX="47.75" PointY="77.375" IsExpanded="true" />
         <EntityTypeShape EntityType="ModelBD.TblReportes" Width="1.5" PointX="0.75" PointY="68.5" IsExpanded="true" />
-        <EntityTypeShape EntityType="ModelBD.TblReportesAplicacion" Width="1.5" PointX="3" PointY="69" IsExpanded="true" />
         <EntityTypeShape EntityType="ModelBD.TblReportesCampos" Width="1.5" PointX="47.75" PointY="81.375" IsExpanded="true" />
         <EntityTypeShape EntityType="ModelBD.TblResponsabilidadesDIAN" Width="1.5" PointX="8.25" PointY="180" IsExpanded="true" />
         <EntityTypeShape EntityType="ModelBD.TblResponsabilidadesTerceros" Width="1.5" PointX="10.5" PointY="163" IsExpanded="true" />
@@ -735,7 +734,6 @@
         <AssociationConnector Association="ModelBD.FK_TblReferencias_TblReferenciaMarca" ManuallyRouted="false" />
         <AssociationConnector Association="ModelBD.FK_TblReferenciasTercero_TblReferencias" ManuallyRouted="false" />
         <AssociationConnector Association="ModelBD.FK_TblReferenciasTercero_TblTerceros" ManuallyRouted="false" />
-        <AssociationConnector Association="ModelBD.FK_TblReportesAplicacion_TblReportes" ManuallyRouted="false" />
         <AssociationConnector Association="ModelBD.FK_TblResponsabilidadesTerceros_TblResponsabilidadesDIAN" ManuallyRouted="false" />
         <AssociationConnector Association="ModelBD.FK_TblResponsabilidadesTerceros_TblTerceros" ManuallyRouted="false" />
         <AssociationConnector Association="ModelBD.FK_TblRetRegimen_TblTransacciones" ManuallyRouted="false" />
@@ -763,6 +761,8 @@
         <AssociationConnector Association="ModelBD.FK_TblVariablesDetalle_TblVariables" ManuallyRouted="false" />
         <AssociationConnector Association="ModelBD.FK_TblVendedoresCaja_TblVendedores" ManuallyRouted="false" />
         <AssociationConnector Association="ModelBD.FK_TblVinculados_TblVendedores" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="ModelBD.TblReportesAplicacion" Width="1.5" PointX="3" PointY="68.875" />
+        <AssociationConnector Association="ModelBD.FK_TblReportesAplicacion_TblReportes" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

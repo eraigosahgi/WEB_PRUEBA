@@ -22309,23 +22309,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <Property Name="StrSubGrupo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
           <Property Name="IntEdicion" Type="Int32" />
           <Property Name="IdProceso" Type="Int32" Nullable="false" />
-          <NavigationProperty Name="TblReportesAplicacion" Relationship="Self.FK_TblReportesAplicacion_TblReportes" FromRole="TblReportes" ToRole="TblReportesAplicacion" />
-        </EntityType>
-        <EntityType Name="TblReportesAplicacion">
-          <Key>
-            <PropertyRef Name="StrIdReporte" />
-            <PropertyRef Name="Aplicacion" />
-            <PropertyRef Name="StrGrupo" />
-            <PropertyRef Name="StrSubGrupo" />
-          </Key>
-          <Property Name="StrIdReporte" Type="String" MaxLength="3" FixedLength="false" Unicode="true" Nullable="false" />
-          <Property Name="Aplicacion" Type="Int32" Nullable="false" />
-          <Property Name="StrGrupo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
-          <Property Name="StrSubGrupo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
-          <Property Name="IntEdicion" Type="Int32" />
-          <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
-          <NavigationProperty Name="TblReportes" Relationship="Self.FK_TblReportesAplicacion_TblReportes" FromRole="TblReportesAplicacion" ToRole="TblReportes" />
-          <Property Name="IdSeguridadPlantilla" Type="Guid" Nullable="false" />
+          <NavigationProperty Name="TblReportesAplicacion" Relationship="ModelBD.FK_TblReportesAplicacion_TblReportes" FromRole="TblReportes" ToRole="TblReportesAplicacion" />
         </EntityType>
         <EntityType Name="TblReportesCampos">
           <Key>
@@ -28642,18 +28626,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_TblReportesAplicacion_TblReportes">
-          <End Role="TblReportes" Type="Self.TblReportes" Multiplicity="1" />
-          <End Role="TblReportesAplicacion" Type="Self.TblReportesAplicacion" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="TblReportes">
-              <PropertyRef Name="StrIdReporte" />
-            </Principal>
-            <Dependent Role="TblReportesAplicacion">
-              <PropertyRef Name="StrIdReporte" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
         <Association Name="FK_TblResponsabilidadesTerceros_TblResponsabilidadesDIAN">
           <End Role="TblResponsabilidadesDIAN" Type="Self.TblResponsabilidadesDIAN" Multiplicity="1" />
           <End Role="TblResponsabilidadesTerceros" Type="Self.TblResponsabilidadesTerceros" Multiplicity="*" />
@@ -29341,7 +29313,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <EntitySet Name="TblRegimenTrib" EntityType="Self.TblRegimenTrib" />
           <EntitySet Name="TblRegistro" EntityType="Self.TblRegistro" />
           <EntitySet Name="TblReportes" EntityType="Self.TblReportes" />
-          <EntitySet Name="TblReportesAplicacion" EntityType="Self.TblReportesAplicacion" />
           <EntitySet Name="TblReportesCampos" EntityType="Self.TblReportesCampos" />
           <EntitySet Name="TblResponsabilidadesDIAN" EntityType="Self.TblResponsabilidadesDIAN" />
           <EntitySet Name="TblResponsabilidadesTerceros" EntityType="Self.TblResponsabilidadesTerceros" />
@@ -30594,10 +30565,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
             <End Role="TblTerceros" EntitySet="TblTerceros" />
             <End Role="TblReferenciasTercero" EntitySet="TblReferenciasTercero" />
           </AssociationSet>
-          <AssociationSet Name="FK_TblReportesAplicacion_TblReportes" Association="Self.FK_TblReportesAplicacion_TblReportes">
-            <End Role="TblReportes" EntitySet="TblReportes" />
-            <End Role="TblReportesAplicacion" EntitySet="TblReportesAplicacion" />
-          </AssociationSet>
           <AssociationSet Name="FK_TblResponsabilidadesTerceros_TblResponsabilidadesDIAN" Association="Self.FK_TblResponsabilidadesTerceros_TblResponsabilidadesDIAN">
             <End Role="TblResponsabilidadesDIAN" EntitySet="TblResponsabilidadesDIAN" />
             <End Role="TblResponsabilidadesTerceros" EntitySet="TblResponsabilidadesTerceros" />
@@ -30754,6 +30721,11 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
             <Parameter Name="sku" Mode="In" Type="String" />
             <Parameter Name="ean" Mode="In" Type="String" />
           </FunctionImport>
+          <EntitySet Name="TblReportesAplicacion" EntityType="ModelBD.TblReportesAplicacion" />
+          <AssociationSet Name="FK_TblReportesAplicacion_TblReportes" Association="ModelBD.FK_TblReportesAplicacion_TblReportes">
+            <End Role="TblReportes" EntitySet="TblReportes" />
+            <End Role="TblReportesAplicacion" EntitySet="TblReportesAplicacion" />
+          </AssociationSet>
         </EntityContainer>
         <ComplexType Name="Sp_EntradasProductos_Result">
           <Property Type="String" Name="Tr" Nullable="false" MaxLength="50" />
@@ -30851,6 +30823,31 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <Property Type="Int32" Name="OrdenColor" Nullable="false" />
           <Property Type="Int32" Name="OrdenTalla" Nullable="false" />
         </ComplexType>
+        <EntityType Name="TblReportesAplicacion">
+          <Key>
+            <PropertyRef Name="IdSeguridad" />
+          </Key>
+          <Property Name="StrIdReporte" Type="String" Nullable="false" MaxLength="3" FixedLength="false" Unicode="true" />
+          <Property Name="Aplicacion" Type="Int32" Nullable="false" />
+          <Property Name="StrGrupo" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrSubGrupo" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntEdicion" Type="Int32" />
+          <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
+          <Property Name="IdSeguridadPlantilla" Type="Guid" Nullable="false" />
+          <NavigationProperty Name="TblReportes" Relationship="ModelBD.FK_TblReportesAplicacion_TblReportes" FromRole="TblReportesAplicacion" ToRole="TblReportes" />
+        </EntityType>
+        <Association Name="FK_TblReportesAplicacion_TblReportes">
+          <End Type="ModelBD.TblReportes" Role="TblReportes" Multiplicity="1" />
+          <End Type="ModelBD.TblReportesAplicacion" Role="TblReportesAplicacion" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TblReportes">
+              <PropertyRef Name="StrIdReporte" />
+            </Principal>
+            <Dependent Role="TblReportesAplicacion">
+              <PropertyRef Name="StrIdReporte" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
       </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -37416,19 +37413,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="TblReportesAplicacion">
-            <EntityTypeMapping TypeName="ModelBD.TblReportesAplicacion">
-              <MappingFragment StoreEntitySet="TblReportesAplicacion">
-                <ScalarProperty Name="IdSeguridadPlantilla" ColumnName="IdSeguridadPlantilla" />
-                <ScalarProperty Name="StrIdReporte" ColumnName="StrIdReporte" />
-                <ScalarProperty Name="Aplicacion" ColumnName="Aplicacion" />
-                <ScalarProperty Name="StrGrupo" ColumnName="StrGrupo" />
-                <ScalarProperty Name="StrSubGrupo" ColumnName="StrSubGrupo" />
-                <ScalarProperty Name="IntEdicion" ColumnName="IntEdicion" />
-                <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
           <EntitySetMapping Name="TblReportesCampos">
             <EntityTypeMapping TypeName="ModelBD.TblReportesCampos">
               <MappingFragment StoreEntitySet="TblReportesCampos">
@@ -39863,6 +39847,19 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
               </ComplexTypeMapping>
             </ResultMapping>
           </FunctionImportMapping>
+          <EntitySetMapping Name="TblReportesAplicacion">
+            <EntityTypeMapping TypeName="ModelBD.TblReportesAplicacion">
+              <MappingFragment StoreEntitySet="TblReportesAplicacion">
+                <ScalarProperty Name="IdSeguridadPlantilla" ColumnName="IdSeguridadPlantilla" />
+                <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
+                <ScalarProperty Name="IntEdicion" ColumnName="IntEdicion" />
+                <ScalarProperty Name="StrSubGrupo" ColumnName="StrSubGrupo" />
+                <ScalarProperty Name="StrGrupo" ColumnName="StrGrupo" />
+                <ScalarProperty Name="Aplicacion" ColumnName="Aplicacion" />
+                <ScalarProperty Name="StrIdReporte" ColumnName="StrIdReporte" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
         </EntityContainerMapping>
       </Mapping>
     </edmx:Mappings>
