@@ -37,6 +37,21 @@ namespace HGICtrlGeneral.Reportes
             return datos;
         }
 
+
+        /// <summary>
+        /// Consultamos las plantillas asociadas a ese origen 
+        /// </summary>
+        /// <param name="reporte"></param>
+        /// <returns></returns>
+        public List<TblPlantillasReportes> Consultar(string reporte)
+        {
+            var datos = (from item in context.TblPlantillasReportes
+                         where item.StrIdReporte.Equals(reporte)
+                         select item).ToList();
+
+            return datos;
+        }
+
         /// <summary>
         /// Obtiene la plantilla del reporte por id de seguridad
         /// </summary>

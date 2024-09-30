@@ -199,13 +199,35 @@ namespace HGIWebApi.ApiControllers.Reportes
             try
             {
                 ModeloAutenticacion auth = ObtenerModeloReportes();// ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+              
+                Ctrl_ReportesAplicacion _reporte_a = new Ctrl_ReportesAplicacion(auth);
+                var t_reporte_a = _reporte_a.Consultar(reporte);
+                ///Eliminamos las aplicaciones de este origen
+                foreach (var item in t_reporte_a)
+                {
+                    _reporte_a.Delete(item);
+                }
 
+                Ctrl_ReportesCampos _reporte_c = new Ctrl_ReportesCampos(auth);
+                var t_reporte_c = _reporte_c.Consultar(reporte);
+                ///Eliminamos los campos
+                foreach (var item in t_reporte_c)
+                {
+                    _reporte_c.Delete(item);
+                }
+
+                Ctrl_PlantillasReportes _plantillas = new Ctrl_PlantillasReportes(auth);
+                var plantillas = _plantillas.Consultar(reporte);
+                ///Eliminamos las plantillas asociadas al origen
+                foreach (var item in plantillas)
+                {
+                    _plantillas.Delete(item);
+                }
+
+
+                //Eliminamos el Origen de datos(Reporte)
                 Ctrl_Reportes _reporte = new Ctrl_Reportes(auth);
-
-
                 var datos = _reporte.Consultar(reporte);
-
-
                 TblReportes t_reporte = _reporte.Eliminar(datos);
 
                 //Generamos respuesta de la petición
