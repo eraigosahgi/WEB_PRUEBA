@@ -564,10 +564,7 @@ namespace HGICtrlGeneral
 
         public TblEmpresas ActualizarParametros(TblEmpresas objeto)
         {
-            TblEmpresas objeto_retorno = null;
-
-
-            objeto = Completar(objeto);
+            TblEmpresas objeto_retorno = null;            
 
             try
             {
