@@ -105,6 +105,16 @@ namespace HGICtrlCrm
                 if (objeto == null)
                     throw new ApplicationException("No se encontraron datos.");
 
+
+                Ctrl_Casos _ctrl = new Ctrl_Casos(autenticacion);
+                var evento = _ctrl.Consultar(Convert.ToInt32(objeto.IntEvento));
+
+                if (evento == null)
+                    throw new ApplicationException("Registro No encontrado.");
+
+                if (evento.IntEstado == "9")
+                    throw new ApplicationException("Caso ya se encuentra cerrado.");
+
                 objeto_retorno = this.Add(objeto);
             }
             catch (Exception e)

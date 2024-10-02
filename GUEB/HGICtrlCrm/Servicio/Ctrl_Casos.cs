@@ -182,6 +182,10 @@ namespace HGICtrlCrm.Servicio
                 if (objeto_retorno == null)
                     throw new ApplicationException("Registro No encontrado.");
 
+                if (objeto_retorno.IntEstado == "9")
+                    throw new ApplicationException("Caso ya se encuentra cerrado.");
+
+
                 //objeto_retorno.IntEmpresa = objeto.IntEmpresa;
                 //objeto_retorno.IntIdEvento = objeto.IntIdEvento;
                 //objeto_retorno.IntTransaccion = objeto.IntTransaccion;
