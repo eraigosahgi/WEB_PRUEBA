@@ -345,6 +345,7 @@
     <Compile Include="ApiControllers\Administrativo\Movimientos\DocPagosApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Movimientos\DocPagosInterfazApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Movimientos\DocumentosApiController.cs" />
+    <Compile Include="ApiControllers\Administrativo\Movimientos\DocumentosCuotasApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Movimientos\DocumentosDetalleApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Movimientos\DocumentosDetalleGastosApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Movimientos\DocumentosElectronicosApiController.cs" />
@@ -753,7 +754,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54065</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:61000/</IISUrl>
+          <IISUrl>http://localhost:60630/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

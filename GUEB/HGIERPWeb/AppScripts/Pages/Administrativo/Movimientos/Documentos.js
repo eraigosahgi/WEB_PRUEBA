@@ -937,9 +937,103 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
         { ID: 4, Descripcion: "Quince Dias" },
     ];
 
+
+    LimpiarDocumentoCuotas = function () {
+        $("#gridDocumentoCuotas").dxDataGrid({
+            dataSource: null,
+            sorting: {
+                mode: 'multiple',
+            },
+            keyboardNavigation: {
+                enterKeyAction: 'startEdit',
+                enterKeyDirection: 'row',
+                editOnKeyPress: true,
+            },
+            editing: {
+                mode: "row",
+                startEditAction: 'dblClick',
+                allowUpdating: false,
+                allowAdding: false,
+                allowDeleting: false,
+                useIcons: true,
+                newRowPosition: 'last',
+                "texts": {
+                    addRow: "Agregar una fila",
+                    cancelAllChanges: "Descartar cambios",
+                    cancelRowChanges: "Cancelar",
+                    confirmDeleteMessage: "¿Está seguro que quiere eliminar este registro?",
+                    deleteRow: "Eliminar",
+                    editRow: "Editar",
+                    saveAllChanges: "Salvar cambios",
+                    saveRowChanges: "Salvar",
+                    undeleteRow: "Recuperar",
+                    validationCancelChanges: "Cancelar cambios"
+                },
+            },
+            rowAlternationEnabled: true,
+            showRowLines: true,
+            showColumnLines: true,
+            showBorders: true,
+            focusedRowEnabled: true,
+            key: ["IdSeguridad"],
+            filterRow: {
+                visible: true,
+                //applyFilter: "auto"
+            },
+            headerFilter: {
+                visible: true
+            },
+            onToolbarPreparing: function (e) {
+                var dataGrid = e.component;
+
+                e.toolbarOptions.items.unshift({
+                    location: "after",
+                    widget: "dxButton",
+                    options: {
+                        icon: "refresh", elementAttr: { title: "Actualizar" },
+                        onClick: function () {
+                            ConsultarDocumentoCuotas()
+                        }
+                    }
+                })
+            },
+            columns: [
+                {
+                    caption: 'Cuota',
+                    dataField: 'IntCuota',
+                },
+                {
+                    caption: 'Vence',
+                    dataField: 'DatVencimiento',
+                },
+                {
+                    caption: 'Porcentaje',
+                    dataField: 'IntPorcentaje',
+                },
+                {
+                    caption: 'Valor',
+                    dataField: 'IntValor',
+                },
+                {
+                    caption: 'Capital',
+                    dataField: 'IntCapital',
+                },
+                {
+                    caption: 'Interés',
+                    dataField: 'IntInteres',
+                }
+            ]
+        });
+
+    }
+
+    LimpiarDocumentoCuotas();
+
     //Carga inicial General******************************************************************************************
     //Limpia el formulario Ingresar
     LimpiarDocumentoIngreso = function () {
+
+        LimpiarDocumentoCuotas();
 
         act_ubi = false;
 
@@ -954,6 +1048,8 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
         //$("#BtnImprimirDocumentoLote").dxButton({ visible: false }); // Imprimir en lote: Inhabilitado temporalmente porque no se ha terminado la funcionalidad
         $("#BtnImprimirDocumento").dxButton({ visible: false });
         $("#BtnEliminarDocumento").dxButton({ visible: false });
+        $("#BtnCuotasDocumento").dxButton({ visible: false });
+        $("#BtnCuotasDocumento_volver").dxButton({ visible: false });
         $("#BtnDian").dxDropDownButton({ visible: false });
         $("#BtnPago").dxButton({ visible: false });
         $("#BtnAjuste").dxButton({ visible: false });
@@ -4439,6 +4535,157 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
         CrearNuevoDetalle(detalle_en_blanco.detalles);
     }
 
+    //Consultar Cuotas documento
+    function ConsultarDocumentoCuotas() {
+
+        var button = $("#BtnGuardarDocumento").dxButton("instance");
+        var doc_habili = button.option("disabled");
+
+        //Grid Contactos
+        $("#gridDocumentoCuotas").dxDataGrid({
+            dataSource: DevExpress.data.AspNet.createStore({
+                key: 'IdSeguridad',
+                loadUrl: sessionStorage.getItem("RutaServicios") + 'api/DocumentosCuotas/ConsultarNew',
+                insertUrl: sessionStorage.getItem("RutaServicios") + 'api/DocumentosCuotas/Insertar?transaccion=' + txt_hgi_Documento_Transaccion + '&documento=' + txt_hgi_Documento,
+                updateUrl: sessionStorage.getItem("RutaServicios") + 'api/DocumentosCuotas/ActualizarNew',
+                deleteUrl: sessionStorage.getItem("RutaServicios") + 'api/DocumentosCuotas/EliminarNew',
+                onBeforeSend: function (method, ajaxOptions) {
+
+                    var filtros = [
+                        ['IntDocumento', '=', txt_hgi_Documento],
+                        'and',
+                        ['IntTransaccion', '=', txt_hgi_Documento_Transaccion]
+                    ];
+
+                    ajaxOptions.data.filter = JSON.stringify(filtros);
+
+                    ajaxOptions.headers = {
+                        'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                    };
+                }
+            }),
+            sorting: {
+                mode: 'multiple',
+            },
+            keyboardNavigation: {
+                enterKeyAction: 'startEdit',
+                enterKeyDirection: 'row',
+                editOnKeyPress: true,
+            },
+            editing: {
+                mode: "row",
+                startEditAction: 'dblClick',
+                allowUpdating: !doc_habili,
+                allowAdding: !doc_habili,
+                allowDeleting: !doc_habili,
+                useIcons: true,
+                newRowPosition: 'last',
+                "texts": {
+                    addRow: "Agregar una fila",
+                    cancelAllChanges: "Descartar cambios",
+                    cancelRowChanges: "Cancelar",
+                    confirmDeleteMessage: "¿Está seguro que quiere eliminar este registro?",
+                    deleteRow: "Eliminar",
+                    editRow: "Editar",
+                    saveAllChanges: "Salvar cambios",
+                    saveRowChanges: "Salvar",
+                    undeleteRow: "Recuperar",
+                    validationCancelChanges: "Cancelar cambios"
+                },
+            },
+            rowAlternationEnabled: true,
+            showRowLines: true,
+            showColumnLines: true,
+            showBorders: true,
+            focusedRowEnabled: true,
+            key: ["IdSeguridad"],
+            filterRow: {
+                visible: true,
+                //applyFilter: "auto"
+            },
+            headerFilter: {
+                visible: true
+            },
+
+            // Insertar
+            onRowInserted: function (e) {
+                $("#gridDocumentoCuotas").dxDataGrid({ focusedRowKey: "" });
+                DevExpress.ui.notify("Registro guardado", 'success', 3000);
+            },
+            onRowInserting: function (e) {
+                console.log(e.data)
+            },
+
+            //Actualizar
+            onRowUpdated: function (e) {
+                DevExpress.ui.notify("Registro actualizado", 'success', 3000);
+            },
+
+            //Eliminar
+            onRowRemoved: function (e) {
+                DevExpress.ui.notify("Registro eliminado con éxito", 'success', 3000);
+            },
+
+            onToolbarPreparing: function (e) {
+                var dataGrid = e.component;
+
+                e.toolbarOptions.items.unshift({
+                    location: "after",
+                    widget: "dxButton",
+                    options: {
+                        icon: "refresh", elementAttr: { title: "Actualizar" },
+                        onClick: function () {
+                            ConsultarDocumentoCuotas();
+                        }
+                    }
+                })
+            },
+            columns: [
+                {
+                    caption: 'Cuota',
+                    dataField: 'IntCuota',
+                },
+                {
+                    caption: 'Vence',
+                    dataField: 'DatVencimiento',
+                    dataType: "date",
+                    format: "yyyy-MM-dd",
+                },
+                {
+                    caption: 'Porcentaje',
+                    dataField: 'IntPorcentaje',
+                    format: {
+                        type: "percent",
+                        precision: ptro_gen_porcentaje_decimales,
+                    },
+                },
+                {
+                    caption: 'Valor',
+                    dataField: 'IntValor',
+                    format: {
+                        type: "fixedPoint",
+                        precision: ptro_gen_valor_decimales,
+                    },
+                },
+                {
+                    caption: 'Capital',
+                    dataField: 'IntCapital',
+                    format: {
+                        type: "fixedPoint",
+                        precision: ptro_gen_valor_decimales,
+                    },
+                },
+                {
+                    caption: 'Interés',
+                    dataField: 'IntInteres',
+                    format: {
+                        type: "fixedPoint",
+                        precision: ptro_gen_valor_decimales,
+                    },
+                }
+            ]
+        });
+    }
 
     function IrAlSiguienteRegistro(index) {
 
@@ -4947,6 +5194,30 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
         });
     }
 
+    $("#BtnCuotasDocumento").dxButton({
+        icon: "percent",
+        text: "Cuotas",
+        onClick: function (e) {
+            $("#gridDocumentos").hide();
+            $("#gridDocumentoCuotas").show();
+            $("#BtnCuotasDocumento").dxButton({ visible: false });
+            $("#BtnCuotasDocumento_volver").dxButton({ visible: true });
+            ConsultarDocumentoCuotas();
+        }
+    });
+
+    $("#BtnCuotasDocumento_volver").dxButton({
+        icon: "fields",
+        text: "Detalle",
+        visible: false,
+        onClick: function (e) {
+            $("#gridDocumentos").show();
+            $("#gridDocumentoCuotas").hide();
+            $("#BtnCuotasDocumento").dxButton({ visible: true });
+            $("#BtnCuotasDocumento_volver").dxButton({ visible: false });
+        }
+    });
+
     $("#BtnAtrasDocumento").dxButton({
         icon: "undo",
         text: "Atras",
@@ -5370,8 +5641,6 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
             $rootScope.ConsultarTallas("", "");
             $rootScope.ConsultarColores("", "", "");
 
-
-
             if (data.facturae.IntEstado == 0) {
                 $("#BtnDian").dxDropDownButton({
                     items: opciones_btndian2,
@@ -5384,6 +5653,8 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
             }
 
             $("#BtnEliminarDocumento").dxButton({ visible: true });
+
+            $("#BtnCuotasDocumento").dxButton({ visible: data.habilitar_btncuotas });
 
             $("#txtDocumento").val(data.IntDocumento);
             try {
@@ -5907,6 +6178,17 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
         $("#BtnEliminarDocumento").dxButton({
             disabled: !data.habilitar_documento
         });
+
+        $("#BtnCuotasDocumento").dxButton({
+            visible: data.habilitar_btncuotas
+        });
+
+        $("#BtnCuotasDocumento_volver").dxButton({
+            visible: false
+        });
+
+        $("#gridDocumentos").show();
+        $("#gridDocumentoCuotas").hide();
 
         if (configuracion_transaccion_documento.tipo_documento > 0) {
             $("#BtnDian").dxButton({
@@ -6674,6 +6956,12 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
     //Limpia el formulario 
     LimpiarDocumento = function () {
+
+        LimpiarDocumentoCuotas();
+
+        $("#gridDocumentos").show();
+        $("#gridDocumentoCuotas").hide();
+
         // Mostrar pestaña Ubicación
         $("#tabs_documento_Ubicacion").show();
 
@@ -6685,6 +6973,9 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
         //$("#BtnImprimirDocumentoLote").dxButton({ visible: false }); // Imprimir en lote: Inhabilitado temporalmente porque no se ha terminado la funcionalidad
         $("#BtnImprimirDocumento").dxButton({ visible: false });
         $("#BtnEliminarDocumento").dxButton({ visible: false });
+        $("#BtnCuotasDocumento").dxButton({ visible: false });
+        $("#BtnCuotasDocumento_volver").dxButton({ visible: false });
+
         $("#BtnDian").dxDropDownButton({ visible: false });
         $("#BtnPago").dxButton({ visible: false });
         $("#BtnAjuste").dxButton({ visible: false });
@@ -7471,7 +7762,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                 }]
             });
         } else {
-                $("#txtDocumento_Referencia1").dxTextBox({}).dxValidator({
+            $("#txtDocumento_Referencia1").dxTextBox({}).dxValidator({
                 validationGroup: ValidarGestionDocumento,
                 validationRules: [{
                     type: "required",
@@ -8031,7 +8322,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                 }
                 setTimeout(function () { $('#BtnGuardarDocumento').focus(); }, intervalo_cambio);
                 break;
-        
+
             case "txtDocumento_Referencia1":
                 //if (configuracion_transaccion_documento.formas_pago) {
                 //	setTimeout(function () { $('#Documento_FormasPagoDIAN').focus(); }, intervalo_cambio);

@@ -385,6 +385,7 @@
     <Content Include="AppScripts\Services\Administrativo\Movimientos\SrvDocPagos.js" />
     <Content Include="AppScripts\Services\Administrativo\Movimientos\SrvDocumentos.js" />
     <Content Include="AppScripts\Services\Administrativo\Movimientos\SrvDocumentosCausaciones.js" />
+    <Content Include="AppScripts\Services\Administrativo\Movimientos\SrvDocumentosCuotas.js" />
     <Content Include="AppScripts\Services\Administrativo\Movimientos\SrvDocumentosElectronicos.js" />
     <Content Include="AppScripts\Services\Administrativo\Productos\Generales\SrvCaracteristicas.js" />
     <Content Include="AppScripts\Services\Administrativo\Productos\Generales\SrvCategoriasProd.js" />
@@ -3885,7 +3886,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54620</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:53638/</IISUrl>
+          <IISUrl>http://localhost:53630/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

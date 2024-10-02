@@ -566,6 +566,8 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
             }
 
             var habilitar_btnpago = false;
+            var habilitar_btncuotas = false;
+
 
             if (documento_fe == null && (auth.App_Opcion_Usuario.Gestion == false) && (documento.Impresiones > 0 && (documento.IntNeto != 0 && documento.IntPago >= documento.IntNeto)))
             {
@@ -575,6 +577,11 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
             HGICtrlGeneral.Configuracion.Ctrl_Transacciones _tran = new HGICtrlGeneral.Configuracion.Ctrl_Transacciones(auth);
             TblTransacciones transaccion = _tran.Consultar(documento.IntTransaccion);
+
+            if (transaccion.IntManCuotas == 1)
+            {
+                habilitar_btncuotas = true;
+            }
 
             if (transaccion.IntPuntoVenta == 1 && habilitar_documento == true)
             {
@@ -601,6 +608,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                 habilitar_btndian,
                 habilitar_btnpago,
                 habilitar_btnajuste,
+                habilitar_btncuotas,
                 mensaje_contable = msg_excep,
                 documento.IntTransaccion,
                 documento.IntDocumento,

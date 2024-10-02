@@ -106,6 +106,7 @@
     <Compile Include="Movimientos\Ctrl_Documentos.cs" />
     <Compile Include="Movimientos\Ctrl_Documentos.Fe.cs" />
     <Compile Include="Movimientos\Ctrl_DocumentosAnexos.cs" />
+    <Compile Include="Movimientos\Ctrl_DocumentosCuotas.cs" />
     <Compile Include="Movimientos\Ctrl_DocumentosDetalle.cs" />
     <Compile Include="Movimientos\Ctrl_DocumentosDetalleGastos.cs" />
     <Compile Include="Movimientos\Ctrl_DocumentosElectronicos.cs" />
