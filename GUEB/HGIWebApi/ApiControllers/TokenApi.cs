@@ -1,4 +1,5 @@
 ﻿using FworkHgi;
+using HGICtrlAdministrativo.Movimientos;
 using HGICtrlGeneral;
 using HGICtrlGeneral.Configuracion;
 using HGICtrlGeneral.Usuarios;
@@ -587,7 +588,74 @@ namespace HGIWebApi.ApiControllers
 					Utilitario.Almacenar("ConfiguracionInicial antes de actualizar usuario", empresa.StrNit);
 					_ctrlUsuario.Actualizar(usuario);
 					Utilitario.Almacenar("ConfiguracionInicial despues de actualizar usuario", empresa.StrNit);
-				}
+
+                    ///Crear Transacción cero y documento cero al crear el cliente
+                    ///
+                    try
+                    {
+
+                        Utilitario.Almacenar("ConfiguracionInicial va a comenzar a grabar la transaccion cero por defecto", empresa.StrNit);
+
+                        Ctrl_Transacciones _transaccion = new Ctrl_Transacciones(autenticacion);
+                        TblTransacciones transaccion = new TblTransacciones();
+                        Utilitario.Almacenar("ConfiguracionInicial antes  del Convertir", empresa.StrNit);
+                        _transaccion.Convertir(transaccion);
+                        Utilitario.Almacenar("ConfiguracionInicial paso el Convertir", empresa.StrNit);
+                        transaccion.IntIdTransaccion = "0";
+                        transaccion.StrDescripcion = "GENERAL";
+                        transaccion.StrFactorTexto = "0";
+                        transaccion.IntActualizaConsecutivo = 0;
+                        transaccion.IntEmpresa = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
+                        Utilitario.Almacenar("ConfiguracionInicial lleno los campos de la transaccion", empresa.StrNit);
+                        //Guardamos registro transacción
+                        _transaccion.Add(transaccion);
+                        Utilitario.Almacenar("ConfiguracionInicial grabo transaccion cero", empresa.StrNit);
+                    }
+                    catch (Exception ex)
+                    {
+                        Utilitario.Almacenar("Error ConfiguracionInicial grabando la transaccion cero "+ ex.Message, empresa.StrNit);
+                    }
+
+                    try
+                    {
+                        Utilitario.Almacenar("ConfiguracionInicial va a comenzar a grabar el documento cero por defecto", empresa.StrNit);
+                        Ctrl_Documentos _doc = new Ctrl_Documentos(autenticacion);
+                        TblDocumentos doc = new TblDocumentos();
+
+                        doc.StrCCosto = "0";
+                        doc.StrSubCCosto = "0";
+                        doc.StrSucursal = "0";
+                        doc.StrClase = "0";
+                        doc.IntTransaccion = "0";
+                        doc.StrTercero = "0";
+                        Utilitario.Almacenar("ConfiguracionInicial antes  del Convertir documento", empresa.StrNit);
+                        _doc.Convertir(doc);
+                        Utilitario.Almacenar("ConfiguracionInicial despues  del Convertir documento", empresa.StrNit);
+                        doc.IntDocumento = 0;
+                        doc.IntDocRef = "0";
+                        doc.DatFecha = Cl_Fecha.GetFecha();
+                        doc.DatFecha1 = Cl_Fecha.GetFecha();
+                        doc.DatFecha2 = Cl_Fecha.GetFecha();
+                        doc.DatFecha3 = Cl_Fecha.GetFecha();
+                        doc.DatFecha4 = Cl_Fecha.GetFecha();
+                        doc.DatFechaGra = Cl_Fecha.GetFecha();
+                        doc.DatVencimiento = Cl_Fecha.GetFecha();
+                        doc.DatVencimientoPuntos = Cl_Fecha.GetFecha();
+                        doc.DatFeclDescuentoFin = Cl_Fecha.GetFecha();
+
+                        Utilitario.Almacenar("ConfiguracionInicial lleno los campos del documento", empresa.StrNit);
+                        //Guardamos registro transacción
+                        _doc.Add(doc);
+                        Utilitario.Almacenar("ConfiguracionInicial grabo documento cero", empresa.StrNit);
+                    }
+                    catch (Exception ex)
+                    {
+                        Utilitario.Almacenar("Error ConfiguracionInicial grabando la documento cero " + ex.Message, empresa.StrNit);
+
+                    }
+
+
+                }
 
 				Utilitario.Almacenar("ConfiguracionInicial retorna true", empresa.StrNit);
 				return true;
