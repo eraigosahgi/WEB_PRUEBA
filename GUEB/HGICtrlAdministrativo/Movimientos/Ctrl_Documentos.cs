@@ -921,154 +921,221 @@ namespace HGICtrlAdministrativo.Movimientos
                 }
 
                 //Proceso para calcular cuotas
-                if (transaccion.IntPuntoVenta == 0 && transaccion.IntManCuotas == 1 && (empresa.IntFormaCarteraCXP == 1 || empresa.IntCalculaCartera == 1))
+                if (transaccion.IntPuntoVenta == 0 && transaccion.IntManCuotas == 1)
                 {
-                    var fechaInicial = documento.DatVencimiento;
-                    var cantidadCuotas = documento.IntCuotas;
-
-                    Ctrl_DocumentosCuotas _ctrl_cuotas = new Ctrl_DocumentosCuotas(autenticacion);
-
-                    _ctrl_cuotas.EliminarAll(documento.IntTransaccion, documento.IntDocumento);
-
-                    switch (documento.IntIntervaloCuotas)
+                    if ((transaccion.IntCxC == 1 && empresa.IntCalculaCartera == 1) || (transaccion.IntCxP == 1 && empresa.IntFormaCarteraCXP == 1))
                     {
-                        case 0:
-                            for (int i = 0; i < cantidadCuotas; i++)
-                            {
-                                TblDocumentosCuotas nuevaCuota = new TblDocumentosCuotas
-                                {
-                                    IntEmpresa = autenticacion.App_Parametros.UsuarioCodigoEmpresa,
-                                    IntTransaccion = documento.IntTransaccion,
-                                    IntDocumento = documento.IntDocumento,
-                                    DatVencimiento = fechaInicial.AddDays(i * 7),
-                                    IntCuota = Convert.ToInt16(i + 1),
-                                    IntPorcentaje = decimal.Round((Convert.ToDecimal(1) / Convert.ToDecimal(cantidadCuotas)), decimales_totales, MidpointRounding.AwayFromZero),
-                                    IntValor = 1,
-                                    IntCapital = 1,
-                                    IntInteres = 0,
-                                };
+                        var fechaInicial = documento.DatVencimiento;
+                        var cantidadCuotas = documento.IntCuotas;
+                        decimal valor_total = documento.IntTotal;
+                        decimal valor_entero = Math.Floor(valor_total);
+                        decimal valor_decimal = valor_total - valor_entero;
 
-                                _ctrl_cuotas.Insertar(nuevaCuota);
-                            }
-                            break;
-                        case 1:
-                            for (int i = 0; i < cantidadCuotas; i++)
-                            {
-                                TblDocumentosCuotas nuevaCuota = new TblDocumentosCuotas
-                                {
-                                    IntEmpresa = autenticacion.App_Parametros.UsuarioCodigoEmpresa,
-                                    IntTransaccion = documento.IntTransaccion,
-                                    IntDocumento = documento.IntDocumento,
-                                    DatVencimiento = fechaInicial.AddDays(i * 14),
-                                    IntCuota = Convert.ToInt16(i + 1),
-                                    IntPorcentaje = decimal.Round((Convert.ToDecimal(1) / Convert.ToDecimal(cantidadCuotas)), decimales_totales, MidpointRounding.AwayFromZero),
-                                    IntValor = 1,
-                                    IntCapital = 1,
-                                    IntInteres = 0,
-                                };
+                        Ctrl_DocumentosCuotas _ctrl_cuotas = new Ctrl_DocumentosCuotas(autenticacion);
 
-                                _ctrl_cuotas.Insertar(nuevaCuota);
-                            }
-                            break;
-                        case 2:
-                            DateTime fecha_quincenal = Convert.ToDateTime(documento.DatVencimiento);
+                        _ctrl_cuotas.EliminarAll(documento.IntTransaccion, documento.IntDocumento);
 
-                            for (int i = 0; i < cantidadCuotas; i++)
-                            {
-                                if (i == 0)
+                        switch (documento.IntIntervaloCuotas)
+                        {
+                            case 0:
+
+                                decimal valor = 0;
+
+                                for (int i = 0; i < cantidadCuotas; i++)
                                 {
-                                    fecha_quincenal = documento.DatVencimiento;
-                                }
-                                else if (i == 1)
-                                {
-                                    if (Convert.ToDateTime(documento.DatVencimiento).Day > 15)
+
+                                    if (i == (cantidadCuotas - 1))
                                     {
-                                        documento.DatVencimiento = documento.DatVencimiento.AddMonths(1);
-                                        fecha_quincenal = new DateTime(Convert.ToDateTime(documento.DatVencimiento).Year, Convert.ToDateTime(documento.DatVencimiento).Month, 15);
+                                        valor = (valor_entero / cantidadCuotas);
+                                        valor = decimal.Round(valor, 0, MidpointRounding.AwayFromZero) + valor_decimal;
                                     }
                                     else
                                     {
-                                        if (Convert.ToDateTime(documento.DatVencimiento).Month == 2)
+                                        valor = (valor_entero / cantidadCuotas);
+                                        valor = decimal.Round(valor, 0, MidpointRounding.AwayFromZero);
+                                    }
+
+                                    TblDocumentosCuotas nuevaCuota = new TblDocumentosCuotas
+                                    {
+                                        IntEmpresa = autenticacion.App_Parametros.UsuarioCodigoEmpresa,
+                                        IntTransaccion = documento.IntTransaccion,
+                                        IntDocumento = documento.IntDocumento,
+                                        DatVencimiento = fechaInicial.AddDays(i * 7),
+                                        IntCuota = Convert.ToInt16(i + 1),
+                                        IntPorcentaje = decimal.Round((Convert.ToDecimal(1) / Convert.ToDecimal(cantidadCuotas)), decimales_cartera, MidpointRounding.AwayFromZero),
+                                        IntValor = valor,
+                                        IntCapital = valor,
+                                        IntInteres = 0,
+                                    };
+
+                                    _ctrl_cuotas.Insertar(nuevaCuota);
+                                }
+                                break;
+                            case 1:
+                                for (int i = 0; i < cantidadCuotas; i++)
+                                {
+
+                                    if (i == (cantidadCuotas - 1))
+                                    {
+                                        valor = (valor_entero / cantidadCuotas);
+                                        valor = decimal.Round(valor, 0, MidpointRounding.AwayFromZero) + valor_decimal;
+                                    }
+                                    else
+                                    {
+                                        valor = (valor_entero / cantidadCuotas);
+                                        valor = decimal.Round(valor, 0, MidpointRounding.AwayFromZero);
+                                    }
+
+                                    TblDocumentosCuotas nuevaCuota = new TblDocumentosCuotas
+                                    {
+                                        IntEmpresa = autenticacion.App_Parametros.UsuarioCodigoEmpresa,
+                                        IntTransaccion = documento.IntTransaccion,
+                                        IntDocumento = documento.IntDocumento,
+                                        DatVencimiento = fechaInicial.AddDays(i * 14),
+                                        IntCuota = Convert.ToInt16(i + 1),
+                                        IntPorcentaje = decimal.Round((Convert.ToDecimal(1) / Convert.ToDecimal(cantidadCuotas)), decimales_cartera, MidpointRounding.AwayFromZero),
+                                        IntValor = valor,
+                                        IntCapital = valor,
+                                        IntInteres = 0,
+                                    };
+
+                                    _ctrl_cuotas.Insertar(nuevaCuota);
+                                }
+                                break;
+                            case 2:
+                                DateTime fecha_quincenal = Convert.ToDateTime(documento.DatVencimiento);
+
+                                for (int i = 0; i < cantidadCuotas; i++)
+                                {
+                                    if (i == 0)
+                                    {
+                                        fecha_quincenal = documento.DatVencimiento;
+                                    }
+                                    else if (i == 1)
+                                    {
+                                        if (Convert.ToDateTime(documento.DatVencimiento).Day > 15)
                                         {
-                                            int ultimoDia = DateTime.DaysInMonth(Convert.ToDateTime(documento.DatVencimiento).Year, Convert.ToDateTime(documento.DatVencimiento).Month);
-                                            fecha_quincenal = new DateTime(Convert.ToDateTime(documento.DatVencimiento).Year, Convert.ToDateTime(documento.DatVencimiento).Month, ultimoDia);
+                                            documento.DatVencimiento = documento.DatVencimiento.AddMonths(1);
+                                            fecha_quincenal = new DateTime(Convert.ToDateTime(documento.DatVencimiento).Year, Convert.ToDateTime(documento.DatVencimiento).Month, 15);
                                         }
                                         else
                                         {
-                                            fecha_quincenal = new DateTime(Convert.ToDateTime(documento.DatVencimiento).Year, Convert.ToDateTime(documento.DatVencimiento).Month, 30);
+                                            if (Convert.ToDateTime(documento.DatVencimiento).Month == 2)
+                                            {
+                                                int ultimoDia = DateTime.DaysInMonth(Convert.ToDateTime(documento.DatVencimiento).Year, Convert.ToDateTime(documento.DatVencimiento).Month);
+                                                fecha_quincenal = new DateTime(Convert.ToDateTime(documento.DatVencimiento).Year, Convert.ToDateTime(documento.DatVencimiento).Month, ultimoDia);
+                                            }
+                                            else
+                                            {
+                                                fecha_quincenal = new DateTime(Convert.ToDateTime(documento.DatVencimiento).Year, Convert.ToDateTime(documento.DatVencimiento).Month, 30);
+                                            }
                                         }
-                                    }
-                                }
-                                else
-                                {
-                                    fecha_quincenal = fecha_quincenal.AddDays(15);
-                                    if (Convert.ToDateTime(fecha_quincenal).Day > 15)
-                                    {
-                                        fecha_quincenal = new DateTime(Convert.ToDateTime(fecha_quincenal).Year, Convert.ToDateTime(fecha_quincenal).Month, 30);
                                     }
                                     else
                                     {
-                                        fecha_quincenal = new DateTime(Convert.ToDateTime(fecha_quincenal).Year, Convert.ToDateTime(fecha_quincenal).Month, 15);
+                                        fecha_quincenal = fecha_quincenal.AddDays(15);
+                                        if (Convert.ToDateTime(fecha_quincenal).Day > 15)
+                                        {
+                                            fecha_quincenal = new DateTime(Convert.ToDateTime(fecha_quincenal).Year, Convert.ToDateTime(fecha_quincenal).Month, 30);
+                                        }
+                                        else
+                                        {
+                                            fecha_quincenal = new DateTime(Convert.ToDateTime(fecha_quincenal).Year, Convert.ToDateTime(fecha_quincenal).Month, 15);
+                                        }
                                     }
+
+                                    if (i == (cantidadCuotas - 1))
+                                    {
+                                        valor = (valor_entero / cantidadCuotas);
+                                        valor = decimal.Round(valor, 0, MidpointRounding.AwayFromZero) + valor_decimal;
+                                    }
+                                    else
+                                    {
+                                        valor = (valor_entero / cantidadCuotas);
+                                        valor = decimal.Round(valor, 0, MidpointRounding.AwayFromZero);
+                                    }
+
+                                    TblDocumentosCuotas nuevaCuota = new TblDocumentosCuotas
+                                    {
+                                        IntEmpresa = autenticacion.App_Parametros.UsuarioCodigoEmpresa,
+                                        IntTransaccion = documento.IntTransaccion,
+                                        IntDocumento = documento.IntDocumento,
+                                        DatVencimiento = fecha_quincenal,
+                                        IntCuota = Convert.ToInt16(i + 1),
+                                        IntPorcentaje = decimal.Round((Convert.ToDecimal(1) / Convert.ToDecimal(cantidadCuotas)), decimales_cartera, MidpointRounding.AwayFromZero),
+                                        IntValor = valor,
+                                        IntCapital = valor,
+                                        IntInteres = 0,
+                                    };
+
+                                    _ctrl_cuotas.Insertar(nuevaCuota);
                                 }
-
-                                TblDocumentosCuotas nuevaCuota = new TblDocumentosCuotas
+                                break;
+                            case 3:
+                                for (int i = 0; i < cantidadCuotas; i++)
                                 {
-                                    IntEmpresa = autenticacion.App_Parametros.UsuarioCodigoEmpresa,
-                                    IntTransaccion = documento.IntTransaccion,
-                                    IntDocumento = documento.IntDocumento,
-                                    DatVencimiento = fecha_quincenal,
-                                    IntCuota = Convert.ToInt16(i + 1),
-                                    IntPorcentaje = decimal.Round((Convert.ToDecimal(1) / Convert.ToDecimal(cantidadCuotas)), decimales_totales, MidpointRounding.AwayFromZero),
-                                    IntValor = 1,
-                                    IntCapital = 1,
-                                    IntInteres = 0,
-                                };
 
-                                _ctrl_cuotas.Insertar(nuevaCuota);
-                            }
-                            break;
-                        case 3:
-                            for (int i = 0; i < cantidadCuotas; i++)
-                            {
-                                TblDocumentosCuotas nuevaCuota = new TblDocumentosCuotas
+                                    if (i == (cantidadCuotas - 1))
+                                    {
+                                        valor = (valor_entero / cantidadCuotas);
+                                        valor = decimal.Round(valor, 0, MidpointRounding.AwayFromZero) + valor_decimal;
+                                    }
+                                    else
+                                    {
+                                        valor = (valor_entero / cantidadCuotas);
+                                        valor = decimal.Round(valor, 0, MidpointRounding.AwayFromZero);
+                                    }
+
+                                    TblDocumentosCuotas nuevaCuota = new TblDocumentosCuotas
+                                    {
+                                        IntEmpresa = autenticacion.App_Parametros.UsuarioCodigoEmpresa,
+                                        IntTransaccion = documento.IntTransaccion,
+                                        IntDocumento = documento.IntDocumento,
+                                        DatVencimiento = fechaInicial.AddMonths(i),
+                                        IntCuota = Convert.ToInt16(i + 1),
+                                        IntPorcentaje = decimal.Round((Convert.ToDecimal(1) / Convert.ToDecimal(cantidadCuotas)), decimales_cartera, MidpointRounding.AwayFromZero),
+                                        IntValor = valor,
+                                        IntCapital = valor,
+                                        IntInteres = 0,
+                                    };
+
+                                    _ctrl_cuotas.Insertar(nuevaCuota);
+                                }
+                                break;
+                            case 4:
+                                for (int i = 0; i < cantidadCuotas; i++)
                                 {
-                                    IntEmpresa = autenticacion.App_Parametros.UsuarioCodigoEmpresa,
-                                    IntTransaccion = documento.IntTransaccion,
-                                    IntDocumento = documento.IntDocumento,
-                                    DatVencimiento = fechaInicial.AddDays(i * 7),
-                                    IntCuota = Convert.ToInt16(i + 1),
-                                    IntPorcentaje = decimal.Round((Convert.ToDecimal(1) / Convert.ToDecimal(cantidadCuotas)), decimales_totales, MidpointRounding.AwayFromZero),
-                                    IntValor = 1,
-                                    IntCapital = 1,
-                                    IntInteres = 0,
-                                };
+                                    if (i == (cantidadCuotas - 1))
+                                    {
+                                        valor = (valor_entero / cantidadCuotas);
+                                        valor = decimal.Round(valor, 0, MidpointRounding.AwayFromZero) + valor_decimal;
+                                    }
+                                    else
+                                    {
+                                        valor = (valor_entero / cantidadCuotas);
+                                        valor = decimal.Round(valor, 0, MidpointRounding.AwayFromZero);
+                                    }
 
-                                _ctrl_cuotas.Insertar(nuevaCuota);
-                            }
-                            break;
-                        case 4:
-                            for (int i = 0; i < cantidadCuotas; i++)
-                            {
-                                TblDocumentosCuotas nuevaCuota = new TblDocumentosCuotas
-                                {
-                                    IntEmpresa = autenticacion.App_Parametros.UsuarioCodigoEmpresa,
-                                    IntTransaccion = documento.IntTransaccion,
-                                    IntDocumento = documento.IntDocumento,
-                                    DatVencimiento = fechaInicial.AddDays(i * 7),
-                                    IntCuota = Convert.ToInt16(i + 1),
-                                    IntPorcentaje = decimal.Round((Convert.ToDecimal(1) / Convert.ToDecimal(cantidadCuotas)), decimales_totales, MidpointRounding.AwayFromZero),
-                                    IntValor = 1,
-                                    IntCapital = 1,
-                                    IntInteres = 0,
-                                };
+                                    TblDocumentosCuotas nuevaCuota = new TblDocumentosCuotas
+                                    {
+                                        IntEmpresa = autenticacion.App_Parametros.UsuarioCodigoEmpresa,
+                                        IntTransaccion = documento.IntTransaccion,
+                                        IntDocumento = documento.IntDocumento,
+                                        DatVencimiento = fechaInicial.AddDays(i * 15),
+                                        IntCuota = Convert.ToInt16(i + 1),
+                                        IntPorcentaje = decimal.Round((Convert.ToDecimal(1) / Convert.ToDecimal(cantidadCuotas)), decimales_cartera, MidpointRounding.AwayFromZero),
+                                        IntValor = valor,
+                                        IntCapital = valor,
+                                        IntInteres = 0,
+                                    };
 
-                                _ctrl_cuotas.Insertar(nuevaCuota);
-                            }
-                            break;
+                                    _ctrl_cuotas.Insertar(nuevaCuota);
+                                }
+                                break;
 
-                        default:
-                            break;
+                            default:
+                                break;
+                        }
                     }
                 }
 
