@@ -1481,7 +1481,8 @@ Public Class Cl_FuncionesBD
 		Try
 			Return Cl_VariablesGlobales.RetornaSql(Strsql, True, obj_variables_globales)
 		Catch ex As Exception
-			Return ""
+			'Return ""
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 	End Function
 
@@ -1491,7 +1492,8 @@ Public Class Cl_FuncionesBD
 		Try
 			Return Cl_VariablesGlobales.RetornaSql(Strsql, True, obj_variables_globales)
 		Catch ex As Exception
-			Return 0
+			'Return 0
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 	End Function
 
@@ -4974,7 +4976,7 @@ Public Class Cl_FuncionesBD
 	''' <param name="PstrSolucion"></param>
 	''' <param name="PProceso"></param>
 	''' <param name="StrUsuario"></param>
-	Public Shared Sub EnviarMailCasos(PintCaso As Long, PStrTercero As String, PstrTipoEvento As String, PintNivel As Integer, PintEstado As Integer, PstrSintoma As String, PstrDetalle As String, PstrSolucion As String, ByVal PProceso As String, ByVal StrUsuario As String, ByVal Actividad As String, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing)
+	Public Shared Sub EnviarMailCasos(PintCaso As Long, PStrTercero As String, PstrTipoEvento As String, PintNivel As Integer, PintEstado As Integer, PstrSintoma As String, PstrDetalle As String, PstrSolucion As String, ByVal PProceso As String, ByVal StrUsuario As String, ByVal Actividad As String, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing, Optional ByRef Envio As Integer = 0, Optional EmailEnvio As String = "notificaciones@hgi.com.co")
 		Dim EPCuenta As String = ""
 		Dim EPDeDir As String = ""
 		Dim EPDeNombre As String = ""
@@ -4983,7 +4985,9 @@ Public Class Cl_FuncionesBD
 		Dim EPHostEnvio As String = ""
 		Dim EPCC As String = ""
 		Dim EPPuerto As Integer
-		Dim Envio As Integer = Cl_FuncionesBD.GetCorreoEnvio(obj_variables_globales)
+
+		Cl_Versiones.EstablecerConfiguracionRegional()
+		Envio = Cl_FuncionesBD.GetCorreoEnvio(obj_variables_globales)
 		Dim Usuario As String = Cl_VariablesGlobales.Usuario.Usuario
 		If Not IsNothing(obj_variables_globales) Then
 			Usuario = obj_variables_globales.Usuario.Usuario
@@ -4997,13 +5001,13 @@ Public Class Cl_FuncionesBD
 				.Envio = Envio
 				.Asunto = "CASO " & PintCaso
 				.Cuerpo = ""
-				.Cuerpo += "TERCERO: " & vbCrLf & PStrTercero & "  " & Cl_FuncionesBD.GetTerceroCampoString(PStrTercero, "StrNombre", obj_variables_globales) & vbCrLf & vbCrLf
-				.Cuerpo += "USUARIO:" & vbCrLf & Usuario & vbCrLf
-				.Cuerpo += "TIPO: " & PstrTipoEvento & "-" & Cl_FuncionesBD.GetTipoEventoCampoString(PstrTipoEvento, "StrDescripcion", obj_variables_globales) & vbCrLf
-				.Cuerpo += "ESTADO: " & PintEstado & "-" & Cl_FuncionesBD.GetEstadoCampoString(PintEstado, "StrDescripcion", obj_variables_globales) & vbCrLf
-				.Cuerpo += "NIVEL: " & PintNivel & "-" & Cl_FuncionesBD.GetNivelCampoString(PintNivel, "StrDescripcion", obj_variables_globales) & vbCrLf
+				.Cuerpo += "TERCERO: " & PStrTercero & " - " & Cl_FuncionesBD.GetTerceroCampoString(PStrTercero, "StrNombre", obj_variables_globales) & vbCrLf & vbCrLf
+				.Cuerpo += "USUARIO:" & Usuario & vbCrLf
+				.Cuerpo += "TIPO: " & PstrTipoEvento & " - " & Cl_FuncionesBD.GetTipoEventoCampoString(PstrTipoEvento, "StrDescripcion", obj_variables_globales) & vbCrLf
+				.Cuerpo += "ESTADO: " & PintEstado & " - " & Cl_FuncionesBD.GetEstadoCampoString(PintEstado, "StrDescripcion", obj_variables_globales) & vbCrLf
+				.Cuerpo += "NIVEL: " & PintNivel & " - " & Cl_FuncionesBD.GetNivelCampoString(PintNivel, "StrDescripcion", obj_variables_globales) & vbCrLf
 				.Cuerpo += "SINTOMA: " & vbCrLf & PstrSintoma & vbCrLf & vbCrLf
-				.Cuerpo += "ACTIVIDAD: " & Actividad & "-" & Cl_FuncionesBD.GetCampoTablaString("TblActividades", "StrDescripcion", "Where StrIdActividad ='" & Actividad & "'", obj_variables_globales) & vbCrLf
+				.Cuerpo += "ACTIVIDAD: " & Actividad & " - " & Cl_FuncionesBD.GetCampoTablaString("TblActividades", "StrDescripcion", "Where StrIdActividad ='" & Actividad & "'", obj_variables_globales) & vbCrLf
 				.Cuerpo += "DETALLE: " & vbCrLf & PstrDetalle & vbCrLf & vbCrLf
 				.Cuerpo += "SOLUCION: " & vbCrLf & PstrSolucion & vbCrLf & vbCrLf
 				.Cuerpo += vbCrLf
@@ -5012,16 +5016,17 @@ Public Class Cl_FuncionesBD
 
 				.Cuenta = Cl_FuncionesBD.GetUsuarioCampoString(StrUsuario, "StrMail", obj_variables_globales)
 				If .Cuenta = "" Then
-					Cl_FuncionesForms.MensajeCritico("El Usuario No Tiene Configurado Una Cuenta Para el Envio de Correo", obj_variables_globales)
-					Exit Sub
+					'Cl_FuncionesForms.MensajeCritico("El Usuario No Tiene Configurado Una Cuenta Para el Envio de Correo", obj_variables_globales)
+					Throw New ApplicationException("El Usuario No Tiene Configurado Una Cuenta Para el Envio de Correo")
+					'Exit Sub
 				End If
 				mail.enviar(CamposMail, False, True, EPCuenta, EPDeDir, EPDeNombre, EPPwd, EPSSL, EPHostEnvio, EPPuerto, EPCC, "0", True, obj_variables_globales)
 				MuestraResultadoMail(Envio, obj_variables_globales)
 			End With
 
 		Catch ex As Exception
-			Cl_Funciones.DesplegarError(ex, "", obj_variables_globales)
-
+			'Cl_Funciones.DesplegarError(ex, "", obj_variables_globales)
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 
 
@@ -6868,8 +6873,9 @@ Public Class Cl_FuncionesBD
 		Try
 			Return Cl_VariablesGlobales.RetornaSql(Strsql, True, obj_variables_globales)
 		Catch ex As Exception
-			Cl_Funciones.DesplegarError(ex, "", obj_variables_globales)
-			Return ""
+			'Cl_Funciones.DesplegarError(ex, "", obj_variables_globales)
+			'Return ""
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 
 	End Function
@@ -7290,8 +7296,9 @@ Public Class Cl_FuncionesBD
 		Try
 			Return Cl_VariablesGlobales.RetornaSql(Strsql, True, obj_variables_globales)
 		Catch ex As Exception
-			Cl_Funciones.DesplegarError(ex, "", obj_variables_globales)
-			Return ""
+			'Cl_Funciones.DesplegarError(ex, "", obj_variables_globales)
+			'Return ""
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 	End Function
 
@@ -7303,8 +7310,9 @@ Public Class Cl_FuncionesBD
 		Try
 			Return Cl_VariablesGlobales.RetornaSql(Strsql, True, obj_variables_globales)
 		Catch ex As Exception
-			Cl_Funciones.DesplegarError(ex, "", obj_variables_globales)
-			Return ""
+			'Cl_Funciones.DesplegarError(ex, "", obj_variables_globales)
+			'Return ""
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 
 	End Function
@@ -7345,8 +7353,9 @@ Public Class Cl_FuncionesBD
 		Try
 			Return Cl_VariablesGlobales.RetornaSql(Strsql, True, obj_variables_globales)
 		Catch ex As Exception
-			Cl_Funciones.DesplegarError(ex, "", obj_variables_globales)
-			Return ""
+			'Cl_Funciones.DesplegarError(ex, "", obj_variables_globales)
+			'Return ""
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 
 	End Function
@@ -7367,11 +7376,12 @@ Public Class Cl_FuncionesBD
 		Strsql += "from tblCorreosEnviados" & vbCrLf
 		Try
 			Return Cl_VariablesGlobales.RetornaSql(Strsql, True, obj_variables_globales) + 1
-		Catch ex As InvalidCastException
-			Return 1
+			'Catch ex As InvalidCastException
+			'	Return 1
 		Catch ex As Exception
-			Cl_Funciones.DesplegarError(ex, "", obj_variables_globales)
-			Return 0
+			'Cl_Funciones.DesplegarError(ex, "", obj_variables_globales)
+			'Return 0
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 
 	End Function
@@ -28464,16 +28474,12 @@ Public Class Cl_FuncionesBD
 			Dim CMD = New Cl_EjecutarSQL(1)
 
 			If Not IsNothing(obj_variables_globales) Then
-				CMD.CerrarConexionSQL()
+				CMD.CerrarConexionSQL(obj_variables_globales)
 				CMD = New Cl_EjecutarSQL(obj_variables_globales)
 				Dt = CMD.SelectSqlDataSet(Strsql, "TB1", True, obj_variables_globales).Tables("TB1")
 			Else
 				Dt = CMD.SelectSqlDataSet(Strsql, "TB1").Tables("TB1")
 			End If
-
-
-
-
 
 			If Dt.Rows.Count = 0 Then
 				Strsql = "Select  	*  " & vbCrLf
@@ -28490,7 +28496,8 @@ Public Class Cl_FuncionesBD
 			End If
 
 		Catch ex As Exception
-			Cl_Funciones.DesplegarError(ex)
+			'Cl_Funciones.DesplegarError(ex)
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 		Return Dt
 	End Function

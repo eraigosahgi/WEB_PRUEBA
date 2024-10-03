@@ -39,6 +39,7 @@ Public Class mail
 		Dim EmailEnvio As String = "notificaciones@hgi.com.co"
 		Dim UsuarioActual As String
 		Dim IdNitEmpresa As String
+
 		Dim IdAplicativo As String = Cl_VariablesGlobales.IdAplicativo
 
 		'Se agrega validacion para que envie los correos de HGI por la cuenta parametrizada
@@ -66,7 +67,8 @@ Public Class mail
 			Correo.From = New System.Net.Mail.MailAddress(PDeDir, PDeNombre)
 		Catch ex As Exception
 			If PMuestraMensaje = True And IdAplicativo <> 10 And IdAplicativo <> 11 Then
-				Cl_FuncionesForms.MensajeCritico("Cuenta Para envío de correo Inválida")
+				'Cl_FuncionesForms.MensajeCritico("Cuenta Para envío de correo Inválida")
+				Throw New ApplicationException("Cuenta Para envío de correo Inválida")
 			Else
 				GrabaEnvio(PCamposMail, "Cuenta Para envío de correo Inválida", Date.Now, "2", PCampania, "", obj_variables_globales)
 			End If
@@ -76,7 +78,8 @@ Public Class mail
 		Try
 			If IsNothing(PCamposMail.Cuenta) Then
 				If PMuestraMensaje = True Then
-					Cl_FuncionesForms.MensajeCritico("No existe cuenta de Destino")
+					'Cl_FuncionesForms.MensajeCritico("No existe cuenta de Destino")
+					Throw New ApplicationException("No existe cuenta de Destino")
 				Else
 					GrabaEnvio(PCamposMail, "No existe cuenta de Destino", Date.Now, "2", PCampania, "", obj_variables_globales)
 				End If
@@ -84,8 +87,6 @@ Public Class mail
 		Catch ex As Exception
 
 		End Try
-
-
 
 
 
@@ -188,10 +189,6 @@ Public Class mail
 
 		Else
 			Try
-
-
-
-
 				If InStr(PCC, "@") > 0 Then
 					Correo.Bcc.Add(PCC)
 				End If
@@ -226,7 +223,8 @@ Public Class mail
 					Cliente.Host = PHostEnvio
 				Catch ex As Exception
 					If PMuestraMensaje = True Then
-						Cl_FuncionesForms.MensajeCritico("Host Para envío de correo Inválido")
+						'Cl_FuncionesForms.MensajeCritico("Host Para envío de correo Inválido")
+						Throw New ApplicationException("Host Para envío de correo Inválido")
 					Else
 						GrabaEnvio(PCamposMail, "Host Para envío de correo Inválido", Date.Now, "2", PCampania, "", obj_variables_globales)
 					End If
@@ -252,9 +250,9 @@ Public Class mail
 				'Cliente.Credentials = New System.Net.NetworkCredential("jbedoya@hgi.com.co", "hgi1234")
 				Try
 					'Cl_Funciones.IniciarBarrarProgreso("Generando Correo a " & Correo.To.ToString, True, False)
-					If PMuestraMensaje Then
-						Cl_VariablesGlobales.BarraProgresoMensaje2 = "Generando Correo a " & Correo.To.ToString
-					End If
+					'If PMuestraMensaje Then
+					'	Cl_VariablesGlobales.BarraProgresoMensaje2 = "Generando Correo a " & Correo.To.ToString
+					'End If
 
 					Cliente.Send(Correo)
 					'Dim Env As String = "Envio"
@@ -269,7 +267,6 @@ Public Class mail
 					Fecha = CDate(Date.Now) & ":" & Date.Now.Second
 					GrabaEnvio(PCamposMail, ex.Message.ToString, Fecha, "3", PCampania, "", obj_variables_globales)
 					'Cl_Funciones.DesplegarError(ex)
-
 				Catch ex As Exception
 					Fecha = CDate(Date.Now) & ":" & Date.Now.Second
 					GrabaEnvio(PCamposMail, ex.Message.ToString, Fecha, "3", PCampania, "", obj_variables_globales)
@@ -280,8 +277,8 @@ Public Class mail
 				Fecha = CDate(Date.Now) & ":" & Date.Now.Second
 				GrabaEnvio(PCamposMail, ex.Message.ToString, Fecha, "3", PCampania, "", obj_variables_globales)
 				If PMensaje Then
-					Cl_Funciones.DesplegarError(ex)
-
+					'Cl_Funciones.DesplegarError(ex)
+					Throw New ApplicationException(ex.Message, ex.InnerException)
 				End If
 
 			End Try
@@ -324,15 +321,12 @@ Public Class mail
 			End If
 		Next
 
-		Dim Usuario As String
-		Dim IdAplicativo As Integer
+		Dim Usuario As String = Cl_VariablesGlobales.Usuario.Usuario
+		Dim IdAplicativo As Integer = Cl_VariablesGlobales.IdAplicativo
 
 		If Not IsNothing(obj_variables_globales) Then
 			Usuario = obj_variables_globales.Usuario.Usuario
 			IdAplicativo = obj_variables_globales.IdAplicativo
-		Else
-			Usuario = Cl_VariablesGlobales.Usuario.Usuario
-			IdAplicativo = Cl_VariablesGlobales.IdAplicativo
 		End If
 
 		StrSql = "Insert into TblCorreosEnviados(StrUsuario,DatFecha,IntEnvio,StrMail,StrAsunto,StrAdjunto,StrEstacion,IntAplicativo,StrResultado,StrTercero, StrIdServidor)" & vbCrLf
@@ -343,7 +337,7 @@ Public Class mail
 		StrSql += ",'" & PCamposMail.Cuenta & "'" & vbCrLf
 		StrSql += ",'" & PCamposMail.Asunto & "'" & vbCrLf
 		StrSql += ",'" & Left(Anexo, 2000) & "'" & vbCrLf
-		StrSql += ",'" & Cl_Funciones.GetNombreEquipo & "'" & vbCrLf
+		StrSql += ",'" & Cl_Funciones.GetNombreEquipo(obj_variables_globales) & "'" & vbCrLf
 		StrSql += "," & IdAplicativo
 		StrSql += ",'" & Left(PResultado, 200) & "'" & vbCrLf
 		StrSql += ",'" & PCamposMail.Tercero & "'" & vbCrLf
