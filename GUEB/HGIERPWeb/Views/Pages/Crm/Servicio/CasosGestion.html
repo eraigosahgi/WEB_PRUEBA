@@ -173,13 +173,11 @@
                                 <div class="dx-field">
                                     <div class="mb-3" id="CasosGestion_Detalle"></div>
                                 </div>
+								
 
-                                <!--<div class="dx-field">
-                                    <div class="dx-field-label">Enviar Mail</div>
-                                    <div class="dx-field-value">
-                                        <div id="CasosGestion_EnviarMail"></div>
-                                    </div>
-                                </div>-->
+								<div class="dx-field">
+									<div class="editor_personalizado" id="CasosGestion_EnviarMail"></div>
+								</div>
 
                             </div>
                         </div>
@@ -221,4 +219,24 @@
             <!--// Pestañas -->
         </div>
     </form>
+
+	<!--Modal Resultado Envío de Mensajes-->
+	<div id="ModalCasosCrm_ResumenEnvioMails" class="modal fade" aria-modal="true" style="padding-right: 17px;">
+		<div class="modal-dialog modal-lg">
+			<div class="modal-content">
+				<div class="modal-header bg-default-600" style="background-color:#293a50">
+					<h6 class="modal-title">Resultado Envío de Mensajes</h6>
+					<button type="button" id="cerrrarModal" class="close" onclick="cerrarModal('ModalCasosCrm_ResumenEnvioMails');">×</button>
+				</div>
+				<div class="modal-body">
+					<div id="GridModalCasosCrm_ResumenEnvioMails"></div>
+				</div>
+				<div class="modal-footer text-right">
+					<div id="btnCerrarCasosCrm_ResumenEnvioMails"></div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!--/Modal Resultado Envío de Mensajes-->
+
 </div>
