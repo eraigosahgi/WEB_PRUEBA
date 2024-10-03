@@ -519,36 +519,16 @@ namespace HGIWebApi.ApiControllers
 				Ctrl_Casos _ctrl = new Ctrl_Casos(auth);
 				Ctrl_CorreosEnviados ctrl_correos = new Ctrl_CorreosEnviados(auth);
 
-<<<<<<< .mine
 				Ctrl_Referencias _ctrlRef = new Ctrl_Referencias(auth);
-				var referencia_valida = _ctrlRef.TerceroReferenciaValida(Objeto.StrTercero, Objeto.StrReferencia);
+				//var referencia_valida = _ctrlRef.TerceroReferenciaValida(Objeto.StrTercero, Objeto.StrReferencia);
+				var referencia_valida = true;
+
 				//Ctrl_ProcesosAdmin _ctrl_admin = new Ctrl_ProcesosAdmin(auth);
 				//var referencia_valida = _ctrl_admin.TerceroReferenciaValida(Objeto.StrTercero, Objeto.StrReferencia, DateTime.Now);
 				if (!referencia_valida)
 				{
 					throw new ApplicationException("Tercero Referencia Invalido.");
 				}
-||||||| .r3446
-                Ctrl_Referencias _ctrlRef = new Ctrl_Referencias(auth);
-                var referencia_valida = _ctrlRef.TerceroReferenciaValida(Objeto.StrTercero, Objeto.StrReferencia);
-                //Ctrl_ProcesosAdmin _ctrl_admin = new Ctrl_ProcesosAdmin(auth);
-                //var referencia_valida = _ctrl_admin.TerceroReferenciaValida(Objeto.StrTercero, Objeto.StrReferencia, DateTime.Now);
-                if (!referencia_valida)
-                {
-                    throw new ApplicationException("Tercero Referencia Invalido.");
-                }
-=======
-                Ctrl_Referencias _ctrlRef = new Ctrl_Referencias(auth);
-                //var referencia_valida = _ctrlRef.TerceroReferenciaValida(Objeto.StrTercero, Objeto.StrReferencia);
-                var referencia_valida = true;
-
-                //Ctrl_ProcesosAdmin _ctrl_admin = new Ctrl_ProcesosAdmin(auth);
-                //var referencia_valida = _ctrl_admin.TerceroReferenciaValida(Objeto.StrTercero, Objeto.StrReferencia, DateTime.Now);
-                if (!referencia_valida)
-                {
-                    throw new ApplicationException("Tercero Referencia Invalido.");
-                }
->>>>>>> .r3453
 
 				string objeto = JsonConvert.SerializeObject(Objeto);
 
@@ -604,7 +584,7 @@ namespace HGIWebApi.ApiControllers
 					ctrl_procesos_crm.EnviarMailCasos(data.IntIdEvento, data.StrTercero, data.StrTipoEvento, data.IntNivel.Value, Convert.ToInt32(data.IntEstado), data.StrDescripcion, detalle.StrDetalle, data.StrSolucion, "4", detalle.StrUsuarioEmail, detalle.StrActividad, ref Cod_envio, correo_defecto);
 
 					if (Cod_envio > 0)
-					{						
+					{
 						List<TblCorreosEnviados> datos_envio = ctrl_correos.Consultar(Cod_envio);
 
 						Datos_Envio = datos_envio.Select(item => new
@@ -623,24 +603,6 @@ namespace HGIWebApi.ApiControllers
 							item.StrTercero,
 							item.StrUsuario
 						});
-
-						/*DatosCorreo = datos_envio.Select(item => new
-						{
-							item.DatFecha,
-							item.Id,
-							item.IdSeguridad,
-							item.IntAplicativo,
-							item.IntEnvio,
-							item.StrAdjunto,
-							item.StrAsunto,
-							item.StrEstacion,
-							item.StrIdServidor,
-							item.StrMail,
-							item.StrResultado,
-							item.StrTercero,
-							item.StrUsuario
-						}).ToList();*/
-
 					}
 				}
 
