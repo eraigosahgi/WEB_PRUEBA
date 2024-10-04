@@ -11218,14 +11218,15 @@ Public Class Cl_FuncionesBD
 				If VDocumentoAux <> 0 Then
 					TblDetallePagosInsertar(Strsql, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, obj_variables_globales)
 				Else
-					Cl_FuncionesForms.MensajeCritico("Validar documento referencia", obj_variables_globales)
+					'Cl_FuncionesForms.MensajeCritico("Validar documento referencia", obj_variables_globales)
+					Throw New ApplicationException("Validar documento referencia")
 				End If
 			End If
 
 
 
 		Catch ex As Exception
-			Throw ex
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 
 
