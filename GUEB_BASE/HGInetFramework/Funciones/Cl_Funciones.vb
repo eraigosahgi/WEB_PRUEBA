@@ -1178,22 +1178,15 @@ Public Class Cl_Funciones
 	Public Shared Sub TablaCampo(ByRef Ptabla As String, ByRef PArrclave() As String, ByRef Pdes As String, ByRef Pdes1 As String, ByRef PAncho As Integer, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing)
 		Dim PClave As String = ""
 		PAncho = 45
+
+		Dim PlanContable As String = Cl_VariablesGlobales.PlanContable
+		If Not IsNothing(obj_variables_globales) Then
+			PlanContable = obj_variables_globales.PlanContable
+		End If
+
 		Select Case LCase(Ptabla)
 			Case LCase("TblPlanContable")
-				Ptabla = Cl_VariablesGlobales.PlanContable
-				'Validacion Happgi				
-				If Not IsNothing(obj_variables_globales) Then
-					Ptabla = obj_variables_globales.PlanContable
-				End If
-				'Case LCase("QryConSaldos")
-				'    If Cl_VariablesGlobales.ModoActual1 = 1 Then
-				'        Ptabla = "QryConSaldosNIIF"
-				'    Else
-				'        Ptabla = "QryConSaldosPCGA"
-
-				'    End If
-
-
+				Ptabla = PlanContable
 		End Select
 
 

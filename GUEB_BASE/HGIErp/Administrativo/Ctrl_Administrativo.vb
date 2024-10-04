@@ -365,7 +365,7 @@ Public Class Ctrl_Administrativo
 			End If
 
 		Catch ex As Exception
-			Throw New ApplicationException(String.Format("Inconsistencia: {0}", ex.Message))
+			Throw New ApplicationException(String.Format("Inconsistencia: {0}", ex.Message), ex.InnerException)
 		End Try
 
 	End Sub

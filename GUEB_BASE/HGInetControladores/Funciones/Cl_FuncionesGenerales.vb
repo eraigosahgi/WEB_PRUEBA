@@ -2335,6 +2335,7 @@ Public Class Cl_FuncionesGenerales
 		Dim i As Integer = 0
 		Dim mensaje As String = ""
 		Dim CodigoError As List(Of String) = New List(Of String)
+
 		Dim AgnoActual As Integer = Cl_VariablesGlobales.AgnoActual
 		Dim PeriodoActual As Integer = Cl_VariablesGlobales.PeriodoActual
 		If Not IsNothing(obj_variables_globales) Then

@@ -691,8 +691,9 @@ Public Class Cl_EjecutarSQL
 			End If
 			Return True
 		Catch ex As Exception
-			Cl_Funciones.DesplegarError(ex)
-			Return False
+			'Cl_Funciones.DesplegarError(ex)
+			'Return False
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 	End Function
 
@@ -1088,10 +1089,11 @@ Public Class Cl_EjecutarSQL
 			CerrarConexionSQL()
 			Cursor.Current = Cursors.Default
 			If Pmensaje Then
-				Cl_Funciones.DesplegarError(ex)
-
+				'Cl_Funciones.DesplegarError(ex)
+				Throw New ApplicationException(ex.Message, ex.InnerException)
 			End If
-			Return ex.Message
+			'Return ex.Message
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 
 	End Function

@@ -407,7 +407,7 @@ Public Class Cl_FuncionesContables
 			Dim Lector As DataTable
 			Cmd = New Cl_EjecutarSQL(1)
 			If Not IsNothing(obj_variables_globales) Then
-				Cmd.CerrarConexionSQL()
+				Cmd.CerrarConexionSQL(obj_variables_globales)
 				Cmd = New Cl_EjecutarSQL(obj_variables_globales)
 			End If
 

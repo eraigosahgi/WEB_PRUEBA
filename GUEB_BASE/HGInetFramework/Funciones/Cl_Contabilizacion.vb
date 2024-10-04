@@ -229,8 +229,9 @@ Public Class Cl_Contabilizacion
 							ElseIf Proceso_Happgiweb = True Then
 								Mensaje_Happgiweb = a.Replace(vbCrLf, " ")
 							Else
-								Cl_Funciones.PararBarraProgreso()
-								Cl_FuncionesForms.MensajeCritico(a)
+								'Cl_Funciones.PararBarraProgreso()
+								'Cl_FuncionesForms.MensajeCritico(a)
+								Throw New ApplicationException(a)
 							End If
 						End If
 
@@ -266,25 +267,27 @@ Public Class Cl_Contabilizacion
 
 			Return True
 		Catch ex As ArgumentException
-			If Not IsNothing(Hapdetalle_proceso) Then
-				Hapdetalle_proceso.Item("Contabilizado") = 0
-				Hapdetalle_proceso.Item("Resultado") = ex
-			ElseIf Proceso_Happgiweb = True Then
-				Throw New ApplicationException(ex.Message)
-			Else
-				Cl_Funciones.DesplegarError(ex)
-			End If
+			'If Not IsNothing(Hapdetalle_proceso) Then
+			'	Hapdetalle_proceso.Item("Contabilizado") = 0
+			'	Hapdetalle_proceso.Item("Resultado") = ex
+			'ElseIf Proceso_Happgiweb = True Then
+			'	Throw New ApplicationException(ex.Message)
+			'Else
+			'	Cl_Funciones.DesplegarError(ex)
+			'End If
 			'Cl_Funciones.DesplegarError(ex)
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		Catch ex As Exception
-			If Not IsNothing(Hapdetalle_proceso) Then
-				Hapdetalle_proceso.Item("Contabilizado") = 0
-				Hapdetalle_proceso.Item("Resultado") = ex
-			ElseIf Proceso_Happgiweb = True Then
-				Throw New ApplicationException(ex.Message)
-			Else
-				Cl_Funciones.DesplegarError(ex)
-			End If
+			'If Not IsNothing(Hapdetalle_proceso) Then
+			'	Hapdetalle_proceso.Item("Contabilizado") = 0
+			'	Hapdetalle_proceso.Item("Resultado") = ex
+			'ElseIf Proceso_Happgiweb = True Then
+			'	Throw New ApplicationException(ex.Message)
+			'Else
+			'	Cl_Funciones.DesplegarError(ex)
+			'End If
 			'Cl_Funciones.DesplegarError(ex)
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 
 
@@ -3648,6 +3651,7 @@ Public Class Cl_Contabilizacion
 		msg = "Las Siguientes Cuentas no Pueden ingresarse a la contabilidad PCGA" & vbCrLf
 		msg += "La cuenta no existe o esta inactiva " & vbCrLf
 		msg += "Favor Revisar y Realizar las correcciones del caso" & vbCrLf
+
 		If IsNothing(Hapdetalle_proceso) And Proceso_Happgiweb = False Then
 			If Cl_FuncionesForms.MensajedeInconsistencia(strsql, msg, True, obj_variables_globales) = False Then
 				Exit Function
@@ -3686,6 +3690,7 @@ Public Class Cl_Contabilizacion
 		msg = "Las Siguientes Cuentas no Pueden ingresarse a la contabilidad NIIF" & vbCrLf
 		msg += "La cuenta no existe o esta inactiva " & vbCrLf
 		msg += "Favor Revisar y Realizar las correcciones del caso" & vbCrLf
+
 		If IsNothing(Hapdetalle_proceso) And Proceso_Happgiweb = False Then
 			If Cl_FuncionesForms.MensajedeInconsistencia(strsql, msg, True, obj_variables_globales) = False Then
 				Exit Function
@@ -5060,31 +5065,39 @@ Public Class Cl_Contabilizacion
 
 	End Sub
 
-	Public Shared Sub ProcesoHappgi_web(ByVal PDocumento As Long, ByVal Ptransaccion As String, ByVal objetoconexion As Object, ByRef msg_excepcion As String)
+	Public Shared Sub ProcesoHappgi_web(ByVal PDocumento As Long, ByVal Ptransaccion As String, ByVal objetoconexion As Object, ByRef msg_excepcion As String, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing)
 
 		Proceso_Happgiweb = True
 		Mensaje_Happgiweb = String.Empty
 		Dim respuesta As Boolean = False
 
-		Cl_VariablesGlobales.ServidorSQL = objetoconexion.BD_Servidor
-		Cl_VariablesGlobales.BaseDatosSql = objetoconexion.BD_Nombre
-		Cl_VariablesGlobales.ModoAut = 1
-		Cl_VariablesGlobales.UsrSql = objetoconexion.BD_Usuario
-		Cl_VariablesGlobales.PwdSql = objetoconexion.BD_Clave
-		Cl_VariablesGlobales.IdAplicativo = 23
-		Cl_VariablesGlobales.Usuario.Usuario = objetoconexion.App_Usuario
-		Cl_VariablesGlobales.AgnoActual = objetoconexion.App_Parametros.UsuarioAnyo
-		Cl_VariablesGlobales.PeriodoActual = objetoconexion.App_Parametros.UsuarioPeriodo
-		Cl_VariablesGlobales.EmpresaActual = objetoconexion.App_Parametros.UsuarioCodigoEmpresa
-		Cl_VariablesGlobales.FechaInicial = Cl_FuncionesBD.GetCalendarioAdmCampoDate(Cl_VariablesGlobales.AgnoActual, Cl_VariablesGlobales.PeriodoActual, "DatFechaInicial")
-		Cl_VariablesGlobales.FechaFinal = Cl_FuncionesBD.GetCalendarioAdmCampoDate(Cl_VariablesGlobales.AgnoActual, Cl_VariablesGlobales.PeriodoActual, "DatFechaFinal")
+		'Cl_VariablesGlobales.ServidorSQL = objetoconexion.BD_Servidor
+		'Cl_VariablesGlobales.BaseDatosSql = objetoconexion.BD_Nombre
+		'Cl_VariablesGlobales.ModoAut = 1
+		'Cl_VariablesGlobales.UsrSql = objetoconexion.BD_Usuario
+		'Cl_VariablesGlobales.PwdSql = objetoconexion.BD_Clave
+		'Cl_VariablesGlobales.IdAplicativo = 23
+		'Cl_VariablesGlobales.Usuario.Usuario = objetoconexion.App_Usuario
+		'Cl_VariablesGlobales.AgnoActual = objetoconexion.App_Parametros.UsuarioAnyo
+		'Cl_VariablesGlobales.PeriodoActual = objetoconexion.App_Parametros.UsuarioPeriodo
+		'Cl_VariablesGlobales.EmpresaActual = objetoconexion.App_Parametros.UsuarioCodigoEmpresa
+		'Cl_VariablesGlobales.FechaInicial = Cl_FuncionesBD.GetCalendarioAdmCampoDate(Cl_VariablesGlobales.AgnoActual, Cl_VariablesGlobales.PeriodoActual, "DatFechaInicial")
+		'Cl_VariablesGlobales.FechaFinal = Cl_FuncionesBD.GetCalendarioAdmCampoDate(Cl_VariablesGlobales.AgnoActual, Cl_VariablesGlobales.PeriodoActual, "DatFechaFinal")
 
 		Dim combotransaccion As HgiComboTabla = New HgiComboTabla
 		combotransaccion.TxtClave.Text = Ptransaccion
-		Dim Transaccion As DataTable = Cl_FuncionesBD.GetTabla("TblTransacciones", combotransaccion.TxtClave.Text)
+		Dim Transaccion As DataTable = Cl_FuncionesBD.GetTabla("TblTransacciones", combotransaccion.TxtClave.Text, 0, obj_variables_globales)
+
+		Dim AgnoActual As Integer = Cl_VariablesGlobales.AgnoActual
+		Dim PeriodoActual As Integer = Cl_VariablesGlobales.PeriodoActual
+
+		If Not IsNothing(obj_variables_globales) Then
+			AgnoActual = obj_variables_globales.AgnoActual
+			PeriodoActual = obj_variables_globales.PeriodoActual
+		End If
 
 		Try
-			Contabiliza(Cl_VariablesGlobales.AgnoActual, Cl_VariablesGlobales.PeriodoActual, combotransaccion, PDocumento, "0", Nothing, Nothing, Nothing, Nothing, 1, 1, 1, Now.Date, 1, 0, 0, 0, 0, Nothing, "0")
+			Contabiliza(AgnoActual, PeriodoActual, combotransaccion, PDocumento, "0", Nothing, Nothing, Nothing, Nothing, 1, 1, 1, Now.Date, 1, 0, 0, 0, 0, Nothing, "0", "0", "0", obj_variables_globales)
 			msg_excepcion = Mensaje_Happgiweb
 		Catch ex As Exception
 			Throw New ApplicationException(ex.Message)

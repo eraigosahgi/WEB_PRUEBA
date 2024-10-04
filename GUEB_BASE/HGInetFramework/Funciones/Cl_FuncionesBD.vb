@@ -3191,7 +3191,7 @@ Public Class Cl_FuncionesBD
 		Try
 			Return Cl_VariablesGlobales.RetornaSql(Strsql, True, obj_variables_globales)
 		Catch ex As Exception
-
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 	End Function
 	Public Shared Function GetConDocumentoCampoFecha(ByVal PComprobante As String, ByVal PDocumento As Long, ByVal PCampo As String, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing) As Date
@@ -28251,14 +28251,13 @@ Public Class Cl_FuncionesBD
 		Dim AgnoActual As Integer = Cl_VariablesGlobales.AgnoActual
 		Dim PeriodoActual As Integer = Cl_VariablesGlobales.PeriodoActual
 		Dim MesActual As Integer = Cl_VariablesGlobales.MesActual
+
 		If Not IsNothing(obj_variables_globales) Then
 			EmpresaActual = obj_variables_globales.EmpresaActual
 			AgnoActual = obj_variables_globales.AgnoActual
 			PeriodoActual = obj_variables_globales.PeriodoActual
 			MesActual = obj_variables_globales.MesActual
 		End If
-
-
 
 		Select Case PTabla
 			Case "TblDocumentos", "TblFacturaE"
