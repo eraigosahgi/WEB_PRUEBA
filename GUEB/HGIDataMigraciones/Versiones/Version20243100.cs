@@ -387,6 +387,20 @@ namespace HGIDataMigraciones
 				ADD CONSTRAINT PK_TblReportesAplicacion PRIMARY KEY (IdSeguridad);
 
 
+				/*Se elimina permiso de maestros en contable web, para independizar la opción*/
+				ALTER TABLE TblOpcXPerfil DISABLE TRIGGER ALL
+				DELETE FROM TblOpcXPerfil WHERE Opcion = '2450010'
+				ALTER TABLE TblOpcXPerfil ENABLE TRIGGER ALL
+
+				ALTER TABLE TblOpcXUsuario DISABLE TRIGGER ALL
+				DELETE FROM TblOpcXUsuario WHERE Opcion = '2450010'
+				ALTER TABLE TblOpcXPerfil ENABLE TRIGGER ALL
+
+				ALTER TABLE Tblopciones DISABLE TRIGGER ALL
+				DELETE FROM Tblopciones WHERE IdOpcion = '2450010'
+				ALTER TABLE Tblopciones ENABLE TRIGGER ALL
+
+
 				/*Se Inahiblitan todos los trigger de la tabla*/
 				ALTER TABLE Tblopciones DISABLE TRIGGER ALL;"
 

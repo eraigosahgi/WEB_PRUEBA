@@ -54,8 +54,6 @@ namespace HGIDataMigraciones
 			}
 		}
 
-
-
 		/// <summary>
 		/// ASIGNA UN PERMISO AL PERFIL 01 (ADMINISTRADOR)
 		/// </summary>

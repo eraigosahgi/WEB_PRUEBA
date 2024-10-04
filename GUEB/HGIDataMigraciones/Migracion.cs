@@ -523,17 +523,24 @@ namespace HGIDataMigraciones
 			}
 
 			//Version 2024.3 Rev5 (20243105)
-			/*if (Version < 20243105)
+			if (Version < 20243105)
 			{
 				string sql = Version20243100.GetScript_20243105();
 				EjcutarMigracion(empresa_identificacion, sql, "20243105", conexion_sql, Version);
-			}*/
+			}
 
 			//Version 2024.3 Rev6 (20243106)
 			/*if (Version < 20243106)
 			{
 				string sql = Version20243100.GetScript_20243106(auth);
 				EjcutarMigracion(empresa_identificacion, sql, "20243106", conexion_sql, Version);
+
+				//Insertar todas las opciones por perfil (activa las del perfil administrador) Contabilidad y CRM
+				ProcesosGenerales.PermisosXPerfilAdmin(auth, 24, "01", true);
+				ProcesosGenerales.PermisosXPerfilAdmin(auth, 27, "01", true);
+
+				//Insertar todas las opciones por usuario
+				ProcesosGenerales.PermisosXUsuarioMasivo(auth);
 			}*/
 		}
 

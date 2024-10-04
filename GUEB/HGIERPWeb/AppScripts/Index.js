@@ -859,7 +859,7 @@ app.controller("indexController", function ($http, $scope, $routeParams, $compil
 
 				//REPORTES CONTABLES
 			case "CONRMaestros":
-				$routeParams.reporte = 2450010;
+				$routeParams.reporte = 2450001;
 				PageInfo = { templateUrl: "../Pages/General/Reportes/Reportes.html", tituloPagina: "Reportes", rutaPagina: "Reportes" };
 				break;
 			case "CONRContables":
@@ -961,11 +961,14 @@ app.controller("indexController", function ($http, $scope, $routeParams, $compil
 				break;
 
 				//REPORTES CRM
+			case "CRMRMaestros":
+				$routeParams.reporte = 2750001;
+				PageInfo = { templateUrl: "../Pages/General/Reportes/Reportes.html", tituloPagina: "Reportes", rutaPagina: "Reportes" };
+				break;
 			case "CRMRServicios":
 				$routeParams.reporte = 2750011;
 				PageInfo = { templateUrl: "../Pages/General/Reportes/Reportes.html", tituloPagina: "Reportes", rutaPagina: "Reportes" };
 				break;
-
 			case "CRMRGestionComercial":
 				$routeParams.reporte = 2750012;
 				PageInfo = { templateUrl: "../Pages/General/Reportes/Reportes.html", tituloPagina: "Reportes", rutaPagina: "Reportes" };

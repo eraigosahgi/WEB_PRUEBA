@@ -2132,13 +2132,15 @@ namespace HGIDataMigraciones
 				//Reportes
 				script += GestionPermisoBD(24, "24500", "Reportes", "Reportes", "Ppal", -1, "", "24", 0, 0, "icon-primitive-dot");
 
-				script += GestionPermisoBD(24, "245001", "Generales", "Reportes", "Ppal", -1, "", "24500", 0, 0, "icon-primitive-dot");
-				script += GestionPermisoBD(24, "2450010", "Maestros", "Reportes", "Ppal", -1, "", "245001", 0, 0, "icon-primitive-dot", "CONRMaestros");
+				script += GestionPermisoBD(24, "245000", "Maestros", "Reportes", "Ppal", -1, "", "24500", 0, 0, "icon-primitive-dot");
+				script += GestionPermisoBD(24, "2450001", "Maestros", "Reportes", "Ppal", -1, "", "245000", 0, 0, "icon-primitive-dot", "CONRMaestros");
+
+				script += GestionPermisoBD(24, "245001", "Generales", "Reportes", "Ppal", -1, "", "24500", 0, 0, "icon-primitive-dot");				
 				script += GestionPermisoBD(24, "2450011", "Contables", "Reportes", "Ppal", -1, "", "245001", 0, 0, "icon-file-presentation", "CONRContables");
 				script += GestionPermisoBD(24, "2450012", "Administrativos", "Reportes", "Ppal", -1, "", "245001", 0, 0, "icon-file-presentation", "CONRAdministrativos");
 				script += GestionPermisoBD(24, "2450013", "Tributarios", "Reportes", "Ppal", -1, "", "245001", 0, 0, "icon-stats-growth", "CONRTributarios");
 
-				script += GestionPermisoBD(24, "245002", "Seguridad", "Reportes", "Ppal", -1, "", "24500", 0, 0, "icon-primitive-dot");
+				script += GestionPermisoBD(24, "245002", "Sistema", "Reportes", "Ppal", -1, "", "24500", 0, 0, "icon-primitive-dot");
 				script += GestionPermisoBD(24, "2450021", "Seguridad", "Reportes", "Ppal", -1, "", "245002", 0, 0, "icon-hammer-wrench", "CONRSeguridad");
 
 				return script;
@@ -2775,6 +2777,10 @@ namespace HGIDataMigraciones
 
 				//Reportes
 				script += GestionPermisoBD(27, "27500", "Reportes", "Reportes", "Ppal", 1, "", "27", 0, 0, "icon-primitive-dot");
+
+				script += GestionPermisoBD(27, "275000", "Maestros", "Reportes", "Ppal", 1, "", "27500", 0, 0, "icon-primitive-dot");
+				script += GestionPermisoBD(27, "2750001", "Maestros", "Reportes", "Ppal", 1, "", "275000", 0, 0, "icon-primitive-dot", "CRMRMaestros");
+
 				script += GestionPermisoBD(27, "275001", "Gestion", "Gestion", "Ppal", 1, "", "27500", 0, 0, "icon-primitive-dot");
 				script += GestionPermisoBD(27, "2750011", "Servicios", "Servicios", "Ppal", 1, "", "275001", 0, 0, "icon-primitive-dot", "CRMRServicios");
 				script += GestionPermisoBD(27, "2750012", "Gestión Comercial", "GestionComercial", "Ppal", 1, "", "275001", 0, 0, "icon-primitive-dot", "CRMRGestionComercial");
