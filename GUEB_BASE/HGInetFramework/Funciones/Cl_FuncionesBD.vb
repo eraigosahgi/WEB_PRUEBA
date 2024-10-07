@@ -986,8 +986,9 @@ Public Class Cl_FuncionesBD
 		Try
 			Return Cl_VariablesGlobales.RetornaSql(Strsql, True, obj_variables_globales)
 		Catch ex As Exception
-			Cl_Funciones.DesplegarError(ex, "", obj_variables_globales)
-			Return 0
+			'Cl_Funciones.DesplegarError(ex, "", obj_variables_globales)
+			'Return 0
+			Throw New ApplicationException(ex.Message,ex.InnerException)
 		End Try
 
 	End Function
@@ -1098,11 +1099,11 @@ Public Class Cl_FuncionesBD
 		Try
 			Return Cl_VariablesGlobales.RetornaSql(Strsql, True, obj_variables_globales)
 		Catch ex As Exception
-
-			If IdAplicativo <> 6 Then
-				Cl_Funciones.DesplegarError(ex)
-			End If
-			Return 0
+			'If IdAplicativo <> 6 Then
+			'	Cl_Funciones.DesplegarError(ex)
+			'End If
+			'Return 0
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 
 
@@ -1550,7 +1551,8 @@ Public Class Cl_FuncionesBD
 		Try
 			Return Cl_VariablesGlobales.RetornaSql(Strsql, True, obj_variables_globales)
 		Catch ex As Exception
-			Return 0
+			'Return 0
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 	End Function
 
@@ -10876,7 +10878,7 @@ Public Class Cl_FuncionesBD
 
 			Dim Cmd As New Cl_EjecutarSQL(1)
 			If Not IsNothing(obj_variables_globales) Then
-				Cmd.CerrarConexionSQL()
+				Cmd.CerrarConexionSQL(obj_variables_globales)
 				Cmd = New Cl_EjecutarSQL(obj_variables_globales)
 			End If
 
@@ -10898,7 +10900,7 @@ Public Class Cl_FuncionesBD
 					PStrSql1 = "SELECT  " & EmpresaActual & " , '" & PDocumentoG.IntTransaccion & "' , " & PDocumentoG.IntDocumento & vbCrLf
 					PStrSql1 += ", " & Cuota & ", '" & DateTime.Now & "'," & ValorAPagar & "," & ValorAPagar & ", 0, 0 " & vbCrLf
 
-					InsertaCuotasDocumento(PStrSql1)
+					InsertaCuotasDocumento(PStrSql1, obj_variables_globales)
 					VAlorAcumuladoPagado = VAlorAcumuladoPagado + ValorAPagar
 				Else
 					Exit Sub
@@ -10910,7 +10912,8 @@ Public Class Cl_FuncionesBD
 				ModificarDocumentosCuota(PDocumentoG.IntTransaccion, PDocumentoG.IntDocumento, PValor - VAlorAcumuladoPagado, 0, obj_variables_globales)
 			End If
 		Catch ex As Exception
-			Cl_FuncionesForms.MensajeCritico(ex.Message)
+			'Cl_FuncionesForms.MensajeCritico(ex.Message)
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 
 

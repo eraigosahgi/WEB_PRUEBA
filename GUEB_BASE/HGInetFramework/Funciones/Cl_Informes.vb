@@ -3131,7 +3131,7 @@ Public Class Cl_Informes
 				Catch ex As Exception
 				End Try
 				Reporte.CreateDocument()
-				DesplegarFormato(Reporte, destino, Mostrardialogo, Ndoc, False, PTransaccion, Nothing, Formato)
+				DesplegarFormato(Reporte, destino, Mostrardialogo, Ndoc, False, PTransaccion, obj_variables_globales, Formato)
 			Else
 				'Cl_FuncionesForms.MensajeAdvertencia("El Documento no tiene datos")
 				Throw New ApplicationException("El Documento no tiene datos")

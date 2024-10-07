@@ -867,18 +867,18 @@ Public Class Cl_PagosElectronicos
 		Try
 			Origen = POrigen
 			Dim VPlano As StreamWriter = Nothing
-			Cl_Funciones.IniciarBarrarProgreso("Enviando Correos Electrónicos", True, False)
+			'Cl_Funciones.IniciarBarrarProgreso("Enviando Correos Electrónicos", True, False)
 
 
 			Call Cl_PagosElectronicos.DetallePlano(True, PBanco, PFechaElab, PFechaApl, PBytFormato, PbolMatricula, VPlano, obj_variables_globales, Envio)
 
 			'Cl_FuncionesForms.MensajeSatisfactorio("proceso Finalizado")
-			Cl_Funciones.PararBarraProgreso()
+			'Cl_Funciones.PararBarraProgreso()
 
 		Catch ex As Exception
-			Cl_Funciones.PararBarraProgreso()
-			Cl_Funciones.DesplegarError(ex)
-
+			'Cl_Funciones.PararBarraProgreso()
+			'Cl_Funciones.DesplegarError(ex)
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 
 	End Sub
@@ -1188,7 +1188,7 @@ Public Class Cl_PagosElectronicos
 		If ValidarConsignacion(obj_variables_globales) = False Then
 			Try
 				'Cierra el archivo si tiene empleados sin numero de cuenta.
-				PPlano.Close()
+				'PPlano.Close()
 			Catch ex As Exception
 
 			End Try
@@ -1261,7 +1261,7 @@ Public Class Cl_PagosElectronicos
 			'Cl_Funciones.IniciarBarrarProgreso("Generando ...", True, False)
 
 			If Not IsNothing(obj_variables_globales) Then
-				cmd.CerrarConexionSQL()
+				cmd.CerrarConexionSQL(obj_variables_globales)
 				cmd = New Cl_EjecutarSQL(obj_variables_globales)
 				LECTOR = New DataTable
 				LECTOR = cmd.SelectSqlDataSet(Strsql, "TB1", True, obj_variables_globales).Tables("TB1")
@@ -1377,8 +1377,8 @@ Public Class Cl_PagosElectronicos
 
 										EPPuerto = Dt.Rows(0)("IntPuertoEnvio")
 									Else
-										Cl_FuncionesForms.MensajeCritico("No Existe ninguna cuenta de correo configurada para el envió")
-
+										'Cl_FuncionesForms.MensajeCritico("No Existe ninguna cuenta de correo configurada para el envió")
+										Throw New ApplicationException("No Existe ninguna cuenta de correo configurada para el envió")
 									End If
 
 									Dim NombreEmpresa As String = Cl_FuncionesBD.GetEmpresaCampoString("StrEmpresa", obj_variables_globales)
@@ -1471,7 +1471,8 @@ Public Class Cl_PagosElectronicos
 
 										EPPuerto = Dt.Rows(0)("IntPuertoEnvio")
 									Else
-										Cl_FuncionesForms.MensajeCritico("No Existe ninguna cuenta de correo configurada para el envió")
+										'Cl_FuncionesForms.MensajeCritico("No Existe ninguna cuenta de correo configurada para el envió")
+										Throw New ApplicationException("No Existe ninguna cuenta de correo configurada para el envió")
 
 									End If
 									.Envio = Envio
@@ -1560,14 +1561,15 @@ Public Class Cl_PagosElectronicos
 	Private Shared Function ValidarConsignacion(Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing) As Boolean
 		Dim Msg As String
 
-
-
 		ValidarConsignacion = True
 		If Cl_FuncionesBD.GetConsignacionCuentasNulas(Origen, obj_variables_globales) > 0 Then
 			Msg = "Existen Cuentas No Validas Para Realizar la Consignacion" & vbCrLf
 			Msg += " Favor Revisar y Repetir el Proceso"
-			Cl_Funciones.PararBarraProgreso()
-			Cl_FuncionesForms.MensajeCritico(Msg)
+			'Cl_Funciones.PararBarraProgreso()
+			'Cl_FuncionesForms.MensajeCritico(Msg)
+
+			Throw New ApplicationException(Msg)
+
 			ValidarConsignacion = False
 		End If
 	End Function

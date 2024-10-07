@@ -621,8 +621,6 @@ Public Class Cl_EjecutarSQL
 		End If
 
 
-
-
 		Try
 			If Me.objconexionSQL.State.Equals(ConnectionState.Closed) Then
 				objconexionSQL.Open()
@@ -638,27 +636,28 @@ Public Class Cl_EjecutarSQL
 			Return True
 
 		Catch ex As Exception
-			If IdAplicativo < 23 Then
-				Cl_Funciones.PararBarraProgreso()
-			End If
-			If BaseDatosSql <> "" And PMensaje Then
-				Try
-					If IdAplicativo < 23 Then
-						Cl_Funciones.DesplegarErrorConexion(objconexionSQL.ConnectionString, ex.Message)
-					Else
-						Throw New ApplicationException(String.Format("{0} - {1}", objconexionSQL.ConnectionString, ex.Message))
-					End If
+			'If IdAplicativo < 23 Then
+			'	Cl_Funciones.PararBarraProgreso()
+			'End If
+			'If BaseDatosSql <> "" And PMensaje Then
+			'	Try
+			'		If IdAplicativo < 23 Then
+			'			Cl_Funciones.DesplegarErrorConexion(objconexionSQL.ConnectionString, ex.Message)
+			'		Else
+			'			Throw New ApplicationException(String.Format("{0} - {1}", objconexionSQL.ConnectionString, ex.Message))
+			'		End If
 
-				Catch ex1 As Exception
-					If IdAplicativo < 23 Then
-						Return False
-					Else
-						Throw New ApplicationException(String.Format("{0} - {1}", objconexionSQL.ConnectionString, ex.Message))
-					End If
-				End Try
+			'	Catch ex1 As Exception
+			'		If IdAplicativo < 23 Then
+			'			Return False
+			'		Else
+			'			Throw New ApplicationException(String.Format("{0} - {1}", objconexionSQL.ConnectionString, ex.Message))
+			'		End If
+			'	End Try
 
-			End If
-			Return False
+			'End If
+			'Return False
+			Throw New ApplicationException(String.Format("{0} - {1}", objconexionSQL.ConnectionString, ex.Message), ex.InnerException)
 		End Try
 	End Function
 
@@ -1473,12 +1472,13 @@ Public Class Cl_EjecutarSQL
 			commandoSQL.CommandType = CommandType.Text
 			da = New SqlDataAdapter(commandoSQL)
 			da.Fill(ds, ntabla)
-			CerrarConexionSQL()
+			CerrarConexionSQL(obj_variables_globales)
 			Return ds
 		Catch ex As Exception
-			Cl_Funciones.DesplegarError(ex)
-			CerrarConexionSQL()
-			Return ds
+			'Cl_Funciones.DesplegarError(ex)
+			CerrarConexionSQL(obj_variables_globales)
+			'Return ds
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 	End Function
 
