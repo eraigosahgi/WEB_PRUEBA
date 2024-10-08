@@ -1297,7 +1297,7 @@ Public Class Cl_VariablesGlobales
 		Dim cmd As New Cl_EjecutarSQL
 		Dim IdAplicativo As Integer = Cl_VariablesGlobales.IdAplicativo
 		If Not IsNothing(obj_variables_globales) Then
-			cmd.CerrarConexionSQL()
+			cmd.CerrarConexionSQL(obj_variables_globales)
 			cmd = New Cl_EjecutarSQL(obj_variables_globales)
 			IdAplicativo = obj_variables_globales.IdAplicativo
 		End If

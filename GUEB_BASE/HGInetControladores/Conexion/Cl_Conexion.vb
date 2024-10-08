@@ -101,7 +101,7 @@ Public Class Cl_Conexion
 		resultado.ModoAut = modo_autenticacion_sql
 		resultado.MesActual = Cl_FuncionesBD.GetCalendarioNomCampoInteger(agno, periodo, "IntMes", resultado)
 
-		Cl_VariablesGlobales.MostrarBarraEstado = False
+		'Cl_VariablesGlobales.MostrarBarraEstado = False
 		resultado.MostrarBarraEstado = False
 
 

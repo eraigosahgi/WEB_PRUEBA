@@ -3506,7 +3506,7 @@ Public Class Cl_Funciones
 			Eq = System.Environment.MachineName
 		Catch ex As Exception
 			Eq = ""
-			Cl_Funciones.DesplegarError(ex, "", obj_variables_globales)
+			'Cl_Funciones.DesplegarError(ex, "", obj_variables_globales)
 		End Try
 		Return Eq
 	End Function
@@ -4084,9 +4084,9 @@ Public Class Cl_Funciones
 				TipoDeletraFuenteInf = New System.Drawing.Font(Fuente, TamFuente)
 			End If
 		Catch ex As Exception
-			Cl_Funciones.DesplegarError(ex)
+			'Cl_Funciones.DesplegarError(ex)
 			TipoDeletraFuenteInf = Nothing
-
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 
 		End Try
 	End Function

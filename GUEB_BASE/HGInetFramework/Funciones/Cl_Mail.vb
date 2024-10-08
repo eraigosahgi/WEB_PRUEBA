@@ -178,8 +178,9 @@ Public Class mail
 
 			Catch ex As Exception
 				If PMuestraMensaje Then
-					Cl_Funciones.DesplegarError(ex)
+					'Cl_Funciones.DesplegarError(ex)
 					GrabaEnvio(PCamposMail, ex.Message.ToString, Date.Now, "3", PCampania, "", obj_variables_globales)
+					Throw New ApplicationException(ex.Message, ex.InnerException)
 				Else
 					GrabaEnvio(PCamposMail, ex.Message.ToString, Date.Now, "3", PCampania, "", obj_variables_globales)
 				End If

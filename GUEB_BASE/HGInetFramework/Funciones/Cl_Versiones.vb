@@ -4035,7 +4035,7 @@ Public Class Cl_Versiones
 		Try
 
 			'parametros Año
-			obj_variables_globales.ValorUVT = Cl_FuncionesBD.GetAnoCampoDouble(AgnoActual, "IntUVT")
+			obj_variables_globales.ValorUVT = Cl_FuncionesBD.GetAnoCampoDouble(AgnoActual, "IntUVT", obj_variables_globales)
 
 
 			'obtiene la información de la transacción
@@ -4081,9 +4081,11 @@ Public Class Cl_Versiones
 			obj_variables_globales.Label2Doc = Empresa.Rows(0)("Intlabel2Doc")
 			obj_variables_globales.Label3Doc = Empresa.Rows(0)("Intlabel3Doc")
 			obj_variables_globales.ModoGral = Empresa.Rows(0)("IntModoGral")
+
 			If obj_variables_globales.ModoGral <> 2 Then
 				obj_variables_globales.ModoActual = obj_variables_globales.ModoGral
 			End If
+
 			obj_variables_globales.InformacionXEmpresa = Empresa.Rows(0)("IntInformacionXempresa")
 			obj_variables_globales.BolUbicacion = Empresa.Rows(0)("IntUbicacionLote")
 			obj_variables_globales.BolFactor = Empresa.Rows(0)("IntFactorLote")
@@ -4109,6 +4111,7 @@ Public Class Cl_Versiones
 			obj_variables_globales.IncluyeDescuentoEnCosto = Empresa.Rows(0)("intincluyedescuentoencosto")
 			obj_variables_globales.IntFormaCosteo = Empresa.Rows(0)("IntFormaCosteo")
 			obj_variables_globales.IntCostoxLote = Empresa.Rows(0)("IntCostoLote")
+
 			If Empresa.Rows(0)("IntCostoSaldoNegativo") = True Then
 				obj_variables_globales.IntCostoSaldoNegativo = 1
 			End If
@@ -4121,11 +4124,13 @@ Public Class Cl_Versiones
 			obj_variables_globales.FechaActualDoc = Empresa.Rows(0)("IntFechaActualDoc")
 			obj_variables_globales.DocControlUbicacion = Empresa.Rows(0)("IntDocControlUbicacion")
 			obj_variables_globales.CasoAuto = Empresa.Rows(0)("IntCasoAuto")
+
 			Try
 				obj_variables_globales.TransaccionTactil = Empresa.Rows(0)("TblTrTactilDef")
 			Catch ex As Exception
 				obj_variables_globales.TransaccionTactil = 0
 			End Try
+
 			Try
 				obj_variables_globales.CajaPos = Empresa.Rows(0)("TblCajaDef")
 			Catch ex As Exception
@@ -4140,6 +4145,7 @@ Public Class Cl_Versiones
 			obj_variables_globales.ValidaCupo = Empresa.Rows(0)("intControlCupoCartera")
 			obj_variables_globales.CupoDependencia = Empresa.Rows(0)("IntCupoXDependencia")
 			obj_variables_globales.PedidosEnCartera = Empresa.Rows(0)("IntPedidosEnCupoCartera")
+
 			Try
 				obj_variables_globales.BloqueoDiasXDependencia = Empresa.Rows(0)("IntDiasXDependencia")
 			Catch ex As Exception
@@ -4197,6 +4203,7 @@ Public Class Cl_Versiones
 			' Contabilidad
 			obj_variables_globales.FormatoValorC = Empresa.Rows(0)("StrFormatoValorContable")
 			obj_variables_globales.MaestrosXEmpresa = Empresa.Rows(0)("IntMaestrosXempresa")
+
 			Try
 				obj_variables_globales.Pasavalorcero = Empresa.Rows(0)("IntPasavalorcero")
 			Catch ex As Exception
@@ -4507,7 +4514,8 @@ Public Class Cl_Versiones
 			'CamposMail
 
 		Catch ex As Exception
-			Cl_Funciones.DesplegarError(ex)
+			'Cl_Funciones.DesplegarError(ex)
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 	End Sub
 

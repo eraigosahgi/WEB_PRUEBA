@@ -988,7 +988,7 @@ Public Class Cl_FuncionesBD
 		Catch ex As Exception
 			'Cl_Funciones.DesplegarError(ex, "", obj_variables_globales)
 			'Return 0
-			Throw New ApplicationException(ex.Message,ex.InnerException)
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 
 	End Function
@@ -1256,8 +1256,9 @@ Public Class Cl_FuncionesBD
 		Try
 			Return Cl_VariablesGlobales.RetornaSql(Strsql, True, obj_variables_globales)
 		Catch ex As Exception
-			Cl_Funciones.DesplegarError(ex, "", obj_variables_globales)
-			Return 0
+			'Cl_Funciones.DesplegarError(ex, "", obj_variables_globales)
+			'Return 0
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 
 
@@ -2381,8 +2382,9 @@ Public Class Cl_FuncionesBD
 		Try
 			Return Cl_VariablesGlobales.RetornaSql(Strsql, True, obj_variables_globales)
 		Catch ex As Exception
-			Cl_Funciones.DesplegarError(ex, "", obj_variables_globales)
-			Return 0
+			'Cl_Funciones.DesplegarError(ex, "", obj_variables_globales)
+			'Return 0
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 
 
@@ -4748,8 +4750,9 @@ Public Class Cl_FuncionesBD
 		Dim CorreoTercero(0) As Boolean
 		Dim CuentaTercero(0) As String
 		Dim cmd As New Cl_EjecutarSQL(1)
+
 		If Not IsNothing(obj_variables_globales) Then
-			cmd.CerrarConexionSQL()
+			cmd.CerrarConexionSQL(obj_variables_globales)
 			cmd = New Cl_EjecutarSQL(obj_variables_globales)
 		End If
 
@@ -4766,6 +4769,7 @@ Public Class Cl_FuncionesBD
 		Dim EPHostEnvio As String = ""
 		Dim EPCC As String = ""
 		Dim EPPuerto As Integer
+
 		Dim UsuarioA As String = Cl_VariablesGlobales.Usuario.Usuario
 		If Not IsNothing(obj_variables_globales) Then
 			UsuarioA = obj_variables_globales.Usuario.Usuario
@@ -4804,21 +4808,25 @@ Public Class Cl_FuncionesBD
 						EnviaMail(j) = LECTOR.Rows(j)("EnviaMail")
 						EnviaAlerta(j) = LECTOR.Rows(j)("EnviaAlerta")
 						EnviaTercero(j) = LECTOR.Rows(j)("EnviaTercero")
+
 						If EnviaTercero(j) Then
 							StrSql = "SELECT StrMail as Mail" & vbCrLf
 							StrSql += ",IntMail as CorreoTercero" & vbCrLf
 							StrSql += "FROM TblTerceros " & vbCrLf
 							StrSql += "Where StrIdTercero = '" & PStrTercero & "'" & vbCrLf
-							cmd = New Cl_EjecutarSQL(1)
+
+							'cmd = New Cl_EjecutarSQL(1)
 							If Not IsNothing(obj_variables_globales) Then
-								cmd.CerrarConexionSQL()
+								cmd.CerrarConexionSQL(obj_variables_globales)
 								cmd = New Cl_EjecutarSQL(obj_variables_globales)
 							End If
+
 							LECTOR1 = New DataTable
 							LECTOR1 = cmd.SelectSqlDataSet(StrSql, "TB1", True, obj_variables_globales).Tables("TB1")
 							ReDim CuentaTercero(LECTOR1.Rows.Count - 1)
 							ReDim CorreoTercero(LECTOR1.Rows.Count - 1)
 							i = 0
+
 							For i = 0 To LECTOR1.Rows.Count - 1
 								CuentaTercero(i) = LECTOR1.Rows(i)("Mail")
 								CorreoTercero(i) = LECTOR1.Rows(i)("CorreoTercero")
@@ -4835,13 +4843,16 @@ Public Class Cl_FuncionesBD
 						StrSql += ",IntMail as CorreoTercero" & vbCrLf
 						StrSql += "FROM TblTerceros " & vbCrLf
 						StrSql += "Where StrIdTercero = '" & PStrTercero & "'" & vbCrLf
-						cmd = New Cl_EjecutarSQL(1)
+
+						'cmd = New Cl_EjecutarSQL(1)
 						If Not IsNothing(obj_variables_globales) Then
-							cmd.CerrarConexionSQL()
+							cmd.CerrarConexionSQL(obj_variables_globales)
 							cmd = New Cl_EjecutarSQL(obj_variables_globales)
 						End If
+
 						LECTOR1 = New DataTable
 						LECTOR1 = cmd.SelectSqlDataSet(StrSql, "TB1", True, obj_variables_globales).Tables("TB1")
+
 						ReDim CuentaTercero(LECTOR1.Rows.Count - 1)
 						ReDim CorreoTercero(LECTOR1.Rows.Count - 1)
 						ReDim Usuario(LECTOR1.Rows.Count - 1)
@@ -4892,11 +4903,12 @@ Public Class Cl_FuncionesBD
 							mail.enviar(CamposMail, False, True, EPCuenta, EPDeDir, EPDeNombre, EPPwd, EPSSL, EPHostEnvio, EPPuerto, EPCC, "0", True, obj_variables_globales)
 						End If
 						If EnviaAlerta(j) Then
-							If Cl_FuncionesBD.GetTransaccionCampoByte(Transaccion, "IntEditAlertaCasos", obj_variables_globales) = 1 Then
-								If EditaDetalle = True Then
-									.Asunto = InputBox("Por favor ingrese el mensaje que mostrará este caso.", "Detalle de la Alerta", "CASO " & PintCaso)
-								End If
-							End If
+							'COMENTADO POR ATAMAYO
+							'If Cl_FuncionesBD.GetTransaccionCampoByte(Transaccion, "IntEditAlertaCasos", obj_variables_globales) = 1 Then
+							'	If EditaDetalle = True Then
+							'		.Asunto = InputBox("Por favor ingrese el mensaje que mostrará este caso.", "Detalle de la Alerta", "CASO " & PintCaso)
+							'	End If
+							'End If
 							Cl_FuncionesBD.CreaCita1(Usuario(j), PStrTercero, "0", "0", 0, CamposMail.Asunto, 0, Date.Now, Date.Now, 0, 1, 1, "0", 1, "0", "0", obj_variables_globales)
 						End If
 						If EnviaTercero(j) Then
@@ -4910,8 +4922,8 @@ Public Class Cl_FuncionesBD
 				End With
 
 			Catch ex As Exception
-				Cl_Funciones.DesplegarError(ex, "", obj_variables_globales)
-
+				'Cl_Funciones.DesplegarError(ex, "", obj_variables_globales)
+				Throw New ApplicationException(ex.Message, ex.InnerException)
 			End Try
 		End If
 
@@ -6203,10 +6215,6 @@ Public Class Cl_FuncionesBD
 
 		End Try
 		Return Consecutivo + 1
-
-
-
-
 	End Function
 
 
@@ -6745,7 +6753,7 @@ Public Class Cl_FuncionesBD
 		Strsql = "select " & Pcampo & vbCrLf
 		Strsql += "From tblSucursales" & vbCrLf
 		Strsql += "where stridSucursal = '" & PSucursal & "'" & vbCrLf
-		Strsql += " and intempresa = " & Cl_VariablesGlobales.EmpresaActual & vbCrLf
+		Strsql += " and intempresa = " & EmpresaActual & vbCrLf
 		Try
 			Return Cl_VariablesGlobales.RetornaSql(Strsql, True, obj_variables_globales)
 		Catch ex As Exception
@@ -7136,8 +7144,9 @@ Public Class Cl_FuncionesBD
 		Try
 			Return Cl_VariablesGlobales.RetornaSql(Strsql, True, obj_variables_globales)
 		Catch ex As Exception
-			Cl_Funciones.DesplegarError(ex, "", obj_variables_globales)
-			Return 0
+			'Cl_Funciones.DesplegarError(ex, "", obj_variables_globales)
+			'Return 0
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 
 	End Function
@@ -7252,19 +7261,16 @@ Public Class Cl_FuncionesBD
 
 
 		ValidarEstado(PTabla, ValorDeF, StrMsg, Valida, obj_variables_globales)
+
 		If Valida = False Then
 			StrMsg += "" & vbCrLf
 			StrMsg += "Validar Campo Por defecto" & vbCrLf
-			Cl_FuncionesForms.MensajeCritico(StrMsg, obj_variables_globales)
 			ValorDeF = ""
-
+			'Cl_FuncionesForms.MensajeCritico(StrMsg, obj_variables_globales)
+			Throw New ApplicationException(StrMsg)
 		End If
 
-
-
 		Return ValorDeF
-
-
 	End Function
 	Public Shared Function GetClaseCampoString(ByVal PCodigo As String, ByVal PCampo As String, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing) As String
 		Dim Strsql As String
@@ -25342,7 +25348,8 @@ Public Class Cl_FuncionesBD
 				IntCasoOrigen = PCaso
 			End If
 		Catch ex As Exception
-			Cl_FuncionesForms.MensajeCritico(ex.Message, obj_variables_globales)
+			'Cl_FuncionesForms.MensajeCritico(ex.Message, obj_variables_globales)
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 
 		If PvalidaCaso = 1 Then
@@ -25378,10 +25385,13 @@ Public Class Cl_FuncionesBD
 			StrSql += ",'" & PSolucion & "'" & vbCrLf
 			StrSql += ",'" & PFechaProy & "'" & vbCrLf
 			StrSql += "," & IntCasoOrigen & vbCrLf
-			Cl_Funciones.EjecutaInstruccion(StrSql, 1)
+
+			Cl_Funciones.EjecutaInstruccion(StrSql, 1, obj_variables_globales)
+
 			Cl_FuncionesBD.GeneraAlertaCaso(IntCaso, PTercero, PTipoEvento, 1, 1, PMemObservacion, "", "", "4", PEnvioEmail, PTransaccion, True, obj_variables_globales)
 		Catch ex As Exception
-			Cl_FuncionesForms.MensajeCritico(ex.Message)
+			'Cl_FuncionesForms.MensajeCritico(ex.Message)
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 	End Sub
 	''' <summary>
