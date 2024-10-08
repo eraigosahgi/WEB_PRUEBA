@@ -319,7 +319,11 @@ namespace HGIWebApi.ApiControllers
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
                 Ctrl_Terceros _objeto = new Ctrl_Terceros(auth);
 
-                string obs_tercero = _objeto.ConsultarObservaciones(id_tercero);
+                string obs_tercero = "";
+                if (id_tercero != null)
+                {
+                    obs_tercero = _objeto.ConsultarObservaciones(id_tercero);
+                }
 
                 //Respuesta exitosa
                 return Request.CreateResponse(HttpStatusCode.OK, obs_tercero);
