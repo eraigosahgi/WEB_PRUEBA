@@ -35,7 +35,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                 }
                 return item;
             });
-
+            
             $("#" + reporteKey + "_Lista_Plantillas").dxLookup({
                 placeholder: "Seleccione un reporte",
                 dataSource: new DevExpress.data.DataSource({
@@ -45,7 +45,11 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                     }),
                     group: {
                         selector: 'groupName',
-                    }
+                    },
+                    sort: { // Ordenar por 'groupName' en orden descendente
+                        selector: 'groupName',
+                        desc: true // `true` para descendente, `false` para ascendente
+                    },
                 }),
                 dropDownOptions: {
                     hideOnOutsideClick: true,
@@ -272,10 +276,14 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                     },
                     success: function (datos) {
 
-                        datos.sort((a, b) => b.Codigo - a.Codigo);
+                        datos = datos.sort((a, b) => b.Codigo - a.Codigo);
 
-                        variablesDinamicas['txt_hgi_Fecha_Desde_Reporte_' + reporteKey] = new Date('01-01-' + datos[0].Codigo).toDateString();
-                        variablesDinamicas['txt_hgi_Fecha_Hasta_Reporte_' + reporteKey] = new Date('01-01-' + datos[0].Codigo).toDateString();
+                        let year = datos[0].Codigo;
+                        let dateStr = `${year}-01-02T00:00:00Z`;
+                        let date = new Date(dateStr).toDateString();
+
+                        variablesDinamicas['txt_hgi_Fecha_Desde_Reporte_' + reporteKey] = date;
+                        variablesDinamicas['txt_hgi_Fecha_Hasta_Reporte_' + reporteKey] = date;
 
                         $("#" + reporteKey + "_AnioDesde").dxLookup({
                             dropDownOptions: {
@@ -290,7 +298,11 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                                 if (data.value == "" || data.value == null) {
                                     variablesDinamicas['txt_hgi_Fecha_Desde_Reporte_' + reporteKey] = null;
                                 } else {
-                                    variablesDinamicas['txt_hgi_Fecha_Desde_Reporte_' + reporteKey] = new Date('01-01-' + data.value).toDateString();
+                                    let year = data.value;
+                                    let dateStr = `${year}-01-02T00:00:00Z`;
+                                    let date = new Date(dateStr).toDateString();
+
+                                    variablesDinamicas['txt_hgi_Fecha_Desde_Reporte_' + reporteKey] = date;
                                 }
                             }
                         });
@@ -308,7 +320,11 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                                 if (data.value == "" || data.value == null) {
                                     variablesDinamicas['txt_hgi_Fecha_Hasta_Reporte_' + reporteKey] = null;
                                 } else {
-                                    variablesDinamicas['txt_hgi_Fecha_Hasta_Reporte_' + reporteKey] = new Date('01-01-' + data.value).toDateString();
+                                    let year = data.value;
+                                    let dateStr = `${year}-01-02T00:00:00Z`;
+                                    let date = new Date(dateStr).toDateString();
+
+                                    variablesDinamicas['txt_hgi_Fecha_Desde_Reporte_' + reporteKey] = date;
                                 }
                             }
                         });
@@ -499,7 +515,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
             scrolling: {
                 scrollByContent: true,
                 scrollByThumb: true,
-                showScrollbar: "always", 
+                showScrollbar: "always",
                 preloadEnabled: false,
                 renderAsync: false,
                 useNative: false,
@@ -1433,7 +1449,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                     scrolling: {
                         scrollByContent: true,
                         scrollByThumb: true,
-                        showScrollbar: "always", 
+                        showScrollbar: "always",
                         preloadEnabled: false,
                         renderAsync: false,
                         useNative: false,
