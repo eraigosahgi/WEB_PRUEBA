@@ -829,7 +829,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
     });
 
     // Teléfono
-    $("#txtTercero_Telefono").dxNumberBox({
+    $("#txtTercero_Telefono").dxTextBox({
         label: "Teléfono",
         tabIndex: codpermiso_Terceros + 13,
         name: "controltxtTercero_Telefono",
@@ -849,7 +849,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
     });
 
     // Fax
-    $("#txtTercero_Fax").dxNumberBox({
+    $("#txtTercero_Fax").dxTextBox({
         label: "Fax",
         tabIndex: codpermiso_Terceros + 14,
         min: 0,
@@ -3342,11 +3342,11 @@ app.controller('GestionTercerosController', function GestionTercerosController($
         $("#txtTercero_TipoTercero").dxLookup({ value: data.IntTipoTercero.toString(), disabled: solo_ver });
         $("#txtTercero_Dv").dxTextBox({ value: data.IntDv });
         $("#txtTercero_Direccion").dxTextBox({ value: data.StrDireccion, disabled: solo_ver });
-        $("#txtTercero_Telefono").dxNumberBox({ value: data.StrTelefono, disabled: solo_ver });
+        $("#txtTercero_Telefono").dxTextBox({ value: data.StrTelefono, disabled: solo_ver });
         $("#txtTercero_Celular").dxNumberBox({ value: data.StrCelular, disabled: solo_ver });
         $("#txtTercero_FechaIng").dxDateBox({ value: data.DatFechaIngreso, disabled: solo_ver });
         $("#txtTercero_Tipo_Persona").dxLookup({ value: data.IntTipoPersona.toString(), disabled: solo_ver });
-        $("#txtTercero_Fax").dxNumberBox({ value: data.StrFax, disabled: solo_ver });
+        $("#txtTercero_Fax").dxTextBox({ value: data.StrFax, disabled: solo_ver });
         $("#txtTercero_Web").dxTextBox({ value: data.StrWeb, disabled: solo_ver });
         $("#txtTercero_Ciudad").dxLookup({ value: data.StrCiudad, disabled: solo_ver });
         $("#txtTercero_Email").dxTextBox({ value: data.StrMail, disabled: solo_ver });
@@ -3427,11 +3427,11 @@ app.controller('GestionTercerosController', function GestionTercerosController($
         $("#txtTercero_Tipo_Id").dxLookup({ value: Valores_Defecto.StrTerTipoIdDef, disabled: false });
         $("#txtTercero_TipoTercero").dxLookup({ value: Valores_Defecto.TblTiposDef, disabled: false });
         $("#txtTercero_Dv").dxTextBox({ value: "" });
-        $("#txtTercero_Telefono").dxNumberBox({ value: Valores_Defecto.StrTerTelefonoDef, disabled: false });
+        $("#txtTercero_Telefono").dxTextBox({ value: Valores_Defecto.StrTerTelefonoDef, disabled: false });
         $("#txtTercero_Celular").dxNumberBox({ value: "", disabled: false });
         $("#txtTercero_FechaIng").dxDateBox({ value: now, disabled: false });
         $("#txtTercero_Tipo_Persona").dxLookup({ value: "1", disabled: false });
-        $("#txtTercero_Fax").dxNumberBox({ value: "", disabled: false });
+        $("#txtTercero_Fax").dxTextBox({ value: "", disabled: false });
         $("#txtTercero_Web").dxTextBox({ value: "", disabled: false });
         $("#txtTercero_Ciudad").dxLookup({ value: Valores_Defecto.TblCiudadesDef, disabled: false });
         $("#txtTercero_Email").dxTextBox({ value: "", disabled: false });
@@ -3543,7 +3543,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 
         if (Valores_Defecto.IntTerTelefonoDef) {
             // Teléfono
-            $("#txtTercero_Telefono").dxNumberBox({
+            $("#txtTercero_Telefono").dxTextBox({
                 tabIndex: codpermiso_Terceros + 13,
                 name: "controltxtTercero_Telefono",
                 min: 0,
@@ -3564,7 +3564,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
             });
         } else {
             // Teléfono
-            $("#txtTercero_Telefono").dxNumberBox({
+            $("#txtTercero_Telefono").dxTextBox({
                 tabIndex: codpermiso_Terceros + 13,
                 name: "controltxtTercero_Telefono",
                 min: 0,
