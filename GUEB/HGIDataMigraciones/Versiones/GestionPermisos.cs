@@ -2898,6 +2898,10 @@ namespace HGIDataMigraciones
 				script += GestionPermisoBD(28, "2810632", "Parámetros", "HuParametros", "Ppal", 3, "Parámetros Generales del Sistema", "281063", 1, 0, "icon-hammer-wrench", "ParametrosGenerales");
 
 				script += GestionPermisoBD(28, "28500", "Reportes", "Reportes", "Ppal", 3, "", "28", 0, 1, "icon-primitive-dot");
+
+				script += GestionPermisoBD(28, "285000", "Maestros", "Reportes", "Ppal", 3, "", "28500", 0, 0, "icon-primitive-dot");
+				script += GestionPermisoBD(28, "2850001", "Maestros", "Reportes", "Ppal", 3, "", "285000", 0, 0, "icon-primitive-dot", "WMSRMaestros");
+
 				script += GestionPermisoBD(28, "285002", "Movimientos", "Reportes", "Ppal", 3, "", "28500", 0, 1, "icon-primitive-dot");
 				script += GestionPermisoBD(28, "2850021", "Pedidos", "Reportes", "Ppal", 3, "", "285002", 0, 1, "icon-primitive-dot", "WMSRPedidos");
 

@@ -368,6 +368,16 @@ namespace HGIDataMigraciones
 			string sql = @"
 				/**************************************** VERSIÓN 2024.3 Rev6 ****************************************/
 
+				/********** CASO 781322 Nuevo Campo - TblTransacciones CAMBIO REPLICADO DE REV5 **********/
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'StrCodPrestadorSalud' AND TABLE_NAME = 'TblTransacciones')
+				BEGIN
+					ALTER TABLE TblTransacciones
+					ADD StrCodPrestadorSalud varchar(50) NULL;
+				END
+
+
 				/********** Nuevo Campo - TblReportesAplicacion **********/
 				IF not exists
 				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
@@ -388,16 +398,20 @@ namespace HGIDataMigraciones
 
 
 				/*Se elimina permiso de maestros en contable web, para independizar la opción*/
+				/*se eliminan opciones de CRM de Admin Web*/
 				ALTER TABLE TblOpcXPerfil DISABLE TRIGGER ALL
 				DELETE FROM TblOpcXPerfil WHERE Opcion = '2450010'
+				DELETE FROM TblOpcXPerfil WHERE Opcion LIKE '23107%'
 				ALTER TABLE TblOpcXPerfil ENABLE TRIGGER ALL
 
 				ALTER TABLE TblOpcXUsuario DISABLE TRIGGER ALL
 				DELETE FROM TblOpcXUsuario WHERE Opcion = '2450010'
-				ALTER TABLE TblOpcXPerfil ENABLE TRIGGER ALL
+				DELETE FROM TblOpcXUsuario WHERE Opcion LIKE '23107%'
+				ALTER TABLE TblOpcXUsuario ENABLE TRIGGER ALL
 
 				ALTER TABLE Tblopciones DISABLE TRIGGER ALL
 				DELETE FROM Tblopciones WHERE IdOpcion = '2450010'
+				DELETE FROM Tblopciones WHERE IdOpcion LIKE' 23107%'
 				ALTER TABLE Tblopciones ENABLE TRIGGER ALL
 
 

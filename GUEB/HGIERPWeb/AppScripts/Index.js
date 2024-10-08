@@ -975,6 +975,10 @@ app.controller("indexController", function ($http, $scope, $routeParams, $compil
 				break;
 
 				//REPORTES WMS
+			case "WMSRMaestros":
+				$routeParams.reporte = 2850001;
+				PageInfo = { templateUrl: "../Pages/General/Reportes/Reportes.html", tituloPagina: "Reportes", rutaPagina: "Reportes" };
+				break;
 			case "WMSRPedidos":
 				$routeParams.reporte = 2850021;
 				PageInfo = { templateUrl: "../Pages/General/Reportes/Reportes.html", tituloPagina: "Reportes", rutaPagina: "Reportes" };
