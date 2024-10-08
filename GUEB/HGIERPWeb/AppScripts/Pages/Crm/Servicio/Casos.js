@@ -2078,7 +2078,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
 });
 
 // Controlador de gestión de casos
-app.controller('GestionCasosController', function GestionCasosController($scope, $rootScope, $location, SrvListaGenerica, SrvCasos, SrvEstados, SrvEmpresas, SrvReferencias, SrvDetalleEventos, SrvPrioridadesEventos, SrvGestionDocumentos) {
+app.controller('GestionCasosController', function GestionCasosController($scope, $rootScope, $location, SrvListaGenerica, SrvCasos, SrvEstados, SrvEmpresas, SrvReferencias, SrvDetalleEventos, SrvPrioridadesEventos, SrvGestionDocumentos, SrvTerceros) {
 
 	var Valores_Defecto = JSON.parse(sessionStorage.getItem("Valores_Defecto"));
 	var NitEmpresa = JSON.parse(sessionStorage.getItem("NitEmpresa"));
@@ -2410,8 +2410,15 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
 		searchEnabled: true,
 		acceptCustomValue: true,
 		onValueChanged: function (e) {
-			CasosGestion_Sintoma.focus();
-			$("#CasosGestion_Solicito").dxTextBox({ value: e.value });
+		    CasosGestion_Sintoma.focus();
+
+		    // Obtener tercero
+		    SrvTerceros.ObtenerIdentificacion(Datos_Eventos_StrTercero).then(function (resp) {
+		        // Obtener teléfono del tercero
+		        let telTercero = resp[0].StrTelefono;
+                $("#CasosGestion_Solicito").dxTextBox({ value: e.value, hint: telTercero });
+		    });
+
 			apertura_select = true;
 		},
 		onKeyDown: function (e) {
