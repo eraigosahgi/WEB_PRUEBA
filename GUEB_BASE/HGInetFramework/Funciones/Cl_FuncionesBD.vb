@@ -7374,7 +7374,7 @@ Public Class Cl_FuncionesBD
 	End Function
 	Public Shared Function GetCorreoEnvio(Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing) As Integer
 		Dim Strsql As String
-		Strsql = "select Max(intEnvio)" & vbCrLf
+		Strsql = "SELECT COALESCE(MAX(intEnvio), 0) AS MaxEnvio" & vbCrLf
 		Strsql += "from tblCorreosEnviados" & vbCrLf
 		Try
 			Return Cl_VariablesGlobales.RetornaSql(Strsql, True, obj_variables_globales) + 1
