@@ -7481,7 +7481,7 @@ var data_cartera_OrigenInteres = [
 
 var data_cartera_ManejoInteres = [
     { ID: 0, Descripcion: "Ninguno" },
-    { ID: 1, Descripcion: "Producto" },
+    //{ ID: 1, Descripcion: "Producto" },
     { ID: 2, Descripcion: "Documento" },
     { ID: 3, Descripcion: "Cuota Fija" },
     { ID: 4, Descripcion: "Cuota Variable" },

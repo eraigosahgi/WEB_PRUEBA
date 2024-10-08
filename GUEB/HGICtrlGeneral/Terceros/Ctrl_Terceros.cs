@@ -120,13 +120,28 @@ namespace HGICtrlGeneral.Terceros
 			return datos;
 		}
 
+        /// <summary>
+        /// Obtiene todos los datos
+        /// </summary>
+        /// <returns>objetos</returns>
+        public string ConsultarObservaciones(string tercero)
+        {
+            context.Configuration.LazyLoadingEnabled = false;
 
-		#region Consulta Control Generico
-		/// <summary>
-		/// Obtiene todos los datos
-		/// </summary>
-		/// <returns>objetos</returns>
-		public object ConsultarControlGenerico()
+            var datos = (from item in context.TblTerceros
+                         where item.StrIdTercero == tercero
+                         select item).FirstOrDefault();
+
+            return datos.StrOtrosDatos;
+        }
+
+
+        #region Consulta Control Generico
+        /// <summary>
+        /// Obtiene todos los datos
+        /// </summary>
+        /// <returns>objetos</returns>
+        public object ConsultarControlGenerico()
 		{
 			context.Configuration.LazyLoadingEnabled = false;
 

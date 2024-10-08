@@ -45,6 +45,16 @@
         });
     }
 
+    //Obtener Observaciones
+    this.ObtenerObservacion = function (id_tercero) {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Terceros/ConsultarObservaciones?id_tercero=' + id_tercero).then(function (response) {
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
+
     // Servicios de los Grids en el tab Movimiento
 
     //Obtener Movimientos

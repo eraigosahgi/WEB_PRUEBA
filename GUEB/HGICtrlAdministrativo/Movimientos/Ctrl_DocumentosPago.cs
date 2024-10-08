@@ -239,10 +239,32 @@ namespace HGICtrlAdministrativo.Movimientos
 			}
 
 		}
-		#endregion Consultar
 
-		#region Actualizar
-		public TblDocumentosPago Actualizar(TblDocumentosPago objeto)
+
+        /// <summary>
+        /// Obtiene la suma de los pagos
+        /// </summary>
+        /// <param name="codigo_transaccion">Transacción</param>
+        /// <param name="documento">Documento</param>
+        /// <returns></returns>
+        public decimal ConsultarTotalDetallePagoDocumentoPos(string codigo_transaccion, int documento)
+        {
+
+            var datos = (from doc in context.TblDocumentosPago
+                         join fp in context.TblFormasdePago on doc.IntForPago equals fp.IntIdFormaPago
+                         where doc.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                            && doc.IntTransaccion == codigo_transaccion
+                            && doc.IntDocumento == documento
+                            && fp.IntFpGrupo != 5 // Condición para excluir crédito si es necesario
+                         select doc.IntValor).DefaultIfEmpty(0).Sum();
+
+            return datos;
+
+        }
+        #endregion Consultar
+
+        #region Actualizar
+        public TblDocumentosPago Actualizar(TblDocumentosPago objeto)
 		{
 
 			TblDocumentosPago objeto_bd = null;

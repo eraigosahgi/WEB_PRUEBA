@@ -556,6 +556,8 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                 documento.IntNeto,
                 documento.IdSeguridad,
                 documento.StrObservaciones,
+                documento.intPorIntereses,
+                documento.IntIntereses,
                 documento.StrMoneda,
                 documento.IntConceptoNotasDian,
                 documento.StrConceptoDocAdicional,

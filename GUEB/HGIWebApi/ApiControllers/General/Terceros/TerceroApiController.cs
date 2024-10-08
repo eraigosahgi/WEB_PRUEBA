@@ -306,11 +306,36 @@ namespace HGIWebApi.ApiControllers
 
 		}
 
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Terceros/ConsultarObservaciones")]
+        public HttpResponseMessage ConsultarObservaciones(string id_tercero, bool valida_permiso = false)
+        {
+            try
+            {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
 
-		// Consultas de los Grids en el tab Movimiento
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+                Ctrl_Terceros _objeto = new Ctrl_Terceros(auth);
 
-		#region ConsultarTabMovimientos
-		[JwtAuthentication]
+                string obs_tercero = _objeto.ConsultarObservaciones(id_tercero);
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, obs_tercero);
+
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
+
+        // Consultas de los Grids en el tab Movimiento
+
+        #region ConsultarTabMovimientos
+        [JwtAuthentication]
 		[HttpGet]
 		[Route("api/Terceros/ConsultarMovimientos")]
 		public HttpResponseMessage ConsultarMovimientos(string id_tercero, bool valida_permiso = true)

@@ -241,6 +241,52 @@ namespace HGICtrlAdministrativo
             return datos;
         }
 
+
+        public decimal GetDocumentoValorCuotas(string transaccion, int documento, Byte tipo)
+        {
+
+            switch (tipo)
+            {
+                case 0:
+                    // Caso 0: Sumar los valores
+                    return (from cuotas in context.TblDocumentosCuotas
+                            where cuotas.IntTransaccion == transaccion
+                               && cuotas.IntDocumento == documento
+                               && cuotas.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                            select (decimal?)cuotas.IntValor).Sum() ?? 0;
+
+
+                case 1:
+                    // Caso 1: Contar las cuotas
+                    return (from cuotas in context.TblDocumentosCuotas
+                            where cuotas.IntTransaccion == transaccion
+                               && cuotas.IntDocumento == documento
+                               && cuotas.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                            select cuotas.IntCuota).Count();
+                default:
+                    return 0;
+            }
+        }
+
+        public DateTime GetDocumentoCuotasCampoDate(string transaccion, int documento)
+        {
+            try
+            {
+
+                var resultado = (from cuotas in context.TblDocumentosCuotas
+                        where cuotas.IntTransaccion == transaccion
+                           && cuotas.IntDocumento == documento
+                           && cuotas.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                        select cuotas.DatVencimiento).FirstOrDefault();
+
+                return resultado ?? DateTime.Parse("1900-01-01");
+            }
+            catch (Exception)
+            {
+                return DateTime.Parse("1900-01-01");
+            }
+        }
+
         #endregion
 
     }

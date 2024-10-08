@@ -641,6 +641,7 @@ namespace HGICtrlAdministrativo.Movimientos
                     objeto_bd.DatFecha3 = objeto.DatFecha3;
                     objeto_bd.DatFecha4 = objeto.DatFecha4;
                     objeto_bd.StrObservaciones = objeto.StrObservaciones;
+                    objeto_bd.intPorIntereses = objeto.intPorIntereses;
                     objeto_bd.IntVrImpuesto1 = objeto.IntVrImpuesto1;
                     objeto_bd.StrReferencia1 = objeto.StrReferencia1;
                     objeto_bd.IntBodega = objeto.IntBodega;
@@ -828,7 +829,7 @@ namespace HGICtrlAdministrativo.Movimientos
                         documento.IntIva = decimal.Round(detalles.Sum(v => v.IntValorIva), decimales_totales, MidpointRounding.AwayFromZero);
                     }
                     documento.IntVrImpuesto1 = decimal.Round(detalles.Sum(v => v.IntVrImpuesto1), decimales_totales, MidpointRounding.AwayFromZero) + decimal.Round(detalles.Sum(v => v.IntVrImpuesto2), decimales_totales, MidpointRounding.AwayFromZero);
-                    documento.IntTotal = documento.IntSubtotal + documento.IntIva + documento.IntVrImpuesto1;
+                    documento.IntTotal = documento.IntSubtotal + documento.IntIva + documento.IntVrImpuesto1 + documento.IntIntereses;
                     documento.IntTotal = decimal.Round(documento.IntTotal, decimales_cartera, MidpointRounding.AwayFromZero);
                 }
 
@@ -921,97 +922,326 @@ namespace HGICtrlAdministrativo.Movimientos
                 }
 
                 //Proceso para calcular cuotas
-                if (transaccion.IntPuntoVenta == 0 && transaccion.IntManCuotas == 1)
+                if (transaccion.IntPuntoVenta == 0 && transaccion.IntDefaultCartera == 1)
                 {
-                    if ((transaccion.IntCxC == 1 && empresa.IntCalculaCartera == 1) || (transaccion.IntCxP == 1 && empresa.IntFormaCarteraCXP == 1))
+                    //if ((transaccion.IntCxC == 1 && empresa.IntCalculaCartera == 1) || (transaccion.IntCxP == 1 && empresa.IntFormaCarteraCXP == 1))
+                    //{
+
+                    DateTime MdatFecha;
+                    DateTime MdatVencimiento;
+                    decimal MintValDoc;
+                    decimal MintValCuota;
+                    decimal MintValCapital;
+                    decimal MintValInteres;
+                    decimal MintValSaldo;
+                    decimal IntTasaInteres;
+                    int MintCuotas;
+                    decimal MintPorcentaje;
+                    int IntIntervaloCuotas;
+                    int intManejaInteres;
+                    int intOrigenTasa;
+                    decimal IntTasaDoc;
+                    decimal ValorPago;
+                    decimal SaldoCartera = 0;
+
+
+                    intManejaInteres = transaccion.IntManInteres;
+                    intOrigenTasa = transaccion.IntCapPorIntereses;
+                    IntTasaDoc = documento.intPorIntereses;
+                    MdatVencimiento = documento.DatVencimiento;
+                    MdatFecha = MdatVencimiento;
+
+                    Ctrl_DocumentosPago _ctrl_pagos = new Ctrl_DocumentosPago(autenticacion);
+                    Ctrl_DocumentosCuotas _ctrl_cuotas = new Ctrl_DocumentosCuotas(autenticacion);
+
+
+                    //se valida si la cartera esta al neto o al total
+                    if (transaccion.IntSoloNeto == 1)
                     {
-                        var fechaInicial = documento.DatVencimiento;
-                        var cantidadCuotas = documento.IntCuotas;
-                        decimal valor_total = documento.IntTotal;
-                        decimal valor_entero = Math.Floor(valor_total);
-                        decimal valor_decimal = valor_total - valor_entero;
+                        //se  obtiene el valor del documento restando los intereses que se pudieran haber calculado
+                        MintValDoc = documento.IntNeto - documento.IntIntereses;
 
-                        Ctrl_DocumentosCuotas _ctrl_cuotas = new Ctrl_DocumentosCuotas(autenticacion);
-
-                        _ctrl_cuotas.EliminarAll(documento.IntTransaccion, documento.IntDocumento);
-
-                        switch (documento.IntIntervaloCuotas)
+                        //se valida si se maneja cuotas y cartera esta activo
+                        if (transaccion.IntManCuotas == 1 && documento.IntCartera == 1)
                         {
-                            case 0:
+                            //se obtiene el valor del pago en el caso que tenga forma de pago
+                            ValorPago = _ctrl_pagos.ConsultarTotalDetallePagoDocumentoPos(objeto.IntTransaccion, objeto.IntDocumento);
 
-                                decimal valor = 0;
+                            //se obtiene el valor real para realizar las cuotas
+                            MintValDoc = MintValDoc - ValorPago;
 
-                                for (int i = 0; i < cantidadCuotas; i++)
+                            //si el valor es negativo  se deja en cero ya que indica que en el pos tenia cambio
+                            if (MintValDoc < 0)
+                            {
+                                MintValDoc = 0;
+                            }
+                        }
+                    }
+                    else
+                    {
+                        //se  obtiene el valor del documento restando los intereses que se pudieran haber calculado
+                        MintValDoc = documento.IntTotal - documento.IntIntereses;
+
+                        //se valida si se maneja cuotas y cartera esta activo
+                        if (transaccion.IntManCuotas == 1 && documento.IntCartera == 1)
+                        {
+                            //se obtiene el valor del pago en el caso que tenga forma de pago
+                            ValorPago = _ctrl_pagos.ConsultarTotalDetallePagoDocumentoPos(objeto.IntTransaccion, objeto.IntDocumento);
+
+                            //se obtiene el valor real para realizar las cuotas
+                            MintValDoc = MintValDoc - ValorPago;
+                        }
+                    }
+
+                    MintCuotas = documento.IntCuotas;
+
+                    if (MintCuotas == 0)
+                    {
+                        MintCuotas = 1;
+                    }
+
+                    var valorCuotasDoc = _ctrl_cuotas.GetDocumentoValorCuotas(objeto.IntTransaccion, objeto.IntDocumento, 0);
+                    var numCuotas = _ctrl_cuotas.GetDocumentoValorCuotas(objeto.IntTransaccion, objeto.IntDocumento, 1);
+                    var valorCampoDate = _ctrl_cuotas.GetDocumentoCuotasCampoDate(objeto.IntTransaccion, objeto.IntDocumento);
+
+                    if (valorCuotasDoc == MintValDoc && numCuotas == MintCuotas && valorCampoDate == MdatFecha)
+                    {
+                        //return;  SE COMENTA PARA VALIDAR SI ESTO ES NECESARIO
+                    }
+
+                    _ctrl_cuotas.EliminarAll(documento.IntTransaccion, documento.IntDocumento);
+
+                    if (transaccion.IntRevCartera == 1)
+                    {
+                        Ctrl_DocPagos _ctrl_docpagos = new Ctrl_DocPagos(autenticacion);
+                        _ctrl_docpagos.ElimniarPago(documento.IntTransaccion, documento.IntDocumento);
+                    }
+
+                    if (transaccion.IntRevCartera == 1)
+                    {
+                        try
+                        {
+                            HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
+                            ObjVariablesGlobales obj_variables_globales = new ObjVariablesGlobales();
+                            obj_variables_globales = proceso_admin.EstablecerConexion(1, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
+
+                            SaldoCartera = Convert.ToDecimal(FworkHgi.Cl_FuncionesBD.GetCarteraDocumento(documento.IntTranAux, Convert.ToInt32(documento.IntDocRef), ref obj_variables_globales));
+                        }
+                        catch (Exception)
+                        { }
+                    }
+
+                    if (transaccion.IntRevCartera == 1 && transaccion.IntManInteres == 0 && SaldoCartera > 0 && MintValDoc != 0 && empresa.IntCalculaCartera == 1)
+                    {
+                        if (MintValDoc == SaldoCartera)
+                        {
+                            try
+                            {
+                                HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
+                                ObjVariablesGlobales obj_variables_globales = new ObjVariablesGlobales();
+                                obj_variables_globales = proceso_admin.EstablecerConexion(1, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
+
+                                FworkHgi.Cl_FuncionesBD.GrabaCuotaDocumentoSegunSaldoCartera(documento.IntTransaccion, documento.IntDocumento, documento.IntTranAux, Convert.ToInt32(documento.IntDocRef), ref obj_variables_globales);
+                            }
+                            catch (Exception)
+                            { }
+                        }
+                        else
+                        {
+                            try
+                            {
+                                HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
+                                ObjVariablesGlobales obj_variables_globales = new ObjVariablesGlobales();
+                                obj_variables_globales = proceso_admin.EstablecerConexion(1, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
+
+                                //FALTA IMPLEMENTAR ESTE METODO
+                                //FworkHgi.Cl_FuncionesBD.GeneraCuotasNotaCredito(documento, Convert.ToDouble(MintValDoc), ref obj_variables_globales);
+                            }
+                            catch (Exception)
+                            { }
+                        }
+                    }
+                    else
+                    {
+                        IntIntervaloCuotas = documento.IntIntervaloCuotas;
+                        IntTasaInteres = GetTasa(IntTasaDoc, intOrigenTasa, intManejaInteres, MintCuotas, IntIntervaloCuotas);
+
+                        switch (intManejaInteres)
+                        {
+                            case 3:
+                                try
                                 {
+                                    MintValCuota = (IntTasaInteres * MintValDoc) / Convert.ToDecimal(1 - Math.Pow((1 + Convert.ToDouble(IntTasaInteres)), MintCuotas * -1));
+                                }
+                                catch (Exception)
+                                {
+                                    MintValCuota = (MintValDoc / MintCuotas);
+                                }
+                                break;
 
-                                    if (i == (cantidadCuotas - 1))
+                            default:
+                                MintValCuota = (MintValDoc / MintCuotas);
+                                break;
+                        }
+
+                        MintValCuota = decimal.Round(MintValCuota, 0, MidpointRounding.AwayFromZero);
+                        MintValCapital = MintValCuota;
+                        MintValSaldo = MintValDoc;
+
+                        decimal intereses_doc = 0;
+                        DateTime fecha_quincenal = Convert.ToDateTime(documento.DatVencimiento);
+
+                        for (int MintCuota = 1; MintCuota <= MintCuotas; MintCuota++)
+                        {
+                            switch (intManejaInteres)
+                            {
+                                case 3:
+                                    MintValInteres = MintValSaldo * IntTasaInteres;
+                                    break;
+                                case 4:
+                                    MintValInteres = MintValSaldo * IntTasaInteres;
+                                    break;
+                                default:
+                                    MintValInteres = 0;
+                                    break;
+                            }
+
+                            MintValInteres = decimal.Round(MintValInteres, 0, MidpointRounding.AwayFromZero);
+                            intereses_doc = intereses_doc + MintValInteres;
+
+                            switch (intManejaInteres)
+                            {
+                                case 3:
+                                    MintValCapital = MintValCuota - MintValInteres;
+                                    break;
+                                case 4:
+                                    MintValCuota = MintValCapital + MintValInteres;
+                                    break;
+                                default:
+                                    MintValCapital = MintValCuota - MintValInteres;
+                                    break;
+                            }
+
+                            MintValSaldo = MintValSaldo - MintValCapital;
+
+                            if (MintCuota == MintCuotas)
+                            {
+                                MintValCapital = MintValCapital + MintValSaldo;
+                                MintValCuota = MintValCuota + MintValSaldo;
+                                if (transaccion.IntManInteres == 1 || transaccion.IntManInteres == 0)
+                                {
+                                    documento.IntIntereses = 0;
+                                }
+                                else if (transaccion.IntManInteres == 2)
+                                {
+                                    if (transaccion.IntCapPorIntereses != 1)
                                     {
-                                        valor = (valor_entero / cantidadCuotas);
-                                        valor = decimal.Round(valor, 0, MidpointRounding.AwayFromZero) + valor_decimal;
+                                        intereses_doc = documento.IntIntereses;
+                                        documento.IntIntereses = (documento.IntSubtotal + documento.IntIva) * documento.intPorIntereses;
+
+                                        if (documento.IntIntereses == intereses_doc)
+                                        {
+                                            documento.IntIntereses = (documento.IntSubtotal + documento.IntIva) * documento.intPorIntereses;
+                                        }
+                                        else
+                                        {
+                                            documento.IntIntereses = (documento.IntSubtotal + documento.IntIva) * documento.intPorIntereses;
+                                            TotalesDocumento(ref documento);
+                                            break;
+                                        }
                                     }
                                     else
                                     {
-                                        valor = (valor_entero / cantidadCuotas);
-                                        valor = decimal.Round(valor, 0, MidpointRounding.AwayFromZero);
+                                        intereses_doc = documento.IntIntereses;
+                                        documento.IntIntereses = (documento.IntSubtotal + documento.IntIva) * IntTasaInteres;
+
+                                        if (documento.IntIntereses == intereses_doc)
+                                        {
+                                            documento.IntIntereses = (documento.IntSubtotal + documento.IntIva) * IntTasaInteres;
+                                        }
+                                        else
+                                        {
+                                            documento.IntIntereses = (documento.IntSubtotal + documento.IntIva) * IntTasaInteres;
+                                            TotalesDocumento(ref documento);
+                                            break;
+                                        }
                                     }
 
-                                    TblDocumentosCuotas nuevaCuota = new TblDocumentosCuotas
+
+                                }
+                                else
+                                {
+                                    if (documento.IntIntereses == intereses_doc)
+                                    {
+                                        documento.IntIntereses = intereses_doc;
+                                    }
+                                    else
+                                    {
+                                        documento.IntIntereses = intereses_doc;
+                                        TotalesDocumento(ref documento);
+                                        break;
+                                    }
+
+                                }
+                            }
+
+                            try
+                            {
+                                MintPorcentaje = MintValCapital / MintValDoc;
+                            }
+                            catch (Exception)
+                            {
+                                MintPorcentaje = 0;
+                            }
+
+                            TblDocumentosCuotas nuevaCuota;
+
+                            switch (documento.IntIntervaloCuotas)
+                            {
+                                //Semanal
+                                case 0:
+                                    nuevaCuota = new TblDocumentosCuotas
                                     {
                                         IntEmpresa = autenticacion.App_Parametros.UsuarioCodigoEmpresa,
                                         IntTransaccion = documento.IntTransaccion,
                                         IntDocumento = documento.IntDocumento,
-                                        DatVencimiento = fechaInicial.AddDays(i * 7),
-                                        IntCuota = Convert.ToInt16(i + 1),
-                                        IntPorcentaje = decimal.Round((Convert.ToDecimal(1) / Convert.ToDecimal(cantidadCuotas)), decimales_cartera, MidpointRounding.AwayFromZero),
-                                        IntValor = valor,
-                                        IntCapital = valor,
-                                        IntInteres = 0,
+                                        DatVencimiento = MdatFecha.AddDays((MintCuota - 1) * 7),
+                                        IntCuota = Convert.ToInt16(MintCuota),
+                                        IntPorcentaje = MintPorcentaje,
+                                        IntValor = MintValCuota,
+                                        IntCapital = MintValCapital,
+                                        IntInteres = MintValInteres,
                                     };
 
                                     _ctrl_cuotas.Insertar(nuevaCuota);
-                                }
-                                break;
-                            case 1:
-                                for (int i = 0; i < cantidadCuotas; i++)
-                                {
+                                    break;
 
-                                    if (i == (cantidadCuotas - 1))
-                                    {
-                                        valor = (valor_entero / cantidadCuotas);
-                                        valor = decimal.Round(valor, 0, MidpointRounding.AwayFromZero) + valor_decimal;
-                                    }
-                                    else
-                                    {
-                                        valor = (valor_entero / cantidadCuotas);
-                                        valor = decimal.Round(valor, 0, MidpointRounding.AwayFromZero);
-                                    }
-
-                                    TblDocumentosCuotas nuevaCuota = new TblDocumentosCuotas
+                                //Catorcenal
+                                case 1:
+                                    nuevaCuota = new TblDocumentosCuotas
                                     {
                                         IntEmpresa = autenticacion.App_Parametros.UsuarioCodigoEmpresa,
                                         IntTransaccion = documento.IntTransaccion,
                                         IntDocumento = documento.IntDocumento,
-                                        DatVencimiento = fechaInicial.AddDays(i * 14),
-                                        IntCuota = Convert.ToInt16(i + 1),
-                                        IntPorcentaje = decimal.Round((Convert.ToDecimal(1) / Convert.ToDecimal(cantidadCuotas)), decimales_cartera, MidpointRounding.AwayFromZero),
-                                        IntValor = valor,
-                                        IntCapital = valor,
-                                        IntInteres = 0,
+                                        DatVencimiento = MdatFecha.AddDays((MintCuota - 1) * 14),
+                                        IntCuota = Convert.ToInt16(MintCuota),
+                                        IntPorcentaje = MintPorcentaje,
+                                        IntValor = MintValCuota,
+                                        IntCapital = MintValCapital,
+                                        IntInteres = MintValInteres,
                                     };
 
                                     _ctrl_cuotas.Insertar(nuevaCuota);
-                                }
-                                break;
-                            case 2:
-                                DateTime fecha_quincenal = Convert.ToDateTime(documento.DatVencimiento);
+                                    break;
 
-                                for (int i = 0; i < cantidadCuotas; i++)
-                                {
-                                    if (i == 0)
+                                //Quincenal
+                                case 2:
+
+                                    if (MintCuota == 1)
                                     {
                                         fecha_quincenal = documento.DatVencimiento;
                                     }
-                                    else if (i == 1)
+                                    else if (MintCuota == 2)
                                     {
                                         if (Convert.ToDateTime(documento.DatVencimiento).Day > 15)
                                         {
@@ -1044,99 +1274,112 @@ namespace HGICtrlAdministrativo.Movimientos
                                         }
                                     }
 
-                                    if (i == (cantidadCuotas - 1))
-                                    {
-                                        valor = (valor_entero / cantidadCuotas);
-                                        valor = decimal.Round(valor, 0, MidpointRounding.AwayFromZero) + valor_decimal;
-                                    }
-                                    else
-                                    {
-                                        valor = (valor_entero / cantidadCuotas);
-                                        valor = decimal.Round(valor, 0, MidpointRounding.AwayFromZero);
-                                    }
-
-                                    TblDocumentosCuotas nuevaCuota = new TblDocumentosCuotas
+                                    nuevaCuota = new TblDocumentosCuotas
                                     {
                                         IntEmpresa = autenticacion.App_Parametros.UsuarioCodigoEmpresa,
                                         IntTransaccion = documento.IntTransaccion,
                                         IntDocumento = documento.IntDocumento,
                                         DatVencimiento = fecha_quincenal,
-                                        IntCuota = Convert.ToInt16(i + 1),
-                                        IntPorcentaje = decimal.Round((Convert.ToDecimal(1) / Convert.ToDecimal(cantidadCuotas)), decimales_cartera, MidpointRounding.AwayFromZero),
-                                        IntValor = valor,
-                                        IntCapital = valor,
-                                        IntInteres = 0,
+                                        IntCuota = Convert.ToInt16(MintCuota),
+                                        IntPorcentaje = MintPorcentaje,
+                                        IntValor = MintValCuota,
+                                        IntCapital = MintValCapital,
+                                        IntInteres = MintValInteres,
                                     };
 
                                     _ctrl_cuotas.Insertar(nuevaCuota);
-                                }
-                                break;
-                            case 3:
-                                for (int i = 0; i < cantidadCuotas; i++)
-                                {
+                                    break;
 
-                                    if (i == (cantidadCuotas - 1))
-                                    {
-                                        valor = (valor_entero / cantidadCuotas);
-                                        valor = decimal.Round(valor, 0, MidpointRounding.AwayFromZero) + valor_decimal;
-                                    }
-                                    else
-                                    {
-                                        valor = (valor_entero / cantidadCuotas);
-                                        valor = decimal.Round(valor, 0, MidpointRounding.AwayFromZero);
-                                    }
-
-                                    TblDocumentosCuotas nuevaCuota = new TblDocumentosCuotas
+                                //Mensual
+                                case 3:
+                                    nuevaCuota = new TblDocumentosCuotas
                                     {
                                         IntEmpresa = autenticacion.App_Parametros.UsuarioCodigoEmpresa,
                                         IntTransaccion = documento.IntTransaccion,
                                         IntDocumento = documento.IntDocumento,
-                                        DatVencimiento = fechaInicial.AddMonths(i),
-                                        IntCuota = Convert.ToInt16(i + 1),
-                                        IntPorcentaje = decimal.Round((Convert.ToDecimal(1) / Convert.ToDecimal(cantidadCuotas)), decimales_cartera, MidpointRounding.AwayFromZero),
-                                        IntValor = valor,
-                                        IntCapital = valor,
-                                        IntInteres = 0,
+                                        DatVencimiento = MdatFecha.AddMonths((MintCuota - 1)),
+                                        IntCuota = Convert.ToInt16(MintCuota),
+                                        IntPorcentaje = MintPorcentaje,
+                                        IntValor = MintValCuota,
+                                        IntCapital = MintValCapital,
+                                        IntInteres = MintValInteres,
                                     };
 
                                     _ctrl_cuotas.Insertar(nuevaCuota);
-                                }
-                                break;
-                            case 4:
-                                for (int i = 0; i < cantidadCuotas; i++)
-                                {
-                                    if (i == (cantidadCuotas - 1))
-                                    {
-                                        valor = (valor_entero / cantidadCuotas);
-                                        valor = decimal.Round(valor, 0, MidpointRounding.AwayFromZero) + valor_decimal;
-                                    }
-                                    else
-                                    {
-                                        valor = (valor_entero / cantidadCuotas);
-                                        valor = decimal.Round(valor, 0, MidpointRounding.AwayFromZero);
-                                    }
+                                    break;
 
-                                    TblDocumentosCuotas nuevaCuota = new TblDocumentosCuotas
+                                //Quince dia
+                                case 4:
+                                    nuevaCuota = new TblDocumentosCuotas
                                     {
                                         IntEmpresa = autenticacion.App_Parametros.UsuarioCodigoEmpresa,
                                         IntTransaccion = documento.IntTransaccion,
                                         IntDocumento = documento.IntDocumento,
-                                        DatVencimiento = fechaInicial.AddDays(i * 15),
-                                        IntCuota = Convert.ToInt16(i + 1),
-                                        IntPorcentaje = decimal.Round((Convert.ToDecimal(1) / Convert.ToDecimal(cantidadCuotas)), decimales_cartera, MidpointRounding.AwayFromZero),
-                                        IntValor = valor,
-                                        IntCapital = valor,
-                                        IntInteres = 0,
+                                        DatVencimiento = MdatFecha.AddDays((MintCuota - 1) * 15),
+                                        IntCuota = Convert.ToInt16(MintCuota),
+                                        IntPorcentaje = MintPorcentaje,
+                                        IntValor = MintValCuota,
+                                        IntCapital = MintValCapital,
+                                        IntInteres = MintValInteres,
                                     };
 
                                     _ctrl_cuotas.Insertar(nuevaCuota);
-                                }
-                                break;
+                                    break;
 
-                            default:
-                                break;
+                                default:
+                                    break;
+                            }
+
                         }
+
                     }
+                    //}
+
+
+                }
+                else
+                {
+                    documento.IntIntereses = 0;
+                    documento.IntTotal = documento.IntSubtotal + documento.IntIva + documento.IntVrImpuesto1 + documento.IntIntereses;
+                    documento.IntTotal = decimal.Round(documento.IntTotal, decimales_cartera, MidpointRounding.AwayFromZero);
+
+                    #region Calcula el Neto
+
+                    documento.IntNeto = documento.IntTotal;
+
+
+                    if (documento.TblTerceros == null)
+                    {
+                        Ctrl_Terceros ctrl_tercero = new Ctrl_Terceros(autenticacion);
+                        tercero_regimen = ctrl_tercero.Consultar(documento.StrTercero);
+                    }
+
+                    perfil_tributario = _perfil.ObtenerImptosTransacion(transaccion, (documento.TblTerceros == null) ? tercero_regimen : documento.TblTerceros);
+
+                    if (perfil_tributario != null)
+                    {
+                        //Valida si resta la retefte al total
+                        if (perfil_tributario.IntRestaRetFte == true)
+                        {
+                            documento.IntNeto = documento.IntTotal - documento.IntRetFte;
+                        }
+
+                        //Valida si resta la reteiva al total
+                        if (perfil_tributario.IntRestaRetIva == true)
+                        {
+                            documento.IntNeto = documento.IntNeto - documento.IntRetIva;
+                        }
+
+                        //Valida si resta la reteica al total
+                        if (perfil_tributario.IntRestaRetIca == true)
+                        {
+                            documento.IntNeto = documento.IntNeto - documento.IntRetIca;
+                        }
+
+                    }
+                    documento.IntNeto = decimal.Round(documento.IntNeto, decimales_cartera, MidpointRounding.AwayFromZero);
+
+                    #endregion
                 }
 
             }
@@ -1150,6 +1393,94 @@ namespace HGICtrlAdministrativo.Movimientos
 
         }
 
+        public decimal GetTasa(decimal tasaDoc, int origenTasa, int manejaInteres, int cuotas, int intervaloCuotas)
+        {
+            decimal tasaInteres = 0;
+            int periodosPorAno = 1;
+
+            switch (origenTasa)
+            {
+                case 1:
+                    tasaInteres = GetInteresRengoTasa(intervaloCuotas, cuotas);
+                    break;
+                case 2:
+                    tasaInteres = tasaDoc;
+                    break;
+            }
+
+            switch (manejaInteres)
+            {
+                case 3:
+                    switch (intervaloCuotas)
+                    {
+                        case 0:
+                            periodosPorAno = 52;
+                            break;
+                        case 1:
+                            periodosPorAno = 26;
+                            break;
+                        case 2:
+                            periodosPorAno = 24;
+                            break;
+                        case 4:
+                            periodosPorAno = 24;
+                            break;
+                        case 3:
+                            periodosPorAno = 12;
+                            break;
+                        default:
+                            periodosPorAno = 1;
+                            break;
+                    }
+                    break;
+                case 4:
+                    switch (intervaloCuotas)
+                    {
+                        case 0:
+                            periodosPorAno = 52;
+                            break;
+                        case 1:
+                            periodosPorAno = 26;
+                            break;
+                        case 2:
+                            periodosPorAno = 24;
+                            break;
+                        case 4:
+                            periodosPorAno = 24;
+                            break;
+                        case 3:
+                            periodosPorAno = 12;
+                            break;
+                        default:
+                            periodosPorAno = 1;
+                            break;
+                    }
+                    break;
+                default:
+                    periodosPorAno = 1;
+                    break;
+            }
+
+            return (tasaInteres / periodosPorAno);
+        }
+
+
+        public decimal GetInteresRengoTasa(int PIntervalo, int PCuotas)
+        {
+            try
+            {
+                var interes = context.TblInteresesRangos
+                    .Where(x => x.IntIntervalo == PIntervalo && x.IntCuota == PCuotas)
+                    .Select(x => x.IntPorcentaje)
+                    .FirstOrDefault();
+
+                return interes != 0 ? interes : 0;
+            }
+            catch (Exception)
+            {
+                return 0;
+            }
+        }
 
         /// <summary>
         /// Obtiene todos los datos
@@ -2314,6 +2645,7 @@ namespace HGICtrlAdministrativo.Movimientos
                     //objeto_bd.DatFecha3 = objeto.DatFecha3;
                     //objeto_bd.DatFecha4 = objeto.DatFecha4;
                     objeto_bd.StrObservaciones = objeto.StrObservaciones;
+                    objeto_bd.intPorIntereses = objeto.intPorIntereses;
                     //objeto_bd.IntVrImpuesto1 = objeto.IntVrImpuesto1;
                     //objeto_bd.StrReferencia1 = objeto.StrReferencia1;
                     //objeto_bd.IntBodega = objeto.IntBodega;
@@ -2468,6 +2800,7 @@ namespace HGICtrlAdministrativo.Movimientos
                 documento.IntConceptoNotasDian,
                 documento.StrConceptoDocAdicional,
                 documento.StrObservaciones,
+                documento.intPorIntereses,
                 documento.DatFecha1,
                 documento.DatFecha2,
                 documento.DatFecha3,
