@@ -158,7 +158,6 @@ namespace HGICtrlAdministrativo.Movimientos
                 objeto.StrCuentaPCGA = (string.IsNullOrEmpty(objeto.StrCuentaPCGA)) ? "0" : objeto.StrCuentaPCGA;
                 objeto.StrCuentaNIIF = (string.IsNullOrEmpty(objeto.StrCuentaNIIF)) ? "0" : objeto.StrCuentaNIIF;
                 objeto.IntDocRef = (string.IsNullOrEmpty(objeto.IntDocRef)) ? "" : objeto.IntDocRef;
-
                 objeto.IntCuota = (objeto.IntCuota == 0) ? 1 : objeto.IntCuota;
 
                 //Si estan descargand un pago, debe colocar concepto y cuentas por defecto.

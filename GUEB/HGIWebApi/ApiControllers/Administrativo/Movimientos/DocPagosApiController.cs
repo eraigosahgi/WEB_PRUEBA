@@ -147,11 +147,46 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				//Aqui debemos colocar el objeto con el que se va a responder
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
-
-
 		}
 
-		[JwtAuthentication]
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/DocPagos/ConsultarCarteraTercero")]
+        public HttpResponseMessage ConsultarCarteraTercero(string codigo_transaccion, int codigo_documento, string codigo_tercero)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+                Ctrl_DocPagos _documento = new Ctrl_DocPagos(auth);
+
+                TblDocPagos documento = _documento.ConsultarPorCodigo(codigo_transaccion, codigo_documento);
+
+                if (documento == null)
+                    throw new ApplicationException("Documento no encontrado");
+
+                Ctrl_Transacciones _Transacciones = new Ctrl_Transacciones(auth);
+                TblTransacciones transaccion = _Transacciones.Consultar(documento.IntTipoRecibo);
+                Ctrl_ProcesosAdmin _ProcesosAdmin = new Ctrl_ProcesosAdmin(auth);
+
+                string cart = _ProcesosAdmin.ObtenerCarteraPago(transaccion, codigo_tercero);
+
+                var resultado = JsonConvert.DeserializeObject(cart);
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+
+        }
+
+        [JwtAuthentication]
 		[HttpGet]
 		[Route("api/DocPagos/ConsultarPagoConsecutivo")]
 		public HttpResponseMessage ConsultarPagoConsecutivo(string codigo_transaccion)
@@ -251,7 +286,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
 
 				Ctrl_DocPagos _documento = new Ctrl_DocPagos(auth);
 
@@ -263,6 +298,8 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				pago.DatFechaPago = documento.DatFechaPago;
 				pago.StrObservaciones = documento.StrObservaciones;
 				pago.IdSeguridad = documento.IdSeguridad;
+                pago.StrTercero = documento.StrTercero;
+
 				try
 				{					
 					HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
@@ -481,6 +518,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 					Doc = det.IntDocumento,
 					det.IdSeguridad,
 					Tipo = det.StrTipoCartera,
+                    Cuota = det.IntCuota,
 					Grupo = det.StrGrupo,
 					Cpto = det.StrConcepto.ToString(),
 					StrCuentaNIIF = det.StrCuentaNIIF.ToString(),
