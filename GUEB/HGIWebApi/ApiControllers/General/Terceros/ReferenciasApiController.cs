@@ -1,4 +1,5 @@
-﻿using DevExtreme.AspNet.Mvc;
+﻿using DevExtreme.AspNet.Data.ResponseModel;
+using DevExtreme.AspNet.Mvc;
 using HGICtrlAdministrativo.Movimientos;
 using HGICtrlGeneral.Terceros;
 using HGICtrlUtilidades;
@@ -13,6 +14,7 @@ using System.Net;
 using System.Net.Http;
 using System.Web.Http;
 using WebApi.Jwt.Filters;
+using static HGICtrlGeneral.Terceros.Ctrl_Referencias;
 
 namespace HGIWebApi.ApiControllers
 {
@@ -227,6 +229,38 @@ namespace HGIWebApi.ApiControllers
 
         }
 
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Referencias/ObtenerLista")]
+        public HttpResponseMessage ObtenerLista(string tercero)
+        {
+            try
+            {
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+
+                List<ResultadoReferencia> resultado = new List<ResultadoReferencia>();
+
+                if (auth.Empresa_Identificacion.Equals("811021438"))
+                {
+                    HGICtrlGeneral.Terceros.Ctrl_Referencias _objeto = new HGICtrlGeneral.Terceros.Ctrl_Referencias(auth);
+                    resultado = _objeto.ConsultarXTercero(tercero);
+                }
+                else
+                {
+                    HGICtrlGeneral.Terceros.Ctrl_Referencias _objeto = new HGICtrlGeneral.Terceros.Ctrl_Referencias(auth);
+                    resultado = _objeto.ConsultarSinTercero();
+                }
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
         /// <summary>
         /// Métodos para obtener listas
         /// </summary>
@@ -241,8 +275,11 @@ namespace HGIWebApi.ApiControllers
                 ActualizarPermisoAplicacion();
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+                LoadResult resultado = null;
+
                 HGICtrlGeneral.Terceros.Ctrl_Referencias _objeto = new HGICtrlGeneral.Terceros.Ctrl_Referencias(auth);
-                var resultado = _objeto.Obtener(loadOptions);
+                resultado = _objeto.Obtener(loadOptions);
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }

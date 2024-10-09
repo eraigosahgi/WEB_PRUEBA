@@ -149,7 +149,7 @@ namespace HGICtrlGeneral.Terceros
         /// <summary>
         /// Obtiene todos los datos
         /// </summary>
-        /// <returns>objetos</returns>
+        /// <returns>objetos</returns>       
         public List<TblReferencias> Consultar()
         {
             var datos = (from item in context.TblReferencias
@@ -157,6 +157,40 @@ namespace HGICtrlGeneral.Terceros
 
             return datos;
         }
+
+        public List<ResultadoReferencia> ConsultarSinTercero()
+        {
+            var datos = (from item in context.TblReferencias
+                         select new ResultadoReferencia
+                         {
+                             StrIdReferencia = item.StrIdReferencia,
+                             StrDescripcion = item.StrDescripcion,
+                         }).ToList();
+
+            return datos;
+        }
+
+        public List<ResultadoReferencia> ConsultarXTercero(string tercero)
+        {
+            var datos = (from referencia in context.TblReferencias
+                         join aplicativo in context.TblAplicativos
+                         on referencia.StrIdReferencia equals aplicativo.StrReferencia
+                         where aplicativo.StrTercero.Equals(tercero)
+                         select new ResultadoReferencia
+                         {
+                             StrIdReferencia = referencia.StrIdReferencia,
+                             StrDescripcion = referencia.StrDescripcion,
+                         }).ToList();
+
+            return datos;
+        }
+
+        public class ResultadoReferencia
+        {
+            public string StrIdReferencia { get; set; }
+            public string StrDescripcion { get; set; }
+        }
+
 
         /// <summary>
 		/// Consulta Generica por devexpress de filtros y paginacion
