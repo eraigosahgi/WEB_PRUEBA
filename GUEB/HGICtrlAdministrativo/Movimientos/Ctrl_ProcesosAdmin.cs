@@ -219,7 +219,7 @@ namespace HGICtrlAdministrativo.Movimientos
 
 			obj_variables_globales = proceso_admin.EstablecerConexion(App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
 
-			//            obj_variables_globales.PuertoBalanza.Puerto = ""; 
+			//obj_variables_globales.PuertoBalanza.Puerto = ""; 
 			string documento_nuevo = HGIErp.Ctrl_Administrativo.Pedido_Compartido(false, TransaccionPedido, Pedido.ToString(), KeyCode, Transaccion_TipoPedido, Transaccion, ref Documento, Tercero, TransaccionFacturaE, Bodega, ref Mensaje, ref obj_variables_globales);
 
 
@@ -285,16 +285,15 @@ namespace HGICtrlAdministrativo.Movimientos
 		/// <returns></returns>
 		public string ObtenerCarteraPago(TblTransacciones transaccion_pago, string Tercero)
 		{
-			string datos_json = string.Empty;
+			string datos_json = string.Empty;			
 
 			HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
-			proceso_admin.ConexionBD(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
+			ObjVariablesGlobales obj_variables_globales = new ObjVariablesGlobales();
+			obj_variables_globales = proceso_admin.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
 
-			datos_json = HGIErp.Ctrl_Administrativo.ObtenerCartera(Tercero, "0", transaccion_pago.IntIdTransaccion, (byte)transaccion_pago.IntTipoPago);
+			datos_json = HGIErp.Ctrl_Administrativo.ObtenerCartera(Tercero, "0", transaccion_pago.IntIdTransaccion, (byte)transaccion_pago.IntTipoPago, ref obj_variables_globales);
 
 			return datos_json;
-
-
 		}
 
 		/// <summary>
