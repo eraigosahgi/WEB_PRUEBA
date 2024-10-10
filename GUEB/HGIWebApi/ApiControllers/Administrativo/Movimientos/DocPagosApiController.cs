@@ -159,15 +159,8 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
             {
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
-                Ctrl_DocPagos _documento = new Ctrl_DocPagos(auth);
-
-                TblDocPagos documento = _documento.ConsultarPorCodigo(codigo_transaccion, codigo_documento);
-
-                if (documento == null)
-                    throw new ApplicationException("Documento no encontrado");
-
                 Ctrl_Transacciones _Transacciones = new Ctrl_Transacciones(auth);
-                TblTransacciones transaccion = _Transacciones.Consultar(documento.IntTipoRecibo);
+                TblTransacciones transaccion = _Transacciones.Consultar(codigo_transaccion);
                 Ctrl_ProcesosAdmin _ProcesosAdmin = new Ctrl_ProcesosAdmin(auth);
 
                 string cart = _ProcesosAdmin.ObtenerCarteraPago(transaccion, codigo_tercero);

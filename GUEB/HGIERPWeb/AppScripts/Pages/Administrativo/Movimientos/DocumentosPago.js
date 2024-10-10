@@ -1097,19 +1097,21 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 
 
     function validarSeleccion() {
-        var data = $("#gridCartera").dxDataGrid("instance").option().dataSource;
-        var total_documentos_seleccioandos = 0;
+        //var data = $("#gridCartera").dxDataGrid("instance").option().dataSource;
+        var gridInstance = $("#gridCartera").dxDataGrid("instance");
+        var data = gridInstance.getVisibleRows();
+        var total_documentos_seleccionados = 0;
         lista_pago_descarga = [];
         for (var i = 0; i < data.length; i++) {
 
             var valor = $("#chkCartera_" + i).dxCheckBox("instance").option().value;
             if (valor) {
-                AgregarPagosADescargar(data[i]);
-                total_documentos_seleccioandos += 1;
+                AgregarPagosADescargar(data[i].data);
+                total_documentos_seleccionados += 1;
             }
         }
 
-        if (total_documentos_seleccioandos > 0) {
+        if (total_documentos_seleccionados > 0) {
             $("#Btn_Descargar_Multiples_Documentos").dxButton({ visible: true });
             //$("#gridCartera").dxDataGrid("instance").columnOption("Descargar", "visible", false);
         } else {
@@ -1528,6 +1530,7 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 			                    window["Set_DocumentosPago_Detalle_Concepto_" + index](configuracion_recibo_documento_pago.concepto_pago);
 			                    window["Set_DocumentosPago_Detalle_Naturaleza_" + index](configuracion_recibo_documento_pago.naturaleza_new);
 			                    window["Set_DocumentosPago_Detalle_Tercero_" + index](txt_hgi_DocumentosPago_Tercero);
+			                    $('#txtdocumento_detalle_pago_DocRef_' + index).dxTextBox({ value: "0" }); 
 			                    $("#txtdocumento_detalle_cuota_" + index).dxNumberBox({ value: 1 });
 			                    $('#txtdocumento_detalle_pago_' + index).dxNumberBox({ value: 0 });
 			                    $scope.TeclaEnterDocumentoTransaccionMovimientoCtrl(index, configuracion_recibo_documento_pago.naturaleza_new);
@@ -1707,7 +1710,19 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 			                                $('#txtdocumento_detalle_pago_Valor_' + index).dxNumberBox({ value: data.Valor });
 			                            } else {
 			                                if ($('#txtdocumento_detalle_pago_Valor_' + index).dxNumberBox("option", "value") == null || $('#txtdocumento_detalle_pago_Valor_' + index).dxNumberBox("option", "value") == '') {
-			                                    //$('#txtdocumento_detalle_pago_Valor_' + index).dxNumberBox({ value: 100000 });
+			                                    $("#txt_filtro_DocumentosPago_Detalle_Concepto_" + index).on('keydown', function (e) {
+			                                        if (e.key === 'Enter') {                                                      
+			                                            SrvDocPagos.ObtenerCarteraTercero(options.data.Tr, options.data.Doc, txt_hgi_DocumentosPago_Tercero).then(function (data) {
+			                                                const resultadoFiltrado = data.find(item =>
+			                                                    item.Tr === options.data.Tr &&
+                                                                item.Doc === options.data.Doc &&
+                                                                item.Cuota === options.data.Cuota);
+
+			                                                $('#txtdocumento_detalle_pago_DocRef_' + index).dxTextBox({ value: resultadoFiltrado.DocRef });
+                                                                $('#txtdocumento_detalle_pago_Valor_' + index).dxNumberBox({ value: resultadoFiltrado.Valor });
+			                                            })
+			                                        }
+			                                    });
 			                                }
 			                            }
 			                        });
