@@ -282,7 +282,7 @@ app.controller('ConsultaReferenciasController', function ConsultaReferenciasCont
                     lookup: {
                         dataSource: listaValidaciones,
                         valueExpr: 'ID',
-                        displayExpr: 'ID'
+                        displayExpr: 'Descripcion'
                     }
                 },
                 {
@@ -1480,7 +1480,7 @@ const listaValidaciones = [{
     Descripcion: 'Ninguna',
 }, {
     ID: 1,
-    Descripcion: 'Contacto',
+    Descripcion: 'Contrato',
 }, {
     ID: 2,
     Descripcion: 'Registro',

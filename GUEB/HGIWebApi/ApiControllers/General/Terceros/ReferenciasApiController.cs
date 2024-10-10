@@ -282,6 +282,7 @@ namespace HGIWebApi.ApiControllers
                 resultado = _objeto.Obtener(loadOptions);
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
+
             }
             catch (Exception ex)
             {

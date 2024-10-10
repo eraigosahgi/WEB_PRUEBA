@@ -256,7 +256,7 @@ namespace HGICtrlGeneral.Terceros
             {
                 resultado = (from aplicativos in context.TblAplicativos
                              where aplicativos.StrTercero == StrTercero
-                             && aplicativos.IntAplicativo == StrReferencia
+                             && aplicativos.StrReferencia == StrReferencia
                              select aplicativos.IntAplicativo).FirstOrDefault();
 
             }

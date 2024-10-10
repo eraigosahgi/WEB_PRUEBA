@@ -217,7 +217,7 @@ app.controller('AgregarCasosController', function AgregarCasosController($scope,
                         showTitle: true,
                     },
                     fieldTemplate: function (datos) {
-                        try {                            
+                        try {
                             if (datos != null) {
                                 return datos.StrIdReferencia + ' - ' + datos.StrDescripcion;
                             } else {
@@ -1295,6 +1295,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                 } catch (e) { }
             },
         }).dxLookup('instance');
+
 
         // Filtro Usuario Asignado
         CargarListaLookupC("api/Usuarios/ConsultarActivos?valida_permiso=false", "CasosConsulta_FiltroUsuarioAsignado", "Usuarios", "StrIdUsuario", "StrNombre", codpermiso_Casos);
@@ -2442,6 +2443,8 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
                         },
                     ]
                 });
+            } else {
+                ObtenerRefenciasDelTerceroGestionCaso(Datos_Eventos_StrTercero);
             }
         },
     }).dxValidator({
@@ -2926,30 +2929,94 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
     }).dxLookup('instance');
 
     // Referencia
-    CargarListaLookupC("api/Referencias/ObtenerLista?valida_permiso=false", "CasosGestion_Referencia", "Referencias", "StrIdReferencia", "StrDescripcion", codpermiso_Casos);
-    const CasosGestion_Referencia = $("#CasosGestion_Referencia").dxLookup({
-        tabIndex: codpermiso_Casos + 41,
-        label: "Referencia",
-        dropDownOptions: {
-            hideOnOutsideClick: true,
-            showTitle: true,
-        },
-        fieldTemplate: function (item) {
-            if (!item) {
-                return '';
-            }
+    //CargarListaLookupC("api/Referencias/ObtenerLista?valida_permiso=false", "CasosGestion_Referencia", "Referencias", "StrIdReferencia", "StrDescripcion", codpermiso_Casos);
+    function ObtenerRefenciasDelTerceroGestionCaso(tercero) {
 
-            try {
-                return `${item.StrIdReferencia} - ${item.StrDescripcion}`;
-            } catch (e) { }
-        },
-        onValueChanged: function (e) {
-            // Obtener valor campo
-            Datos_Eventos_StrReferencia = e.value;
+        $.ajax({
+            url: sessionStorage.getItem("RutaServicios") + 'api/Referencias/ObtenerLista?tercero=' + tercero,
+            type: 'GET',
+            headers:
+            {
+                'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+            },
+            success: function (resp) {
+                const CasosGestion_Referencia = $("#CasosGestion_Referencia").dxLookup({
+                    dataSource: resp,
+                    searchExpr: ['StrIdReferencia', 'StrDescripcion'],
+                    valueExpr: 'StrIdReferencia',
+                    displayExpr: 'StrDescripcion',
+                    showPopupTitle: false,
+                    placeholder: "Seleccionar Referencias",
+                    tabIndex: codpermiso_Casos + 41,
+                    label: "Referencia",
+                    dropDownOptions: {
+                        hideOnOutsideClick: true,
+                        showTitle: true,
+                    },
+                    fieldTemplate: function (datos) {
+                        try {
+                            if (datos != null) {
+                                return datos.StrIdReferencia + ' - ' + datos.StrDescripcion;
+                            } else {
+                                return '';
+                            }
+                        } catch (e) { }
+                    },
+                    itemTemplate: function (datos) {
+                        try {
+                            if (datos != null) {
+                                return datos.StrIdReferencia + ' - ' + datos.StrDescripcion;
+                            } else {
+                                return '';
+                            }
+                        } catch (e) { }
+                    },
+                    onValueChanged: function (e) {
+                        // Obtener valor campo
+                        Datos_Eventos_StrReferencia = e.value;
 
-            // Validar campo vacío
-            if (Datos_Eventos_StrReferencia === '' || Datos_Eventos_StrReferencia == null) {
-                $('#CasosGestion_Referencia').dxLookup({}).dxValidator({
+                        // Validar campo vacío
+                        if (Datos_Eventos_StrReferencia === '' || Datos_Eventos_StrReferencia == null) {
+                            $('#CasosGestion_Referencia').dxLookup({}).dxValidator({
+                                validationGroup: ValidarGestionCasos,
+                                validationRules: [
+                                    {
+                                        type: 'required',
+                                        message: 'Referencia requerido(a)'
+                                    },
+                                ]
+                            });
+                        }
+
+                        // Consultar lista de contactos del tercero
+                        SrvCasos.ContactosReferencia(Datos_Eventos_StrTercero, Datos_Eventos_StrReferencia).then(function (response) {
+                            let listaContactos = response;
+
+                            // Limpiar campo Solicita                
+                            $("#CasosGestion_Perfiles").dxSelectBox({ value: null });
+
+                            // Limpiar lista de contactos
+                            $("#CasosGestion_Perfiles").dxSelectBox({ dataSource: null });
+                            $("#CasosGestion_Perfiles").dxSelectBox('instance').option('items', null);
+
+                            // Actualizar lista Solicita
+                            CasosGestion_Perfiles.option('items', listaContactos);
+                        });
+
+                        if (Valores_Defecto.IntCasoValidaContrato) {
+                            SrvReferencias.ValidaContrato(Datos_Eventos_StrTercero, Datos_Eventos_StrReferencia).then(function (response) {
+                                if (!response) {
+                                    LoadSwalBasic('error', 'Notificación', "Tercero Referencia Invalido.", 'btn btn-danger', 'Aceptar');
+
+                                    // Limpiar Referencia
+                                    $('#CasosGestion_Referencia').dxLookup({ value: null }).dxValidator({ validationRules: [] });
+                                }
+                            });
+                        }
+
+
+                    },
+                }).dxValidator({
                     validationGroup: ValidarGestionCasos,
                     validationRules: [
                         {
@@ -2957,46 +3024,11 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
                             message: 'Referencia requerido(a)'
                         },
                     ]
-                });
+                }).dxLookup('instance');
+
             }
-
-            // Consultar lista de contactos del tercero
-            SrvCasos.ContactosReferencia(Datos_Eventos_StrTercero, Datos_Eventos_StrReferencia).then(function (response) {
-                let listaContactos = response;
-
-                // Limpiar campo Solicita                
-                $("#CasosGestion_Perfiles").dxSelectBox({ value: null });
-
-                // Limpiar lista de contactos
-                $("#CasosGestion_Perfiles").dxSelectBox({ dataSource: null });
-                $("#CasosGestion_Perfiles").dxSelectBox('instance').option('items', null);
-
-                // Actualizar lista Solicita
-                CasosGestion_Perfiles.option('items', listaContactos);
-            });
-
-            if (Valores_Defecto.IntCasoValidaContrato) {
-                SrvReferencias.ValidaContrato(Datos_Eventos_StrTercero, Datos_Eventos_StrReferencia).then(function (response) {
-                    if (!response) {
-                        LoadSwalBasic('error', 'Notificación', "Tercero Referencia Invalido.", 'btn btn-danger', 'Aceptar');
-
-                        // Limpiar Referencia
-                        $('#CasosGestion_Referencia').dxLookup({ value: null }).dxValidator({ validationRules: [] });
-                    }
-                });
-            }
-
-
-        },
-    }).dxValidator({
-        validationGroup: ValidarGestionCasos,
-        validationRules: [
-            {
-                type: 'required',
-                message: 'Referencia requerido(a)'
-            },
-        ]
-    }).dxLookup('instance');
+        })
+    };
 
     // Usuario asignado
     CargarListaLookupC("api/Usuarios/ConsultarActivos?valida_permiso=false", "CasosGestion_UsuarioAsignado", "Usuarios", "StrIdUsuario", "StrNombre", codpermiso_Casos);
