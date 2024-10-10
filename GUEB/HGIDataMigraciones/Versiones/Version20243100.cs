@@ -378,6 +378,43 @@ namespace HGIDataMigraciones
 				END
 
 
+				/********** CASO 780802 **********/	
+				DECLARE @IntVersionBd INT;
+				SELECT @IntVersionBd = IntVersionBd FROM TblRegistro;
+				IF @IntVersionBd = 20243105
+				BEGIN							
+					/********** Actualización Campo **********/
+					IF EXISTS(SELECT sys.objects.name,*
+					FROM sys.stats inner join sys.objects on sys.stats.object_id = sys.objects.object_id
+					WHERE sys.stats.name = ('IntId') and sys.objects.name='TblConDetalleDocumentos')
+					BEGIN
+						Drop statistics TblConDetalleDocumentos.IntId;
+					END;
+
+					/*Se elimina clave primaria*/
+					 BEGIN TRY
+						ALTER TABLE TblConDetalleDocumentos
+						DROP CONSTRAINT PK_TblConDetalleDocumentos;
+					END TRY
+					BEGIN CATCH
+					END CATCH				
+
+					/*Se actualiza campo IntId*/				
+					IF exists
+					(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+					WHERE COLUMN_NAME = 'IntId' AND TABLE_NAME = 'TblConDetalleDocumentos')
+					BEGIN
+						ALTER TABLE TblConDetalleDocumentos
+						ALTER COLUMN IntId int;
+					END
+
+					/*Se añade clave primaria en tabla*/
+					ALTER TABLE TblConDetalleDocumentos
+					ADD CONSTRAINT PK_TblConDetalleDocumentos PRIMARY KEY (IntEmpresa,StrComprobante,IntDocumento,IntId);
+
+				END;
+
+
 				/********** Nuevo Campo - TblReportesAplicacion **********/
 				IF not exists
 				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS

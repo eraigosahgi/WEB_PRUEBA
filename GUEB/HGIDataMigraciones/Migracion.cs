@@ -516,13 +516,15 @@ namespace HGIDataMigraciones
 				ProcesosGenerales.PermisosXUsuarioMasivo(auth);
 			}
 
-			//Version 2024.3 Rev4 (20243104)
+			//Version 2024.3 Rev4 (20243104) 
 			if (Version < 20243104)
 			{
 				EjcutarMigracion(empresa_identificacion, string.Empty, "20243104", conexion_sql, Version);
 			}
 
 			//Version 2024.3 Rev5 (20243105)
+			//SE RETIRÓ DE PRODUCCIÓN A UN DÍA DE SU LANZAMIENTO POR INCONVENIENTE CON CASO #780802
+			//EN VERSIÓN REV6 SE REVIERTE EL CAMBIO Y SE APLICA NUEVAMENTE EL SCRIPT DEL CASO #781322
 			/*if (Version < 20243105)
 			{
 				string sql = Version20243100.GetScript_20243105();
@@ -535,10 +537,21 @@ namespace HGIDataMigraciones
 				string sql = Version20243100.GetScript_20243106(auth);
 				EjcutarMigracion(empresa_identificacion, sql, "20243106", conexion_sql, Version);
 
-				//Insertar todas las opciones por perfil (activa las del perfil administrador) Contabilidad y CRM
-				ProcesosGenerales.PermisosXPerfilAdmin(auth, 24, "01", true);
-				ProcesosGenerales.PermisosXPerfilAdmin(auth, 27, "01", true);
-				ProcesosGenerales.PermisosXPerfilAdmin(auth, 28, "01", true);
+				//Insertar todas las opciones por perfil (activa las del perfil administrador)
+				ProcesosGenerales.PermisosXPerfilMasivo(auth);
+
+				//Insertar todas las opciones por usuario
+				ProcesosGenerales.PermisosXUsuarioMasivo(auth);
+			}*/
+
+			//Version 2024.4 (20244100)
+			/*if (Version < 20244100)
+			{
+				string sql = Version20244100.GetScript_20244100(auth);
+				EjcutarMigracion(empresa_identificacion, string.Empty, "20244100", conexion_sql, Version);
+
+				//Insertar todas las opciones por perfil (activa las del perfil administrador)
+				ProcesosGenerales.PermisosXPerfilMasivo(auth);
 
 				//Insertar todas las opciones por usuario
 				ProcesosGenerales.PermisosXUsuarioMasivo(auth);
