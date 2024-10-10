@@ -1674,8 +1674,6 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                                         $("<a style='display: inline-block; margin-right: 10px; text-decoration: none; visibility:" + Casos_PermisosUsuario_Editar + " ' class='dx-link dx-link-edit dx-icon-edit' ></a>").dxButton({
                                             hint: 'Gestionar',
                                             onClick: function () {
-                                                // Mostrar formulario de gestión de casos
-                                                CasosIrAGestion();
 
                                                 // Cargar datos del caso
                                                 $rootScope.editarCaso(options.data);
@@ -2078,6 +2076,13 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                                 allowSearch: false,  //se bloquea para que el search panel no tenga error en la busqueda
                             },
                         ],
+                        summary: {
+                            totalItems: [{
+                                column: "IntIdEvento",
+                                summaryType: "count",
+                                displayFormat: "{0} Casos"
+                            }]
+                        },
                         masterDetail: {
                             enabled: false,
                             template(container, options) {
@@ -2868,7 +2873,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
             $('#CasosGestion_Satisfaccion').dxCheckBox({ disabled: cierra_caso });
             $("#CasosGestion_Perfiles").dxSelectBox({ disabled: cierra_caso });
             $("#CasosGestion_Actividad").dxLookup({ disabled: cierra_caso });
-            $("#CasosGestion_Detalle").dxTextArea({ disabled: cierra_caso });
+            $("#CasosGestion_Detalle").dxTextArea({ readOnly: cierra_caso });
             $("#CasosGestion_EnviarMail").dxLookup({ disabled: cierra_caso });
             $("#CasosGestion_BtnIniciar").dxButton({ disabled: cierra_caso });
             $("#CasosGestion_BtnFinalizar").dxButton({ disabled: cierra_caso });
@@ -4176,8 +4181,13 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
     // Editar
     $rootScope.editarCaso = function (data) {
 
+        $("#CasosGestion_Detalle").dxTextArea({ value: '' });
         // Obtener estado sin permiso de edición = cerrado
         SrvEstados.ConsultarEstadoCerrado(data.IntEstado).then(function (resp) {
+
+            // Mostrar formulario de gestión de casos
+            CasosIrAGestion();
+
             // Obtener datos caso
             let estado = resp.Datos;
 
@@ -4247,7 +4257,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
 
             $("#CasosGestion_Actividad").dxLookup({ disabled: casoEstaCerrado });
 
-            $("#CasosGestion_Detalle").dxTextArea({ disabled: casoEstaCerrado });
+            $("#CasosGestion_Detalle").dxTextArea({ readOnly: casoEstaCerrado });
 
             $("#CasosGestion_EnviarMail").dxLookup({ disabled: casoEstaCerrado });
 
