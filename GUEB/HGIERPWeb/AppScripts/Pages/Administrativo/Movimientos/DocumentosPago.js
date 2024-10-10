@@ -1529,9 +1529,14 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 
 			                    window["Set_DocumentosPago_Detalle_Concepto_" + index](configuracion_recibo_documento_pago.concepto_pago);
 			                    window["Set_DocumentosPago_Detalle_Naturaleza_" + index](configuracion_recibo_documento_pago.naturaleza_new);
-			                    window["Set_DocumentosPago_Detalle_Tercero_" + index](txt_hgi_DocumentosPago_Tercero);
+			                    try {
+			                        window["Set_DocumentosPago_Detalle_Tercero_" + index](txt_hgi_DocumentosPago_Tercero);
+			                    } catch (e) {
+
+			                    }
 			                    $('#txtdocumento_detalle_pago_DocRef_' + index).dxTextBox({ value: "0" }); 
 			                    $("#txtdocumento_detalle_cuota_" + index).dxNumberBox({ value: 1 });
+                                options.data.Cuota = 1;
 			                    $('#txtdocumento_detalle_pago_' + index).dxNumberBox({ value: 0 });
 			                    $scope.TeclaEnterDocumentoTransaccionMovimientoCtrl(index, configuracion_recibo_documento_pago.naturaleza_new);
 			                    documento_detalle_pago_pendiente_Por_Actualizar(index);
@@ -1718,8 +1723,11 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
                                                                 item.Doc === options.data.Doc &&
                                                                 item.Cuota === options.data.Cuota);
 
-			                                                $('#txtdocumento_detalle_pago_DocRef_' + index).dxTextBox({ value: resultadoFiltrado.DocRef });
-                                                                $('#txtdocumento_detalle_pago_Valor_' + index).dxNumberBox({ value: resultadoFiltrado.Valor });
+			                                                if (resultadoFiltrado) {
+			                                                    $('#txtdocumento_detalle_pago_DocRef_' + index).dxTextBox({ value: resultadoFiltrado.DocRef });
+			                                                    $('#txtdocumento_detalle_pago_Valor_' + index).dxNumberBox({ value: resultadoFiltrado.Valor });
+			                                                }
+
 			                                            })
 			                                        }
 			                                    });
