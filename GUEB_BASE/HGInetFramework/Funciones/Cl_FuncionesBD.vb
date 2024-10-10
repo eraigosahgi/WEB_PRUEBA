@@ -3539,15 +3539,15 @@ Public Class Cl_FuncionesBD
 
 	End Function
 
-	Public Shared Function GetPagoTotalDetalle(ByVal PTransaccion As String, ByVal PDocumento As Long) As Double
+	Public Shared Function GetPagoTotalDetalle(ByVal PTransaccion As String, ByVal PDocumento As Long, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing) As Double
 
 		Dim PintValorD As Double
 		Dim PintValorC As Double
 		Dim PbytNaturaleza As Byte
-		PbytNaturaleza = GetTransaccionNaturaleza(PTransaccion, False)
+		PbytNaturaleza = GetTransaccionNaturaleza(PTransaccion, False, obj_variables_globales)
 
-		PintValorD = GetPagoValorDetalle(PTransaccion, PDocumento, 1)
-		PintValorC = GetPagoValorDetalle(PTransaccion, PDocumento, 2)
+		PintValorD = GetPagoValorDetalle(PTransaccion, PDocumento, 1, obj_variables_globales)
+		PintValorC = GetPagoValorDetalle(PTransaccion, PDocumento, 2, obj_variables_globales)
 
 		If PbytNaturaleza = 1 Then
 			Return PintValorD - PintValorC
@@ -20793,7 +20793,7 @@ Public Class Cl_FuncionesBD
 		StrSql += "from QryCarteraPag" & vbCrLf
 		Call Cl_FuncionesBD.ActualizaConsulta("QryCarteraDet", StrSql)
 	End Sub
-	Public Shared Sub QryCarteraEdad(ByVal PFecha As Date)
+	Public Shared Sub QryCarteraEdad(ByVal PFecha As Date, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing)
 		Dim StrSql As String
 		Cl_Versiones.EstablecerConfiguracionRegional()
 
@@ -20829,7 +20829,7 @@ Public Class Cl_FuncionesBD
 		StrSql += ",StrGrupo" & vbCrLf
 		StrSql += ",StrTipoCartera" & vbCrLf
 
-		Call Cl_FuncionesBD.ActualizaConsulta("QryCarteraEdad", StrSql)
+		Call Cl_FuncionesBD.ActualizaConsulta("QryCarteraEdad", StrSql, obj_variables_globales)
 
 	End Sub
 	Public Shared Sub QryCartera()

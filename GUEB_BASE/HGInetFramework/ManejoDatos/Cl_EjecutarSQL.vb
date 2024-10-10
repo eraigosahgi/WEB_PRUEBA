@@ -1581,15 +1581,12 @@ Public Class Cl_EjecutarSQL
 		End Try
 	End Sub
 
-	Public Function SelectSqlJson(ByVal sql As String) As String
+	Public Function SelectSqlJson(ByVal sql As String, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing) As String
 
 		Dim json As String = String.Empty
 
-		If AbrirConexionSQL(True) Then
+		If AbrirConexionSQL(True, obj_variables_globales) Then
 			Try
-
-
-
 				commandoSQL.Connection = objconexionSQL
 				commandoSQL.CommandTimeout = Cl_VariablesGlobales.TiempoConexion
 				commandoSQL.CommandText = "SET dateformat ymd " & vbCrLf & sql
@@ -1598,7 +1595,7 @@ Public Class Cl_EjecutarSQL
 				da = New SqlDataAdapter(commandoSQL)
 				dt.Reset()
 				da.Fill(dt)
-				CerrarConexionSQL()
+				CerrarConexionSQL(obj_variables_globales)
 
 				json = Newtonsoft.Json.JsonConvert.SerializeObject(dt)
 				''Dim datos As DataTable = Newtonsoft.Json.JsonConvert.DeserializeObject(OF DataTable)(json)
@@ -1607,8 +1604,9 @@ Public Class Cl_EjecutarSQL
 
 			Catch ex As Exception
 				' ojo 
-				Cl_Funciones.DesplegarError(ex)
-				CerrarConexionSQL()
+				'Cl_Funciones.DesplegarError(ex)
+				CerrarConexionSQL(obj_variables_globales)
+				Throw New ApplicationException(ex.Message, ex.InnerException)
 				Return json
 			End Try
 		Else

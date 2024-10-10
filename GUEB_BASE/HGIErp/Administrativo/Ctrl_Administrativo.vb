@@ -316,7 +316,7 @@ Public Class Ctrl_Administrativo
 	''' <param name="PAplicaA">Aplicación 1:CxC 2:CxP</param>
 	''' <returns>un DataTable en objeto Json convertido en string</returns>
 	''' <remarks></remarks>
-	Public Shared Function ObtenerCartera(ByVal PTercero As String, ByVal PDependencia As String, ByVal PTransaccion As String, ByVal PAplicaA As Byte) As String
+	Public Shared Function ObtenerCartera(ByVal PTercero As String, ByVal PDependencia As String, ByVal PTransaccion As String, ByVal PAplicaA As Byte, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing) As String
 
 		Dim Respuesta As String
 		Dim cmd As New Cl_EjecutarSQL
@@ -324,16 +324,14 @@ Public Class Ctrl_Administrativo
 
 		Try
 
-
-			Cl_FuncionesBD.QryCarteraEdad(Date.Now.Date)
-			StrSql = Cl_FuncionesBD.GetCartera(PTercero, PDependencia, PTransaccion, PAplicaA, 1)
-			Respuesta = cmd.SelectSqlJson(StrSql)
+			Cl_FuncionesBD.QryCarteraEdad(Date.Now.Date, obj_variables_globales)
+			StrSql = Cl_FuncionesBD.GetCartera(PTercero, PDependencia, PTransaccion, PAplicaA, 1, obj_variables_globales)
+			Respuesta = cmd.SelectSqlJson(StrSql, obj_variables_globales)
 
 
 			Return Respuesta
 
 		Catch ex As Exception
-
 			Throw New ApplicationException(String.Format("Inconsistencia: {0}", ex.Message))
 		End Try
 

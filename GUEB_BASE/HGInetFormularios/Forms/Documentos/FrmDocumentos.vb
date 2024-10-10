@@ -3833,7 +3833,7 @@ Public Class FrmDocumentos
 		Dim EmpresaActual As Integer = Cl_VariablesGlobales.EmpresaActual
 
 		If Not IsNothing(obj_variables_globales) Then
-			Cmd.CerrarConexionSQL()
+			Cmd.CerrarConexionSQL(obj_variables_globales)
 			Cmd = New Cl_EjecutarSQL(obj_variables_globales)
 			EmpresaActual = obj_variables_globales.EmpresaActual
 		End If
