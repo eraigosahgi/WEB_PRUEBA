@@ -224,9 +224,9 @@ Public Class CL_FuncionesInv
 		If POrigen = 0 Then
 			'Cl_FuncionesBD.ActualizaPrecioProductos(PintAno, PintPeriodo, PstrProducto)
 			If Negativos Then
-				If PBarra Then
-					Cl_VariablesGlobales.BarraProgresoMensaje1 = "Cargando Inconsistencias"
-				End If
+				'If PBarra Then
+				'	Cl_VariablesGlobales.BarraProgresoMensaje1 = "Cargando Inconsistencias"
+				'End If
 
 				Try
 
@@ -263,9 +263,9 @@ Public Class CL_FuncionesInv
 
 
 
-				If PBarra Then
-					Cl_VariablesGlobales.BarraProgresoMensaje1 = "Cargando Inconsistencias"
-				End If
+				'If PBarra Then
+				'	Cl_VariablesGlobales.BarraProgresoMensaje1 = "Cargando Inconsistencias"
+				'End If
 
 
 				Try
@@ -328,9 +328,9 @@ Public Class CL_FuncionesInv
 
 
 		End If
-		If PBarra Then
-			Cl_Funciones.PararBarraProgreso()
-		End If
+		'If PBarra Then
+		'	Cl_Funciones.PararBarraProgreso()
+		'End If
 
 		If (Mensaje_Campleto <> Nothing Or Not (String.IsNullOrEmpty(Mensaje_Campleto))) And (IdAplicativo >= 23 And IdAplicativo < 30) Then
 			Throw New ApplicationException(Mensaje_Campleto)
@@ -387,19 +387,13 @@ Public Class CL_FuncionesInv
 
 		AnoAnt = PintAno
 		PeriodoAnt = PintPeriodo
-		If Pbarra Then
-			If Not IsNothing(obj_variables_globales) Then
-				obj_variables_globales.BarraProgresoMensaje1 = "Cargando Saldo Anterior"
-			Else
-				Cl_VariablesGlobales.BarraProgresoMensaje1 = "Cargando Saldo Anterior"
-			End If
-		End If
-
-
-
-
-
-
+		'If Pbarra Then
+		'	If Not IsNothing(obj_variables_globales) Then
+		'		obj_variables_globales.BarraProgresoMensaje1 = "Cargando Saldo Anterior"
+		'	Else
+		'		Cl_VariablesGlobales.BarraProgresoMensaje1 = "Cargando Saldo Anterior"
+		'	End If
+		'End If
 
 		PstrPeriodo = Format(PintPeriodo, "00")
 
@@ -437,19 +431,8 @@ Public Class CL_FuncionesInv
 			End If
 		End If
 
-
-
 		'StrCondicion = "CAST(right(TblCalendarioAdm.IntAno,2) AS nvarchar(2)) + CAST(TblCalendarioAdm.IntPeriodo AS nvarchar(2)) + CAST(TblSaldosInv.IntBodega AS nvarchar(4))"
-
-
 		'StrCondicion = "CAST(right(TblCalendarioAdm.IntAno,2) AS nvarchar(2)) + CAST(TblCalendarioAdm.IntPeriodo AS nvarchar(2)) "
-
-
-
-
-
-
-
 
 		If PintPeriodo = 1 Then
 			AnoAnt = PintAno - 1
@@ -458,8 +441,6 @@ Public Class CL_FuncionesInv
 			AnoAnt = PintAno
 			PeriodoAnt = PintPeriodo - 1
 		End If
-
-
 
 		Strsql = "Select TblSaldosInv.IntEmpresa" & vbCrLf
 		Strsql = "Select TblSaldosInv.StrProducto as Producto" & vbCrLf
@@ -503,7 +484,6 @@ Public Class CL_FuncionesInv
 		Strsql += "FROM TblCalendarioAdm" & vbCrLf
 		Strsql += "Where TblCalendarioAdm.IntAno = " & AnoAnt & vbCrLf
 		Strsql += "AND TblCalendarioAdm.IntPeriodo = " & PeriodoAnt & vbCrLf
-
 
 		If PstrProducto = "0" Then
 			Call Cl_Funciones.EjecutaInstruccion(Strsql, 1, obj_variables_globales)
@@ -707,35 +687,31 @@ Public Class CL_FuncionesInv
 
 
 		Dim Cmd As New Cl_EjecutarSQL(1)
-		If Not IsNothing(obj_variables_globales) Then
-			Cmd.CerrarConexionSQL()
-			Cmd = New Cl_EjecutarSQL(obj_variables_globales)
-		End If
-
-		Dim Lector As New DataTable
-
-
 		Dim EmpresaActual As Integer = Cl_VariablesGlobales.EmpresaActual
 		Dim IdAplicativo As Integer = Cl_VariablesGlobales.IdAplicativo
 		Dim IntCostoxBodega As Byte = Cl_VariablesGlobales.CostoXBodega
+
 		If Not IsNothing(obj_variables_globales) Then
+			Cmd.CerrarConexionSQL(obj_variables_globales)
+			Cmd = New Cl_EjecutarSQL(obj_variables_globales)
+
 			EmpresaActual = obj_variables_globales.EmpresaActual
 			IdAplicativo = obj_variables_globales.IdAplicativo
 			IntCostoxBodega = obj_variables_globales.IntCostoxBodega
 		End If
 
-
+		Dim Lector As New DataTable
 
 		Dim Strsql As String
 		Try
 
-			If Pbarra Then
-				If Not IsNothing(obj_variables_globales) Then
-					obj_variables_globales.BarraProgresoMensaje1 = "Procesando Movimiento"
-				Else
-					Cl_VariablesGlobales.BarraProgresoMensaje1 = "Procesando Movimiento"
-				End If
-			End If
+			'If Pbarra Then
+			'	If Not IsNothing(obj_variables_globales) Then
+			'		obj_variables_globales.BarraProgresoMensaje1 = "Procesando Movimiento"
+			'	Else
+			'		Cl_VariablesGlobales.BarraProgresoMensaje1 = "Procesando Movimiento"
+			'	End If
+			'End If
 
 			Strsql = "Select TblDetalleDocumentos.IntEmpresa as Empresa" & vbCrLf
 			Strsql += ",TblDetalleDocumentos.IntTransaccion as Transaccion" & vbCrLf
@@ -826,7 +802,7 @@ Public Class CL_FuncionesInv
 			Dim SqlUpdate1 As String
 			Cmd = New Cl_EjecutarSQL(1)
 			If Not IsNothing(obj_variables_globales) Then
-				Cmd.CerrarConexionSQL()
+				Cmd.CerrarConexionSQL(obj_variables_globales)
 				Cmd = New Cl_EjecutarSQL(obj_variables_globales)
 			End If
 
@@ -873,11 +849,6 @@ Public Class CL_FuncionesInv
 			SqlUpdate1 += "And IntBodega=@Bodega" & vbCrLf
 			SqlUpdate1 += "And StrSerie=@Serie" & vbCrLf
 			SqlUpdate1 += "And StrSerie1=@Serie1" & vbCrLf
-
-
-
-
-
 			Cmd.SqlUpdate.CommandText = SqlUpdate1
 
 			PstrProducto = ""
@@ -903,8 +874,6 @@ Public Class CL_FuncionesInv
 			For J = 0 To Lector.Rows.Count - 1
 
 				Try
-
-
 					Producto = Lector.Rows(J)("Producto")
 					If PCostoXLote = 1 Then
 						Lote = Lector.Rows(J)("Lote")
@@ -1036,7 +1005,7 @@ Public Class CL_FuncionesInv
 
 					Dim changesDataSet As DataSet
 					changesDataSet = Cmd.ds.GetChanges()
-					Cl_VariablesGlobales.BarraProgresoMensaje1 = "Actualizando " & changesDataSet.Tables(0).Rows.Count & " Registros"
+					'Cl_VariablesGlobales.BarraProgresoMensaje1 = "Actualizando " & changesDataSet.Tables(0).Rows.Count & " Registros"
 					'MessageBox.Show(changesDataSet.Tables(0).Rows.Count)
 
 
@@ -1048,7 +1017,7 @@ Public Class CL_FuncionesInv
 
 				If Cmd.ds.HasChanges Then
 					'753829 - se agrega que muestre o no el mensaje
-					Cmd.ActualizarDatosVariasTablas(20, Pbarra)
+					Cmd.ActualizarDatosVariasTablas(20, Pbarra, obj_variables_globales)
 					'Cmd.ActualizarDatosVariasTablas(True, True, True)
 
 					'Dim FrmMensaje As New FrmMensajeErrorGrid
@@ -1060,7 +1029,8 @@ Public Class CL_FuncionesInv
 				End If
 			End If
 		Catch ex As Exception
-			Cl_Funciones.DesplegarError(ex, "", obj_variables_globales)
+			'Cl_Funciones.DesplegarError(ex, "", obj_variables_globales)
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 		Cmd = Nothing
 		Lector = Nothing
@@ -1278,10 +1248,6 @@ Public Class CL_FuncionesInv
 		Dim MintDecimalesKVal1 As Byte = DecimalesValorAdmDet1
 		'Dim IvaPorcentaje As Double
 		Try
-
-
-
-
 			Empresa = Lector.Rows(Fila)("Empresa")
 			Transaccion = Lector.Rows(Fila)("Transaccion")
 			Documento = Lector.Rows(Fila)("Documento")
@@ -1618,8 +1584,8 @@ Public Class CL_FuncionesInv
 
 			End If
 		Catch ex As Exception
-			Cl_Funciones.DesplegarError(ex)
-
+			'Cl_Funciones.DesplegarError(ex)
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 
 	End Sub

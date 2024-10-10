@@ -170,9 +170,7 @@ Public Class Ctrl_Administrativo
 		Dim Respuesta As Double = 0
 
 		Try
-
 			Respuesta = Cl_FuncionesBD.GetInventarioCostoProducto(PProducto, PLote, PBodega, obj_variables_globales)
-
 
 			Return Respuesta
 

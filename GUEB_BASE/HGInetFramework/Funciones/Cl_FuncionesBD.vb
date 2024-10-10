@@ -2262,8 +2262,8 @@ Public Class Cl_FuncionesBD
 			Strsql += ",TblDetalleDocumentos.IntBodega" & Orden & vbCrLf
 		End If
 
-
 		Strsql += ",cast(left(TblDocumentos.DatFecha,11) as datetime)" & Orden & vbCrLf
+
 		If Cl_FuncionesBD.GetEmpresaCampoByte("IntProcesaPEntradas", obj_variables_globales) = 0 Then
 			Strsql += ",TblDocumentos.DatFechaGra" & Orden & vbCrLf
 		End If
@@ -7120,21 +7120,8 @@ Public Class Cl_FuncionesBD
 		Try
 			Return Cl_VariablesGlobales.RetornaSql(Strsql, True, obj_variables_globales)
 		Catch ex As Exception
-
-			Dim IdAplicativo As Integer
-
-			If Not IsNothing(obj_variables_globales) Then
-				IdAplicativo = obj_variables_globales.IdAplicativo
-			Else
-				IdAplicativo = Cl_VariablesGlobales.IdAplicativo
-			End If
-
-			If IdAplicativo = 10 Or IdAplicativo = 11 Or (IdAplicativo >= 23 And IdAplicativo < 30) Then
-			Else
-				Cl_Funciones.DesplegarError(ex, "", obj_variables_globales)
-			End If
-
-			Return 0
+			Throw New ApplicationException(ex.Message, ex.InnerException)
+			'Return 0
 		End Try
 
 	End Function
@@ -7886,8 +7873,9 @@ Public Class Cl_FuncionesBD
 		Try
 			Return Cl_VariablesGlobales.RetornaSql(Strsql, True, obj_variables_globales)
 		Catch ex As Exception
-			Cl_Funciones.DesplegarError(ex)
-			Return ""
+			'Cl_Funciones.DesplegarError(ex)
+			'Return ""
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 
 	End Function
@@ -8216,14 +8204,14 @@ Public Class Cl_FuncionesBD
 			Return ""
 		End Try
 	End Function
-	Public Shared Function GetLoteCampoDouble(ByVal Plote As String, ByVal PProducto As String, ByVal PCampo As String) As Double
+	Public Shared Function GetLoteCampoDouble(ByVal Plote As String, ByVal PProducto As String, ByVal PCampo As String, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing) As Double
 		Dim Strsql As String
 		Strsql = "select " & PCampo & vbCrLf
 		Strsql += "From tblLotes" & vbCrLf
 		Strsql += "Where StrLote = '" & Plote & "'" & vbCrLf
 		Strsql += "And StrProducto = '" & PProducto & "'" & vbCrLf
 		Try
-			Return Cl_VariablesGlobales.RetornaSql(Strsql)
+			Return Cl_VariablesGlobales.RetornaSql(Strsql, True, obj_variables_globales)
 		Catch ex As Exception
 			Return 0
 		End Try
@@ -8643,7 +8631,7 @@ Public Class Cl_FuncionesBD
 
 		Cmd = New Cl_EjecutarSQL(1)
 		If Not IsNothing(obj_variables_globales) Then
-			Cmd.CerrarConexionSQL()
+			Cmd.CerrarConexionSQL(obj_variables_globales)
 			Cmd = New Cl_EjecutarSQL(obj_variables_globales)
 		End If
 
@@ -8988,7 +8976,7 @@ Public Class Cl_FuncionesBD
 	''' <param name="PStrLote">Lote</param>
 	''' <returns>porcentaje máximo</returns>
 	''' <remarks></remarks>
-	Public Shared Function GetProductoDescuentoMaximo(ByVal PstrTansaccion As String, ByVal PStrProducto As String, ByVal PStrLote As String) As Double
+	Public Shared Function GetProductoDescuentoMaximo(ByVal PstrTansaccion As String, ByVal PStrProducto As String, ByVal PStrLote As String, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing) As Double
 		Dim DescuentoMax As Double
 		Dim StrGrupo As String
 		Dim StrLinea As String
@@ -9002,10 +8990,10 @@ Public Class Cl_FuncionesBD
 
 		Try
 
-			Prioridad1 = GetTransaccionCampoByte(PstrTansaccion, "IntDescMaxPrioridad1")
-			Prioridad2 = GetTransaccionCampoByte(PstrTansaccion, "IntDescMaxPrioridad2")
-			Prioridad3 = GetTransaccionCampoByte(PstrTansaccion, "IntDescMaxPrioridad3")
-			Prioridad4 = GetTransaccionCampoByte(PstrTansaccion, "IntDescMaxPrioridad4")
+			Prioridad1 = GetTransaccionCampoByte(PstrTansaccion, "IntDescMaxPrioridad1", obj_variables_globales)
+			Prioridad2 = GetTransaccionCampoByte(PstrTansaccion, "IntDescMaxPrioridad2", obj_variables_globales)
+			Prioridad3 = GetTransaccionCampoByte(PstrTansaccion, "IntDescMaxPrioridad3", obj_variables_globales)
+			Prioridad4 = GetTransaccionCampoByte(PstrTansaccion, "IntDescMaxPrioridad4", obj_variables_globales)
 
 			Elementos = -1
 
@@ -9039,24 +9027,24 @@ Public Class Cl_FuncionesBD
 
 				Select Case Prioridad(i)
 					Case 1
-						DescuentoMax = GetLoteCampoDouble(PStrLote, PStrProducto, "intDescuentoMax")
+						DescuentoMax = GetLoteCampoDouble(PStrLote, PStrProducto, "intDescuentoMax", obj_variables_globales)
 						If DescuentoMax > 0 Then
 							Exit For
 						End If
 					Case 2
-						StrLinea = Cl_FuncionesBD.GetProductoCampoString(PStrProducto, "StrLinea")
-						DescuentoMax = GetLineaCampoDouble(StrLinea, "intDescuentoMax")
+						StrLinea = Cl_FuncionesBD.GetProductoCampoString(PStrProducto, "StrLinea", obj_variables_globales)
+						DescuentoMax = GetLineaCampoDouble(StrLinea, "intDescuentoMax", obj_variables_globales)
 						If DescuentoMax > 0 Then
 							Exit For
 						End If
 					Case 3
-						StrGrupo = Cl_FuncionesBD.GetProductoCampoString(PStrProducto, "StrGrupo")
-						DescuentoMax = GetGrupoCampoDouble(StrGrupo, "intDescuentoMax")
+						StrGrupo = Cl_FuncionesBD.GetProductoCampoString(PStrProducto, "StrGrupo", obj_variables_globales)
+						DescuentoMax = GetGrupoCampoDouble(StrGrupo, "intDescuentoMax", obj_variables_globales)
 						If DescuentoMax > 0 Then
 							Exit For
 						End If
 					Case 4
-						DescuentoMax = GetProductoCampoDouble(PStrProducto, "intDescuentoMax")
+						DescuentoMax = GetProductoCampoDouble(PStrProducto, "intDescuentoMax", obj_variables_globales)
 						If DescuentoMax > 0 Then
 							Exit For
 						End If
@@ -9071,7 +9059,7 @@ Public Class Cl_FuncionesBD
 		End Try
 
 	End Function
-	Public Shared Function GetProductoDescuento(ByVal PStrProducto As String, ByVal PBGru As Boolean, ByVal PBLin As Boolean) As Double
+	Public Shared Function GetProductoDescuento(ByVal PStrProducto As String, ByVal PBGru As Boolean, ByVal PBLin As Boolean, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing) As Double
 		Dim Strsql As String
 		Dim Descuento As Double
 		Dim StrGrupo As String
@@ -9081,19 +9069,19 @@ Public Class Cl_FuncionesBD
 		Strsql += "From tblProductos" & vbCrLf
 		Strsql += "Where StrIdProducto = '" & PStrProducto & "'" & vbCrLf
 		Try
-			Descuento = Cl_VariablesGlobales.RetornaSql(Strsql)
+			Descuento = Cl_VariablesGlobales.RetornaSql(Strsql, True, obj_variables_globales)
 		Catch ex As Exception
 			Descuento = 0
 		End Try
 		If Descuento = 0 Then
 			If PBGru Then
-				StrGrupo = Cl_FuncionesBD.GetProductoCampoString(PStrProducto, "StrGrupo")
-				Descuento = GetGrupoCampoDouble(StrGrupo, "intDescuento")
+				StrGrupo = Cl_FuncionesBD.GetProductoCampoString(PStrProducto, "StrGrupo", obj_variables_globales)
+				Descuento = GetGrupoCampoDouble(StrGrupo, "intDescuento", obj_variables_globales)
 			End If
 			If Descuento = 0 Then
 				If PBLin Then
-					StrLinea = Cl_FuncionesBD.GetProductoCampoString(PStrProducto, "StrLinea")
-					Descuento = GetLineaCampoDouble(StrLinea, "intDescuento")
+					StrLinea = Cl_FuncionesBD.GetProductoCampoString(PStrProducto, "StrLinea", obj_variables_globales)
+					Descuento = GetLineaCampoDouble(StrLinea, "intDescuento", obj_variables_globales)
 				End If
 			End If
 		End If
@@ -9132,31 +9120,33 @@ Public Class Cl_FuncionesBD
 		End Try
 
 	End Function
-	Public Shared Function GetGrupoCampoDouble(ByVal PCodigo As String, ByVal PCampo As String) As Double
+	Public Shared Function GetGrupoCampoDouble(ByVal PCodigo As String, ByVal PCampo As String, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing) As Double
 		Dim Strsql As String
 
 		Strsql = "Select " & PCampo & vbCrLf
 		Strsql += "From TblGrupos" & vbCrLf
 		Strsql += "Where StrIdGrupo = '" & PCodigo & "'" & vbCrLf
 		Try
-			Return Cl_VariablesGlobales.RetornaSql(Strsql)
+			Return Cl_VariablesGlobales.RetornaSql(Strsql, True, obj_variables_globales)
 		Catch ex As Exception
-			Cl_Funciones.DesplegarError(ex)
-			Return 0
+			'Cl_Funciones.DesplegarError(ex)
+			'Return 0
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 
 	End Function
-	Public Shared Function GetLineaCampoDouble(ByVal PStrLinea As String, ByVal PstrCampo As String) As Double
+	Public Shared Function GetLineaCampoDouble(ByVal PStrLinea As String, ByVal PstrCampo As String, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing) As Double
 		Dim Strsql As String
 
 		Strsql = "Select " & PstrCampo & vbCrLf
 		Strsql += "From TblLineas" & vbCrLf
 		Strsql += "Where StrIdLinea = '" & PStrLinea & "'" & vbCrLf
 		Try
-			Return Cl_VariablesGlobales.RetornaSql(Strsql)
+			Return Cl_VariablesGlobales.RetornaSql(Strsql, True, obj_variables_globales)
 		Catch ex As Exception
-			Cl_Funciones.DesplegarError(ex)
-			Return 0
+			'Cl_Funciones.DesplegarError(ex)
+			'Return 0
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 
 	End Function
@@ -9206,7 +9196,7 @@ Public Class Cl_FuncionesBD
 		End Try
 	End Function
 
-	Public Shared Function HallaPorcentajeDescuentoAplicar(ByVal PstrTercero As String, ByVal PVinculado As String, ByVal PstrProducto As String, PstrTansaccion As String, PPorDescuentoDoc As Double, PPorDescuentoDet As Double, Optional PBodega As String = "") As Double()
+	Public Shared Function HallaPorcentajeDescuentoAplicar(ByVal PstrTercero As String, ByVal PVinculado As String, ByVal PstrProducto As String, PstrTansaccion As String, PPorDescuentoDoc As Double, PPorDescuentoDet As Double, Optional PBodega As String = "", Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing) As Double()
 		Dim AplicacionDes As Byte
 		Dim Prioridad1 As Byte
 		Dim Prioridad2 As Byte
@@ -9218,11 +9208,11 @@ Public Class Cl_FuncionesBD
 		Try
 
 
-			AplicacionDes = GetTransaccionCampoByte(PstrTansaccion, "IntDescuentoAplicacion")
-			Prioridad1 = GetTransaccionCampoByte(PstrTansaccion, "IntDescuentoPrioridad1")
-			Prioridad2 = GetTransaccionCampoByte(PstrTansaccion, "IntDescuentoPrioridad2")
-			Prioridad3 = GetTransaccionCampoByte(PstrTansaccion, "IntDescuentoPrioridad3")
-			PlazoDsctoFin = GetTransaccionCampoByte(PstrTansaccion, "IntPlazoDesFinanciero")
+			AplicacionDes = GetTransaccionCampoByte(PstrTansaccion, "IntDescuentoAplicacion", obj_variables_globales)
+			Prioridad1 = GetTransaccionCampoByte(PstrTansaccion, "IntDescuentoPrioridad1", obj_variables_globales)
+			Prioridad2 = GetTransaccionCampoByte(PstrTansaccion, "IntDescuentoPrioridad2", obj_variables_globales)
+			Prioridad3 = GetTransaccionCampoByte(PstrTansaccion, "IntDescuentoPrioridad3", obj_variables_globales)
+			PlazoDsctoFin = GetTransaccionCampoByte(PstrTansaccion, "IntPlazoDesFinanciero", obj_variables_globales)
 			Elementos = -1
 
 
@@ -9253,23 +9243,23 @@ Public Class Cl_FuncionesBD
 			For j = 0 To Prioridad.Length - 1
 				Select Case Prioridad(j)
 					Case 1
-						Descuento(j) = GetOfertaDescuento(PstrProducto, Now, PstrTercero, PBodega)
+						Descuento(j) = GetOfertaDescuento(PstrProducto, Now, PstrTercero, PBodega, obj_variables_globales)
 
 					Case 2
-						Descuento(j) = GetTerceroProductoCampo(3, PstrTercero, PstrProducto, PVinculado)
+						Descuento(j) = GetTerceroProductoCampo(3, PstrTercero, PstrProducto, PVinculado, obj_variables_globales)
 						If Descuento(j) = 0 Then
 							If (PlazoDsctoFin = 1) Then
 								Descuento(j) = 0
 							Else
-								Descuento(j) = GetTerceroCampoDouble(PstrTercero, "IntDescuento")
+								Descuento(j) = GetTerceroCampoDouble(PstrTercero, "IntDescuento", obj_variables_globales)
 							End If
 						End If
 
 					Case 3
-						If Cl_FuncionesBD.GetEmpresaCampoBoolean("IntDescLista") Then
-							Descuento(j) = Cl_FuncionesBD.GetProductoCampoDouble(PstrProducto, "IntPorDesc" & PListaPrecio)
+						If Cl_FuncionesBD.GetEmpresaCampoBoolean("IntDescLista", obj_variables_globales) Then
+							Descuento(j) = Cl_FuncionesBD.GetProductoCampoDouble(PstrProducto, "IntPorDesc" & PListaPrecio, obj_variables_globales)
 						Else
-							Descuento(j) = GetProductoDescuento(PstrProducto, True, True)
+							Descuento(j) = GetProductoDescuento(PstrProducto, True, True, obj_variables_globales)
 						End If
 
 					Case 4
@@ -9289,7 +9279,7 @@ Public Class Cl_FuncionesBD
 	End Function
 
 
-	Public Shared Function GetOfertaDescuento(ByVal PProducto As String, PFecha As Date, ByVal PTercero As String, ByVal PBodega As String) As Double
+	Public Shared Function GetOfertaDescuento(ByVal PProducto As String, PFecha As Date, ByVal PTercero As String, ByVal PBodega As String, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing) As Double
 		Dim Strsql As String
 		Dim Descuento As Double
 		Dim Bodega As String
@@ -9301,13 +9291,13 @@ Public Class Cl_FuncionesBD
 		Dim TipoTercero As String
 
 		Bodega = PBodega
-		Linea = Cl_FuncionesBD.GetProductoCampoString(PProducto, "StrLinea")
-		Grupo = Cl_FuncionesBD.GetProductoCampoString(PProducto, "StrGrupo")
-		Clase = Cl_FuncionesBD.GetProductoCampoString(PProducto, "StrClase")
-		Tipo = Cl_FuncionesBD.GetProductoCampoString(PProducto, "StrTipo")
-		Parametro1 = Cl_FuncionesBD.GetProductoCampoString(PProducto, "StrPParametro1")
+		Linea = Cl_FuncionesBD.GetProductoCampoString(PProducto, "StrLinea", obj_variables_globales)
+		Grupo = Cl_FuncionesBD.GetProductoCampoString(PProducto, "StrGrupo", obj_variables_globales)
+		Clase = Cl_FuncionesBD.GetProductoCampoString(PProducto, "StrClase", obj_variables_globales)
+		Tipo = Cl_FuncionesBD.GetProductoCampoString(PProducto, "StrTipo", obj_variables_globales)
+		Parametro1 = Cl_FuncionesBD.GetProductoCampoString(PProducto, "StrPParametro1", obj_variables_globales)
 
-		TipoTercero = Cl_FuncionesBD.GetTerceroCampoString(PTercero, "IntTipoTercero")
+		TipoTercero = Cl_FuncionesBD.GetTerceroCampoString(PTercero, "IntTipoTercero", obj_variables_globales)
 
 
 		Strsql = "select intDescuento" & vbCrLf
@@ -9337,7 +9327,7 @@ Public Class Cl_FuncionesBD
 		Strsql += ",StrLinea Desc" & vbCrLf
 
 		Try
-			Descuento = Cl_VariablesGlobales.RetornaSql(Strsql)
+			Descuento = Cl_VariablesGlobales.RetornaSql(Strsql, True, obj_variables_globales)
 		Catch ex As Exception
 			Descuento = 0
 		End Try
@@ -25016,7 +25006,8 @@ Public Class Cl_FuncionesBD
 			Try
 				Resultado = CBool(Cl_VariablesGlobales.RetornaSql(Strsql, True, obj_variables_globales))
 			Catch ex As Exception
-				Cl_Funciones.DesplegarError(ex)
+				'Cl_Funciones.DesplegarError(ex)
+				Throw New ApplicationException(ex.Message, ex.InnerException)
 			End Try
 			If Resultado = False Then
 				Return True

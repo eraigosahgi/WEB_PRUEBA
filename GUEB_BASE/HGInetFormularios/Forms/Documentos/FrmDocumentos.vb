@@ -2103,7 +2103,7 @@ Public Class FrmDocumentos
 
 
 		If CboPedido_ReadOnly = False Then
-			Condicion = "WHERE IntEmpresa=" & Cl_VariablesGlobales.EmpresaActual & vbCrLf
+			Condicion = "WHERE IntEmpresa=" & EmpresaActual & vbCrLf
 			Condicion += "And IntTransaccion = '" & TransaccionG_IntTransaccionPedido & "'" & vbCrLf
 			Condicion += "And IntDocumento= " & Pedido
 			'If e.KeyCode = Keys.F8 Then

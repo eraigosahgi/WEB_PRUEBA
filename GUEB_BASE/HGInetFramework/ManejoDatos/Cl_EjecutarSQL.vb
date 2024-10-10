@@ -1308,14 +1308,14 @@ Public Class Cl_EjecutarSQL
 	''' </summary>
 	''' <returns></returns>
 	''' <remarks></remarks>
-	Public Function ActualizarDatosVariasTablas(Optional ByVal PBufer As Integer = 20, Optional ByVal Mensaje As Boolean = True) As String
+	Public Function ActualizarDatosVariasTablas(Optional ByVal PBufer As Integer = 20, Optional ByVal Mensaje As Boolean = True, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing) As String
 
 		Try
 			If ds.HasChanges Then
 				Cursor.Current = Cursors.WaitCursor
 				'Dim cmdBuilder As SqlCommandBuilder
 
-				AbrirConexionSQL(True)
+				AbrirConexionSQL(True, obj_variables_globales)
 
 				'da.UpdateBatchSize = PBufer
 
@@ -1344,7 +1344,7 @@ Public Class Cl_EjecutarSQL
 				da.Update(ds, "TB1")
 				ds.Tables("TB1").AcceptChanges()
 
-				CerrarConexionSQL()
+				CerrarConexionSQL(obj_variables_globales)
 
 			End If
 			Return "OK"
@@ -1353,7 +1353,8 @@ Public Class Cl_EjecutarSQL
 			Cursor.Current = Cursors.Default
 			'753829 - Cuando es por ensamble el proceso de inventario este mensaje no es necesario
 			If Mensaje = True Then
-				Cl_FuncionesForms.MensajeCritico("Debe Cargar los datos antes de Actualizarlos")
+				'Cl_FuncionesForms.MensajeCritico("Debe Cargar los datos antes de Actualizarlos")
+				Throw New ApplicationException("Debe Cargar los datos antes de Actualizarlos")
 			End If
 			'Cl_Funciones.DesplegarError(ex)
 
@@ -1361,8 +1362,9 @@ Public Class Cl_EjecutarSQL
 
 		Catch ex As Exception
 			Cursor.Current = Cursors.Default
-			Cl_Funciones.DesplegarError(ex)
-			Return ex.Message
+			'Cl_Funciones.DesplegarError(ex)
+			'Return ex.Message
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 
 	End Function
@@ -1375,19 +1377,19 @@ Public Class Cl_EjecutarSQL
 	''' <param name="delete"></param>
 	''' <returns></returns>
 	''' <remarks></remarks>
-	Public Function ActualizarDatosVariasTablas(ByVal Insert As Boolean, ByVal Update As Boolean, ByVal delete As Boolean) As String
+	Public Function ActualizarDatosVariasTablas(ByVal Insert As Boolean, ByVal Update As Boolean, ByVal delete As Boolean, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing) As String
 		Try
 			If ds.HasChanges Then
 				Cursor.Current = Cursors.WaitCursor
 				Dim cmdejecucion As New SqlCommandBuilder(da)
 				If Insert Then
 					Try
-						AbrirConexionSQL(True)
+						AbrirConexionSQL(True, obj_variables_globales)
 						da.InsertCommand = SqlInsert
 						SqlInsert.Connection = objconexionSQL
 						da.Fill(ds)
 						da.Update(ds, "tb1")
-						CerrarConexionSQL()
+						CerrarConexionSQL(obj_variables_globales)
 					Catch ex As Exception
 						da.Update(ds, "tb1")
 					End Try
@@ -1397,23 +1399,23 @@ Public Class Cl_EjecutarSQL
 				End If
 
 				If Update Then
-					AbrirConexionSQL(True)
+					AbrirConexionSQL(True, obj_variables_globales)
 					da.UpdateCommand = SqlUpdate
 					SqlUpdate.Connection = objconexionSQL
 					da.Fill(ds)
 					da.Update(ds, "tb1")
-					CerrarConexionSQL()
+					CerrarConexionSQL(obj_variables_globales)
 				Else
 					da.Update(ds, "tb1")
 				End If
 
 				If delete Then
-					AbrirConexionSQL(True)
+					AbrirConexionSQL(True, obj_variables_globales)
 					da.DeleteCommand = SqlDelete
 					SqlDelete.Connection = objconexionSQL
 					da.Fill(ds)
 					da.Update(ds, "tb1")
-					CerrarConexionSQL()
+					CerrarConexionSQL(obj_variables_globales)
 				Else
 					da.Update(ds, "tb1")
 				End If
@@ -1421,7 +1423,7 @@ Public Class Cl_EjecutarSQL
 			Cursor.Current = Cursors.Default
 			Return "OK"
 		Catch ex As Exception
-			CerrarConexionSQL()
+			CerrarConexionSQL(obj_variables_globales)
 			Cursor.Current = Cursors.Default
 			Return ex.Message
 		End Try

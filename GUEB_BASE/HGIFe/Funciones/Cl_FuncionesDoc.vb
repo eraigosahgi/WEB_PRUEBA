@@ -292,7 +292,7 @@ Public Class Cl_FuncionesDoc
 	'''    Cl_FuncionesBD.GetTerceroCampoDouble
 	'''    Cl_FuncionesBD.GetProductoDescuento
 	''' </see></remarks>
-	Public Shared Function ValidaDescuentoMaximo(ByVal GbytValidaDescuento As Byte, ByVal PPorcentaje As Double, ByVal PTercero As String, ByVal PProducto As String, ByVal PLote As String, ByVal PTransaccion As String) As Boolean
+	Public Shared Function ValidaDescuentoMaximo(ByVal GbytValidaDescuento As Byte, ByVal PPorcentaje As Double, ByVal PTercero As String, ByVal PProducto As String, ByVal PLote As String, ByVal PTransaccion As String, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing) As Boolean
 		Dim Resultado As Boolean = False
 		Dim DescuentoMaximo As Double
 		If GbytValidaDescuento = 0 Then
@@ -306,7 +306,7 @@ Public Class Cl_FuncionesDoc
 
 		End If
 
-		DescuentoMaximo = Cl_FuncionesBD.GetProductoDescuentoMaximo(PTransaccion, PProducto, PLote)
+		DescuentoMaximo = Cl_FuncionesBD.GetProductoDescuentoMaximo(PTransaccion, PProducto, PLote, obj_variables_globales)
 
 		If DescuentoMaximo = 0 Then
 			Return True
@@ -533,7 +533,7 @@ Public Class Cl_FuncionesDoc
 
 		Dim Cmd As New Cl_EjecutarSQL(1)
 		If Not IsNothing(obj_variables_globales) Then
-			Cmd.CerrarConexionSQL()
+			Cmd.CerrarConexionSQL(obj_variables_globales)
 			Cmd = New Cl_EjecutarSQL(obj_variables_globales)
 		End If
 
@@ -589,7 +589,7 @@ Public Class Cl_FuncionesDoc
 	''' <relation></relation>
 	''' <returns></returns>
 	''' <remarks></remarks>
-	Public Shared Function DescuentoMaximo(ByVal PTercero As String, ByVal PProducto As String) As Double
+	Public Shared Function DescuentoMaximo(ByVal PTercero As String, ByVal PProducto As String, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing) As Double
 		Dim DescuentoW As Double
 		Dim Descuento As Double
 
@@ -599,7 +599,7 @@ Public Class Cl_FuncionesDoc
 
 		'End If
 
-		DescuentoW = Cl_FuncionesBD.GetProductoDescuentoMaximo(PProducto, True, True)
+		DescuentoW = Cl_FuncionesBD.GetProductoDescuentoMaximo(PProducto, True, True, obj_variables_globales)
 		If DescuentoW > Descuento Then
 			Descuento = DescuentoW
 		End If
@@ -713,7 +713,7 @@ Public Class Cl_FuncionesDoc
 						End If
 					Else
 						'se valida si el costo es por divicion o multiplicacion
-						If Cl_VariablesGlobales.IntFormaCosteo = 0 Then
+						If IntFormaCosteo = 0 Then
 							IntPorcentaje = (Cl_FuncionesBD.GetProductoCampoDouble(Producto, "IntPorcentaje")) + 1
 							IntPrecioPorcentaje = Cl_FuncionesBD.GetInventarioCosto(Producto, PLote, PBodega, PTransaccion, False, obj_variables_globales) * IntPorcentaje
 							If PValor < IntPrecioPorcentaje Then
@@ -1276,12 +1276,12 @@ Public Class Cl_FuncionesDoc
 		Return VrIva
 	End Function
 
-	Public Shared Function GetVrDescuento(ByVal PValorUnitario As Double, ByVal PCantidad As Double, ByVal PstrTercero As String, ByVal PVinculado As String, PstrProducto As String, ByVal PStrTransaccion As String, PPorDescuentoDoc As Double, PPorDescuentoDet As Double) As Double
+	Public Shared Function GetVrDescuento(ByVal PValorUnitario As Double, ByVal PCantidad As Double, ByVal PstrTercero As String, ByVal PVinculado As String, PstrProducto As String, ByVal PStrTransaccion As String, PPorDescuentoDoc As Double, PPorDescuentoDet As Double, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing) As Double
 		Dim Base As Double
 		Dim DescuentoTotal As Double
 		Dim AplicacionDes As Byte
 		Dim ValDescuento() As Double
-		AplicacionDes = Cl_FuncionesBD.GetTransaccionCampoByte(PStrTransaccion, "IntDescuentoAplicacion")
+		AplicacionDes = Cl_FuncionesBD.GetTransaccionCampoByte(PStrTransaccion, "IntDescuentoAplicacion", obj_variables_globales)
 		Try
 			DescuentoTotal = ((PValorUnitario * PCantidad) * PPorDescuentoDet)
 			If AplicacionDes = 3 Then
@@ -1289,7 +1289,7 @@ Public Class Cl_FuncionesDoc
 				Dim PorDescuento(0) As Double
 				Try
 
-					PorDescuento = Cl_FuncionesBD.HallaPorcentajeDescuentoAplicar(PstrTercero, PVinculado, PstrProducto, PStrTransaccion, PPorDescuentoDoc, PPorDescuentoDet)
+					PorDescuento = Cl_FuncionesBD.HallaPorcentajeDescuentoAplicar(PstrTercero, PVinculado, PstrProducto, PStrTransaccion, PPorDescuentoDoc, PPorDescuentoDet, "", obj_variables_globales)
 					ReDim ValDescuento(PorDescuento.Length)
 					Dim j As Integer
 					Base = PValorUnitario * PCantidad
@@ -1315,7 +1315,8 @@ Public Class Cl_FuncionesDoc
 
 			Return DescuentoTotal
 		Catch ex As Exception
-			Cl_Funciones.DesplegarError(ex)
+			'Cl_Funciones.DesplegarError(ex)
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 		Return DescuentoTotal
 	End Function
@@ -2963,7 +2964,7 @@ Public Class Cl_FuncionesDoc
 
 					Cmd = New Cl_EjecutarSQL(1)
 					If Not IsNothing(obj_variables_globales) Then
-						Cmd.CerrarConexionSQL()
+						Cmd.CerrarConexionSQL(obj_variables_globales)
 						Cmd = New Cl_EjecutarSQL(obj_variables_globales)
 					End If
 
@@ -3196,11 +3197,11 @@ Public Class Cl_FuncionesDoc
 					MintVrTotal = PintCantidad * PintPrecio1 * PintFactor
 				End If
 
-				If Cl_FuncionesDoc.ValidaDescuentoMaximo(TransaccionG.IntValidaPorDescuento, PPorDescuento, PstrTercero1, ProductoG.StrIdProducto, PLote, TransaccionG.IntIdTransaccion) = False Then
+				If Cl_FuncionesDoc.ValidaDescuentoMaximo(TransaccionG.IntValidaPorDescuento, PPorDescuento, PstrTercero1, ProductoG.StrIdProducto, PLote, TransaccionG.IntIdTransaccion, obj_variables_globales) = False Then
 					'ojo Prueba
 					'ValidaCampos(PDgrDetalle, PTransaccion, GStrTercero, GStrBodega, GDatFecha, "PDes", 0, "", IntPorDescuento, True, False, True, MBytManejaEnsamble, GBolIvaIncluido, GbytValidaDescuento, GBytMensajeMaximo, GBytMensajeMinimo, GintCapturaTotal, GIntPorDescuento, GintDescuentoCompuesto, MintTipoTransaccion, MintControlExistencias, IntValorUnitarioTr, MbytIncrementaSerie, MintValidaCantidad, MintValidaCosto, GintValidaPrecio, GBytListaPreciosMinimo, AsignaFactor, PBytControlFechaLote, PBytAsumeCantidadUno)
 					StrMensajeDescuento = "El descuento para el producto: " & ProductoG.StrIdProducto & " supero el Descuento Máximo permitido."
-					PPorDescuento = Cl_FuncionesDoc.DescuentoMaximo(PstrTercero1, ProductoG.StrIdProducto)
+					PPorDescuento = Cl_FuncionesDoc.DescuentoMaximo(PstrTercero1, ProductoG.StrIdProducto, obj_variables_globales)
 				Else
 					StrMensajeDescuento = ""
 
@@ -3286,7 +3287,7 @@ Public Class Cl_FuncionesDoc
 					End If
 					If PintCantidad <> 0 Then
 
-						MintValDescuento = GetVrDescuento((MintVrTotal / PintCantidad), PintCantidad, PstrTercero1, DocumentoG.IntVinculado, PProducto, PTransaccion, DocumentoG.IntPorDescuento, MintPorDescuento)
+						MintValDescuento = GetVrDescuento((MintVrTotal / PintCantidad), PintCantidad, PstrTercero1, DocumentoG.IntVinculado, PProducto, PTransaccion, DocumentoG.IntPorDescuento, MintPorDescuento, obj_variables_globales)
 					Else
 						MintValDescuento = 0
 					End If
@@ -3307,7 +3308,7 @@ Public Class Cl_FuncionesDoc
 					MIntImpuesto2A = Math.Round(MIntImpuesto2A, DecimalesDetTr)
 
 					If Cl_FuncionesBD.GetTransaccionIva(PTransaccion, PstrTerceroDocumento, obj_variables_globales) = 1 Then
-						MIntIva = calcularValorIva(TransaccionG, PstrTercero1, ProductoG.StrIdProducto, (MintVrTotal - MintValDescuento))
+						MIntIva = calcularValorIva(TransaccionG, PstrTercero1, ProductoG.StrIdProducto, (MintVrTotal - MintValDescuento), obj_variables_globales)
 					Else
 						MIntIva = 0
 					End If
@@ -3392,13 +3393,13 @@ Public Class Cl_FuncionesDoc
 					MIntImpuesto1A = Math.Round(MIntImpuesto1A, DecimalesDetTr)
 
 					MIntImpuesto2A = ValorImpuesto2
-					If TransaccionG.IntManImpuesto2 = 1 And ProductoG.IntAIU <> 5 And (TransaccionG.IntCxP = 0 Or Cl_FuncionesBD.GetTerceroCampoByte(DocumentoG.StrTercero, "IntImpuestoSaludable")) Then
+					If TransaccionG.IntManImpuesto2 = 1 And ProductoG.IntAIU <> 5 And (TransaccionG.IntCxP = 0 Or Cl_FuncionesBD.GetTerceroCampoByte(DocumentoG.StrTercero, "IntImpuestoSaludable", obj_variables_globales)) Then
 						If VrImpConsumo = 0 Then
 							MIntImpuesto2A = Cl_FuncionesBD.ProductoImpuesto2(PProducto, obj_variables_globales) * (MintVrTotal - MintValDescuento)
 						Else
 							MIntImpuesto2A = VrImpConsumo
 						End If
-					ElseIf ProductoG.IntAIU = 5 And (TransaccionG.IntCxP = 0 Or Cl_FuncionesBD.GetTerceroCampoByte(DocumentoG.StrTercero, "IntImpuestoSaludable")) Then
+					ElseIf ProductoG.IntAIU = 5 And (TransaccionG.IntCxP = 0 Or Cl_FuncionesBD.GetTerceroCampoByte(DocumentoG.StrTercero, "IntImpuestoSaludable", obj_variables_globales)) Then
 						MIntImpuesto2A = VrImpConsumo
 					End If
 
@@ -3549,11 +3550,12 @@ Public Class Cl_FuncionesDoc
 			End If
 
 		Catch ex As Exception
-			Cl_Funciones.DesplegarError(ex)
-			Return False
+			'Cl_Funciones.DesplegarError(ex)
+			'Return False
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 
-
+		Return True
 	End Function
 
 	Public Shared Sub TotalizaDocumento(ByVal PTransaccion As String, ByVal PDocumento As Long, ByVal PEncabezado As Byte, ByVal PTotalesManual As Integer, Pinventario As Byte, ByVal PIntAnoCartera As Double, ByVal PIntPeriodoCartera As Double, Optional ByVal GintPuntos As Double = 0, Optional PBarraProceso As Boolean = True, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing)
