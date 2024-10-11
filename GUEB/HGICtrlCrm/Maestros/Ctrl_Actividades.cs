@@ -12,13 +12,13 @@ using System.Linq;
 namespace HGICtrlCrm
 {
     public class Ctrl_Actividades : BaseObject<TblActividades>
-	{
+    {
 
-		#region Constructores 
+        #region Constructores 
 
-		public Ctrl_Actividades(ModeloAutenticacion autenticacion) : base(autenticacion) { }
+        public Ctrl_Actividades(ModeloAutenticacion autenticacion) : base(autenticacion) { }
 
-		#endregion
+        #endregion
 
         #region Insertar
         /// <summary>
@@ -26,25 +26,25 @@ namespace HGICtrlCrm
         /// </summary>
         /// <param name="objeto">datos del objeto</param>
         /// <returns>objeto_retorno</returns>
-		public TblActividades Insertar(TblActividades objeto)
-		{
-			TblActividades objeto_retorno = null;
+        public TblActividades Insertar(TblActividades objeto)
+        {
+            TblActividades objeto_retorno = null;
 
-			try
-			{
-				if (objeto == null)
-					throw new ApplicationException("No se encontraron datos.");
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
 
-				objeto_retorno = this.Add(objeto);
-			}
-			catch (Exception e)
-			{
-				throw new ApplicationException(e.Message, e.InnerException);	
-			}
+                objeto_retorno = this.Add(objeto);
+            }
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
 
-			return objeto_retorno;
-		}
-		#endregion
+            return objeto_retorno;
+        }
+        #endregion
 
         #region Actualizar
         /// <summary>
@@ -52,65 +52,65 @@ namespace HGICtrlCrm
         /// </summary>
         /// <param name="objeto">datos del objeto</param>
         /// <returns>objeto_retorno</returns>
-		public TblActividades Actualizar(TblActividades objeto)
-		{
-			TblActividades objeto_retorno = null;
+        public TblActividades Actualizar(TblActividades objeto)
+        {
+            TblActividades objeto_retorno = null;
 
-			try
-			{
-				if (objeto == null)
-					throw new ApplicationException("No se encontraron datos.");
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
 
-				objeto_retorno = Consultar(objeto.StrIdActividad);
-				
-				if (objeto_retorno == null)
-					throw new ApplicationException("Registro No encontrado.");
-				
-				//QUITAR CAMPOS NO DESEADOS
-				objeto_retorno.StrIdActividad = objeto.StrIdActividad;
+                objeto_retorno = Consultar(objeto.StrIdActividad);
+
+                if (objeto_retorno == null)
+                    throw new ApplicationException("Registro No encontrado.");
+
+                //QUITAR CAMPOS NO DESEADOS
+                objeto_retorno.StrIdActividad = objeto.StrIdActividad;
                 objeto_retorno.StrDescripcion = objeto.StrDescripcion;
                 objeto_retorno.IntTipo = objeto.IntTipo;
                 objeto_retorno.IntEstado = objeto.IntEstado;
                 objeto_retorno.IntVisibilidad = objeto.IntVisibilidad;
                 objeto_retorno.IdSeguridad = objeto.IdSeguridad;
-				
-				objeto_retorno = this.Edit(objeto_retorno);
 
-			}
-			catch (Exception e)
-			{
-				throw new ApplicationException(e.Message, e.InnerException);
-			}
+                objeto_retorno = this.Edit(objeto_retorno);
 
-			return objeto_retorno;
-		}
-		#endregion
+            }
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
+
+            return objeto_retorno;
+        }
+        #endregion
 
         #region Eliminar
         /// <summary>
-		/// Elimina un registro en TblActividades
-		/// </summary>
-		/// <param name="objeto">datos del objeto</param>
-		/// <returns>objeto_retorno</returns>
-		public TblActividades Eliminar(TblActividades objeto)
-		{
-			TblActividades objeto_retorno = null;
+        /// Elimina un registro en TblActividades
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <returns>objeto_retorno</returns>
+        public TblActividades Eliminar(TblActividades objeto)
+        {
+            TblActividades objeto_retorno = null;
 
-			try
-			{
-				if (objeto == null)
-					throw new ApplicationException("No se encontraron datos.");
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
 
-				this.Delete(objeto);
-				objeto_retorno = objeto;
-			}
-			catch (Exception e)
-			{
-				throw new ApplicationException(e.Message, e.InnerException);
-			}
+                this.Delete(objeto);
+                objeto_retorno = objeto;
+            }
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
 
-			return objeto_retorno;
-		}
+            return objeto_retorno;
+        }
         #endregion
 
         #region Consultar
@@ -133,25 +133,61 @@ namespace HGICtrlCrm
             return datos;
         }
 
+
+
         /// <summary>
         /// Obtiene todos los datos
         /// </summary>
         /// <returns>datos</returns>
 		public List<TblActividades> Consultar()
-		{
-			var datos = (from item in context.TblActividades
-						 select item).ToList();
+        {
+            var datos = (from item in context.TblActividades
+                         select item).ToList();
 
-			return datos;
-		}
-		
-		
-		/// <summary>
-		/// Consulta Generica por devexpress de filtros y paginacion
-		/// </summary>
-		/// <param name="loadOptions"></param>
-		/// <returns>resultado</returns>
-		public LoadResult Obtener(DataSourceLoadOptions loadOptions)
+            return datos;
+        }
+
+        /// <summary>
+        /// Consulta lista de actividades por tipo
+        /// </summary>
+        /// <param name="tipo"></param>
+        /// <returns></returns>
+        public List<TblActividades> ConsultarActividadesPorTipo(string tipo)
+        {
+
+            var datos = (from actividad in context.TblActividadTipoEvento
+                         where actividad.StrTipoEvento == tipo
+                         select actividad).OrderBy(x => x.IntOrden).ToList();
+
+            List<TblActividades> resultado = new List<TblActividades>();
+
+            foreach (var item in datos)
+            {
+                try
+                {
+                    var acti = (from actividad in context.TblActividades
+                                where actividad.StrIdActividad == item.StrActividad
+                                && actividad.IntEstado == 1
+                                select actividad).FirstOrDefault();
+                    if (acti != null)
+                    {
+                        resultado.Add(acti);
+                    }
+                }
+                catch (Exception)
+                {                    
+                }
+            }         
+            return resultado;
+        }
+
+
+        /// <summary>
+        /// Consulta Generica por devexpress de filtros y paginacion
+        /// </summary>
+        /// <param name="loadOptions"></param>
+        /// <returns>resultado</returns>
+        public LoadResult Obtener(DataSourceLoadOptions loadOptions)
         {
             try
             {

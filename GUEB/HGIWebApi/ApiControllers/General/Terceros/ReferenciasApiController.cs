@@ -243,7 +243,7 @@ namespace HGIWebApi.ApiControllers
 
                 List<ResultadoReferencia> resultado = new List<ResultadoReferencia>();
 
-                if (auth.Empresa_Identificacion.Equals("811021438"))
+                if (auth.Empresa_Identificacion.Equals("811021438") || auth.Empresa_Identificacion.Equals("8888"))
                 {
                     HGICtrlGeneral.Terceros.Ctrl_Referencias _objeto = new HGICtrlGeneral.Terceros.Ctrl_Referencias(auth);
                     resultado = _objeto.ConsultarXTercero(tercero);

@@ -82,7 +82,7 @@ namespace HGIWebApi.ApiControllers
         [JwtAuthentication]
         [HttpGet]
         [Route("api/Causas/ConsultarNew")]
-        public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false)
+        public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false, string tipo = "*")
         {
             try
             {
@@ -90,7 +90,7 @@ namespace HGIWebApi.ApiControllers
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
                 HGICtrlGeneral.Terceros.Ctrl_Causas _objeto = new HGICtrlGeneral.Terceros.Ctrl_Causas(auth);
-                var resultado = _objeto.Obtener(loadOptions);
+                var resultado = _objeto.Obtener(loadOptions, tipo);
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }

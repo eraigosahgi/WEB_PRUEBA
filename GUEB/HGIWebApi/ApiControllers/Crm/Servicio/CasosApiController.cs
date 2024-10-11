@@ -142,8 +142,23 @@ namespace HGIWebApi.ApiControllers
 				// Instanciar objeto del controlador
 				Ctrl_Casos _ctrl = new Ctrl_Casos(auth);
 
-				// Consultar registros
-				var resultado = _ctrl.Obtener(loadOptions);
+                // Agregar filtro empresa al loadOptions para que solo carguen las sucursales asociadas a dicha empresa
+                var internalFilter = new JArray(loadOptions.Filter);
+                JArray combinedFilter = new JArray();
+                JArray customFilterEmpresa = new JArray(new object[] { "IntEmpresa", "=", auth.App_Parametros.UsuarioCodigoEmpresa });
+
+                if (loadOptions.Filter != null)
+                {
+                    combinedFilter.Add(internalFilter);
+                    combinedFilter.Add("and");
+                }
+
+                combinedFilter.Add(customFilterEmpresa);
+
+                loadOptions.Filter = combinedFilter;
+
+                // Consultar registros
+                var resultado = _ctrl.Obtener(loadOptions);
 
 				// Devolver resultados
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
@@ -172,8 +187,23 @@ namespace HGIWebApi.ApiControllers
 				// Instanciar objeto del controlador
 				Ctrl_Casos _ctrl = new Ctrl_Casos(auth);
 
-				// Consultar registros
-				var resultado = _ctrl.Obtener(loadOptions);
+                // Agregar filtro empresa al loadOptions para que solo carguen las sucursales asociadas a dicha empresa
+                var internalFilter = new JArray(loadOptions.Filter);
+                JArray combinedFilter = new JArray();
+                JArray customFilterEmpresa = new JArray(new object[] { "IntEmpresa", "=", auth.App_Parametros.UsuarioCodigoEmpresa });
+
+                if (loadOptions.Filter != null)
+                {
+                    combinedFilter.Add(internalFilter);
+                    combinedFilter.Add("and");
+                }
+
+                combinedFilter.Add(customFilterEmpresa);
+
+                loadOptions.Filter = combinedFilter;
+
+                // Consultar registros
+                var resultado = _ctrl.Obtener(loadOptions);
 
 				// Devolver resultados
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);

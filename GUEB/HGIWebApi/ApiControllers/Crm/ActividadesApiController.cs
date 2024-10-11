@@ -23,18 +23,18 @@ using HGICtrlCrm;
 
 namespace HGIWebApi.ApiControllers.Crm
 {
-	[Route("api/Actividades/{action}")]
+    [Route("api/Actividades/{action}")]
     public class ActividadesApiController : ApiController
     {
 
-		//VERIFICAR QUE EXISTA EL CODIGO DE PERMISO
-		//En caso de no existir crearlo con el nombre del controlador
+        //VERIFICAR QUE EXISTA EL CODIGO DE PERMISO
+        //En caso de no existir crearlo con el nombre del controlador
         private string CodigoOpcion = CodigosPermisos.CrmActividades;
 
 
         #region Insertar
         [JwtAuthentication]
-        [HttpPost]        
+        [HttpPost]
         public HttpResponseMessage Insertar(TblActividades Objeto)
         {
 
@@ -43,11 +43,11 @@ namespace HGIWebApi.ApiControllers.Crm
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
                 Ctrl_Actividades _ctrl = new Ctrl_Actividades(auth);
-                
+
 
                 //Guardamos registro
                 TblActividades tabla = _ctrl.Insertar(Objeto);
-               
+
                 //Generamos respuesta de la petición
                 var resultado = new
                 {
@@ -70,7 +70,7 @@ namespace HGIWebApi.ApiControllers.Crm
 
         #region Actualizar
         [JwtAuthentication]
-        [HttpPut]        
+        [HttpPut]
         public HttpResponseMessage Actualizar(TblActividades Objeto)
         {
             try
@@ -103,8 +103,8 @@ namespace HGIWebApi.ApiControllers.Crm
 
         #region Eliminar
         [JwtAuthentication]
-        [HttpDelete]        
-		//VERIFICAR EL TIPO DE VARIABLE DEL PARAMETRO
+        [HttpDelete]
+        //VERIFICAR EL TIPO DE VARIABLE DEL PARAMETRO
         public HttpResponseMessage Eliminar(string codigo_ctrl)
         {
             try
@@ -139,7 +139,7 @@ namespace HGIWebApi.ApiControllers.Crm
 
         #region Consultar
         [JwtAuthentication]
-        [HttpGet]        
+        [HttpGet]
         public HttpResponseMessage Consultar(bool valida_permiso = true)
         {
             try
@@ -150,15 +150,15 @@ namespace HGIWebApi.ApiControllers.Crm
 
                 List<TblActividades> datos = _ctrl.Consultar();
 
-				object resultado;
+                object resultado;
 
-				resultado = new
-				{
-					auth.App_Opcion_Usuario.Ingresar,
-					auth.App_Opcion_Usuario.Editar,
-					auth.App_Opcion_Usuario.Eliminar,
-					Datos = Convertir(datos)
-				};
+                resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    Datos = Convertir(datos)
+                };
 
 
                 //Respuesta exitosa
@@ -172,8 +172,8 @@ namespace HGIWebApi.ApiControllers.Crm
 
 
         }
-       
-		[JwtAuthentication]
+
+        [JwtAuthentication]
         [HttpGet]
         public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = true)
         {
@@ -189,9 +189,9 @@ namespace HGIWebApi.ApiControllers.Crm
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
             }
         }
-     
-	 
-		[JwtAuthentication]
+
+
+        [JwtAuthentication]
         [HttpGet]
         public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, bool valida_permiso = true)
         {
@@ -225,6 +225,24 @@ namespace HGIWebApi.ApiControllers.Crm
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
             }
         }
+
+        [JwtAuthentication]
+        [HttpGet]
+        public HttpResponseMessage ConsultarActividadesPorTipo(string tipo)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+                Ctrl_Actividades _objeto = new Ctrl_Actividades(auth);
+                var resultado = _objeto.ConsultarActividadesPorTipo(tipo);
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
 
 
         [JwtAuthentication]
@@ -264,7 +282,7 @@ namespace HGIWebApi.ApiControllers.Crm
                 res.IntTipo,
                 res.IntEstado,
                 res.IntVisibilidad,
-                res.IdSeguridad,                
+                res.IdSeguridad,
             });
 
             return resultado;
@@ -285,15 +303,15 @@ namespace HGIWebApi.ApiControllers.Crm
                 res.IntTipo,
                 res.IntEstado,
                 res.IntVisibilidad,
-                res.IdSeguridad,               
+                res.IdSeguridad,
             };
 
             return resultado;
         }
 
         #endregion
-		
-		
+
+
 
     }
 

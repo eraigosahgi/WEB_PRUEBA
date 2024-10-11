@@ -5,6 +5,7 @@ using HGICtrlUtilidades;
 using HGICtrlUtilidades.Funciones;
 using HGIData.ControllerSql;
 using HGIData.Modelo;
+using Newtonsoft.Json.Linq;
 using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
@@ -133,26 +134,28 @@ namespace HGICtrlGeneral.Terceros
         /// Obtiene la lista de Causas de Retiros.
         /// </summary>
         /// <returns></returns>
-        public LoadResult Obtener(DataSourceLoadOptions loadOptions)
+        public LoadResult Obtener(DataSourceLoadOptions loadOptions, string tipo = "*")
         {
+
+
+            LoadResult resultado = new LoadResult();
+            context.Configuration.LazyLoadingEnabled = false;
             try
             {
-                LoadResult resultado = new LoadResult();
-                context.Configuration.LazyLoadingEnabled = false;
-                try
+                if (tipo != "*")
+                {
+                    resultado = DataSourceLoader.Load((context.TblCausas).Where(x => x.StrIdCausa == tipo), loadOptions);
+                }
+                else
                 {
                     resultado = DataSourceLoader.Load(context.TblCausas, loadOptions);
+                }
 
-                    return resultado;
-                }
-                catch (Exception ex)
-                {
-                    throw new ApplicationException(ex.Message);
-                }
+                return resultado;
             }
-            catch (Exception excepcion)
+            catch (Exception ex)
             {
-                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+                throw new ApplicationException(ex.Message);
             }
         }
 

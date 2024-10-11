@@ -2659,8 +2659,8 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
         ]
     }).dxLookup('instance');
 
-    // Causa
-    CargarListaLookupC("api/Causas/ConsultarNew?valida_permiso=false", "CasosGestion_Causa", "Causas", "StrIdCausa", "StrDescripcion", codpermiso_Casos);
+    // Causa {    ID: 2,    Descripcion: 'Casos',    } //Las causas aqui son de tipo 2
+    CargarListaLookupC("api/Causas/ConsultarNew?valida_permiso=false&tipo=2", "CasosGestion_Causa", "Causas", "StrIdCausa", "StrDescripcion", codpermiso_Casos);
     const CasosGestion_Causa = $("#CasosGestion_Causa").dxLookup({
         tabIndex: codpermiso_Casos + 37,
         label: "Causa",
@@ -2737,7 +2737,10 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
                         },
                     ]
                 });
+            } else {
+                ObtenerActividadesDelTipo(Datos_Eventos_StrTipoEvento);
             }
+
         },
     }).dxValidator({
         validationGroup: ValidarGestionCasos,
@@ -2849,7 +2852,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
 
         SrvCasos.CerrarCaso(ObjEventos).then(function (data) {
             $('#CasosGestion_Solicito').dxTextBox({ disabled: cierra_caso });
-            $('#CasosGestion_Sintoma').dxTextArea({ disabled: cierra_caso });
+            $('#CasosGestion_Sintoma').dxTextArea({ readOnly: cierra_caso });
             $('#CasosGestion_Prioridad').dxLookup({ disabled: cierra_caso });
             $('#CasosGestion_Diagnostico').dxLookup({ disabled: cierra_caso });
             $('#CasosGestion_Causa').dxLookup({ disabled: cierra_caso });
@@ -2862,7 +2865,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
             $('#CasosGestion_Version').dxLookup({ disabled: cierra_caso });
             $('#CasosGestion_StrParametro4').dxLookup({ disabled: cierra_caso });
             $('#CasosGestion_PorcentajeAvance').dxSlider({ disabled: cierra_caso });
-            $('#CasosGestion_Solucion').dxTextArea({ disabled: cierra_caso });
+            $('#CasosGestion_Solucion').dxTextArea({ readOnly: cierra_caso });
             $('#CasosGestion_FechaInicio').dxDateBox({ disabled: cierra_caso });
             $('#CasosGestion_Fecha1').dxDateBox({ disabled: cierra_caso });
             $('#CasosGestion_Fecha2').dxDateBox({ disabled: cierra_caso });
@@ -3528,29 +3531,84 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
     };
 
     //Actividad
-    CargarListaLookupC("api/Actividades/ConsultarActCasos?valida_permiso=false", "CasosGestion_Actividad", "Actividades", "StrIdActividad", "StrDescripcion", codpermiso_Casos);
-    const CasosGestion_Actividad = $("#CasosGestion_Actividad").dxLookup({
-        loadParams: { select: "[ 'StrIdActividad', 'StrDescripcion', 'IntTipo']" },
-        tabIndex: codpermiso_Casos + 55,
-        label: "Actividad",
-        dropDownOptions: {
-            hideOnOutsideClick: true,
-            showTitle: true,
-        },
-        fieldTemplate: function (item) {
-            if (!item) {
-                return '';
-            }
+    //CargarListaLookupC("api/Actividades/ConsultarActCasos?valida_permiso=false", "CasosGestion_Actividad", "Actividades", "StrIdActividad", "StrDescripcion", codpermiso_Casos);
+    function ObtenerActividadesDelTipo(tipo) {
 
-            try {
-                return `${item.StrIdActividad} - ${item.StrDescripcion}`;
-            } catch (e) { }
-        },
-        onValueChanged: function (e) {
-            // Obtener valor campo
-            Datos_Eventos_StrActividad = e.value;
-        },
-    });
+        $.ajax({
+            url: sessionStorage.getItem("RutaServicios") + 'api/Actividades/ConsultarActividadesPorTipo?tipo=' + tipo,
+            type: 'GET',
+            headers:
+            {
+                'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+            },
+            success: function (resp) {
+
+                //CargarListaLookupC("api/Referencias/ObtenerLista?valida_permiso=false", "Casos_Referencia", "Referencias", "StrIdReferencia", "StrDescripcion", codpermiso_Casos);
+                const CasosGestion_Actividad = $("#CasosGestion_Actividad").dxLookup({
+                    loadParams: { select: "[ 'StrIdActividad', 'StrDescripcion', 'IntTipo']" },
+                    tabIndex: codpermiso_Casos + 55,
+                    label: "Actividad",
+                    dropDownOptions: {
+                        hideOnOutsideClick: true,
+                        showTitle: true,
+                    },
+                    fieldTemplate: function (item) {
+                        if (!item) {
+                            return '';
+                        }
+
+                        try {
+                            return `${item.StrIdActividad} - ${item.StrDescripcion}`;
+                        } catch (e) { }
+                    },
+                    onValueChanged: function (e) {
+                        // Obtener valor campo
+                        Datos_Eventos_StrActividad = e.value;
+                    },
+                    dataSource: resp,
+                    searchExpr: ['StrIdActividad', 'StrDescripcion'],
+                    valueExpr: 'StrIdActividad',
+                    displayExpr: 'StrDescripcion',
+                    showPopupTitle: false,
+                    placeholder: "Seleccionar Referencias",
+                    //value: "Seleccionar",
+                    useNativeScrolling: true,
+                    cancelButtonText: "Cancelar",
+                    showClearButton: true,
+                    //clearButtonText: (opcionTodos != undefined) ? opcionTodos : 'Limpiar',
+                    dropDownOptions: {
+                        hideOnOutsideClick: true,
+                        showTitle: true,
+                    },
+                    label: "Actividad",
+                    dropDownOptions: {
+                        hideOnOutsideClick: true,
+                        showTitle: true,
+                    },
+                    fieldTemplate: function (datos) {
+                        try {
+                            if (datos != null) {
+                                return datos.StrIdActividad + ' - ' + datos.StrDescripcion;
+                            } else {
+                                return '';
+                            }
+                        } catch (e) { }
+                    },
+                    itemTemplate: function (datos) {
+                        try {
+                            if (datos != null) {
+                                return datos.StrIdActividad + ' - ' + datos.StrDescripcion;
+                            } else {
+                                return '';
+                            }
+                        } catch (e) { }
+                    },
+                })
+            }
+        })
+    }
+
+
 
     //Detalle
     const CasosGestion_Detalle = $("#CasosGestion_Detalle").dxTextArea({
@@ -4753,7 +4811,7 @@ function Set_Eventos_StrSolicito(StrSolicito_Eventos, deshabilitado) {
 
 // Síntoma
 function Set_Eventos_StrDescripcion(StrDescripcion_Eventos, deshabilitado) {
-    $('#CasosGestion_Sintoma').dxTextArea({ value: StrDescripcion_Eventos, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+    $('#CasosGestion_Sintoma').dxTextArea({ value: StrDescripcion_Eventos, readOnly: deshabilitado }).dxValidator({ validationRules: [] });
 }
 // Prioridad
 function Set_Eventos_IntPrioridad(IntPrioridad_Eventos, deshabilitado) {
@@ -4801,7 +4859,7 @@ function Set_Eventos_IntPorAvance(IntPorAvance_Eventos, deshabilitado) {
 }
 // Solución
 function Set_Eventos_StrSolucion(StrSolucion_Eventos, deshabilitado) {
-    $('#CasosGestion_Solucion').dxTextArea({ value: StrSolucion_Eventos, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+    $('#CasosGestion_Solucion').dxTextArea({ value: StrSolucion_Eventos, readOnly: deshabilitado }).dxValidator({ validationRules: [] });
 }
 // Fecha de inicio
 function Set_Eventos_DatFechaInicio(DatFechaInicio_Eventos, deshabilitado) {

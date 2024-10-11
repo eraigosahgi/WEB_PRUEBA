@@ -8,6 +8,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
+
 namespace HGICtrlCrm.Servicio
 {
     public class Ctrl_Casos : BaseObject<TblEventos>
@@ -86,6 +87,7 @@ namespace HGICtrlCrm.Servicio
         {
             try
             {
+             
                 LoadResult resultado = new LoadResult();
                 context.Configuration.LazyLoadingEnabled = false;
 
