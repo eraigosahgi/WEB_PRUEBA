@@ -268,47 +268,47 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
                     groupByDate: (agrupacion == 1) ? true : false,
                     groupOrientation: (agrupacion == 1) ? 'vertical' : 'horizontal',
                     appointmentTemplate: function (itemData, index, container) {
-                            var $container = $(container);
-                            var data = itemData.appointmentData;
+                        var $container = $(container);
+                        var data = itemData.appointmentData;
 
-                            var fecha_inicial = obtenerHora(data.DatInicio, false);
-                            var fecha_final = obtenerHora(data.DatFinal, false);
+                        var fecha_inicial = obtenerHora(data.DatInicio, false);
+                        var fecha_final = obtenerHora(data.DatFinal, false);
 
-                            var color_c = data_estados.find(color => color.Tipo == 1 && color.Codigo == data.IntClasificacion);
-                            var color_categoria = (color_c == undefined) ? ("gray") : (color_c.Color);
-                            var color_e = data_estados.find(color => color.Tipo == 2 && color.Codigo == data.IntEstado);
-                            var color_estado = (color_e == undefined) ? ("gray") : (color_e.Color);
+                        var color_c = data_estados.find(color => color.Tipo == 1 && color.Codigo == data.IntClasificacion);
+                        var color_categoria = (color_c == undefined) ? ("gray") : (color_c.Color);
+                        var color_e = data_estados.find(color => color.Tipo == 2 && color.Codigo == data.IntEstado);
+                        var color_estado = (color_e == undefined) ? ("gray") : (color_e.Color);
 
-                            $container.css('background-color', color_categoria);
+                        $container.css('background-color', color_categoria);
 
-                            if (fecha_inicial == "00:00" && fecha_final == "00:00") {
-                                var html = "<div class='custom-appointment' style='font-size: medium; color: black; font-weight: bold; background-color:" + color_categoria + "'>" +
-                                                    "<div class='appointment-time' style='display: flex; flex-wrap: wrap'>" +
-                                                        "<div style='width: 10px; background-color: " + color_estado + "; margin-right: 5px; height: 2000px; min-width: 5px;'></div>" +
-                                                        "<div class='appointment-time mr-1'>Todo el día</div>" +
-                                                    "</div>" +
-
-                                            "</div>";
-                            } else {
-                                //var html = "<div class='custom-appointment' style='font-size: medium; color: black; font-weight: bold; background-color:" + color_categoria + "'>" +
-                                //                    "<div class='appointment-time' style='display: flex; flex-wrap: wrap'>" +
-                                //                        "<div style='width: 10px; background-color: " + color_estado + "; margin-right: 5px; height: 2000px; min-width: 5px;'></div>" +
-                                //                        "<div class='appointment-time mr-1'>" + fecha_inicial + "</div>" +
-                                //                        "<div class='appointment-time'> - " + fecha_final + "</div>" +
-                                //                    "</div>" +
-
-                                //            "</div>";
-                                var html = "<div class='showtime-preview' style='display: flex; color: black; background-color:" + color_categoria + "'>" +
-                                                "<div style='width: 10px; background-color: " + color_estado + "; margin-right: 5px; height: 2000px; min-width: 10px;'></div>" +
-                                                "<div>" +
-                                                    "<div style='font-size: medium; font-weight: bold;'>" + fecha_inicial + " - " + fecha_final + "</div>" +
-                                                    "<hr style='margin-top: 10px; margin-bottom: 10px' />" +
-                                                    "<div style='font-size: 10px; font-weight: bold;'>" + data.StrObservaciones + "</div>" +
+                        if (fecha_inicial == "00:00" && fecha_final == "00:00") {
+                            var html = "<div class='custom-appointment' style='font-size: medium; color: black; font-weight: bold; background-color:" + color_categoria + "'>" +
+                                                "<div class='appointment-time' style='display: flex; flex-wrap: wrap'>" +
+                                                    "<div style='width: 10px; background-color: " + color_estado + "; margin-right: 5px; height: 2000px; min-width: 5px;'></div>" +
+                                                    "<div class='appointment-time mr-1'>Todo el día</div>" +
                                                 "</div>" +
-                                            "</div>";
-                            }
 
-                            $container.html(html);
+                                        "</div>";
+                        } else {
+                            //var html = "<div class='custom-appointment' style='font-size: medium; color: black; font-weight: bold; background-color:" + color_categoria + "'>" +
+                            //                    "<div class='appointment-time' style='display: flex; flex-wrap: wrap'>" +
+                            //                        "<div style='width: 10px; background-color: " + color_estado + "; margin-right: 5px; height: 2000px; min-width: 5px;'></div>" +
+                            //                        "<div class='appointment-time mr-1'>" + fecha_inicial + "</div>" +
+                            //                        "<div class='appointment-time'> - " + fecha_final + "</div>" +
+                            //                    "</div>" +
+
+                            //            "</div>";
+                            var html = "<div class='showtime-preview' style='display: flex; color: black; background-color:" + color_categoria + "'>" +
+                                            "<div style='width: 10px; background-color: " + color_estado + "; margin-right: 5px; height: 2000px; min-width: 10px;'></div>" +
+                                            "<div>" +
+                                                "<div style='font-size: medium; font-weight: bold;'>" + fecha_inicial + " - " + fecha_final + "</div>" +
+                                                "<hr style='margin-top: 10px; margin-bottom: 10px' />" +
+                                                "<div style='font-size: 10px; font-weight: bold;'>" + data.StrObservaciones + "</div>" +
+                                            "</div>" +
+                                        "</div>";
+                        }
+
+                        $container.html(html);
                     },
                 },
                 {
@@ -388,48 +388,48 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
                     groupByDate: (agrupacion == 1) ? true : false,
                     groupOrientation: (agrupacion == 1) ? 'vertical' : 'horizontal',
                     appointmentTemplate: function (itemData, index, container) {
-                            var $container = $(container);
-                            var data = itemData.appointmentData;
+                        var $container = $(container);
+                        var data = itemData.appointmentData;
 
-                            var fecha_inicial = obtenerHora(data.DatInicio, false);
-                            var fecha_final = obtenerHora(data.DatFinal, false);
+                        var fecha_inicial = obtenerHora(data.DatInicio, false);
+                        var fecha_final = obtenerHora(data.DatFinal, false);
 
-                            var color_c = data_estados.find(color => color.Tipo == 1 && color.Codigo == data.IntClasificacion);
-                            var color_categoria = (color_c == undefined) ? ("gray") : (color_c.Color);
-                            var color_e = data_estados.find(color => color.Tipo == 2 && color.Codigo == data.IntEstado);
-                            var color_estado = (color_e == undefined) ? ("gray") : (color_e.Color);
+                        var color_c = data_estados.find(color => color.Tipo == 1 && color.Codigo == data.IntClasificacion);
+                        var color_categoria = (color_c == undefined) ? ("gray") : (color_c.Color);
+                        var color_e = data_estados.find(color => color.Tipo == 2 && color.Codigo == data.IntEstado);
+                        var color_estado = (color_e == undefined) ? ("gray") : (color_e.Color);
 
-                            $container.css('background-color', color_categoria);
+                        $container.css('background-color', color_categoria);
 
-                            if (fecha_inicial == "00:00" && fecha_final == "00:00") {
-                                var html = "<div class='custom-appointment' style='font-size: medium; color: black; font-weight: bold; background-color:" + color_categoria + "'>" +
-                                                    "<div class='appointment-time' style='display: flex; flex-wrap: wrap'>" +
-                                                        "<div style='width: 10px; background-color: " + color_estado + "; margin-right: 5px; height: 2000px; min-width: 5px;'></div>" +
-                                                        "<div class='appointment-time mr-1'>Todo el día</div>" +
-                                                    "</div>" +
-
-                                            "</div>";
-                            } else {
-                                //var html = "<div class='custom-appointment' style='font-size: medium; color: black; font-weight: bold; background-color:" + color_categoria + "'>" +
-                                //                    "<div class='appointment-time' style='display: flex; flex-wrap: wrap'>" +
-                                //                        "<div style='width: 10px; background-color: " + color_estado + "; margin-right: 5px; height: 2000px; min-width: 5px;'></div>" +
-                                //                        "<div class='appointment-time mr-1'>" + fecha_inicial + "</div>" +
-                                //                        "<div class='appointment-time'> - " + fecha_final + "</div>" +
-                                //                    "</div>" +
-
-                                //            "</div>";
-
-                                var html = "<div class='showtime-preview' style='display: flex; color: black; background-color:" + color_categoria + "'>" +
-                                                "<div style='width: 10px; background-color: " + color_estado + "; margin-right: 5px; height: 2000px; min-width: 10px;'></div>" +
-                                                "<div>" +
-                                                    "<div style='font-size: medium; font-weight: bold;'>" + fecha_inicial + " - " + fecha_final + "</div>" +
-                                                    "<hr style='margin-top: 10px; margin-bottom: 10px' />" +
-                                                    "<div style='font-size: 10px; font-weight: bold;'>" + data.StrObservaciones + "</div>" +
+                        if (fecha_inicial == "00:00" && fecha_final == "00:00") {
+                            var html = "<div class='custom-appointment' style='font-size: medium; color: black; font-weight: bold; background-color:" + color_categoria + "'>" +
+                                                "<div class='appointment-time' style='display: flex; flex-wrap: wrap'>" +
+                                                    "<div style='width: 10px; background-color: " + color_estado + "; margin-right: 5px; height: 2000px; min-width: 5px;'></div>" +
+                                                    "<div class='appointment-time mr-1'>Todo el día</div>" +
                                                 "</div>" +
-                                            "</div>";
-                            }
 
-                            $container.html(html);
+                                        "</div>";
+                        } else {
+                            //var html = "<div class='custom-appointment' style='font-size: medium; color: black; font-weight: bold; background-color:" + color_categoria + "'>" +
+                            //                    "<div class='appointment-time' style='display: flex; flex-wrap: wrap'>" +
+                            //                        "<div style='width: 10px; background-color: " + color_estado + "; margin-right: 5px; height: 2000px; min-width: 5px;'></div>" +
+                            //                        "<div class='appointment-time mr-1'>" + fecha_inicial + "</div>" +
+                            //                        "<div class='appointment-time'> - " + fecha_final + "</div>" +
+                            //                    "</div>" +
+
+                            //            "</div>";
+
+                            var html = "<div class='showtime-preview' style='display: flex; color: black; background-color:" + color_categoria + "'>" +
+                                            "<div style='width: 10px; background-color: " + color_estado + "; margin-right: 5px; height: 2000px; min-width: 10px;'></div>" +
+                                            "<div>" +
+                                                "<div style='font-size: medium; font-weight: bold;'>" + fecha_inicial + " - " + fecha_final + "</div>" +
+                                                "<hr style='margin-top: 10px; margin-bottom: 10px' />" +
+                                                "<div style='font-size: 10px; font-weight: bold;'>" + data.StrObservaciones + "</div>" +
+                                            "</div>" +
+                                        "</div>";
+                        }
+
+                        $container.html(html);
                     },
                     onAppointmentTooltipShowing: function (e) {
                         var data = e.appointments[0].appointmentData;
@@ -587,6 +587,7 @@ app.controller('ConsultaCitasController', function ConsultaCitasController($scop
 
                 const name = $('<div>')
                   .addClass('name')
+                  .attr('title', cellData.text)
                   .css({ backgroundColor: cellData.color })
                   .append($('<h6 class="mt-2 ml-1" style="font-weight: bold;">')
                     .text(cellData.text));
