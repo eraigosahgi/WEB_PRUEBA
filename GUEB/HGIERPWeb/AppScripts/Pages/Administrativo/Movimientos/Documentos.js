@@ -11654,9 +11654,7 @@ function CrearNuevoDetalle(data) {
             d.IntDocRefD = 0;
             d.DatFecha1 = "";
             d.DatFecha2 = "";
-
-            //d.IntValorCosto = 0;
-
+            d.IntValorCosto = 0;
 
             Documentos = d;
             AlmacenDocumentos.push([{ type: "insert", data: Documentos }]);

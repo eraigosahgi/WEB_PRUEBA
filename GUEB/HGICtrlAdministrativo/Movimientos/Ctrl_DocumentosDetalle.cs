@@ -573,12 +573,92 @@ namespace HGICtrlAdministrativo.Movimientos
 
 
                     #region Calculo de Cantidad(Factor - Unidades)
-                    //decimal cantidad_calculada = 0;
+                    decimal cantidad_calculada = 0;
                     //Validar el calculo de la Cantidad
-                    //if (transaccion.IntManFactor == 0)
-                    //{
+                    if (transaccion.IntManFactor == 1)
+                    {
+                        if (transaccion.IntCantidadxFactor == 1 && transaccion.IntCalculoFactor == 1)
+                        {
+                            int serie = objeto.StrSerie == "0" ? 1 : Convert.ToInt32(objeto.StrSerie);
+                            int serie1 = objeto.StrSerie1 == "0" ? 1 : Convert.ToInt32(objeto.StrSerie1);
+                            int serie2 = objeto.StrSerie2 == "0" ? 1 : Convert.ToInt32(objeto.StrSerie2);
+                            int serie3 = objeto.StrSerie3 == "0" ? 1 : Convert.ToInt32(objeto.StrSerie3);
 
-                    //} 
+
+                            objeto.IntFactor = serie * serie1 * serie2 * serie3;
+                            objeto.IntCantidad = serie * serie1 * serie2 * serie3 * objeto.IntFactor;
+
+                            if (transaccion.IntNoCantidadFactor == 1)
+                            {
+                                cantidad_calculada = objeto.IntFactor;
+                            }
+                            else
+                            {
+                                cantidad_calculada = objeto.IntCantidad;
+                            }
+
+                        }
+                        else
+                        {
+                            if (transaccion.IntNoCantidadFactor == 1)
+                            {
+                                cantidad_calculada = objeto.IntCantidad;
+                            }
+                            else
+                            {
+                                if (transaccion.IntCantidadxFactor == 1 || transaccion.IntCalculoFactor == 1)
+                                {
+                                    cantidad_calculada = objeto.IntCantidad;
+                                }
+                                else
+                                {
+                                    cantidad_calculada = objeto.IntCantidad * objeto.IntFactor;
+                                }
+                            }
+                        }
+                    }
+                    else
+                    {
+                        if (transaccion.IntCantidadxFactor == 1 && transaccion.IntCalculoFactor == 1)
+                        {
+                            int serie = objeto.StrSerie == "0" ? 1 : Convert.ToInt32(objeto.StrSerie);
+                            int serie1 = objeto.StrSerie1 == "0" ? 1 : Convert.ToInt32(objeto.StrSerie1);
+                            int serie2 = objeto.StrSerie2 == "0" ? 1 : Convert.ToInt32(objeto.StrSerie2);
+                            int serie3 = objeto.StrSerie3 == "0" ? 1 : Convert.ToInt32(objeto.StrSerie3);
+
+
+                            objeto.IntFactor = serie * serie1 * serie2 * serie3;
+                            objeto.IntCantidad = serie * serie1 * serie2 * serie3 * objeto.IntFactor;
+
+                            if (transaccion.IntNoCantidadFactor == 1)
+                            {
+                                cantidad_calculada = objeto.IntFactor;
+                            }
+                            else
+                            {
+                                cantidad_calculada = objeto.IntCantidad;
+                            }
+
+                        }
+                        else
+                        {
+                            if (transaccion.IntNoCantidadFactor == 1)
+                            {
+                                cantidad_calculada = objeto.IntCantidad;
+                            }
+                            else
+                            {
+                                if (transaccion.IntCantidadxFactor == 1 || transaccion.IntCalculoFactor == 1)
+                                {
+                                    cantidad_calculada = objeto.IntCantidad;
+                                }
+                                else
+                                {
+                                    cantidad_calculada = objeto.IntCantidad * objeto.IntFactor;
+                                }
+                            }
+                        }
+                    }
                     #endregion
 
 
@@ -586,7 +666,7 @@ namespace HGICtrlAdministrativo.Movimientos
                     //Valida como se calcula el total del detalle
                     if (transaccion.IntIvaIncluido == 0)
                     {
-                        objeto.IntValorTotal = decimal.Round((objeto.IntCantidad * objeto.IntValorUnitario), decimales_detalle, MidpointRounding.AwayFromZero);
+                        objeto.IntValorTotal = decimal.Round((cantidad_calculada * objeto.IntValorUnitario), decimales_detalle, MidpointRounding.AwayFromZero);
                     }
                     else
                     {
@@ -615,7 +695,7 @@ namespace HGICtrlAdministrativo.Movimientos
                         }
                         else if (producto.IntImpConsumo > 0 && transaccion.IntManImpuesto1 == 1)
                         {
-                            resta_valor = producto.IntImpConsumo * objeto.IntCantidad;
+                            resta_valor = producto.IntImpConsumo * cantidad_calculada;
                         }
 
                         if (transaccion.IntManImpuesto2 == 1)
@@ -631,10 +711,10 @@ namespace HGICtrlAdministrativo.Movimientos
                             }
                         }
 
-                        objeto.IntValorTotal = ((objeto.IntCantidad * objeto.IntValorUnitario) - resta_valor) / (1 + resta_procentaje);
-                        val_unit_siniva = objeto.IntValorTotal / objeto.IntCantidad;
+                        objeto.IntValorTotal = ((cantidad_calculada * objeto.IntValorUnitario) - resta_valor) / (1 + resta_procentaje);
+                        val_unit_siniva = objeto.IntValorTotal / cantidad_calculada;
                         val_unit_siniva = decimal.Round(val_unit_siniva, decimales_detalle, MidpointRounding.AwayFromZero);
-                        objeto.IntValorTotal = val_unit_siniva * objeto.IntCantidad;
+                        objeto.IntValorTotal = val_unit_siniva * cantidad_calculada;
                         objeto.IntValorTotal = decimal.Round(objeto.IntValorTotal, decimales_detalle, MidpointRounding.AwayFromZero);
                     }
                     #endregion
@@ -679,7 +759,7 @@ namespace HGICtrlAdministrativo.Movimientos
                         if (producto.TblImpuesto1.intValor.Value > 0)
                             objeto.IntVrImpuesto1 = decimal.Round(((objeto.IntValorTotal - objeto.IntValorDescuento) * producto.TblImpuesto1.intValor.Value), decimales_detalle, MidpointRounding.AwayFromZero);
                         else if (producto.IntImpConsumo > 0)
-                            objeto.IntVrImpuesto1 = decimal.Round((objeto.IntCantidad * producto.IntImpConsumo), decimales_detalle, MidpointRounding.AwayFromZero);
+                            objeto.IntVrImpuesto1 = decimal.Round((cantidad_calculada * producto.IntImpConsumo), decimales_detalle, MidpointRounding.AwayFromZero);
                     }
                     #endregion
 
