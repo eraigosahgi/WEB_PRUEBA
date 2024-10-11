@@ -2487,14 +2487,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
         acceptCustomValue: true,
         onValueChanged: function (e) {
             CasosGestion_Sintoma.focus();
-
-            // Obtener tercero
-            SrvTerceros.ObtenerIdentificacion(Datos_Eventos_StrTercero).then(function (resp) {
-                // Obtener teléfono del tercero
-                let telTercero = resp[0].StrTelefono;
-                $("#CasosGestion_Solicito").dxTextBox({ value: e.value, hint: telTercero });
-            });
-
+            $("#CasosGestion_Solicito").dxTextBox({ value: e.value });
             apertura_select = true;
         },
         onKeyDown: function (e) {
@@ -4238,6 +4231,13 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
 
     // Editar
     $rootScope.editarCaso = function (data) {
+
+        // Obtener tercero
+        SrvTerceros.ObtenerIdentificacion(data.StrTercero).then(function (resp) {
+            // Obtener teléfono del tercero
+            let telTercero = resp[0].StrTelefono;
+            $("#CasosGestion_Solicito").dxTextBox({ hint: telTercero });
+        });
 
         $("#CasosGestion_Detalle").dxTextArea({ value: '' });
         // Obtener estado sin permiso de edición = cerrado
