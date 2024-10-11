@@ -287,17 +287,17 @@ Public Class Ctrl_Administrativo
 	End Sub
 
 
-	Public Sub GeneraCartera(ByVal PintAno As Integer, ByVal PintPeriodo As Integer)
+	Public Sub GeneraCartera(ByVal PintAno As Integer, ByVal PintPeriodo As Integer, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing)
 
 		Try
 
-			Cl_VariablesGlobales.AgnoActual = PintAno
-			Cl_VariablesGlobales.PeriodoActual = PintPeriodo
+			'Cl_VariablesGlobales.AgnoActual = PintAno
+			'Cl_VariablesGlobales.PeriodoActual = PintPeriodo
 
 			Dim Forma As FrmICartera = New FrmICartera
 
 			Dim ProcesoCartera As New Cl_FuncionesBD(Forma)
-			ProcesoCartera.GeneraCartera(Cl_VariablesGlobales.EmpresaActual, Cl_VariablesGlobales.AgnoActual, Cl_VariablesGlobales.PeriodoActual, 0, False)
+			ProcesoCartera.GeneraCartera(obj_variables_globales.EmpresaActual, obj_variables_globales.AgnoActual, obj_variables_globales.PeriodoActual, 0, False)
 
 
 		Catch ex As Exception

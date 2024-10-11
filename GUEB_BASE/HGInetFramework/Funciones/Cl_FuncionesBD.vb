@@ -12157,19 +12157,24 @@ Public Class Cl_FuncionesBD
 		Return Lreturn
 
 	End Function
-	Public Shared Sub GetSaldoBancoPeriodo(ByVal PBanco As String, ByVal PAno As Integer, ByVal PPeriodo As Integer)
+	Public Shared Sub GetSaldoBancoPeriodo(ByVal PBanco As String, ByVal PAno As Integer, ByVal PPeriodo As Integer, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing)
 		Dim Strsql As String
-		Dim Cmd As New Cl_EjecutarSQL(1)
+		Dim Cmd As New Cl_EjecutarSQL(obj_variables_globales)
 		Dim Lector As New DataTable
 		Dim Saldo As Double
 		Dim IntValor As Double
 		Dim IntTipo As Byte
-		Try
 
+		Try
 			Cl_Versiones.EstablecerConfiguracionRegional()
 
-			Saldo = GetBancoSaldoCampoDouble(PBanco, PAno, PPeriodo, "IntSaldoF", True)
-			SetSaldoBancoCampoDouble(PBanco, PAno, PPeriodo, "IntSaldoI", Saldo)
+			Dim EmpresaActual As Integer = Cl_VariablesGlobales.EmpresaActual
+			If Not IsNothing(obj_variables_globales) Then
+				EmpresaActual = obj_variables_globales.EmpresaActual
+			End If
+
+			Saldo = GetBancoSaldoCampoDouble(PBanco, PAno, PPeriodo, "IntSaldoF", True, obj_variables_globales)
+			SetSaldoBancoCampoDouble(PBanco, PAno, PPeriodo, "IntSaldoI", Saldo, obj_variables_globales)
 
 			Strsql = "SELECT Tblforpagos.IntEmpresa as Empresa" & vbCrLf
 			Strsql += ",Tblforpagos.IntTipoRecibo as Transaccion" & vbCrLf
@@ -12188,15 +12193,15 @@ Public Class Cl_FuncionesBD
 			Strsql += "FROM TblForPagos " & vbCrLf
 			Strsql += "INNER JOIN TblDocPagos ON Tblforpagos.IntEmpresa = TblDocPagos.IntEmpresa And  Tblforpagos.IntTipoRecibo = TblDocPagos.IntTipoRecibo  AND Tblforpagos.IntRecibo = TblDocPagos.IntRecibo " & vbCrLf
 			Strsql += "INNER JOIN TblTransacciones ON TblDocPagos.IntEmpresa = TblTransacciones.IntEmpresa And TblDocPagos.IntTipoRecibo = TblTransacciones.IntidTransaccion " & vbCrLf
-			Strsql += "Where TblDocPagos.IntEmpresa = " & Cl_VariablesGlobales.EmpresaActual & vbCrLf
-			Strsql += "And TblDocPagos.DatFecha >= '" & Cl_FuncionesBD.GetCalendarioAdmCampoDate(PAno, PPeriodo, "DatFechaInicial") & "'" & vbCrLf
-			Strsql += "And TblDocPagos.DatFecha <= '" & Cl_FuncionesBD.GetCalendarioAdmCampoDate(PAno, PPeriodo, "DatFechaFinal") & "'" & vbCrLf
+			Strsql += "Where TblDocPagos.IntEmpresa = " & EmpresaActual & vbCrLf
+			Strsql += "And TblDocPagos.DatFecha >= '" & Cl_FuncionesBD.GetCalendarioAdmCampoDate(PAno, PPeriodo, "DatFechaInicial", obj_variables_globales) & "'" & vbCrLf
+			Strsql += "And TblDocPagos.DatFecha <= '" & Cl_FuncionesBD.GetCalendarioAdmCampoDate(PAno, PPeriodo, "DatFechaFinal", obj_variables_globales) & "'" & vbCrLf
 			Strsql += "And Tblforpagos.StrBanco = '" & PBanco & "'" & vbCrLf
 			'Strsql += "ORDER BY TblDocPagos.DatFecha, TblDocPagos.InttipoRecibo, TblDocPagos.IntRecibo, TblforPAgos.StrDocumento" & vbCrLf
 			Strsql += "ORDER BY TblDocPagos.DatFecha, TblForPagos.IntRegistro,TblForpagos.IntTipoRecibo,TblForpagos.IntRecibo,TblForpagos.StrDocumento" & vbCrLf
-			Cmd = New Cl_EjecutarSQL(1)
+			Cmd = New Cl_EjecutarSQL(obj_variables_globales)
 			Lector = New DataTable
-			Lector = Cmd.SelectSqlDataSet(Strsql, "TB1").Tables(0)
+			Lector = Cmd.SelectSqlDataSet(Strsql, "TB1", True, obj_variables_globales).Tables(0)
 			Dim J As Integer
 			Dim Id As Integer
 			J = 0
@@ -12228,34 +12233,40 @@ Public Class Cl_FuncionesBD
 					Saldo = Saldo - IntValor
 				End If
 				If Saldo <> Lector.Rows(J)("Saldo") Then
-					Cl_FuncionesBD.SetForPagoCampoDouble(Id, Lector.Rows(J)("Transaccion"), Lector.Rows(J)("Documento"), Lector.Rows(J)("ForPago"), Lector.Rows(J)("Banco"), Lector.Rows(J)("DocRef"), "IntSaldo", Saldo)
+					Cl_FuncionesBD.SetForPagoCampoDouble(Id, Lector.Rows(J)("Transaccion"), Lector.Rows(J)("Documento"), Lector.Rows(J)("ForPago"), Lector.Rows(J)("Banco"), Lector.Rows(J)("DocRef"), "IntSaldo", Saldo, obj_variables_globales)
 				End If
 
 
 			Next J
 
-			Call SetSaldoBancoCampoDouble(PBanco, PAno, PPeriodo, "IntSaldoF", Saldo)
+			Call SetSaldoBancoCampoDouble(PBanco, PAno, PPeriodo, "IntSaldoF", Saldo, obj_variables_globales)
 		Catch ex As Exception
 
 		End Try
 
 	End Sub
-	Public Shared Sub SetSaldoBancoCampoDouble(ByVal PBanco As String, ByVal Pano As Integer, ByVal PPeriodo As Integer, ByVal Pcampo As String, ByVal PValor As Double)
+	Public Shared Sub SetSaldoBancoCampoDouble(ByVal PBanco As String, ByVal Pano As Integer, ByVal PPeriodo As Integer, ByVal Pcampo As String, ByVal PValor As Double, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing)
 		Dim Strsql As String
+
+		Dim EmpresaActual As Integer = Cl_VariablesGlobales.EmpresaActual
+		If Not IsNothing(obj_variables_globales) Then
+			EmpresaActual = obj_variables_globales.EmpresaActual
+		End If
+
 		If ValidaSaldoBanco(PBanco, Pano, PPeriodo) = False Then
 			Strsql = "INSERT INTO TblSaldosBancos ( IntAno, IntPeriodo, StrBanco,IntEmpresa)"
-			Strsql = Strsql & " SELECT " & Pano & " AS Expr1, " & PPeriodo & " AS Expr2, '" & PBanco & "' AS Expr3, " & Cl_VariablesGlobales.EmpresaActual & " as Expr4"
+			Strsql = Strsql & " SELECT " & Pano & " AS Expr1, " & PPeriodo & " AS Expr2, '" & PBanco & "' AS Expr3, " & EmpresaActual & " as Expr4"
 
-			Cl_Funciones.EjecutaInstruccion(Strsql, 1)
+			Cl_Funciones.EjecutaInstruccion(Strsql, 1, obj_variables_globales)
 		End If
 
 
 		Strsql = "UPDATE TblSaldosBancos SET " & Pcampo & " = " & PValor
-		Strsql = Strsql & " WHERE IntEmpresa = " & Cl_VariablesGlobales.EmpresaActual
+		Strsql = Strsql & " WHERE IntEmpresa = " & EmpresaActual
 		Strsql = Strsql & " And IntAno = " & Pano
 		Strsql = Strsql & " AND IntPeriodo = " & PPeriodo
 		Strsql = Strsql & " AND StrBanco = '" & PBanco & "'"
-		Cl_Funciones.EjecutaInstruccion(Strsql, 1)
+		Cl_Funciones.EjecutaInstruccion(Strsql, 1, obj_variables_globales)
 
 
 	End Sub
@@ -12283,18 +12294,25 @@ Public Class Cl_FuncionesBD
 
 
 	End Function
-	Public Shared Function GetBancoSaldoCampoDouble(ByVal PstrBanco As String, ByVal PintAno As Integer, ByVal PintPeriodo As Integer, ByVal PCampo As String, ByVal PAnterior As Boolean) As Double
+	Public Shared Function GetBancoSaldoCampoDouble(ByVal PstrBanco As String, ByVal PintAno As Integer, ByVal PintPeriodo As Integer, ByVal PCampo As String, ByVal PAnterior As Boolean, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing) As Double
 		Dim Strsql As String
+
+		Dim EmpresaActual As Integer = Cl_VariablesGlobales.EmpresaActual
+		Dim AgnoActual As Integer = Cl_VariablesGlobales.AgnoActual
+		If Not IsNothing(obj_variables_globales) Then
+			EmpresaActual = obj_variables_globales.EmpresaActual
+			AgnoActual = obj_variables_globales.AgnoActual
+		End If
+
 		Strsql = "SELECT " & PCampo
 		Strsql = Strsql & " From TblSaldosBancos"
 		Strsql = Strsql & " WHERE Strbanco = '" & PstrBanco & "'"
-		Strsql = Strsql & " And IntEmpresa  = " & Cl_VariablesGlobales.EmpresaActual
+		Strsql = Strsql & " And IntEmpresa  = " & EmpresaActual
+
 		If PAnterior Then
-
-
 			If PintPeriodo = 1 Then
 				Strsql = Strsql & " AND Intano = " & PintAno - 1
-				Strsql = Strsql & " AND IntPeriodo = " & Cl_FuncionesBD.GetAnoPeriodosAno(Cl_VariablesGlobales.AgnoActual, 1)
+				Strsql = Strsql & " AND IntPeriodo = " & Cl_FuncionesBD.GetAnoPeriodosAno(AgnoActual, 1, obj_variables_globales)
 			Else
 				Strsql = Strsql & " AND Intano = " & PintAno
 				Strsql = Strsql & " AND IntPeriodo = " & PintPeriodo - 1
@@ -12304,7 +12322,7 @@ Public Class Cl_FuncionesBD
 			Strsql = Strsql & " AND IntPeriodo = " & PintPeriodo
 		End If
 		Try
-			Return Cl_VariablesGlobales.RetornaSql(Strsql)
+			Return Cl_VariablesGlobales.RetornaSql(Strsql, True, obj_variables_globales)
 		Catch ex As Exception
 			Return 0
 		End Try
@@ -13009,29 +13027,30 @@ Public Class Cl_FuncionesBD
 
 	End Function
 
-	Public Sub GeneraCartera(ByVal PIntEmpresa As Integer, ByVal PintAno As Integer, ByVal PintPeriodo As Integer, ByVal PintCalculaInteres As Byte, ByVal PBarra As Boolean)
+	Public Sub GeneraCartera(ByVal PIntEmpresa As Integer, ByVal PintAno As Integer, ByVal PintPeriodo As Integer, ByVal PintCalculaInteres As Byte, ByVal PBarra As Boolean, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing)
 		Dim Strsql As String
 		Try
-			If PBarra Then
-				Cl_Funciones.IniciarBarrarProgreso("... Generando Cartera ...Periodo " & PintPeriodo, True, False)
+			'If PBarra Then
+			'	Cl_Funciones.IniciarBarrarProgreso("... Generando Cartera ...Periodo " & PintPeriodo, True, False)
+			'End If
+
+			Dim IdAplicativo As Integer = Cl_VariablesGlobales.IdAplicativo
+			Dim PeriodosAno1 As Short = Cl_VariablesGlobales.PeriodosAno1
+			If Not IsNothing(obj_variables_globales) Then
+				IdAplicativo = obj_variables_globales.IdAplicativo
+				PeriodosAno1 = obj_variables_globales.PeriodosAno1
 			End If
 
-
-			If (GetPeriodoAbierto(PintAno, PintPeriodo, False, True) = False) And (Cl_VariablesGlobales.IdAplicativo < 23) Then
-				Cl_Funciones.PararBarraProgreso()
+			If (GetPeriodoAbierto(PintAno, PintPeriodo, False, True, obj_variables_globales) = False) And (IdAplicativo < 23) Then
+				'Cl_Funciones.PararBarraProgreso()
 				Exit Sub
 			End If
-
-
-
-
-
 
 			Strsql = "delete from Tblcartera " & vbCrLf
 			Strsql += "Where intano = " & PintAno & vbCrLf
 			Strsql += "And intperiodo = " & PintPeriodo & vbCrLf
 			Strsql += "And intEmpresa = " & PIntEmpresa & vbCrLf
-			Call Cl_Funciones.EjecutaInstruccion(Strsql, 1)
+			Call Cl_Funciones.EjecutaInstruccion(Strsql, 1, obj_variables_globales)
 
 			Strsql = "insert into TblCartera(IntEmpresa,IntAno,IntPeriodo,IntTransaccion,IntDocumento,DatFecha,DatVencimiento,IntCuota,StrPrefijo,StrGrupo,StrTipoCartera,IntValorDocumento,IntValorInicial)" & vbCrLf
 			Strsql += "Select IntEmpresa" & vbCrLf
@@ -13057,12 +13076,12 @@ Public Class Cl_FuncionesBD
 				Strsql += "AND IntPeriodo = " & PintPeriodo - 1 & vbCrLf
 			Else
 				Strsql += "And IntAno = " & PintAno - 1 & vbCrLf
-				Strsql += "AND IntPeriodo = " & Cl_VariablesGlobales.PeriodosAno1 & vbCrLf
+				Strsql += "AND IntPeriodo = " & PeriodosAno1 & vbCrLf
 			End If
 			Strsql += "AND IntSaldoF <>0 " & vbCrLf
 
-			If Cl_FuncionesBD.GetEmpresaCampoByte("IntIniciaCarteraPeriodo") = 0 Then
-				Call Cl_Funciones.EjecutaInstruccion(Strsql, 1)
+			If Cl_FuncionesBD.GetEmpresaCampoByte("IntIniciaCarteraPeriodo", obj_variables_globales) = 0 Then
+				Call Cl_Funciones.EjecutaInstruccion(Strsql, 1, obj_variables_globales)
 			End If
 
 
@@ -13075,17 +13094,17 @@ Public Class Cl_FuncionesBD
 
 			'End If
 
-			Call GeneraSaldosXBanco(PintAno, PintPeriodo, 0)
+			Call GeneraSaldosXBanco(PintAno, PintPeriodo, 0, obj_variables_globales)
 
-			If PBarra Then
-				Cl_Funciones.PararBarraProgreso()
-			End If
+			'If PBarra Then
+			'	Cl_Funciones.PararBarraProgreso()
+			'End If
 		Catch ex As Exception
 			If Cl_VariablesGlobales.IdAplicativo < 23 Then
 				Cl_Funciones.PararBarraProgreso()
 				Cl_Funciones.DesplegarError(ex)
 			Else
-				Throw New ApplicationException(ex.Message)
+				Throw New ApplicationException(ex.Message, ex.InnerException)
 			End If
 
 		End Try
@@ -13095,7 +13114,7 @@ Public Class Cl_FuncionesBD
 
 
 
-	Public Shared Sub GeneraSaldosXBanco(ByVal PintAno As Integer, ByVal PintPeriodo As Integer, ByVal PstrBanco As String)
+	Public Shared Sub GeneraSaldosXBanco(ByVal PintAno As Integer, ByVal PintPeriodo As Integer, ByVal PstrBanco As String, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing)
 		Dim Strsql As String
 		Dim Banco As String
 		Dim Cmd As Cl_EjecutarSQL
@@ -13110,29 +13129,22 @@ Public Class Cl_FuncionesBD
 				'  Strsql = Strsql & " Where StrIdbanco = '" & PstrBanco & "'" & vbCrLf
 			End If
 
-			Cmd = New Cl_EjecutarSQL(1)
+			Cmd = New Cl_EjecutarSQL(obj_variables_globales)
 			Lector = New DataTable
-			Lector = Cmd.SelectSqlDataSet(Strsql, "TB1").Tables(0)
+			Lector = Cmd.SelectSqlDataSet(Strsql, "TB1", True, obj_variables_globales).Tables(0)
 
+			Dim variablesGlobalesLocal = obj_variables_globales
 
 			'paralelismo con for para crear los saldos del banco
 			Parallel.[For](1, Lector.Rows.Count, Sub(i)
-
 													 Banco = Lector.Rows(i)("Banco")
-													 Call Cl_FuncionesBD.GetSaldoBancoPeriodo(Banco, PintAno, PintPeriodo)
+													 Call Cl_FuncionesBD.GetSaldoBancoPeriodo(Banco, PintAno, PintPeriodo, variablesGlobalesLocal)
 												 End Sub)
 
-
-
-
 		Catch ex As Exception
-			Cl_FuncionesForms.MensajeCritico(ex.Message)
+			'Cl_FuncionesForms.MensajeCritico(ex.Message)
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
-
-
-
-
-
 	End Sub
 
 	Public Shared Function GetCita1Consecutivo() As String
