@@ -448,7 +448,7 @@ namespace HGIDataMigraciones
 
 				ALTER TABLE Tblopciones DISABLE TRIGGER ALL
 				DELETE FROM Tblopciones WHERE IdOpcion = '2450010'
-				DELETE FROM Tblopciones WHERE IdOpcion LIKE' 23107%'
+				DELETE FROM Tblopciones WHERE IdOpcion LIKE'23107%'
 				ALTER TABLE Tblopciones ENABLE TRIGGER ALL
 
 
