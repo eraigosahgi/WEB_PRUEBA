@@ -1615,7 +1615,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
     //Campo Parametro 1
     CargarListaLookup("/api/TerParametro1/ConsultarNew?valida_permiso=false", "txtTercero_Parametro1", "", "StrIdParametro", "StrDescripcion", codpermiso_Terceros + 21);
     $("#txtTercero_Parametro1").dxLookup({
-        label: (Valores_Defecto.StrTerceroDato1 == "" || Valores_Defecto.StrTerceroDato1 == null) ? "Dato 1" : Valores_Defecto.StrTerceroDato1,
+        label: (Valores_Defecto.StrTerceroParametro1 == "" || Valores_Defecto.StrTerceroParametro1 == null) ? "Dato 1" : Valores_Defecto.StrTerceroParametro1,
         placeholder: '',
         dropDownOptions: {
             hideOnOutsideClick: true,
@@ -1644,7 +1644,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 
 
     $("#TxtTerceros_Dato1").dxTextBox({
-        label: (Valores_Defecto.StrTerceroParametro1 == "" || Valores_Defecto.StrTerceroParametro1 == null) ? "Parametro 1" : Valores_Defecto.StrTerceroParametro1,
+        label: (Valores_Defecto.StrTerceroDato1 == "" || Valores_Defecto.StrTerceroDato1 == null) ? "Parametro 1" : Valores_Defecto.StrTerceroDato1,
         tabIndex: codpermiso_Terceros + 22,
         name: "parametros_dato1",
         onValueChanged: function (data) {
