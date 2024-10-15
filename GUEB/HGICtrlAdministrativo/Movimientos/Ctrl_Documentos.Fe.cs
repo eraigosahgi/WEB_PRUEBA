@@ -863,7 +863,7 @@ namespace HGICtrlAdministrativo.Movimientos
 						{
 							detalle_obj.ProductoGratis = true;
 							detalle_obj.ProductoGratisPrecioRef = "01";
-							detalle_obj.ValorUnitario = decimal.Round(item.IntValorUnitario, 6, MidpointRounding.AwayFromZero);
+							detalle_obj.ValorUnitario = decimal.Round(item.IntVlrBaseImpto, 6, MidpointRounding.AwayFromZero);
 						}
 					}
 
