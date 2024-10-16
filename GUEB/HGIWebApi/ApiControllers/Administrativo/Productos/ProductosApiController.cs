@@ -1149,7 +1149,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
                     {
                         TblLotes Lotes = new TblLotes();
 
-                        if (item != tabla_producto.StrIdProducto && item != tabla_producto.Strauxiliar)
+                        if (codigo_producto != tabla_producto.StrIdProducto && codigo_producto != tabla_producto.Strauxiliar)
                         {
                             Ctrl_ProductosLote _productos_lote = new Ctrl_ProductosLote(auth);
 
