@@ -35,7 +35,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                 }
                 return item;
             });
-            
+
             $("#" + reporteKey + "_Lista_Plantillas").dxLookup({
                 placeholder: "Seleccione un reporte",
                 dataSource: new DevExpress.data.DataSource({
@@ -90,12 +90,19 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
 
                             if (item.IntTipo == 99 || item.IntTipo == 1) {
                                 $("#" + reporteKey + "_BtnCopiarPlantilla").dxButton({ visible: false });
-                                if (item.IntTipo == 99 && sessionStorage.getItem("NitEmpresa") == '811021438') {
-                                    $("#" + reporteKey + "_BtnEliminarPlantilla").dxButton({ visible: true });
-                                    $("#" + reporteKey + "_BtnGuardarPlantilla").dxButton({ visible: true });
-                                    //$('.plantilla_existe').show();
-                                } else {
-                                    //$('.plantilla_existe').hide();
+
+                                var datos_empresa = JSON.parse(sessionStorage.getItem("DatosUsuario"));
+
+                                try {
+                                    if (item.IntTipo == 99 && datos_empresa[0].StrIdUsuario == 'jbedoya') {
+                                        $("#" + reporteKey + "_BtnEliminarPlantilla").dxButton({ visible: true });
+                                        $("#" + reporteKey + "_BtnGuardarPlantilla").dxButton({ visible: true });
+                                        //$('.plantilla_existe').show();
+                                    } else {
+                                        //$('.plantilla_existe').hide();
+                                    }
+                                } catch (e) {
+                                    console.log(e);
                                 }
                             } else {
                                 $("#" + reporteKey + "_BtnEliminarPlantilla").dxButton({ visible: true });
