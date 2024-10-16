@@ -171,6 +171,7 @@ Datos_BodegaAux = 0,
 Datos_TerceroAux = 0,
 Datos_DocAuxCartera = 0,
 Datos_porcentaje = 0,
+Datos_Transaccion_Transaccion = "",
 
 //Dian
 Datos_Dian_NroResolucion = "",
