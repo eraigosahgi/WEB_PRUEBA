@@ -173,6 +173,7 @@ Datos_DocAuxCartera = 0,
 Datos_porcentaje = 0,
 Datos_Transaccion_Transaccion = "",
 Datos_Transaccion_TransaccionPedidos = "",
+Datos_Pagos_Concepto = "",
 
 //Dian
 Datos_Dian_NroResolucion = "",
