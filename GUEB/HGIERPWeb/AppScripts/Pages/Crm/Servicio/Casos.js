@@ -4290,6 +4290,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
             Set_Eventos_IntEstado(data.IntEstado, casoEstaCerrado);
             Set_Eventos_IntNivel(data.IntNivel, casoEstaCerrado);
             Set_Eventos_StrReferencia(data.StrReferencia, casoEstaCerrado);
+            Datos_Eventos_StrReferencia = data.StrReferencia;
             Set_Eventos_StrUsuarioAsignado(data.StrUsuarioAsignado, casoEstaCerrado);
             Set_Eventos_StrArea(data.StrArea, casoEstaCerrado);
             Set_Eventos_StrVersion(data.StrVersion, casoEstaCerrado);
