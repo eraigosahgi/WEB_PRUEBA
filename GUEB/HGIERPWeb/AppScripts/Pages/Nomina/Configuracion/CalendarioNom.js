@@ -309,7 +309,7 @@ app.controller('GestionCalendarioNomController', function GestionCalendarioNomCo
             if (data.value) {
                 Datos_CalendarioNom_DatFechaInicial = new Date(data.value).toDateString();
 
-                $("#txtCalendarioNom_FechaInicial").dxDateBox({ min: Datos_CalendarioNom_DatFechaInicial });
+                //$("#txtCalendarioNom_FechaInicial").dxDateBox({ min: Datos_CalendarioNom_DatFechaInicial });
             }
 
             // Validar campo vacío
@@ -344,7 +344,7 @@ app.controller('GestionCalendarioNomController', function GestionCalendarioNomCo
             if (data.value) {
                 Datos_CalendarioNom_DatFechaFinal = new Date(data.value).toDateString();
 
-                $("#txtCalendarioNom_FechaFinal").dxDateBox({ min: Datos_CalendarioNom_DatFechaFinal });
+                //$("#txtCalendarioNom_FechaFinal").dxDateBox({ min: Datos_CalendarioNom_DatFechaFinal });
             }
 
             // Validar campo vacío
