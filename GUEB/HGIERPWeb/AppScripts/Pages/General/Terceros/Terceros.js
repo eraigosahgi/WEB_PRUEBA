@@ -1740,7 +1740,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
         validationGroup: GrupoValidarTerceroGestion,
         validationRules: [{
             type: "required",
-            message: "Actividad Economica requerido."
+            message: "Actividad Económica requerido."
         }]
     });
 
@@ -1753,7 +1753,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
         validationGroup: GrupoValidarTerceroGestion,
         onClick: function (e) {
 
-            if (Datos_Tercero_Codigo == "" || Datos_Tercero_Codigo == undefined || Datos_Tercero_Codigo.length >= 6 || Datos_Tercero_Codigo.length <= 50) {
+            if (Datos_Tercero_Codigo == "" || Datos_Tercero_Codigo == undefined || Datos_Tercero_Codigo.length > 50 || Datos_Tercero_Codigo.length < 6) {
                 // Validar campo vacío
                 $('#txtTercero_Id').dxTextBox({}).dxValidator({
                     validationGroup: GrupoValidarTerceroGestion,
@@ -3417,7 +3417,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
         }
 
         $("#txtTercero_RetenedorIca").dxCheckBox({ value: 0, disabled: false });
-        $("#txtTercero_Id").dxTextBox({ value: "", disabled: false, });
+        $("#txtTercero_Id").dxTextBox({ value: "", disabled: false }).dxValidator({ validationRules: [] });
         $("#txtTercero_Nombre").dxTextBox({ value: "" });
         $("#txtTercero_PApellido").dxTextBox({ value: "", disabled: false }).dxValidator({ validationRules: [] });
         $("#txtTercero_PNombre").dxTextBox({ value: "", disabled: false }).dxValidator({ validationRules: [] });
