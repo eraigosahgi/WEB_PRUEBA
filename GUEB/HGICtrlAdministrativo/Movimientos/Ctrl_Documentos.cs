@@ -625,7 +625,7 @@ namespace HGICtrlAdministrativo.Movimientos
                 if (Validaciones_documento(objeto, objeto.IntTransaccion, 1, 1) == true)
                 {
                     objeto_bd.StrTercero = objeto.StrTercero;
-                    objeto_bd.StrTerceroAux = objeto.StrTerceroAux;
+                    objeto_bd.StrTerceroAux = objeto.StrTerceroAux != null ? objeto.StrTerceroAux : "";
                     objeto_bd.IntTranAux = objeto.IntTranAux;
                     objeto_bd.IntDocRef = objeto.IntDocRef;
                     objeto_bd.DatFecha = objeto.DatFecha;
