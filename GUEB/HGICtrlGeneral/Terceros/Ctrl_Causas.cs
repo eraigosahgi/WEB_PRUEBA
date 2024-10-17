@@ -144,8 +144,11 @@ namespace HGICtrlGeneral.Terceros
             {
                 if (tipo != "*")
                 {
-                    int tipo_causa = Convert.ToInt32(tipo);
-                    resultado = DataSourceLoader.Load((context.TblCausas).Where(x => x.IntTipo == tipo_causa), loadOptions);
+                    int tipo_causa = Convert.ToInt32(tipo);                    
+                    resultado = DataSourceLoader.Load(
+                                (context.TblCausas)
+                                            .Where(x => x.IntTipo == tipo_causa || x.IntTipo == 0),
+                                    loadOptions);
                 }
                 else
                 {
