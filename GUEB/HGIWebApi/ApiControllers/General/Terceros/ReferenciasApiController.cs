@@ -247,6 +247,11 @@ namespace HGIWebApi.ApiControllers
                 {
                     HGICtrlGeneral.Terceros.Ctrl_Referencias _objeto = new HGICtrlGeneral.Terceros.Ctrl_Referencias(auth);
                     resultado = _objeto.ConsultarXTercero(tercero);
+                    ResultadoReferencia referencia = new ResultadoReferencia();
+                    referencia.StrIdReferencia = "0";
+                    referencia.StrDescripcion = "GENERAL";
+                    resultado.Add(referencia);
+                    resultado = resultado.OrderBy(x => x.StrIdReferencia).ToList();
                 }
                 else
                 {
