@@ -32,7 +32,9 @@ namespace HGICtrlGeneral.Usuarios
                                                        && (OpcUsuario.Opcion.Equals(opcion_usuario) || opcion_usuario.Equals("*"))
                                                        && Opcion.Aplicacion == this.autenticacion.App_Codigo //código de la aplicación en ejecución
                                                        && Opcion.Edicion <= this.autenticacion.App_Edicion_Codigo // edición de la aplicación en ejecución
-                                                       && !string.IsNullOrEmpty(Opcion.StrClaseCss)
+                                                       //&& !string.IsNullOrEmpty(Opcion.StrClaseCss)
+                                                       && (codigos.Contains(opcion_usuario) || !string.IsNullOrEmpty(Opcion.StrClaseCss))
+
                                                        select new PermisoUsuario
                                                        {
                                                            Activado = OpcUsuario.Activado,
@@ -254,7 +256,7 @@ namespace HGICtrlGeneral.Usuarios
                                            join Opcion in context.TblOpciones on OpcPerfil.Opcion equals Opcion.IdOpcion
                                            where (OpcPerfil.Perfil.Equals(item) || item.Equals("*"))
                                            && Opcion.OpcionPadre.Equals(codigo_dependencia)
-                                          && OpcPerfil.Aplicacion == this.autenticacion.App_Codigo
+                                           && OpcPerfil.Aplicacion == this.autenticacion.App_Codigo
                                            && Opcion.Menu.Equals("Ppal")
                                            && Opcion.Edicion <= this.autenticacion.App_Edicion_Codigo // edición de la aplicación en ejecución
                                            && !string.IsNullOrEmpty(Opcion.StrClaseCss)
@@ -612,6 +614,15 @@ namespace HGICtrlGeneral.Usuarios
             }
         }
 
+        public List<string> codigos = new List<string>
+        {
+            "2310531",
+            "2420531",
+            "2530531",
+            "2640531",
+            "2810531"
+        };
+
         public List<PermisoPerfil> ObtenerPorPerfil(string perfil, bool es_servicio = false, string opcion_usuario = "*", bool periodo_de_gracia = false)
         {
             try
@@ -629,7 +640,8 @@ namespace HGICtrlGeneral.Usuarios
                         && OpcPerfil.Aplicacion == this.autenticacion.App_Codigo
                          && Opcion.Menu.Equals("Ppal")
                          && Opcion.Edicion <= this.autenticacion.App_Edicion_Codigo // edición de la aplicación en ejecución
-                         && !string.IsNullOrEmpty(Opcion.StrClaseCss)
+                         //&& !string.IsNullOrEmpty(Opcion.StrClaseCss)
+                         && (codigos.Contains(opcion_usuario) || !string.IsNullOrEmpty(Opcion.StrClaseCss))
                          select new PermisoPerfil
                          {
                              Aplicacion = Opcion.Aplicacion.ToString(),
