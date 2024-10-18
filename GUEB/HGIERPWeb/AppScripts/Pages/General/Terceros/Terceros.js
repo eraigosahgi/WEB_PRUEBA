@@ -21,7 +21,7 @@ var TotalRegistros = 20;
 var CantRegCargados = 0;
 
 var
-Datos_Tercero_Codigo,
+Datos_Tercero_Codigo= "",
 Datos_Tercero_Nombre,
 Datos_Tercero_PApellido = "",
 Datos_Tercero_SApellido = "",
@@ -487,7 +487,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
         onValueChanged: function (data) {
             Datos_Tercero_Codigo = data.value;
 
-            if (Datos_Tercero_Codigo != "" && Datos_Tercero_Codigo != undefined && Datos_Tercero_Codigo.length >= 6 && Datos_Tercero_Codigo.length <= 50) {
+            if (Datos_Tercero_Codigo != "" && Datos_Tercero_Codigo != undefined && Datos_Tercero_Codigo.length <= 50) {
                 CalcularDV();
             } else {
                 // Validar campo vacío
@@ -502,8 +502,8 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                     {
                         type: "stringLength",
                         max: 50,
-                        min: 6,
-                        message: "El número de identificación no puede ser mayor a 50 digitos ni menor a 6"
+                        min: 0,
+                        message: "El número de identificación no puede ser mayor a 50 digitos."
                     }]
                 });
 
@@ -1752,8 +1752,8 @@ app.controller('GestionTercerosController', function GestionTercerosController($
         type: "default",
         validationGroup: GrupoValidarTerceroGestion,
         onClick: function (e) {
-
-            if (Datos_Tercero_Codigo == "" || Datos_Tercero_Codigo == undefined || Datos_Tercero_Codigo.length > 50 || Datos_Tercero_Codigo.length < 6) {
+            
+            if (Datos_Tercero_Codigo == "" || Datos_Tercero_Codigo == undefined || Datos_Tercero_Codigo.length > 50) {
                 // Validar campo vacío
                 $('#txtTercero_Id').dxTextBox({}).dxValidator({
                     validationGroup: GrupoValidarTerceroGestion,
@@ -1766,8 +1766,8 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                     {
                         type: "stringLength",
                         max: 50,
-                        min: 6,
-                        message: "El número de identificación no puede ser mayor a 50 digitos ni menor a 6"
+                        min: 0,
+                        message: "El número de identificación no puede ser mayor a 50 digitos."
                     }]
                 });
             }
@@ -3368,8 +3368,9 @@ app.controller('GestionTercerosController', function GestionTercerosController($
             //Enviamos el foco a la descripción del registro
             $("#txtTercero_Tipo_Id").dxLookup("instance").focus();
         }, 500);
+
         $("#BtnGuardarTercero").dxButton({
-            visible: !solo_ver//Se agrega este proceso para validar si el usuario le dio ver o editar
+            visible: !solo_ver,//Se agrega este proceso para validar si el usuario le dio ver o editar
         });
 
         //Validar Digito verificador
@@ -3646,7 +3647,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
         Proceso = "Nuevo";
         $('.validation-summary-errors').remove();
         $("#BtnGuardarTercero").dxButton({
-            visible: true//Se agrega este proceso para validar si el usuario le dio ver o editar
+            visible: true,//Se agrega este proceso para validar si el usuario le dio ver o editar
         });
     }
 
