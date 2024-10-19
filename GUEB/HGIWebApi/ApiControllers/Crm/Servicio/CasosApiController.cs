@@ -349,8 +349,17 @@ namespace HGIWebApi.ApiControllers
 				// Obtener datos de autenticación
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
-				// Instanciar objeto del controlador
-				Ctrl_Casos _ctrl = new Ctrl_Casos(auth);
+                Ctrl_Referencias _ctrlRef = new Ctrl_Referencias(auth);
+                var referencia_valida = _ctrlRef.TerceroReferenciaValida(Objeto.StrTercero, Objeto.StrReferencia);
+                //var referencia_valida = true;
+                
+                if (!referencia_valida)
+                {
+                    throw new ApplicationException("Tercero Referencia Invalido.");
+                }
+
+                // Instanciar objeto del controlador
+                Ctrl_Casos _ctrl = new Ctrl_Casos(auth);
 
 				Ctrl_Empresas _empresa = new Ctrl_Empresas(auth);
 
@@ -551,10 +560,7 @@ namespace HGIWebApi.ApiControllers
 
 				Ctrl_Referencias _ctrlRef = new Ctrl_Referencias(auth);
 				var referencia_valida = _ctrlRef.TerceroReferenciaValida(Objeto.StrTercero, Objeto.StrReferencia);
-				//var referencia_valida = true;
-
-				//Ctrl_ProcesosAdmin _ctrl_admin = new Ctrl_ProcesosAdmin(auth);
-				//var referencia_valida = _ctrl_admin.TerceroReferenciaValida(Objeto.StrTercero, Objeto.StrReferencia, DateTime.Now);
+				
 				if (!referencia_valida)
 				{
 					throw new ApplicationException("Tercero Referencia Invalido.");
