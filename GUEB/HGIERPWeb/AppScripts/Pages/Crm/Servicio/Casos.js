@@ -3385,6 +3385,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
                 mode: 'single',
             },
             onContentReady: function (e) {
+                console.log('onContentReady');
                 if (!limpia) {
                     var data = $("#gridDetalleEventos").dxDataGrid("instance").getDataSource()._items;
                     if (data.length > 0) {
@@ -3397,9 +3398,11 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
                         });
                     }
                 }
+                $("#CasosGestion_Detalle_cursor").focus();
             },
             onFocusedRowChanged: function (e) {
-                try {                    
+                try {
+                    console.log('onFocusedRowChanged');
                     if (e.row.data) {
                         $("#CasosGestion_Actividad").dxLookup({
                             value: e.row.data.StrActividad
@@ -3412,6 +3415,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
                 } catch (e) {
                     $("#gridCasos").dxDataGrid("instance").refresh();
                 }
+                $("#CasosGestion_Detalle_cursor").focus();
             },
             onSelectionChanged: function (e) {
                 var data = e.selectedRowsData[0];
@@ -3623,6 +3627,9 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
         //tabIndex: codpermiso_Casos + 56,
         label: "Detalle",
         height: 142,
+        inputAttr: {
+            id: "CasosGestion_Detalle_cursor",
+        },
         maxLength: 1000,
         onValueChanged(e) {
             // Obtener valor campo
@@ -3915,6 +3922,8 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
 
                 });
             }
+
+            $("#CasosGestion_Detalle_cursor").focus();
         }
     });
 
