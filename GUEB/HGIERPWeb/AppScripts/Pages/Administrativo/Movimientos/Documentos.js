@@ -5693,6 +5693,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
             $("#BtnEliminarDocumento").dxButton({ visible: true });
 
             $("#BtnCuotasDocumento").dxButton({ visible: data.habilitar_btncuotas });
+            $("#BtnImprimirDocumento").dxButton({ disabled: data.inactivar_btnimprimir });
 
             $("#txtDocumento").val(data.IntDocumento);
             try {
@@ -6227,6 +6228,8 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
         $("#BtnCuotasDocumento_volver").dxButton({
             visible: false
         });
+
+        $("#BtnImprimirDocumento").dxButton({ disabled: data.inactivar_btnimprimir });
 
         $("#gridDocumentos").show();
         $("#gridDocumentoCuotas").hide();
@@ -10303,7 +10306,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
     }
 
     function ValidaTopeUVT(total_doc) {
-        $("#BtnImprimirDocumento").dxButton({ disabled: false });
+        //$("#BtnImprimirDocumento").dxButton({ disabled: false });
         //$("#BtnPago").dxButton({ disabled: false });
 
         if (configuracion_transaccion_documento.punto_venta == 1 && configuracion_transaccion_documento.transaccion_control_uvt > 0) {

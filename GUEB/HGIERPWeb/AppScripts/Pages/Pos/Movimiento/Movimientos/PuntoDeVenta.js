@@ -878,6 +878,8 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
             // Desactivar botones de acción del documento si el campo está vacío
             if (txt_hgi_Documento_idSeguridad != "" && txt_hgi_Documento_idSeguridad != undefined) {
+                console.log("bloquea 1")
+
                 $("#PuntoDeVenta_BtnGuardarDocumento").dxButton({ disabled: true });
                 $("#PuntoDeVenta_BtnImprimirDocumento").dxButton({ disabled: true });
                 $("#PuntoDeVenta_BtnEliminarDocumento").dxButton({ disabled: true });
@@ -893,6 +895,9 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
             // Desactivar botones de acción del documento si el campo está vacío
             if (txt_hgi_Documento_idSeguridad != "" && txt_hgi_Documento_idSeguridad != undefined) {
+
+                console.log("bloquea 2")
+
                 $("#PuntoDeVenta_BtnGuardarDocumento").dxButton({ disabled: true });
                 $("#PuntoDeVenta_BtnImprimirDocumento").dxButton({ disabled: true });
                 $("#PuntoDeVenta_BtnEliminarDocumento").dxButton({ disabled: true });
@@ -5332,6 +5337,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         }
 
         SrvDocumentos.ObtenerPorDocumento(txt_hgi_PuntoDeVenta_Transaccion, txt_hgi_PuntoDeVenta_Documento).then(function (data) {
+            $("#PuntoDeVenta_BtnImprimirDocumento").dxButton({ disabled: data.inactivar_btnimprimir });
             $("#PuntoDeVenta_BtnPago").dxButton({ visible: data.habilitar_btnpago, disabled: !data.habilitar_btnpago });
 
             //Se debe Validar si se va a colocar dentro del tecla enter del tercero
@@ -5346,9 +5352,11 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             $rootScope.ConsultarTallas_PuntoDeVenta("", "");
             $rootScope.ConsultarColores_PuntoDeVenta("", "", "");
 
+            console.log(data.habilitar_btndian)
             if (data.facturae.IntEstado == 0) {
                 $("#PuntoDeVenta_BtnDian").dxDropDownButton({
                     items: opciones_btndian2,
+                    disabled: !data.habilitar_btndian
                 });
             } else {
                 $("#PuntoDeVenta_BtnDian").dxDropDownButton({
@@ -5654,7 +5662,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             //Se coloca esta validación ya que no siempre llega esta propiedad
         }
 
-        $("#PuntoDeVenta_BtnImprimirDocumento").dxButton({ visible: data.Permiso.Imprimir });
+        $("#PuntoDeVenta_BtnImprimirDocumento").dxButton({ visible: data.Permiso.Imprimir, disabled: data.inactivar_btnimprimir });
 
         $("#PuntoDeVenta_BtnEliminarDocumento").dxButton({ visible: true });
 
@@ -5668,15 +5676,19 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         //url_auditoria = data.facturae.StrUrlAuditoria;
 
         if (configuracion_transaccion_puntoventa.tipo_documento != 0) {
+            console.log(data.habilitar_btndian)
+
             if (data.facturae.IntEstado == 0) {
                 $("#PuntoDeVenta_BtnDian").dxDropDownButton({
                     items: opciones_btndian2,
-                    visible: true
+                    visible: true,
+                    disabled: !data.habilitar_btndian
                 });
             } else {
                 $("#PuntoDeVenta_BtnDian").dxDropDownButton({
                     items: opciones_btndian,
-                    visible: true
+                    visible: true,
+                    disabled: false
                 });
             }
         }
@@ -5975,9 +5987,11 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         });
 
         if (configuracion_transaccion_puntoventa.tipo_documento > 0) {
+            console.log(data.habilitar_btndian)
+
             $("#PuntoDeVenta_BtnDian").dxButton({
-                //disabled: !data.habilitar_btndian
-                disabled: false
+                disabled: !data.habilitar_btndian
+                //disabled: false
             });
         }
 
@@ -7295,7 +7309,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             //Actualizar Documento antes de enviar a la DIAN
             try {
                 SrvDocumentos.RecalcularValores(txt_hgi_Documento_idSeguridad).then(function (data) {
-
                     SrvDocumentosElectronicos.Enviar_FE(list_doc_idSeguridad, txt_hgi_PuntoDeVenta_Transaccion).then(function (data) {
                         if (data[0].Enviado == true) {
                             DevExpress.ui.notify("El documento se sincronizó correctamente a la DIAN", 'success', 3000);
@@ -10991,7 +11004,8 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                                 }
                             }
                         } else {
-                            DevExpress.ui.notify(data.documento.Strmensaje, 'error', 6000);
+                            console.log(data)
+                            //DevExpress.ui.notify(data.documento.Strmensaje, 'error', 6000);
                             $("#txtPuntoDeVenta_DocumentoNew").dxNumberBox({ value: data.documento.IntDocumento });
                             txt_hgi_PuntoDeVenta_Documento = data.documento.IntDocumento;
                             PuntoDeVenta_ConsultarDocumento(txt_hgi_PuntoDeVenta_Documento);
@@ -11166,9 +11180,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
     //}
 
     function ValidaTopeUVT(total_doc) {
-        $("#PuntoDeVenta_BtnImprimirDocumento").dxButton({ disabled: false });
-
-        //console.log("desbloquea")
+        //$("#PuntoDeVenta_BtnImprimirDocumento").dxButton({ disabled: false });
         //$("#PuntoDeVenta_BtnPago").dxButton({ visible:true, disabled: false });
 
         if (configuracion_transaccion_puntoventa.punto_venta == 1 && configuracion_transaccion_puntoventa.transaccion_control_uvt > 0) {

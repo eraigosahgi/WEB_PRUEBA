@@ -556,7 +556,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
             else if (documento_fe != null && documento_fe.IntEstado == 300)
             {
                 habilitar_documento = false;
-                habilitar_btndian = false;
+                //habilitar_btndian = false;
             }
             else
             {
@@ -578,6 +578,20 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
             HGICtrlGeneral.Configuracion.Ctrl_Transacciones _tran = new HGICtrlGeneral.Configuracion.Ctrl_Transacciones(auth);
             TblTransacciones transaccion = _tran.Consultar(documento.IntTransaccion);
+
+            // Bloque de boton Dian si no se ha cancelado en su totalidad
+            if (documento_fe != null && transaccion.IntPuntoVenta == 1)
+            {
+                if (documento.IntPago == 0 && documento.IntTotal == 0)
+                {
+                    habilitar_btndian = false;
+                }
+
+                if (documento.IntPago < documento.IntTotal)
+                {
+                    habilitar_btndian = false;
+                }
+            }
 
             if (transaccion.IntManCuotas == 1)
             {
@@ -601,6 +615,22 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                 habilitar_btnajuste = true;
             }
 
+            var inactivar_btnimprimir = false;
+            if (transaccion.IntTipoDocumentoElectronico > 0 && transaccion.IntTipoDocumentoElectronico != 4  && transaccion.IntTipoDocumentoElectronico != 6)
+            {
+                if (documento_fe != null)
+                {
+                    if (documento_fe.IntProceso < 8 || documento_fe.IntProceso == 92 || documento_fe.IntProceso == 93 || documento_fe.IntProceso == 94)
+                    {
+                        inactivar_btnimprimir = true;
+                    }
+                }
+                else
+                {
+                    inactivar_btnimprimir = true;
+                }
+            }
+
             Ctrl_Productos _producto = new Ctrl_Productos(auth);
 
             object resultado = new
@@ -610,6 +640,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                 habilitar_btnpago,
                 habilitar_btnajuste,
                 habilitar_btncuotas,
+                inactivar_btnimprimir,
                 mensaje_contable = msg_excep,
                 documento.IntTransaccion,
                 documento.IntDocumento,
