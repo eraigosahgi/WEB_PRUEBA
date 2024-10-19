@@ -3398,6 +3398,21 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
                     }
                 }
             },
+            onFocusedRowChanged: function (e) {
+                try {                    
+                    if (e.row.data) {
+                        $("#CasosGestion_Actividad").dxLookup({
+                            value: e.row.data.StrActividad
+                        });
+
+                        $("#CasosGestion_Detalle").dxTextArea({
+                            value: e.row.data.StrDetalle
+                        });
+                    }                   
+                } catch (e) {
+                    $("#gridCasos").dxDataGrid("instance").refresh();
+                }
+            },
             onSelectionChanged: function (e) {
                 var data = e.selectedRowsData[0];
 
