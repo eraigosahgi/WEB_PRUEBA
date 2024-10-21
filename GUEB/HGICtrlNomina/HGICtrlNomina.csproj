@@ -53,10 +53,6 @@
       <HintPath>..\packages\EntityFramework.6.4.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
       <Private>True</Private>
     </Reference>
-    <Reference Include="HgiNetNomina, Version=2023.2.1.10, Culture=neutral, processorArchitecture=x86">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\Documentacion\Librerias\HgiNetNomina.exe</HintPath>
-    </Reference>
     <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
       <HintPath>..\packages\Newtonsoft.Json.13.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
       <Private>True</Private>
@@ -107,6 +103,10 @@
     <ProjectReference Include="..\..\..\HGInetERP\ERPWebBase\HGInetFramework\FworkHgi.vbproj">
       <Project>{2899bbda-2540-4a9c-bef7-fe1a340c4a23}</Project>
       <Name>FworkHgi</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\HGInetERP\ERPWebBase\HGInetNomina\HgiNomina.vbproj">
+      <Project>{fca55b6d-4764-4acd-8d30-02312eeae542}</Project>
+      <Name>HgiNomina</Name>
     </ProjectReference>
     <ProjectReference Include="..\HGICtrlGeneral\HGICtrlGeneral.csproj">
       <Project>{a5413ced-8e8e-4032-a59e-38304dcd1723}</Project>

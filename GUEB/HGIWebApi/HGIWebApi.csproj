@@ -94,9 +94,6 @@
     <Reference Include="HGInetFeAPI">
       <HintPath>..\Documentacion\Librerias\HGInetFeAPI.dll</HintPath>
     </Reference>
-    <Reference Include="HgiNetNomina">
-      <HintPath>..\Documentacion\Librerias\HgiNetNomina.exe</HintPath>
-    </Reference>
     <Reference Include="LibreriaGlobalHGInet">
       <HintPath>..\Documentacion\Librerias\LibreriaGlobalHGInet.dll</HintPath>
     </Reference>
@@ -681,6 +678,10 @@
       <Project>{2899bbda-2540-4a9c-bef7-fe1a340c4a23}</Project>
       <Name>FworkHgi</Name>
     </ProjectReference>
+    <ProjectReference Include="..\..\..\HGInetERP\ERPWebBase\HGInetNomina\HgiNomina.vbproj">
+      <Project>{fca55b6d-4764-4acd-8d30-02312eeae542}</Project>
+      <Name>HgiNomina</Name>
+    </ProjectReference>
     <ProjectReference Include="..\HGICtrlAdministrativo\HGICtrlAdministrativo.csproj">
       <Project>{d013f0b4-5666-433c-a4df-6c9b87d5675e}</Project>
       <Name>HGICtrlAdministrativo</Name>
@@ -755,7 +756,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54065</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:60630/</IISUrl>
+          <IISUrl>http://localhost:55557/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>
