@@ -239,7 +239,7 @@ Public Class Cl_FuncionesLiquidar
 
 					ActualizaNovedadesCeros(CboSucursal, CboCCosto, CboSubCCosto, CboEmpleado, obj_variables_globales)
 					'se valida si para los acumulados de retencion  y fondo de solidadrida toma la base del valor pagado en vacaciones o el acu
-					If Cl_FuncionesBD.GetEmpresaCampoBoolean("IntVlrFondoSolidaridad", obj_variables_globales) = "1" Then
+					If Cl_FuncionesBD.GetEmpresaCampoBoolean("IntVlrFondoSolidaridad", obj_variables_globales) = 1 Then
 						LeerAcumuladoMes(CboEmpleado, False, False, 0, obj_variables_globales)
 					Else
 						LeerAcumuladoMes(CboEmpleado, True, False, 0, obj_variables_globales)
@@ -281,7 +281,8 @@ Public Class Cl_FuncionesLiquidar
 
 			End If
 		Catch ex As Exception
-			Cl_Funciones.DesplegarError(ex)
+			'Cl_Funciones.DesplegarError(ex)
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 
 	End Function
@@ -1154,7 +1155,7 @@ Public Class Cl_FuncionesLiquidar
 		Dim FechaFinal As Date = Cl_VariablesGlobales.FechaFinal
 		Dim GIntDiasCalendario As Short = Cl_VariablesGlobalesNomina.GIntDiasCalendario
 		If Not IsNothing(obj_variables_globales) Then
-			Cmd.CerrarConexionSQL()
+			Cmd.CerrarConexionSQL(obj_variables_globales)
 			Cmd = New Cl_EjecutarSQL(obj_variables_globales)
 			EmpresaActual = obj_variables_globales.EmpresaActual
 			AgnoActual = obj_variables_globales.AgnoActual
@@ -1224,8 +1225,9 @@ Public Class Cl_FuncionesLiquidar
 		Dim AgnoActual As Integer = Cl_VariablesGlobales.AgnoActual
 		Dim PeriodoActual As Integer = Cl_VariablesGlobales.PeriodoActual
 		Dim VacacionesEnNomina As Byte = Cl_VariablesGlobales.VacacionesEnNomina
+
 		If Not IsNothing(obj_variables_globales) Then
-			Cmd.CerrarConexionSQL()
+			Cmd.CerrarConexionSQL(obj_variables_globales)
 			Cmd = New Cl_EjecutarSQL(obj_variables_globales)
 			EmpresaActual = obj_variables_globales.EmpresaActual
 			AgnoActual = obj_variables_globales.AgnoActual
@@ -1237,10 +1239,10 @@ Public Class Cl_FuncionesLiquidar
 		Dim StrCondicion As String
 		Try
 
-			StrCondicion = Cl_FuncionesBD.GetCondCombo(CboSucursal, "TblNovedadesP.StrSucursal")
-			StrCondicion += Cl_FuncionesBD.GetCondCombo(CboCCosto, "TblNovedadesP.StrCCosto")
-			StrCondicion += Cl_FuncionesBD.GetCondCombo(CboSubCCosto1, "TblNovedadesP.StrSubCCosto")
-			StrCondicion += Cl_FuncionesBD.GetCondCombo(CboEmpleado, "TblNovedadesP.StrEmpleado")
+			StrCondicion = Cl_FuncionesBD.GetCondCombo(CboSucursal, "TblNovedadesP.StrSucursal", obj_variables_globales)
+			StrCondicion += Cl_FuncionesBD.GetCondCombo(CboCCosto, "TblNovedadesP.StrCCosto", obj_variables_globales)
+			StrCondicion += Cl_FuncionesBD.GetCondCombo(CboSubCCosto1, "TblNovedadesP.StrSubCCosto", obj_variables_globales)
+			StrCondicion += Cl_FuncionesBD.GetCondCombo(CboEmpleado, "TblNovedadesP.StrEmpleado", obj_variables_globales)
 
 			'Strsql = "INSERT INTO TblLiquidacion (IntEmpresa,IntAno, IntPeriodo, StrEmpleado,IntContrato, StrConcepto,IntDocumento,intHoras, intValor,IntSaldo,IntCuota,IntSaldoAnt,StrSucursal,StrCCosto,StrSubCCosto,IntBase,IntAcu,IntTasa,DatFecha, intHorasW,StrObservaciones,IntOrigen )" & vbCrLf
 			Strsql = "SELECT " & EmpresaActual & vbCrLf
@@ -1496,8 +1498,9 @@ Public Class Cl_FuncionesLiquidar
 		Dim EmpresaActual As Integer = Cl_VariablesGlobales.EmpresaActual
 		Dim AgnoActual As Integer = Cl_VariablesGlobales.AgnoActual
 		Dim PeriodoActual As Integer = Cl_VariablesGlobales.PeriodoActual
+
 		If Not IsNothing(obj_variables_globales) Then
-			Cmd.CerrarConexionSQL()
+			Cmd.CerrarConexionSQL(obj_variables_globales)
 			Cmd = New Cl_EjecutarSQL(obj_variables_globales)
 			EmpresaActual = obj_variables_globales.EmpresaActual
 			AgnoActual = obj_variables_globales.AgnoActual
@@ -1507,9 +1510,6 @@ Public Class Cl_FuncionesLiquidar
 		Dim Dt As New DataTable
 		Dim StrCondicion As String
 		Try
-
-
-
 			StrCondicion = Cl_FuncionesBD.GetCondCombo(CboSucursal, "TblNovedadesTurnoP.StrSucursal", obj_variables_globales)
 			StrCondicion += Cl_FuncionesBD.GetCondCombo(CboCCosto, "TblNovedadesTurnoP.StrCCosto", obj_variables_globales)
 			StrCondicion += Cl_FuncionesBD.GetCondCombo(CboSubCCosto1, "TblNovedadesTurnoP.StrSubCCosto", obj_variables_globales)
@@ -1688,8 +1688,9 @@ Public Class Cl_FuncionesLiquidar
 		Dim FechaFinal As Date = Cl_VariablesGlobales.FechaFinal
 		Dim GIntDiasCalendario As Short = Cl_VariablesGlobalesNomina.GIntDiasCalendario
 		Dim PstrConcepto As String = Cl_VariablesGlobalesNomina.GStrConceptoBasico
+
 		If Not IsNothing(obj_variables_globales) Then
-			Cmd.CerrarConexionSQL()
+			Cmd.CerrarConexionSQL(obj_variables_globales)
 			Cmd = New Cl_EjecutarSQL(obj_variables_globales)
 			EmpresaActual = obj_variables_globales.EmpresaActual
 			AgnoActual = obj_variables_globales.AgnoActual
@@ -1702,8 +1703,6 @@ Public Class Cl_FuncionesLiquidar
 		End If
 
 		Dim j As Integer
-
-
 		Dim Strsql As String
 		Dim Strcondicion As String
 		Dim PrdatFechaI As Date
@@ -1733,6 +1732,7 @@ Public Class Cl_FuncionesLiquidar
 		Strsql += "And TblEmpleadosContratos.datFecIngreso >= '" & Cl_FuncionesBD.GetCalendarioNomCampoDate(AgnoActual, PeriodoActual, "DatFechaInicial", obj_variables_globales) & "'" & vbCrLf
 		Strsql += "And TblEmpleadosContratos.datFecIngreso <= '" & Cl_FuncionesBD.GetCalendarioNomCampoDate(AgnoActual, PeriodoActual, "DatFechaFinal", obj_variables_globales) & "'" & vbCrLf
 		Strsql += Strcondicion & vbCrLf
+
 		DtEmpleadosNuevos = Cmd.SelectSqlDataSet(Strsql, "TB1", True, obj_variables_globales).Tables(0)
 		For j = 0 To DtEmpleadosNuevos.Rows.Count - 1
 
@@ -1740,16 +1740,12 @@ Public Class Cl_FuncionesLiquidar
 			PEmpleado = DtEmpleadosNuevos.Rows(j).Item("Empleado")
 			If PEmpleado = "1036926341" Then
 				PEmpleado = PEmpleado
-
 			End If
+
 			PstrSucursal = DtEmpleadosNuevos.Rows(j).Item("Sucursal")
 			PstrCCosto = DtEmpleadosNuevos.Rows(j).Item("CCosto")
 			PstrSubCCosto = DtEmpleadosNuevos.Rows(j).Item("SubCCosto")
 			PContrato = Cl_FuncionesBD.GetEmpleadoCampoByte(PEmpleado, "IntContratoActual", obj_variables_globales)
-
-
-
-
 			PrdatFechaI = Cl_FuncionesBD.GetCalendarioNomCampoDate(AgnoActual, PeriodoActual, "DatFechaInicial", obj_variables_globales)
 			PrdatFechaF = Cl_FuncionesBD.GetCalendarioNomCampoDate(AgnoActual, PeriodoActual, "DatFechaFinal", obj_variables_globales)
 
@@ -1777,6 +1773,7 @@ Public Class Cl_FuncionesLiquidar
 
 			'Actualiza la colimna de Horas, con las horas de los empleados nuevos
 			DtEmpleadosNuevos.Rows(j).Item("Horas") = PintHoras
+
 			Cmd.ActualizarDatosDataSet2("TB1")
 
 			IntTurno = Cl_FuncionesBD.GetEmpleadoCampoInteger(PEmpleado, "IntTurno", obj_variables_globales)
@@ -6153,7 +6150,7 @@ Public Class Cl_FuncionesLiquidar
 		Msg = Msg & vbCrLf
 
 		If Cl_FuncionesForms.MensajedeInconsistencia(Strsql, Msg, True, obj_variables_globales) = False Then
-			Cl_Funciones.PararBarraProgreso()
+			'Cl_Funciones.PararBarraProgreso()
 			ValidarContratos = False
 		End If
 

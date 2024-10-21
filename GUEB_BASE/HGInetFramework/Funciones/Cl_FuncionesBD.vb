@@ -238,8 +238,9 @@ Public Class Cl_FuncionesBD
 		Try
 			Return Cl_VariablesGlobales.RetornaSql(Strsql, True, obj_variables_globales)
 		Catch ex As Exception
-			Cl_Funciones.DesplegarError(ex, "", obj_variables_globales)
-			Return 0
+			'Cl_Funciones.DesplegarError(ex, "", obj_variables_globales)
+			'Return 0
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 	End Function
 	Public Shared Function GetEmpleadoCampoInteger(ByVal PCodigo As String, ByVal PCampo As String, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing) As Integer
@@ -250,8 +251,9 @@ Public Class Cl_FuncionesBD
 		Try
 			Return Cl_VariablesGlobales.RetornaSql(Strsql, True, obj_variables_globales)
 		Catch ex As Exception
-			Cl_Funciones.DesplegarError(ex, "", obj_variables_globales)
-			Return 0
+			'Cl_Funciones.DesplegarError(ex, "", obj_variables_globales)
+			'Return 0
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 	End Function
 	Public Shared Function SetEmpleadoCampoInteger(ByVal PCodigo As String, ByVal PCampo As String, ByVal PValor As Integer, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing) As String
@@ -23404,7 +23406,7 @@ Public Class Cl_FuncionesBD
 		StrSql += PStrsql
 
 		If IsNothing(obj_variables_globales) Then
-			If Cl_Funciones.EjecutaInstruccion(StrSql, PMensaje) = "OK" Then
+			If Cl_Funciones.EjecutaInstruccion(StrSql, PMensaje, obj_variables_globales) = "OK" Then
 				Return True
 			Else
 				Return False

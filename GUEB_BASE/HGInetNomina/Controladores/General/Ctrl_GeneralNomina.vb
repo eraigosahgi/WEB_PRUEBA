@@ -978,7 +978,7 @@ Public Class Ctrl_GeneralNomina
 		Dim PeriodoActual As Integer = Cl_VariablesGlobales.PeriodoActual
 		Dim IdAplicativo As Integer = Cl_VariablesGlobales.IdAplicativo
 		If Not IsNothing(obj_variables_globales) Then
-			Cmd.CerrarConexionSQL()
+			Cmd.CerrarConexionSQL(obj_variables_globales)
 			Cmd = New Cl_EjecutarSQL(obj_variables_globales)
 			EmpresaActual = obj_variables_globales.EmpresaActual
 			AgnoActual = obj_variables_globales.AgnoActual
@@ -992,10 +992,9 @@ Public Class Ctrl_GeneralNomina
 			If PValidaDestajo Then
 				If Cl_FuncionesBD.GetEmpresaCampoByte("IntDestajo", obj_variables_globales) Then
 					BolXdias = True
-
 				End If
-
 			End If
+
 			AnoI = Year(PFechaIni)
 			MesI = Month(PFechaIni)
 			AnoF = Year(PFechaFin)
@@ -1031,14 +1030,15 @@ Public Class Ctrl_GeneralNomina
 			Strsql += ",isnull(Sum(intValor8),0)" & vbCrLf
 			Strsql += ",isnull(Sum(intValor9),0)" & vbCrLf
 			Strsql += ",isnull(Sum(intValor10),0)" & vbCrLf
+
 			If PPagos Then
 				Strsql += "FROM QryAcumuladosPag as QryAcumulados" & vbCrLf
 			Else
-
 				Strsql += "FROM QryAcumulados" & vbCrLf
 			End If
 
 			Strsql += "INNER JOIN  TblEmpleados  ON QryAcumulados.StrEmpleado = TblEmpleados.StrIdEmpleado" & vbCrLf
+
 			If AnoI <> AnoF Then
 				Strsql += "Where ((IntAno = " & AnoI & vbCrLf
 				Strsql += "And IntMes >= " & MesI & ")" & vbCrLf
@@ -1050,6 +1050,7 @@ Public Class Ctrl_GeneralNomina
 				Strsql += "And IntMes >= " & MesI & vbCrLf
 				Strsql += "And IntMes <= " & MesF & vbCrLf
 			End If
+
 			Strsql += Cl_FuncionesBD.GetCondCombo(CboEmpleado, "StrEmpleado", obj_variables_globales)
 			Strsql += "And IntEmpresaE = " & EmpresaActual & vbCrLf
 			If PBytTipoSalario = 1 Then
@@ -1507,6 +1508,7 @@ Public Class Ctrl_GeneralNomina
 		Strsql += "Inner Join TblEmpleados on TblAcumulado.StrEmpleado = TblEmpleados.StrIdEmpleado" & vbCrLf
 		Strsql += "Where StrEmpleado = StrEmpleado" & vbCrLf
 		Strsql += Cl_FuncionesBD.GetCondCombo(CboEmpleado, "StrEmpleado", obj_variables_globales)
+
 		If PBytTipoSalario = 1 Then
 			Strsql += "And StrTipoSalario = 'F'" & vbCrLf
 		End If
@@ -1526,22 +1528,22 @@ Public Class Ctrl_GeneralNomina
 		PrdatFechaI = CDate(AgnoActual & "-" & PdatMes & "-01")
 		PrdatFechaF = Cl_FuncionesFecha.UltimaFechaMes(PdatMes, True)
 
-
-
 		Strsql = "SELECT StrEmpleado as Empleado,datFecIngreso as Fecha" & vbCrLf
 		Strsql += "From TblEmpleadosContratos" & vbCrLf
 		Strsql += "Inner Join TblEmpleados On TblEmpleadosContratos.StrEmpleado = TblEmpleados.StrIdEmpleado And TblEmpleadosContratos.IntContrato = TblEmpleados.IntContratoActual " & vbCrLf
 		Strsql += "WHERE datFecIngreso >= '" & PrdatFechaI & "'" & vbCrLf
 		Strsql += "And datFecIngreso <= '" & PrdatFechaF & "'" & vbCrLf
 		Strsql += Cl_FuncionesBD.GetCondCombo(CboEmpleado, "StrEmpleado", obj_variables_globales)
+
 		If PBytTipoSalario = 1 Then
 			Strsql += "And StrTipoSalario = 'F'" & vbCrLf
 		End If
+
 		If PBytTipoSalario = 2 Then
 			Strsql += "And StrTipoSalario = 'V'" & vbCrLf
 		End If
 
-		Dt = Cmd.SelectSql(Strsql)
+		Dt = Cmd.SelectSql(Strsql, obj_variables_globales)
 		For j = 0 To Dt.Rows.Count - 1
 
 			Empleado = Dt.Rows(j).Item("Empleado")
@@ -1561,13 +1563,16 @@ Public Class Ctrl_GeneralNomina
 
 			'PintDias = Cl_FuncionesFecha.DiasEntreFechasMes(PrdatFechaI, System.DateTime.FromOADate(PrdatFechaF.ToOADate - 1), False)
 			PintDias = Cl_FuncionesFecha.DiasEntreFechasMes(PrdatFechaI, PrdatFechaF, 1)
+
 			If PintDias <= 0 Then
 				PintDias = Cl_FuncionesFecha.DiasEntreFechasMes(PrdatFechaF, PrdatFechaI, 1)
 			End If
+
 			'Si es febrero se agregan 2 dias ya que la cuenta es de 28
 			If PrdatFechaI.Month = 2 And PrdatFechaF.Month = 2 Then
 				PintDias += 2
 			End If
+
 			'PintDias = 30 - PintDias
 			Strsql = "Update TblAcumulado set IntDiasF = " & PintDias & vbCrLf
 			Strsql += "From TblAcumulado" & vbCrLf
@@ -1578,7 +1583,7 @@ Public Class Ctrl_GeneralNomina
 
 		Next
 		PrdatFechaI = CDate(AgnoActual & "-" & PdatMes & "-01")
-		PrdatFechaF = Cl_FuncionesFecha.UltimaFechaMes(PdatMes, False)
+		PrdatFechaF = Cl_FuncionesFecha.UltimaFechaMes(PdatMes, False, obj_variables_globales)
 
 		Strsql = " SELECT StrEmpleado as Empleado,datFecRetiro as Fecha" & vbCrLf
 		Strsql += "From TblEmpleadosContratos" & vbCrLf
@@ -1600,13 +1605,16 @@ Public Class Ctrl_GeneralNomina
 
 			Empleado = Dt.Rows(j).Item("Empleado")
 			PrdatFechaF = Dt.Rows(j).Item("Fecha")
+
 			PintDias = Cl_FuncionesFecha.DiasEntreFechasMes(PrdatFechaI, PrdatFechaF, 1)
+
 			If PintDias <= 0 Then
 				PintDias = Cl_FuncionesFecha.DiasEntreFechasMes(PrdatFechaF, PrdatFechaI, 1)
 			End If
 			If PintDias > 30 Then
 				PintDias = 30
 			End If
+
 			Strsql = "Update TblAcumulado set IntDiasF = " & PintDias & vbCrLf
 			Strsql += "From TblAcumulado" & vbCrLf
 			Strsql += "Inner Join TblEmpleados on TblAcumulado.StrEmpleado = TblEmpleados.StrIdEmpleado" & vbCrLf
@@ -1622,8 +1630,7 @@ Public Class Ctrl_GeneralNomina
 
 
 		PrdatFechaI = CDate(AgnoActual & "-" & PdatMes & "-01")
-		PrdatFechaF = Cl_FuncionesFecha.UltimaFechaMes(PdatMes, False)
-
+		PrdatFechaF = Cl_FuncionesFecha.UltimaFechaMes(PdatMes, False, obj_variables_globales)
 
 		Strsql = "SELECT StrIdEmpleado as Empleado,datFecIngreso as FechaIng,datFecRetiro as FechaRet" & vbCrLf
 		Strsql += "From TblEmpleadosContratos" & vbCrLf
@@ -1651,6 +1658,7 @@ Public Class Ctrl_GeneralNomina
 			End If
 			PrdatFechaI = Dt.Rows(j).Item("FechaIng")
 			PrdatFechaF = Dt.Rows(j).Item("FechaRet")
+
 			PintDias = Cl_FuncionesFecha.DiasEntreFechasMes(PrdatFechaI, PrdatFechaF, 0)
 			If PintDias <= 0 Then
 				PintDias = Cl_FuncionesFecha.DiasEntreFechasMes(PrdatFechaF, PrdatFechaI, 1)

@@ -956,7 +956,7 @@ Public Class Cl_EjecutarSQL
 			ds.Clear()
 			da.Fill(ds, ndtaset)
 			LlenarDatos(ndtaset)
-			CerrarConexionSQL()
+			CerrarConexionSQL(obj_variables_globales)
 			Return ds
 		Catch ex As Exception
 			'Se realiza la validación para saber el proceso de donde los estan llamado
@@ -1073,19 +1073,24 @@ Public Class Cl_EjecutarSQL
 	''' <param name="ntabla">Nombre de la tabla en el dataset</param>
 	''' <returns>String OK=Exitosos o mensaje de error</returns>
 	''' <remarks></remarks>
-	Public Function ActualizarDatosDataSet2(ByVal ntabla As String, Optional ByVal Pmensaje As Boolean = False) As String
+	Public Function ActualizarDatosDataSet2(ByVal ntabla As String, Optional ByVal Pmensaje As Boolean = False, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing) As String
 		Try
 			Cursor.Current = Cursors.WaitCursor
 			Dim cmdejecucion As New SqlCommandBuilder(da)
-			'ds.AcceptChanges()
-			da.Update(ds, ntabla)
-			CerrarConexionSQL()
+
+			Try
+				da.Update(ds, ntabla)
+			Catch ex As Exception
+				ds.AcceptChanges()
+			End Try
+
+			CerrarConexionSQL(obj_variables_globales)
 			Cursor.Current = Cursors.Default
 			Return "OK"
 
 		Catch ex As Exception
 
-			CerrarConexionSQL()
+			CerrarConexionSQL(obj_variables_globales)
 			Cursor.Current = Cursors.Default
 			If Pmensaje Then
 				'Cl_Funciones.DesplegarError(ex)
