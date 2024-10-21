@@ -478,6 +478,7 @@
     <Compile Include="ApiControllers\General\Localizacion\ZonasApiController.cs" />
     <Compile Include="ApiControllers\General\Terceros\ParentescoApiController.cs" />
     <Compile Include="ApiControllers\General\Terceros\ProfesionesApiController.cs" />
+    <Compile Include="ApiControllers\General\Terceros\ProvTecnologicoApiController.cs" />
     <Compile Include="ApiControllers\General\Terceros\ReferenciasApiController.cs" />
     <Compile Include="ApiControllers\General\Terceros\ReferenciasTerceroApiController.cs" />
     <Compile Include="ApiControllers\General\Terceros\VendedoresApiController.cs" />
@@ -754,7 +755,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54065</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:55557/</IISUrl>
+          <IISUrl>http://localhost:60630/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

@@ -1,4 +1,5 @@
-﻿using HGICtrlGeneral.Terceros;
+﻿using DevExtreme.AspNet.Mvc;
+using HGICtrlGeneral.Terceros;
 using HGICtrlUtilidades;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
@@ -70,6 +71,43 @@ namespace HGIWebApi.ApiControllers.General.Terceros
             }
 
 
+        }
+
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Parametro3Terceros/ConsultarNew")]
+        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = true)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+                Ctrl_Parametro3Terceros _objeto = new Ctrl_Parametro3Terceros(auth);
+                var resultado = _objeto.Obtener(loadOptions);
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Parametro3Terceros/ConsultarNew")]
+        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, bool valida_permiso = true)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+                Ctrl_Parametro3Terceros _objeto = new Ctrl_Parametro3Terceros(auth);
+                var resultado = _objeto.Obtener(loadOptions);
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
         }
         #endregion
 

@@ -15,24 +15,24 @@ using Newtonsoft.Json;
 
 namespace HGICtrlGeneral.Terceros
 {
-	public class Ctrl_Terceros : BaseObject<TblTerceros>
-	{
+    public class Ctrl_Terceros : BaseObject<TblTerceros>
+    {
 
-		#region Constructores 
+        #region Constructores 
 
-		public Ctrl_Terceros(ModeloAutenticacion autenticacion) : base(autenticacion) { }
+        public Ctrl_Terceros(ModeloAutenticacion autenticacion) : base(autenticacion) { }
 
-		#endregion
+        #endregion
 
 
-		public LoadResult Obtener(DataSourceLoadOptions loadOptions)
-		{
-			try
-			{
-				LoadResult resultado = new LoadResult();
-				context.Configuration.LazyLoadingEnabled = false;
-				try
-				{
+        public LoadResult Obtener(DataSourceLoadOptions loadOptions)
+        {
+            try
+            {
+                LoadResult resultado = new LoadResult();
+                context.Configuration.LazyLoadingEnabled = false;
+                try
+                {
                     using (var transaction = context.Database.BeginTransaction(System.Data.IsolationLevel.ReadUncommitted))
                     {
                         resultado = DataSourceLoader.Load(
@@ -46,24 +46,24 @@ namespace HGICtrlGeneral.Terceros
                     //if ("Condicion")
                     //{
                     //resultado = DataSourceLoader.Load(context.TblTerceros.Where(x => x.IntTEstado != 0), loadOptions);
-					//}
-					//else
-					//{
-					//	resultado = DataSourceLoader.Load(context.TblTerceros.Where(x => x.StrIdTercero.Equals("Condicion")), loadOptions);
-					//}
+                    //}
+                    //else
+                    //{
+                    //	resultado = DataSourceLoader.Load(context.TblTerceros.Where(x => x.StrIdTercero.Equals("Condicion")), loadOptions);
+                    //}
 
-					return resultado;
-				}
-				catch (Exception ex)
-				{
-					throw new ApplicationException(ex.Message);
-				}
-			}
-			catch (Exception excepcion)
-			{
-				throw new ApplicationException(excepcion.Message, excepcion.InnerException);
-			}
-		}
+                    return resultado;
+                }
+                catch (Exception ex)
+                {
+                    throw new ApplicationException(ex.Message);
+                }
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
 
         public LoadResult ObtenerGrid(DataSourceLoadOptions loadOptions)
         {
@@ -96,29 +96,29 @@ namespace HGICtrlGeneral.Terceros
         /// <param name="fecha_actualizacion">fecha de actualizacion</param>
         /// <returns>Lista de TblTerceros</returns>
         public List<TblTerceros> ConsultarConPaginacion(int desde, int hasta, DateTime fecha_actualizacion)
-		{
-			var datos = (from item in context.TblTerceros
-						 where (item.DatFechaAct >= fecha_actualizacion
-						 || item.DatFechaAct == null)
-						 select item).OrderBy(x => x.DatFechaAct).Skip(desde).Take(hasta).ToList();
+        {
+            var datos = (from item in context.TblTerceros
+                         where (item.DatFechaAct >= fecha_actualizacion
+                         || item.DatFechaAct == null)
+                         select item).OrderBy(x => x.DatFechaAct).Skip(desde).Take(hasta).ToList();
 
-			return datos;
-		}
+            return datos;
+        }
 
-		/// <summary>
-		/// Obtiene todos los datos
-		/// </summary>
-		/// <returns>objetos</returns>
-		public List<TblTerceros> Consultar()
-		{
-			context.Configuration.LazyLoadingEnabled = false;
+        /// <summary>
+        /// Obtiene todos los datos
+        /// </summary>
+        /// <returns>objetos</returns>
+        public List<TblTerceros> Consultar()
+        {
+            context.Configuration.LazyLoadingEnabled = false;
 
-			var datos = (from item in context.TblTerceros.AsNoTracking()
-						 where item.IntTEstado == 1
-						 select item).ToList();
+            var datos = (from item in context.TblTerceros.AsNoTracking()
+                         where item.IntTEstado == 1
+                         select item).ToList();
 
-			return datos;
-		}
+            return datos;
+        }
 
         /// <summary>
         /// Obtiene todos los datos
@@ -142,106 +142,106 @@ namespace HGICtrlGeneral.Terceros
         /// </summary>
         /// <returns>objetos</returns>
         public object ConsultarControlGenerico()
-		{
-			context.Configuration.LazyLoadingEnabled = false;
+        {
+            context.Configuration.LazyLoadingEnabled = false;
 
-			var datos = (from item in context.TblTerceros.AsNoTracking()
-						 where item.IntTEstado == 1
-						 select new ObjComboTabla
-						 {
-							 Codigo = item.StrIdTercero,
-							 Descripcion = item.StrNombre,
-							 IdSeguridad = item.IdSeguridad
-						 });
+            var datos = (from item in context.TblTerceros.AsNoTracking()
+                         where item.IntTEstado == 1
+                         select new ObjComboTabla
+                         {
+                             Codigo = item.StrIdTercero,
+                             Descripcion = item.StrNombre,
+                             IdSeguridad = item.IdSeguridad
+                         });
 
-			return datos;
-		}
+            return datos;
+        }
 
-		#endregion
+        #endregion
 
-		/// <summary>
-		/// Otiene todos los datos paginados
-		/// </summary>
-		/// <param name="desde"></param>
-		/// <param name="hasta"></param>
-		/// <returns></returns>
-		public List<TblTerceros> ConsultarConPaginacion(int desde, int hasta)
-		{
+        /// <summary>
+        /// Otiene todos los datos paginados
+        /// </summary>
+        /// <param name="desde"></param>
+        /// <param name="hasta"></param>
+        /// <returns></returns>
+        public List<TblTerceros> ConsultarConPaginacion(int desde, int hasta)
+        {
 
-			context.Configuration.LazyLoadingEnabled = false;
-			var datos = (from item in context.TblTerceros.AsNoTracking()
-						 select item).OrderBy(x => x.StrIdTercero).Skip(desde).Take(hasta).ToList();
+            context.Configuration.LazyLoadingEnabled = false;
+            var datos = (from item in context.TblTerceros.AsNoTracking()
+                         select item).OrderBy(x => x.StrIdTercero).Skip(desde).Take(hasta).ToList();
 
-			return datos;
-		}
+            return datos;
+        }
 
-		/// <summary>
-		/// Obtiene datos por código
-		/// </summary>
-		/// <param name="codigo">código</param>
-		/// <returns>objeto</returns>
-		public TblTerceros Consultar(string identificacion)
-		{
+        /// <summary>
+        /// Obtiene datos por código
+        /// </summary>
+        /// <param name="codigo">código</param>
+        /// <returns>objeto</returns>
+        public TblTerceros Consultar(string identificacion)
+        {
 
-			//context.Configuration.LazyLoadingEnabled = false;
-			if (string.IsNullOrEmpty(identificacion))
-				throw new ApplicationException("No se encontró el código.");
+            //context.Configuration.LazyLoadingEnabled = false;
+            if (string.IsNullOrEmpty(identificacion))
+                throw new ApplicationException("No se encontró el código.");
 
-			Guid Id_seguridad = new Guid();
-			try
-			{
-				Id_seguridad = new Guid(identificacion);
-			}
-			catch (Exception)
-			{
-			}
+            Guid Id_seguridad = new Guid();
+            try
+            {
+                Id_seguridad = new Guid(identificacion);
+            }
+            catch (Exception)
+            {
+            }
 
-			var datos = (from item in context.TblTerceros
-						 where item.StrIdTercero.Equals(identificacion) ||
-							   item.IdSeguridad == Id_seguridad
-						 select item).FirstOrDefault();
+            var datos = (from item in context.TblTerceros
+                         where item.StrIdTercero.Equals(identificacion) ||
+                               item.IdSeguridad == Id_seguridad
+                         select item).FirstOrDefault();
 
-			return datos;
-		}
+            return datos;
+        }
 
-		/// <summary>
-		/// obtiene el tercero por tipo y # de identificación
-		/// </summary>
-		/// <param name="tipo_id"></param>
-		/// <param name="identificacion"></param>
-		/// <returns></returns>
-		public TblTerceros Consultar(string tipo_id, string identificacion)
-		{
-			var datos = (from item in context.TblTerceros
-						 where item.StrTipoId.Equals(tipo_id)
-						 && item.StrIdTercero.Equals(identificacion)
-						 select item).FirstOrDefault();
+        /// <summary>
+        /// obtiene el tercero por tipo y # de identificación
+        /// </summary>
+        /// <param name="tipo_id"></param>
+        /// <param name="identificacion"></param>
+        /// <returns></returns>
+        public TblTerceros Consultar(string tipo_id, string identificacion)
+        {
+            var datos = (from item in context.TblTerceros
+                         where item.StrTipoId.Equals(tipo_id)
+                         && item.StrIdTercero.Equals(identificacion)
+                         select item).FirstOrDefault();
 
-			return datos;
-		}
+            return datos;
+        }
 
-		/// <summary>
-		/// Crear
-		/// </summary>
-		/// <param name="objeto">datos del objeto</param>
-		/// <returns>objeto</returns>
-		public TblTerceros Insertar(TblTerceros objeto)
-		{
-			TblTerceros objeto_retorno = null;
+        /// <summary>
+        /// Crear
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <returns>objeto</returns>
+        public TblTerceros Insertar(TblTerceros objeto)
+        {
+            TblTerceros objeto_retorno = null;
 
 
-			try
-			{
-				if (objeto == null)
-					throw new ApplicationException("No se encontraron datos.");
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
 
-				if (objeto.StrTipoId.Equals(Cl_Enumeracion.GetAmbiente(TipoIdentificacion.CC)) && objeto.IntTipoPersona == TipoPersona.Juridica.GetHashCode())
-					throw new ApplicationException("Las Personas juridicas no deben tener como tipo de documento una cedula");
+                if (objeto.StrTipoId.Equals(Cl_Enumeracion.GetAmbiente(TipoIdentificacion.CC)) && objeto.IntTipoPersona == TipoPersona.Juridica.GetHashCode())
+                    throw new ApplicationException("Las Personas juridicas no deben tener como tipo de documento una cedula");
 
-				if (objeto.StrTipoId.Equals(Cl_Enumeracion.GetAmbiente(TipoIdentificacion.NI)) && objeto.IntTipoPersona == TipoPersona.Juridica.GetHashCode() && objeto.IntRegimen.Equals(1))
-					throw new ApplicationException("El Régimen No Responsable de IVA solo aplica para personas Naturales");
+                if (objeto.StrTipoId.Equals(Cl_Enumeracion.GetAmbiente(TipoIdentificacion.NI)) && objeto.IntTipoPersona == TipoPersona.Juridica.GetHashCode() && objeto.IntRegimen.Equals(1))
+                    throw new ApplicationException("El Régimen No Responsable de IVA solo aplica para personas Naturales");
 
-				objeto = Convertir(objeto);
+                objeto = Convertir(objeto);
 
                 if (autenticacion.App_Edicion_Codigo == -1)
                 {
@@ -249,33 +249,33 @@ namespace HGICtrlGeneral.Terceros
                 }
 
                 if (this.autenticacion.App_Codigo == 25 || this.autenticacion.App_Codigo == 30)
-				{
+                {
 
 
-					objeto.IntTipoTercero = "0";
-					objeto.StrVendedor = "0";
-					objeto.IntTEstado = 1;
-					objeto.StrActividadEco = "01";
+                    objeto.IntTipoTercero = "0";
+                    objeto.StrVendedor = "0";
+                    objeto.IntTEstado = 1;
+                    objeto.StrActividadEco = "01";
 
                     if (autenticacion.App_Edicion_Codigo == 1 || this.autenticacion.App_Codigo == 30)
-					{
+                    {
 
-						objeto.StrSucursal = "0";
-						objeto.StrVendedor = "0";
-						objeto.StrSector = "0";
-						objeto.StrBarrio = "0";
-						objeto.IntContratoEstabilidad = 0;
-						objeto.IntNoManejaBases = 0;
-						objeto.IntNoManejaBasesReteIva = 0;
+                        objeto.StrSucursal = "0";
+                        objeto.StrVendedor = "0";
+                        objeto.StrSector = "0";
+                        objeto.StrBarrio = "0";
+                        objeto.IntContratoEstabilidad = 0;
+                        objeto.IntNoManejaBases = 0;
+                        objeto.IntNoManejaBasesReteIva = 0;
                         objeto.IntTipoCuenta = 1;
-						objeto.StrEntidad = "0";
-						objeto.StrCiudadBanco = "0";
-						objeto.StrCodigoBanco = "0";
-						objeto.IntRetenedorIca = (objeto.IntRetenedorIca == null) ? 0 : objeto.IntRetenedorIca;
-						objeto.DatFechaRetiro = Convert.ToDateTime("1900-01-01 00:00:00.000");
-						objeto.StrCausaRetiro = "0";
+                        objeto.StrEntidad = "0";
+                        objeto.StrCiudadBanco = "0";
+                        objeto.StrCodigoBanco = "0";
+                        objeto.IntRetenedorIca = (objeto.IntRetenedorIca == null) ? 0 : objeto.IntRetenedorIca;
+                        objeto.DatFechaRetiro = Convert.ToDateTime("1900-01-01 00:00:00.000");
+                        objeto.StrCausaRetiro = "0";
 
-					}
+                    }
 
                     if (autenticacion.App_Edicion_Codigo > 1 || this.autenticacion.App_Codigo == 30)
                     {
@@ -288,201 +288,223 @@ namespace HGICtrlGeneral.Terceros
                 }
 
 
-				objeto_retorno = this.Add(objeto);
-			}
-			catch (Exception e)
-			{
+                objeto_retorno = this.Add(objeto);
+            }
+            catch (Exception e)
+            {
                 throw new ApplicationException(e.Message, e.InnerException);
             }
 
-			return objeto_retorno;
-		}
+            return objeto_retorno;
+        }
 
 
 
-		/// <summary>
-		/// Eliminar
-		/// </summary>
-		/// <param name="objeto">datos del objeto</param>
-		/// <returns>objeto</returns>
-		public TblTerceros Eliminar(TblTerceros objeto)
-		{
-			TblTerceros objeto_retorno = null;
+        /// <summary>
+        /// Eliminar
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <returns>objeto</returns>
+        public TblTerceros Eliminar(TblTerceros objeto)
+        {
+            TblTerceros objeto_retorno = null;
 
-			try
-			{
-				if (objeto == null)
-					throw new ApplicationException("No se encontraron datos.");
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
 
-				this.Delete(objeto);
-				objeto_retorno = objeto;
-			}
-			catch (Exception e)
-			{
+                this.Delete(objeto);
+                objeto_retorno = objeto;
+            }
+            catch (Exception e)
+            {
                 throw new ApplicationException(e.Message, e.InnerException);
             }
 
-			return objeto_retorno;
-		}
+            return objeto_retorno;
+        }
 
 
 
-		/// <summary>
-		/// Actualizar
-		/// </summary>
-		/// <param name="objeto">datos del objeto</param>
-		/// <param name="codigo">código actual</param>
-		/// <returns>objeto</returns>
-		public TblTerceros Actualizar(TblTerceros objeto)
-		{
-			TblTerceros objeto_retorno = null;
+        /// <summary>
+        /// Actualizar
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <param name="codigo">código actual</param>
+        /// <returns>objeto</returns>
+        public TblTerceros Actualizar(TblTerceros objeto)
+        {
+            TblTerceros objeto_retorno = null;
 
-			try
-			{
-				if (objeto == null)
-					throw new ApplicationException("No se encontraron datos.");
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
 
 
-				objeto_retorno = Consultar(objeto.IdSeguridad.ToString());
+                objeto_retorno = Consultar(objeto.IdSeguridad.ToString());
 
-				objeto = Convertir(objeto);
+                objeto = Convertir(objeto);
 
-				if (objeto_retorno == null)
-					throw new ApplicationException("Registro No encontrado.");
+                if (objeto_retorno == null)
+                    throw new ApplicationException("Registro No encontrado.");
 
-				if (this.autenticacion.App_Codigo == 25)
-				{
-					objeto_retorno.StrNombre = ((string.IsNullOrEmpty(objeto.StrApellido1)) ? " " : objeto.StrApellido1) + ((string.IsNullOrEmpty(objeto.StrApellido2)) ? " " : (" " + objeto.StrApellido2)) + ((string.IsNullOrEmpty(objeto.StrNombre1)) ? " " : (" " + objeto.StrNombre1)) + ((string.IsNullOrEmpty(objeto.StrNombre2)) ? " " : (" " + objeto.StrNombre2));
+                if (this.autenticacion.App_Codigo == 25)
+                {
+                    objeto_retorno.StrNombre = ((string.IsNullOrEmpty(objeto.StrApellido1)) ? " " : objeto.StrApellido1) + ((string.IsNullOrEmpty(objeto.StrApellido2)) ? " " : (" " + objeto.StrApellido2)) + ((string.IsNullOrEmpty(objeto.StrNombre1)) ? " " : (" " + objeto.StrNombre1)) + ((string.IsNullOrEmpty(objeto.StrNombre2)) ? " " : (" " + objeto.StrNombre2));
 
-				}
-				else
-				{
+                }
+                else
+                {
                     objeto_retorno.StrNombre = ((string.IsNullOrEmpty(objeto.StrNombre1)) ? " " : (" " + objeto.StrNombre1)) + ((string.IsNullOrEmpty(objeto.StrNombre2)) ? " " : (" " + objeto.StrNombre2)) + ((string.IsNullOrEmpty(objeto.StrApellido1)) ? " " : objeto.StrApellido1) + ((string.IsNullOrEmpty(objeto.StrApellido2)) ? " " : (" " + objeto.StrApellido2));
                 }
 
 
                 //Falta poner los campos que se actualizan
                 objeto_retorno.IntDv = objeto.IntDv;
-				objeto_retorno.StrApellido1 = (string.IsNullOrEmpty(objeto.StrApellido1)) ? string.Empty : objeto.StrApellido1;
-				objeto_retorno.StrApellido2 = (string.IsNullOrEmpty(objeto.StrApellido2)) ? string.Empty : objeto.StrApellido2;
-				objeto_retorno.StrNombre1 = (string.IsNullOrEmpty(objeto.StrNombre1)) ? string.Empty : objeto.StrNombre1;
-				objeto_retorno.StrNombre2 = (string.IsNullOrEmpty(objeto.StrNombre2)) ? string.Empty : objeto.StrNombre2;
-				objeto_retorno.StrNombreComercial = objeto.StrNombreComercial;
-				objeto_retorno.DatFechaIngreso = objeto.DatFechaIngreso;
-				objeto_retorno.StrDireccion = objeto.StrDireccion;
-				objeto_retorno.IntTipoTercero = objeto.IntTipoTercero;
+                objeto_retorno.StrApellido1 = (string.IsNullOrEmpty(objeto.StrApellido1)) ? string.Empty : objeto.StrApellido1;
+                objeto_retorno.StrApellido2 = (string.IsNullOrEmpty(objeto.StrApellido2)) ? string.Empty : objeto.StrApellido2;
+                objeto_retorno.StrNombre1 = (string.IsNullOrEmpty(objeto.StrNombre1)) ? string.Empty : objeto.StrNombre1;
+                objeto_retorno.StrNombre2 = (string.IsNullOrEmpty(objeto.StrNombre2)) ? string.Empty : objeto.StrNombre2;
+                objeto_retorno.StrNombreComercial = objeto.StrNombreComercial;
+                objeto_retorno.DatFechaIngreso = objeto.DatFechaIngreso;
+                objeto_retorno.StrDireccion = objeto.StrDireccion;
+                objeto_retorno.IntTipoTercero = objeto.IntTipoTercero;
                 objeto_retorno.StrTelefono = objeto.StrTelefono;
-				objeto_retorno.StrCelular = objeto.StrCelular;
-				objeto_retorno.IntTipoPersona = objeto.IntTipoPersona;
-				objeto_retorno.StrActividadEco = objeto.StrActividadEco;
-				objeto_retorno.StrCiudad = objeto.StrCiudad;
-				objeto_retorno.StrTipoId = objeto.StrTipoId;
-				objeto_retorno.StrWeb = objeto.StrWeb;
-				objeto_retorno.StrFax = objeto.StrFax;
-				objeto_retorno.IntRegimen = objeto.IntRegimen;
-				objeto_retorno.StrMailFE = (objeto.StrMailFE != null) ? objeto.StrMailFE : string.Empty;
-				objeto_retorno.StrMail = objeto.StrMail;
-				objeto_retorno.StrCodPostal = objeto.StrCodPostal;
-				objeto_retorno.IntAutoRetenedor = objeto.IntAutoRetenedor;
-				objeto_retorno.IntGranContribuyente = objeto.IntGranContribuyente;
-				objeto_retorno.IntResp05 = objeto.IntResp05;
-				objeto_retorno.IntResp07 = objeto.IntResp07;
-				objeto_retorno.IntResp09 = objeto.IntResp09;
-				objeto_retorno.IntResp35 = objeto.IntResp35;
-				objeto.DatFechaAct = (DateTime)Cl_Fecha.GetFecha();
-				objeto_retorno.IntTEstado = objeto.IntTEstado;
-				objeto_retorno.StrLineaNegocio = objeto.StrLineaNegocio;
-				//Otros
-				objeto_retorno.IntRetenedorIca = objeto.IntRetenedorIca;
+                objeto_retorno.StrCelular = objeto.StrCelular;
+                objeto_retorno.IntTipoPersona = objeto.IntTipoPersona;
+                objeto_retorno.StrActividadEco = objeto.StrActividadEco;
+                objeto_retorno.StrCiudad = objeto.StrCiudad;
+                objeto_retorno.StrTipoId = objeto.StrTipoId;
+                objeto_retorno.StrWeb = objeto.StrWeb;
+                objeto_retorno.StrFax = objeto.StrFax;
+                objeto_retorno.IntRegimen = objeto.IntRegimen;
+                objeto_retorno.StrMailFE = (objeto.StrMailFE != null) ? objeto.StrMailFE : string.Empty;
+                objeto_retorno.StrMail = objeto.StrMail;
+                objeto_retorno.StrCodPostal = objeto.StrCodPostal;
+                objeto_retorno.IntAutoRetenedor = objeto.IntAutoRetenedor;
+                objeto_retorno.IntGranContribuyente = objeto.IntGranContribuyente;
+                objeto_retorno.IntResp05 = objeto.IntResp05;
+                objeto_retorno.IntResp07 = objeto.IntResp07;
+                objeto_retorno.IntResp09 = objeto.IntResp09;
+                objeto_retorno.IntResp35 = objeto.IntResp35;
+                objeto.DatFechaAct = (DateTime)Cl_Fecha.GetFecha();
+                objeto_retorno.IntTEstado = objeto.IntTEstado;
+                objeto_retorno.StrLineaNegocio = objeto.StrLineaNegocio;
+                //Otros
+                objeto_retorno.IntRetenedorIca = objeto.IntRetenedorIca;
 
-				#region Validar Edición 1 Happgi Plus 
-				//Si la edición es mayor a 1 entonces podemos actualizar ese campo, de lo contrario
-				//es mejor dejar el campo con su valor por defecto ya que la vista enviaria un null o undefined
-				if (autenticacion.App_Edicion_Codigo >= 1)
-				{
-					//Datos Generales.
-					objeto_retorno.StrSector = objeto.StrSector;
-					objeto_retorno.StrSucursal = objeto.StrSucursal;
-					objeto_retorno.StrBarrio = objeto.StrBarrio;
-					objeto_retorno.StrVendedor = objeto.StrVendedor;
+                #region Validar Edición 1 Happgi Plus 
+                //Si la edición es mayor a 1 entonces podemos actualizar ese campo, de lo contrario
+                //es mejor dejar el campo con su valor por defecto ya que la vista enviaria un null o undefined
+                if (autenticacion.App_Edicion_Codigo >= 1)
+                {
+                    //Datos Generales.
+                    objeto_retorno.StrSector = objeto.StrSector;
+                    objeto_retorno.StrSucursal = objeto.StrSucursal;
+                    objeto_retorno.StrBarrio = objeto.StrBarrio;
+                    objeto_retorno.StrVendedor = objeto.StrVendedor;
                     objeto_retorno.StrCuenta = objeto.StrCuenta;
-					objeto_retorno.StrEntidad = objeto.StrEntidad;
-					objeto_retorno.StrCiudadBanco = objeto.StrCiudadBanco;
-					objeto_retorno.StrCodigoBanco = objeto.StrCodigoBanco;
-					objeto_retorno.IntTipoCuenta = objeto.IntTipoCuenta;
-					objeto_retorno.StrDireccion2 = objeto.StrDireccion2;
-					objeto_retorno.DatFechaRetiro = objeto.DatFechaRetiro;
-					//objeto_retorno.IntMarcado = objeto.IntMarcado;
-					objeto_retorno.StrCausaRetiro = objeto.StrCausaRetiro;
+                    objeto_retorno.StrEntidad = objeto.StrEntidad;
+                    objeto_retorno.StrCiudadBanco = objeto.StrCiudadBanco;
+                    objeto_retorno.StrCodigoBanco = objeto.StrCodigoBanco;
+                    objeto_retorno.IntTipoCuenta = objeto.IntTipoCuenta;
+                    objeto_retorno.StrDireccion2 = objeto.StrDireccion2;
+                    objeto_retorno.DatFechaRetiro = objeto.DatFechaRetiro;
+                    //objeto_retorno.IntMarcado = objeto.IntMarcado;
+                    objeto_retorno.StrCausaRetiro = objeto.StrCausaRetiro;
 
-					//objeto_retorno.IntActualizaNombre = objeto.IntActualizaNombre;
+                    //objeto_retorno.IntActualizaNombre = objeto.IntActualizaNombre;
 
-					//Condiciones Comerciales
-					objeto_retorno.IntDescuento = objeto.IntDescuento;
-					objeto_retorno.IntPorGenDocAux = objeto.IntPorGenDocAux;
+                    //Condiciones Comerciales
+                    objeto_retorno.IntDescuento = objeto.IntDescuento;
+                    objeto_retorno.IntPorGenDocAux = objeto.IntPorGenDocAux;
 
-					//Información Tributaria
+                    //Información Tributaria
 
-					//objeto_retorno.IntRegimenFiscal = objeto.IntRegimenFiscal;
+                    //objeto_retorno.IntRegimenFiscal = objeto.IntRegimenFiscal;
 
-					//Habeas Data
-					//objeto_retorno.IntSms = objeto.IntSms;
-					//objeto_retorno.IntMail = objeto.IntMail;
-					//objeto_retorno.IntTelefono = objeto.IntTelefono;
-					//objeto_retorno.IntDireccion = objeto.IntDireccion;
+                    //Habeas Data
+                    //objeto_retorno.IntSms = objeto.IntSms;
+                    //objeto_retorno.IntMail = objeto.IntMail;
+                    //objeto_retorno.IntTelefono = objeto.IntTelefono;
+                    //objeto_retorno.IntDireccion = objeto.IntDireccion;
 
-					//Otros					
-					objeto_retorno.IntNoManejaBasesReteIva = objeto.IntNoManejaBasesReteIva;
-					objeto_retorno.IntNoManejaBases = objeto.IntNoManejaBases;
-					objeto_retorno.IntContratoEstabilidad = objeto.IntContratoEstabilidad;
+                    //Otros					
+                    objeto_retorno.IntNoManejaBasesReteIva = objeto.IntNoManejaBasesReteIva;
+                    objeto_retorno.IntNoManejaBases = objeto.IntNoManejaBases;
+                    objeto_retorno.IntContratoEstabilidad = objeto.IntContratoEstabilidad;
 
                     //Parámetros
                     objeto_retorno.StrOtrosDatos = objeto.StrOtrosDatos;
-                    
-				}
+
+                }
 
                 if (autenticacion.App_Edicion_Codigo > 1)
                 {
+
+                    objeto_retorno.StrDato0 = objeto.StrDato0;
                     objeto_retorno.StrDato1 = objeto.StrDato1;
+                    objeto_retorno.StrDato2 = objeto.StrDato2;
+                    objeto_retorno.StrDato3 = objeto.StrDato3;
+                    objeto_retorno.StrDato4 = objeto.StrDato4;
+                    objeto_retorno.StrDato5 = objeto.StrDato5;
+                    objeto_retorno.StrDato6 = objeto.StrDato6;
+                    objeto_retorno.StrDato7 = objeto.StrDato7;
+                    objeto_retorno.StrContactoTecnico1 = objeto.StrContactoTecnico1;
+                    objeto_retorno.StrContactoTecnico2 = objeto.StrContactoTecnico2;
+                    objeto_retorno.StrRepLegal = objeto.StrRepLegal;
+                    objeto_retorno.StrContactoComercal = objeto.StrContactoComercal;
+                    objeto_retorno.StrContactoCartera = objeto.StrContactoCartera;
+                    objeto_retorno.StrEan = objeto.StrEan;
+                    objeto_retorno.IntDato1 = objeto.IntDato1;
+                    objeto_retorno.IntDato2 = objeto.IntDato2;
+                    objeto_retorno.StrRepresentante = objeto.StrRepresentante;
+                    objeto_retorno.StrProvTecnologico = objeto.StrProvTecnologico;
                     objeto_retorno.StrParametro1 = objeto.StrParametro1;
+                    objeto_retorno.StrParametro2 = objeto.StrParametro2;
+                    objeto_retorno.StrParametro3 = objeto.StrParametro3;
+                    objeto_retorno.StrParametro4 = objeto.StrParametro4;
+                    objeto_retorno.StrParametro5 = objeto.StrParametro5;
                 }
 
-				#endregion
+                #endregion
 
 
-				objeto_retorno = this.Edit(objeto_retorno);
-			}
-			catch (Exception e)
-			{
+                objeto_retorno = this.Edit(objeto_retorno);
+            }
+            catch (Exception e)
+            {
                 throw new ApplicationException(e.Message, e.InnerException);
             }
 
-			return objeto_retorno;
-		}
+            return objeto_retorno;
+        }
 
 
-		public TblTerceros Convertir(TblTerceros objeto)
-		{
-			try
-			{
-				if (autenticacion.App_Edicion_Codigo == -1)
-				{
+        public TblTerceros Convertir(TblTerceros objeto)
+        {
+            try
+            {
+                if (autenticacion.App_Edicion_Codigo == -1)
+                {
 
-					objeto.StrSucursal = "0";
-					objeto.StrVendedor = "0";
-					objeto.StrSector = "0";
-					objeto.StrBarrio = "0";
-					objeto.IntContratoEstabilidad = 0;
-					objeto.IntNoManejaBases = 0;
-					objeto.IntNoManejaBasesReteIva = 0;
-					objeto.IntTipoCuenta = 1;
-					objeto.StrEntidad = "0";
-					objeto.StrCiudadBanco = "0";
-					objeto.StrCodigoBanco = "0";					
-					objeto.DatFechaRetiro = Convert.ToDateTime("1900-01-01 00:00:00.000");
-					objeto.StrCausaRetiro = "0";
+                    objeto.StrSucursal = "0";
+                    objeto.StrVendedor = "0";
+                    objeto.StrSector = "0";
+                    objeto.StrBarrio = "0";
+                    objeto.IntContratoEstabilidad = 0;
+                    objeto.IntNoManejaBases = 0;
+                    objeto.IntNoManejaBasesReteIva = 0;
+                    objeto.IntTipoCuenta = 1;
+                    objeto.StrEntidad = "0";
+                    objeto.StrCiudadBanco = "0";
+                    objeto.StrCodigoBanco = "0";
+                    objeto.DatFechaRetiro = Convert.ToDateTime("1900-01-01 00:00:00.000");
+                    objeto.StrCausaRetiro = "0";
 
-				}
+                }
 
                 if (autenticacion.App_Edicion_Codigo <= 1)
                 {
@@ -492,38 +514,37 @@ namespace HGICtrlGeneral.Terceros
                     objeto.StrParametro3 = "0";
                     objeto.StrParametro4 = "0";
                     objeto.StrParametro5 = "0";
-
+                    objeto.StrProvTecnologico = "0";
+                    objeto.StrRepresentante = "0";
                 }
 
                 //Se debe actualizar sin importar la edición
                 objeto.StrTarjetapuntos = "0";
-				objeto.IntSms = 0;
-				objeto.IntTelefono = 0;
-				objeto.IntMail = 0;
-				objeto.IntDireccion = 0;
-				objeto.IntMarcado = 0;
-				objeto.IntActualizaNombre = 0;
-				objeto.IntFacturaSerie = 0;
-				objeto.IntPlazo = 0;
-				objeto.IntDiasGracia = 0;
-				objeto.IntDvC = 0;
-				objeto.IntCupo = 0;
-				objeto.DatFechaUNegocio = (DateTime)Cl_Fecha.GetFecha();
-				objeto.DatFechaAct = (DateTime)Cl_Fecha.GetFecha();
-				objeto.StrProvTecnologico = "0";
-				objeto.StrCategoriaPuntos = "0";
-				objeto.StrRepresentante = "0";
-			}
-			catch (Exception e)
-			{
+                objeto.IntSms = 0;
+                objeto.IntTelefono = 0;
+                objeto.IntMail = 0;
+                objeto.IntDireccion = 0;
+                objeto.IntMarcado = 0;
+                objeto.IntActualizaNombre = 0;
+                objeto.IntFacturaSerie = 0;
+                objeto.IntPlazo = 0;
+                objeto.IntDiasGracia = 0;
+                objeto.IntDvC = 0;
+                objeto.IntCupo = 0;
+                objeto.DatFechaUNegocio = (DateTime)Cl_Fecha.GetFecha();
+                objeto.DatFechaAct = (DateTime)Cl_Fecha.GetFecha();
+                objeto.StrCategoriaPuntos = "0";
+            }
+            catch (Exception e)
+            {
                 throw new ApplicationException(e.Message, e.InnerException);
             }
 
-			return objeto;
+            return objeto;
 
-		}
+        }
 
 
 
-	}
+    }
 }

@@ -53,8 +53,30 @@ Datos_Tercero_Resp09,
 Datos_Tercero_Resp13,
 Datos_Tercero_Resp15,
 Datos_Tercero_Resp35,
-Datos_Tercero_Dato1,
 Datos_Tercero_Observaciones,
+Datos_Tercero_StrDato0 = "",
+Datos_Tercero_StrDato1 = "",
+Datos_Tercero_StrDato2 = "",
+Datos_Tercero_StrDato3 = "",
+Datos_Tercero_StrDato4 = "",
+Datos_Tercero_StrDato5 = "",
+Datos_Tercero_StrDato6 = "",
+Datos_Tercero_StrDato7 = "",
+Datos_Tercero_StrContactoTecnico1 = "",
+Datos_Tercero_StrContactoTecnico2 = "",
+Datos_Tercero_StrRepLegal = "",
+Datos_Tercero_StrContactoComercal = "",
+Datos_Tercero_StrContactoCartera = "",
+Datos_Tercero_StrEan = "",
+Datos_Tercero_IntDato1 = 0,
+Datos_Tercero_IntDato2 = 0,
+Datos_Tercero_StrRepresentante = "0",
+Datos_Tercero_StrProvTecnologico = "0",
+Datos_Tercero_StrParametro1 = "0",
+Datos_Tercero_StrParametro2 = "0",
+Datos_Tercero_StrParametro3 = "0",
+Datos_Tercero_StrParametro4 = "0",
+Datos_Tercero_StrParametro5 = "0",
 Datos_Tercero_Estado,
 Datos_Tercero_LineaNegocio = "",
 Datos_Tercero_RetenedorIca = 0,
@@ -73,7 +95,6 @@ Datos_Tercero_CausaRetiro,
 Datos_Tercero_RegimenVentas,
 Datos_Tercero_LineaNegocio = "",
 Datos_Tercero_IdSeguridad = "",
-Datos_Tercero_Parametro1 = "",
 txt_hgi_Tercero_FechaIng = new Date().toDateString(),
 txt_hgi_txtTercero_FechaRe = null;
 
@@ -394,39 +415,30 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                     $("#txtTercero_Sucursal").dxLookup({ tabIndex: codpermiso_Terceros + 20 });
                     $("#txtTercero_Barrio").dxLookup({ tabIndex: codpermiso_Terceros + 21 });
                     $("#txtTercero_Vendedor").dxLookup({ tabIndex: codpermiso_Terceros + 22 });
-                    $("#txtTercero_Cuenta").dxTextBox({ tabIndex: codpermiso_Terceros + 23 });
-                    $("#txtTipo").dxLookup({ tabIndex: codpermiso_Terceros + 24 });
-                    $("#txtTercero_Entidad").dxLookup({ tabIndex: codpermiso_Terceros + 25 });
-                    $("#txtTercero_CiudadBanco").dxLookup({ tabIndex: codpermiso_Terceros + 26 });
-                    $("#txtTercero_CodigoBanco").dxTextBox({ tabIndex: codpermiso_Terceros + 27 });
-                    $("#txtTercero_LineaNegocio").dxTextBox({ tabIndex: codpermiso_Terceros + 28 });
-                    //$("#txtTercero_Descuento").dxNumberBox({ tabIndex: 29 });
-                    //$("#txtTercero_DocumentoAuxiliar").dxNumberBox({ tabIndex: 30 });
-                    $("#txtTercero_CodigoPostalDIAN").dxLookup({ tabIndex: codpermiso_Terceros + 29 });
-                    $("#txtTercero_Direccion2").dxTextBox({ tabIndex: codpermiso_Terceros + 30 });
-                    $("#txtTercero_Estado").dxLookup({ tabIndex: codpermiso_Terceros + 31 });
-                    $("#txtTercero_CausaRetiro").dxLookup({ tabIndex: codpermiso_Terceros + 32 });
-                    $("#txtTercero_FechaRetiro").dxDateBox({ tabIndex: codpermiso_Terceros + 33 });
-                    //$("#txtTercero_Marcado").dxCheckBox({ tabIndex: 34 });
-                    //$("#txtTercero_ActualizaNombre").dxCheckBox({ tabIndex: 35 });
-                    //$("#txtTercero_SMS").dxCheckBox({ tabIndex: 36 });
-                    //$("#txtTercero_EmailHabeasData").dxCheckBox({ tabIndex: 37 });
-                    //$("#txtTercero_TelefonoHabeasData").dxCheckBox({ tabIndex: 38 });
-                    //$("#txtTercero_DireccionHabeasData").dxCheckBox({ tabIndex: 39 });
-                    $("#txtTercero_Regimen_Ventas").dxLookup({ tabIndex: codpermiso_Terceros + 34 });
-                    //$("#txtTercero_Regimen_Fiscal").dxSelectBox({ tabIndex: 41 });
-                    $("#txtTercero_Resp05").dxCheckBox({ tabIndex: codpermiso_Terceros + 35 });
-                    $("#txtTercero_Resp07").dxCheckBox({ tabIndex: codpermiso_Terceros + 36 });
-                    $("#txtTercero_Resp09").dxCheckBox({ tabIndex: codpermiso_Terceros + 37 });
-                    $("#txtTercero_Resp13").dxCheckBox({ tabIndex: codpermiso_Terceros + 38 });
-                    $("#txtTercero_Resp15").dxCheckBox({ tabIndex: codpermiso_Terceros + 39 });
-                    $("#txtTercero_Resp35").dxCheckBox({ tabIndex: codpermiso_Terceros + 40 });
-                    $("#txtTercero_RetenedorIca").dxCheckBox({ tabIndex: codpermiso_Terceros + 41 });
-                    $("#txtTercero_NoManejaBaseReteIva").dxCheckBox({ tabIndex: codpermiso_Terceros + 42 });
-                    $("#txtTercero_NoManejaBaseReteFte").dxCheckBox({ tabIndex: codpermiso_Terceros + 43 });
-                    $("#txtTercero_ContratoEstabilidadJuridica").dxCheckBox({ tabIndex: codpermiso_Terceros + 44 });
-                    $("#txtTercero_Actividad_Economica").dxLookup({ tabIndex: codpermiso_Terceros + 45 });
-                    $("#TxtTerceros_Observaciones").dxTextArea({ tabIndex: codpermiso_Terceros + 46 });
+                    $("#txtTercero_LineaNegocio").dxTextBox({ tabIndex: codpermiso_Terceros + 23 });
+                    $("#txtTercero_CodigoPostalDIAN").dxLookup({ tabIndex: codpermiso_Terceros + 24 });
+                    $("#txtTercero_Direccion2").dxTextBox({ tabIndex: codpermiso_Terceros + 25 });
+                    $("#txtTercero_Estado").dxLookup({ tabIndex: codpermiso_Terceros + 26 });
+                    $("#txtTercero_CausaRetiro").dxLookup({ tabIndex: codpermiso_Terceros + 27 });
+                    $("#txtTercero_FechaRetiro").dxDateBox({ tabIndex: codpermiso_Terceros + 28 });
+                    $("#txtTercero_Regimen_Ventas").dxLookup({ tabIndex: codpermiso_Terceros + 29 });
+                    $("#txtTercero_Resp05").dxCheckBox({ tabIndex: codpermiso_Terceros + 30 });
+                    $("#txtTercero_Resp07").dxCheckBox({ tabIndex: codpermiso_Terceros + 31 });
+                    $("#txtTercero_Resp09").dxCheckBox({ tabIndex: codpermiso_Terceros + 32 });
+                    $("#txtTercero_Resp13").dxCheckBox({ tabIndex: codpermiso_Terceros + 33 });
+                    $("#txtTercero_Resp15").dxCheckBox({ tabIndex: codpermiso_Terceros + 34 });
+                    $("#txtTercero_Resp35").dxCheckBox({ tabIndex: codpermiso_Terceros + 35 });
+                    $("#txtTercero_RetenedorIca").dxCheckBox({ tabIndex: codpermiso_Terceros + 36 });
+                    $("#txtTercero_NoManejaBaseReteIva").dxCheckBox({ tabIndex: codpermiso_Terceros + 37 });
+                    $("#txtTercero_NoManejaBaseReteFte").dxCheckBox({ tabIndex: codpermiso_Terceros + 38 });
+                    $("#txtTercero_ContratoEstabilidadJuridica").dxCheckBox({ tabIndex: codpermiso_Terceros + 39 });
+                    $("#txtTercero_Actividad_Economica").dxLookup({ tabIndex: codpermiso_Terceros + 40 });
+                    $("#TxtTerceros_Observaciones").dxTextArea({ tabIndex: codpermiso_Terceros + 41 });
+                    $("#txtTercero_Cuenta").dxTextBox({ tabIndex: codpermiso_Terceros + 42 });
+                    $("#txtTipo").dxLookup({ tabIndex: codpermiso_Terceros + 43 });
+                    $("#txtTercero_Entidad").dxLookup({ tabIndex: codpermiso_Terceros + 44 });
+                    $("#txtTercero_CiudadBanco").dxLookup({ tabIndex: codpermiso_Terceros + 45 });
+                    $("#txtTercero_CodigoBanco").dxTextBox({ tabIndex: codpermiso_Terceros + 46 });
                     $("#BtnGuardarTercero").dxButton({ tabIndex: codpermiso_Terceros + 47 });
                 }, 500);
                 break;
@@ -436,43 +448,64 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                 $("#txtTercero_Sector").dxLookup({ tabIndex: codpermiso_Terceros + 19 });
                 $("#txtTercero_Sucursal").dxLookup({ tabIndex: codpermiso_Terceros + 20 });
                 $("#txtTercero_Barrio").dxLookup({ tabIndex: codpermiso_Terceros + 21 });
-                $("#txtTercero_Vendedor").dxLookup({ tabIndex: codpermiso_Terceros + 22 });
-                $("#txtTercero_Cuenta").dxTextBox({ tabIndex: codpermiso_Terceros + 23 });
-                $("#txtTipo").dxLookup({ tabIndex: codpermiso_Terceros + 24 });
-                $("#txtTercero_Entidad").dxLookup({ tabIndex: codpermiso_Terceros + 25 });
-                $("#txtTercero_CiudadBanco").dxLookup({ tabIndex: codpermiso_Terceros + 26 });
-                $("#txtTercero_CodigoBanco").dxTextBox({ tabIndex: codpermiso_Terceros + 27 });
-                $("#txtTercero_LineaNegocio").dxTextBox({ tabIndex: codpermiso_Terceros + 28 });
-                $("#txtTercero_Descuento").dxNumberBox({ tabIndex: codpermiso_Terceros + 29 });
-                $("#txtTercero_DocumentoAuxiliar").dxNumberBox({ tabIndex: codpermiso_Terceros + 30 });
-                $("#txtTercero_CodigoPostalDIAN").dxLookup({ tabIndex: codpermiso_Terceros + 31 });
-                $("#txtTercero_Direccion2").dxTextBox({ tabIndex: codpermiso_Terceros + 32 });
-                $("#txtTercero_Estado").dxLookup({ tabIndex: codpermiso_Terceros + 33 });
-                $("#txtTercero_CausaRetiro").dxLookup({ tabIndex: codpermiso_Terceros + 34 });
-                $("#txtTercero_FechaRetiro").dxDateBox({ tabIndex: codpermiso_Terceros + 35 });
+                $("#txtTercero_Vendedor").dxLookup({ tabIndex: codpermiso_Terceros + 22 });               
+                $("#txtTercero_LineaNegocio").dxTextBox({ tabIndex: codpermiso_Terceros + 23 });
+                $("#txtTercero_Descuento").dxNumberBox({ tabIndex: codpermiso_Terceros + 24 });
+                $("#txtTercero_DocumentoAuxiliar").dxNumberBox({ tabIndex: codpermiso_Terceros + 25 });
+                $("#txtTercero_CodigoPostalDIAN").dxLookup({ tabIndex: codpermiso_Terceros + 26 });
+                $("#txtTercero_Direccion2").dxTextBox({ tabIndex: codpermiso_Terceros + 27 });
+                $("#txtTercero_Estado").dxLookup({ tabIndex: codpermiso_Terceros + 28 });
+                $("#txtTercero_CausaRetiro").dxLookup({ tabIndex: codpermiso_Terceros + 29 });
+                $("#txtTercero_FechaRetiro").dxDateBox({ tabIndex: codpermiso_Terceros + 30 });
                 //$("#txtTercero_Marcado").dxCheckBox({ tabIndex: 34 });
                 //$("#txtTercero_ActualizaNombre").dxCheckBox({ tabIndex: 35 });
                 //$("#txtTercero_SMS").dxCheckBox({ tabIndex: 36 });
                 //$("#txtTercero_EmailHabeasData").dxCheckBox({ tabIndex: 37 });
                 //$("#txtTercero_TelefonoHabeasData").dxCheckBox({ tabIndex: 38 });
                 //$("#txtTercero_DireccionHabeasData").dxCheckBox({ tabIndex: 39 });
-                $("#txtTercero_Regimen_Ventas").dxLookup({ tabIndex: codpermiso_Terceros + 36 });
+                $("#txtTercero_Regimen_Ventas").dxLookup({ tabIndex: codpermiso_Terceros + 31 });
                 //$("#txtTercero_Regimen_Fiscal").dxSelectBox({ tabIndex: 41 });
-                $("#txtTercero_Resp05").dxCheckBox({ tabIndex: codpermiso_Terceros + 37 });
-                $("#txtTercero_Resp07").dxCheckBox({ tabIndex: codpermiso_Terceros + 38 });
-                $("#txtTercero_Resp09").dxCheckBox({ tabIndex: codpermiso_Terceros + 39 });
-                $("#txtTercero_Resp13").dxCheckBox({ tabIndex: codpermiso_Terceros + 40 });
-                $("#txtTercero_Resp15").dxCheckBox({ tabIndex: codpermiso_Terceros + 41 });
-                $("#txtTercero_Resp35").dxCheckBox({ tabIndex: codpermiso_Terceros + 42 });
-                $("#txtTercero_RetenedorIca").dxCheckBox({ tabIndex: codpermiso_Terceros + 43 });
-                $("#txtTercero_NoManejaBaseReteIva").dxCheckBox({ tabIndex: codpermiso_Terceros + 44 });
-                $("#txtTercero_NoManejaBaseReteFte").dxCheckBox({ tabIndex: codpermiso_Terceros + 45 });
-                $("#txtTercero_ContratoEstabilidadJuridica").dxCheckBox({ tabIndex: codpermiso_Terceros + 46 });
-                $("#txtTercero_Actividad_Economica").dxLookup({ tabIndex: codpermiso_Terceros + 47 });
-                $("#TxtTerceros_Observaciones").dxTextArea({ tabIndex: codpermiso_Terceros + 48 });
-                $("#txtTercero_Parametro1").dxLookup({ tabIndex: codpermiso_Terceros + 49 });
-                $("#TxtTerceros_Dato1").dxTextBox({ tabIndex: codpermiso_Terceros + 50 });
-                $("#BtnGuardarTercero").dxButton({ tabIndex: codpermiso_Terceros + 51 });
+                $("#txtTercero_Resp05").dxCheckBox({ tabIndex: codpermiso_Terceros + 32 });
+                $("#txtTercero_Resp07").dxCheckBox({ tabIndex: codpermiso_Terceros + 33 });
+                $("#txtTercero_Resp09").dxCheckBox({ tabIndex: codpermiso_Terceros + 34 });
+                $("#txtTercero_Resp13").dxCheckBox({ tabIndex: codpermiso_Terceros + 35 });
+                $("#txtTercero_Resp15").dxCheckBox({ tabIndex: codpermiso_Terceros + 36 });
+                $("#txtTercero_Resp35").dxCheckBox({ tabIndex: codpermiso_Terceros + 37 });
+                $("#txtTercero_RetenedorIca").dxCheckBox({ tabIndex: codpermiso_Terceros + 38 });
+                $("#txtTercero_NoManejaBaseReteIva").dxCheckBox({ tabIndex: codpermiso_Terceros + 39 });
+                $("#txtTercero_NoManejaBaseReteFte").dxCheckBox({ tabIndex: codpermiso_Terceros + 40 });
+                $("#txtTercero_ContratoEstabilidadJuridica").dxCheckBox({ tabIndex: codpermiso_Terceros + 41 });
+                $("#txtTercero_Actividad_Economica").dxLookup({ tabIndex: codpermiso_Terceros + 42 });
+                $("#TxtTerceros_Observaciones").dxTextArea({ tabIndex: codpermiso_Terceros + 43 });
+                $("#txtTercero_Cuenta").dxTextBox({ tabIndex: codpermiso_Terceros + 44 });
+                $("#txtTipo").dxLookup({ tabIndex: codpermiso_Terceros + 45 });
+                $("#txtTercero_Entidad").dxLookup({ tabIndex: codpermiso_Terceros + 46 });
+                $("#txtTercero_CiudadBanco").dxLookup({ tabIndex: codpermiso_Terceros + 47 });
+                $("#txtTercero_CodigoBanco").dxTextBox({ tabIndex: codpermiso_Terceros + 48 });
+                $("#TxtTerceros_StrDato0").dxTextBox({ tabIndex: codpermiso_Terceros + 49 });
+                $("#TxtTerceros_StrDato1").dxTextBox({ tabIndex: codpermiso_Terceros + 50 });
+                $("#TxtTerceros_StrDato2").dxTextBox({ tabIndex: codpermiso_Terceros + 51 });
+                $("#TxtTerceros_StrDato3").dxTextBox({ tabIndex: codpermiso_Terceros + 52 });
+                $("#TxtTerceros_StrDato4").dxTextBox({ tabIndex: codpermiso_Terceros + 53 });
+                $("#TxtTerceros_StrDato5").dxTextBox({ tabIndex: codpermiso_Terceros + 54 });
+                $("#TxtTerceros_StrDato6").dxTextBox({ tabIndex: codpermiso_Terceros + 55 });
+                $("#TxtTerceros_StrDato7").dxTextBox({ tabIndex: codpermiso_Terceros + 56 });
+                $("#TxtTerceros_StrContactoTecnico1").dxTextBox({ tabIndex: codpermiso_Terceros + 57 });
+                $("#TxtTerceros_StrContactoTecnico2").dxTextBox({ tabIndex: codpermiso_Terceros + 58 });
+                $("#TxtTerceros_StrRepLegal").dxTextBox({ tabIndex: codpermiso_Terceros + 59 });
+                $("#TxtTerceros_StrContactoComercal").dxTextBox({ tabIndex: codpermiso_Terceros + 60 });
+                $("#TxtTerceros_StrContactoCartera").dxTextBox({ tabIndex: codpermiso_Terceros + 61 });
+                $("#TxtTerceros_StrEan").dxTextBox({ tabIndex: codpermiso_Terceros + 62 });
+                $("#TxtTerceros_IntDato1").dxNumberBox({ tabIndex: codpermiso_Terceros + 63 });
+                $("#TxtTerceros_IntDato2").dxNumberBox({ tabIndex: codpermiso_Terceros + 64 });
+                $("#txtTercero_StrRepresentante").dxLookup({ tabIndex: codpermiso_Terceros + 65 });
+                $("#txtTercero_StrProvTecnologico").dxLookup({ tabIndex: codpermiso_Terceros + 66 });
+                $("#txtTercero_StrParametro1").dxLookup({ tabIndex: codpermiso_Terceros + 67 });
+                $("#txtTercero_StrParametro2").dxLookup({ tabIndex: codpermiso_Terceros + 68 });
+                $("#txtTercero_StrParametro3").dxLookup({ tabIndex: codpermiso_Terceros + 69 });
+                $("#txtTercero_StrParametro4").dxLookup({ tabIndex: codpermiso_Terceros + 70 });
+                $("#txtTercero_StrParametro5").dxLookup({ tabIndex: codpermiso_Terceros + 71 });
+                $("#BtnGuardarTercero").dxButton({ tabIndex: codpermiso_Terceros + 72 });
             default:
         }
 
@@ -1603,6 +1636,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
         }
     });
 
+    //Pestaña Parametros
     $("#TxtTerceros_Observaciones").dxTextArea({
         label: "Observaciones",
         tabIndex: codpermiso_Terceros + 20,
@@ -1612,20 +1646,190 @@ app.controller('GestionTercerosController', function GestionTercerosController($
         },
     });
 
-    //Campo Parametro 1
-    CargarListaLookup("/api/TerParametro1/ConsultarNew?valida_permiso=false", "txtTercero_Parametro1", "", "StrIdParametro", "StrDescripcion", codpermiso_Terceros + 21);
-    $("#txtTercero_Parametro1").dxLookup({
-        label: (Valores_Defecto.StrTerceroParametro1 == "" || Valores_Defecto.StrTerceroParametro1 == null) ? "Dato 1" : Valores_Defecto.StrTerceroParametro1,
+    $("#TxtTerceros_StrDato0").dxTextBox({
+        label: (Valores_Defecto.StrTerceroDato0 == "" || Valores_Defecto.StrTerceroDato0 == null) ? "Dato 0" : Valores_Defecto.StrTerceroDato0,
+        onValueChanged: function (data) {
+            Datos_Tercero_StrDato0 = data.value;
+        },
+    });
+
+    $("#TxtTerceros_StrDato1").dxTextBox({
+        label: (Valores_Defecto.StrTerceroDato1 == "" || Valores_Defecto.StrTerceroDato1 == null) ? "Dato 1" : Valores_Defecto.StrTerceroDato1,
+        onValueChanged: function (data) {
+            Datos_Tercero_StrDato1 = data.value;
+        },
+    });
+
+    $("#TxtTerceros_StrDato2").dxTextBox({
+        label: (Valores_Defecto.StrTerceroDato2 == "" || Valores_Defecto.StrTerceroDato2 == null) ? "Dato 2" : Valores_Defecto.StrTerceroDato2,
+        onValueChanged: function (data) {
+            Datos_Tercero_StrDato2 = data.value;
+        },
+    });
+
+    $("#TxtTerceros_StrDato3").dxTextBox({
+        label: (Valores_Defecto.StrTerceroDato3 == "" || Valores_Defecto.StrTerceroDato3 == null) ? "Dato 3" : Valores_Defecto.StrTerceroDato3,
+        onValueChanged: function (data) {
+            Datos_Tercero_StrDato3 = data.value;
+        },
+    });
+
+    $("#TxtTerceros_StrDato4").dxTextBox({
+        label: (Valores_Defecto.StrTerceroDato4 == "" || Valores_Defecto.StrTerceroDato4 == null) ? "Dato 4" : Valores_Defecto.StrTerceroDato4,
+        onValueChanged: function (data) {
+            Datos_Tercero_StrDato4 = data.value;
+        },
+    });
+
+    $("#TxtTerceros_StrDato5").dxTextBox({
+        label: (Valores_Defecto.StrTerceroDato5 == "" || Valores_Defecto.StrTerceroDato5 == null) ? "Dato 5" : Valores_Defecto.StrTerceroDato5,
+        onValueChanged: function (data) {
+            Datos_Tercero_StrDato5 = data.value;
+        },
+    });
+
+    $("#TxtTerceros_StrDato6").dxTextBox({
+        label: (Valores_Defecto.StrTerceroDato6 == "" || Valores_Defecto.StrTerceroDato6 == null) ? "Dato 6" : Valores_Defecto.StrTerceroDato6,
+        onValueChanged: function (data) {
+            Datos_Tercero_StrDato6 = data.value;
+        },
+    });
+
+    $("#TxtTerceros_StrDato7").dxTextBox({
+        label: (Valores_Defecto.StrTerceroDato7 == "" || Valores_Defecto.StrTerceroDato7 == null) ? "Dato 7" : Valores_Defecto.StrTerceroDato7,
+        onValueChanged: function (data) {
+            Datos_Tercero_StrDato7 = data.value;
+        },
+    });
+
+    $("#TxtTerceros_StrContactoTecnico1").dxTextBox({
+        label: (Valores_Defecto.StrNombreContactoTecnico1 == "" || Valores_Defecto.StrNombreContactoTecnico1 == null) ? "Tecnico 1" : Valores_Defecto.StrNombreContactoTecnico1,
+        onValueChanged: function (data) {
+            Datos_Tercero_StrContactoTecnico1 = data.value;
+        },
+    });
+
+    $("#TxtTerceros_StrContactoTecnico2").dxTextBox({
+        label: (Valores_Defecto.StrNombreContactoTecnico2 == "" || Valores_Defecto.StrNombreContactoTecnico2 == null) ? "Tecnico 2" : Valores_Defecto.StrNombreContactoTecnico2,
+        onValueChanged: function (data) {
+            Datos_Tercero_StrContactoTecnico2 = data.value;
+        },
+    });
+
+    $("#TxtTerceros_StrRepLegal").dxTextBox({
+        label: (Valores_Defecto.StrNombreContactoTecnico3 == "" || Valores_Defecto.StrNombreContactoTecnico3 == null) ? "Tecnico 3" : Valores_Defecto.StrNombreContactoTecnico3,
+        onValueChanged: function (data) {
+            Datos_Tercero_StrRepLegal = data.value;
+        },
+    });
+
+    $("#TxtTerceros_StrContactoComercal").dxTextBox({
+        label: (Valores_Defecto.StrNombreContactoTecnico4 == "" || Valores_Defecto.StrNombreContactoTecnico4 == null) ? "Tecnico 4" : Valores_Defecto.StrNombreContactoTecnico4,
+        onValueChanged: function (data) {
+            Datos_Tercero_StrContactoComercal = data.value;
+        },
+    });
+
+    $("#TxtTerceros_StrContactoCartera").dxTextBox({
+        label: (Valores_Defecto.StrNombreContactoTecnico5 == "" || Valores_Defecto.StrNombreContactoTecnico5 == null) ? "Tecnico 5" : Valores_Defecto.StrNombreContactoTecnico5,
+        onValueChanged: function (data) {
+            Datos_Tercero_StrContactoCartera = data.value;
+        },
+    });
+
+    $("#TxtTerceros_StrEan").dxTextBox({
+        label: "Código EAN",
+        onValueChanged: function (data) {
+            Datos_Tercero_StrEan = data.value;
+        },
+    });
+
+    $("#TxtTerceros_IntDato1").dxNumberBox({
+        label: (Valores_Defecto.StrTerceroDatoN1 == "" || Valores_Defecto.StrTerceroDatoN1 == null) ? "Dato N1" : Valores_Defecto.StrTerceroDatoN1,
+        onValueChanged: function (data) {
+            Datos_Tercero_IntDato1 = data.value;
+        },
+    });
+
+    $("#TxtTerceros_IntDato2").dxNumberBox({
+        label: (Valores_Defecto.StrTerceroDatoN2 == "" || Valores_Defecto.StrTerceroDatoN2 == null) ? "Dato N2" : Valores_Defecto.StrTerceroDatoN2,
+        onValueChanged: function (data) {
+            Datos_Tercero_IntDato2 = data.value;
+        },
+    });
+
+    CargarListaLookup("/api/Terceros/Obtener?valida_permiso=false", "txtTercero_StrRepresentante", "", "StrIdTercero", "StrNombre", 38);
+    $("#txtTercero_StrRepresentante").dxLookup({
+        label: "Rep. Legal",
         placeholder: '',
         dropDownOptions: {
             hideOnOutsideClick: true,
             showTitle: true,
         },
         onValueChanged: function (e) {
-            Datos_Tercero_Parametro1 = e.value;
+            Datos_Tercero_StrRepresentante = e.value;
 
-            if (Datos_Tercero_Parametro1 == '' || Datos_Tercero_Parametro1 == null) {
-                $('#txtTercero_Parametro1').dxLookup({}).dxValidator({
+            if (Datos_Tercero_StrRepresentante == '' || Datos_Tercero_StrRepresentante == null) {
+                $('#txtTercero_StrRepresentante').dxLookup({}).dxValidator({
+                    validationGroup: GrupoValidarTerceroGestion,
+                    validationRules: [{
+                        type: "required",
+                        message: "Rep. Legal requerido."
+                    }]
+                });
+            }
+        },
+        onClosed: function (e) {
+            var index = $("#txtTercero_StrRepresentante").dxLookup("instance").option().tabIndex;
+            envia_foco_al_siguiente_campo(Number(index));
+        }
+    }).dxValidator({
+        validationGroup: GrupoValidarTerceroGestion,
+    });
+
+    CargarListaLookup("/api/ProvTecnologico/ConsultarNew?valida_permiso=false", "txtTercero_StrProvTecnologico", "", "StrNit", "StrDescripcion", codpermiso_Terceros + 38);
+    $("#txtTercero_StrProvTecnologico").dxLookup({
+        label: "P. Tecnológico",
+        placeholder: '',
+        dropDownOptions: {
+            hideOnOutsideClick: true,
+            showTitle: true,
+        },
+        onValueChanged: function (e) {
+            Datos_Tercero_StrProvTecnologico = e.value;
+
+            if (Datos_Tercero_StrProvTecnologico == '' || Datos_Tercero_StrProvTecnologico == null) {
+                $('#txtTercero_StrProvTecnologico').dxLookup({}).dxValidator({
+                    validationGroup: GrupoValidarTerceroGestion,
+                    validationRules: [{
+                        type: "required",
+                        message: "P. Tecnológico requerido."
+                    }]
+                });
+            }
+        },
+        onClosed: function (e) {
+            var index = $("#txtTercero_StrProvTecnologico").dxLookup("instance").option().tabIndex;
+            envia_foco_al_siguiente_campo(Number(index));
+        }
+    }).dxValidator({
+        validationGroup: GrupoValidarTerceroGestion,
+    });
+
+    //Campo Parametro 1 Tercero
+    CargarListaLookup("/api/TerParametro1/ConsultarNew?valida_permiso=false", "txtTercero_StrParametro1", "", "StrIdParametro", "StrDescripcion", codpermiso_Terceros + 38);
+    $("#txtTercero_StrParametro1").dxLookup({
+        label: (Valores_Defecto.StrTerceroParametro1 == "" || Valores_Defecto.StrTerceroParametro1 == null) ? "Parametro 1" : Valores_Defecto.StrTerceroParametro1,
+        placeholder: '',
+        dropDownOptions: {
+            hideOnOutsideClick: true,
+            showTitle: true,
+        },
+        onValueChanged: function (e) {
+            Datos_Tercero_StrParametro1 = e.value;
+
+            if (Datos_Tercero_StrParametro1 == '' || Datos_Tercero_StrParametro1 == null) {
+                $('#txtTercero_StrParametro1').dxLookup({}).dxValidator({
                     validationGroup: GrupoValidarTerceroGestion,
                     validationRules: [{
                         type: "required",
@@ -1635,7 +1839,36 @@ app.controller('GestionTercerosController', function GestionTercerosController($
             }
         },
         onClosed: function (e) {
-            var index = $("#txtTercero_Parametro1").dxLookup("instance").option().tabIndex;
+            var index = $("#txtTercero_StrParametro1").dxLookup("instance").option().tabIndex;
+            envia_foco_al_siguiente_campo(Number(index));
+        }
+    }).dxValidator({
+        validationGroup: GrupoValidarTerceroGestion,
+    });
+
+    CargarListaLookup("/api/Parametro2Terceros/ConsultarNew?valida_permiso=false", "txtTercero_StrParametro2", "", "StrIdParametro", "StrDescripcion", codpermiso_Terceros + 39);
+    $("#txtTercero_StrParametro2").dxLookup({
+        label: (Valores_Defecto.StrTerceroParametro2 == "" || Valores_Defecto.StrTerceroParametro2 == null) ? "Parametro 2" : Valores_Defecto.StrTerceroParametro2,
+        placeholder: '',
+        dropDownOptions: {
+            hideOnOutsideClick: true,
+            showTitle: true,
+        },
+        onValueChanged: function (e) {
+            Datos_Tercero_StrParametro2 = e.value;
+
+            if (Datos_Tercero_StrParametro2 == '' || Datos_Tercero_StrParametro2 == null) {
+                $('#txtTercero_StrParametro2').dxLookup({}).dxValidator({
+                    validationGroup: GrupoValidarTerceroGestion,
+                    validationRules: [{
+                        type: "required",
+                        message: ((Valores_Defecto.StrTerceroParametro2 == "" || Valores_Defecto.StrTerceroParametro2 == null) ? "Parametro 2" : Valores_Defecto.StrTerceroParametro2) + " requerido."
+                    }]
+                });
+            }
+        },
+        onClosed: function (e) {
+            var index = $("#txtTercero_StrParametro2").dxLookup("instance").option().tabIndex;
             envia_foco_al_siguiente_campo(Number(index));
         }
     }).dxValidator({
@@ -1643,14 +1876,96 @@ app.controller('GestionTercerosController', function GestionTercerosController($
     });
 
 
-    $("#TxtTerceros_Dato1").dxTextBox({
-        label: (Valores_Defecto.StrTerceroDato1 == "" || Valores_Defecto.StrTerceroDato1 == null) ? "Parametro 1" : Valores_Defecto.StrTerceroDato1,
-        tabIndex: codpermiso_Terceros + 22,
-        name: "parametros_dato1",
-        onValueChanged: function (data) {
-            Datos_Tercero_Dato1 = data.value;
+    CargarListaLookup("/api/Parametro3Terceros/ConsultarNew?valida_permiso=false", "txtTercero_StrParametro3", "", "StrIdParametro", "StrDescripcion", codpermiso_Terceros + 40);
+    $("#txtTercero_StrParametro3").dxLookup({
+        label: (Valores_Defecto.StrTerceroParametro3 == "" || Valores_Defecto.StrTerceroParametro3 == null) ? "Parametro 3" : Valores_Defecto.StrTerceroParametro3,
+        placeholder: '',
+        dropDownOptions: {
+            hideOnOutsideClick: true,
+            showTitle: true,
         },
+        onValueChanged: function (e) {
+            Datos_Tercero_StrParametro3 = e.value;
+
+            if (Datos_Tercero_StrParametro3 == '' || Datos_Tercero_StrParametro3 == null) {
+                $('#txtTercero_StrParametro3').dxLookup({}).dxValidator({
+                    validationGroup: GrupoValidarTerceroGestion,
+                    validationRules: [{
+                        type: "required",
+                        message: ((Valores_Defecto.StrTerceroParametro3 == "" || Valores_Defecto.StrTerceroParametro3 == null) ? "Parametro 3" : Valores_Defecto.StrTerceroParametro3) + " requerido."
+                    }]
+                });
+            }
+        },
+        onClosed: function (e) {
+            var index = $("#txtTercero_StrParametro3").dxLookup("instance").option().tabIndex;
+            envia_foco_al_siguiente_campo(Number(index));
+        }
+    }).dxValidator({
+        validationGroup: GrupoValidarTerceroGestion,
     });
+
+
+    CargarListaLookup("/api/Parametro4Terceros/ConsultarNew?valida_permiso=false", "txtTercero_StrParametro4", "", "StrIdParametro", "StrDescripcion", codpermiso_Terceros + 41);
+    $("#txtTercero_StrParametro4").dxLookup({
+        label: (Valores_Defecto.StrTerceroParametro4 == "" || Valores_Defecto.StrTerceroParametro4 == null) ? "Parametro 4" : Valores_Defecto.StrTerceroParametro4,
+        placeholder: '',
+        dropDownOptions: {
+            hideOnOutsideClick: true,
+            showTitle: true,
+        },
+        onValueChanged: function (e) {
+            Datos_Tercero_StrParametro4 = e.value;
+
+            if (Datos_Tercero_StrParametro4 == '' || Datos_Tercero_StrParametro4 == null) {
+                $('#txtTercero_StrParametro4').dxLookup({}).dxValidator({
+                    validationGroup: GrupoValidarTerceroGestion,
+                    validationRules: [{
+                        type: "required",
+                        message: ((Valores_Defecto.StrTerceroParametro4 == "" || Valores_Defecto.StrTerceroParametro4 == null) ? "Parametro 4" : Valores_Defecto.StrTerceroParametro4) + " requerido."
+                    }]
+                });
+            }
+        },
+        onClosed: function (e) {
+            var index = $("#txtTercero_StrParametro4").dxLookup("instance").option().tabIndex;
+            envia_foco_al_siguiente_campo(Number(index));
+        }
+    }).dxValidator({
+        validationGroup: GrupoValidarTerceroGestion,
+    });
+
+
+    CargarListaLookup("/api/Parametro5Terceros/ConsultarNew?valida_permiso=false", "txtTercero_StrParametro5", "", "StrIdParametro", "StrDescripcion", codpermiso_Terceros + 42);
+    $("#txtTercero_StrParametro5").dxLookup({
+        label: (Valores_Defecto.StrTerceroParametro5 == "" || Valores_Defecto.StrTerceroParametro5 == null) ? "Parametro 5" : Valores_Defecto.StrTerceroParametro5,
+        placeholder: '',
+        dropDownOptions: {
+            hideOnOutsideClick: true,
+            showTitle: true,
+        },
+        onValueChanged: function (e) {
+            Datos_Tercero_StrParametro5 = e.value;
+
+            if (Datos_Tercero_StrParametro5 == '' || Datos_Tercero_StrParametro5 == null) {
+                $('#txtTercero_StrParametro5').dxLookup({}).dxValidator({
+                    validationGroup: GrupoValidarTerceroGestion,
+                    validationRules: [{
+                        type: "required",
+                        message: ((Valores_Defecto.StrTerceroParametro5 == "" || Valores_Defecto.StrTerceroParametro5 == null) ? "Parametro 3" : Valores_Defecto.StrTerceroParametro5) + " requerido."
+                    }]
+                });
+            }
+        },
+        onClosed: function (e) {
+            var index = $("#txtTercero_StrParametro5").dxLookup("instance").option().tabIndex;
+            envia_foco_al_siguiente_campo(Number(index));
+        }
+    }).dxValidator({
+        validationGroup: GrupoValidarTerceroGestion,
+    });
+
+
 
     // Campos Edición 1 Happgi Plus
     /**
@@ -1898,7 +2213,6 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                 StrEntidad: Datos_Tercero_Entidad,
                 StrCiudadBanco: Datos_Tercero_CiudadBanco,
                 StrCausaRetiro: Datos_Tercero_CausaRetiro,
-                StrParametro1: Datos_Tercero_Parametro1,
                 StrCuenta: Datos_Tercero_Cuenta,
                 IntTipoCuenta: Datos_Tercero_Tipo,
                 StrCodigoBanco: Datos_Tercero_CodigoBanco,
@@ -1910,7 +2224,29 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                 IntNoManejaBasesReteIva: Datos_Tercero_NoManejaBaseReteIva,
                 IntNoManejaBases: Datos_Tercero_NoManejaBaseReteFte,
                 IntContratoEstabilidad: Datos_Tercero_ContratoEstabilidadJuridica,
-                StrDato1: Datos_Tercero_Dato1,
+                StrDato0: Datos_Tercero_StrDato0,
+                StrDato1: Datos_Tercero_StrDato1,
+                StrDato2: Datos_Tercero_StrDato2,
+                StrDato3: Datos_Tercero_StrDato3,
+                StrDato4: Datos_Tercero_StrDato4,
+                StrDato5: Datos_Tercero_StrDato5,
+                StrDato6: Datos_Tercero_StrDato6,
+                StrDato7: Datos_Tercero_StrDato7,
+                StrContactoTecnico1: Datos_Tercero_StrContactoTecnico1,
+                StrContactoTecnico2: Datos_Tercero_StrContactoTecnico2,
+                StrRepLegal: Datos_Tercero_StrRepLegal,
+                StrContactoComercal: Datos_Tercero_StrContactoComercal,
+                StrContactoCartera: Datos_Tercero_StrContactoCartera,
+                StrEan: Datos_Tercero_StrEan,
+                IntDato1: Datos_Tercero_IntDato1,
+                IntDato2: Datos_Tercero_IntDato2,
+                StrRepresentante: Datos_Tercero_StrRepresentante,
+                StrProvTecnologico: Datos_Tercero_StrProvTecnologico,
+                StrParametro1: Datos_Tercero_StrParametro1,
+                StrParametro2: Datos_Tercero_StrParametro2,
+                StrParametro3: Datos_Tercero_StrParametro3,
+                StrParametro4: Datos_Tercero_StrParametro4,
+                StrParametro5:Datos_Tercero_StrParametro5,
                 StrOtrosDatos: Datos_Tercero_Observaciones,
                 //IdSeguridad: Datos_Tercero_IdSeguridad
 
@@ -1976,9 +2312,30 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                         IntNoManejaBasesReteIva: data.IntNoManejaBasesReteIva,
                         IntNoManejaBases: data.IntNoManejaBases,
                         IntContratoEstabilidad: data.IntContratoEstabilidad,
+                        StrDato0: data.StrDato0,
                         StrDato1: data.StrDato1,
+                        StrDato2: data.StrDato2,
+                        StrDato3: data.StrDato3,
+                        StrDato4: data.StrDato4,
+                        StrDato5: data.StrDato5,
+                        StrDato6: data.StrDato6,
+                        StrDato7: data.StrDato7,
+                        StrContactoTecnico1: data.StrContactoTecnico1,
+                        StrContactoTecnico2: data.StrContactoTecnico2,
+                        StrRepLegal: data.StrRepLegal,
+                        StrContactoComercal: data.StrContactoComercal,
+                        StrContactoCartera: data.StrContactoCartera,
+                        StrEan: data.StrEan,
+                        IntDato1: data.IntDato1,
+                        IntDato2: data.IntDato2,
+                        StrRepresentante: data.StrRepresentante,
+                        StrProvTecnologico: data.StrProvTecnologico,
+                        StrParametro1: data.StrParametro1,
+                        StrParametro2: data.StrParametro2,
+                        StrParametro3: data.StrParametro3,
+                        StrParametro4: data.StrParametro4,
+                        StrParametro5: data.StrParametro5,
                         StrOtrosDatos: data.StrOtrosDatos,
-                        SrtParametro1: data.StrParametro1,
 
                     }];
 
@@ -2044,7 +2401,6 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                 StrEntidad: Datos_Tercero_Entidad,
                 StrCiudadBanco: Datos_Tercero_CiudadBanco,
                 StrCausaRetiro: Datos_Tercero_CausaRetiro,
-                StrParametro1: Datos_Tercero_Parametro1,
                 StrCuenta: Datos_Tercero_Cuenta,
                 IntTipoCuenta: Datos_Tercero_Tipo,
                 StrCodigoBanco: Datos_Tercero_CodigoBanco,
@@ -2056,7 +2412,29 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                 IntNoManejaBasesReteIva: Datos_Tercero_NoManejaBaseReteIva,
                 IntNoManejaBases: Datos_Tercero_NoManejaBaseReteFte,
                 IntContratoEstabilidad: Datos_Tercero_ContratoEstabilidadJuridica,
-                StrDato1: Datos_Tercero_Dato1,
+                StrDato0: Datos_Tercero_StrDato0,
+                StrDato1: Datos_Tercero_StrDato1,
+                StrDato2: Datos_Tercero_StrDato2,
+                StrDato3: Datos_Tercero_StrDato3,
+                StrDato4: Datos_Tercero_StrDato4,
+                StrDato5: Datos_Tercero_StrDato5,
+                StrDato6: Datos_Tercero_StrDato6,
+                StrDato7: Datos_Tercero_StrDato7,
+                StrContactoTecnico1: Datos_Tercero_StrContactoTecnico1,
+                StrContactoTecnico2: Datos_Tercero_StrContactoTecnico2,
+                StrRepLegal: Datos_Tercero_StrRepLegal,
+                StrContactoComercal: Datos_Tercero_StrContactoComercal,
+                StrContactoCartera: Datos_Tercero_StrContactoCartera,
+                StrEan: Datos_Tercero_StrEan,
+                IntDato1: Datos_Tercero_IntDato1,
+                IntDato2: Datos_Tercero_IntDato2,
+                StrRepresentante: Datos_Tercero_StrRepresentante,
+                StrProvTecnologico: Datos_Tercero_StrProvTecnologico,
+                StrParametro1: Datos_Tercero_StrParametro1,
+                StrParametro2: Datos_Tercero_StrParametro2,
+                StrParametro3: Datos_Tercero_StrParametro3,
+                StrParametro4: Datos_Tercero_StrParametro4,
+                StrParametro5: Datos_Tercero_StrParametro5,
                 StrOtrosDatos: Datos_Tercero_Observaciones,
                 //IdSeguridad: Datos_Tercero_IdSeguridad
 
@@ -2120,9 +2498,30 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                     IntNoManejaBasesReteIva: data.IntNoManejaBasesReteIva,
                     IntNoManejaBases: data.IntNoManejaBases,
                     IntContratoEstabilidad: data.IntContratoEstabilidad,
+                    StrDato0: data.StrDato0,
                     StrDato1: data.StrDato1,
-                    StrOtrosDatos: data.StrOtrosDatos,
+                    StrDato2: data.StrDato2,
+                    StrDato3: data.StrDato3,
+                    StrDato4: data.StrDato4,
+                    StrDato5: data.StrDato5,
+                    StrDato6: data.StrDato6,
+                    StrDato7: data.StrDato7,
+                    StrContactoTecnico1: data.StrContactoTecnico1,
+                    StrContactoTecnico2: data.StrContactoTecnico2,
+                    StrRepLegal: data.StrRepLegal,
+                    StrContactoComercal: data.StrContactoComercal,
+                    StrContactoCartera: data.StrContactoCartera,
+                    StrEan: data.StrEan,
+                    IntDato1: data.IntDato1,
+                    IntDato2: data.IntDato2,
+                    StrRepresentante: data.StrRepresentante,
+                    StrProvTecnologico: data.StrProvTecnologico,
                     StrParametro1: data.StrParametro1,
+                    StrParametro2: data.StrParametro2,
+                    StrParametro3: data.StrParametro3,
+                    StrParametro4: data.StrParametro4,
+                    StrParametro5: data.StrParametro5,
+                    StrOtrosDatos: data.StrOtrosDatos,
                 };
 
                 //Si solo cambio datos de la unidad, entonces solo hacemos update
@@ -3325,8 +3724,30 @@ app.controller('GestionTercerosController', function GestionTercerosController($
         }
 
         if ($rootScope.Edicion > 1) {
-            $("#TxtTerceros_Dato1").dxTextBox({ value: data.StrDato1, disabled: solo_ver });
-            $("#txtTercero_Parametro1").dxLookup({ value: data.StrParametro1, disabled: solo_ver });
+            $("#TxtTerceros_StrDato0").dxTextBox({ value: data.StrDato0, disabled: solo_ver });
+            $("#TxtTerceros_StrDato1").dxTextBox({ value: data.StrDato1, disabled: solo_ver });
+            $("#TxtTerceros_StrDato2").dxTextBox({ value: data.StrDato2, disabled: solo_ver });
+            $("#TxtTerceros_StrDato3").dxTextBox({ value: data.StrDato3, disabled: solo_ver });
+            $("#TxtTerceros_StrDato4").dxTextBox({ value: data.StrDato4, disabled: solo_ver });
+            $("#TxtTerceros_StrDato5").dxTextBox({ value: data.StrDato5, disabled: solo_ver });
+            $("#TxtTerceros_StrDato6").dxTextBox({ value: data.StrDato6, disabled: solo_ver });
+            $("#TxtTerceros_StrDato7").dxTextBox({ value: data.StrDato7, disabled: solo_ver });
+            $("#TxtTerceros_StrContactoTecnico1").dxTextBox({ value: data.StrContactoTecnico1, disabled: solo_ver });
+            $("#TxtTerceros_StrContactoTecnico2").dxTextBox({ value: data.StrContactoTecnico2, disabled: solo_ver });
+            $("#TxtTerceros_StrRepLegal").dxTextBox({ value: data.StrRepLegal, disabled: solo_ver });
+            $("#TxtTerceros_StrContactoComercal").dxTextBox({ value: data.StrContactoComercal, disabled: solo_ver });
+            $("#TxtTerceros_StrContactoCartera").dxTextBox({ value: data.StrContactoCartera, disabled: solo_ver });
+            $("#TxtTerceros_StrEan").dxTextBox({ value: data.StrEan, disabled: solo_ver });
+            $("#TxtTerceros_IntDato1").dxNumberBox({ value: data.IntDato1, disabled: solo_ver });
+            $("#TxtTerceros_IntDato2").dxNumberBox({ value: data.IntDato2, disabled: solo_ver });
+
+            $("#txtTercero_StrRepresentante").dxLookup({ value: data.StrRepresentante, disabled: solo_ver });
+            $("#txtTercero_StrProvTecnologico").dxLookup({ value: data.StrProvTecnologico, disabled: solo_ver });
+            $("#txtTercero_StrParametro1").dxLookup({ value: data.StrParametro1, disabled: solo_ver });
+            $("#txtTercero_StrParametro2").dxLookup({ value: data.StrParametro2, disabled: solo_ver });
+            $("#txtTercero_StrParametro3").dxLookup({ value: data.StrParametro3, disabled: solo_ver });
+            $("#txtTercero_StrParametro4").dxLookup({ value: data.StrParametro4, disabled: solo_ver });
+            $("#txtTercero_StrParametro5").dxLookup({ value: data.StrParametro5, disabled: solo_ver });
         }
 
         //Deshabilitamos el control de cogido
@@ -3413,8 +3834,30 @@ app.controller('GestionTercerosController', function GestionTercerosController($
         }
 
         if ($rootScope.Edicion > 1) {
-            $("#TxtTerceros_Dato1").dxTextBox({ value: "", disabled: false });
-            $("#txtTercero_Parametro1").dxLookup({ value: "0", disabled: false });
+            $("#TxtTerceros_StrDato0").dxTextBox({ value: "", disabled: false });
+            $("#TxtTerceros_StrDato1").dxTextBox({ value: "", disabled: false });
+            $("#TxtTerceros_StrDato2").dxTextBox({ value: "", disabled: false });
+            $("#TxtTerceros_StrDato3").dxTextBox({ value: "", disabled: false });
+            $("#TxtTerceros_StrDato4").dxTextBox({ value: "", disabled: false });
+            $("#TxtTerceros_StrDato5").dxTextBox({ value: "", disabled: false });
+            $("#TxtTerceros_StrDato6").dxTextBox({ value: "", disabled: false });
+            $("#TxtTerceros_StrDato7").dxTextBox({ value: "", disabled: false });
+            $("#TxtTerceros_StrContactoTecnico1").dxTextBox({ value: "", disabled: false });
+            $("#TxtTerceros_StrContactoTecnico2").dxTextBox({ value: "", disabled: false });
+            $("#TxtTerceros_StrRepLegal").dxTextBox({ value: "", disabled: false });
+            $("#TxtTerceros_StrContactoComercal").dxTextBox({ value: "", disabled: false });
+            $("#TxtTerceros_StrContactoCartera").dxTextBox({ value: "", disabled: false });
+            $("#TxtTerceros_StrEan").dxTextBox({ value: "", disabled: false });
+            $("#TxtTerceros_IntDato1").dxNumberBox({ value: "", disabled: false });
+            $("#TxtTerceros_IntDato2").dxNumberBox({ value: "", disabled: false });
+
+            $("#txtTercero_StrRepresentante").dxLookup({ value: "0", disabled: false });
+            $("#txtTercero_StrProvTecnologico").dxLookup({ value: "0", disabled: false });
+            $("#txtTercero_StrParametro1").dxLookup({ value: "0", disabled: false });
+            $("#txtTercero_StrParametro2").dxLookup({ value: "0", disabled: false });
+            $("#txtTercero_StrParametro3").dxLookup({ value: "0", disabled: false });
+            $("#txtTercero_StrParametro4").dxLookup({ value: "0", disabled: false });
+            $("#txtTercero_StrParametro5").dxLookup({ value: "0", disabled: false });
         }
 
         $("#txtTercero_RetenedorIca").dxCheckBox({ value: 0, disabled: false });

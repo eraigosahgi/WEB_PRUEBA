@@ -153,6 +153,7 @@
     <Compile Include="Terceros\Ctrl_Parametro5Terceros.cs" />
     <Compile Include="Terceros\Ctrl_Parentesco.cs" />
     <Compile Include="Terceros\Ctrl_Profesiones.cs" />
+    <Compile Include="Terceros\Ctrl_ProvTecnologico.cs" />
     <Compile Include="Terceros\Ctrl_Referencias.cs" />
     <Compile Include="Terceros\Ctrl_ReferenciasTercero.cs" />
     <Compile Include="Terceros\Ctrl_RegimenVentas.cs" />
