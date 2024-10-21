@@ -327,8 +327,7 @@ namespace HGIWebApi.ApiControllers
 
                 Ctrl_ProcesosAdmin ctrl_admin = new Ctrl_ProcesosAdmin(auth);
 
-                //var resultado = ctrl_admin.TerceroReferenciaValida(codigo_tercero, codigo_referencia, DateTime.Now);
-                var resultado = true;   //SE QUEMA EN TRUE PARA QUE SOPORTE PUEDA TRABAJAR MIENTRAS SE MIRA QUE ES
+                var resultado = ctrl_admin.TerceroReferenciaValida(codigo_tercero, codigo_referencia, DateTime.Now);
 
                 // Devolver resultados
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);

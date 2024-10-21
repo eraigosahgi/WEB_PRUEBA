@@ -878,7 +878,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
             // Desactivar botones de acción del documento si el campo está vacío
             if (txt_hgi_Documento_idSeguridad != "" && txt_hgi_Documento_idSeguridad != undefined) {
-                console.log("bloquea 1")
 
                 $("#PuntoDeVenta_BtnGuardarDocumento").dxButton({ disabled: true });
                 $("#PuntoDeVenta_BtnImprimirDocumento").dxButton({ disabled: true });
@@ -895,8 +894,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
             // Desactivar botones de acción del documento si el campo está vacío
             if (txt_hgi_Documento_idSeguridad != "" && txt_hgi_Documento_idSeguridad != undefined) {
-
-                console.log("bloquea 2")
 
                 $("#PuntoDeVenta_BtnGuardarDocumento").dxButton({ disabled: true });
                 $("#PuntoDeVenta_BtnImprimirDocumento").dxButton({ disabled: true });
@@ -5352,7 +5349,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             $rootScope.ConsultarTallas_PuntoDeVenta("", "");
             $rootScope.ConsultarColores_PuntoDeVenta("", "", "");
 
-            console.log(data.habilitar_btndian)
             if (data.facturae.IntEstado == 0) {
                 $("#PuntoDeVenta_BtnDian").dxDropDownButton({
                     items: opciones_btndian2,
@@ -5676,7 +5672,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         //url_auditoria = data.facturae.StrUrlAuditoria;
 
         if (configuracion_transaccion_puntoventa.tipo_documento != 0) {
-            console.log(data.habilitar_btndian)
 
             if (data.facturae.IntEstado == 0) {
                 $("#PuntoDeVenta_BtnDian").dxDropDownButton({
@@ -5987,7 +5982,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         });
 
         if (configuracion_transaccion_puntoventa.tipo_documento > 0) {
-            console.log(data.habilitar_btndian)
 
             $("#PuntoDeVenta_BtnDian").dxButton({
                 disabled: !data.habilitar_btndian
@@ -11004,8 +10998,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                                 }
                             }
                         } else {
-                            console.log(data)
-                            //DevExpress.ui.notify(data.documento.Strmensaje, 'error', 6000);
+                            DevExpress.ui.notify(data.documento.Strmensaje, 'error', 6000);
                             $("#txtPuntoDeVenta_DocumentoNew").dxNumberBox({ value: data.documento.IntDocumento });
                             txt_hgi_PuntoDeVenta_Documento = data.documento.IntDocumento;
                             PuntoDeVenta_ConsultarDocumento(txt_hgi_PuntoDeVenta_Documento);
@@ -11196,7 +11189,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                     LoadSwalBasic('error', 'Notificación', "Total del Documento supera las 5 UVT según Resolución 001092, este Documento debe ser una Factura Electrónica", 'btn btn-danger', 'Aceptar');
                     $("#PuntoDeVenta_BtnImprimirDocumento").dxButton({ disabled: true });
 
-                    console.log("bloquea por UVT == 2")
                     $("#PuntoDeVenta_BtnPago").dxButton({ visible: false, disabled: true });
                 }
             }

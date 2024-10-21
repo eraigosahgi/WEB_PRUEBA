@@ -243,11 +243,17 @@ namespace HGICtrlAdministrativo.Movimientos
                     List<Guid> list_id_documento = new List<Guid>();
                     list_id_documento.Add(doc_idSeguridad);
                     Ctrl_Documentos Enviar_documentos = new Ctrl_Documentos(autenticacion);
+                    Ctrl_DocumentosElectronicos _ctrl_doce = new Ctrl_DocumentosElectronicos(autenticacion);
 
                     string mensaje_dian = string.Empty;
                     try
                     {
                         Enviar_documentos.Fe_Enviar(list_id_documento, trans);
+
+                        TblFacturaE objeto_retorno_FE = _ctrl_doce.ConsultarPorCodigo(doc_idSeguridad);
+
+                        mensaje_dian = objeto_retorno_FE.Strmensaje;
+
                     }
                     catch (ExcepcionHgi ex)
                     {
