@@ -284,9 +284,10 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
 				TblDocPagos pago = new TblDocPagos();
 
-				pago = _documento.ConsultarPorCodigo(documento.IdSeguridad, true);
+				//pago = _documento.ConsultarPorCodigo(documento.IdSeguridad, true);
+                pago = _documento.ConsultarPorClave(documento.IntTipoRecibo, documento.IntRecibo, true);
 
-				pago.DatFecha = documento.DatFecha;
+                pago.DatFecha = documento.DatFecha;
 				pago.DatFechaPago = documento.DatFechaPago;
 				pago.StrObservaciones = documento.StrObservaciones;
 				pago.IdSeguridad = documento.IdSeguridad;

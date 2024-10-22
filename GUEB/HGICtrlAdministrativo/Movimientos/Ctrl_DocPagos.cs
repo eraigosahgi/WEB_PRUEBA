@@ -128,14 +128,32 @@ namespace HGICtrlAdministrativo.Movimientos
 			return datos;
 		}
 
+        /// <summary>
+        /// Obtiene un documento de pago por el id de seguridad
+        /// </summary>
+        /// <param name="id_seguridad">id_seguridad</param>
+        /// <param name="LazyLoading">Indica si quiere consultar con LazyLoading</param>
+        /// <returns>TblDocPagos</returns>
+        public TblDocPagos ConsultarPorClave(string tipo_recibo, int recibo, bool LazyLoading = false)
+        {
+            context.Configuration.LazyLoadingEnabled = LazyLoading;
+
+            var datos = (from item in context.TblDocPagos
+                         where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                               && item.IntTipoRecibo == tipo_recibo
+                               && item.IntRecibo == recibo
+                         select item).FirstOrDefault();
+
+            return datos;
+        }
 
 
-		/// <summary>
-		/// Retorna el consecutivo del detalle documento en el cual esta en ese momento
-		/// </summary>
-		/// <param name="codigo_transaccion">Transacción</param>
-		/// <returns>int</returns>
-		public int ConsultarPagoConsecutivo(string codigo_transaccion)
+        /// <summary>
+        /// Retorna el consecutivo del detalle documento en el cual esta en ese momento
+        /// </summary>
+        /// <param name="codigo_transaccion">Transacción</param>
+        /// <returns>int</returns>
+        public int ConsultarPagoConsecutivo(string codigo_transaccion)
 		{
 
 			var datos = (from item in context.TblDocPagos
