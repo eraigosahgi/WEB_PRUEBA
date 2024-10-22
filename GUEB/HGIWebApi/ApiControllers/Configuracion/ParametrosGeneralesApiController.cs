@@ -169,6 +169,24 @@ namespace HGIWebApi.ApiControllers.Configuracion
                         opcion.Descripcion = empresa.StrTerceroParametro2;
                         _opciones.ActualizarOpcion(opcion);
                     }
+                    opcion = _opciones.ObtenerOpcion(auth.App_Codigo, CodigosPermisos.Parametro3Tercero);
+                    if (opcion != null)
+                    {
+                        opcion.Descripcion = empresa.StrTerceroParametro3;
+                        _opciones.ActualizarOpcion(opcion);
+                    }
+                    opcion = _opciones.ObtenerOpcion(auth.App_Codigo, CodigosPermisos.Parametro4Tercero);
+                    if (opcion != null)
+                    {
+                        opcion.Descripcion = empresa.StrTerceroParametro4;
+                        _opciones.ActualizarOpcion(opcion);
+                    }
+                    opcion = _opciones.ObtenerOpcion(auth.App_Codigo, CodigosPermisos.Parametro5Tercero);
+                    if (opcion != null)
+                    {
+                        opcion.Descripcion = empresa.StrTerceroParametro5;
+                        _opciones.ActualizarOpcion(opcion);
+                    }
 
 
                     //POS Producto

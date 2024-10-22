@@ -661,6 +661,15 @@ app.controller("indexController", function ($http, $scope, $routeParams, $compil
 			case "TerParametro2":
 				PageInfo = { templateUrl: "../Pages/General/Terceros/TerParametro2Consulta.html", tituloPagina: "Maestro de Parametro 2", rutaPagina: "Parametro 2" };
 				break;
+		    case "TerParametro3":
+		        PageInfo = { templateUrl: "../Pages/General/Terceros/TerParametro3Consulta.html", tituloPagina: "Maestro de Parametro 3", rutaPagina: "Parametro 3" };
+		        break;
+            case "TerParametro4":
+				PageInfo = { templateUrl: "../Pages/General/Terceros/TerParametro4Consulta.html", tituloPagina: "Maestro de Parametro 4", rutaPagina: "Parametro 4" };
+				break;
+            case "TerParametro5":
+				PageInfo = { templateUrl: "../Pages/General/Terceros/TerParametro5Consulta.html", tituloPagina: "Maestro de Parametro 5", rutaPagina: "Parametro 5" };
+				break;
 			case "Parentesco":
 				PageInfo = { templateUrl: "../Pages/General/Terceros/ParentescoConsulta.html", tituloPagina: "Parentesco", rutaPagina: "Parentesco" };
 				break;

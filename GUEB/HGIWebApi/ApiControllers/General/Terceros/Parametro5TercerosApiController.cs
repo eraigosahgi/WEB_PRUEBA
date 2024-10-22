@@ -1,65 +1,164 @@
 ﻿using DevExtreme.AspNet.Mvc;
-using HGICtrlGeneral.Terceros;
+using HGICtrlAdministrativo.Informes;
+using HGICtrlAdministrativo.Movimientos;
+using HGICtrlAdministrativo.Movimientos.Herramientas;
+using HGICtrlAdministrativo;
+using HGICtrlGeneral;
+using HGICtrlGeneral.Usuarios;
 using HGICtrlUtilidades;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
 using HGIWebApi.Properties;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
+using System.Web;
 using System.Web.Http;
 using WebApi.Jwt.Filters;
 
-namespace HGIWebApi.ApiControllers.General.Terceros
+
+namespace HGIWebApi.ApiControllers
 {
-    public class Parametro5TercerosApiController : ApiController
+    [Route("api/TerParametro5/{action}")]
+    public class TerParametro5ApiController : ApiController
     {
 
+        //VERIFICAR QUE EXISTA EL CODIGO DE PERMISO
+        //En caso de no existir crearlo con el nombre del controlador
         private string CodigoOpcion = CodigosPermisos.Parametro5Tercero;
+
+
+        #region Insertar
+        [JwtAuthentication]
+        [HttpPost]
+        public HttpResponseMessage Insertar(TblTerParametro5 Objeto)
+        {
+
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
+
+                Ctrl_TerParametro5 _ctrl = new Ctrl_TerParametro5(auth);
+
+
+                //Guardamos registro
+                TblTerParametro5 tabla = _ctrl.Insertar(Objeto);
+
+                //Generamos respuesta de la petición
+                var resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    Datos = Convertir(tabla)
+                };
+                //Respuesta correcta
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+        #endregion
+
+        #region Actualizar
+        [JwtAuthentication]
+        [HttpPut]
+        public HttpResponseMessage Actualizar(TblTerParametro5 Objeto)
+        {
+            try
+            {
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+
+                Ctrl_TerParametro5 _ctrl = new Ctrl_TerParametro5(auth);
+
+                TblTerParametro5 tabla = _ctrl.Actualizar(Objeto);
+
+                var resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    Datos = Convertir(tabla)
+                };
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+        #endregion
+
+        #region Eliminar
+        [JwtAuthentication]
+        [HttpDelete]
+        //VERIFICAR EL TIPO DE VARIABLE DEL PARAMETRO
+        public HttpResponseMessage Eliminar(string codigo_ctrl)
+        {
+            try
+            {
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
+
+                Ctrl_TerParametro5 _ctrl = new Ctrl_TerParametro5(auth);
+
+                TblTerParametro5 tabla = _ctrl.Consultar(codigo_ctrl);
+
+                tabla = _ctrl.Eliminar(tabla);
+
+                var resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    Datos = Convertir(tabla)
+                };
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+        #endregion
 
         #region Consultar
         [JwtAuthentication]
         [HttpGet]
-        [Route("api/Parametro5Terceros/Consultar")]
         public HttpResponseMessage Consultar(bool valida_permiso = true)
         {
             try
             {
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
-                Ctrl_Parametro5Terceros _ciudad = new Ctrl_Parametro5Terceros(auth);
+                Ctrl_TerParametro5 _ctrl = new Ctrl_TerParametro5(auth);
 
-                List<TblTerParametro5> datos = _ciudad.Consultar();
+                List<TblTerParametro5> datos = _ctrl.Consultar();
 
                 object resultado;
-                //Resultado de validación con permisos
-                if (valida_permiso)
-                {
-                    resultado = new
-                    {
-                        auth.App_Opcion_Usuario.Ingresar,
-                        auth.App_Opcion_Usuario.Editar,
-                        auth.App_Opcion_Usuario.Eliminar,
-                        Datos = datos.Select(d => new
-                        {
-                            d.IdSeguridad,
-                            d.StrIdParametro,
-                            d.StrDescripcion,
-                        })
-                    };
-                }
-                else
-                {
-                    //Resultado de validación sin permisos
-                    resultado = datos.Select(d => new
-                    {
-                        Codigo = d.StrIdParametro,
-                        Descripcion = d.StrDescripcion,
-                    });
 
-                }
+                resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    Datos = Convertir(datos)
+                };
+
 
                 //Respuesta exitosa
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
@@ -73,17 +172,14 @@ namespace HGIWebApi.ApiControllers.General.Terceros
 
         }
 
-
         [JwtAuthentication]
         [HttpGet]
-        [Route("api/Parametro5Terceros/ConsultarNew")]
-        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = true)
+        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false)
         {
             try
             {
-
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
-                Ctrl_Parametro5Terceros _objeto = new Ctrl_Parametro5Terceros(auth);
+                Ctrl_TerParametro5 _objeto = new Ctrl_TerParametro5(auth);
                 var resultado = _objeto.Obtener(loadOptions);
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }
@@ -93,15 +189,15 @@ namespace HGIWebApi.ApiControllers.General.Terceros
             }
         }
 
+
         [JwtAuthentication]
         [HttpGet]
-        [Route("api/Parametro5Terceros/ConsultarNew")]
-        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, bool valida_permiso = true)
+        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, bool valida_permiso = false)
         {
             try
             {
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
-                Ctrl_Parametro5Terceros _objeto = new Ctrl_Parametro5Terceros(auth);
+                Ctrl_TerParametro5 _objeto = new Ctrl_TerParametro5(auth);
                 var resultado = _objeto.Obtener(loadOptions);
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }
@@ -112,130 +208,49 @@ namespace HGIWebApi.ApiControllers.General.Terceros
         }
         #endregion
 
-        #region Insertar
+        //Convertir
+        #region Convertir
 
-        [JwtAuthentication]
-        [HttpPost]
-        [Route("api/Parametro5Terceros/Insertar")]
-        public HttpResponseMessage Insertar(TblTerParametro5 TblTerParametro5)
+        /// <summary>
+        /// Crea el objeto de retorno para la API
+        /// </summary>
+        /// <param name="result">Lista de TblTerParametro5</param>
+        /// <returns>Objeto de retorno de API</returns>
+        private static object Convertir(List<TblTerParametro5> result)
         {
-            try
+
+            object resultado = result.Select(res => new
             {
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
+                res.StrIdParametro,
+                res.StrDescripcion,
+                res.IdSeguridad,
+            });
 
-                Ctrl_Parametro5Terceros _objeto = new Ctrl_Parametro5Terceros(auth);
+            return resultado;
+        }
 
-                //Guardamos registro
-                TblTerParametro5 datos = _objeto.Insertar(TblTerParametro5);
+        /// <summary>
+        /// Crea el objeto de retorno para la API
+        /// </summary>
+        /// <param name="result">TblTerParametro5</param>
+        /// <returns>Objeto de retorno de API</returns>
+        private static object Convertir(TblTerParametro5 res)
+        {
 
-                //Generamos respuesta de la petición
-                var resultado = new
-                {
-                    auth.App_Opcion_Usuario.Ingresar,
-                    auth.App_Opcion_Usuario.Editar,
-                    auth.App_Opcion_Usuario.Eliminar,
-                    Datos = new
-                    {
-                        datos.IdSeguridad,
-                        datos.StrIdParametro,
-                        datos.StrDescripcion,
-                    }
-                };
-                //Respuesta correcta
-                return Request.CreateResponse(HttpStatusCode.OK, resultado);
-            }
-            catch (Exception e)
+            object resultado = new
             {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-            }
+                res.StrIdParametro,
+                res.StrDescripcion,
+                res.IdSeguridad,
+            };
 
+            return resultado;
         }
 
         #endregion
 
-        #region Actualizar
-
-        [JwtAuthentication]
-        [HttpPut]
-        [Route("api/Parametro5Terceros/Actualizar")]
-        public HttpResponseMessage Actualizar(TblTerParametro5 TblTerParametro5, string codigo)
-        {
-            try
-            {
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
-
-                Ctrl_Parametro5Terceros _objeto = new Ctrl_Parametro5Terceros(auth);
-
-                TblTerParametro5 datos = _objeto.Actualizar(TblTerParametro5, codigo);
-
-                var resultado = new
-                {
-                    auth.App_Opcion_Usuario.Ingresar,
-                    auth.App_Opcion_Usuario.Editar,
-                    auth.App_Opcion_Usuario.Eliminar,
-                    Datos = new
-                    {
-                        datos.IdSeguridad,
-                        datos.StrIdParametro,
-                        datos.StrDescripcion,
-                    }
-                };
-
-                return Request.CreateResponse(HttpStatusCode.OK, resultado);
-            }
-            catch (Exception e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-            }
-
-        }
 
 
-        #endregion
-
-        #region Eliminar
-
-        [JwtAuthentication]
-        [HttpDelete]
-        [Route("api/Parametro5Terceros/Eliminar")]
-        public HttpResponseMessage Eliminar(string codigo)
-        {
-            try
-            {
-
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
-
-                Ctrl_Parametro5Terceros _objeto = new Ctrl_Parametro5Terceros(auth);
-
-                TblTerParametro5 datos = _objeto.Consultar(codigo);
-
-                datos = _objeto.Eliminar(datos);
-
-                var resultado = new
-                {
-                    auth.App_Opcion_Usuario.Ingresar,
-                    auth.App_Opcion_Usuario.Editar,
-                    auth.App_Opcion_Usuario.Eliminar,
-                    Datos = new
-                    {
-                        datos.IdSeguridad,
-                        datos.StrIdParametro,
-                        datos.StrDescripcion,
-                    }
-                };
-
-                return Request.CreateResponse(HttpStatusCode.OK, resultado);
-            }
-            catch (Exception e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-            }
-
-        }
-
-        #endregion
     }
+
 }

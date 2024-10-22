@@ -12,164 +12,128 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace HGICtrlGeneral.Terceros
+
+//MODIFICAR EL NAMESPACE DEPENDIENTO DEL PROYECTO
+namespace HGICtrlGeneral
 {
-	public class Ctrl_Parametro3Terceros : BaseObject<TblTerParametro3>
-	{
+    public class Ctrl_TerParametro3 : BaseObject<TblTerParametro3>
+    {
 
-		#region Constructores 
+        #region Constructores 
 
-		public Ctrl_Parametro3Terceros(ModeloAutenticacion autenticacion) : base(autenticacion) { }
+        public Ctrl_TerParametro3(ModeloAutenticacion autenticacion) : base(autenticacion) { }
 
-		#endregion
+        #endregion
 
+        #region Insertar
+        /// <summary>
+        /// Agrega un nuevo registro en TblTerParametro3
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <returns>objeto_retorno</returns>
+        public TblTerParametro3 Insertar(TblTerParametro3 objeto)
+        {
+            TblTerParametro3 objeto_retorno = null;
 
-		/// <summary>
-		/// Crear
-		/// </summary>
-		/// <param name="objeto">datos del objeto</param>
-		/// <returns>objeto</returns>
-		public TblTerParametro3 Insertar(TblTerParametro3 objeto)
-		{
-			TblTerParametro3 objeto_retorno = null;
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
 
-			try
-			{
-				if (objeto == null)
-					throw new ApplicationException("No se encontraron datos.");
+                objeto_retorno = this.Add(objeto);
+            }
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
 
-				objeto_retorno = this.Add(objeto);
-			}
-			catch (Exception e)
-			{
-				string mensaje_adicional = string.Empty;
+            return objeto_retorno;
+        }
+        #endregion
 
-				if (objeto != null)
-					mensaje_adicional = string.Format("Código '{0}'", objeto.StrIdParametro);
+        #region Actualizar
+        /// <summary>
+        /// Actualiza un registro existente en TblTerParametro3
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <returns>objeto_retorno</returns>
+        public TblTerParametro3 Actualizar(TblTerParametro3 objeto)
+        {
+            TblTerParametro3 objeto_retorno = null;
 
-				throw new ApplicationException(string.Format("{0} {1}", mensaje_adicional, e.Message), e.InnerException);
-			}
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
 
-			return objeto_retorno;
-		}
+                objeto_retorno = Consultar(objeto.StrIdParametro);
 
-		/// <summary>
-		/// Actualizar
-		/// </summary>
-		/// <param name="objeto">datos del objeto</param>
-		/// <param name="codigo">código actual</param>
-		/// <returns>objeto</returns>
-		public TblTerParametro3 Actualizar(TblTerParametro3 objeto, string codigo)
-		{
-			TblTerParametro3 objeto_retorno = null;
+                if (objeto_retorno == null)
+                    throw new ApplicationException("Registro No encontrado.");
 
-			try
-			{
-				if (objeto == null)
-					throw new ApplicationException("No se encontraron datos.");
+                //QUITAR CAMPOS NO DESEADOS
+                objeto_retorno.StrIdParametro = objeto.StrIdParametro;
+                objeto_retorno.StrDescripcion = objeto.StrDescripcion;
+                objeto_retorno.IdSeguridad = objeto.IdSeguridad;
 
-				if (string.IsNullOrEmpty(codigo))
-					codigo = objeto.StrIdParametro;
+                objeto_retorno = this.Edit(objeto_retorno);
 
-				//Se crea lista de parametros	
-				List<SqlParameter> sql_parametros = new List<SqlParameter>()
-				{
-					new SqlParameter("@codigo", codigo),
-					new SqlParameter("@StrIdParametro", objeto.StrIdParametro),
-					new SqlParameter("@StrDescripcion", Cl_FuncionesBD.ValidarDato(objeto.StrDescripcion)),
-					new SqlParameter("@IdSeguridad", objeto.IdSeguridad)
-				};
+            }
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
 
-				string cambio_codigo = (codigo != objeto.StrIdParametro) ? "StrIdParametro = @StrIdParametro," : string.Empty;
+            return objeto_retorno;
+        }
+        #endregion
 
-				string sql_script = string.Format("UPDATE TblTerParametro3 set {0} ", cambio_codigo)
-				+ "StrDescripcion = @StrDescripcion, "
-				+ "IdSeguridad = @IdSeguridad "
-				+ "WHERE StrIdParametro = @codigo";
+        #region Eliminar
+        /// <summary>
+        /// Elimina un registro en TblTerParametro3
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <returns>objeto_retorno</returns>
+        public TblTerParametro3 Eliminar(TblTerParametro3 objeto)
+        {
+            TblTerParametro3 objeto_retorno = null;
 
-				var datos = context.Database.ExecuteSqlCommand(sql_script, sql_parametros.ToArray());
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
 
-				objeto_retorno = Consultar(objeto.StrIdParametro);
+                this.Delete(objeto);
+                objeto_retorno = objeto;
+            }
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
 
-			}
-			catch (Exception e)
-			{
-				string mensaje_adicional = string.Empty;
+            return objeto_retorno;
+        }
+        #endregion
 
-				if (objeto != null)
-					mensaje_adicional = string.Format("Código '{0}'", objeto.StrIdParametro);
+        #region Consultar
+        /// <summary>
+        /// Obtiene todos los datos
+        /// </summary>
+        /// <returns>datos</returns>
+        public List<TblTerParametro3> Consultar()
+        {
+            var datos = (from item in context.TblTerParametro3
+                         select item).ToList();
 
-				throw new ApplicationException(string.Format("{0} {1}", mensaje_adicional, e.Message), e.InnerException);
-			}
-
-			return objeto_retorno;
-		}
-
-		/// <summary>
-		/// Eliminar
-		/// </summary>
-		/// <param name="objeto">datos del objeto</param>
-		/// <returns>objeto</returns>
-		public TblTerParametro3 Eliminar(TblTerParametro3 objeto)
-		{
-			TblTerParametro3 objeto_retorno = null;
-
-			try
-			{
-				if (objeto == null)
-					throw new ApplicationException("No se encontraron datos.");
-
-				this.Delete(objeto);
-				objeto_retorno = objeto;
-			}
-			catch (Exception e)
-			{
-				string mensaje_adicional = string.Empty;
-
-				if (objeto != null)
-					mensaje_adicional = string.Format("Código '{0}'", objeto.StrIdParametro);
-
-				throw new ApplicationException(string.Format("{0} {1}", mensaje_adicional, e.Message), e.InnerException);
-			}
-
-			return objeto_retorno;
-		}
-
-
-		/// <summary>
-		/// Obtiene todos los datos
-		/// </summary>
-		/// <returns>objetos</returns>
-		public List<TblTerParametro3> Consultar()
-		{
-			var datos = (from item in context.TblTerParametro3
-						 select item).ToList();
-
-			return datos;
-		}
-
-		/// <summary>
-		/// Obtiene datos por código
-		/// </summary>
-		/// <param name="codigo">código</param>
-		/// <returns>objeto</returns>
-		public TblTerParametro3 Consultar(string codigo)
-		{
-			if (string.IsNullOrEmpty(codigo))
-				throw new ApplicationException("No se encontró el código.");
-
-			var datos = (from item in context.TblTerParametro3
-						 where item.StrIdParametro.Equals(codigo)
-						 select item).FirstOrDefault();
-
-			return datos;
-		}
+            return datos;
+        }
 
 
         /// <summary>
-        /// Obtiene la lista.
+        /// Consulta Generica por devexpress de filtros y paginacion
         /// </summary>
-        /// <returns></returns>
+        /// <param name="loadOptions"></param>
+        /// <returns>resultado</returns>
         public LoadResult Obtener(DataSourceLoadOptions loadOptions)
         {
             try
@@ -179,21 +143,38 @@ namespace HGICtrlGeneral.Terceros
                 try
                 {
                     resultado = DataSourceLoader.Load(context.TblTerParametro3, loadOptions);
-
                     return resultado;
                 }
-                catch (Exception ex)
+                catch (Exception e)
                 {
-                    throw new ApplicationException(ex.Message);
+                    throw new ApplicationException(e.Message, e.InnerException);
                 }
             }
-            catch (Exception excepcion)
+            catch (Exception e)
             {
-                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+                throw new ApplicationException(e.Message, e.InnerException);
             }
         }
 
+        /// <summary>
+        /// Obtiene datos por cÃ³digo
+        /// </summary>
+        /// <param name="codigo">cÃ³digo</param>
+        /// <returns>datos</returns>
+        public TblTerParametro3 Consultar(string codigo)
+        {
+            if (codigo == null)
+                throw new ApplicationException("No se encontrÃ³ el cÃ³digo.");
 
+            var datos = (from item in context.TblTerParametro3
+                         where item.StrIdParametro == codigo
+                         select item).FirstOrDefault();
+
+            return datos;
+        }
+
+        #endregion
 
     }
 }
+

@@ -513,7 +513,6 @@ app.controller('GestionLineasController', function GestionLineasController($scop
         if (solo_ver == undefined) {
             solo_ver = false;
         }
-        //Se agrega este proceso para validar si el usuario le dio ver o editar
 
         CodigoLineaGlobal = data.Linea;
         Set_Lineas_StrIdLinea(data.StrIdLinea, solo_ver);

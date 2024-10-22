@@ -2,9 +2,9 @@
 //DevExpress.localization.locale(navigator.language);
 
 var TerParametro2 = [];
-var Agregar = false;
-var Editar = false;
-var Eliminar = false;
+var AgregarTerParametro2 = false;
+var EditarTerParametro2 = false;
+var EliminarTerParametro2 = false;
 var CodigoTerParametro2Global;
 //MODIFICAR CODIGO DE PERMISO SEGUN EL CASO
 var codpermiso_TerParametro2 = "10126";
@@ -39,9 +39,9 @@ app.controller('ConsultaTerParametro2Controller', function ConsultaTerParametro2
     //Consultar TerParametro2
     $rootScope.consultarTerParametro2 = function (data) {
 
-        Agregar = data.Ingresar;
-        Editar = data.Editar;
-        Eliminar = data.Eliminar;
+        AgregarTerParametro2 = data.Ingresar;
+        EditarTerParametro2 = data.Editar;
+        EliminarTerParametro2 = data.Eliminar;
 
         data = data.Datos;
         TerParametro2 = data;
@@ -101,7 +101,7 @@ app.controller('ConsultaTerParametro2Controller', function ConsultaTerParametro2
 				{
 				    location: "after",
 				    widget: "dxButton",
-				    visible: Agregar,
+				    visible: AgregarTerParametro2,
 				    options: {
 				        icon: "add", elementAttr: { title: "Nuevo" },
 				        onClick: function () {
@@ -121,17 +121,26 @@ app.controller('ConsultaTerParametro2Controller', function ConsultaTerParametro2
             columns: [
 			    {
 			        caption: "Gestión",
-			        width: "auto",
+			        width: 100,
 			        showInColumnChooser: false,
 			        allowExporting: false,
 			        cellTemplate: function (container, options) {
 
-			            Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
-			            Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
+			            EditarTerParametro2 = (EditarTerParametro2 == true || EditarTerParametro2 == "inline-block") ? "inline-block" : "none";
+			            EliminarTerParametro2 = (EliminarTerParametro2 == true || EliminarTerParametro2 == "inline-block") ? "inline-block" : "none";
 
-			            $("<div>")
-						    .append(
-							    $("<a style='display: inline-block; text-decoration: none;  margin-right:10px; text-decoration: none; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+			            $("<div style='display: flex; justify-content: space-around; flex-wrap: nowrap;'>")
+                              .append(
+                                $("<a style='scale: 1.2; text-decoration: none; margin-right:10px; display:inline-block' title='Ver' class='dx-link dx-link-edit dx-icon-info dx-ver-gestion'></a>&nbsp;&nbsp; ").dxButton({
+                                    elementAttr: { title: "Ver" },
+                                    onClick: function () {
+                                        TerParametro2IrAGestion();
+                                        $rootScope.editarTerParametro2(options.data, true);
+                                    }
+                                }).removeClass("dx-button dx-button-normal dx-widget")
+                        )
+						.append(
+							    $("<a style='scale: 1.2; text-decoration: none; margin-right:10px; display:" + EditarTerParametro2 + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
 							        elementAttr: { title: "Editar" },
 							        onClick: function () {
 							            TerParametro2IrAGestion();
@@ -140,8 +149,7 @@ app.controller('ConsultaTerParametro2Controller', function ConsultaTerParametro2
 							    }).removeClass("dx-button dx-button-normal dx-widget")
 					    )
 					    .append(
-							    $("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
-							        elementAttr: { title: "Eliminar" },
+							    $("<a style='scale: 1.2; text-decoration: none; display:" + EliminarTerParametro2 + "' class='dx-eliminar-gestion dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
 							        elementAttr: { title: "Eliminar" },
 							        onClick: function () {
 							            //Eliminar
@@ -213,6 +221,7 @@ app.controller('GestionTerParametro2Controller', function GestionTerParametro2Co
 
     // Código
     $('#txtTerParametro2_StrIdParametro').dxTextBox({
+        label: "Código",
         tabIndex: codpermiso_TerParametro2 + '0',
         accessKey: 'TerParametro2_StrIdParametro',
         onValueChanged: function (data) {
@@ -232,11 +241,6 @@ app.controller('GestionTerParametro2Controller', function GestionTerParametro2Co
                     ]
                 });
             }
-        },
-        onFocusOut: function (data) {
-            if (Proceso == 'Nuevo') {
-                MaestroExiste_v2(AlmacenTerParametro2, 'StrIdParametro', data.component._changedValue, 'TerParametro2');
-            }
         }
     }).dxValidator({
         validationGroup: ValidarGestionTerParametro2,
@@ -249,6 +253,7 @@ app.controller('GestionTerParametro2Controller', function GestionTerParametro2Co
     });
 
     $('#txtTerParametro2_StrDescripcion').dxTextBox({
+        label: "Descripción",
         tabIndex: codpermiso_TerParametro2 + '1',
         accessKey: 'TerParametro2_StrDescripcion',
         onValueChanged: function (data) {
@@ -335,27 +340,27 @@ app.controller('GestionTerParametro2Controller', function GestionTerParametro2Co
 
             });
 
-            SrvTerParametro2.Guardar(ObjTerParametro2).then(function (data) {
-                data = data.Datos;
-                var NuevaTerParametro2 = [{
-                    StrIdParametro: data.StrIdParametro,
-                    StrDescripcion: data.StrDescripcion,
+            var existe_TerParametro2 = MaestroExiste_v2(AlmacenTerParametro2, 'StrIdParametro', Datos_TerParametro2_StrIdParametro, 'TerParametro2');
 
-                }];
+            if (!existe_TerParametro2) {
+                SrvTerParametro2.Guardar(ObjTerParametro2).then(function (data) {
+                    data = data.Datos;
+                    var NuevaTerParametro2 = [{
+                        StrIdParametro: data.StrIdParametro,
+                        StrDescripcion: data.StrDescripcion,
 
-                CodigoTerParametro2Global = data.StrIdParametro;
-                $rootScope.cargarTerParametro2(NuevaTerParametro2);
-                FocoRegistro(data.StrIdParametro);
-                //$("#gridTerParametro2").dxDataGrid("instance").refresh();
-                //$("#gridTerParametro2").dxDataGrid("instance").focus();
+                    }];
 
-                TerParametro2IrAConsulta();
-                LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+                    CodigoTerParametro2Global = data.StrIdParametro;
+                    $rootScope.cargarTerParametro2(NuevaTerParametro2);
+                    FocoRegistro(data.StrIdParametro);
+
+                    TerParametro2IrAConsulta();
+                    DevExpress.ui.notify("Registro almacenado con éxito", 'success', 3000);
+                }, function (response) {
+                    $('#TerParametro2_StrIdParametro').focus();
+                });
             }
-			, function (response) {
-			    $('#TerParametro2_StrIdParametro').focus();
-			}
-			);
         }
 
         //Editar
@@ -385,9 +390,7 @@ app.controller('GestionTerParametro2Controller', function GestionTerParametro2Co
                 CodigoTerParametro2Global = data.StrIdParametro;
                 limpiarTerParametro2();
                 FocoRegistro(data.StrIdParametro);
-                //$("#gridTerParametro2").dxDataGrid("instance").refresh();
-                //$("#gridTerParametro2").dxDataGrid("instance").focus();
-                LoadSwalBasic('success', 'Notificación', 'Registro actualizado correctamente.', 'btn btn-success', 'Aceptar');
+                DevExpress.ui.notify("Registro actualizado con éxito", 'success', 3000);
 
                 TerParametro2IrAConsulta();
             }, function (response) {
@@ -416,15 +419,24 @@ app.controller('GestionTerParametro2Controller', function GestionTerParametro2Co
     }
 
     //Editar
-    $rootScope.editarTerParametro2 = function (data) {
+    $rootScope.editarTerParametro2 = function (data, solo_ver) {
+        //Se agrega este proceso para validar si el usuario le dio ver o editar
+        if (solo_ver == undefined) {
+            solo_ver = false;
+        }
+
         CodigoTerParametro2Global = data.StrIdParametro;
         Set_TerParametro2_StrIdParametro(data.StrIdParametro, true);
-        Set_TerParametro2_StrDescripcion(data.StrDescripcion, false);
+        Set_TerParametro2_StrDescripcion(data.StrDescripcion, solo_ver);
 
         Proceso = "Editar";
 
         $('input[accesskey="TerParametro2_StrDescripcion"]').attr('id', 'TerParametro2_StrDescripcion');
         $('#TerParametro2_StrDescripcion').focus();
+
+        $("#BtnGuardarTerParametro2").dxButton({
+            visible: !solo_ver //Se agrega este proceso para validar si el usuario le dio ver o editar
+        });
 
     }
 
@@ -435,6 +447,10 @@ app.controller('GestionTerParametro2Controller', function GestionTerParametro2Co
 
         Proceso = "Nuevo";
         $('.validation-summary-errors').remove();
+
+        $("#BtnGuardarTerParametro2").dxButton({
+            visible: true //Se agrega este proceso para validar si el usuario le dio ver o editar
+        });
     }
 
     $("#BtnCancelarTerParametro2").dxButton({
