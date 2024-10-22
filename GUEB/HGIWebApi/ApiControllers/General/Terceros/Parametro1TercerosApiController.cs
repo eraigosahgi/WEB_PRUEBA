@@ -193,6 +193,8 @@ namespace HGIWebApi.ApiControllers.General.Terceros
 
                 Ctrl_Parametro1Terceros _ctrl = new Ctrl_Parametro1Terceros(auth);
 
+                Objeto.StrIdParametro = Objeto.StrIdParametro.Trim();
+
                 //Guardamos registro
                 TblTerParametro1 tabla = _ctrl.Insertar(Objeto);
 
@@ -286,6 +288,13 @@ namespace HGIWebApi.ApiControllers.General.Terceros
             }
             catch (Exception e)
             {
+                if (e.InnerException != null)
+                {
+                    if (e.InnerException.InnerException.Message.Contains("The DELETE statement conflicted with the REFERENCE"))
+                    {
+                        return Request.CreateResponse(HttpStatusCode.InternalServerError, "No se puede eliminar el registro porque ya se encuentra asociado");
+                    }
+                }
                 //Aqui debemos colocar el objeto con el que se va a responder
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
             }
