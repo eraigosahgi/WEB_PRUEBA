@@ -3408,12 +3408,6 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
 
                 $("#CasosGestion_Detalle_cursor").focus();
             },
-            onSaved: function (e) {
-                console.log("saved")
-            },
-            onRowInserted: function (e) {
-                console.log("inserted")
-            },
             onFocusedRowChanged: function (e) {
                 try {
                     if (e.row.data) {
@@ -4543,7 +4537,6 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
 
             },
             onRowInserting: function (e) {
-                console.log(e)
                 var file = $('#file_uploader').dxFileUploader('instance').option().value;
                 e.data.NombreArchivo = file[0].name;
             },
