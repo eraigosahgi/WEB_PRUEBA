@@ -297,7 +297,7 @@ Public Class Ctrl_Administrativo
 			Dim Forma As FrmICartera = New FrmICartera
 
 			Dim ProcesoCartera As New Cl_FuncionesBD(Forma)
-			ProcesoCartera.GeneraCartera(obj_variables_globales.EmpresaActual, obj_variables_globales.AgnoActual, obj_variables_globales.PeriodoActual, 0, False)
+			ProcesoCartera.GeneraCartera(obj_variables_globales.EmpresaActual, obj_variables_globales.AgnoActual, obj_variables_globales.PeriodoActual, 0, False, obj_variables_globales)
 
 
 		Catch ex As Exception

@@ -13102,13 +13102,7 @@ Public Class Cl_FuncionesBD
 			'	Cl_Funciones.PararBarraProgreso()
 			'End If
 		Catch ex As Exception
-			If Cl_VariablesGlobales.IdAplicativo < 23 Then
-				Cl_Funciones.PararBarraProgreso()
-				Cl_Funciones.DesplegarError(ex)
-			Else
-				Throw New ApplicationException(ex.Message, ex.InnerException)
-			End If
-
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 	End Sub
 
