@@ -3385,9 +3385,12 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
                 mode: 'single',
             },
             onContentReady: function (e) {
-                console.log('onContentReady');
+
+                var data = $("#gridDetalleEventos").dxDataGrid("instance").getDataSource()._items;
+                var lastRowIndex = data.length - 1;
+                var lastRowKey = data[lastRowIndex].IdSeguridad;
+
                 if (!limpia) {
-                    var data = $("#gridDetalleEventos").dxDataGrid("instance").getDataSource()._items;
                     if (data.length > 0) {
                         $("#CasosGestion_Actividad").dxLookup({
                             value: data[0].StrActividad
@@ -3398,11 +3401,21 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
                         });
                     }
                 }
+
+                setTimeout(function () {
+                    $("#gridDetalleEventos").dxDataGrid({ focusedRowKey: lastRowKey });
+                }, 100);
+
                 $("#CasosGestion_Detalle_cursor").focus();
+            },
+            onSaved: function (e) {
+                console.log("saved")
+            },
+            onRowInserted: function (e) {
+                console.log("inserted")
             },
             onFocusedRowChanged: function (e) {
                 try {
-                    console.log('onFocusedRowChanged');
                     if (e.row.data) {
                         $("#CasosGestion_Actividad").dxLookup({
                             value: e.row.data.StrActividad
@@ -3540,6 +3553,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
                 },
             ],
         }).dxDataGrid('instance');
+
     };
 
     //Actividad
@@ -3918,7 +3932,6 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
 
 
                     envia_foco_al_siguiente_campo(2710266);
-
 
                 });
             }
