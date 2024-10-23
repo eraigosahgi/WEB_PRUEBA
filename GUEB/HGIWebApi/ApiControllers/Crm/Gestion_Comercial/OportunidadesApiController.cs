@@ -44,7 +44,7 @@ namespace HGIWebApi.ApiControllers
                 Ctrl_Oportunidades _ctrl = new Ctrl_Oportunidades(auth);
 
                 Objeto.IdOportunidad = Objeto.IdOportunidad.Trim();
-
+                Objeto.Empresa = auth.App_Parametros.UsuarioCodigoEmpresa;
                 //Guardamos registro
                 TblOportunidades tabla = _ctrl.Insertar(Objeto);
 
