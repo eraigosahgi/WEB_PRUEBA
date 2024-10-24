@@ -532,13 +532,17 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 
 
 				        ///***********************************************************************
+                        console.log(options.data)
+				        if (options.data.tipo_documento > 0) {
+				            //var linkPDF = (options.data.facturae.StrRutaPDF != null && options.data.facturae.StrRutaPDF != "") ? '<a style="margin-top:-15px; margin-left:10px; display: inline-block;"   href="' + options.data.facturae.StrRutaPDF + '" target="_blank"; class="icon-file-pdf" title="ver PDF"></a>' : ""
+				            var linkPDF = (options.data.facturae.StrRutaPDF != null && options.data.facturae.StrRutaPDF != "" && options.data.facturae.IntEstado == 300) ? '<a style="margin-left:10px; display: inline-block; cursor:pointer;" title="Imprimir" class="icon-file-pdf" title="ver PDF"></a>' : "";
+				        } else {
+				            var linkPDF = '<a style="margin-left:10px; display: inline-block; cursor:pointer;" title="Imprimir" class="icon-file-pdf" title="ver PDF"></a>';
+				        }
 
-
-				        //var linkPDF = (options.data.facturae.StrRutaPDF != null && options.data.facturae.StrRutaPDF != "") ? '<a style="margin-top:-15px; margin-left:10px; display: inline-block;"   href="' + options.data.facturae.StrRutaPDF + '" target="_blank"; class="icon-file-pdf" title="ver PDF"></a>' : ""
-				        var linkPDF = '<a style="margin-left:10px; display: inline-block; cursor:pointer;" title="Imprimir" class="icon-file-pdf" title="ver PDF"></a>';
 
 				        //var linkXML = (options.data.facturae.StrRutaXML != null && options.data.facturae.StrRutaXML != "") ? '<a style="margin-top:-15px; margin-left:10px; display: inline-block;"   href="' + options.data.facturae.StrRutaXML + '" target="_blank"; class="icon-file-xml" title="ver XML"></a>' : ""
-				        var linkXML = (options.data.facturae.StrRutaXML != null && options.data.facturae.StrRutaXML != "") ? '<a style="margin-left:10px; display: inline-block; cursor:pointer;"    class="icon-file-xml" title="ver XML"></a>' : ""
+				        var linkXML = (options.data.facturae.StrRutaXML != null && options.data.facturae.StrRutaXML != "" && options.data.facturae.IntEstado == 300) ? '<a style="margin-left:10px; display: inline-block; cursor:pointer;"    class="icon-file-xml" title="ver XML"></a>' : ""
 
 				        try {
 				            EditarDoc = (EditarDoc == true || EditarDoc == "visibility") ? "visibility" : "hidden";
@@ -7577,7 +7581,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
         } else {
             $("#txtDocumento_IntIntereses").dxNumberBox({ visible: true, disabled: false });
         }
-        
+
         $("#txtDocumento_Totales_Manuales").dxRadioGroup(
 		{
 		    disabled: !datos.encabezado_totales_manuales
@@ -9717,7 +9721,8 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                 if (valor_cambio < 0) {
                     ErrorGeneral('El documento no ha sido cancelado en su totalidad');
                 } else {
-                    $("#BtnImprimirDocumento").click();
+                    //$("#BtnImprimirDocumento").click();
+                    ConsultarDocumento(txt_hgi_Documento);
                 }
                 cerrarModal('modal_Documento_Pagos');
             },

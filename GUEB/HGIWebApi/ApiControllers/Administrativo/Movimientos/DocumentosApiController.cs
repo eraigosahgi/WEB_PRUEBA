@@ -1540,7 +1540,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
             decimal Cambio = (objeto_doc.IntTotal - Pagado) * -1;
 
-            if (Cambio > 0)
+            if (Cambio >= 0)
             {
                 objeto_doc.IntPago = Pagado;
                 objeto_doc.IntCambio = Cambio;
