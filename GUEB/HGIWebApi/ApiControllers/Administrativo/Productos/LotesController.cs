@@ -198,14 +198,14 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
         [JwtAuthentication]
         [HttpGet]
         [Route("api/Lotes/ConsultarPorProductoDoc")]
-        public HttpResponseMessage ConsultarPorProductoDoc(string codigo_producto)
+        public HttpResponseMessage ConsultarPorProductoDoc(string codigo_producto, bool valida_permiso = false)
         {
             try
             {
                 //Metodo para actualizar el permiso según la aplicación
                 ActualizarPermisoAplicacion();
 
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
                 Ctrl_ProductosLote ctrl_producto_lote = new Ctrl_ProductosLote(auth);
                 List<TblLotes> lotes = ctrl_producto_lote.ConsultarP(codigo_producto);
