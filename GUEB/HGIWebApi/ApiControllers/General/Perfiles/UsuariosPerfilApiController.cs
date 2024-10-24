@@ -385,7 +385,7 @@ namespace HGIWebApi.ApiControllers.General.UsuariosPerfil
 			{
 				ActualizarPermisoAplicacion();
 
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
 
 				HGICtrlGeneral.Perfiles.Ctrl_UsuariosPerfil _usuariosPerfil = new HGICtrlGeneral.Perfiles.Ctrl_UsuariosPerfil(auth);
 

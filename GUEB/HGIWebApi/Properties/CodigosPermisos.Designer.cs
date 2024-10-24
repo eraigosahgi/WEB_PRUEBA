@@ -493,7 +493,7 @@ namespace HGIWebApi.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 2420523.
+        ///   Looks up a localized string similar to 2420512.
         /// </summary>
         internal static string ConPermisosXUsuario {
             get {
@@ -556,7 +556,7 @@ namespace HGIWebApi.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 2420543.
+        ///   Looks up a localized string similar to 2420523.
         /// </summary>
         internal static string ConUsuariosxPerfil {
             get {
@@ -1645,7 +1645,7 @@ namespace HGIWebApi.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 2530543.
+        ///   Looks up a localized string similar to 2530523.
         /// </summary>
         internal static string NomUsuariosXPerfil {
             get {

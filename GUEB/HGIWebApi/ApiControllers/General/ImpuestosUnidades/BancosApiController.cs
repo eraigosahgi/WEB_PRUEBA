@@ -35,12 +35,13 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
                 case 25:
 					CodigoOpcion = CodigosPermisos.NomBancos;//Permiso Nomina
 					break;
-				default:
+                case 24:
+                    CodigoOpcion = CodigosPermisos.ConBancos; //Permiso Contabilidad
+                    break;
+                default:
 					CodigoOpcion = CodigosPermisos.Bancos; //Permiso administrativo
 					break;
-				case 24:
-					CodigoOpcion = CodigosPermisos.ConBancos; //Permiso Contabilidad
-					break;
+
 			}
 		}
 		#endregion
