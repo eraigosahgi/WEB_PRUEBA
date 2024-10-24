@@ -72,7 +72,7 @@ namespace HGICtrlCrm
 
                 //QUITAR CAMPOS NO DESEADOS
                 objeto_retorno.IdOportunidad = objeto.IdOportunidad;
-                objeto_retorno.Empresa = objeto.Empresa;
+                objeto_retorno.Empresa = objeto_retorno.Empresa != null ? objeto_retorno.Empresa : autenticacion.App_Parametros.UsuarioCodigoEmpresa;
                 objeto_retorno.Nombre = objeto.Nombre;
                 objeto_retorno.Direccion = objeto.Direccion;
                 objeto_retorno.Telefono = objeto.Telefono;

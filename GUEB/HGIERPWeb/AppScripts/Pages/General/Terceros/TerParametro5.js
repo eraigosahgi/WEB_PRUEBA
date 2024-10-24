@@ -129,7 +129,7 @@ app.controller('ConsultaTerParametro5Controller', function ConsultaTerParametro5
 			            EliminarTerParametro5 = (EliminarTerParametro5 == true || EliminarTerParametro5 == "inline-block") ? "inline-block" : "none";
 
 			            $("<div style='display: flex; justify-content: space-around; flex-wrap: nowrap;'>")
-                              .append(
+                            .append(
                                 $("<a style='scale: 1.2; text-decoration: none; margin-right:10px; display:inline-block' title='Ver' class='dx-link dx-link-edit dx-icon-info dx-ver-gestion'></a>&nbsp;&nbsp; ").dxButton({
                                     elementAttr: { title: "Ver" },
                                     onClick: function () {
@@ -137,8 +137,7 @@ app.controller('ConsultaTerParametro5Controller', function ConsultaTerParametro5
                                         $rootScope.editarTerParametro5(options.data, true);
                                     }
                                 }).removeClass("dx-button dx-button-normal dx-widget")
-                        )
-
+                            )
 							.append(
 							    $("<a style='scale: 1.2; text-decoration: none; margin-right:10px; display:" + EditarTerParametro5 + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
 							        elementAttr: { title: "Editar" },
@@ -147,16 +146,16 @@ app.controller('ConsultaTerParametro5Controller', function ConsultaTerParametro5
 							            $rootScope.editarTerParametro5(options.data);
 							        }
 							    }).removeClass("dx-button dx-button-normal dx-widget")
-					    )
-					    .append(
-							    $("<a style='scale: 1.2; text-decoration: none; display:" + EliminarTerParametro5 + "' class='dx-eliminar-gestion dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
-							        elementAttr: { title: "Eliminar" },
-							        onClick: function () {
-							            //Eliminar
-							            LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ' + options.data.StrIdParametro + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarTerParametro5, options.data.StrIdParametro);
-							        }
-							    }).removeClass("dx-button dx-button-normal dx-widget")
-					    )
+					        )
+					        .append(
+							        $("<a style='scale: 1.2; text-decoration: none; display:" + EliminarTerParametro5 + "' class='dx-eliminar-gestion dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
+							            elementAttr: { title: "Eliminar" },
+							            onClick: function () {
+							                //Eliminar
+							                LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ' + options.data.StrIdParametro + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarTerParametro5, options.data.StrIdParametro);
+							            }
+							        }).removeClass("dx-button dx-button-normal dx-widget")
+					        )
 						    .append($(""))
 						    .appendTo(container);
 			        }
