@@ -838,28 +838,12 @@ app.controller("indexController", function ($http, $scope, $routeParams, $compil
 			case "ADRProduccion":
 				$routeParams.reporte = 2350016;
 				PageInfo = { templateUrl: "../Pages/General/Reportes/Reportes.html", tituloPagina: "Reportes", rutaPagina: "Reportes" };
-				break;
-			case "ADRComisiones":
-				$routeParams.reporte = 2350021;
-				PageInfo = { templateUrl: "../Pages/General/Reportes/Reportes.html", tituloPagina: "Reportes", rutaPagina: "Reportes" };
-				break;
+				break;			
 			case "ADRCostos":
 				$routeParams.reporte = 2350022;
 				PageInfo = { templateUrl: "../Pages/General/Reportes/Reportes.html", tituloPagina: "Reportes", rutaPagina: "Reportes" };
 				//PageInfo = { templateUrl: "../Pages/General/Reportes/Administrativo/ADRCostos.html", tituloPagina: "Reportes Costos Administrativo", rutaPagina: "Reportes Costos Administrativo" };
-				break;
-			case "ADRPresupuesto":
-				$routeParams.reporte = 2350023;
-				PageInfo = { templateUrl: "../Pages/General/Reportes/Reportes.html", tituloPagina: "Reportes", rutaPagina: "Reportes" };
-				break;
-			case "ADRGenerales":
-				$routeParams.reporte = 2350031;
-				PageInfo = { templateUrl: "../Pages/General/Reportes/Reportes.html", tituloPagina: "Reportes", rutaPagina: "Reportes" };
-				break;
-			case "ADRFormatos":
-				$routeParams.reporte = 2350041;
-				PageInfo = { templateUrl: "../Pages/General/Reportes/Reportes.html", tituloPagina: "Reportes", rutaPagina: "Reportes" };
-				break;
+				break;			
 			case "ADRSeguridad":
 				$routeParams.reporte = 2350051;
 				PageInfo = { templateUrl: "../Pages/General/Reportes/Reportes.html", tituloPagina: "Reportes", rutaPagina: "Reportes" };
@@ -982,6 +966,10 @@ app.controller("indexController", function ($http, $scope, $routeParams, $compil
 				$routeParams.reporte = 2750012;
 				PageInfo = { templateUrl: "../Pages/General/Reportes/Reportes.html", tituloPagina: "Reportes", rutaPagina: "Reportes" };
 				break;
+			case "CRMRSeguridad":
+				$routeParams.reporte = 2750021;
+				PageInfo = { templateUrl: "../Pages/General/Reportes/Reportes.html", tituloPagina: "Reportes", rutaPagina: "Reportes" };
+				break;
 
 				//REPORTES WMS
 			case "WMSRMaestros":
@@ -990,6 +978,10 @@ app.controller("indexController", function ($http, $scope, $routeParams, $compil
 				break;
 			case "WMSRPedidos":
 				$routeParams.reporte = 2850021;
+				PageInfo = { templateUrl: "../Pages/General/Reportes/Reportes.html", tituloPagina: "Reportes", rutaPagina: "Reportes" };
+				break;
+			case "WMSRSeguridad":
+				$routeParams.reporte = 2850031;
 				PageInfo = { templateUrl: "../Pages/General/Reportes/Reportes.html", tituloPagina: "Reportes", rutaPagina: "Reportes" };
 				break;
 

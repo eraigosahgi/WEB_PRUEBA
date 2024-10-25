@@ -148,6 +148,8 @@ namespace HGIData.Modelo
         public string StrLineaNegocio { get; set; }
         public short IntNoBloqueaxCupo { get; set; }
         public short IntImpuestoSaludable { get; set; }
+        public short IntImpuesto33 { get; set; }
+        public short IntTipoContrato { get; set; }
     
         public virtual TblActividadEco TblActividadEco { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]

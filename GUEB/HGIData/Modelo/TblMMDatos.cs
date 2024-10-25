@@ -84,5 +84,6 @@ namespace HGIData.Modelo
         public Nullable<decimal> IntValor32 { get; set; }
         public Nullable<decimal> IntValor33 { get; set; }
         public Nullable<decimal> IntValor34 { get; set; }
+        public short IntTipoContrato { get; set; }
     }
 }

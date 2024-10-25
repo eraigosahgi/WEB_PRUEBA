@@ -1120,26 +1120,71 @@ namespace HGIDataMigraciones
 					VALUES ('2280', '5252');
 				END
 
+				/********** CASO 785399 - Nuevos Campos **********/
+				ALTER TABLE TblDocPagos DISABLE TRIGGER ALL
+				UPDATE TblDocPagos SET IdSeguridad = NEWID()
+				ALTER TABLE TblDocPagos ENABLE TRIGGER ALL
+
+
 				/*Se habilitan todos los trigger de la tabla*/
 				ALTER TABLE TblMMConceptosFormato ENABLE TRIGGER ALL
 
-				";
+				/*Se eliminan permisos de informes en los modulos Admin, contable y nómina - ERP WEB*/
+				ALTER TABLE TblOpcXPerfil DISABLE TRIGGER ALL
+				DELETE FROM TblOpcXPerfil WHERE Opcion LIKE '23104%' OR Opcion LIKE '24204%' OR  Opcion LIKE '25304%' OR Opcion LIKE '235003%' OR Opcion LIKE '235004%' OR Opcion = '2350021' OR Opcion = '2350023'
+				ALTER TABLE TblOpcXPerfil ENABLE TRIGGER ALL
+
+				ALTER TABLE TblOpcXUsuario DISABLE TRIGGER ALL
+				DELETE FROM TblOpcXUsuario WHERE Opcion LIKE '23104%' OR Opcion LIKE '24204%' OR  Opcion LIKE '25304%' OR Opcion LIKE '235003%' OR Opcion LIKE '235004%' OR Opcion = '2350021' OR Opcion = '2350023'
+				ALTER TABLE TblOpcXUsuario ENABLE TRIGGER ALL
+
+				ALTER TABLE Tblopciones DISABLE TRIGGER ALL
+				DELETE FROM Tblopciones WHERE IdOpcion LIKE '23104%' OR IdOpcion LIKE '24204%' OR  IdOpcion LIKE '25304%' OR IdOpcion LIKE '235003%' OR IdOpcion LIKE '235004%' OR IdOpcion = '2350021' OR IdOpcion = '2350023'
+				ALTER TABLE Tblopciones ENABLE TRIGGER ALL
+
+
+				/********** CASO 785399 - Nuevos Campos **********/
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'StrPlantillaCamposVisor' AND TABLE_NAME = 'TblPlantillasReportes')
+				BEGIN
+					ALTER TABLE TblPlantillasReportes
+					ADD StrPlantillaCamposVisor varchar(MAX) NULL;
+				END
+
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'IntModoCo' AND TABLE_NAME = 'TblPlantillasReportes')
+				BEGIN
+					ALTER TABLE TblPlantillasReportes
+					ADD IntModoCo int NOT NULL DEFAULT(2);
+				END
+			
+
+				/*Se Inahiblitan todos los trigger de la tabla*/
+				ALTER TABLE Tblopciones DISABLE TRIGGER ALL;"
+
+				+ GestionPermisos.PermisosHappgiAdministrativo(auth)
+				+ GestionPermisos.PermisosHappgiContable(auth)
+				+ GestionPermisos.PermisosHappgiNomina(auth)
+				+ GestionPermisos.PermisosHappgiPos(auth)
+				+ GestionPermisos.PermisosHappgiCRM(auth)
+				+ GestionPermisos.PermisosHappgiWMS(auth);
 
 			if (seguridad_campos == 1)
 			{
-				sql += @"/********** CASO 752572 Nuevos Permisos **********/
-						/*Se Inahiblitan todos los trigger de la tabla*/
-						ALTER TABLE TblOpciones DISABLE TRIGGER ALL"
+				sql += @"/********** CASO 752572 Nuevos Permisos **********/"
 
 				+ GestionPermisos.GestionPermisoBD(1, "1011506", "Movimiento", "Movimiento", "Ppal", 1, "Movimiento", "10115", 2, 0)
 				+ GestionPermisos.GestionPermisoBD(1, "1012207", "Movimiento", "Movimiento", "Ppal", 1, "Movimiento", "10122", 1, 0)
 				+ GestionPermisos.GestionPermisoBD(2, "2012107", "Movimiento", "Movimiento", "Ppal", 1, "Movimiento", "20121", 2, 0)
 				+ GestionPermisos.GestionPermisoBD(4, "4011507", "Movimiento", "Movimiento", "Ppal", 1, "Movimiento", "40115", 2, 0)
-				+ GestionPermisos.GestionPermisoBD(4, "4012206", "Movimiento", "Movimiento", "Ppal", 1, "Movimiento", "40122", 2, 0)
-
-					+ @"/*Se habilitan todos los trigger de la tabla*/
-						ALTER TABLE TblOpciones ENABLE TRIGGER ALL";
+				+ GestionPermisos.GestionPermisoBD(4, "4012206", "Movimiento", "Movimiento", "Ppal", 1, "Movimiento", "40122", 2, 0);					
 			}
+
+			sql += @"/*Se habilitan todos los trigger de la tabla*/
+						ALTER TABLE TblOpciones ENABLE TRIGGER ALL";
+
 			return sql;
 		}
 	}

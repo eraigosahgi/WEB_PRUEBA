@@ -1595,12 +1595,13 @@ namespace HGIDataMigraciones
 				}
 
 				script += GestionPermisoBD(23, "2310123", "Vendedores", "AVendedores", "Ppal", 1, "Maestro de Vendedores", "231012", 1, 1, "icon-user-tie", "Vendedores");
-				script += GestionPermisoBD(23, "2310124", "Cargos", "ACargos", "Ppal", 3, "Maestro de Cargos", "1012", 1, 1, "icon-briefcase", "Cargos");
-				script += GestionPermisoBD(23, "2310125", "Parametro 1 Tercero", "ATerParametro1", "Ppal", 3, "Maestro Parametro1 de Terceros", "1012", 1, 1, "icon-equalizer", "TerParametro1");
-				script += GestionPermisoBD(23, "2310126", "Parametro 2 Tercero", "ATerParametro2", "Ppal", 3, "Maestro Parametro2 de Terceros", "1012", 1, 1, "icon-equalizer", "TerParametro2");
-				// script += ConstruirInsert(23, "101261", "Parametro 3 Tercero", "ATerParametro3", "Ppal", 1, "Maestro Parametro3 de Terceros", "1012", 1, 1)
-				// script += ConstruirInsert(23, "101262", "Parametro 4 Tercero", "ATerParametro4", "Ppal", 1, "Maestro Parametro4 de Terceros", "1012", 1, 1)
-				// script += ConstruirInsert(23, "101263", "Parametro 5 Tercero", "ATerParametro5", "Ppal", 1, "Maestro Parametro5 de Terceros", "1012", 1, 1)
+				script += GestionPermisoBD(23, "2310124", "Cargos", "ACargos", "Ppal", 3, "Maestro de Cargos", "231012", 1, 1, "icon-briefcase", "Cargos");
+				script += GestionPermisoBD(23, "2310125", "Parametro 1 Tercero", "ATerParametro1", "Ppal", 3, "Maestro Parametro1 de Terceros", "231012", 1, 1, "icon-equalizer", "TerParametro1");
+				script += GestionPermisoBD(23, "2310126", "Parametro 2 Tercero", "ATerParametro2", "Ppal", 3, "Maestro Parametro2 de Terceros", "231012", 1, 1, "icon-equalizer", "TerParametro2");
+				script += GestionPermisoBD(23, "23101261", "Parametro 3 Tercero", "ATerParametro3", "Ppal", 1, "Maestro Parametro3 de Terceros", "231012", 1, 1, "icon-equalizer", "TerParametro3");
+				script += GestionPermisoBD(23, "23101262", "Parametro 4 Tercero", "ATerParametro4", "Ppal", 1, "Maestro Parametro4 de Terceros", "231012", 1, 1, "icon-equalizer", "TerParametro4");
+				script += GestionPermisoBD(23, "23101263", "Parametro 5 Tercero", "ATerParametro5", "Ppal", 1, "Maestro Parametro5 de Terceros", "231012", 1, 1, "icon-equalizer", "TerParametro5");
+
 				script += GestionPermisoBD(23, "2310127", "Actividades Eco", "AActividadEco", "Ppal", -1, "Maestro de Actividades Económicas", "231012", 1, 1, "icon-store", "ActividadesEconomicas");
 				//script += GestionPermisoBD(23, "2310128", "Categoria Puntos", "ACategoriasPuntos", "Ppal", 3, "Maestro de Categoria Puntos", "231012", 1, 1);
 				script += GestionPermisoBD(23, "2310129", "Parentesco", "AParentesco", "Ppal", 3, "Maestro de Parentesco", "231012", 1, 1, "icon-tree7", "Parentesco");
@@ -1687,6 +1688,7 @@ namespace HGIDataMigraciones
 				// INFORMES
 				script += GestionPermisoBD(23, "23104", "Informes", "Informes", "Ppal", -1, "Informes", "23", 0, 0, "icon-primitive-dot");
 
+				/*INFORMES NO DISPOINIBLES EN WEB - SE REEMPLAZA POR REPORTES*/
 				// Informes mAESTROS
 				//script += GestionPermisoBD(23, "231040", "Informes Maestros", "IGMaestros", "Ppal", -1, "", "23104", 0, 0, "");
 				//script += GestionPermisoBD(23, "2310401", "Maestros", "IMaestros", "Ppal", -1, "Informes de Maestros", "231040", 1, 0);
@@ -1699,18 +1701,18 @@ namespace HGIDataMigraciones
 				// script += ConstruirInsert(23, "23104017", "Contacto Tercero", "IContactoTercero", "Ppal", 3, "Contacto Tercero", "2310401", 1, 0)
 
 				// Informes de Movimientos
-				script += GestionPermisoBD(23, "231041", "Informes Movimiento", "IGMovimiento", "Ppal", -1, "", "23104", 0, 0, "icon-primitive-dot");
-				script += GestionPermisoBD(23, "2310411", "Documentos", "IDocumentos", "Ppal", -1, "Informes de Documentos", "231041", 1, 0, "icon-file-presentation", "InformesDeDocumentos");
-				script += GestionPermisoBD(23, "23104111", "Documentos", "IDocumentos", "Ppal", -1, "Documentos", "2310411", 1, 0, "icon-primitive-dot");
+				//script += GestionPermisoBD(23, "231041", "Informes Movimiento", "IGMovimiento", "Ppal", -1, "", "23104", 0, 0, "icon-primitive-dot");
+				//script += GestionPermisoBD(23, "2310411", "Documentos", "IDocumentos", "Ppal", -1, "Informes de Documentos", "231041", 1, 0, "icon-file-presentation", "InformesDeDocumentos");
+				//script += GestionPermisoBD(23, "23104111", "Documentos", "IDocumentos", "Ppal", -1, "Documentos", "2310411", 1, 0, "icon-primitive-dot");
 				// script += ConstruirInsert(23, "23104112", "DocumentosT", "IDocumentosT", "Ppal", 1, "DocumentosT", "2310411", 1, 0)
-				script += GestionPermisoBD(23, "23104113", "Detalle", "IDetalle", "Ppal", -1, "Detalle", "2310411", 1, 0, "icon-primitive-dot");
+				//script += GestionPermisoBD(23, "23104113", "Detalle", "IDetalle", "Ppal", -1, "Detalle", "2310411", 1, 0, "icon-primitive-dot");
 				// script += ConstruirInsert(23, "23104114", "DetalleT", "IDetalleT", "Ppal", 1, "DetalleT", "2310411", 1, 0)
 				// script += ConstruirInsert(23, "23104115", "Comparativo", "IComparativo", "Ppal", 1, "Comparativo", "2310411", 1, 0)
 				// script += ConstruirInsert(23, "23104116", "Consecutivos", "IConsecutivos", "Ppal", 1, "Consecutivos", "2310411", 1, 0)
-				script += GestionPermisoBD(23, "23104117", "Comprobante Informe Diario", "IComprobanteDiario", "Ppal", 1, "Comprobante Informe Diario", "2310411", 1, 0, "icon-primitive-dot");
+				//script += GestionPermisoBD(23, "23104117", "Comprobante Informe Diario", "IComprobanteDiario", "Ppal", 1, "Comprobante Informe Diario", "2310411", 1, 0, "icon-primitive-dot");
 				// script += ConstruirInsert(23, "23104118", "Comprobante Informe Diario-T", "IComprobanteDiario-T", "Ppal", 1, "Comprobante Informe Diario", "2310411", 1, 0)
 				// script += ConstruirInsert(23, "23104119", "Cuadre", "ICuadre", "Ppal", 1, "Cuadre", "2310411", 1, 0)
-				script += GestionPermisoBD(23, "231041191", "Documentos-Pago", "IDocumentos-Pago", "Ppal", 1, "Documentos-Pago", "2310411", 1, 0, "icon-primitive-dot");
+				//script += GestionPermisoBD(23, "231041191", "Documentos-Pago", "IDocumentos-Pago", "Ppal", 1, "Documentos-Pago", "2310411", 1, 0, "icon-primitive-dot");
 				// script += ConstruirInsert(23, "231041192", "Documentos-Detalle", "IDocumentos-Detalle", "Ppal", 1, "Documentos-Detalle", "2310411", 1, 0)
 				// script += ConstruirInsert(23, "231041193", "Horas", "IHoras", "Ppal", 1, "Documentos Por Hora", "2310411", 1, 0)
 				// script += ConstruirInsert(23, "231041194", "Cierre Diario", "ICierreDiario", "Ppal", 1, "Cierre Diario", "2310411", 1, 0)
@@ -1718,45 +1720,45 @@ namespace HGIDataMigraciones
 				// script += ConstruirInsert(23, "231041196", "Admon Turno", "IAdmonTurno", "Ppal", 1, "Administracion de Turnos", "2310411", 1, 0)
 				// script += ConstruirInsert(23, "231041197", "Puntos Colombia", "IDocumentos", "Ppal", 1, "Puntos Colombia", "2310411", 1, 0)
 				// script += ConstruirInsert(23, "231041198", "Factura Electronica", "IDocumentos", "Ppal", 1, "Factura Electronica", "2310411", 1, 0)
-				script += GestionPermisoBD(23, "2310412", "Cartera", "ICartera", "Ppal", 1, "Informes de Cartera", "231041", 1, 0, "fas fa-file-invoice-dollar", "InformesCartera");
-				script += GestionPermisoBD(23, "23104121", "Cartera x Edades", "ICarteraxEdades", "Ppal", 1, "Cartera x Edades", "2310412", 1, 0, "icon-primitive-dot");
+				//script += GestionPermisoBD(23, "2310412", "Cartera", "ICartera", "Ppal", 1, "Informes de Cartera", "231041", 1, 0, "fas fa-file-invoice-dollar", "InformesCartera");
+				//script += GestionPermisoBD(23, "23104121", "Cartera x Edades", "ICarteraxEdades", "Ppal", 1, "Cartera x Edades", "2310412", 1, 0, "icon-primitive-dot");
 				// script += ConstruirInsert(23, "23104122", "Cartera x Tipo", "ICarteraxTipo", "Ppal", 1, "Cartera x Tipo", "2310412", 1, 0)
 				// script += ConstruirInsert(23, "23104123", "Extracto", "IExtracto", "Ppal", 1, "Extracto", "2310412", 1, 0)
-				script += GestionPermisoBD(23, "23104124", "Pagos", "IPagos", "Ppal", 1, "Pagos", "2310412", 1, 0, "icon-primitive-dot");
-				script += GestionPermisoBD(23, "23104125", "PagosDet", "IPagosDet", "Ppal", 1, "PagosDet", "2310412", 1, 0, "icon-primitive-dot");
+				//script += GestionPermisoBD(23, "23104124", "Pagos", "IPagos", "Ppal", 1, "Pagos", "2310412", 1, 0, "icon-primitive-dot");
+				//script += GestionPermisoBD(23, "23104125", "PagosDet", "IPagosDet", "Ppal", 1, "PagosDet", "2310412", 1, 0, "icon-primitive-dot");
 				// script += ConstruirInsert(23, "23104126", "Pagos Combinados", "IPagosCombinados", "Ppal", 1, "Pagos Combinados", "2310412", 1, 0)
 				// script += ConstruirInsert(23, "23104127", "Movimiento", "IMovimiento", "Ppal", 1, "Movimiento", "2310412", 1, 0)
 				// script += ConstruirInsert(23, "23104128", "Acta Reembolso", "IActaReembolso", "Ppal", 1, "Acta Reembolso", "2310412", 1, 0)
 				// script += ConstruirInsert(23, "23104129", "Pago Documento", "IPagoDocumento", "Ppal", 1, "Pago Documento", "2310412", 1, 0)
 
 				// Informes Inventarios
-				script += GestionPermisoBD(23, "2310413", "Inventarios", "IInventarios", "Ppal", 1, "Informes de Inventarios", "231041", 1, 0, "icon-clipboard5", "InformesInventario");
-				script += GestionPermisoBD(23, "23104131", "Kardex", "IKardex", "Ppal", 1, "Kardex", "2310413", 1, 0, "icon-primitive-dot");
-				script += GestionPermisoBD(23, "23104132", "Saldos", "ISaldos", "Ppal", 1, "Saldos", "2310413", 1, 0, "icon-primitive-dot");
+				//script += GestionPermisoBD(23, "2310413", "Inventarios", "IInventarios", "Ppal", 1, "Informes de Inventarios", "231041", 1, 0, "icon-clipboard5", "InformesInventario");
+				//script += GestionPermisoBD(23, "23104131", "Kardex", "IKardex", "Ppal", 1, "Kardex", "2310413", 1, 0, "icon-primitive-dot");
+				//script += GestionPermisoBD(23, "23104132", "Saldos", "ISaldos", "Ppal", 1, "Saldos", "2310413", 1, 0, "icon-primitive-dot");
 				// script += ConstruirInsert(23, "23104133", "Máximos y Mínimos", "IMaximosyMinimos", "Ppal", 2, "Máximos y Mínimos", "2310413", 1, 0)
-				script += GestionPermisoBD(23, "23104134", "Diferencias en Físico", "IDiferenciasenFisico", "Ppal", 1, "Diferencias en Físico", "2310413", 1, 0, "icon-primitive-dot");
+				//script += GestionPermisoBD(23, "23104134", "Diferencias en Físico", "IDiferenciasenFisico", "Ppal", 1, "Diferencias en Físico", "2310413", 1, 0, "icon-primitive-dot");
 				// script += ConstruirInsert(23, "23104135", "Rotación de Inventarios", "IRotaciondeInventarios", "Ppal", 1, "Rotación de Inventarios", "2310413", 1, 0)
 				// script += ConstruirInsert(23, "23104136", "Productos Sin Movimiento", "IProductosSinMovimiento", "Ppal", 1, "Productos Sin Movimiento", "2310413", 1, 0)
 				// script += ConstruirInsert(23, "23104137", "Ensamble", "IEnsamble", "Ppal", 2, "Ensamble", "2310413", 1, 0)
 				// script += ConstruirInsert(23, "23104138", "Saldos Vs Pedidos", "ISaldosVsPedidos", "Ppal", 1, "Saldos Vs Pedidos", "2310413", 1, 0)
 				// script += ConstruirInsert(23, "23104139", "Movimiento", "IMovimiento", "Ppal", 1, "Movimiento de Productos", "2310413", 1, 0)
 				// script += ConstruirInsert(23, "231041391", "Ultimo Costo", "IUltimoCosto", "Ppal", 1, "Ultimo Costo", "2310413", 1, 0)
-				script += GestionPermisoBD(23, "2310414", "Pedidos", "IPedidos", "Ppal", 1, "Informes de Pedidos", "231041", 1, 0, "fas fa-file-signature", "InformesPedidos");
-				script += GestionPermisoBD(23, "23104141", "Pendientes", "IPendientes", "Ppal", 1, "Pendientes", "2310414", 1, 0, "icon-primitive-dot");
-				script += GestionPermisoBD(23, "2310415", "Tesoreria", "ITesoreria", "Ppal", 1, "Informes de Tesorería", "231041", 1, 0, "icon-coins", "InformesTesoreria");
-				script += GestionPermisoBD(23, "23104151", "Bancos", "IBancos", "Ppal", 1, "Bancos", "2310415", 1, 0, "icon-primitive-dot");
-				script += GestionPermisoBD(23, "23104152", "Pagos Banco", "IPagosBanco", "Ppal", 1, "Pagos Banco", "2310415", 1, 0, "icon-primitive-dot");
+				//script += GestionPermisoBD(23, "2310414", "Pedidos", "IPedidos", "Ppal", 1, "Informes de Pedidos", "231041", 1, 0, "fas fa-file-signature", "InformesPedidos");
+				//script += GestionPermisoBD(23, "23104141", "Pendientes", "IPendientes", "Ppal", 1, "Pendientes", "2310414", 1, 0, "icon-primitive-dot");
+				//script += GestionPermisoBD(23, "2310415", "Tesoreria", "ITesoreria", "Ppal", 1, "Informes de Tesorería", "231041", 1, 0, "icon-coins", "InformesTesoreria");
+				//script += GestionPermisoBD(23, "23104151", "Bancos", "IBancos", "Ppal", 1, "Bancos", "2310415", 1, 0, "icon-primitive-dot");
+				//script += GestionPermisoBD(23, "23104152", "Pagos Banco", "IPagosBanco", "Ppal", 1, "Pagos Banco", "2310415", 1, 0, "icon-primitive-dot");
 				// script += ConstruirInsert(23, "2310416", "Produccion", "IProduccion", "Ppal", 3, "Informes de Producción", "231041", 1, 0)
 				// script += ConstruirInsert(23, "23104161", "Explosion de Materiales", "IExplosionMateriales", "Ppal", 3, "Explosión de Materiales", "2310416", 1, 0)
 
 				// Informes de Gestion
-				script += GestionPermisoBD(23, "231042", "Informes Gestión", "IGGestion", "Ppal", 1, "Informes de Gestión", "23104", 0, 0, "icon-primitive-dot");
+				//script += GestionPermisoBD(23, "231042", "Informes Gestión", "IGGestion", "Ppal", 1, "Informes de Gestión", "23104", 0, 0, "icon-primitive-dot");
 				//script += GestionPermisoBD(23, "2310421", "Comisiones", "IComisiones", "Ppal", 2, "Comisiones", "231042", 1, 0);
 				//script += GestionPermisoBD(23, "23104211", "Comisiones", "IComisiones", "Ppal", 2, "Comisiones", "2310421", 1, 0);
 				//script += GestionPermisoBD(23, "23104212", "Comisiones FP", "IComisiones", "Ppal", 2, "Comisiones Forma de Pago", "2310421", 1, 0);
 				//script += GestionPermisoBD(23, "23104213", "Recaudo", "IComisiones", "Ppal", 2, "Comisiones por Recaudo", "2310421", 1, 0);
-				script += GestionPermisoBD(23, "2310422", "Costos", "ICostos", "Ppal", 1, "Informes de Costos", "231042", 1, 0, "icon-coin-dollar", "InformesCostos");
-				script += GestionPermisoBD(23, "23104221", "Utilidad Operativa", "IUtilidadOperativa", "Ppal", 1, "Utilidad Operativa", "2310422", 1, 0, "icon-primitive-dot");
+				//script += GestionPermisoBD(23, "2310422", "Costos", "ICostos", "Ppal", 1, "Informes de Costos", "231042", 1, 0, "icon-coin-dollar", "InformesCostos");
+				//script += GestionPermisoBD(23, "23104221", "Utilidad Operativa", "IUtilidadOperativa", "Ppal", 1, "Utilidad Operativa", "2310422", 1, 0, "icon-primitive-dot");
 				//script += GestionPermisoBD(23, "2310423", "Informe Presupuestos", "IPresupuesto", "Ppal", 3, "Informe Presupuestos", "231042", 1, 0);
 
 				// Informes de crm
@@ -1921,18 +1923,24 @@ namespace HGIDataMigraciones
 				script += GestionPermisoBD(23, "2350016", "Producción", "Reportes", "Ppal", -1, "", "235001", 0, 0, "icon-primitive-dot", "ADRProduccion");
 
 				script += GestionPermisoBD(23, "235002", "Gestión", "Reportes", "Ppal", -1, "", "23500", 0, 0, "icon-primitive-dot");
-				script += GestionPermisoBD(23, "2350021", "Comisiones", "Reportes", "Ppal", -1, "", "235002", 0, 0, "icon-primitive-dot", "ADRComisiones");
+				//script += GestionPermisoBD(23, "2350021", "Comisiones", "Reportes", "Ppal", -1, "", "235002", 0, 0, "icon-primitive-dot", "ADRComisiones");
 				script += GestionPermisoBD(23, "2350022", "Costos", "Reportes", "Ppal", -1, "", "235002", 0, 0, "icon-coins", "ADRCostos");
-				script += GestionPermisoBD(23, "2350023", "Presupuesto", "Reportes", "Ppal", -1, "", "235002", 0, 0, "icon-coins", "ADRPresupuesto");
+				//script += GestionPermisoBD(23, "2350023", "Presupuesto", "Reportes", "Ppal", -1, "", "235002", 0, 0, "icon-coins", "ADRPresupuesto");
 
-				script += GestionPermisoBD(23, "235003", "Generales", "Reportes", "Ppal", -1, "", "23500", 0, 0, "icon-primitive-dot");
-				script += GestionPermisoBD(23, "2350031", "Generales", "Reportes", "Ppal", -1, "", "235003", 0, 0, "icon-primitive-dot", "ADRGenerales");
+				//script += GestionPermisoBD(23, "235003", "Generales", "Reportes", "Ppal", -1, "", "23500", 0, 0, "icon-primitive-dot");
+				//script += GestionPermisoBD(23, "2350031", "Generales", "Reportes", "Ppal", -1, "", "235003", 0, 0, "icon-primitive-dot", "ADRGenerales");
 
-				script += GestionPermisoBD(23, "235004", "Formatos", "Reportes", "Ppal", -1, "", "23500", 0, 0, "icon-primitive-dot");
-				script += GestionPermisoBD(23, "2350041", "Formatos", "Reportes", "Ppal", -1, "", "235004", 0, 0, "icon-primitive-dot", "ADRFormatos");
+				//script += GestionPermisoBD(23, "235004", "Formatos", "Reportes", "Ppal", -1, "", "23500", 0, 0, "icon-primitive-dot");
+				//script += GestionPermisoBD(23, "2350041", "Formatos", "Reportes", "Ppal", -1, "", "235004", 0, 0, "icon-primitive-dot", "ADRFormatos");
 
-				script += GestionPermisoBD(23, "235005", "Seguridad", "Reportes", "Ppal", -1, "", "23500", 0, 0, "icon-primitive-dot");
+				script += GestionPermisoBD(23, "235005", "Sistema", "Reportes", "Ppal", -1, "", "23500", 0, 0, "icon-primitive-dot");
 				script += GestionPermisoBD(23, "2350051", "Seguridad", "Reportes", "Ppal", -1, "", "235005", 0, 0, "icon-hammer-wrench", "ADRSeguridad");
+
+				if (auth.empresa_identificacion.Equals("8890"))
+				{
+					script += GestionPermisoBD(23, "23500311", "Administracion HGI", "Reportes", "Ppal", 1, "", "23500", 0, 0, "icon-primitive-dot");
+					script += GestionPermisoBD(23, "235003112", "Maestro de Reportes", "Reportes", "Ppal", 1, "", "23500311", 0, 0, "icon-primitive-dot", "ReportesConsulta");
+				}
 
 				return script;
 			}
@@ -1961,7 +1969,7 @@ namespace HGIDataMigraciones
 
 				string script = "";
 
-				script += GestionPermisoBD(0, "0", "Opciones", "Opciones", "Ppal", -1, "", "0", 0, 1);
+				script += GestionPermisoBD(0, "0", "Opciones", "Opciones", "Ppal", -1, "Ppal", "0", 0, 1, "icon-primitive-dot");
 				script += GestionPermisoBD(24, "24", "Contabilidad", "HgiNetContable", "Ppal", -1, "", "0", 0, 1, "icon-primitive-dot");
 				script += GestionPermisoBD(24, "24201", "Maestros", "Maestros", "Ppal", -1, "", "24", 0, 1, "icon-primitive-dot");
 
@@ -2036,18 +2044,19 @@ namespace HGIDataMigraciones
 				// Opciones.IdImagen = 1
 				// 'CrearOpcion(Opciones)
 
+				/*INFORMES NO DISPOINIBLES EN WEB - SE REEMPLAZA POR REPORTES*/
 				// INFORMES
-				script += GestionPermisoBD(24, "24204", "Informes", "Informes", "Ppal", -1, "Informes", "24", 0, 0, "icon-primitive-dot");
+				//script += GestionPermisoBD(24, "24204", "Informes", "Informes", "Ppal", -1, "Informes", "24", 0, 0, "icon-primitive-dot");
 
 				// Informes de Maestros
-				script += GestionPermisoBD(24, "242041", "Generales", "IGGenerales", "Ppal", -1, "", "24204", 0, 0, "icon-primitive-dot");
-				//script += GestionPermisoBD(24, "2420411", "Maestros", "IMaestros", "Ppal", -1, "Informes Maestros", "242041", 1, 0);
-				//script += GestionPermisoBD(24, "24204111", "Terceros", "ITerceros", "Ppal", -1, "Terceros", "2420411", 1, 0);
-				//script += GestionPermisoBD(24, "24204112", "Plan Contable", "IPlanContable", "Ppal", -1, "Plan Contable", "2420411", 1, 0);
+				// script += GestionPermisoBD(24, "242041", "Generales", "IGGenerales", "Ppal", -1, "", "24204", 0, 0, "icon-primitive-dot");
+				// script += GestionPermisoBD(24, "2420411", "Maestros", "IMaestros", "Ppal", -1, "Informes Maestros", "242041", 1, 0);
+				// script += GestionPermisoBD(24, "24204111", "Terceros", "ITerceros", "Ppal", -1, "Terceros", "2420411", 1, 0);
+				// script += GestionPermisoBD(24, "24204112", "Plan Contable", "IPlanContable", "Ppal", -1, "Plan Contable", "2420411", 1, 0);
 				// script += ConstruirInsert(24, "24204113", "Activos Fijos", "IActivosFijos", "Ppal", 1, "Maestro de Activos Fijos", "2420411", 1, 0)
-				script += GestionPermisoBD(24, "2420412", "Informes Contables", "IContables", "Ppal", -1, "Informes Contables", "242041", 1, 0, "icon-file-presentation", "InformesContables");
-				script += GestionPermisoBD(24, "24204121", "Balance de Prueba", "IBalancedePrueba", "Ppal", -1, "Balance de Prueba", "2420412", 1, 0, "icon-primitive-dot");
-				script += GestionPermisoBD(24, "24204122", "Auxiliar", "IAuxiliar", "Ppal", -1, "Auxiliar", "2420412", 1, 0, "icon-primitive-dot");
+				// script += GestionPermisoBD(24, "2420412", "Informes Contables", "IContables", "Ppal", -1, "Informes Contables", "242041", 1, 0, "icon-file-presentation", "InformesContables");
+				// script += GestionPermisoBD(24, "24204121", "Balance de Prueba", "IBalancedePrueba", "Ppal", -1, "Balance de Prueba", "2420412", 1, 0, "icon-primitive-dot");
+				// script += GestionPermisoBD(24, "24204122", "Auxiliar", "IAuxiliar", "Ppal", -1, "Auxiliar", "2420412", 1, 0, "icon-primitive-dot");
 				// script += ConstruirInsert(24, "24204123", "Comprobante Diario", "IComprobanteDiario", "Ppal", 1, "Comprobante Diario", "2420412", 1, 0)
 				// script += ConstruirInsert(24, "24204124", "Inventario y Balance", "IInventarioyBalance", "Ppal", 1, "Inventario y Balance", "2420412", 1, 0)
 				// script += ConstruirInsert(24, "24204125", "Libro Mayor", "ILibroMayor", "Ppal", 1, "Libro Mayor", "2420412", 1, 0)
@@ -2063,8 +2072,8 @@ namespace HGIDataMigraciones
 				// script += ConstruirInsert(24, "24204135", "Consecutivos", "IConsecutivos", "Ppal", 1, "Consecutivos", "2420413", 1, 0)
 				// script += ConstruirInsert(24, "24204136", "Hojas Registrados", "IHojasRegistrados", "Ppal", 1, "Hojas Registrados", "2420413", 1, 0)
 				// script += ConstruirInsert(24, "24204137", "Saldos por Edades", "ISaldosXEdades", "Ppal", 1, "Informe de Saldos X edades", "2420413", 1, 0)
-				script += GestionPermisoBD(24, "2420414", "Informes Tributarios", "ITributarios", "Ppal", -1, "Informes Tributarios", "242041", 1, 0, "icon-stats-growth", "InformesTributarios");
-				script += GestionPermisoBD(24, "24204141", "Bases", "IBases", "Ppal", -1, "IBases", "2420414", 1, 0, "icon-primitive-dot");
+				// script += GestionPermisoBD(24, "2420414", "Informes Tributarios", "ITributarios", "Ppal", -1, "Informes Tributarios", "242041", 1, 0, "icon-stats-growth", "InformesTributarios");
+				// script += GestionPermisoBD(24, "24204141", "Bases", "IBases", "Ppal", -1, "IBases", "2420414", 1, 0, "icon-primitive-dot");
 				// script += ConstruirInsert(24, "24204142", "Certificado de RF a titulo de Renta", "ICertificadodeRFatitulodeRenta", "Ppal", 1, "Certificado de Retención en la Fuente a titulo de Renta", "2420414", 1, 0)
 				// script += ConstruirInsert(24, "24204143", "Certificado de RF a titulo de impuesto a las ventas", "ICertificadodeRFatitulodeimpuestoalasventas", "Ppal", 1, "Certificado de Retención en la fuenta a titulo de impuesto a las ventas", "2420414", 1, 0)
 				// script += ConstruirInsert(24, "24204144", "Certificado de Retención de ICA", "ICertificadodeRetencióndeICA", "Ppal", 1, "Certificado de Retención de ICA", "2420414", 1, 0)
@@ -2175,7 +2184,7 @@ namespace HGIDataMigraciones
 
 				string script = "";
 
-				script += GestionPermisoBD(0, "0", "Opciones", "Opciones", "Ppal", -1, "", "0", 0, 1);
+				script += GestionPermisoBD(0, "0", "Opciones", "Opciones", "Ppal", -1, "Ppal", "0", 0, 1, "icon-primitive-dot");
 				script += GestionPermisoBD(25, "25", "Nómina", "HgiNetNomina", "Ppal", -1, "", "0", 0, 1, "icon-primitive-dot");
 				script += GestionPermisoBD(25, "25301", "Maestros", "Maestros", "Ppal", -1, "", "25", 0, 1, "icon-primitive-dot");
 
@@ -2187,7 +2196,7 @@ namespace HGIDataMigraciones
 				// script += GestionPermisoBD(25, "2530114", "Cargos", "ACargos", "Ppal", 1, "Maestro de Cargos", "253011", 1, 1, "icon-briefcase", "Cargos");
 				// script += ConstruirInsert(25, "2530115", "Instituciones", "AInstituciones", "Ppal", 1, "Maestro de Instituciones", "253011", 1, 1)
 				// script += ConstruirInsert(25, "2530116", "Títulos", "ATitulos", "Ppal", 1, "Maestro de Títulos", "253011", 1, 1)
-				script += GestionPermisoBD(25, "2530117", "Turnos", "ATurnos", "Ppal", 1, "Maestro de Turnos de Labor", "253011", 1, 1, "icon-alarm", "Turnos");
+				script += GestionPermisoBD(25, "2530117", "Turnos", "ATurnos", "Ppal", -1, "Maestro de Turnos de Labor", "253011", 1, 1, "icon-alarm", "Turnos");
 				script += GestionPermisoBD(25, "2530118", "Empleados", "AEmpleados", "Ppal", -1, "Maestro de Empleados", "253011", 1, 1, "icon-user", "Empleados");
 				// script += ConstruirInsert(25, "2530119", "Evaluación", "AEvaluacion", "Ppal", 3, "Maestro de Evaluación", "253011", 1, 1)
 				// script += ConstruirInsert(25, "25301191", "Diagnosticos", "ADiagnostico", "Ppal", 3, "Maestro de Diagnósticos", "253011", 1, 1)
@@ -2264,10 +2273,10 @@ namespace HGIDataMigraciones
 				// script += ConstruirInsert(25, "253036", "Cesantias Anticipadas", "PCesantiasAnt", "Ppal", 1, "Liquidación de Cesantias Anticipadas", "25303", 1, 0)
 				// script += ConstruirInsert(25, "253037", "Saldos Contables", "PSaldoContable", "Ppal", 3, "Proceso de Saldos Contables", "25303", 1, 0)
 				// script += ConstruirInsert(25, "253038", "Liquidación Definitiva Masiva", "PLiqDefinitivaMasiva", "Ppal", 1, "Liquidación Definitiva Masiva", "25303", 1, 0)
-				// 
+
+				/*INFORMES NO DISPOINIBLES EN WEB - SE REEMPLAZA POR REPORTES*/
 				// INFORMES
-				// 
-				script += GestionPermisoBD(25, "25304", "Informes", "Informes", "Ppal", -1, "Informes", "25", 0, 0, "icon-primitive-dot");
+				//script += GestionPermisoBD(25, "25304", "Informes", "Informes", "Ppal", -1, "Informes", "25", 0, 0, "icon-primitive-dot");
 
 				// Informes de Maestros
 				// script += ConstruirInsert(25, "253041", "Informes Maestros", "IGMaestros", "Ppal", 1, "", "25304", 0, 0)
@@ -2277,17 +2286,17 @@ namespace HGIDataMigraciones
 				// script += ConstruirInsert(25, "25304113", "Dotación", "IDotacion", "Ppal", 3, "Dotación", "2530411", 1, 0)
 
 				// Informes Nómina
-				script += GestionPermisoBD(25, "253042", "Informes Nómina", "IGNomina", "Ppal", -1, "", "25304", 0, 0, "icon-primitive-dot");
-				script += GestionPermisoBD(25, "2530421", "Liquidación", "INomina", "Ppal", -1, "Informes de Liquidación de Nómina", "253042", 3, 0, "icon-file-presentation", "InformesNomina");
+				//script += GestionPermisoBD(25, "253042", "Informes Nómina", "IGNomina", "Ppal", -1, "", "25304", 0, 0, "icon-primitive-dot");
+				//script += GestionPermisoBD(25, "2530421", "Liquidación", "INomina", "Ppal", -1, "Informes de Liquidación de Nómina", "253042", 3, 0, "icon-file-presentation", "InformesNomina");
 				// script += ConstruirInsert(25, "25304211", "Relacion de Pagos", "IRelaciondePagos", "Ppal", 1, "Relacion de Pagos", "2530421", 1, 0)
 				// script += ConstruirInsert(25, "25304212", "Novedades", "INovedades", "Ppal", 1, "Novedades", "2530421", 1, 0)
-				script += GestionPermisoBD(25, "25304213", "Prenómina", "IPrenomina", "Ppal", -1, "Prenómina", "2530421", 1, 0, "icon-primitive-dot");
+				//script += GestionPermisoBD(25, "25304213", "Prenómina", "IPrenomina", "Ppal", -1, "Prenómina", "2530421", 1, 0, "icon-primitive-dot");
 				// script += ConstruirInsert(25, "25304214", "Saldos", "ISaldos", "Ppal", 1, "Saldos", "2530421", 1, 0)
-				script += GestionPermisoBD(25, "25304215", "Liquidación", "ILiquidacion", "Ppal", -1, "Liquidación", "2530421", 1, 0, "icon-primitive-dot");
+				//script += GestionPermisoBD(25, "25304215", "Liquidación", "ILiquidacion", "Ppal", -1, "Liquidación", "2530421", 1, 0, "icon-primitive-dot");
 				// script += ConstruirInsert(25, "25304216", "Ausentismo", "IAusentismo", "Ppal", 1, "Ausentismo", "2530421", 1, 0)
 				// script += ConstruirInsert(25, "25304217", "Novedades Turno", "INovedadesTurno", "Ppal", 1, "Novedades Turno", "2530421", 1, 0)
 				// script += ConstruirInsert(25, "25304218", "Empleados Turno", "IEmpleadosTurno", "Ppal", 1, "Empleados Turno", "2530421", 1, 0)
-				script += GestionPermisoBD(25, "2530422", "Planilla Pago", "IPlanilla", "Ppal", -1, "Planilla de Pago de Nómina", "253042", 3, 0, "icon-coins", "PlanillaPago");
+				//script += GestionPermisoBD(25, "2530422", "Planilla Pago", "IPlanilla", "Ppal", -1, "Planilla de Pago de Nómina", "253042", 3, 0, "icon-coins", "PlanillaPago");
 
 				// Informes Prestaciones Sociales
 				// script += ConstruirInsert(25, "253043", "Informes Prestaciones sociales", "IGPrestaciones", "Ppal", 1, "", "25304", 0, 0)
@@ -2441,7 +2450,7 @@ namespace HGIDataMigraciones
 				//script += ConstruirInsert(26, "0", "Opciones", "Opciones", "Ppal", 1, "", "0", 0, 1);
 
 				//HGI Pos
-				script += GestionPermisoBD(0, "0", "Opciones", "Opciones", "Ppal", 1, "", "0", 0, 1);
+				script += GestionPermisoBD(0, "0", "Opciones", "Opciones", "Ppal", 1, "Ppal", "0", 0, 1, "icon-primitive-dot");
 				script += GestionPermisoBD(26, "26", "Pos", "HgiNetPos", "Ppal", 1, "", "0", 0, 1, "icon-primitive-dot");
 				script += GestionPermisoBD(26, "26401", "Maestros", "Maestros", "Ppal", 1, "", "26", 0, 1, "icon-primitive-dot");
 
@@ -2654,7 +2663,7 @@ namespace HGIDataMigraciones
 
 				string script = "";
 
-				script += GestionPermisoBD(0, "0", "Opciones", "Opciones", "Ppal", 3, "", "0", 0, 1);
+				script += GestionPermisoBD(0, "0", "Opciones", "Opciones", "Ppal", 3, "Ppal", "0", 0, 1, "icon-primitive-dot");
 				script += GestionPermisoBD(27, "27", "CRM", "HgiCrm", "Ppal", 3, "", "0", 0, 1, "icon-primitive-dot");
 				script += GestionPermisoBD(27, "27101", "Maestros", "Crm", "Ppal", 3, "", "27", 0, 1, "icon-primitive-dot");
 
@@ -2781,15 +2790,17 @@ namespace HGIDataMigraciones
 
 
 				//Reportes
-				script += GestionPermisoBD(27, "27500", "Reportes", "Reportes", "Ppal", 1, "", "27", 0, 0, "icon-primitive-dot");
+				script += GestionPermisoBD(27, "27500", "Reportes", "Reportes", "Ppal", 3, "", "27", 0, 0, "icon-primitive-dot");
 
-				script += GestionPermisoBD(27, "275000", "Maestros", "Reportes", "Ppal", 1, "", "27500", 0, 0, "icon-primitive-dot");
-				script += GestionPermisoBD(27, "2750001", "Maestros", "Reportes", "Ppal", 1, "", "275000", 0, 0, "icon-primitive-dot", "CRMRMaestros");
+				script += GestionPermisoBD(27, "275000", "Maestros", "Reportes", "Ppal", 3, "", "27500", 0, 0, "icon-primitive-dot");
+				script += GestionPermisoBD(27, "2750001", "Maestros", "Reportes", "Ppal", 3, "", "275000", 0, 0, "icon-primitive-dot", "CRMRMaestros");
 
-				script += GestionPermisoBD(27, "275001", "Gestion", "Gestion", "Ppal", 1, "", "27500", 0, 0, "icon-primitive-dot");
-				script += GestionPermisoBD(27, "2750011", "Servicios", "Servicios", "Ppal", 1, "", "275001", 0, 0, "icon-primitive-dot", "CRMRServicios");
-				script += GestionPermisoBD(27, "2750012", "Gestión Comercial", "GestionComercial", "Ppal", 1, "", "275001", 0, 0, "icon-primitive-dot", "CRMRGestionComercial");
+				script += GestionPermisoBD(27, "275001", "Gestion", "Gestion", "Ppal", 3, "", "27500", 0, 0, "icon-primitive-dot");
+				script += GestionPermisoBD(27, "2750011", "Servicios", "Servicios", "Ppal", 3, "", "275001", 0, 0, "icon-primitive-dot", "CRMRServicios");
+				script += GestionPermisoBD(27, "2750012", "Gestión Comercial", "GestionComercial", "Ppal", 3, "", "275001", 0, 0, "icon-primitive-dot", "CRMRGestionComercial");
 
+				script += GestionPermisoBD(27, "275002", "Sistema", "Reportes", "Ppal", 3, "", "27500", 0, 0, "icon-primitive-dot");
+				script += GestionPermisoBD(27, "2750021", "Seguridad", "Reportes", "Ppal", 3, "", "275002", 0, 0, "icon-hammer-wrench", "CRMRSeguridad");
 
 				//Gestión Correos
 				//script += GestionPermisoBD(27, "271015", "Gestión Correos", "GGestionCorreos", "Ppal", 3, "Gestión Correos", "27101", 0, 0);
@@ -2832,7 +2843,7 @@ namespace HGIDataMigraciones
 				catch (Exception) { seguridad_campos = 0; }
 				string script = "";
 
-				script += GestionPermisoBD(0, "0", "Opciones", "Opciones", "Ppal", 3, "", "0", 0, 1);
+				script += GestionPermisoBD(0, "0", "Opciones", "Opciones", "Ppal", 3, "Ppal", "0", 0, 1, "icon-primitive-dot");
 				script += GestionPermisoBD(28, "28", "WMS", "HgiNetWms", "Ppal", 3, "", "0", 0, 1, "icon-truck");
 
 
@@ -2910,6 +2921,9 @@ namespace HGIDataMigraciones
 				script += GestionPermisoBD(28, "285002", "Movimientos", "Reportes", "Ppal", 3, "", "28500", 0, 1, "icon-primitive-dot");
 				script += GestionPermisoBD(28, "2850021", "Pedidos", "Reportes", "Ppal", 3, "", "285002", 0, 1, "icon-primitive-dot", "WMSRPedidos");
 
+				script += GestionPermisoBD(28, "285003", "Sistema", "Reportes", "Ppal", 3, "", "28500", 0, 0, "icon-primitive-dot");
+				script += GestionPermisoBD(28, "2850031", "Seguridad", "Reportes", "Ppal", 3, "", "285003", 0, 0, "icon-hammer-wrench", "WMSRSeguridad");
+
 				return script;
 			}
 			catch (Exception exception)
@@ -2955,6 +2969,9 @@ namespace HGIDataMigraciones
 					script += GestionPermisoBD(1, "1011505", "Ultima Entrada", "Ultima Entrada", "Ultima Entrada", 1, "Ultima Entrada", "10115", 2, 0)
 						+ ProcesosGenerales.PermisosXPerfil(1, "1011505") + ProcesosGenerales.PermisosXUsuario(1, "1011505");
 
+					script += GestionPermisoBD(1, "1011506", "Movimiento", "Movimiento", "Ppal", 1, "Movimiento", "10115", 2, 0)
+						+ ProcesosGenerales.PermisosXPerfil(1, "1011506") + ProcesosGenerales.PermisosXUsuario(1, "1011506");
+
 					//GRUPO DE TERCEROS
 					script += GestionPermisoBD(1, "1012201", "CupoCredito", "CupoCredito", "CupoCredito", 1, "CupoCredito", "10122", 2, 0)
 						+ ProcesosGenerales.PermisosXPerfil(1, "1012201") + ProcesosGenerales.PermisosXUsuario(1, "1012201");
@@ -2970,6 +2987,9 @@ namespace HGIDataMigraciones
 
 					script += GestionPermisoBD(1, "1012205", "Tipo Tercero", "Tipo Tercero", "Tipo Tercero", 3, "Tipo Tercero", "10122", 2, 0)
 						+ ProcesosGenerales.PermisosXPerfil(1, "1012205") + ProcesosGenerales.PermisosXUsuario(1, "1012205");
+
+					script += GestionPermisoBD(1, "1012207", "Movimiento", "Movimiento", "Ppal", 1, "Movimiento", "10122", 1, 0)
+						+ ProcesosGenerales.PermisosXPerfil(1, "1012207") + ProcesosGenerales.PermisosXUsuario(1, "1012207");
 				}
 				else
 				{
@@ -2979,6 +2999,7 @@ namespace HGIDataMigraciones
 					script += EliminarPermisoBD(1, "1011503");
 					script += EliminarPermisoBD(1, "1011504");
 					script += EliminarPermisoBD(1, "1011505");
+					script += EliminarPermisoBD(1, "1011506");
 
 					//GRUPO DE TERCEROS
 					script += EliminarPermisoBD(1, "1012201");
@@ -2986,6 +3007,7 @@ namespace HGIDataMigraciones
 					script += EliminarPermisoBD(1, "1012203");
 					script += EliminarPermisoBD(1, "1012204");
 					script += EliminarPermisoBD(1, "1012205");
+					script += EliminarPermisoBD(1, "1012207");
 				}
 
 				script += @"/*Se habilitan todos los trigger de la tabla*/
@@ -3032,6 +3054,9 @@ namespace HGIDataMigraciones
 
 					script += GestionPermisoBD(2, "2012105", "Tipo Tercero", "Tipo Tercero", "Tipo Tercero", 3, "Tipo Tercero", "20121", 2, 0)
 						+ ProcesosGenerales.PermisosXPerfil(2, "2012105") + ProcesosGenerales.PermisosXUsuario(2, "2012105");
+
+					script += GestionPermisoBD(2, "2012107", "Movimiento", "Movimiento", "Ppal", 1, "Movimiento", "20121", 2, 0)
+						+ ProcesosGenerales.PermisosXPerfil(2, "2012107") + ProcesosGenerales.PermisosXUsuario(2, "2012107");
 				}
 				else
 				{
@@ -3041,6 +3066,7 @@ namespace HGIDataMigraciones
 					script += EliminarPermisoBD(2, "2012103");
 					script += EliminarPermisoBD(2, "2012104");
 					script += EliminarPermisoBD(2, "2012105");
+					script += EliminarPermisoBD(2, "2012107");
 				}
 
 				script += @"/*Se habilitan todos los trigger de la tabla*/
@@ -3091,6 +3117,10 @@ namespace HGIDataMigraciones
 					script += GestionPermisoBD(4, "4011506", "Ultima Entrada", "Ultima Entrada", "Ultima Entrada", 1, "UltimaEntrada", "40115", 2, 0)
 						+ ProcesosGenerales.PermisosXPerfil(4, "4011506") + ProcesosGenerales.PermisosXUsuario(4, "4011506");
 
+					script += GestionPermisoBD(4, "4011507", "Movimiento", "Movimiento", "Ppal", 1, "Movimiento", "40115", 2, 0)
+						+ ProcesosGenerales.PermisosXPerfil(4, "4011507") + ProcesosGenerales.PermisosXUsuario(4, "4011507");
+
+
 					//GRUPO DE TERCEROS
 					script += GestionPermisoBD(4, "4012201", "CupoCredito", "CupoCredito", "Ppal", 1, "CupoCredito", "40122", 2, 0)
 						+ ProcesosGenerales.PermisosXPerfil(4, "4012201") + ProcesosGenerales.PermisosXUsuario(4, "4012201");
@@ -3103,6 +3133,9 @@ namespace HGIDataMigraciones
 
 					script += GestionPermisoBD(4, "4012204", "Precios", "Precios", "Ppal", 1, "Precios", "40122", 2, 0)
 						+ ProcesosGenerales.PermisosXPerfil(4, "4012204") + ProcesosGenerales.PermisosXUsuario(4, "4012204");
+
+					script += GestionPermisoBD(4, "4012206", "Movimiento", "Movimiento", "Ppal", 1, "Movimiento", "40122", 2, 0)
+						+ ProcesosGenerales.PermisosXPerfil(4, "4012206") + ProcesosGenerales.PermisosXUsuario(4, "4012206");
 				}
 				else
 				{
@@ -3113,12 +3146,14 @@ namespace HGIDataMigraciones
 					script += EliminarPermisoBD(4, "4011504");
 					script += EliminarPermisoBD(4, "4011505");
 					script += EliminarPermisoBD(4, "4011506");
+					script += EliminarPermisoBD(4, "4011507");
 
 					//GRUPO DE TERCEROS
 					script += EliminarPermisoBD(4, "4012201");
 					script += EliminarPermisoBD(4, "4012202");
 					script += EliminarPermisoBD(4, "4012203");
 					script += EliminarPermisoBD(4, "4012204");
+					script += EliminarPermisoBD(4, "4012206");
 				}
 
 				script += @"/*Se habilitan todos los trigger de la tabla*/

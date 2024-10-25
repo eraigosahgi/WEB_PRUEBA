@@ -23,5 +23,7 @@ namespace HGIData.Modelo
         public System.Guid IdSeguridad { get; set; }
         public short IntTipo { get; set; }
         public bool IntVisible { get; set; }
+        public string StrPlantillaCamposVisor { get; set; }
+        public int IntModoCo { get; set; }
     }
 }
