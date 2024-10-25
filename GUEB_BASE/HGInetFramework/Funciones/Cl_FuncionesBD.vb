@@ -4385,8 +4385,9 @@ Public Class Cl_FuncionesBD
 		Try
 			Return Cl_VariablesGlobales.RetornaSql(Strsql, True, obj_variables_globales)
 		Catch ex As Exception
-			Cl_Funciones.DesplegarError(ex, "", obj_variables_globales)
-			Return ""
+			'Cl_Funciones.DesplegarError(ex, "", obj_variables_globales)
+			'Return ""
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 	End Function
 
@@ -4398,8 +4399,9 @@ Public Class Cl_FuncionesBD
 		Try
 			Return Cl_VariablesGlobales.RetornaSql(Strsql, True, obj_variables_globales)
 		Catch ex As Exception
-			Cl_Funciones.DesplegarError(ex, "", obj_variables_globales)
-			Return 0
+			'Cl_Funciones.DesplegarError(ex, "", obj_variables_globales)
+			'Return 0
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 	End Function
 
@@ -4516,8 +4518,9 @@ Public Class Cl_FuncionesBD
 		Try
 			Return Cl_VariablesGlobales.RetornaSql(Strsql, True, obj_variables_globales)
 		Catch ex As Exception
-			Cl_Funciones.DesplegarError(ex, "", obj_variables_globales)
-			Return 0
+			'Cl_Funciones.DesplegarError(ex, "", obj_variables_globales)
+			'Return 0
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 
 
@@ -4531,8 +4534,9 @@ Public Class Cl_FuncionesBD
 		Try
 			Return Cl_VariablesGlobales.RetornaSql(Strsql, True, obj_variables_globales)
 		Catch ex As Exception
-			Cl_Funciones.DesplegarError(ex, "", obj_variables_globales)
-			Return 0
+			'Cl_Funciones.DesplegarError(ex, "", obj_variables_globales)
+			'Return 0
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 
 
@@ -4546,8 +4550,9 @@ Public Class Cl_FuncionesBD
 		Try
 			Return Cl_VariablesGlobales.RetornaSql(Strsql, True, obj_variables_globales)
 		Catch ex As Exception
-			Cl_Funciones.DesplegarError(ex, "", obj_variables_globales)
-			Return 0
+			'Cl_Funciones.DesplegarError(ex, "", obj_variables_globales)
+			'Return 0
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 
 
@@ -10847,7 +10852,7 @@ Public Class Cl_FuncionesBD
 		End Try
 	End Function
 
-	Public Shared Sub GeneraCuotasNotaCredito(ByVal PDocumentoG As TblDocumentos, ByVal PValor As Double, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing)
+	Public Shared Sub GeneraCuotasNotaCredito(ByVal PDocumentoG As Object, ByVal PValor As Double, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing)
 		Dim Saldo As Double
 		Dim Cuota As Integer
 		Dim VAlorAcumuladoPagado As Double
@@ -11769,8 +11774,9 @@ Public Class Cl_FuncionesBD
 		End If
 
 		Try
-			Strsql = "select Sum(IntSaldoF) as Saldo" & vbCrLf
-			Strsql += "from QryCartera as Tblcartera" & vbCrLf
+			'Strsql = "select Sum(IntSaldoF) as Saldo" & vbCrLf
+			Strsql = "select COALESCE(Sum(IntSaldoF), 0) as Saldo" & vbCrLf
+			Strsql += "from QryCartera As Tblcartera" & vbCrLf
 			Strsql += "where TblCartera.IntEmpresa = " & EmpresaActual & vbCrLf
 			Strsql += "And IntAno = " & AgnoActual & vbCrLf
 			Strsql += "And IntPeriodo = " & PeriodoActual & vbCrLf
