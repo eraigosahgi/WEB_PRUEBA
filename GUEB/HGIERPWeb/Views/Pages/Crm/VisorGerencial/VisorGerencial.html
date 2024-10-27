@@ -44,7 +44,6 @@
         border-color: gainsboro !important;
         border-width: 1px !important;
     }
-
 </style>
 
 <div class="card" ng-app="app" ng-controller="VisorGerencialController" id="VisorGerencialController">
@@ -52,53 +51,54 @@
     <div class="card-body" id="body-reportes-visor">
 
         <div class="row" style="margin-left: -5px; margin-right: -5px;">
-            <div class="col-lg-7" style="padding-left: 5px; padding-right: 5px; margin-bottom: 5px;">
+            <div class="col-lg-3" style="padding-left: 5px; padding-right: 5px; margin-bottom: 5px;">
                 <div style="border: solid; padding: 10px 10px 0px 5px; border-width: 1px; border-color: gainsboro;">
                     <div class="row">
-                        <div class="col-md-4">
-                            <div class="dx-field">
-                                <div class="editor_personalizado" id="Visor_Gerencial_Lista_Aplicativos"></div>
+                        <!--<div class="col-md-4">
+                                <div class="dx-field">
+                                    <div class="editor_personalizado" id="Visor_Gerencial_Lista_Aplicativos"></div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-4">
+                                <div class="dx-field">
+                                    <div class="editor_personalizado" id="Visor_Gerencial_Lista_Grupo"></div>
+                                </div>
+
+                            </div>
+                            <div class="col-md-4">
+                                <div class="dx-field">
+                                    <div class="editor_personalizado" id="Visor_Gerencial_Lista_Subgrupo"></div>
+                                </div>
                             </div>
                         </div>
 
-                        <div class="col-md-4">
-                            <div class="dx-field">
-                                <div class="editor_personalizado" id="Visor_Gerencial_Lista_Grupo"></div>
-                            </div>
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="dx-field">
+                                    <div class="editor_personalizado" id="Visor_Gerencial_Lista_Reportes"></div>
+                                </div>
+                            </div>-->
 
-                        </div>
-                        <div class="col-md-4">
-                            <div class="dx-field">
-                                <div class="editor_personalizado" id="Visor_Gerencial_Lista_Subgrupo"></div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="row">
-                        <div class="col-md-4">
-                            <div class="dx-field">
-                                <div class="editor_personalizado" id="Visor_Gerencial_Lista_Reportes"></div>
-                            </div>
-                        </div>
-
-                        <div class="col-md-4">
+                        <div class="col-12">
                             <div class="dx-field">
                                 <div class="editor_personalizado" id="Reportes_Lista_Plantillas"></div>
                             </div>
 
-                        </div>
 
-                        <div class="col-md-4">
+
+
                             <div class="dx-field">
                                 <!--<div class="dx-field-label">Gestionar plantilla</div>-->
                                 <div class="dx-field-value editor_personalizado" style="width: 100%; display: flex; flex-wrap: nowrap; flex-direction: row-reverse;">
-                                    <div class="plantilla_existe_visor" id="BtnCargarPlantillaDefectoReporte" style="margin-left: 8px;"></div>
-                                    <div class="plantilla_existe_visor" id="BtnCopiarPlantillaReporte" style="margin-left: 8px;"></div>
-                                    <div class="plantilla_existe_visor" id="BtnEliminarPlantillaReporte" style="margin-left: 8px;"></div>
-                                    <div class="plantilla_existe_visor" id="BtnGuardarPlantillaReporte" style="margin-left: 8px;"></div>
-                                    <div class="plantilla_existe_visor" id="BtnCrearPlantillaReporte" style="margin-left: 8px;"></div>
+                                    <!--<div  id="BtnCargarPlantillaDefectoReporte" style="margin-left: 8px;"></div>-->
+                                    <div id="BtnCopiarPlantillaReporte" style="margin-left: 8px;"></div>
+                                    <div id="BtnEliminarPlantillaReporte" style="margin-left: 8px;"></div>
+                                    <div id="BtnGuardarPlantillaReporte" style="margin-left: 8px;"></div>
+                                    <div id="BtnCrearPlantillaReporte" style="margin-left: 8px;"></div>
                                 </div>
                             </div>
+
                         </div>
                     </div>
                 </div>
@@ -154,7 +154,7 @@
                 </div>
             </div>
 
-            <div class="col-lg-1" style="padding-left: 5px; padding-right: 5px; margin-bottom: 5px;">
+            <div class="col-lg-5" style="padding-left: 5px; padding-right: 5px; margin-bottom: 5px;">
                 <div style="height:100%; display: flex; justify-content: flex-end; align-items: flex-end;">
                     <div class="row">
                         <div class="col-12">

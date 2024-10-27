@@ -304,7 +304,26 @@ app.controller('GestionReportesController', function GestionReportesController($
         {
             Aplicacion: 28,
             Descripcion: 'WMS'
+        },
+        {
+            Aplicacion: 100,
+            Descripcion: 'Pivot'
         }
+    ];
+
+    const MaestroReportes_ModoCont = [
+       {
+           ID: 0,
+           Descripcion: 'SOLO PCGA'
+       },
+       {
+           ID: 1,
+           Descripcion: 'SOLO NIIF'
+       },
+       {
+           ID: 2,
+           Descripcion: 'TODOS'
+       }
     ];
 
     const Ediciones = [
@@ -983,10 +1002,10 @@ app.controller('GestionReportesController', function GestionReportesController($
                         searchExpr: ['IdOpcion', 'Descripcion']
 
                     },
-                    validationRules: [{
-                        type: 'required',
-                        message: 'Este campo es requerido',
-                    }],
+                    //validationRules: [{
+                    //    type: 'required',
+                    //    message: 'Este campo es requerido',
+                    //}],
                 },
                 {
                     dataField: "StrSubGrupo",
@@ -1011,10 +1030,10 @@ app.controller('GestionReportesController', function GestionReportesController($
                         displayExpr: 'Descripcion',
                         searchExpr: ['IdOpcion', 'Descripcion']
                     },
-                    validationRules: [{
-                        type: 'required',
-                        message: 'Este campo es requerido',
-                    }],
+                    //validationRules: [{
+                    //    type: 'required',
+                    //    message: 'Este campo es requerido',
+                    //}],
                 },
                 {
                     dataField: "IntEdicion",
@@ -1101,26 +1120,6 @@ app.controller('GestionReportesController', function GestionReportesController($
                 })
             },
             columns: [
-                //{
-                //    dataField: "Aplicacion",
-                //    caption: "Aplicativo",
-                //    lookup: {
-                //        dataSource: MaestroReportes_Aplicativos,
-                //        displayExpr: 'Descripcion',
-                //        valueExpr: 'Aplicacion',
-                //        searchExpr: ['Aplicacion', 'Descripcion'],
-                //    },
-                //    validationRules: [{
-                //        type: 'required',
-                //        message: 'Este campo es requerido',
-                //    }],
-                //},
-                //{
-                //    dataField: "StrUsuario",
-                //    caption: "Usuario",
-                //    disabled: true,
-                //    readOnly: true
-                //},
                 {
                     dataField: "StrPlantilla",
                     caption: "Nombre",
@@ -1130,7 +1129,17 @@ app.controller('GestionReportesController', function GestionReportesController($
                     caption: "Visible",
                     dataType: "boolean",
                     value: false
-                }
+                },
+                 {
+                     dataField: "IntModoCo",
+                     caption: "Disponible para el Modo Contable",
+                     lookup: {
+                         dataSource: MaestroReportes_ModoCont,
+                         displayExpr: 'Descripcion',
+                         valueExpr: 'ID',
+                         searchExpr: ['ID', 'Descripcion'],
+                     }
+                 }
             ],
             masterDetail: {
                 enabled: true,
@@ -1256,10 +1265,10 @@ app.controller('GestionReportesController', function GestionReportesController($
                                     searchExpr: ['IdOpcion', 'Descripcion']
 
                                 },
-                                validationRules: [{
-                                    type: 'required',
-                                    message: 'Este campo es requerido',
-                                }],
+                                //validationRules: [{
+                                //    type: 'required',
+                                //    message: 'Este campo es requerido',
+                                //}],
                             },
                             {
                                 dataField: "StrSubGrupo",
@@ -1285,10 +1294,10 @@ app.controller('GestionReportesController', function GestionReportesController($
                                     displayExpr: 'Descripcion',
                                     searchExpr: ['IdOpcion', 'Descripcion']
                                 },
-                                validationRules: [{
-                                    type: 'required',
-                                    message: 'Este campo es requerido',
-                                }],
+                                //validationRules: [{
+                                //    type: 'required',
+                                //    message: 'Este campo es requerido',
+                                //}],
                             },
                             {
                                 dataField: "IntEdicion",

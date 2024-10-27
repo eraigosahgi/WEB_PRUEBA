@@ -588,34 +588,7 @@ namespace HGIWebApi.ApiControllers
 					Utilitario.Almacenar("ConfiguracionInicial antes de actualizar usuario", empresa.StrNit);
 					_ctrlUsuario.Actualizar(usuario);
 					Utilitario.Almacenar("ConfiguracionInicial despues de actualizar usuario", empresa.StrNit);
-
-                    ///Crear Transacción cero y documento cero al crear el cliente
-                    ///
-                    try
-                    {
-
-                        Utilitario.Almacenar("ConfiguracionInicial va a comenzar a grabar la transaccion cero por defecto", empresa.StrNit);
-
-                        Ctrl_Transacciones _transaccion = new Ctrl_Transacciones(autenticacion);
-                        TblTransacciones transaccion = new TblTransacciones();
-                        Utilitario.Almacenar("ConfiguracionInicial antes  del Convertir", empresa.StrNit);
-                        _transaccion.Convertir(transaccion);
-                        Utilitario.Almacenar("ConfiguracionInicial paso el Convertir", empresa.StrNit);
-                        transaccion.IntIdTransaccion = "0";
-                        transaccion.StrDescripcion = "GENERAL";
-                        transaccion.StrFactorTexto = "0";
-                        transaccion.IntActualizaConsecutivo = 0;
-                        transaccion.IntEmpresa = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
-                        Utilitario.Almacenar("ConfiguracionInicial lleno los campos de la transaccion", empresa.StrNit);
-                        //Guardamos registro transacción
-                        _transaccion.Add(transaccion);
-                        Utilitario.Almacenar("ConfiguracionInicial grabo transaccion cero", empresa.StrNit);
-                    }
-                    catch (Exception ex)
-                    {
-                        Utilitario.Almacenar("Error ConfiguracionInicial grabando la transaccion cero "+ ex.Message, empresa.StrNit);
-                    }
-
+                  
                     try
                     {
                         Utilitario.Almacenar("ConfiguracionInicial va a comenzar a grabar el documento cero por defecto", empresa.StrNit);
@@ -631,6 +604,7 @@ namespace HGIWebApi.ApiControllers
                         Utilitario.Almacenar("ConfiguracionInicial antes  del Convertir documento", empresa.StrNit);
                         _doc.Convertir(doc);
                         Utilitario.Almacenar("ConfiguracionInicial despues  del Convertir documento", empresa.StrNit);
+                        doc.IntEmpresa = 1;
                         doc.IntDocumento = 0;
                         doc.IntDocRef = "0";
                         doc.DatFecha = Cl_Fecha.GetFecha();
@@ -651,7 +625,8 @@ namespace HGIWebApi.ApiControllers
                     catch (Exception ex)
                     {
                         Utilitario.Almacenar("Error ConfiguracionInicial grabando la documento cero " + ex.Message, empresa.StrNit);
-
+                        Utilitario.Almacenar("Error ConfiguracionInicial grabando la documento cero " + ex.Message, empresa.StrNit);
+                        Utilitario.Almacenar("Error ConfiguracionInicial grabando la documento cero " + ex.Message, empresa.StrNit);
                     }
 
 

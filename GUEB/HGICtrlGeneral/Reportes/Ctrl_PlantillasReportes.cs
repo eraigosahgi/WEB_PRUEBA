@@ -71,7 +71,7 @@ namespace HGICtrlGeneral.Reportes
         /// </summary>
         /// <param name="reporte">Id del reporte</param>
         /// <returns></returns>
-        public List<TblPlantillasReportes> ConsultarCentralizado(string reporte, int aplicacion, string identificacion, List<Guid> lista)
+        public List<TblPlantillasReportes> ConsultarCentralizado(string reporte, int aplicacion, string identificacion, List<Guid> lista, int modocontable)
         {
             var datos = (from item in context.TblPlantillasReportes
                              //where item.StrIdReporte == reporte
@@ -79,11 +79,27 @@ namespace HGICtrlGeneral.Reportes
                          where (item.IntVisible == true || identificacion.Equals("8890"))
                          && item.IntTipo == 99
                          && lista.Contains(item.IdSeguridad)
+                         && (item.IntModoCo == 2 || item.IntModoCo == modocontable)
                          select item).ToList();
 
             return datos;
         }
 
+
+        public List<TblPlantillasReportes> ConsultarReportesVisor(string reporte, int aplicacion, string usuario)
+        {
+            var datos = (from item in context.TblPlantillasReportes
+                             //where item.StrIdReporte == reporte
+                             //&& 
+                         where (item.IntVisible == true)
+                         && item.Aplicacion == aplicacion
+                         && item.StrUsuario.Equals(usuario)
+                         && item.IntTipo != 99
+                         //&& lista.Contains(item.IdSeguridad)
+                         select item).ToList();
+
+            return datos;
+        }
 
 
         /// <summary>

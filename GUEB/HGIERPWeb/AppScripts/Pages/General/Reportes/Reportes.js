@@ -11,6 +11,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
     variablesDinamicas['txt_hgi_' + reporteKey + '_Tipo_Reporte']; //99 Sistema, 1 Compartido, 0 Propios
     variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla'];
     variablesDinamicas['txt_hgi_' + reporteKey + '_IdSeguridad'];
+    variablesDinamicas['txt_hgi_' + reporteKey + '_Modo_Cont'];
     variablesDinamicas['txt_hgi_' + reporteKey + '_Reporte'];
     variablesDinamicas['txt_hgi_' + reporteKey + '_TituloReporte'];
     variablesDinamicas['txt_hgi_Tipo_Fecha_Reporte_' + reporteKey] = "Periodo";
@@ -85,6 +86,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
 
                             variablesDinamicas['txt_hgi_' + reporteKey + '_Tipo_Reporte'] = datos_item.IntTipo;
                             variablesDinamicas['txt_hgi_' + reporteKey + '_IdSeguridad'] = datos_item.IdSeguridad;
+                            variablesDinamicas['txt_hgi_' + reporteKey + '_Modo_Cont'] = datos_item.IntModoCo;
 
                             $("#" + reporteKey + "_BtnCrearPlantilla").dxButton({ visible: true });
 
@@ -791,8 +793,9 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                     Aplicacion: reporteKey,
                     StrPlantillaFiltros: filtros,
                     StrPlantillaCampos: '',
-                    IntTipo: 0// variablesDinamicas['txt_hgi_' + reporteKey + '_Tipo_Reporte'],
+                    IntTipo: 0,// variablesDinamicas['txt_hgi_' + reporteKey + '_Tipo_Reporte'],
                     //IdSeguridad: variablesDinamicas['txt_hgi_' + reporteKey + '_IdSeguridad']
+                    IntModoCo: variablesDinamicas['txt_hgi_' + reporteKey + '_Modo_Cont']
                 };
 
                 SrvPlantillasReportes.Guardar(plantilla_usuario).then(function (result) {
@@ -801,6 +804,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
 
                     variablesDinamicas['txt_hgi_' + reporteKey + '_IdSeguridad'] = resultado.IdSeguridad;
                     variablesDinamicas['txt_hgi_' + reporteKey + '_Tipo_Reporte'] = resultado.IntTipo;
+                    variablesDinamicas['txt_hgi_' + reporteKey + '_Modo_Cont'] = resultado.IntModoCo;
 
                     $('#wait').show();
 
@@ -1097,7 +1101,8 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                     StrPlantillaFiltros: filstros,
                     StrPlantillaCampos: '',
                     IntTipo: variablesDinamicas['txt_hgi_' + reporteKey + '_Tipo_Reporte'],
-                    IdSeguridad: variablesDinamicas['txt_hgi_' + reporteKey + '_IdSeguridad']
+                    IdSeguridad: variablesDinamicas['txt_hgi_' + reporteKey + '_IdSeguridad'],
+                    IntModoCo: variablesDinamicas['txt_hgi_' + reporteKey + '_Modo_Cont']
                 };
 
                 SrvPlantillasReportes.Guardar(plantilla_usuario).then(function (result) {
@@ -1389,7 +1394,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
 
     variablesDinamicas[reporteKey + '_ActivarAutoguardado'] = function () {
         if (variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla'] != undefined) {
-            SrvPlantillasReportes.ConsultarCamposPlantilla(variablesDinamicas['txt_hgi_' + reporteKey + '_IdSeguridad'], variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla'], variablesDinamicas['txt_hgi_' + reporteKey + '_Tipo_Reporte']).then(function (filtros_columnas) {
+            SrvPlantillasReportes.ConsultarCamposPlantilla(variablesDinamicas['txt_hgi_' + reporteKey + '_IdSeguridad'], variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla'], variablesDinamicas['txt_hgi_' + reporteKey + '_Tipo_Reporte'], false).then(function (filtros_columnas) {
 
                 $('#wait').hide();
                 sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', filtros_columnas);

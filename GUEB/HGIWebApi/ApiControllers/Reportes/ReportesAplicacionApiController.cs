@@ -129,7 +129,7 @@ namespace HGIWebApi.ApiControllers
                 var newRegistro = new TblReportesAplicacion();
 
                 newRegistro.IdSeguridad = Guid.NewGuid();
-                
+
                 newRegistro.IdSeguridadPlantilla = Guid.Parse(reporte);
                 JsonConvert.PopulateObject(values, newRegistro);
 
@@ -138,6 +138,14 @@ namespace HGIWebApi.ApiControllers
                 TblPlantillasReportes plantilla = ctr.Consultar(Guid.Parse(reporte));
 
                 newRegistro.StrIdReporte = plantilla.StrIdReporte;
+
+                //Si es Pivot, entonces el grupo y subgrupo se rellanan con cero(0)
+                if (newRegistro.Aplicacion == 100)
+                {
+                    newRegistro.StrGrupo = "100";
+                    newRegistro.StrSubGrupo = "100";
+                }
+
 
                 _ctrl.Add(newRegistro);
 

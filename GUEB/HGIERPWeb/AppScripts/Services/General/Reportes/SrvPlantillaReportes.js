@@ -13,6 +13,15 @@ app.service('SrvPlantillasReportes', function ($http, $location, $q) {
         });
     }
 
+    this.ObtenerPlantillaVisor = function (reporte) {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/PlantillaReportes/ConsultarReportesPVisor?reporte=' + reporte).then(function (response) {
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
+
 
     this.ConsultarCamposPlantilla = function (reporte, plantilla_usuario) {
         return $http.get(sessionStorage.getItem("RutaServicios") + '/api/PlantillaReportes/Storage?reporte=' + reporte + '&plantilla_usuario=' + plantilla_usuario).then(function (response) {
@@ -23,8 +32,8 @@ app.service('SrvPlantillasReportes', function ($http, $location, $q) {
         });
     }
 
-    this.ConsultarCamposPlantilla = function (reporte, plantilla_usuario, tipo) {
-        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/PlantillaReportes/Storage?reporte=' + reporte + '&plantilla_usuario=' + plantilla_usuario + '&tipo=' + tipo).then(function (response) {
+    this.ConsultarCamposPlantilla = function (reporte, plantilla_usuario, tipo,visor_reporte) {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/PlantillaReportes/Storage?reporte=' + reporte + '&plantilla_usuario=' + plantilla_usuario + '&tipo=' + tipo +'&visor='+visor_reporte).then(function (response) {
             return response.data;
         }, function (response) {
             ErrorGeneral(response.data);

@@ -15,6 +15,10 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
 
     var lista_aplicativos = JSON.parse(sessionStorage.getItem('ListadoModulos'));
 
+    var txt_hgi_Reporte_IdSeguridad = '';
+    var txt_hgi_Reporte_IntTipo = '';
+    var txt_hgi_Reporte_Modo_Cont = '';
+
     $('.plantilla_existe_visor').hide();
 
     var ResumenValidacion_CrearPlantilla = "ResumenValidacion_CrearPlantilla";
@@ -276,7 +280,9 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
     var txt_hgi_Fecha_Desde_Reporte_Documentos = new Date().toDateString();
     var txt_hgi_Fecha_Hasta_Reporte_Documentos = new Date().toDateString();
     var txt_hgi_Reporte_Documentos;
-
+    txt_hgi_Reporte_IdSeguridad = '';
+    txt_hgi_Reporte_IntTipo = '';
+    txt_hgi_Reporte_Modo_Cont = '';
     var txt_hgi_Titulo_Reporte;
     var Ingresar, Editar, Eliminar, titulo_Reporte_defecto;
     var txt_hgi_Tipo_Fecha_Reporte_Documentos = "Periodo";
@@ -305,20 +311,20 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
 
             CargarListaGrupos(data.value)
 
-            $('#Visor_Gerencial_Lista_Grupo').dxSelectBox({
-                placeholder: "Seleccione el Grupo",
-                value: ""
-            });
+            //$('#Visor_Gerencial_Lista_Grupo').dxSelectBox({
+            //    placeholder: "Seleccione el Grupo",
+            //    value: ""
+            //});
 
-            $('#Visor_Gerencial_Lista_Subgrupo').dxSelectBox({
-                placeholder: "Seleccione el Subgrupo",
-                value: ""
-            });
+            //$('#Visor_Gerencial_Lista_Subgrupo').dxSelectBox({
+            //    placeholder: "Seleccione el Subgrupo",
+            //    value: ""
+            //});
 
-            $('#Visor_Gerencial_Lista_Reportes').dxSelectBox({
-                placeholder: "Seleccione el Reporte",
-                value: ""
-            });
+            //$('#Visor_Gerencial_Lista_Reportes').dxSelectBox({
+            //    placeholder: "Seleccione el Reporte",
+            //    value: ""
+            //});
 
             $('#Reportes_Lista_Plantillas').dxLookup({
                 placeholder: "Seleccione una Plantilla",
@@ -328,20 +334,20 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
 
     });
 
-    $('#Visor_Gerencial_Lista_Grupo').dxSelectBox({
-        label: "Grupos",
-        placeholder: "Seleccione el Grupo",
-    });
+    //$('#Visor_Gerencial_Lista_Grupo').dxSelectBox({
+    //    label: "Grupos",
+    //    placeholder: "Seleccione el Grupo",
+    //});
 
-    $('#Visor_Gerencial_Lista_Subgrupo').dxSelectBox({
-        label: "Subgrupo",
-        placeholder: "Seleccione el Subgrupo",
-    });
+    //$('#Visor_Gerencial_Lista_Subgrupo').dxSelectBox({
+    //    label: "Subgrupo",
+    //    placeholder: "Seleccione el Subgrupo",
+    //});
 
-    $('#Visor_Gerencial_Lista_Reportes').dxSelectBox({
-        label: "Reportes",
-        placeholder: "Seleccione el Reporte",
-    });
+    //$('#Visor_Gerencial_Lista_Reportes').dxSelectBox({
+    //    label: "Reportes",
+    //    placeholder: "Seleccione el Reporte",
+    //});
 
     $('#Reportes_Lista_Plantillas').dxLookup({
         label: "Plantillas",
@@ -413,7 +419,7 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
         validationGroup: ResumenValidacion_CopiarPlantilla,
         onClick: function (e) {
             cerrarModal('modal_CopiaPlantillaFiltros');
-            SrvPlantillasReportes.CopiarPlantilla(txt_hgi_Reporte_Documentos, txt_hgi_Plantilla_Filtros, txt_hgi_Reporte_Usuario).then(function (result) {
+            SrvPlantillasReportes.CopiarPlantilla(txt_hgi_Reporte_IdSeguridad, txt_hgi_Plantilla_Filtros, txt_hgi_Reporte_Usuario).then(function (result) {
                 LoadSwalBasic('success', 'Notificación', "Plantilla copiada con éxito para el usuario " + txt_hgi_Reporte_Usuario, 'btn btn-success', 'Aceptar');
             });
         }
@@ -425,6 +431,7 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
     $("#BtnCrearPlantillaReporte").dxButton({
         icon: "plus",
         hint: "Crear plantilla",
+        visible: false,
         onClick: function (e) {
             abrirModal("ModalCrearPlantilla");
             $("#ModalCrearPlantilla_Nombre").dxTextBox({ value: '' }).dxValidator({ validationRules: [] })
@@ -498,19 +505,21 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
 
                 var plantilla_usuario =
                 {
+                    Aplicacion: 100,
                     StrIdReporte: txt_hgi_Reporte_Documentos,
                     StrPlantilla: nombre_plantilla,
                     StrPlantillaFiltros: filtros,
-                    StrPlantillaCampos: ''
+                    StrPlantillaCamposVisor: '',
+                    IntModoCo: txt_hgi_Reporte_Modo_Cont
                 };
 
                 SrvPlantillasReportes.Guardar(plantilla_usuario).then(function (result) {
 
                     sendStorageRequest(txt_hgi_Reporte_Documentos, txt_hgi_Plantilla_Filtros, "text", "PUT", sessionStorage.getItem('dx-widget-gallery-pivotgrid-storing'));
 
-                    CargarPlantillasReporte();
+                    CargarPlantillasReporte(nombre_plantilla);
 
-                    $("#Reportes_Lista_Plantillas").dxLookup({ value: nombre_plantilla });
+
 
                     // Cerrar modal crear plantilla
                     cerrarModal('ModalCrearPlantilla');
@@ -560,305 +569,280 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
     });
 
     //Consultar lista de Grupos
-    function CargarListaGrupos(aplicativo) {
-        SrvReportes.ObtenerGrupos(aplicativo).then(function (result) {
-            $('#Visor_Gerencial_Lista_Grupo').dxSelectBox({
-                placeholder: "Seleccione el Grupo",
-                dataSource: new DevExpress.data.ArrayStore({
-                    data: result,
-                    key: "IdOpcion"
-                }),
-                displayExpr: "Descripcion",
-                valueExpr: "IdOpcion",
-                fieldTemplate: function (data, container) {
-                    const result = $(`<div class='custom-item'><div class='app-info' style='border: none !important; padding-top: 2px;'></div></div>`);
-                    result.find('.app-info').dxTextBox({
-                        placeholder: "Seleccione el Grupo",
-                        value: data ? (data.IdOpcion + ' - ' + data.Descripcion) : '',
-                        readOnly: true,
-                    });
-                    container.append(result);
-                },
-                itemTemplate: function (datos) {
-                    return `<div class='custom-item'>${datos.IdOpcion} - ${datos.Descripcion}</div>`;
-                },
-                onValueChanged: function (data) {
-                    CargarListaSubgrupos(data.value)
-
-                    $('#Visor_Gerencial_Lista_Subgrupo').dxSelectBox({
-                        placeholder: "Seleccione el Subgrupo",
-                        value: ""
-                    });
-
-                    $('#Visor_Gerencial_Lista_Reportes').dxSelectBox({
-                        placeholder: "Seleccione el Reporte",
-                        value: ""
-                    });
-
-                    $('#Reportes_Lista_Plantillas').dxLookup({
-                        placeholder: "Seleccione una Plantilla",
-                        value: ""
-                    });
-                }
-            })
-        });
-    }
+    //function CargarListaGrupos(aplicativo) {
+    //    SrvReportes.ObtenerGrupos(aplicativo).then(function (result) {
+    //        $('#Visor_Gerencial_Lista_Grupo').dxSelectBox({
+    //            placeholder: "Seleccione el Grupo",
+    //            dataSource: new DevExpress.data.ArrayStore({
+    //                data: result,
+    //                key: "IdOpcion"
+    //            }),
+    //            displayExpr: "Descripcion",
+    //            valueExpr: "IdOpcion",
+    //            fieldTemplate: function (data, container) {
+    //                const result = $(`<div class='custom-item'><div class='app-info' style='border: none !important; padding-top: 2px;'></div></div>`);
+    //                result.find('.app-info').dxTextBox({
+    //                    placeholder: "Seleccione el Grupo",
+    //                    value: data ? (data.IdOpcion + ' - ' + data.Descripcion) : '',
+    //                    readOnly: true,
+    //                });
+    //                container.append(result);
+    //            },
+    //            itemTemplate: function (datos) {
+    //                return `<div class='custom-item'>${datos.IdOpcion} - ${datos.Descripcion}</div>`;
+    //            },
+    //            onValueChanged: function (data) {
+    //                CargarListaSubgrupos(data.value)
+    //                $('#Visor_Gerencial_Lista_Subgrupo').dxSelectBox({
+    //                    placeholder: "Seleccione el Subgrupo",
+    //                    value: ""
+    //                });
+    //                $('#Visor_Gerencial_Lista_Reportes').dxSelectBox({
+    //                    placeholder: "Seleccione el Reporte",
+    //                    value: ""
+    //                });
+    //                $('#Reportes_Lista_Plantillas').dxLookup({
+    //                    placeholder: "Seleccione una Plantilla",
+    //                    value: ""
+    //                });
+    //            }
+    //        })
+    //    });
+    //}
 
     //Consultar lista de Subgrupos
-    function CargarListaSubgrupos(grupo) {
-        SrvReportes.ObtenerSubgrupos(grupo).then(function (result) {
-            $('#Visor_Gerencial_Lista_Subgrupo').dxSelectBox({
-                placeholder: "Seleccione el Subgrupo",
-                dataSource: new DevExpress.data.ArrayStore({
-                    data: result,
-                    key: "IdOpcion"
-                }),
-                displayExpr: "Descripcion",
-                valueExpr: "IdOpcion",
-                fieldTemplate: function (data, container) {
-                    const result = $(`<div class='custom-item'><div class='app-info' style='border: none !important; padding-top: 2px;'></div></div>`);
-                    result.find('.app-info').dxTextBox({
-                        placeholder: "Seleccione el Subgrupo",
-                        value: data ? (data.IdOpcion + ' - ' + data.Descripcion) : '',
-                        readOnly: true,
-                    });
-                    container.append(result);
-                },
-                itemTemplate: function (datos) {
-                    return `<div class='custom-item'>${datos.IdOpcion} - ${datos.Descripcion}</div>`;
-                },
-                onValueChanged: function (data) {
-                    CargarListaReporte(data.value)
-
-
-                    $('#Visor_Gerencial_Lista_Reportes').dxSelectBox({
-                        placeholder: "Seleccione el Reporte",
-                        value: ""
-                    });
-
-                    $('#Reportes_Lista_Plantillas').dxLookup({
-                        placeholder: "Seleccione una Plantilla",
-                        value: ""
-                    });
-                }
-            })
-        });
-    }
+    //function CargarListaSubgrupos(grupo) {
+    //    SrvReportes.ObtenerSubgrupos(grupo).then(function (result) {
+    //        $('#Visor_Gerencial_Lista_Subgrupo').dxSelectBox({
+    //            placeholder: "Seleccione el Subgrupo",
+    //            dataSource: new DevExpress.data.ArrayStore({
+    //                data: result,
+    //                key: "IdOpcion"
+    //            }),
+    //            displayExpr: "Descripcion",
+    //            valueExpr: "IdOpcion",
+    //            fieldTemplate: function (data, container) {
+    //                const result = $(`<div class='custom-item'><div class='app-info' style='border: none !important; padding-top: 2px;'></div></div>`);
+    //                result.find('.app-info').dxTextBox({
+    //                    placeholder: "Seleccione el Subgrupo",
+    //                    value: data ? (data.IdOpcion + ' - ' + data.Descripcion) : '',
+    //                    readOnly: true,
+    //                });
+    //                container.append(result);
+    //            },
+    //            itemTemplate: function (datos) {
+    //                return `<div class='custom-item'>${datos.IdOpcion} - ${datos.Descripcion}</div>`;
+    //            },
+    //            onValueChanged: function (data) {
+    //                CargarListaReporte(data.value)
+    //                $('#Visor_Gerencial_Lista_Reportes').dxSelectBox({
+    //                    placeholder: "Seleccione el Reporte",
+    //                    value: ""
+    //                });
+    //                $('#Reportes_Lista_Plantillas').dxLookup({
+    //                    placeholder: "Seleccione una Plantilla",
+    //                    value: ""
+    //                });
+    //            }
+    //        })
+    //    });
+    //}
 
     //Consultar lista de Reportes a los que tiene permiso	
-    function CargarListaReporte(subgrupo) {
-        SrvReportes.ObtenerReportesXSubGrupo(subgrupo).then(function (result) {
-            $('#Visor_Gerencial_Lista_Reportes').dxSelectBox({
-                placeholder: "Seleccione el Reporte",
-                dataSource: new DevExpress.data.ArrayStore({
-                    data: result.Datos,
-                    key: "StrIdReporte"
-                }),
-                displayExpr: "StrDescripcion",
-                valueExpr: "StrIdReporte",
-                onValueChanged: function (data) {
-
-                    sessionStorage.setItem('dx-widget-gallery-pivotgrid-storing', '{"fields":[],"columnExpandedPaths":[],"rowExpandedPaths":[]}');
-                    txt_hgi_Reporte_Documentos = data.value;
-                    txt_hgi_Plantilla_Filtros = null;
-
-                    var datos_item = data.component.option('selectedItem');
-
-                    if (datos_item) {
-
-                        titulo_Reporte_defecto = datos_item.StrDescripcion;
-
-                        $("#reporte-columna-medio_visor").css("display", "block");
-                        $("#visor_RowAccordion").css("display", "block");
-                        $("#dataPivotVisorGerencial").css("display", "block");
-
-                        if ($('#show-data-chart').dxCheckBox("instance").option().value) {
-                            consultadatos("");
-                            $("#row_tipos_grafico").css("display", "flex");
-                            setTimeout(function () {
-                                $("#panel_char_visor").css("display", "block");
-                            }, 200);
-                        } else {
-                            $("#row_tipos_grafico").css("display", "none");
-                            $("#panel_char_visor").css("display", "none");
-                        }
-
-                        $("#Reportes_Lista_Plantillas").dxLookup({
-                            value: '',
-                            placeholder: "Seleccione una Plantilla",
-                            dropDownOptions: {
-                                hideOnOutsideClick: true,
-                                showTitle: true,
-                                titleTemplate: function (container, options) {
-                                    $("<div class='dx-toolbar-items-container' style='display:flex;justify-content: space-between; height: 28px'>")
-                                    .append(
-                                        $("<p style='font-size:18px; padding-top: 2px;'>Plantillas</p>")
-                                    )
-                                    .append(
-                                        $("<a style='display: inline-block; text-decoration: none; margin: 2px 0px 0px 2px;'></a>").dxButton({
-                                            icon: "plus",
-                                            elementAttr: { id: "CrearPlantillaInterno" },
-                                            //type: "success",
-                                            hint: 'Crear Plantilla',
-                                            onClick: function () {
-                                                $("#Reportes_Lista_Plantillas").dxLookup("instance").close();
-                                                abrirModal("ModalCrearPlantilla");
-                                                $("#ModalCrearPlantilla_Nombre").dxTextBox({ value: '' }).dxValidator({ validationRules: [] })
-                                                setTimeout(function () {
-                                                    $("#ModalCrearPlantilla_Nombre").dxTextBox("instance").focus()
-                                                }, 200);
-                                            }
-                                        })
-                                    )
-                                    .appendTo(container);
-                                }
-                            }
-                        });
-
-                        //Filtros por Fecha
-                        if (datos_item.IntTipoFiltro == 0) {
-                            var data_fechas = ["Periodo", "Rango", "Fecha"];
-                            $("#RBFechas").dxRadioGroup({
-                                items: data_fechas,
-                                value: data_fechas[0],
-                                layout: "horizontal",
-                                onValueChanged: function (data) {
-                                    $('#Visor_Gerencial_PnlFiltroFechas').show();
-                                    $('#Visor_Gerencial_PnlFiltroPeriodos').hide();
-                                    txt_hgi_Tipo_Fecha_Reporte_Documentos = data.value;
-                                    if (data.value == "Periodo") {
-                                        $("#Reportes_FechaDesde").dxDateBox({ visible: false });
-                                        $("#Reportes_FechaHasta").dxDateBox({ visible: false });
-                                    }
-                                    if (data.value == "Rango") {
-                                        $("#Reportes_FechaDesde").dxDateBox({ visible: true });
-                                        $("#Reportes_FechaHasta").dxDateBox({ visible: true });
-                                    }
-                                    if (data.value == "Fecha") {
-                                        $("#Reportes_FechaDesde").dxDateBox({ visible: true });
-                                        $("#Reportes_FechaHasta").dxDateBox({ visible: false });
-                                    }
-                                }
-                            });
-                        }
-
-                        //Filtros por Periodos
-                        if (datos_item.IntTipoFiltro == 1) {
-
-                            $.ajax({
-                                url: sessionStorage.getItem("RutaServicios") + 'api/CalendarioAdmin/ConsultarAnyo?valida_permiso=false', type: 'GET',
-                                headers:
-                                {
-                                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-                                },
-                                success: function (datos) {
-
-                                    datos.sort((a, b) => b.Codigo - a.Codigo);
-
-                                    txt_hgi_Fecha_Desde_Reporte_Documentos = new Date('01-01-' + datos[0].Codigo).toDateString();
-                                    txt_hgi_Fecha_Hasta_Reporte_Documentos = new Date('01-01-' + datos[0].Codigo).toDateString();
-
-                                    $('#Reportes_AnioDesde').dxLookup({
-                                        items: datos,
-                                        displayExpr: 'Descripcion',
-                                        valueExpr: 'Codigo',
-                                        value: datos[0].Codigo,
-                                        onValueChanged: function (data) {
-                                            if (data.value == "" || data.value == null) {
-                                                txt_hgi_Fecha_Desde_Reporte_Documentos = null;
-                                            } else {
-                                                txt_hgi_Fecha_Desde_Reporte_Documentos = new Date('01-01-' + data.value).toDateString();
-                                            }
-                                        }
-                                    });
-
-                                    $('#Reportes_AnioHasta').dxLookup({
-                                        items: datos,
-                                        displayExpr: 'Descripcion',
-                                        valueExpr: 'Codigo',
-                                        value: datos[0].Codigo,
-                                        onValueChanged: function (data) {
-                                            if (data.value == "" || data.value == null) {
-                                                txt_hgi_Fecha_Hasta_Reporte_Documentos = null;
-                                            } else {
-                                                txt_hgi_Fecha_Hasta_Reporte_Documentos = new Date('01-01-' + data.value).toDateString();
-                                            }
-                                        }
-                                    });
-
-                                }, error: function (error) {
-                                    LoadSwalBasic("error", "Error en el proceso de consulta", error.responseText, 'btn-danger', 'Aceptar');
-                                }
-                            });
-
-                            var data_fechas = ["Periodo", "Rango", "Año"];
-                            $("#RBFechas").dxRadioGroup({
-                                items: data_fechas,
-                                value: data_fechas[0],
-                                layout: "horizontal",
-                                onValueChanged: function (data) {
-                                    $('#Visor_Gerencial_PnlFiltroFechas').hide();
-                                    $('#Visor_Gerencial_PnlFiltroPeriodos').show();
-                                    txt_hgi_Tipo_Fecha_Reporte_Documentos = data.value;
-                                    if (data.value == "Periodo") {
-                                        $("#Reportes_AnioDesde").dxLookup({ visible: false });
-                                        $("#Reportes_AnioHasta").dxLookup({ visible: false });
-                                    }
-                                    if (data.value == "Rango") {
-                                        $("#Reportes_AnioDesde").dxLookup({ visible: true });
-                                        $("#Reportes_AnioHasta").dxLookup({ visible: true });
-                                    }
-                                    if (data.value == "Año") {
-                                        $("#Reportes_AnioDesde").dxLookup({ visible: true });
-                                        $("#Reportes_AnioHasta").dxLookup({ visible: false });
-                                    }
-                                }
-                            });
-                        }
-                        //*******************
-                        Evento_Visor_Gerencial_Lista_Reportes();
-                        //*******************
-                    } else {
-                        $("#reporte-columna-medio_visor").css("display", "none");
-                        $("#visor_RowAccordion").css("display", "none");
-
-                        LimpiarConsultaVisorGerencial();
-
-                        $("#dataPivotVisorGerencial").css("display", "none");
-                        $("#row_tipos_grafico").css("display", "none");
-
-                        $("#Reportes_Lista_Plantillas").dxLookup({
-                            dropDownOptions: {
-                                hideOnOutsideClick: true,
-                                showTitle: true,
-                                titleTemplate: function (container, options) {
-                                    $("<div class='dx-toolbar-items-container' style='display:flex;justify-content: space-between; height: 28px'>")
-                                    .append(
-                                        $("<p style='font-size:18px; padding-top: 2px;'>Plantillas</p>")
-                                    )
-                                    .appendTo(container);
-                                }
-                            }
-                        });
-                    }
-                }
-            })
-        });
-
-    }
+    //function CargarListaReporte(subgrupo) {
+    //    SrvReportes.ObtenerReportesXSubGrupo(subgrupo).then(function (result) {
+    //        $('#Visor_Gerencial_Lista_Reportes').dxSelectBox({
+    //            placeholder: "Seleccione el Reporte",
+    //            dataSource: new DevExpress.data.ArrayStore({
+    //                data: result.Datos,
+    //                key: "StrIdReporte"
+    //            }),
+    //            displayExpr: "StrDescripcion",
+    //            valueExpr: "StrIdReporte",
+    //            onValueChanged: function (data) {
+    //                sessionStorage.setItem('dx-widget-gallery-pivotgrid-storing', '{"fields":[],"columnExpandedPaths":[],"rowExpandedPaths":[]}');
+    //                txt_hgi_Reporte_Documentos = data.value;
+    //                txt_hgi_Plantilla_Filtros = null;
+    //                var datos_item = data.component.option('selectedItem');
+    //                if (datos_item) {
+    //                    titulo_Reporte_defecto = datos_item.StrDescripcion;
+    //                    $("#reporte-columna-medio_visor").css("display", "block");
+    //                    $("#visor_RowAccordion").css("display", "block");
+    //                    $("#dataPivotVisorGerencial").css("display", "block");
+    //                    if ($('#show-data-chart').dxCheckBox("instance").option().value) {
+    //                        consultadatos("");
+    //                        $("#row_tipos_grafico").css("display", "flex");
+    //                        setTimeout(function () {
+    //                            $("#panel_char_visor").css("display", "block");
+    //                        }, 200);
+    //                    } else {
+    //                        $("#row_tipos_grafico").css("display", "none");
+    //                        $("#panel_char_visor").css("display", "none");
+    //                    }
+    //                    $("#Reportes_Lista_Plantillas").dxLookup({
+    //                        value: '',
+    //                        placeholder: "Seleccione una Plantilla",
+    //                        dropDownOptions: {
+    //                            hideOnOutsideClick: true,
+    //                            showTitle: true,
+    //                            titleTemplate: function (container, options) {
+    //                                $("<div class='dx-toolbar-items-container' style='display:flex;justify-content: space-between; height: 28px'>")
+    //                                .append(
+    //                                    $("<p style='font-size:18px; padding-top: 2px;'>Plantillas</p>")
+    //                                )
+    //                                .append(
+    //                                    $("<a style='display: inline-block; text-decoration: none; margin: 2px 0px 0px 2px;'></a>").dxButton({
+    //                                        icon: "plus",
+    //                                        elementAttr: { id: "CrearPlantillaInterno" },
+    //                                        //type: "success",
+    //                                        hint: 'Crear Plantilla',
+    //                                        onClick: function () {
+    //                                            $("#Reportes_Lista_Plantillas").dxLookup("instance").close();
+    //                                            abrirModal("ModalCrearPlantilla");
+    //                                            $("#ModalCrearPlantilla_Nombre").dxTextBox({ value: '' }).dxValidator({ validationRules: [] })
+    //                                            setTimeout(function () {
+    //                                                $("#ModalCrearPlantilla_Nombre").dxTextBox("instance").focus()
+    //                                            }, 200);
+    //                                        }
+    //                                    })
+    //                                )
+    //                                .appendTo(container);
+    //                            }
+    //                        }
+    //                    });
+    //                    //Filtros por Fecha
+    //                    if (datos_item.IntTipoFiltro == 0) {
+    //                        var data_fechas = ["Periodo", "Rango", "Fecha"];
+    //                        $("#RBFechas").dxRadioGroup({
+    //                            items: data_fechas,
+    //                            value: data_fechas[0],
+    //                            layout: "horizontal",
+    //                            onValueChanged: function (data) {
+    //                                $('#Visor_Gerencial_PnlFiltroFechas').show();
+    //                                $('#Visor_Gerencial_PnlFiltroPeriodos').hide();
+    //                                txt_hgi_Tipo_Fecha_Reporte_Documentos = data.value;
+    //                                if (data.value == "Periodo") {
+    //                                    $("#Reportes_FechaDesde").dxDateBox({ visible: false });
+    //                                    $("#Reportes_FechaHasta").dxDateBox({ visible: false });
+    //                                }
+    //                                if (data.value == "Rango") {
+    //                                    $("#Reportes_FechaDesde").dxDateBox({ visible: true });
+    //                                    $("#Reportes_FechaHasta").dxDateBox({ visible: true });
+    //                                }
+    //                                if (data.value == "Fecha") {
+    //                                    $("#Reportes_FechaDesde").dxDateBox({ visible: true });
+    //                                    $("#Reportes_FechaHasta").dxDateBox({ visible: false });
+    //                                }
+    //                            }
+    //                        });
+    //                    }
+    //                    //Filtros por Periodos
+    //                    if (datos_item.IntTipoFiltro == 1) {
+    //                        $.ajax({
+    //                            url: sessionStorage.getItem("RutaServicios") + 'api/CalendarioAdmin/ConsultarAnyo?valida_permiso=false', type: 'GET',
+    //                            headers:
+    //                            {
+    //                                'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+    //                            },
+    //                            success: function (datos) {
+    //                                datos.sort((a, b) => b.Codigo - a.Codigo);
+    //                                txt_hgi_Fecha_Desde_Reporte_Documentos = new Date('01-01-' + datos[0].Codigo).toDateString();
+    //                                txt_hgi_Fecha_Hasta_Reporte_Documentos = new Date('01-01-' + datos[0].Codigo).toDateString();
+    //                                $('#Reportes_AnioDesde').dxLookup({
+    //                                    items: datos,
+    //                                    displayExpr: 'Descripcion',
+    //                                    valueExpr: 'Codigo',
+    //                                    value: datos[0].Codigo,
+    //                                    onValueChanged: function (data) {
+    //                                        if (data.value == "" || data.value == null) {
+    //                                            txt_hgi_Fecha_Desde_Reporte_Documentos = null;
+    //                                        } else {
+    //                                            txt_hgi_Fecha_Desde_Reporte_Documentos = new Date('01-01-' + data.value).toDateString();
+    //                                        }
+    //                                    }
+    //                                });
+    //                                $('#Reportes_AnioHasta').dxLookup({
+    //                                    items: datos,
+    //                                    displayExpr: 'Descripcion',
+    //                                    valueExpr: 'Codigo',
+    //                                    value: datos[0].Codigo,
+    //                                    onValueChanged: function (data) {
+    //                                        if (data.value == "" || data.value == null) {
+    //                                            txt_hgi_Fecha_Hasta_Reporte_Documentos = null;
+    //                                        } else {
+    //                                            txt_hgi_Fecha_Hasta_Reporte_Documentos = new Date('01-01-' + data.value).toDateString();
+    //                                        }
+    //                                    }
+    //                                });
+    //                            }, error: function (error) {
+    //                                LoadSwalBasic("error", "Error en el proceso de consulta", error.responseText, 'btn-danger', 'Aceptar');
+    //                            }
+    //                        });
+    //                        var data_fechas = ["Periodo", "Rango", "Año"];
+    //                        $("#RBFechas").dxRadioGroup({
+    //                            items: data_fechas,
+    //                            value: data_fechas[0],
+    //                            layout: "horizontal",
+    //                            onValueChanged: function (data) {
+    //                                $('#Visor_Gerencial_PnlFiltroFechas').hide();
+    //                                $('#Visor_Gerencial_PnlFiltroPeriodos').show();
+    //                                txt_hgi_Tipo_Fecha_Reporte_Documentos = data.value;
+    //                                if (data.value == "Periodo") {
+    //                                    $("#Reportes_AnioDesde").dxLookup({ visible: false });
+    //                                    $("#Reportes_AnioHasta").dxLookup({ visible: false });
+    //                                }
+    //                                if (data.value == "Rango") {
+    //                                    $("#Reportes_AnioDesde").dxLookup({ visible: true });
+    //                                    $("#Reportes_AnioHasta").dxLookup({ visible: true });
+    //                                }
+    //                                if (data.value == "Año") {
+    //                                    $("#Reportes_AnioDesde").dxLookup({ visible: true });
+    //                                    $("#Reportes_AnioHasta").dxLookup({ visible: false });
+    //                                }
+    //                            }
+    //                        });
+    //                    }
+    //                    //*******************
+    //                    Evento_Visor_Gerencial_Lista_Reportes();
+    //                    //*******************
+    //                } else {
+    //                    $("#reporte-columna-medio_visor").css("display", "none");
+    //                    $("#visor_RowAccordion").css("display", "none");
+    //                    LimpiarConsultaVisorGerencial();
+    //                    $("#dataPivotVisorGerencial").css("display", "none");
+    //                    $("#row_tipos_grafico").css("display", "none");
+    //                    $("#Reportes_Lista_Plantillas").dxLookup({
+    //                        dropDownOptions: {
+    //                            hideOnOutsideClick: true,
+    //                            showTitle: true,
+    //                            titleTemplate: function (container, options) {
+    //                                $("<div class='dx-toolbar-items-container' style='display:flex;justify-content: space-between; height: 28px'>")
+    //                                .append(
+    //                                    $("<p style='font-size:18px; padding-top: 2px;'>Plantillas</p>")
+    //                                )
+    //                                .appendTo(container);
+    //                            }
+    //                        }
+    //                    });
+    //                }
+    //            }
+    //        })
+    //    });
+    //}
 
     //dataPivotVisorGerencial.option({ disabled: true });
     $("#BtnGuardarPlantillaReporte").dxButton({
         icon: "save",
         hint: "Actualizar Plantilla",
+        visible: false,
         onClick: function (e) {
             if (!txt_hgi_Reporte_Documentos) {
                 LoadSwalBasic('error', 'Notificación', "Debe seleccionar un Reporte para guardar la plantilla.", 'btn btn-danger', 'Aceptar');
             }
-            else if (!txt_hgi_Plantilla_Filtros) {
-                LoadSwalConfirm('error', 'Notificación', 'Debe seleccionar o digitar el nombre de plantilla para continuar.', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $('#SlbListaPlantillas').focus(), '');
-                //LoadSwalBasic('error', 'Notificación', "Debe seleccionar o digitar el nombre de plantilla para continuar.", 'btn btn-danger', 'Aceptar');
-            }
+                //else if (!txt_hgi_Plantilla_Filtros) {
+                //    LoadSwalConfirm('error', 'Notificación', 'Debe seleccionar o digitar el nombre de plantilla para continuar.', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $('#SlbListaPlantillas').focus(), '');
+                //    //LoadSwalBasic('error', 'Notificación', "Debe seleccionar o digitar el nombre de plantilla para continuar.", 'btn btn-danger', 'Aceptar');
+                //}
             else {
 
                 var filstros = "";
@@ -871,21 +855,25 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
 
                 var plantilla_usuario =
                               {
+                                  Aplicacion: 100,
                                   StrIdReporte: txt_hgi_Reporte_Documentos,
                                   StrPlantilla: txt_hgi_Plantilla_Filtros,
                                   StrPlantillaFiltros: filstros,
-                                  StrPlantillaCampos: ''
+                                  StrPlantillaCamposVisor: '',
+                                  IntTipo: txt_hgi_Reporte_IntTipo,
+                                  IdSeguridad: txt_hgi_Reporte_IdSeguridad,
+                                  IntModoCo: txt_hgi_Reporte_Modo_Cont
                               };
 
                 //Guarda la plantilla en base de datos
                 SrvPlantillasReportes.Guardar(plantilla_usuario).then(function (result) {
                     $('#wait').show();
                     //Guarda la configuracion del pivot en base de datos, asociado a la plantilla
-                    sendStorageRequest(txt_hgi_Reporte_Documentos, txt_hgi_Plantilla_Filtros, "text", "PUT", sessionStorage.getItem('dx-widget-gallery-pivotgrid-storing'));
+                    sendStorageRequest(txt_hgi_Reporte_IdSeguridad, txt_hgi_Plantilla_Filtros, txt_hgi_Reporte_IntTipo, "text", "PUT", sessionStorage.getItem('dx-widget-gallery-pivotgrid-storing'));
                     //Recarga las plantillas
-                    CargarPlantillasReporte();
+                    //CargarPlantillasReporte();
 
-                    $('#Reportes_Lista_Plantillas').dxLookup({ value: txt_hgi_Plantilla_Filtros });
+                    //$('#Reportes_Lista_Plantillas').dxLookup({ value: txt_hgi_Plantilla_Filtros });
 
                     //$('#Reportes_BtnGenerar').click();
                     $('#wait').hide();
@@ -896,6 +884,7 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
     $("#BtnEliminarPlantillaReporte").dxButton({
         icon: "clear",
         hint: "Eliminar Plantilla",
+        visible: false,
         onClick: function (e) {
             if (!txt_hgi_Reporte_Documentos)
                 LoadSwalBasic('error', 'Notificación', "Debe seleccionar un Reporte para eliminar la plantilla.", 'btn btn-danger', 'Aceptar');
@@ -904,8 +893,8 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
             else {
                 sessionStorage.setItem('dx-widget-gallery-pivotgrid-storing', '{"fields":[],"columnExpandedPaths":[],"rowExpandedPaths":[]}');
 
-                SrvPlantillasReportes.Eliminar(txt_hgi_Reporte_Documentos, txt_hgi_Plantilla_Filtros).then(function (result) {
-                    Evento_Visor_Gerencial_Lista_Reportes();
+                SrvPlantillasReportes.Eliminar(txt_hgi_Reporte_IdSeguridad, txt_hgi_Plantilla_Filtros).then(function (result) {
+                    CargarPlantillasReporte();
 
                     $('#Reportes_Lista_Plantillas').dxLookup({ value: '' });
                 });
@@ -914,6 +903,7 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
     });
     $("#BtnCopiarPlantillaReporte").dxButton({
         icon: "copy",
+        visible: false,
         hint: "Copiar Plantilla",
         onClick: function (e) {
             if (!txt_hgi_Reporte_Documentos)
@@ -925,17 +915,17 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
             }
         }
     });
-    $("#BtnCargarPlantillaDefectoReporte").dxButton({
-        icon: "refresh",
-        hint: "Cargar Plantilla Defecto",
-        onClick: function (e) {
-            if (!txt_hgi_Reporte_Documentos)
-                LoadSwalBasic('error', 'Notificación', "Debe seleccionar un Reporte para copiar la plantilla.", 'btn btn-danger', 'Aceptar');
-            else {
-                Evento_Visor_Gerencial_Lista_Reportes();
-            }
-        }
-    });
+    //$("#BtnCargarPlantillaDefectoReporte").dxButton({
+    //    icon: "refresh",
+    //    hint: "Cargar Plantilla Defecto",
+    //    onClick: function (e) {
+    //        if (!txt_hgi_Reporte_Documentos)
+    //            LoadSwalBasic('error', 'Notificación', "Debe seleccionar un Reporte para copiar la plantilla.", 'btn btn-danger', 'Aceptar');
+    //        else {
+    //            Evento_Visor_Gerencial_Lista_Reportes();
+    //        }
+    //    }
+    //});
 
 
     //var data_fechas = ["Periodo", "Rango", "Fecha"];
@@ -1001,7 +991,7 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
         itemTemplate: $("#filterBuilder").dxFilterBuilder({})
     });
 
-    function Evento_Visor_Gerencial_Lista_Reportes() {
+    function Evento_Visor_Gerencial_Lista_Reportes(datos_item) {
 
         LimpiarConsultaVisorGerencial();
 
@@ -1039,7 +1029,15 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
                         groupOperations: ['and'],
                     });
 
-                    //ReporteGenerarReporte();
+                    if (datos_item != null) {
+                        try {
+                            var datos = JSON.parse(datos_item.StrPlantillaFiltros);
+                        } catch (e) {
+
+                        }
+
+                        $("#filterBuilder").dxFilterBuilder('instance').option('value', datos);
+                    }
 
                 }, error: function (error) {
                     LoadSwalBasic("error", "Error en el proceso de consulta", error);
@@ -1056,6 +1054,7 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
                     'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
                 },
                 success: function (datos) {
+                    console.log("Lista_Columna: ", datos);
                     try {
                         //Se agregan los campos a la lista para seleccionar el campo por el que desean sumar en la agrupacion					
                         $('#dataPivotVisorGerencial').dxPivotGrid({
@@ -1063,28 +1062,49 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
                                 fields: datos.Lista_Columna,
                             }
                         });
-
                     } catch (e) {
-
                     }
                 }, error: function (error) {
                     LoadSwalBasic("error", "Error en el proceso de consulta", error);
                 }
             });
 
-            CargarPlantillasReporte();
+            //CargarPlantillasReporte();
         }
     }
 
-    function CargarPlantillasReporte() {
-        SrvPlantillasReportes.ObtenerPlantillaReportes(txt_hgi_Reporte_Documentos).then(function (result) {
+    function CargarPlantillasReporte(plantilla) {
+        SrvPlantillasReportes.ObtenerPlantillaVisor('100').then(function (result) {
+
+            var datos = result.Datos;
+
+            var custom_result = datos.map(item => {
+                if (item.IntTipo === 99) {
+                    item.groupName = "1. SISTEMA";
+                } else if (item.IntTipo === 1) {
+                    item.groupName = "2. COMPARTIDOS";
+                } else {
+                    item.groupName = "3. MIS REPORTES";
+                }
+                return item;
+            });
 
             $('#Reportes_Lista_Plantillas').dxLookup({
                 placeholder: "Seleccione una Plantilla",
-                dataSource: new DevExpress.data.ArrayStore({
-                    data: result,
-                    key: "Plantilla"
+                dataSource: new DevExpress.data.DataSource({
+                    store: new DevExpress.data.ArrayStore({
+                        data: custom_result,
+                        key: 'Plantilla'
+                    }),
+                    group: {
+                        selector: 'groupName',
+                    },
+                    sort: { // Ordenar por 'groupName' en orden descendente
+                        selector: 'groupName',
+                        desc: true // `true` para descendente, `false` para ascendente
+                    },
                 }),
+                grouped: true,
                 displayExpr: "Plantilla",
                 valueExpr: "Plantilla",
                 acceptCustomValue: false,
@@ -1097,40 +1117,280 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
                     hideOnOutsideClick: true,
                     showTitle: true,
                 },
+                //onValueChanged: function (data) {
+                //    if (data.value != undefined && data.value != "" && data.value != null) {
+                //        $('.plantilla_existe_visor').show();
+                //        txt_hgi_Plantilla_Filtros = data.value;
+                //        try {
+                //            ActivarAutoguardado();
+                //        } catch (e) {
+                //        }
+                //        $("#txtReporteTitulo").dxTextBox({ value: txt_hgi_Plantilla_Filtros });
+                //        datos_item = data.component.option('selectedItem');
+                //        if (datos_item != null) {
+                //            CargarPlantillaReportes(datos_item);
+                //        }
+                //    } else {                        
+                //        $('.plantilla_existe_visor').hide();                        
+                //    }
+                //}
                 onValueChanged: function (data) {
-                    if (data.value != undefined && data.value != "" && data.value != null) {
-                        $('.plantilla_existe_visor').show();
-                        txt_hgi_Plantilla_Filtros = data.value;
-                        try {
-                            ActivarAutoguardado();
-                        } catch (e) {
+                    txt_hgi_Plantilla_Filtros = data.value;
+                    LimpiarConsultaVisorGerencial();
+                    //txt_hgi_Reporte_Documentos = "";
+                    var selectedItem = data.component.option('dataSource').store().byKey(data.value);
+                    $("#BtnCrearPlantillaReporte").dxButton({ visible: false });
+                    $("#BtnGuardarPlantillaReporte").dxButton({ visible: false });
+                    $("#BtnEliminarPlantillaReporte").dxButton({ visible: false });
+                    $("#BtnCopiarPlantillaReporte").dxButton({ visible: false });
 
+
+                    selectedItem.then(function (item) {
+                        if (data.value != undefined && data.value != "") {
+
+                            datos_item = data.component.option('selectedItem');
+
+                            //variablesDinamicas['txt_hgi_' + reporteKey + '_Tipo_Reporte'] = datos_item.IntTipo;
+                            //variablesDinamicas['txt_hgi_' + reporteKey + '_IdSeguridad'] = datos_item.IdSeguridad;
+
+                            $("#BtnCrearPlantillaReporte").dxButton({ visible: true });
+
+                            if (item.IntTipo == 99 || item.IntTipo == 1) {
+                                $("#BtnCopiarPlantillaReporte").dxButton({ visible: false });
+
+                                var datos_empresa = JSON.parse(sessionStorage.getItem("DatosUsuario"));
+
+                                try {
+                                    if (item.IntTipo == 99 && datos_empresa[0].StrIdUsuario == 'admin') {
+                                        $("#BtnEliminarPlantillaReporte").dxButton({ visible: false });
+                                        $("#BtnGuardarPlantillaReporte").dxButton({ visible: true });
+                                    } else {
+                                    }
+                                } catch (e) {
+                                    console.log(e);
+                                }
+                            } else {
+                                $("#BtnGuardarPlantillaReporte").dxButton({ visible: true });
+                                $("#BtnEliminarPlantillaReporte").dxButton({ visible: true });
+                                $("#BtnCopiarPlantillaReporte").dxButton({ visible: true });
+                                $('.plantilla_existe').show();
+                            }
+
+                            txt_hgi_Reporte_Documentos = item.StrIdReporte;
+                            txt_hgi_Reporte_IdSeguridad = item.IdSeguridad;
+                            txt_hgi_Reporte_IntTipo = item.IntTipo;
+                            txt_hgi_Reporte_Modo_Cont = item.IntModoCo;
+
+                            try {
+                                ActivarAutoguardado();
+
+                            } catch (e) {
+
+                            }
+
+                            //$("#ModalCrearPlantilla_Nombre").dxTextBox({ value: variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla'] });
+
+                            datos_item = data.component.option('selectedItem');
+
+                            if (datos_item != null) {
+                                //ObtenerDatosReporte(datos_item);
+                                Evento_Visor_Gerencial_Lista_Reportes(datos_item);
+                            }
+
+
+                            //***********************************************************************************************************************************************
+                            ObtenerDatosReporte(datos_item);
+                            //***********************************************************************************************************************************************
+                            // CargarPlantillaReportes(datos_item); 
+
+
+
+
+                        } else {
+                            $('.plantilla_existe').hide();
+                            $("#BtnCrearPlantillaReporte").dxButton({ visible: false });
                         }
 
-                        $("#txtReporteTitulo").dxTextBox({ value: txt_hgi_Plantilla_Filtros });
 
-                        datos_item = data.component.option('selectedItem');
-                        if (datos_item != null) {
-                            CargarPlantillaReportes(datos_item);
-                        }
+                    });
 
-                    } else {
-                        //sessionStorage.setItem('dx-widget-gallery-pivotgrid-storing', '{"fields":[],"columnExpandedPaths":[],"rowExpandedPaths":[]}');
-                        //LimpiarConsultaVisorGerencial();
-                        $('.plantilla_existe_visor').hide();
-                        //$("#filterBuilder").dxFilterBuilder('instance').option('value', "");
-                    }
-                }
+
+                },
             });
-
             ActivarAutoguardado();
 
+            if (plantilla != undefined && plantilla != "") {
+                $("#Reportes_Lista_Plantillas").dxLookup({ value: plantilla });
+            }
         });
     }
 
+    //*****************************************
+    ObtenerDatosReporte = function (datos_item) {
+        txt_hgi_Reporte_Documentos = datos_item.StrIdReporte;
+        SrvReportes.ObtenerOrigen(datos_item.StrIdReporte).then(function (result) {
+
+            //ActivarAutoguardado();
+
+            ///Evento_Visor_Gerencial_Lista_Reportes(datos_item);
+
+            $('.plantilla_existe').show();
+            if (!result.Ingresar) {
+                //Si no tiene permisos para crear, tampoco puede editar, o eliminar ningun reporte, ya que segun esto,
+                //Tiene permisos a mirar las del sistema o las copartidas, dependiendo de la edición
+                //$('.plantilla_existe').hide();
+                $("#BtnCrearPlantillaReporte").dxButton({ visible: false });
+            } else {
+                $("#BtnCrearPlantillaReporte").dxButton({ visible: true });
+            }
+            // if (result.Datos.length > 0) {
+
+            $("#reporte-columna-medio_visor").css("display", "block");
+            $("#visor_RowAccordion").css("display", "block");
+
+
+            Ingresar = result.Ingresar;
+            Editar = result.Editar;
+            Eliminar = result.Eliminar;
+            titulo_Reporte_defecto = result.Datos.StrDescripcion;
+
+            //Filtros por Fecha
+            if (result.Datos.IntTipoFiltro == 0) {
+                $("#reporte-columna-medio_visor").css("display", "block");
+                var data_fechas = ["Periodo", "Rango", "Fecha"];
+                $("#RBFechas").dxRadioGroup({
+                    items: data_fechas,
+                    value: data_fechas[0],
+                    layout: "horizontal",
+                    onValueChanged: function (data) {
+                        $("#Visor_Gerencial_PnlFiltroFechas").show();
+                        $("#Visor_Gerencial_PnlFiltroPeriodos").hide();
+                        txt_hgi_Tipo_Fecha_Reporte_Documentos = data.value;
+                        if (data.value == "Periodo") {
+                            $("#Reportes_FechaDesde").dxDateBox({ visible: false });
+                            $("#Reportes_FechaHasta").dxDateBox({ visible: false });
+                        }
+                        if (data.value == "Rango") {
+                            $("#Reportes_FechaDesde").dxDateBox({ visible: true });
+                            $("#Reportes_FechaHasta").dxDateBox({ visible: true });
+                        }
+                        if (data.value == "Fecha") {
+                            $("#Reportes_FechaDesde").dxDateBox({ visible: true });
+                            $("#Reportes_FechaHasta").dxDateBox({ visible: false });
+                        }
+                    }
+                });
+            }
+
+            //Filtros por Periodos
+            if (result.Datos.IntTipoFiltro == 1) {
+                $("#reporte-columna-medio_visor").css("display", "block");
+                $.ajax({
+                    url: sessionStorage.getItem("RutaServicios") + 'api/CalendarioAdmin/ConsultarAnyo?valida_permiso=false', type: 'GET',
+                    headers:
+                    {
+                        'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                    },
+                    success: function (datos) {
+
+                        datos = datos.sort((a, b) => b.Codigo - a.Codigo);
+
+                        let year = datos[0].Codigo;
+                        let dateStr = `${year}-01-02T00:00:00Z`;
+                        let date = new Date(dateStr).toDateString();
+
+                        txt_hgi_Fecha_Desde_Reporte_Documentos = date;
+                        txt_hgi_Fecha_Hasta_Reporte_Documentos = date;
+
+                        $("#Reportes_AnioDesde").dxLookup({
+                            dropDownOptions: {
+                                hideOnOutsideClick: true,
+                                showTitle: false,
+                            },
+                            items: datos,
+                            displayExpr: 'Descripcion',
+                            valueExpr: 'Codigo',
+                            value: datos[0].Codigo,
+                            onValueChanged: function (data) {
+                                if (data.value == "" || data.value == null) {
+                                    txt_hgi_Fecha_Desde_Reporte_Documentos = null;
+                                } else {
+                                    let year = data.value;
+                                    let dateStr = `${year}-01-02T00:00:00Z`;
+                                    let date = new Date(dateStr).toDateString();
+
+                                    txt_hgi_Fecha_Desde_Reporte_Documentos = date;
+                                }
+                            }
+                        });
+
+                        $("#Reportes_AnioHasta").dxLookup({
+                            dropDownOptions: {
+                                hideOnOutsideClick: true,
+                                showTitle: false,
+                            },
+                            items: datos,
+                            displayExpr: 'Descripcion',
+                            valueExpr: 'Codigo',
+                            value: datos[0].Codigo,
+                            onValueChanged: function (data) {
+                                if (data.value == "" || data.value == null) {
+                                    txt_hgi_Fecha_Hasta_Reporte_Documentos = null;
+                                } else {
+                                    let year = data.value;
+                                    let dateStr = `${year}-01-02T00:00:00Z`;
+                                    let date = new Date(dateStr).toDateString();
+
+                                    txt_hgi_Fecha_Desde_Reporte_Documentos = date;
+                                }
+                            }
+                        });
+
+                    }, error: function (error) {
+                        LoadSwalBasic("error", "Error en el proceso de consulta", error.responseText, 'btn-danger', 'Aceptar');
+                    }
+                });
+
+                var data_fechas = ["Periodo", "Rango", "Año"];
+                $("#RBFechas").dxRadioGroup({
+                    items: data_fechas,
+                    value: data_fechas[0],
+                    layout: "horizontal",
+                    onValueChanged: function (data) {
+                        $("#Visor_Gerencial_PnlFiltroFechas").hide();
+                        $("#Visor_Gerencial_PnlFiltroPeriodos").show();
+                        txt_hgi_Tipo_Fecha_Reporte_Documentos = data.value;
+                        if (data.value == "Periodo") {
+                            $("#Reportes_AnioDesde").dxLookup({ visible: false });
+                            $("#Reportes_AnioHasta").dxLookup({ visible: false });
+                        }
+                        if (data.value == "Rango") {
+                            $("#Reportes_AnioDesde").dxLookup({ visible: true });
+                            $("#Reportes_AnioHasta").dxLookup({ visible: true });
+                        }
+                        if (data.value == "Año") {
+                            $("#Reportes_AnioDesde").dxLookup({ visible: true });
+                            $("#Reportes_AnioHasta").dxLookup({ visible: false });
+                        }
+                    }
+                });
+            }
+
+            //Sin filtro
+            if (result.Datos.IntTipoFiltro == 2) {
+                $("#reporte-columna-medio_visor").css("display", "none");
+            }
+
+
+        });
+    };
+    //*****************************************
+
+    CargarPlantillasReporte();
+
     function ActivarAutoguardado() {
-        if (txt_hgi_Plantilla_Filtros != undefined) {
-            SrvPlantillasReportes.ConsultarCamposPlantilla(txt_hgi_Reporte_Documentos, txt_hgi_Plantilla_Filtros).then(function (filtros_columnas) {
+        if ($("#Reportes_Lista_Plantillas").dxLookup("instance").option().value != undefined) {
+            SrvPlantillasReportes.ConsultarCamposPlantilla(txt_hgi_Reporte_IdSeguridad, $("#Reportes_Lista_Plantillas").dxLookup("instance").option().value, txt_hgi_Reporte_IntTipo, true).then(function (filtros_columnas) {
                 $('#panel_char_visor').hide();
                 sessionStorage.setItem('dx-widget-gallery-pivotgrid-storing', filtros_columnas);
 
@@ -1302,7 +1562,12 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
 
     function ReporteGenerarReporte() {
         if (txt_hgi_Reporte_Documentos != undefined && txt_hgi_Reporte_Documentos != "") {
-            const parametros = $('#filterBuilder').dxFilterBuilder('instance').option('value');
+            var parametros = "";
+            try {
+                parametros = $('#filterBuilder').dxFilterBuilder('instance').option('value');
+            } catch (e) {
+
+            }
 
             //window.jsPDF = window.jspdf.jsPDF;
             //applyPlugin(window.jsPDF);
@@ -1375,7 +1640,7 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
         },
     }).dxSelectBox('instance');
 
-    function consultadatos(datos) {        
+    function consultadatos(datos) {
 
         pivotGridChart = $('#pivotgrid-chart').dxChart({
             commonSeriesSettings: {
@@ -1493,11 +1758,12 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
         }
     }
 
-    function sendStorageRequest(reporte, plantilla_usuario, dataType, method, data) {
+    function sendStorageRequest(IdSeguridad, plantilla_usuario, tipo, dataType, method, data) {
 
         var deferred = new $.Deferred;
         var storageRequestSettings = {
-            url: sessionStorage.getItem("RutaServicios") + '/api/PlantillaReportes/Storage?reporte=' + reporte + '&plantilla_usuario=' + plantilla_usuario,
+            url: sessionStorage.getItem("RutaServicios") + '/api/PlantillaReportes/Storage?IdSeguridad=' + IdSeguridad + '&plantilla_usuario=' + plantilla_usuario + '&tipo=' + tipo + '&visor=true',
+            //url: sessionStorage.getItem("RutaServicios") + '/api/PlantillaReportes/Storage?reporte=' + reporte + '&plantilla_usuario=' + plantilla_usuario,
             headers: {
                 //"Accept": "text/html",
                 //"Content-Type": "text/html",
@@ -1520,39 +1786,39 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
 
 
     //******************************Estado del Filtro
-    function ConsultarCamposPlantilla(reporte, plantilla_usuario, dataType, method, data) {
+    //function ConsultarCamposPlantilla(reporte, plantilla_usuario, dataType, method, data) {
 
-        var storageRequestSettings = {
-            url: sessionStorage.getItem("RutaServicios") + '/api/PlantillaReportes/Storage?reporte=' + reporte + '&plantilla_usuario=' + plantilla_usuario,
-            headers:
-                {
-                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-                },
-            method: method,
-            dataType: dataType,
-            success: function (data) {
-                //deferred.resolve(data);
-                return data;
-            },
-            fail: function (error) {
-                //deferred.reject();
-                console.log(error);
-                return error;
-            }
-        };
-        //if (data) {
-        //	storageRequestSettings.data = JSON.stringify(data);
-        //}
-        $.ajax(storageRequestSettings);
-        //return deferred.promise();
-    }
+    //    var storageRequestSettings = {
+    //        url: sessionStorage.getItem("RutaServicios") + '/api/PlantillaReportes/Storage?reporte=' + reporte + '&plantilla_usuario=' + plantilla_usuario,
+    //        headers:
+    //            {
+    //                'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+    //            },
+    //        method: method,
+    //        dataType: dataType,
+    //        success: function (data) {
+    //            //deferred.resolve(data);
+    //            return data;
+    //        },
+    //        fail: function (error) {
+    //            //deferred.reject();
+    //            console.log(error);
+    //            return error;
+    //        }
+    //    };
+    //    //if (data) {
+    //    //	storageRequestSettings.data = JSON.stringify(data);
+    //    //}
+    //    $.ajax(storageRequestSettings);
+    //    //return deferred.promise();
+    //}
 
     function ActualizarCamposPlantilla(reporte, plantilla_usuario, dataType, method, datos) {
 
 
         var deferred = new $.Deferred;
         var storageRequestSettings = {
-            url: sessionStorage.getItem("RutaServicios") + '/api/PlantillaReportes/Storage?reporte=' + reporte + '&plantilla_usuario=' + plantilla_usuario,
+            url: sessionStorage.getItem("RutaServicios") + '/api/PlantillaReportes/Storage?reporte=' + reporte + '&plantilla_usuario=' + plantilla_usuario + '&visor=true',
             headers:
                 {
                     'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
