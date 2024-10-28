@@ -350,15 +350,15 @@ namespace HGICtrlGeneral.Terceros
                 if (objeto_retorno == null)
                     throw new ApplicationException("Registro No encontrado.");
 
-                if (this.autenticacion.App_Codigo == 25)
-                {
+                //if (this.autenticacion.App_Codigo == 25)
+                //{
                     objeto_retorno.StrNombre = ((string.IsNullOrEmpty(objeto.StrApellido1)) ? " " : objeto.StrApellido1) + ((string.IsNullOrEmpty(objeto.StrApellido2)) ? " " : (" " + objeto.StrApellido2)) + ((string.IsNullOrEmpty(objeto.StrNombre1)) ? " " : (" " + objeto.StrNombre1)) + ((string.IsNullOrEmpty(objeto.StrNombre2)) ? " " : (" " + objeto.StrNombre2));
 
-                }
-                else
-                {
-                    objeto_retorno.StrNombre = ((string.IsNullOrEmpty(objeto.StrNombre1)) ? " " : (" " + objeto.StrNombre1)) + ((string.IsNullOrEmpty(objeto.StrNombre2)) ? " " : (" " + objeto.StrNombre2)) + ((string.IsNullOrEmpty(objeto.StrApellido1)) ? " " : objeto.StrApellido1) + ((string.IsNullOrEmpty(objeto.StrApellido2)) ? " " : (" " + objeto.StrApellido2));
-                }
+                //}
+                //else
+                //{
+                //    objeto_retorno.StrNombre = ((string.IsNullOrEmpty(objeto.StrNombre1)) ? " " : (" " + objeto.StrNombre1)) + ((string.IsNullOrEmpty(objeto.StrNombre2)) ? " " : (" " + objeto.StrNombre2)) + ((string.IsNullOrEmpty(objeto.StrApellido1)) ? " " : (" " + objeto.StrApellido1)) + ((string.IsNullOrEmpty(objeto.StrApellido2)) ? " " : (" " + objeto.StrApellido2));
+                //}
 
 
                 //Falta poner los campos que se actualizan

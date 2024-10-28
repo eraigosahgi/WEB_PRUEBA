@@ -1044,9 +1044,6 @@ namespace HGIWebApi.ApiControllers
 					auth.App_Opcion_Usuario.Eliminar,
 					Edicion = auth.App_Edicion_Codigo,
 					Datos = new
-
-
-
 					{
 						Identificacion = string.Format("{0} {1}", tercero.StrTipoId, tercero.StrIdTercero),
 						tercero.StrIdTercero,
