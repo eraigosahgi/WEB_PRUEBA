@@ -375,12 +375,12 @@ app.controller('DocumentosPagoConsultaController', function DocumentosPagoConsul
 						fieldHtml = "";
 				    try {
 
-				        if (options.column.dataField == "IntPago" || options.column.dataField == "IntBanco" || options.column.dataField == "IntDiferencia") {
+				        /*if (options.column.dataField == "IntPago" || options.column.dataField == "IntBanco" || options.column.dataField == "IntDiferencia") {
 				            if (fieldData != undefined) {
 				                var resultado = FormatoHgi.monto(fieldData, ptro_gen_valor_decimales);
 				                options.cellElement.html(resultado);
 				            }
-				        }
+				        }*/
 				        if (options.column.dataField == "IntDiferencia") {
 				            if (fieldData != undefined) {
 				                if (fieldData != 0) {
@@ -466,72 +466,72 @@ app.controller('DocumentosPagoConsultaController', function DocumentosPagoConsul
 				    dataField: "Nombre_Tercero",
 				    dataType: "string"
 				},
-				{
-				    caption: "Pago",
-				    dataField: "IntPago",
+				//{
+				//    caption: "Pago",
+				//    dataField: "IntPago",
 
-				},
-				{
-				    caption: "Banco",
-				    dataField: "IntBanco",
+				//},
+				//{
+				//    caption: "Banco",
+				//    dataField: "IntBanco",
 
-				},
-				{
-				    caption: "Diferencia",
-				    dataField: "IntDiferencia",
-				    //cellTemplate: function (container, options) {
+				//},
+				//{
+				//    caption: "Diferencia",
+				//    dataField: "IntDiferencia",
+				//    //cellTemplate: function (container, options) {
 
-				    //	if (options.value != 0) {
-				    //		options.value = FormatoHgi.monto(options.value, ptro_gen_valor_decimales);
-				    //		$("<div style='font-weight: 700; color: red;  padding:2px;'>")
-				    //		//$("<div style='background-color: red; color: white;  padding:2px;'>")
-				    //		.append(options.value)
-				    //		.appendTo(container);
-				    //	} else {
-				    //		options.value = FormatoHgi.monto(options.value, ptro_gen_valor_decimales);
-				    //		$("<div>")
-				    //		.append(options.value)
-				    //		.appendTo(container);
-				    //	}
+				//    //	if (options.value != 0) {
+				//    //		options.value = FormatoHgi.monto(options.value, ptro_gen_valor_decimales);
+				//    //		$("<div style='font-weight: 700; color: red;  padding:2px;'>")
+				//    //		//$("<div style='background-color: red; color: white;  padding:2px;'>")
+				//    //		.append(options.value)
+				//    //		.appendTo(container);
+				//    //	} else {
+				//    //		options.value = FormatoHgi.monto(options.value, ptro_gen_valor_decimales);
+				//    //		$("<div>")
+				//    //		.append(options.value)
+				//    //		.appendTo(container);
+				//    //	}
 
 
 
-				    //},
-				}
+				//    //},
+				//}
 
                 ]
 
                 //Totales
-				, summary: {
-				    totalItems: [
-					{
-					    column: "IntPago",
-					    summaryType: "sum",
-					    displayFormat: "{0}",
-					    customizeText: function (data) {
-					        return FormatoHgi.monto(data.value, ptro_gen_valor_decimales);
-					    }
-					},
-					{
-					    column: "IntBanco",
-					    summaryType: "sum",
-					    displayFormat: "{0}",
-					    customizeText: function (data) {
-					        return FormatoHgi.monto(data.value, ptro_gen_valor_decimales);
-					    }
-					},
-					{
-					    name: "diferencia",
-					    column: "IntDiferencia",
-					    summaryType: "sum",
-					    displayFormat: "$ {0}",
-					    cssClass: "DifenciaPagoDocumentos",
-					    customizeText: function (data) {
-					        return FormatoHgi.monto(data.value, ptro_gen_valor_decimales);
-					    }
-					},
-				    ]
-				}
+				//, summary: {
+				//    totalItems: [
+				//	{
+				//	    column: "IntPago",
+				//	    summaryType: "sum",
+				//	    displayFormat: "{0}",
+				//	    customizeText: function (data) {
+				//	        return FormatoHgi.monto(data.value, ptro_gen_valor_decimales);
+				//	    }
+				//	},
+				//	{
+				//	    column: "IntBanco",
+				//	    summaryType: "sum",
+				//	    displayFormat: "{0}",
+				//	    customizeText: function (data) {
+				//	        return FormatoHgi.monto(data.value, ptro_gen_valor_decimales);
+				//	    }
+				//	},
+				//	{
+				//	    name: "diferencia",
+				//	    column: "IntDiferencia",
+				//	    summaryType: "sum",
+				//	    displayFormat: "$ {0}",
+				//	    cssClass: "DifenciaPagoDocumentos",
+				//	    customizeText: function (data) {
+				//	        return FormatoHgi.monto(data.value, ptro_gen_valor_decimales);
+				//	    }
+				//	},
+				//    ]
+				//}
 
             });
 
