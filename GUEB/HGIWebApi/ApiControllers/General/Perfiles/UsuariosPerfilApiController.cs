@@ -277,8 +277,15 @@ namespace HGIWebApi.ApiControllers.General.UsuariosPerfil
 			}
 			catch (Exception e)
 			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+                if (e.InnerException != null)
+                {
+                    if (e.InnerException.InnerException.Message.Contains("Violation of PRIMARY KEY"))
+                    {
+                        return Request.CreateResponse(HttpStatusCode.InternalServerError, "El usuario ya se encuentra asociado a este perfil.");
+                    }
+                }
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
 
 		}
@@ -323,8 +330,15 @@ namespace HGIWebApi.ApiControllers.General.UsuariosPerfil
 			}
 			catch (Exception e)
 			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+                if (e.InnerException != null)
+                {
+                    if (e.InnerException.InnerException.Message.Contains("Violation of PRIMARY KEY"))
+                    {
+                        return Request.CreateResponse(HttpStatusCode.InternalServerError, "El perfil ya se encuentra asociado a este usuario.");
+                    }
+                }
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
 
 		}

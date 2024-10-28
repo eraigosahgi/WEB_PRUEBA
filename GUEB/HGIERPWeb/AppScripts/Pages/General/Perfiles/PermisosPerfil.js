@@ -18,11 +18,12 @@ AlmacenPermisosPerfilActualizados = new DevExpress.data.ArrayStore({
 
 var
 CodigoPermisosPerfilGlobal,
-txt_hgi_Permisos_Perfil,
+Datos_PermisosPerfil_Perfil,
 loadPanel;
 
 app.controller('PermisosPerfilConsultaController', function PermisosPerfilConsultaController($scope, $rootScope, $location, SrvComboTabla, SrvListaGenerica, SrvPermisosPerfil) {
 
+    $('#contenedor_permisos_perfil').hide();
 
     var lista_modulos = JSON.parse(sessionStorage.getItem("ListadoModulos"));
     if (lista_modulos != undefined || lista_modulos != null) {
@@ -41,25 +42,44 @@ app.controller('PermisosPerfilConsultaController', function PermisosPerfilConsul
     });
 
     //Carga inicial General******************************************************************************************
-    ///Transacción
-    SrvListaGenerica.ObtenerFiltro({
-        Titulo: "Perfil",
-        Nombre: 'Permisos_Perfil',
-        urlapi: '/api/Perfiles/ConsultarNew?valida_permiso=false',
-        ValidarVacio: true,
-        index: 0,
-        LargoCodigo: 3,
-        LargoTexto: 9,
-        Campo_Codigo: "IdPerfil",
-        Campo_Descripcion: "Descripcion",
-        Nombre_Function: "TeclaEnterPermisosPerfil();",
-        Grupo_Validacion: "ValidarGestionPermisosPerfil"
-    }).then(function (Datos) {
-        $scope.PermisosPerfil_Perfil = Datos;
-        setTimeout(function () {
-            $("#txt_filtro_Permisos_Perfil").focus();
-        }, 1000);
+    
+    ///Perfil
+    CargarListaLookup("/api/Perfiles/ConsultarNew?valida_permiso=false", "PermisosPerfil_Perfil", "", "IdPerfil", "Descripcion", 1);
+    $("#PermisosPerfil_Perfil").dxLookup({
+        label: "Perfil",
+        placeholder: '',
+        dropDownOptions: {
+            hideOnOutsideClick: true,
+            showTitle: true,
+        },
+        onValueChanged: function (e) {
+            Datos_PermisosPerfil_Perfil = e.value;
+
+            TeclaEnterPermisosPerfil(Datos_PermisosPerfil_Perfil)
+
+            if (Datos_PermisosPerfil_Perfil == '' || Datos_PermisosPerfil_Perfil == null) {
+
+                $('#contenedor_permisos_perfil').hide();
+                $('#PermisosPerfil_Perfil').dxLookup({}).dxValidator({
+                    validationGroup: ValidarGestionPermisosPerfil,
+                    validationRules: [{
+                        type: "required",
+                        message: "Debe seleccionar un perfil."
+                    }]
+                });
+            } else {
+                $('#contenedor_permisos_perfil').show();
+            }
+        },
+    }).dxValidator({
+        validationGroup: ValidarGestionPermisosPerfil,
+        validationRules: [{
+            type: "required",
+            message: "Debe seleccionar un perfil."
+        }]
     });
+
+
 
     //ConsultarPermisos();
     //Consultar Permisos
@@ -71,7 +91,7 @@ app.controller('PermisosPerfilConsultaController', function PermisosPerfilConsul
                     data: Datos
                 });
                 GenerarTreeList();
-                GenerarOpcExtrasXPerfil(txt_hgi_Permisos_Perfil);
+                GenerarOpcExtrasXPerfil(Datos_PermisosPerfil_Perfil);
             });
         }
         GenerarTreeList();
@@ -83,7 +103,7 @@ app.controller('PermisosPerfilConsultaController', function PermisosPerfilConsul
         //shadingColor: "rgba(0,0,0,0.4)",
         position: { of: "#treeListOpcionesPermisosPerfil" },
         visible: false,
-        message: (txt_hgi_Permisos_Perfil == "") ? "Seleccione un Perfil" : "Actualizando Permisos ",
+        message: (Datos_PermisosPerfil_Perfil == "") ? "Seleccione un Perfil" : "Actualizando Permisos ",
         showIndicator: true,
         showPane: false,
         shading: false,
@@ -530,6 +550,7 @@ app.controller('PermisosPerfilConsultaController', function PermisosPerfilConsul
         }
 
     }
+
     //Marcar Permisos en cascada
     function MarcarOpcionesEnCascadaHijos(opcion, valor, accion) {
         //*********************************************
@@ -695,7 +716,7 @@ app.controller('PermisosPerfilConsultaController', function PermisosPerfilConsul
         return objeto;
     }
 
-    $scope.TeclaEnterPermisosPerfilCtrl = function (Perfil) {
+    function TeclaEnterPermisosPerfil(Perfil) {
         AlmacenPermisosPerfilActualizados.clear();
         PermisosPerfil = [];
         OpcionesPerfil = [];
@@ -727,7 +748,7 @@ app.controller('PermisosPerfilConsultaController', function PermisosPerfilConsul
                         var ObjOpcion = ({
                             Aplicacion: Opcion.Aplicacion,
                             Opcion: Opcion.Codigo,
-                            Perfil: txt_hgi_Permisos_Perfil,
+                            Perfil: Datos_PermisosPerfil_Perfil,
                             Activado: Opcion.Activado,
                             Editar: Opcion.Editar,
                             Ingresar: Opcion.Ingresar,
@@ -741,7 +762,7 @@ app.controller('PermisosPerfilConsultaController', function PermisosPerfilConsul
                         OpcionesPerfil.push(ObjOpcion);
                     });
 
-                    SrvPermisosPerfil.GestionarOpciones(txt_hgi_Permisos_Perfil, OpcionesPerfil).then(function (Datos) {
+                    SrvPermisosPerfil.GestionarOpciones(Datos_PermisosPerfil_Perfil, OpcionesPerfil).then(function (Datos) {
 
                         LoadSwalBasic('success', 'Notificación', 'Permisos almacenados correctamente.', 'btn btn-success', 'Aceptar');
                         AlmacenPermisosPerfilActualizados.clear();
@@ -762,9 +783,3 @@ app.controller('PermisosPerfilConsultaController', function PermisosPerfilConsul
     });
 
 });
-
-
-function TeclaEnterPermisosPerfil() {
-    console.log(txt_hgi_Permisos_Perfil);
-    angular.element('#PermisosPerfilConsultaController').scope().TeclaEnterPermisosPerfilCtrl(txt_hgi_Permisos_Perfil);
-}
