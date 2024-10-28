@@ -319,16 +319,13 @@ Public Class Ctrl_Administrativo
 	Public Shared Function ObtenerCartera(ByVal PTercero As String, ByVal PDependencia As String, ByVal PTransaccion As String, ByVal PAplicaA As Byte, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing) As String
 
 		Dim Respuesta As String
-		Dim cmd As New Cl_EjecutarSQL
+		Dim cmd As New Cl_EjecutarSQL(obj_variables_globales)
 		Dim StrSql As String
 
 		Try
-
 			Cl_FuncionesBD.QryCarteraEdad(Date.Now.Date, obj_variables_globales)
 			StrSql = Cl_FuncionesBD.GetCartera(PTercero, PDependencia, PTransaccion, PAplicaA, 1, obj_variables_globales)
 			Respuesta = cmd.SelectSqlJson(StrSql, obj_variables_globales)
-
-
 			Return Respuesta
 
 		Catch ex As Exception

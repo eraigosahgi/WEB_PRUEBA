@@ -924,7 +924,7 @@ Public Class Cl_FuncionesGenerales
 				Barra = True
 			End If
 
-			Cl_FuncionesBD.CrearDocPagos(EmpresaActual, AgnoActual, PeriodoActual, PDocPagos.IntTipoRecibo, PDocPagos.IntRecibo, PDocPagos.StrTercero, NroEstacion, PDocPagos.IntVinculado, PDocPagos.StrMoneda, PDocPagos.DatFecha, PDocPagos.DatFechaPago, PDocPagos.IntPosFechado, Cl_FuncionesBD.GetPagoTotalBanco(PDocPagos.IntTipoRecibo, PDocPagos.IntRecibo), PDocPagos.StrObservaciones, PDocPagos.StrBeneficiario, Usuario, PDocPagos.IdSeguridad, PDocPagos.StrParametroDoc, PDocPagos.StrVendedor, obj_variables_globales)
+			Cl_FuncionesBD.CrearDocPagos(EmpresaActual, AgnoActual, PeriodoActual, PDocPagos.IntTipoRecibo, PDocPagos.IntRecibo, PDocPagos.StrTercero, NroEstacion, PDocPagos.IntVinculado, PDocPagos.StrMoneda, PDocPagos.DatFecha, PDocPagos.DatFechaPago, PDocPagos.IntPosFechado, Cl_FuncionesBD.GetPagoTotalBanco(PDocPagos.IntTipoRecibo, PDocPagos.IntRecibo, obj_variables_globales), PDocPagos.StrObservaciones, PDocPagos.StrBeneficiario, Usuario, PDocPagos.IdSeguridad, PDocPagos.StrParametroDoc, PDocPagos.StrVendedor, obj_variables_globales)
 
 			If PParcial = False Then
 
