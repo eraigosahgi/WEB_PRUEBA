@@ -612,6 +612,19 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
         },
         onValueChanged: function (e) {
             txt_hgi_DocumentosPago_Transaccion = e.value;
+
+            // Validar campo vacío
+            if (txt_hgi_DocumentosPago_Transaccion == "" || txt_hgi_DocumentosPago_Transaccion == null) {
+                $("#TxtDocumentosPago_Transaccion").dxLookup({}).dxValidator({
+                    validationGroup: ValidarGestionDocumentosPago,
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'El campo Transacción es requerido'
+                    }]
+                });
+            }
+
             $scope.TeclaEnterDocumentoPagosTransaccionesCtrl();
         },
     }).dxValidator({
@@ -672,6 +685,18 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 
             transaccion = txt_hgi_DocumentosPago_Transaccion;
             documento = $("#TxtDocumentosPago_Documento_Cursor").val();
+
+            // Validar campo vacío
+            if (txt_hgi_DocumentosPago_Tercero == '' || txt_hgi_DocumentosPago_Tercero == null) {
+                $("#TxtDocumentosPago_Tercero").dxLookup({}).dxValidator({
+                    validationGroup: ValidarGestionDocumentosPago,
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'El campo Tercero es requerido'
+                    }]
+                });
+            }
 
             if (txt_hgi_Documento_pago_idSeguridad != "" && txt_hgi_Documento_pago_idSeguridad != undefined && (transaccion != undefined || transaccion != "")) {
 
@@ -743,6 +768,31 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
         tabIndex: 20004,
         validationGroup: ValidarGestionDocumentosPago,
         onClick: function (e) {
+
+            // Validar campo vacío
+            if (txt_hgi_DocumentosPago_Transaccion == "" || txt_hgi_DocumentosPago_Transaccion == null) {
+                $("#TxtDocumentosPago_Transaccion").dxLookup({}).dxValidator({
+                    validationGroup: ValidarGestionDocumentosPago,
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'El campo Transacción es requerido'
+                    }]
+                });
+            }
+
+            // Validar campo vacío
+            if (txt_hgi_DocumentosPago_Tercero == '' || txt_hgi_DocumentosPago_Tercero == null) {
+                $("#TxtDocumentosPago_Tercero").dxLookup({}).dxValidator({
+                    validationGroup: ValidarGestionDocumentosPago,
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'El campo Tercero es requerido'
+                    }]
+                });
+            }
+
             var result = e.validationGroup.validate();
             if (result.isValid) {
                 GuardarEncabezadoPago();
@@ -1200,8 +1250,8 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
     // Función para limpiar datos del documento de pago
     $rootScope.LimpiarDocumentoPago = function () {
         txt_hgi_Documento_pago_idSeguridad = "";
-        $("#TxtDocumentosPago_Transaccion").dxLookup({ value: "" });
-        $("#TxtDocumentosPago_Tercero").dxLookup({ value: "", disabled: false })
+        $("#TxtDocumentosPago_Transaccion").dxLookup({ value: "" }).dxValidator({ validationRules: [] });
+        $("#TxtDocumentosPago_Tercero").dxLookup({ value: "", disabled: false }).dxValidator({ validationRules: [] });
         $("#TxtDocumentosPago_Fecha").dxDateBox({ value: now });
         $("#TxtDocumentosPago_F_Pago").dxDateBox({ value: now });
         $("#TxtDocumentosPago_Documento").dxNumberBox({ value: "" });
