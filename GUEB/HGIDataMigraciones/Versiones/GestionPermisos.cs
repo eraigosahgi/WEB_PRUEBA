@@ -85,7 +85,7 @@ namespace HGIDataMigraciones
 					script += GestionPermisoBD(1, "1012203", "Plazo", "Plazo", "Plazo", 1, "Plazo", "10122", 2, 0);
 					script += GestionPermisoBD(1, "1012204", "Precios", "Precios", "Precios", 1, "Precios", "10122", 2, 0);
 					script += GestionPermisoBD(1, "1012205", "Tipo Tercero", "Tipo Tercero", "Tipo Tercero", 3, "Tipo Tercero", "10122", 2, 0);
-					script += GestionPermisoBD(1, "1012207", "Movimiento", "Movimiento", "Ppal", 1, "Movimiento", "10122", 1, 0);
+					script += GestionPermisoBD(1, "1012207", "Movimiento", "Movimiento", "Ppal", 1, "Movimiento", "10122", 2, 0);
 				}
 
 				script += GestionPermisoBD(1, "10123", "Vendedores", "AVendedores", "Ppal", 1, "Maestro de Vendedores", "1012", 1, 1);
