@@ -2475,7 +2475,7 @@ namespace HGIWebApi.ApiControllers.Reportes
                 case "percent":
                     f = new formato();
                     f.type = "percent";
-                    f.precision = 0;
+                    f.precision = 2;
                     return f;
                 case "date":
                     f = new formato();
