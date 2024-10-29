@@ -1876,7 +1876,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
     });
 
 
-    CargarListaLookup("/api/Parametro3Terceros/ConsultarNew?valida_permiso=false", "txtTercero_StrParametro3", "", "StrIdParametro", "StrDescripcion", codpermiso_Terceros + 40);
+    CargarListaLookup("/api/TerParametro3/ConsultarNew?valida_permiso=false", "txtTercero_StrParametro3", "", "StrIdParametro", "StrDescripcion", codpermiso_Terceros + 40);
     $("#txtTercero_StrParametro3").dxLookup({
         label: (Valores_Defecto.StrTerceroParametro3 == "" || Valores_Defecto.StrTerceroParametro3 == null) ? "Parametro 3" : Valores_Defecto.StrTerceroParametro3,
         placeholder: '',
@@ -1906,7 +1906,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
     });
 
 
-    CargarListaLookup("/api/Parametro4Terceros/ConsultarNew?valida_permiso=false", "txtTercero_StrParametro4", "", "StrIdParametro", "StrDescripcion", codpermiso_Terceros + 41);
+    CargarListaLookup("/api/TerParametro4/ConsultarNew?valida_permiso=false", "txtTercero_StrParametro4", "", "StrIdParametro", "StrDescripcion", codpermiso_Terceros + 41);
     $("#txtTercero_StrParametro4").dxLookup({
         label: (Valores_Defecto.StrTerceroParametro4 == "" || Valores_Defecto.StrTerceroParametro4 == null) ? "Parametro 4" : Valores_Defecto.StrTerceroParametro4,
         placeholder: '',
@@ -1936,7 +1936,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
     });
 
 
-    CargarListaLookup("/api/Parametro5Terceros/ConsultarNew?valida_permiso=false", "txtTercero_StrParametro5", "", "StrIdParametro", "StrDescripcion", codpermiso_Terceros + 42);
+    CargarListaLookup("/api/TerParametro5/ConsultarNew?valida_permiso=false", "txtTercero_StrParametro5", "", "StrIdParametro", "StrDescripcion", codpermiso_Terceros + 42);
     $("#txtTercero_StrParametro5").dxLookup({
         label: (Valores_Defecto.StrTerceroParametro5 == "" || Valores_Defecto.StrTerceroParametro5 == null) ? "Parametro 5" : Valores_Defecto.StrTerceroParametro5,
         placeholder: '',
@@ -2145,6 +2145,12 @@ app.controller('GestionTercerosController', function GestionTercerosController($
     });
 
     function Concatenar() {
+
+        Datos_Tercero_PApellido = Datos_Tercero_PApellido == null ? "" : Datos_Tercero_PApellido;
+        Datos_Tercero_SApellido = Datos_Tercero_SApellido == null ? "" : Datos_Tercero_SApellido;
+        Datos_Tercero_PNombre = Datos_Tercero_PNombre == null ? "" : Datos_Tercero_PNombre;
+        Datos_Tercero_SNombre = Datos_Tercero_SNombre == null ? "" : Datos_Tercero_SNombre;
+
         var nombre_tercero = Datos_Tercero_PApellido + " " + Datos_Tercero_SApellido + " " + Datos_Tercero_PNombre + " " + Datos_Tercero_SNombre;
 
         $("#txtTercero_Nombre").dxTextBox({
