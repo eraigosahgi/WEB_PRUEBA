@@ -420,9 +420,7 @@ app.controller('UsuariosPerfilController', function UsuariosPerfilController($sc
                     },
 
                     columns: [
-
                         {
-
                             dataField: 'Perfil',
                             caption: 'Perfil',
                             dataType: 'string',
@@ -430,26 +428,20 @@ app.controller('UsuariosPerfilController', function UsuariosPerfilController($sc
                             lookup: {
                                 dataSource: lista_perfil,
                                 valueExpr: "Codigo",
-                                displayExpr: "Descripcion"
+                                displayExpr: function (item) {
+                                    return item.Codigo + ' - ' + item.Descripcion;
+                                },
                             },
-
-
                         }, {
-
                             caption: "Activado",
                             dataField: "Activado",
                             dataType: "boolean",
                             width: "20%",
                             value: 1
-
                         }]
                 });
-
             });
-
-
         } else {
-
             //Obtiene la información buscando por el perfil
             SrvUsuariosPerfil.ObtenerPerfil(Datos_UsuariosPerfil_Perfil).then(function (response) {
 
@@ -633,12 +625,8 @@ app.controller('UsuariosPerfilController', function UsuariosPerfilController($sc
                             }
                         })
                     },
-
                     columns: [
-
                         {
-
-
                             dataField: 'Usuario',
                             caption: 'Usuario',
                             dataType: 'string',
@@ -646,30 +634,21 @@ app.controller('UsuariosPerfilController', function UsuariosPerfilController($sc
                             lookup: {
                                 dataSource: lista_usuarios,
                                 valueExpr: "Codigo",
-                                displayExpr: "Descripcion"
+                                displayExpr: function (item) {
+                                    return item.Codigo + ' - ' + item.Descripcion;
+                                },
                             },
-
-
                         }, {
-
                             caption: "Activado",
                             dataField: "Activado",
                             dataType: "boolean",
                             width: "20%",
                             value: 1
-
                         }]
                 });
-
             });
-
         }
-
-
     }
-
 });
-
-
 
 var perfil_usuario = ["Perfil", "Usuario"];
