@@ -272,7 +272,7 @@ namespace HGICtrlNomina.Maestros
         {
             try
             {
-                objeto.IntTurno = 1;
+                //objeto.IntTurno = 1;
                 objeto.StrIdentificacion = "0";
                 objeto.StrCiudadDoc = "0";
                 objeto.IntDv = "0";
