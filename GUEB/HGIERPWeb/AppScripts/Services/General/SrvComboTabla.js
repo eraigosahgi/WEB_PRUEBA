@@ -578,7 +578,7 @@ function CargarListaLookup(url, Nombre, titulo, codigo, descripcion, index) {
             },
             onOpened: function (e) {
 
-                e.component.getDataSource().reload();
+                //e.component.getDataSource().reload();
 
                 var abriendo = true;
 
@@ -679,7 +679,7 @@ function CargarListaLookup(url, Nombre, titulo, codigo, descripcion, index) {
             },
             onOpened: function (e) {
 
-                e.component.getDataSource().reload();
+                //e.component.getDataSource().reload();
 
                 var abriendo = true;
 
@@ -799,7 +799,7 @@ function CargarListaLookupC(url, Nombre, titulo, codigo, descripcion, index) {
             showClearButton: true,
             onOpened: function (e) {
 
-                e.component.getDataSource().reload();
+                //e.component.getDataSource().reload();
 
                 var abriendo = true;
 
@@ -846,6 +846,7 @@ function CargarListaLookupC(url, Nombre, titulo, codigo, descripcion, index) {
 
             },
             onClosed: function (e) {
+
                 // Obtener valor seleccionado en la lista
                 let itemSeleccionado = e.component._options._optionManager._options.value;
 
@@ -897,7 +898,7 @@ function CargarListaLookupC(url, Nombre, titulo, codigo, descripcion, index) {
             }),
             onOpened: function (e) {
 
-                e.component.getDataSource().reload();
+                //e.component.getDataSource().reload();
 
                 var abriendo = true;
 
@@ -960,6 +961,12 @@ function CargarListaLookupC(url, Nombre, titulo, codigo, descripcion, index) {
             cancelButtonText: "Cancelar",
             showClearButton: true,
             onClosed: function (e) {
+                //var dataSource = e.component.getDataSource();
+                //if (dataSource) {
+                //    dataSource.pageIndex(0);
+                //    dataSource.load();
+                //}
+
                 // Obtener valor seleccionado en la lista
                 let itemSeleccionado = e.component._options._optionManager._options.value;
 
