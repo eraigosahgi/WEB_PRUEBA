@@ -106,36 +106,34 @@ app.controller('AgregarCasosController', function AgregarCasosController($scope,
                     console.log(resp);
                 });
 
-                // Obtener tercero
-                SrvTerceros.ObtenerIdentificacion(txt_hgi_Casos_Tercero).then(function (resp) {
-                    // Obtener teléfono del tercero
-                    let telTercero = resp[0].StrTelefono;
+                //// Obtener tercero
+                //SrvTerceros.ObtenerIdentificacion(txt_hgi_Casos_Tercero).then(function (resp) {
+                //    // Obtener teléfono del tercero
+                //    let telTercero = resp[0].StrTelefono;
 
-                    // Validar si el tercero tiene número de tel
-                    if (!telTercero) {
-                        // Actualizar etiqueta
-                        $('#Casos_Tercero').dxLookup({
-                            fieldTemplate: function (data) {
-                                try {
-                                    return data['StrNombre'];
-                                } catch (e) { }
-                            },
-                        });
+                //    // Validar si el tercero tiene número de tel
+                //    if (!telTercero) {
+                //        // Actualizar etiqueta
+                //        $('#Casos_Tercero').dxLookup({
+                //            fieldTemplate: function (data) {
+                //                try {
+                //                    return data['StrNombre'];
+                //                } catch (e) { }
+                //            },
+                //        });
 
-                        return;
-                    }
+                //        return;
+                //    }
 
-                    // Actualizar etiqueta
-                    $('#Casos_Tercero').dxLookup({
-                        fieldTemplate: function (data) {
-                            try {
-                                return data['StrNombre'] + " - " + "Tel: " + telTercero;
-                            } catch (e) { }
-                        },
-                    });
-                }, function (resp) {
-                    console.log(resp);
-                });
+                //    // Actualizar etiqueta
+                //    $('#Casos_Tercero').dxLookup({
+                //        fieldTemplate: function (data) {
+                //            try {
+                //                return data['StrNombre'] + " - " + "Tel: " + telTercero;
+                //            } catch (e) { }
+                //        },
+                //    });
+                //});
 
                 // Validar si la Referencia está vacía
                 if (txt_hgi_Casos_Referencia != null) {
