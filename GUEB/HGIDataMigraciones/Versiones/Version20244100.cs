@@ -197,13 +197,6 @@ namespace HGIDataMigraciones
 					VALUES ('5247', 6, 'rasnod', 'Retención en la fuente asumida no domiciliados');
 				END
 
-				IF not exists 
-				(SELECT * FROM TblMMFormatosValor where StrFormato = '5247' AND IntValor = 7)
-				BEGIN
-					INSERT INTO TblMMFormatosValor(StrFormato, IntValor, StrCodigo, StrDescripcion)
-					VALUES  ('5247', 7, 'idfi', 'Identificación del fideicomiso');
-				END
-
 				-- Formato 5248
 				IF not exists 
 				(SELECT * FROM TblMMFormatosValor where StrFormato = '5248' AND IntValor = 1)
@@ -217,14 +210,7 @@ namespace HGIDataMigraciones
 				BEGIN
 					INSERT INTO TblMMFormatosValor(StrFormato, IntValor, StrCodigo, StrDescripcion)
 					VALUES ('5248', 2, 'dred', 'Devoluciones, rebajas y descuentos');
-				END
-
-				IF not exists 
-				(SELECT * FROM TblMMFormatosValor where StrFormato = '5248' AND IntValor = 3)
-				BEGIN
-					INSERT INTO TblMMFormatosValor(StrFormato, IntValor, StrCodigo, StrDescripcion)
-					VALUES ('5248', 3, 'idfi', 'Identificación del fideicomiso');
-				END
+				END			
 
 				-- Formato 5249
 				IF not exists 
