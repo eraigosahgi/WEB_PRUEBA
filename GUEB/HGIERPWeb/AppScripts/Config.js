@@ -85,7 +85,10 @@ function MaestroExiste(Almacen, campo_clave, campo_descripcion, nuevo_codigo) {
             pageSize: 10000000,
         });
 
-        dataSource.filter(campo_clave, "=", nuevo_codigo.trim());
+        if (nuevo_codigo != null) {
+            nuevo_codigo = nuevo_codigo.toString().trim();
+            dataSource.filter(campo_clave, "=", nuevo_codigo);
+        }
 
         dataSource.load().done(function (result) {
 
@@ -114,7 +117,10 @@ function MaestroExiste_v2(Almacen, campo_clave, nuevo_codigo, maestro) {
             pageSize: 10000000,
         });
 
-        dataSource.filter(campo_clave, "=", nuevo_codigo.trim());
+        if (nuevo_codigo != null) {
+            nuevo_codigo = nuevo_codigo.toString().trim();
+            dataSource.filter(campo_clave, "=", nuevo_codigo);
+        }
         
         dataSource.load().done(function (result) {
 
