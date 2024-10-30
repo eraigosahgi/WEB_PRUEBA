@@ -756,7 +756,7 @@ Public Class Cl_PagosElectronicos
 			GeneraPlano = False
 
 			Entidad = Cl_FuncionesBD.GetBancoCampoString(Banco, "StrEntidad", obj_variables_globales)
-			Cl_Funciones.IniciarBarrarProgreso("Generando Archivo Plano", True, False)
+			'Cl_Funciones.IniciarBarrarProgreso("Generando Archivo Plano", True, False)
 			Cl_FuncionesArchivos.EliminarArchivo(PArchivo)
 			Cl_Versiones.EstablecerConfiguracionRegional()
 			Dim VPlano As New StreamWriter(PArchivo, True, System.Text.Encoding.UTF8)
@@ -1170,7 +1170,7 @@ Public Class Cl_PagosElectronicos
 		Dim Concepto As String
 		Dim CamposMail As New Cl_VariablesGlobales.CamposMail
 		Dim Strsql As String = ""
-		Dim cmd As New Cl_EjecutarSQL(1)
+		Dim cmd As New Cl_EjecutarSQL(obj_variables_globales)
 		Dim LECTOR As New DataTable
 		Dim Dt As DataTable = New DataTable()
 		Dim EPCuenta As String = ""
@@ -1537,15 +1537,15 @@ Public Class Cl_PagosElectronicos
 					End If
 
 				Catch ex As Exception
-					Cl_FuncionesForms.MensajeCritico(ex.Message)
+					'Cl_FuncionesForms.MensajeCritico(ex.Message)
+					Throw New ApplicationException(ex.Message, ex.InnerException)
 				End Try
 			Next J
-			Cl_FuncionesBD.MuestraResultadoMail(Envio, obj_variables_globales)
+			'Cl_FuncionesBD.MuestraResultadoMail(Envio, obj_variables_globales)
 		Catch ex As Exception
-			Cl_Funciones.DesplegarError(ex)
+			'Cl_Funciones.DesplegarError(ex)
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
-
-
 	End Sub
 
 	''' <summary>
