@@ -163,34 +163,34 @@ namespace HGICtrlCrm.Servicio
                 context.Configuration.LazyLoadingEnabled = false;
 
                 List<ContactosTercero> listaContactosTercero = (from c in context.TblContactos
-                            join r in context.TblContactosReferencia on c.StrTercero equals r.StrTercero
-                            where c.StrTercero.Equals(codigo_tercero) && r.StrReferencia.Equals(codigo_referencia)
+                                                                join r in context.TblContactosReferencia on c.StrTercero equals r.StrTercero
+                                                                where c.StrTercero.Equals(codigo_tercero) && r.StrReferencia.Equals(codigo_referencia)
 
-                            select new ContactosTercero
-                            {
-                                //StrIdContacto = ContactosTercero.StrIdContacto,
-                                StrTercero = r.StrTercero,
-                                //StrTercero = contacto.StrTercero,
-                                StrApellidos = c.StrApellidos,
-                                StrNombres = c.StrNombres,
-                                //DatFechaNac = contactos.DatFechaNac,
-                                //StrCargo = contactos.StrCargo,
-                                //StrProfesion = contactos.StrProfesion,
-                                //StrParentesco = contactos.StrParentesco,
-                                //StrMail = contactos.StrMail,
-                                //StrTelefono = contactos.StrTelefono,
-                                //StrExtension = contactos.StrExtension,
-                                //StrCelular = contactos.StrCelular,
-                                //DatFechaAct = contactos.DatFechaAct,
-                                //IntPerfil = contactos.IntPerfil,
-                                //StrDireccion = contactos.StrDireccion,
-                                //StrCiudad = contactos.StrCiudad,
-                                tipo = "Lista de contactos",
-                                IdSeguridad = c.IdSeguridad,
+                                                                select new ContactosTercero
+                                                                {
+                                                                    //StrIdContacto = ContactosTercero.StrIdContacto,
+                                                                    StrTercero = r.StrTercero,
+                                                                    //StrTercero = contacto.StrTercero,
+                                                                    StrApellidos = c.StrApellidos,
+                                                                    StrNombres = c.StrNombres,
+                                                                    //DatFechaNac = contactos.DatFechaNac,
+                                                                    //StrCargo = contactos.StrCargo,
+                                                                    //StrProfesion = contactos.StrProfesion,
+                                                                    //StrParentesco = contactos.StrParentesco,
+                                                                    //StrMail = contactos.StrMail,
+                                                                    //StrTelefono = contactos.StrTelefono,
+                                                                    //StrExtension = contactos.StrExtension,
+                                                                    //StrCelular = contactos.StrCelular,
+                                                                    //DatFechaAct = contactos.DatFechaAct,
+                                                                    //IntPerfil = contactos.IntPerfil,
+                                                                    //StrDireccion = contactos.StrDireccion,
+                                                                    //StrCiudad = contactos.StrCiudad,
+                                                                    tipo = "Lista de contactos",
+                                                                    IdSeguridad = c.IdSeguridad,
 
 
-                            }).Distinct().ToList();
-                
+                                                                }).Distinct().ToList();
+
                 // Realizar consulta
                 resultado = DataSourceLoader.Load(listaContactosTercero, loadOptions);
 
@@ -232,6 +232,23 @@ namespace HGICtrlCrm.Servicio
             return datos;
         }
 
+        /// <summary>
+        /// Consultar Directores de Proyecto
+        /// </summary>
+        /// <param name="PTercero">Tercero</param>
+        /// <param name="PReferencia">Referencia</param>
+        /// <returns></returns>
+        public List<TblContactosReferencia> GetDirectoresProyecto(string PTercero, string PReferencia)
+        {
+            context.Configuration.LazyLoadingEnabled = false;
+            var resultado = (from contacto in context.TblContactosReferencia.Include("TblContactos")
+                             where contacto.StrTercero.Equals(PTercero)
+                                   && contacto.StrReferencia.Equals(PReferencia)
+                                   && contacto.IntChequeo2 > 0
+                             orderby contacto.IntChequeo2, contacto.StrContacto
+                             select contacto).ToList();
+            return resultado;
+        }
 
 
         /// <summary>
@@ -280,8 +297,8 @@ namespace HGICtrlCrm.Servicio
         #endregion Consultar
     }
 
-    public class  ContactosTercero
-    {   
+    public class ContactosTercero
+    {
         public string StrTercero { get; set; }
         public string StrApellidos { get; set; }
         public string StrNombres { get; set; }

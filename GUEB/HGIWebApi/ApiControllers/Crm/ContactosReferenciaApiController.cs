@@ -248,14 +248,43 @@ namespace HGIWebApi.ApiControllers
                 // Obtener datos de autenticación
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
-                Ctrl_ProcesosAdmin ctrl_admin = new Ctrl_ProcesosAdmin(auth);
+                //Ctrl_ProcesosAdmin ctrl_admin = new Ctrl_ProcesosAdmin(auth);
+                //var resultado = ctrl_admin.GetDirectoresProyecto(codigo_tercero, codigo_referencia, 0).ToString();
+                //var lista = Cl_Coleccion.ConvertirLista(resultado, '-');
 
-                var resultado = ctrl_admin.GetDirectoresProyecto(codigo_tercero, codigo_referencia, 0).ToString();
+                Ctrl_ContactosReferencia _ctrl = new Ctrl_ContactosReferencia(auth);
+                var result = _ctrl.GetDirectoresProyecto(codigo_tercero, codigo_referencia);
 
-                var lista = Cl_Coleccion.ConvertirLista(resultado, '-' );
+                List<string> resultado_final = new List<string>();
+
+                foreach (var item in result)
+                {
+                    string contacto = string.Empty;
+
+                    try
+                    {
+                        contacto = string.Format("{0} {1}", item.TblContactos.StrNombres, item.TblContactos.StrApellidos);
+                    }
+                    catch (Exception)
+                    {
+                        if (item.TblContactos != null)
+                        {
+                            contacto = string.Format("{0}", item.TblContactos.StrNombres);
+                        }
+
+                        if (item.TblContactos != null)
+                        {
+                            contacto += string.Format(" {0}", item.TblContactos.StrApellidos);
+                        }
+
+                    }
+
+                    resultado_final.Add(contacto);
+                }
+
 
                 // Devolver resultados
-                return Request.CreateResponse(HttpStatusCode.OK, lista);
+                return Request.CreateResponse(HttpStatusCode.OK, resultado_final);
             }
             catch (Exception ex)
             {
