@@ -1816,7 +1816,7 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 			                Valor: (configuracion_recibo_documento_pago.modo_contable_usuario == "0") ? options.data.StrCuentaPCGA : options.data.StrCuentaNIIF,
 			                Contenedor: "gridDocumentos_DetallePago",
 			                Accesskey: "codigo_cuenta",
-			                Nombre_Function: "TeclaEnterDocumentoPagosCuenta();",
+			                //Nombre_Function: "TeclaEnterDocumentoPagosCuenta();",
 			                Parametro: (options.row.rowIndex + 1)
 			            }).then(function (Datos) {
 			                $('<div>').append(Datos).appendTo(container);
@@ -1833,7 +1833,7 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 			                            options.data.StrCuentaNIIF = options.value;
 			                        }
 			                        documento_detalle_pago_pendiente_Por_Actualizar(index);
-			                        $scope.TeclaEnterDocumentoPagosCuentaMovimientoCtrl(index, $(this).val());
+			                        //$scope.TeclaEnterDocumentoPagosCuentaMovimientoCtrl(index, $(this).val());
 			                    }
 			                });
 			            })
@@ -2020,6 +2020,7 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 			        alignment: 'center',
 			        cssClass: "remover_padding centrarTextoVerticalmente",
 			        cellTemplate: function (container, options) {
+
 			            Documento_Pago_Indice++;
 			            $('<div id="txtdocumento_detalle_pago_DocRef_' + consecutivoPago + '"></div>').dxTextBox({
 			                value: options.data.DocRef,
@@ -3135,7 +3136,7 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 
 
 
-    $scope.TeclaEnterDocumentoPagosCuentaMovimientoCtrl = function (index, valor) {
+    /*$scope.TeclaEnterDocumentoPagosCuentaMovimientoCtrl = function (index, valor) {
         SrvPlanContable.ObtenerPorCodigoCausacion(valor, true).then(function (data) {
 
             if (data.CuentaMovimiento) {
@@ -3158,7 +3159,7 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
             }
 
         });
-    }
+    }*/
 
 
 });
@@ -3194,10 +3195,10 @@ function TeclaEnterDocumentoTransaccionMovimiento(parametro, valor) {
 }
 
 
-function TeclaEnterDocumentoPagosCuenta(parametro, valor) {
+/*function TeclaEnterDocumentoPagosCuenta(parametro, valor) {
 
     angular.element('#DocumentosPagoController').scope().TeclaEnterDocumentoPagosCuentaMovimientoCtrl(parametro, valor);
-}
+}*/
 
 //********************************
 
