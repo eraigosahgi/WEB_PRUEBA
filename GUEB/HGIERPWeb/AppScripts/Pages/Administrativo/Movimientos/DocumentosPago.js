@@ -502,36 +502,36 @@ app.controller('DocumentosPagoConsultaController', function DocumentosPagoConsul
                 ]
 
                 //Totales
-				//, summary: {
-				//    totalItems: [
-				//	{
-				//	    column: "IntPago",
-				//	    summaryType: "sum",
-				//	    displayFormat: "{0}",
-				//	    customizeText: function (data) {
-				//	        return FormatoHgi.monto(data.value, ptro_gen_valor_decimales);
-				//	    }
-				//	},
-				//	{
-				//	    column: "IntBanco",
-				//	    summaryType: "sum",
-				//	    displayFormat: "{0}",
-				//	    customizeText: function (data) {
-				//	        return FormatoHgi.monto(data.value, ptro_gen_valor_decimales);
-				//	    }
-				//	},
-				//	{
-				//	    name: "diferencia",
-				//	    column: "IntDiferencia",
-				//	    summaryType: "sum",
-				//	    displayFormat: "$ {0}",
-				//	    cssClass: "DifenciaPagoDocumentos",
-				//	    customizeText: function (data) {
-				//	        return FormatoHgi.monto(data.value, ptro_gen_valor_decimales);
-				//	    }
-				//	},
-				//    ]
-				//}
+                //, summary: {
+                //    totalItems: [
+                //	{
+                //	    column: "IntPago",
+                //	    summaryType: "sum",
+                //	    displayFormat: "{0}",
+                //	    customizeText: function (data) {
+                //	        return FormatoHgi.monto(data.value, ptro_gen_valor_decimales);
+                //	    }
+                //	},
+                //	{
+                //	    column: "IntBanco",
+                //	    summaryType: "sum",
+                //	    displayFormat: "{0}",
+                //	    customizeText: function (data) {
+                //	        return FormatoHgi.monto(data.value, ptro_gen_valor_decimales);
+                //	    }
+                //	},
+                //	{
+                //	    name: "diferencia",
+                //	    column: "IntDiferencia",
+                //	    summaryType: "sum",
+                //	    displayFormat: "$ {0}",
+                //	    cssClass: "DifenciaPagoDocumentos",
+                //	    customizeText: function (data) {
+                //	        return FormatoHgi.monto(data.value, ptro_gen_valor_decimales);
+                //	    }
+                //	},
+                //    ]
+                //}
 
             });
 
@@ -1584,9 +1584,9 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 			                    } catch (e) {
 
 			                    }
-			                    $('#txtdocumento_detalle_pago_DocRef_' + index).dxTextBox({ value: "0" }); 
+			                    $('#txtdocumento_detalle_pago_DocRef_' + index).dxTextBox({ value: "0" });
 			                    $("#txtdocumento_detalle_cuota_" + index).dxNumberBox({ value: 1 });
-                                options.data.Cuota = 1;
+			                    options.data.Cuota = 1;
 			                    $('#txtdocumento_detalle_pago_' + index).dxNumberBox({ value: 0 });
 			                    $scope.TeclaEnterDocumentoTransaccionMovimientoCtrl(index, configuracion_recibo_documento_pago.naturaleza_new);
 			                    documento_detalle_pago_pendiente_Por_Actualizar(index);
@@ -1766,7 +1766,7 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 			                            } else {
 			                                if ($('#txtdocumento_detalle_pago_Valor_' + index).dxNumberBox("option", "value") == null || $('#txtdocumento_detalle_pago_Valor_' + index).dxNumberBox("option", "value") == '') {
 			                                    $("#txt_filtro_DocumentosPago_Detalle_Concepto_" + index).on('keydown', function (e) {
-			                                        if (e.key === 'Enter') {                                                      
+			                                        if (e.key === 'Enter') {
 			                                            SrvDocPagos.ObtenerCarteraTercero(options.data.Tr, options.data.Doc, txt_hgi_DocumentosPago_Tercero).then(function (data) {
 			                                                const resultadoFiltrado = data.find(item =>
 			                                                    item.Tr === options.data.Tr &&
@@ -3175,7 +3175,11 @@ function DocumenetosPagoIrAGestion() {
     $("#TxtDocumentosPago_Tercero").dxLookup({ disabled: false })
     $("#PnlGestionDocumentosPago").show();
     $("#PnlConsultaDocumentosPago").hide();
-    $("#txt_filtro_DocumentosPago_Transaccion").focus();
+
+    setTimeout(function () {
+        //Enviamos el foco a la descripción del registro
+        $("#TxtDocumentosPago_Transaccion").dxLookup("instance").focus();
+    }, 500);
 }
 
 
