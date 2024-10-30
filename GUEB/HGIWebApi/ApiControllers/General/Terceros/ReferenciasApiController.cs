@@ -325,12 +325,16 @@ namespace HGIWebApi.ApiControllers
                 // Obtener datos de autenticación
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
-                Ctrl_ProcesosAdmin ctrl_admin = new Ctrl_ProcesosAdmin(auth);
+                Ctrl_Referencias _ctrlRef = new Ctrl_Referencias(auth);
+                var referencia_valida = _ctrlRef.TerceroReferenciaValida(codigo_tercero, codigo_referencia);
 
-                var resultado = ctrl_admin.TerceroReferenciaValida(codigo_tercero, codigo_referencia, DateTime.Now);
+                if (!referencia_valida)
+                {
+                    throw new ApplicationException("Tercero Referencia Invalido.");
+                }
 
                 // Devolver resultados
-                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+                return Request.CreateResponse(HttpStatusCode.OK, referencia_valida);
             }
             catch (Exception ex)
             {
