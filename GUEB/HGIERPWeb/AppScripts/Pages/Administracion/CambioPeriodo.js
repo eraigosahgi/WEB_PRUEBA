@@ -13,7 +13,7 @@ app.controller('CambioPeriodoController', function CambioPeriodoController($scop
 
     var fecha_nueva = new Date(datos_usuario[0].IntAnoAd, datos_usuario[0].IntPeriodoAd, 01);
 
-    var Datos_StrMoneda, Datos_Estado, txt_hgi_Anyo = datos_usuario[0].IntAnoAd, txt_hgi_Periodo = datos_usuario[0].IntPeriodoAd;
+    var Datos_StrMoneda, Datos_Estado, txt_hgi_Empresa = datos_usuario[0].IntEmpresaAd, txt_hgi_Modo, txt_hgi_Anyo = datos_usuario[0].IntAnoAd, txt_hgi_Periodo = datos_usuario[0].IntPeriodoAd;
     var Proceso = "Nuevo";
     var GrupoValidarCambioPeriodo = "GrupoValidarCambioPeriodo";
 
@@ -22,13 +22,12 @@ app.controller('CambioPeriodoController', function CambioPeriodoController($scop
     $rootScope.cambiarPeriodo = function () {
         $("#TxtCambioPeriodo_Anyo").dxLookup({ value: datos_usuario[0].IntAnoAd });
         $("#TxtCambioPeriodo_Periodo").dxLookup({ value: datos_usuario[0].IntPeriodoAd });
-        Set_Empresa(datos_usuario[0].IntEmpresaAd);
+        $("#TxtCambioPeriodo_Empresa").dxLookup({ value: datos_usuario[0].IntEmpresaAd });
 
         if (datos_defecto.IntModoGral == 2) {
-            Set_Modo(String(datos_usuario[0].IntModoCo));
+            $("#TxtCambioPeriodo_ModoCon").dxLookup({ value: String(datos_usuario[0].IntModoCo), disabled: false });
         } else {
-            Set_Modo(String(datos_defecto.IntModoGral));
-            Bloquear_Modo();
+            $("#TxtCambioPeriodo_ModoCon").dxLookup({ value: String(datos_defecto.IntModoGral), disabled: true });
         }
 
         $("#TxtCambioPeriodo_ValorLetras").dxTextBox({ value: (datos_usuario[0].StrMoneda == undefined || datos_usuario[0].StrMoneda == "undefined") ? "" : datos_usuario[0].StrMoneda });
@@ -40,7 +39,7 @@ app.controller('CambioPeriodoController', function CambioPeriodoController($scop
                 $("#txtCalendario_Estado").dxSwitch({
                     value: !data.Datos.IntCerrado,
                     disabled: !data.Activado,
-                    width: "14%",
+                    width: "100%",
                     switchedOffText: "Cerrado",
                     switchedOnText: "Abierto",
                     onValueChanged: function (data) {
@@ -97,10 +96,11 @@ app.controller('CambioPeriodoController', function CambioPeriodoController($scop
         }
     }
 
-    var url = (sessionStorage.getItem("AplicacionCodigo") == "25") ? '/api/CalendarioNom/ObtenerLista?valida_permiso=false' : '/api/CalendarioAdmin/ObtenerLista?valida_permiso=false';
     // Año
+    var url = (sessionStorage.getItem("AplicacionCodigo") == "25") ? '/api/CalendarioNom/ObtenerLista?valida_permiso=false' : '/api/CalendarioAdmin/ObtenerLista?valida_permiso=false';
     CargarListaLookup(url, "TxtCambioPeriodo_Anyo", "Año", "key", "key", 2310524000);
     $("#TxtCambioPeriodo_Anyo").dxLookup({
+        label: "Año",
         tabIndex: 2310524000,
         dropDownOptions: {
             hideOnOutsideClick: true,
@@ -127,6 +127,7 @@ app.controller('CambioPeriodoController', function CambioPeriodoController($scop
 
     // Periodo
     $("#TxtCambioPeriodo_Periodo").dxLookup({
+        label: "Periodo",
         tabIndex: 2310524001,
         dropDownOptions: {
             hideOnOutsideClick: true,
@@ -153,42 +154,68 @@ app.controller('CambioPeriodoController', function CambioPeriodoController($scop
     });
 
     // Empresa
-    SrvListaGenerica.ObtenerFiltro({
-        Nombre: 'Empresa',
-        urlapi: '/api/Empresas/ConsultarNew?valida_permiso=false',
-        ValidarVacio: true,
-        index: 2310524002,
-        LargoCodigo: 3,
-        LargoTexto: 9,
-        Mensaje_Validacion: "Debe seleccionar la Empresa",
-        Grupo_Validacion: GrupoValidarCambioPeriodo,
-        Campo_Codigo: "IntIdEmpresa",
-        Campo_Descripcion: "StrEmpresa",
-    }).then(function (Datos) {
-        $scope.TxtCambioPeriodo_Empresa = Datos;
-        setTimeout(function () {
-            $rootScope.cambiarPeriodo();
-        }, 1000);
+    CargarListaLookup("/api/Empresas/ConsultarNew?valida_permiso=false", "TxtCambioPeriodo_Empresa", "", "IntIdEmpresa", "StrEmpresa", 2310524002);
+    $("#TxtCambioPeriodo_Empresa").dxLookup({
+        label: "Empresa",
+        placeholder: '',
+        dropDownOptions: {
+            hideOnOutsideClick: true,
+            showTitle: true,
+        },
+        onValueChanged: function (e) {
+            txt_hgi_Empresa = e.value;
+
+            if (txt_hgi_Empresa == '' || txt_hgi_Empresa == null) {
+                $('#TxtCambioPeriodo_Empresa').dxLookup({}).dxValidator({
+                    validationGroup: GrupoValidarCambioPeriodo,
+                    validationRules: [{
+                        type: "required",
+                        message: "Debe seleccionar la empresa"
+                    }]
+                });
+            }
+        },
+    }).dxValidator({
+        validationGroup: GrupoValidarCambioPeriodo,
+        validationRules: [{
+            type: "required",
+            message: "Debe seleccionar la empresa"
+        }]
     });
 
     // Modo
-    SrvListaGenerica.ObtenerFiltro({
-        Nombre: 'Modo',
-        urlapi: '/api/DatosFijos/ConsultarModoConNew/',
-        ValidarVacio: true,
-        index: 2310524003,
-        LargoCodigo: 3,
-        LargoTexto: 9,
-        Mensaje_Validacion: "Debe seleccionar el Modo",
-        Grupo_Validacion: GrupoValidarCambioPeriodo,
-        Campo_Codigo: "Codigo",
-        Campo_Descripcion: "Descripcion",
-    }).then(function (Datos) {
-        $scope.TxtCambioPeriodo_ModoCon = Datos;
+    CargarListaLookup("/api/DatosFijos/ConsultarModoConNew/", "TxtCambioPeriodo_ModoCon", "", "Codigo", "Descripcion", 2310524003);
+    $("#TxtCambioPeriodo_ModoCon").dxLookup({
+        label: "Modo",
+        placeholder: '',
+        dropDownOptions: {
+            hideOnOutsideClick: true,
+            showTitle: true,
+        },
+        onValueChanged: function (e) {
+            txt_hgi_Modo = e.value;
+
+            if (txt_hgi_Modo == '' || txt_hgi_Modo == null) {
+                $('#TxtCambioPeriodo_Empresa').dxLookup({}).dxValidator({
+                    validationGroup: GrupoValidarCambioPeriodo,
+                    validationRules: [{
+                        type: "required",
+                        message: "Debe seleccionar el Modo"
+                    }]
+                });
+            }
+        },
+    }).dxValidator({
+        validationGroup: GrupoValidarCambioPeriodo,
+        validationRules: [{
+            type: "required",
+            message: "Debe seleccionar el Modo"
+        }]
     });
 
     // Valor letras
     $("#TxtCambioPeriodo_ValorLetras").dxTextBox({
+        label: "Valor letras",
         tabIndex: 2310524004,
         name: "controlValorLetras",
         onValueChanged: function (data) {
@@ -203,6 +230,8 @@ app.controller('CambioPeriodoController', function CambioPeriodoController($scop
             message: "El valor en letras no puede ser mayor a 50 caracteres"
         }]
     });
+
+    $rootScope.cambiarPeriodo();
 
     //Guardar cambio periodo.
     function GuardarPeriodo() {
@@ -275,12 +304,12 @@ app.controller('CambioPeriodoController', function CambioPeriodoController($scop
 
             var cod_app = sessionStorage.getItem("AplicacionCodigo"), codigo_permiso = "2310524";
 
-                if (cod_app == null) {
-                    var datos_usuario = JSON.parse(sessionStorage.getItem("DatosUsuario"));
-                    cod_app = datos_usuario[0].Aplicacion;
-                }
+            if (cod_app == null) {
+                var datos_usuario = JSON.parse(sessionStorage.getItem("DatosUsuario"));
+                cod_app = datos_usuario[0].Aplicacion;
+            }
 
-                $rootScope.ListaTabsMenu(codigo_permiso, 'Cambio Periodo', 'CambioPeriodo', true);
+            $rootScope.ListaTabsMenu(codigo_permiso, 'Cambio Periodo', 'CambioPeriodo', true);
 
         }
     });

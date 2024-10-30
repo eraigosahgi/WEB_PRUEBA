@@ -1,119 +1,101 @@
 ﻿
 <style>
-	.dx-switch-container {
-    overflow: hidden;
-    margin: 0 -6px 0 0;
-    padding: 0 2px;
-    height: 24px;
-    border: 1px solid #dee1e3;
-    background: #fff;
-    border-radius: 0px;
-    height: 34px;
-}
+    .dx-switch-container {
+        overflow: hidden;
+        margin: 0 -6px 0 0;
+        padding: 0 2px;
+        height: 24px;
+        border: 1px solid #dee1e3;
+        background: #fff;
+        border-radius: 0px;
+        height: 34px;
+    }
 
-.dx-switch-handle {
-    position: relative;
-    float: left;    
-    flex-shrink: 0;
-    width: 14px;
-    height: 18px;
-    margin-top: 2px;
-    -webkit-box-sizing: border-box;
-    box-sizing: border-box;
-    height: 28px;
-}
+    .dx-switch-handle {
+        position: relative;
+        float: left;
+        flex-shrink: 0;
+        width: 14px;
+        height: 18px;
+        margin-top: 2px;
+        -webkit-box-sizing: border-box;
+        box-sizing: border-box;
+        height: 28px;
+    }
 
-.dx-switch-on, .dx-switch-off {
-    float: left;
-    -webkit-flex-shrink: 0;
-    -ms-flex-negative: 0;
-    flex-shrink: 0;
-    width: 50%;
-    padding-right: 16px;
-    line-height: 22px;
-    text-align: center;
-    font-size: 14px;
-	font-family: 'Helvetica Neue', 'Segoe UI', Helvetica, Verdana, sans-serif;
-    line-height: 1.35715;
-    font-weight: 600;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    -webkit-box-sizing: border-box;
-    box-sizing: border-box;
-	margin-top: 4px;
-}
+    .dx-switch-on, .dx-switch-off {
+        float: left;
+        -webkit-flex-shrink: 0;
+        -ms-flex-negative: 0;
+        flex-shrink: 0;
+        width: 50%;
+        padding-right: 16px;
+        line-height: 22px;
+        text-align: center;
+        font-size: 14px;
+        font-family: 'Helvetica Neue', 'Segoe UI', Helvetica, Verdana, sans-serif;
+        line-height: 1.35715;
+        font-weight: 600;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        -webkit-box-sizing: border-box;
+        box-sizing: border-box;
+        margin-top: 4px;
+    }
 </style>
 
 
 <div class="demo-container" ng-app="app" ng-controller="CambioPeriodoController" id="CambioPeriodoController">
 
-	<form id="frmCambioPeriodo">
+    <form id="frmCambioPeriodo">
 
-		<div class="card">
+        <div class="card">
 
-			<div class="dx-fieldset">
+            <div class="dx-fieldset">
+                <div class="row">
+                    <div class="col-md-6 col-lg-4">
+                        <div class="dx-field">
+                            <div style="margin-bottom:30px" id="txtCalendario_Estado"></div>
+                        </div>
 
-				<div class="dx-field">
-					<div class="dx-field-label">Estado</div>
-					<div class="text-left" style="margin-bottom:10px">
-						<div id="txtCalendario_Estado"></div>
-					</div>
-				</div>
+                        <div class="dx-field">
+                            <div class="editor_personalizado" id="TxtCambioPeriodo_Anyo"></div>
+                        </div>
 
-				<div class="dx-field">
-					<div class="dx-field-label">Año</div>
-					<div class="dx-field-value">
-						<div id="TxtCambioPeriodo_Anyo"></div>
-					</div>
-				</div>
+                        <div class="dx-field">
+                            <div class="editor_personalizado" id="TxtCambioPeriodo_Periodo"></div>
+                        </div>
 
-				<div class="dx-field">
-					<div class="dx-field-label">Periodo</div>
-					<div class="dx-field-value">
-						<div id="TxtCambioPeriodo_Periodo"></div>
-					</div>
-				</div>
+                        <div class="dx-field" ng-show="Edicion>1">
+                            <div class="editor_personalizado" id="TxtCambioPeriodo_Empresa"></div>
+                        </div>
 
-				<div class="dx-field" ng-show="Edicion>1">
-					<div class="dx-field-label">Empresa</div>
-					<div class="dx-field-value">
-						<div data-hgi-combo="TxtCambioPeriodo_Empresa"></div>
-					</div>
-				</div>
+                        <div class="dx-field">
+                            <div class="editor_personalizado" id="TxtCambioPeriodo_ModoCon"></div>
+                        </div>
 
-				<div class="dx-field">
-					<div class="dx-field-label">Modo</div>
-					<div class="dx-field-value">
-						<div data-hgi-combo="TxtCambioPeriodo_ModoCon"></div>
-					</div>
-				</div>
+                        <div class="dx-field">
+                            <div class="editor_personalizado" id="TxtCambioPeriodo_ValorLetras"></div>
+                        </div>
 
-				<div class="dx-field">
-					<div class="dx-field-label">Valor Letras</div>
-					<div class="dx-field-value">
-						<div id="TxtCambioPeriodo_ValorLetras"></div>
-					</div>
-				</div>
+                        <!--<div class="dx-field">
+                            <div class="dx-field-label">Perfil Usuario</div>
+                            <div class="dx-field-value">
+                                <div id="StrCodigoDIAN"></div>
+                            </div>
+                        </div>-->
+                    </div>
+                </div>
 
-				<!--<div class="dx-field">
-					<div class="dx-field-label">Perfil Usuario</div>
-					<div class="dx-field-value">
-						<div id="StrCodigoDIAN"></div>
-					</div>
-				</div>-->
-
-
-				
-
-				<div id="summaryCambioPeriodo"></div>
-				<div class="dx-field">
-					<div class="col-md-12 text-right" style="z-index: 9; margin-top:20px;">
-						<div id="BtnCerrarCambioPeriodo"></div>
-						<div id="BtnGuardarCambioPeriodo"></div>
-					</div>
-				</div>
-			</div>
-		</div>
-	</form>
+                <div id="summaryCambioPeriodo"></div>
+                <div class="dx-field">
+                    <div class="col-md-12 text-right" style="z-index: 9; margin-top:20px;">
+                        <div id="BtnCerrarCambioPeriodo"></div>
+                        <div id="BtnGuardarCambioPeriodo"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
 </div>
