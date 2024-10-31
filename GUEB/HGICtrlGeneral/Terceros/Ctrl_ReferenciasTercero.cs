@@ -212,14 +212,16 @@ namespace HGICtrlAdministrativo
         public List<TblReferenciasTercero> ConsultarPorTercero(string tercero, bool vigentes)
         {
             List<TblReferenciasTercero> datos;
-            var fecha_actual = DateTime.Now;
+            var fecha_actual = DateTime.Now.Date;
+            var fecha_final = fecha_actual.AddDays(1).AddSeconds(-1);
+
 
             if (vigentes)
             {
                 datos = (from item in context.TblReferenciasTercero
                          where item.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
                          && item.StrTercero.Equals(tercero)
-                         && item.DatFechaF >= fecha_actual
+                         && item.DatFechaF >= fecha_final
                          select item).ToList();
             }
             else
