@@ -131,12 +131,9 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				if (documento == null)
 					throw new ApplicationException("Documento no encontrado");
 
-				//Esto debe ser una función que valide ciertas cosas y debe estar en un controlador.
-				//**  si el documento esta fuera del periodo, enviado a la DIAN, Impreso, entre otros
-				//Por ahora solo vamos a validar el mes, sin importar el año para hacer lo necesario del lado del cliente.
-				var habilitar_documento = (documento.DatFecha.Month != auth.App_Parametros.UsuarioPeriodo) ? false : true;
+				var habilitar_documento = validar_documento(documento, auth);
 
-				var resultado = Convertir(documento, string.Empty, auth, habilitar_documento);
+                var resultado = Convertir(documento, string.Empty, auth, habilitar_documento);
 
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
@@ -255,7 +252,8 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
 				pago = _documento.Actualizar(pago);
 
-				var resultado = Convertir(pago, "", auth, true);
+
+                var resultado = Convertir(pago, "", auth, true);
 
 				//Respuesta correcta
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
@@ -336,7 +334,9 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 					}
 				}
 
-				var resultado = Convertir(pago, msg_excep, auth, true);
+                var habilitar_documento = validar_documento(documento, auth);
+
+                var resultado = Convertir(pago, msg_excep, auth, habilitar_documento);
 
 				//Respuesta correcta
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
@@ -552,7 +552,38 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 		}
 
 
+        /// <summary>
+        /// Convertir la respuesta de documentos
+        /// </summary>
+        /// <param name="documento"></param>
+        /// <param name="msg_excep"></param>
+        /// <param name="auth"></param>
+        /// <returns></returns>
+        public static bool validar_documento(TblDocPagos documento, ModeloAutenticacion auth)
+        {
+
+            var habilitar_doc = true;
+
+            if (documento == null)
+            {
+                throw new ApplicationException("No se encontro documento");
+            }
+
+            if (documento.DatFecha.Month != auth.App_Parametros.UsuarioPeriodo)
+            {
+                habilitar_doc = false;
+            }
+            else
+            {
+                if (documento.DatFecha.Year != auth.App_Parametros.UsuarioAnyo)
+                {
+                    habilitar_doc = false;
+                }
+            }
+
+            return habilitar_doc;
+        }
 
 
-	}
+    }
 }

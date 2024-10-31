@@ -707,7 +707,9 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
                     }
                 } else {
                     if (e.value != null || e.value != '') {
-                        GuardarEncabezadoPago(false);
+                        setTimeout(function () {
+                            GuardarEncabezadoPago(false);
+                        }, 500);
                     }
                 }
 
@@ -766,6 +768,7 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
         text: "Grabar",
         type: "success",
         tabIndex: 20004,
+        disabled: true,
         validationGroup: ValidarGestionDocumentosPago,
         onClick: function (e) {
 
@@ -829,6 +832,7 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
         icon: "close",
         text: "Eliminar",
         type: "danger",
+        disabled: true,
         onClick: function (e) {
             $rootScope.EliminarDocumentoPago(txt_hgi_Documento_pago_idSeguridad);
             $rootScope.LimpiarDocumentoPago();
@@ -840,6 +844,7 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
         icon: "print",
         text: "Imprimir",
         type: "default",
+        disabled: true,
         onClick: function (e) {
             if (configuracion_recibo_documento_pago.tipo_documento > 0) {
                 if (url_pdf != "" && url_pdf != undefined && url_pdf != null) {
@@ -1107,7 +1112,7 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
         SrvDocPagos.GuardarLista(lista_pago_descarga).then(function (d) {
 
             LlenarEncabezado_DocumentoPago(d);
-            LlenarCartera_Documento(d.cartera);
+            LlenarCartera_Documento(d.cartera, false);
         });
     }
 
@@ -1194,6 +1199,7 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
     }
 
     function LlenarEncabezado_DocumentoPago(doc) {
+
         //$rootScope.LimpiarDocumentoPago();
         Documento_Pago_Indice = 100;
         Documento_Banco_Pago_Indice = 2000;
@@ -1201,18 +1207,23 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
         consecutivoPago = 0;
         txt_hgi_Documento_pago_idSeguridad = doc.IdSeguridad;
         $("#TxtDocumentosPago_Transaccion").dxLookup({ value: doc.IntTipoRecibo });
-        $("#TxtDocumentosPago_Tercero").dxLookup({ value: doc.StrTercero, disabled: false })
-        $("#TxtDocumentosPago_Fecha").dxDateBox({ value: doc.DatFecha });
-        $("#TxtDocumentosPago_F_Pago").dxDateBox({ value: doc.DatFechaPago });
+        $("#TxtDocumentosPago_Tercero").dxLookup({ value: doc.StrTercero, disabled: !doc.habilitar_documento })
+        $("#TxtDocumentosPago_Fecha").dxDateBox({ value: doc.DatFecha, disabled: !doc.habilitar_documento });
+        $("#TxtDocumentosPago_F_Pago").dxDateBox({ value: doc.DatFechaPago, disabled: !doc.habilitar_documento });
         $("#TxtDocumentosPago_Documento").dxNumberBox({ value: doc.IntRecibo });
         $("#TxtDocumentosPago_Diferencia").dxNumberBox({ value: doc.IntDiferencia });
         $("#TxtDocumentosPago_Pago").dxNumberBox({ value: doc.IntPago });
         $('#TotalDetalle').text("Total: $" + FormatoHgi.monto(doc.IntPago).replace("$-", "-$"));
-        $("#TxtDocumentosPago_Observaciones").dxTextArea({ value: doc.StrObservaciones });
+        $("#TxtDocumentosPago_Observaciones").dxTextArea({ value: doc.StrObservaciones, disabled: !doc.habilitar_documento });
         $("#TxtDocumentosPago_Banco").dxNumberBox({ value: doc.IntBanco });
         $('#TotalBanco').text("Total: $" + FormatoHgi.monto(doc.IntBanco).replace("$-", "-$"));
 
-        LlenarCartera_Documento(doc.cartera);
+        $("#BtnAnularDocumentosPago").dxButton({ disabled: !doc.habilitar_documento });
+        $("#BtnGrabarDocumentosPago").dxButton({ disabled: !doc.habilitar_documento });
+        $("#BtnImprimirDocumentosPago").dxButton({ disabled: false });
+
+
+        LlenarCartera_Documento(doc.cartera, !doc.habilitar_documento);
         LlenarDetalle_Documento(doc);
         LlenarBanco_Documento(doc);
 
@@ -1234,8 +1245,8 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
         }
     }
 
-    function LlenarCartera_Documento(cartera) {
-        $("#gridCartera").dxDataGrid({ dataSource: cartera });
+    function LlenarCartera_Documento(cartera, bloquea) {
+        $("#gridCartera").dxDataGrid({ dataSource: cartera, disabled: bloquea });
     }
 
     function LlenarDetalle_Documento(det) {
@@ -1255,6 +1266,10 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
         $("#TxtDocumentosPago_Fecha").dxDateBox({ value: now });
         $("#TxtDocumentosPago_F_Pago").dxDateBox({ value: now });
         $("#TxtDocumentosPago_Documento").dxNumberBox({ value: "" });
+
+        $("#BtnAnularDocumentosPago").dxButton({ disabled: true });
+        $("#BtnGrabarDocumentosPago").dxButton({ disabled: false });
+        $("#BtnImprimirDocumentosPago").dxButton({ disabled: true });
 
         $("#TxtDocumentosPago_Diferencia").dxNumberBox({
             readOnly: true,
@@ -1314,8 +1329,7 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
                 //ConsultarDetalleProductos(data);
                 setTimeout(function () {
                     $('input[accesskey="codigo_Tr"]:last').focus();
-                }
-					, 500);
+                }, 500);
             });
         } else {
             //if (txt_hgi_Documento == "" || txt_hgi_Documento == undefined) {
@@ -1332,8 +1346,7 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
                 //ConsultarDetalleProductos(data);
                 setTimeout(function () {
                     $('input[accesskey="codigo_Tr"]:last').focus();
-                }
-					, 500);
+                }, 500);
             });
             //}
         }
@@ -1438,6 +1451,7 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
                 store: AlmacenDocumentosPagos,
                 reshapeOnPush: true
             },
+            disabled: !data.habilitar_documento,
             //columnFixing: {
             //    enabled: true
             //},
@@ -2319,7 +2333,7 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 
         //SrvDatosFijos.Naturaleza().then(function (data) {
         var Data_Naturaleza = data;
-        data.habilitar_documento = true;//JAFM Se debe quitar
+        //data.habilitar_documento = true;//JAFM Se debe quitar
         if (data == undefined || data == "") {
             DocumentosBancoPago_Storage = detalle_banco_en_blanco.banco;
         } else {
@@ -2351,6 +2365,7 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
             scrolling: {
                 mode: "virtual"
             },
+            disabled: !data.habilitar_documento,
             onFocusedCellChanging: function (e) {
 
                 var registro_anterior = e.prevRowIndex + 1;
@@ -3172,7 +3187,10 @@ function DocumenetosPagoIrAConsulta() {
 }
 
 function DocumenetosPagoIrAGestion() {
+    $("#BtnGrabarDocumentosPago").dxButton({ disabled: false });
+
     $("#TxtDocumentosPago_Tercero").dxLookup({ disabled: false })
+
     $("#PnlGestionDocumentosPago").show();
     $("#PnlConsultaDocumentosPago").hide();
 
