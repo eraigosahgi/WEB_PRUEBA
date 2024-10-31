@@ -501,7 +501,6 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
             if (txt_hgi_usuario_id == '' || txt_hgi_usuario_id == null) {
                 $('#txtUsuarios_StrIdUsuario').dxTextBox({}).dxValidator({
                     validationGroup: ValidarGestionUsuarios,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
                     validationRules: [
                     {
                         type: 'required',
@@ -514,7 +513,6 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
             if (txt_hgi_usuario_nombre == '' || txt_hgi_usuario_nombre == null) {
                 $('#txtUsuarios_StrNombre').dxTextBox({}).dxValidator({
                     validationGroup: ValidarGestionUsuarios,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
                     validationRules: [
                     {
                         type: 'required',
@@ -524,17 +522,26 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
             }
 
             // Validar campo vacío
-            if (txt_hgi_usuario_mail == '' || txt_hgi_usuario_mail == null) {
-                $('#txtUsuarios_StrMail').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionUsuarios,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
+            $('#txtUsuarios_StrMail').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionUsuarios,
+                validationRules: [
+		            {
+		                type: "required",
+		                message: "El correo es obligatorio"
+		            },
+		            {
+		                type: "email",
+		                message: "Dirección de correo inválida"
+		            },
                     {
-                        type: 'required',
-                        message: 'Correo requerido(a)'
-                    }]
-                });
-            }
+                        type: "stringLength",
+                        max: 50,
+                        min: 0,
+                        message: "El correo no puede ser mayor a 50 caracteres"
+                    }
+                ]
+            });
+            
 
             var result = e.validationGroup.validate();
             if (result.isValid) {
