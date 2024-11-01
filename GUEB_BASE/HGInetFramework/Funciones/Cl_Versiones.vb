@@ -8748,22 +8748,24 @@ Public Class Cl_Versiones
 	''' <returns>NO si no hay permiso y cadena con los valores</returns>
 	Public Shared Function PermisosExtras(ByVal PTipo As Integer, ByVal PTipoCampo As Integer, ByVal PPerfil As Integer, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing) As String
 		'Verificar las opciones que tiene activa tanto en grupos como en usuarios
-		Dim cmd As New Cl_EjecutarSQL
+		Dim cmd As New Cl_EjecutarSQL(obj_variables_globales)
 		'Validacion Happgi
 		Dim EmpresaActual As Integer = Cl_VariablesGlobales.EmpresaActual
 		Dim AgnoActual As Integer = Cl_VariablesGlobales.AgnoActual
 		Dim PeriodoActual As Integer = Cl_VariablesGlobales.PeriodoActual
 		Dim IdAplicativo As Integer = Cl_VariablesGlobales.IdAplicativo
 		Dim Usuario As String = Cl_VariablesGlobales.Usuario.Usuario
+
 		If Not IsNothing(obj_variables_globales) Then
-			cmd.CerrarConexionSQL()
-			cmd = New Cl_EjecutarSQL(obj_variables_globales)
+			'cmd.CerrarConexionSQL()
+			'cmd = New Cl_EjecutarSQL(obj_variables_globales)
 			EmpresaActual = obj_variables_globales.EmpresaActual
 			AgnoActual = obj_variables_globales.AgnoActual
 			PeriodoActual = obj_variables_globales.PeriodoActual
 			IdAplicativo = obj_variables_globales.IdAplicativo
 			Usuario = obj_variables_globales.Usuario.Usuario
 		End If
+
 		Dim dt As DataTable
 		Dim sql As String = ""
 		Dim i, n As Integer

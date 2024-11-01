@@ -893,11 +893,11 @@ Public Class Cl_FuncionesBD
 
 	Public Shared Function GetTransaccionCampoInteger(ByVal pTransaccion As String, ByVal Pcampo As String, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing) As Integer
 		Dim dt As DataTable = New DataTable
-		Dim cmd As New Cl_EjecutarSQL
+		Dim cmd As New Cl_EjecutarSQL(obj_variables_globales)
 		Dim EmpresaActual As Integer = Cl_VariablesGlobales.EmpresaActual
 		If Not IsNothing(obj_variables_globales) Then
-			cmd.CerrarConexionSQL(obj_variables_globales)
-			cmd = New Cl_EjecutarSQL(obj_variables_globales)
+			'cmd.CerrarConexionSQL(obj_variables_globales)
+			'cmd = New Cl_EjecutarSQL(obj_variables_globales)
 			EmpresaActual = obj_variables_globales.EmpresaActual
 		End If
 		Dim Strsql As String
@@ -1723,19 +1723,20 @@ Public Class Cl_FuncionesBD
 			PeriodoActual = obj_variables_globales.PeriodoActual
 		End If
 
-		StrSql = "SELECT  top(1) StrTipoCartera" & vbCrLf
-		StrSql += "FROM QryCartera as TBLCARTERA" & vbCrLf
+		StrSql = "SELECT COALESCE((SELECT TOP(1) StrTipoCartera" & vbCrLf
+		StrSql += "FROM QryCartera AS TBLCARTERA" & vbCrLf
 		StrSql += "WHERE IntEmpresa = " & EmpresaActual & vbCrLf
 		StrSql += "AND IntAno = " & AgnoActual & vbCrLf
 		StrSql += "AND IntPeriodo = " & PeriodoActual & vbCrLf
 		StrSql += "aND IntTransaccion = '" & PTransaccion & "'" & vbCrLf
 		StrSql += "AND IntDocumento = " & PDocumento & vbCrLf
-		StrSql += " And IntSaldoF <> 0 " & vbCrLf
+		StrSql += " And IntSaldoF <> 0), 0) AS StrTipoCartera" & vbCrLf
 		Try
 			Return Cl_VariablesGlobales.RetornaSql(StrSql, True, obj_variables_globales)
 		Catch ex As Exception
-			Cl_Funciones.DesplegarError(ex, "", obj_variables_globales)
-			Return 0
+			'Cl_Funciones.DesplegarError(ex, "", obj_variables_globales)
+			'Return 0
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 	End Function
 	''' <summary>
@@ -1755,19 +1756,20 @@ Public Class Cl_FuncionesBD
 			PeriodoActual = obj_variables_globales.PeriodoActual
 		End If
 
-		StrSql = "Select  top(1) IntCuota" & vbCrLf
+		StrSql = "SELECT COALESCE((SELECT top(1) IntCuota" & vbCrLf
 		StrSql += "FROM QryCartera " & vbCrLf
 		StrSql += "WHERE IntEmpresa = " & EmpresaActual & vbCrLf
 		StrSql += "And IntAno = " & AgnoActual & vbCrLf
 		StrSql += "And IntPeriodo = " & PeriodoActual & vbCrLf
 		StrSql += "And IntTransaccion = '" & PTransaccion & "'" & vbCrLf
 		StrSql += "AND IntDocumento = " & PDocumento & vbCrLf
-		StrSql += "AND IntSaldoF <> 0   "
+		StrSql += "AND IntSaldoF <> 0), 0) AS IntCuota"
 		Try
 			Return Cl_VariablesGlobales.RetornaSql(StrSql, True, obj_variables_globales)
 		Catch ex As Exception
-			Cl_Funciones.DesplegarError(ex, "", obj_variables_globales)
-			Return 0
+			'Cl_Funciones.DesplegarError(ex, "", obj_variables_globales)
+			'Return 0
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 	End Function
 
@@ -4420,6 +4422,7 @@ Public Class Cl_FuncionesBD
 		Dim IntTipo As Integer
 		Dim IntOperacion As Integer
 		Dim IntNat As Integer
+
 		Dim EmpresaActual As Integer = Cl_VariablesGlobales.EmpresaActual
 		If Not IsNothing(obj_variables_globales) Then
 			EmpresaActual = obj_variables_globales.EmpresaActual
@@ -28396,11 +28399,11 @@ Public Class Cl_FuncionesBD
 				Strsql += "And IntEmpresa =" & EmpresaActual & vbCrLf
 		End Select
 
-		Dim cmd As Cl_EjecutarSQL = New Cl_EjecutarSQL(1)
-		If Not IsNothing(obj_variables_globales) Then
-			cmd.CerrarConexionSQL(obj_variables_globales)
-			cmd = New Cl_EjecutarSQL(obj_variables_globales)
-		End If
+		Dim cmd As Cl_EjecutarSQL = New Cl_EjecutarSQL(obj_variables_globales)
+		'If Not IsNothing(obj_variables_globales) Then
+		'	cmd.CerrarConexionSQL(obj_variables_globales)
+		'	cmd = New Cl_EjecutarSQL(obj_variables_globales)
+		'End If
 		Dt = cmd.SelectSqlDataSet(Strsql, "TB1", True, obj_variables_globales).Tables("TB1")
 
 		Return Dt

@@ -356,6 +356,12 @@ Public Class Cl_EjecutarSQL
 	End Sub
 
 	Sub New(ByVal obj_variables_globales As ObjVariablesGlobales)
+
+		Try
+			CerrarConexionSQL()
+		Catch ex As Exception
+		End Try
+
 		objconexionSQL.ConnectionString = StringConeccionSQL(obj_variables_globales)
 		'StringConnSQL = StringConeccionSQL()
 		'objconexionSQL.ConnectionString = StringConnSQL

@@ -3275,11 +3275,12 @@ Public Class Cl_Funciones
 	'	End Try
 	'End Function
 	Public Shared Function EjecutaInstruccion(ByVal PStrSql As String, ByVal PbytMensaje As Byte, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing) As String
-		Dim Cmd As New Cl_EjecutarSQL()
+		Dim Cmd As New Cl_EjecutarSQL(obj_variables_globales)
 		Dim IdAplicativo As Integer = Cl_VariablesGlobales.IdAplicativo
+
 		If Not IsNothing(obj_variables_globales) Then
-			Cmd.CerrarConexionSQL(obj_variables_globales)
-			Cmd = New Cl_EjecutarSQL(obj_variables_globales)
+			'Cmd.CerrarConexionSQL(obj_variables_globales)
+			'Cmd = New Cl_EjecutarSQL(obj_variables_globales)
 			IdAplicativo = obj_variables_globales.IdAplicativo
 		End If
 
@@ -3290,25 +3291,11 @@ Public Class Cl_Funciones
 			Ejecuta = Cmd.EjecutarSql(PStrSql, False, 0, obj_variables_globales)
 
 			If Ejecuta <> "OK" Then
-				'Si es una aplicativo diferente del ERP o Servicios Web genera la excepcion para tratarla por este aplicativo 
-				If (IdAplicativo >= 23 And IdAplicativo < 30) And PbytMensaje = 1 Then
-					Throw New ApplicationException(Ejecuta)
-				Else
-					If PbytMensaje = 1 Then
-						Ejecuta = Ejecuta & vbCrLf & vbCrLf & vbCrLf & PStrSql
-						Cl_FuncionesForms.MensajeError(Ejecuta)
-					End If
-				End If
-
-
+				Throw New ApplicationException(Ejecuta)
 			End If
 			Return Ejecuta
 		Catch ex As Exception
-			If (IdAplicativo >= 23 And IdAplicativo < 30) And PbytMensaje = 1 Then
-				Throw New ApplicationException(String.Format("Inconsistencia: {0}", ex.Message))
-			Else
-				Return ""
-			End If
+			Throw New ApplicationException(String.Format("Inconsistencia: {0}", ex.Message))
 		End Try
 	End Function
 	Public Shared Function EjecutaInstruccionRegistros(ByVal PStrSql As String, ByVal PbytMensaje As Byte) As String
@@ -5993,38 +5980,35 @@ Public Class Cl_Funciones
 	'''    Cl_VariablesGlobales.IdAplicativo
 	''' </see></remarks>
 	Public Shared Sub MensajePeriodoGuardado(ByVal PAno As Integer, ByVal PPeriodo As Integer, ByVal PAplicacion As Byte, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing)
+		Try
+			Dim IdAplicativo As Integer = Cl_VariablesGlobales.IdAplicativo
 
-		Dim IdAplicativo As Integer = Cl_VariablesGlobales.IdAplicativo
+			If Not IsNothing(obj_variables_globales) Then
+				IdAplicativo = obj_variables_globales.IdAplicativo
+			End If
 
-		If Not IsNothing(obj_variables_globales) Then
-			IdAplicativo = obj_variables_globales.IdAplicativo
-		End If
-
-		'Cl_Funciones.PararBarraProgreso()
-		If PAplicacion = IdAplicativo And IdAplicativo < 23 Then
-			MsgBox("El periodo " & PPeriodo & " de " & PAno & " Esta Guardado", MsgBoxStyle.Exclamation)
-		Else
-			Select Case PAplicacion
-				Case 1
-					MsgBox("El periodo Administrativo " & PPeriodo & " de " & PAno & " Esta Guardado", MsgBoxStyle.Exclamation)
-				Case 2
-					MsgBox("El periodo Contable " & PPeriodo & " de " & PAno & " Esta Guardado", MsgBoxStyle.Exclamation)
-				Case 23
-					Throw New ApplicationException("El periodo Administrativo " & PPeriodo & " de " & PAno & " Esta Guardado")
-				Case 24
-					Throw New ApplicationException("El periodo Contable " & PPeriodo & " de " & PAno & " Esta Guardado")
-				Case 25
-					Throw New ApplicationException("El periodo " & PPeriodo & " de " & PAno & " Esta Guardado")
-				Case 26
-					Throw New ApplicationException("El periodo " & PPeriodo & " de " & PAno & " Esta Guardado")
-				Case Else
-
-
-			End Select
-
-		End If
-
-
+			'Cl_Funciones.PararBarraProgreso()
+			If PAplicacion = IdAplicativo And IdAplicativo < 23 Then
+				MsgBox("El periodo " & PPeriodo & " de " & PAno & " Esta Guardado", MsgBoxStyle.Exclamation)
+			Else
+				Select Case PAplicacion
+					Case 1
+						MsgBox("El periodo Administrativo " & PPeriodo & " de " & PAno & " Esta Guardado", MsgBoxStyle.Exclamation)
+					Case 2
+						MsgBox("El periodo Contable " & PPeriodo & " de " & PAno & " Esta Guardado", MsgBoxStyle.Exclamation)
+					Case 23
+						Throw New ApplicationException("El periodo Administrativo " & PPeriodo & " de " & PAno & " Esta Guardado")
+					Case 24
+						Throw New ApplicationException("El periodo Contable " & PPeriodo & " de " & PAno & " Esta Guardado")
+					Case 25
+						Throw New ApplicationException("El periodo " & PPeriodo & " de " & PAno & " Esta Guardado")
+					Case 26
+						Throw New ApplicationException("El periodo " & PPeriodo & " de " & PAno & " Esta Guardado")
+					Case Else
+				End Select
+			End If
+		Catch ex As Exception
+		End Try
 	End Sub
 
 	''' <summary>

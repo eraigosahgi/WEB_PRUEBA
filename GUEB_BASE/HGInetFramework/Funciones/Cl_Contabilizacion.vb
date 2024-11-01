@@ -416,11 +416,11 @@ Public Class Cl_Contabilizacion
 					End Select
 			End Select
 
-			Cmd = New Cl_EjecutarSQL(1)
-			If Not IsNothing(obj_variables_globales) Then
-				Cmd.CerrarConexionSQL(obj_variables_globales)
-				Cmd = New Cl_EjecutarSQL(obj_variables_globales)
-			End If
+			Cmd = New Cl_EjecutarSQL(obj_variables_globales)
+			'If Not IsNothing(obj_variables_globales) Then
+			'	Cmd.CerrarConexionSQL(obj_variables_globales)
+			'	Cmd = New Cl_EjecutarSQL(obj_variables_globales)
+			'End If
 
 			Lector = New DataTable
 			Lector = Cmd.SelectSql(Strsql, obj_variables_globales)

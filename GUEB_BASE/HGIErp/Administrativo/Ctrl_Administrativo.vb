@@ -341,7 +341,7 @@ Public Class Ctrl_Administrativo
 	Public Shared Sub CrearDocPagos(ByVal DocPagosG As String, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing)
 
 		Try
-			Cl_VariablesGlobales.NroEstacion = "0"
+			obj_variables_globales.NroEstacion = "0"
 			Dim resultado As Respuesta
 
 			Dim Pago As TblDocPagos = JsonConvert.DeserializeObject(Of TblDocPagos)(DocPagosG)
@@ -368,15 +368,15 @@ Public Class Ctrl_Administrativo
 	''' </summary>
 	''' <param name="PDocumentoG">Tbldocumentos en json del documento a afectar la cartera</param>
 	''' <param name="Elimina_pago">True: si hay eliminacion del documento original para que elimine la afectacion de la cartera</param>
-	Public Shared Sub ReversaCartera(ByVal PDocumentoG As String, ByVal Elimina_pago As Boolean)
+	Public Shared Sub ReversaCartera(ByVal PDocumentoG As String, ByVal Elimina_pago As Boolean, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing)
 
 		Try
 			Dim Documento As TblDocumentos = JsonConvert.DeserializeObject(Of TblDocumentos)(PDocumentoG)
 
 			If Elimina_pago = False Then
-				Cl_FuncionesGenerales.DevuelveCartera(Documento)
+				Cl_FuncionesGenerales.DevuelveCartera(Documento, obj_variables_globales)
 			Else
-				Cl_FuncionesBD.EliminaPago(Documento.IntTransaccion, Documento.IntDocumento)
+				Cl_FuncionesBD.EliminaPago(Documento.IntTransaccion, Documento.IntDocumento, obj_variables_globales)
 			End If
 
 		Catch ex As Exception
