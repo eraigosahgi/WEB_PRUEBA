@@ -145,6 +145,7 @@ namespace HGICtrlAdministrativo.Movimientos
                 {
                     throw new ApplicationException(string.Format("Documento {0} no existe para la transacción {1}, desea crearlo?", objeto.IntDocumento, objeto.IntTransaccion));
                 }
+
                 //Ubico el registro mas alto y le sumamos uno para que tenga orden				
                 objeto.IntEmpresa = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
                 objeto.StrTercero2 = (string.IsNullOrEmpty(objeto.StrTercero2)) ? "0" : objeto.StrTercero2;
