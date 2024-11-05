@@ -4350,12 +4350,12 @@ Public Class Cl_FuncionesBD
 		End If
 
 		If Cl_FuncionesBD.GetTransaccionCampoByte(PTransaccion, "intCausacion", obj_variables_globales) = 3 Then
-			Strsql = "SELECT TblRetencionFte.IntIdRetencion" & vbCrLf
+			Strsql = "SELECT COALESCE(TblRetencionFte.IntIdRetencion, 0) AS IntIdRetencion" & vbCrLf
 			Strsql += "FROM TblRetencionFte" & vbCrLf
-			Strsql += "INNER JOIN TblDetalleDocumentosGastos  ON TblRetencionFte.IntIdRetencion = TblDetalleDocumentosGastos.IntTRet" & vbCrLf
-			Strsql += "Where TblDetalleDocumentosGastos.IntEmpresa = " & EmpresaActual & vbCrLf
-			Strsql += "And TblDetalleDocumentosGastos.IntTransaccion = '" & PTransaccion & "'" & vbCrLf
-			Strsql += "And TblDetalleDocumentosGastos.IntDocumento = " & PDocumento & vbCrLf
+			Strsql += "INNER JOIN TblDetalleDocumentosGastos ON TblRetencionFte.IntIdRetencion = TblDetalleDocumentosGastos.IntTRet" & vbCrLf
+			Strsql += "WHERE TblDetalleDocumentosGastos.IntEmpresa = " & EmpresaActual & vbCrLf
+			Strsql += "AND TblDetalleDocumentosGastos.IntTransaccion = '" & PTransaccion & "'" & vbCrLf
+			Strsql += "AND TblDetalleDocumentosGastos.IntDocumento = " & PDocumento & vbCrLf
 			Strsql += "GROUP BY TblRetencionFte.IntIdRetencion" & vbCrLf
 			If PPorBase Then
 				Strsql += "ORDER BY Max(TblRetencionFte.Intbase) " & vbCrLf
@@ -4364,15 +4364,15 @@ Public Class Cl_FuncionesBD
 
 			End If
 		Else
-			Strsql = "SELECT TblRetencionFte.IntIdRetencion" & vbCrLf
+			Strsql = "SELECT COALESCE(TblRetencionFte.IntIdRetencion, 0) AS IntIdRetencion" & vbCrLf
 			'Strsql += ", Max(TblRetencionFte.IntPorcentaje) AS MáxDeIntPorcentaje1" & vbCrLf
 			Strsql += "FROM TblRetencionFte" & vbCrLf
 			'Strsql += "INNER JOIN (TblProductos INNER JOIN TblDetalleDocumentos  ON TblProductos.StrIdProducto = TblDetalleDocumentos.StrProducto) ON TblRetencionFte.IntIdRetencion = TblProductos.IntRetencion" & vbCrLf
 			Strsql += "INNER JOIN TblProductos ON TblRetencionFte.IntIdRetencion = TblProductos.IntRetencion" & vbCrLf
-			Strsql += "INNER JOIN TblDetalleDocumentos  ON TblProductos.StrIdProducto = TblDetalleDocumentos.StrProducto" & vbCrLf
-			Strsql += "Where TblDetalleDocumentos.IntEmpresa = " & EmpresaActual & vbCrLf
-			Strsql += "And TblDetalleDocumentos.IntTransaccion = '" & PTransaccion & "'" & vbCrLf
-			Strsql += "And TblDetalleDocumentos.IntDocumento = " & PDocumento & vbCrLf
+			Strsql += "INNER JOIN TblDetalleDocumentos ON TblProductos.StrIdProducto = TblDetalleDocumentos.StrProducto" & vbCrLf
+			Strsql += "WHERE TblDetalleDocumentos.IntEmpresa = " & EmpresaActual & vbCrLf
+			Strsql += "AND TblDetalleDocumentos.IntTransaccion = '" & PTransaccion & "'" & vbCrLf
+			Strsql += "AND TblDetalleDocumentos.IntDocumento = " & PDocumento & vbCrLf
 			Strsql += "GROUP BY TblRetencionFte.IntIdRetencion" & vbCrLf
 			If PPorBase Then
 				Strsql += "ORDER BY Max(TblRetencionFte.Intbase) " & vbCrLf
@@ -4430,9 +4430,9 @@ Public Class Cl_FuncionesBD
 
 		GetTransaccionNaturaleza = 1
 
-		Strsql = "SELECT IntTipoPago FROM TblTransacciones "
-		Strsql = Strsql & " Where IntIdTransaccion = '" & PTransaccion & "'"
-		Strsql = Strsql & " And Intempresa = " & EmpresaActual
+		Strsql = "SELECT COALESCE((SELECT IntTipoPago FROM TblTransacciones " & vbCrLf
+		Strsql &= " WHERE IntIdTransaccion = '" & PTransaccion & "' " & vbCrLf
+		Strsql &= " AND Intempresa = " & EmpresaActual & "), 0) AS IntTipoPago"
 		Try
 			IntTipo = Cl_VariablesGlobales.RetornaSql(Strsql, True, obj_variables_globales)
 		Catch ex As Exception
@@ -4440,9 +4440,9 @@ Public Class Cl_FuncionesBD
 			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 
-		Strsql = "SELECT IntOperacionDoc FROM TblTransacciones "
+		Strsql = "SELECT COALESCE((SELECT IntOperacionDoc FROM TblTransacciones  "
 		Strsql = Strsql & " Where IntIdTransaccion = '" & PTransaccion & "'"
-		Strsql = Strsql & " And Intempresa = " & EmpresaActual
+		Strsql = Strsql & " And Intempresa = " & EmpresaActual & "), 0) AS IntOperacionDoc"
 		Try
 			IntOperacion = Cl_VariablesGlobales.RetornaSql(Strsql, True, obj_variables_globales)
 		Catch ex As Exception

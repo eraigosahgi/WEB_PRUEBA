@@ -408,7 +408,7 @@ Public Class Ctrl_Administrativo
 
 	End Function
 
-	Public Function ObtenerListaPrecioProducto(ByVal PStrBodega As String, ByVal PstrTercero As String, ByVal PstrProducto As String, ByVal PVinculado As String) As Double
+	Public Function ObtenerListaPrecioProducto(ByVal PStrBodega As String, ByVal PstrTercero As String, ByVal PstrProducto As String, ByVal PVinculado As String, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing) As Double
 
 		Dim Lista As Double = 0
 
@@ -438,7 +438,7 @@ Public Class Ctrl_Administrativo
 			'	Lista = 1
 			'End If
 
-			Lista = Cl_FuncionesBD.GetListaPrecioProducto(PStrBodega, PstrTercero, PstrProducto, PVinculado)
+			Lista = Cl_FuncionesBD.GetListaPrecioProducto(PStrBodega, PstrTercero, PstrProducto, PVinculado, obj_variables_globales)
 
 
 			Return Lista
