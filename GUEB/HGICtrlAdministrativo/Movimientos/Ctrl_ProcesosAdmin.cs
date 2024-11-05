@@ -378,9 +378,10 @@ namespace HGICtrlAdministrativo.Movimientos
 		public double ObtenerListaPrecioP(string PProducto, string tercero, string PBodega, string vinculado)
 		{
 			HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
-			proceso_admin.ConexionBD(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
+			ObjVariablesGlobales obj_variables_globales = new ObjVariablesGlobales();
+			obj_variables_globales = proceso_admin.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
 
-			double Respuesta = proceso_admin.ObtenerListaPrecioProducto(PBodega, tercero, PProducto, vinculado);
+			double Respuesta = proceso_admin.ObtenerListaPrecioProducto(PBodega, tercero, PProducto, vinculado, ref obj_variables_globales);
 
 			return Respuesta;
 		}
