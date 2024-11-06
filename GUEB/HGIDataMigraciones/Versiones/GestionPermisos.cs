@@ -1598,9 +1598,9 @@ namespace HGIDataMigraciones
 				script += GestionPermisoBD(23, "2310124", "Cargos", "ACargos", "Ppal", 3, "Maestro de Cargos", "231012", 1, 1, "icon-briefcase", "Cargos");
 				script += GestionPermisoBD(23, "2310125", "Parametro 1 Tercero", "ATerParametro1", "Ppal", 3, "Maestro Parametro1 de Terceros", "231012", 1, 1, "icon-equalizer", "TerParametro1");
 				script += GestionPermisoBD(23, "2310126", "Parametro 2 Tercero", "ATerParametro2", "Ppal", 3, "Maestro Parametro2 de Terceros", "231012", 1, 1, "icon-equalizer", "TerParametro2");
-				script += GestionPermisoBD(23, "23101261", "Parametro 3 Tercero", "ATerParametro3", "Ppal", 1, "Maestro Parametro3 de Terceros", "231012", 1, 1, "icon-equalizer", "TerParametro3");
-				script += GestionPermisoBD(23, "23101262", "Parametro 4 Tercero", "ATerParametro4", "Ppal", 1, "Maestro Parametro4 de Terceros", "231012", 1, 1, "icon-equalizer", "TerParametro4");
-				script += GestionPermisoBD(23, "23101263", "Parametro 5 Tercero", "ATerParametro5", "Ppal", 1, "Maestro Parametro5 de Terceros", "231012", 1, 1, "icon-equalizer", "TerParametro5");
+				script += GestionPermisoBD(23, "23101261", "Parametro 3 Tercero", "ATerParametro3", "Ppal", 3, "Maestro Parametro3 de Terceros", "231012", 1, 1, "icon-equalizer", "TerParametro3");
+				script += GestionPermisoBD(23, "23101262", "Parametro 4 Tercero", "ATerParametro4", "Ppal", 3, "Maestro Parametro4 de Terceros", "231012", 1, 1, "icon-equalizer", "TerParametro4");
+				script += GestionPermisoBD(23, "23101263", "Parametro 5 Tercero", "ATerParametro5", "Ppal", 3, "Maestro Parametro5 de Terceros", "231012", 1, 1, "icon-equalizer", "TerParametro5");
 
 				script += GestionPermisoBD(23, "2310127", "Actividades Eco", "AActividadEco", "Ppal", -1, "Maestro de Actividades Económicas", "231012", 1, 1, "icon-store", "ActividadesEconomicas");
 				//script += GestionPermisoBD(23, "2310128", "Categoria Puntos", "ACategoriasPuntos", "Ppal", 3, "Maestro de Categoria Puntos", "231012", 1, 1);

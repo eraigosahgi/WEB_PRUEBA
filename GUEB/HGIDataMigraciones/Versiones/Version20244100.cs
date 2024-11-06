@@ -1178,5 +1178,45 @@ namespace HGIDataMigraciones
 
 			return sql;
 		}
+
+		/// <summary>
+		/// Script versión 2024.4 Rev1
+		/// Código Versión: 20244101
+		/// </summary>
+		/// <returns></returns>
+		public static string GetScript_20244101(ObjAutenticacion auth)
+		{
+			string sql = @"
+				/**************************************** VERSIÓN 2024.4 Rev1 ****************************************/
+				/*Se Inahiblitan todos los trigger de la tabla*/
+				ALTER TABLE TblOpciones DISABLE TRIGGER ALL
+
+				UPDATE TblOpciones
+				SET IdImagen = 2
+				WHERE IdOpcion = '1012207'
+
+				/*Se Inahiblitan todos los trigger de la tabla*/
+				ALTER TABLE TblOpciones DISABLE TRIGGER ALL
+
+
+				/*Se Inahiblitan todos los trigger de la tabla*/
+				ALTER TABLE TblMMFormatosValor DISABLE TRIGGER ALL
+
+				DELETE FROM TblMMFormatosValor
+				WHERE (StrFormato = '5247' AND IntValor = 7) or (StrFormato = '5248' AND IntValor = 3)
+
+				/*Se Inahiblitan todos los trigger de la tabla*/
+				ALTER TABLE TblMMFormatosValor DISABLE TRIGGER ALL"
+
+			+ GestionPermisos.PermisosHappgiAdministrativo(auth)
+			+ GestionPermisos.PermisosHappgiContable(auth)
+			+ GestionPermisos.PermisosHappgiNomina(auth)
+			+ GestionPermisos.PermisosHappgiPos(auth)
+			+ GestionPermisos.PermisosHappgiCRM(auth)
+			+ GestionPermisos.PermisosHappgiWMS(auth);
+
+			return sql;
+		}
+
 	}
 }
