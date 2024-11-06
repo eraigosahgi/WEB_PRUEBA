@@ -1511,7 +1511,8 @@ Public Class Cl_EjecutarSQL
 					Return True
 				Else
 					If PMensaje Then
-						Cl_FuncionesForms.MensajeCritico(str)
+						'Cl_FuncionesForms.MensajeCritico(str)
+						Throw New ApplicationException(str)
 					End If
 
 					Return False

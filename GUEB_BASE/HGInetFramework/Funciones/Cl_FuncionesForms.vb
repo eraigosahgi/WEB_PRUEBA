@@ -400,7 +400,8 @@ Public Class Cl_FuncionesForms
 			End If
 
 		Catch ex As Exception
-			Cl_Funciones.DesplegarError(ex)
+			'Cl_Funciones.DesplegarError(ex)
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 
 	End Function

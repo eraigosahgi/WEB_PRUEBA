@@ -1007,8 +1007,9 @@ Public Class Cl_FuncionesBD
 		Try
 			Return Cl_VariablesGlobales.RetornaSql(Strsql, True, obj_variables_globales)
 		Catch ex As Exception
-			Cl_Funciones.DesplegarError(ex, "", obj_variables_globales)
-			Return 0
+			'Cl_Funciones.DesplegarError(ex, "", obj_variables_globales)
+			'Return 0
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 
 	End Function
@@ -8692,11 +8693,11 @@ Public Class Cl_FuncionesBD
 		IntCostoTotal = 0
 
 
-		Cmd = New Cl_EjecutarSQL(1)
-		If Not IsNothing(obj_variables_globales) Then
-			Cmd.CerrarConexionSQL()
-			Cmd = New Cl_EjecutarSQL(obj_variables_globales)
-		End If
+		Cmd = New Cl_EjecutarSQL(obj_variables_globales)
+		'If Not IsNothing(obj_variables_globales) Then
+		'	Cmd.CerrarConexionSQL()
+		'	Cmd = New Cl_EjecutarSQL(obj_variables_globales)
+		'End If
 
 		Lector = New DataTable
 		Lector = Cmd.SelectSql(Strsql, obj_variables_globales)
@@ -17100,6 +17101,7 @@ Public Class Cl_FuncionesBD
 		Catch ex As Exception
 			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
+
 		If Cambio = 0 Then
 			If PMensaje Then
 
@@ -23218,7 +23220,6 @@ Public Class Cl_FuncionesBD
 				Return False
 			End If
 		End If
-
 
 		Try
 			If ValidaDocumento(IntTransaccion, IntDocumento, obj_variables_globales) Then

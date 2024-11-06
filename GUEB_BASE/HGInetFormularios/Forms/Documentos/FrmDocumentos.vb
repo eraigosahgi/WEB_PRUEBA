@@ -1200,14 +1200,19 @@ Public Class FrmDocumentos
 		End Try
 	End Sub
 
-	Public Sub CargarDocumentoHappgi(Transaccion_doc_nuevo As String, Documento_nuevo As String, Transaccion_doc_cargar As String, Documento_cargar As Long, ByRef Mensaje As String)
-		Dim Trn As DataTable = Cl_FuncionesBD.GetTabla("TblTransacciones", Transaccion_doc_cargar)
+	Public Sub CargarDocumentoHappgi(Transaccion_doc_nuevo As String, Documento_nuevo As String, Transaccion_doc_cargar As String, Documento_cargar As Long, ByRef Mensaje As String, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing)
+		Dim Trn As DataTable = Cl_FuncionesBD.GetTabla("TblTransacciones", Transaccion_doc_cargar, 0, obj_variables_globales)
+
 		'convierte el DataTable al objeto
 		TransaccionG = Trn.DataTableToList(Of TblTransacciones)().FirstOrDefault()
-		Dim Doc As DataTable = Cl_FuncionesBD.GetTabla("TblDocumentos", Transaccion_doc_cargar, Documento_cargar)
+
+		Dim Doc As DataTable = Cl_FuncionesBD.GetTabla("TblDocumentos", Transaccion_doc_cargar, Documento_cargar, obj_variables_globales)
+
 		'convierte el DataTable al objeto
 		DocumentoG = Doc.DataTableToList(Of TblDocumentos)().FirstOrDefault()
+
 		Cl_Versiones.EstablecerConfiguracionRegional()
+
 		TblTercero.TxtClave.Text = DocumentoG.StrTercero
 		TblTransaccion.TxtClave.Text = Transaccion_doc_nuevo
 		TblBodega.TxtClave.Text = DocumentoG.IntBodega
@@ -1235,7 +1240,7 @@ Public Class FrmDocumentos
 		TblFDePagoDian.TxtClave.Text = "0"
 		CargarDocumento()
 
-		Mensaje = Cl_VariablesGlobales.MensajeHappgi
+		Mensaje = obj_variables_globales.MensajeHappgi
 
 	End Sub
 
@@ -2155,7 +2160,7 @@ Public Class FrmDocumentos
 									'actualiza los valores del detalle con el recalculo segun la paramatrizacion de la transaccion
 									If TransaccionFacturaE Then
 										If IdAplicativo <> 23 Then 'Si es happgi,no debe ingresar a este metodo
-											ActualizaDetalleDoc()
+											ActualizaDetalleDoc(obj_variables_globales)
 										End If
 									End If
 									'se valida si es happgi para que no realice este proceso
@@ -2756,11 +2761,11 @@ Public Class FrmDocumentos
 				Dim Cmd As Cl_EjecutarSQL
 				Dim Lector As DataTable
 				Dim Valida As Boolean
-				Cmd = New Cl_EjecutarSQL(1)
-				If Not IsNothing(obj_variables_globales) Then
-					Cmd.CerrarConexionSQL()
-					Cmd = New Cl_EjecutarSQL(obj_variables_globales)
-				End If
+				Cmd = New Cl_EjecutarSQL(obj_variables_globales)
+				'If Not IsNothing(obj_variables_globales) Then
+				'	Cmd.CerrarConexionSQL()
+				'	Cmd = New Cl_EjecutarSQL(obj_variables_globales)
+				'End If
 
 				Lector = New DataTable
 				Lector = Cmd.SelectSqlDataSet(StrSql, "TB1", True, obj_variables_globales).Tables("TB1")
@@ -2771,7 +2776,7 @@ Public Class FrmDocumentos
 					Cl_FuncionesForms.MensajeSatisfactorio("No hay Pedidos Pendientes", obj_variables_globales)
 					Exit Sub
 				End If
-				Cl_Funciones.IniciarBarrarProgreso("Insertando " & Lector.Rows.Count & " registros", True, False)
+				'Cl_Funciones.IniciarBarrarProgreso("Insertando " & Lector.Rows.Count & " registros", True, False)
 
 				For J = 0 To Lector.Rows.Count - 1
 					Try
@@ -2851,7 +2856,8 @@ Public Class FrmDocumentos
 							If ValidarPedido(PTransaccionPed, PintDocumento, obj_variables_globales) = "1" And (TransaccionG.IntTipoPedido) = 3 Or (TransaccionG.IntTipoPedido = 2) Then
 								Valida = True
 							Else
-								MsgBox("El Pedido " & PintDocumento & " no ha sido gestionado", vbOK)
+								'MsgBox("El Pedido " & PintDocumento & " no ha sido gestionado", vbOK)
+								Throw New ApplicationException("El Pedido " & PintDocumento & " no ha sido gestionado")
 								Valida = False
 							End If
 						End If
@@ -2939,7 +2945,7 @@ Public Class FrmDocumentos
 									If PedidoParcial = True And PintSaldo > 0 Then
 										PrIntCantidad = PintSaldo
 									Else
-										Cl_Funciones.PararBarraProgreso()
+										'Cl_Funciones.PararBarraProgreso()
 										a = "Saldo Inexistente para el pedido" & vbCrLf
 										a = a & "Producto: " & StrProducto & " - " & Cl_FuncionesBD.GetProductoCampoString(StrProducto, "StrDescripcion", obj_variables_globales) & vbCrLf
 										a = a & "Saldo:    " & PintSaldo & vbCrLf
@@ -2948,7 +2954,7 @@ Public Class FrmDocumentos
 										PbolInserta = False
 
 										'[755097] Se agrega esta línea para finalizar la iteración actual si el producto no tiene saldo.
-										Cl_Funciones.IniciarBarrarProgreso("Insertando " & Lector.Rows.Count & " registros", True, False)
+										'Cl_Funciones.IniciarBarrarProgreso("Insertando " & Lector.Rows.Count & " registros", True, False)
 										Continue For
 									End If
 								End If
@@ -3013,7 +3019,7 @@ Public Class FrmDocumentos
 							If PbolInserta = True Then
 
 
-								Cl_VariablesGlobales.BarraProgresoMensaje1 = "Ingresando registro  " & J & " de" & Lector.Rows.Count & " Registros"
+								'Cl_VariablesGlobales.BarraProgresoMensaje1 = "Ingresando registro  " & J & " de" & Lector.Rows.Count & " Registros"
 
 								'se valida si tiene el producto es gratis
 								If PbolProductoGratis Then
@@ -3061,11 +3067,11 @@ Public Class FrmDocumentos
 									MensajeAlerta += "¿Desea actualizar el Vr Unitario por Precio del producto?"
 
 									If precioMaestro <> PrIntvalorU And Cl_FuncionesBD.GetTransaccionCampoInteger(TransaccionG.IntIdTransaccion, "IntAlertaDiferenciaPrecio", obj_variables_globales) = 1 Then
-										Cl_Funciones.PararBarraProgreso()
+										'Cl_Funciones.PararBarraProgreso()
 										If Cl_FuncionesForms.MensajeInterrogacion(MensajeAlerta, False) = vbYes Then
 											PrIntvalorU = precioMaestro
 										End If
-										Cl_Funciones.IniciarBarrarProgreso("Ingresando registro  " & J & " de" & Lector.Rows.Count & " Registros", True, False)
+										'Cl_Funciones.IniciarBarrarProgreso("Ingresando registro  " & J & " de" & Lector.Rows.Count & " Registros", True, False)
 									End If
 								End If
 
@@ -3090,8 +3096,9 @@ Public Class FrmDocumentos
 
 						End If
 					Catch ex As Exception
-						Cl_Funciones.PararBarraProgreso()
-						Cl_Funciones.DesplegarError(ex)
+						'Cl_Funciones.PararBarraProgreso()
+						'Cl_Funciones.DesplegarError(ex)
+						Throw New ApplicationException(ex.Message, ex.InnerException)
 					End Try
 				Next J
 
@@ -3712,13 +3719,14 @@ Public Class FrmDocumentos
 	''' Actualiza los saldo de inventario de cada registros en el documento.
 	''' </summary>
 	''' <remarks></remarks>
-	Public Sub ActualizaDetalleDoc()
+	Public Sub ActualizaDetalleDoc(Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing)
 		Dim j As Integer
 		For j = 0 To DgrDetalle.GridView1.RowCount - 1
 			DgrDetalle.GridView1.FocusedRowHandle = j
-			CtrlForma.CalculaValores()
+			CtrlForma.CalculaValores(obj_variables_globales)
 			If Cl_FuncionesDoc.StrMensajeDescuento <> "" Then
-				Cl_FuncionesForms.MensajeCriticoOk(Cl_FuncionesDoc.StrMensajeDescuento)
+				'Cl_FuncionesForms.MensajeCriticoOk(Cl_FuncionesDoc.StrMensajeDescuento)
+				Throw New ApplicationException(Cl_FuncionesDoc.StrMensajeDescuento)
 			End If
 		Next
 
@@ -3829,12 +3837,12 @@ Public Class FrmDocumentos
 	''' <returns></returns>
 	''' <remarks></remarks>
 	Public Function ValidarPedido(ByRef BTransaccion As String, ByRef BDocumento As Long, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing) As String
-		Dim Cmd As New Cl_EjecutarSQL(1)
+		Dim Cmd As New Cl_EjecutarSQL(obj_variables_globales)
 		Dim EmpresaActual As Integer = Cl_VariablesGlobales.EmpresaActual
 
 		If Not IsNothing(obj_variables_globales) Then
-			Cmd.CerrarConexionSQL(obj_variables_globales)
-			Cmd = New Cl_EjecutarSQL(obj_variables_globales)
+			'Cmd.CerrarConexionSQL(obj_variables_globales)
+			'Cmd = New Cl_EjecutarSQL(obj_variables_globales)
 			EmpresaActual = obj_variables_globales.EmpresaActual
 		End If
 

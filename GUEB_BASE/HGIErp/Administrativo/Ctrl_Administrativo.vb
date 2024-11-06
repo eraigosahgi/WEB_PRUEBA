@@ -233,10 +233,10 @@ Public Class Ctrl_Administrativo
 		Return True
 	End Function
 
-	Public Shared Function Cargar_DocumentoF8(Transaccion_doc_nuevo As String, Documento_nuevo As String, Transaccion_doc_cargar As String, Documento_cargar As Long) As String
+	Public Shared Function Cargar_DocumentoF8(Transaccion_doc_nuevo As String, Documento_nuevo As String, Transaccion_doc_cargar As String, Documento_cargar As Long, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing) As String
 		Dim Mensaje As String = String.Empty
 		Dim formulario = New FrmDocumentos(Transaccion_doc_nuevo, Documento_nuevo)
-		formulario.CargarDocumentoHappgi(Transaccion_doc_nuevo, Documento_nuevo, Transaccion_doc_cargar, Documento_cargar, Mensaje)
+		formulario.CargarDocumentoHappgi(Transaccion_doc_nuevo, Documento_nuevo, Transaccion_doc_cargar, Documento_cargar, Mensaje, obj_variables_globales)
 		Return Mensaje
 	End Function
 
@@ -460,23 +460,23 @@ Public Class Ctrl_Administrativo
 		Return True
 	End Function
 
-	Public Function CrearDocumentoAuxiliar(ByVal PTransaccion As String, ByVal PDocumento As Long, ByVal IntAnoCartera As Integer, ByVal IntPeriodoCartera As Integer, ByVal Ingresa_Valor_unita As Boolean) As Boolean
+	Public Function CrearDocumentoAuxiliar(ByVal PTransaccion As String, ByVal PDocumento As Long, ByVal IntAnoCartera As Integer, ByVal IntPeriodoCartera As Integer, ByVal Ingresa_Valor_unita As Boolean, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing) As Boolean
 		Cl_Versiones.EstablecerConfiguracionRegional()
 		Try
-			Cl_FuncionesDoc.GeneraDocumentoAuxiliar(PTransaccion, PDocumento, False, 0, IntAnoCartera, IntPeriodoCartera, Ingresa_Valor_unita)
+			Cl_FuncionesDoc.GeneraDocumentoAuxiliar(PTransaccion, PDocumento, False, 0, IntAnoCartera, IntPeriodoCartera, Ingresa_Valor_unita, obj_variables_globales)
 		Catch ex As Exception
 			Throw New ApplicationException(ex.Message)
 		End Try
 		Return True
 	End Function
 
-	Public Function ValidaDocumentoReferencia(ByVal PstrTransaccion As String, ByVal PstrTercero As String, ByVal PintDocumento As Long, ByVal PintDocumentoRef As String) As Long
+	Public Function ValidaDocumentoReferencia(ByVal PstrTransaccion As String, ByVal PstrTercero As String, ByVal PintDocumento As Long, ByVal PintDocumentoRef As String, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing) As Long
 
 		Dim doc_ref As Long = 0
 
 		Try
 
-			doc_ref = Cl_FuncionesBD.ValidaDocumentoReferencia(PstrTransaccion, PstrTercero, PintDocumento, PintDocumentoRef)
+			doc_ref = Cl_FuncionesBD.ValidaDocumentoReferencia(PstrTransaccion, PstrTercero, PintDocumento, PintDocumentoRef, obj_variables_globales)
 
 
 			Return doc_ref

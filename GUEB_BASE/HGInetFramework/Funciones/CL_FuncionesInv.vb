@@ -87,27 +87,23 @@ Public Class CL_FuncionesInv
 
 		End If
 
-
-
 		Vinconsistencias = 0
-		If PBarra Then
-			Cl_Funciones.IniciarBarrarProgreso("Generando inventario", True, False)
-		End If
-
-
-
-
-
+		'If PBarra Then
+		'	Cl_Funciones.IniciarBarrarProgreso("Generando inventario", True, False)
+		'End If
 
 		Call GeneraInventarioPeriodo(PintAno, PintPeriodo, PstrProducto, POrigen, PintSaldoAnt, pbytfecha, PdatFecha, PstrTransaccion, PintDocumento, PBarra, Cl_VariablesGlobales.IntCostoxLote, PintMensaje, obj_variables_globales)
-		Cl_Funciones.PararBarraProgreso()
+		'Cl_Funciones.PararBarraProgreso()
+
 		If Vinconsistencias > 0 Then
 			If PintMensaje = 1 Then
-				If MsgBox("Se generaron inconsistencias, desea verlas?", vbYesNo) = vbYes Then
-					Shell("notepad " & VLogProceso1, vbMaximizedFocus)
-				End If
+				Shell("notepad " & VLogProceso1, vbMaximizedFocus)
+				'If MsgBox("Se generaron inconsistencias, desea verlas?", vbYesNo) = vbYes Then
+				'	Shell("notepad " & VLogProceso1, vbMaximizedFocus)
+				'End If
 			End If
 		End If
+
 		Strsql = Nothing
 		Msg = Nothing
 

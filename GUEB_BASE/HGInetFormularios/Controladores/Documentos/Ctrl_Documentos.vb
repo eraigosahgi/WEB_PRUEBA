@@ -614,11 +614,11 @@ Public Class Ctrl_Documentos
 			Forma.DgrDetalle.Visible = True
 			StrSql = SqlDetalleDoc(Ptransaccion, Pdocumento, False, obj_variables_globales)
 
-			CmdDet = New Cl_EjecutarSQL()
-			If Not IsNothing(obj_variables_globales) Then
-				CmdDet.CerrarConexionSQL()
-				CmdDet = New Cl_EjecutarSQL(obj_variables_globales)
-			End If
+			CmdDet = New Cl_EjecutarSQL(obj_variables_globales)
+			'If Not IsNothing(obj_variables_globales) Then
+			'	CmdDet.CerrarConexionSQL()
+			'	CmdDet = New Cl_EjecutarSQL(obj_variables_globales)
+			'End If
 
 			LeerProductosComando(CmdDet)
 

@@ -8285,11 +8285,11 @@ Public Class Cl_Versiones
 	''' <remarks></remarks>
 	Public Shared Function EsUsuarioAdmin(ByVal idusuario As String, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing) As Boolean
 		Dim sql As String = ""
-		Dim cmd As New Cl_EjecutarSQL
-		If Not IsNothing(obj_variables_globales) Then
-			cmd.CerrarConexionSQL()
-			cmd = New Cl_EjecutarSQL(obj_variables_globales)
-		End If
+		Dim cmd As New Cl_EjecutarSQL(obj_variables_globales)
+		'If Not IsNothing(obj_variables_globales) Then
+		'	cmd.CerrarConexionSQL()
+		'	cmd = New Cl_EjecutarSQL(obj_variables_globales)
+		'End If
 
 		Dim dt As DataTable
 		Dim EsAdmin As Boolean

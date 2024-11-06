@@ -531,11 +531,11 @@ Public Class Cl_FuncionesDoc
 		StrSql += "Where StrProductoPPal = '" & PProducto & "'" & vbCrLf
 		StrSql += "And IntTipo = " & PTipoEnsamble & vbCrLf
 
-		Dim Cmd As New Cl_EjecutarSQL(1)
-		If Not IsNothing(obj_variables_globales) Then
-			Cmd.CerrarConexionSQL(obj_variables_globales)
-			Cmd = New Cl_EjecutarSQL(obj_variables_globales)
-		End If
+		Dim Cmd As New Cl_EjecutarSQL(obj_variables_globales)
+		'If Not IsNothing(obj_variables_globales) Then
+		'	Cmd.CerrarConexionSQL(obj_variables_globales)
+		'	Cmd = New Cl_EjecutarSQL(obj_variables_globales)
+		'End If
 
 		Dim Lector As New DataTable
 		Lector = Cmd.SelectSqlDataSet(StrSql, "TB1", True, obj_variables_globales).Tables("TB1")
@@ -714,7 +714,7 @@ Public Class Cl_FuncionesDoc
 					Else
 						'se valida si el costo es por divicion o multiplicacion
 						If IntFormaCosteo = 0 Then
-							IntPorcentaje = (Cl_FuncionesBD.GetProductoCampoDouble(Producto, "IntPorcentaje")) + 1
+							IntPorcentaje = (Cl_FuncionesBD.GetProductoCampoDouble(Producto, "IntPorcentaje", obj_variables_globales)) + 1
 							IntPrecioPorcentaje = Cl_FuncionesBD.GetInventarioCosto(Producto, PLote, PBodega, PTransaccion, False, obj_variables_globales) * IntPorcentaje
 							If PValor < IntPrecioPorcentaje Then
 								Respuesta = 2
@@ -1242,7 +1242,8 @@ Public Class Cl_FuncionesDoc
 			CreaDetalleDocumentos(PStrTransaccion, Documento, Producto, Unidad, Lote, Talla, Color, "0", PStrTercero, IntCantidad, IntCantidadInv, IntVrUnitario, Serie, Serie1, Serie2, Serie3, IntFactor, Fecha1, Fecha2, Bodega, False, IntVrDescuento, IntPorDescuentoDet, Dependencia, Vendedor, Sucursal, CCosto, SubCCosto, 0, IntVrCosto, Descripcion1, True, 1, Msg, False, Gratis, IntBase, 0, Ubicacion, False, IntVrMoneda, PDgrDetalle, BolSoloRecalcula, obj_variables_globales, Nothing, IntVrTotal, VrImpuesto2, GBolIvaIncluido)
 
 		Catch ex As Exception
-			Cl_Funciones.DesplegarError(ex)
+			'Cl_Funciones.DesplegarError(ex)
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 
 	End Sub
@@ -3784,11 +3785,11 @@ Public Class Cl_FuncionesDoc
 
 			If Cl_FuncionesBD.GetTransaccionCampoByte(PTransaccion, "IntBodegaAux", obj_variables_globales) = 1 Then
 				PintBodegaW = DocumentoCompletoG.IntBodegaDes
-
 			Else
 				PintBodegaW = DocumentoCompletoG.IntBodega
 				BolBodegaDetalle = True
 			End If
+
 			If Cl_FuncionesBD.GetTransaccionCampoByte(PTransaccion, "IntDocumentoAuxTerceroAux", obj_variables_globales) = 1 Then
 				PStrTerceroW = DocumentoCompletoG.StrTerceroAux
 			Else
@@ -3796,13 +3797,13 @@ Public Class Cl_FuncionesDoc
 			End If
 
 			If Cl_FuncionesBD.GetTransaccionCampoByte(PTransaccion, "IntManMoneda", obj_variables_globales) = 1 Then
-
 				PstrMoneda = Cl_FuncionesBD.GetDocumentoCampoString(PTransaccion, PDocumento, "StrMoneda", obj_variables_globales)
 			Else
 				PstrMoneda = Cl_FuncionesBD.GetTransaccionCampoString(PTransaccion, "StrMonedaDocAux", obj_variables_globales)
-
 			End If
+
 			porcentaje = Cl_FuncionesBD.GetTerceroCampoDouble(PStrTerceroW, "IntPorGenDocAux", obj_variables_globales)
+
 			If porcentaje = 0 Then
 				porcentaje = Cl_FuncionesBD.GetTransaccionCampoDouble(PTransaccion, "IntPorcentajeGen", obj_variables_globales)
 			End If
