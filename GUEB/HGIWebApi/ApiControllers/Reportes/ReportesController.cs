@@ -1442,8 +1442,8 @@ namespace HGIWebApi.ApiControllers.Reportes
             public string alignment { get; set; }
             public string[] filterOperations { get; set; }
             public string summaryType { get; set; }
-            public string groupName { get; set; }
-            public string groupInterval { get; set; }
+            //public string groupName { get; set; }
+            //public string groupInterval { get; set; }
             public bool visible { get; set; }
 
         }
@@ -2862,8 +2862,8 @@ namespace HGIWebApi.ApiControllers.Reportes
                         {
                             var d = ObtenerFormatoSegunTipo(item.StrTipo);
                             campo.format = d.format;
-                            campo.groupName = campo.dataField;
-                            campo.groupInterval = "day";
+                            //campo.groupName = campo.dataField;
+                            //campo.groupInterval = "day";
                             campo.dataType = campo.dataType;
 
 

@@ -1053,8 +1053,7 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
                 {
                     'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
                 },
-                success: function (datos) {
-                    console.log("Lista_Columna: ", datos);
+                success: function (datos) {                    
                     try {
                         //Se agregan los campos a la lista para seleccionar el campo por el que desean sumar en la agrupacion					
                         $('#dataPivotVisorGerencial').dxPivotGrid({
