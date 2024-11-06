@@ -485,11 +485,17 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				}
 				//************
 			}
+
 			catch (Exception)
 			{
 			}
 
-			object resultado = new
+            if (auth.App_Opcion_Usuario.Gestion == false && habilitar_documento == true && documento.Impresiones > 0)
+            {
+                habilitar_documento = false;
+            }
+
+            object resultado = new
 			{
 				habilitar_documento = habilitar_documento,
 				mensaje_contable = msg_excep,
