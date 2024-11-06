@@ -420,15 +420,15 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                 //guarda el mensaje de excepcion si genera la contabilidad
                 string msg_excep = string.Empty;
 
-                //Proceso de Contabilizacion en Linea
-                if (empresa.IntInterfazLinea == 1)
+				HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
+				ObjVariablesGlobales obj_variables_globales = new ObjVariablesGlobales();
+				obj_variables_globales = proceso_admin.EstablecerConexion(auth.App_Codigo, auth.Empresa_Identificacion, auth.App_Parametros.UsuarioCodigoEmpresa, auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo, auth.App_Usuario, auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, "1");
+
+				//Proceso de Contabilizacion en Linea
+				if (empresa.IntInterfazLinea == 1)
                 {
                     try
                     {
-						HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
-						ObjVariablesGlobales obj_variables_globales = new ObjVariablesGlobales();
-						obj_variables_globales = proceso_admin.EstablecerConexion(auth.App_Codigo, auth.Empresa_Identificacion, auth.App_Parametros.UsuarioCodigoEmpresa, auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo, auth.App_Usuario, auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, "1");
-
 						FworkHgi.Cl_Contabilizacion.ProcesoHappgi_web(documento.IntDocumento, documento.IntTransaccion, auth, ref msg_excep,ref obj_variables_globales);
                     }
                     catch (Exception e)
@@ -451,14 +451,14 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                 //Valida si genera documento Auxiliar
                 if (transaccion.IntGenDocumento == 1)
                 {
-                    //Proceso Inventario
-                    Ctrl_ProcesosAdmin proceso_admin = new Ctrl_ProcesosAdmin(auth);
+					//Proceso Inventario
+					Ctrl_ProcesosAdmin procesos_adm = new Ctrl_ProcesosAdmin(auth);
 
-                    try
+					try
                     {
                         bool IntVrUnitarioProduccion = (transaccion.IntVrUnitarioProduccion == 1) ? true : false;
 
-                        proceso_admin.CrearDocumentoAuxiliar(TblDocumentos.IntTransaccion, TblDocumentos.IntDocumento, documento.IntAnoCartera, documento.IntPeriodoCartera, IntVrUnitarioProduccion);
+						procesos_adm.CrearDocumentoAuxiliar(TblDocumentos.IntTransaccion, TblDocumentos.IntDocumento, documento.IntAnoCartera, documento.IntPeriodoCartera, IntVrUnitarioProduccion, obj_variables_globales);
                     }
                     catch (Exception e)
                     {
@@ -472,14 +472,13 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                         if (documento_aux != null)
                         {
                             //Proceso Inventario
-                            Task envio = proceso_admin.ProcesosInventario("1", documento_aux);
+                            Task envio = procesos_adm.ProcesosInventario("1", documento_aux, obj_variables_globales);
                         }
                     }
                     catch (Exception e)
                     {
                         msg_excep = string.Format("{0} No se pudo procesar el invetario para el documento Auxiliar. Detalle: {1}", msg_excep, e.Message);
                     }
-
                 }
 
 
@@ -879,10 +878,14 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
                 string mensaje = string.Empty;
 
-                //Cargamos el pedido usando las librerias del ERP
-                try
+				HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
+				ObjVariablesGlobales obj_variables_globales = new ObjVariablesGlobales();
+				obj_variables_globales = proceso_admin.EstablecerConexion(auth.App_Codigo, auth.Empresa_Identificacion, auth.App_Parametros.UsuarioCodigoEmpresa, auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo, auth.App_Usuario, auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, "1");
+
+				//Cargamos el pedido usando las librerias del ERP
+				try
                 {
-                    var result_documento = _controlador.CargarDocumentoF8(transaccion, documento_nuevo.ToString(), transaccion_carga, documento_cargar, ref mensaje);
+                    var result_documento = _controlador.CargarDocumentoF8(transaccion, documento_nuevo.ToString(), transaccion_carga, documento_cargar, ref mensaje, obj_variables_globales);
                 }
                 catch (Exception ex)
                 {
@@ -909,11 +912,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                 if (empresa.IntInterfazLinea == 1)
                 {
                     try
-                    {
-						HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
-						ObjVariablesGlobales obj_variables_globales = new ObjVariablesGlobales();
-						obj_variables_globales = proceso_admin.EstablecerConexion(auth.App_Codigo, auth.Empresa_Identificacion, auth.App_Parametros.UsuarioCodigoEmpresa, auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo, auth.App_Usuario, auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, "1");
-
+                    {				
 						FworkHgi.Cl_Contabilizacion.ProcesoHappgi_web(tdocumento.IntDocumento, tdocumento.IntTransaccion, auth, ref msg_excep, ref obj_variables_globales);
                     }
                     catch (Exception e)

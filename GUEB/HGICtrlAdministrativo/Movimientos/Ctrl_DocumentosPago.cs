@@ -52,9 +52,7 @@ namespace HGICtrlAdministrativo.Movimientos
 				if (datos_empresa.IntMostrarBanco == 1)
 				{
 					Ctrl_ProcesosAdmin _ProcesosAdmin = new Ctrl_ProcesosAdmin(autenticacion);
-
 					_ProcesosAdmin.CrearPagoxFormaPago(documento);
-
 				}
 
 			}
