@@ -30282,10 +30282,10 @@ Public Class Cl_FuncionesBD
 	''' </summary>
 	''' <param name="tercero"></param>
 	''' <returns></returns>
-	Public Shared Function GetMovimiento(tercero As String) As DataTable
+	Public Shared Function GetMovimiento(tercero As String, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing) As DataTable
 		Dim Strsql As String
 		Dim Dt As DataTable = New DataTable
-		Dim ejecuta As Cl_EjecutarSQL = New Cl_EjecutarSQL
+		Dim ejecuta As Cl_EjecutarSQL = New Cl_EjecutarSQL(obj_variables_globales)
 
 		Strsql = "Select Inttransaccion as Transaccion "
 		Strsql += ",TblTransacciones.StrDescripcion as Descripcion" & vbCrLf
@@ -30297,15 +30297,15 @@ Public Class Cl_FuncionesBD
 		Strsql += ",IntTotal as Total"
 		Strsql += " From TblDocumentos"
 		Strsql += " INNER JOIN TblTransacciones ON TblTransacciones.IntEmpresa = TblDocumentos.IntEmpresa AND TblTransacciones.IntIdTransaccion = TblDocumentos.IntTransaccion " & vbCrLf
-		Strsql += " Where TblDocumentos.IntEmpresa = " & Cl_VariablesGlobales.EmpresaActual
+		Strsql += " Where TblDocumentos.IntEmpresa = " & obj_variables_globales.EmpresaActual
 		Strsql += " And StrTercero = '" & tercero & "'"
 		Strsql += " Order By DatFecha Desc"
 		Try
-			Dt = ejecuta.SelectSqlDataSet(Strsql, "TB1").Tables("TB1")
+			Dt = ejecuta.SelectSqlDataSet(Strsql, "TB1", True, obj_variables_globales).Tables("TB1")
 			Return Dt
 
 		Catch ex As Exception
-			Throw ex
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 	End Function
 	''' <summary>
