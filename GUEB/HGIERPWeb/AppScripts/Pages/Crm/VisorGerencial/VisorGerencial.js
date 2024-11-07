@@ -1160,7 +1160,7 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
                                 var datos_empresa = JSON.parse(sessionStorage.getItem("DatosUsuario"));
 
                                 try {
-                                    if (item.IntTipo == 99 && datos_empresa[0].StrIdUsuario == 'admin') {
+                                    if (item.IntTipo == 99 && datos_empresa[0].StrIdUsuario == 'jbedoya') {
                                         $("#BtnEliminarPlantillaReporte").dxButton({ visible: false });
                                         $("#BtnGuardarPlantillaReporte").dxButton({ visible: true });
                                     } else {
