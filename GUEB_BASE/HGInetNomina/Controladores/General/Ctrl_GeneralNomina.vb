@@ -971,15 +971,15 @@ Public Class Ctrl_GeneralNomina
 		Dim BolXdias As Boolean
 		Dim j As Integer
 		Dim StrDias As String = ""
-		Dim Cmd As New Cl_EjecutarSQL
+		Dim Cmd As New Cl_EjecutarSQL(obj_variables_globales)
 		'Validacion Happgi
 		Dim EmpresaActual As Integer = Cl_VariablesGlobales.EmpresaActual
 		Dim AgnoActual As Integer = Cl_VariablesGlobales.AgnoActual
 		Dim PeriodoActual As Integer = Cl_VariablesGlobales.PeriodoActual
 		Dim IdAplicativo As Integer = Cl_VariablesGlobales.IdAplicativo
 		If Not IsNothing(obj_variables_globales) Then
-			Cmd.CerrarConexionSQL(obj_variables_globales)
-			Cmd = New Cl_EjecutarSQL(obj_variables_globales)
+			'Cmd.CerrarConexionSQL(obj_variables_globales)
+			'Cmd = New Cl_EjecutarSQL(obj_variables_globales)
 			EmpresaActual = obj_variables_globales.EmpresaActual
 			AgnoActual = obj_variables_globales.AgnoActual
 			PeriodoActual = obj_variables_globales.PeriodoActual
@@ -1106,7 +1106,8 @@ Public Class Ctrl_GeneralNomina
 			Call Cl_Funciones.EjecutaInstruccion(Strsql, 1, obj_variables_globales)
 
 		Catch ex As Exception
-			Cl_Funciones.DesplegarError(ex)
+			'Cl_Funciones.DesplegarError(ex)
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 
 	End Sub
@@ -2023,11 +2024,11 @@ Public Class Ctrl_GeneralNomina
 		Return Cl_VariablesGlobales.RetornaSql(Strsql, True, obj_variables_globales)
 	End Function
 
-	Public Shared Sub ActualizaVacaciones(ByVal PStrEmpleado As String)
+	Public Shared Sub ActualizaVacaciones(ByVal PStrEmpleado As String, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing)
 
 
 		Dim Strsql As String
-		Dim Cmd As New Cl_EjecutarSQL
+		Dim Cmd As New Cl_EjecutarSQL(obj_variables_globales)
 		Dim j As Long
 		Dim Empleado As String
 		Dim Contrato As Integer
@@ -2046,16 +2047,16 @@ Public Class Ctrl_GeneralNomina
 			End If
 
 			Dim Lector As New DataTable
-			Lector = Cmd.SelectSqlDataSet(Strsql, "TB1").Tables(0)
+			Lector = Cmd.SelectSqlDataSet(Strsql, "TB1", True, obj_variables_globales).Tables(0)
 
 			For j = 0 To Lector.Rows.Count - 1
 
 				Empleado = Lector.Rows(j).Item("Empleado")
 				Contrato = Lector.Rows(j).Item("Contrato")
 				Periodo = Lector.Rows(j).Item("Periodo")
-				Lector.Rows(j).Item("Liquidados") = Cl_FuncionesBD.GetVacacionesDetLiquidadas(Empleado, Contrato, Periodo)
+				Lector.Rows(j).Item("Liquidados") = Cl_FuncionesBD.GetVacacionesDetLiquidadas(Empleado, Contrato, Periodo, obj_variables_globales)
 				Lector.Rows(j).Item("Pendientes") = Lector.Rows(j).Item("Causados") - Lector.Rows(j).Item("Liquidados")
-				Cmd.ActualizarDatosDataSet2("TB1")
+				Cmd.ActualizarDatosDataSet2("TB1", False, obj_variables_globales)
 
 			Next
 		Catch ex As Exception

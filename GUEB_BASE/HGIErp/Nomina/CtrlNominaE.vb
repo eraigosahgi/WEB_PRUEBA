@@ -149,12 +149,12 @@ Public Class CtrlNominaE
 
 			StrSql = Ctrl_FrmEnvionomina.SqlDatos(False, False, obj_variables_globales)
 
-			Dim cmd As New Cl_EjecutarSQL
+			Dim cmd As New Cl_EjecutarSQL(obj_variables_globales)
 			'Validacion Happgi			
-			If Not IsNothing(obj_variables_globales) Then
-				cmd.CerrarConexionSQL()
-				cmd = New Cl_EjecutarSQL(obj_variables_globales)
-			End If
+			'If Not IsNothing(obj_variables_globales) Then
+			'	cmd.CerrarConexionSQL()
+			'	cmd = New Cl_EjecutarSQL(obj_variables_globales)
+			'End If
 
 			dt = cmd.SelectSql(StrSql, obj_variables_globales)
 
@@ -232,12 +232,12 @@ Public Class CtrlNominaE
 
 			StrSql = Ctrl_FrmEnvionomina.SqlDatos(False, False, obj_variables_globales)
 
-			Dim cmd As New Cl_EjecutarSQL
+			Dim cmd As New Cl_EjecutarSQL(obj_variables_globales)
 			'Validacion Happgi			
-			If Not IsNothing(obj_variables_globales) Then
-				cmd.CerrarConexionSQL()
-				cmd = New Cl_EjecutarSQL(obj_variables_globales)
-			End If
+			'If Not IsNothing(obj_variables_globales) Then
+			'	cmd.CerrarConexionSQL()
+			'	cmd = New Cl_EjecutarSQL(obj_variables_globales)
+			'End If
 
 			dt = cmd.SelectSql(StrSql, obj_variables_globales)
 

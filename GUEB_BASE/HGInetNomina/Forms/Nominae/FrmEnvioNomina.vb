@@ -9,7 +9,7 @@ Public Class FrmEnvioNomina
     Dim FuncionesBd As New Cl_FuncionesBD(Me)
     Dim FuncionesForms As New Cl_FuncionesForms(Me)
     Dim Strsql As String
-    Dim cmd As New Cl_EjecutarSQL
+    Dim cmd As New Cl_EjecutarSQL()
     Dim cmdEnviados As New Cl_EjecutarSQL
     Dim PorTercero As Byte
     Public Transaccion As String
@@ -62,7 +62,7 @@ Public Class FrmEnvioNomina
 			CL_FuncionesNomina.GeneraConsolidadoPrestaciones(PDatFechaF, aplic_externo, True, obj_variables_globales)
 
 			'se consultan los permisos sobre la opcion
-			Permisos.CargarPermisos(7, 1, 1, 1, 1, 1, 1, 1, "3021811")
+			Permisos.CargarPermisos(7, 1, 1, 1, 1, 1, 1, 1, "3021811", obj_variables_globales)
 			'se valida si tiene permiso de eliminar
 			If CBool(Permisos.Eliminar.Tag) = True Then
 				BtnEliminar.Enabled = True
@@ -72,7 +72,8 @@ Public Class FrmEnvioNomina
 
 
 		Catch ex As Exception
-			Cl_FuncionesForms.MensajeCritico(ex.Message)
+			'Cl_FuncionesForms.MensajeCritico(ex.Message)
+			Throw ex
 		End Try
 
 

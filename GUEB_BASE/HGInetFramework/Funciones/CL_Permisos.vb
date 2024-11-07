@@ -20,7 +20,7 @@
 	''' <param name="Permiso7">1=Gestion; 0=ninguno</param>
 	''' <param name="Popcionid">codigo del Opción</param>
 	''' <remarks></remarks>
-	Public Sub CargarPermisos(ByVal tamano As Integer, ByVal Permiso1 As Integer, ByVal Permiso2 As Integer, ByVal Permiso3 As Integer, ByVal Permiso4 As Integer, ByVal Permiso5 As Integer, ByVal Permiso6 As Integer, ByVal Permiso7 As Integer, ByVal Popcionid As String)
+	Public Sub CargarPermisos(ByVal tamano As Integer, ByVal Permiso1 As Integer, ByVal Permiso2 As Integer, ByVal Permiso3 As Integer, ByVal Permiso4 As Integer, ByVal Permiso5 As Integer, ByVal Permiso6 As Integer, ByVal Permiso7 As Integer, ByVal Popcionid As String, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing)
 		Dim i As Integer = 0
 
 		Try
@@ -63,15 +63,16 @@
 			Next
 
 
-			Cl_Versiones.ActivarOpcionesxForm(ControlesActivar, Popcionid)
+			Cl_Versiones.ActivarOpcionesxForm(ControlesActivar, Popcionid, obj_variables_globales)
 
 		Catch ex As Exception
-			Cl_Funciones.DesplegarError(ex)
+			'Cl_Funciones.DesplegarError(ex)
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 
 
 
-    End Sub
+	End Sub
 
 	Public Shared Function GetPermisos(ByVal Popcionid As String, Optional ByVal PConsultar As Integer = 0, Optional ByVal PModificar As Integer = 0, Optional ByVal PCrear As Integer = 0, Optional ByVal PEliminar As Integer = 0, Optional ByVal PAnular As Integer = 0, Optional ByVal PImprimir As Integer = 0, Optional ByVal PGestion As Integer = 0, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing) As String
 		Dim StrSql As String = ""

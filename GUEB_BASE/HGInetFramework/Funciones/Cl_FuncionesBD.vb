@@ -28203,20 +28203,24 @@ Public Class Cl_FuncionesBD
 	''' <param name="CboCCosto">Centro Costo</param>
 	''' <param name="CboSubCCosto1">Sub Centro de Costo</param>
 	''' <remarks></remarks>
-	Public Shared Sub EmpleadosConPignoracion(ByVal CboEmpleado As HgiComboTabla, ByVal CboSucursal As HgiComboTabla, ByVal CboCCosto As HgiComboTabla, ByVal CboSubCCosto1 As HgiComboTabla)
+	Public Shared Sub EmpleadosConPignoracion(ByVal CboEmpleado As HgiComboTabla, ByVal CboSucursal As HgiComboTabla, ByVal CboCCosto As HgiComboTabla, ByVal CboSubCCosto1 As HgiComboTabla, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing)
 
 		Dim Strsql As String = String.Empty
 		Dim StrCondicion As String
 
-		StrCondicion = Cl_FuncionesBD.GetCondCombo(CboEmpleado, "StrIdEmpleado")
-		StrCondicion += Cl_FuncionesBD.GetCondCombo(CboSucursal, "StrSucursal")
-		StrCondicion += Cl_FuncionesBD.GetCondCombo(CboCCosto, "StrCCosto")
-		StrCondicion += Cl_FuncionesBD.GetCondCombo(CboSubCCosto1, "StrSubCCosto")
+		StrCondicion = Cl_FuncionesBD.GetCondCombo(CboEmpleado, "StrIdEmpleado", obj_variables_globales)
+		StrCondicion += Cl_FuncionesBD.GetCondCombo(CboSucursal, "StrSucursal", obj_variables_globales)
+		StrCondicion += Cl_FuncionesBD.GetCondCombo(CboCCosto, "StrCCosto", obj_variables_globales)
+		StrCondicion += Cl_FuncionesBD.GetCondCombo(CboSubCCosto1, "StrSubCCosto", obj_variables_globales)
 
+		Dim EmpresaActual As Integer = Cl_VariablesGlobales.EmpresaActual
+		If Not IsNothing(obj_variables_globales) Then
+			EmpresaActual = obj_variables_globales.EmpresaActual
+		End If
 
 		Strsql = "SELECT strIdEmpleado as Empleado, StrNombre as Nombre" & vbCrLf
 		Strsql += "FROM TblEmpleados" & vbCrLf
-		Strsql += "WHERE IntEmpresaE=" & Cl_VariablesGlobales.EmpresaActual & vbCrLf
+		Strsql += "WHERE IntEmpresaE=" & EmpresaActual & vbCrLf
 		Strsql += "AND IntPignoracion=1" & vbCrLf
 		Strsql += "AND IntEstado=1" & vbCrLf
 		Strsql += StrCondicion & vbCrLf
@@ -28225,8 +28229,8 @@ Public Class Cl_FuncionesBD
 		Msg = "Los siguientes empleados tiene préstamos con la empresa, " & vbCrLf
 		Msg += "Verificar si debe realizar la novedad de prestaciones sociales." & vbCrLf
 
-		If Cl_FuncionesForms.MensajedeInconsistencia(Strsql, Msg) = False Then
-			Cl_Funciones.PararBarraProgreso()
+		If Cl_FuncionesForms.MensajedeInconsistencia(Strsql, Msg, True, obj_variables_globales) = False Then
+			'Cl_Funciones.PararBarraProgreso()
 		End If
 	End Sub
 	''' <summary>

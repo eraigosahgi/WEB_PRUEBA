@@ -301,7 +301,7 @@ Public Class CL_FuncionesNomina
 		Dim dias As Integer
 		Dim FechaI As Date
 		Dim FechaF As Date
-		Dim Cmd As New Cl_EjecutarSQL
+		Dim Cmd As New Cl_EjecutarSQL(obj_variables_globales)
 		'Validacion Happgi
 		Dim EmpresaActual As Integer = Cl_VariablesGlobales.EmpresaActual
 		Dim AgnoActual As Integer = Cl_VariablesGlobales.AgnoActual
@@ -312,8 +312,8 @@ Public Class CL_FuncionesNomina
 		Dim FechaFinal As Date = Cl_VariablesGlobales.FechaFinal
 		Dim GIntDiasCalendario As Short = Cl_VariablesGlobalesNomina.GIntDiasCalendario
 		If Not IsNothing(obj_variables_globales) Then
-			Cmd.CerrarConexionSQL()
-			Cmd = New Cl_EjecutarSQL(obj_variables_globales)
+			'Cmd.CerrarConexionSQL()
+			'Cmd = New Cl_EjecutarSQL(obj_variables_globales)
 			EmpresaActual = obj_variables_globales.EmpresaActual
 			AgnoActual = obj_variables_globales.AgnoActual
 			PeriodoActual = obj_variables_globales.PeriodoActual
@@ -409,7 +409,7 @@ Public Class CL_FuncionesNomina
 				'Se hace Try ya que esto genera error en happgi
 				Try
 					'741202 - Se pone actualizaar las vacaciones para que haga un buen calculo de los dias en el informe
-					Ctrl_GeneralNomina.ActualizaVacaciones(Dt.Rows(j).Item("StrIdEmpleado"))
+					Ctrl_GeneralNomina.ActualizaVacaciones(Dt.Rows(j).Item("StrIdEmpleado"), obj_variables_globales)
 				Catch ex As Exception
 
 				End Try
@@ -419,7 +419,8 @@ Public Class CL_FuncionesNomina
 					Try
 						dias = Cl_FuncionesFecha.DiasEntreFechasMes(Dt.Rows(j).Item("DatFecIngreso"), PFecha, 1)
 					Catch ex As Exception
-						Cl_FuncionesForms.MensajeCritico("Validar la fecha  de ingreso del empleado " & Dt.Rows(j).Item("StrIdEmpleado"))
+						'Cl_FuncionesForms.MensajeCritico("Validar la fecha  de ingreso del empleado " & Dt.Rows(j).Item("StrIdEmpleado"))
+						Throw New ApplicationException("Validar la fecha  de ingreso del empleado " & Dt.Rows(j).Item("StrIdEmpleado"))
 					End Try
 
 				Else
@@ -435,7 +436,8 @@ Public Class CL_FuncionesNomina
 				End If
 
 			Catch ex As Exception
-				Cl_FuncionesForms.MensajeCritico(ex.Message)
+				'Cl_FuncionesForms.MensajeCritico(ex.Message)
+				Throw New ApplicationException(ex.Message, ex.InnerException)
 			End Try
 		Next
 
@@ -546,7 +548,7 @@ Public Class CL_FuncionesNomina
 		Dim dias As Integer
 		Dim FechaI As Date
 		Dim FechaF As Date
-		Dim Cmd As New Cl_EjecutarSQL
+		Dim Cmd As New Cl_EjecutarSQL(obj_variables_globales)
 		'Validacion Happgi
 		Dim EmpresaActual As Integer = Cl_VariablesGlobales.EmpresaActual
 		Dim AgnoActual As Integer = Cl_VariablesGlobales.AgnoActual
@@ -556,14 +558,15 @@ Public Class CL_FuncionesNomina
 		Dim FechaInicial As Date = Cl_VariablesGlobales.FechaInicial
 		Dim FechaFinal As Date = Cl_VariablesGlobales.FechaFinal
 		Dim GIntDiasCalendario As Short = Cl_VariablesGlobalesNomina.GIntDiasCalendario
-
+		Dim MesActual As Integer = Cl_VariablesGlobales.MesActual
 		Try
 
 			If Not IsNothing(obj_variables_globales) Then
-				Cmd.CerrarConexionSQL()
-				Cmd = New Cl_EjecutarSQL(obj_variables_globales)
+				'Cmd.CerrarConexionSQL()
+				'Cmd = New Cl_EjecutarSQL(obj_variables_globales)
 				EmpresaActual = obj_variables_globales.EmpresaActual
 				AgnoActual = obj_variables_globales.AgnoActual
+				MesActual = obj_variables_globales.MesActual
 				PeriodoActual = obj_variables_globales.PeriodoActual
 				IdAplicativo = obj_variables_globales.IdAplicativo
 				PeriodosAno1 = obj_variables_globales.PeriodosAno1
@@ -593,7 +596,7 @@ Public Class CL_FuncionesNomina
 			''TransaccionG = Transaccion.DataTableToList(Of TblTransacciones)().FirstOrDefault()
 
 			FechaI = Cl_FuncionesFecha.Ano4(PFecha) & "-" & Cl_FuncionesFecha.Mes2(PFecha) & "-01"
-			FechaF = Cl_FuncionesFecha.UltimaFechaMes(Cl_VariablesGlobales.MesActual, False)
+			FechaF = Cl_FuncionesFecha.UltimaFechaMes(MesActual, False)
 
 			'se valida si la fecha final termina en 31 para que quede en 30
 			If FechaF.Day = 31 Then
@@ -753,7 +756,7 @@ Public Class CL_FuncionesNomina
 			forma_prima.TblSubCCosto.TxtClave.Text = "*"
 			forma_prima.Documento = CInt(String.Format("{0}{1}", AgnoActual, Cl_VariablesGlobalesNomina.gIntMes))
 			forma_prima.PrestacionesNominaE = True
-			forma_prima.Liquidar(False)
+			forma_prima.Liquidar(False, obj_variables_globales)
 
 			Cl_FuncionesBD.QryVacacionesPendientes(FechaF, obj_variables_globales)
 
@@ -836,7 +839,8 @@ Public Class CL_FuncionesNomina
 					End If
 
 				Catch ex As Exception
-					Cl_FuncionesForms.MensajeCritico(ex.Message)
+					'Cl_FuncionesForms.MensajeCritico(ex.Message)
+					Throw New ApplicationException(ex.Message, ex.InnerException)
 				End Try
 			Next
 
@@ -880,15 +884,15 @@ Public Class CL_FuncionesNomina
 
 			StrSql = "Delete" & vbCrLf
 			StrSql += "From TblPrestacionesNominaE" & vbCrLf
-			StrSql += "Where IntEmpresa = " & Cl_VariablesGlobales.EmpresaActual & vbCrLf
-			StrSql += "And IntAno = " & Cl_VariablesGlobales.AgnoActual & vbCrLf
+			StrSql += "Where IntEmpresa = " & EmpresaActual & vbCrLf
+			StrSql += "And IntAno = " & AgnoActual & vbCrLf
 			StrSql += "And IntMes = " & Cl_VariablesGlobalesNomina.gIntMes & vbCrLf
 			Cl_Funciones.EjecutaInstruccion(StrSql, 1, obj_variables_globales)
 
 
 			StrSql = "INSERT INTO TblPrestacionesNominaE (IntEmpresa, IntAno, IntMes, StrEmpleado, IntCesantiasDiasBase, IntCesantiasDias, IntCesantiasValor, IntCesantiasIntereses, IntVacacionesDiasBase, IntVacacionesDias, IntVacacionesValor, IntPrimaDias, IntPrimaValor, IntSalario)" & vbCrLf
-			StrSql += "SELECT " & Cl_VariablesGlobales.EmpresaActual & vbCrLf
-			StrSql += ", " & Cl_VariablesGlobales.AgnoActual & vbCrLf
+			StrSql += "SELECT " & EmpresaActual & vbCrLf
+			StrSql += ", " & AgnoActual & vbCrLf
 			StrSql += "," & Cl_VariablesGlobalesNomina.gIntMes & vbCrLf
 			StrSql += ",p.StrEmpleado" & vbCrLf
 			StrSql += ",p.IntCesantiasDiasBase" & vbCrLf
@@ -906,7 +910,7 @@ Public Class CL_FuncionesNomina
 			'Strsql += "Where Pri.IntEmpresa = " & Cl_VariablesGlobales.EmpresaActual & vbCrLf
 			'Strsql += "And Pri.IntAno = " & Cl_VariablesGlobales.AgnoActual & vbCrLf
 
-			Cl_Funciones.EjecutaInstruccion(StrSql, 1)
+			Cl_Funciones.EjecutaInstruccion(StrSql, 1, obj_variables_globales)
 
 			'se actualiza la tabla de prestaciones con los dias calculados
 			StrSql = "update TblPrestacionesNominaE" & vbCrLf
@@ -915,12 +919,12 @@ Public Class CL_FuncionesNomina
 			StrSql += ",IntSalario = Pri.IntSalario" & vbCrLf
 			StrSql += "From TblPrimaSem Pri" & vbCrLf
 			'Strsql += "INNER JOIN TblPrimaSem Pri on p.StrEmpleado = Pri.StrEmpleado and " & " Pri.IntAno = " & Cl_VariablesGlobales.AgnoActual & " and Pri.IntSemestre = " & forma_prima.Semestre & vbCrLf
-			StrSql += "Where Pri.IntEmpresa = " & Cl_VariablesGlobales.EmpresaActual & vbCrLf
-			StrSql += "And Pri.IntAno = " & Cl_VariablesGlobales.AgnoActual & vbCrLf
+			StrSql += "Where Pri.IntEmpresa = " & EmpresaActual & vbCrLf
+			StrSql += "And Pri.IntAno = " & AgnoActual & vbCrLf
 			StrSql += "And Pri.IntSemestre = " & forma_prima.Semestre & vbCrLf
 			StrSql += "And Pri.StrEmpleado = TblPrestacionesNominaE.StrEmpleado" & vbCrLf
 
-			Cl_Funciones.EjecutaInstruccion(StrSql, 1)
+			Cl_Funciones.EjecutaInstruccion(StrSql, 1, obj_variables_globales)
 
 			'751355 - Se hace este ajuste que es como se debe liquidar las prestaciones para NominaE
 			StrSql = "update TblPrestacionesNominaE" & vbCrLf
@@ -931,13 +935,13 @@ Public Class CL_FuncionesNomina
 			StrSql += "From QryAcumulados Acu" & vbCrLf
 			StrSql += "Inner Join  TblEmpleados on Acu.StrEmpleado = TblEmpleados.StrIdEmpleado" & vbCrLf
 			StrSql += "Inner Join TblRegimenLab on TblEmpleados.IntRegimen = TblRegimenLab.IntIdRegimen" & vbCrLf
-			StrSql += "WHERE Acu.IntAno =" & Cl_VariablesGlobales.AgnoActual & vbCrLf
+			StrSql += "WHERE Acu.IntAno =" & AgnoActual & vbCrLf
 			StrSql += "AND Acu.IntMes =" & Cl_VariablesGlobalesNomina.gIntMes & vbCrLf
 			StrSql += "And Acu.StrEmpleado = TblPrestacionesNominaE.StrEmpleado" & vbCrLf
 			StrSql += "And TblEmpleados.IntRegimen in (Select IntIdRegimen From TblRegimenLab" & vbCrLf
 			StrSql += "Where IntCesantias = 1 And IntDiasCesantias > 0)" & vbCrLf
 
-			Cl_Funciones.EjecutaInstruccion(StrSql, 1)
+			Cl_Funciones.EjecutaInstruccion(StrSql, 1, obj_variables_globales)
 
 			StrSql = "Delete" & vbCrLf
 			StrSql += "From TblPrestaciones" & vbCrLf
@@ -946,12 +950,12 @@ Public Class CL_FuncionesNomina
 			StrSql = "DELETE  TblPrimaSem " & vbCrLf
 			StrSql += "FROM TblPrimaSem" & vbCrLf
 			'Strsql += "INNER JOIN TblEmpleados on TblPrimaSem.StrEmpleado = TblEmpleados.StrIdEmpleado" & vbCrLf
-			StrSql += "Where IntEmpresa = " & Cl_VariablesGlobales.EmpresaActual & vbCrLf
-			StrSql += "And IntAno = " & Cl_VariablesGlobales.AgnoActual & vbCrLf
+			StrSql += "Where IntEmpresa = " & EmpresaActual & vbCrLf
+			StrSql += "And IntAno = " & AgnoActual & vbCrLf
 			StrSql += "And IntSemestre = " & forma_prima.Semestre & vbCrLf
 			StrSql += "And IntDocumento = " & forma_prima.Documento & vbCrLf
 
-			Cl_Funciones.EjecutaInstruccion(StrSql, 1)
+			Cl_Funciones.EjecutaInstruccion(StrSql, 1, obj_variables_globales)
 
 
 

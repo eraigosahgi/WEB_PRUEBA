@@ -5330,14 +5330,14 @@ Public Class Cl_Versiones
 	''' <remarks><see>
 	'''    Cl_Funciones
 	''' </see></remarks>
-	Public Shared Sub ActivarOpcionesxForm(ByRef Pcontroles() As ControlesHgi, ByVal Popcionid As String)
+	Public Shared Sub ActivarOpcionesxForm(ByRef Pcontroles() As ControlesHgi, ByVal Popcionid As String, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing)
 		'Verificar las opciones que tiene activa tanto en grupos como en usuarios
-		Dim cmd As New Cl_EjecutarSQL
+		Dim cmd As New Cl_EjecutarSQL(obj_variables_globales)
 		Dim dt As DataTable
 		Dim Strsql As String = ""
 		Dim i, j, n, Editar, Consultar, ingresar, eliminar, anular, imprimir, Gestion As Integer
-		Strsql = SqlOpciones(Popcionid)
-		dt = cmd.SelectSql(Strsql)
+		Strsql = SqlOpciones(Popcionid, obj_variables_globales)
+		dt = cmd.SelectSql(Strsql, obj_variables_globales)
 		n = dt.Rows.Count
 		If n > 0 Then
 			For i = 0 To n - 1
@@ -5458,7 +5458,8 @@ Public Class Cl_Versiones
 
 
 					Catch ex As Exception
-						Cl_Funciones.DesplegarError(ex)
+						'Cl_Funciones.DesplegarError(ex)
+						Throw New ApplicationException(ex.Message, ex.InnerException)
 					End Try
 				Next
 			Next
@@ -5625,8 +5626,14 @@ Public Class Cl_Versiones
 	''' <remarks><see>
 	'''    Cl_VariablesGlobales
 	''' </see></remarks>
-	Public Shared Function SqlOpciones(ByVal POpcionId As String) As String
+	Public Shared Function SqlOpciones(ByVal POpcionId As String, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing) As String
 		Dim StrSql As String
+
+		Dim Usuario As String = Cl_VariablesGlobales.Usuario.Usuario
+		If Not IsNothing(obj_variables_globales) Then
+			Usuario = obj_variables_globales.Usuario.Usuario
+		End If
+
 		StrSql = "SELECT TblOpcXPerfil.Activado as Consultar" & vbCrLf
 		StrSql += ",TblOpcXPerfil.Editar as Editar" & vbCrLf
 		StrSql += ",TblOpcXPerfil.Ingresar as Ingresar" & vbCrLf
@@ -5637,7 +5644,7 @@ Public Class Cl_Versiones
 		StrSql += "FROM TblOpciones" & vbCrLf
 		StrSql += "INNER JOIN TblOpcXPerfil ON TblOpciones.IdOpcion = TblOpcXPerfil.Opcion" & vbCrLf
 		StrSql += "INNER JOIN TblUsuariosXPerfil ON TblOpcXPerfil.Perfil = TblUsuariosXPerfil.Perfil" & vbCrLf
-		StrSql += "WHERE TblUsuariosXPerfil.Usuario='" & Cl_VariablesGlobales.Usuario.Usuario & "'" & vbCrLf
+		StrSql += "WHERE TblUsuariosXPerfil.Usuario='" & Usuario & "'" & vbCrLf
 		StrSql += "AND TblUsuariosXPerfil.Activado=1" & vbCrLf
 		StrSql += "And TblOpciones.IdOpcion='" & POpcionId & "'" & vbCrLf
 		StrSql += "UNION" & vbCrLf
@@ -5650,7 +5657,7 @@ Public Class Cl_Versiones
 		StrSql += ",TblOpcXUsuario.Gestion as Gestion" & vbCrLf
 		StrSql += "FROM TblOpcXUsuario" & vbCrLf
 		StrSql += "INNER JOIN TblOpciones ON TblOpcXUsuario.Opcion = TblOpciones.IdOpcion" & vbCrLf
-		StrSql += "WHERE Usuario='" & Cl_VariablesGlobales.Usuario.Usuario & "'" & vbCrLf
+		StrSql += "WHERE Usuario='" & Usuario & "'" & vbCrLf
 		''StrSql += "AND Activado=1" & vbCrLf
 		StrSql += "And TblOpciones.IdOpcion='" & POpcionId & "'"
 

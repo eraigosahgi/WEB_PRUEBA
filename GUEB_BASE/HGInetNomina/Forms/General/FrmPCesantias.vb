@@ -161,29 +161,29 @@ Public Class FrmPCesantias
 
 
     End Function
-    Public Sub Liquidar(Optional ByVal Mensaje As Boolean = True)
-        'Dim TblEmpleado As New HgiComboTabla
-        'TblEmpleado.TxtClave.Text = "*"
+	Public Sub Liquidar(Optional ByVal Mensaje As Boolean = True, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing)
+		'Dim TblEmpleado As New HgiComboTabla
+		'TblEmpleado.TxtClave.Text = "*"
 
-        'Ctrl_GeneralNomina.LeerAcumulados(TblEmpleado, 0, 0, 1, DatFechaAI.DateTime, DatFechaAF.DateTime, True, 1)
-        Cl_Funciones.IniciarBarrarProgreso("Calculando Cesantias", True, True)
-        Cl_FuncionesBD.EmpleadosConPignoracion(TblEmpleado, TblSucursal, TblCCosto, TblSubCCosto)
-        Ctrl_GeneralNomina.LeerAcumulados(TblEmpleado, 0, False, 0, 1, DatFechaAI.DateTime, DatFechaAF.DateTime, True, 1)
-        Ctrl_GeneralNomina.Salario3Meses(Cl_VariablesGlobales.AgnoActual, Month(CDate(DatFechaCorte.EditValue)))
-        liquidacionCesantias(TblSucursal, TblCCosto, TblSubCCosto, TblEmpleado)
-        Cl_Funciones.PararBarraProgreso()
-		If Mensaje = True
-			 Cl_FuncionesForms.MensajeSatisfactorio("Proceso Realizado")
+		'Ctrl_GeneralNomina.LeerAcumulados(TblEmpleado, 0, 0, 1, DatFechaAI.DateTime, DatFechaAF.DateTime, True, 1)
+		'Cl_Funciones.IniciarBarrarProgreso("Calculando Cesantias", True, True)
+		Cl_FuncionesBD.EmpleadosConPignoracion(TblEmpleado, TblSucursal, TblCCosto, TblSubCCosto, obj_variables_globales)
+		Ctrl_GeneralNomina.LeerAcumulados(TblEmpleado, 0, False, 0, 1, DatFechaAI.DateTime, DatFechaAF.DateTime, True, 1, obj_variables_globales)
+		Ctrl_GeneralNomina.Salario3Meses(obj_variables_globales.AgnoActual, Month(CDate(DatFechaCorte.EditValue)))
+		liquidacionCesantias(TblSucursal, TblCCosto, TblSubCCosto, TblEmpleado)
+		Cl_Funciones.PararBarraProgreso()
+		If Mensaje = True Then
+			Cl_FuncionesForms.MensajeSatisfactorio("Proceso Realizado")
 		End If
-       
 
 
 
 
 
-    End Sub
-    
-    Private Sub liquidacionCesantias(ByVal CboSucursal As HgiComboTabla, ByVal CboCCosto As HgiComboTabla, ByVal CboSubCCosto As HgiComboTabla, ByVal CboEmpleado As HgiComboTabla)
+
+	End Sub
+
+	Private Sub liquidacionCesantias(ByVal CboSucursal As HgiComboTabla, ByVal CboCCosto As HgiComboTabla, ByVal CboSubCCosto As HgiComboTabla, ByVal CboEmpleado As HgiComboTabla)
         Dim Strsql As String
         Dim SubTransporte As Double
         Dim SalarioMinimo As Double
