@@ -1058,12 +1058,20 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
             $("#TxtPrm_General_StrFormatoIValor").dxTextBox({
                 name: "TxtPrm_General_StrFormatoIValor",
                 accessKey: "TxtPrm_General_StrFormatoIValor",
+                mask: 'nX',
+                maskRules: { X: /[0-9]/ },
                 mode: "text",
                 //width: "40%",
                 disabled: true,
                 value: datos.StrFormatoIValor,
                 onValueChanged: function (data) {
-                    Datos_StrFormatoIValor = data.value;
+                    if (data.value == '') {
+                        data.component.option('value', 'n0');
+                        Datos_StrFormatoIValor = "n0";
+
+                    } else {
+                        Datos_StrFormatoIValor = data.value;
+                    }
                 },
                 onContentReady: function (data) {
                     Datos_StrFormatoIValor = datos.StrFormatoIValor;
@@ -1077,12 +1085,20 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
             $("#TxtPrm_General_StrFormatoICantidad").dxTextBox({
                 name: "TxtPrm_General_StrFormatoICantidad",
                 accessKey: "TxtPrm_General_StrFormatoICantidad",
+                mask: 'nX',
+                maskRules: { X: /[0-9]/ },
                 mode: "text",
                 //width: "40%",
                 disabled: true,
                 value: datos.StrFormatoICantidad,
                 onValueChanged: function (data) {
-                    Datos_StrFormatoICantidad = data.value;
+                    if (data.value == '') {
+                        data.component.option('value', 'n0');
+                        Datos_StrFormatoICantidad = "n0";
+
+                    } else {
+                        Datos_StrFormatoICantidad = data.value;
+                    }
                 },
                 onContentReady: function (data) {
                     Datos_StrFormatoICantidad = datos.StrFormatoICantidad;
@@ -1096,12 +1112,19 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
             $("#TxtPrm_General_StrFormatoIPrecio").dxTextBox({
                 name: "TxtPrm_General_StrFormatoIPrecio",
                 accessKey: "TxtPrm_General_StrFormatoIPrecio",
+                mask: 'nX',
+                maskRules: { X: /[0-9]/ },
                 mode: "text",
                 //width: "40%",
                 disabled: true,
                 value: datos.StrFormatoIPrecio,
                 onValueChanged: function (data) {
-                    Datos_StrFormatoIPrecio = data.value;
+                    if (data.value == '') {
+                        data.component.option('value', 'n0');
+                        Datos_StrFormatoIPrecio = "n0";
+                    } else {
+                        Datos_StrFormatoIPrecio = data.value;
+                    }
                 },
                 onContentReady: function (data) {
                     Datos_StrFormatoIPrecio = datos.StrFormatoIPrecio;
@@ -2515,12 +2538,19 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
             $("#TxtPrm_AdminGeneral_StrFormatoValor").dxTextBox({
                 name: "TxtPrm_AdminGeneral_StrFormatoValor",
                 accessKey: "TxtPrm_AdminGeneral_StrFormatoValor",
+                mask: 'nX',
+                maskRules: { X: /[0-9]/ },
                 mode: "text",
                 //width: "70%",
                 disabled: true,
                 value: datos.StrFormatoValor,
                 onValueChanged: function (data) {
-                    Datos_StrFormatoValor = data.value;
+                    if (data.value == '') {
+                        data.component.option('value', 'n0');
+                        Datos_StrFormatoValor = "n0";
+                    } else {
+                        Datos_StrFormatoValor = data.value;
+                    }
                 },
                 onContentReady: function (data) {
                     Datos_StrFormatoValor = datos.StrFormatoValor;
@@ -2534,12 +2564,19 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
             $("#TxtPrm_AdminGeneral_StrFormatoValorD").dxTextBox({
                 name: "TxtPrm_AdminGeneral_StrFormatoValorD",
                 accessKey: "TxtPrm_AdminGeneral_StrFormatoValorD",
+                mask: 'nX',
+                maskRules: { X: /[0-9]/ },
                 mode: "text",
                 //width: "70%",
                 disabled: true,
                 value: datos.StrFormatoValorD,
                 onValueChanged: function (data) {
-                    Datos_StrFormatoValorD = data.value;
+                    if (data.value == '') {
+                        data.component.option('value', 'n0');
+                        Datos_StrFormatoValorD = "n0";
+                    } else {
+                        Datos_StrFormatoValorD = data.value;
+                    }
                 },
                 onContentReady: function (data) {
                     Datos_StrFormatoValorD = datos.StrFormatoValorD;
@@ -2553,12 +2590,19 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
             $("#TxtPrm_AdminGeneral_StrFormatoPrecio").dxTextBox({
                 name: "TxtPrm_AdminGeneral_StrFormatoPrecio",
                 accessKey: "TxtPrm_AdminGeneral_StrFormatoPrecio",
+                mask: 'nX',
+                maskRules: { X: /[0-9]/ },
                 mode: "text",
                 //width: "70%",
                 disabled: true,
                 value: datos.StrFormatoPrecio,
                 onValueChanged: function (data) {
-                    Datos_StrFormatoPrecio = data.value;
+                    if (data.value == '') {
+                        data.component.option('value', 'n0');
+                        Datos_StrFormatoPrecio = "n0";
+                    } else {
+                        Datos_StrFormatoPrecio = data.value;
+                    }
                 },
                 onContentReady: function (data) {
                     Datos_StrFormatoPrecio = datos.StrFormatoPrecio;
@@ -2572,12 +2616,19 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
             $("#TxtPrm_AdminGeneral_StrFormatoCantidad").dxTextBox({
                 name: "TxtPrm_AdminGeneral_StrFormatoCantidad",
                 accessKey: "TxtPrm_AdminGeneral_StrFormatoCantidad",
+                mask: 'nX',
+                maskRules: { X: /[0-9]/ },
                 mode: "text",
                 //width: "70%",
                 disabled: true,
                 value: datos.StrFormatoCantidad,
                 onValueChanged: function (data) {
-                    Datos_StrFormatoCantidad = data.value;
+                    if (data.value == '') {
+                        data.component.option('value', 'n0');
+                        Datos_StrFormatoCantidad = "n0";
+                    } else {
+                        Datos_StrFormatoCantidad = data.value;
+                    }
                 },
                 onContentReady: function (data) {
                     Datos_StrFormatoCantidad = datos.StrFormatoCantidad;
@@ -2591,12 +2642,19 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
             $("#TxtPrm_AdminGeneral_StrFormatoPorcentaje").dxTextBox({
                 name: "TxtPrm_AdminGeneral_StrFormatoPorcentaje",
                 accessKey: "TxtPrm_AdminGeneral_StrFormatoPorcentaje",
+                mask: 'pX',
+                maskRules: { X: /[0-9]/ },
                 mode: "text",
                 //width: "70%",
                 disabled: true,
                 value: datos.StrFormatoPorcentaje,
                 onValueChanged: function (data) {
-                    Datos_StrFormatoPorcentaje = data.value;
+                    if (data.value == '') {
+                        data.component.option('value', 'n0');
+                        Datos_StrFormatoPorcentaje = "n0";
+                    } else {
+                        Datos_StrFormatoPorcentaje = data.value;
+                    }
                 },
                 onContentReady: function (data) {
                     Datos_StrFormatoPorcentaje = datos.StrFormatoPorcentaje;
@@ -2612,6 +2670,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 accessKey: "TxtPrm_AdminGeneral_IntDecimalesAdm",
                 showSpinButtons: true,
                 min: 0,
+                max: 10,
                 //width: "70%",
                 disabled: true,
                 value: datos.IntDecimalesAdm,
@@ -2632,6 +2691,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 accessKey: "TxtPrm_AdminGeneral_IntDecimalesAdmD",
                 showSpinButtons: true,
                 min: 0,
+                max: 10,
                 //width: "70%",
                 disabled: true,
                 value: datos.IntDecimalesAdmD,
@@ -2652,6 +2712,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 accessKey: "TxtPrm_AdminGeneral_IntDecimalesPrecio",
                 showSpinButtons: true,
                 min: 0,
+                max: 10,
                 //width: "70%",
                 disabled: true,
                 value: datos.IntDecimalesPrecio,
@@ -2672,6 +2733,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 accessKey: "TxtPrm_AdminGeneral_IntDecimalesCan",
                 showSpinButtons: true,
                 min: 0,
+                max: 10,
                 //width: "70%",
                 disabled: true,
                 value: datos.IntDecimalesCan,
@@ -2693,6 +2755,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 tabIndex: 10532210,
                 showSpinButtons: true,
                 min: 0,
+                max: 10,
                 //width: "70%",
                 disabled: true,
                 value: datos.IntDecimalesPorcentaje,
@@ -4304,6 +4367,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 accessKey: "TxtPrm_Contable_IntDecimalesCon",
                 showSpinButtons: true,
                 min: 0,
+                max: 10,
                 width: "70%",
                 disabled: true,
                 value: datos.IntDecimalesCon,
@@ -4322,13 +4386,20 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
             $("#TxtPrm_Contable_StrFormatoValorContable").dxTextBox({
                 name: "TxtPrm_Contable_StrFormatoValorContable",
                 accessKey: "TxtPrm_Contable_StrFormatoValorContable",
+                mask: 'nX',
+                maskRules: { X: /[0-9]/ },
                 tabIndex: 1053235,
                 mode: "text",
                 width: "70%",
                 disabled: true,
                 value: datos.StrFormatoValorContable,
                 onValueChanged: function (data) {
-                    Datos_StrFormatoValorContable = data.value;
+                    if (data.value == '') {
+                        data.component.option('value', 'n0');
+                        Datos_StrFormatoValorContable = "n0";
+                    } else {
+                        Datos_StrFormatoValorContable = data.value;
+                    }
                 },
                 onContentReady: function (data) {
                     Datos_StrFormatoValorContable = datos.StrFormatoValorContable;
@@ -4630,12 +4701,19 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
             $("#TxtPrm_Nomina_StrFormatoCantidadN").dxTextBox({
                 name: "TxtPrm_Nomina_StrFormatoCantidadN",
                 accessKey: "TxtPrm_Nomina_StrFormatoCantidadN",
+                mask: 'nX',
+                maskRules: { X: /[0-9]/ },
                 mode: "text",
                 //width: "40%",
                 disabled: true,
                 value: datos.StrFormatoCantidadN,
                 onValueChanged: function (data) {
-                    Datos_StrFormatoCantidadN = data.value;
+                    if (data.value == '') {
+                        data.component.option('value', 'n0');
+                        Datos_StrFormatoCantidadN = "n0";
+                    } else {
+                        Datos_StrFormatoCantidadN = data.value;
+                    }
                 },
                 onContentReady: function (data) {
                     Datos_StrFormatoCantidadN = datos.StrFormatoCantidadN;
@@ -4649,13 +4727,20 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
             $("#TxtPrm_Nomina_StrFormatoValorN").dxTextBox({
                 name: "TxtPrm_Nomina_StrFormatoValorN",
                 accessKey: "TxtPrm_Nomina_StrFormatoValorN",
+                mask: 'nX',
+                maskRules: { X: /[0-9]/ },
                 tabIndex: 10532406,
                 mode: "text",
                 //width: "40%",
                 disabled: true,
                 value: datos.StrFormatoValorN,
                 onValueChanged: function (data) {
-                    Datos_StrFormatoValorN = data.value;
+                    if (data.value == '') {
+                        data.component.option('value', 'n0');
+                        Datos_StrFormatoValorN = "n0";
+                    } else {
+                        Datos_StrFormatoValorN = data.value;
+                    }
                 },
                 onContentReady: function (data) {
                     Datos_StrFormatoValorN = datos.StrFormatoValorN;
@@ -4671,6 +4756,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 accessKey: "TxtPrm_Nomina_IntDecimalesNom",
                 showSpinButtons: true,
                 min: 0,
+                max: 10,
                 //width: "40%",
                 disabled: true,
                 tabIndex: 1053243,
