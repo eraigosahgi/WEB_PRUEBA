@@ -282,30 +282,30 @@ namespace HGIWebApi.ApiControllers
 							d.IntNoManejaBasesReteIva,
 							d.IntNoManejaBases,
 							d.IntContratoEstabilidad,
-                            d.StrDato0,
-                            d.StrDato1,
-                            d.StrDato2,
-                            d.StrDato3,
-                            d.StrDato4,
-                            d.StrDato5,
-                            d.StrDato6,
-                            d.StrDato7,
-                            d.StrContactoTecnico1,
-                            d.StrContactoTecnico2,
-                            d.StrRepLegal,
-                            d.StrContactoComercal,
-                            d.StrContactoCartera,
-                            d.StrEan,
-                            d.IntDato1,
-                            d.IntDato2,
-                            d.StrParametro1,
-                            d.StrParametro2,
-                            d.StrParametro3,
-                            d.StrParametro4,
-                            d.StrParametro5,
-                            d.StrRepresentante,
-                            d.StrProvTecnologico,
-                            d.StrOtrosDatos,
+							d.StrDato0,
+							d.StrDato1,
+							d.StrDato2,
+							d.StrDato3,
+							d.StrDato4,
+							d.StrDato5,
+							d.StrDato6,
+							d.StrDato7,
+							d.StrContactoTecnico1,
+							d.StrContactoTecnico2,
+							d.StrRepLegal,
+							d.StrContactoComercal,
+							d.StrContactoCartera,
+							d.StrEan,
+							d.IntDato1,
+							d.IntDato2,
+							d.StrParametro1,
+							d.StrParametro2,
+							d.StrParametro3,
+							d.StrParametro4,
+							d.StrParametro5,
+							d.StrRepresentante,
+							d.StrProvTecnologico,
+							d.StrOtrosDatos,
 						})
 					};
 				}
@@ -327,40 +327,40 @@ namespace HGIWebApi.ApiControllers
 
 		}
 
-        [JwtAuthentication]
-        [HttpGet]
-        [Route("api/Terceros/ConsultarObservaciones")]
-        public HttpResponseMessage ConsultarObservaciones(string id_tercero, bool valida_permiso = false)
-        {
-            try
-            {
-                //Metodo para actualizar el permiso según la aplicación
-                ActualizarPermisoAplicacion();
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/Terceros/ConsultarObservaciones")]
+		public HttpResponseMessage ConsultarObservaciones(string id_tercero, bool valida_permiso = false)
+		{
+			try
+			{
+				//Metodo para actualizar el permiso según la aplicación
+				ActualizarPermisoAplicacion();
 
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
-                Ctrl_Terceros _objeto = new Ctrl_Terceros(auth);
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+				Ctrl_Terceros _objeto = new Ctrl_Terceros(auth);
 
-                string obs_tercero = "";
-                if (id_tercero != null)
-                {
-                    obs_tercero = _objeto.ConsultarObservaciones(id_tercero);
-                }
+				string obs_tercero = "";
+				if (id_tercero != null)
+				{
+					obs_tercero = _objeto.ConsultarObservaciones(id_tercero);
+				}
 
-                //Respuesta exitosa
-                return Request.CreateResponse(HttpStatusCode.OK, obs_tercero);
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, obs_tercero);
 
-            }
-            catch (Exception e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-            }
-        }
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
 
-        // Consultas de los Grids en el tab Movimiento
+		// Consultas de los Grids en el tab Movimiento
 
-        #region ConsultarTabMovimientos
-        [JwtAuthentication]
+		#region ConsultarTabMovimientos
+		[JwtAuthentication]
 		[HttpGet]
 		[Route("api/Terceros/ConsultarMovimientos")]
 		public HttpResponseMessage ConsultarMovimientos(string id_tercero, bool valida_permiso = true)
@@ -372,21 +372,14 @@ namespace HGIWebApi.ApiControllers
 
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 				Ctrl_Terceros _objeto = new Ctrl_Terceros(auth);
-				HGIErp.Ctrl_Administrativo administrativo = new HGIErp.Ctrl_Administrativo();
+				HGIErp.Ctrl_Administrativo ctrl_adm = new HGIErp.Ctrl_Administrativo();
 
-				try
-				{
-					//Se llena variables globales necesarias para los procesos del ERP
-					administrativo.ConexionBD(auth.App_Codigo, auth.Empresa_Identificacion, auth.App_Parametros.UsuarioCodigoEmpresa, auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo, auth.App_Usuario, auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, "1");
-				}
-				catch (Exception ex)
-				{
-					throw ex;
-				}
+				ObjVariablesGlobales obj_variables_globales = new ObjVariablesGlobales();
+				obj_variables_globales = ctrl_adm.EstablecerConexion(auth.App_Codigo, auth.Empresa_Identificacion, auth.App_Parametros.UsuarioCodigoEmpresa, auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo, auth.App_Usuario, auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, "1");
 
 				DataTable movimientos = new DataTable();
 
-				movimientos = FworkHgi.Cl_FuncionesBD.GetMovimiento(id_tercero);
+				movimientos = FworkHgi.Cl_FuncionesBD.GetMovimiento(id_tercero, ref obj_variables_globales);
 
 				List<Sp_Movimiento_Tercero> Lista_Sp_Movimiento_Tercero = new List<Sp_Movimiento_Tercero>();
 				Sp_Movimiento_Tercero r = new Sp_Movimiento_Tercero();
@@ -394,11 +387,8 @@ namespace HGIWebApi.ApiControllers
 
 				foreach (DataRow registro in movimientos.Rows)
 				{
-
-
 					try
 					{
-
 						r = new Sp_Movimiento_Tercero();
 
 						r.IdSeguridad = Guid.NewGuid();
@@ -686,30 +676,30 @@ namespace HGIWebApi.ApiControllers
 							tercero.IntNoManejaBasesReteIva,
 							tercero.IntNoManejaBases,
 							tercero.IntContratoEstabilidad,
-                            tercero.StrDato0,
-                            tercero.StrDato1,
-                            tercero.StrDato2,
-                            tercero.StrDato3,
-                            tercero.StrDato4,
-                            tercero.StrDato5,
-                            tercero.StrDato6,
-                            tercero.StrDato7,
-                            tercero.StrContactoTecnico1,
-                            tercero.StrContactoTecnico2,
-                            tercero.StrRepLegal,
-                            tercero.StrContactoComercal,
-                            tercero.StrContactoCartera,
-                            tercero.StrEan,
-                            tercero.IntDato1,
-                            tercero.IntDato2,
-                            tercero.StrParametro1,
-                            tercero.StrParametro2,
-                            tercero.StrParametro3,
-                            tercero.StrParametro4,
-                            tercero.StrParametro5,
-                            tercero.StrRepresentante,
-                            tercero.StrProvTecnologico,
-                            tercero.StrOtrosDatos
+							tercero.StrDato0,
+							tercero.StrDato1,
+							tercero.StrDato2,
+							tercero.StrDato3,
+							tercero.StrDato4,
+							tercero.StrDato5,
+							tercero.StrDato6,
+							tercero.StrDato7,
+							tercero.StrContactoTecnico1,
+							tercero.StrContactoTecnico2,
+							tercero.StrRepLegal,
+							tercero.StrContactoComercal,
+							tercero.StrContactoCartera,
+							tercero.StrEan,
+							tercero.IntDato1,
+							tercero.IntDato2,
+							tercero.StrParametro1,
+							tercero.StrParametro2,
+							tercero.StrParametro3,
+							tercero.StrParametro4,
+							tercero.StrParametro5,
+							tercero.StrRepresentante,
+							tercero.StrProvTecnologico,
+							tercero.StrOtrosDatos
 						}
 					};
 				}
@@ -815,30 +805,30 @@ namespace HGIWebApi.ApiControllers
 						d.IntNoManejaBasesReteIva,
 						d.IntNoManejaBases,
 						d.IntContratoEstabilidad,
-                        d.StrDato0,
-                        d.StrDato1,
-                        d.StrDato2,
-                        d.StrDato3,
-                        d.StrDato4,
-                        d.StrDato5,
-                        d.StrDato6,
-                        d.StrDato7,
-                        d.StrContactoTecnico1,
-                        d.StrContactoTecnico2,
-                        d.StrRepLegal,
-                        d.StrContactoComercal,
-                        d.StrContactoCartera,
-                        d.StrEan,
-                        d.IntDato1,
-                        d.IntDato2,
-                        d.StrParametro1,
-                        d.StrParametro2,
-                        d.StrParametro3,
-                        d.StrParametro4,
-                        d.StrParametro5,
-                        d.StrRepresentante,
-                        d.StrProvTecnologico,
-                        d.StrOtrosDatos
+						d.StrDato0,
+						d.StrDato1,
+						d.StrDato2,
+						d.StrDato3,
+						d.StrDato4,
+						d.StrDato5,
+						d.StrDato6,
+						d.StrDato7,
+						d.StrContactoTecnico1,
+						d.StrContactoTecnico2,
+						d.StrRepLegal,
+						d.StrContactoComercal,
+						d.StrContactoCartera,
+						d.StrEan,
+						d.IntDato1,
+						d.IntDato2,
+						d.StrParametro1,
+						d.StrParametro2,
+						d.StrParametro3,
+						d.StrParametro4,
+						d.StrParametro5,
+						d.StrRepresentante,
+						d.StrProvTecnologico,
+						d.StrOtrosDatos
 
 					})
 				};
@@ -929,30 +919,30 @@ namespace HGIWebApi.ApiControllers
 					d.IntNoManejaBasesReteIva,
 					d.IntNoManejaBases,
 					d.IntContratoEstabilidad,
-                    d.StrDato0,
-                    d.StrDato1,
-                    d.StrDato2,
-                    d.StrDato3,
-                    d.StrDato4,
-                    d.StrDato5,
-                    d.StrDato6,
-                    d.StrDato7,
-                    d.StrContactoTecnico1,
-                    d.StrContactoTecnico2,
-                    d.StrRepLegal,
-                    d.StrContactoComercal,
-                    d.StrContactoCartera,
-                    d.StrEan,
-                    d.IntDato1,
-                    d.IntDato2,
-                    d.StrParametro1,
-                    d.StrParametro2,
-                    d.StrParametro3,
-                    d.StrParametro4,
-                    d.StrParametro5,
-                    d.StrRepresentante,
-                    d.StrProvTecnologico,
-                    d.StrOtrosDatos
+					d.StrDato0,
+					d.StrDato1,
+					d.StrDato2,
+					d.StrDato3,
+					d.StrDato4,
+					d.StrDato5,
+					d.StrDato6,
+					d.StrDato7,
+					d.StrContactoTecnico1,
+					d.StrContactoTecnico2,
+					d.StrRepLegal,
+					d.StrContactoComercal,
+					d.StrContactoCartera,
+					d.StrEan,
+					d.IntDato1,
+					d.IntDato2,
+					d.StrParametro1,
+					d.StrParametro2,
+					d.StrParametro3,
+					d.StrParametro4,
+					d.StrParametro5,
+					d.StrRepresentante,
+					d.StrProvTecnologico,
+					d.StrOtrosDatos
 
 				});
 
@@ -1104,30 +1094,30 @@ namespace HGIWebApi.ApiControllers
 						tercero.IntNoManejaBasesReteIva,
 						tercero.IntNoManejaBases,
 						tercero.IntContratoEstabilidad,
-                        tercero.StrDato0,
-                        tercero.StrDato1,
-                        tercero.StrDato2,
-                        tercero.StrDato3,
-                        tercero.StrDato4,
-                        tercero.StrDato5,
-                        tercero.StrDato6,
-                        tercero.StrDato7,
-                        tercero.StrContactoTecnico1,
-                        tercero.StrContactoTecnico2,
-                        tercero.StrRepLegal,
-                        tercero.StrContactoComercal,
-                        tercero.StrContactoCartera,
-                        tercero.StrEan,
-                        tercero.IntDato1,
-                        tercero.IntDato2,
-                        tercero.StrParametro1,
-                        tercero.StrParametro2,
-                        tercero.StrParametro3,
-                        tercero.StrParametro4,
-                        tercero.StrParametro5,
-                        tercero.StrRepresentante,
-                        tercero.StrProvTecnologico,
-                        tercero.StrOtrosDatos,
+						tercero.StrDato0,
+						tercero.StrDato1,
+						tercero.StrDato2,
+						tercero.StrDato3,
+						tercero.StrDato4,
+						tercero.StrDato5,
+						tercero.StrDato6,
+						tercero.StrDato7,
+						tercero.StrContactoTecnico1,
+						tercero.StrContactoTecnico2,
+						tercero.StrRepLegal,
+						tercero.StrContactoComercal,
+						tercero.StrContactoCartera,
+						tercero.StrEan,
+						tercero.IntDato1,
+						tercero.IntDato2,
+						tercero.StrParametro1,
+						tercero.StrParametro2,
+						tercero.StrParametro3,
+						tercero.StrParametro4,
+						tercero.StrParametro5,
+						tercero.StrRepresentante,
+						tercero.StrProvTecnologico,
+						tercero.StrOtrosDatos,
 						tercero.IdSeguridad,
 					}
 				};
@@ -1235,30 +1225,30 @@ namespace HGIWebApi.ApiControllers
 						tercero.IntNoManejaBasesReteIva,
 						tercero.IntNoManejaBases,
 						tercero.IntContratoEstabilidad,
-                        tercero.StrDato0,
-                        tercero.StrDato1,
-                        tercero.StrDato2,
-                        tercero.StrDato3,
-                        tercero.StrDato4,
-                        tercero.StrDato5,
-                        tercero.StrDato6,
-                        tercero.StrDato7,
-                        tercero.StrContactoTecnico1,
-                        tercero.StrContactoTecnico2,
-                        tercero.StrRepLegal,
-                        tercero.StrContactoComercal,
-                        tercero.StrContactoCartera,
-                        tercero.StrEan,
-                        tercero.IntDato1,
-                        tercero.IntDato2,
-                        tercero.StrParametro1,
-                        tercero.StrParametro2,
-                        tercero.StrParametro3,
-                        tercero.StrParametro4,
-                        tercero.StrParametro5,
-                        tercero.StrRepresentante,
-                        tercero.StrProvTecnologico,
-                        tercero.StrOtrosDatos,
+						tercero.StrDato0,
+						tercero.StrDato1,
+						tercero.StrDato2,
+						tercero.StrDato3,
+						tercero.StrDato4,
+						tercero.StrDato5,
+						tercero.StrDato6,
+						tercero.StrDato7,
+						tercero.StrContactoTecnico1,
+						tercero.StrContactoTecnico2,
+						tercero.StrRepLegal,
+						tercero.StrContactoComercal,
+						tercero.StrContactoCartera,
+						tercero.StrEan,
+						tercero.IntDato1,
+						tercero.IntDato2,
+						tercero.StrParametro1,
+						tercero.StrParametro2,
+						tercero.StrParametro3,
+						tercero.StrParametro4,
+						tercero.StrParametro5,
+						tercero.StrRepresentante,
+						tercero.StrProvTecnologico,
+						tercero.StrOtrosDatos,
 						tercero.IdSeguridad,
 					}
 				};
@@ -1267,15 +1257,15 @@ namespace HGIWebApi.ApiControllers
 			}
 			catch (Exception e)
 			{
-                if (e.InnerException != null)
-                {
-                    if (e.InnerException.InnerException.Message.Contains("Violation of PRIMARY KEY"))
-                    {
-                        return Request.CreateResponse(HttpStatusCode.InternalServerError, "Ya existe un registro con código '" + TblTercero.StrIdTercero + "'.");
-                    }
-                }
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+				if (e.InnerException != null)
+				{
+					if (e.InnerException.InnerException.Message.Contains("Violation of PRIMARY KEY"))
+					{
+						return Request.CreateResponse(HttpStatusCode.InternalServerError, "Ya existe un registro con código '" + TblTercero.StrIdTercero + "'.");
+					}
+				}
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
 
 		}
@@ -1311,106 +1301,106 @@ namespace HGIWebApi.ApiControllers
 					Edicion = auth.App_Edicion_Codigo,
 					Datos = new
 					{
-                        Identificacion = string.Format("{0} {1}", tercero.StrTipoId, tercero.StrIdTercero),
-                        tercero.StrIdTercero,
-                        tercero.StrTipoId,
-                        tercero.IntTipoPersona,
-                        tercero.IntDv,
-                        tercero.StrApellido1,
-                        tercero.StrApellido2,
-                        tercero.StrNombre,
-                        tercero.StrNombre1,
-                        tercero.StrNombre2,
-                        tercero.StrNombreComercial,
-                        tercero.StrDireccion,
-                        tercero.StrMail,
-                        tercero.StrMailFE,
-                        tercero.StrCiudad,
-                        tercero.StrLineaNegocio,
-                        tercero.DatFechaIngreso,
-                        tercero.StrTelefono,
-                        tercero.StrWeb,
-                        tercero.DatFechaAct,
-                        tercero.StrCelular,
-                        tercero.StrFax,
-                        tercero.StrCodPostal,
-                        tercero.IntTEstado,
-                        tercero.IntRegimen,
-                        tercero.IntResp05,
-                        tercero.IntResp07,
-                        tercero.IntResp09,
-                        tercero.IntResp35,
-                        tercero.IntAutoRetenedor,
-                        tercero.IntGranContribuyente,
-                        tercero.StrActividadEco,
-                        tercero.IntTipoTercero,
-                        tercero.StrSector,
-                        tercero.StrSucursal,
-                        tercero.StrBarrio,
-                        tercero.StrVendedor,
-                        tercero.StrCuenta,
-                        tercero.IntTipoCuenta,
-                        tercero.StrEntidad,
-                        tercero.StrCiudadBanco,
-                        tercero.StrCodigoBanco,
-                        tercero.IntDescuento,
-                        tercero.StrCausaRetiro,
-                        tercero.IntPorGenDocAux,
-                        tercero.StrDireccion2,
-                        tercero.DatFechaRetiro,
-                        //tercero.IntMarcado,
-                        //tercero.IntActualizaNombre,
-                        ////Nombre_ciudad = d.TblCiudades.StrDescripcion,
-                        //tercero.IntSms,
-                        //tercero.IntMail,
-                        //tercero.IntTelefono,
-                        //tercero.IntDireccion,
-                        //tercero.IntRegimenFiscal,
-                        tercero.IntRetenedorIca,
-                        tercero.IntNoManejaBasesReteIva,
-                        tercero.IntNoManejaBases,
-                        tercero.IntContratoEstabilidad,
-                        tercero.StrDato0,
-                        tercero.StrDato1,
-                        tercero.StrDato2,
-                        tercero.StrDato3,
-                        tercero.StrDato4,
-                        tercero.StrDato5,
-                        tercero.StrDato6,
-                        tercero.StrDato7,
-                        tercero.StrContactoTecnico1,
-                        tercero.StrContactoTecnico2,
-                        tercero.StrRepLegal,
-                        tercero.StrContactoComercal,
-                        tercero.StrContactoCartera,
-                        tercero.StrEan,
-                        tercero.IntDato1,
-                        tercero.IntDato2,
-                        tercero.StrParametro1,
-                        tercero.StrParametro2,
-                        tercero.StrParametro3,
-                        tercero.StrParametro4,
-                        tercero.StrParametro5,
-                        tercero.StrRepresentante,
-                        tercero.StrProvTecnologico,
-                        tercero.StrOtrosDatos,
-                        tercero.IdSeguridad,
-                    }
+						Identificacion = string.Format("{0} {1}", tercero.StrTipoId, tercero.StrIdTercero),
+						tercero.StrIdTercero,
+						tercero.StrTipoId,
+						tercero.IntTipoPersona,
+						tercero.IntDv,
+						tercero.StrApellido1,
+						tercero.StrApellido2,
+						tercero.StrNombre,
+						tercero.StrNombre1,
+						tercero.StrNombre2,
+						tercero.StrNombreComercial,
+						tercero.StrDireccion,
+						tercero.StrMail,
+						tercero.StrMailFE,
+						tercero.StrCiudad,
+						tercero.StrLineaNegocio,
+						tercero.DatFechaIngreso,
+						tercero.StrTelefono,
+						tercero.StrWeb,
+						tercero.DatFechaAct,
+						tercero.StrCelular,
+						tercero.StrFax,
+						tercero.StrCodPostal,
+						tercero.IntTEstado,
+						tercero.IntRegimen,
+						tercero.IntResp05,
+						tercero.IntResp07,
+						tercero.IntResp09,
+						tercero.IntResp35,
+						tercero.IntAutoRetenedor,
+						tercero.IntGranContribuyente,
+						tercero.StrActividadEco,
+						tercero.IntTipoTercero,
+						tercero.StrSector,
+						tercero.StrSucursal,
+						tercero.StrBarrio,
+						tercero.StrVendedor,
+						tercero.StrCuenta,
+						tercero.IntTipoCuenta,
+						tercero.StrEntidad,
+						tercero.StrCiudadBanco,
+						tercero.StrCodigoBanco,
+						tercero.IntDescuento,
+						tercero.StrCausaRetiro,
+						tercero.IntPorGenDocAux,
+						tercero.StrDireccion2,
+						tercero.DatFechaRetiro,
+						//tercero.IntMarcado,
+						//tercero.IntActualizaNombre,
+						////Nombre_ciudad = d.TblCiudades.StrDescripcion,
+						//tercero.IntSms,
+						//tercero.IntMail,
+						//tercero.IntTelefono,
+						//tercero.IntDireccion,
+						//tercero.IntRegimenFiscal,
+						tercero.IntRetenedorIca,
+						tercero.IntNoManejaBasesReteIva,
+						tercero.IntNoManejaBases,
+						tercero.IntContratoEstabilidad,
+						tercero.StrDato0,
+						tercero.StrDato1,
+						tercero.StrDato2,
+						tercero.StrDato3,
+						tercero.StrDato4,
+						tercero.StrDato5,
+						tercero.StrDato6,
+						tercero.StrDato7,
+						tercero.StrContactoTecnico1,
+						tercero.StrContactoTecnico2,
+						tercero.StrRepLegal,
+						tercero.StrContactoComercal,
+						tercero.StrContactoCartera,
+						tercero.StrEan,
+						tercero.IntDato1,
+						tercero.IntDato2,
+						tercero.StrParametro1,
+						tercero.StrParametro2,
+						tercero.StrParametro3,
+						tercero.StrParametro4,
+						tercero.StrParametro5,
+						tercero.StrRepresentante,
+						tercero.StrProvTecnologico,
+						tercero.StrOtrosDatos,
+						tercero.IdSeguridad,
+					}
 				};
 
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
 			}
 			catch (Exception e)
 			{
-                if (e.InnerException != null)
-                {
-                    if (e.InnerException.InnerException.Message.Contains("The DELETE statement conflicted with the REFERENCE"))
-                    {
-                        return Request.CreateResponse(HttpStatusCode.InternalServerError, "No se puede eliminar el tercero porque ya se encuentra asociado");
-                    }
-                }
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+				if (e.InnerException != null)
+				{
+					if (e.InnerException.InnerException.Message.Contains("The DELETE statement conflicted with the REFERENCE"))
+					{
+						return Request.CreateResponse(HttpStatusCode.InternalServerError, "No se puede eliminar el tercero porque ya se encuentra asociado");
+					}
+				}
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
 
 		}
@@ -1540,30 +1530,30 @@ namespace HGIWebApi.ApiControllers
 						d.IntNoManejaBasesReteIva,
 						d.IntNoManejaBases,
 						d.IntContratoEstabilidad,
-                        d.StrDato0,
-                        d.StrDato1,
-                        d.StrDato2,
-                        d.StrDato3,
-                        d.StrDato4,
-                        d.StrDato5,
-                        d.StrDato6,
-                        d.StrDato7,
-                        d.StrContactoTecnico1,
-                        d.StrContactoTecnico2,
-                        d.StrRepLegal,
-                        d.StrContactoComercal,
-                        d.StrContactoCartera,
-                        d.StrEan,
-                        d.IntDato1,
-                        d.IntDato2,
-                        d.StrParametro1,
-                        d.StrParametro2,
-                        d.StrParametro3,
-                        d.StrParametro4,
-                        d.StrParametro5,
-                        d.StrRepresentante,
-                        d.StrProvTecnologico,
-                        d.StrOtrosDatos,
+						d.StrDato0,
+						d.StrDato1,
+						d.StrDato2,
+						d.StrDato3,
+						d.StrDato4,
+						d.StrDato5,
+						d.StrDato6,
+						d.StrDato7,
+						d.StrContactoTecnico1,
+						d.StrContactoTecnico2,
+						d.StrRepLegal,
+						d.StrContactoComercal,
+						d.StrContactoCartera,
+						d.StrEan,
+						d.IntDato1,
+						d.IntDato2,
+						d.StrParametro1,
+						d.StrParametro2,
+						d.StrParametro3,
+						d.StrParametro4,
+						d.StrParametro5,
+						d.StrRepresentante,
+						d.StrProvTecnologico,
+						d.StrOtrosDatos,
 						d.IdSeguridad,
 
 					})
