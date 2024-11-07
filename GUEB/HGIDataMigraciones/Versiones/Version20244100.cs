@@ -1114,7 +1114,20 @@ namespace HGIDataMigraciones
 
 				/*Se habilitan todos los trigger de la tabla*/
 				ALTER TABLE TblMMConceptosFormato ENABLE TRIGGER ALL
-				";
+
+
+				/*Se eliminan permisos de Causaciones Happgi - ERP WEB*/
+				ALTER TABLE TblOpcXPerfil DISABLE TRIGGER ALL
+				DELETE FROM TblOpcXPerfil WHERE Opcion LIKE '2310213'
+				ALTER TABLE TblOpcXPerfil ENABLE TRIGGER ALL
+
+				ALTER TABLE TblOpcXUsuario DISABLE TRIGGER ALL
+				DELETE FROM TblOpcXUsuario WHERE Opcion LIKE '2310213'
+				ALTER TABLE TblOpcXUsuario ENABLE TRIGGER ALL
+
+				ALTER TABLE Tblopciones DISABLE TRIGGER ALL
+				DELETE FROM Tblopciones WHERE IdOpcion LIKE '2310213'
+				ALTER TABLE Tblopciones ENABLE TRIGGER ALL";
 
 			if (auth.app_edicion_codigo > 1)
 			{
