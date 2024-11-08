@@ -1,95 +1,86 @@
 ﻿
 <div class="card" ng-app="app" ng-controller="ComprobantesGestionController" id="ComprobantesGestionController">
-	<!-- Formulario de Gestión Maestro de Comprobantes -->
-	<form id="frmComprobanteGestion">
-		<!-- Header -->
+    <!-- Formulario de Gestión Maestro de Comprobantes -->
+    <form id="frmComprobanteGestion">
+        <!-- Header -->
         <div class="card-header">
-			<div class="row">
-				<div class="col-md-5">
-					<div class="dx-field">
-                        <div class="dx-field-label">Código</div>
-                        <div class="dx-field-value">
-                            <div id="txtMaestroComprobante_Codigo"></div>
-                        </div>
-                    </div>
-
+            <div class="row">
+                <div class="col-md-4">
                     <div class="dx-field">
-                        <div class="dx-field-label">Descripción</div>
-                        <div class="dx-field-value">
-                            <div id="txtMaestroComprobante_Descripcion"></div>
-                        </div>
+                        <div class="editor_personalizado" id="txtMaestroComprobante_Codigo"></div>
                     </div>
-
+                </div>
+                <div class="col-md-4">
                     <div class="dx-field">
-                        <div class="dx-field-label">Maneja consecutivo</div>
-                        <div class="dx-field-value">
-                            <div id="txtMaestroComprobante_ControlConsecutivo"></div>
-                        </div>
+                        <div class="editor_personalizado" id="txtMaestroComprobante_Descripcion"></div>
                     </div>
-
+                </div>
+                <div class="col-md-4">
                     <div class="dx-field">
-                        <div class="dx-field-label">Transacción</div>
-                        <div class="dx-field-value">
-                            <div data-hgi-combo="Documento_Transaccion"></div>
-                        </div>
+                        <div id="txtMaestroComprobante_ControlConsecutivo" style="margin-bottom: 15px; margin-top: 7px"></div>
                     </div>
-				</div>
-			</div>
-		</div>
+                </div>
+            </div>
+            <hr style="margin-top: 0px"/>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="dx-field">
+                        <div class="editor_personalizado" id="txtMaestroComprobante_Transaccion"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
         <!--/ Header -->
-
-		<hr />
-
         <!-- Body -->
-		<div class="card-body">
-			<div class="row">
-				<div class="col-md-12">
-					<!--Panel Encabezado del documento-->
-					<div class="menu dropdown-content wmin-xl- show">
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-12">
+                    <!--Panel Encabezado del documento-->
+                    <div class="menu dropdown-content wmin-xl- show">
 
-						<ul class="nav nav-tabs ">
-							<li class="nav-item"><a href="!#tabs_Comprobante_content_Encabezado" id="tabs_documento_Encabezado" class="nav-link border-left-0 active" data-toggle="tab"><i class="icon-compose mr-2"></i> Encabezado</a></li>
-							<li class="nav-item"><a href="!#tabs_Comprobante_content_Detalle" id="tabs_documento_Detalle" class="nav-link border-right-0" data-toggle="tab"><i class="icon-files-empty mr-2"></i> Detalle</a></li>
-						</ul>
+                        <ul class="nav nav-tabs ">
+                            <li class="nav-item"><a href="!#tabs_Comprobante_content_Encabezado" id="tabs_documento_Encabezado" class="nav-link border-left-0 active" data-toggle="tab"><i class="icon-compose mr-2"></i> Encabezado</a></li>
+                            <li class="nav-item"><a href="!#tabs_Comprobante_content_Detalle" id="tabs_documento_Detalle" class="nav-link border-right-0" data-toggle="tab"><i class="icon-files-empty mr-2"></i> Detalle</a></li>
+                        </ul>
 
-						<div class="tab-content">
+                        <div class="tab-content">
 
-							<!--Encabezado-->
-							<div class="tab-pane p-0 active" id="tabs_Comprobante_content_Encabezado">
+                            <!--Encabezado-->
+                            <div class="tab-pane p-0 active" id="tabs_Comprobante_content_Encabezado">
 
-								<div id="gridParametrosComprobantesEncabezado"></div>
+                                <div id="gridParametrosComprobantesEncabezado"></div>
 
-							</div>
+                            </div>
 
-							<!--Detalle-->
-							<div class="tab-pane p-0" id="tabs_Comprobante_content_Detalle">
+                            <!--Detalle-->
+                            <div class="tab-pane p-0" id="tabs_Comprobante_content_Detalle">
 
-								<div id="gridParametrosComprobantesDetalle"></div>
-							</div>
-						</div>
-					</div>
-
-
-
-				</div>
+                                <div id="gridParametrosComprobantesDetalle"></div>
+                            </div>
+                        </div>
+                    </div>
 
 
 
-			</div>
+                </div>
 
-			<div id="summary_Comprobante"></div>
-			
+
+
+            </div>
+
+            <div id="summary_Comprobante"></div>
+
             <!--Panel de botones-->
-			<div class="dx-field">
-				<div class="col-md-12 text-right" style="z-index: 9; margin-top:20px;">
-					<div id="BtnCancelarComprobante"></div>
-					<div id="BtnGuardarComprobante"></div>
-				</div>
-			</div>
-			<!--/Panel de botones-->
+            <div class="dx-field">
+                <div class="col-md-12 text-right" style="z-index: 9; margin-top:20px;">
+                    <div id="BtnCancelarComprobante"></div>
+                    <div id="BtnGuardarComprobante"></div>
+                </div>
+            </div>
+            <!--/Panel de botones-->
 
-		</div>
+        </div>
         <!--/ Body -->
-	</form>
+    </form>
     <!--/ Formulario de Gestión Maestro de Comprobantes -->
 </div>
