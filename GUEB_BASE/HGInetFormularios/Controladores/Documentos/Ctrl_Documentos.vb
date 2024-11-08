@@ -297,17 +297,21 @@ Public Class Ctrl_Documentos
 	Public ProcesoConvertirFE As Boolean = False
 	Public EmpresaG = New ConexionDatosHGInet.TblEmpresas
 
-	Public Sub New(ByVal form As FrmDocumentos)
+	Public Sub New(ByVal form As FrmDocumentos, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing)
 		Forma = form
-		CmdDet = New Cl_EjecutarSQL()
-		CmdCuotas = New Cl_EjecutarSQL()
+		CmdDet = New Cl_EjecutarSQL(obj_variables_globales)
+		CmdCuotas = New Cl_EjecutarSQL(obj_variables_globales)
 
 		Forma.LblDato1A.Text = ""
 		Forma.LblDato2A.Text = ""
 		Forma.LblDato3a.Text = ""
 		Forma.LblDato4a.Text = ""
 
-		Dim Empresa As DataTable = Cl_FuncionesBD.GetTabla("TblEmpresas", Cl_VariablesGlobales.EmpresaActual)
+		Dim EmpresaActual As Integer = Cl_VariablesGlobales.EmpresaActual
+		If Not IsNothing(obj_variables_globales) Then
+			EmpresaActual = obj_variables_globales.EmpresaActual
+		End If
+		Dim Empresa As DataTable = Cl_FuncionesBD.GetTabla("TblEmpresas", EmpresaActual, 0, obj_variables_globales)
 
 		EmpresaG = Empresa.DataTableToList(Of TblEmpresas)().FirstOrDefault()
 

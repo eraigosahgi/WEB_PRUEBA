@@ -97,8 +97,10 @@ Public Class Cl_FuncionesHardware
     End Sub
 
     Public Sub New(Puerto As Cl_VariablesGlobales.PuertoSerial)
-        '  Pserie = New System.IO.Ports.SerialPort("COM3", 9600, Parity.Odd, 7, StopBits.One)
-        Pserie = New System.IO.Ports.SerialPort(Puerto.Puerto, Puerto.Bs, Puerto.Paridad, Puerto.BDatos, Puerto.BParada)
-    End Sub
+		'  Pserie = New System.IO.Ports.SerialPort("COM3", 9600, Parity.Odd, 7, StopBits.One)
+		If Puerto.Puerto IsNot Nothing Then
+			Pserie = New System.IO.Ports.SerialPort(Puerto.Puerto, Puerto.Bs, Puerto.Paridad, Puerto.BDatos, Puerto.BParada)
+		End If
+	End Sub
 End Class
 

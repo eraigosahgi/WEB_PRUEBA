@@ -64,10 +64,10 @@ Public Class FrmDocumentos
 		CtrlForma = New Ctrl_Documentos(Me)
 
 	End Sub
-	Public Sub New(ByVal PTransaccion As String, ByVal PDocumento As Long)
+	Public Sub New(ByVal PTransaccion As String, ByVal PDocumento As Long, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing)
 		Me.Text = "Documentos"
 		InitializeComponent()
-		CtrlForma = New Ctrl_Documentos(Me)
+		CtrlForma = New Ctrl_Documentos(Me, obj_variables_globales)
 		DocumentoG.IntDocumento = PDocumento
 		DocumentoG.IntTransaccion = PTransaccion
 

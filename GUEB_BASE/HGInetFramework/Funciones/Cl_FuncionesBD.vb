@@ -10657,7 +10657,7 @@ Public Class Cl_FuncionesBD
 
 			End If
 		Catch ex As Exception
-			Throw New ApplicationException(ex.Message, ex.InnerException)
+			ReemplazarVista = False
 		End Try
 
 	End Function
