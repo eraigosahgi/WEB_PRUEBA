@@ -409,24 +409,33 @@ app.controller('DocumentosPagoConsultaController', function DocumentosPagoConsul
 				        } catch (e) { }
 
 
-				        $("<div>")
-							.append(
-								$("<a style=' display: inline-block;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
-								    elementAttr: { title: "Editar" },
-								    onClick: function () {
-								        $rootScope.ConsultarDocumentoPago(options.data.IntRecibo, options.data.StrTransaccion);
-								        DocumenetosPagoIrAGestion();
-								    }
-								}).removeClass("dx-button dx-button-normal dx-widget")
-						)
-						.append(
-								$("<a style=' display: inline-block; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
-								    elementAttr: { title: "Eliminar" },
-								    onClick: function () {
-								        LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarDocumentoPago, options.data.IdSeguridad);
-								    }
-								}).removeClass("dx-button dx-button-normal dx-widget")
-						).removeClass("dx-button dx-button-normal dx-widget")
+				        $("<div style='display: flex; justify-content: space-around; flex-wrap: nowrap;'>")
+                        .append(
+                            $("<a style='scale: 1.2; text-decoration: none; display:inline-block' title='Ver' class='dx-link dx-link-edit dx-icon-info dx-ver-gestion'></a>&nbsp;&nbsp; ").dxButton({
+                                elementAttr: { title: "Ver" },
+                                onClick: function () {
+                                    $rootScope.ConsultarDocumentoPago(options.data.IntRecibo, options.data.StrTransaccion);
+                                    DocumenetosPagoIrAGestion();
+                                }
+                            }).removeClass("dx-button dx-button-normal dx-widget")
+                        )
+						//.append(
+						//	$("<a style=' display: inline-block;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+						//		elementAttr: { title: "Editar" },
+						//		onClick: function () {
+						//		    $rootScope.ConsultarDocumentoPago(options.data.IntRecibo, options.data.StrTransaccion);
+						//		    DocumenetosPagoIrAGestion();
+						//		}
+						//	}).removeClass("dx-button dx-button-normal dx-widget")
+						//)
+						//.append(
+						//		$("<a style=' display: inline-block; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
+						//		    elementAttr: { title: "Eliminar" },
+						//		    onClick: function () {
+						//		        LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarDocumentoPago, options.data.IdSeguridad);
+						//		    }
+						//		}).removeClass("dx-button dx-button-normal dx-widget")
+						//).removeClass("dx-button dx-button-normal dx-widget")
 
 							.append($(""))
 							.appendTo(container);

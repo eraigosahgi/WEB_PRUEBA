@@ -555,22 +555,32 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 
 				        $("<div style='display: flex; justify-content: space-around; flex-wrap: nowrap;'>")
                         .append(
-								$("<a style='scale: 1.2; display: inline-block; text-decoration: none; margin-right:10px; visibility:" + EditarDoc + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
-								    elementAttr: { title: "Editar" },
-								    onClick: function () {
-								        sessionStorage.setItem("DocEdit", options.data.IdSeguridad);
-								        $rootScope.EditarDocumento();
-								    }
-								}).removeClass("dx-button dx-button-normal dx-widget")
-						)
-						.append(
-								$("<a style='scale: 1.2; display: inline-block; text-decoration: none; visibility:" + EliminarDoc + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
-								    elementAttr: { title: "Eliminar" },
-								    onClick: function () {
-								        LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', EliminarDocumento, options.data.IdSeguridad);
-								    }
-								}).removeClass("dx-button dx-button-normal dx-widget")
-						).append(
+                            $("<a style='scale: 1.2; text-decoration: none; display:inline-block' title='Ver' class='dx-link dx-link-edit dx-icon-info dx-ver-gestion'></a>&nbsp;&nbsp; ").dxButton({
+                                elementAttr: { title: "Ver" },
+                                onClick: function () {
+								    sessionStorage.setItem("DocEdit", options.data.IdSeguridad);
+								    $rootScope.EditarDocumento();
+                                }
+                            }).removeClass("dx-button dx-button-normal dx-widget")
+                        )
+                        //.append(
+						//	$("<a style='scale: 1.2; display: inline-block; text-decoration: none; margin-right:10px; visibility:" + EditarDoc + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+						//		elementAttr: { title: "Editar" },
+						//		onClick: function () {
+						//		    sessionStorage.setItem("DocEdit", options.data.IdSeguridad);
+						//		    $rootScope.EditarDocumento();
+						//		}
+						//	}).removeClass("dx-button dx-button-normal dx-widget")
+						//)
+						//.append(
+						//	$("<a style='scale: 1.2; display: inline-block; text-decoration: none; visibility:" + EliminarDoc + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
+						//		elementAttr: { title: "Eliminar" },
+						//		onClick: function () {
+						//		    LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', EliminarDocumento, options.data.IdSeguridad);
+						//		}
+						//	}).removeClass("dx-button dx-button-normal dx-widget")
+						//)
+                        .append(
 								$(linkPDF).dxButton({
 								    elementAttr: { title: "Vista Previa" },
 								    onClick: function () {
@@ -4024,7 +4034,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                                     const endPosition = inputElement.selectionEnd;
 
                                     var indice = options.row.rowIndex + 1;
-                                    
+
                                     detalle = options.data;
                                     detalle.DatFecha1 = data.component.option("value");
                                     options.value = data.component.option("value");
@@ -9222,10 +9232,8 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
         DocumentosIrAGestion();
 
         var id_doc_edit = sessionStorage.getItem("DocEdit");
-
         if (id_doc_edit != undefined && id_doc_edit != '') {
             SrvDocumentos.ObtenerPorIdSeguridad(id_doc_edit).then(function (doc) {
-
                 CargarConfiguracionTransaccion(doc).then(function (documento) {
                     //Edición del formulario desde la lista de documentos
                     if (documento != "" && documento != undefined) {
@@ -9241,14 +9249,18 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                         $rootScope.ConsultarLotes("");
                         $rootScope.ConsultarTallas("", "");
                         $rootScope.ConsultarColores("", "", "");
-
+                        
 
                         $("#txtDocumento").val(documento.IntDocumento);
                         try {
-                            ConsultarDetalleProductos(documento);
+                            setTimeout(function () {
+                                ConsultarDetalleProductos(documento);
+                            }, 500);
                         } catch (e) { }
                         try {
-                            LlenarEncabezado_Documento(documento);
+                            setTimeout(function () {
+                                LlenarEncabezado_Documento(documento);
+                            }, 500);
                         } catch (e) { }
                     }
                     try {
@@ -9257,7 +9269,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
                     setTimeout(function () {
                         $('input[accesskey="codigo_producto"]:last').focus();
-                    }, 500);
+                    }, 1000);
 
                     //Configura los indices de los campos
                     ConfigurarIndexDocumento();
