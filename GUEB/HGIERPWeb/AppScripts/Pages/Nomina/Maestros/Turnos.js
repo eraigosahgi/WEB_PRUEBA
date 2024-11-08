@@ -331,7 +331,12 @@ app.controller('GestionTurnosController', function GestionTurnosController($scop
         valueExpr: "ID",
         tabIndex: 25301172,
         onValueChanged: function (data) {
-            Datos_Turnos_IntHoraI = data.value;
+            if (data.value == false) {
+                Datos_Turnos_IntHoraI = "00:00";
+            } else {
+                Datos_Turnos_IntHoraI = data.value;
+            }
+
         }
     //}).dxValidator({
     //    validationGroup: ValidarGestionTurnos,
@@ -351,7 +356,11 @@ app.controller('GestionTurnosController', function GestionTurnosController($scop
         valueExpr: "ID",
         tabIndex: 25301173,
         onValueChanged: function (data) {
-            Datos_Turnos_IntHoraF = data.value;
+            if (data.value == false) {
+                Datos_Turnos_IntHoraF = "00:00";
+            } else {
+                Datos_Turnos_IntHoraF = data.value;
+            }
         }
     //})
     //.dxValidator({
