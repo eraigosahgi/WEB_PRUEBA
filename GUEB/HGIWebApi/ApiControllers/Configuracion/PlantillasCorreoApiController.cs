@@ -120,8 +120,15 @@ namespace HGIWebApi.ApiControllers.Configuracion
 			}
 			catch (Exception e)
 			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+                if (e.InnerException != null)
+                {
+                    if (e.InnerException.InnerException.Message.Contains("PRIMARY KEY"))
+                    {
+                        return Request.CreateResponse(HttpStatusCode.InternalServerError, "Ya existe un registro para esta plantilla.");
+                    }
+                }
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
 		}
 		#endregion
@@ -162,8 +169,17 @@ namespace HGIWebApi.ApiControllers.Configuracion
 			}
 			catch (Exception e)
 			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+
+                if (e.Message != null)
+                {
+                    if (e.Message.Contains("is part of the object's key"))
+                    {
+                        return Request.CreateResponse(HttpStatusCode.InternalServerError, "No es posible actualizar el tipo de plantilla");
+                    }
+                }
+
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
 		}
 		#endregion

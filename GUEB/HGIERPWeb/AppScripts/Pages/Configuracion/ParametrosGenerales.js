@@ -7840,7 +7840,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                         StrTitulo: e.data.StrTitulo,
                         StrMensaje: e.data.StrMensaje,
                     }];
-                });
+                }).catch(Maestro_PlantillasCorreo_Obtener(false));
             },
             //Actualizar
             onRowUpdating: function (e) {
@@ -7858,7 +7858,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                         StrTitulo: e.newData.StrTitulo,
                         StrMensaje: e.newData.StrMensaje,
                     }
-                });
+                }).catch(Maestro_PlantillasCorreo_Obtener(false));
             },
             //Eliminar
             onRowRemoved: function (e) {
