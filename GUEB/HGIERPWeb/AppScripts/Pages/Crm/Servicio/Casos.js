@@ -1701,9 +1701,9 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                             //    showInColumnChooser: false,
                             //},
                             {
-                                caption: 'Prioridad',
+                                caption: 'Pr',
                                 dataField: 'IntPrioridad',
-                                width: 100,
+                                width: 60,
                                 alignment: 'center',
                                 cellTemplate: function (container, options) {
 
@@ -1735,6 +1735,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                             },
                             {
                                 caption: 'Caso',
+                                width: 140,
                                 dataField: 'IntIdEvento',
                                 dataType: 'number',
                                 alignment: 'center',
@@ -1798,6 +1799,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                                 caption: 'Nivel',
                                 dataField: 'IntNivel',
                                 alignment: 'center',
+                                width: 100,
                                 lookup: {
                                     dataSource: DevExpress.data.AspNet.createStore({
                                         key: 'IntIdNivel',
@@ -1889,6 +1891,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                                 dataType: 'datetime',
                                 format: "yyyy-MM-dd hh:mm a",
                                 alignment: 'center',
+                                width: 140,
                             },
                             {
                                 caption: 'Tiempo transcurrido',
@@ -1924,6 +1927,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                                 dataType: 'datetime',
                                 format: "yyyy-MM-dd hh:mm a",
                                 alignment: 'center',
+                                width: 140,
                             },
                             {
                                 caption: 'Última actualización',
@@ -2004,7 +2008,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                             {
                                 caption: 'Síntoma',
                                 dataField: 'StrDescripcion',
-                                width: 250,
+                                width: 240,
                             },
                             //{
                             //    caption: 'StrDiagnostico',
@@ -3527,12 +3531,14 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
                     dataField: 'DatFecha',
                     dataType: 'datetime',
                     format: "yyyy-MM-dd hh:mm a",
+                    width: 140
                 },
                 {
                     caption: 'Fecha F',
                     dataField: 'DatFechaF',
                     dataType: 'datetime',
                     format: "yyyy-MM-dd hh:mm a",
+                    width: 140
                 },
                 {
                     caption: 'Usuario',
