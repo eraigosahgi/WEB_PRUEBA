@@ -28603,6 +28603,7 @@ Public Class Cl_FuncionesBD
 					StrTipoDoc = "48"
 				End If
 			Case Else
+				StrTipoDoc = "13"
 
 		End Select
 		Return StrTipoDoc

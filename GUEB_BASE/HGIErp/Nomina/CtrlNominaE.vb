@@ -174,12 +174,12 @@ Public Class CtrlNominaE
 		Try
 
 			StrSql = Ctrl_FrmEnvionomina.SqlDatos(True, False, obj_variables_globales)
-			Dim cmd As New Cl_EjecutarSQL
+			Dim cmd As New Cl_EjecutarSQL(obj_variables_globales)
 			'Validacion Happgi			
-			If Not IsNothing(obj_variables_globales) Then
-				cmd.CerrarConexionSQL()
-				cmd = New Cl_EjecutarSQL(obj_variables_globales)
-			End If
+			'If Not IsNothing(obj_variables_globales) Then
+			'	cmd.CerrarConexionSQL()
+			'	cmd = New Cl_EjecutarSQL(obj_variables_globales)
+			'End If
 
 			dt = cmd.SelectSql(StrSql, obj_variables_globales)
 
@@ -211,7 +211,7 @@ Public Class CtrlNominaE
 
 		Try
 			Cl_VariablesGlobales.StrUrlProvFacturaE = Cl_Funciones.ObtenerUrlPS(2, Ambiente, obj_variables_globales)
-
+			obj_variables_globales.StrUrlProvFacturaE = Cl_VariablesGlobales.StrUrlProvFacturaE
 			Ctrl_FrmEnvioNomina.EnviarNominaE(DtNominaE, tipo_doc, IdSetDian, obj_variables_globales)
 
 

@@ -320,9 +320,9 @@ Public Class Ctrl_FrmEnvioNomina
 			End If
 			Empleador = ObternerDatosTblTerceros(Cl_FuncionesBD.GetEmpresaCampoString("StrNit", obj_variables_globales), obj_variables_globales)
 
-			Cl_VariablesGlobales.BarraProgresoMensaje1 = "... Enviando Documentos a la Plataforma de Factura Electrónica ... "
+			'Cl_VariablesGlobales.BarraProgresoMensaje1 = "... Enviando Documentos a la Plataforma de Factura Electrónica ... "
+			'Cl_Funciones.IniciarBarrarProgreso(Cl_VariablesGlobales.BarraProgresoMensaje1, True, False)
 
-			Cl_Funciones.IniciarBarrarProgreso(Cl_VariablesGlobales.BarraProgresoMensaje1, True, False)
 			Try
 				logo = Convert.ToBase64String(Cl_FuncionesBD.Imagen_Bytes(LogoEmpresa))
 			Catch ex As Exception
@@ -483,7 +483,7 @@ Public Class Ctrl_FrmEnvioNomina
 								End If
 								RespuestaDocumento = HGInetFeAPI.Ctl_Nomina.Enviar(StrUrlProvFacturaE, Cl_FuncionesBD.GetEmpresaCampoString("StrSerialFacturaE", obj_variables_globales), Cl_FuncionesBD.GetEmpresaCampoString("StrNit", obj_variables_globales), ListaNominaE)
 								ObjetorespuestaDoc = RespuestaDocumento
-								ActualizarNominaDian(ObjetorespuestaDoc, tipo_doc)
+								ActualizarNominaDian(ObjetorespuestaDoc, tipo_doc, obj_variables_globales)
 								If Crearlog Then
 									RegistroLog.EscribirLog(New Exception("Termina proceso de envio"), MensajeCategoria.Conexion, MensajeTipo.Exito, MensajeAccion.creacion)
 								End If
@@ -785,8 +785,9 @@ Public Class Ctrl_FrmEnvioNomina
 				RegistroLog.EscribirLog(New Exception("error en proceso de envio. Proceso Envio " & ex.Message), MensajeCategoria.Conexion, MensajeTipo.Error, MensajeAccion.creacion)
 			End If
 
-			Cl_FuncionesForms.MensajeCritico(ex.Message)
-			Return False
+			'Cl_FuncionesForms.MensajeCritico(ex.Message)
+			'Return False
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 	End Function
 
@@ -862,7 +863,8 @@ Public Class Ctrl_FrmEnvioNomina
 			TerceroG = TTercero.DataTableToList(Of TblTerceros)().FirstOrDefault()
 			Return TerceroG
 		Else
-			Cl_FuncionesForms.MensajeCriticoOk("El tercero " & PTercero & " No se encuentra creado en el sistema")
+			'Cl_FuncionesForms.MensajeCriticoOk("El tercero " & PTercero & " No se encuentra creado en el sistema")
+			Throw New ApplicationException("El tercero " & PTercero & " No se encuentra creado en el sistema")
 			Return TerceroG
 		End If
 	End Function
@@ -893,16 +895,18 @@ Public Class Ctrl_FrmEnvioNomina
 			If (TerceroG.StrTipoId = "CC" Or TerceroG.StrTipoId = "NI") Then
 				'valida que la identificacion no contenga caracteres especiales
 				If (LibreriaGlobalHGInet.Formato.Texto.ValidarExpresion(7, TerceroG.StrIdTercero) = False) Then
-					Cl_FuncionesForms.MensajeCritico(String.Format("La identificación {0} no esta bien formado", TerceroG.StrIdTercero))
-					Tercero.Identificacion = String.Empty
-					Return Tercero
+					'Cl_FuncionesForms.MensajeCritico(String.Format("La identificación {0} no esta bien formado", TerceroG.StrIdTercero))
+					'Tercero.Identificacion = String.Empty
+					'Return Tercero
+					Throw New ApplicationException(String.Format("La identificación {0} no esta bien formado", TerceroG.StrIdTercero))
 				End If
 
 				'valida que no contenga 0 al inicio
 				If (LibreriaGlobalHGInet.Formato.Texto.ValidarExpresion(6, TerceroG.StrIdTercero) = False) Then
-					Cl_FuncionesForms.MensajeCritico(String.Format("La identificacion {0} no esta bien formado", TerceroG.StrIdTercero))
-					Tercero.Identificacion = String.Empty
-					Return Tercero
+					'Cl_FuncionesForms.MensajeCritico(String.Format("La identificacion {0} no esta bien formado", TerceroG.StrIdTercero))
+					'Tercero.Identificacion = String.Empty
+					'Return Tercero
+					Throw New ApplicationException(String.Format("La identificacion {0} no esta bien formado", TerceroG.StrIdTercero))
 				End If
 
 				If (TerceroG.StrTipoId <> "PA") Then
@@ -1114,8 +1118,8 @@ Public Class Ctrl_FrmEnvioNomina
 			'convierte el DataTable al objeto
 			contratoG = contrato.DataTableToList(Of TblEmpleadosContratos)().FirstOrDefault()
 		Else
-			Cl_FuncionesForms.MensajeCriticoOk("El empleado " & empleadobd.StrIdEmpleado & " No tiene un contrato creado en el sistema")
-			Throw New ApplicationException("")
+			'Cl_FuncionesForms.MensajeCriticoOk("El empleado " & empleadobd.StrIdEmpleado & " No tiene un contrato creado en el sistema")
+			Throw New ApplicationException("El empleado " & empleadobd.StrIdEmpleado & " No tiene un contrato creado en el sistema")
 		End If
 
 		Periodo.FechaIngreso = contratoG.datFecIngreso
@@ -1135,7 +1139,7 @@ Public Class Ctrl_FrmEnvioNomina
 	Public Shared Function ObternerDatosConceptosDevengados(ByVal empleadobd As TblEmpleados, ByVal TipoDoc As Integer, ByVal contratoG As Integer, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing) As Object
 
 		Dim dt As DataTable = New DataTable()
-		Dim SqlNominaE As Cl_EjecutarSQL = New Cl_EjecutarSQL()
+		Dim SqlNominaE As Cl_EjecutarSQL = New Cl_EjecutarSQL(obj_variables_globales)
 		'Validacion Happgi
 		Dim EmpresaActual As Integer = Cl_VariablesGlobales.EmpresaActual
 		Dim AgnoActual As Integer = Cl_VariablesGlobales.AgnoActual
@@ -1147,7 +1151,7 @@ Public Class Ctrl_FrmEnvioNomina
 		Dim GIntDiasCalendario As Short = Cl_VariablesGlobalesNomina.GIntDiasCalendario
 		Dim Prestaciones As Boolean = False
 		If Not IsNothing(obj_variables_globales) Then
-			SqlNominaE = New Cl_EjecutarSQL(obj_variables_globales)
+			'SqlNominaE = New Cl_EjecutarSQL(obj_variables_globales)
 			EmpresaActual = obj_variables_globales.EmpresaActual
 			AgnoActual = obj_variables_globales.AgnoActual
 			PeriodoActual = obj_variables_globales.PeriodoActual
@@ -1960,8 +1964,8 @@ Public Class Ctrl_FrmEnvioNomina
 						Devengado.DatosTransporte.Add(transporte)
 
 					Case Else
-						Cl_FuncionesForms.MensajeCriticoOk("El concepto " & dt.Rows(i)("StrConcepto") & " No tiene asociado codigo DIAN en el sistema")
-						Throw New ApplicationException("")
+						'Cl_FuncionesForms.MensajeCriticoOk("El concepto " & dt.Rows(i)("StrConcepto") & " No tiene asociado codigo DIAN en el sistema")
+						Throw New ApplicationException("El concepto " & dt.Rows(i)("StrConcepto") & " No tiene asociado codigo DIAN en el sistema")
 				End Select
 
 			Catch ex As Exception
@@ -2134,7 +2138,7 @@ Public Class Ctrl_FrmEnvioNomina
 	Public Shared Function ObternerDatosConceptosDeduccion(ByVal empleadobd As TblEmpleados, ByVal TipoDoc As Integer, ByVal contratoG As Integer, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing) As Object
 
 		Dim dt As DataTable = New DataTable()
-		Dim SqlNominaE As Cl_EjecutarSQL = New Cl_EjecutarSQL()
+		Dim SqlNominaE As Cl_EjecutarSQL = New Cl_EjecutarSQL(obj_variables_globales)
 		'Validacion Happgi
 		Dim EmpresaActual As Integer = Cl_VariablesGlobales.EmpresaActual
 		Dim AgnoActual As Integer = Cl_VariablesGlobales.AgnoActual
@@ -2146,7 +2150,7 @@ Public Class Ctrl_FrmEnvioNomina
 		Dim GIntDiasCalendario As Short = Cl_VariablesGlobalesNomina.GIntDiasCalendario
 		Dim MesActual As Integer = Cl_VariablesGlobales.MesActual
 		If Not IsNothing(obj_variables_globales) Then
-			SqlNominaE = New Cl_EjecutarSQL(obj_variables_globales)
+			'SqlNominaE = New Cl_EjecutarSQL(obj_variables_globales)
 			EmpresaActual = obj_variables_globales.EmpresaActual
 			AgnoActual = obj_variables_globales.AgnoActual
 			PeriodoActual = obj_variables_globales.PeriodoActual
@@ -2353,8 +2357,8 @@ Public Class Ctrl_FrmEnvioNomina
 						Deduccion.DatosSindicatos.Add(sindicato)
 
 					Case Else
-						Cl_FuncionesForms.MensajeCriticoOk("El concepto " & dt.Rows(i)("StrConcepto") & " No tiene asociado codigo DIAN en el sistema")
-						Throw New ApplicationException("")
+						'Cl_FuncionesForms.MensajeCriticoOk("El concepto " & dt.Rows(i)("StrConcepto") & " No tiene asociado codigo DIAN en el sistema")
+						Throw New ApplicationException("El concepto " & dt.Rows(i)("StrConcepto") & " No tiene asociado codigo DIAN en el sistema")
 				End Select
 
 			Catch ex As Exception
@@ -2402,7 +2406,7 @@ Public Class Ctrl_FrmEnvioNomina
 	Private Shared Sub ActualizarNominaDian(ByVal Respuesta As Object, ByVal Tipo_doc As Integer, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing)
 		Dim StrSql As String = String.Empty
 		Dim versionBD As String
-		versionBD = Cl_FuncionesBD.GetRegistroCampoString("IntVersionBd", False)
+		versionBD = Cl_FuncionesBD.GetRegistroCampoString("IntVersionBd", False, obj_variables_globales)
 		'Validacion Happgi
 		Dim EmpresaActual As Integer = Cl_VariablesGlobales.EmpresaActual
 		Dim AgnoActual As Integer = Cl_VariablesGlobales.AgnoActual
@@ -2554,7 +2558,8 @@ Public Class Ctrl_FrmEnvioNomina
 					Dim ResActualiza As String = Cl_Funciones.EjecutaInstruccion(StrSql, 0, obj_variables_globales)
 					'se valida la respuesta si es diferente se muestra mensaje
 					If ResActualiza <> "OK" Then
-						Cl_FuncionesForms.MensajeError(ResActualiza)
+						'Cl_FuncionesForms.MensajeError(ResActualiza)
+						Throw New ApplicationException(ResActualiza)
 					End If
 				End If
 
@@ -2565,7 +2570,8 @@ Public Class Ctrl_FrmEnvioNomina
 			End If
 
 		Catch ex As Exception
-			Cl_FuncionesForms.MensajeError(ex.Message)
+			'Cl_FuncionesForms.MensajeError(ex.Message)
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 
 	End Sub
