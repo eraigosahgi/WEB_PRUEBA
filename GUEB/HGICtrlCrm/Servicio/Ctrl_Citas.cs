@@ -74,6 +74,9 @@ namespace HGICtrlCrm
                 if (objeto.BitRecordar == null)
                     objeto.BitRecordar = false;
 
+                if (objeto.StrObservaciones == null)
+                    objeto.StrObservaciones = "";
+
 
                 objeto_retorno = this.Add(objeto);
             }
@@ -223,6 +226,9 @@ namespace HGICtrlCrm
                 if (objeto.BitRecordar == null)
                     objeto.BitRecordar = false;
 
+                if (objeto.StrObservaciones == null)
+                    objeto.StrObservaciones = "";
+
 
                 //Se crea lista de parametros	
                 List<SqlParameter> sql_parametros = new List<SqlParameter>()
@@ -308,6 +314,33 @@ namespace HGICtrlCrm
 
             return objeto_retorno;
         }
+
+        /// <summary>
+        /// Elimina un registro en TblCitas
+        /// </summary>
+        /// <param name="IdSeguridad">datos del objeto</param>
+        /// <returns>objeto_retorno</returns>
+        public TblCitas Eliminar(Guid IdSeguridad)
+        {
+            TblCitas objeto_retorno = null;
+
+            try
+            {
+
+                objeto_retorno = Consultar(IdSeguridad);
+
+                if (objeto_retorno == null)
+                    throw new ApplicationException("No se encontraron datos.");
+
+                this.Delete(objeto_retorno);
+            }
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
+
+            return objeto_retorno;
+        }
         #endregion
 
         #region Consultar
@@ -371,6 +404,7 @@ namespace HGICtrlCrm
                          where usuarios.Contains(cita.StrUsuario)
                          && cita.DatInicio >= fechaInicio
                          && cita.DatInicio <= fechaFin
+                         && cita.BitAgendar == true
                          select cita).ToList();
 
             return citas;

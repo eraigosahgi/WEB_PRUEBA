@@ -1916,29 +1916,29 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
     // Cargar Citas
     function CargarGridCitas(Oportunidad) {
 
-        $.ajax({
-            type: "GET",
-            url: sessionStorage.getItem("RutaServicios") + '/api/Citas/ConsultarOportunidad?oportunidad=' + Oportunidad + '&valida_permiso=false',
-            headers:
-            {
-                'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-            },
-            success: function (data) {
-                pintarAgenda(data.Datos);
-            },
-        }).fail(function (response) {
-            DevExpress.ui.notify(response, 'error', 3000);
-        });
+        //$.ajax({
+        //    type: "GET",
+        //    url: sessionStorage.getItem("RutaServicios") + '/api/Citas/ConsultarOportunidad?oportunidad=' + Oportunidad + '&valida_permiso=false',
+        //    headers:
+        //    {
+        //        'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+        //    },
+        //    success: function (data) {
+        //        pintarAgenda(data.Datos);
+        //    },
+        //}).fail(function (response) {
+        //    DevExpress.ui.notify(response, 'error', 3000);
+        //});
 
 
-        /*
+        
         $("#gridOportunidadesCitas").dxDataGrid({
             dataSource: DevExpress.data.AspNet.createStore({
                 key: 'IdSeguridad',
                 loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Citas/ConsultarNew',
-                insertUrl: sessionStorage.getItem("RutaServicios") + 'api/Citas/Insertar?param_filtro=' + Oportunidad,
+                insertUrl: sessionStorage.getItem("RutaServicios") + 'api/Citas/InsertarNew?param_filtro=' + Oportunidad,
                 updateUrl: sessionStorage.getItem("RutaServicios") + 'api/Citas/ActualizarNew',
-                deleteUrl: sessionStorage.getItem("RutaServicios") + 'api/Citas/Eliminar',
+                deleteUrl: sessionStorage.getItem("RutaServicios") + 'api/Citas/EliminarNew',
                 onBeforeSend: function (method, ajaxOptions) {
     
                     ajaxOptions.data.filter = "['Oportunidad','" + Oportunidad + "']"
@@ -1983,6 +1983,7 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
             showColumnLines: true,
             showBorders: true,
             focusedRowEnabled: true,
+            remoteOperations: true,
             key: ["IdCita"],
             filterRow: {
                 visible: true,
@@ -2048,10 +2049,46 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
                 {
                     caption: 'Actividad',
                     dataField: 'StrActividad',
+                    lookup: {
+                        dataSource: DevExpress.data.AspNet.createStore({
+                            key: 'StrIdActividad',
+                            loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Actividades/ConsultarNew?valida_permiso=false',
+                            onBeforeSend(method, ajaxOptions) {
+                                ajaxOptions.headers = {
+                                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                };
+
+                                // Array para almacenar los filtros
+                                var filtros = [];
+
+                                filtros.push(["IntTipo", "=", 0]);
+                                filtros.push("or");
+                                filtros.push(["IntTipo", "=", 1]);
+                                ajaxOptions.data.filter = JSON.stringify(filtros);
+                            },
+                        }),
+                        valueExpr: 'StrIdActividad',
+                        displayExpr: 'StrDescripcion',
+                        searchExpr: ['StrIdActividad', 'StrDescripcion']
+                    },
                 },
                 {
                     caption: 'Usuario',
                     dataField: 'StrUsuario',
+                    lookup: {
+                        dataSource: DevExpress.data.AspNet.createStore({
+                            key: 'StrIdUsuario',
+                            loadUrl: sessionStorage.getItem("RutaServicios") + 'api/Usuarios/ConsultarActivos',
+                            onBeforeSend(method, ajaxOptions) {
+                                ajaxOptions.headers = {
+                                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                };
+                            },
+                        }),
+                        valueExpr: 'StrIdUsuario',
+                        displayExpr: 'StrNombre',
+                        searchExpr: ['StrIdUsuario', 'StrNombre']
+                    },
                 },
                 {
                     caption: 'Fecha Inicial',
@@ -2084,12 +2121,18 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
                 {
                     caption: 'Estado',
                     dataField: 'IntEstado',
+                    lookup: {
+                        dataSource: estados_citas,
+                        valueExpr: 'Codigo',
+                        displayExpr: 'Descripcion',
+                        searchExpr: ['Codigo', 'Descripcion']
+                    },
                 },
     
     
             ]
         });
-        */
+        
     }
 
     function getRandomColor() {
@@ -2109,8 +2152,8 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
         return color;
     }
 
-    function pintarAgenda(Datos) {
-
+    function pintarAgenda(Datos) {    
+        
         $('#agendaOportunidades').dxScheduler({
             timeZone: 'America/Bogota',
             adaptivityEnabled: true,
@@ -2126,13 +2169,9 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
             currentDate: new Date(),
             height: 290,
             appointmentTemplate: function (itemData, index, container) {
-
                 var $container = $(container);
-
                 var data = itemData.appointmentData;
-
                 var color = getRandomColor();
-
                 var html = "<div class='custom-appointment' style='padding: 5px 5px 5px 5px; display: flex; width:100%; align-items: center;'>" +
                                 "<div style='width: 30px; height: 30px; min-width: 30px; margin-right:10px; border-radius: 100%; background-color:" + color + "'></div>" +
                                 "<div>" +
@@ -2148,15 +2187,11 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
                                 "</div>" +
                                 "<a class='delete-appointment-btn dx-link dx-link-delete dx-icon-trash' data-id='" + data.id + "' style='margin-left: auto; scale: 1.5;'></a>" +
                             "</div>";
-
-
                 $container.html(html);
-
                 $container.find('.delete-appointment-btn').on('click', function (e) {
                     e.stopPropagation();
                     LoadSwalConfirm('warning', 'Notificación', '¿Desea eliminar la cita?', 'btn btn-warning', 'Aceptar', 'btn btn-light', 'Cancelar', EliminarCitaOportunidad, data.id);
                 });
-
             },
             appointmentTooltipTemplate: function (e) {
                 e.cancel = true;
@@ -2174,14 +2209,12 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
                 abrirModalCitasActualizar(e.appointmentData)
             },
         });
-
         var Boton_AgregarCita = $('<div id="AgregarCita" class="dx-widget dx-button dx-button-mode-contained dx-button-success dx-button-has-text dx-button-has-icon" role="button" aria-label="Agregar" tabindex="-1"><div class="dx-button-content"><i class="dx-icon dx-icon-plus"></i><span class="dx-button-text">Agregar</span></div></div>')
         .appendTo($("#agendaOportunidades .dx-toolbar-after"));
-
         Boton_AgregarCita.on("click", function () {
             abrirModalCitas();
         });
-
+        
     };
 
     function abrirModalCitasActualizar(Datos_Cita) {
@@ -2345,7 +2378,7 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
             label: "Observaciones",
             value: Datos_Cita.observaciones,
             tabIndex: codpermiso_Oportunidades + 97,
-            height: 100,
+            height: 90,
             accessKey: 'Oportunidades_Citas_Observaciones',
             onValueChanged: function (data) {
                 // Obtener valor campo
@@ -2905,7 +2938,7 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
 
                     }];
 
-                    LoadSwalConfirm('success', 'Notificación', 'Registro almacenado correctamente. <br /><br /> <b style="font-size: large;"> ¿Desea agendar una cita? </b>', 'btn btn-success', 'Aceptar', 'btn btn-light', 'Cancelar', AceptaCrearAgenda, NuevaOportunidades, CancelaCrearAgenda, NuevaOportunidades);
+                    LoadSwalConfirm('success', 'Notificación', 'Registro almacenado correctamente. <br /><br /> <b style="font-size: large;"> ¿Desea registrar una actividad? </b>', 'btn btn-success', 'Aceptar', 'btn btn-light', 'Cancelar', AceptaCrearAgenda, NuevaOportunidades, CancelaCrearAgenda, NuevaOportunidades);
                 }, function (response) {
                     $('#Oportunidades_IdOportunidad').focus();
                 });

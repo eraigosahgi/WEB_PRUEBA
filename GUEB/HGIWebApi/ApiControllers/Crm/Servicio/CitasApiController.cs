@@ -78,6 +78,39 @@ namespace HGIWebApi.ApiControllers
             }
 
         }
+
+        [JwtAuthentication]
+        [HttpPost]
+        public HttpResponseMessage InsertarNew(FormDataCollection form, string param_filtro)
+        {
+
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
+
+                Ctrl_Citas _ctrl = new Ctrl_Citas(auth);
+
+                var values = form.Get("values");
+
+                var newRegistro = new TblCitas();
+
+                newRegistro.Oportunidad = param_filtro;
+
+                JsonConvert.PopulateObject(values, newRegistro);
+
+                //Guardamos registro
+                _ctrl.Insertar(newRegistro);
+
+                //Respuesta correcta
+                return Request.CreateResponse(HttpStatusCode.OK);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
         #endregion
 
         #region Actualizar
@@ -210,6 +243,30 @@ namespace HGIWebApi.ApiControllers
                 TblCitas cita = _ctrl.Consultar(codigo_ctrl);
 
                 _ctrl.Eliminar(cita);
+
+                return Request.CreateResponse(HttpStatusCode.OK);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+
+        [JwtAuthentication]
+        [HttpDelete]
+        public HttpResponseMessage EliminarNew(FormDataCollection form)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
+
+                Ctrl_Citas _ctrl = new Ctrl_Citas(auth);
+
+                var key = Guid.Parse(form.Get("key"));
+
+                _ctrl.Eliminar(key);
 
                 return Request.CreateResponse(HttpStatusCode.OK);
             }
