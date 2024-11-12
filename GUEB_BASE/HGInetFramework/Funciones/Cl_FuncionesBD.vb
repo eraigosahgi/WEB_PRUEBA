@@ -5070,14 +5070,15 @@ Public Class Cl_FuncionesBD
 		End If
 
 		'Se valida si se maneja control de consecutivo
-		If Cl_FuncionesBD.GetTransaccionCampoByte(PTransaccion, "IntManConsecutivo") = 1 And IdAplicativo <> 23 And IdAplicativo <> 26 Then
+		If Cl_FuncionesBD.GetTransaccionCampoByte(PTransaccion, "IntManConsecutivo", obj_variables_globales) = 1 And IdAplicativo <> 23 And IdAplicativo <> 26 Then
 			'Se valida si la tr maneja consecutivo al grabar o al imprimir
 			Select Case IntActualizaConsecutivo
 				'Consecutivo al imprimir
 				Case 1
 					If PDocumento.ToString <> NroEstacion And Cl_FuncionesBD.GetPendienteDocumento(PDocumento, obj_variables_globales) = False Then
-						If Cl_FuncionesBD.GetDocumentoCampoInteger(PTransaccion, PDocumento, "IntDocumento") = Nothing Then
-							Cl_FuncionesForms.MensajeCritico("El consecutivo: " & PDocumento & " de la Transacción: " & PTransaccion & " es Invalido", obj_variables_globales)
+						If Cl_FuncionesBD.GetDocumentoCampoInteger(PTransaccion, PDocumento, "IntDocumento", obj_variables_globales) = Nothing Then
+							'Cl_FuncionesForms.MensajeCritico("El consecutivo: " & PDocumento & " de la Transacción: " & PTransaccion & " es Invalido", obj_variables_globales)
+							Throw New ApplicationException("El consecutivo: " & PDocumento & " de la Transacción: " & PTransaccion & " es Invalido")
 							DocumentoNuevo = CInt(NroEstacion)
 							Return False
 						End If
@@ -5091,7 +5092,8 @@ Public Class Cl_FuncionesBD
 						End If
 
 						If ValidaTemporalxUsuario(PDocumento, Usuario) = False Then
-							Cl_FuncionesForms.MensajeCritico("El temporal " & PDocumento & " no esta asociado a este usuario.", obj_variables_globales)
+							'Cl_FuncionesForms.MensajeCritico("El temporal " & PDocumento & " no esta asociado a este usuario.", obj_variables_globales)
+							Throw New ApplicationException("El temporal " & PDocumento & " no esta asociado a este usuario.")
 							Return False
 						End If
 					End If
@@ -7151,12 +7153,13 @@ Public Class Cl_FuncionesBD
 
 	Public Shared Function GetTerceroCampoInteger(ByVal PTercero As String, ByVal Pcampo As String, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing) As Integer
 		Dim Strsql As String
-		Strsql = "select isnull(" & Pcampo & ",0) from tblTerceros where stridTercero = '" & PTercero & "'"
+		Strsql = "SELECT COALESCE(" & Pcampo & ", 0) FROM tblTerceros WHERE stridTercero = '" & PTercero & "'"
 		Try
 			Return Cl_VariablesGlobales.RetornaSql(Strsql, True, obj_variables_globales)
 		Catch ex As Exception
-			Cl_Funciones.DesplegarError(ex, "", obj_variables_globales)
-			Return 0
+			'Cl_Funciones.DesplegarError(ex, "", obj_variables_globales)
+			'Return 0
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 
 	End Function

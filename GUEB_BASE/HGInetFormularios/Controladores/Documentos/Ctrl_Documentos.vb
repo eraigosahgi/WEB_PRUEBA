@@ -475,7 +475,7 @@ Public Class Ctrl_Documentos
 				Forma.Pcampo1Tab0 = Campo1Tabindex(Forma.TabEncabezado1, 0)
 				Forma.Pcampo1Tab1a = Campo1Tabindex(Forma.TabEncabezado1, 1)
 				Forma.Pcampo1Tab2 = Campo1Tabindex(Forma.TabEncabezado1, 2)
-				LeerDetalle(PTransaccion, PDocumento, Foco)
+				LeerDetalle(PTransaccion, PDocumento, Foco, obj_variables_globales)
 				If Cl_FuncionesBD.ValidaDocumento(PTransaccion, PDocumento, obj_variables_globales) = False Then
 
 					If Foco Then
@@ -626,359 +626,359 @@ Public Class Ctrl_Documentos
 
 			LeerProductosComando(CmdDet)
 
-			Forma.DgrDetalle.DataSource = CmdDet.SelectSqlDataSet(StrSql, "TB1", True, obj_variables_globales).Tables("TB1")
-
-			With CmdDet
-				.ds.Tables("TB1").Columns("Empresa").DefaultValue = EmpresaActual
-				.ds.Tables("TB1").Columns("Transaccion").DefaultValue = Ptransaccion
-				.ds.Tables("TB1").Columns("Documento").DefaultValue = Pdocumento
-				.ds.Tables("TB1").Columns("Producto").DefaultValue = ""
-				.ds.Tables("TB1").Columns("Gratis").DefaultValue = 0
-				.ds.Tables("TB1").Columns("Remesa").DefaultValue = 0
-				.ds.Tables("TB1").Columns("Lote").DefaultValue = 0
-				.ds.Tables("TB1").Columns("ActivoFijo").DefaultValue = 0
-				.ds.Tables("TB1").Columns("Talla").DefaultValue = 0
-				.ds.Tables("TB1").Columns("Color").DefaultValue = 0
-				.ds.Tables("TB1").Columns("Ubicacion").DefaultValue = 0
-				.ds.Tables("TB1").Columns("Serie").DefaultValue = 0
-				.ds.Tables("TB1").Columns("Serie1").DefaultValue = 0
-				.ds.Tables("TB1").Columns("Serie2").DefaultValue = 0
-				.ds.Tables("TB1").Columns("Serie3").DefaultValue = 0
-				.ds.Tables("TB1").Columns("DocRefD").DefaultValue = 0
-				.ds.Tables("TB1").Columns("VrCosto").DefaultValue = 0
-				.ds.Tables("TB1").Columns("Cantidad").DefaultValue = 0
-				.ds.Tables("TB1").Columns("SaldoI").DefaultValue = 0
-				.ds.Tables("TB1").Columns("VUSaldoI").DefaultValue = 0
-				.ds.Tables("TB1").Columns("SaldoF").DefaultValue = 0
-				.ds.Tables("TB1").Columns("VUSaldoF").DefaultValue = 0
-				.ds.Tables("TB1").Columns("VrBaseImpto").DefaultValue = 0
-				.ds.Tables("TB1").Columns("ImptoPlastico").DefaultValue = 0
-
-				'cmdDet.ds.Tables("TB1").Columns("VrUnitario").DefaultValue = 0
-				If NoCantidadFactor = 0 Then
-					.ds.Tables("TB1").Columns("Factor").DefaultValue = 1
-				Else
-					.ds.Tables("TB1").Columns("Factor").DefaultValue = 0
-				End If
-
-
-				Try
-					.ds.Tables("TB1").Columns("Pdes").DefaultValue = 0
-
-				Catch ex As Exception
-					.ds.Tables("TB1").Columns("Pdes").DefaultValue = 0
-				End Try
-				.ds.Tables("TB1").Columns("Pdes").DefaultValue = 0
-				.ds.Tables("TB1").Columns("Vrdes").DefaultValue = 0
-				.ds.Tables("TB1").Columns("Sucursal").DefaultValue = Forma.TblSucursal.TxtClave.Text
-				.ds.Tables("TB1").Columns("CCosto").DefaultValue = Forma.TblCCosto.TxtClave.Text
-				.ds.Tables("TB1").Columns("SubCCosto").DefaultValue = Forma.TblSubCCosto.TxtClave.Text
-				.ds.Tables("TB1").Columns("Bodega").DefaultValue = Forma.TblBodega.TxtClave.Text
-				'cmdDet.ds.Tables("TB1").Columns("Vendedor").DefaultValue = forma.Vendedor.TxtClave.Text
-				.ds.Tables("TB1").Columns("Tercero").DefaultValue = "0"
-				.ds.Tables("TB1").Columns("Vendedor").DefaultValue = "0"
-				.ds.Tables("TB1").Columns("Dependencia").DefaultValue = Forma.TblDependencia1.TxtClave.Text
-				.ds.Tables("TB1").Columns("VrImpuesto1").DefaultValue = 0
-				.ds.Tables("TB1").Columns("VrImpuesto2").DefaultValue = 0
-				.ds.Tables("TB1").Columns("BienCubierto").DefaultValue = 0
-				.ds.Tables("TB1").Columns("Fecha1").DefaultValue = Forma.DatFecha.EditValue
-				.ds.Tables("TB1").Columns("Fecha2").DefaultValue = Forma.DatFecha.EditValue
-
-				'forma.DgrDetalle.GridView1.Columns("Producto").ColumnEdit = forma.LokProducto
-			End With
-			With Forma.DgrDetalle.GridView1
-				.Columns("Empresa").Visible = False
-				.Columns("Transaccion").Visible = False
-				.Columns("Documento").Visible = False
-				'.Columns("DocRefD1").Visible = False
-				.Columns("DocRefD").Visible = CBool(MbytManejaDocRefD1)
-				.Columns("CantidadInv").Visible = GintMuestraCantidad
-				.Columns("SaldoI").Visible = False
-				.Columns("VUSaldoI").Visible = False
-				.Columns("SaldoF").Visible = False
-				.Columns("VUSaldoF").Visible = False
-
-				.Columns("ReteFte").Visible = False
-				.Columns("Producto").Tag = "TblProductos,TblProductosEquivalentes,TblProductosPr,TblProductosTercero,TblProductosPed"
-				'.Columns("Producto").Tag = "TblProductos,TblProductosEquivalentes,TblProductosPed,TblProductosTercero"
-				.Columns("Descripcion").OptionsColumn.AllowFocus = False
-				.Columns("CampoProd").OptionsColumn.AllowFocus = False
-				Select Case Cl_FuncionesBD.GetTransaccionCampoByte(Ptransaccion, "IntCampoProdDet", obj_variables_globales)
-					Case 1
-						StrSql += ",TblProductos.StrParam3 as CampoProd" & vbCrLf
-						.Columns("CampoProd").Caption = Cl_FuncionesBD.GetEmpresaCampoString("StrParam3Producto", obj_variables_globales)
-					Case 2
-						StrSql += ",TblProductos.IntPrecio1 as CampoProd" & vbCrLf
-						.Columns("CampoProd").Caption = "Precio1"
-					Case Else
-						.Columns("CampoProd").Visible = False
-
-				End Select
-
-
-
-				.Columns("Detalle").Visible = CBool(GbytDescripcion1)
-				'Validación de los parámetros generales 
-				If SaldoXLote Then
-					.Columns("Lote").Visible = SaldoXLote
-					.Columns("Lote").Caption = DesLote
-					'Validación de parámetro de la transacción
-					.Columns("Lote").Visible = CBool(GbytLoteDet)
-				Else
-					.Columns("Lote").Visible = False
-
-				End If
-
-				.Columns("Lote").Tag = "QryLotes,TblLotesCant,TblDetalleDocumentos"
-
-				'Validación de los parámetros generales 
-				If SaldoXTalla Then
-					.Columns("Talla").Visible = SaldoXTalla
-					.Columns("Talla").Caption = DesTalla
-					'Validación de parámetro de la transacción
-					.Columns("Talla").Visible = CBool(GbytTallaDet)
-				Else
-					.Columns("Talla").Visible = False
-				End If
-
-				.Columns("Talla").Tag = "TblTallasDoc"
-
-				'Validación de los parámetros generales 
-				If SaldoXColor Then
-					.Columns("Color").Visible = SaldoXColor
-					.Columns("Color").Caption = DesColor
-					'Validación de parámetro de la transacción
-					.Columns("Color").Visible = CBool(GbytColorDet)
-				Else
-					.Columns("Color").Visible = False
-				End If
-
-				.Columns("Color").Tag = "TblColoresDoc"
-
-
-				'Validación de los parámetros generales 
-				'If Cl_VariablesGlobales.SaldoXUbicacion Then
-
-				'Validación de parámetro de la transacción
-				.Columns("Ubicacion").Visible = Forma.TransaccionG.IntManUbicacion
-				'709935 - Si es edicion estandar no deberia mostrar esta informacion
-				If IdEdicion = 2 Then
-					.Columns("Ubicacion").Visible = False
-				End If
-				'Else
-				'.Columns("Ubicacion").Visible = False
-				'End If
-
-				.Columns("Ubicacion").Tag = "TblUbicaciones"
-
-				.Columns("Serie").Visible = CBool(MbytManejaSerie)
-				.Columns("Serie").Caption = serie
-				.Columns("Serie1").Visible = CBool(MbytManejaSerie1)
-				.Columns("Serie1").Caption = serie1
-				.Columns("Serie2").Visible = CBool(MbytManejaSerie2)
-				.Columns("Serie2").Caption = Serie2
-				.Columns("Serie3").Visible = CBool(MbytManejaSerie3)
-				.Columns("Serie3").Caption = Serie3
-				.Columns("ActivoFijo").Visible = CBool(MbytActivoFijo)
-				.Columns("VrCosto").Visible = CBool(GintMuestraCosto)
-
-				If Forma.TransaccionG.IntUndMedida Then
-					.Columns("Unidad").Visible = True
-					.Columns("Unidad").OptionsColumn.AllowFocus = False
-				Else
-					.Columns("Unidad").Visible = False
-					.Columns("Unidad").OptionsColumn.AllowFocus = False
-				End If
-
-				If MBytMenudeo Then
-					.Columns("Unidad").Visible = CBool(MBytMenudeo)
-					.Columns("Unidad").OptionsColumn.AllowFocus = True
-				End If
-
-				If Forma.TransaccionG.IntGratis = 1 Then
-					.Columns("Gratis").Visible = True
-					.Columns("Gratis").OptionsColumn.AllowFocus = True
-				Else
-					.Columns("Gratis").Visible = False
-					.Columns("Gratis").OptionsColumn.AllowFocus = False
-				End If
-
-				If Forma.TransaccionG.IntBaseImptoDet = 1 Then
-					.Columns("VrBaseImpto").Visible = True
-					.Columns("VrBaseImpto").OptionsColumn.AllowFocus = True
-				Else
-					.Columns("VrBaseImpto").Visible = False
-					.Columns("VrBaseImpto").OptionsColumn.AllowFocus = False
-				End If
-
-				'.Columns("Unidad").Tag = "TblUnidades"
-				.Columns("Unidad").Tag = "QryPresentacion"
-
-
-				.Columns("Factor").Visible = CBool(MBytManejaFactor)
-				.Columns("Factor").OptionsColumn.AllowFocus = True
-				If AsignaFactor <> 0 Then
-					.Columns("Factor").OptionsColumn.AllowFocus = False
-
-				End If
-
-
-				.Columns("PDes").Visible = CBool(GBytDescuento)
-				.Columns("VrDes").Visible = CBool(GBytDescuento)
-				.Columns("Sucursal").Visible = CBool(GbytSucursalDeta)
-				.Columns("Sucursal").Tag = "TblSucursales"
-				.Columns("CCosto").Visible = CBool(GbytCCostoDet)
-				.Columns("CCosto").Tag = "TblCCosto"
-				.Columns("SubCCosto").Visible = CBool(GbytSubCCostoDet)
-				.Columns("SubCCosto").Tag = "TblSubCCosto"
-				.Columns("Vendedor").Visible = CBool(GbytVendedorDet)
-				.Columns("Vendedor").Tag = "TblVendedores"
-				.Columns("Bodega").Visible = CBool(GbytBodegaDet)
-				.Columns("Bodega").Tag = "TblBodegas"
-				.Columns("Tercero").Visible = CBool(GbytTerceroDet)
-				.Columns("Tercero").Tag = "TblTerceros"
-
-				.Columns("Dependencia").Visible = CBool(BytDependenciaDet)
-				.Columns("Dependencia").Tag = "TblVinculados"
-				.Columns("VrImpuesto1").Visible = CBool(GbytImpuesto1)
-				.Columns("VrImpuesto2").Visible = CBool(GbytImpuesto2)
-				If Forma.TransaccionG.IntCxP = 1 And Forma.TransaccionG.IntCausacion = 1 And Forma.TransaccionG.IntManImpuesto2 = 1 Then
-					.Columns("VrImpuesto2").OptionsColumn.AllowEdit = True
-					.Columns("VrImpuesto2").OptionsColumn.AllowFocus = True
-					Forma.DgrDetalle.PonerFormatoColumna("VrImpuesto2", Cl_VariablesGlobales.RepFormatoCalculadoraV)
-				Else
-					.Columns("VrImpuesto2").OptionsColumn.AllowEdit = False
-					.Columns("VrImpuesto2").OptionsColumn.AllowFocus = False
-				End If
-				.Columns("ImptoPlastico").Visible = CBool(MbytImptoPlastico)
-				.Columns("ImptoPlastico").OptionsColumn.AllowEdit = False
-				.Columns("ImptoPlastico").OptionsColumn.AllowFocus = False
-				'.Columns("VrImpuesto1").Visible = False
-				.Columns("Fecha1").Visible = CBool(GintMuestraFecha1)
-				.Columns("Fecha2").Visible = CBool(GintMuestraFecha2)
-				'formato de fecha corta o larga
-				If Forma.TransaccionG.IntFormatoFecha = 1 Then
-					.Columns("Fecha1").ColumnEdit = Cl_VariablesGlobales.RepFormatoFechaHora
-					.Columns("Fecha2").ColumnEdit = Cl_VariablesGlobales.RepFormatoFechaHora
-				Else
-					.Columns("Fecha1").ColumnEdit = Nothing
-					.Columns("Fecha2").ColumnEdit = Nothing
-				End If
-
-				.Columns("ProductoU").Visible = False
-				.Columns("BodegaU").Visible = False
-				.Columns("LoteU").Visible = False
-				.Columns("TallaU").Visible = False
-				.Columns("ColorU").Visible = False
-				.Columns("UbicacionU").Visible = False
-				.Columns("SerieU").Visible = False
-				.Columns("Serie1U").Visible = False
-				'.Columns("Id").Visible = False
-				Forma.DgrDetalle.SetOpcionesDocumento()
-				.Columns("Producto").Width = 100
-				.Columns("Descripcion").Width = 200
-				.Columns("Detalle").Width = 200
-				'Forma.DgrDetalle.SetOpcionesDocumento()
-
-				Forma.DgrDetalle.Formatogrid(False)
-
-
-
-
-				Forma.DgrDetalle.PonerFormatoColumna("PDes", Cl_VariablesGlobales.RepFormatoPorcentaje2)
-
-				Forma.DgrDetalle.PonerFormatoColumna("Factor", Cl_VariablesGlobales.RepFormatoCalculadoraC) 'Cl_VariablesGlobales.RepFormato2Decimales
-
-
-
-
-
-
-
-				'.Columns("PDes").DisplayFormat.FormatString = "P2"
-
-
-
-				.Columns("PDes").OptionsColumn.AllowFocus = CBool(DBytCapturaPorDescuento)
-				.Columns("VrDes").OptionsColumn.AllowFocus = CBool(DBytCapturaDescuento)
-				.Columns("VrIva").OptionsColumn.AllowFocus = False
-				.Columns("VrImpuesto1").OptionsColumn.AllowFocus = False
-
-				.Columns("VrCosto").OptionsColumn.AllowFocus = CBool(GintCapturaCosto1)
-
-				'forma.DgrDetalle.PonerFormatoColumna("Cantidad", Cl_VariablesGlobales.FormatoCantidad)
-				'.Columns("VrUnitario").ColumnEdit = Cl_VariablesGlobales.FormatoCalculadoraV
-
-				Forma.DgrDetalle.PonerFormatoColumna("Cantidad", Cl_VariablesGlobales.RepFormatoCalculadoraC)
-				Forma.DgrDetalle.PonerFormatoColumna("CantidadInv", Cl_VariablesGlobales.RepFormatoCalculadoraC)
-				Forma.DgrDetalle.PonerFormatoColumna("VrUnitario", Cl_VariablesGlobales.RepFormatoCalculadoraV)
-				Forma.DgrDetalle.PonerFormatoColumna("Valor", Cl_VariablesGlobales.RePFormatoValorDet)
-				Forma.DgrDetalle.PonerFormatoColumna("Total", Cl_VariablesGlobales.RePFormatoValorDet)
-				Forma.DgrDetalle.PonerFormatoColumna("VrDes", Cl_VariablesGlobales.RePFormatoValorDet)
-				Forma.DgrDetalle.PonerFormatoColumna("VrIva", Cl_VariablesGlobales.RePFormatoValorDet)
-				Forma.DgrDetalle.PonerFormatoColumna("Factor", Cl_VariablesGlobales.RepFormatoCalculadoraC)
-
-				.Columns("Valor").OptionsColumn.AllowFocus = False
-				.Columns("Total").OptionsColumn.AllowFocus = False
-				.Columns("VrUnitario").OptionsColumn.AllowFocus = True
-
-				.Columns("Factor").Caption = StrFactorTexto
-
-				If GintCapturaTotal = 1 Then
-					.Columns("Valor").OptionsColumn.AllowFocus = True
-					.Columns("VrUnitario").OptionsColumn.AllowFocus = False
-				End If
-				.Columns("BienCubierto").Visible = False
-				Cl_FuncionesDoc.HabilitaPrecioUnitario(Forma.DgrDetalle, IntValorUnitarioTr, "", obj_variables_globales)
-
-				'Cambiar por TransaccionG.IntCantidadxFactor
-				If Forma.TransaccionG.IntCalculoFactor And Cl_FuncionesBD.GetTransaccionCampoByte(Forma.TblTransaccion.TxtClave.Text, "IntCantidadxFactor", obj_variables_globales) Then
-					.Columns("Cantidad").OptionsColumn.AllowFocus = False
-				Else
-					.Columns("Cantidad").OptionsColumn.AllowFocus = True
-				End If
-
-				'se hace una validacion para si el documento es electro
-				If Forma.TransaccionG.IntTipoDocumentoElectronico = 6 Then
-					.Columns("PDes").OptionsColumn.AllowFocus = False
-					.Columns("VrDes").OptionsColumn.AllowFocus = False
-					.Columns("Valor").OptionsColumn.AllowFocus = False
-					.Columns("VrUnitario").OptionsColumn.AllowFocus = False
-					.Columns("Cantidad").OptionsColumn.AllowFocus = False
-					.Columns("CantidadInv").OptionsColumn.AllowFocus = False
-				End If
-
-				.Columns("Serie").BestFit()
-
-				If Forma.TransaccionG.IntExtensionDIAN = 2 Then
-					.Columns("Remesa").Visible = True
-					.Columns("Remesa").OptionsColumn.AllowFocus = True
-				Else
-					.Columns("Remesa").Visible = False
-					.Columns("Remesa").OptionsColumn.AllowFocus = False
-				End If
-
-			End With
-			Forma.DgrDetalle.GridView1.OptionsSelection.EnableAppearanceFocusedRow = False
-			If TotalizaCantidad Then
-				Forma.DgrDetalle.PonerTotalGrid("Cantidad", 1)
-			End If
-
-
-
-			'With forma.DgrDetalle.GridView1.OptionsView
-			'.ColumnAutoWidth = Cl_FuncionesBD.GetEmpresaCampoBoolean("IntGridAltoAnchar")
+			'Forma.DgrDetalle.DataSource = CmdDet.SelectSqlDataSet(StrSql, "TB1", True, obj_variables_globales).Tables("TB1")
+
+			'With CmdDet
+			'	.ds.Tables("TB1").Columns("Empresa").DefaultValue = EmpresaActual
+			'	.ds.Tables("TB1").Columns("Transaccion").DefaultValue = Ptransaccion
+			'	.ds.Tables("TB1").Columns("Documento").DefaultValue = Pdocumento
+			'	.ds.Tables("TB1").Columns("Producto").DefaultValue = ""
+			'	.ds.Tables("TB1").Columns("Gratis").DefaultValue = 0
+			'	.ds.Tables("TB1").Columns("Remesa").DefaultValue = 0
+			'	.ds.Tables("TB1").Columns("Lote").DefaultValue = 0
+			'	.ds.Tables("TB1").Columns("ActivoFijo").DefaultValue = 0
+			'	.ds.Tables("TB1").Columns("Talla").DefaultValue = 0
+			'	.ds.Tables("TB1").Columns("Color").DefaultValue = 0
+			'	.ds.Tables("TB1").Columns("Ubicacion").DefaultValue = 0
+			'	.ds.Tables("TB1").Columns("Serie").DefaultValue = 0
+			'	.ds.Tables("TB1").Columns("Serie1").DefaultValue = 0
+			'	.ds.Tables("TB1").Columns("Serie2").DefaultValue = 0
+			'	.ds.Tables("TB1").Columns("Serie3").DefaultValue = 0
+			'	.ds.Tables("TB1").Columns("DocRefD").DefaultValue = 0
+			'	.ds.Tables("TB1").Columns("VrCosto").DefaultValue = 0
+			'	.ds.Tables("TB1").Columns("Cantidad").DefaultValue = 0
+			'	.ds.Tables("TB1").Columns("SaldoI").DefaultValue = 0
+			'	.ds.Tables("TB1").Columns("VUSaldoI").DefaultValue = 0
+			'	.ds.Tables("TB1").Columns("SaldoF").DefaultValue = 0
+			'	.ds.Tables("TB1").Columns("VUSaldoF").DefaultValue = 0
+			'	.ds.Tables("TB1").Columns("VrBaseImpto").DefaultValue = 0
+			'	.ds.Tables("TB1").Columns("ImptoPlastico").DefaultValue = 0
+
+			'	'cmdDet.ds.Tables("TB1").Columns("VrUnitario").DefaultValue = 0
+			'	If NoCantidadFactor = 0 Then
+			'		.ds.Tables("TB1").Columns("Factor").DefaultValue = 1
+			'	Else
+			'		.ds.Tables("TB1").Columns("Factor").DefaultValue = 0
+			'	End If
+
+
+			'	Try
+			'		.ds.Tables("TB1").Columns("Pdes").DefaultValue = 0
+
+			'	Catch ex As Exception
+			'		.ds.Tables("TB1").Columns("Pdes").DefaultValue = 0
+			'	End Try
+			'	.ds.Tables("TB1").Columns("Pdes").DefaultValue = 0
+			'	.ds.Tables("TB1").Columns("Vrdes").DefaultValue = 0
+			'	.ds.Tables("TB1").Columns("Sucursal").DefaultValue = Forma.TblSucursal.TxtClave.Text
+			'	.ds.Tables("TB1").Columns("CCosto").DefaultValue = Forma.TblCCosto.TxtClave.Text
+			'	.ds.Tables("TB1").Columns("SubCCosto").DefaultValue = Forma.TblSubCCosto.TxtClave.Text
+			'	.ds.Tables("TB1").Columns("Bodega").DefaultValue = Forma.TblBodega.TxtClave.Text
+			'	'cmdDet.ds.Tables("TB1").Columns("Vendedor").DefaultValue = forma.Vendedor.TxtClave.Text
+			'	.ds.Tables("TB1").Columns("Tercero").DefaultValue = "0"
+			'	.ds.Tables("TB1").Columns("Vendedor").DefaultValue = "0"
+			'	.ds.Tables("TB1").Columns("Dependencia").DefaultValue = Forma.TblDependencia1.TxtClave.Text
+			'	.ds.Tables("TB1").Columns("VrImpuesto1").DefaultValue = 0
+			'	.ds.Tables("TB1").Columns("VrImpuesto2").DefaultValue = 0
+			'	.ds.Tables("TB1").Columns("BienCubierto").DefaultValue = 0
+			'	.ds.Tables("TB1").Columns("Fecha1").DefaultValue = Forma.DatFecha.EditValue
+			'	.ds.Tables("TB1").Columns("Fecha2").DefaultValue = Forma.DatFecha.EditValue
+
+			'	'forma.DgrDetalle.GridView1.Columns("Producto").ColumnEdit = forma.LokProducto
 			'End With
-			If Foco = True Then
-				Forma.DgrDetalle.GridView1.FocusedColumn = Forma.DgrDetalle.GridView1.Columns("Producto")
-				Forma.DgrDetalle.GridView1.MoveLast()
-				Forma.DgrDetalle.Focus()
-				'forma.DgrDetalle.GridView1.AddNewRow()
+			'With Forma.DgrDetalle.GridView1
+			'	.Columns("Empresa").Visible = False
+			'	.Columns("Transaccion").Visible = False
+			'	.Columns("Documento").Visible = False
+			'	'.Columns("DocRefD1").Visible = False
+			'	.Columns("DocRefD").Visible = CBool(MbytManejaDocRefD1)
+			'	.Columns("CantidadInv").Visible = GintMuestraCantidad
+			'	.Columns("SaldoI").Visible = False
+			'	.Columns("VUSaldoI").Visible = False
+			'	.Columns("SaldoF").Visible = False
+			'	.Columns("VUSaldoF").Visible = False
 
-			End If
+			'	.Columns("ReteFte").Visible = False
+			'	.Columns("Producto").Tag = "TblProductos,TblProductosEquivalentes,TblProductosPr,TblProductosTercero,TblProductosPed"
+			'	'.Columns("Producto").Tag = "TblProductos,TblProductosEquivalentes,TblProductosPed,TblProductosTercero"
+			'	.Columns("Descripcion").OptionsColumn.AllowFocus = False
+			'	.Columns("CampoProd").OptionsColumn.AllowFocus = False
+			'	Select Case Cl_FuncionesBD.GetTransaccionCampoByte(Ptransaccion, "IntCampoProdDet", obj_variables_globales)
+			'		Case 1
+			'			StrSql += ",TblProductos.StrParam3 as CampoProd" & vbCrLf
+			'			.Columns("CampoProd").Caption = Cl_FuncionesBD.GetEmpresaCampoString("StrParam3Producto", obj_variables_globales)
+			'		Case 2
+			'			StrSql += ",TblProductos.IntPrecio1 as CampoProd" & vbCrLf
+			'			.Columns("CampoProd").Caption = "Precio1"
+			'		Case Else
+			'			.Columns("CampoProd").Visible = False
 
-			'no permite ver las columnas ocultas en el Seleccionador de Columnas
-			Forma.DgrDetalle.GridView1.OptionsCustomization.AllowColumnMoving = False
+			'	End Select
+
+
+
+			'	.Columns("Detalle").Visible = CBool(GbytDescripcion1)
+			'	'Validación de los parámetros generales 
+			'	If SaldoXLote Then
+			'		.Columns("Lote").Visible = SaldoXLote
+			'		.Columns("Lote").Caption = DesLote
+			'		'Validación de parámetro de la transacción
+			'		.Columns("Lote").Visible = CBool(GbytLoteDet)
+			'	Else
+			'		.Columns("Lote").Visible = False
+
+			'	End If
+
+			'	.Columns("Lote").Tag = "QryLotes,TblLotesCant,TblDetalleDocumentos"
+
+			'	'Validación de los parámetros generales 
+			'	If SaldoXTalla Then
+			'		.Columns("Talla").Visible = SaldoXTalla
+			'		.Columns("Talla").Caption = DesTalla
+			'		'Validación de parámetro de la transacción
+			'		.Columns("Talla").Visible = CBool(GbytTallaDet)
+			'	Else
+			'		.Columns("Talla").Visible = False
+			'	End If
+
+			'	.Columns("Talla").Tag = "TblTallasDoc"
+
+			'	'Validación de los parámetros generales 
+			'	If SaldoXColor Then
+			'		.Columns("Color").Visible = SaldoXColor
+			'		.Columns("Color").Caption = DesColor
+			'		'Validación de parámetro de la transacción
+			'		.Columns("Color").Visible = CBool(GbytColorDet)
+			'	Else
+			'		.Columns("Color").Visible = False
+			'	End If
+
+			'	.Columns("Color").Tag = "TblColoresDoc"
+
+
+			'	'Validación de los parámetros generales 
+			'	'If Cl_VariablesGlobales.SaldoXUbicacion Then
+
+			'	'Validación de parámetro de la transacción
+			'	.Columns("Ubicacion").Visible = Forma.TransaccionG.IntManUbicacion
+			'	'709935 - Si es edicion estandar no deberia mostrar esta informacion
+			'	If IdEdicion = 2 Then
+			'		.Columns("Ubicacion").Visible = False
+			'	End If
+			'	'Else
+			'	'.Columns("Ubicacion").Visible = False
+			'	'End If
+
+			'	.Columns("Ubicacion").Tag = "TblUbicaciones"
+
+			'	.Columns("Serie").Visible = CBool(MbytManejaSerie)
+			'	.Columns("Serie").Caption = serie
+			'	.Columns("Serie1").Visible = CBool(MbytManejaSerie1)
+			'	.Columns("Serie1").Caption = serie1
+			'	.Columns("Serie2").Visible = CBool(MbytManejaSerie2)
+			'	.Columns("Serie2").Caption = Serie2
+			'	.Columns("Serie3").Visible = CBool(MbytManejaSerie3)
+			'	.Columns("Serie3").Caption = Serie3
+			'	.Columns("ActivoFijo").Visible = CBool(MbytActivoFijo)
+			'	.Columns("VrCosto").Visible = CBool(GintMuestraCosto)
+
+			'	If Forma.TransaccionG.IntUndMedida Then
+			'		.Columns("Unidad").Visible = True
+			'		.Columns("Unidad").OptionsColumn.AllowFocus = False
+			'	Else
+			'		.Columns("Unidad").Visible = False
+			'		.Columns("Unidad").OptionsColumn.AllowFocus = False
+			'	End If
+
+			'	If MBytMenudeo Then
+			'		.Columns("Unidad").Visible = CBool(MBytMenudeo)
+			'		.Columns("Unidad").OptionsColumn.AllowFocus = True
+			'	End If
+
+			'	If Forma.TransaccionG.IntGratis = 1 Then
+			'		.Columns("Gratis").Visible = True
+			'		.Columns("Gratis").OptionsColumn.AllowFocus = True
+			'	Else
+			'		.Columns("Gratis").Visible = False
+			'		.Columns("Gratis").OptionsColumn.AllowFocus = False
+			'	End If
+
+			'	If Forma.TransaccionG.IntBaseImptoDet = 1 Then
+			'		.Columns("VrBaseImpto").Visible = True
+			'		.Columns("VrBaseImpto").OptionsColumn.AllowFocus = True
+			'	Else
+			'		.Columns("VrBaseImpto").Visible = False
+			'		.Columns("VrBaseImpto").OptionsColumn.AllowFocus = False
+			'	End If
+
+			'	'.Columns("Unidad").Tag = "TblUnidades"
+			'	.Columns("Unidad").Tag = "QryPresentacion"
+
+
+			'	.Columns("Factor").Visible = CBool(MBytManejaFactor)
+			'	.Columns("Factor").OptionsColumn.AllowFocus = True
+			'	If AsignaFactor <> 0 Then
+			'		.Columns("Factor").OptionsColumn.AllowFocus = False
+
+			'	End If
+
+
+			'	.Columns("PDes").Visible = CBool(GBytDescuento)
+			'	.Columns("VrDes").Visible = CBool(GBytDescuento)
+			'	.Columns("Sucursal").Visible = CBool(GbytSucursalDeta)
+			'	.Columns("Sucursal").Tag = "TblSucursales"
+			'	.Columns("CCosto").Visible = CBool(GbytCCostoDet)
+			'	.Columns("CCosto").Tag = "TblCCosto"
+			'	.Columns("SubCCosto").Visible = CBool(GbytSubCCostoDet)
+			'	.Columns("SubCCosto").Tag = "TblSubCCosto"
+			'	.Columns("Vendedor").Visible = CBool(GbytVendedorDet)
+			'	.Columns("Vendedor").Tag = "TblVendedores"
+			'	.Columns("Bodega").Visible = CBool(GbytBodegaDet)
+			'	.Columns("Bodega").Tag = "TblBodegas"
+			'	.Columns("Tercero").Visible = CBool(GbytTerceroDet)
+			'	.Columns("Tercero").Tag = "TblTerceros"
+
+			'	.Columns("Dependencia").Visible = CBool(BytDependenciaDet)
+			'	.Columns("Dependencia").Tag = "TblVinculados"
+			'	.Columns("VrImpuesto1").Visible = CBool(GbytImpuesto1)
+			'	.Columns("VrImpuesto2").Visible = CBool(GbytImpuesto2)
+			'	If Forma.TransaccionG.IntCxP = 1 And Forma.TransaccionG.IntCausacion = 1 And Forma.TransaccionG.IntManImpuesto2 = 1 Then
+			'		.Columns("VrImpuesto2").OptionsColumn.AllowEdit = True
+			'		.Columns("VrImpuesto2").OptionsColumn.AllowFocus = True
+			'		Forma.DgrDetalle.PonerFormatoColumna("VrImpuesto2", Cl_VariablesGlobales.RepFormatoCalculadoraV)
+			'	Else
+			'		.Columns("VrImpuesto2").OptionsColumn.AllowEdit = False
+			'		.Columns("VrImpuesto2").OptionsColumn.AllowFocus = False
+			'	End If
+			'	.Columns("ImptoPlastico").Visible = CBool(MbytImptoPlastico)
+			'	.Columns("ImptoPlastico").OptionsColumn.AllowEdit = False
+			'	.Columns("ImptoPlastico").OptionsColumn.AllowFocus = False
+			'	'.Columns("VrImpuesto1").Visible = False
+			'	.Columns("Fecha1").Visible = CBool(GintMuestraFecha1)
+			'	.Columns("Fecha2").Visible = CBool(GintMuestraFecha2)
+			'	'formato de fecha corta o larga
+			'	If Forma.TransaccionG.IntFormatoFecha = 1 Then
+			'		.Columns("Fecha1").ColumnEdit = Cl_VariablesGlobales.RepFormatoFechaHora
+			'		.Columns("Fecha2").ColumnEdit = Cl_VariablesGlobales.RepFormatoFechaHora
+			'	Else
+			'		.Columns("Fecha1").ColumnEdit = Nothing
+			'		.Columns("Fecha2").ColumnEdit = Nothing
+			'	End If
+
+			'	.Columns("ProductoU").Visible = False
+			'	.Columns("BodegaU").Visible = False
+			'	.Columns("LoteU").Visible = False
+			'	.Columns("TallaU").Visible = False
+			'	.Columns("ColorU").Visible = False
+			'	.Columns("UbicacionU").Visible = False
+			'	.Columns("SerieU").Visible = False
+			'	.Columns("Serie1U").Visible = False
+			'	'.Columns("Id").Visible = False
+			'	Forma.DgrDetalle.SetOpcionesDocumento()
+			'	.Columns("Producto").Width = 100
+			'	.Columns("Descripcion").Width = 200
+			'	.Columns("Detalle").Width = 200
+			'	'Forma.DgrDetalle.SetOpcionesDocumento()
+
+			'	Forma.DgrDetalle.Formatogrid(False)
+
+
+
+
+			'	Forma.DgrDetalle.PonerFormatoColumna("PDes", Cl_VariablesGlobales.RepFormatoPorcentaje2)
+
+			'	Forma.DgrDetalle.PonerFormatoColumna("Factor", Cl_VariablesGlobales.RepFormatoCalculadoraC) 'Cl_VariablesGlobales.RepFormato2Decimales
+
+
+
+
+
+
+
+			'	'.Columns("PDes").DisplayFormat.FormatString = "P2"
+
+
+
+			'	.Columns("PDes").OptionsColumn.AllowFocus = CBool(DBytCapturaPorDescuento)
+			'	.Columns("VrDes").OptionsColumn.AllowFocus = CBool(DBytCapturaDescuento)
+			'	.Columns("VrIva").OptionsColumn.AllowFocus = False
+			'	.Columns("VrImpuesto1").OptionsColumn.AllowFocus = False
+
+			'	.Columns("VrCosto").OptionsColumn.AllowFocus = CBool(GintCapturaCosto1)
+
+			'	'forma.DgrDetalle.PonerFormatoColumna("Cantidad", Cl_VariablesGlobales.FormatoCantidad)
+			'	'.Columns("VrUnitario").ColumnEdit = Cl_VariablesGlobales.FormatoCalculadoraV
+
+			'	Forma.DgrDetalle.PonerFormatoColumna("Cantidad", Cl_VariablesGlobales.RepFormatoCalculadoraC)
+			'	Forma.DgrDetalle.PonerFormatoColumna("CantidadInv", Cl_VariablesGlobales.RepFormatoCalculadoraC)
+			'	Forma.DgrDetalle.PonerFormatoColumna("VrUnitario", Cl_VariablesGlobales.RepFormatoCalculadoraV)
+			'	Forma.DgrDetalle.PonerFormatoColumna("Valor", Cl_VariablesGlobales.RePFormatoValorDet)
+			'	Forma.DgrDetalle.PonerFormatoColumna("Total", Cl_VariablesGlobales.RePFormatoValorDet)
+			'	Forma.DgrDetalle.PonerFormatoColumna("VrDes", Cl_VariablesGlobales.RePFormatoValorDet)
+			'	Forma.DgrDetalle.PonerFormatoColumna("VrIva", Cl_VariablesGlobales.RePFormatoValorDet)
+			'	Forma.DgrDetalle.PonerFormatoColumna("Factor", Cl_VariablesGlobales.RepFormatoCalculadoraC)
+
+			'	.Columns("Valor").OptionsColumn.AllowFocus = False
+			'	.Columns("Total").OptionsColumn.AllowFocus = False
+			'	.Columns("VrUnitario").OptionsColumn.AllowFocus = True
+
+			'	.Columns("Factor").Caption = StrFactorTexto
+
+			'	If GintCapturaTotal = 1 Then
+			'		.Columns("Valor").OptionsColumn.AllowFocus = True
+			'		.Columns("VrUnitario").OptionsColumn.AllowFocus = False
+			'	End If
+			'	.Columns("BienCubierto").Visible = False
+			'	Cl_FuncionesDoc.HabilitaPrecioUnitario(Forma.DgrDetalle, IntValorUnitarioTr, "", obj_variables_globales)
+
+			'	'Cambiar por TransaccionG.IntCantidadxFactor
+			'	If Forma.TransaccionG.IntCalculoFactor And Cl_FuncionesBD.GetTransaccionCampoByte(Forma.TblTransaccion.TxtClave.Text, "IntCantidadxFactor", obj_variables_globales) Then
+			'		.Columns("Cantidad").OptionsColumn.AllowFocus = False
+			'	Else
+			'		.Columns("Cantidad").OptionsColumn.AllowFocus = True
+			'	End If
+
+			'	'se hace una validacion para si el documento es electro
+			'	If Forma.TransaccionG.IntTipoDocumentoElectronico = 6 Then
+			'		.Columns("PDes").OptionsColumn.AllowFocus = False
+			'		.Columns("VrDes").OptionsColumn.AllowFocus = False
+			'		.Columns("Valor").OptionsColumn.AllowFocus = False
+			'		.Columns("VrUnitario").OptionsColumn.AllowFocus = False
+			'		.Columns("Cantidad").OptionsColumn.AllowFocus = False
+			'		.Columns("CantidadInv").OptionsColumn.AllowFocus = False
+			'	End If
+
+			'	.Columns("Serie").BestFit()
+
+			'	If Forma.TransaccionG.IntExtensionDIAN = 2 Then
+			'		.Columns("Remesa").Visible = True
+			'		.Columns("Remesa").OptionsColumn.AllowFocus = True
+			'	Else
+			'		.Columns("Remesa").Visible = False
+			'		.Columns("Remesa").OptionsColumn.AllowFocus = False
+			'	End If
+
+			'End With
+			'Forma.DgrDetalle.GridView1.OptionsSelection.EnableAppearanceFocusedRow = False
+			'If TotalizaCantidad Then
+			'	Forma.DgrDetalle.PonerTotalGrid("Cantidad", 1)
+			'End If
+
+
+
+			''With forma.DgrDetalle.GridView1.OptionsView
+			''.ColumnAutoWidth = Cl_FuncionesBD.GetEmpresaCampoBoolean("IntGridAltoAnchar")
+			''End With
+			'If Foco = True Then
+			'	Forma.DgrDetalle.GridView1.FocusedColumn = Forma.DgrDetalle.GridView1.Columns("Producto")
+			'	Forma.DgrDetalle.GridView1.MoveLast()
+			'	Forma.DgrDetalle.Focus()
+			'	'forma.DgrDetalle.GridView1.AddNewRow()
+
+			'End If
+
+			''no permite ver las columnas ocultas en el Seleccionador de Columnas
+			'Forma.DgrDetalle.GridView1.OptionsCustomization.AllowColumnMoving = False
 
 		Catch ex As Exception
 			Throw ex
@@ -2466,7 +2466,7 @@ Public Class Ctrl_Documentos
 			''activa los permisos de los botones trasladar
 
 			'boton trasladar
-			Forma.Permisos.CargarPermisos(7, 1, 1, 1, 1, 1, 1, 1, "102111")
+			Forma.Permisos.CargarPermisos(7, 1, 1, 1, 1, 1, 1, 1, "102111", obj_variables_globales)
 			If CBool(Forma.Permisos.Consultar.Tag) = True Then
 				If Cl_FuncionesBD.GetTransaccionCampoByte(Forma.TblTransaccion.TxtClave.Text, "IntManLista", obj_variables_globales) Then
 					Forma.BtnTrasladar.Visible = True
@@ -2477,7 +2477,7 @@ Public Class Ctrl_Documentos
 			End If
 
 			'boton recibir
-			Forma.Permisos.CargarPermisos(7, 1, 1, 1, 1, 1, 1, 1, "102112")
+			Forma.Permisos.CargarPermisos(7, 1, 1, 1, 1, 1, 1, 1, "102112", obj_variables_globales)
 			If CBool(Forma.Permisos.Consultar.Tag) = True Then
 				If Cl_FuncionesBD.GetTransaccionCampoByte(Forma.TblTransaccion.TxtClave.Text, "IntManLista", obj_variables_globales) Then
 					Forma.BtnRecibir.Visible = True
@@ -2488,7 +2488,7 @@ Public Class Ctrl_Documentos
 				End If
 			End If
 			'boton terminar
-			Forma.Permisos.CargarPermisos(7, 1, 1, 1, 1, 1, 1, 1, "102113")
+			Forma.Permisos.CargarPermisos(7, 1, 1, 1, 1, 1, 1, 1, "102113", obj_variables_globales)
 			If CBool(Forma.Permisos.Consultar.Tag) = True Then
 				'732381 - Se agrega si maneja en produccion este boton
 				If Cl_FuncionesBD.GetTransaccionCampoByte(Forma.TblTransaccion.TxtClave.Text, "IntManLista", obj_variables_globales) Or Cl_FuncionesBD.GetTransaccionCampoByte(Forma.TblTransaccion.TxtClave.Text, "IntBtnTerminar", obj_variables_globales) Then
@@ -2499,7 +2499,7 @@ Public Class Ctrl_Documentos
 				End If
 			End If
 
-			Forma.Permisos.CargarPermisos(7, 1, 1, 1, 1, 1, 1, 1, "102117")
+			Forma.Permisos.CargarPermisos(7, 1, 1, 1, 1, 1, 1, 1, "102117", obj_variables_globales)
 
 			'se valida si activa el boton de envio a la Dian
 			Dim permiso As String
@@ -2508,7 +2508,7 @@ Public Class Ctrl_Documentos
 			Else
 				permiso = "402111"
 			End If
-			Forma.Permisos.CargarPermisos(7, 1, 1, 1, 1, 1, 1, 1, permiso)
+			Forma.Permisos.CargarPermisos(7, 1, 1, 1, 1, 1, 1, 1, permiso, obj_variables_globales)
 			If CBool(Forma.Permisos.Consultar.Tag) = True Then
 				If Forma.TransaccionFacturaE Then
 					Forma.CmdDIAN.Visible = True
@@ -2517,7 +2517,7 @@ Public Class Ctrl_Documentos
 				End If
 			End If
 
-			Forma.Permisos.CargarPermisos(7, 1, 1, 1, 1, 1, 1, 1, "102116")
+			Forma.Permisos.CargarPermisos(7, 1, 1, 1, 1, 1, 1, 1, "102116", obj_variables_globales)
 			If CBool(Forma.Permisos.Consultar.Tag) = True Then
 				If Forma.TransaccionG.IntGestionPedidos Then
 					Forma.CmdGestion.Visible = True
@@ -2528,7 +2528,7 @@ Public Class Ctrl_Documentos
 
 
 			'se valida si activa el boton de Imprimir
-			Forma.Permisos.CargarPermisos(7, 1, 1, 1, 1, 1, 1, 1, "102115")
+			Forma.Permisos.CargarPermisos(7, 1, 1, 1, 1, 1, 1, 1, "102115", obj_variables_globales)
 			If CBool(Forma.Permisos.Consultar.Tag) = True Then
 				If Forma.TransaccionG.IntImpresionLote Then
 					Forma.CmdImprimirLote.Visible = True
@@ -6817,7 +6817,7 @@ Public Class Ctrl_Documentos
 	Public Sub LeerDescuento(ByVal PTransaccion As String, ByVal PDocumento As Long, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing)
 		Dim Strsql As String
 
-		CmdDescuentoFin = New Cl_EjecutarSQL()
+		CmdDescuentoFin = New Cl_EjecutarSQL(obj_variables_globales)
 
 		Try
 			Dim EmpresaActual As Integer = Cl_VariablesGlobales.EmpresaActual

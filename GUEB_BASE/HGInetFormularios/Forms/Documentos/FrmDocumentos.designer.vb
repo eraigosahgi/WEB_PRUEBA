@@ -121,11 +121,20 @@ Partial Class FrmDocumentos
 		Me.TblSucursal = New FworkHgi.HgiComboTabla()
 		Me.LblCampo1 = New FworkHgi.HgiLabel()
 		Me.Datos3 = New DevExpress.XtraTab.XtraTabPage()
+		Me.TblProductoP = New FworkHgi.HgiComboTabla()
+		Me.TxtCostoProd = New FworkHgi.HgiText()
 		Me.GbLiqCostos = New FworkHgi.HgiGroup()
 		Me.HgiLabel13 = New FworkHgi.HgiLabel()
 		Me.HgiLabel11 = New FworkHgi.HgiLabel()
 		Me.TxtTrCostos = New FworkHgi.HgiText()
 		Me.TxtDocCostos = New FworkHgi.HgiText()
+		Me.CmdProductoP = New FworkHgi.HgiBoton()
+		Me.LblCostoProd = New FworkHgi.HgiLabel()
+		Me.TxtCantidadProd = New FworkHgi.HgiText()
+		Me.TblLoteP = New FworkHgi.HgiComboTabla()
+		Me.LblBaseProd = New FworkHgi.HgiLabel()
+		Me.TxtBaseProd = New FworkHgi.HgiText()
+		Me.LblCantidadProd = New FworkHgi.HgiLabel()
 		Me.TbImagenes = New DevExpress.XtraTab.XtraTabPage()
 		Me.btnMostrar = New FworkHgi.HgiBoton()
 		Me.HgiImagenes = New FworkHgi.CtrHgiImagen()
@@ -241,15 +250,6 @@ Partial Class FrmDocumentos
 		Me.SaldosPorBodegaToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
 		Me.ContextMenuStrip2 = New System.Windows.Forms.ContextMenuStrip(Me.components)
 		Me.VerDocumentoToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-		Me.TxtCantidadProd = New FworkHgi.HgiText()
-		Me.LblBaseProd = New FworkHgi.HgiLabel()
-		Me.LblCantidadProd = New FworkHgi.HgiLabel()
-		Me.TxtBaseProd = New FworkHgi.HgiText()
-		Me.TblLoteP = New FworkHgi.HgiComboTabla()
-		Me.LblCostoProd = New FworkHgi.HgiLabel()
-		Me.CmdProductoP = New FworkHgi.HgiBoton()
-		Me.TxtCostoProd = New FworkHgi.HgiText()
-		Me.TblProductoP = New FworkHgi.HgiComboTabla()
 		CType(Me.Observaciones.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
 		CType(Me.TxtTotal.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
 		CType(Me.TxtIva.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -289,9 +289,12 @@ Partial Class FrmDocumentos
 		CType(Me.DatFecha2.Properties.CalendarTimeProperties, System.ComponentModel.ISupportInitialize).BeginInit()
 		CType(Me.DatFecha2.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
 		Me.Datos3.SuspendLayout()
+		CType(Me.TxtCostoProd.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
 		Me.GbLiqCostos.SuspendLayout()
 		CType(Me.TxtTrCostos.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
 		CType(Me.TxtDocCostos.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
+		CType(Me.TxtCantidadProd.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
+		CType(Me.TxtBaseProd.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
 		Me.TbImagenes.SuspendLayout()
 		CType(Me.DgrImagenes, System.ComponentModel.ISupportInitialize).BeginInit()
 		Me.TbCasos.SuspendLayout()
@@ -358,9 +361,6 @@ Partial Class FrmDocumentos
 		CType(Me.DxErrorProvider, System.ComponentModel.ISupportInitialize).BeginInit()
 		Me.ContextMenuStrip1.SuspendLayout()
 		Me.ContextMenuStrip2.SuspendLayout()
-		CType(Me.TxtCantidadProd.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-		CType(Me.TxtBaseProd.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
-		CType(Me.TxtCostoProd.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
 		Me.SuspendLayout()
 		'
 		'TblTransaccion
@@ -2371,6 +2371,71 @@ Partial Class FrmDocumentos
 		Me.Datos3.Tag = "1"
 		Me.Datos3.Text = "Produccion"
 		'
+		'TblProductoP
+		'
+		Me.TblProductoP._EsConsulta = False
+		Me.TblProductoP._EsGrid = False
+		Me.TblProductoP._EsPersonaliza = False
+		Me.TblProductoP._EsTactil = False
+		Me.TblProductoP.BackColor = System.Drawing.Color.Transparent
+		Me.TblProductoP.CampoClave1 = Nothing
+		Me.TblProductoP.CampoDes = Nothing
+		Me.TblProductoP.Location = New System.Drawing.Point(14, 15)
+		Me.TblProductoP.MaximumSize = New System.Drawing.Size(500, 20)
+		Me.TblProductoP.MinimumSize = New System.Drawing.Size(150, 20)
+		Me.TblProductoP.Name = "TblProductoP"
+		Me.TblProductoP.P_Edicion = 1
+		Me.TblProductoP.P_STT = Nothing
+		Me.TblProductoP.P_Tooltip = Nothing
+		Me.TblProductoP.PReadOnly = False
+		Me.TblProductoP.Size = New System.Drawing.Size(292, 20)
+		Me.TblProductoP.TabIndex = 62
+		Me.TblProductoP.Tabla = "TblProductos"
+		Me.TblProductoP.titulo = "&ProductoP"
+		'
+		'TxtCostoProd
+		'
+		Me.TxtCostoProd.AceptaDigito = FworkHgi.HgiText.AceptaDigitos.Todos
+		Me.TxtCostoProd.EnterMoveNextControl = True
+		Me.TxtCostoProd.Location = New System.Drawing.Point(86, 103)
+		Me.TxtCostoProd.MinimumSize = New System.Drawing.Size(0, 20)
+		Me.TxtCostoProd.Name = "TxtCostoProd"
+		Me.TxtCostoProd.P_Defecto = CType(0, Byte)
+		Me.TxtCostoProd.P_Edicion = 3
+		Me.TxtCostoProd.P_HgiNavegar = Nothing
+		Me.TxtCostoProd.P_Muestra = False
+		Me.TxtCostoProd.P_Tabla = Nothing
+		Me.TxtCostoProd.Properties.Appearance.BackColor = System.Drawing.Color.White
+		Me.TxtCostoProd.Properties.Appearance.Font = New System.Drawing.Font("Tahoma", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+		Me.TxtCostoProd.Properties.Appearance.ForeColor = System.Drawing.Color.Black
+		Me.TxtCostoProd.Properties.Appearance.Options.UseBackColor = True
+		Me.TxtCostoProd.Properties.Appearance.Options.UseFont = True
+		Me.TxtCostoProd.Properties.Appearance.Options.UseForeColor = True
+		Me.TxtCostoProd.Properties.Appearance.Options.UseTextOptions = True
+		Me.TxtCostoProd.Properties.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
+		Me.TxtCostoProd.Properties.AppearanceDisabled.BackColor = System.Drawing.Color.LightGray
+		Me.TxtCostoProd.Properties.AppearanceDisabled.ForeColor = System.Drawing.Color.Gray
+		Me.TxtCostoProd.Properties.AppearanceDisabled.Options.UseBackColor = True
+		Me.TxtCostoProd.Properties.AppearanceDisabled.Options.UseForeColor = True
+		Me.TxtCostoProd.Properties.AppearanceFocused.BackColor = System.Drawing.Color.AliceBlue
+		Me.TxtCostoProd.Properties.AppearanceFocused.ForeColor = System.Drawing.Color.BlueViolet
+		Me.TxtCostoProd.Properties.AppearanceFocused.Options.UseBackColor = True
+		Me.TxtCostoProd.Properties.AppearanceFocused.Options.UseForeColor = True
+		Me.TxtCostoProd.Properties.AppearanceReadOnly.BackColor = System.Drawing.Color.Snow
+		Me.TxtCostoProd.Properties.AppearanceReadOnly.ForeColor = System.Drawing.Color.Gray
+		Me.TxtCostoProd.Properties.AppearanceReadOnly.Options.UseBackColor = True
+		Me.TxtCostoProd.Properties.AppearanceReadOnly.Options.UseForeColor = True
+		Me.TxtCostoProd.Properties.AppearanceReadOnly.Options.UseTextOptions = True
+		Me.TxtCostoProd.Properties.AppearanceReadOnly.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
+		Me.TxtCostoProd.Properties.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.UltraFlat
+		Me.TxtCostoProd.Properties.Mask.EditMask = "d"
+		Me.TxtCostoProd.Properties.Mask.MaskType = DevExpress.XtraEditors.Mask.MaskType.Numeric
+		Me.TxtCostoProd.Properties.Mask.UseMaskAsDisplayFormat = True
+		Me.TxtCostoProd.RightToLeft = System.Windows.Forms.RightToLeft.No
+		Me.TxtCostoProd.Size = New System.Drawing.Size(79, 20)
+		Me.TxtCostoProd.TabIndex = 70
+		Me.TxtCostoProd.TipoDato = FworkHgi.HgiText.TipoDatos.Valor
+		'
 		'GbLiqCostos
 		'
 		Me.GbLiqCostos.BackColor = System.Drawing.Color.Transparent
@@ -2507,6 +2572,171 @@ Partial Class FrmDocumentos
 		Me.TxtDocCostos.TabIndex = 23
 		Me.TxtDocCostos.TipoDato = FworkHgi.HgiText.TipoDatos.NumSf
 		Me.TxtDocCostos.ToolTip = "Documento para liquidación de costos"
+		'
+		'CmdProductoP
+		'
+		Me.CmdProductoP.DeshabilitaM = True
+		Me.CmdProductoP.Enabled = False
+		Me.CmdProductoP.Location = New System.Drawing.Point(310, 15)
+		Me.CmdProductoP.Name = "CmdProductoP"
+		Me.CmdProductoP.Oculta = False
+		Me.CmdProductoP.P_Edicion = 1
+		Me.CmdProductoP.Size = New System.Drawing.Size(34, 23)
+		Me.CmdProductoP.TabIndex = 63
+		Me.CmdProductoP.TabStop = False
+		Me.CmdProductoP.Text = "..."
+		Me.CmdProductoP.Visible = False
+		'
+		'LblCostoProd
+		'
+		Me.LblCostoProd.Appearance.Font = New System.Drawing.Font("Tahoma", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+		Me.LblCostoProd.Appearance.Options.UseFont = True
+		Me.LblCostoProd.Location = New System.Drawing.Point(15, 103)
+		Me.LblCostoProd.MinimumSize = New System.Drawing.Size(0, 20)
+		Me.LblCostoProd.Name = "LblCostoProd"
+		Me.LblCostoProd.P_Defecto = CType(0, Byte)
+		Me.LblCostoProd.P_Edicion = 1
+		Me.LblCostoProd.Size = New System.Drawing.Size(28, 20)
+		Me.LblCostoProd.TabIndex = 69
+		Me.LblCostoProd.Text = "Costo"
+		Me.LblCostoProd.TextAlign = System.Drawing.ContentAlignment.BottomLeft
+		'
+		'TxtCantidadProd
+		'
+		Me.TxtCantidadProd.AceptaDigito = FworkHgi.HgiText.AceptaDigitos.Todos
+		Me.TxtCantidadProd.EnterMoveNextControl = True
+		Me.TxtCantidadProd.Location = New System.Drawing.Point(86, 59)
+		Me.TxtCantidadProd.MinimumSize = New System.Drawing.Size(0, 20)
+		Me.TxtCantidadProd.Name = "TxtCantidadProd"
+		Me.TxtCantidadProd.P_Defecto = CType(1, Byte)
+		Me.TxtCantidadProd.P_Edicion = 1
+		Me.TxtCantidadProd.P_HgiNavegar = Nothing
+		Me.TxtCantidadProd.P_Muestra = False
+		Me.TxtCantidadProd.P_Tabla = Nothing
+		Me.TxtCantidadProd.Properties.Appearance.BackColor = System.Drawing.Color.White
+		Me.TxtCantidadProd.Properties.Appearance.Font = New System.Drawing.Font("Tahoma", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+		Me.TxtCantidadProd.Properties.Appearance.ForeColor = System.Drawing.Color.Black
+		Me.TxtCantidadProd.Properties.Appearance.Options.UseBackColor = True
+		Me.TxtCantidadProd.Properties.Appearance.Options.UseFont = True
+		Me.TxtCantidadProd.Properties.Appearance.Options.UseForeColor = True
+		Me.TxtCantidadProd.Properties.Appearance.Options.UseTextOptions = True
+		Me.TxtCantidadProd.Properties.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
+		Me.TxtCantidadProd.Properties.AppearanceDisabled.BackColor = System.Drawing.Color.LightGray
+		Me.TxtCantidadProd.Properties.AppearanceDisabled.ForeColor = System.Drawing.Color.Gray
+		Me.TxtCantidadProd.Properties.AppearanceDisabled.Options.UseBackColor = True
+		Me.TxtCantidadProd.Properties.AppearanceDisabled.Options.UseForeColor = True
+		Me.TxtCantidadProd.Properties.AppearanceFocused.BackColor = System.Drawing.Color.AliceBlue
+		Me.TxtCantidadProd.Properties.AppearanceFocused.ForeColor = System.Drawing.Color.BlueViolet
+		Me.TxtCantidadProd.Properties.AppearanceFocused.Options.UseBackColor = True
+		Me.TxtCantidadProd.Properties.AppearanceFocused.Options.UseForeColor = True
+		Me.TxtCantidadProd.Properties.AppearanceReadOnly.BackColor = System.Drawing.Color.Snow
+		Me.TxtCantidadProd.Properties.AppearanceReadOnly.ForeColor = System.Drawing.Color.Gray
+		Me.TxtCantidadProd.Properties.AppearanceReadOnly.Options.UseBackColor = True
+		Me.TxtCantidadProd.Properties.AppearanceReadOnly.Options.UseForeColor = True
+		Me.TxtCantidadProd.Properties.AppearanceReadOnly.Options.UseTextOptions = True
+		Me.TxtCantidadProd.Properties.AppearanceReadOnly.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
+		Me.TxtCantidadProd.Properties.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.UltraFlat
+		Me.TxtCantidadProd.Properties.Mask.EditMask = "d"
+		Me.TxtCantidadProd.Properties.Mask.MaskType = DevExpress.XtraEditors.Mask.MaskType.Numeric
+		Me.TxtCantidadProd.Properties.Mask.UseMaskAsDisplayFormat = True
+		Me.TxtCantidadProd.RightToLeft = System.Windows.Forms.RightToLeft.No
+		Me.TxtCantidadProd.Size = New System.Drawing.Size(79, 20)
+		Me.TxtCantidadProd.TabIndex = 66
+		Me.TxtCantidadProd.TipoDato = FworkHgi.HgiText.TipoDatos.Cantidad
+		'
+		'TblLoteP
+		'
+		Me.TblLoteP._EsConsulta = False
+		Me.TblLoteP._EsGrid = False
+		Me.TblLoteP._EsPersonaliza = False
+		Me.TblLoteP._EsTactil = False
+		Me.TblLoteP.BackColor = System.Drawing.Color.Transparent
+		Me.TblLoteP.CampoClave1 = Nothing
+		Me.TblLoteP.CampoDes = Nothing
+		Me.TblLoteP.Location = New System.Drawing.Point(14, 37)
+		Me.TblLoteP.MaximumSize = New System.Drawing.Size(500, 20)
+		Me.TblLoteP.MinimumSize = New System.Drawing.Size(150, 20)
+		Me.TblLoteP.Name = "TblLoteP"
+		Me.TblLoteP.P_Edicion = 1
+		Me.TblLoteP.P_STT = Nothing
+		Me.TblLoteP.P_Tooltip = Nothing
+		Me.TblLoteP.PReadOnly = False
+		Me.TblLoteP.Size = New System.Drawing.Size(292, 20)
+		Me.TblLoteP.TabIndex = 64
+		Me.TblLoteP.Tabla = "QryLotes"
+		Me.TblLoteP.Tag = ""
+		Me.TblLoteP.titulo = "&Lote"
+		'
+		'LblBaseProd
+		'
+		Me.LblBaseProd.Appearance.Font = New System.Drawing.Font("Tahoma", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+		Me.LblBaseProd.Appearance.Options.UseFont = True
+		Me.LblBaseProd.Location = New System.Drawing.Point(15, 81)
+		Me.LblBaseProd.MinimumSize = New System.Drawing.Size(0, 20)
+		Me.LblBaseProd.Name = "LblBaseProd"
+		Me.LblBaseProd.P_Defecto = CType(0, Byte)
+		Me.LblBaseProd.P_Edicion = 1
+		Me.LblBaseProd.Size = New System.Drawing.Size(23, 20)
+		Me.LblBaseProd.TabIndex = 67
+		Me.LblBaseProd.Text = "Base"
+		Me.LblBaseProd.TextAlign = System.Drawing.ContentAlignment.BottomLeft
+		'
+		'TxtBaseProd
+		'
+		Me.TxtBaseProd.AceptaDigito = FworkHgi.HgiText.AceptaDigitos.Todos
+		Me.TxtBaseProd.EnterMoveNextControl = True
+		Me.TxtBaseProd.Location = New System.Drawing.Point(86, 81)
+		Me.TxtBaseProd.MinimumSize = New System.Drawing.Size(0, 20)
+		Me.TxtBaseProd.Name = "TxtBaseProd"
+		Me.TxtBaseProd.P_Defecto = CType(1, Byte)
+		Me.TxtBaseProd.P_Edicion = 1
+		Me.TxtBaseProd.P_HgiNavegar = Nothing
+		Me.TxtBaseProd.P_Muestra = False
+		Me.TxtBaseProd.P_Tabla = Nothing
+		Me.TxtBaseProd.Properties.Appearance.BackColor = System.Drawing.Color.White
+		Me.TxtBaseProd.Properties.Appearance.Font = New System.Drawing.Font("Tahoma", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+		Me.TxtBaseProd.Properties.Appearance.ForeColor = System.Drawing.Color.Black
+		Me.TxtBaseProd.Properties.Appearance.Options.UseBackColor = True
+		Me.TxtBaseProd.Properties.Appearance.Options.UseFont = True
+		Me.TxtBaseProd.Properties.Appearance.Options.UseForeColor = True
+		Me.TxtBaseProd.Properties.Appearance.Options.UseTextOptions = True
+		Me.TxtBaseProd.Properties.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
+		Me.TxtBaseProd.Properties.AppearanceDisabled.BackColor = System.Drawing.Color.LightGray
+		Me.TxtBaseProd.Properties.AppearanceDisabled.ForeColor = System.Drawing.Color.Gray
+		Me.TxtBaseProd.Properties.AppearanceDisabled.Options.UseBackColor = True
+		Me.TxtBaseProd.Properties.AppearanceDisabled.Options.UseForeColor = True
+		Me.TxtBaseProd.Properties.AppearanceFocused.BackColor = System.Drawing.Color.AliceBlue
+		Me.TxtBaseProd.Properties.AppearanceFocused.ForeColor = System.Drawing.Color.BlueViolet
+		Me.TxtBaseProd.Properties.AppearanceFocused.Options.UseBackColor = True
+		Me.TxtBaseProd.Properties.AppearanceFocused.Options.UseForeColor = True
+		Me.TxtBaseProd.Properties.AppearanceReadOnly.BackColor = System.Drawing.Color.Snow
+		Me.TxtBaseProd.Properties.AppearanceReadOnly.ForeColor = System.Drawing.Color.Gray
+		Me.TxtBaseProd.Properties.AppearanceReadOnly.Options.UseBackColor = True
+		Me.TxtBaseProd.Properties.AppearanceReadOnly.Options.UseForeColor = True
+		Me.TxtBaseProd.Properties.AppearanceReadOnly.Options.UseTextOptions = True
+		Me.TxtBaseProd.Properties.AppearanceReadOnly.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
+		Me.TxtBaseProd.Properties.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.UltraFlat
+		Me.TxtBaseProd.Properties.Mask.EditMask = "d"
+		Me.TxtBaseProd.Properties.Mask.MaskType = DevExpress.XtraEditors.Mask.MaskType.Numeric
+		Me.TxtBaseProd.Properties.Mask.UseMaskAsDisplayFormat = True
+		Me.TxtBaseProd.RightToLeft = System.Windows.Forms.RightToLeft.No
+		Me.TxtBaseProd.Size = New System.Drawing.Size(79, 20)
+		Me.TxtBaseProd.TabIndex = 68
+		Me.TxtBaseProd.TipoDato = FworkHgi.HgiText.TipoDatos.Cantidad
+		'
+		'LblCantidadProd
+		'
+		Me.LblCantidadProd.Appearance.Font = New System.Drawing.Font("Tahoma", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+		Me.LblCantidadProd.Appearance.Options.UseFont = True
+		Me.LblCantidadProd.Location = New System.Drawing.Point(15, 59)
+		Me.LblCantidadProd.MinimumSize = New System.Drawing.Size(0, 20)
+		Me.LblCantidadProd.Name = "LblCantidadProd"
+		Me.LblCantidadProd.P_Defecto = CType(0, Byte)
+		Me.LblCantidadProd.P_Edicion = 1
+		Me.LblCantidadProd.Size = New System.Drawing.Size(43, 20)
+		Me.LblCantidadProd.TabIndex = 65
+		Me.LblCantidadProd.Text = "Cantidad"
+		Me.LblCantidadProd.TextAlign = System.Drawing.ContentAlignment.BottomLeft
 		'
 		'TbImagenes
 		'
@@ -5171,236 +5401,6 @@ Partial Class FrmDocumentos
 		Me.VerDocumentoToolStripMenuItem.Size = New System.Drawing.Size(156, 22)
 		Me.VerDocumentoToolStripMenuItem.Text = "Ver Documento"
 		'
-		'TxtCantidadProd
-		'
-		Me.TxtCantidadProd.AceptaDigito = FworkHgi.HgiText.AceptaDigitos.Todos
-		Me.TxtCantidadProd.EnterMoveNextControl = True
-		Me.TxtCantidadProd.Location = New System.Drawing.Point(86, 59)
-		Me.TxtCantidadProd.MinimumSize = New System.Drawing.Size(0, 20)
-		Me.TxtCantidadProd.Name = "TxtCantidadProd"
-		Me.TxtCantidadProd.P_Defecto = CType(1, Byte)
-		Me.TxtCantidadProd.P_Edicion = 1
-		Me.TxtCantidadProd.P_HgiNavegar = Nothing
-		Me.TxtCantidadProd.P_Muestra = False
-		Me.TxtCantidadProd.P_Tabla = Nothing
-		Me.TxtCantidadProd.Properties.Appearance.BackColor = System.Drawing.Color.White
-		Me.TxtCantidadProd.Properties.Appearance.Font = New System.Drawing.Font("Tahoma", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-		Me.TxtCantidadProd.Properties.Appearance.ForeColor = System.Drawing.Color.Black
-		Me.TxtCantidadProd.Properties.Appearance.Options.UseBackColor = True
-		Me.TxtCantidadProd.Properties.Appearance.Options.UseFont = True
-		Me.TxtCantidadProd.Properties.Appearance.Options.UseForeColor = True
-		Me.TxtCantidadProd.Properties.Appearance.Options.UseTextOptions = True
-		Me.TxtCantidadProd.Properties.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
-		Me.TxtCantidadProd.Properties.AppearanceDisabled.BackColor = System.Drawing.Color.LightGray
-		Me.TxtCantidadProd.Properties.AppearanceDisabled.ForeColor = System.Drawing.Color.Gray
-		Me.TxtCantidadProd.Properties.AppearanceDisabled.Options.UseBackColor = True
-		Me.TxtCantidadProd.Properties.AppearanceDisabled.Options.UseForeColor = True
-		Me.TxtCantidadProd.Properties.AppearanceFocused.BackColor = System.Drawing.Color.AliceBlue
-		Me.TxtCantidadProd.Properties.AppearanceFocused.ForeColor = System.Drawing.Color.BlueViolet
-		Me.TxtCantidadProd.Properties.AppearanceFocused.Options.UseBackColor = True
-		Me.TxtCantidadProd.Properties.AppearanceFocused.Options.UseForeColor = True
-		Me.TxtCantidadProd.Properties.AppearanceReadOnly.BackColor = System.Drawing.Color.Snow
-		Me.TxtCantidadProd.Properties.AppearanceReadOnly.ForeColor = System.Drawing.Color.Gray
-		Me.TxtCantidadProd.Properties.AppearanceReadOnly.Options.UseBackColor = True
-		Me.TxtCantidadProd.Properties.AppearanceReadOnly.Options.UseForeColor = True
-		Me.TxtCantidadProd.Properties.AppearanceReadOnly.Options.UseTextOptions = True
-		Me.TxtCantidadProd.Properties.AppearanceReadOnly.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
-		Me.TxtCantidadProd.Properties.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.UltraFlat
-		Me.TxtCantidadProd.Properties.Mask.EditMask = "d"
-		Me.TxtCantidadProd.Properties.Mask.MaskType = DevExpress.XtraEditors.Mask.MaskType.Numeric
-		Me.TxtCantidadProd.Properties.Mask.UseMaskAsDisplayFormat = True
-		Me.TxtCantidadProd.RightToLeft = System.Windows.Forms.RightToLeft.No
-		Me.TxtCantidadProd.Size = New System.Drawing.Size(79, 20)
-		Me.TxtCantidadProd.TabIndex = 66
-		Me.TxtCantidadProd.TipoDato = FworkHgi.HgiText.TipoDatos.Cantidad
-		'
-		'LblBaseProd
-		'
-		Me.LblBaseProd.Appearance.Font = New System.Drawing.Font("Tahoma", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-		Me.LblBaseProd.Appearance.Options.UseFont = True
-		Me.LblBaseProd.Location = New System.Drawing.Point(15, 81)
-		Me.LblBaseProd.MinimumSize = New System.Drawing.Size(0, 20)
-		Me.LblBaseProd.Name = "LblBaseProd"
-		Me.LblBaseProd.P_Defecto = CType(0, Byte)
-		Me.LblBaseProd.P_Edicion = 1
-		Me.LblBaseProd.Size = New System.Drawing.Size(23, 20)
-		Me.LblBaseProd.TabIndex = 67
-		Me.LblBaseProd.Text = "Base"
-		Me.LblBaseProd.TextAlign = System.Drawing.ContentAlignment.BottomLeft
-		'
-		'LblCantidadProd
-		'
-		Me.LblCantidadProd.Appearance.Font = New System.Drawing.Font("Tahoma", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-		Me.LblCantidadProd.Appearance.Options.UseFont = True
-		Me.LblCantidadProd.Location = New System.Drawing.Point(15, 59)
-		Me.LblCantidadProd.MinimumSize = New System.Drawing.Size(0, 20)
-		Me.LblCantidadProd.Name = "LblCantidadProd"
-		Me.LblCantidadProd.P_Defecto = CType(0, Byte)
-		Me.LblCantidadProd.P_Edicion = 1
-		Me.LblCantidadProd.Size = New System.Drawing.Size(43, 20)
-		Me.LblCantidadProd.TabIndex = 65
-		Me.LblCantidadProd.Text = "Cantidad"
-		Me.LblCantidadProd.TextAlign = System.Drawing.ContentAlignment.BottomLeft
-		'
-		'TxtBaseProd
-		'
-		Me.TxtBaseProd.AceptaDigito = FworkHgi.HgiText.AceptaDigitos.Todos
-		Me.TxtBaseProd.EnterMoveNextControl = True
-		Me.TxtBaseProd.Location = New System.Drawing.Point(86, 81)
-		Me.TxtBaseProd.MinimumSize = New System.Drawing.Size(0, 20)
-		Me.TxtBaseProd.Name = "TxtBaseProd"
-		Me.TxtBaseProd.P_Defecto = CType(1, Byte)
-		Me.TxtBaseProd.P_Edicion = 1
-		Me.TxtBaseProd.P_HgiNavegar = Nothing
-		Me.TxtBaseProd.P_Muestra = False
-		Me.TxtBaseProd.P_Tabla = Nothing
-		Me.TxtBaseProd.Properties.Appearance.BackColor = System.Drawing.Color.White
-		Me.TxtBaseProd.Properties.Appearance.Font = New System.Drawing.Font("Tahoma", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-		Me.TxtBaseProd.Properties.Appearance.ForeColor = System.Drawing.Color.Black
-		Me.TxtBaseProd.Properties.Appearance.Options.UseBackColor = True
-		Me.TxtBaseProd.Properties.Appearance.Options.UseFont = True
-		Me.TxtBaseProd.Properties.Appearance.Options.UseForeColor = True
-		Me.TxtBaseProd.Properties.Appearance.Options.UseTextOptions = True
-		Me.TxtBaseProd.Properties.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
-		Me.TxtBaseProd.Properties.AppearanceDisabled.BackColor = System.Drawing.Color.LightGray
-		Me.TxtBaseProd.Properties.AppearanceDisabled.ForeColor = System.Drawing.Color.Gray
-		Me.TxtBaseProd.Properties.AppearanceDisabled.Options.UseBackColor = True
-		Me.TxtBaseProd.Properties.AppearanceDisabled.Options.UseForeColor = True
-		Me.TxtBaseProd.Properties.AppearanceFocused.BackColor = System.Drawing.Color.AliceBlue
-		Me.TxtBaseProd.Properties.AppearanceFocused.ForeColor = System.Drawing.Color.BlueViolet
-		Me.TxtBaseProd.Properties.AppearanceFocused.Options.UseBackColor = True
-		Me.TxtBaseProd.Properties.AppearanceFocused.Options.UseForeColor = True
-		Me.TxtBaseProd.Properties.AppearanceReadOnly.BackColor = System.Drawing.Color.Snow
-		Me.TxtBaseProd.Properties.AppearanceReadOnly.ForeColor = System.Drawing.Color.Gray
-		Me.TxtBaseProd.Properties.AppearanceReadOnly.Options.UseBackColor = True
-		Me.TxtBaseProd.Properties.AppearanceReadOnly.Options.UseForeColor = True
-		Me.TxtBaseProd.Properties.AppearanceReadOnly.Options.UseTextOptions = True
-		Me.TxtBaseProd.Properties.AppearanceReadOnly.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
-		Me.TxtBaseProd.Properties.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.UltraFlat
-		Me.TxtBaseProd.Properties.Mask.EditMask = "d"
-		Me.TxtBaseProd.Properties.Mask.MaskType = DevExpress.XtraEditors.Mask.MaskType.Numeric
-		Me.TxtBaseProd.Properties.Mask.UseMaskAsDisplayFormat = True
-		Me.TxtBaseProd.RightToLeft = System.Windows.Forms.RightToLeft.No
-		Me.TxtBaseProd.Size = New System.Drawing.Size(79, 20)
-		Me.TxtBaseProd.TabIndex = 68
-		Me.TxtBaseProd.TipoDato = FworkHgi.HgiText.TipoDatos.Cantidad
-		'
-		'TblLoteP
-		'
-		Me.TblLoteP._EsConsulta = False
-		Me.TblLoteP._EsGrid = False
-		Me.TblLoteP._EsPersonaliza = False
-		Me.TblLoteP._EsTactil = False
-		Me.TblLoteP.BackColor = System.Drawing.Color.Transparent
-		Me.TblLoteP.CampoClave1 = Nothing
-		Me.TblLoteP.CampoDes = Nothing
-		Me.TblLoteP.Location = New System.Drawing.Point(14, 37)
-		Me.TblLoteP.MaximumSize = New System.Drawing.Size(500, 20)
-		Me.TblLoteP.MinimumSize = New System.Drawing.Size(150, 20)
-		Me.TblLoteP.Name = "TblLoteP"
-		Me.TblLoteP.P_Edicion = 1
-		Me.TblLoteP.P_STT = Nothing
-		Me.TblLoteP.P_Tooltip = Nothing
-		Me.TblLoteP.PReadOnly = False
-		Me.TblLoteP.Size = New System.Drawing.Size(292, 20)
-		Me.TblLoteP.TabIndex = 64
-		Me.TblLoteP.Tabla = "QryLotes"
-		Me.TblLoteP.Tag = ""
-		Me.TblLoteP.titulo = "&Lote"
-		'
-		'LblCostoProd
-		'
-		Me.LblCostoProd.Appearance.Font = New System.Drawing.Font("Tahoma", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-		Me.LblCostoProd.Appearance.Options.UseFont = True
-		Me.LblCostoProd.Location = New System.Drawing.Point(15, 103)
-		Me.LblCostoProd.MinimumSize = New System.Drawing.Size(0, 20)
-		Me.LblCostoProd.Name = "LblCostoProd"
-		Me.LblCostoProd.P_Defecto = CType(0, Byte)
-		Me.LblCostoProd.P_Edicion = 1
-		Me.LblCostoProd.Size = New System.Drawing.Size(28, 20)
-		Me.LblCostoProd.TabIndex = 69
-		Me.LblCostoProd.Text = "Costo"
-		Me.LblCostoProd.TextAlign = System.Drawing.ContentAlignment.BottomLeft
-		'
-		'CmdProductoP
-		'
-		Me.CmdProductoP.DeshabilitaM = True
-		Me.CmdProductoP.Enabled = False
-		Me.CmdProductoP.Location = New System.Drawing.Point(310, 15)
-		Me.CmdProductoP.Name = "CmdProductoP"
-		Me.CmdProductoP.Oculta = False
-		Me.CmdProductoP.P_Edicion = 1
-		Me.CmdProductoP.Size = New System.Drawing.Size(34, 23)
-		Me.CmdProductoP.TabIndex = 63
-		Me.CmdProductoP.TabStop = False
-		Me.CmdProductoP.Text = "..."
-		Me.CmdProductoP.Visible = False
-		'
-		'TxtCostoProd
-		'
-		Me.TxtCostoProd.AceptaDigito = FworkHgi.HgiText.AceptaDigitos.Todos
-		Me.TxtCostoProd.EnterMoveNextControl = True
-		Me.TxtCostoProd.Location = New System.Drawing.Point(86, 103)
-		Me.TxtCostoProd.MinimumSize = New System.Drawing.Size(0, 20)
-		Me.TxtCostoProd.Name = "TxtCostoProd"
-		Me.TxtCostoProd.P_Defecto = CType(0, Byte)
-		Me.TxtCostoProd.P_Edicion = 3
-		Me.TxtCostoProd.P_HgiNavegar = Nothing
-		Me.TxtCostoProd.P_Muestra = False
-		Me.TxtCostoProd.P_Tabla = Nothing
-		Me.TxtCostoProd.Properties.Appearance.BackColor = System.Drawing.Color.White
-		Me.TxtCostoProd.Properties.Appearance.Font = New System.Drawing.Font("Tahoma", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-		Me.TxtCostoProd.Properties.Appearance.ForeColor = System.Drawing.Color.Black
-		Me.TxtCostoProd.Properties.Appearance.Options.UseBackColor = True
-		Me.TxtCostoProd.Properties.Appearance.Options.UseFont = True
-		Me.TxtCostoProd.Properties.Appearance.Options.UseForeColor = True
-		Me.TxtCostoProd.Properties.Appearance.Options.UseTextOptions = True
-		Me.TxtCostoProd.Properties.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
-		Me.TxtCostoProd.Properties.AppearanceDisabled.BackColor = System.Drawing.Color.LightGray
-		Me.TxtCostoProd.Properties.AppearanceDisabled.ForeColor = System.Drawing.Color.Gray
-		Me.TxtCostoProd.Properties.AppearanceDisabled.Options.UseBackColor = True
-		Me.TxtCostoProd.Properties.AppearanceDisabled.Options.UseForeColor = True
-		Me.TxtCostoProd.Properties.AppearanceFocused.BackColor = System.Drawing.Color.AliceBlue
-		Me.TxtCostoProd.Properties.AppearanceFocused.ForeColor = System.Drawing.Color.BlueViolet
-		Me.TxtCostoProd.Properties.AppearanceFocused.Options.UseBackColor = True
-		Me.TxtCostoProd.Properties.AppearanceFocused.Options.UseForeColor = True
-		Me.TxtCostoProd.Properties.AppearanceReadOnly.BackColor = System.Drawing.Color.Snow
-		Me.TxtCostoProd.Properties.AppearanceReadOnly.ForeColor = System.Drawing.Color.Gray
-		Me.TxtCostoProd.Properties.AppearanceReadOnly.Options.UseBackColor = True
-		Me.TxtCostoProd.Properties.AppearanceReadOnly.Options.UseForeColor = True
-		Me.TxtCostoProd.Properties.AppearanceReadOnly.Options.UseTextOptions = True
-		Me.TxtCostoProd.Properties.AppearanceReadOnly.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
-		Me.TxtCostoProd.Properties.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.UltraFlat
-		Me.TxtCostoProd.Properties.Mask.EditMask = "d"
-		Me.TxtCostoProd.Properties.Mask.MaskType = DevExpress.XtraEditors.Mask.MaskType.Numeric
-		Me.TxtCostoProd.Properties.Mask.UseMaskAsDisplayFormat = True
-		Me.TxtCostoProd.RightToLeft = System.Windows.Forms.RightToLeft.No
-		Me.TxtCostoProd.Size = New System.Drawing.Size(79, 20)
-		Me.TxtCostoProd.TabIndex = 70
-		Me.TxtCostoProd.TipoDato = FworkHgi.HgiText.TipoDatos.Valor
-		'
-		'TblProductoP
-		'
-		Me.TblProductoP._EsConsulta = False
-		Me.TblProductoP._EsGrid = False
-		Me.TblProductoP._EsPersonaliza = False
-		Me.TblProductoP._EsTactil = False
-		Me.TblProductoP.BackColor = System.Drawing.Color.Transparent
-		Me.TblProductoP.CampoClave1 = Nothing
-		Me.TblProductoP.CampoDes = Nothing
-		Me.TblProductoP.Location = New System.Drawing.Point(14, 15)
-		Me.TblProductoP.MaximumSize = New System.Drawing.Size(500, 20)
-		Me.TblProductoP.MinimumSize = New System.Drawing.Size(150, 20)
-		Me.TblProductoP.Name = "TblProductoP"
-		Me.TblProductoP.P_Edicion = 1
-		Me.TblProductoP.P_STT = Nothing
-		Me.TblProductoP.P_Tooltip = Nothing
-		Me.TblProductoP.PReadOnly = False
-		Me.TblProductoP.Size = New System.Drawing.Size(292, 20)
-		Me.TblProductoP.TabIndex = 62
-		Me.TblProductoP.Tabla = "TblProductos"
-		Me.TblProductoP.titulo = "&ProductoP"
-		'
 		'FrmDocumentos
 		'
 		Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
@@ -5460,10 +5460,13 @@ Partial Class FrmDocumentos
 		CType(Me.DatFecha2.Properties, System.ComponentModel.ISupportInitialize).EndInit()
 		Me.Datos3.ResumeLayout(False)
 		Me.Datos3.PerformLayout()
+		CType(Me.TxtCostoProd.Properties, System.ComponentModel.ISupportInitialize).EndInit()
 		Me.GbLiqCostos.ResumeLayout(False)
 		Me.GbLiqCostos.PerformLayout()
 		CType(Me.TxtTrCostos.Properties, System.ComponentModel.ISupportInitialize).EndInit()
 		CType(Me.TxtDocCostos.Properties, System.ComponentModel.ISupportInitialize).EndInit()
+		CType(Me.TxtCantidadProd.Properties, System.ComponentModel.ISupportInitialize).EndInit()
+		CType(Me.TxtBaseProd.Properties, System.ComponentModel.ISupportInitialize).EndInit()
 		Me.TbImagenes.ResumeLayout(False)
 		CType(Me.DgrImagenes, System.ComponentModel.ISupportInitialize).EndInit()
 		Me.TbCasos.ResumeLayout(False)
@@ -5539,9 +5542,6 @@ Partial Class FrmDocumentos
 		CType(Me.DxErrorProvider, System.ComponentModel.ISupportInitialize).EndInit()
 		Me.ContextMenuStrip1.ResumeLayout(False)
 		Me.ContextMenuStrip2.ResumeLayout(False)
-		CType(Me.TxtCantidadProd.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-		CType(Me.TxtBaseProd.Properties, System.ComponentModel.ISupportInitialize).EndInit()
-		CType(Me.TxtCostoProd.Properties, System.ComponentModel.ISupportInitialize).EndInit()
 		Me.ResumeLayout(False)
 
 	End Sub

@@ -356,17 +356,23 @@ Public Class Cl_EjecutarSQL
 	End Sub
 
 	Sub New(ByVal obj_variables_globales As ObjVariablesGlobales)
-
 		Try
-			CerrarConexionSQL()
-		Catch ex As Exception
-		End Try
+			If Not IsNothing(obj_variables_globales) Then
+				Try
+					CerrarConexionSQL()
+				Catch ex As Exception
+					Throw New ApplicationException("Variables Globales NULL - Cl_EjecutarSQL")
+				End Try
 
-		objconexionSQL.ConnectionString = StringConeccionSQL(obj_variables_globales)
-		'StringConnSQL = StringConeccionSQL()
-		'objconexionSQL.ConnectionString = StringConnSQL
-		stringconnOLEDB = StringConeccionCia(obj_variables_globales.rutaBaseCompania)
-		objconexionOLEDB.ConnectionString = stringconnOLEDB
+				objconexionSQL.ConnectionString = StringConeccionSQL(obj_variables_globales)
+				'StringConnSQL = StringConeccionSQL()
+				'objconexionSQL.ConnectionString = StringConnSQL
+				stringconnOLEDB = StringConeccionCia(obj_variables_globales.rutaBaseCompania)
+				objconexionOLEDB.ConnectionString = stringconnOLEDB
+			End If
+		Catch ex As Exception
+			Throw New ApplicationException(ex.Message, ex.InnerException)
+		End Try
 	End Sub
 
 	''' <summary>

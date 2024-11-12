@@ -367,11 +367,14 @@ Public Class Cl_FuncionesForms
 	Public Shared Function MensajeCritico(ByVal PTexto As String, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing) As DialogResult
 
 		Try
-			If Not IsNothing(obj_variables_globales) Then
-				Throw New ApplicationException(PTexto)
-			Else
-				Return MessageBox.Show(PTexto, "HGInet", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1)
-			End If
+
+			Throw New ApplicationException(PTexto)
+
+			'If Not IsNothing(obj_variables_globales) Then
+			'	Throw New ApplicationException(PTexto)
+			'Else
+			'	Return MessageBox.Show(PTexto, "HGInet", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1)
+			'End If
 
 		Catch ex As Exception
 			'Cl_Funciones.DesplegarError(ex)

@@ -279,7 +279,8 @@ Public Class FrmDocumentos
 			CtrlForma.CambiaFila()
 
 		Catch ex As Exception
-			Cl_Funciones.DesplegarError(ex)
+			Throw New ApplicationException(ex.Message, ex.InnerException)
+			'Cl_Funciones.DesplegarError(ex)
 		End Try
 	End Sub
 	Public Sub ValidarGrid(ByVal sender As Object, ByVal e As DevExpress.XtraEditors.Controls.BaseContainerValidateEditorEventArgs) Handles DgrDetalle.ValidatingEditor
@@ -1715,7 +1716,8 @@ Public Class FrmDocumentos
 
 			End If
 		Catch ex As Exception
-			Cl_Funciones.DesplegarError(ex)
+			'Cl_Funciones.DesplegarError(ex)
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 	End Sub
 	Private Function CreaDoc(ByVal BTransaccion As String, ByVal BDocumento As Long, ByVal BolPedido As Boolean, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing) As Boolean
@@ -1870,7 +1872,8 @@ Public Class FrmDocumentos
 			End If
 			Return Creadocumento
 		Catch ex As Exception
-			Cl_Funciones.DesplegarError(ex)
+			'Cl_Funciones.DesplegarError(ex)
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 
 	End Function
@@ -3130,7 +3133,8 @@ Public Class FrmDocumentos
 
 			End If
 		Catch ex As Exception
-			Cl_Funciones.DesplegarError(ex)
+			'Cl_Funciones.DesplegarError(ex)
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 	End Sub
 
