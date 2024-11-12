@@ -20,192 +20,19 @@ app.controller('ConsultaTurnosController', function ConsultaTurnosController($sc
     ObtenerTurnos();
 
     function ObtenerTurnos() {
+
+        $("#gridTurnos").dxDataGrid({});
         Turnos_Storage = [];
-
-        SrvTurnos.Obtener().then(function (response) {
-
-            Eliminar = response.Eliminar;
-            Agregar = response.Ingresar;
-            Editar = response.Editar
-            AlmacenTurnos = new DevExpress.data.ArrayStore({
-                key: "IntIdTurno",
-                data: response.Datos
-            });
-
-            //Cargar Grid gridTurnos
-            $("#gridTurnos").dxDataGrid({
-                dataSource: {
-                    store: AlmacenTurnos,
-                    reshapeOnPush: true
-                },
-                "export": {
-                    enabled: true,
-                    fileName: "Turnos",
-                    id: "BtnExportar",
-                    allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel" }
-                },
-                rowAlternationEnabled: true,
-                showRowLines: true,
-                showColumnLines: true,
-                showBorders: true,
-                focusedRowEnabled: true,
-                keyExpr: "IntIdTurno",
-                filterRow: {
-                    visible: true,
-                    applyFilter: "auto"
-                },
-                headerFilter: {
-                    visible: true
-                },
-                paging: {
-                    pageSize: 10
-                },
-                pager: {
-                    showPageSizeSelector: true,
-                    allowedPageSizes: [10, 15, 20],
-                    showInfo: true
-                },
-                columnChooser: {
-                    enabled: true,
-                    mode: "select",
-                    title: "Selector de Columnas"
-                },
-                onContentReady: function (e) {
-                    $("#gridTurnos").dxDataGrid({
-                        onToolbarPreparing: function (e) {
-                            e.toolbarOptions.items.unshift({
-
-                                location: "after",
-                                widget: "dxButton",
-                                options: {
-                                    icon: "refresh", elementAttr: { title: "Actualizar" },
-                                    onClick: function () {
-                                        ObtenerTurnos();
-                                    }
-                                }
-                            },
-                                {
-                                    location: "after",
-                                    widget: "dxButton",
-                                    visible: Agregar,
-                                    options: {
-                                        icon: "add", elementAttr: { title: "Nuevo" },
-                                        onClick: function () {
-                                            TurnosIrAGestion();
-                                            $rootScope.nuevoTurno();
-                                        }
-                                    }
-                                })
-                        }
-                    });
-                },
-                onToolbarPreparing: function (e) {
-                    var dataGrid = e.component;
-
-                    e.toolbarOptions.items.unshift({
-
-                        location: "after",
-                        widget: "dxButton",
-                        options: {
-                            icon: "refresh", elementAttr: { title: "Actualizar" },
-                            onClick: function () {
-                                ObtenerTurnos();
-                            }
-                        }
-                    },
-                    {
-                        location: "after",
-                        widget: "dxButton",
-                        visible: Agregar,
-                        options: {
-                            icon: "add", elementAttr: { title: "Nuevo" },
-                            onClick: function () {
-                                TurnosIrAGestion();
-                                $rootscope.nuevoTurno();
-                            }
-                        }
-                    })
-                },
-                onFocusedRowChanged: function (e) {
-                    try {
-                        CodigoTurnosGlobal = e.row.key;
-                    } catch (e) {
-                        $("#gridTurnos").dxDataGrid("instance").refresh();
-                    }
-                },
-                columns: [
-                {
-                    caption: "Gestión",
-                    width: "auto",
-                    cellTemplate: function (container, options) {
-
-                        //Agregar = options.data.Ingresar;
-
-                        Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
-                        Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
-
-                        $("<div>")
-                            .append(
-                                $("<a style='display: inline-block; text-decoration: none;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
-                                    elementAttr: { title: "Editar" },
-                                    onClick: function () {
-                                        TurnosIrAGestion();
-                                        $rootScope.editarTurnos(options.data);
-                                    }
-                                }).removeClass("dx-button dx-button-normal dx-widget")
-                        )
-                        .append(
-                                $("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
-                                    elementAttr: { title: "Eliminar" },
-                                    onClick: function () {
-                                        LoadSwalConfirm('error', 'Eliminar', '¿Desea eliminar el registro ' + options.data.IntIdTurno + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarTurno, options.data.IntIdTurno);
-                                    }
-                                }).removeClass("dx-button dx-button-normal dx-widget")
-                        )
-                            .append($(""))
-                            .appendTo(container);
-                    }
-                },
-
-                {
-                    dataField: "IntIdTurno",
-                    caption: "Codigo",
-                    dataType: "int",
-
-                },
-                {
-                    caption: "Descripción",
-                    dataField: "StrDescripcion",
-                    dataType: "string",
-                    width: "50%",
-                },
-                //{
-
-                //    caption: "Hora Inicial",
-                //    dataField: "IntHoraI",
-                //    dataType: "string",
-
-
-                //}, {
-
-                //    caption: "Hora Final",
-                //    dataField: "IntHoraF",
-                //    dataType: "string",
-                //},
-                {
-
-                    caption: "Cantidad Horas",
-                    dataField: "IntHorasBase",
-                    format: "#,##0.00000",
-                    dataType: "decimal"
-                }
-
-                ]
-
-            });
-
-
+        AlmacenTurnos = new DevExpress.data.ArrayStore({
+            key: "IntIdTurno",
+            data: Turnos_Storage,
+            onPush: function (changes) {
+                $("#gridTurnos").dxDataGrid("instance").refresh();
+            },
         });
+        SrvTurnos.Obtener().then(function (response) {
+            $rootScope.consultarTurnos(response);
+        });         
 
     }
 
@@ -214,7 +41,7 @@ app.controller('ConsultaTurnosController', function ConsultaTurnosController($sc
             data.forEach(function (d) {
                 Documentos = d;
                 AlmacenTurnos.push([{ type: "insert", data: Documentos }]);
-            });
+            });         
         }
     }
     ////**************************************************************************
@@ -224,17 +51,195 @@ app.controller('ConsultaTurnosController', function ConsultaTurnosController($sc
     $scope.CodigoTurnos;
     //Consultar Turnos
     $rootScope.consultarTurnos = function (data) {
-        Turnos = data;
-        $rootScope.cargarTurnos(Turnos);
+        Eliminar = data.Eliminar;
+        Agregar = data.Ingresar;
+        Editar = data.Editar
+        AlmacenTurnos = new DevExpress.data.ArrayStore({
+            key: "IntIdTurno",
+            data: data.Datos
+        });
+
+        //Cargar Grid gridTurnos
         $("#gridTurnos").dxDataGrid({
             dataSource: {
                 store: AlmacenTurnos,
-                reshapeOnPush: true
-            }
-        });
-        $("#gridTurnos").dxDataGrid("instance").refresh();
+                reshapeOnPush: true,
+                pushAggregationTimeout: 100,
+            },
+            "export": {
+                enabled: true,
+                fileName: "Turnos",
+                id: "BtnExportar",
+                allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel" }
+            },
+            rowAlternationEnabled: true,
+            showRowLines: true,
+            showColumnLines: true,
+            showBorders: true,
+            focusedRowEnabled: true,
+            keyExpr: "IntIdTurno",
+            filterRow: {
+                visible: true,
+                applyFilter: "auto"
+            },
+            headerFilter: {
+                visible: true
+            },
+            paging: {
+                pageSize: 10
+            },
+            pager: {
+                showPageSizeSelector: true,
+                allowedPageSizes: [10, 15, 20],
+                showInfo: true
+            },
+            columnChooser: {
+                enabled: true,
+                mode: "select",
+                title: "Selector de Columnas"
+            },
+            onContentReady: function (e) {
+                $("#gridTurnos").dxDataGrid({
+                    onToolbarPreparing: function (e) {
+                        e.toolbarOptions.items.unshift({
 
+                            location: "after",
+                            widget: "dxButton",
+                            options: {
+                                icon: "refresh", elementAttr: { title: "Actualizar" },
+                                onClick: function () {
+                                    ObtenerTurnos();
+                                }
+                            }
+                        },
+                            {
+                                location: "after",
+                                widget: "dxButton",
+                                visible: Agregar,
+                                options: {
+                                    icon: "add", elementAttr: { title: "Nuevo" },
+                                    onClick: function () {
+                                        TurnosIrAGestion();
+                                        $rootScope.nuevoTurno();
+                                    }
+                                }
+                            })
+                    }
+                });
+            },
+            onToolbarPreparing: function (e) {
+                var dataGrid = e.component;
+
+                e.toolbarOptions.items.unshift({
+
+                    location: "after",
+                    widget: "dxButton",
+                    options: {
+                        icon: "refresh", elementAttr: { title: "Actualizar" },
+                        onClick: function () {
+                            ObtenerTurnos();
+                        }
+                    }
+                },
+                {
+                    location: "after",
+                    widget: "dxButton",
+                    visible: Agregar,
+                    options: {
+                        icon: "add", elementAttr: { title: "Nuevo" },
+                        onClick: function () {
+                            TurnosIrAGestion();
+                            $rootscope.nuevoTurno();
+                        }
+                    }
+                })
+            },
+            onFocusedRowChanged: function (e) {
+                try {
+                    CodigoTurnosGlobal = e.row.key;
+                } catch (e) {
+                    $("#gridTurnos").dxDataGrid("instance").refresh();
+                }
+            },
+            columns: [
+            {
+                caption: "Gestión",
+                width: 100,
+                cellTemplate: function (container, options) {
+
+                    Editar = (Editar == true || Editar == "inline-block") ? "inline-block" : "none";
+                    Eliminar = (Eliminar == true || Eliminar == "inline-block") ? "inline-block" : "none";
+
+                    $("<div style='display: flex; justify-content: space-around; flex-wrap: nowrap;'>")
+                    .append(
+                        $("<a style='scale: 1.2; text-decoration: none; margin-right:10px; display:inline-block' title='Ver' class='dx-link dx-link-edit dx-icon-info dx-ver-gestion'></a>&nbsp;&nbsp; ").dxButton({
+                            elementAttr: { title: "Ver" },
+                            onClick: function () {
+                                TurnosIrAGestion();
+                                $rootScope.editarTurnos(options.data, true);
+
+                            }
+                        }).removeClass("dx-button dx-button-normal dx-widget")
+                    )
+                    .append(
+                        $("<a style='scale: 1.2; text-decoration: none; margin-right:10px; display:" + Editar + " ' title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+                            elementAttr: { title: "Editar" },
+                            onClick: function () {
+                                TurnosIrAGestion();
+                                $rootScope.editarTurnos(options.data);
+                            }
+                        }).removeClass("dx-button dx-button-normal dx-widget")
+                    )
+                    .append(
+                        $("<a style='scale: 1.2; text-decoration: none; display:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash dx-eliminar-gestion'></a>&nbsp;&nbsp;").dxButton({
+                            elementAttr: { title: "Eliminar" },
+                            onClick: function () {
+                                LoadSwalConfirm('error', 'Eliminar', '¿Desea eliminar el registro ' + options.data.IntIdTurno + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarTurno, options.data.IntIdTurno);
+                            }
+                        }).removeClass("dx-button dx-button-normal dx-widget")
+                    )
+                        .append($(""))
+                        .appendTo(container);
+                }
+            },
+
+            {
+                dataField: "IntIdTurno",
+                caption: "Código",
+                dataType: "int",
+
+            },
+            {
+                caption: "Descripción",
+                dataField: "StrDescripcion",
+                dataType: "string",
+                width: "50%",
+            },
+            {
+
+                caption: "Hora Inicial",
+                dataField: "IntHoraI",
+                dataType: 'datetime',
+                format: "hh:mm a",
+            }, 
+            {
+                caption: "Hora Final",
+                dataField: "IntHoraF",
+                dataType: 'datetime',
+                format: "hh:mm a",
+            },
+            {
+                caption: "Cantidad Horas",
+                dataField: "IntHorasBase",
+                format: "#,##0.00000",
+                dataType: "decimal"
+            }
+
+            ]
+
+        });
     }
+
     //Eliminar Turnos
     $rootScope.EliminarTurno = function (Turnos) {
         SrvTurnos.Eliminar(Turnos).then(function (dato) {
@@ -242,8 +247,6 @@ app.controller('ConsultaTurnosController', function ConsultaTurnosController($sc
                 type: "remove",
                 key: Turnos
             }]);
-
-            $("#gridTurnos").dxDataGrid("instance").refresh();
         });
     }
 
@@ -278,16 +281,12 @@ app.controller('GestionTurnosController', function GestionTurnosController($scop
 
 
     $("#txtTurno_Id").dxNumberBox({
+        label: "Código",
         tabIndex: 25301170,
         accessKey: "IntIdTurno",
         onValueChanged: function (data) {
             Datos_Turnos_IntIdTurno = data.value;
         }
-		, onFocusOut: function (data) {
-		    if (Proceso == "Nuevo") {
-		        MaestroExiste(AlmacenTurnos, "IntIdTurno", "StrDescripcion", data.component._changedValue);
-		    }
-		}
     }).dxValidator({
         validationGroup: ValidarGestionTurnos,
         validationRules: [{
@@ -303,6 +302,7 @@ app.controller('GestionTurnosController', function GestionTurnosController($scop
 
 
     $("#txtTurno_Descripcion").dxTextBox({
+        label: "Descripción",
         tabIndex: 25301171,
         name: "controlDescripcion",
         onValueChanged: function (data) {
@@ -321,8 +321,9 @@ app.controller('GestionTurnosController', function GestionTurnosController($scop
         }]
     });
 
-
-    $("#txtTurno_HoraInicial").dxSelectBox({
+    CargarListaLookup("", "txtTurno_HoraInicial", "", "ID", "Descripcion", 25301172);
+    $("#txtTurno_HoraInicial").dxLookup({
+        label: "Hora Inicial",
         dataSource: new DevExpress.data.ArrayStore({
             key: "ID",
             data: data_Turnos_HoraI
@@ -331,23 +332,25 @@ app.controller('GestionTurnosController', function GestionTurnosController($scop
         valueExpr: "ID",
         tabIndex: 25301172,
         onValueChanged: function (data) {
-            if (data.value == false) {
-                Datos_Turnos_IntHoraI = "00:00";
-            } else {
-                Datos_Turnos_IntHoraI = data.value;
-            }
-
-        }
-    //}).dxValidator({
-    //    validationGroup: ValidarGestionTurnos,
-    //    validationRules: [{
-    //        type: "required",
-    //        message: "Debe indicar la hora inicial"
-    //    }]
+            Datos_Turnos_IntHoraI = data.value;
+        },
+        itemTemplate: function (datos) {
+            try {
+                return datos["ID"];
+            } catch (e) { }
+        },
+    }).dxValidator({
+        validationGroup: ValidarGestionTurnos,
+        validationRules: [{
+            type: "required",
+            message: "Debe indicar la hora inicial"
+        }]
     });
 
 
-    $("#txtTurno_HoraFinal").dxSelectBox({
+    CargarListaLookup("", "txtTurno_HoraFinal", "", "ID", "Descripcion", 25301173);
+    $("#txtTurno_HoraFinal").dxLookup({
+        label: "Hora Final",
         dataSource: new DevExpress.data.ArrayStore({
             data: data_Turnos_HoraF,
             key: "ID"
@@ -356,23 +359,25 @@ app.controller('GestionTurnosController', function GestionTurnosController($scop
         valueExpr: "ID",
         tabIndex: 25301173,
         onValueChanged: function (data) {
-            if (data.value == false) {
-                Datos_Turnos_IntHoraF = "00:00";
-            } else {
-                Datos_Turnos_IntHoraF = data.value;
-            }
-        }
-    //})
-    //.dxValidator({
-    //    validationGroup: ValidarGestionTurnos,
-    //    validationRules: [{
-    //        type: "required",
-    //        message: "Debe indicar la hora final"
-    //    }]
+            Datos_Turnos_IntHoraF = data.value;
+        },
+        itemTemplate: function (datos) {
+            try {
+                return datos["ID"];
+            } catch (e) { }
+        },
+    })
+    .dxValidator({
+        validationGroup: ValidarGestionTurnos,
+        validationRules: [{
+            type: "required",
+            message: "Debe indicar la hora final"
+        }]
     });
 
 
     $("#txtTurno_HorasBase").dxNumberBox({
+        label: "Horas Base",
         tabIndex: 25301174,
         format: {
             type: "fixedPoint",
@@ -391,7 +396,7 @@ app.controller('GestionTurnosController', function GestionTurnosController($scop
 
 
     $("#txtTurno_TrabajaFestivos").dxCheckBox({
-        tabIndex: 25301175,
+        tabIndex: -1,
         value: false,
         text: 'Trabaja Festivos',
         onValueChanged: function (data) {
@@ -401,7 +406,7 @@ app.controller('GestionTurnosController', function GestionTurnosController($scop
 
 
     $("#txtTurno_CompensaFestivos").dxCheckBox({
-        tabIndex: 25301176,
+        tabIndex: -1,
         value: false,
         text: 'Compensa Festivos',
         onValueChanged: function (data) {
@@ -409,21 +414,66 @@ app.controller('GestionTurnosController', function GestionTurnosController($scop
         }
     });
 
-
     //Botón guardar
     $("#BtnGuardarTurnos").dxButton({
-        tabIndex: 25301177,
+        tabIndex: 25301175,
         icon: 'save',
         text: "Guardar",
         type: "default",
         validationGroup: ValidarGestionTurnos,
         onClick: function (e) {
+
+            $("#txtTurno_Id").dxNumberBox({ }).dxValidator({
+                validationGroup: ValidarGestionTurnos,
+                validationRules: [{
+                    type: "required",
+                    message: "Debe indicar el código"
+                }, {
+                    type: "stringLength",
+                    max: 50,
+                    min: 1,
+                    message: "El código no puede ser mayor a 50 digitos"
+                }]
+            });
+
+
+            $("#txtTurno_Descripcion").dxTextBox({ }).dxValidator({
+                validationGroup: ValidarGestionTurnos,
+                validationRules: [{
+                    type: "required",
+                    message: "Debe indicar la descripción"
+                }, {
+                    type: "stringLength",
+                    max: 50,
+                    min: 0,
+                    message: "La descripción no puede ser mayor a 50 caracteres"
+                }]
+            });
+
+
+            $("#txtTurno_HoraInicial").dxLookup({}).dxValidator({
+                validationGroup: ValidarGestionTurnos,
+                validationRules: [{
+                    type: "required",
+                    message: "Debe indicar la hora inicial"
+                }]
+            });
+
+
+            $("#txtTurno_HoraFinal").dxLookup({}).dxValidator({
+                validationGroup: ValidarGestionTurnos,
+                validationRules: [{
+                    type: "required",
+                    message: "Debe indicar la hora final"
+                }]
+            });
+
+
             var result = e.validationGroup.validate();
             if (result.isValid) {
                 GuardarTurnos();
             }
         }
-
     });
 
     $("#BtnCancelarTurnos").dxButton({
@@ -442,7 +492,6 @@ app.controller('GestionTurnosController', function GestionTurnosController($scop
         //Nuevo
         if (Proceso == "Nuevo") {
             var ObjTurnos = ({
-
                 IntIdTurno: Datos_Turnos_IntIdTurno,
                 StrDescripcion: Datos_Turnos_StrDescripcion,
                 IntHoraI: Datos_Turnos_IntHoraI,
@@ -451,47 +500,38 @@ app.controller('GestionTurnosController', function GestionTurnosController($scop
                 IntTrabajaFestivos: Datos_Turnos_IntTrabajaFestivos,
                 IntCompensaFestivos: Datos_Turnos_IntCompensaFestivos,
                 IdSeguridad: Datos_Turnos_IdSeguridad
-
-
             });
 
-            SrvTurnos.Guardar(ObjTurnos).then(function (data) {
+            var existe_turno = MaestroExiste(AlmacenTurnos, "IntIdTurno", "StrDescripcion", Datos_Turnos_IntIdTurno);
 
+            if (!existe_turno) {
+                SrvTurnos.Guardar(ObjTurnos).then(function (data) {
 
-                var nuevoTurno = [
-                                {
-                                    IntIdTurno: Datos_Turnos_IntIdTurno,
-                                    StrDescripcion: Datos_Turnos_StrDescripcion,
-                                    IntHoraI: Datos_Turnos_IntHoraI,
-                                    IntHoraF: Datos_Turnos_IntHoraF,
-                                    IntHorasBase: Datos_Turnos_IntHorasBase,
-                                    IntTrabajaFestivos: Datos_Turnos_IntTrabajaFestivos,
-                                    IntCompensaFestivos: Datos_Turnos_IntCompensaFestivos,
-                                    IdSeguridad: Datos_Turnos_IdSeguridad
+                    var nuevoTurno = [{
+                        IntIdTurno: data.Datos.IntIdTurno,
+                        StrDescripcion: data.Datos.StrDescripcion,
+                        IntHoraI: data.Datos.IntHoraI,
+                        IntHoraF: data.Datos.IntHoraF,
+                        IntHorasBase: data.Datos.IntHorasBase,
+                        IntTrabajaFestivos: data.Datos.IntTrabajaFestivos,
+                        IntCompensaFestivos: data.Datos.IntCompensaFestivos,
+                        IdSeguridad: data.Datos.IdSeguridad
+                    }];
 
-
-                                }];
-
-                CodigoTurnosGlobal = data.Datos.IntIdTurno;
-                $rootScope.cargarTurnos(nuevoTurno);
-                FocoRegistro(data.Datos.IntIdTurno);
-                $("#gridTurnos").dxDataGrid("instance").refresh();
-                $("#gridTurnos").dxDataGrid("instance").focus();
-
-                //Cierro la vista modal
-                //cerrarModal('modal_Turnos');
-                $("#PnlgridTurnos").show();
-                $("#PnlGestionTurnos").hide();
-                LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctente.', 'btn btn-success', 'Aceptar');
-            }, function (response) {
-                $('#txtTurno_Id').focus();
-            });
+                    CodigoTurnosGlobal = data.Datos.IntIdTurno;
+                    $rootScope.cargarTurnos(nuevoTurno);
+                    FocoRegistro(data.Datos.IntIdTurno);
+                    TurnosIrAConsulta();
+                    DevExpress.ui.notify("Registro almacenado con éxito", 'success', 3000);
+                }, function (response) {
+                    $('#txtTurno_Id').focus();
+                });
+            }
         }
         //Editar
         if (Proceso == "Editar") {
 
             var ObjTurnos = ({
-
                 IntIdTurno: Datos_Turnos_IntIdTurno,
                 StrDescripcion: Datos_Turnos_StrDescripcion,
                 IntHoraI: Datos_Turnos_IntHoraI,
@@ -500,28 +540,20 @@ app.controller('GestionTurnosController', function GestionTurnosController($scop
                 IntTrabajaFestivos: Datos_Turnos_IntTrabajaFestivos,
                 IntCompensaFestivos: Datos_Turnos_IntCompensaFestivos,
                 IdSeguridad: Datos_Turnos_IdSeguridad
-
-
             });
 
             SrvTurnos.Editar(ObjTurnos, CodigoTurnosGlobal).then(function (data) {
 
-                var TurnosActualizado =
-
-
-                                {
-                                    IntIdTurno: Datos_Turnos_IntIdTurno,
-                                    StrDescripcion: Datos_Turnos_StrDescripcion,
-                                    IntHoraI: Datos_Turnos_IntHoraI,
-                                    IntHoraF: Datos_Turnos_IntHoraF,
-                                    IntHorasBase: Datos_Turnos_IntHorasBase,
-                                    IntTrabajaFestivos: Datos_Turnos_IntTrabajaFestivos,
-                                    IntCompensaFestivos: Datos_Turnos_IntCompensaFestivos,
-                                    IdSeguridad: Datos_Turnos_IdSeguridad
-
-                                }
-
-
+                var TurnosActualizado = {
+                    IntIdTurno: data.Datos.IntIdTurno,
+                    StrDescripcion: data.Datos.StrDescripcion,
+                    IntHoraI: data.Datos.IntHoraI,
+                    IntHoraF: data.Datos.IntHoraF,
+                    IntHorasBase: data.Datos.IntHorasBase,
+                    IntTrabajaFestivos: data.Datos.IntTrabajaFestivos,
+                    IntCompensaFestivos: data.Datos.IntCompensaFestivos,
+                    IdSeguridad: data.Datos.IdSeguridad
+                }
 
                 //Si solo cbio datos del Turnos, entonces solo hacemos update
                 AlmacenTurnos.push([{
@@ -530,17 +562,13 @@ app.controller('GestionTurnosController', function GestionTurnosController($scop
                     data: TurnosActualizado
                 }]);
 
+                CodigoTurnosGlobal = data.Datos.IntIdTurno;
                 LimpiarTurnos();
                 FocoRegistro(data.Datos.IntIdTurno);
-                $("#gridTurnos").dxDataGrid("instance").refresh();
-                $("#gridTurnos").dxDataGrid("instance").focus();
-                //Cierro la vista modal				
-                //cerrarModal('modal_Turnos');
-                $("#PnlgridTurnos").show();
-                $("#PnlGestionTurnos").hide();
-                //LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctente.', 'btn btn-success', 'Aceptar');
-
+                
                 LoadSwalConfirm('success', 'Actualizar', 'Registro almacenado correctente. ¿Desea actualizar las horas en los empleados que tengan este turno?', 'btn btn-success', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.Actualizarhorasturno, TurnosActualizado);
+
+                TurnosIrAConsulta();
 
             }, function (response) {
                 $('#txtTurno_Id').focus();
@@ -573,17 +601,21 @@ app.controller('GestionTurnosController', function GestionTurnosController($scop
     }
 
     //Editar
-    $rootScope.editarTurnos = function (data) {
+    $rootScope.editarTurnos = function (data, solo_ver) {
+
+        //Se agrega este proceso para validar si el usuario le dio ver o editar
+        if (solo_ver == undefined) {
+            solo_ver = false;
+        }
+
         CodigoTurnosGlobal = data.IntIdTurno;
-        $("#txtTurno_Id").dxNumberBox({ value: data.IntIdTurno });
-        $("#txtTurno_Descripcion").dxTextBox({ value: data.StrDescripcion });
-        $("#txtTurno_HoraInicial").dxSelectBox({ value: data.IntHoraI });
-        $("#txtTurno_HoraFinal").dxSelectBox({ value: data.IntHoraF });
-        $("#txtTurno_HorasBase").dxNumberBox({ value: data.IntHorasBase });
-        $("#txtTurno_TrabajaFestivos").dxCheckBox({ value: data.IntTrabajaFestivos });
-        $("#txtTurno_CompensaFestivos").dxCheckBox({ value: data.IntCompensaFestivos });
-
-
+        $("#txtTurno_Id").dxNumberBox({ value: data.IntIdTurno, disabled: solo_ver });
+        $("#txtTurno_Descripcion").dxTextBox({ value: data.StrDescripcion, disabled: solo_ver });
+        $("#txtTurno_HoraInicial").dxLookup({ value: data.IntHoraI, disabled: solo_ver });
+        $("#txtTurno_HoraFinal").dxLookup({ value: data.IntHoraF, disabled: solo_ver });
+        $("#txtTurno_HorasBase").dxNumberBox({ value: data.IntHorasBase, disabled: solo_ver });
+        $("#txtTurno_TrabajaFestivos").dxCheckBox({ value: data.IntTrabajaFestivos, disabled: solo_ver });
+        $("#txtTurno_CompensaFestivos").dxCheckBox({ value: data.IntCompensaFestivos, disabled: solo_ver });
 
         Proceso = "Editar";
         //Deshabilitos el control de cógido
@@ -592,25 +624,31 @@ app.controller('GestionTurnosController', function GestionTurnosController($scop
             //Envios el foco a la descripción del registro
             $('input[name="controlDescripcion"]').focus();
         }, 500);
+
+        $("#BtnGuardarTurnos").dxButton({
+            visible: !solo_ver//Se agrega este proceso para validar si el usuario le dio ver o editar
+        });
     }
 
 
 
     //Limpia la pantalla para crear nuevo registro
     LimpiarTurnos = function () {
-        $("#txtTurno_Id").dxNumberBox({ value: "" });
-        $("#txtTurno_Id").dxNumberBox({ disabled: false });
-        $("#txtTurno_Descripcion").dxTextBox({ value: "" });
-        $("#txtTurno_HoraInicial").dxSelectBox({ value: false });
-        $("#txtTurno_HoraFinal").dxSelectBox({ value: false });
-        $("#txtTurno_HorasBase").dxNumberBox({ value: "" })
-        $("#txtTurno_TrabajaFestivos").dxCheckBox({ value: "" });
-        $("#txtTurno_CompensaFestivos").dxCheckBox({ value: "" });
+        $("#txtTurno_Id").dxNumberBox({ value: "", disabled: false }).dxValidator({ validationRules: [] });
+        $("#txtTurno_Descripcion").dxTextBox({ value: "", disabled: false }).dxValidator({ validationRules: [] });
+        $("#txtTurno_HoraInicial").dxLookup({ value: null, disabled: false }).dxValidator({ validationRules: [] });
+        $("#txtTurno_HoraFinal").dxLookup({ value: null, disabled: false }).dxValidator({ validationRules: [] });
+        $("#txtTurno_HorasBase").dxNumberBox({ value: null, disabled: false });
+        $("#txtTurno_TrabajaFestivos").dxCheckBox({ value: "", disabled: false });
+        $("#txtTurno_CompensaFestivos").dxCheckBox({ value: "", disabled: false });
 
         Proceso = "Nuevo";
         $('.validation-summary-errors').remove();
-    }
 
+        $("#BtnGuardarTurnos").dxButton({
+            visible: true//Se agrega este proceso para validar si el usuario le dio ver o editar
+        });
+    }
 
     document.addEventListener('keyup', function (evt) {
         //Validos tecla F2 para actualizar
@@ -629,10 +667,7 @@ app.controller('GestionTurnosController', function GestionTurnosController($scop
                     });
             }
         }
-
     });
-
-
 
 });
 
