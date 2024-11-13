@@ -167,6 +167,7 @@ Public Class Cl_Contabilizacion
 			ElseIf (IdAplicativo = 11) Then
 				Proceso_Happgiweb = True
 			End If
+
 			Call GeneraInterfazContable(PAno, PPeriodo, PTransaccion, PDocumento, PConcepto, PApl, PTipo, PGrupo, PFecha, PDestinoNom, PGeneral, PVacaciones, PRetirados, PFechaInicial, PFechaFinal, obj_variables_globales)
 			If Cl_FuncionesBD.GetEstadoAplicacion(False, PAno, PPeriodo, 2, 0, obj_variables_globales) = 0 Then
 				Select Case PDestino
@@ -182,7 +183,8 @@ Public Class Cl_Contabilizacion
 			Else
 				If IdAplicativo < 8 And Proceso_Happgiweb = False Then
 					'Cl_Funciones.PararBarraProgreso()
-					Cl_FuncionesForms.MensajeCritico("La Contabilidad ya  Esta Guardada", obj_variables_globales)
+					'Cl_FuncionesForms.MensajeCritico("La Contabilidad ya  Esta Guardada", obj_variables_globales)
+					Throw New ApplicationException("La Contabilidad ya  Esta Guardada")
 				ElseIf Proceso_Happgiweb = True Then
 					Throw New ApplicationException("La Contabilidad ya Esta Guardada")
 				End If
@@ -200,11 +202,11 @@ Public Class Cl_Contabilizacion
 			sql += "Where StrUsuario = '" & Usuario & "'" & vbCrLf
 			sql += "Group by IntEmpresa ,StrComprobante ,IntDocumento " & vbCrLf
 
-			Dim Cmd As New Cl_EjecutarSQL(1)
-			If Not IsNothing(obj_variables_globales) Then
-				Cmd.CerrarConexionSQL(obj_variables_globales)
-				Cmd = New Cl_EjecutarSQL(obj_variables_globales)
-			End If
+			Dim Cmd As New Cl_EjecutarSQL(obj_variables_globales)
+			'If Not IsNothing(obj_variables_globales) Then
+			'	Cmd.CerrarConexionSQL(obj_variables_globales)
+			'	Cmd = New Cl_EjecutarSQL(obj_variables_globales)
+			'End If
 
 			Dim Lector As New DataTable
 			Lector = Cmd.SelectSqlDataSet(sql, "TB1", True, obj_variables_globales).Tables("TB1")
@@ -510,6 +512,7 @@ Public Class Cl_Contabilizacion
 			Strsql = Strsql & " intvalor = abs(intvalor)"
 			Strsql = Strsql & " where intvalor < 0"
 			Strsql = Strsql & " And IntNaturaleza = 2"
+
 			If IsNothing(Hapdetalle_proceso) Then
 				Cl_Funciones.EjecutaInstruccion(Strsql, 1, obj_variables_globales)
 			Else
@@ -526,6 +529,7 @@ Public Class Cl_Contabilizacion
 			Strsql = Strsql & " intvalor = abs(intvalor)"
 			Strsql = Strsql & " where intvalor < 0"
 			Strsql = Strsql & " And IntNaturaleza = 1"
+
 			If IsNothing(Hapdetalle_proceso) Then
 				Cl_Funciones.EjecutaInstruccion(Strsql, 1, obj_variables_globales)
 			Else
@@ -536,9 +540,6 @@ Public Class Cl_Contabilizacion
 					Throw New ApplicationException(mensaje)
 				End If
 			End If
-
-
-
 
 			Dim IntRegistros As Integer = 0
 			IntRegistros = Cl_FuncionesBD.GetInterfazRegistros(obj_variables_globales)
@@ -3612,6 +3613,7 @@ Public Class Cl_Contabilizacion
 		msg = "Las Siguientes Cuentas no Pueden ingresarse a la contabilidad" & vbCrLf
 		msg += "La Cuenta no es de Detalle" & vbCrLf
 		msg += "Favor Revisar y Realizar las correcciones del caso" & vbCrLf
+
 		If IsNothing(Hapdetalle_proceso) And Proceso_Happgiweb = False Then
 			If Cl_FuncionesForms.MensajedeInconsistencia(strsql, msg, True, obj_variables_globales) = False Then
 				Exit Function
@@ -4056,6 +4058,7 @@ Public Class Cl_Contabilizacion
 		Dim PlanContable As String = Cl_VariablesGlobales.PlanContable
 		Dim AgnoActual As Integer = Cl_VariablesGlobales.AgnoActual
 		Dim MesActual As Integer = Cl_VariablesGlobales.MesActual
+		Dim InterfazEnlinea As Boolean = Cl_VariablesGlobales.InterfazEnlinea
 
 		If Not IsNothing(obj_variables_globales) Then
 			EmpresaActual = obj_variables_globales.EmpresaActual
@@ -4066,6 +4069,7 @@ Public Class Cl_Contabilizacion
 			PlanContable = obj_variables_globales.PlanContable
 			AgnoActual = obj_variables_globales.AgnoActual
 			MesActual = obj_variables_globales.MesActual
+			InterfazEnlinea = obj_variables_globales.InterfazEnlinea
 		End If
 
 		strsql = "select StrComprobante as Comprobante,IntDocumento as Documento, DatFecha as Fecha" & vbCrLf
@@ -4260,7 +4264,7 @@ Public Class Cl_Contabilizacion
 
 
 			'realiza el interfaz a contabilidad del  documento.
-			If Cl_VariablesGlobales.InterfazEnlinea Then
+			If InterfazEnlinea Then
 				Dim l As String = PTransaccion.TxtClave.Text
 
 
@@ -4345,11 +4349,11 @@ Public Class Cl_Contabilizacion
 		Dim Cmd As Cl_EjecutarSQL
 		Dim Lector As DataTable
 		Dim J As Integer
-		Cmd = New Cl_EjecutarSQL(1)
-		If Not IsNothing(obj_variables_globales) Then
-			Cmd.CerrarConexionSQL(obj_variables_globales)
-			Cmd = New Cl_EjecutarSQL(obj_variables_globales)
-		End If
+		Cmd = New Cl_EjecutarSQL(obj_variables_globales)
+		'If Not IsNothing(obj_variables_globales) Then
+		'	Cmd.CerrarConexionSQL(obj_variables_globales)
+		'	Cmd = New Cl_EjecutarSQL(obj_variables_globales)
+		'End If
 
 		Lector = New DataTable
 		Lector = Cmd.SelectSql(Strsql, obj_variables_globales)

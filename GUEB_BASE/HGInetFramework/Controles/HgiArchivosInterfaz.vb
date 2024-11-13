@@ -616,20 +616,20 @@ Public Class HgiArchivosInterfaz
 		RaiseEvent Exporto()
 	End Sub
 
-	Public Sub ImportarHappgi(ByVal PActualiza As Boolean, ByVal tabla_afectar As String, ByVal ruta_archivo As String, ByVal tipo_archivo As Integer, ByRef Mensaje As String)
+	Public Sub ImportarHappgi(ByVal PActualiza As Boolean, ByVal tabla_afectar As String, ByVal ruta_archivo As String, ByVal tipo_archivo As Integer, ByRef Mensaje As String, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing)
 
 		_tabla = tabla_afectar
 		TxtRuta.Text = ruta_archivo
 		opcion_archivo = tipo_archivo
 
-		Importar(PActualiza)
+		Importar(PActualiza, obj_variables_globales)
 
 		Mensaje = Cl_VariablesGlobales.MensajeHappgi
 
 
 	End Sub
 
-	Private Sub Importar(ByVal PActualiza As Boolean)
+	Private Sub Importar(ByVal PActualiza As Boolean, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing)
 		Dim dt As DataTable = Nothing
 		Dim PArchivo As String = ""
 		Dim Linea As String = ""
@@ -640,6 +640,14 @@ Public Class HgiArchivosInterfaz
 		Dim VPlano As StreamWriter
 		Try
 
+			Dim Usuario As String = Cl_VariablesGlobales.Usuario.Usuario
+			Dim EmpresaActual As Integer = Cl_VariablesGlobales.EmpresaActual
+			Dim IdAplicativo As Integer = Cl_VariablesGlobales.IdAplicativo
+			If Not IsNothing(obj_variables_globales) Then
+				Usuario = obj_variables_globales.Usuario.Usuario
+				EmpresaActual = obj_variables_globales.EmpresaActual
+				IdAplicativo = obj_variables_globales.IdAplicativo
+			End If
 
 			Cl_Versiones.EstablecerConfiguracionRegional()
 
@@ -650,7 +658,7 @@ Public Class HgiArchivosInterfaz
 			Else
 				'Cl_VariablesGlobales.GstrLogProceso = Cl_VariablesGlobales.RutaTempo & "\" & Cl_VariablesGlobales.Usuario.Usuario & "Log.txt"
 				Dim directorio As String = Path.GetDirectoryName(TxtRuta.Text)
-				PArchivo = directorio & "\" & Cl_VariablesGlobales.Usuario.Usuario & "Log.txt"
+				PArchivo = directorio & "\" & Usuario & "Log.txt"
 			End If
 
 			Cl_FuncionesArchivos.EliminarArchivo(PArchivo)
@@ -690,7 +698,8 @@ Public Class HgiArchivosInterfaz
 						MyConnection.Close()
 						dt = DtSet.Tables(0)
 					Catch ex As Exception
-						Cl_Funciones.DesplegarError(ex)
+						'Cl_Funciones.DesplegarError(ex)
+						Throw New ApplicationException(ex.Message, ex.InnerException)
 					End Try
 
 				Case 1
@@ -699,7 +708,8 @@ Public Class HgiArchivosInterfaz
 						ds.ReadXml(TxtRuta.Text)
 						dt = ds.Tables(0)
 					Catch ex As Exception
-						Cl_Funciones.DesplegarError(ex)
+						'Cl_Funciones.DesplegarError(ex)
+						Throw New ApplicationException(ex.Message, ex.InnerException)
 					End Try
 				Case 2
 					Try
@@ -708,7 +718,8 @@ Public Class HgiArchivosInterfaz
 
 						dt = ds.Tables(0)
 					Catch ex As Exception
-						Cl_Funciones.DesplegarError(ex)
+						'Cl_Funciones.DesplegarError(ex)
+						Throw New ApplicationException(ex.Message, ex.InnerException)
 					End Try
 				Case Else
 					dt = Nothing
@@ -733,7 +744,7 @@ Public Class HgiArchivosInterfaz
 					Dim valores As String = ""
 					Dim fi As String = ""
 					'Dim tipodato1 As String = ""
-					Dim cmd As New Cl_EjecutarSQL
+					Dim cmd As New Cl_EjecutarSQL(obj_variables_globales)
 
 					Dim NCampoClave(0) As String
 					Dim Campoclave(0) As String
@@ -744,9 +755,9 @@ Public Class HgiArchivosInterfaz
 					nroColorigen = dt.Columns.Count
 
 					'Validar si el nro de columnas de origen es el mismo del destino
-					If ValidarCampoTabla(nroColorigen) Then
+					If ValidarCampoTabla(nroColorigen, obj_variables_globales) Then
 
-						Cl_Funciones.TablaCampo(_tabla, NCampoClave, "", "", 0)
+						Cl_Funciones.TablaCampo(_tabla, NCampoClave, "", "", 0, obj_variables_globales)
 
 						'Armar el encabezado del sql insert con los campos
 						'se valida si son las tablas que tienen empresa en su estructura para agregarla
@@ -791,7 +802,7 @@ Public Class HgiArchivosInterfaz
 							'se valida si son las tablas que tienen empresa en su estructura para agregar la empresa actual
 							Select Case _tabla
 								Case "TblPlanContableNIIF", "TblPlanContablePCGA", "TblComprobantes", "TblTransacciones", "TblConActivos", "TblParametrosContabilidadAdm", "TblParametrosContabilidadNom", "TblDetalleInformes"
-									valores = Cl_VariablesGlobales.EmpresaActual & ","
+									valores = EmpresaActual & ","
 
 							End Select
 							For j = 0 To dt.Columns.Count - 1
@@ -807,7 +818,7 @@ Public Class HgiArchivosInterfaz
 											Dim k As Integer
 											For k = 0 To NCampoClave.Length - 1
 												If LCase(NCampoClave(k)) = "intempresa" Then
-													Campoclave(k) = Cl_VariablesGlobales.EmpresaActual
+													Campoclave(k) = EmpresaActual
 												ElseIf LCase(fi) = LCase(NCampoClave(k)) Then
 													Campoclave(k) = Trim(dt.Rows(i)(j))
 												End If
@@ -838,7 +849,7 @@ Public Class HgiArchivosInterfaz
 											If fi <> NCampoClave(0) Then
 												CamposUpd += fi & "="
 
-												Select Case Cl_FuncionesBD.TipoDato(_tabla, fi)
+												Select Case Cl_FuncionesBD.TipoDato(_tabla, fi, obj_variables_globales)
 													Case "String", "DateTime"
 														If IsDBNull(dt.Rows(i)(j)) Then
 															CamposUpd += "'" & dt.Rows(i)(j) & "'," & vbCrLf
@@ -862,7 +873,7 @@ Public Class HgiArchivosInterfaz
 
 												valores += Me.Tag & "," & vbCrLf
 											Else
-												Select Case Cl_FuncionesBD.TipoDato(_tabla, fi)
+												Select Case Cl_FuncionesBD.TipoDato(_tabla, fi, obj_variables_globales)
 													Case "String", "DateTime"
 														Try
 															dt.Rows(i)(j) = quitarSaltosLinea(dt.Rows(i)(j), "")
@@ -913,7 +924,7 @@ Public Class HgiArchivosInterfaz
 							End Try
 							NroRegLeidos += 1
 							NroRegLeidos = i + 1
-							cmd.EjecutarSqlRegistros(sql, Linea, CodErr, NumReg1)
+							cmd.EjecutarSqlRegistros(sql, Linea, CodErr, NumReg1, obj_variables_globales)
 
 
 							If Linea = "OK" Then
@@ -935,10 +946,10 @@ Public Class HgiArchivosInterfaz
 										End Try
 
 
-										Call Cl_FuncionesBD.CreaPresentacion(Producto, Unidad, False)
-										Call Cl_FuncionesBD.CreaLote(Producto)
-										Call Cl_FuncionesBD.CreaCategorias(Producto)
-										Call Cl_FuncionesBD.CreaImagenProducto(Producto)
+										Call Cl_FuncionesBD.CreaPresentacion(Producto, Unidad, False, obj_variables_globales)
+										Call Cl_FuncionesBD.CreaLote(Producto, obj_variables_globales)
+										Call Cl_FuncionesBD.CreaCategorias(Producto, obj_variables_globales)
+										Call Cl_FuncionesBD.CreaImagenProducto(Producto, obj_variables_globales)
 
 									Catch ex As Exception
 
@@ -950,7 +961,7 @@ Public Class HgiArchivosInterfaz
 								End If
 							Else
 								If PActualiza Then
-									cmd.EjecutarSqlRegistros(sql2, Linea, CodErr, NumReg1)
+									cmd.EjecutarSqlRegistros(sql2, Linea, CodErr, NumReg1, obj_variables_globales)
 									If Linea = "OK" Then
 										If NumReg1 > 0 Then
 											'nroregactualizados += NumReg1
@@ -985,9 +996,9 @@ Public Class HgiArchivosInterfaz
 								End If
 
 							End If
-							Cl_VariablesGlobales.BarraProgresoMensaje1 = i & " Registros"
+							'Cl_VariablesGlobales.BarraProgresoMensaje1 = i & " Registros"
 						Next
-						If Cl_VariablesGlobales.IdAplicativo < 23 Then
+						If IdAplicativo < 23 Then
 							Cl_Funciones.PararBarraProgreso()
 						End If
 						'If tabla = "TblProductos" Then
@@ -1006,7 +1017,7 @@ Public Class HgiArchivosInterfaz
 						mensaje += "Nro de registros Ignorados: " & NroRegIgnorados & vbCrLf
 						mensaje += "Nro de registros nó validos: " & NroRegnovalidos
 
-						If Cl_VariablesGlobales.IdAplicativo < 23 Then
+						If IdAplicativo < 23 Then
 
 							Cl_FuncionesForms.MensajeSatisfactorio(mensaje)
 
@@ -1038,18 +1049,20 @@ Public Class HgiArchivosInterfaz
 			Catch ex As Exception
 				VPlano.Close()
 				VPlano = Nothing
-				If Cl_VariablesGlobales.IdAplicativo < 23 Then
-					Cl_Funciones.PararBarraProgreso()
-				End If
-				Cl_Funciones.DesplegarError(ex)
+				'If Cl_VariablesGlobales.IdAplicativo < 23 Then
+				'	Cl_Funciones.PararBarraProgreso()
+				'End If
+				'Cl_Funciones.DesplegarError(ex)
+				Throw New ApplicationException(ex.Message, ex.InnerException)
 			End Try
 			RaiseEvent Importo()
 		Catch ex As Exception
 
-			If Cl_VariablesGlobales.IdAplicativo < 23 Then
-				Cl_Funciones.PararBarraProgreso()
-			End If
-			Cl_Funciones.DesplegarError(ex)
+			'If Cl_VariablesGlobales.IdAplicativo < 23 Then
+			'	Cl_Funciones.PararBarraProgreso()
+			'End If
+			'Cl_Funciones.DesplegarError(ex)
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 
 	End Sub
@@ -1061,14 +1074,16 @@ Public Class HgiArchivosInterfaz
 	''' <param name="nrocolorigen"></param>
 	''' <returns></returns>
 	''' <remarks></remarks>
-	Private Function ValidarCampoTabla(ByVal nrocolorigen As Integer) As Boolean
-		Dim cmd As New Cl_EjecutarSQL
+	Private Function ValidarCampoTabla(ByVal nrocolorigen As Integer, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing) As Boolean
+		Dim cmd As New Cl_EjecutarSQL(obj_variables_globales)
 		Dim sql As String
 		Dim dt As DataTable
 		Dim nroColDestino As Integer
 		sql = "Select top 1 * from " & _tabla & vbCrLf
 		sql = sql & Condicion
-		dt = cmd.SelectSql(sql)
+
+		dt = cmd.SelectSql(sql, obj_variables_globales)
+
 		nroColDestino = dt.Columns.Count
 		nroColDestino = nrocolorigen
 		If nrocolorigen = nroColDestino Then

@@ -266,17 +266,17 @@ Public Class Ctrl_Administrativo
 		formulario.Pedido_Compartido_KeyDown(CboPedido_ReadOnly, TransaccionG_IntTransaccionPedido, CboPedido, KeyCode, TransaccionG_IntTipoPedido, Transaccion, Documento, Tercero, TransaccionFacturaE, Bodega, obj_variables_globales)
 	End Sub
 
-	Public Sub GeneraSaldoPedidos(ByVal PintAno As Integer, ByVal PintPeriodo As Integer)
+	Public Sub GeneraSaldoPedidos(ByVal PintAno As Integer, ByVal PintPeriodo As Integer, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing)
 
 		Try
 
 			Cl_VariablesGlobales.AgnoActual = PintAno
 			Cl_VariablesGlobales.PeriodoActual = PintPeriodo
 
-			Dim Forma As FrmIPedidos = New FrmIPedidos
+			Dim Forma As FrmIPedidos = New FrmIPedidos(obj_variables_globales)
 
 			Dim ProcesoCartera As New Cl_FuncionesBD(Forma)
-			ProcesoCartera.GeneraSaldosPedido(0, Cl_VariablesGlobales.AgnoActual, Cl_VariablesGlobales.PeriodoActual, 0, 0, False)
+			ProcesoCartera.GeneraSaldosPedido(0, Cl_VariablesGlobales.AgnoActual, Cl_VariablesGlobales.PeriodoActual, 0, 0, False, obj_variables_globales)
 
 
 		Catch ex As Exception
@@ -502,10 +502,10 @@ Public Class Ctrl_Administrativo
 
 	End Sub
 
-	Public Sub ImportarMaestrosHappgi(ByVal PActualiza As Boolean, ByVal tabla_afectar As String, ByVal ruta_archivo As String, ByVal tipo_archivo As Integer, ByRef Mensaje As String)
+	Public Sub ImportarMaestrosHappgi(ByVal PActualiza As Boolean, ByVal tabla_afectar As String, ByVal ruta_archivo As String, ByVal tipo_archivo As Integer, ByRef Mensaje As String, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing)
 
 		Dim formulario = New FworkHgi.HgiArchivosInterfaz()
-		formulario.ImportarHappgi(PActualiza, tabla_afectar, ruta_archivo, tipo_archivo, Mensaje)
+		formulario.ImportarHappgi(PActualiza, tabla_afectar, ruta_archivo, tipo_archivo, Mensaje, obj_variables_globales)
 
 	End Sub
 

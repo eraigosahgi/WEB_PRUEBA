@@ -405,11 +405,11 @@ Public Class Cl_FuncionesContables
 
 			Dim Cmd As Cl_EjecutarSQL
 			Dim Lector As DataTable
-			Cmd = New Cl_EjecutarSQL(1)
-			If Not IsNothing(obj_variables_globales) Then
-				Cmd.CerrarConexionSQL(obj_variables_globales)
-				Cmd = New Cl_EjecutarSQL(obj_variables_globales)
-			End If
+			Cmd = New Cl_EjecutarSQL(obj_variables_globales)
+			'If Not IsNothing(obj_variables_globales) Then
+			'	Cmd.CerrarConexionSQL(obj_variables_globales)
+			'	Cmd = New Cl_EjecutarSQL(obj_variables_globales)
+			'End If
 
 			Lector = New DataTable
 			'Lector = Cmd.SelectSql(Strsql)
@@ -417,7 +417,7 @@ Public Class Cl_FuncionesContables
 
 			If Lector.Rows.Count > 0 Then
 				Lector.Rows(0)("Credito") = Lector.Rows(0)("Credito") + MintDiferencia
-				Cmd.ActualizarDatosDataSet2("TB1")
+				Cmd.ActualizarDatosDataSet2("TB1", False, obj_variables_globales)
 
 
 				CuadraDocumento = True

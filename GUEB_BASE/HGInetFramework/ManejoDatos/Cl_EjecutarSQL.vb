@@ -361,7 +361,6 @@ Public Class Cl_EjecutarSQL
 				Try
 					CerrarConexionSQL()
 				Catch ex As Exception
-					Throw New ApplicationException("Variables Globales NULL - Cl_EjecutarSQL")
 				End Try
 
 				objconexionSQL.ConnectionString = StringConeccionSQL(obj_variables_globales)
@@ -369,6 +368,9 @@ Public Class Cl_EjecutarSQL
 				'objconexionSQL.ConnectionString = StringConnSQL
 				stringconnOLEDB = StringConeccionCia(obj_variables_globales.rutaBaseCompania)
 				objconexionOLEDB.ConnectionString = stringconnOLEDB
+			Else
+				Dim cmd As New Cl_EjecutarSQL(obj_variables_globales)
+				'Throw New ApplicationException("Variables Globales NULL - Cl_EjecutarSQL")
 			End If
 		Catch ex As Exception
 			Throw New ApplicationException(ex.Message, ex.InnerException)
@@ -1217,11 +1219,17 @@ Public Class Cl_EjecutarSQL
 	''' <param name="sql">select</param>
 	''' <returns></returns>
 	''' <remarks></remarks>
-	Public Function SelectSqlTipoDato(ByVal sql As String) As String
+	Public Function SelectSqlTipoDato(ByVal sql As String, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing) As String
 		Try
-			AbrirConexionSQL(True)
+
+			Dim TiempoConexion As Integer = Cl_VariablesGlobales.TiempoConexion
+			If Not IsNothing(obj_variables_globales) Then
+				TiempoConexion = obj_variables_globales.TiempoConexion
+			End If
+
+			AbrirConexionSQL(True, obj_variables_globales)
 			commandoSQL.Connection = objconexionSQL
-			commandoSQL.CommandTimeout = Cl_VariablesGlobales.TiempoConexion
+			commandoSQL.CommandTimeout = TiempoConexion
 			commandoSQL.CommandText = sql
 			commandoSQL.CommandType = CommandType.Text
 			commandoSQL.CommandTimeout = 0
@@ -1230,11 +1238,11 @@ Public Class Cl_EjecutarSQL
 			ds.Clear()
 			da.Fill(ds, "TB1")
 			LlenarDatos("TB1")
-			CerrarConexionSQL()
+			CerrarConexionSQL(obj_variables_globales)
 			Return datos(1).tipodato
 		Catch ex As Exception
 			'        Cl_Funciones.DesplegarError(ex)
-			CerrarConexionSQL()
+			CerrarConexionSQL(obj_variables_globales)
 			Return ""
 		End Try
 	End Function

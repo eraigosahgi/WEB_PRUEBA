@@ -9281,13 +9281,21 @@ Public Class Cl_Versiones
 	''' <remarks><see>
 	'''    Cl_VariablesGlobales
 	''' </see></remarks>
-	Public Shared Function PermisosInforme(ByVal POpcion As String, ByVal PInforme As HgiInforme) As Boolean
+	Public Shared Function PermisosInforme(ByVal POpcion As String, ByVal PInforme As HgiInforme, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing) As Boolean
 		Dim Strsql As String
 		Dim POpcionI As String
 		Dim POpcionF As String
-		Dim cmd As New Cl_EjecutarSQL
+		Dim cmd As New Cl_EjecutarSQL(obj_variables_globales)
 		Dim dt As DataTable
 		Dim j As Integer
+
+		Dim Usuario As String = Cl_VariablesGlobales.Usuario.Usuario
+		Dim IdEdicion As Byte = Cl_VariablesGlobales.IdEdicion
+		If Not IsNothing(obj_variables_globales) Then
+			Usuario = obj_variables_globales.Usuario.Usuario
+			IdEdicion = obj_variables_globales.IdEdicion
+		End If
+
 		POpcionI = POpcion
 		POpcionF = POpcion & "9999"
 		Strsql = "SELECT IdOpcion as Opcion" & vbCrLf
@@ -9295,11 +9303,11 @@ Public Class Cl_Versiones
 		Strsql += "FROM TblOpciones" & vbCrLf
 		Strsql += "INNER JOIN TblOpcXPerfil ON TblOpciones.IdOpcion = TblOpcXPerfil.Opcion" & vbCrLf
 		Strsql += "INNER JOIN TblUsuariosXPerfil ON TblOpcXPerfil.Perfil = TblUsuariosXPerfil.Perfil" & vbCrLf
-		Strsql += "WHERE TblUsuariosXPerfil.Usuario='" & Cl_VariablesGlobales.Usuario.Usuario & "'" & vbCrLf
+		Strsql += "WHERE TblUsuariosXPerfil.Usuario='" & Usuario & "'" & vbCrLf
 		Strsql += "AND TblOpcXPerfil.Activado=1" & vbCrLf
 		Strsql += "And  TblOpciones.OpcionPadre ='" & POpcionI & "'" & vbCrLf
 		' Strsql += "And TblOpciones.IdOpcion<='" & POpcionF & "'" & vbCrLf
-		Strsql += "And TblOpciones.Edicion <= " & Cl_VariablesGlobales.IdEdicion & vbCrLf
+		Strsql += "And TblOpciones.Edicion <= " & IdEdicion & vbCrLf
 
 		Strsql += "UNION" & vbCrLf
 		Strsql += "SELECT IdOpcion as Opcion" & vbCrLf
@@ -9307,16 +9315,15 @@ Public Class Cl_Versiones
 
 		Strsql += "FROM TblOpcXUsuario" & vbCrLf
 		Strsql += "INNER JOIN TblOpciones ON TblOpcXUsuario.Opcion = TblOpciones.IdOpcion" & vbCrLf
-		Strsql += "WHERE Usuario='" & Cl_VariablesGlobales.Usuario.Usuario & "'" & vbCrLf
+		Strsql += "WHERE Usuario='" & Usuario & "'" & vbCrLf
 		Strsql += "AND Activado=1" & vbCrLf
 		Strsql += "And TblOpciones.OpcionPadre = '" & POpcionI & "'" & vbCrLf
 		'Strsql += "And TblOpciones.IdOpcion<='" & POpcionF & "'" & vbCrLf
-		Strsql += "And TblOpciones.Edicion <= " & Cl_VariablesGlobales.IdEdicion & vbCrLf
-		dt = cmd.SelectSql(Strsql)
+		Strsql += "And TblOpciones.Edicion <= " & IdEdicion & vbCrLf
+
+		dt = cmd.SelectSql(Strsql, obj_variables_globales)
 		For j = 0 To dt.Rows.Count - 1
 			PInforme.CboInforme.Properties.Items.Add(dt.Rows(j).Item("Descripcion"))
-
-
 		Next
 
 		Return True

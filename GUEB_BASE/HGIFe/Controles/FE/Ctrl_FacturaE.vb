@@ -2374,7 +2374,7 @@ Public Class Ctrl_FacturaE
 	''' <param name="Documento">documento</param>
 	''' <returns></returns>
 	''' <remarks></remarks>
-	Public Shared Function ActualizaDocAdquiernte(ByVal IdRegistro As String, ByVal Transaccion As String, ByVal Documento As Integer, Optional Mensaje As String = "", Optional ByVal IntEstado As Byte = 1)
+	Public Shared Function ActualizaDocAdquiernte(ByVal IdRegistro As String, ByVal Transaccion As String, ByVal Documento As Integer, Optional Mensaje As String = "", Optional ByVal IntEstado As Byte = 1, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing)
 		Dim StrSql As String
 		Dim Strmensaje As String
 
@@ -2396,7 +2396,7 @@ Public Class Ctrl_FacturaE
 			StrSql += "And IntTransaccion = '0'" & vbCrLf
 			StrSql += "And IntDocumento = 0" & vbCrLf
 		End If
-		Strmensaje = Cl_Funciones.EjecutaInstruccion(StrSql, 0)
+		Strmensaje = Cl_Funciones.EjecutaInstruccion(StrSql, 0, obj_variables_globales)
 
 		If Strmensaje = "OK" Then
 			Return True
@@ -2405,10 +2405,14 @@ Public Class Ctrl_FacturaE
 		End If
 	End Function
 
-	Public Shared Sub actualizaTotalFacturaElectronica(ByVal Transaccion As String, ByVal Documento As Integer, ByVal Factura As ServicioFactura.FacturaConsulta)
+	Public Shared Sub actualizaTotalFacturaElectronica(ByVal Transaccion As String, ByVal Documento As Integer, ByVal Factura As ServicioFactura.FacturaConsulta, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing)
 		Try
 			Dim StrSql As String
 
+			Dim EmpresaActual As Integer = Cl_VariablesGlobales.EmpresaActual
+			If Not IsNothing(obj_variables_globales) Then
+				EmpresaActual = obj_variables_globales.EmpresaActual
+			End If
 
 			StrSql = "Update TblDocumentos" & vbCrLf
 			StrSql += "Set IntControl=" & Factura.DatosFactura.Total & vbCrLf
@@ -2419,10 +2423,10 @@ Public Class Ctrl_FacturaE
 			StrSql += " ,IntVrImpuesto1 = " & Factura.DatosFactura.ValorImpuestoConsumo & vbCrLf
 			StrSql += " ,IntTotal = " & Factura.DatosFactura.Total & vbCrLf
 
-			StrSql += "where IntEmpresa = " & Cl_VariablesGlobales.EmpresaActual
+			StrSql += "where IntEmpresa = " & EmpresaActual
 			StrSql += "And IntTransaccion = '" & Transaccion & "'" & vbCrLf
 			StrSql += "AND IntDocumento = " & Documento & vbCrLf
-			Cl_Funciones.EjecutaInstruccion(StrSql, 0)
+			Cl_Funciones.EjecutaInstruccion(StrSql, 0, obj_variables_globales)
 		Catch ex As Exception
 
 		End Try
@@ -2482,7 +2486,7 @@ Public Class Ctrl_FacturaE
 		Return StrSql
 	End Function
 
-	Public Shared Sub CrearDocumento(ByVal DtFacturaE As DataTable, ByVal Transaccion As String, Optional ByVal Emitidas As Boolean = False)
+	Public Shared Sub CrearDocumento(ByVal DtFacturaE As DataTable, ByVal Transaccion As String, Optional ByVal Emitidas As Boolean = False, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing)
 		Dim i As Integer = 0
 		Dim Serie As Integer = 0
 		Dim Msg As String = String.Empty
@@ -2491,9 +2495,24 @@ Public Class Ctrl_FacturaE
 		Dim Msg_error As String = String.Empty
 		Dim RutaExp As String = ""
 		Dim ruta_servicio As String = String.Empty
+
+
+		Dim NroEstacion As String = Cl_VariablesGlobales.NroEstacion
+		Dim AgnoActual As String = Cl_VariablesGlobales.AgnoActual
+		Dim PeriodoActual As String = Cl_VariablesGlobales.PeriodoActual
+		Dim EmpresaActual As String = Cl_VariablesGlobales.EmpresaActual
+		Dim RutaDocumentos As String = Cl_VariablesGlobales.RutaDocumentos
+		If Not IsNothing(obj_variables_globales) Then
+			NroEstacion = obj_variables_globales.NroEstacion
+			AgnoActual = obj_variables_globales.AgnoActual
+			PeriodoActual = obj_variables_globales.PeriodoActual
+			EmpresaActual = obj_variables_globales.EmpresaActual
+			RutaDocumentos = obj_variables_globales.RutaDocumentos
+		End If
+
 		Try
 			'obtiene la información de la transacción
-			Dim strTransaccion As DataTable = Cl_FuncionesBD.GetTabla("TblTransacciones", Transaccion)
+			Dim strTransaccion As DataTable = Cl_FuncionesBD.GetTabla("TblTransacciones", Transaccion, 0, obj_variables_globales)
 
 			'convierte el DataTable al objeto
 			TransaccionG = strTransaccion.DataTableToList(Of TblTransacciones)().FirstOrDefault()
@@ -2549,7 +2568,7 @@ Public Class Ctrl_FacturaE
 								Try
 									If item.Aceptacion = 2 And Emitidas = False Then
 										Msg_error = "El documento se encuentra rechazado en la plataforma de Factura Electrónica"
-										ActualizaDocAdquiernte(DtFacturaE.Rows(i)("IdDocumento"), 0, 0, Msg_error)
+										ActualizaDocAdquiernte(DtFacturaE.Rows(i)("IdDocumento"), 0, 0, Msg_error, 1, obj_variables_globales)
 										Exit Try
 									End If
 									' se setea la variable ruta exp
@@ -2557,9 +2576,9 @@ Public Class Ctrl_FacturaE
 									'Se valida si el facturador existe en el sistema.
 									Dim TTercero As DataTable
 									If Emitidas = False Then
-										TTercero = Cl_FuncionesBD.GetTabla("TblTerceros", item.IdentificacionFacturador)
+										TTercero = Cl_FuncionesBD.GetTabla("TblTerceros", item.IdentificacionFacturador, 0, obj_variables_globales)
 									Else
-										TTercero = Cl_FuncionesBD.GetTabla("TblTerceros", item.DatosFactura.DatosAdquiriente.Identificacion)
+										TTercero = Cl_FuncionesBD.GetTabla("TblTerceros", item.DatosFactura.DatosAdquiriente.Identificacion, 0, obj_variables_globales)
 									End If
 
 									If TTercero.Rows.Count = 0 And Emitidas = True Then
@@ -2580,7 +2599,7 @@ Public Class Ctrl_FacturaE
 										Forma.Guardar()
 										Forma.Hide()
 
-										TTercero = Cl_FuncionesBD.GetTabla("TblTerceros", item.DatosFactura.DatosAdquiriente.Identificacion)
+										TTercero = Cl_FuncionesBD.GetTabla("TblTerceros", item.DatosFactura.DatosAdquiriente.Identificacion, 0, obj_variables_globales)
 
 									End If
 
@@ -2589,7 +2608,7 @@ Public Class Ctrl_FacturaE
 										Dim documento As Double
 
 										If Emitidas = False Then
-											documento = Cl_FuncionesBD.GetDocumentoConsecutivo(Transaccion) + 1
+											documento = Cl_FuncionesBD.GetDocumentoConsecutivo(Transaccion, obj_variables_globales) + 1
 										Else
 											documento = item.Documento
 										End If
@@ -2598,16 +2617,16 @@ Public Class Ctrl_FacturaE
 										'Se valida que ya el doc ref no este creado.
 										If TransaccionG.IntValidaDocRef = 1 And Emitidas = False Then
 											Dim j As Long
-											j = Cl_FuncionesBD.ValidaDocumentoReferencia(Transaccion, item.IdentificacionFacturador, documento, item.DatosFactura.Documento)
+											j = Cl_FuncionesBD.ValidaDocumentoReferencia(Transaccion, item.IdentificacionFacturador, documento, item.DatosFactura.Documento, obj_variables_globales)
 											If j > 0 Then
 												Msg_error = "Documento Referencia ya existe para este tercero   Nro. " & j
-												ActualizaDocAdquiernte(DtFacturaE.Rows(i)("IdDocumento"), 0, 0, Msg_error)
+												ActualizaDocAdquiernte(DtFacturaE.Rows(i)("IdDocumento"), 0, 0, Msg_error, 1, obj_variables_globales)
 												Exit Try
 											End If
 										End If
 
 										'se valida si la fecha del documento pertenece al periodo
-										If Cl_FuncionesBD.ValidaFechaPeriodo(Forma, item.DatosFactura.Fecha, False) Then
+										If Cl_FuncionesBD.ValidaFechaPeriodo(Forma, item.DatosFactura.Fecha, False, obj_variables_globales) Then
 
 											Dim tercero_doc As String
 											If Emitidas = False Then
@@ -2616,31 +2635,31 @@ Public Class Ctrl_FacturaE
 												tercero_doc = item.DatosFactura.DatosAdquiriente.Identificacion
 											End If
 
-											If Cl_FuncionesBD.CreaDocumento(1, Msg, Transaccion, documento, item.DatosFactura.Fecha, item.DatosFactura.FechaVence, "1", "0", item.DatosFactura.Documento, 0, tercero_doc, 0, "0", 0, "0", "0", "0", "0", "0", Cl_FuncionesBD.GetTerceroCampoString(item.DatosFactura.DatosAdquiriente.Identificacion, "StrSucursal"), "0", "0", item.DatosFactura.DatosAdquiriente.Identificacion, "0", "0", TransaccionG.StrBodegaDef, TransaccionG.StrBodegaDDef, 0, 1, 1, 1, "", 0, item.DatosFactura.Fecha, item.DatosFactura.FechaVence, "0", "01", "0", "0", 0, Nothing, 0, "0", 0, 0, 0, 0, 0, 0, Cl_VariablesGlobales.NroEstacion, 0, 0, 0, 0, item.DatosFactura.Fecha.Year, item.DatosFactura.Fecha.Month, False, "0", Date.Now, 0) Then
-												actualizaTotalFacturaElectronica(Transaccion, documento, item)
+											If Cl_FuncionesBD.CreaDocumento(1, Msg, Transaccion, documento, item.DatosFactura.Fecha, item.DatosFactura.FechaVence, "1", "0", item.DatosFactura.Documento, 0, tercero_doc, 0, "0", 0, "0", "0", "0", "0", "0", Cl_FuncionesBD.GetTerceroCampoString(item.DatosFactura.DatosAdquiriente.Identificacion, "StrSucursal", obj_variables_globales), "0", "0", item.DatosFactura.DatosAdquiriente.Identificacion, "0", "0", TransaccionG.StrBodegaDef, TransaccionG.StrBodegaDDef, 0, 1, 1, 1, "", 0, item.DatosFactura.Fecha, item.DatosFactura.FechaVence, "0", "01", "0", "0", 0, Nothing, 0, "0", 0, 0, 0, 0, 0, 0, NroEstacion, 0, 0, 0, 0, item.DatosFactura.Fecha.Year, item.DatosFactura.Fecha.Month, False, "0", Date.Now, 0, 0, 0, 0, obj_variables_globales) Then
+												actualizaTotalFacturaElectronica(Transaccion, documento, item, obj_variables_globales)
 												'se inserta en el documento el cufe de la factura
-												Cl_FuncionesBD.ActualizaDocumentoCampoString(Transaccion, documento, "StrFacturaEcufe", item.DatosFactura.Cufe)
+												Cl_FuncionesBD.ActualizaDocumentoCampoString(Transaccion, documento, "StrFacturaEcufe", item.DatosFactura.Cufe, obj_variables_globales)
 												For Each detalle As ServicioFactura.DocumentoDetalle In item.DatosFactura.DocumentoDetalles
 													Serie += 1
 
 													Dim producto As String
 
 													If Emitidas = False Then
-														producto = Cl_FuncionesBD.GetTerceroProductoReferencia(item.IdentificacionFacturador, detalle.ProductoCodigo)
+														producto = Cl_FuncionesBD.GetTerceroProductoReferencia(item.IdentificacionFacturador, detalle.ProductoCodigo, obj_variables_globales)
 													Else
-														producto = Cl_FuncionesBD.GetProductoCampoString(detalle.ProductoCodigo, "StridProducto")
+														producto = Cl_FuncionesBD.GetProductoCampoString(detalle.ProductoCodigo, "StridProducto", obj_variables_globales)
 													End If
 
 
 													'Si no lo obtiene de la tabla TblProductosTercero lo busca como equivalente
 													If String.IsNullOrEmpty(producto) Then
-														producto = Cl_FuncionesBD.GetProductoEquivalente(detalle.ProductoCodigo, True)
+														producto = Cl_FuncionesBD.GetProductoEquivalente(detalle.ProductoCodigo, True, obj_variables_globales)
 													End If
 
-													If Cl_FuncionesBD.GetProductoCampoString(producto, "StridProducto") <> Nothing Then
-														Creardetalledocumentos(Transaccion, documento, producto, TransaccionG.StrBodegaDef, Serie, "0", "0", "0", detalle.Cantidad, Cl_FuncionesBD.GetProductoCampoString(producto, "StrUnidad"), detalle.ValorUnitario, (detalle.ValorSubtotal + detalle.DescuentoValor), (detalle.DescuentoPorcentaje / 100), detalle.DescuentoValor, detalle.IvaValor, detalle.ValorImpuestoConsumo, detalle.ValorSubtotal, detalle.ProductoCodigo & "-" & detalle.ProductoNombre, detalle.ProductoGratis, detalle.ProductoGratisPrecioRef, item.Documento.ToString(), item.IdentificacionFacturador, detalle.ValorImpuestoConsumo2)
+													If Cl_FuncionesBD.GetProductoCampoString(producto, "StridProducto", obj_variables_globales) <> Nothing Then
+														Creardetalledocumentos(Transaccion, documento, producto, TransaccionG.StrBodegaDef, Serie, "0", "0", "0", detalle.Cantidad, Cl_FuncionesBD.GetProductoCampoString(producto, "StrUnidad", obj_variables_globales), detalle.ValorUnitario, (detalle.ValorSubtotal + detalle.DescuentoValor), (detalle.DescuentoPorcentaje / 100), detalle.DescuentoValor, detalle.IvaValor, detalle.ValorImpuestoConsumo, detalle.ValorSubtotal, detalle.ProductoCodigo & "-" & detalle.ProductoNombre, detalle.ProductoGratis, detalle.ProductoGratisPrecioRef, item.Documento.ToString(), item.IdentificacionFacturador, detalle.ValorImpuestoConsumo2, obj_variables_globales)
 													Else
-														Creardetalledocumentos(Transaccion, documento, "0", TransaccionG.StrBodegaDef, Serie, "0", detalle.ProductoCodigo, "0", detalle.Cantidad, Cl_FuncionesBD.GetProductoCampoString("0", "StrUnidad"), detalle.ValorUnitario, (detalle.ValorSubtotal + detalle.DescuentoValor), (detalle.DescuentoPorcentaje / 100), detalle.DescuentoValor, detalle.IvaValor, detalle.ValorImpuestoConsumo, detalle.ValorSubtotal, detalle.ProductoNombre, detalle.ProductoGratis, detalle.ProductoGratisPrecioRef, item.Documento.ToString(), item.IdentificacionFacturador, detalle.ValorImpuestoConsumo2)
+														Creardetalledocumentos(Transaccion, documento, "0", TransaccionG.StrBodegaDef, Serie, "0", detalle.ProductoCodigo, "0", detalle.Cantidad, Cl_FuncionesBD.GetProductoCampoString("0", "StrUnidad", obj_variables_globales), detalle.ValorUnitario, (detalle.ValorSubtotal + detalle.DescuentoValor), (detalle.DescuentoPorcentaje / 100), detalle.DescuentoValor, detalle.IvaValor, detalle.ValorImpuestoConsumo, detalle.ValorSubtotal, detalle.ProductoNombre, detalle.ProductoGratis, detalle.ProductoGratisPrecioRef, item.Documento.ToString(), item.IdentificacionFacturador, detalle.ValorImpuestoConsumo2, obj_variables_globales)
 														'Cl_FuncionesDoc.CreaDetalleDocumentos(Transaccion, documento, "0", Cl_FuncionesBD.GetProductoCampoString("0", "StrUnidad"), "0", "0", "0", item.DatosFactura.Documento, item.IdentificacionFacturador, detalle.Cantidad, detalle.Cantidad, detalle.ValorUnitario, Serie, "0", detalle.ProductoCodigo, "0", 1, Date.Now, Date.Now, "0", 0, detalle.DescuentoValor, detalle.DescuentoPorcentaje, "0", "0", Cl_FuncionesBD.GetTerceroCampoString(item.DatosFactura.DatosAdquiriente.Identificacion, "StrSucursal"), "0", "0", 0, 0, detalle.ProductoNombre, True, 1, Msg)
 														'Cl_FuncionesForms.MensajeCritico("el Producto: " & producto & " No existe en el sistama.")
 														'Msg_error = "el Producto: " & detalle.ProductoCodigo & " No existe en el sistema."
@@ -2652,37 +2671,39 @@ Public Class Ctrl_FacturaE
 												Next
 												Dim procesar_inventario As Integer = 1
 												'Si la transaccion tiene como saldo inicial o no Kardex no procesa inventario
-												If Emitidas = True
-													If TransaccionG.IntTipoTransaccion = 0 or TransaccionG.IntTipoTransaccion = 3
+												If Emitidas = True Then
+
+													If TransaccionG.IntTipoTransaccion = 0 Or TransaccionG.IntTipoTransaccion = 3 Then
 														procesar_inventario = 0
 													End If
 												End If
-												Cl_FuncionesDoc.TotalizaDocumento(Transaccion, documento, 0, 0, procesar_inventario, Cl_VariablesGlobales.AgnoActual, Cl_VariablesGlobales.PeriodoActual, False)
+												Cl_FuncionesDoc.TotalizaDocumento(Transaccion, documento, 0, 0, procesar_inventario, AgnoActual, PeriodoActual, False, False, obj_variables_globales)
 												If Emitidas = False Then
-													ActualizaDocAdquiernte(DtFacturaE.Rows(i)("IdDocumento"), Transaccion, documento)
+													ActualizaDocAdquiernte(DtFacturaE.Rows(i)("IdDocumento"), Transaccion, documento, "", 1, obj_variables_globales)
 												Else
-													If Cl_FuncionesBD.ValidaDocumento(Transaccion, documento) = True Then
+													If Cl_FuncionesBD.ValidaDocumento(Transaccion, documento, obj_variables_globales) = True Then
 														DtFacturaE.Rows(i)("EstadoFacturaE") = 1
 														Dim StrSql As String
 
 														StrSql = "Update TMPTablaFacturaE" & vbCrLf
 														StrSql += "Set IntEstadoFacturaE='" & 1 & "'" & vbCrLf
-														StrSql += "where IntEmpresa = " & Cl_VariablesGlobales.EmpresaActual
+														StrSql += "where IntEmpresa = " & EmpresaActual
 														StrSql += "And IntTransaccion ='" & Transaccion & "'" & vbCrLf
 														StrSql += "And IntDocumento = " & documento & vbCrLf
-														Cl_Funciones.EjecutaInstruccion(StrSql, 0)
+														Cl_Funciones.EjecutaInstruccion(StrSql, 0, obj_variables_globales)
 													End If
 
 												End If
 
-												If Emitidas = False
+												If Emitidas = False Then
+
 													If String.IsNullOrEmpty(item.UrlPdf) Then
-														Cl_FuncionesForms.MensajeCritico("La ruta del PDF esta en blanco")
-														CrearRegistroGestionDocumental(Transaccion, documento, item.IdentificacionFacturador, item.DatosFactura.Documento, RutaExp)
+														Throw New ApplicationException("La ruta del PDF esta en blanco")
+														CrearRegistroGestionDocumental(Transaccion, documento, item.IdentificacionFacturador, item.DatosFactura.Documento, RutaExp, obj_variables_globales)
 													Else
 														RutaExp = (Cl_VariablesGlobales.RutaDocumentos & "\" & Transaccion & "-" & documento & ".pdf")
 														Cl_Funciones.DescargarArchivoDesdeUrl(item.UrlPdf, RutaExp)
-														CrearRegistroGestionDocumental(Transaccion, documento, item.IdentificacionFacturador, item.DatosFactura.Documento, RutaExp)
+														CrearRegistroGestionDocumental(Transaccion, documento, item.IdentificacionFacturador, item.DatosFactura.Documento, RutaExp, obj_variables_globales)
 													End If
 												End If
 
@@ -2691,19 +2712,18 @@ Public Class Ctrl_FacturaE
 										Else
 
 											Msg_error = "la fecha del documento  " & item.DatosFactura.Documento & " no pertenece al periodo."
-											If Emitidas = False
-												ActualizaDocAdquiernte(DtFacturaE.Rows(i)("IdDocumento"), 0, 0, Msg_error)
+											If Emitidas = False Then
+												ActualizaDocAdquiernte(DtFacturaE.Rows(i)("IdDocumento"), 0, 0, Msg_error, 1, obj_variables_globales)
 											Else
-												Cl_FuncionesForms.MensajeCritico(Msg_error)
-												DtFacturaE.Rows(i)("Mensaje") =	Msg_error
+												Throw New ApplicationException(Msg_error)
+												DtFacturaE.Rows(i)("Mensaje") = Msg_error
 											End If
-											
+
 
 										End If
 									ElseIf Emitidas = False Then
-
 										Msg_error = "El tercero " & item.IdentificacionFacturador & " No se encuentra creado en el sistema"
-										ActualizaDocAdquiernte(DtFacturaE.Rows(i)("IdDocumento"), 0, 0, Msg_error)
+										ActualizaDocAdquiernte(DtFacturaE.Rows(i)("IdDocumento"), 0, 0, Msg_error, 1, obj_variables_globales)
 									End If
 
 								Catch ex As Exception
@@ -2711,7 +2731,7 @@ Public Class Ctrl_FacturaE
 										Msg_error = ex.Message
 									End If
 									'Cl_FuncionesForms.MensajeError(ex.Message)
-									ActualizaDocAdquiernte(DtFacturaE.Rows(i)("IdDocumento"), 0, 0, Msg_error)
+									ActualizaDocAdquiernte(DtFacturaE.Rows(i)("IdDocumento"), 0, 0, Msg_error, 1, obj_variables_globales)
 								End Try
 
 							Next
@@ -2721,9 +2741,9 @@ Public Class Ctrl_FacturaE
 							Dim consulta As List(Of ServicioNotaDebito.NotaDebitoConsulta)
 
 							If Emitidas = False Then
-								consulta = Ctl_NotaDebito.ObtenerPorIdSeguridadAdquiriente(ruta_servicio, Cl_FuncionesBD.GetEmpresaCampoString("StrSerialFacturaE"), Cl_FuncionesBD.GetEmpresaCampoString("StrNit"), DtFacturaE.Rows(i)("IdDocumento"))
+								consulta = Ctl_NotaDebito.ObtenerPorIdSeguridadAdquiriente(ruta_servicio, Cl_FuncionesBD.GetEmpresaCampoString("StrSerialFacturaE", obj_variables_globales), Cl_FuncionesBD.GetEmpresaCampoString("StrNit", obj_variables_globales), DtFacturaE.Rows(i)("IdDocumento"))
 							Else
-								consulta = Ctl_NotaDebito.ObtenerPorIdSeguridadAdquiriente(ruta_servicio, Cl_FuncionesBD.GetEmpresaCampoString("StrSerialFacturaE"), Cl_FuncionesBD.GetEmpresaCampoString("StrNit"), DtFacturaE.Rows(i)("FacturaEGuid"))
+								consulta = Ctl_NotaDebito.ObtenerPorIdSeguridadAdquiriente(ruta_servicio, Cl_FuncionesBD.GetEmpresaCampoString("StrSerialFacturaE", obj_variables_globales), Cl_FuncionesBD.GetEmpresaCampoString("StrNit", obj_variables_globales), DtFacturaE.Rows(i)("FacturaEGuid"),)
 							End If
 
 							For Each item As ServicioNotaDebito.NotaDebitoConsulta In consulta
@@ -2731,16 +2751,16 @@ Public Class Ctrl_FacturaE
 
 									If item.Aceptacion = 2 Then
 										Msg_error = "El documento se encuentra rechazado en la plataforma de Factura Electrónica"
-										ActualizaDocAdquiernte(DtFacturaE.Rows(i)("IdDocumento"), 0, 0, Msg_error)
+										ActualizaDocAdquiernte(DtFacturaE.Rows(i)("IdDocumento"), 0, 0, Msg_error, 1, obj_variables_globales)
 										Exit Try
 									End If
 
 									'Se valida si el facturador existe en el sistema.
 									Dim TTercero As DataTable
 									If Emitidas = False Then
-										TTercero = Cl_FuncionesBD.GetTabla("TblTerceros", item.IdentificacionFacturador)
+										TTercero = Cl_FuncionesBD.GetTabla("TblTerceros", item.IdentificacionFacturador, 0, obj_variables_globales)
 									Else
-										TTercero = Cl_FuncionesBD.GetTabla("TblTerceros", item.DatosNotaDebito.DatosAdquiriente.Identificacion)
+										TTercero = Cl_FuncionesBD.GetTabla("TblTerceros", item.DatosNotaDebito.DatosAdquiriente.Identificacion, 0, obj_variables_globales)
 									End If
 
 									If TTercero.Rows.Count > 0 Then
@@ -2748,7 +2768,7 @@ Public Class Ctrl_FacturaE
 										Dim documento As Double
 
 										If Emitidas = False Then
-											documento = Cl_FuncionesBD.GetDocumentoConsecutivo(Transaccion) + 1
+											documento = Cl_FuncionesBD.GetDocumentoConsecutivo(Transaccion, obj_variables_globales) + 1
 										Else
 											documento = item.Documento
 										End If
@@ -2759,13 +2779,13 @@ Public Class Ctrl_FacturaE
 
 										If IsNothing(item.DatosNotaDebito.CufeFactura) Or item.DatosNotaDebito.CufeFactura = "" Then
 											Msg_error = "La nota debito no tiene el cufe de la factura electronica, no se puede procesar el documento."
-											ActualizaDocAdquiernte(DtFacturaE.Rows(i)("IdDocumento"), 0, 0, Msg_error)
+											ActualizaDocAdquiernte(DtFacturaE.Rows(i)("IdDocumento"), 0, 0, Msg_error, 1, obj_variables_globales)
 
 										Else
-											docReferencia = Cl_FuncionesBD.GetDocAdquiriente(item.DatosNotaDebito.CufeFactura)
+											docReferencia = Cl_FuncionesBD.GetDocAdquiriente(item.DatosNotaDebito.CufeFactura, obj_variables_globales)
 											If docReferencia.Rows.Count > 0 Then
 
-												If Cl_FuncionesBD.CreaDocumento(1, Msg, Transaccion, documento, item.DatosNotaDebito.FechaFactura, item.DatosNotaDebito.Fecha, "1", docReferencia.Rows(0)("IntTransaccion"), docReferencia.Rows(0)("IntDocumento"), 0, item.DatosNotaDebito.DatosAdquiriente.Identificacion, 0, Cl_FuncionesBD.GetTerceroCampoString(item.DatosNotaDebito.DatosAdquiriente.Identificacion, "StrVendedor"), 0, "0", "0", "0", "0", "0", Cl_FuncionesBD.GetTerceroCampoString(item.DatosNotaDebito.DatosAdquiriente.Identificacion, "StrSucursal"), "0", "0", Cl_FuncionesBD.GetTerceroCampoString(item.DatosNotaDebito.DatosAdquiriente.Identificacion, "IntIdentificacion"), "0", "0", 0, "0", 0, 1, 1, 1, "", 0, item.DatosNotaDebito.Fecha, item.DatosNotaDebito.FechaFactura, "0", "01", "0", "0", 0, Nothing, 0, "0", 0, 0, 0, 0, 0, 0, Cl_VariablesGlobales.NroEstacion, 0, 0, 0, 0, item.DatosNotaDebito.Fecha.Year, item.DatosNotaDebito.Fecha.Month, False, "0", Date.Now, 0) Then
+												If Cl_FuncionesBD.CreaDocumento(1, Msg, Transaccion, documento, item.DatosNotaDebito.FechaFactura, item.DatosNotaDebito.Fecha, "1", docReferencia.Rows(0)("IntTransaccion"), docReferencia.Rows(0)("IntDocumento"), 0, item.DatosNotaDebito.DatosAdquiriente.Identificacion, 0, Cl_FuncionesBD.GetTerceroCampoString(item.DatosNotaDebito.DatosAdquiriente.Identificacion, "StrVendedor", obj_variables_globales), 0, "0", "0", "0", "0", "0", Cl_FuncionesBD.GetTerceroCampoString(item.DatosNotaDebito.DatosAdquiriente.Identificacion, "StrSucursal", obj_variables_globales), "0", "0", Cl_FuncionesBD.GetTerceroCampoString(item.DatosNotaDebito.DatosAdquiriente.Identificacion, "IntIdentificacion", obj_variables_globales), "0", "0", 0, "0", 0, 1, 1, 1, "", 0, item.DatosNotaDebito.Fecha, item.DatosNotaDebito.FechaFactura, "0", "01", "0", "0", 0, Nothing, 0, "0", 0, 0, 0, 0, 0, 0, NroEstacion, 0, 0, 0, 0, item.DatosNotaDebito.Fecha.Year, item.DatosNotaDebito.Fecha.Month, False, "0", Date.Now, 0) Then
 													For Each detalle As ServicioNotaDebito.DocumentoDetalle In item.DatosNotaDebito.DocumentoDetalles
 														Serie += 1
 														'se valida que el producto si exista en la base de datos.
@@ -2773,16 +2793,16 @@ Public Class Ctrl_FacturaE
 														Dim producto As String
 
 														If Emitidas = False Then
-															producto = Cl_FuncionesBD.GetProductoEquivalente(detalle.ProductoCodigo, True)
+															producto = Cl_FuncionesBD.GetProductoEquivalente(detalle.ProductoCodigo, True, obj_variables_globales)
 														Else
-															producto = Cl_FuncionesBD.GetProductoCampoString(detalle.ProductoCodigo, "StridProducto")
+															producto = Cl_FuncionesBD.GetProductoCampoString(detalle.ProductoCodigo, "StridProducto", obj_variables_globales)
 														End If
 
-														If Cl_FuncionesBD.GetProductoCampoString(producto, "StridProducto") <> Nothing Then
+														If Cl_FuncionesBD.GetProductoCampoString(producto, "StridProducto", obj_variables_globales) <> Nothing Then
 															'Cl_FuncionesDoc.CreaDetalleDocumentos(Transaccion, documento, producto, Cl_FuncionesBD.GetProductoCampoString(producto, "StrUnidad"), "0", "0", "0", item.DatosNotaDebito.Documento, item.DatosNotaDebito.DatosAdquiriente.Identificacion, detalle.Cantidad, detalle.Cantidad, detalle.ValorUnitario, Serie, "0", "0", "0", 1, Date.Now, Date.Now, "0", 0, 0, 0, "01", "0", Cl_FuncionesBD.GetTerceroCampoString(item.DatosNotaDebito.DatosAdquiriente.Identificacion, "StrSucursal"), "0", "0", 0, 0, detalle.ProductoCodigo & "-" & detalle.ProductoDescripcion, True, 1, Msg)
-															Creardetalledocumentos(Transaccion, documento, producto, TransaccionG.StrBodegaDef, Serie, "0", detalle.ProductoCodigo, "0", detalle.Cantidad, Cl_FuncionesBD.GetProductoCampoString(producto, "StrUnidad"), detalle.ValorUnitario, (detalle.ValorSubtotal + detalle.DescuentoValor), (detalle.DescuentoPorcentaje / 100), detalle.DescuentoValor, detalle.IvaValor, detalle.ValorImpuestoConsumo, detalle.ValorSubtotal, detalle.ProductoCodigo & "-" & detalle.ProductoNombre, detalle.ProductoGratis, detalle.ProductoGratisPrecioRef, item.Documento.ToString(), item.IdentificacionFacturador, detalle.ValorImpuestoConsumo2)
+															Creardetalledocumentos(Transaccion, documento, producto, TransaccionG.StrBodegaDef, Serie, "0", detalle.ProductoCodigo, "0", detalle.Cantidad, Cl_FuncionesBD.GetProductoCampoString(producto, "StrUnidad", obj_variables_globales), detalle.ValorUnitario, (detalle.ValorSubtotal + detalle.DescuentoValor), (detalle.DescuentoPorcentaje / 100), detalle.DescuentoValor, detalle.IvaValor, detalle.ValorImpuestoConsumo, detalle.ValorSubtotal, detalle.ProductoCodigo & "-" & detalle.ProductoNombre, detalle.ProductoGratis, detalle.ProductoGratisPrecioRef, item.Documento.ToString(), item.IdentificacionFacturador, detalle.ValorImpuestoConsumo2, obj_variables_globales)
 														Else
-															Creardetalledocumentos(Transaccion, documento, "0", TransaccionG.StrBodegaDef, Serie, "0", detalle.ProductoCodigo, "0", detalle.Cantidad, Cl_FuncionesBD.GetProductoCampoString("0", "StrUnidad"), detalle.ValorUnitario, (detalle.ValorSubtotal + detalle.DescuentoValor), (detalle.DescuentoPorcentaje / 100), detalle.DescuentoValor, detalle.IvaValor, detalle.ValorImpuestoConsumo, detalle.ValorSubtotal, detalle.ProductoNombre, detalle.ProductoGratis, detalle.ProductoGratisPrecioRef, item.Documento.ToString(), item.IdentificacionFacturador, detalle.ValorImpuestoConsumo2)
+															Creardetalledocumentos(Transaccion, documento, "0", TransaccionG.StrBodegaDef, Serie, "0", detalle.ProductoCodigo, "0", detalle.Cantidad, Cl_FuncionesBD.GetProductoCampoString("0", "StrUnidad", obj_variables_globales), detalle.ValorUnitario, (detalle.ValorSubtotal + detalle.DescuentoValor), (detalle.DescuentoPorcentaje / 100), detalle.DescuentoValor, detalle.IvaValor, detalle.ValorImpuestoConsumo, detalle.ValorSubtotal, detalle.ProductoNombre, detalle.ProductoGratis, detalle.ProductoGratisPrecioRef, item.Documento.ToString(), item.IdentificacionFacturador, detalle.ValorImpuestoConsumo2, obj_variables_globales)
 															'Cl_FuncionesForms.MensajeCritico("el Producto: " & producto & " No existe en el sistama.")
 															'Msg_error = "el Producto: " & producto & " No existe en el sistema."
 															' ActualizaDocAdquiernte(DtFacturaE.Rows(i)("IdDocumento"), 0, 0, Msg_error)
@@ -2790,38 +2810,38 @@ Public Class Ctrl_FacturaE
 															'Exit Try
 														End If
 													Next
-													Cl_FuncionesDoc.TotalizaDocumento(Transaccion, documento, 0, 0, 1, Cl_VariablesGlobales.AgnoActual, Cl_VariablesGlobales.PeriodoActual, False)
+													Cl_FuncionesDoc.TotalizaDocumento(Transaccion, documento, 0, 0, 1, AgnoActual, PeriodoActual, False, True, obj_variables_globales)
 
 													If Emitidas = False Then
-														ActualizaDocAdquiernte(DtFacturaE.Rows(i)("IdDocumento"), Transaccion, documento)
+														ActualizaDocAdquiernte(DtFacturaE.Rows(i)("IdDocumento"), Transaccion, documento, "", 1, obj_variables_globales)
 													Else
-														If Cl_FuncionesBD.ValidaDocumento(Transaccion, documento) = True Then
+														If Cl_FuncionesBD.ValidaDocumento(Transaccion, documento, obj_variables_globales) = True Then
 															DtFacturaE.Rows(i)("EstadoFacturaE") = 1
 															Dim StrSql As String
 
 															StrSql = "Update TMPTablaFacturaE" & vbCrLf
 															StrSql += "Set IntEstadoFacturaE='" & 1 & "'" & vbCrLf
-															StrSql += "where IntEmpresa = " & Cl_VariablesGlobales.EmpresaActual
+															StrSql += "where IntEmpresa = " & EmpresaActual
 															StrSql += "And IntTransaccion ='" & Transaccion & "'" & vbCrLf
 															StrSql += "And IntDocumento = " & documento & vbCrLf
-															Cl_Funciones.EjecutaInstruccion(StrSql, 0)
+															Cl_Funciones.EjecutaInstruccion(StrSql, 0, obj_variables_globales)
 														End If
 
 													End If
 
 													If String.IsNullOrEmpty(item.UrlPdf) Then
 														Cl_FuncionesForms.MensajeCritico("La ruta del PDF esta en blanco")
-														CrearRegistroGestionDocumental(Transaccion, documento, item.IdentificacionFacturador, item.DatosNotaDebito.Documento, RutaExp)
+														CrearRegistroGestionDocumental(Transaccion, documento, item.IdentificacionFacturador, item.DatosNotaDebito.Documento, RutaExp, obj_variables_globales)
 													Else
-														RutaExp = (Cl_VariablesGlobales.RutaDocumentos & "\" & Transaccion & "-" & documento & ".pdf")
+														RutaExp = (RutaDocumentos & "\" & Transaccion & "-" & documento & ".pdf")
 														Cl_Funciones.DescargarArchivoDesdeUrl(item.UrlPdf, RutaExp)
-														CrearRegistroGestionDocumental(Transaccion, documento, item.IdentificacionFacturador, item.DatosNotaDebito.Documento, RutaExp)
+														CrearRegistroGestionDocumental(Transaccion, documento, item.IdentificacionFacturador, item.DatosNotaDebito.Documento, RutaExp, obj_variables_globales)
 													End If
 												End If
 											Else
 												'Cl_FuncionesForms.MensajeCritico("La factura aun No ha sido procesada electrónicamente.")
 												Msg_error = "La factura aun no ha sido procesada electrónicamente."
-												ActualizaDocAdquiernte(DtFacturaE.Rows(i)("IdDocumento"), 0, 0, Msg_error)
+												ActualizaDocAdquiernte(DtFacturaE.Rows(i)("IdDocumento"), 0, 0, Msg_error, 1, obj_variables_globales)
 											End If
 
 										End If
@@ -2831,7 +2851,7 @@ Public Class Ctrl_FacturaE
 
 									Else
 										Msg_error = "El tercero " & item.IdentificacionFacturador & " No se encuentra creado en el sistema"
-										ActualizaDocAdquiernte(DtFacturaE.Rows(i)("IdDocumento"), 0, 0, Msg_error)
+										ActualizaDocAdquiernte(DtFacturaE.Rows(i)("IdDocumento"), 0, 0, Msg_error, 1, obj_variables_globales)
 									End If
 
 
@@ -2840,7 +2860,7 @@ Public Class Ctrl_FacturaE
 										Msg_error = ex.Message
 									End If
 									'Cl_FuncionesForms.MensajeError(ex.Message)
-									ActualizaDocAdquiernte(DtFacturaE.Rows(i)("IdDocumento"), 0, 0, Msg_error)
+									ActualizaDocAdquiernte(DtFacturaE.Rows(i)("IdDocumento"), 0, 0, Msg_error, 1, obj_variables_globales)
 								End Try
 
 							Next
@@ -2849,9 +2869,9 @@ Public Class Ctrl_FacturaE
 							Dim consulta As List(Of ServicioNotaCredito.NotaCreditoConsulta)
 
 							If Emitidas = False Then
-								consulta = Ctl_NotaCredito.ObtenerPorIdSeguridadAdquiriente(ruta_servicio, Cl_FuncionesBD.GetEmpresaCampoString("StrSerialFacturaE"), Cl_FuncionesBD.GetEmpresaCampoString("StrNit"), DtFacturaE.Rows(i)("IdDocumento"))
+								consulta = Ctl_NotaCredito.ObtenerPorIdSeguridadAdquiriente(ruta_servicio, Cl_FuncionesBD.GetEmpresaCampoString("StrSerialFacturaE", obj_variables_globales), Cl_FuncionesBD.GetEmpresaCampoString("StrNit", obj_variables_globales), DtFacturaE.Rows(i)("IdDocumento"))
 							Else
-								consulta = Ctl_NotaCredito.ObtenerPorIdSeguridadAdquiriente(ruta_servicio, Cl_FuncionesBD.GetEmpresaCampoString("StrSerialFacturaE"), Cl_FuncionesBD.GetEmpresaCampoString("StrNit"), DtFacturaE.Rows(i)("FacturaEGuid"))
+								consulta = Ctl_NotaCredito.ObtenerPorIdSeguridadAdquiriente(ruta_servicio, Cl_FuncionesBD.GetEmpresaCampoString("StrSerialFacturaE", obj_variables_globales), Cl_FuncionesBD.GetEmpresaCampoString("StrNit", obj_variables_globales), DtFacturaE.Rows(i)("FacturaEGuid"))
 							End If
 
 							For Each item As ServicioNotaCredito.NotaCreditoConsulta In consulta
@@ -2859,16 +2879,16 @@ Public Class Ctrl_FacturaE
 
 									If item.Aceptacion = 2 Then
 										Msg_error = "El documento se encuentra rechazado en la plataforma de Factura Electrónica"
-										ActualizaDocAdquiernte(DtFacturaE.Rows(i)("IdDocumento"), 0, 0, Msg_error)
+										ActualizaDocAdquiernte(DtFacturaE.Rows(i)("IdDocumento"), 0, 0, Msg_error, 1, obj_variables_globales)
 										Exit Try
 									End If
 
 									'Se valida si el facturador existe en el sistema.
 									Dim TTercero As DataTable
 									If Emitidas = False Then
-										TTercero = Cl_FuncionesBD.GetTabla("TblTerceros", item.IdentificacionFacturador)
+										TTercero = Cl_FuncionesBD.GetTabla("TblTerceros", item.IdentificacionFacturador, 0, obj_variables_globales)
 									Else
-										TTercero = Cl_FuncionesBD.GetTabla("TblTerceros", item.DatosNotaCredito.DatosAdquiriente.Identificacion)
+										TTercero = Cl_FuncionesBD.GetTabla("TblTerceros", item.DatosNotaCredito.DatosAdquiriente.Identificacion, 0, obj_variables_globales)
 									End If
 
 									If TTercero.Rows.Count > 0 Then
@@ -2876,7 +2896,7 @@ Public Class Ctrl_FacturaE
 										Dim documento As Double
 
 										If Emitidas = False Then
-											documento = Cl_FuncionesBD.GetDocumentoConsecutivo(Transaccion) + 1
+											documento = Cl_FuncionesBD.GetDocumentoConsecutivo(Transaccion, obj_variables_globales) + 1
 										Else
 											documento = item.Documento
 										End If
@@ -2887,14 +2907,14 @@ Public Class Ctrl_FacturaE
 										'se valida si no hay cufe de la factura
 										If IsNothing(item.DatosNotaCredito.CufeFactura) Or item.DatosNotaCredito.CufeFactura = "" Then
 											Msg_error = "La nota credito no tiene el cufe de la factura electronica, no se puede procesar el documento."
-											ActualizaDocAdquiernte(DtFacturaE.Rows(i)("IdDocumento"), 0, 0, Msg_error)
+											ActualizaDocAdquiernte(DtFacturaE.Rows(i)("IdDocumento"), 0, 0, Msg_error, 1, obj_variables_globales)
 
 										Else
-											docReferencia = Cl_FuncionesBD.GetDocAdquiriente(item.DatosNotaCredito.CufeFactura)
+											docReferencia = Cl_FuncionesBD.GetDocAdquiriente(item.DatosNotaCredito.CufeFactura, obj_variables_globales)
 
 											If docReferencia.Rows.Count > 0 Then
 
-												If Cl_FuncionesBD.CreaDocumento(1, Msg, Transaccion, documento, item.DatosNotaCredito.FechaFactura, item.DatosNotaCredito.Fecha, "1", docReferencia.Rows(0)("IntTransaccion"), docReferencia.Rows(0)("IntDocumento"), 0, item.DatosNotaCredito.DatosAdquiriente.Identificacion, 0, Cl_FuncionesBD.GetTerceroCampoString(item.DatosNotaCredito.DatosAdquiriente.Identificacion, "StrVendedor"), 0, "0", "0", "0", "0", "0", Cl_FuncionesBD.GetTerceroCampoString(item.DatosNotaCredito.DatosAdquiriente.Identificacion, "StrSucursal"), "0", "0", Cl_FuncionesBD.GetTerceroCampoString(item.DatosNotaCredito.DatosAdquiriente.Identificacion, "IntIdentificacion"), "0", "0", 0, "0", 0, 1, 1, 1, "", 0, item.DatosNotaCredito.FechaFactura, item.DatosNotaCredito.Fecha, "0", "01", "0", "0", 0, Nothing, 0, "0", 0, 0, 0, 0, 0, 0, Cl_VariablesGlobales.NroEstacion, 0, 0, 0, 0, item.DatosNotaCredito.Fecha.Year, item.DatosNotaCredito.Fecha.Month, False, "0", Date.Now, 0) Then
+												If Cl_FuncionesBD.CreaDocumento(1, Msg, Transaccion, documento, item.DatosNotaCredito.FechaFactura, item.DatosNotaCredito.Fecha, "1", docReferencia.Rows(0)("IntTransaccion"), docReferencia.Rows(0)("IntDocumento"), 0, item.DatosNotaCredito.DatosAdquiriente.Identificacion, 0, Cl_FuncionesBD.GetTerceroCampoString(item.DatosNotaCredito.DatosAdquiriente.Identificacion, "StrVendedor", obj_variables_globales), 0, "0", "0", "0", "0", "0", Cl_FuncionesBD.GetTerceroCampoString(item.DatosNotaCredito.DatosAdquiriente.Identificacion, "StrSucursal", obj_variables_globales), "0", "0", Cl_FuncionesBD.GetTerceroCampoString(item.DatosNotaCredito.DatosAdquiriente.Identificacion, "IntIdentificacion", obj_variables_globales), "0", "0", 0, "0", 0, 1, 1, 1, "", 0, item.DatosNotaCredito.FechaFactura, item.DatosNotaCredito.Fecha, "0", "01", "0", "0", 0, Nothing, 0, "0", 0, 0, 0, 0, 0, 0, NroEstacion, 0, 0, 0, 0, item.DatosNotaCredito.Fecha.Year, item.DatosNotaCredito.Fecha.Month, False, "0", Date.Now, 0, 0, 0, 0, obj_variables_globales) Then
 													For Each detalle As ServicioNotaCredito.DocumentoDetalle In item.DatosNotaCredito.DocumentoDetalles
 														Serie += 1
 														'se valida que el producto si exista en la base de datos.
@@ -2902,16 +2922,16 @@ Public Class Ctrl_FacturaE
 														Dim producto As String
 
 														If Emitidas = False Then
-															producto = Cl_FuncionesBD.GetProductoEquivalente(detalle.ProductoCodigo, True)
+															producto = Cl_FuncionesBD.GetProductoEquivalente(detalle.ProductoCodigo, True, obj_variables_globales)
 														Else
-															producto = Cl_FuncionesBD.GetProductoCampoString(detalle.ProductoCodigo, "StridProducto")
+															producto = Cl_FuncionesBD.GetProductoCampoString(detalle.ProductoCodigo, "StridProducto", obj_variables_globales)
 														End If
 
-														If Cl_FuncionesBD.GetProductoCampoString(producto, "StridProducto") <> Nothing Then
-															Creardetalledocumentos(Transaccion, documento, producto, TransaccionG.StrBodegaDef, Serie, "0", detalle.ProductoCodigo, "0", detalle.Cantidad, Cl_FuncionesBD.GetProductoCampoString(producto, "StrUnidad"), detalle.ValorUnitario, (detalle.ValorSubtotal + detalle.DescuentoValor), (detalle.DescuentoPorcentaje / 100), detalle.DescuentoValor, detalle.IvaValor, detalle.ValorImpuestoConsumo, detalle.ValorSubtotal, detalle.ProductoCodigo & "-" & detalle.ProductoNombre, detalle.ProductoGratis, detalle.ProductoGratisPrecioRef, item.Documento.ToString(), item.IdentificacionFacturador, detalle.ValorImpuestoConsumo2)
+														If Cl_FuncionesBD.GetProductoCampoString(producto, "StridProducto", obj_variables_globales) <> Nothing Then
+															Creardetalledocumentos(Transaccion, documento, producto, TransaccionG.StrBodegaDef, Serie, "0", detalle.ProductoCodigo, "0", detalle.Cantidad, Cl_FuncionesBD.GetProductoCampoString(producto, "StrUnidad", obj_variables_globales), detalle.ValorUnitario, (detalle.ValorSubtotal + detalle.DescuentoValor), (detalle.DescuentoPorcentaje / 100), detalle.DescuentoValor, detalle.IvaValor, detalle.ValorImpuestoConsumo, detalle.ValorSubtotal, detalle.ProductoCodigo & "-" & detalle.ProductoNombre, detalle.ProductoGratis, detalle.ProductoGratisPrecioRef, item.Documento.ToString(), item.IdentificacionFacturador, detalle.ValorImpuestoConsumo2, obj_variables_globales)
 															' Cl_FuncionesDoc.CreaDetalleDocumentos(Transaccion, documento, producto, Cl_FuncionesBD.GetProductoCampoString(producto, "StrUnidad"), "0", "0", "0", item.DatosNotaCredito.Documento, item.DatosNotaCredito.DatosAdquiriente.Identificacion, detalle.Cantidad, detalle.Cantidad, detalle.ValorUnitario, Serie, "0", "0", "0", 1, Date.Now, Date.Now, "0", 0, 0, 0, "01", "0", Cl_FuncionesBD.GetTerceroCampoString(item.DatosNotaCredito.DatosAdquiriente.Identificacion, "StrSucursal"), "0", "0", 0, 0, detalle.ProductoCodigo & "-" & detalle.ProductoDescripcion, True, 1, Msg)
 														Else
-															Creardetalledocumentos(Transaccion, documento, "0", TransaccionG.StrBodegaDef, Serie, "0", detalle.ProductoCodigo, "0", detalle.Cantidad, Cl_FuncionesBD.GetProductoCampoString("0", "StrUnidad"), detalle.ValorUnitario, (detalle.ValorSubtotal + detalle.DescuentoValor), (detalle.DescuentoPorcentaje / 100), detalle.DescuentoValor, detalle.IvaValor, detalle.ValorImpuestoConsumo, detalle.ValorSubtotal, detalle.ProductoNombre, detalle.ProductoGratis, detalle.ProductoGratisPrecioRef, item.Documento.ToString(), item.IdentificacionFacturador, detalle.ValorImpuestoConsumo2)
+															Creardetalledocumentos(Transaccion, documento, "0", TransaccionG.StrBodegaDef, Serie, "0", detalle.ProductoCodigo, "0", detalle.Cantidad, Cl_FuncionesBD.GetProductoCampoString("0", "StrUnidad", obj_variables_globales), detalle.ValorUnitario, (detalle.ValorSubtotal + detalle.DescuentoValor), (detalle.DescuentoPorcentaje / 100), detalle.DescuentoValor, detalle.IvaValor, detalle.ValorImpuestoConsumo, detalle.ValorSubtotal, detalle.ProductoNombre, detalle.ProductoGratis, detalle.ProductoGratisPrecioRef, item.Documento.ToString(), item.IdentificacionFacturador, detalle.ValorImpuestoConsumo2, obj_variables_globales)
 															'Cl_FuncionesForms.MensajeCritico("el Producto: " & producto & " No existe en el sistama.")
 															'Msg_error = "el Producto: " & producto & " No existe en el sistema."
 															'ActualizaDocAdquiernte(DtFacturaE.Rows(i)("IdDocumento"), 0, 0, Msg_error)
@@ -2919,46 +2939,46 @@ Public Class Ctrl_FacturaE
 														End If
 
 													Next
-													Cl_FuncionesDoc.TotalizaDocumento(Transaccion, documento, 0, 0, 1, Cl_VariablesGlobales.AgnoActual, Cl_VariablesGlobales.PeriodoActual, False)
+													Cl_FuncionesDoc.TotalizaDocumento(Transaccion, documento, 0, 0, 1, AgnoActual, PeriodoActual, False, False, obj_variables_globales)
 
 													If Emitidas = False Then
-														ActualizaDocAdquiernte(DtFacturaE.Rows(i)("IdDocumento"), Transaccion, documento)
+														ActualizaDocAdquiernte(DtFacturaE.Rows(i)("IdDocumento"), Transaccion, documento, "", 1, obj_variables_globales)
 													Else
-														If Cl_FuncionesBD.ValidaDocumento(Transaccion, documento) = True Then
+														If Cl_FuncionesBD.ValidaDocumento(Transaccion, documento, obj_variables_globales) = True Then
 															DtFacturaE.Rows(i)("EstadoFacturaE") = 1
 															Dim StrSql As String
 
 															StrSql = "Update TMPTablaFacturaE" & vbCrLf
 															StrSql += "Set IntEstadoFacturaE='" & 1 & "'" & vbCrLf
-															StrSql += "where IntEmpresa = " & Cl_VariablesGlobales.EmpresaActual
+															StrSql += "where IntEmpresa = " & EmpresaActual
 															StrSql += "And IntTransaccion ='" & Transaccion & "'" & vbCrLf
 															StrSql += "And IntDocumento = " & documento & vbCrLf
-															Cl_Funciones.EjecutaInstruccion(StrSql, 0)
+															Cl_Funciones.EjecutaInstruccion(StrSql, 0, obj_variables_globales)
 														End If
 
 													End If
 
 													If String.IsNullOrEmpty(item.UrlPdf) Then
 														Cl_FuncionesForms.MensajeCritico("La ruta del PDF esta en blanco")
-														CrearRegistroGestionDocumental(Transaccion, documento, item.IdentificacionFacturador, item.DatosNotaCredito.Documento, RutaExp)
+														CrearRegistroGestionDocumental(Transaccion, documento, item.IdentificacionFacturador, item.DatosNotaCredito.Documento, RutaExp, obj_variables_globales)
 													Else
 														RutaExp = (Cl_VariablesGlobales.RutaDocumentos & "\" & Transaccion & "-" & documento & ".pdf")
 														Cl_Funciones.DescargarArchivoDesdeUrl(item.UrlPdf, RutaExp)
-														CrearRegistroGestionDocumental(Transaccion, documento, item.IdentificacionFacturador, item.DatosNotaCredito.Documento, RutaExp)
+														CrearRegistroGestionDocumental(Transaccion, documento, item.IdentificacionFacturador, item.DatosNotaCredito.Documento, RutaExp, obj_variables_globales)
 													End If
 
 
 
 
-													Cl_FuncionesDoc.TotalizaDocumento(Transaccion, documento, 0, 0, 1, Cl_VariablesGlobales.AgnoActual, Cl_VariablesGlobales.PeriodoActual)
+													Cl_FuncionesDoc.TotalizaDocumento(Transaccion, documento, 0, 0, 1, AgnoActual, PeriodoActual, 0, True, obj_variables_globales)
 													If Emitidas = False Then
-														ActualizaDocAdquiernte(DtFacturaE.Rows(i)("IdDocumento"), Transaccion, documento)
+														ActualizaDocAdquiernte(DtFacturaE.Rows(i)("IdDocumento"), Transaccion, documento, "", 1, obj_variables_globales)
 													End If
 												End If
 											Else
 												'Cl_FuncionesForms.MensajeCritico("La factura aun No ha sido procesada electrónicamente.")
 												Msg_error = "La factura aun No ha sido procesada electrónicamente."
-												ActualizaDocAdquiernte(DtFacturaE.Rows(i)("IdDocumento"), 0, 0, Msg_error)
+												ActualizaDocAdquiernte(DtFacturaE.Rows(i)("IdDocumento"), 0, 0, Msg_error, 1, obj_variables_globales)
 												Exit Try
 											End If
 										End If
@@ -2969,7 +2989,7 @@ Public Class Ctrl_FacturaE
 
 									Else
 										Msg_error = "El tercero " & item.IdentificacionFacturador & " No se encuentra creado en el sistema"
-										ActualizaDocAdquiernte(DtFacturaE.Rows(i)("IdDocumento"), 0, 0, Msg_error)
+										ActualizaDocAdquiernte(DtFacturaE.Rows(i)("IdDocumento"), 0, 0, Msg_error, 1, obj_variables_globales)
 									End If
 
 								Catch ex As Exception
@@ -2977,7 +2997,7 @@ Public Class Ctrl_FacturaE
 										Msg_error = ex.Message
 									End If
 									'Cl_FuncionesForms.MensajeError(ex.Message)
-									ActualizaDocAdquiernte(DtFacturaE.Rows(i)("IdDocumento"), 0, 0, Msg_error)
+									ActualizaDocAdquiernte(DtFacturaE.Rows(i)("IdDocumento"), 0, 0, Msg_error, 1, obj_variables_globales)
 								End Try
 
 							Next
@@ -2995,10 +3015,16 @@ Public Class Ctrl_FacturaE
 
 	Public Shared Sub Creardetalledocumentos(ByVal PTransaccion As String, ByVal PDocumento As String, PProducto As String, PstrBodega As String, PstrSerie As String, PstrSerie1 As String,
 											  PstrSerie2 As String, PstrSerie3 As String, cantidad As Double, PStrUnidad As String, PintPrecio1 As Double, MintVrTotal As Double, MintPorDescuento As Double,
-											 MintValDescuento As Double, MIntIva As Double, MIntImpuesto1A As Double, PintValorCosto As Double, PDescripcion1 As String, PGratis As Boolean, PValorBaseImpuesto As Double, ByVal Doc_Origen As String, ByVal Id_Obligado As String, ByVal MIntImpuesto2A As Double)
+											 MintValDescuento As Double, MIntIva As Double, MIntImpuesto1A As Double, PintValorCosto As Double, PDescripcion1 As String, PGratis As Boolean, PValorBaseImpuesto As Double, ByVal Doc_Origen As String, ByVal Id_Obligado As String, ByVal MIntImpuesto2A As Double, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing)
 		Dim Strsql As String
+
+		Dim EmpresaActual As Integer = Cl_VariablesGlobales.EmpresaActual
+		If Not IsNothing(obj_variables_globales) Then
+			EmpresaActual = obj_variables_globales.EmpresaActual
+		End If
+
 		Try
-			Strsql = "SELECT " & Cl_VariablesGlobales.EmpresaActual & vbCrLf
+			Strsql = "SELECT " & EmpresaActual & vbCrLf
 			Strsql += ",'" & PTransaccion & "'" & vbCrLf
 			Strsql += "," & PDocumento & vbCrLf
 			Strsql += ",'" & PProducto & "' " & vbCrLf
@@ -3047,10 +3073,10 @@ Public Class Ctrl_FacturaE
 
 			Dim mensaje_error As String = String.Empty
 			Dim respuesta As Boolean
-			respuesta = Cl_FuncionesBD.TblDetalleDocumentosInsertar(Strsql, True, mensaje_error, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1)
+			respuesta = Cl_FuncionesBD.TblDetalleDocumentosInsertar(Strsql, True, mensaje_error, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, obj_variables_globales)
 
 			If respuesta = False Then
-				Cl_FuncionesForms.MensajeCritico("No se pudo Insertar detalle del documento " & Doc_Origen & " del facturador " & Id_Obligado & " con el siguiente mensaje de inconsistencia: " & mensaje_error)
+				Throw New ApplicationException("No se pudo Insertar detalle del documento " & Doc_Origen & " del facturador " & Id_Obligado & " con el siguiente mensaje de inconsistencia: " & mensaje_error)
 			End If
 
 		Catch ex As Exception
@@ -3560,7 +3586,7 @@ Public Class Ctrl_FacturaE
 					Case 4
 						DocAdicional.Documento = DocumentoG.IntPedido
 					Case 5
-						DocAdicional.Documento = String.Format("{0}{1}", TransaccionG.StrPrefijo,DocumentoG.IntDocumento)
+						DocAdicional.Documento = String.Format("{0}{1}", TransaccionG.StrPrefijo, DocumentoG.IntDocumento)
 				End Select
 				If (TransaccionG.IntFechaAdditionalReference <> 0) Then
 					Select Case TransaccionG.IntFechaAdditionalReference
@@ -3716,36 +3742,39 @@ Public Class Ctrl_FacturaE
 	End Sub
 
 
-	Public Shared Sub CrearRegistroGestionDocumental(ByVal PstrTransaccion As String, PintDocumento As Long, ByVal PstrTercero As String, ByVal PstrDccRef As String, ByVal PStrRUta As String)
+	Public Shared Sub CrearRegistroGestionDocumental(ByVal PstrTransaccion As String, PintDocumento As Long, ByVal PstrTercero As String, ByVal PstrDccRef As String, ByVal PStrRUta As String, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing)
 		Dim StrSQL As String = ""
 		Dim TipoDocumento As String = "0"
 		Dim ClaseDocumento As String = "0"
-		Try
 
+		Dim EmpresaActual As Integer = Cl_VariablesGlobales.EmpresaActual
+		Dim TipoDocGestionDocumental As String = Cl_VariablesGlobales.TipoDocGestionDocumental
+		If Not IsNothing(obj_variables_globales) Then
+			EmpresaActual = obj_variables_globales.EmpresaActual
+			TipoDocGestionDocumental = obj_variables_globales.TipoDocGestionDocumental
+		End If
+
+		Try
 			StrSQL = "Delete from  TblGestionDocumentos"
-			StrSQL += " Where intempresa = " & Cl_VariablesGlobales.EmpresaActual
+			StrSQL += " Where intempresa = " & EmpresaActual
 			StrSQL += " And inttransaccion = '" & PstrTransaccion & "'"
 			StrSQL += " And intdocumento = " & PintDocumento
+			Cl_Funciones.EjecutaInstruccion(StrSQL, 1, obj_variables_globales)
 
-			Cl_Funciones.EjecutaInstruccion(StrSQL, 1)
 			If String.IsNullOrEmpty(PStrRUta) Then
 				Exit Sub
 			End If
 			StrSQL = "INSERT INTO TblGestionDocumentos (IntEmpresa,StrDocumento, StrTipoDoc , StrTercero, StrArchivo, DatFecha , IntTransaccion, IntDocumento)" & vbCrLf
 
-			StrSQL += "SELECT " & Cl_VariablesGlobales.EmpresaActual & vbCrLf
+			StrSQL += "SELECT " & EmpresaActual & vbCrLf
 			StrSQL += " ,'Factura " & PstrDccRef & "'" & vbCrLf
-			StrSQL += " ,'" & Cl_VariablesGlobales.TipoDocGestionDocumental & "'" & vbCrLf
+			StrSQL += " ,'" & TipoDocGestionDocumental & "'" & vbCrLf
 			StrSQL += " ,'" & PstrTercero & "'" & vbCrLf
 			StrSQL += " ,'" & PStrRUta & "'" & vbCrLf
 			StrSQL += ", '" & DateTime.Now() & "'" & vbCrLf
 			StrSQL += " ,'" & PstrTransaccion & "'" & vbCrLf
 			StrSQL += " ," & PintDocumento & vbCrLf
-			Cl_Funciones.EjecutaInstruccion(StrSQL, 1)
-
-
-
-
+			Cl_Funciones.EjecutaInstruccion(StrSQL, 1, obj_variables_globales)
 		Catch ex As Exception
 			Throw ex
 		End Try

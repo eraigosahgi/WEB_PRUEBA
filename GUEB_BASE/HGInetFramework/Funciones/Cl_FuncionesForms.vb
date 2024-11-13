@@ -123,14 +123,15 @@ Public Class Cl_FuncionesForms
 		Dim Aplicativo_externo As Boolean = False
 		Try
 			'Validacion si la ejecucion es de un aplicativo diferente al ERP
-			If Cl_VariablesGlobales.IdAplicativo >= 23 And Cl_VariablesGlobales.IdAplicativo < 30 Then
-				Aplicativo_externo = True
-				Throw New ApplicationException(Texto)
-			Else
-				Dim FrmMensaje As New FrmMensajeError
-				FrmMensaje.StrError = Texto
-				FrmMensaje.ShowDialog()
-			End If
+			Throw New ApplicationException(Texto)
+			'If Cl_VariablesGlobales.IdAplicativo >= 23 And Cl_VariablesGlobales.IdAplicativo < 30 Then
+			'	Aplicativo_externo = True
+			'	Throw New ApplicationException(Texto)
+			'Else
+			'	Dim FrmMensaje As New FrmMensajeError
+			'	FrmMensaje.StrError = Texto
+			'	FrmMensaje.ShowDialog()
+			'End If
 
 		Catch ex As Exception
 			Throw New ApplicationException(String.Format("Inconsistencia: {0}", ex.Message))
@@ -151,7 +152,7 @@ Public Class Cl_FuncionesForms
 	''' </see></remarks>
 	Public Shared Function MensajedeInconsistencia(ByVal Strsql As String, ByVal Mensaje As String, Optional ByVal EsError As Boolean = True, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing) As Boolean
 		Dim dt As DataTable
-		'Validacion Happgi		
+		'Validacion Happgi        
 		Dim IdAplicativo As Integer = Cl_VariablesGlobales.IdAplicativo
 		If Not IsNothing(obj_variables_globales) Then
 			IdAplicativo = obj_variables_globales.IdAplicativo
@@ -160,63 +161,38 @@ Public Class Cl_FuncionesForms
 		dt = Cl_VariablesGlobales.RetornaSqlDataTable(Strsql, obj_variables_globales)
 
 		If dt.Rows.Count > 0 Then
-			Dim FrmMensaje As New FrmMensajeErrorGrid
-			FrmMensaje.LblMensaje.Text = Mensaje
 			If EsError Then
-				FrmMensaje.Text = "Hgi Inconsistencia de Datos"
-				FrmMensaje.LblMensaje.ForeColor = Color.Red
 
-			Else
-				FrmMensaje.Text = "Resultado"
-				FrmMensaje.LblMensaje.ForeColor = Color.Green
+				Dim resultado As String = ""
+				If dt.Rows.Count > 0 Then
+					resultado = "Inconsistencia de Datos: " & vbCrLf
+					'resultado += Mensaje & vbCrLf
 
+					For Each row As DataRow In dt.Rows
+						'resultado += "" + vbCrLf
+						Dim cantidad_columnas As Integer = 0
+						Dim i As Integer = 0
+						Dim tabla_res As String = String.Empty
+						cantidad_columnas = row.ItemArray.Length
+						For i = 0 To cantidad_columnas - 1
+							tabla_res += String.Format("{0}: {1}, ", row.Table.Columns(i), row.Item(i))
+						Next
+						resultado += String.Format("- {0} {1} ", tabla_res, vbCrLf)
+						'resultado += String.Format("- {0}: {1}, {2}: {3} , {4}: {5} {6} ",row.Table.Columns(0),row.Item(0),row.Table.Columns(1),row.Item(1),row.Table.Columns(2),row.Item(2),vbCrLf)
+						'resultado += String.Format("- Identificación: {0}, Nombre: {1} , Contrato Actual: {2} {3} <br/>",row.Item(0),row.Item(1),row.Item(2), vbCrLf)
+						resultado += "" + vbCrLf
+					Next row
 
-			End If
-
-			'FrmMensaje.Icon = Global.FworkHgi.My.Resources.
-
-			FrmMensaje.dt = dt
-
-			If IdAplicativo >= 23 And IdAplicativo < 30 Then
-				If EsError Then
-
-					Dim resultado As String = ""
-					If dt.Rows.Count > 0 Then
-						resultado = "Inconsistencia de Datos: " & vbCrLf
-						'resultado += Mensaje & vbCrLf
-
-						For Each row As DataRow In dt.Rows
-							'resultado += "" + vbCrLf
-							Dim cantidad_columnas As Integer = 0
-							Dim i As Integer = 0
-							Dim tabla_res As String = String.Empty
-							cantidad_columnas = row.ItemArray.Length
-							For i = 0 To cantidad_columnas - 1
-								tabla_res += String.Format("{0}: {1}, ", row.Table.Columns(i), row.Item(i))
-							Next
-							resultado += String.Format("- {0} {1} ", tabla_res, vbCrLf)
-							'resultado += String.Format("- {0}: {1}, {2}: {3} , {4}: {5} {6} ",row.Table.Columns(0),row.Item(0),row.Table.Columns(1),row.Item(1),row.Table.Columns(2),row.Item(2),vbCrLf)
-							'resultado += String.Format("- Identificación: {0}, Nombre: {1} , Contrato Actual: {2} {3} <br/>",row.Item(0),row.Item(1),row.Item(2), vbCrLf)
-							resultado += "" + vbCrLf
-						Next row
-
-					End If
-
-					Throw New ApplicationException(String.Format("Inconsistencia: {0} - {1}", Mensaje, resultado))
 				End If
-			Else
-				FrmMensaje.ShowDialog()
-			End If
 
-			dt.Dispose()
-			Return False
-		Else
-			dt.Dispose()
-			Return True
+				Throw New ApplicationException(String.Format("Inconsistencia: {0} - {1}", Mensaje, resultado))
+			End If
 		End If
 
-
+		dt.Dispose()
+		Return True
 	End Function
+
 	Public Shared Function MensajeInconsistenciaHappgi(ByVal Strsql As String, ByVal Mensaje As String, campo1 As String, campo2 As String, campo3 As String, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing) As String
 		Dim dt As DataTable
 		dt = Cl_VariablesGlobales.RetornaSqlDataTable(Strsql, obj_variables_globales)

@@ -1193,62 +1193,68 @@ Public Class Ctrl_Autorizar
 
         End Try
     End Sub
-    ''' <summary>
-    ''' retorna la consulta de los documentos recibidos en plataforma como adquiriente
-    ''' </summary>
-    ''' <param name="Tipo">Tipo de documento a consulatr , factura, nota ....</param>
-    ''' <param name="DatFechaI">fecha inicial desde la que se consulta</param>
-    ''' <param name="DatFechaF">fecha Final desde la que se consulta</param>
-    ''' <param name="StrEstado">0 consulta todos los documentos por el rango, 1 los pendientes por crear, 2 los documentos gestionados</param>
-    ''' <returns></returns>
-    Public Shared Function SqlConsultaDocAdquiriente(ByVal Tipo As Integer, ByVal DatFechaI As Date, ByVal DatFechaF As Date, ByVal StrEstado As Integer) As String
-        Dim StrSql As String = String.Empty
+	''' <summary>
+	''' retorna la consulta de los documentos recibidos en plataforma como adquiriente
+	''' </summary>
+	''' <param name="Tipo">Tipo de documento a consulatr , factura, nota ....</param>
+	''' <param name="DatFechaI">fecha inicial desde la que se consulta</param>
+	''' <param name="DatFechaF">fecha Final desde la que se consulta</param>
+	''' <param name="StrEstado">0 consulta todos los documentos por el rango, 1 los pendientes por crear, 2 los documentos gestionados</param>
+	''' <returns></returns>
+	Public Shared Function SqlConsultaDocAdquiriente(ByVal Tipo As Integer, ByVal DatFechaI As Date, ByVal DatFechaF As Date, ByVal StrEstado As Integer, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing) As String
+		Dim StrSql As String = String.Empty
 
-        StrSql = "Select "
+		Dim EmpresaActual As Integer = Cl_VariablesGlobales.EmpresaActual
+		If Not IsNothing(obj_variables_globales) Then
+			EmpresaActual = obj_variables_globales.EmpresaActual
+		End If
+
+		StrSql = "Select "
 		StrSql += " IntGestion as Eliminar" & vbCrLf
-        StrSql += ",StrIdRegistro as IdDocumento" & vbCrLf
-        StrSql += ",IntTransaccion as Transaccion" & vbCrLf
-        StrSql += ",IntDocumento as Documento" & vbCrLf
-        StrSql += ",IntDocAdquiriente as DocAdquiriente" & vbCrLf
-        StrSql += ",StrTercero as Tercero" & vbCrLf
-        StrSql += ", T.StrNombre NombreTercero " & vbCrLf
-        StrSql += ",DatFecha As Fecha" & vbCrLf
-        StrSql += ",IntEmpresa As Empresa" & vbCrLf
-        StrSql += ",IntProcesoDian ProcesoCod " & vbCrLf
-        StrSql += ",IntEstadoEvento As EstadoEvento" & vbCrLf
-        StrSql += ",StrMotivoRechazo As Mensaje" & vbCrLf
-        StrSql += ",StrRutaAcuse As RutaAcuse" & vbCrLf
-        StrSql += ",StrRutaXML As RutaXML" & vbCrLf
-        StrSql += ",IntTipo As Tipo" & vbCrLf
-        StrSql += ",IntEstado As Estado" & vbCrLf
-        StrSql += "From TblDocumentosAdquiriente" & vbCrLf
-        StrSql += "LEFT join tblterceros t  On TblDocumentosAdquiriente.StrTercero = T.Stridtercero" & vbCrLf
-        Select Case StrEstado
-            Case 0
-                StrSql += "Where IntTipo= " & Tipo & vbCrLf
-                StrSql += "And DatFecha >= '" & DatFechaI & "'" & vbCrLf
-                StrSql += "And DatFecha <= '" & DatFechaF & "'" & vbCrLf
-                StrSql += "AND  IntEmpresa = " & Cl_VariablesGlobales.EmpresaActual & vbCrLf
-            Case 1
-                StrSql += "Where IntTipo= " & Tipo & vbCrLf
-                StrSql += "And IntEstado = 0" & vbCrLf
-                StrSql += "AND  IntEmpresa = " & Cl_VariablesGlobales.EmpresaActual & vbCrLf
-                'StrSql += "And IntAprobado = 0" & vbCrLf
+		StrSql += ",StrIdRegistro as IdDocumento" & vbCrLf
+		StrSql += ",IntTransaccion as Transaccion" & vbCrLf
+		StrSql += ",IntDocumento as Documento" & vbCrLf
+		StrSql += ",IntDocAdquiriente as DocAdquiriente" & vbCrLf
+		StrSql += ",StrTercero as Tercero" & vbCrLf
+		StrSql += ", T.StrNombre NombreTercero " & vbCrLf
+		StrSql += ",DatFecha As Fecha" & vbCrLf
+		StrSql += ",IntEmpresa As Empresa" & vbCrLf
+		StrSql += ",IntProcesoDian ProcesoCod " & vbCrLf
+		StrSql += ",IntEstadoEvento As EstadoEvento" & vbCrLf
+		StrSql += ",StrMotivoRechazo As Mensaje" & vbCrLf
+		StrSql += ",StrRutaAcuse As RutaAcuse" & vbCrLf
+		StrSql += ",StrRutaXML As RutaXML" & vbCrLf
+		StrSql += ",IntTipo As Tipo" & vbCrLf
+		StrSql += ",IntEstado As Estado" & vbCrLf
+		StrSql += "From TblDocumentosAdquiriente" & vbCrLf
+		StrSql += "LEFT join tblterceros t  On TblDocumentosAdquiriente.StrTercero = T.Stridtercero" & vbCrLf
+
+		Select Case StrEstado
+			Case 0
+				StrSql += "Where IntTipo= " & Tipo & vbCrLf
+				StrSql += "And DatFecha >= '" & DatFechaI & "'" & vbCrLf
+				StrSql += "And DatFecha <= '" & DatFechaF & "'" & vbCrLf
+				StrSql += "AND  IntEmpresa = " & EmpresaActual & vbCrLf
+			Case 1
+				StrSql += "Where IntTipo= " & Tipo & vbCrLf
+				StrSql += "And IntEstado = 0" & vbCrLf
+				StrSql += "AND  IntEmpresa = " & EmpresaActual & vbCrLf
+				'StrSql += "And IntAprobado = 0" & vbCrLf
 				'StrSql += "And IntestadoEvento not in (3,5)"
-            Case 2
-                StrSql += "Where IntEstado > 0" & vbCrLf
-                StrSql += "And DatFecha >= '" & DatFechaI & "'"
-                StrSql += "And DatFecha <= '" & DatFechaF & "'"
-                StrSql += "AND  IntEmpresa = " & Cl_VariablesGlobales.EmpresaActual & vbCrLf
-                'StrSql += "And Inttransaccion <>  '0'" & vbCrLf
-        End Select
+			Case 2
+				StrSql += "Where IntEstado > 0" & vbCrLf
+				StrSql += "And DatFecha >= '" & DatFechaI & "'"
+				StrSql += "And DatFecha <= '" & DatFechaF & "'"
+				StrSql += "AND  IntEmpresa = " & EmpresaActual & vbCrLf
+				'StrSql += "And Inttransaccion <>  '0'" & vbCrLf
+		End Select
 
-        StrSql += "Order By  DatFecha ASC" & vbCrLf
+		StrSql += "Order By  DatFecha ASC" & vbCrLf
 
-        Return StrSql
-    End Function
+		Return StrSql
+	End Function
 
-    Public Shared Sub CrearDocumento(ByVal DtFacturaE As DataTable, ByVal Transaccion As String)
+	Public Shared Sub CrearDocumento(ByVal DtFacturaE As DataTable, ByVal Transaccion As String)
         Dim i As Integer = 0
         Dim Serie As Integer = 0
         Dim Msg As String = String.Empty

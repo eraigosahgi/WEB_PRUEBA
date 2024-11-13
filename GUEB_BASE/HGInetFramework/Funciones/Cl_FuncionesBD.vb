@@ -5142,8 +5142,8 @@ Public Class Cl_FuncionesBD
 		Dim Usuario As String = Cl_VariablesGlobales.Usuario.Usuario
 		If Not IsNothing(obj_variables_globales) Then
 			EmpresaActual = obj_variables_globales.EmpresaActual
-			EmpresaActual = obj_variables_globales.EmpresaActual
-			EmpresaActual = obj_variables_globales.EmpresaActual
+			AgnoActual = obj_variables_globales.AgnoActual
+			PeriodoActual = obj_variables_globales.PeriodoActual
 			Usuario = obj_variables_globales.Usuario.Usuario
 		End If
 
@@ -9428,19 +9428,20 @@ Public Class Cl_FuncionesBD
 	''' <param name="PTercero"></param>
 	''' <param name="PProductoRef"></param>
 	''' <returns></returns>
-	Public Shared Function GetTerceroProductoReferencia(ByVal PTercero As String, ByVal PProductoRef As String) As String
+	Public Shared Function GetTerceroProductoReferencia(ByVal PTercero As String, ByVal PProductoRef As String, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing) As String
 		Dim Strsql As String
 
-		Strsql = "select StrProducto" & vbCrLf
+		Strsql = "select COALESCE(StrProducto, '') as StrProducto" & vbCrLf
 		Strsql += "from TblProductosTercero" & vbCrLf
 		Strsql += "where StrTercero = '" & PTercero & "'" & vbCrLf
 		Strsql += "And StrRefTercero = '" & PProductoRef & "'" & vbCrLf
 
 		Try
-			Return Cl_VariablesGlobales.RetornaSql(Strsql)
+			Return Cl_VariablesGlobales.RetornaSql(Strsql, True, obj_variables_globales)
 		Catch ex As Exception
-			Cl_Funciones.DesplegarError(ex)
-			Return ""
+			'Cl_Funciones.DesplegarError(ex)
+			'Return ""
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 
 	End Function
@@ -9686,6 +9687,7 @@ Public Class Cl_FuncionesBD
 		Strsql += "where IntEmpresa = " & EmpresaActual & vbCrLf
 		Strsql += "And StrComprobante = '" & PComprobante & "'" & vbCrLf
 		Strsql += "And intdocumento = " & PDocumento & vbCrLf
+
 		If Cl_Funciones.EjecutaInstruccion(Strsql, 1, obj_variables_globales) = "OK" Then
 			EliminaDocumentoCon = True
 		End If
@@ -16904,12 +16906,12 @@ Public Class Cl_FuncionesBD
 			PeriodosAno1 = obj_variables_globales.PeriodosAno1
 		End If
 
-		If PBarra Then
-			Cl_Funciones.IniciarBarrarProgreso("... Generando Pedidos ...Periodo " & PintPeriodo, True, False)
-		End If
+		'If PBarra Then
+		'	Cl_Funciones.IniciarBarrarProgreso("... Generando Pedidos ...Periodo " & PintPeriodo, True, False)
+		'End If
 
-		If GetPeriodoAbierto(AgnoActual, PeriodoActual, False, True) = False And (IdAplicativo < 23) Then
-			Cl_Funciones.PararBarraProgreso()
+		If GetPeriodoAbierto(AgnoActual, PeriodoActual, False, True, obj_variables_globales) = False And (IdAplicativo < 23) Then
+			'Cl_Funciones.PararBarraProgreso()
 			Exit Sub
 		End If
 
@@ -16917,13 +16919,17 @@ Public Class Cl_FuncionesBD
 		Strsql += "WHERE IntEmpresa = " & EmpresaActual & vbCrLf
 		Strsql += "AND IntAno = " & PintAno & vbCrLf
 		Strsql += "AND IntPeriodo = " & PintPeriodo & vbCrLf
+
 		If PstrTercero <> "0" Then
 			Strsql += "AND StrTercero = '" & PstrTercero & "'" & vbCrLf
 		End If
+
 		If PintDocumento <> 0 Then
 			Strsql += "AND IntDocumento = " & PintDocumento & vbCrLf
 		End If
+
 		Cl_Funciones.EjecutaInstruccion(Strsql, 1, obj_variables_globales)
+
 		If Cl_FuncionesBD.GetEmpresaCampoByte("IntPedidoIniciaEnPeriodo", obj_variables_globales) = 0 And PbytSinSaldoIni = 0 Then
 			Strsql = " INSERT INTO TblSaldoPedidos( IntEmpresa, IntAno, IntPeriodo, IntTransaccion, IntDocumento,StrTercero,IntBodega,StrVinculado,StrProducto,IntId,StrLote,StrTalla,StrColor,StrSerie1, IntDocumentoRef, IntValor, IntPedidoInicial, IntSaldoAnterior,IntPorDescuento)" & vbCrLf
 			Strsql += "SELECT TblSaldoPedidos.IntEmpresa" & vbCrLf
@@ -16974,13 +16980,10 @@ Public Class Cl_FuncionesBD
 
 			Cl_Funciones.EjecutaInstruccion(Strsql & StrCond1, 1, obj_variables_globales)
 			Cl_Funciones.EjecutaInstruccion(Strsql & StrCond2, 1, obj_variables_globales)
-
-
-
 		End If
-		If PBarra Then
-			Cl_Funciones.PararBarraProgreso()
-		End If
+		'If PBarra Then
+		'	Cl_Funciones.PararBarraProgreso()
+		'End If
 	End Sub
 
 	Public Shared Sub EliminarSaldosPedido(ByVal PstrTransaccion As String, ByVal PintDocumento As Long, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing)
@@ -22696,7 +22699,7 @@ Public Class Cl_FuncionesBD
 
 	End Sub
 
-	Public Shared Function TotalizaDocumentoGastos(PStrTransaccion As String, PIntDocumento As Long, PstrTercero As String, PstrClase As String, PstrDocRef As String, PDatFecha As Date, PDatVence As Date, PstrObservaciones As String, PStrParametroDoc As String, ByVal PTotalesManual As Integer, ByVal PstrSucursal As String, ByVal PstrCCosto As String, ByVal PstrSubCCosto As String, ByRef PValorPar1 As Double, ByRef PValorPar2 As Double, Optional PDocumento As TblDocumentos = Nothing) As Boolean
+	Public Shared Function TotalizaDocumentoGastos(PStrTransaccion As String, PIntDocumento As Long, PstrTercero As String, PstrClase As String, PstrDocRef As String, PDatFecha As Date, PDatVence As Date, PstrObservaciones As String, PStrParametroDoc As String, ByVal PTotalesManual As Integer, ByVal PstrSucursal As String, ByVal PstrCCosto As String, ByVal PstrSubCCosto As String, ByRef PValorPar1 As Double, ByRef PValorPar2 As Double, Optional PDocumento As TblDocumentos = Nothing, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing) As Boolean
 		Dim SubTotal As Double
 		Dim Iva As Double
 		Dim RetFte As Double
@@ -22712,91 +22715,105 @@ Public Class Cl_FuncionesBD
 
 		Dim Strsql As String
 
+
+		Dim EmpresaActual As Integer = Cl_VariablesGlobales.EmpresaActual
+		Dim AgnoActual As Integer = Cl_VariablesGlobales.AgnoActual
+		Dim PeriodoActual As Integer = Cl_VariablesGlobales.PeriodoActual
+		Dim Usuario As String = Cl_VariablesGlobales.Usuario.Usuario
+		Dim DecimalesValorAdmTot As Integer = Cl_VariablesGlobales.DecimalesValorAdmTot
+		If Not IsNothing(obj_variables_globales) Then
+			EmpresaActual = obj_variables_globales.EmpresaActual
+			AgnoActual = obj_variables_globales.AgnoActual
+			PeriodoActual = obj_variables_globales.PeriodoActual
+			Usuario = obj_variables_globales.Usuario.Usuario
+			DecimalesValorAdmTot = obj_variables_globales.DecimalesValorAdmTot
+		End If
+
 		Try
 			'Se valida si la transaccion tiene consecutivo al grabar y control de consecutivo
-			If GetTransaccionCampoByte(PStrTransaccion, "IntManConsecutivo") And GetTransaccionCampoByte(PStrTransaccion, "IntActualizaConsecutivo") = 0 Then
+			If GetTransaccionCampoByte(PStrTransaccion, "IntManConsecutivo", obj_variables_globales) And GetTransaccionCampoByte(PStrTransaccion, "IntActualizaConsecutivo", obj_variables_globales) = 0 Then
 				BolAsignaConsecutivo = True
 			End If
 
 			'se capturan los porcentajes del valor 1 y 2 de la transaccion.
-			PorValor1 = Cl_FuncionesBD.GetTransaccionCampoSingle(PStrTransaccion, "IntPorValParametro1")
-			PorValor2 = Cl_FuncionesBD.GetTransaccionCampoSingle(PStrTransaccion, "IntPorValParametro2")
+			PorValor1 = Cl_FuncionesBD.GetTransaccionCampoSingle(PStrTransaccion, "IntPorValParametro1", obj_variables_globales)
+			PorValor2 = Cl_FuncionesBD.GetTransaccionCampoSingle(PStrTransaccion, "IntPorValParametro2", obj_variables_globales)
 
 			If PorValor1 <> 0 Then
-				PValorPar1 = Math.Round(SubTotal * PorValor2, Cl_VariablesGlobales.DecimalesValorAdmTot)
+				PValorPar1 = Math.Round(SubTotal * PorValor2, DecimalesValorAdmTot)
 			End If
 
 			'PValorPar2 = 0
 			If PorValor2 <> 0 Then
-				PValorPar2 = Math.Round(SubTotal * PorValor2, Cl_VariablesGlobales.DecimalesValorAdmTot)
+				PValorPar2 = Math.Round(SubTotal * PorValor2, DecimalesValorAdmTot)
 			End If
 
 			'Se asigna consecutivo cuando es 0
 			If BolAsignaConsecutivo And PIntDocumento = 0 Then
-				PIntDocumento = CType(Cl_FuncionesBD.GetDocumentoConsecutivo(PStrTransaccion), String) + 1
+				PIntDocumento = CType(Cl_FuncionesBD.GetDocumentoConsecutivo(PStrTransaccion, obj_variables_globales), String) + 1
 			End If
 
 			If Not IsNothing(PDocumento) Then
 				PDocumento.IntDocumento = PIntDocumento
 			End If
 
-			SubTotal = Math.Round(Cl_FuncionesBD.GetDetalleDocumentosGastosSubTotal(PStrTransaccion, PIntDocumento), Cl_VariablesGlobales.DecimalesValorAdmTot)
-			Iva = Math.Round(Cl_FuncionesBD.GetDetalledocumentosGastosIva(PStrTransaccion, PIntDocumento), Cl_VariablesGlobales.DecimalesValorAdmTot)
+			SubTotal = Math.Round(Cl_FuncionesBD.GetDetalleDocumentosGastosSubTotal(PStrTransaccion, PIntDocumento, obj_variables_globales), DecimalesValorAdmTot)
+			Iva = Math.Round(Cl_FuncionesBD.GetDetalledocumentosGastosIva(PStrTransaccion, PIntDocumento, obj_variables_globales), DecimalesValorAdmTot)
 			'RetFte1 = Math.Round(Cl_FuncionesBD.GetDetalledocumentosGastosRet(Transaccion.TxtClave.Text, Documento.Text), Cl_VariablesGlobales.DecimalesValorAdmTot)
-			RetFte = Math.Round(Cl_FuncionesBD.GetDetalledocumentosGastosCampoDouble(PStrTransaccion, PIntDocumento, "IntVrRet"), Cl_VariablesGlobales.DecimalesValorAdmTot)
-			RetIva = Math.Round(Cl_FuncionesBD.GetDetalledocumentosGastosCampoDouble(PStrTransaccion, PIntDocumento, "IntVrRIva"), Cl_VariablesGlobales.DecimalesValorAdmTot)
+			RetFte = Math.Round(Cl_FuncionesBD.GetDetalledocumentosGastosCampoDouble(PStrTransaccion, PIntDocumento, "IntVrRet", obj_variables_globales), DecimalesValorAdmTot)
+			RetIva = Math.Round(Cl_FuncionesBD.GetDetalledocumentosGastosCampoDouble(PStrTransaccion, PIntDocumento, "IntVrRIva", obj_variables_globales), DecimalesValorAdmTot)
 
-			Base = Math.Round(Cl_FuncionesBD.GetDetalledocumentosGastosBaseCalc(PStrTransaccion, PIntDocumento), Cl_VariablesGlobales.DecimalesValorAdmTot)
-			RetCree = Cl_FuncionesBD.GetRetencionCree(PStrTransaccion, PIntDocumento, 1, "", Base, 0, PstrTercero)
-			RetCree = Math.Round(RetCree, Cl_VariablesGlobales.DecimalesValorAdmTot)
+			Base = Math.Round(Cl_FuncionesBD.GetDetalledocumentosGastosBaseCalc(PStrTransaccion, PIntDocumento, obj_variables_globales), DecimalesValorAdmTot)
+			RetCree = Cl_FuncionesBD.GetRetencionCree(PStrTransaccion, PIntDocumento, 1, "", Base, 0, PstrTercero, obj_variables_globales)
+			RetCree = Math.Round(RetCree, DecimalesValorAdmTot)
 
-			If Cl_FuncionesBD.GetEmpresaCampoBoolean("IntReteIcaDetalle") Then
-				PRetIca = GetDetalledocumentosGastosCampoDouble(PStrTransaccion, PIntDocumento, "IntVrRIca")
+			If Cl_FuncionesBD.GetEmpresaCampoBoolean("IntReteIcaDetalle", obj_variables_globales) Then
+				PRetIca = GetDetalledocumentosGastosCampoDouble(PStrTransaccion, PIntDocumento, "IntVrRIca", obj_variables_globales)
 			Else
-				PRetIca = GetRetenciondeIca(PStrTransaccion, PIntDocumento, SubTotal, PTotalesManual, PstrSucursal, PstrTercero)
+				PRetIca = GetRetenciondeIca(PStrTransaccion, PIntDocumento, SubTotal, PTotalesManual, PstrSucursal, PstrTercero, obj_variables_globales)
 			End If
-			PRetIca = Math.Round(PRetIca, Cl_VariablesGlobales.DecimalesValorAdmTot)
+			PRetIca = Math.Round(PRetIca, DecimalesValorAdmTot)
 
 			Strsql = "Insert into TblDocumentos(IntEmpresa,IntTransaccion,IntDocumento,IntAno,IntPeriodo, IntAnoCartera, IntPeriodoCartera,DatFecha,StrTercero,StrParametroDoc,StrUsuarioGra)" & vbCrLf
-			Strsql += "Select " & Cl_VariablesGlobales.EmpresaActual & vbCrLf
+			Strsql += "Select " & EmpresaActual & vbCrLf
 			Strsql += ",'" & PStrTransaccion & "'" & vbCrLf
 			Strsql += "," & PIntDocumento & vbCrLf
-			Strsql += "," & Cl_VariablesGlobales.AgnoActual & vbCrLf
-			Strsql += "," & Cl_VariablesGlobales.PeriodoActual & vbCrLf
-			Strsql += "," & Cl_VariablesGlobales.AgnoActual & vbCrLf
-			Strsql += "," & Cl_VariablesGlobales.PeriodoActual & vbCrLf
+			Strsql += "," & AgnoActual & vbCrLf
+			Strsql += "," & PeriodoActual & vbCrLf
+			Strsql += "," & AgnoActual & vbCrLf
+			Strsql += "," & PeriodoActual & vbCrLf
 			Strsql += ",'" & PDatFecha & "'" & vbCrLf & vbCrLf
 			Strsql += ",'" & PstrTercero & "'" & vbCrLf
 			Strsql += ",'" & PStrParametroDoc & "'" & vbCrLf
-			Strsql += ",'" & Cl_VariablesGlobales.Usuario.Usuario & "'" & vbCrLf
+			Strsql += ",'" & Usuario & "'" & vbCrLf
 
-			Cl_Funciones.EjecutaInstruccion(Strsql, 0)
+			Cl_Funciones.EjecutaInstruccion(Strsql, 0, obj_variables_globales)
 
 			Total = SubTotal + Iva
-			If Cl_FuncionesBD.GetTransaccionCampoSingle(PStrTransaccion, "IntSumValATotal") Then
+			If Cl_FuncionesBD.GetTransaccionCampoSingle(PStrTransaccion, "IntSumValATotal", obj_variables_globales) Then
 				Total = Total + PValorPar1 + PValorPar2
 			End If
 
 			Neto = Total
 
 
-			If Cl_FuncionesBD.GetRetRegimenCampoBoolean(PstrTercero, PStrTransaccion, "IntRestaRetFte") Then
+			If Cl_FuncionesBD.GetRetRegimenCampoBoolean(PstrTercero, PStrTransaccion, "IntRestaRetFte", obj_variables_globales) Then
 				Neto = Neto - RetFte
 			End If
-			If Cl_FuncionesBD.GetRetRegimenCampoBoolean(PstrTercero, PStrTransaccion, "IntRestaRetIva") Then
+			If Cl_FuncionesBD.GetRetRegimenCampoBoolean(PstrTercero, PStrTransaccion, "IntRestaRetIva", obj_variables_globales) Then
 				Neto = Neto - RetIva
 			End If
 
-			If Cl_FuncionesBD.GetRetRegimenCampoBoolean(PstrTercero, PStrTransaccion, "IntRestaRetIca") Then
+			If Cl_FuncionesBD.GetRetRegimenCampoBoolean(PstrTercero, PStrTransaccion, "IntRestaRetIca", obj_variables_globales) Then
 				Neto = Neto - PRetIca
 			End If
 
 			'Neto = Total - RetFte1 - RetCree
 			Strsql = "update TblDocumentos" & vbCrLf
-			Strsql += "Set IntAno =" & Cl_VariablesGlobales.AgnoActual & vbCrLf
-			Strsql += ",IntPeriodo =" & Cl_VariablesGlobales.PeriodoActual & vbCrLf
-			Strsql += ",IntAnoCartera =" & Cl_VariablesGlobales.AgnoActual & vbCrLf
-			Strsql += ",IntPeriodoCartera =" & Cl_VariablesGlobales.PeriodoActual & vbCrLf
+			Strsql += "Set IntAno =" & AgnoActual & vbCrLf
+			Strsql += ",IntPeriodo =" & PeriodoActual & vbCrLf
+			Strsql += ",IntAnoCartera =" & AgnoActual & vbCrLf
+			Strsql += ",IntPeriodoCartera =" & PeriodoActual & vbCrLf
 
 			Strsql += ",StrTercero ='" & PstrTercero & "'" & vbCrLf
 			Strsql += ",DatFecha ='" & PDatFecha & "'" & vbCrLf
@@ -22821,16 +22838,17 @@ Public Class Cl_FuncionesBD
 			Strsql += ",IntValorPar2=" & PValorPar2 & vbCrLf
 			Strsql += ",IntOtrosCobros =" & Base & vbCrLf
 			Strsql += ",StrObservaciones ='" & PstrObservaciones & "'" & vbCrLf
-			Strsql += "Where IntEmpresa = " & Cl_VariablesGlobales.EmpresaActual & vbCrLf
+			Strsql += "Where IntEmpresa = " & EmpresaActual & vbCrLf
 			Strsql += "And IntTransaccion = '" & PStrTransaccion & "'" & vbCrLf
 			Strsql += "And IntDocumento = " & PIntDocumento & vbCrLf
 
-			If Cl_Funciones.EjecutaInstruccion(Strsql, 1) <> "OK" Then
+			If Cl_Funciones.EjecutaInstruccion(Strsql, 1, obj_variables_globales) <> "OK" Then
 			End If
 			Return True
 		Catch ex As Exception
-			Return False
-			Cl_Funciones.DesplegarError(ex)
+			'Return False
+			'Cl_Funciones.DesplegarError(ex)
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 	End Function
 
@@ -23865,20 +23883,26 @@ Public Class Cl_FuncionesBD
 
 	End Sub
 
-	Public Shared Sub CreaImagenProducto(ByVal PstrProducto As String)
+	Public Shared Sub CreaImagenProducto(ByVal PstrProducto As String, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing)
 		Dim Strsql As String
+
+		Dim EmpresaActual As Integer = Cl_VariablesGlobales.EmpresaActual
+		If Not IsNothing(obj_variables_globales) Then
+			EmpresaActual = obj_variables_globales.EmpresaActual
+		End If
+
 		Strsql = "Insert into TblImagenes(IntEmpresa,StrTabla,StrIdCodigo,StrDescripcion,IntOrden,Imagen,StrArchivo)"
-		Strsql = Strsql & " Select " & Cl_VariablesGlobales.EmpresaActual & ",'TblProductos','" & PstrProducto & "','Encabezado',0,NULL,''"
-		Cl_Funciones.EjecutaInstruccion(Strsql, 0)
+		Strsql = Strsql & " Select " & EmpresaActual & ",'TblProductos','" & PstrProducto & "','Encabezado',0,NULL,''"
+		Cl_Funciones.EjecutaInstruccion(Strsql, 0, obj_variables_globales)
 	End Sub
-	Public Shared Sub CreaCategorias(ByVal PstrProducto As String)
+	Public Shared Sub CreaCategorias(ByVal PstrProducto As String, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing)
 		Dim Strsql As String
 
 		Strsql = "INSERT INTO TblProductosXCategoria (StrProducto, StrCategoria, IntValor)" & vbCrLf
 		Strsql += "SELECT '" & PstrProducto & "',StrIdCategoria, 0 FROM TblCategoriasProd" & vbCrLf
 		Strsql += " WHERE StrIdCategoria not in (select StrCategoria from TblProductosXCategoria where StrProducto= '" & PstrProducto & "')" & vbCrLf
 
-		Cl_Funciones.EjecutaInstruccion(Strsql, 0)
+		Cl_Funciones.EjecutaInstruccion(Strsql, 0, obj_variables_globales)
 	End Sub
 	Public Shared Sub CreaDependencia(ByVal PstrTercero As String)
 		Dim Strsql As String
@@ -24875,13 +24899,11 @@ Public Class Cl_FuncionesBD
 
 		Return Strsql
 	End Function
-	Public Shared Function TipoDato(ByVal PTabla As String, ByVal pcampo As String) As String
-		Dim cmdtipod As New Cl_EjecutarSQL
+	Public Shared Function TipoDato(ByVal PTabla As String, ByVal pcampo As String, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing) As String
+		Dim cmdtipod As New Cl_EjecutarSQL(obj_variables_globales)
 
 		Try
-
-			TipoDato = cmdtipod.SelectSqlTipoDato("Select TOP 1 " & pcampo & " FROM " & PTabla)
-
+			TipoDato = cmdtipod.SelectSqlTipoDato("Select TOP 1 " & pcampo & " FROM " & PTabla, obj_variables_globales)
 		Catch ex As Exception
 			TipoDato = "String"
 		End Try
@@ -27911,7 +27933,13 @@ Public Class Cl_FuncionesBD
 	''' <param name="PDocumento">Documento</param>
 	''' <returns>Consulta SQL</returns>
 	''' <remarks></remarks>
-	Public Shared Function GetSqlTblDetalleDocumentosXProductos(ByVal PTransaccion As String, ByVal PDocumento As Long) As String
+	Public Shared Function GetSqlTblDetalleDocumentosXProductos(ByVal PTransaccion As String, ByVal PDocumento As Long, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing) As String
+
+		Dim EmpresaActual As String = Cl_VariablesGlobales.EmpresaActual
+		If Not IsNothing(obj_variables_globales) Then
+			EmpresaActual = obj_variables_globales.EmpresaActual
+		End If
+
 		Dim Strsql As String
 		Strsql = "Select StrIdProducto as Producto " & vbCrLf
 		Strsql += ",StrDescripcion as Descripcion" & vbCrLf
@@ -27920,7 +27948,7 @@ Public Class Cl_FuncionesBD
 		Strsql += ",IntValorCosto / (IntCantidadDoc + 0.000001) as Costo" & vbCrLf
 		Strsql += " From TblDetalleDocumentos" & vbCrLf
 		Strsql += " INNER JOIN TBLPRODUCTOS ON TblDetalleDocumentos.strProducto = TblProductos.StrIdProducto " & vbCrLf
-		Strsql += " Where IntEmpresa = " & Cl_VariablesGlobales.EmpresaActual & vbCrLf
+		Strsql += " Where IntEmpresa = " & EmpresaActual & vbCrLf
 		Strsql += " And IntTransaccion  = '" & PTransaccion & "'" & vbCrLf
 		Strsql += " And IntDocumento  = " & PDocumento & vbCrLf
 		Strsql += " And IntCantidadDoc <> 0" & vbCrLf
@@ -27936,8 +27964,13 @@ Public Class Cl_FuncionesBD
 	''' <param name="PDocumento">Documento</param>
 	''' <returns>Consulta SQL</returns>
 	''' <remarks></remarks>
-	Public Shared Function GetSqlTblDetallePagos(ByVal PTransaccion As String, ByVal PDocumento As Long) As String
+	Public Shared Function GetSqlTblDetallePagos(ByVal PTransaccion As String, ByVal PDocumento As Long, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing) As String
 		Dim Strsql As String
+		Dim EmpresaActual As String = Cl_VariablesGlobales.EmpresaActual
+		If Not IsNothing(obj_variables_globales) Then
+			EmpresaActual = obj_variables_globales.EmpresaActual
+		End If
+
 		Strsql = "Select TblDocPagos.IntTipoRecibo as Transaccion " & vbCrLf
 		Strsql += ", TblTransacciones.StrDescripcion as Descripcion" & vbCrLf
 		Strsql += ",TblDocPagos.IntRecibo as Documento" & vbCrLf
@@ -27947,7 +27980,7 @@ Public Class Cl_FuncionesBD
 		Strsql += " From TblDetallePagos" & vbCrLf
 		Strsql += " INNER JOIN TBLDocPagos ON TblDetallePagos.IntEmpresa = TblDocPagos.IntEmpresa and TblDetallePagos.IntTipoRecibo = TblDocPagos.IntTipoRecibo  and TblDetallePagos.IntRecibo = TblDocPagos.IntRecibo " & vbCrLf
 		Strsql += " INNER JOIN TblTransacciones ON TblTransacciones.IntEmpresa = TBLDocPagos.IntEmpresa AND TblTransacciones.IntIdTransaccion = TBLDocPagos.IntTipoRecibo " & vbCrLf
-		Strsql += " Where TblDetallePagos.IntEmpresa = " & Cl_VariablesGlobales.EmpresaActual & vbCrLf
+		Strsql += " Where TblDetallePagos.IntEmpresa = " & EmpresaActual & vbCrLf
 		Strsql += " And TblDetallePagos.IntTransaccion  = '" & PTransaccion & "'" & vbCrLf
 		Strsql += " And TblDetallePagos.IntDocumento  = " & PDocumento & vbCrLf
 		Strsql += " Order By TblDocPAgos.DatFecha" & vbCrLf
@@ -28778,20 +28811,25 @@ Public Class Cl_FuncionesBD
 	''' <param name="PStrCufeFactura">Documento del adquiriente</param>
 	''' <returns></returns>
 	''' <remarks></remarks>
-	Public Shared Function GetDocAdquiriente(ByVal PStrCufeFactura As String) As DataTable
+	Public Shared Function GetDocAdquiriente(ByVal PStrCufeFactura As String, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing) As DataTable
 		Dim Strsql As String
 		Dim Dt As DataTable = New DataTable()
+
+		Dim EmpresaActual As Integer = Cl_VariablesGlobales.EmpresaActual
+		If Not IsNothing(obj_variables_globales) Then
+			EmpresaActual = obj_variables_globales.EmpresaActual
+		End If
 
 		Strsql = "select A.*
                     from TblDocumentos D
                     inner join TblDocumentosAdquiriente A  on D.intempresa = a.IntEmpresa and D.IntTransaccion = A.IntTransaccion  and D.IntDocumento= A.IntDocumento " & vbCrLf
-		Strsql += "where D.IntEmpresa = " & Cl_VariablesGlobales.EmpresaActual & vbCrLf
+		Strsql += "where D.IntEmpresa = " & EmpresaActual & vbCrLf
 		Strsql += " and D.StrFacturaEcufe =  '" & PStrCufeFactura & "'" & vbCrLf
 
 
 		Try
-			Dim CMD = New Cl_EjecutarSQL(1)
-			Dt = CMD.SelectSqlDataSet(Strsql, "TB1").Tables("TB1")
+			Dim CMD = New Cl_EjecutarSQL(obj_variables_globales)
+			Dt = CMD.SelectSqlDataSet(Strsql, "TB1", True, obj_variables_globales).Tables("TB1")
 
 			Return Dt
 		Catch ex As Exception
@@ -30321,12 +30359,12 @@ Public Class Cl_FuncionesBD
 	''' </summary>
 	''' <param name="StrSQL"></param>
 	''' <returns></returns>
-	Public Shared Function GetDetalleDocumentosXProductos(StrSQL As String) As DataTable
+	Public Shared Function GetDetalleDocumentosXProductos(StrSQL As String, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing) As DataTable
 		Dim Dt As DataTable = New DataTable
-		Dim ejecuta As Cl_EjecutarSQL = New Cl_EjecutarSQL
+		Dim ejecuta As Cl_EjecutarSQL = New Cl_EjecutarSQL(obj_variables_globales)
 
 		Try
-			Dt = ejecuta.SelectSqlDataSet(StrSQL, "TB1").Tables("TB1")
+			Dt = ejecuta.SelectSqlDataSet(StrSQL, "TB1", True, obj_variables_globales).Tables("TB1")
 			Return Dt
 
 		Catch ex As Exception
@@ -30339,12 +30377,12 @@ Public Class Cl_FuncionesBD
 	''' </summary>
 	''' <param name="StrSQL"></param>
 	''' <returns></returns>
-	Public Shared Function GetTblDetallePagos(StrSQL As String) As DataTable
+	Public Shared Function GetTblDetallePagos(StrSQL As String, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing) As DataTable
 		Dim Dt As DataTable = New DataTable
-		Dim ejecuta As Cl_EjecutarSQL = New Cl_EjecutarSQL
+		Dim ejecuta As Cl_EjecutarSQL = New Cl_EjecutarSQL(obj_variables_globales)
 
 		Try
-			Dt = ejecuta.SelectSqlDataSet(StrSQL, "TB1").Tables("TB1")
+			Dt = ejecuta.SelectSqlDataSet(StrSQL, "TB1", True, obj_variables_globales).Tables("TB1")
 			Return Dt
 
 		Catch ex As Exception

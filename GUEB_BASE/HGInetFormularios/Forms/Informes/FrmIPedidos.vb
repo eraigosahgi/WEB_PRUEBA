@@ -5,20 +5,20 @@ Imports System.Threading
 Public Class FrmIPedidos
 	Private CtrlForma As Ctrl_IPedidos
 	Public Permisos As CL_Permisos = New CL_Permisos()
-    Sub New()
-        InitializeComponent()
-        CtrlForma = New Ctrl_IPedidos(Me)
-        Cl_Versiones.PermisosInforme("10414", Informe)
-        'Informe.CboInforme.Properties.Items.Add("Pendientes")
-        GrupoReporte.frm = Me
+	Sub New(Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing)
+		InitializeComponent()
+		CtrlForma = New Ctrl_IPedidos(Me)
+		Cl_Versiones.PermisosInforme("10414", Informe, obj_variables_globales)
+		'Informe.CboInforme.Properties.Items.Add("Pendientes")
+		GrupoReporte.frm = Me
 
 
 
-    End Sub
+	End Sub
 
 
 
-    Private Sub FrmPlanilla_Load(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles MyBase.Load
+	Private Sub FrmPlanilla_Load(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles MyBase.Load
         Cl_FuncionesForms.CentrarForma(Me)
         Informe.frm = Me
         Intervalo.FechaI.EditValue = Cl_VariablesGlobales.FechaInicial
