@@ -2541,7 +2541,7 @@ Public Class FrmDocumentos
 		Dim PedidoXSerie1 As Boolean = Cl_VariablesGlobales.PedidoXSerie1
 		Dim PedidoXSerie As Boolean = Cl_VariablesGlobales.PedidoXSerie
 		Dim PedidoXVinculado As Boolean = Cl_VariablesGlobales.PedidoXVinculado
-		Dim IntKardexAutomatico As Boolean = Cl_VariablesGlobales.PedidoXLote
+		Dim IntKardexAutomatico As Boolean = Cl_VariablesGlobales.IntKardexAutomatico
 		Dim PedidoSoloSaldo As Boolean = Cl_VariablesGlobales.PedidoSoloSaldo
 		Dim PedidoXBodega As Boolean = Cl_VariablesGlobales.PedidoXBodega
 		Dim FechaNula As Date = Cl_VariablesGlobales.FechaNula
@@ -2939,7 +2939,8 @@ Public Class FrmDocumentos
 									End If
 								End If
 
-								If Cl_FuncionesBD.GetProductoCampoByte(StrProducto, "IntKardex", obj_variables_globales) = 0 Then
+								'787276 - Se añade condición Or dado que se estaba validando inventario cuando la transacción no tenía  este manejo pero el producto tenia manejo de kardex.
+								If Cl_FuncionesBD.GetProductoCampoByte(StrProducto, "IntKardex", obj_variables_globales) = 0 Or TransaccionG.IntControlExistencias = 0 Then
 									PintSaldo = PrIntCantidad
 								End If
 								If PintSaldo < PrIntCantidad Then

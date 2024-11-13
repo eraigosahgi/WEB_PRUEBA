@@ -1968,26 +1968,27 @@ Public Class FrmProduccion
 									End If
 								End If
 
-								If Cl_FuncionesBD.GetProductoCampoByte(StrProducto, "IntKardex") = 0 Then
-									PintSaldo = PrIntCantidad
-								End If
-								If PintSaldo < PrIntCantidad Then
+								'787276 - Se añade condición Or dado que se estaba validando inventario cuando la transacción no tenía  este manejo pero el producto tenia manejo de kardex.
+								If Cl_FuncionesBD.GetProductoCampoByte(StrProducto, "IntKardex") = 0 Or TransaccionG.IntControlExistencias = 0 Then
+										PintSaldo = PrIntCantidad
+									End If
+									If PintSaldo < PrIntCantidad Then
 
 
-									If Cl_VariablesGlobales.PedidoParcial = True And PintSaldo > 0 Then
-										PrIntCantidad = PintSaldo
-									Else
-										a = "Saldo Inexistente para el pedido" & vbCrLf
-										a = a & "Producto " & StrProducto & vbCrLf
-										a = a & "Saldo    " & PintSaldo & vbCrLf
-										a = a & "Pedido   " & PrIntCantidad & vbCrLf
-										Cl_FuncionesForms.MensajeCritico(a)
-										PbolInserta = False
+										If Cl_VariablesGlobales.PedidoParcial = True And PintSaldo > 0 Then
+											PrIntCantidad = PintSaldo
+										Else
+											a = "Saldo Inexistente para el pedido" & vbCrLf
+											a = a & "Producto " & StrProducto & vbCrLf
+											a = a & "Saldo    " & PintSaldo & vbCrLf
+											a = a & "Pedido   " & PrIntCantidad & vbCrLf
+											Cl_FuncionesForms.MensajeCritico(a)
+											PbolInserta = False
+										End If
 									End If
 								End If
-							End If
 
-							PstrSucursal = Cl_FuncionesBD.GetDocumentoCampoString(PstrTransaccion, PintDocumento, "StrSucursal")
+								PstrSucursal = Cl_FuncionesBD.GetDocumentoCampoString(PstrTransaccion, PintDocumento, "StrSucursal")
 							PstrCCosto = Cl_FuncionesBD.GetDocumentoCampoString(PstrTransaccion, PintDocumento, "StrCCosto")
 							PstrSubCCosto = Cl_FuncionesBD.GetDocumentoCampoString(PstrTransaccion, PintDocumento, "StrSubCCosto")
 							Try

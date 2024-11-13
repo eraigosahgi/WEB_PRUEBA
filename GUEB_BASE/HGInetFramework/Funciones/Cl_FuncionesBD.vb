@@ -23227,7 +23227,7 @@ Public Class Cl_FuncionesBD
 		Try
 			If ValidaDocumento(IntTransaccion, IntDocumento, obj_variables_globales) Then
 				If Not IsNothing(obj_variables_globales) Then
-					obj_variables_globales.MensajeHappgi += "Documento ya Existe, si esta descargando un pedido, asegurese que de la transacción este configurada con control de consecutivo"
+					obj_variables_globales.MensajeHappgi += "Documento ya Existe. si esta descargando un pedido, asegurese que de la transacción este configurada con control de consecutivo"
 					Return False
 				Else
 					Cl_FuncionesForms.MensajeAdvierte("Documento ya Existe", obj_variables_globales)
