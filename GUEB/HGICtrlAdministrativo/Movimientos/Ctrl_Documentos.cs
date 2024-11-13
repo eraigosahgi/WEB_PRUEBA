@@ -2565,9 +2565,10 @@ namespace HGICtrlAdministrativo.Movimientos
 					double valor1 = 0;
 					double valor2 = 0;
 					HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
-					proceso_admin.ConexionBD(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
+					ObjVariablesGlobales obj_variables_globales = new ObjVariablesGlobales();
+					obj_variables_globales = proceso_admin.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
 
-					FworkHgi.Cl_FuncionesBD.TotalizaDocumentoGastos(documento.IntTransaccion, documento.IntDocumento, documento.StrTercero, documento.StrClase, documento.IntDocRef, documento.DatFecha, documento.DatVencimiento, documento.StrObservaciones, "0", documento.IntTotalesManual, documento.StrSucursal, documento.StrCCosto, documento.StrSubCCosto, ref valor1, ref valor2);
+					FworkHgi.Cl_FuncionesBD.TotalizaDocumentoGastos(documento.IntTransaccion, documento.IntDocumento, documento.StrTercero, documento.StrClase, documento.IntDocRef, documento.DatFecha, documento.DatVencimiento, documento.StrObservaciones, "0", documento.IntTotalesManual, documento.StrSucursal, documento.StrCCosto, documento.StrSubCCosto, ref valor1, ref valor2, null, ref obj_variables_globales);
 
 					//Consultamos nuevamente el documento despues de calcular los valores
 					documento = ConsultarPorCodigo(objeto.IntTransaccion, objeto.IntDocumento);
@@ -2666,11 +2667,12 @@ namespace HGICtrlAdministrativo.Movimientos
 				try
 				{
 					HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
-					proceso_admin.ConexionBD(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
+					ObjVariablesGlobales obj_variables_globales = new ObjVariablesGlobales();
+					obj_variables_globales = proceso_admin.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
 
 					double valor1 = 0;
 					double valor2 = 0;
-					FworkHgi.Cl_FuncionesBD.TotalizaDocumentoGastos(objeto.IntTransaccion, objeto.IntDocumento, objeto.StrTercero, objeto.StrClase, objeto.IntDocRef, objeto.DatFecha, objeto.DatVencimiento, objeto.StrObservaciones, "0", objeto.IntTotalesManual, objeto.StrSucursal, objeto.StrCCosto, objeto.StrSubCCosto, ref valor1, ref valor2);
+					FworkHgi.Cl_FuncionesBD.TotalizaDocumentoGastos(objeto.IntTransaccion, objeto.IntDocumento, objeto.StrTercero, objeto.StrClase, objeto.IntDocRef, objeto.DatFecha, objeto.DatVencimiento, objeto.StrObservaciones, "0", objeto.IntTotalesManual, objeto.StrSucursal, objeto.StrCCosto, objeto.StrSubCCosto, ref valor1, ref valor2,null,ref obj_variables_globales);
 
 				}
 				catch (Exception)

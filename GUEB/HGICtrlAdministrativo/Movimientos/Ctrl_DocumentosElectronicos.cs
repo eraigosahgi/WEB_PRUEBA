@@ -12,6 +12,7 @@ using HGICtrlGeneral;
 using HGInetFeAPI.ServicioDocumento;
 using HGICtrlUtilidades.ManejoDatos;
 using System.Data;
+using FworkHgi;
 
 namespace HGICtrlAdministrativo.Movimientos
 {
@@ -662,13 +663,13 @@ namespace HGICtrlAdministrativo.Movimientos
 			try
 			{
 				HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
-				proceso_admin.ConexionBD(this.autenticacion.App_Codigo, this.autenticacion.Empresa_Identificacion, this.autenticacion.App_Parametros.UsuarioCodigoEmpresa, this.autenticacion.App_Parametros.UsuarioAnyo, this.autenticacion.App_Parametros.UsuarioPeriodo, this.autenticacion.App_Usuario, this.autenticacion.BD_Servidor, this.autenticacion.BD_Nombre, this.autenticacion.BD_Usuario, this.autenticacion.BD_Clave, "1");
-				FworkHgi.Cl_Versiones.EstablecerConfiguracionRegional();
+				ObjVariablesGlobales obj_variables_globales = new ObjVariablesGlobales();
+				obj_variables_globales = proceso_admin.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
 
-				string sql_select = HGIFe.Ctrl_Autorizar.SqlConsultaDocAdquiriente(tipo_documento, fecha_inicio, fecha_fin.AddDays(1), estado);
+				string sql_select = HGIFe.Ctrl_Autorizar.SqlConsultaDocAdquiriente(tipo_documento, fecha_inicio, fecha_fin.AddDays(1), estado, ref obj_variables_globales);
 
 				DataTable dt = new DataTable();
-				var CMD = new Cl_EjecutarSQL(1, autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, autenticacion.App_Codigo, autenticacion.App_Usuario);
+				var CMD = new HGICtrlUtilidades.ManejoDatos.Cl_EjecutarSQL(1, autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, autenticacion.App_Codigo, autenticacion.App_Usuario);
 
 				dt = CMD.SelectSqlDataSet(sql_select, "TB1").Tables[0];
 
@@ -704,11 +705,13 @@ namespace HGICtrlAdministrativo.Movimientos
 					throw new ApplicationException("La empresa no tiene configurada facturación electrónica");
 
 				HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
-				proceso_admin.ConexionBD(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
+				ObjVariablesGlobales obj_variables_globales = new ObjVariablesGlobales();
+				obj_variables_globales = proceso_admin.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
+
 				FworkHgi.Cl_VariablesGlobales.StrUrlProvFacturaE = url_fe;
 				FworkHgi.Cl_Versiones.EstablecerConfiguracionRegional();
 
-				HGIFe.Ctrl_FacturaE.CrearDocumento(datos, codigo_transaccion);
+				HGIFe.Ctrl_FacturaE.CrearDocumento(datos, codigo_transaccion, false, ref obj_variables_globales);
 
 				return true;
 			}
@@ -723,12 +726,14 @@ namespace HGICtrlAdministrativo.Movimientos
 			try
 			{
 				HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
-				proceso_admin.ConexionBD(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
+				ObjVariablesGlobales obj_variables_globales = new ObjVariablesGlobales();
+				obj_variables_globales = proceso_admin.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
+
 
 				if (datos.Rows.Count > 0)
 				{
 					for (int i = 0; i <= datos.Rows.Count - 1; i++)
-						HGIFe.Ctrl_FacturaE.ActualizaDocAdquiernte(datos.Rows[i]["IdDocumento"].ToString(), "0", 0, string.Empty);
+						HGIFe.Ctrl_FacturaE.ActualizaDocAdquiernte(datos.Rows[i]["IdDocumento"].ToString(), "0", 0, string.Empty,1,ref obj_variables_globales);
 				}
 
 				//Consulta

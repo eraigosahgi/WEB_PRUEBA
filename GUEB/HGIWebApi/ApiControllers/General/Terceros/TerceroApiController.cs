@@ -449,23 +449,17 @@ namespace HGIWebApi.ApiControllers
 			{
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
 				Ctrl_Terceros _objeto = new Ctrl_Terceros(auth);
-				HGIErp.Ctrl_Administrativo administrativo = new HGIErp.Ctrl_Administrativo();
 
-				try
-				{
-					//Se llena variables globales necesarias para los procesos del ERP
-					administrativo.ConexionBD(auth.App_Codigo, auth.Empresa_Identificacion, auth.App_Parametros.UsuarioCodigoEmpresa, auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo, auth.App_Usuario, auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, "1");
-				}
-				catch (Exception ex)
-				{
-					throw ex;
-				}
+				HGIErp.Ctrl_Administrativo ctrl_adm = new HGIErp.Ctrl_Administrativo();
+
+				ObjVariablesGlobales obj_variables_globales = new ObjVariablesGlobales();
+				obj_variables_globales = ctrl_adm.EstablecerConexion(auth.App_Codigo, auth.Empresa_Identificacion, auth.App_Parametros.UsuarioCodigoEmpresa, auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo, auth.App_Usuario, auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, "1");
 
 				DataTable movimientos = new DataTable();
 
-				string StrSql = Cl_FuncionesBD.GetSqlTblDetalleDocumentosXProductos(transaccion, documento);
+				string StrSql = Cl_FuncionesBD.GetSqlTblDetalleDocumentosXProductos(transaccion, documento, ref obj_variables_globales);
 
-				movimientos = FworkHgi.Cl_FuncionesBD.GetDetalleDocumentosXProductos(StrSql);
+				movimientos = FworkHgi.Cl_FuncionesBD.GetDetalleDocumentosXProductos(StrSql, ref obj_variables_globales);
 
 				List<Sp_Producto_Tercero> Lista_Sp_Producto_Tercero = new List<Sp_Producto_Tercero>();
 				Sp_Producto_Tercero r = new Sp_Producto_Tercero();
@@ -523,23 +517,16 @@ namespace HGIWebApi.ApiControllers
 			{
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
 				Ctrl_Terceros _objeto = new Ctrl_Terceros(auth);
-				HGIErp.Ctrl_Administrativo administrativo = new HGIErp.Ctrl_Administrativo();
+				HGIErp.Ctrl_Administrativo ctrl_adm = new HGIErp.Ctrl_Administrativo();
 
-				try
-				{
-					//Se llena variables globales necesarias para los procesos del ERP
-					administrativo.ConexionBD(auth.App_Codigo, auth.Empresa_Identificacion, auth.App_Parametros.UsuarioCodigoEmpresa, auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo, auth.App_Usuario, auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, "1");
-				}
-				catch (Exception ex)
-				{
-					throw ex;
-				}
+				ObjVariablesGlobales obj_variables_globales = new ObjVariablesGlobales();
+				obj_variables_globales = ctrl_adm.EstablecerConexion(auth.App_Codigo, auth.Empresa_Identificacion, auth.App_Parametros.UsuarioCodigoEmpresa, auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo, auth.App_Usuario, auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, "1");
 
 				DataTable movimientos = new DataTable();
 
-				string StrSql = Cl_FuncionesBD.GetSqlTblDetallePagos(transaccion, documento);
+				string StrSql = Cl_FuncionesBD.GetSqlTblDetallePagos(transaccion, documento, ref obj_variables_globales);
 
-				movimientos = FworkHgi.Cl_FuncionesBD.GetTblDetallePagos(StrSql);
+				movimientos = FworkHgi.Cl_FuncionesBD.GetTblDetallePagos(StrSql,ref obj_variables_globales);
 
 				List<Sp_Pagos_Tercero> Lista_Sp_Producto_Tercero = new List<Sp_Pagos_Tercero>();
 				Sp_Pagos_Tercero r = new Sp_Pagos_Tercero();

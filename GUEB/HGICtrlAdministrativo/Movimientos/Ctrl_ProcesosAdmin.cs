@@ -241,10 +241,11 @@ namespace HGICtrlAdministrativo.Movimientos
 		{
 			HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
 
-			if (obj_variables_globales == null) {
+			if (obj_variables_globales == null)
+			{
 				obj_variables_globales = new ObjVariablesGlobales();
 				obj_variables_globales = proceso_admin.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
-			}			
+			}
 
 			Mensaje = HGIErp.Ctrl_Administrativo.Cargar_DocumentoF8(Transaccion, Documento_nuevo, transaccion_cargar, Documento_cargar, ref obj_variables_globales);
 
@@ -356,9 +357,10 @@ namespace HGICtrlAdministrativo.Movimientos
 			await Task.Factory.StartNew(() =>
 			{
 				HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
-				proceso_admin.ConexionBD(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
+				ObjVariablesGlobales obj_variables_globales = new ObjVariablesGlobales();
+				obj_variables_globales = proceso_admin.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
 
-				proceso_admin.GeneraSaldoPedidos(anyo, mes);
+				proceso_admin.GeneraSaldoPedidos(anyo, mes, ref obj_variables_globales);
 			});
 		}
 
@@ -428,7 +430,7 @@ namespace HGICtrlAdministrativo.Movimientos
 			obj_variables_globales = proceso_admin.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
 
 
-			long respuesta = proceso_admin.ValidaDocumentoReferencia(Transaccion, Tercero, Documento, DocumentoRef,ref obj_variables_globales);
+			long respuesta = proceso_admin.ValidaDocumentoReferencia(Transaccion, Tercero, Documento, DocumentoRef, ref obj_variables_globales);
 
 			return respuesta;
 		}
