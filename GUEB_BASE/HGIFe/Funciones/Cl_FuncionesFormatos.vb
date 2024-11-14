@@ -1874,10 +1874,22 @@ Public Class Cl_FuncionesFormatos
 	''' </summary>
 	''' <returns></returns>
 	''' <remarks></remarks>
-	Public Shared Function GetSqlCausacion(ByVal Transaccion As String, ByVal Doc As Long, PFormato As Integer) As String
+	Public Shared Function GetSqlCausacion(ByVal Transaccion As String, ByVal Doc As Long, PFormato As Integer, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing) As String
 		Dim Strsql As String = ""
 		Dim StrMarcaAgua As String
-		StrMarcaAgua = Cl_FuncionesBD.GetFormatoCampoString(PFormato, "StrMarcaAgua")
+
+		Dim EmpresaActual As Integer = Cl_VariablesGlobales.EmpresaActual
+		Dim ModoActual As Byte = Cl_VariablesGlobales.ModoActual
+		Dim Usuario As String = Cl_VariablesGlobales.Usuario.Usuario
+		Dim Nombre As String = Cl_VariablesGlobales.Usuario.Nombre
+		If Not IsNothing(obj_variables_globales) Then
+			EmpresaActual = obj_variables_globales.EmpresaActual
+			ModoActual = obj_variables_globales.ModoActual
+			Usuario = obj_variables_globales.Usuario.Usuario
+			Nombre = obj_variables_globales.Usuario.Nombre
+		End If
+
+		StrMarcaAgua = Cl_FuncionesBD.GetFormatoCampoString(PFormato, "StrMarcaAgua", obj_variables_globales)
 		Try
 			Strsql = "SELECT TblDocumentos.IntEmpresa as Empresa" & vbCrLf
 			Strsql += ",TblDocumentos.IntTransaccion as Transaccion" & vbCrLf
@@ -1899,7 +1911,7 @@ Public Class Cl_FuncionesFormatos
 			Strsql += "End as MarcaAgua" & vbCrLf
 
 
-			If Cl_VariablesGlobales.ModoActual = 1 Then
+			If ModoActual = 1 Then
 				Strsql += ",TblDetalleDocumentosGastos.StrCuentaNIIF as Cuenta" & vbCrLf
 			Else
 				Strsql += ",TblDetalleDocumentosGastos.StrCuentaPCGA as Cuenta" & vbCrLf
@@ -1950,8 +1962,8 @@ Public Class Cl_FuncionesFormatos
 			Strsql += ",TblTransacciones.StrDescripcion as TransaccionDes" & vbCrLf
 			Strsql += ",TblClases.StrIdClase as Clase" & vbCrLf
 			Strsql += ",TblClases.StrDescripcion as ClaseDes" & vbCrLf
-			Strsql += ",'" & Cl_VariablesGlobales.Usuario.Usuario & "' as Usuario" & vbCrLf
-			Strsql += ",'" & Cl_VariablesGlobales.Usuario.Nombre & "' as UsuarioNom" & vbCrLf
+			Strsql += ",'" & Usuario & "' as Usuario" & vbCrLf
+			Strsql += ",'" & Nombre & "' as UsuarioNom" & vbCrLf
 
 			Strsql += "FROM TblDetalleDocumentosGastos " & vbCrLf
 			Strsql += "INNER JOIN TblEmpresas ON TblDetalleDocumentosGastos.IntEmpresa = TblEmpresas.IntIdEmpresa" & vbCrLf
@@ -1960,7 +1972,7 @@ Public Class Cl_FuncionesFormatos
 			Strsql += "INNER JOIN TblTerceros ON TblDocumentos.StrTercero = TblTerceros.StrIdTercero " & vbCrLf
 			Strsql += "INNER JOIN TblCiudades ON TblTerceros.StrCiudad = TblCiudades.StrIdCiudad " & vbCrLf
 			Strsql += "INNER JOIN TblTerceros as TblTercerosDet ON TblDetalleDocumentosGastos.StrTercero = TblTercerosDet.StrIdTercero " & vbCrLf
-			If Cl_VariablesGlobales.ModoActual = 1 Then
+			If ModoActual = 1 Then
 				Strsql += "LEFT JOIN TblPlanContableNIIF as TblPlanContable ON TblDetalleDocumentosGastos.Intempresa = TblPlancontable.Intempresa and TblDetalleDocumentosGastos.StrCuentaNIIF = TblPlanContable.StrIdCuenta" & vbCrLf
 			Else
 				Strsql += "LEFT JOIN TblPlanContablePCGA as TblPlanContable ON TblDetalleDocumentosGastos.Intempresa = TblPlancontable.Intempresa and TblDetalleDocumentosGastos.StrCuentaPCGA = TblPlanContable.StrIdCuenta" & vbCrLf
@@ -1971,7 +1983,7 @@ Public Class Cl_FuncionesFormatos
 			Strsql += "LEFT JOIN TblSucursales ON TblDetalleDocumentosGastos.IntEmpresa = TblSucursales.IntEmpresa and  TblDetalleDocumentosGastos.StrSucursal = TblSucursales.StrIdSucursal" & vbCrLf
 			Strsql += "LEFT JOIN TblCCosto ON TblDetalleDocumentosGastos.IntEmpresa = TblCCosto.IntEmpresa and TblDetalleDocumentosGastos.StrCCosto = TblCCosto.StrIdCCosto" & vbCrLf
 			Strsql += "LEFT JOIN TblSubCCosto ON  TblDetalleDocumentosGastos.IntEmpresa = TblSubCCosto.IntEmpresa and TblDetalleDocumentosGastos.StrSubCCosto = TblSubCCosto.StrIdSubCCosto" & vbCrLf
-			Strsql += "Where TblDocumentos.IntEmpresa = " & Cl_VariablesGlobales.EmpresaActual & vbCrLf
+			Strsql += "Where TblDocumentos.IntEmpresa = " & EmpresaActual & vbCrLf
 			Strsql += "And TblDocumentos.IntTransaccion = '" & Transaccion & "'" & vbCrLf
 			Strsql += "And TblDocumentos.intDocumento >= " & Doc & vbCrLf
 			Strsql += "And TblDocumentos.IntDocumento <= " & Doc & vbCrLf

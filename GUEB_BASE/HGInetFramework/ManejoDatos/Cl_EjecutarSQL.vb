@@ -369,7 +369,7 @@ Public Class Cl_EjecutarSQL
 				stringconnOLEDB = StringConeccionCia(obj_variables_globales.rutaBaseCompania)
 				objconexionOLEDB.ConnectionString = stringconnOLEDB
 			Else
-				Dim cmd As New Cl_EjecutarSQL(obj_variables_globales)
+				Dim cmd As New Cl_EjecutarSQL()
 				'Throw New ApplicationException("Variables Globales NULL - Cl_EjecutarSQL")
 			End If
 		Catch ex As Exception

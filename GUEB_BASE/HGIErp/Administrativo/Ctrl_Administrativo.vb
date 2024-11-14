@@ -450,10 +450,10 @@ Public Class Ctrl_Administrativo
 
 	End Function
 
-	Public Function CreaDetalleDocumentoAjuste(ByVal PTransaccion As String, ByVal PDocumento As Long, ByVal PstrBodega As String, ByVal PIntTipoTransaccion As Integer) As Boolean
+	Public Function CreaDetalleDocumentoAjuste(ByVal PTransaccion As String, ByVal PDocumento As Long, ByVal PstrBodega As String, ByVal PIntTipoTransaccion As Integer, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing) As Boolean
 		Cl_Versiones.EstablecerConfiguracionRegional()
 		Try
-			Cl_FuncionesBD.CreaDetalleDocumentosAjuste(PTransaccion, PDocumento, PstrBodega, PIntTipoTransaccion, "")
+			Cl_FuncionesBD.CreaDetalleDocumentosAjuste(PTransaccion, PDocumento, PstrBodega, PIntTipoTransaccion, "", obj_variables_globales)
 		Catch ex As Exception
 			Throw New ApplicationException(ex.Message)
 		End Try

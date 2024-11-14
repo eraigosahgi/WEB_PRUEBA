@@ -134,8 +134,9 @@ Public Class Cl_FuncionesBD
 		Try
 			Return Cl_VariablesGlobales.RetornaSql(Strsql, True, obj_variables_globales)
 		Catch ex As Exception
-			Cl_Funciones.DesplegarError(ex, "", obj_variables_globales)
-			Return 0
+			'Cl_Funciones.DesplegarError(ex, "", obj_variables_globales)
+			'Return 0
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 	End Function
 	Public Shared Function GetFormatoCampoInteger(ByVal PCodigo As Integer, ByVal Pcampo As String, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing) As Integer
@@ -5379,7 +5380,8 @@ Public Class Cl_FuncionesBD
 			TblDetalleDocumentosInsertar(Strsql, 1, Msg, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, obj_variables_globales)
 
 		Catch ex As Exception
-			Cl_Funciones.DesplegarError(ex, "", obj_variables_globales)
+			'Cl_Funciones.DesplegarError(ex, "", obj_variables_globales)
+			Throw New ApplicationException(ex.Message, ex.InnerException)
 		End Try
 
 
