@@ -100,6 +100,15 @@
         });
     }
 
+    //Obtener Por codigo
+    this.ObtenerPorCodigo = function (Codigo_Tercero, valida_permiso) {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Terceros/ConsultarPorCodigo?codigo_identificacion=' + Codigo_Tercero + '&valida_permiso=' + valida_permiso).then(function (response) {
+            return response.data;
+        }, function (response) {
+            return $q.reject(response.data);
+        });
+    }
+
 
     //*****************************
 

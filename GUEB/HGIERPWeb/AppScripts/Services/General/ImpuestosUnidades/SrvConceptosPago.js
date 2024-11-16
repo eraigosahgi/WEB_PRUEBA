@@ -24,6 +24,14 @@
 		});
 	}
 
+	this.ObtenerPorCodigoNew = function (codigo) {
+	    return $http.get(sessionStorage.getItem("RutaServicios") + '/api/ConceptosPago/ConsultarPorCodigo?codigo=' + codigo).then(function (response) {
+	        return response.data;
+	    }, function (response) {
+	        return $q.reject(response.data);
+	    });
+	}
+
 	//Obtener todo
 	this.ObtenerSinPermiso = function () {
 		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/ConceptosPago/Consultar?valida_permiso=false').then(function (response) {

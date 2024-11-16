@@ -62,6 +62,14 @@
         });
     }
 
+    this.ConsultarPorCodigoLimpio = function (codigo_transaccion) {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Transacciones/ConsultarPorCodigo?codigo_transaccion=' + codigo_transaccion).then(function (response) {
+            return response.data;
+        }, function (response) {
+            return $q.reject(response.data);
+        });
+    }
+
     this.ConsultarDocumentoConsecutivo = function (codigo_transaccion) {
         return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Transacciones/ConsultarDocumentoConsecutivo?codigo_transaccion=' + codigo_transaccion).then(function (response) {
             return response.data;

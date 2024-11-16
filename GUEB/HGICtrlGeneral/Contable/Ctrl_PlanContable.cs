@@ -112,6 +112,46 @@ namespace HGICtrlGeneral.Contable
 			return respuesta;
 		}
 
+        public PlanContable ConsultarCuentaMovimiento(string id_cuenta, int modo_contable, bool cuenta_movimiento)
+        {
+            PlanContable respuesta = new PlanContable();
+
+            if (modo_contable == 0)
+            {
+                // consultar el plan de cuentas PCGA
+                Ctrl_PlanContable_PCGA _pcga = new Ctrl_PlanContable_PCGA(this.autenticacion);
+                var datos = _pcga.Consultar();
+
+                var item = _pcga.Consultar(id_cuenta);
+
+                PlanContable cuenta = Convertir(item, modo_contable);
+
+                bool movimiento = ValidarCuenta(id_cuenta, modo_contable, datos, null, true);
+                cuenta.CuentaMovimiento = movimiento;
+                respuesta = cuenta;
+
+
+            }
+            else
+            {
+                // consultar el plan de cuentas NIIF
+                Ctrl_PlanContable_NIIF _niif = new Ctrl_PlanContable_NIIF(this.autenticacion);
+                var datos = _niif.Consultar();
+
+                var item = _niif.Consultar(id_cuenta);
+
+                PlanContable cuenta = Convertir(item, modo_contable);
+
+                bool movimiento = ValidarCuenta(id_cuenta, modo_contable, null, datos, true);
+                cuenta.CuentaMovimiento = movimiento;
+                respuesta = cuenta;
+
+
+            }
+
+            return respuesta;
+        }
+
         /// <summary>
 		/// Obtiene la lista de Cuentas PCGA para DevExpress.
 		/// </summary>

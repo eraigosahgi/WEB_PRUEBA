@@ -24,12 +24,22 @@ app.service('SrvPlanContable', function ($http, $location, $q) {
 		});
 	}
 
+
 	//Obetener Plan contable por codigo
 	this.ObtenerPorCodigo = function (codigo) {
 		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/PlanContable/ConsultarPorCodigo?ModoActual=true&codigo=' + codigo).then(function (response) {
 			return response.data;
 		}, function (response) {
 			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+
+    //Obetener Plan contable por codigo
+	this.ObtenerPorCodigoMovimiento= function (ModoActual, codigo) {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/PlanContable/ConsultarPorCodigoMovimiento?ModoActual='+ ModoActual+ '&codigo=' + codigo + '&cuenta_movimiento=true').then(function (response) {
+			return response.data;
+		}, function (response) {
 			return $q.reject(response.data);
 		});
 	}

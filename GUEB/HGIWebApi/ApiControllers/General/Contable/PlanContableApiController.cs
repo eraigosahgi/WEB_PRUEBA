@@ -453,7 +453,57 @@ namespace HGIWebApi.ApiControllers.General.Contable
 			}
 		}
 
-		[JwtAuthentication]
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/PlanContable/ConsultarPorCodigoMovimiento")]
+        public HttpResponseMessage ConsultarPorCodigoMovimiento(bool ModoActual = true, string codigo = "0", bool cuenta_movimiento = true)
+        {
+            try
+            {
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+
+                Ctrl_PlanContable _cuenta = new Ctrl_PlanContable(auth);
+
+                PlanContable cuenta = new PlanContable();
+
+                if (ModoActual)
+                {
+                    cuenta = _cuenta.ConsultarCuentaMovimiento(codigo, auth.App_Parametros.UsuarioModoContable, cuenta_movimiento);
+                }
+                else
+                {
+                    cuenta = _cuenta.ConsultarCuentaMovimiento(codigo, auth.App_Parametros.UsuarioModoContable, cuenta_movimiento);
+                }
+
+                var resultado = new
+                {
+                    Codigo = cuenta.IdCuenta,
+                    Descripcion = cuenta.Descripcion,
+                    cuenta.Sucursal,
+                    cuenta.Base,
+                    cuenta.Base2,
+                    cuenta.CCosto,
+                    cuenta.SubCCosto,
+                    cuenta.CuentaEQ,
+                    cuenta.ActivoFijo,
+                    cuenta.Tercero,
+                    cuenta.Referencia,
+                };
+
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
+
+        [JwtAuthentication]
 		[HttpGet]
 		[Route("api/PlanContable/ConsultarPorCodigoCausacion")]
 		public HttpResponseMessage ConsultarPorCodigoCausacion(bool ModoActual = true, string codigo = "0")
