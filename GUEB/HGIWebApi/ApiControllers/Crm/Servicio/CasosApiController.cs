@@ -728,9 +728,8 @@ namespace HGIWebApi.ApiControllers
 
 				Ctrl_Casos _ctrl = new Ctrl_Casos(auth);
 
-				Ctrl_ProcesosAdmin _ctrl_admin = new Ctrl_ProcesosAdmin(auth);
-
-				var referencia_valida = _ctrl_admin.TerceroReferenciaValida(Objeto.StrTercero, Objeto.StrReferencia, DateTime.Now);
+                Ctrl_Referencias _ctrlRef = new Ctrl_Referencias(auth);
+                var referencia_valida = _ctrlRef.TerceroReferenciaValida(Objeto.StrTercero, Objeto.StrReferencia);
 
 				if (!referencia_valida)
 				{
