@@ -3987,7 +3987,7 @@ Public Class Cl_FuncionesBD
 
 		Strsql = "SELECT " & PCampo
 		Strsql = Strsql & " FROM TblDetalleDocumentos" & vbCrLf
-		Strsql = Strsql & " Where IntEmpresa = " & Cl_VariablesGlobales.EmpresaActual & vbCrLf
+		Strsql = Strsql & " Where IntEmpresa = " & EmpresaActual & vbCrLf
 		Strsql = Strsql & " AND IntTransaccion = '" & PTransaccion & "'" & vbCrLf
 		Strsql = Strsql & " AND IntDocumento = " & PDocumento & vbCrLf
 		Strsql = Strsql & " AND StrProducto = '" & Pproducto & "'" & vbCrLf
@@ -16957,6 +16957,7 @@ Public Class Cl_FuncionesBD
 			Strsql += "inner join TblDocumentos on TblSaldoPedidos.IntEmpresa = TblDocumentos.IntEmpresa And TblSaldoPedidos.IntTransaccion = TblDocumentos.IntTransaccion And TblSaldoPedidos.IntDocumento = TblDocumentos.IntDocumento" & vbCrLf
 			Strsql += "inner join TblTransacciones On TblDocumentos.IntEmpresa = TblTransacciones.IntEmpresa And TblDocumentos.IntTransaccion = TblTransacciones.IntIdTransaccion" & vbCrLf
 			Strsql += "Where TblSaldoPedidos.IntEmpresa = " & EmpresaActual & vbCrLf
+
 			If PintPeriodo = 1 Then
 				Strsql += "And TblSaldoPedidos.IntAno = " & PintAno - 1 & vbCrLf
 				Strsql += "AND TblSaldoPedidos.IntPeriodo = " & PeriodosAno1 & vbCrLf
@@ -16964,7 +16965,9 @@ Public Class Cl_FuncionesBD
 				Strsql += "AND TblSaldoPedidos.IntAno = " & PintAno & vbCrLf
 				Strsql += "AND TblSaldoPedidos.IntPeriodo = " & PintPeriodo - 1 & vbCrLf
 			End If
+
 			Strsql += "AND TblSaldoPedidos.IntSaldoFinal <>0" & vbCrLf
+
 			If Cl_FuncionesBD.GetEmpresaCampoByte("IntPedidoIgnoraNegativos", obj_variables_globales) = 1 Then
 				Strsql += "AND TblSaldoPedidos.IntSaldoFinal >0" & vbCrLf
 			End If
@@ -30199,7 +30202,7 @@ Public Class Cl_FuncionesBD
 	''' <param name="datFecha"></param>
 	''' <param name="Pstrvendedor"></param>
 	Public Shared Sub GrabaPagoxFormaPago(ByVal PstrTransaccion As String, ByVal PintDocumento As Long, ByVal PstrTercero As String, ByVal datFecha As Date, ByVal Pstrvendedor As String, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing)
-		Dim DetallePago As New Cl_EjecutarSQL
+		Dim DetallePago As New Cl_EjecutarSQL(obj_variables_globales)
 		Dim J As Integer = 0
 		Dim StrSql1 As String = ""
 		Try

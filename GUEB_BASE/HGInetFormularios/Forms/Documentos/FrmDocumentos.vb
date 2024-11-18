@@ -2738,9 +2738,11 @@ Public Class FrmDocumentos
 				StrSql += ",TblDetalleDocumentos.StrSubCCosto" & vbCrLf
 				StrSql += ",TblDetalleDocumentos.IntGratis " & vbCrLf
 				StrSql += ",TblDetalleDocumentos. StrUnidad  " & vbCrLf
+
 				If PedidoXSerie1 = True Then
 					StrSql += ",TblDetalleDocumentos.StrSerie1" & vbCrLf
 				End If
+
 				If PedidoXLote = False Then
 					StrSql += ", TblDetalleDocumentos.StrLote " & vbCrLf
 				End If
@@ -2758,27 +2760,22 @@ Public Class FrmDocumentos
 
 				StrSql += "ORDER BY Min(TblDetalleDocumentos.IntId)" & vbCrLf
 
-
-
-
 				Dim Cmd As Cl_EjecutarSQL
 				Dim Lector As DataTable
 				Dim Valida As Boolean
 				Cmd = New Cl_EjecutarSQL(obj_variables_globales)
-				'If Not IsNothing(obj_variables_globales) Then
-				'	Cmd.CerrarConexionSQL()
-				'	Cmd = New Cl_EjecutarSQL(obj_variables_globales)
-				'End If
 
 				Lector = New DataTable
 				Lector = Cmd.SelectSqlDataSet(StrSql, "TB1", True, obj_variables_globales).Tables("TB1")
 				Dim precioMaestro As Double
 				Dim MensajeAlerta As String
 				Dim J As Integer
+
 				If Lector.Rows.Count = 0 Then
 					Cl_FuncionesForms.MensajeSatisfactorio("No hay Pedidos Pendientes", obj_variables_globales)
 					Exit Sub
 				End If
+
 				'Cl_Funciones.IniciarBarrarProgreso("Insertando " & Lector.Rows.Count & " registros", True, False)
 
 				For J = 0 To Lector.Rows.Count - 1
@@ -3846,8 +3843,6 @@ Public Class FrmDocumentos
 		Dim EmpresaActual As Integer = Cl_VariablesGlobales.EmpresaActual
 
 		If Not IsNothing(obj_variables_globales) Then
-			'Cmd.CerrarConexionSQL(obj_variables_globales)
-			'Cmd = New Cl_EjecutarSQL(obj_variables_globales)
 			EmpresaActual = obj_variables_globales.EmpresaActual
 		End If
 
