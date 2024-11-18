@@ -5261,7 +5261,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
         onClick: function (e) {
             var result = e.validationGroup.validate();
             if (result.isValid) {
-                LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', EliminarDocumento, txt_hgi_Documento_idSeguridad);
+                LoadSwalConfirm('warning', 'Proceso', '¿Desea eliminar el registro ?', 'btn btn-warning', 'Aceptar', 'btn btn-light', 'Cancelar', EliminarDocumento, txt_hgi_Documento_idSeguridad);
             } else {
                 abrirModal("modal_Documento_validacion");
             }
@@ -5273,7 +5273,9 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
         SrvDocumentos.Eliminar(IdSeguridad).then(function (data) {
             try {
                 if (data != "" && data != undefined) {
-                    LoadSwalBasic('error', 'Proceso', data, 'btn btn-danger', 'Aceptar');
+                    //LoadSwalBasic('error', 'Proceso', data, 'btn btn-danger', 'Aceptar');
+                    DevExpress.ui.notify(data, 'success', 3000);
+
                 }
             } catch (e) {
                 //Se coloca esta validación ya que no siempre llega esta propiedad

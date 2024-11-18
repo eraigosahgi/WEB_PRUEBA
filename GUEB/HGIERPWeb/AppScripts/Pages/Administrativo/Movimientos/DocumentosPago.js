@@ -585,10 +585,12 @@ app.controller('DocumentosPagoConsultaController', function DocumentosPagoConsul
     //Eliminar Documento
     $rootScope.EliminarDocumentoPago = function (IdSeguridad) {
         SrvDocPagos.Eliminar(IdSeguridad).then(function (data) {
+            $rootScope.LimpiarDocumentoPago();
             $("#lbldocumento_existencia").text("");
             try {
                 if (data != "" && data != undefined) {
-                    LoadSwalBasic('error', 'Proceso', data, 'btn btn-danger', 'Aceptar');
+                    //LoadSwalBasic('error', 'Proceso', data, 'btn btn-danger', 'Aceptar');
+                    DevExpress.ui.notify(data, 'success', 3000);
                 }
             } catch (e) {
                 //Se coloca esta validación ya que no siempre llega esta propiedad
@@ -854,8 +856,7 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
         type: "danger",
         disabled: true,
         onClick: function (e) {
-            $rootScope.EliminarDocumentoPago(txt_hgi_Documento_pago_idSeguridad);
-            $rootScope.LimpiarDocumentoPago();
+            LoadSwalConfirm('warning', 'Notificacion', '¿Desea eliminar el registro ?', 'btn btn-warning', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarDocumentoPago, txt_hgi_Documento_pago_idSeguridad);
         }
     });
 
