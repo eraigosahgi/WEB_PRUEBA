@@ -1070,7 +1070,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                         Datos_StrFormatoIValor = "n0";
 
                     } else {
-                        Datos_StrFormatoIValor = data.value;
+                        Datos_StrFormatoIValor = "n" + data.value;
                     }
                 },
                 onContentReady: function (data) {
@@ -1097,7 +1097,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                         Datos_StrFormatoICantidad = "n0";
 
                     } else {
-                        Datos_StrFormatoICantidad = data.value;
+                        Datos_StrFormatoICantidad = "n" + data.value;
                     }
                 },
                 onContentReady: function (data) {
@@ -1123,7 +1123,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                         data.component.option('value', 'n0');
                         Datos_StrFormatoIPrecio = "n0";
                     } else {
-                        Datos_StrFormatoIPrecio = data.value;
+                        Datos_StrFormatoIPrecio = "n" + data.value;
                     }
                 },
                 onContentReady: function (data) {
@@ -2549,7 +2549,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                         data.component.option('value', 'n0');
                         Datos_StrFormatoValor = "n0";
                     } else {
-                        Datos_StrFormatoValor = data.value;
+                        Datos_StrFormatoValor = "n" + data.value;
                     }
                 },
                 onContentReady: function (data) {
@@ -2575,7 +2575,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                         data.component.option('value', 'n0');
                         Datos_StrFormatoValorD = "n0";
                     } else {
-                        Datos_StrFormatoValorD = data.value;
+                        Datos_StrFormatoValorD = "n" + data.value;
                     }
                 },
                 onContentReady: function (data) {
@@ -2601,7 +2601,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                         data.component.option('value', 'n0');
                         Datos_StrFormatoPrecio = "n0";
                     } else {
-                        Datos_StrFormatoPrecio = data.value;
+                        Datos_StrFormatoPrecio = "n" + data.value;
                     }
                 },
                 onContentReady: function (data) {
@@ -2627,7 +2627,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                         data.component.option('value', 'n0');
                         Datos_StrFormatoCantidad = "n0";
                     } else {
-                        Datos_StrFormatoCantidad = data.value;
+                        Datos_StrFormatoCantidad = "n" + data.value;
                     }
                 },
                 onContentReady: function (data) {
@@ -2650,10 +2650,10 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 value: datos.StrFormatoPorcentaje,
                 onValueChanged: function (data) {
                     if (data.value == '') {
-                        data.component.option('value', 'n0');
-                        Datos_StrFormatoPorcentaje = "n0";
+                        data.component.option('value', 'p0');
+                        Datos_StrFormatoPorcentaje = "p0";
                     } else {
-                        Datos_StrFormatoPorcentaje = data.value;
+                        Datos_StrFormatoPorcentaje = "p" + data.value;
                     }
                 },
                 onContentReady: function (data) {
@@ -4398,7 +4398,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                         data.component.option('value', 'n0');
                         Datos_StrFormatoValorContable = "n0";
                     } else {
-                        Datos_StrFormatoValorContable = data.value;
+                        Datos_StrFormatoValorContable = "n" + data.value;
                     }
                 },
                 onContentReady: function (data) {
@@ -4712,7 +4712,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                         data.component.option('value', 'n0');
                         Datos_StrFormatoCantidadN = "n0";
                     } else {
-                        Datos_StrFormatoCantidadN = data.value;
+                        Datos_StrFormatoCantidadN = "n" + data.value;
                     }
                 },
                 onContentReady: function (data) {
@@ -4739,7 +4739,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                         data.component.option('value', 'n0');
                         Datos_StrFormatoValorN = "n0";
                     } else {
-                        Datos_StrFormatoValorN = data.value;
+                        Datos_StrFormatoValorN = "n" + data.value;
                     }
                 },
                 onContentReady: function (data) {
