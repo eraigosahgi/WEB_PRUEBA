@@ -15,7 +15,7 @@ var Datos_F4_CuentaEQ = [];
 var Datos_F4_Naturaleza = [];
 var Datos_F4_Tercero = [];
 var Datos_Cuenta_Mov;
-
+var cartera_filtrada = [];
 var index_pago;
 
 AlmacenDocumentosPagos = new DevExpress.data.ArrayStore({
@@ -1273,6 +1273,7 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
     }
 
     function LlenarCartera_Documento(cartera, bloquea) {
+        cartera_filtrada = cartera
         $("#gridCartera").dxDataGrid({ dataSource: cartera, disabled: bloquea });
     }
 
@@ -3669,17 +3670,15 @@ app.controller('F4ConceptosController', function F4ConceptosController($scope, $
                             var documento = $("#txtdocumento_documento_pago_cursor_" + index_pago).val();
                             var cuota = $("#txtdocumento_detalle_cuota_cursor_" + index_pago).val() ? $("#txtdocumento_detalle_cuota_cursor_" + index_pago).val() : 1;
 
-                            SrvDocPagos.ObtenerCarteraTercero(transaccion, documento, txt_hgi_DocumentosPago_Tercero).then(function (data) {
-                                const resultadoFiltrado = data.find(item =>
-                                    item.Tr == transaccion &&
-                                    item.Doc == documento &&
-                                    item.Cuota == cuota);
+                            const resultadoFiltrado = cartera_filtrada.find(item =>
+                                item.Tr == transaccion &&
+                                item.Doc == documento &&
+                                item.Cuota == cuota);
 
-                                if (resultadoFiltrado) {
-                                    $('#txtdocumento_detalle_pago_DocRef_' + index_pago).dxTextBox({ value: resultadoFiltrado.DocRef });
-                                    $('#txtdocumento_detalle_pago_Valor_' + index_pago).dxNumberBox({ value: resultadoFiltrado.Valor });
-                                }
-                            })
+                            if (resultadoFiltrado) {
+                                $('#txtdocumento_detalle_pago_DocRef_' + index_pago).dxTextBox({ value: resultadoFiltrado.DocRef });
+                                $('#txtdocumento_detalle_pago_Valor_' + index_pago).dxNumberBox({ value: resultadoFiltrado.Valor });
+                            }
                         }
                     }
                 });
