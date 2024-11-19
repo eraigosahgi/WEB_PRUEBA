@@ -44,6 +44,14 @@
 	    });
 	}
 
+	this.ConsultarPorCodigoActivas = function (value) {
+	    return $http.get(sessionStorage.getItem("RutaServicios") + '/api/FormasPago/ConsultarPorCodigoActivas?codigo_objeto=' + value + '&valida_permiso=false').then(function (response) {
+	        return response.data;
+	    }, function (response) {
+	        return $q.reject(response.data);
+	    });
+	}
+
 	//Insertar registro
 	this.Guardar = function (datos) {
 		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/FormasPago/Insertar/', data: datos, method: 'Post' }).then(function (response) {

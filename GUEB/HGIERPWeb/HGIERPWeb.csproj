@@ -3621,6 +3621,8 @@
     <Content Include="Views\Pages\General\F4_Naturalezas.html" />
     <Content Include="Views\Pages\General\F4_CuentasEQ.html" />
     <Content Include="Views\Pages\General\F4_Cuentas.html" />
+    <Content Include="Views\Pages\General\F4_FormaPagos.html" />
+    <Content Include="Views\Pages\General\F4_Bancos.html" />
     <Content Include="Views\Pages\General\F4_Transacciones.html" />
     <Content Include="Views\Pages\General\F4_Colores_Documentos.html" />
     <Content Include="Views\Pages\General\F4_Lotes_Documentos.html" />

@@ -34,6 +34,15 @@
         });
     }
 
+    //Obtener por codigo
+    this.ConsultarPorCodigo = function (codigo) {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Bancos/ConsultarPorCodigo?codigo=' + codigo + '&valida_permiso=false').then(function (response) {
+            return response.data;
+        }, function (response) {
+            return $q.reject(response.data);
+        });
+    }
+
     //Insertar registro
     this.Guardar = function (datos) {
         return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Bancos/Insertar/', data: datos, method: 'Post' }).then(function (response) {
