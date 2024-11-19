@@ -1,23 +1,22 @@
 ﻿<div ng-app="app" ng-controller="F4ProductosController">
-	<div id="modal_F4_Productos" class="modal fade" style="display: none;">
+    <div id="modal_F4_Productos" class="modal fade" style="display: none;">
 
-		<div class="modal-dialog">
-			<div class="modal-content">
-				<div id="EncabezadoModal" class="modal-header">
-					<h5 style="margin-bottom: 10px;" class="card-body align-items-md-left justify-content-md-between flex-md-wrap">Consulta de Productos</h5>
-					<button type="button" id="cerrrarModal" style="border-style:none; margin-left:20px; background-color:transparent; color:#f05b41; font-weight: bold;    font-size: 16px !important;" onclick="cerrarModal('modal_F4_Productos');">X</button>
-				</div>
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div id="EncabezadoModal" class="modal-header mb-1">
+                    <h5>Seleccionar Producto</h5>
+                    <button type="button" id="cerrrarModal" style="border-style:none; margin-left:20px; background-color:transparent; color:#f05b41; font-weight: bold;    font-size: 16px !important;" onclick="cerrarModal('modal_F4_Productos');">X</button>
+                </div>
 
-				<div class="col-md-12">
-					<div class="panel panel-white">
-						<div><br><br><div class="col-md-12"><div class="col-md-10"><h6 class="panel-title">Lista de Productos</h6></div></div></div>
-						<div class="panel-body">
-							<div id="gridF4Productos" style="max-height: 520px;"></div>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-	</div>
+                <div class="col-md-12 mb-3">
+                    <div class="panel panel-white">
+                        <div class="panel-body">
+                            <div id="gridF4Productos" style="max-height: 520px;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
 
