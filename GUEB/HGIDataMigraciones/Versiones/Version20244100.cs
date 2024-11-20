@@ -1231,5 +1231,36 @@ namespace HGIDataMigraciones
 			return sql;
 		}
 
+		/// <summary>
+		/// Script versión 2024.4 Rev2
+		/// Código Versión: 20244102
+		/// </summary>
+		/// <returns></returns>
+		public static string GetScript_20244102(ObjAutenticacion auth)
+		{
+			string sql = @"
+				/**************************************** VERSIÓN 2024.4 Rev2 ****************************************/
+				
+				/********** CASO 788055 Actualización Campo **********/
+				IF exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'StrRutaFisica' AND TABLE_NAME = 'TblEmpresas')
+				BEGIN
+					ALTER TABLE TblEmpresas
+					ALTER COLUMN StrRutaFisica varchar(200);
+				END	
+
+				/********** CASO 788055 Nuevos Permisos **********/				
+				/*Se Inahiblitan todos los trigger de la tabla*/
+				ALTER TABLE Tblopciones DISABLE TRIGGER ALL;"
+
+			+ GestionPermisos.GestionPermisoBD(1, "1063131", "Actualiza Puntos", "UActualizaPuntos", "Ppal", 1, "Movimiento", "10631", 1, 0)
+			+ ProcesosGenerales.PermisosXPerfil(1, "1063131") + ProcesosGenerales.PermisosXUsuario(1, "1063131");
+
+			sql += @"/*Se habilitan todos los trigger de la tabla*/
+					ALTER TABLE TblOpciones ENABLE TRIGGER ALL";
+
+			return sql;
+		}
 	}
 }

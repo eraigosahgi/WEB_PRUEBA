@@ -558,7 +558,7 @@ namespace HGIDataMigraciones
 			}
 
 			//Version 2024.4 Rev1 (20244101)
-			/*if (Version < 20244101)
+			if (Version < 20244101)
 			{
 				string sql = Version20244100.GetScript_20244101(auth);
 				EjcutarMigracion(empresa_identificacion, sql, "20244101", conexion_sql, Version);
@@ -568,7 +568,15 @@ namespace HGIDataMigraciones
 
 				//Insertar todas las opciones por usuario
 				ProcesosGenerales.PermisosXUsuarioMasivo(auth);
-			}*/
+			}
+
+			//Version 2024.4 Rev2 (20244102)
+			if (Version < 20244102)
+			{
+				string sql = Version20244100.GetScript_20244102(auth);
+				EjcutarMigracion(empresa_identificacion, sql, "20244102", conexion_sql, Version);
+			}
+
 		}
 
 		/// <summary>

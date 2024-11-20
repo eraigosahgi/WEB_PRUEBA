@@ -363,6 +363,7 @@ namespace HGIDataMigraciones
 				script += GestionPermisoBD(1, "106311", "Inventario Periodos", "UInventarioPeriodos", "", 1, "Inventario Periodos", "10631", 1, 0);
 				script += GestionPermisoBD(1, "106312", "Cartera Periodos", "UCarteraPeriodos", "", 1, "Cartera Periodos", "10631", 1, 0);
 				script += GestionPermisoBD(1, "106313", "Pedidos Periodos", "UPedidosPeriodos", "Ppal", 1, "Pedidos Periodos", "10631", 1, 0);
+				script += GestionPermisoBD(1, "1063131", "Actualiza Puntos", "UActualizaPuntos", "Ppal", 1, "Movimiento", "10631", 1, 0);
 				script += GestionPermisoBD(1, "106314", "Bodega Detalle", "UBodegaDetalle", "Ppal", 1, "Bodega Detalle", "10631", 1, 0);
 				script += GestionPermisoBD(1, "106315", "Crea Presentacion", "UCreaPresentacion", "Ppal", 1, "Crea Presentacion", "10631", 1, 0);
 				script += GestionPermisoBD(1, "106316", "QuitarDV", "UQuitarDV", "Ppal", 1, "Cartera Periodos", "10631", 1, 0);
@@ -382,7 +383,7 @@ namespace HGIDataMigraciones
 				script += GestionPermisoBD(1, "1063120", "Desconectar Usuarios", "UDesconectarUsuarios", "Ppal", 1, "Desconectar Usuarios", "10631", 1, 0);
 				script += GestionPermisoBD(1, "1063121", "Elimina Documentos Temporales", "UEliminaDocumentosTmp", "Ppal", 1, "Elimina Documentos Temporales", "10631", 1, 0);
 				script += GestionPermisoBD(1, "1063122", "Crea Cuota Generica", "UCreaCuotas", "Ppal", 1, "Crea Cuota Generica", "10631", 1, 0);
-				script += GestionPermisoBD(1, "1063123", "Eliminar Registros Balanza", "UEliminarRegistros", "Ppal", 1, "Eliminar Registros Balanza", "10631", 1, 0);
+				script += GestionPermisoBD(1, "1063123", "Eliminar Registros Balanza", "UEliminarRegistros", "Ppal", 1, "Eliminar Registros Balanza", "10631", 1, 0);				
 
 				script += GestionPermisoBD(1, "10632", "Cambio Movimiento", "UCambioMvto", "Ppal", 1, "Cambio de Datos en tablas de movimiento", "1063", 1, 0);
 				script += GestionPermisoBD(1, "10633", "Transporte Datos", "UTransporteDatos", "Ppal", 2, "Transporte de Datos", "1063", 1, 0);
