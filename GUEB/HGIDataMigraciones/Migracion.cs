@@ -575,6 +575,7 @@ namespace HGIDataMigraciones
 			{
 				string sql = Version20244100.GetScript_20244102(auth);
 				EjcutarMigracion(empresa_identificacion, sql, "20244102", conexion_sql, Version);
+				GestionVistas.QryCarteraWeb(auth);
 			}*/
 
 		}

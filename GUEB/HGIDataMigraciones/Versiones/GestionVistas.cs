@@ -40,6 +40,55 @@ namespace HGIDataMigraciones
 			}
 		}
 
+
+		public static void QryCarteraWeb(ObjAutenticacion auth)
+		{
+			string Strsql = string.Empty;
+			string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(auth.bd_servidor, auth.bd_nombre, 1, auth.bd_usuario, auth.bd_clave, 1, auth.app_usuario);
+			try
+			{
+				Cl_Version.EstablecerConfiguracionRegional();
+
+				Strsql = "SELECT IntEmpresa" + Environment.NewLine;
+				Strsql += ",IntAno" + Environment.NewLine;
+				Strsql += ",IntPeriodo" + Environment.NewLine;
+				Strsql += ",IntTransaccion" + Environment.NewLine;
+				Strsql += ",IntDocumento" + Environment.NewLine;
+				Strsql += ",StrClase" + Environment.NewLine;
+				Strsql += ",IntCuota" + Environment.NewLine;
+				Strsql += ",isnull(StrPrefijo,'') as StrPrefijo" + Environment.NewLine;
+				Strsql += ",StrGrupo" + Environment.NewLine;
+				Strsql += ",StrTipoCartera" + Environment.NewLine;
+				Strsql += ",DatFecha" + Environment.NewLine;
+				Strsql += ",DatVencimiento" + Environment.NewLine;
+				Strsql += ",DatFechaActual" + Environment.NewLine;
+				Strsql += ",(CAST(Getdate() AS int) - CAST(DatVencimiento AS int) - 1) as IntEdadDoc" + Environment.NewLine;
+				Strsql += ",DATEDIFF(day, DatVencimientoDoc, DatFechaActual) as IntEdadDocDoc" + Environment.NewLine;
+				Strsql += ",CASE" + Environment.NewLine;
+				Strsql += "When CAST(DatFechaActual AS int) - CAST(DatVencimiento AS int) < 0 THEN 1" + Environment.NewLine;
+				Strsql += "When CAST(DatFechaActual AS int) - CAST(DatVencimiento AS int) >= 0 and CAST(DatFechaActual AS int) - CAST(DatVencimiento AS int) <= 30 THEN 2" + Environment.NewLine;
+				Strsql += "When CAST(DatFechaActual AS int) - CAST(DatVencimiento AS int) > 30 and CAST(DatFechaActual AS int) - CAST(DatVencimiento AS int) <= 60 THEN 3" + Environment.NewLine;
+				Strsql += "When CAST(DatFechaActual AS int) - CAST(DatVencimiento AS int) > 60 and CAST(DatFechaActual AS int) - CAST(DatVencimiento AS int) <= 90 THEN 4" + Environment.NewLine;
+				Strsql += "When CAST(DatFechaActual AS int) - CAST(DatVencimiento AS int) > 90 and CAST(DatFechaActual AS int) - CAST(DatVencimiento AS int) <= 120 THEN 5" + Environment.NewLine;
+				Strsql += "When CAST(DatFechaActual AS int) - CAST(DatVencimiento AS int) > 120  THEN 6" + Environment.NewLine;
+				Strsql += "End as IntGrupo" + Environment.NewLine;
+				Strsql += ",IntVrDocumento" + Environment.NewLine;
+				Strsql += ",IntSaldoI" + Environment.NewLine;
+				Strsql += ",IntIngresos" + Environment.NewLine;
+				Strsql += ",IntPagos" + Environment.NewLine;
+				Strsql += ",IntSaldoF" + Environment.NewLine;
+				Strsql += ",IntIntereses" + Environment.NewLine;
+				Strsql += "FROM QryCarteraEdad" + Environment.NewLine;
+
+				Cl_FuncionesBD.ActualizaConsulta("QryCarteraWeb", Strsql, conexion_sql);
+			}
+			catch (Exception exception)
+			{
+				string datos_validacion = string.Format("Mensaje QryCarteraWeb: {0} - ConexionBD: {1} - Script {2}", exception.Message, conexion_sql, Strsql);
+				Almacenar(datos_validacion, auth.empresa_identificacion);
+			}
+		}
+
 		/// <summary>
 		/// Script para gestión QryCdr
 		/// </summary>
@@ -1390,7 +1439,7 @@ namespace HGIDataMigraciones
 			{
 				string datos_validacion = string.Format("Mensaje QryPlanContableND: {0} - ConexionBD: {1} - Script {2}", exception.Message, conexion_sql, Strsql);
 				Almacenar(datos_validacion, auth.empresa_identificacion);
-			}			
+			}
 		}
 
 
