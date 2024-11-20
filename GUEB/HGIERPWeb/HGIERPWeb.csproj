@@ -3616,7 +3616,9 @@
     <Content Include="Views\Pages\Ecommerce\Tienda.html" />
     <Content Include="Views\Pages\Ecommerce\VerificarCuentaComprador.html" />
     <Content Include="Views\Pages\General\Documentacion.html" />
+    <Content Include="Views\Pages\General\F4_Bancos_DocPos.html" />
     <Content Include="Views\Pages\General\F4_Conceptos.html" />
+    <Content Include="Views\Pages\General\F4_FormaPagos_DocPos.html" />
     <Content Include="Views\Pages\General\F4_Terceros.html" />
     <Content Include="Views\Pages\General\F4_Naturalezas.html" />
     <Content Include="Views\Pages\General\F4_CuentasEQ.html" />

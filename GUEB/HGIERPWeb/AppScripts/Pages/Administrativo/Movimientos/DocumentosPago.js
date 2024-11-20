@@ -1242,7 +1242,7 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
         $('#TotalDetalle').text("Total: $" + FormatoHgi.monto(doc.IntPago).replace("$-", "-$"));
         $("#TxtDocumentosPago_Observaciones").dxTextArea({ value: doc.StrObservaciones, disabled: !doc.habilitar_documento });
         $("#TxtDocumentosPago_Banco").dxNumberBox({ value: doc.IntBanco });
-        $('#TotalBanco').text("Total: $" + FormatoHgi.monto(doc.IntBanco).replace("$-", "-$"));
+        $('#TotalBancoPagos').text("Total: $" + FormatoHgi.monto(doc.IntBanco).replace("$-", "-$"));
 
         $("#BtnAnularDocumentosPago").dxButton({ disabled: !doc.habilitar_documento });
         $("#BtnGrabarDocumentosPago").dxButton({ disabled: !doc.habilitar_documento });
@@ -1328,7 +1328,7 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
         // Totales
         $('#Total').text("Total: $" + 0);
         $('#TotalDetalle').text("Total: $" + 0);
-        $('#TotalBanco').text("Total: $" + 0);
+        $('#TotalBancoPagos').text("Total: $" + 0);
     }
 
     //Guarda Encabezado del documento
@@ -3279,7 +3279,7 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
                     //if (options.name === "Suma") {
                     //	if (options.summaryProcess === "start") {
                     //		options.totalValue = 0;
-                    //		$('#TotalBanco').text("");
+                    //		$('#TotalBancoPagos').text("");
                     //	}
                     //	if (options.summaryProcess === "calculate") {
                     //		options.totalValue = options.totalValue + options.value.Valor;

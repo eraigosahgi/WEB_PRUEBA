@@ -203,7 +203,15 @@ results = regex.exec(location.search);
 //Abre ventanas modal
 function abrirModal(ventana) {
     $('#' + ventana + '').removeAttr('style');
-    $('#' + ventana + '').attr("style", "display:block; padding-right: 17px;");
+    $('#' + ventana + '').attr("style", "display:block; padding-right: 17px; z-index: 99 !important");
+    $('#' + ventana + '').addClass("modal fade in show");
+    //$('#panelfondo').addClass("modal-backdrop fade in");
+}
+
+//Abre ventanas modal new
+function abrirModalNew(ventana) {
+    $('#' + ventana + '').removeAttr('style');
+    $('#' + ventana + '').attr("style", "display:block; padding-right: 17px; z-index: 9999 !important");
     $('#' + ventana + '').addClass("modal fade in show");
     //$('#panelfondo').addClass("modal-backdrop fade in");
 }

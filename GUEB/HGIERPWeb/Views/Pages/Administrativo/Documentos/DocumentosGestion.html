@@ -37,7 +37,7 @@
         margin-top: -4px;
     }
 
-    .dx-icon-percent{
+    .dx-icon-percent {
         font-weight: bold !important;
     }
 
@@ -110,6 +110,32 @@
         color: #fff;
     }
 
+    /* Grid Movimiento Pagos */
+    #gridMovimiento_Pagos .dx-datagrid .dx-row > td {
+        padding: 0px !important;
+    }
+    #gridMovimiento_Pagos .dx-datagrid-headers .dx-datagrid-table .dx-row > td {
+        padding: 5px !important;
+    }
+
+    /*#gridMovimiento_Pagos .dx-datagrid-rowsview table tr td.remover_padding {
+        padding: 0 !important;
+    }
+
+    #gridMovimiento_Pagos .dx-datagrid-rowsview table tr td.remover_padding div.dx-texteditor,
+    #gridMovimiento_Pagos .dx-datagrid-rowsview table tr td.remover_padding div.dx-texteditor-container input {
+        border: none !important;
+        border-radius: 0 !important;
+        background-color: transparent;
+        border-style: none !important;
+        text-align: right !important;
+    }
+
+    #gridMovimiento_Pagos .dx-datagrid-rowsview .dx-row-focused.dx-data-row > td:not(.dx-focused),
+    #gridMovimiento_Pagos .dx-datagrid-rowsview .dx-row-focused.dx-data-row > td:not(.dx-focused) .dx-texteditor-input {
+        color: #fff !important;
+    }*/
+
     /* BOTONES */
     #BtnDian {
         border: 0;
@@ -152,6 +178,14 @@
 
         <div>
             <div data-ng-include="'/Views/Pages/General/F4_Colores_Documentos.html'"></div>
+        </div>
+
+        <div>
+            <div data-ng-include="'/Views/Pages/General/F4_FormaPagos_DocPos.html'"></div>
+        </div>
+
+        <div>
+            <div data-ng-include="'/Views/Pages/General/F4_Bancos_DocPos.html'"></div>
         </div>
 
         <div class="card-body">
@@ -207,7 +241,7 @@
                                 <div id="BtnXML"></div>
                                 <div id="BtnPDF"></div>
                                 <div id="BtnCuotasDocumento"></div>
-                                <div id="BtnCuotasDocumento_volver"></div>                               
+                                <div id="BtnCuotasDocumento_volver"></div>
                                 <div id="BtnAtrasDocumento"></div>
                                 <div id="BtnNuevoDocumento"></div>
                                 <div id="BtnEliminarDocumento"></div>
