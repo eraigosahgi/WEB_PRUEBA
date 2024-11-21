@@ -2704,7 +2704,7 @@ namespace HGICtrlAdministrativo.Movimientos
 
 				throw new ApplicationException(string.Format("{0} {1}", mensaje_adicional, e.Message), e.InnerException);
 			}
-
+			objeto_bd = ConsultarPorCodigo(objeto.IntTransaccion, objeto.IntDocumento);
 			return objeto_bd;
 		}
 		#endregion
