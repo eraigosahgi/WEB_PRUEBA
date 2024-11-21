@@ -154,7 +154,7 @@ namespace HGICtrlAdministrativo.Movimientos
                 objeto.StrGrupo = (string.IsNullOrEmpty(objeto.StrGrupo)) ? "0" : objeto.StrGrupo;
                 objeto.StrTipoCartera = (string.IsNullOrEmpty(objeto.StrTipoCartera)) ? "0" : objeto.StrTipoCartera;
                 objeto.StrSucursal = doc_cartera.StrSucursal;
-                objeto.IdSeguridad = Guid.NewGuid();
+                objeto.IdSeguridad = (objeto.IdSeguridad == null || objeto.IdSeguridad == Guid.Empty) ? Guid.NewGuid() : objeto.IdSeguridad;
                 objeto.StrTercero = (string.IsNullOrEmpty(objeto.StrTercero)) ? "0" : objeto.StrTercero;
                 objeto.StrCuentaPCGA = (string.IsNullOrEmpty(objeto.StrCuentaPCGA)) ? "0" : objeto.StrCuentaPCGA;
                 objeto.StrCuentaNIIF = (string.IsNullOrEmpty(objeto.StrCuentaNIIF)) ? "0" : objeto.StrCuentaNIIF;

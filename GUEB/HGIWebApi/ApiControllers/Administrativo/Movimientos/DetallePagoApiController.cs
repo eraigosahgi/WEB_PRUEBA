@@ -213,6 +213,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				detalle.IntTransaccion = detalle_pago.IntTransaccion;
 				detalle.IntNaturaleza = detalle_pago.IntNaturaleza;
 				detalle.IntRegistro = detalle_pago.IntRegistro;
+                detalle.IdSeguridad = detalle_pago.IdSeguridad;
 
 				TblDetallePagos nuevo_pago = _documento.Insertar(detalle);
 
