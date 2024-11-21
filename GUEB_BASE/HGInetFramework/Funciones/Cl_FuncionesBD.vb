@@ -12346,15 +12346,24 @@ Public Class Cl_FuncionesBD
 			Return 0
 		End Try
 	End Function
-	Public Shared Function BaseCuenta(ByVal PCuenta As String, ByVal PValor As Double) As Long
-		Dim Vbase As Double
-		Dim VPbase As Double
-		If Cl_FuncionesBD.GetPlanContableCampoByte(PCuenta, "IntBase", Cl_VariablesGlobales.ModoActual) = 1 Then
-			VPbase = Cl_FuncionesBD.GetPlanContableCampoDouble(PCuenta, "IntPorcentaje", Cl_VariablesGlobales.ModoActual)
-		End If
-		Vbase = Math.Round(PValor / (VPbase), 0)
-		Return Vbase
+	Public Shared Function BaseCuenta(ByVal PCuenta As String, ByVal PValor As Double, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing) As Long
+		Dim Vbase As Double = 0
+		Dim VPbase As Double = 0
 
+		Dim ModoActual As Integer = Cl_VariablesGlobales.ModoActual
+		If Not IsNothing(obj_variables_globales) Then
+			ModoActual = obj_variables_globales.ModoActual
+		End If
+
+		If Cl_FuncionesBD.GetPlanContableCampoByte(PCuenta, "IntBase", ModoActual, obj_variables_globales) = 1 Then
+			VPbase = Cl_FuncionesBD.GetPlanContableCampoDouble(PCuenta, "IntPorcentaje", ModoActual, obj_variables_globales)
+		End If
+
+		If VPbase > 0 Then
+			Vbase = Math.Round(PValor / (VPbase), 0)
+		End If
+
+		Return Vbase
 	End Function
 	Public Shared Function ValorCuenta(ByVal PCuenta As String, ByVal PBase As Double) As Long
 		Dim VValor As Double
@@ -22720,6 +22729,7 @@ Public Class Cl_FuncionesBD
 
 		Dim Strsql As String
 
+		Cl_Versiones.EstablecerConfiguracionRegional()
 
 		Dim EmpresaActual As Integer = Cl_VariablesGlobales.EmpresaActual
 		Dim AgnoActual As Integer = Cl_VariablesGlobales.AgnoActual
@@ -22792,7 +22802,10 @@ Public Class Cl_FuncionesBD
 			Strsql += ",'" & PStrParametroDoc & "'" & vbCrLf
 			Strsql += ",'" & Usuario & "'" & vbCrLf
 
-			Cl_Funciones.EjecutaInstruccion(Strsql, 0, obj_variables_globales)
+			Try
+				Cl_Funciones.EjecutaInstruccion(Strsql, 0, obj_variables_globales)
+			Catch ex As Exception
+			End Try
 
 			Total = SubTotal + Iva
 			If Cl_FuncionesBD.GetTransaccionCampoSingle(PStrTransaccion, "IntSumValATotal", obj_variables_globales) Then
