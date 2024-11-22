@@ -374,7 +374,11 @@ function Obtener_datos_grid(url, objeto_datos, Actualiza_Maestro, txt_Error_hgi,
 
             objeto_datos = result;
             Actualiza_Maestro(result);
-            $('#grid_' + Nombre.id).dxDataGrid('instance').endCustomLoading();
+            try {
+                $('#grid_' + Nombre.id).dxDataGrid('instance').endCustomLoading();
+            } catch (e) {
+
+            }
         }, error: function (resultadoerror) {
 
             txt_Error_hgi = resultadoerror.responseText;

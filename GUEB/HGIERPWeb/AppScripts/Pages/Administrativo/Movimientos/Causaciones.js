@@ -750,7 +750,7 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
     SrvComboTabla.ObtenerFiltro({
         Titulo: "Transacción",
         Nombre: 'Causacion_Transaccion',
-        urlapi: '/api/Transacciones/ConsultarCausaciones',
+        urlapi2: '/api/Transacciones/ConsultarCausaciones',
         ValidarVacio: true,
         index: 0,
         LargoCodigo: 3,
@@ -855,7 +855,7 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
     SrvComboTabla.ObtenerFiltro({
         Titulo: "Clase",
         Nombre: 'Causacion_Clase',
-        urlapi: '/api/Clases/ConsultarCausaciones?valida_permiso=false',
+        urlapi2: '/api/Clases/ConsultarCausaciones?valida_permiso=false',
         ValidarVacio: true,
         index: 2,
         LargoCodigo: 4,
@@ -871,7 +871,7 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
     SrvComboTabla.ObtenerFiltro({
         Titulo: "Sucursal",
         Nombre: 'Causacion_Sucursal',
-        urlapi: '/api/Sucursales/Consultar?valida_permiso=false',
+        urlapi2: '/api/Sucursales/Consultar?valida_permiso=false',
         ValidarVacio: true,
         index: 3,
         LargoCodigo: 3,
@@ -889,7 +889,7 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
     SrvComboTabla.ObtenerFiltro({
         Titulo: "C. Costo",
         Nombre: 'Causacion_Ccosto',
-        urlapi: '/api/CentrosCostos/Consultar?valida_permiso=false',
+        urlapi2: '/api/CentrosCostos/Consultar?valida_permiso=false',
         ValidarVacio: true,
         index: 4,
         LargoCodigo: 3,
@@ -907,7 +907,7 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
     SrvComboTabla.ObtenerFiltro({
         Titulo: "Sub CCosto",
         Nombre: 'Causacion_SubCcosto',
-        urlapi: '/api/SubCentrosCostos/Consultar?valida_permiso=false',
+        urlapi2: '/api/SubCentrosCostos/Consultar?valida_permiso=false',
         ValidarVacio: true,
         index: 5,
         LargoCodigo: 3,
