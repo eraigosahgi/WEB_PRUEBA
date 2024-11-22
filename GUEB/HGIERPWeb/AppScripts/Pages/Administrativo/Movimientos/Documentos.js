@@ -1127,39 +1127,40 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
         $("#txtDocumento_Fecha3").dxDateBox({ value: txt_hgi_Documento_fecha3 });
         $("#txtDocumento_Fecha4").dxDateBox({ value: txt_hgi_Documento_fecha4 });
 
-        /**
-         * Desbloquear campos para su edición
-         */
-        // Pestaña General
-        Desbloquear_Documento_Tercero();
-        Desbloquear_Documento_Vendedor();
-        $('#Documento_Tercero_RefCia').dxLookup({ disabled: false, visible: true });
-        Desbloquear_Documento_Bodega();
-        Desbloquear_Documento_Bodega_D();
-        Desbloquear_Documento_CboDocumentoClase();
-        mostrar_documento_cartera(false);
-        Desbloquear_Documento_Pedido();
-        mostrar_documento_referencia(false);
-        Desbloquear_Documento_FormasPagoDIAN();
-        Desbloquear_Documento_transaccion_ref();
-        mostrar_documento_fecha(false);
-        mostrar_documento_fecha_vence(false);
-        mostrar_documento_plazo(false);
-        mostrar_documento_descuento(false);
-        // Pestaña Ubicación
-        Desbloquear_Documento_Sucursal();
-        Desbloquear_Documento_Ccosto();
-        Desbloquear_Documento_SubCcosto();
-        Desbloquear_Documento_Moneda();
-        Desbloquear_Documento_NotasDIAN();
-        $("#Documento_Cuotas").dxNumberBox({ disabled: false, visible: true });
-        $("#Documento_IntervaloCuotas").dxLookup({ disabled: false, visible: true });
-        mostrar_documento_referencia1(false);
-        Desbloquear_Documento_Cpto_Doc_Adicional();
-        mostrar_documento_fecha1(false);
-        mostrar_documento_fecha2(false);
-        mostrar_documento_fecha3(false);
-        mostrar_documento_fecha4(false);
+
+        //Bloquear campos al limpiar
+        $('#Documento_Tercero').dxLookup({ disabled: true, visible: true });
+        $('#Documento_Tercero_RefCia').dxLookup({ disabled: true, visible: true });
+        $('#Documento_Vendedor').dxLookup({ disabled: true, visible: true });
+        $('#Documento_Bodega').dxLookup({ disabled: true, visible: true });
+        $('#Documento_Bodega_D').dxLookup({ disabled: true, visible: true });
+        $('#Documento_CboDocumentoClase').dxLookup({ disabled: true, visible: true });
+        $("#txtDocumento_Cartera").dxCheckBox({ disabled: true, visible: true });
+        $('#Documento_Pedido').dxLookup({ disabled: true, visible: true });
+        $("#txtDocumento_Referencia").dxNumberBox({ disabled: true, visible: true });
+        $('#Documento_FormasPagoDIAN').dxLookup({ disabled: true, visible: true });
+        $('#Documento_transaccion_ref').dxLookup({ disabled: true, visible: true });
+        $("#txtDocumento_Fecha").dxDateBox({ disabled: true, visible: true });
+        $("#txtDocumento_Fecha_Vence").dxDateBox({ visible: false });
+        $("#txtDocumento_Plazo").dxNumberBox({ disabled: true, visible: true });
+        $("#txtDocumento_Descuento").dxNumberBox({ disabled: true, visible: true });
+
+        //Pestaña Ubicación
+        $('#Documento_Sucursal').dxLookup({ disabled: true, visible: true });
+        $('#Documento_Ccosto').dxLookup({ disabled: true, visible: true });
+        $('#Documento_SubCcosto').dxLookup({ disabled: true, visible: true });
+        $("#Documento_Moneda").dxLookup({ disabled: true, visible: true });
+        $('#Documento_NotasDIAN').dxLookup({ disabled: true, visible: true });
+        $("#Documento_Cuotas").dxNumberBox({ disabled: true, visible: true });
+        $("#Documento_IntervaloCuotas").dxLookup({ disabled: true, visible: true });
+
+        $("#txtDocumento_Referencia1").dxTextBox({ disabled: true, visible: true });
+        $('#Documento_Cpto_Doc_Adicional').dxLookup({ disabled: true, visible: true });
+        $("#txtDocumento_Fecha1").dxDateBox({ disabled: true, visible: true });
+        $("#txtDocumento_Fecha2").dxDateBox({ disabled: true, visible: true });
+        $("#txtDocumento_Fecha3").dxDateBox({ disabled: true, visible: true });
+        $("#txtDocumento_Fecha4").dxDateBox({ disabled: true, visible: true });
+
 
         //Detalle documento
         ConsultarDetalleProductos("");
@@ -1348,7 +1349,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                 Set_Documento_Transaccion('');
                 txt_hgi_Documento = "";
                 $("#txtDocumento").val('');
-                LimpiarDocumento();
+                LimpiarDocumentoIngreso();
 
                 // Agregar validación
                 $("#Documento_Transaccion").dxLookup({
@@ -2447,7 +2448,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
         if (data == undefined || data == "") {
             // Agregar fila vacía al grid
             documento_productos = detalle_en_blanco.detalles;
-            $("#Documento_Bodega").dxLookup({ disabled: false });
+            //$("#Documento_Bodega").dxLookup({ disabled: false });
         } else {
             if (data.detalles.length === 0) {
                 // Agregar fila vacía al grid

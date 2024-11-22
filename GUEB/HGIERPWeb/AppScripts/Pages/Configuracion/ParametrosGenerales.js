@@ -129,7 +129,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
         Datos_IntDecimalesPorcentaje,
         Datos_IntCasoValidaContrato,
         Datos_IntCalculaCartera,
-        Datos_IntFormaCarteraCXP, 
+        Datos_IntFormaCarteraCXP,
         Datos_IntControlDiasCartera,
         Datos_IntDiasBloqueoCartera,
         Datos_StrCrmParametro1,
@@ -165,7 +165,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
         Datos_IntRedondear,
         Datos_StrCampo1,
         Datos_StrCampo2,
-  
+
         //Nuevos campos edicion >1
         Datos_IntInvLote,
         Datos_IntInvTalla,
@@ -3522,7 +3522,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                     }
                 }
             });
-            
+
             //Campos de pestaña POS Administrativo
             $("#TxtPrm_AdminPos_Banco").dxCheckBox({
                 text: 'Bancos en Forma de Pago',
@@ -5303,7 +5303,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
             $("#TxtParametrosGenerales_StrDescSerie2").dxTextBox({ disabled: false });
             $("#TxtParametrosGenerales_StrDescSerie3").dxTextBox({ disabled: false });
             $("#TxtParametrosGenerales_StrIvaGeneral").dxLookup({ disabled: false });
-            
+
 
             // Campos pestaña Administrativo/POS
             $("#TxtPrm_AdminPos_Banco").dxCheckBox({ disabled: false });
@@ -6317,7 +6317,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 StrPOSParametro1: Datos_StrPOSParametro1,
                 StrPOSParametro2: Datos_StrPOSParametro2,
                 IntFormatoRetiroPos: Datos_IntFormatoRetiroPos,
-                
+
 
             });
 
@@ -6821,7 +6821,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                         CambiarTab("Pos");
                         setTimeout(function () { $('input[accesskey="TxtParametrosGenerales_Pos_Formato"]').focus(); }, intervalo_cambio);
                     }
-                    if ($rootScope.Edicion > 1) {                       
+                    if ($rootScope.Edicion > 1) {
                         setTimeout(function () { $('input[accesskey="TxtParametrosGenerales_Params_IntF4ListasDePrecio"]').focus(); }, intervalo_cambio);
                     }
 
@@ -7023,10 +7023,10 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                     break;
 
                 case "TxtParametrosGenerales_PorDivision":
-                    if ($rootScope.Edicion > 1) { 
+                    if ($rootScope.Edicion > 1) {
                         $("#TxtParametrosGenerales_UtilidadVenta").dxCheckBox({ tabIndex: 10532228 });
                         setTimeout(function () { $('input[accesskey="TxtParametrosGenerales_UtilidadVenta"]').focus(); }, intervalo_cambio);
-                    } else{
+                    } else {
                         $("#TxtParametrosGenerales_UtilidadVenta").dxCheckBox({ tabIndex: 10532228 });
                         setTimeout(function () { $('input[accesskey="TxtParametrosGenerales_UtilidadVenta"]').focus(); }, intervalo_cambio);
                     }
@@ -7109,45 +7109,45 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                     break;
 
                     //Campos pestaña Formato/admin
-                //case "TxtPrm_AdminFormato_StrCampo1":
-                //    setTimeout(function () { $('input[accesskey="TxtPrm_AdminFormato_StrCampo2"]').focus(); }, intervalo_cambio);
-                //    break;
+                    //case "TxtPrm_AdminFormato_StrCampo1":
+                    //    setTimeout(function () { $('input[accesskey="TxtPrm_AdminFormato_StrCampo2"]').focus(); }, intervalo_cambio);
+                    //    break;
 
-                //case "TxtPrm_AdminFormato_StrCampo2":
-                //    if ($rootScope.Edicion > 1) {
-                //        CambiarTab("Params");
-                //        setTimeout(function () { $('input[accesskey="TxtParametrosGenerales_Params_StrTerceroDato0"]').focus(); }, intervalo_cambio);
-                //        break;
-                //    } else {
-                //        if (sessionStorage.getItem("AplicacionCodigo") == 23) {
-                //            $("#TxtPrm_AdminFormato_StrCampo2").dxTextBox({ tabIndex: 10532801 });
-                //            CambiarTab("Defecto");
-                //            setTimeout(function () { $('#txt_filtro_PG_TipoTercero').focus(); }, intervalo_cambio);
-                //        }
-                //        if (sessionStorage.getItem("AplicacionCodigo") == 24) {
-                //            CambiarTab("Contable");
-                //            setTimeout(function () { $('#TxtPrm_Contable_IntInterfazLinea').focus(); }, intervalo_cambio);
-                //        }
-                //        if (sessionStorage.getItem("AplicacionCodigo") == 25) {
-                //            CambiarTab("Nomina");
-                //            CambiarTabNomina("General");
-                //            setTimeout(function () { $('#TxtPrm_Nomina_IntInTerValo').focus(); }, intervalo_cambio);
-                //        }
-                //        if (sessionStorage.getItem("AplicacionCodigo") == 26) {
-                //            if ($rootScope.Edicion == 1) {
-                //                CambiarTab("Params");
-                //                setTimeout(function () { $('input[accesskey="TxtParametrosGenerales_Params_StrDocParametro1"]').focus(); }, intervalo_cambio);
-                //            }
-                //            if ($rootScope.Edicion > 1) {
-                //                CambiarTab("Params");
-                //                setTimeout(function () { $('input[accesskey="TxtParametrosGenerales_Params_StrTerceroDato0"]').focus(); }, intervalo_cambio);
-                //            }
-                //        }
-                //        break;
-                //    }
+                    //case "TxtPrm_AdminFormato_StrCampo2":
+                    //    if ($rootScope.Edicion > 1) {
+                    //        CambiarTab("Params");
+                    //        setTimeout(function () { $('input[accesskey="TxtParametrosGenerales_Params_StrTerceroDato0"]').focus(); }, intervalo_cambio);
+                    //        break;
+                    //    } else {
+                    //        if (sessionStorage.getItem("AplicacionCodigo") == 23) {
+                    //            $("#TxtPrm_AdminFormato_StrCampo2").dxTextBox({ tabIndex: 10532801 });
+                    //            CambiarTab("Defecto");
+                    //            setTimeout(function () { $('#txt_filtro_PG_TipoTercero').focus(); }, intervalo_cambio);
+                    //        }
+                    //        if (sessionStorage.getItem("AplicacionCodigo") == 24) {
+                    //            CambiarTab("Contable");
+                    //            setTimeout(function () { $('#TxtPrm_Contable_IntInterfazLinea').focus(); }, intervalo_cambio);
+                    //        }
+                    //        if (sessionStorage.getItem("AplicacionCodigo") == 25) {
+                    //            CambiarTab("Nomina");
+                    //            CambiarTabNomina("General");
+                    //            setTimeout(function () { $('#TxtPrm_Nomina_IntInTerValo').focus(); }, intervalo_cambio);
+                    //        }
+                    //        if (sessionStorage.getItem("AplicacionCodigo") == 26) {
+                    //            if ($rootScope.Edicion == 1) {
+                    //                CambiarTab("Params");
+                    //                setTimeout(function () { $('input[accesskey="TxtParametrosGenerales_Params_StrDocParametro1"]').focus(); }, intervalo_cambio);
+                    //            }
+                    //            if ($rootScope.Edicion > 1) {
+                    //                CambiarTab("Params");
+                    //                setTimeout(function () { $('input[accesskey="TxtParametrosGenerales_Params_StrTerceroDato0"]').focus(); }, intervalo_cambio);
+                    //            }
+                    //        }
+                    //        break;
+                    //    }
 
                 case "TxtPrm_AdminCRM_Parametro1":
-                    $("#TxtPrm_AdminCRM_Parametro1").dxTextBox({ tabIndex: 10532802 });     
+                    $("#TxtPrm_AdminCRM_Parametro1").dxTextBox({ tabIndex: 10532802 });
                     $("#TxtPrm_AdminCRM_Parametro2").dxTextBox({ tabIndex: 10532803 });
                     setTimeout(function () { $('input[accesskey="TxtPrm_AdminCRM_Parametro2"]').focus(); }, intervalo_cambio);
                     break;
@@ -7242,13 +7242,13 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                         setTimeout(function () { $('#txtCRM_TblActividadDef').focus(); }, intervalo_cambio);
                         break;
                     }
-                           
+
 
                     //Campos pestaña POS/admin
                 case "TxtPrm_AdminPos_Banco":
                     //CambiarTab("Defecto");
                     //setTimeout(function () { $('#txt_filtro_PG_TipoTercero').focus(); }, intervalo_cambio);
-                    
+
                     $("#TxtPrm_AdminPos_Banco").dxCheckBox({ tabIndex: 10532210 });
                     CambiarTabAdmin("Inventarios", $rootScope.Edicion);
                     setTimeout(function () { $('input[accesskey="TxtParametrosGenerales_KardexPorDefecto"]').focus(); }, intervalo_cambio);
@@ -7351,7 +7351,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                     break;
 
                 case "TxtParametrosGenerales_Pos_Parametro2":
-                    if($rootScope.Edicion > 1) {
+                    if ($rootScope.Edicion > 1) {
                         $("#TxtPrm_AdminCRM_Parametro1").dxTextBox({ tabIndex: 10532802 });
                         CambiarTab("CRM");
                         setTimeout(function () { $('input[accesskey="TxtPrm_AdminCRM_Parametro1"]').focus(); }, intervalo_cambio);
@@ -7365,7 +7365,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                     $("#TxtParametrosGenerales_Pos_IntCreaMaestroPV").dxCheckBox({ tabIndex: 10532172 });
                     $("#TxtParametrosGenerales_Pos_IntTempxUsuario").dxCheckBox({ tabIndex: 10532173 });
                     //setTimeout(function () { $('#TxtParametrosGenerales_Pos_IntMostrarBanco').focus(); }, intervalo_cambio);
-                    setTimeout(function () { $('#TxtParametrosGenerales_Pos_IntCreaMaestroPV').focus(); }, intervalo_cambio);                  
+                    setTimeout(function () { $('#TxtParametrosGenerales_Pos_IntCreaMaestroPV').focus(); }, intervalo_cambio);
                     break;
 
                 case "txtPG_TarifaIva":
@@ -7410,13 +7410,13 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                     setTimeout(function () { $('#TxtParametrosGenerales_ValidaCaso').focus(); }, intervalo_cambio);
                     break;
                 case "TxtParametrosGenerales_ValidaCaso":
-                    if($rootScope.Edicion > 1) {
+                    if ($rootScope.Edicion > 1) {
                         $("#TxtParametrosGenerales_ValidaCaso").dxCheckBox({ tabIndex: 105328001 });
                         CambiarTab("Defecto");
                         setTimeout(function () { $('#txt_filtro_PG_TipoTercero').focus(); }, intervalo_cambio);
                         break;
                     }
-                    
+
                 default:
                     //CambiarTab("General", $rootScope.Edicion);
                     //setTimeout(function () { $('#TxtPrm_General_IntModoGral').focus(); }, intervalo_cambio);
@@ -7558,11 +7558,16 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
     Maestro_Correos_Obtener(true);
 
     function Maestro_Correos_Obtener(inhabilitar_grid) {
+        $("#ParametrosGeneralesCorreos").dxDataGrid({});
         Correos_Storage = [];
         AlmacenCorreos = new DevExpress.data.ArrayStore({
             key: "IdSeguridad",
-            data: Correos_Storage
+            data: Correos_Storage,
+            onPush: function (changes) {
+                $("#ParametrosGeneralesCorreos").dxDataGrid("instance").refresh();
+            },
         });
+
         SrvCorreos.ObtenerTodo().then(function (response) {
             SrvCorreos.ObtenerTiposCorreo().then(function (data) {
                 Tipos_Correo = data;
@@ -7592,7 +7597,8 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
             disabled: inhabilitar_grid,
             dataSource: {
                 store: AlmacenCorreos,
-                reshapeOnPush: true
+                reshapeOnPush: true,
+                pushAggregationTimeout: 100,
             },
             editing: {
                 mode: "row",
@@ -7637,7 +7643,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 showInfo: true
             },
             // Insertar
-            onRowInserting: function (e) {
+            onRowInserted: function (e) {
                 var ObjCorreos = ({
                     IdSeguridad: e.data.IdSeguridad,
                     StrtipoCorreo: e.data.StrtipoCorreo,
@@ -7648,14 +7654,16 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 });
 
                 SrvCorreos.Guardar(ObjCorreos).then(function (data) {
-
                     var nuevoCorreos = [{
-                        IdSeguridad: e.data.IdSeguridad,
-                        StrMailEnvio: e.data.StrMailEnvio,
-                        StrMailEnvioNombre: e.data.StrMailEnvioNombre,
-                        StrCuentaEnvio: e.data.StrCuentaEnvio,
-                        StrMailEnvioCCO: e.data.StrMailEnvioCCO,
+                        IdSeguridad: data.Datos.IdSeguridad,
+                        StrMailEnvio: data.Datos.StrMailEnvio,
+                        StrMailEnvioNombre: data.Datos.StrMailEnvioNombre,
+                        StrCuentaEnvio: data.Datos.StrCuentaEnvio,
+                        StrMailEnvioCCO: data.Datos.StrMailEnvioCCO,
                     }];
+
+                    $rootScope.CargarCorreos(nuevoCorreos);
+
                 });
             },
             //Actualizar
@@ -7670,11 +7678,19 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 SrvCorreos.Editar(e.key, ObjCorreosActualizar).then(function (data) {
 
                     var CorreosActualizado = {
-                        StrMailEnvio: e.newData.StrMailEnvio,
-                        StrMailEnvioNombre: e.newData.StrMailEnvioNombre,
-                        StrCuentaEnvio: e.newData.StrCuentaEnvio,
-                        StrMailEnvioCCO: e.newData.StrMailEnvioCCO,
+                        StrMailEnvio: data.Datos.StrMailEnvio,
+                        StrMailEnvioNombre: data.Datos.StrMailEnvioNombre,
+                        StrCuentaEnvio: data.Datos.StrCuentaEnvio,
+                        StrMailEnvioCCO: data.Datos.StrMailEnvioCCO,
                     }
+
+                    AlmacenCorreos.push([{
+                        type: "update",
+                        key: data.Datos.IdSeguridad,
+                        data: CorreosActualizado
+                    }]);
+
+
                 });
             },
             //Eliminar
@@ -7683,7 +7699,6 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                     AlmacenCorreos.push([{
                         type: "remove",
                         key: Data.IdSeguridad
-
                     }]);
                 });
             },
@@ -7738,6 +7753,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			 },
             ]
         });
+
         $("#ParametrosGeneralesCorreos").dxDataGrid("instance").refresh();
     }
 
@@ -7746,18 +7762,20 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
     Maestro_PlantillasCorreo_Obtener(true);
 
     function Maestro_PlantillasCorreo_Obtener(inhabilitar_grid) {
+        $("#gridParametrosGeneralesPlantillas").dxDataGrid({});
         PlantillasCorreo_Storage = [];
         AlmacenPlantillasCorreo = new DevExpress.data.ArrayStore({
             key: "IdSeguridad",
-            data: PlantillasCorreo_Storage
+            data: PlantillasCorreo_Storage,
+            onPush: function (changes) {
+                $("#gridParametrosGeneralesPlantillas").dxDataGrid("instance").refresh();
+            },
         });
-        SrvPlantillasCorreo.ObtenerTodo().then(function (response) {
-
-            SrvDatosFijos.ConsultarPlantillaCorreo().then(function (data) {
-                Tipos_Planilla_Correos = data;
+        SrvDatosFijos.ConsultarPlantillaCorreo().then(function (data) {
+            Tipos_Planilla_Correos = data;
+            SrvPlantillasCorreo.ObtenerTodo().then(function (response) {
                 $rootScope.ConsultarPlantillasCorreo(response, inhabilitar_grid);
             });
-
         });
     }
 
@@ -7776,13 +7794,15 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
         Eliminar = data.Eliminar;
         data = data.Datos;
         PlantillasCorreo = data;
+
         $rootScope.CargarPlantillasCorreo(PlantillasCorreo);
 
         $("#gridParametrosGeneralesPlantillas").dxDataGrid({
             disabled: inhabilitar_grid,
             dataSource: {
                 store: AlmacenPlantillasCorreo,
-                reshapeOnPush: true
+                reshapeOnPush: true,
+                pushAggregationTimeout: 100,
             },
             editing: {
                 mode: "row",
@@ -7825,7 +7845,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 showInfo: true
             },
             // Insertar
-            onRowInserting: function (e) {
+            onRowInserted: function (e) {
 
                 var ObjCorreos = ({
                     IdSeguridad: e.data.IdSeguridad,
@@ -7833,37 +7853,50 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                     StrTitulo: e.data.StrTitulo,
                     StrMensaje: e.data.StrMensaje,
                 });
+
                 SrvPlantillasCorreo.Guardar(ObjCorreos).then(function (data) {
                     var nuevoCorreos = [{
-                        IdSeguridad: e.data.IdSeguridad,
-                        IntTipoPlantilla: e.data.IntTipoPlantilla,
-                        StrTitulo: e.data.StrTitulo,
-                        StrMensaje: e.data.StrMensaje,
+                        IdSeguridad: data.Datos.IdSeguridad,
+                        IntTipoPlantilla: data.Datos.IntTipoPlantilla,
+                        StrTitulo: data.Datos.StrTitulo,
+                        StrMensaje: data.Datos.StrMensaje,
                     }];
+
+                    $rootScope.CargarPlantillasCorreo(nuevoCorreos);
+
                 }).catch(Maestro_PlantillasCorreo_Obtener(false));
             },
             //Actualizar
             onRowUpdating: function (e) {
 
-                var ObjCorreosActualizar = ({
+                var ObjCorreosPlantillaActualizar = ({
                     IdSeguridad: (e.newData.IdSeguridad == undefined) ? e.oldData.IdSeguridad : e.newData.IdSeguridad,
                     IntTipoPlantilla: (e.newData.IntTipoPlantilla == undefined) ? e.oldData.IntTipoPlantilla : e.newData.IntTipoPlantilla,
                     StrTitulo: (e.newData.StrTitulo == undefined) ? e.oldData.StrTitulo : e.newData.StrTitulo,
                     StrMensaje: (e.newData.StrMensaje == undefined) ? e.oldData.StrMensaje : e.newData.StrMensaje,
                 });
-                SrvPlantillasCorreo.Editar(ObjCorreosActualizar).then(function (data) {
-                    var CorreosActualizado = {
-                        IdSeguridad: e.newData.IdSeguridad,
-                        IntTipoPlantilla: e.newData.IntTipoPlantilla,
-                        StrTitulo: e.newData.StrTitulo,
-                        StrMensaje: e.newData.StrMensaje,
+
+                SrvPlantillasCorreo.Editar(ObjCorreosPlantillaActualizar).then(function (data) {
+
+                    var CorreosPlantillaActualizado = {
+                        IdSeguridad: data.Datos.IdSeguridad,
+                        IntTipoPlantilla: data.Datos.IntTipoPlantilla,
+                        StrTitulo: data.Datos.StrTitulo,
+                        StrMensaje: data.Datos.StrMensaje,
                     }
+
+                    AlmacenPlantillasCorreo.push([{
+                        type: "update",
+                        key: data.Datos.IdSeguridad,
+                        data: CorreosPlantillaActualizado,
+                    }]);
+
                 }).catch(Maestro_PlantillasCorreo_Obtener(false));
             },
             //Eliminar
             onRowRemoved: function (e) {
                 SrvPlantillasCorreo.Eliminar(e.data.IdSeguridad).then(function (Data) {
-                    AlmacenCorreos.push([{
+                    AlmacenPlantillasCorreo.push([{
                         type: "remove",
                         key: Data.IdSeguridad
                     }]);
@@ -7912,6 +7945,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
             },
             ]
         });
+
         $("#gridParametrosGeneralesPlantillas").dxDataGrid("instance").refresh();
     }
 
