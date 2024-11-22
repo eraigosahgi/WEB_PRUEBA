@@ -205,6 +205,11 @@ namespace HGIWebApi.ApiControllers.Nomina.Herramientas
 
                 ObjParametrosAnyo Anos = _Anos.ObtenerPrmAnyoApi(url_plataforma, anyo);
 
+                if (Anos == null)
+                {
+                    throw new ApplicationException("No se encontró información para el año ingresado");
+                }
+
                 var resultado = new
                 {
                     auth.App_Opcion_Usuario.Ingresar,
