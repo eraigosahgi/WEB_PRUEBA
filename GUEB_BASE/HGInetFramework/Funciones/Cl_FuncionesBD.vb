@@ -10890,11 +10890,7 @@ Public Class Cl_FuncionesBD
 			Strsql += " And IntDocumento = " & PDocumentoG.IntDocRef & vbCrLf
 			Strsql += " And IntsaldoF <> 0 " & vbCrLf
 
-			Dim Cmd As New Cl_EjecutarSQL(1)
-			If Not IsNothing(obj_variables_globales) Then
-				Cmd.CerrarConexionSQL(obj_variables_globales)
-				Cmd = New Cl_EjecutarSQL(obj_variables_globales)
-			End If
+			Dim Cmd As New Cl_EjecutarSQL(obj_variables_globales)
 
 			Dim Lector As New DataTable
 			Lector = Cmd.SelectSqlDataSet(Strsql, "TB1", True, obj_variables_globales).Tables("TB1")
