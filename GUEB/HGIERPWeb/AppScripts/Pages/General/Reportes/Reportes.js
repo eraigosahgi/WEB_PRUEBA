@@ -1410,7 +1410,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                     calculateSortValue: function (row) {
                         return row.HeadingSortValue;
                     },
-                    dataSource: null,
+                    //dataSource: null,
                     filterRow: {
                         visible: true,
                         applyFilter: 'auto'
@@ -1669,6 +1669,10 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
 
     variablesDinamicas['expandedRowKeys_' + reporteKey] = [];
 
+
+
+
+
     variablesDinamicas[reporteKey + '_ConsultaDatos'] = function (datos, filtros_columnas) {
 
         variablesDinamicas['expandedRowKeys_' + reporteKey] = [];
@@ -1702,64 +1706,64 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
             sorting: {
                 mode: "multiple",
             },
-            //onContentReady: function (e) {
-            //    var columns_storage;
-            //    if (sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')) {
-            //        try {
-            //            if (!isSorted) {
-            //                setTimeout(function () {
-            //                    columns_storage = JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')).columns;
-            //                    const result = columns_storage ? columns_storage.find(obj => obj.hasOwnProperty('sortOrder') && !obj.hasOwnProperty('groupIndex')) : null;
-            //                    const result_group = columns_storage ? columns_storage.find(obj => obj.hasOwnProperty('groupIndex')) : null;
-            //                    if (result) {
-            //                        if (result_group) {
-            //                            $('#wait').show();
-            //                            $("#" + reporteKey + "_GridReportes").dxDataGrid({
-            //                                stateStoring: {
-            //                                    savingTimeout: 10,
-            //                                    enabled: true,
-            //                                    type: "custom",
-            //                                    customLoad: function () {
-            //                                        try {
-            //                                            if (sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing') == "" || sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing') == undefined) {
-            //                                                return '';
-            //                                            } else {
-            //                                                return JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing'));
-            //                                            }
-            //                                        } catch (e) {
-            //                                        }
-            //                                    },
-            //                                    customSave: function (state) {
-            //                                        sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', JSON.stringify(state));
-            //                                        var storedState = JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')) || {};
-            //                                        storedState.expandedRowKeys = variablesDinamicas['expandedRowKeys_' + reporteKey];
-            //                                        sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', JSON.stringify(storedState));
-            //                                    }
-            //                                },
-            //                                sortByGroupSummaryInfo: [{
-            //                                    summaryItem: result.dataField,
-            //                                    sortOrder: result.sortOrder
-            //                                }]
-            //                            });
-            //                            isSorted = true;
-            //                        } else {
-            //                            e.component.columnOption(result.dataField, "sortOrder", result.sortOrder);
-            //                        }
-            //                    }
-            //                }, 20)
-            //            }
-            //        } catch (e) {
-            //        }
-            //        try {
-            //            variablesDinamicas['expandedRowKeys_' + reporteKey] = JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')).expandedRowKeys ? JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')).expandedRowKeys : [];
-            //        } catch (e) {
-            //        }
-            //        setTimeout(function () {
-            //            restoreExpandedRowKeys(e.component, variablesDinamicas['expandedRowKeys_' + reporteKey]);
-            //            $('#wait').hide();
-            //        }, 2000)
-            //    }
-            //},
+            onContentReady: function (e) {
+                var columns_storage;
+                if (sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')) {
+                    try {
+                        if (!isSorted) {
+                            setTimeout(function () {
+                                columns_storage = JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')).columns;
+                                const result = columns_storage ? columns_storage.find(obj => obj.hasOwnProperty('sortOrder') && !obj.hasOwnProperty('groupIndex')) : null;
+                                const result_group = columns_storage ? columns_storage.find(obj => obj.hasOwnProperty('groupIndex')) : null;
+                                if (result) {
+                                    if (result_group) {
+                                        $('#wait').show();
+                                        $("#" + reporteKey + "_GridReportes").dxDataGrid({
+                                            stateStoring: {
+                                                savingTimeout: 10,
+                                                enabled: true,
+                                                type: "custom",
+                                                customLoad: function () {
+                                                    try {
+                                                        if (sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing') == "" || sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing') == undefined) {
+                                                            return '';
+                                                        } else {
+                                                            return JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing'));
+                                                        }
+                                                    } catch (e) {
+                                                    }
+                                                },
+                                                customSave: function (state) {
+                                                    sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', JSON.stringify(state));
+                                                    var storedState = JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')) || {};
+                                                    storedState.expandedRowKeys = variablesDinamicas['expandedRowKeys_' + reporteKey];
+                                                    sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', JSON.stringify(storedState));
+                                                }
+                                            },
+                                            sortByGroupSummaryInfo: [{
+                                                summaryItem: result.dataField,
+                                                sortOrder: result.sortOrder
+                                            }]
+                                        });
+                                        isSorted = true;
+                                    } else {
+                                        e.component.columnOption(result.dataField, "sortOrder", result.sortOrder);
+                                    }
+                                }
+                            }, 20)
+                        }
+                    } catch (e) {
+                    }
+                    try {
+                        variablesDinamicas['expandedRowKeys_' + reporteKey] = JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')).expandedRowKeys ? JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')).expandedRowKeys : [];
+                    } catch (e) {
+                    }
+                    setTimeout(function () {
+                        restoreExpandedRowKeys(e.component, variablesDinamicas['expandedRowKeys_' + reporteKey]);
+                        $('#wait').hide();
+                    }, 2000)
+                }
+            },
             onOptionChanged: function (e) {
 
                 if (e.fullName.includes('.sortOrder')) {
