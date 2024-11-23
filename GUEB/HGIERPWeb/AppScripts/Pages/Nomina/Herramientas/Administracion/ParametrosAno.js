@@ -153,32 +153,39 @@ app.controller('ConsultaParametrosAnoController', function ConsultaParametrosAno
                 columns: [
                 {
                     caption: "Gestión",
-                    width: "auto",
+                    width: 100,
                     showInColumnChooser: false,
                     cellTemplate: function (container, options) {
 
+                        Editar = (Editar == true || Editar == "inline-block") ? "inline-block" : "none";
+                        Eliminar = (Eliminar == true || Eliminar == "inline-block") ? "inline-block" : "none";
 
-
-                        Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
-                        Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
-
-                        $("<div>")
-                            .append(
-                                $("<a style='display: inline-block; text-decoration: none;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
-                                    elementAttr: { title: "Editar" },
-                                    onClick: function () {
-                                        ParametrosAnoIrAGestion();
-                                        $rootScope.editarParametroAno(options.data);
-                                    }
-                                }).removeClass("dx-button dx-button-normal dx-widget")
+                        $("<div style='display: flex; justify-content: space-around; flex-wrap: nowrap;'>")
+                        .append(
+                            $("<a style='scale: 1.2; text-decoration: none; margin-right:10px; display:inline-block' title='Ver' class='dx-link dx-link-edit dx-icon-info dx-ver-gestion'></a>&nbsp;&nbsp; ").dxButton({
+                                elementAttr: { title: "Ver" },
+                                onClick: function () {
+                                    ParametrosAnoIrAGestion();
+                                    $rootScope.editarParametroAno(options.data, true);
+                                }
+                            }).removeClass("dx-button dx-button-normal dx-widget")
                         )
                         .append(
-                                $("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
-                                    elementAttr: { title: "Eliminar" },
-                                    onClick: function () {
-                                        LoadSwalConfirm('error', 'Eliminar', '¿Desea eliminar el registro ' + options.data.IntIdAno + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarParametrosAno, options.data.IntIdAno);
-                                    }
-                                }).removeClass("dx-button dx-button-normal dx-widget")
+                            $("<a style='scale: 1.2; text-decoration: none; margin-right:10px; display:" + Editar + " ' title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+                                elementAttr: { title: "Editar" },
+                                onClick: function () {
+                                    ParametrosAnoIrAGestion();
+                                    $rootScope.editarParametroAno(options.data);
+                                }
+                            }).removeClass("dx-button dx-button-normal dx-widget")
+                        )
+                        .append(
+                            $("<a style='scale: 1.2; text-decoration: none; display:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash dx-eliminar-gestion'></a>&nbsp;&nbsp;").dxButton({
+                                elementAttr: { title: "Eliminar" },
+                                onClick: function () {
+                                    LoadSwalConfirm('error', 'Eliminar', '¿Desea eliminar el registro ' + options.data.IntIdAno + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarParametrosAno, options.data.IntIdAno);
+                                }
+                            }).removeClass("dx-button dx-button-normal dx-widget")
                         )
                             .append($(""))
                             .appendTo(container);
@@ -187,7 +194,7 @@ app.controller('ConsultaParametrosAnoController', function ConsultaParametrosAno
 
                 {
                     dataField: "IntIdAno",
-                    caption: "Codigo",
+                    caption: "Código",
                     dataType: "string",
                     width: "20%",
                 },
@@ -281,6 +288,8 @@ app.controller('GestionParametrosAnoController', function GestionParametrosAnoCo
 
 
     $("#txtParametrosAno_Año").dxNumberBox({
+        label: "Año",
+        min: 0,
         tabIndex: 0,
         accessKey: "IntIdAno",
         LargoCodigo: 3,
@@ -322,6 +331,8 @@ app.controller('GestionParametrosAnoController', function GestionParametrosAnoCo
 
     //Periodos Año
     $("#txtParametrosAno_Adm").dxNumberBox({
+        label: "Administrativo",
+        min: 0,
         accessKey: "controltxtParametrosAno_Adm",
         //format: "#,##0.00",
         tabIndex: 1,
@@ -341,6 +352,8 @@ app.controller('GestionParametrosAnoController', function GestionParametrosAnoCo
 
 
     $("#txtParametrosAno_Con").dxNumberBox({
+        label: "Contable",
+        min: 0,
         accessKey: "txtParametrosAno_Con",
         //format: "#,##0.00",
         tabIndex: 2,
@@ -362,6 +375,8 @@ app.controller('GestionParametrosAnoController', function GestionParametrosAnoCo
 
 
     $("#txtParametrosAno_SalaMini").dxNumberBox({
+        label: "Salaria mínimo",
+        min: 0,
         tabIndex: 3,
         format: {
             type: "fixedPoint",
@@ -383,6 +398,8 @@ app.controller('GestionParametrosAnoController', function GestionParametrosAnoCo
 
 
     $("#txtParametrosAno_AuxTransporte").dxNumberBox({
+        label: "Auxilio de transporte",
+        min: 0,
         tabIndex: 4,
         format: {
             type: "fixedPoint",
@@ -404,6 +421,8 @@ app.controller('GestionParametrosAnoController', function GestionParametrosAnoCo
 
 
     $("#txtParametrosAno_ValorUVT").dxNumberBox({
+        label: "Valor UVT",
+        min: 0,
         tabIndex: 5,
         format: {
             type: "fixedPoint",
@@ -430,7 +449,11 @@ app.controller('GestionParametrosAnoController', function GestionParametrosAnoCo
     // Tarifas Seguridad Social
 
     $("#txtParametrosAno_Pension").dxNumberBox({
+        label: "Pensión",
+        min: 0,
+        max: 1,
         tabIndex: 6,
+        step: 0.01,
         format: "#,##0.00%",
         inputAttr: {
             style: "text-align:right;",
@@ -451,7 +474,11 @@ app.controller('GestionParametrosAnoController', function GestionParametrosAnoCo
 
 
     $("#txtParametrosAno_Salud").dxNumberBox({
+        label: "Salud",
+        min: 0,
+        max: 1,
         tabIndex: 7,
+        step: 0.01,
         format: "#,##0.00%",
         inputAttr: {
             style: "text-align:right;",
@@ -473,7 +500,12 @@ app.controller('GestionParametrosAnoController', function GestionParametrosAnoCo
 
 
     $("#txtParametrosAno_Ccf").dxNumberBox({
+        label: "CCF",
+        hint: "CCF - Caja de Compensación Familiar",
+        min: 0,
+        max: 1,
         tabIndex: 8,
+        step: 0.01,
         format: "#,##0.00%",
         inputAttr: {
             style: "text-align:right;",
@@ -495,7 +527,12 @@ app.controller('GestionParametrosAnoController', function GestionParametrosAnoCo
 
 
     $("#txtParametrosAno_Ibcf").dxNumberBox({
+        label: "ICBF",
+        hint: "ICBF - Instituto Colombiano de Bienestar Familiar",
+        min: 0,
+        max: 1,
         tabIndex: 9,
+        step: 0.01,
         format: "#,##0.00%",
         inputAttr: {
             style: "text-align:right;",
@@ -516,7 +553,11 @@ app.controller('GestionParametrosAnoController', function GestionParametrosAnoCo
 
 
     $("#txtParametrosAno_Sena").dxNumberBox({
+        label: "Sena",
+        min: 0,
+        max: 1,
         tabIndex: 10,
+        step: 0.01,
         format: "#,##0.00%",
         inputAttr: {
             style: "text-align:right;",
@@ -537,7 +578,12 @@ app.controller('GestionParametrosAnoController', function GestionParametrosAnoCo
 
 
     $("#txtParametrosAno_Esap").dxNumberBox({
+        label: "ESAP",
+        hint: "ESAP - Escuela Superior de Administración Pública",
+        min: 0,
+        max: 1,
         tabIndex: 11,
+        step: 0.01,
         format: "#,##0.00%",
         inputAttr: {
             style: "text-align:right;",
@@ -558,7 +604,11 @@ app.controller('GestionParametrosAnoController', function GestionParametrosAnoCo
 
 
     $("#txtParametrosAno_MinEdu").dxNumberBox({
+        label: "Ministerio de Educación",
+        min: 0,
+        max: 1,
         tabIndex: 12,
+        step: 0.01,
         format: "#,##0.00%",
         inputAttr: {
             style: "text-align:right;",
@@ -580,7 +630,11 @@ app.controller('GestionParametrosAnoController', function GestionParametrosAnoCo
     //Empleado
 
     $("#txtParametrosAno_PensionE").dxNumberBox({
+        label: "Pensión",
+        min: 0,
+        max: 1,
         tabIndex: 13,
+        step: 0.01,
         format: "#,##0.00%",
         inputAttr: {
             style: "text-align:right;",
@@ -602,7 +656,11 @@ app.controller('GestionParametrosAnoController', function GestionParametrosAnoCo
 
 
     $("#txtParametrosAno_SaludE").dxNumberBox({
+        label: "Salud",
+        min: 0,
+        max: 1,
         tabIndex: 14,
+        step: 0.01,
         format: "#,##0.00%",
         inputAttr: {
             style: "text-align:right;",
@@ -661,7 +719,7 @@ app.controller('GestionParametrosAnoController', function GestionParametrosAnoCo
             {
 
                 Anyo: data.Datos.Anyo,
-                PeriodosAdmin: data.Datos.PeriodosAdmin ,
+                PeriodosAdmin: data.Datos.PeriodosAdmin,
                 PeriodosCont: data.Datos.PeriodosCont,
                 SalarioMinimo: data.Datos.SalarioMinimo,
                 SubsidioTransporte: data.Datos.SubsidioTransporte,
@@ -870,31 +928,39 @@ app.controller('GestionParametrosAnoController', function GestionParametrosAnoCo
     }
 
     //Editar
-    $rootScope.editarParametroAno = function (data) {
-
+    $rootScope.editarParametroAno = function (data, solo_ver) {
+        //Se agrega este proceso para validar si el usuario le dio ver o editar
+        if (solo_ver == undefined) {
+            solo_ver = false;
+        }
 
         CodigoParametroAnoGlobal = data.IntIdAno;
 
-        $("#txtParametrosAno_Año").dxNumberBox({ value: data.IntIdAno });
-        $("#txtParametrosAno_Adm").dxNumberBox({ value: data.IntPeriodosAdm });
-        $("#txtParametrosAno_Con").dxNumberBox({ value: data.IntPeriodosCon });
-        $("#txtParametrosAno_SalaMini").dxNumberBox({ value: data.IntSalarioMinimo });
-        $("#txtParametrosAno_AuxTransporte").dxNumberBox({ value: data.IntSubTransporte });
-        $("#txtParametrosAno_ValorUVT").dxNumberBox({ value: data.IntUvt });
-        $("#txtParametrosAno_Pension").dxNumberBox({ value: data.IntValPension });
-        $("#txtParametrosAno_Salud").dxNumberBox({ value: data.IntValSalud });
-        $("#txtParametrosAno_Ccf").dxNumberBox({ value: data.IntValCC });
-        $("#txtParametrosAno_Ibcf").dxNumberBox({ value: data.IntValICBF });
-        $("#txtParametrosAno_Sena").dxNumberBox({ value: data.IntValSena });
-        $("#txtParametrosAno_Esap").dxNumberBox({ value: data.IntValEsap });
-        $("#txtParametrosAno_MinEdu").dxNumberBox({ value: data.IntValMinE });
-        $("#txtParametrosAno_PensionE").dxNumberBox({ value: data.IntValPensionE });
-        $("#txtParametrosAno_SaludE").dxNumberBox({ value: data.IntValSaludE });
+        $("#txtParametrosAno_Año").dxNumberBox({ value: data.IntIdAno, disabled: true });
+        $("#txtParametrosAno_Adm").dxNumberBox({ value: data.IntPeriodosAdm, disabled: solo_ver });
+        $("#txtParametrosAno_Con").dxNumberBox({ value: data.IntPeriodosCon, disabled: solo_ver });
+        $("#txtParametrosAno_SalaMini").dxNumberBox({ value: data.IntSalarioMinimo, disabled: solo_ver });
+        $("#txtParametrosAno_AuxTransporte").dxNumberBox({ value: data.IntSubTransporte, disabled: solo_ver });
+        $("#txtParametrosAno_ValorUVT").dxNumberBox({ value: data.IntUvt, disabled: solo_ver });
+        $("#txtParametrosAno_Pension").dxNumberBox({ value: data.IntValPension, disabled: solo_ver });
+        $("#txtParametrosAno_Salud").dxNumberBox({ value: data.IntValSalud, disabled: solo_ver });
+        $("#txtParametrosAno_Ccf").dxNumberBox({ value: data.IntValCC, disabled: solo_ver });
+        $("#txtParametrosAno_Ibcf").dxNumberBox({ value: data.IntValICBF, disabled: solo_ver });
+        $("#txtParametrosAno_Sena").dxNumberBox({ value: data.IntValSena, disabled: solo_ver });
+        $("#txtParametrosAno_Esap").dxNumberBox({ value: data.IntValEsap, disabled: solo_ver });
+        $("#txtParametrosAno_MinEdu").dxNumberBox({ value: data.IntValMinE, disabled: solo_ver });
+        $("#txtParametrosAno_PensionE").dxNumberBox({ value: data.IntValPensionE, disabled: solo_ver });
+        $("#txtParametrosAno_SaludE").dxNumberBox({ value: data.IntValSaludE, disabled: solo_ver });
 
+        $("#BtnCargarParametrosAno").dxButton({
+            disabled: solo_ver//Se agrega este proceso para validar si el usuario le dio ver o editar
+        });
+
+        $("#BtnGuardarParametrosAno").dxButton({
+            visible: !solo_ver//Se agrega este proceso para validar si el usuario le dio ver o editar
+        });
 
         Proceso = "Editar";
-        //Deshabilitamos el control de cogido
-        $("#txtParametrosAno_Año").dxNumberBox({ disabled: true });
         setTimeout(function () {
             //Enviamos el foco a la descripción del registro
             $("#txtParametrosAno_Adm").dxNumberBox("instance").focus();
@@ -904,23 +970,29 @@ app.controller('GestionParametrosAnoController', function GestionParametrosAnoCo
     //Limpia la pantalla para crear nuevo registro
     limpiarParametroAno = function () {
 
-        $("#txtParametrosAno_Año").dxNumberBox({ disabled: false });
-        $("#txtParametrosAno_Año").dxNumberBox({ value: "" });
-        $("#txtParametrosAno_Adm").dxNumberBox({ value: "0" });
-        $("#txtParametrosAno_Con").dxNumberBox({ value: "0" });
-        $("#txtParametrosAno_SalaMini").dxNumberBox({ value: 0 });
-        $("#txtParametrosAno_AuxTransporte").dxNumberBox({ value: 0 });
-        $("#txtParametrosAno_ValorUVT").dxNumberBox({ value: "0" });
-        $("#txtParametrosAno_Pension").dxNumberBox({ value: "0" });
-        $("#txtParametrosAno_Salud").dxNumberBox({ value: "0" });
-        $("#txtParametrosAno_Ccf").dxNumberBox({ value: "0" });
-        $("#txtParametrosAno_Ibcf").dxNumberBox({ value: "0" });
-        $("#txtParametrosAno_Sena").dxNumberBox({ value: "0" });
-        $("#txtParametrosAno_Esap").dxNumberBox({ value: "0" });
-        $("#txtParametrosAno_MinEdu").dxNumberBox({ value: "0" });
-        $("#txtParametrosAno_PensionE").dxNumberBox({ value: "0" });
-        $("#txtParametrosAno_SaludE").dxNumberBox({ value: "0" });
+        $("#txtParametrosAno_Año").dxNumberBox({ value: "", disabled: false });
+        $("#txtParametrosAno_Adm").dxNumberBox({ value: "0", disabled: false });
+        $("#txtParametrosAno_Con").dxNumberBox({ value: "0", disabled: false });
+        $("#txtParametrosAno_SalaMini").dxNumberBox({ value: 0, disabled: false });
+        $("#txtParametrosAno_AuxTransporte").dxNumberBox({ value: 0, disabled: false });
+        $("#txtParametrosAno_ValorUVT").dxNumberBox({ value: "0", disabled: false });
+        $("#txtParametrosAno_Pension").dxNumberBox({ value: "0", disabled: false });
+        $("#txtParametrosAno_Salud").dxNumberBox({ value: "0", disabled: false });
+        $("#txtParametrosAno_Ccf").dxNumberBox({ value: "0", disabled: false });
+        $("#txtParametrosAno_Ibcf").dxNumberBox({ value: "0", disabled: false });
+        $("#txtParametrosAno_Sena").dxNumberBox({ value: "0", disabled: false });
+        $("#txtParametrosAno_Esap").dxNumberBox({ value: "0", disabled: false });
+        $("#txtParametrosAno_MinEdu").dxNumberBox({ value: "0", disabled: false });
+        $("#txtParametrosAno_PensionE").dxNumberBox({ value: "0", disabled: false });
+        $("#txtParametrosAno_SaludE").dxNumberBox({ value: "0", disabled: false });
 
+        $("#BtnCargarParametrosAno").dxButton({
+            disabled: false//Se agrega este proceso para validar si el usuario le dio ver o editar
+        });
+
+        $("#BtnGuardarParametrosAno").dxButton({
+            visible: true//Se agrega este proceso para validar si el usuario le dio ver o editar
+        });
 
         Proceso == "Nuevo";
         $('.validation-summary-errors').remove();
