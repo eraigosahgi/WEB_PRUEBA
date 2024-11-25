@@ -6767,16 +6767,16 @@ Public Class Ctrl_Documentos
 	''' <param name="PDocumento">documento</param>
 	''' <returns></returns>
 	''' <remarks></remarks>
-	Public Function GetListaChequeo(ByVal PTransaccion As String, ByVal PDocumento As Long) As DataTable
+	Public Function GetListaChequeo(ByVal PTransaccion As String, ByVal PDocumento As Long, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing) As DataTable
 		Dim Strsql As String
-		Dim Cmd As Cl_EjecutarSQL = New Cl_EjecutarSQL()
+		Dim Cmd As Cl_EjecutarSQL = New Cl_EjecutarSQL(obj_variables_globales)
 		Try
 			Strsql = "select * from TblDetalleListaChequeo" & vbCrLf
-			Strsql += "Where IntEmpresa = " & Cl_VariablesGlobales.EmpresaActual & vbCrLf
+			Strsql += "Where IntEmpresa = " & obj_variables_globales.EmpresaActual & vbCrLf
 			Strsql += "And inttransaccion = '" & PTransaccion & "'" & vbCrLf
 			Strsql += "And intdocumento = " & PDocumento & vbCrLf
 
-			Return Cmd.SelectSqlDataSet(Strsql, "TB1").Tables("TB1")
+			Return Cmd.SelectSqlDataSet(Strsql, "TB1", True, obj_variables_globales).Tables("TB1")
 		Catch ex As Exception
 			Return New DataTable
 		End Try
@@ -6791,18 +6791,18 @@ Public Class Ctrl_Documentos
 	''' <param name="DTransaccion">transacción Destino</param>
 	''' <param name="DDocumento">documento Destino</param>
 	''' <remarks></remarks>
-	Public Sub ActualizaListaChequeo(ByVal OTransaccion As String, ByVal ODocumento As Long, ByVal DTransaccion As String, ByVal DDocumento As Long)
+	Public Sub ActualizaListaChequeo(ByVal OTransaccion As String, ByVal ODocumento As Long, ByVal DTransaccion As String, ByVal DDocumento As Long, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing)
 		Dim Strsql As String
 
 		Try
 			Strsql = "Update TblDetalleListaChequeo" & vbCrLf
 			Strsql += "Set inttransaccion = '" & DTransaccion & "'" & vbCrLf
 			Strsql += ",intdocumento = " & DDocumento & vbCrLf
-			Strsql += "Where IntEmpresa = " & Cl_VariablesGlobales.EmpresaActual & vbCrLf
+			Strsql += "Where IntEmpresa = " & obj_variables_globales.EmpresaActual & vbCrLf
 			Strsql += "And inttransaccion = '" & OTransaccion & "'" & vbCrLf
 			Strsql += "And intdocumento = " & ODocumento & vbCrLf
 
-			Cl_Funciones.EjecutaInstruccion(Strsql, 1)
+			Cl_Funciones.EjecutaInstruccion(Strsql, 1, obj_variables_globales)
 		Catch ex As Exception
 			Throw ex
 		End Try

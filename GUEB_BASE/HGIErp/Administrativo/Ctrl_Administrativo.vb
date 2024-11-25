@@ -235,7 +235,7 @@ Public Class Ctrl_Administrativo
 
 	Public Shared Function Cargar_DocumentoF8(Transaccion_doc_nuevo As String, Documento_nuevo As String, Transaccion_doc_cargar As String, Documento_cargar As Long, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing) As String
 		Dim Mensaje As String = String.Empty
-		Dim formulario = New FrmDocumentos(Transaccion_doc_nuevo, Documento_nuevo)
+		Dim formulario = New FrmDocumentos(Transaccion_doc_nuevo, Documento_nuevo, obj_variables_globales)
 		formulario.CargarDocumentoHappgi(Transaccion_doc_nuevo, Documento_nuevo, Transaccion_doc_cargar, Documento_cargar, Mensaje, obj_variables_globales)
 		Return Mensaje
 	End Function

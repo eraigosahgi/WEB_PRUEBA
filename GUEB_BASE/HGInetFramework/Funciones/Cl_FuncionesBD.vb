@@ -9450,7 +9450,7 @@ Public Class Cl_FuncionesBD
 
 
 
-	Public Function EliminaDocumento(ByVal PTransaccion As String, ByVal PDocumento As Long, ByVal PbolMensaje As Boolean) As Boolean
+	Public Function EliminaDocumento(ByVal PTransaccion As String, ByVal PDocumento As Long, ByVal PbolMensaje As Boolean, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing) As Boolean
 		Dim Strsql As String
 		Dim BComprobante As String
 		Try
@@ -9461,14 +9461,14 @@ Public Class Cl_FuncionesBD
 					Exit Function
 				End If
 			End If
-			If GetPeriodoAbierto(Cl_VariablesGlobales.AgnoActual, Cl_VariablesGlobales.PeriodoActual, False, True) = False Then
+			If GetPeriodoAbierto(obj_variables_globales.AgnoActual, obj_variables_globales.PeriodoActual, False, True) = False Then
 				Exit Function
 			End If
 
-			If Cl_FuncionesBD.ValidaDocumentoPeriodo(PTransaccion, PDocumento, PbolMensaje) = False Then
+			If Cl_FuncionesBD.ValidaDocumentoPeriodo(PTransaccion, PDocumento, PbolMensaje, obj_variables_globales) = False Then
 				Return False
 			End If
-			If ValidaModificarDocumento(PTransaccion, PDocumento) = False Then
+			If ValidaModificarDocumento(PTransaccion, PDocumento, obj_variables_globales) = False Then
 				Return False
 			End If
 
@@ -9486,7 +9486,7 @@ Public Class Cl_FuncionesBD
 
 			EliminaDocumento = False
 			Strsql = "delete  from TblDocumentos"
-			Strsql = Strsql & " where IntEmpresa = " & Cl_VariablesGlobales.EmpresaActual
+			Strsql = Strsql & " where IntEmpresa = " & obj_variables_globales.EmpresaActual
 			Strsql = Strsql & " And inttransaccion = '" & PTransaccion & "'"
 			Strsql = Strsql & " And intdocumento = " & PDocumento
 
@@ -9494,38 +9494,38 @@ Public Class Cl_FuncionesBD
 			If PbolMensaje = False Then
 				intMensaje = 0
 			End If
-			If Cl_Funciones.EjecutaInstruccion(Strsql, intMensaje) = "OK" Then
+			If Cl_Funciones.EjecutaInstruccion(Strsql, intMensaje, obj_variables_globales) = "OK" Then
 				EliminaDocumento = True
-				If Cl_VariablesGlobales.InterfazEnlinea Then
-					BComprobante = Cl_FuncionesBD.GetTransaccionCampoString(PTransaccion, "StrComprobante")
+				If obj_variables_globales.InterfazEnlinea Then
+					BComprobante = Cl_FuncionesBD.GetTransaccionCampoString(PTransaccion, "StrComprobante", obj_variables_globales)
 					If BComprobante <> "0" And BComprobante <> "" Then
-						EliminaDocumentoCon(BComprobante, PDocumento, False, True)
-						Call EliminaDocumentoConAuxiliar(BComprobante, PDocumento)
+						EliminaDocumentoCon(BComprobante, PDocumento, False, True, obj_variables_globales)
+						Call EliminaDocumentoConAuxiliar(BComprobante, PDocumento, obj_variables_globales)
 					End If
 
 				End If
 
 				' se valida si la transaccion reversa cartera o es punto de venta para  eliminar el documento de pago.
-				If GetTransaccionCampoByte(PTransaccion, "IntRevCartera") Or GetTransaccionCampoByte(PTransaccion, "IntPuntoVenta ") Then
-					Call EliminaPago(PTransaccion, PDocumento)
+				If GetTransaccionCampoByte(PTransaccion, "IntRevCartera", obj_variables_globales) Or GetTransaccionCampoByte(PTransaccion, "IntPuntoVenta", obj_variables_globales) Then
+					Call EliminaPago(PTransaccion, PDocumento, obj_variables_globales)
 				End If
 
-				Call EliminaEnsamble(PTransaccion, PDocumento)
-				Call EliminaDocumentoauxiliar(PTransaccion, PDocumento)
+				Call EliminaEnsamble(PTransaccion, PDocumento, obj_variables_globales)
+				Call EliminaDocumentoauxiliar(PTransaccion, PDocumento, obj_variables_globales)
 
 				'elimina los documentos de pago asociados al documento si es pos
-				If GetTransaccionCampoInteger(PTransaccion, "IntPuntoVenta") = 1 Then
+				If GetTransaccionCampoInteger(PTransaccion, "IntPuntoVenta", obj_variables_globales) = 1 Then
 					'documento cruce de anticipo
-					EliminaDocumentoPago(GetTransaccionCampoString(PTransaccion, "IntTipoReciboPago"), PDocumento, False, 0, 0)
+					EliminaDocumentoPago(GetTransaccionCampoString(PTransaccion, "IntTipoReciboPago", obj_variables_globales), PDocumento, False, 0, 0, obj_variables_globales)
 
 				End If
 
 				If GetTransaccionCampoInteger(PTransaccion, "IntManejaAnexos") = 1 Then
 					Strsql = "Delete from TblDocumentosAnexos"
-					Strsql = Strsql & " where IntEmpresa = " & Cl_VariablesGlobales.EmpresaActual
+					Strsql = Strsql & " where IntEmpresa = " & obj_variables_globales.EmpresaActual
 					Strsql = Strsql & " And inttransaccion = '" & PTransaccion & "'"
 					Strsql = Strsql & " And intdocumento = " & PDocumento
-					Cl_Funciones.EjecutaInstruccion(Strsql, 1)
+					Cl_Funciones.EjecutaInstruccion(Strsql, 1, obj_variables_globales)
 
 				End If
 			End If
@@ -9589,15 +9589,15 @@ Public Class Cl_FuncionesBD
 	''' <param name="PbolMensaje">Muestra mensaje de eliminación del documento</param>
 	''' <returns></returns>
 	''' <remarks></remarks>
-	Public Function EliminaDocumentoPago(ByVal PTransaccion As String, ByVal PDocumento As Long, ByVal PbolMensaje As Boolean, ByVal PTransaccionAux As String, ByVal PDocumentoPosfechado As Long) As Boolean
+	Public Function EliminaDocumentoPago(ByVal PTransaccion As String, ByVal PDocumento As Long, ByVal PbolMensaje As Boolean, ByVal PTransaccionAux As String, ByVal PDocumentoPosfechado As Long, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing) As Boolean
 		Dim Strsql As String
 		Dim BComprobante As String
 		Dim procesar As Boolean = False
 
 		If PbolMensaje Then
-			If Cl_FuncionesForms.MensajeInterrogacion("Esta seguro de eliminar El Documento", False) = DialogResult.Yes Then
-				procesar = True
-			End If
+			'If Cl_FuncionesForms.MensajeInterrogacion("Esta seguro de eliminar El Documento", False) = DialogResult.Yes Then
+			'	procesar = True
+			'End If
 		Else
 			procesar = True
 		End If
@@ -9606,48 +9606,48 @@ Public Class Cl_FuncionesBD
 			Return False
 		End If
 		If procesar Then
-			If GetPeriodoAbierto(Cl_VariablesGlobales.AgnoActual, Cl_VariablesGlobales.PeriodoActual, False, PbolMensaje) = False Then
+			If GetPeriodoAbierto(obj_variables_globales.AgnoActual, obj_variables_globales.PeriodoActual, False, PbolMensaje, obj_variables_globales) = False Then
 				Exit Function
 			End If
 
-			If Cl_FuncionesBD.ValidaDocPagoPeriodo(Forma, PTransaccion, PDocumento, PbolMensaje) = False Then
+			If Cl_FuncionesBD.ValidaDocPagoPeriodo(Forma, PTransaccion, PDocumento, PbolMensaje, obj_variables_globales) = False Then
 				Return False
 			End If
 			EliminaDocumentoPago = False
 			Strsql = "Delete From TblDocPagos" & vbCrLf
-			Strsql += "Where IntEmpresa = " & Cl_VariablesGlobales.EmpresaActual & vbCrLf
+			Strsql += "Where IntEmpresa = " & obj_variables_globales.EmpresaActual & vbCrLf
 			Strsql += "And IntTipoRecibo = '" & PTransaccion & "'" & vbCrLf
 			Strsql += "And IntRecibo =" & PDocumento & vbCrLf
-			If Cl_Funciones.EjecutaInstruccion(Strsql, 1) = "OK" Then
+			If Cl_Funciones.EjecutaInstruccion(Strsql, 1, obj_variables_globales) = "OK" Then
 				EliminaDocumentoPago = True
-				If Cl_VariablesGlobales.InterfazEnlinea Then
-					BComprobante = Cl_FuncionesBD.GetTransaccionCampoString(PTransaccion, "StrComprobante")
-					EliminaDocumentoCon(BComprobante, PDocumento, False, True)
+				If obj_variables_globales.InterfazEnlinea Then
+					BComprobante = Cl_FuncionesBD.GetTransaccionCampoString(PTransaccion, "StrComprobante", obj_variables_globales)
+					EliminaDocumentoCon(BComprobante, PDocumento, False, True, obj_variables_globales)
 
 				End If
 				Strsql = "Update TblDocPagos " & vbCrLf
 				Strsql += "Set IntEstado= 0  " & vbCrLf
-				Strsql += "Where IntEmpresa = " & Cl_VariablesGlobales.EmpresaActual & vbCrLf
+				Strsql += "Where IntEmpresa = " & obj_variables_globales.EmpresaActual & vbCrLf
 				Strsql += "And IntTipoRecibo = '" & PTransaccionAux & "'" & vbCrLf
 				Strsql += "And IntRecibo = " & PDocumentoPosfechado & vbCrLf
-				Cl_Funciones.EjecutaInstruccion(Strsql, 1)
+				Cl_Funciones.EjecutaInstruccion(Strsql, 1, obj_variables_globales)
 
 
 				Strsql = "Update TblDocPagos " & vbCrLf
 				Strsql += "Set IntEstado= 0  " & vbCrLf
-				Strsql += "Where IntEmpresa = " & Cl_VariablesGlobales.EmpresaActual & vbCrLf
+				Strsql += "Where IntEmpresa = " & obj_variables_globales.EmpresaActual & vbCrLf
 				Strsql += "And IntTipoRecibo = '" & PTransaccionAux & "'" & vbCrLf
 				Strsql += "And IntRecibo = " & PDocumentoPosfechado & vbCrLf
-				Cl_Funciones.EjecutaInstruccion(Strsql, 1)
+				Cl_Funciones.EjecutaInstruccion(Strsql, 1, obj_variables_globales)
 
 				Strsql = "update TblEncabezadoPagosE" & vbCrLf
 				Strsql += "Set StrTransDocPago = '0'" & vbCrLf
 				Strsql += ",IntDocPago = 0" & vbCrLf
 				Strsql += ",IntEstado = 0" & vbCrLf
-				Strsql += "Where IntEmpresa = " & Cl_VariablesGlobales.EmpresaActual & vbCrLf
+				Strsql += "Where IntEmpresa = " & obj_variables_globales.EmpresaActual & vbCrLf
 				Strsql += "And StrTransDocPago = '" & PTransaccion & "'" & vbCrLf
 				Strsql += "And IntDocPago  = " & PDocumento & vbCrLf
-				Cl_Funciones.EjecutaInstruccion(Strsql, 1)
+				Cl_Funciones.EjecutaInstruccion(Strsql, 1, obj_variables_globales)
 
 			End If
 		End If
@@ -29366,11 +29366,11 @@ Public Class Cl_FuncionesBD
 	''' <param name="Bd">indica el motor de  base de datos  0- modelonet 1-bd sql, 2-odbc dat, 3- wap,  4- master </param>
 	''' <param name="PBolMensaje">indica si muestra el mensaje</param>
 	''' <returns></returns>
-	Public Shared Function EjecutaInstruccionRetorna1(ByVal PStrsql As String, ByVal Bd As Byte, ByRef PBolMensaje As Boolean) As Double
-		Dim Cmd As New Cl_EjecutarSQL(Bd)
+	Public Shared Function EjecutaInstruccionRetorna1(ByVal PStrsql As String, ByVal Bd As Byte, ByRef PBolMensaje As Boolean, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing) As Double
+		Dim Cmd As New Cl_EjecutarSQL(obj_variables_globales)
 
 		Try
-			Return CDbl(Cmd.SelectSqlString(PStrsql, PBolMensaje))
+			Return CDbl(Cmd.SelectSqlString(PStrsql, PBolMensaje, obj_variables_globales))
 
 		Catch ex As Exception
 			Return 0

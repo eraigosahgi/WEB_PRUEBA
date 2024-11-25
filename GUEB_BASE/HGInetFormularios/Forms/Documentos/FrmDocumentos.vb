@@ -1239,13 +1239,13 @@ Public Class FrmDocumentos
 		TxtTransRef.Text = "0"
 		TblConceptoDocAdicional.TxtClave.Text = "0"
 		TblFDePagoDian.TxtClave.Text = "0"
-		CargarDocumento()
+		CargarDocumento(False, obj_variables_globales)
 
 		Mensaje = obj_variables_globales.MensajeHappgi
 
 	End Sub
 
-	Public Sub CargarDocumento(Optional ByVal ConvertirFe As Boolean = False)
+	Public Sub CargarDocumento(Optional ByVal ConvertirFe As Boolean = False, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing)
 		Dim Strsql As String
 		Dim BTransaccion As String
 		Dim BDocumento As Long
@@ -1294,7 +1294,7 @@ Public Class FrmDocumentos
 			If Cl_VariablesGlobales.IdAplicativo < 23 And ConvertirFe = False Then
 				BTransaccion = TblTransaccion.TxtClave.Text
 				BDocumento = TxtDocumento.Text
-				Cl_Funciones.PararBarraProgreso()
+				'Cl_Funciones.PararBarraProgreso()
 				Cl_FuncionesForms.CargarDocumento(BTransaccion, BDocumento, 1, "CARGAR DOCUMENTO")
 			Else
 				BTransaccion = TransaccionG.IntIdTransaccion
@@ -1303,14 +1303,14 @@ Public Class FrmDocumentos
 
 			If BTransaccion <> "" Then
 				'se valida si el documento existe
-				Cl_Funciones.IniciarBarrarProgreso("[I] Copiando Documento", True, False)
-				If Cl_FuncionesBD.ValidaDocumentoExista(TblTransaccion.TxtClave.Text, TxtDocumento.Text) = 0 Then
+				'Cl_Funciones.IniciarBarrarProgreso("[I] Copiando Documento", True, False)
+				If Cl_FuncionesBD.ValidaDocumentoExista(TblTransaccion.TxtClave.Text, TxtDocumento.Text, obj_variables_globales) = 0 Then
 					CtrlForma.ProcesoConvertirFE = ConvertirFe
-					Cl_Funciones.IniciarBarrarProgreso("[II] Copiando Documento", True, False)
-					If CreaDoc(BTransaccion, BDocumento, False) Then
+					'Cl_Funciones.IniciarBarrarProgreso("[II] Copiando Documento", True, False)
+					If CreaDoc(BTransaccion, BDocumento, False, obj_variables_globales) Then
 					End If
 				Else
-					Cl_Funciones.PararBarraProgreso()
+					'Cl_Funciones.PararBarraProgreso()
 					If ConvertirFe = False Then
 						Cl_FuncionesForms.MensajeAdvierte("Documento ya Existe")
 					Else
@@ -1320,31 +1320,31 @@ Public Class FrmDocumentos
 					End If
 				End If
 
-				Cl_Funciones.IniciarBarrarProgreso("[III] Copiando Documento", True, False)
+				'Cl_Funciones.IniciarBarrarProgreso("[III] Copiando Documento", True, False)
 				'se realiza consulta para validar si en el detalle del documento existen productos inactivos
 				Strsql = "Select Count(*) " & vbCrLf
 				Strsql += "From TblDetalleDocumentos" & vbCrLf
 				Strsql += "Inner Join Tblproductos On TblDetalleDocumentos.strproducto = tblProductos.StrIdProducto" & vbCrLf
-				Strsql += "WHERE IntEmpresa = " & Cl_VariablesGlobales.EmpresaActual & vbCrLf
+				Strsql += "WHERE IntEmpresa = " & obj_variables_globales.EmpresaActual & vbCrLf
 				Strsql += "And IntTransaccion = '" & BTransaccion & "'" & vbCrLf
 				Strsql += "AND IntDocumento = " & BDocumento & vbCrLf
 				Strsql += "AND TblProductos.IntVigente = 0 " & vbCrLf
-				Registros = Cl_FuncionesBD.EjecutaInstruccionRetorna1(Strsql, 1, True)
+				Registros = Cl_FuncionesBD.EjecutaInstruccionRetorna1(Strsql, 1, True, obj_variables_globales)
 				'si hay productos inactivos se muestra el mensaje indicando que el documento no sera igual.
 				If Registros > 0 Then
-					Cl_Funciones.PararBarraProgreso()
+					'Cl_Funciones.PararBarraProgreso()
 					Cl_FuncionesForms.MensajeInforma("No es posible cargar todos los productos ya que algunos se encuentran inactivos, por lo que los totales del documento no serán iguales.")
 
 				End If
 
-				Cl_Funciones.IniciarBarrarProgreso("[IV] Copiando Documento", True, False)
+				'Cl_Funciones.IniciarBarrarProgreso("[IV] Copiando Documento", True, False)
 				Strsql = "Select IntEmpresa" & vbCrLf
 				Strsql += ",'" & TblTransaccion.TxtClave.Text & "'" & vbCrLf
 				Strsql += "," & CLng(TxtDocumento.Text) & vbCrLf
 				Strsql += ",StrProducto,StrLote,StrTalla,StrColor,StrUbicacion,IntBodega,StrSerie,StrSerie1,StrSerie2,StrSerie3,IntCantidadDoc,IntCantidad,TblDetalleDocumentos.StrUnidad,IntFactor,IntValorUnitario,IntValorTotal,IntPorDescuento, IntDocRefD, DatFecha1,Datfecha2,StrSucursal,StrCCosto,StrSubCCosto,TblDetalleDocumentos.StrDescripcion1 as DetalleDoc,StrTercero,StrVinculado,StrVendedor,IntTipo,IntGratis,IntVlrBaseImpto, IntReteFte, IntRegistroTransporte" & vbCrLf
 				Strsql += "From TblDetalleDocumentos" & vbCrLf
 				Strsql += "Inner Join Tblproductos on TblDetalleDocumentos.strproducto = tblProductos.StrIdProducto" & vbCrLf
-				Strsql += "WHERE IntEmpresa = " & Cl_VariablesGlobales.EmpresaActual & vbCrLf
+				Strsql += "WHERE IntEmpresa = " & obj_variables_globales.EmpresaActual & vbCrLf
 				Strsql += "And IntTransaccion = '" & BTransaccion & "'" & vbCrLf
 				Strsql += "AND IntDocumento = " & BDocumento & vbCrLf
 				Strsql += "AND TblProductos.IntVigente = 1 " & vbCrLf
@@ -1354,12 +1354,12 @@ Public Class FrmDocumentos
 
 				Dim Cmd As Cl_EjecutarSQL
 				Dim Lector As DataTable
-				Cmd = New Cl_EjecutarSQL(1)
+				Cmd = New Cl_EjecutarSQL(obj_variables_globales)
 				Lector = New DataTable
-				Lector = Cmd.SelectSqlDataSet(Strsql, "TB1").Tables("TB1")
+				Lector = Cmd.SelectSqlDataSet(Strsql, "TB1", True, obj_variables_globales).Tables("TB1")
 				Dim J As Integer
 				If Lector.Rows.Count = 0 Then
-					Cl_Funciones.PararBarraProgreso()
+					'Cl_Funciones.PararBarraProgreso()
 					Cl_FuncionesForms.MensajeSatisfactorio("El documento no tiene detalle")
 				End If
 				For J = 0 To Lector.Rows.Count - 1
@@ -1374,7 +1374,7 @@ Public Class FrmDocumentos
 						StrBodega = Lector.Rows(J)("IntBodega")
 						IntFactor = Lector.Rows(J)("IntFactor")
 						If TransaccionG.IntIncrementaSerie Then
-							PrStrSerie = Cl_FuncionesBD.GetDocumentoRegistros(TblTransaccion.TxtClave.Text, CLng(TxtDocumento.Text)) + 1
+							PrStrSerie = Cl_FuncionesBD.GetDocumentoRegistros(TblTransaccion.TxtClave.Text, CLng(TxtDocumento.Text), "*", obj_variables_globales) + 1
 						Else
 							PrStrSerie = Lector.Rows(J)("StrSerie")
 						End If
@@ -1389,8 +1389,8 @@ Public Class FrmDocumentos
 						PrIntvalorU = Lector.Rows(J)("IntValorUnitario")
 						PrPorDescuento = Lector.Rows(J)("IntPorDescuento")
 						StrDocRef = Lector.Rows(J)("IntDocRefD")
-						PDatFecha1 = If(IsDate(Lector.Rows(J)("DatFecha1")), Lector.Rows(J)("DatFecha1"), Cl_VariablesGlobales.FechaNula)
-						PDatFecha2 = If(IsDate(Lector.Rows(J)("DatFecha2")), Lector.Rows(J)("DatFecha2"), Cl_VariablesGlobales.FechaNula)
+						PDatFecha1 = If(IsDate(Lector.Rows(J)("DatFecha1")), Lector.Rows(J)("DatFecha1"), obj_variables_globales.FechaNula)
+						PDatFecha2 = If(IsDate(Lector.Rows(J)("DatFecha2")), Lector.Rows(J)("DatFecha2"), obj_variables_globales.FechaNula)
 						PstrSucursalDet = Lector.Rows(J)("StrSucursal")
 						PstrCCostoDet = Lector.Rows(J)("StrCCosto")
 						PstrSubCCostoDet = Lector.Rows(J)("StrSubCCosto")
@@ -1417,17 +1417,17 @@ Public Class FrmDocumentos
 						'se valida si la transaccion es salida o traslado
 						If TransaccionG.IntTipoTransaccion = 20 Or TransaccionG.IntTipoTransaccion = 4 Then
 							ControlExistencias = TransaccionG.IntControlExistencias
-							If Cl_FuncionesBD.GetProductoCampoByte(StrProducto, "IntKardex") = 0 Then
+							If Cl_FuncionesBD.GetProductoCampoByte(StrProducto, "IntKardex", obj_variables_globales) = 0 Then
 								ControlExistencias = 0
 							End If
 						End If
 						'se controla si tiene bloqueo en el inventario
 						If ControlExistencias = 2 And ConvertirFe = False Then
-							Cl_Funciones.IniciarBarrarProgreso("[VI] Copiando Documento", True, False)
+							'Cl_Funciones.IniciarBarrarProgreso("[VI] Copiando Documento", True, False)
 							'se valida el saldo de inventario para el producto
-							PintSaldo = Cl_FuncionesBD.GetInventarioSaldo(StrProducto, StrLote, StrTalla, StrColor, StrBodega, "0", True, True, True, True)
+							PintSaldo = Cl_FuncionesBD.GetInventarioSaldo(StrProducto, StrLote, StrTalla, StrColor, StrBodega, "0", True, True, True, True, obj_variables_globales)
 							'se valida si el producto na maneja kardex
-							If Cl_FuncionesBD.GetProductoCampoByte(StrProducto, "IntKardex") = 0 Then
+							If Cl_FuncionesBD.GetProductoCampoByte(StrProducto, "IntKardex", obj_variables_globales) = 0 Then
 								PintSaldo = PrIntCantidad
 							End If
 							If PintSaldo < PrIntCantidad Then
@@ -1435,17 +1435,17 @@ Public Class FrmDocumentos
 								a = a & "Producto " & StrProducto & vbCrLf
 								a = a & "Saldo    " & PintSaldo & vbCrLf
 								a = a & "Cantidad a insertar  " & PrIntCantidad & vbCrLf
-								Cl_Funciones.PararBarraProgreso()
+								'Cl_Funciones.PararBarraProgreso()
 								Cl_FuncionesForms.MensajeCritico(a)
 								PbolInserta = False
 								IniciarBarraCarga = True
 							Else
 								If TransaccionG.IntControlFechaLote = 1 And StrLote <> "0" Then
-									If Cl_FuncionesBD.GetLoteCampoFecha(StrLote, StrProducto, "DatVencimiento") < DocumentoG.DatFecha Then
+									If Cl_FuncionesBD.GetLoteCampoFecha(StrLote, StrProducto, "DatVencimiento", obj_variables_globales) < DocumentoG.DatFecha Then
 										a = "Lote Vencido para :" & vbCrLf
 										a = a & "Producto " & StrProducto & vbCrLf
 										a = a & "Lote    " & StrLote & vbCrLf
-										Cl_Funciones.PararBarraProgreso()
+										'Cl_Funciones.PararBarraProgreso()
 										Cl_FuncionesForms.MensajeCritico(a)
 										PbolInserta = False
 										IniciarBarraCarga = True
@@ -1460,23 +1460,23 @@ Public Class FrmDocumentos
 							Dim Respuesta As Byte
 							Dim Pmensaje As String = ""
 
-							Respuesta = Cl_FuncionesDoc.ValidaCantidad(TransaccionG.IntIdTransaccion, TransaccionG.IntMensajeMAx, TransaccionG.IntMensajeMin, TransaccionG.IntTipoTransaccion, TransaccionG.IntControlExistencias, TransaccionG.IntManEnsamble, StrProducto, StrUnidad, StrLote, StrTalla, StrColor, StrBodega, Respuesta, Pmensaje, PrIntCantidad, TransaccionG.IntCantidadMinima, "0")
+							Respuesta = Cl_FuncionesDoc.ValidaCantidad(TransaccionG.IntIdTransaccion, TransaccionG.IntMensajeMAx, TransaccionG.IntMensajeMin, TransaccionG.IntTipoTransaccion, TransaccionG.IntControlExistencias, TransaccionG.IntManEnsamble, StrProducto, StrUnidad, StrLote, StrTalla, StrColor, StrBodega, Respuesta, Pmensaje, PrIntCantidad, TransaccionG.IntCantidadMinima, "0", obj_variables_globales)
 							If Respuesta <> 0 Then
-								Cl_Funciones.PararBarraProgreso()
+								'Cl_Funciones.PararBarraProgreso()
 								Cl_FuncionesForms.MensajeCritico(Pmensaje)
 								PbolInserta = False
 								IniciarBarraCarga = True
 							End If
 						End If
 
-						If J = 0 Or IniciarBarraCarga = True Then
-							Cl_Funciones.IniciarBarrarProgreso("[VII] Copiando Documento", True, False)
-							IniciarBarraCarga = False
-						End If
+						'If J = 0 Or IniciarBarraCarga = True Then
+						'	Cl_Funciones.IniciarBarrarProgreso("[VII] Copiando Documento", True, False)
+						'	IniciarBarraCarga = False
+						'End If
 
 						'se valida si se guarda la linea
 						If PbolInserta Then
-							Cl_FuncionesDoc.CreaDetalleDocumentos(TblTransaccion.TxtClave.Text, TxtDocumento.Text, StrProducto, StrUnidad, StrLote, StrTalla, StrColor, StrDocRef, PrStrTercero, PrIntCantidad, IntCantidadInv, PrIntvalorU, PrStrSerie, PrStrSerie1, PrStrSerie2, PrStrSerie3, IntFactor, PDatFecha1, PDatFecha2, StrBodega, False, 0, PrPorDescuento, Vinculado, StrVendedor, PstrSucursalDet, PstrCCostoDet, PstrSubCCostoDet, 0, 0, StrDescripcion1, False, 1, Msg, False, Productogratis, ValorBaseImp, ValorReteFuente, StrUbicacion, ConvertirFe)
+							Cl_FuncionesDoc.CreaDetalleDocumentos(TblTransaccion.TxtClave.Text, TxtDocumento.Text, StrProducto, StrUnidad, StrLote, StrTalla, StrColor, StrDocRef, PrStrTercero, PrIntCantidad, IntCantidadInv, PrIntvalorU, PrStrSerie, PrStrSerie1, PrStrSerie2, PrStrSerie3, IntFactor, PDatFecha1, PDatFecha2, StrBodega, False, 0, PrPorDescuento, Vinculado, StrVendedor, PstrSucursalDet, PstrCCostoDet, PstrSubCCostoDet, 0, 0, StrDescripcion1, False, 1, Msg, False, Productogratis, ValorBaseImp, ValorReteFuente, StrUbicacion, ConvertirFe, 1, Nothing, False, obj_variables_globales)
 						End If
 
 
@@ -1491,27 +1491,27 @@ Public Class FrmDocumentos
 
 
 				'Actualiza la lista de chaqueo asociada al documento
-				Dim dt As DataTable = CtrlForma.GetListaChequeo(BTransaccion, BDocumento)
+				Dim dt As DataTable = CtrlForma.GetListaChequeo(BTransaccion, BDocumento, obj_variables_globales)
 				If dt.Rows.Count > 0 Then
-					CtrlForma.ActualizaListaChequeo(BTransaccion, BDocumento, TblTransaccion.TxtClave.Text, CLng(TxtDocumento.Text))
-					Cl_Funciones.PararBarraProgreso()
+					CtrlForma.ActualizaListaChequeo(BTransaccion, BDocumento, TblTransaccion.TxtClave.Text, CLng(TxtDocumento.Text), obj_variables_globales)
+					'Cl_Funciones.PararBarraProgreso()
 					Cl_FuncionesForms.MensajeInforma("Lista de chequeo actualizada")
 				End If
 
 				'Actualiza el caso relacionado al Documento
-				Dim dtCaso As DataTable = Cl_FuncionesBD.GetCasoDocumentos(BTransaccion, BDocumento)
+				Dim dtCaso As DataTable = Cl_FuncionesBD.GetCasoDocumentos(BTransaccion, BDocumento, obj_variables_globales)
 				If dtCaso.Rows.Count > 0 Then
-					Cl_Funciones.PararBarraProgreso()
-					If MsgBox("El documento tiene un caso asociado, Desea actualiza el caso?", vbYesNo) = vbYes Then
-						CtrlForma.ActualizaTransDocCaso(dtCaso.Rows(0)("IntIdEvento"), TblTransaccion.TxtClave.Text, CLng(TxtDocumento.Text))
-						Cl_FuncionesForms.MensajeInforma("Caso actualizada")
-					End If
+					'Cl_Funciones.PararBarraProgreso()
+					'If MsgBox("El documento tiene un caso asociado, Desea actualiza el caso?", vbYesNo) = vbYes Then
+					'	CtrlForma.ActualizaTransDocCaso(dtCaso.Rows(0)("IntIdEvento"), TblTransaccion.TxtClave.Text, CLng(TxtDocumento.Text))
+					'	Cl_FuncionesForms.MensajeInforma("Caso actualizada")
+					'End If
 				End If
 
 				'Se borra los detalles y el documento original POS
 				If ConvertirFe = True Then
-					Cl_Funciones.IniciarBarrarProgreso("[VIII] Copiando Documento", True, False)
-					FuncionesBd.EliminaDocumento(BTransaccion, BDocumento, False)
+					'Cl_Funciones.IniciarBarrarProgreso("[VIII] Copiando Documento", True, False)
+					FuncionesBd.EliminaDocumento(BTransaccion, BDocumento, False,)
 
 					DocumentoG = New TblDocumentos
 					Dim Doc As DataTable = Cl_FuncionesBD.GetTabla("TblDocumentos", TblTransaccion.TxtClave.Text, TxtDocumento.Text)
