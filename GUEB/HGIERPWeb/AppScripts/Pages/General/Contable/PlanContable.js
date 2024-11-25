@@ -54,6 +54,7 @@ app.controller('PlanContableConsultaController', function PlanContableConsultaCo
         //Obtengo el Modo contable para nombrar la pagina
         if (PlanContable[0].Modo == 0) {
             $('#lbltituloPagina').text("Plan Contable PCGA");
+            modo_contable = 0;
         } else {
             $('#lbltituloPagina').text("Plan Contable NIIF");
             modo_contable = 1;

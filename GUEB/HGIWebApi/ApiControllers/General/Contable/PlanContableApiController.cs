@@ -824,7 +824,12 @@ namespace HGIWebApi.ApiControllers.General.Contable
 
 				Ctrl_PlanContable _plancontable = new Ctrl_PlanContable(auth);
 
-				PlanContable datos = _plancontable.Consultar(IdCuenta, modo_contable);
+				PlanContable datos = _plancontable.ConsultarCuentaEliminar(IdCuenta, modo_contable);
+
+                if (datos.CuentaMovimiento == false)
+                {
+                    throw new ApplicationException("No se puede eliminar la cuenta, ya que es de un nivel superior.");
+                }
 
 				_plancontable.Eliminar(datos);
 
