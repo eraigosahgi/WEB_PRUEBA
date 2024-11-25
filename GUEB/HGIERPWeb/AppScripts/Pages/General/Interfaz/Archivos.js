@@ -263,7 +263,7 @@ app.controller('ArchivosController', function ArchivosController($scope, $rootSc
 
 	$rootScope.Buscarerrores = function () {
 		SrvArchivos.getfile().then(function (data) {
-			LoadSwalBasic('success', 'Notificación', 'El archivo que se descargó contiene los errores de la importación. ', 'btn btn-success', 'Aceptar');
+			LoadSwalBasic('success', 'Notificación', 'El archivo que se descargó contiene el resultado de la importación. ', 'btn btn-success', 'Aceptar');
 
 			var ArchivoDescargado = datos_usuario[0].StrIdUsuario;
 
