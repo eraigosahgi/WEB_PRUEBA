@@ -516,13 +516,13 @@ Public Class Ctrl_Administrativo
 
 	End Sub
 
-	Public Sub ContabilizarHappgi(ByVal Transaccion As String, ByVal Grupo As Integer)
+	Public Sub ContabilizarHappgi(ByVal Transaccion As String, ByVal Grupo As Integer, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing)
 
 		Dim combotransaccion As HgiComboTabla = New HgiComboTabla
 		combotransaccion.TxtClave.Text = Transaccion
 		'Dim Transaccion As DataTable = Cl_FuncionesBD.GetTabla("TblTransacciones", combotransaccion.TxtClave.Text)
 
-		Cl_Contabilizacion.Contabiliza(Cl_VariablesGlobales.AgnoActual, Cl_VariablesGlobales.PeriodoActual, combotransaccion, 0, "0", Nothing, Nothing, Nothing, Nothing, 1, 0, Grupo, Now.Date, 1, 0, 0, 0, 0, Nothing)
+		Cl_Contabilizacion.Contabiliza(obj_variables_globales.AgnoActual, obj_variables_globales.PeriodoActual, combotransaccion, 0, "0", Nothing, Nothing, Nothing, Nothing, 1, 0, Grupo, Now.Date, 1, 0, 0, 0, 0, Nothing, "0", "0", "0", obj_variables_globales)
 
 	End Sub
 
