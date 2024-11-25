@@ -211,6 +211,15 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos.Herramientas
             }
             catch (Exception e)
             {
+
+                if (e.InnerException != null)
+                {
+                    if (e.InnerException.InnerException.Message.Contains("Violation of PRIMARY KEY"))
+                    {
+                        return Request.CreateResponse(HttpStatusCode.InternalServerError, "Ya existe un registro para este producto.");
+                    }
+                }
+
                 //Aqui debemos colocar el objeto con el que se va a responder
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
             }
@@ -260,6 +269,13 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos.Herramientas
             }
             catch (Exception e)
             {
+                if (e.Message != null)
+                {
+                    if (e.Message.Contains("The property 'StrProducto' is part of the object's key information and cannot be modified."))
+                    {
+                        return Request.CreateResponse(HttpStatusCode.InternalServerError, "No es posible modificar el código del producto.");
+                    }
+                }
                 //Aqui debemos colocar el objeto con el que se va a responder
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
             }
