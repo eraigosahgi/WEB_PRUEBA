@@ -155,42 +155,52 @@ app.controller('ConsultaFormatosController', function ConsultaFormatosController
             columns: [
 			{
 			    caption: "Gestión",
-			    width: "auto",
+			    width: 100,
 			    showInColumnChooser: false,
 			    cellTemplate: function (container, options) {
 
 			        //Agregar = options.data.Permiso.Ingresar;
 
-			        Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
-			        Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
+			        Editar = (Editar == true || Editar == "inline-block") ? "inline-block" : "none";
+			        Eliminar = (Eliminar == true || Eliminar == "inline-block") ? "inline-block" : "none";
 
-			        $("<div>")
-					.append(
-							$("<a style='display: inline-block; text-decoration: none;  text-decoration: none; margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-file' ></a>&nbsp;&nbsp; ").dxButton({
-							    elementAttr: { title: "Editar Diseño" },
-							    onClick: function () {
-							        $rootScope.OpenReportDesigner(options.data.IdSeguridad);
-							    }
-							}).removeClass("dx-button dx-button-normal dx-widget")
+			        $("<div style='display: flex; justify-content: space-around; flex-wrap: nowrap;'>")
+                    .append(
+                        $("<a style='scale: 1.2; text-decoration: none; margin-right:10px; display:inline-block' title='Ver' class='dx-link dx-link-edit dx-icon-info dx-ver-gestion'></a>&nbsp;&nbsp; ").dxButton({
+                            elementAttr: { title: "Ver" },
+                            onClick: function () {
+                                $("#PnlGridFormatos").hide();
+                                $("#PnlGestionFormatos").show();
+                                $rootScope.editarFormato(options.data, true);
+                            }
+                        }).removeClass("dx-button dx-button-normal dx-widget")
+                    )
+                    .append(
+                        $("<a style='scale: 1.2; text-decoration: none; margin-right:10px; display:" + Editar + " ' title='Editar' class='dx-link dx-link-edit dx-icon-file' ></a>&nbsp;&nbsp; ").dxButton({
+                            elementAttr: { title: "Editar Diseño" },
+							onClick: function () {
+							    $rootScope.OpenReportDesigner(options.data.IdSeguridad);
+							}
+						}).removeClass("dx-button dx-button-normal dx-widget")
 					)
-						.append(
-							$("<a style='display: inline-block; text-decoration: none;  text-decoration: none; margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
-							    elementAttr: { title: "Editar" },
-							    onClick: function () {
-							        $("#PnlGridFormatos").hide();
-							        $("#PnlGestionFormatos").show();
-							        $rootScope.editarFormato(options.data);
-							    }
-							}).removeClass("dx-button dx-button-normal dx-widget")
+				    .append(
+                        $("<a style='scale: 1.2; text-decoration: none; margin-right:10px; display:" + Editar + " ' title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+                            elementAttr: { title: "Editar" },
+						    onClick: function () {
+							    $("#PnlGridFormatos").hide();
+							    $("#PnlGestionFormatos").show();
+							    $rootScope.editarFormato(options.data);
+						    }
+					    }).removeClass("dx-button dx-button-normal dx-widget")
 					)
 					.append(
-							$("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
-							    elementAttr: { title: "Eliminar" },
-							    onClick: function () {
-							        //Eliminar
-							        LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ' + options.data.IntIdFormato + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarFormato, options.data.IdSeguridad);
-							    }
-							}).removeClass("dx-button dx-button-normal dx-widget")
+                        $("<a style='scale: 1.2; text-decoration: none; display:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash dx-eliminar-gestion'></a>&nbsp;&nbsp;").dxButton({
+                            elementAttr: { title: "Eliminar" },
+							onClick: function () {
+							    //Eliminar
+							    LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ' + options.data.IntIdFormato + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarFormato, options.data.IdSeguridad);
+							}
+						}).removeClass("dx-button dx-button-normal dx-widget")
 					)
 						.append($(""))
 						.appendTo(container);
@@ -692,43 +702,70 @@ app.controller('GestionFormatosController', function GestionFormatosController($
     }
 
     //Editar
-    $rootScope.editarFormato = function (data) {
+    $rootScope.editarFormato = function (data, solo_ver) {
+
+        //Se agrega este proceso para validar si el usuario le dio ver o editar
+        if (solo_ver == undefined) {
+            solo_ver = false;
+        }
 
         CodigoFormatoGlobal = data.IdSeguridad;
         //Datos_ByteFormatoWeb = data.ByteFormatoWeb;
 
         $("#txtFormato_Id").dxNumberBox({ value: data.IntIdFormato, disabled: true });
-        $("#txtFormato_Descripcion").dxTextBox({ value: data.StrNombre });
-        $("#txtFormato_TipoFormato").dxLookup({ value: (data.IntTipo != null) ? data.IntTipo.toString() : null });
-        $("#txtFormatosNet_ImprimeAnexo").dxCheckBox({ value: data.BitImprimeCartera });
+        $("#txtFormato_Descripcion").dxTextBox({ value: data.StrNombre, disabled: solo_ver });
+        $("#txtFormato_TipoFormato").dxLookup({ value: (data.IntTipo != null) ? data.IntTipo.toString() : null, disabled: solo_ver });
+        $("#txtFormatosNet_ImprimeAnexo").dxCheckBox({ value: data.BitImprimeCartera, disabled: solo_ver });
 
         if (data.BitImprimeCartera == true) {
-            $("#txtFormato_TipoAnexo").dxLookup({ value: data.IntTipoCartera.toString() });
+            $("#txtFormato_TipoAnexo").dxLookup({ value: data.IntTipoCartera.toString(), disabled: solo_ver });
             $("#DivTipoAnexoFormato").show();
         }
         else {
-            $("#txtFormato_TipoAnexo").dxLookup({ value: null });
+            $("#txtFormato_TipoAnexo").dxLookup({ value: null, disabled: solo_ver });
             $("#DivTipoAnexoFormato").hide();
         }
 
+        $("#txtFormato_TransaccionPrueba").dxLookup({ disabled: solo_ver });
+        $("#txtFormato_DocumentoPrueba").dxTextBox({ disabled: solo_ver });
+
         Proceso = "Editar";
-        $('input[accesskey="IntIdFormato"]').attr('id', 'txtIntIdFormato');
-        setTimeout(function () {
-            $('#txtIntIdFormato').focus();
-        }, 100);
+        envia_foco_al_siguiente_campo(1);
+
+
+        $("#BtnGuardarFormato").dxButton({
+            visible: !solo_ver//Se agrega este proceso para validar si el usuario le dio ver o editar
+        });
+
+        $("#BtnImportarFormato").dxButton({ disabled: solo_ver });
+        $("#BtnExportarFormato").dxButton({ disabled: solo_ver });
+        $("#BtnEditarFormato").dxButton({ disabled: solo_ver });
+
     }
 
     limpiarFormato = function () {
 
         $("#txtFormato_Id").dxNumberBox({ value: null, disabled: false }).dxValidator({ validationRules: [] });
-        $("#txtFormato_Descripcion").dxTextBox({ value: "" }).dxValidator({ validationRules: [] });
-        $("#txtFormato_TipoFormato").dxLookup({ value: null }).dxValidator({ validationRules: [] });
-        $("#txtFormatosNet_ImprimeAnexo").dxCheckBox({ value: false });
-        $("#txtFormato_TipoAnexo").dxLookup({ value: null });
+        $("#txtFormato_Descripcion").dxTextBox({ value: "", disabled: false }).dxValidator({ validationRules: [] });
+        $("#txtFormato_TipoFormato").dxLookup({ value: null, disabled: false }).dxValidator({ validationRules: [] });
+        $("#txtFormatosNet_ImprimeAnexo").dxCheckBox({ value: false, disabled: false });
+        $("#txtFormato_TipoAnexo").dxLookup({ value: null, disabled: false });
         $("#DivTipoAnexoFormato").hide();
+
+        $("#txtFormato_TransaccionPrueba").dxLookup({ value: null, disabled: false });
+        $("#txtFormato_DocumentoPrueba").dxTextBox({ value: null, disabled: false });
 
         Proceso = "Nuevo";
         $('.validation-summary-errors').remove();
+
+        $("#BtnGuardarFormato").dxButton({
+            visible: true//Se agrega este proceso para validar si el usuario le dio ver o editar
+        });
+
+        $("#BtnImportarFormato").dxButton({ disabled: false });
+        $("#BtnExportarFormato").dxButton({ disabled: false });
+        $("#BtnEditarFormato").dxButton({ disabled: false });
+
     }
 
     document.addEventListener('keyup', function (evt) {
