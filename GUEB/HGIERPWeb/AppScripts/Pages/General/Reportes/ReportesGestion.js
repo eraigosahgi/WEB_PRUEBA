@@ -737,7 +737,7 @@ app.controller('GestionReportesController', function GestionReportesController($
                         itemType: 'group',
                         colCount: 2,
                         colSpan: 2,
-                        items: ['IntOrden', 'IntVisible'],
+                        items: ['IntOrden'],
                     },
                     {
                         itemType: 'group',
@@ -847,6 +847,8 @@ app.controller('GestionReportesController', function GestionReportesController($
                 dataType: "boolean",
                 value: false,
                 width: "10%",
+                visible: false,
+                showInColumnChooser: false,
             },
 			{
 			    caption: "Tipo",

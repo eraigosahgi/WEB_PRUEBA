@@ -1048,7 +1048,7 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
             //Consultar los campos del reporte
             //Consultar Los filtros
             $.ajax({
-                url: sessionStorage.getItem("RutaServicios") + '/api/ReportesCampos/ObtenerCamposdelReporte?reporte=' + txt_hgi_Reporte_Documentos, type: 'GET',
+                url: sessionStorage.getItem("RutaServicios") + '/api/ReportesCampos/ObtenerCamposdelReporte?reporte=' + txt_hgi_Reporte_Documentos + '&muestra_campos=true', type: 'GET',
                 headers:
                 {
                     'Authorization': 'Bearer ' + sessionStorage.getItem('Token')

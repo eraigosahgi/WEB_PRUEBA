@@ -2408,7 +2408,7 @@ namespace HGIWebApi.ApiControllers.Reportes
         [JwtAuthentication]
         [HttpGet]
         [Route("api/ReportesCampos/ObtenerCamposdelReporte")]
-        public HttpResponseMessage ObtenerCamposdelReporte(string reporte)
+        public HttpResponseMessage ObtenerCamposdelReporte(string reporte, bool muestra_campos = false)
         {
             try
             {
@@ -2421,7 +2421,7 @@ namespace HGIWebApi.ApiControllers.Reportes
 
                 Columnas campos = null;
 
-                Cl_ClienteRest<Columnas> cliente_rest = new Cl_ClienteRest<Columnas>(string.Format("{0}/api/srvReportesCampos/srvObtenerCamposDelReporte?reporte={1}", reporte_url, reporte), 1, "");
+                Cl_ClienteRest<Columnas> cliente_rest = new Cl_ClienteRest<Columnas>(string.Format("{0}/api/srvReportesCampos/srvObtenerCamposDelReporte?reporte={1}&muestra_campos={2}", reporte_url, reporte, muestra_campos), 1, "");
                 try
                 {
                     campos = cliente_rest.GET();
@@ -2799,7 +2799,7 @@ namespace HGIWebApi.ApiControllers.Reportes
         [AllowAnonymous]
         [HttpGet]
         [Route("api/srvReportesCampos/srvObtenerCamposDelReporte")]
-        public HttpResponseMessage srvObtenerCamposDelReporte(string reporte)
+        public HttpResponseMessage srvObtenerCamposDelReporte(string reporte, bool muestra_campos)
         {
             try
             {
@@ -2849,7 +2849,7 @@ namespace HGIWebApi.ApiControllers.Reportes
 
                     campo.dataType = ObtenerTipoDatoSegunTipo(item.StrTipo);
                     campo.alignment = ObtenerAlineacionSegunTipoDato(item.StrTipo);
-                    campo.visible = item.IntVisible;
+                    campo.visible = (muestra_campos) ? true: false;
 
 
                     if (item.StrTipo == "price" || item.StrTipo == "currency" || item.StrTipo == "number" || item.StrTipo == "percent")
