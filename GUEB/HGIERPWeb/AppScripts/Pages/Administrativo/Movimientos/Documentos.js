@@ -7822,7 +7822,8 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
         }
 
         if (configuracion_transaccion_documento.encabezado_maneja_pedido) {
-            Desbloquear_Documento_Pedido()
+            //Desbloquear_Documento_Pedido()
+            $("#Documento_Pedido").dxLookup({ disabled: true, visible: true });
         } else {
             Bloquear_Documento_Pedido();
             Set_Documento_Pedido("0");
@@ -9264,12 +9265,12 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                         try {
                             setTimeout(function () {
                                 ConsultarDetalleProductos(documento);
-                            }, 500);
+                            }, 700);
                         } catch (e) { }
                         try {
                             setTimeout(function () {
                                 LlenarEncabezado_Documento(documento);
-                            }, 500);
+                            }, 700);
                         } catch (e) { }
                     }
                     try {
