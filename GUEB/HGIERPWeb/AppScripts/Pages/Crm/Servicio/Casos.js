@@ -3389,24 +3389,28 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
             onContentReady: function (e) {
 
                 var data = $("#gridDetalleEventos").dxDataGrid("instance").getDataSource()._items;
-                var lastRowIndex = data.length - 1;
-                var lastRowKey = data[lastRowIndex].IdSeguridad;
 
-                if (!limpia) {
-                    if (data.length > 0) {
-                        $("#CasosGestion_Actividad").dxLookup({
-                            value: data[0].StrActividad
-                        });
+                if (data.length != 0) {
 
-                        $("#CasosGestion_Detalle").dxTextArea({
-                            value: data[0].StrDetalle
-                        });
+                    var lastRowIndex = data.length - 1;
+                    var lastRowKey = data[lastRowIndex].IdSeguridad;
+
+                    if (!limpia) {
+                        if (data.length > 0) {
+                            $("#CasosGestion_Actividad").dxLookup({
+                                value: data[0].StrActividad
+                            });
+
+                            $("#CasosGestion_Detalle").dxTextArea({
+                                value: data[0].StrDetalle
+                            });
+                        }
                     }
-                }
 
-                setTimeout(function () {
-                    $("#gridDetalleEventos").dxDataGrid({ focusedRowKey: lastRowKey });
-                }, 100);
+                    setTimeout(function () {
+                        $("#gridDetalleEventos").dxDataGrid({ focusedRowKey: lastRowKey });
+                    }, 100);
+                }
 
                 $("#CasosGestion_Detalle_cursor").focus();
             },
@@ -3420,7 +3424,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
                         $("#CasosGestion_Detalle").dxTextArea({
                             value: e.row.data.StrDetalle
                         });
-                    }                   
+                    }
                 } catch (e) {
                     $("#gridCasos").dxDataGrid("instance").refresh();
                 }
