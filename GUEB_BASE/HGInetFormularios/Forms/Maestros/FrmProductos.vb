@@ -95,9 +95,34 @@ Public Class FrmProductos
 #Region "Eventos Básicos que se deben implementar"
 
 	Private Sub FrmProductos_FormClosing(sender As Object, e As FormClosingEventArgs) Handles Me.FormClosing
+		'FuncionesHardware.CerrarPuertoSerial()
+		'FuncionesHardware = Nothing
+		''HgiNavegar1.Salir
+		'Dispose()
+		'LECTOR.Dispose()
+		Try
+			Salir_gen()
+		Catch ex As Exception
+
+		End Try
+
+
+
+	End Sub
+	Private Sub Salir_gen()
 		FuncionesHardware.CerrarPuertoSerial()
 		FuncionesHardware = Nothing
+		'HgiNavegar1.Salir
+		Dispose()
+		LECTOR.Dispose()
+		'If producto_F11 = True
+		'	producto_F11 = False
+		'	Codigo_prod_F11 = ""
+		'End If
+	End Sub
 
+	Public Sub Salir()
+		Salir_gen()
 	End Sub
 
 	''' <summary>

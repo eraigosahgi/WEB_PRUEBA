@@ -968,6 +968,7 @@ Public Class Cl_EjecutarSQL
 			commandoSQL.CommandType = CommandType.Text
 			da = New SqlDataAdapter(commandoSQL)
 			ds.Clear()
+			ds.Dispose()
 			da.Fill(ds, ndtaset)
 			LlenarDatos(ndtaset)
 			CerrarConexionSQL(obj_variables_globales)

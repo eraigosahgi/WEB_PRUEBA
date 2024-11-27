@@ -8555,7 +8555,7 @@ Public Class Cl_Funciones
 			}
 
 		If Array.IndexOf(tablasNoValidas, PTabla) < 0 Then
-			IniciarBarrarProgreso("... Iniciando Maestro...", True, False)
+			'IniciarBarrarProgreso("... Iniciando Maestro...", True, False)
 		End If
 
 		Dim BolEjecuta As Boolean = True
@@ -8720,10 +8720,10 @@ Public Class Cl_Funciones
 				forma = New FrmZonas
 			Case Nothing
 
-				PararBarraProgreso()
+				''PararBarraProgreso()
 				PTabla = PTabla
 			Case Else
-				PararBarraProgreso()
+				'PararBarraProgreso()
 				BolEjecuta = False
 				PTabla = PTabla
 				forma = New DevExpress.XtraEditors.XtraForm
@@ -8765,13 +8765,16 @@ Public Class Cl_Funciones
 				Else
 					PararBarraProgreso()
 					Cl_FuncionesForms.MensajeAdvertencia("No tiene permisos para este Maestro.")
+					forma.Dispose()
 				End If
 			Catch ex As Exception
-				Cl_Funciones.DesplegarError(ex)
-
+				'Cl_Funciones.DesplegarError(ex)
+				Throw New ApplicationException(ex.Message, ex.InnerException)
+				forma.Dispose()
 			End Try
 
 		End If
+
 		PararBarraProgreso()
 	End Sub
 

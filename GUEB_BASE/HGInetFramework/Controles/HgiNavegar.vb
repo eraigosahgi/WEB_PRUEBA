@@ -543,35 +543,39 @@ Public Class HgiNavegar
         CmdEditar.Focus()
 
     End Sub
-    ''' <summary>
-    ''' Salir
-    ''' </summary>
-    ''' <remarks></remarks>
-    Public Sub Salir()
-        Lector.EndEdit()
-        Dim changesDataSet As DataSet
-        changesDataSet = CMD.ds.GetChanges()
-        If CMD.ds.HasChanges And CmdGrabar.Enabled Then
-            If Cl_FuncionesForms.MensajeInterrogacion("Hay cambios pendientes por guardar, desea salir sin guardar?", False) = DialogResult.Yes Then
-                Lector.CancelEdit()
-                frm.close()
-            End If
-        Else
-            Try
-                frm.close()
-            Catch ex As Exception
+	''' <summary>
+	''' Salir
+	''' </summary>
+	''' <remarks></remarks>
+	Public Sub Salir()
+		Lector.EndEdit()
+		Dim changesDataSet As DataSet
+		changesDataSet = CMD.ds.GetChanges()
+		If CMD.ds.HasChanges And CmdGrabar.Enabled Then
+			If Cl_FuncionesForms.MensajeInterrogacion("Hay cambios pendientes por guardar, desea salir sin guardar?", False) = DialogResult.Yes Then
+				Lector.CancelEdit()
+				frm.Dispose()
+				frm.close()
+				Lector.Dispose()
+			End If
+		Else
+			Try
+				frm.Dispose()
+				frm.close()
+				Lector.Dispose()
+			Catch ex As Exception
 
-            End Try
+			End Try
 
 
-        End If
-    End Sub
+		End If
+	End Sub
 
-    ''' <summary>
-    ''' Quitar filtro activo
-    ''' </summary>
-    ''' <remarks></remarks>
-    Public Sub QuitarFiltro()
+	''' <summary>
+	''' Quitar filtro activo
+	''' </summary>
+	''' <remarks></remarks>
+	Public Sub QuitarFiltro()
         Lector.RemoveFilter()
         ActivarBotones()
         'ToolTipFiltrado.Hide(TxtNroRegistro)

@@ -42,7 +42,8 @@ Public Class CtrlNominaE
 
 			FrmEnvionomina = New FrmEnvioNomina(obj_variables_globales)
 
-
+			FrmEnvionomina.Dispose()
+			FrmEnvionomina.Close()
 		Catch ex As Exception
 
 			Throw New ApplicationException(String.Format("Inconsistencia: {0}", ex.Message))

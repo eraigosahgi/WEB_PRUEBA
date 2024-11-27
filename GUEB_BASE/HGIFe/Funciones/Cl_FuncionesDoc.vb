@@ -2882,7 +2882,7 @@ Public Class Cl_FuncionesDoc
 					'Se valida si es el mismo pedido para que reste la cantidad y descargar el restante
 					If Cl_FuncionesBD.GetDetalleDocumentosCampoString(PTransaccion, PDocumento, PProducto, "IntDocRefD", False, "0", obj_variables_globales) = PstrDocRefD Then
 						'se valida si maneja pedido por serie.
-						If Cl_VariablesGlobales.PedidoXSerie = False Then
+						If obj_variables_globales.PedidoXSerie = False Then
 							PintCantidad = PintCantidad - Cl_FuncionesBD.GetDetalleDocumentosCampoString(PTransaccion, PDocumento, PProducto, "Sum(IntCantidad)", False, "0", obj_variables_globales)
 						End If
 

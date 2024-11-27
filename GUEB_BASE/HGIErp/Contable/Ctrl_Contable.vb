@@ -26,6 +26,9 @@ Public Class Ctrl_Contable
 
 			formulario.Cierre_Happgi(Grupo, PComprobante, PDocumento, Fecha_proceso, Detalle, Tercero, Descripcion_Detalle)
 
+			formulario.Dispose()
+			formulario.Close()
+
 		Catch ex As Exception
 			Throw New ApplicationException(String.Format("Inconsistencia: {0}", ex.Message))
 		End Try
@@ -47,6 +50,8 @@ Public Class Ctrl_Contable
 			Dim Proceso As New Cl_FuncionesContables(Forma)
             Proceso.ActualizaMovimiento(Cl_VariablesGlobales.AgnoActual, Cl_VariablesGlobales.PeriodoActual, 1, False)
 
+			Forma.Dispose()
+			Forma.Close()
 
 		Catch ex As Exception
 

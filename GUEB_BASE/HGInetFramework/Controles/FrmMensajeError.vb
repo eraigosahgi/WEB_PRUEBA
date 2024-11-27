@@ -14,8 +14,9 @@
     End Sub
 
     Private Sub Aceptar_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles Aceptar.Click
-        Me.Close()
-    End Sub
+		Me.Close()
+		Me.Dispose()
+	End Sub
 
     Private Sub CmdFinalizar_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles CmdFinalizar.Click
         Me.Close()

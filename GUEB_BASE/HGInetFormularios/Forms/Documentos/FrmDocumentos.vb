@@ -3740,6 +3740,8 @@ Public Class FrmDocumentos
 		Try
 			FuncionesHardware.CerrarPuertoSerial()
 			FuncionesHardware = Nothing
+			Dispose()
+			LectorDoc.Dispose()
 
 		Catch ex As Exception
 

@@ -237,6 +237,8 @@ Public Class Ctrl_Administrativo
 		Dim Mensaje As String = String.Empty
 		Dim formulario = New FrmDocumentos(Transaccion_doc_nuevo, Documento_nuevo, obj_variables_globales)
 		formulario.CargarDocumentoHappgi(Transaccion_doc_nuevo, Documento_nuevo, Transaccion_doc_cargar, Documento_cargar, Mensaje, obj_variables_globales)
+		formulario.Dispose()
+		formulario.Close()
 		Return Mensaje
 	End Function
 
@@ -244,6 +246,8 @@ Public Class Ctrl_Administrativo
 	Public Shared Function Pedido_Compartido(CboPedido_ReadOnly As Boolean, TransaccionG_IntTransaccionPedido As String, CboPedido As String, KeyCode As String, TransaccionG_IntTipoPedido As Short, Transaccion As String, ByRef Documento As String, Tercero As String, TransaccionFacturaE As Boolean, Bodega As String, ByRef Mensaje As String, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing) As String
 		Dim formulario = New FrmDocumentos(Transaccion, Documento, obj_variables_globales)
 		formulario.CargarPedidoHappgi(CboPedido_ReadOnly, TransaccionG_IntTransaccionPedido, CboPedido, KeyCode, TransaccionG_IntTipoPedido, Transaccion, Documento, Tercero, TransaccionFacturaE, Bodega, Mensaje, obj_variables_globales)
+		formulario.Dispose()
+		formulario.Close()
 		Return Documento
 	End Function
 
@@ -264,6 +268,8 @@ Public Class Ctrl_Administrativo
 		Dim formulario = New FrmDocumentos(Transaccion, Documento, obj_variables_globales)
 		Cl_Versiones.EstablecerConfiguracionRegional()
 		formulario.Pedido_Compartido_KeyDown(CboPedido_ReadOnly, TransaccionG_IntTransaccionPedido, CboPedido, KeyCode, TransaccionG_IntTipoPedido, Transaccion, Documento, Tercero, TransaccionFacturaE, Bodega, obj_variables_globales)
+		formulario.Dispose()
+		formulario.Close()
 	End Sub
 
 	Public Sub GeneraSaldoPedidos(ByVal PintAno As Integer, ByVal PintPeriodo As Integer, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing)
@@ -278,6 +284,8 @@ Public Class Ctrl_Administrativo
 			Dim ProcesoCartera As New Cl_FuncionesBD(Forma)
 			ProcesoCartera.GeneraSaldosPedido(0, Cl_VariablesGlobales.AgnoActual, Cl_VariablesGlobales.PeriodoActual, 0, 0, False, obj_variables_globales)
 
+			Forma.Dispose()
+			Forma.Close()
 
 		Catch ex As Exception
 
@@ -299,6 +307,8 @@ Public Class Ctrl_Administrativo
 			Dim ProcesoCartera As New Cl_FuncionesBD(Forma)
 			ProcesoCartera.GeneraCartera(obj_variables_globales.EmpresaActual, obj_variables_globales.AgnoActual, obj_variables_globales.PeriodoActual, 0, False, obj_variables_globales)
 
+			Forma.Dispose()
+			Forma.Close()
 
 		Catch ex As Exception
 
@@ -537,6 +547,9 @@ Public Class Ctrl_Administrativo
 			Funciones.LeerDeExcel(Ptabla1, PTransaccion, PDocumento, PBodega, PActualiza, ruta_archivo)
 			Mensaje = Cl_VariablesGlobales.MensajeHappgi
 
+			Forma.Dispose()
+			Forma.Close()
+
 		Catch ex As Exception
 			Mensaje = ex.Message
 		End Try
@@ -547,6 +560,8 @@ Public Class Ctrl_Administrativo
 
 		Dim formulario = New FrmExportarMvto
 		formulario.ImportarMovHappgi(ruta_archivo, tipo_archivo, Mensaje)
+		Forma.Dispose()
+		Forma.Close()
 
 	End Sub
 
@@ -580,8 +595,11 @@ Public Class Ctrl_Administrativo
 		Dim _OrdenCompra = New Ctrl_OrdenCompra(FrmOrdenCompra)
 
 		StrSql = _OrdenCompra.SqlPendientesErpWeb(obj, obj_variables_globales)
-
 		dt = cmd.SelectSql(StrSql, obj_variables_globales)
+
+		Forma.Dispose()
+		Forma.Close()
+
 		Return dt
 
 	End Function
@@ -602,6 +620,10 @@ Public Class Ctrl_Administrativo
 		StrSql = _OrdenCompra.CambiarEstadoOrdenCompra(DtOrdenCompra, Proceso, obj_variables_globales)
 
 		dt = cmd.SelectSql(StrSql, obj_variables_globales)
+
+		FrmOrdenCompra.Dispose()
+		FrmOrdenCompra.Close()
+
 		Return dt
 
 	End Function

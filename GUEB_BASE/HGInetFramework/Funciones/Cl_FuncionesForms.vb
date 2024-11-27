@@ -299,11 +299,12 @@ Public Class Cl_FuncionesForms
 	''' <remarks></remarks>
 	Public Shared Function MensajeAdvertencia(ByVal PTexto As String) As DialogResult
 		Try
-			If Cl_VariablesGlobales.IdAplicativo >= 23 And Cl_VariablesGlobales.IdAplicativo < 30 Then
-				Throw New ApplicationException(PTexto)
-			Else
-				Return MessageBox.Show(PTexto, "HGInet", MessageBoxButtons.OK, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button1)
-			End If
+			Throw New ApplicationException(PTexto)
+			'If Cl_VariablesGlobales.IdAplicativo >= 23 And Cl_VariablesGlobales.IdAplicativo < 30 Then
+			'	Throw New ApplicationException(PTexto)
+			'Else
+			'	Return MessageBox.Show(PTexto, "HGInet", MessageBoxButtons.OK, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button1)
+			'End If
 		Catch ex As Exception
 			Throw ex
 		End Try
