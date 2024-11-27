@@ -151,7 +151,6 @@ namespace HGIData.Modelo
         public virtual DbSet<TblEmpleados> TblEmpleados { get; set; }
         public virtual DbSet<TblEmpleadosContratos> TblEmpleadosContratos { get; set; }
         public virtual DbSet<TblEmpParametro1> TblEmpParametro1 { get; set; }
-        public virtual DbSet<TblEmpresas> TblEmpresas { get; set; }
         public virtual DbSet<TblEmpresasCamposFormato> TblEmpresasCamposFormato { get; set; }
         public virtual DbSet<TblEmpresasXPerfil> TblEmpresasXPerfil { get; set; }
         public virtual DbSet<TblEmpresasXUsuario> TblEmpresasXUsuario { get; set; }
@@ -474,6 +473,7 @@ namespace HGIData.Modelo
         public virtual DbSet<TmpTemporal> TmpTemporal { get; set; }
         public virtual DbSet<QryCarteraTercero> QryCarteraTercero { get; set; }
         public virtual DbSet<QrySaldoPedidos> QrySaldoPedidos { get; set; }
+        public virtual DbSet<TblEmpresas> TblEmpresas { get; set; }
     
         public virtual ObjectResult<Sp_EntradasProductos_Result> Sp_EntradasProductos(string strProducto, Nullable<int> intEmpresa)
         {

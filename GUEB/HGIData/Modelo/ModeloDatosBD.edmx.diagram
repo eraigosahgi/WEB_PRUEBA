@@ -129,7 +129,6 @@
         <EntityTypeShape EntityType="ModelBD.TblEmpleados" Width="1.5" PointX="24.75" PointY="121.75" />
         <EntityTypeShape EntityType="ModelBD.TblEmpleadosContratos" Width="1.5" PointX="33" PointY="129.625" />
         <EntityTypeShape EntityType="ModelBD.TblEmpParametro1" Width="1.5" PointX="16.75" PointY="68.125" />
-        <EntityTypeShape EntityType="ModelBD.TblEmpresas" Width="1.5" PointX="19.5" PointY="0.75" />
         <EntityTypeShape EntityType="ModelBD.TblEmpresasCamposFormato" Width="1.5" PointX="21.75" PointY="64.75" />
         <EntityTypeShape EntityType="ModelBD.TblEmpresasXPerfil" Width="1.5" PointX="32.75" PointY="60.125" />
         <EntityTypeShape EntityType="ModelBD.TblEmpresasXUsuario" Width="1.5" PointX="32.75" PointY="63.125" />
@@ -634,14 +633,6 @@
         <AssociationConnector Association="ModelBD.FK_TblVacaciones_TblEmpleados" />
         <AssociationConnector Association="ModelBD.FK_TblEmpleadosContratos_TblTipoContrato" />
         <AssociationConnector Association="ModelBD.FK_TblEmpleadosContratos_TblTiposCotizantes" />
-        <AssociationConnector Association="ModelBD.FK_TblEmpresasCamposFormato_TblEmpresas" />
-        <AssociationConnector Association="ModelBD.FK_TblFisico_TblEmpresas" />
-        <AssociationConnector Association="ModelBD.FK_TblParametrosContraseña_TblEmpresas" />
-        <AssociationConnector Association="ModelBD.FK_TblParametrosCorreo_TblEmpresas" />
-        <AssociationConnector Association="ModelBD.FK_TblPresupuesto_TblEmpresas" />
-        <AssociationConnector Association="ModelBD.FK_TblRetRegimen_TblEmpresas" />
-        <AssociationConnector Association="ModelBD.FK_TblSaldosBancos_TblEmpresas" />
-        <AssociationConnector Association="ModelBD.FK_TblVariablesDetalle_TblEmpresas" />
         <AssociationConnector Association="ModelBD.FK_TblEncCabeza_TblEncuestas" />
         <AssociationConnector Association="ModelBD.FK_TblEncCabeza_TblReferencias" />
         <AssociationConnector Association="ModelBD.FK_TblEncCabeza_TblTerceros" />
@@ -763,6 +754,15 @@
         <AssociationConnector Association="ModelBD.FK_TblVinculados_TblVendedores" />
         <EntityTypeShape EntityType="ModelBD.QryCarteraTercero" Width="1.5" PointX="0.75" PointY="0.75" />
         <EntityTypeShape EntityType="ModelBD.QrySaldoPedidos" Width="1.5" PointX="2.75" PointY="0.75" />
+        <EntityTypeShape EntityType="ModelBD.TblEmpresas" Width="1.5" PointX="0.75" PointY="35.25" />
+        <AssociationConnector Association="ModelBD.FK_TblEmpresasCamposFormato_TblEmpresas" />
+        <AssociationConnector Association="ModelBD.FK_TblFisico_TblEmpresas" />
+        <AssociationConnector Association="ModelBD.FK_TblParametrosContraseña_TblEmpresas" />
+        <AssociationConnector Association="ModelBD.FK_TblParametrosCorreo_TblEmpresas" />
+        <AssociationConnector Association="ModelBD.FK_TblPresupuesto_TblEmpresas" />
+        <AssociationConnector Association="ModelBD.FK_TblRetRegimen_TblEmpresas" />
+        <AssociationConnector Association="ModelBD.FK_TblSaldosBancos_TblEmpresas" />
+        <AssociationConnector Association="ModelBD.FK_TblVariablesDetalle_TblEmpresas" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

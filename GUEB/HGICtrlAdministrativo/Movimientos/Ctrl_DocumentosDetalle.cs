@@ -712,7 +712,7 @@ namespace HGICtrlAdministrativo.Movimientos
                         }
 
                         objeto.IntValorTotal = ((cantidad_calculada * objeto.IntValorUnitario) - resta_valor) / (1 + resta_procentaje);
-                        val_unit_siniva = objeto.IntValorTotal / cantidad_calculada;
+                        val_unit_siniva = objeto.IntValorTotal / ((cantidad_calculada == 0) ? 1 : cantidad_calculada) ; // Se agrega validación temporal de la cantidad para la descarga de pedidos
                         val_unit_siniva = decimal.Round(val_unit_siniva, decimales_detalle, MidpointRounding.AwayFromZero);
                         objeto.IntValorTotal = val_unit_siniva * cantidad_calculada;
                         objeto.IntValorTotal = decimal.Round(objeto.IntValorTotal, decimales_detalle, MidpointRounding.AwayFromZero);

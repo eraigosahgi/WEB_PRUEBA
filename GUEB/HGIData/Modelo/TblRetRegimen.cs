@@ -34,7 +34,7 @@ namespace HGIData.Modelo
         public short IntPersonaReg { get; set; }
         public System.Guid IdSeguridad { get; set; }
     
-        public virtual TblEmpresas TblEmpresas { get; set; }
         public virtual TblTransacciones TblTransacciones { get; set; }
+        public virtual TblEmpresas TblEmpresas { get; set; }
     }
 }
