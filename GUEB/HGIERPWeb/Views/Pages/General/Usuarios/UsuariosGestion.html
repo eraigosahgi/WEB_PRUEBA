@@ -4,20 +4,18 @@
     <form id="frmUsuario">
         <div class="card">
             <div class="dx-fieldset">
-                <div class="dx-field">
-                    <div class="dx-field-label">Código</div>
-                    <div class="dx-field-value">
-                        <div id="txtUsuarios_StrIdUsuario"></div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="dx-field">
+                            <div class="editor_personalizado" id="txtUsuarios_StrIdUsuario"></div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="dx-field">
+                            <div class="editor_personalizado" id="txtUsuarios_StrNombre"></div>
+                        </div>
                     </div>
                 </div>
-
-                <div class="dx-field">
-                    <div class="dx-field-label">Nombre</div>
-                    <div class="dx-field-value">
-                        <div id="txtUsuarios_StrNombre"></div>
-                    </div>
-                </div>
-
                 <br />
                 <div class="menu dropdown-content wmin-xl- show">
                     <ul class="nav nav-tabs ">
@@ -30,59 +28,36 @@
                         <!--General-->
                         <div class="tab-pane p-0 active" id="tabs_usuario_content_General">
                             <div class="row">
-                                <div class="col-md-8">
+                                <div class="col-md-6">
 
                                     <div class="dx-field">
-                                        <div class="dx-field-label">Correo</div>
-                                        <div class="dx-field-value">
-                                            <div id="txtUsuarios_StrMail"></div>
-                                        </div>
+                                        <div class="editor_personalizado" id="txtUsuarios_StrMail"></div>
                                     </div>
 
                                     <div class='dx-field'>
-                                        <div class='dx-field-label'>Vendedor</div>
-                                        <div class='dx-field-value'>
-                                            <div id='Usuarios_Vendedor'></div>
-                                        </div>
-                                    </div>
-
-                                    <div class='dx-field' ng-show="Edicion>1">
-                                        <div class='dx-field-label'>Area</div>
-                                        <div class='dx-field-value'>
-                                            <div id='Usuarios_Area'></div>
-                                        </div>
+                                        <div class="editor_personalizado" id='Usuarios_Vendedor'></div>
                                     </div>
 
                                     <div class="dx-field">
-                                        <div class="dx-field-label">Clave</div>
-                                        <div class="dx-field-value">
-                                            <div id="txtUsuarios_StrClave"></div>
-                                        </div>
-                                    </div>
-
-                                    <div class='dx-field' ng-show="Edicion>1">
-                                        <div class='dx-field-label'>Color</div>
-                                        <div class='dx-field-value'>
-                                            <div id='txtUsuarios_Color'></div>
-                                        </div>
+                                        <div class="editor_personalizado" id="txtUsuarios_StrClave"></div>
                                     </div>
                                 </div>
 
-                                <div class="col-md-4">
-                                    <div class="row">
-                                        <div class="col-md-4">
-                                            <div id="txtUsuario_Activo"></div>
-                                        </div>
 
-                                        <!--<div class="col-md-10">
-                                            <div style="margin-top: 1px;">Activo</div>
-                                        </div>-->
+                                <div class="col-md-6">
+                                    <div class='dx-field' ng-show="Edicion>1">
+                                        <div class="editor_personalizado" id='Usuarios_Area'></div>
                                     </div>
-                                    <div class="row" ng-show="Edicion>1">
-                                        <div class="col-md-4">
-                                            <div id="txtUsuario_MuestraUsuarios"></div>
-                                        </div>
+
+                                    <div class='dx-field' ng-show="Edicion>1">
+                                        <div class="editor_personalizado" id='txtUsuarios_Color'></div>
                                     </div>
+
+                                    <div style="display: flex; margin-top: 8px;">
+                                        <div id="txtUsuario_Activo" style="margin-right: 15px;"></div>
+                                        <div ng-show="Edicion>1" id="txtUsuario_MuestraUsuarios"></div>
+                                    </div>
+
                                 </div>
                             </div>
                         </div>
