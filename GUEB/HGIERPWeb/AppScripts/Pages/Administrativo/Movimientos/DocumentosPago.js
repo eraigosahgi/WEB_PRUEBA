@@ -2618,7 +2618,27 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 			                },
 			                accessKey: "No",
 			                onClick: function (e) {
+
 			                    var result = e.validationGroup.validate();
+
+			                    if (configuracion_recibo_documento_pago.pagos_bloquea_no_tercero) {
+			                        if (options.data.Tercero != txt_hgi_DocumentosPago_Tercero) {
+                                        result.isValid = false;
+			                            var campo_tercero_pago = $('#txtDocumento_Pago_Tercero_' + index_pago).dxTextBox('instance');
+			                            campo_tercero_pago.option('validationStatus', 'invalid');
+			                            DevExpress.ui.notify("El documento no pertenece al tercero.", 'error', 3000);
+
+			                            setTimeout(function () {
+			                                $('#txtDocumento_Pago_Tercero_cursor_' + index_pago).focus()
+			                            }, 500);
+
+			                        } else {
+			                            var campo_tercero_pago = $('#txtDocumento_Pago_Tercero_' + index_pago).dxTextBox('instance');
+			                            campo_tercero_pago.option('validationStatus', 'valid');
+			                        }
+			                    }
+
+
 			                    if (result.isValid) {
 			                        ActualizarDocumentoDetallePago(options.data, (options.row.rowIndex + 1));
 			                    } else {
@@ -4437,6 +4457,24 @@ app.controller('F4TercerosController', function F4TercerosController($scope, $ro
                 $('#txtDocumento_Pago_Tercero_' + index_pago).dxTextBox({ value: Codigo });
 
                 if (cambia_foco) {
+
+                    if (configuracion_recibo_documento_pago.pagos_bloquea_no_tercero) {
+                        if (Codigo != txt_hgi_DocumentosPago_Tercero) {
+
+                            var campo_tercero_pago = $('#txtDocumento_Pago_Tercero_' + index_pago).dxTextBox('instance');
+                            campo_tercero_pago.option('validationStatus', 'invalid');
+                            DevExpress.ui.notify("El documento no pertenece al tercero.", 'error', 3000);
+
+                            setTimeout(function () {
+                                $('#txtDocumento_Pago_Tercero_cursor_' + index_pago).focus()
+                            }, 500);
+
+                        } else {
+                            var campo_tercero_pago = $('#txtDocumento_Pago_Tercero_' + index_pago).dxTextBox('instance');
+                            campo_tercero_pago.option('validationStatus', 'valid');
+                        }
+                    }
+
                     var cuenta_linea = $('#txtDocumento_Pago_Cuenta_cursor_' + index_pago).val()
                     //if (configuracion_recibo_documento_pago.pagos_maneja_tercero2) {
                     //    //PENDIENTE PARA CUANDO SE INCLUYA TERCERO 2 EN EL DETALLE DEL PAGO

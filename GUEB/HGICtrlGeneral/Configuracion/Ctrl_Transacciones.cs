@@ -573,6 +573,9 @@ namespace HGICtrlGeneral.Configuracion
                     //Defecto
                     objeto_retorno.StrTerceroAuxDef = objeto.StrTerceroAuxDef;
 
+                    //pagos
+                    objeto_retorno.IntBloqueaPagoNoTercero = objeto.IntBloqueaPagoNoTercero;
+
 
                 }
 
@@ -796,7 +799,7 @@ namespace HGICtrlGeneral.Configuracion
                     objeto.IntSmartPdfAdjunto = 0;
 
                     //pagos
-                    objeto.IntBloqueaPagoNoTercero = 0;
+                    //objeto.IntBloqueaPagoNoTercero = 0;
                     objeto.IntMonedaPago = 0;
                     objeto.IntManCartera = 0;
                     objeto.StrPagoAbr = "0";
@@ -963,6 +966,9 @@ namespace HGICtrlGeneral.Configuracion
 
                     //Defecto
                     objeto.StrTerceroAuxDef = "0";
+
+                    //pagos
+                    objeto.IntBloqueaPagoNoTercero = 0;
 
                 };
 
