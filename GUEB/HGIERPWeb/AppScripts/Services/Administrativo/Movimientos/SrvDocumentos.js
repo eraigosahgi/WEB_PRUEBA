@@ -49,7 +49,6 @@
         return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Documentos/ConsultarConceptoClase?codigo_transaccion=' + codigo_transaccion + '&codigo_documento=' + codigo_documento).then(function (response) {
             return response.data;
         }, function (response) {
-            ErrorGeneral(response.data);
             return $q.reject(response.data);
         });
     }
