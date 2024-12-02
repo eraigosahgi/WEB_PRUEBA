@@ -1,4 +1,5 @@
-﻿using HGICtrlGeneral.Configuracion;
+﻿using HGICtrlAdministrativo.Productos;
+using HGICtrlGeneral.Configuracion;
 using HGICtrlGeneral.ImpuestosUnidades;
 using HGICtrlUtilidades;
 using HGIData.ControllerSql;
@@ -164,8 +165,25 @@ namespace HGICtrlAdministrativo.Movimientos
                 //Si estan descargand un pago, debe colocar concepto y cuentas por defecto.
                 if (descarga == true)
                 {
+                    //Se valida si la edicion es mayor a 1 para que busque el concepto segun el origen
+                    if (autenticacion.App_Edicion_Codigo > 1)
+                    {
+                        Ctrl_ProductosClase _clase = new Ctrl_ProductosClase(autenticacion);
+                        TblClases clase = _clase.Consultar(doc_cartera.StrClase);
 
-                    objeto.StrConcepto = transaccion_pago.StrConceptoPago;
+                        if (transaccion_pago.IntOrigenConceptoPago == 0)
+                        {
+                            objeto.StrConcepto = clase.StrConcepto;
+                        }
+                        else
+                        {
+                            objeto.StrConcepto = transaccion_pago.StrConceptoPago;
+                        }
+                    }
+                    else
+                    {
+                        objeto.StrConcepto = transaccion_pago.StrConceptoPago;
+                    }
 
                     Ctrl_ConceptosPago _concepto = new Ctrl_ConceptosPago(autenticacion);
                     TblConceptosPago concepto = new TblConceptosPago();

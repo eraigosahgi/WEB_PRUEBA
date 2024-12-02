@@ -1515,6 +1515,7 @@ namespace HGIWebApi.ApiControllers
                     modo_contable_usuario = (datos_empresa.IntModoGral == 2) ? auth.App_Parametros.UsuarioModoContable : datos_empresa.IntModoGral,
                     modo_contable_empresa = datos_empresa.IntModoGral,
                     pagos_bloquea_no_tercero = (transaccion.IntBloqueaPagoNoTercero == 1) ? true : false,
+                    origen_concepto_pago = transaccion.IntOrigenConceptoPago,
 
                     //Documento Tipo POS(Punto de Venta)
                     punto_venta = ((transaccion.IntPuntoVenta == 1) && (auth.App_Edicion_Codigo >= 1)) ? true : false,

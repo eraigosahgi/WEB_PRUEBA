@@ -1708,11 +1708,27 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 			                    indice = options.row.rowIndex + 1;
 			                    detalle = options.data;
 			                    detalle.Doc = data.value;
-			                    //if ($('#txtdocumento_detalle_pago_' + indice).text() != "") {								
 			                    documento_detalle_pago_pendiente_Por_Actualizar(options.row.rowIndex + 1);
 			                    $("#txtdocumento_detalle_pago_Valor_cursor_" + indice).val(null);
 
-			                    //}
+			                    var aplicacion_actual = JSON.parse(sessionStorage.getItem("AplicacionCodigo"));
+			                    var modulos = JSON.parse(sessionStorage.getItem("ListadoModulos"));
+
+			                    var edicion_actual = modulos.find(modulo => modulo.AplicacionCodigo == aplicacion_actual);
+
+			                    if (edicion_actual.EdicionAplicativo > 1) {
+			                        if (configuracion_recibo_documento_pago.origen_concepto_pago == 0) {
+			                            SrvDocumentos.ObtenerConceptoClase(options.data.Tr, data.value).then(function (res) {
+			                                $('#txtDocumento_Pago_Concepto_' + index_pago).dxTextBox({ value: res.StrConcepto });
+			                            })
+			                        } else {
+			                            $('#txtDocumento_Pago_Concepto_' + index_pago).dxTextBox({ value: configuracion_recibo_documento_pago.concepto_pago });
+			                        }
+			                    } else {
+			                        $('#txtDocumento_Pago_Concepto_' + index_pago).dxTextBox({ value: configuracion_recibo_documento_pago.concepto_pago });
+			                    }
+
+
 			                },
 			                //onFocusOut: function (data) {
 			                //	if (options.value != data.component._parsedValue) {
@@ -2623,7 +2639,7 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 
 			                    if (configuracion_recibo_documento_pago.pagos_bloquea_no_tercero) {
 			                        if (options.data.Tercero != txt_hgi_DocumentosPago_Tercero) {
-                                        result.isValid = false;
+			                            result.isValid = false;
 			                            var campo_tercero_pago = $('#txtDocumento_Pago_Tercero_' + index_pago).dxTextBox('instance');
 			                            campo_tercero_pago.option('validationStatus', 'invalid');
 			                            DevExpress.ui.notify("El documento no pertenece al tercero.", 'error', 3000);
@@ -3747,7 +3763,7 @@ app.controller('F4TransaccionesController', function F4TransaccionesController($
         for (i = 0; i < fLen; i++) {
             if (Datos_F4_Transaccion[i].IntIdTransaccion == Codigo) {
                 $('#txtDocumento_Pago_Transaccion_' + index_pago).dxTextBox({ value: Codigo });
-                $('#txtDocumento_Pago_Concepto_' + index_pago).dxTextBox({ value: configuracion_recibo_documento_pago.concepto_pago });
+                //$('#txtDocumento_Pago_Concepto_' + index_pago).dxTextBox({ value: "0" }); 
                 $('#txtDocumento_Pago_Naturaleza_' + index_pago).dxTextBox({ value: configuracion_recibo_documento_pago.naturaleza_new });
 
                 try {

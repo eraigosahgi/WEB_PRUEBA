@@ -333,6 +333,46 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
             }
         }
 
+        //Consulta para obtener el concepto segun la clase del documento que se esta descargando en pagos.
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Documentos/ConsultarConceptoClase")]
+        public HttpResponseMessage ConsultarConceptoClase(string codigo_transaccion, int codigo_documento, bool valida_permiso = false)
+        {
+            try
+            {
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+                HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
+
+                TblDocumentos documento = _documento.ConsultarPorCodigo(codigo_transaccion, codigo_documento);
+
+
+                if (documento == null)
+                    throw new ApplicationException("Documento no encontrado");
+
+                Ctrl_ProductosClase _clase = new Ctrl_ProductosClase(auth);
+
+                TblClases clase = _clase.Consultar(documento.StrClase);
+
+                object resultado = new
+                {
+                    clase.StrIdClase,
+                    clase.StrConcepto,
+                };
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
+
         [JwtAuthentication]
         [HttpPost]
         [Route("api/Documentos/Insertar")]

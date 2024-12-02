@@ -788,7 +788,7 @@ app.controller('TransaccionesConsultaController', function TransaccionesConsulta
 
             //Defecto
             StrTerceroDef: datos.StrTerceroDef,
-            StrTerceroAuxDef: datos.StrTerceroAuxDef,        
+            StrTerceroAuxDef: datos.StrTerceroAuxDef,
             StrClaseDef: datos.StrClaseDef,
             StrFPAnticiposDef: datos.StrFPAnticiposDef,
             StrBodegaDef: datos.StrBodegaDef,
@@ -1549,7 +1549,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                     $("#TxtTransaccion_Cartera_CapturaCartera").dxCheckBox({ tabIndex: 1015367 });
                     $("#TxtTransaccion_Cartera_CarteraPredeterm").dxCheckBox({ tabIndex: 1015368 });
                     $("#TxtTransaccion_Cartera_IntManCuotas").dxCheckBox({ tabIndex: 1015369 });
-                    $("#TxtTransaccion_Cartera_IntIntervaloCuotas").dxLookup({ tabIndex: 1015370});
+                    $("#TxtTransaccion_Cartera_IntIntervaloCuotas").dxLookup({ tabIndex: 1015370 });
                     $("#TxtTransaccion_Cartera_IntCapPorIntereses").dxLookup({ tabIndex: 1015371 });
                     $("#TxtTransaccion_Cartera_IntManInteres").dxLookup({ tabIndex: 1015372 });
                     $("#TxtTransaccion_Cartera_TotalNeto").dxRadioGroup({ tabIndex: 1015373 });
@@ -4827,8 +4827,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         text: 'Reversa cartera',
         onValueChanged: function (data) {
             Datos_Pagos_ReversaCartera = (data.value) ? 1 : 0;
-
-
             if (data.value) {
                 $("#TxtTransaccion_Pagos_Concepto").dxLookup({ disabled: false });
             } else {
@@ -4867,22 +4865,36 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     //    $scope.TxtTransaccion_Pagos_TCarteraDife = Datos;
     //});
 
-    SrvDatosFijos.ConsultarOrConcepto().then(function (Datos) {
-        Lista_Datos_OrConcepto = Datos;
-        $("#TxtTransaccion_OrConcepto").dxSelectBox({
-            tabIndex: 1023,
-            dataSource: Datos,
-            displayExpr: "Descripcion",
-            valueExpr: "Codigo",
-            value: 0,
-            visible: false,
-            searchEnabled: true,
-            onValueChanged: function (data) {
-                Datos_OrConcepto = data.value;
-            }
-        });
-        $("#TxtTransaccion_OrConcepto").dxSelectBox({ value: Lista_Datos_OrConcepto[SeleccionarItem(Lista_Datos_OrConcepto, 0)].Codigo });
+    //Origen concepto pago
+    CargarListaLookup("/api/DatosFijos/ConsultarOrConcepto/", "TxtTransaccion_Pagos_OrigenConcepto", "", "Codigo", "Descripcion");
+    $("#TxtTransaccion_Pagos_OrigenConcepto").dxLookup({
+        label: "Or. Concepto",
+        placeholder: '',
+        dropDownOptions: {
+            hideOnOutsideClick: true,
+            showTitle: true,
+        },
+        onValueChanged: function (e) {
+            Datos_OrConcepto = e.value;
+        },
     });
+
+    //SrvDatosFijos.ConsultarOrConcepto().then(function (Datos) {
+    //    Lista_Datos_OrConcepto = Datos;
+    //    $("#TxtTransaccion_OrConcepto").dxSelectBox({
+    //        tabIndex: 1023,
+    //        dataSource: Datos,
+    //        displayExpr: "Descripcion",
+    //        valueExpr: "Codigo",
+    //        value: 0,
+    //        visible: false,
+    //        searchEnabled: true,
+    //        onValueChanged: function (data) {
+    //            Datos_OrConcepto = data.value;
+    //        }
+    //    });
+    //    $("#TxtTransaccion_OrConcepto").dxSelectBox({ value: Lista_Datos_OrConcepto[SeleccionarItem(Lista_Datos_OrConcepto, 0)].Codigo });
+    //});
 
     SrvDatosFijos.ConsultarDocRefF9().then(function (Datos) {
         Lista_Datos_DocRefF9 = Datos;
@@ -5521,7 +5533,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                 IntRevCartera: Datos_Pagos_ReversaCartera,
                 StrConceptoPago: Datos_Pagos_Concepto,
                 //StrTipoCarteraDiferencia: TxtTransaccion_Pagos_TCarteraDife,
-                IntOrigenConceptoPago: Datos_OrConcepto,
+                IntOrigenConceptoPago: Number(Datos_OrConcepto),
                 IntDocRefF9: Datos_DocRefF9,
                 //StrPagoAbr: Datos_Pagos_Abrev,
                 //IntFormaPagoCap: Datos_Pagos_FormaPago,
@@ -5923,11 +5935,16 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 
                 $("#TxtTransaccion_Pagos_ReversaCartera").dxCheckBox({ value: data.IntRevCartera, disabled: solo_ver });
 
-                if (data.IntRevCartera == 1) {
-                    $("#TxtTransaccion_Pagos_Concepto").dxLookup({ disabled: solo_ver });
-                } else {
+                if (solo_ver) {
                     $("#TxtTransaccion_Pagos_Concepto").dxLookup({ disabled: true });
+                } else {
+                    if (data.IntRevCartera == 1) {
+                        $("#TxtTransaccion_Pagos_Concepto").dxLookup({ disabled: false });
+                    } else {
+                        $("#TxtTransaccion_Pagos_Concepto").dxLookup({ disabled: true });
+                    }
                 }
+
             } catch (e) {
 
             }
@@ -6148,8 +6165,8 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             $("#TxtTransaccion_Pagos_Accion").dxRadioGroup({ value: data.IntAccion, disabled: solo_ver });
             $("#TxtTransaccion_Pagos_ReversaCartera").dxCheckBox({ value: data.IntRevCartera, disabled: solo_ver });
             $("#TxtTransaccion_Pagos_Concepto").dxLookup({ value: data.StrConceptoPago });
+            $("#TxtTransaccion_Pagos_OrigenConcepto").dxLookup({ value: data.IntOrigenConceptoPago.toString() });
             //Set_TxtTransaccion_Pagos_TCarteraDife(data.StrTipoCarteraDiferencia),
-            $("#TxtTransaccion_OrConcepto").dxSelectBox({ value: Lista_Datos_OrConcepto[SeleccionarItem(Lista_Datos_OrConcepto, data.IntOrigenConceptoPago)].Codigo, disabled: solo_ver });;
             $("#TxtTransaccion_DocRefF9").dxSelectBox({ value: Lista_Datos_DocRefF9[SeleccionarItem(Lista_Datos_DocRefF9, data.IntDocRefF9)].Codigo, disabled: solo_ver });
             //$("#TxtTransaccion_Pagos_Abrev").dxCheckBox({ value: data.StrPagoAbr });
             //$("#TxtTransaccion_Pagos_FormaPago").dxCheckBox({ value: data.IntFormaPagoCap });
@@ -6505,7 +6522,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             //$("#TxtTransaccion_Pagos_NoMuestraCartera").dxCheckBox({ value: "" });
             $("#TxtTransaccion_Pagos_Accion").dxRadioGroup({ value: 0, disabled: false });
             $("#TxtTransaccion_Pagos_ReversaCartera").dxCheckBox({ value: "", disabled: false });
-            $("#TxtTransaccion_OrConcepto").dxSelectBox({ value: "0", disabled: false });
+            $("#TxtTransaccion_Pagos_OrigenConcepto").dxLookup({ value: "0", disabled: false });
             $("#TxtTransaccion_DocRefF9").dxSelectBox({ value: "0", disabled: false });
             //$("#TxtTransaccion_Pagos_Abrev").dxCheckBox({ value: "" });
             //$("#TxtTransaccion_Pagos_FormaPago").dxCheckBox({ value: "" });
