@@ -1778,21 +1778,20 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 
                     $("#TxtTransaccion_Pagos_ReversaCartera").dxCheckBox({ tabIndex: 1015453 });
                     $("#TxtTransaccion_Pagos_Concepto").dxLookup({ tabIndex: 1015454 });
+                    $("#TxtTransaccion_Pagos_OrigenConcepto").dxLookup({ tabIndex: 1015455 });
+
 
                     $('#TxtTransaccion_Pagos_ReversaCartera').keydown(function (data) {
                         if (data.keyCode == 13 || data.keyCode == 113) {
                             var isDisabled = $("#TxtTransaccion_Pagos_Concepto").dxLookup("instance").option("disabled");
 
                             if (isDisabled) {
-                                CambiarTab("Impuestos", $rootScope.Edicion);
-                                setTimeout(function (e) {
-                                    $("#TxtTransaccion_Impto_ReteFteTercero").focus();
-                                }, 400);
+                                envia_foco_al_siguiente_campo(1015454);
                             }
                         }
                     });
 
-                    $("#TxtTransaccion_Pagos_Concepto").dxLookup({
+                    $("#TxtTransaccion_Pagos_OrigenConcepto").dxLookup({
                         onClosed: function (e) {
                             setTimeout(function (e) {
                                 CambiarTab("Impuestos", $rootScope.Edicion);
@@ -1802,9 +1801,9 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                     });
 
                     //Impuestos
-                    $("#TxtTransaccion_Impto_ReteFteTercero").dxCheckBox({ tabIndex: 1015455 });
-                    $("#TxtTransaccion_Impto_ReteIvaTercero").dxCheckBox({ tabIndex: 1015456 });
-                    $("#TxtTransaccion_Impto_ReteCreeProducto").dxCheckBox({ tabIndex: 1015457 });
+                    $("#TxtTransaccion_Impto_ReteFteTercero").dxCheckBox({ tabIndex: 1015456 });
+                    $("#TxtTransaccion_Impto_ReteIvaTercero").dxCheckBox({ tabIndex: 1015457 });
+                    $("#TxtTransaccion_Impto_ReteCreeProducto").dxCheckBox({ tabIndex: 1015458 });
 
 
                     $('#TxtTransaccion_Impto_ReteCreeProducto').keydown(function (data) {
@@ -1815,20 +1814,20 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                     });
 
                     //Defecto
-                    $("#TxtTransaccion_TerceroDef").dxLookup({ tabIndex: 1015458 });
-                    $("#TxtTransaccion_TerceroAuxDef").dxLookup({ tabIndex: 1015459 });
-                    $("#TxtTransaccion_FP_Anticipos").dxLookup({ tabIndex: 1015460 });
-                    $("#TxtTransaccion_BodegaDef").dxLookup({ tabIndex: 1015461 });
-                    $("#TxtTransaccion_BodegaAuxDef").dxLookup({ tabIndex: 1015462 });
-                    $("#TxtTransaccion_SucursalDef").dxLookup({ tabIndex: 1015463 });
-                    $("#TxtTransaccion_CCostoDef").dxLookup({ tabIndex: 1015464 });
-                    $("#TxtTransaccion_SubCCostoDef").dxLookup({ tabIndex: 1015465 });
-                    $("#TxtTransaccion_TransaccionDef").dxLookup({ tabIndex: 1015466 });
-                    $("#TxtTransaccion_FPagoDef").dxLookup({ tabIndex: 1015467 });
-                    $("#TxtTransaccion_CboCptoDocAdicional").dxLookup({ tabIndex: 1015468 });
+                    $("#TxtTransaccion_TerceroDef").dxLookup({ tabIndex: 1015459 });
+                    $("#TxtTransaccion_TerceroAuxDef").dxLookup({ tabIndex: 1015460 });
+                    $("#TxtTransaccion_FP_Anticipos").dxLookup({ tabIndex: 1015461 });
+                    $("#TxtTransaccion_BodegaDef").dxLookup({ tabIndex: 1015462 });
+                    $("#TxtTransaccion_BodegaAuxDef").dxLookup({ tabIndex: 1015463 });
+                    $("#TxtTransaccion_SucursalDef").dxLookup({ tabIndex: 1015464 });
+                    $("#TxtTransaccion_CCostoDef").dxLookup({ tabIndex: 1015465 });
+                    $("#TxtTransaccion_SubCCostoDef").dxLookup({ tabIndex: 1015466 });
+                    $("#TxtTransaccion_TransaccionDef").dxLookup({ tabIndex: 1015467 });
+                    $("#TxtTransaccion_FPagoDef").dxLookup({ tabIndex: 1015468 });
+                    $("#TxtTransaccion_CboCptoDocAdicional").dxLookup({ tabIndex: 1015469 });
 
                     //Botón de guardar registro
-                    $("#BtnGuardarTransaccion").dxButton({ tabIndex: 1015469 });
+                    $("#BtnGuardarTransaccion").dxButton({ tabIndex: 1015470 });
 
                 }, 1000);
                 break;
@@ -5955,17 +5954,17 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 
                 $("#txtTransaccion_Tipo").dxLookup({ value: Lista_Datos_Tipo_Causacion[SeleccionarItem(Lista_Datos_Tipo_Causacion, data.IntCausacion)].Codigo, disabled: solo_ver });
 
-                if (data.IntCausacion == 2) {
-                    $("#TxtTransaccion_Pagos_Concepto").dxLookup({ disabled: solo_ver });
-                } else {
-                    $("#TxtTransaccion_Pagos_Concepto").dxLookup({ disabled: true });
+                //if (data.IntCausacion == 2) {
+                //    $("#TxtTransaccion_Pagos_Concepto").dxLookup({ disabled: solo_ver });
+                //} else {
+                //    $("#TxtTransaccion_Pagos_Concepto").dxLookup({ disabled: true });
 
-                    if (data.IntRevCartera == 1) {
-                        $("#TxtTransaccion_Pagos_Concepto").dxLookup({ disabled: solo_ver });
-                    } else {
-                        $("#TxtTransaccion_Pagos_Concepto").dxLookup({ disabled: true });
-                    }
-                }
+                //    if (data.IntRevCartera == 1) {
+                //        $("#TxtTransaccion_Pagos_Concepto").dxLookup({ disabled: solo_ver });
+                //    } else {
+                //        $("#TxtTransaccion_Pagos_Concepto").dxLookup({ disabled: true });
+                //    }
+                //}
             } catch (e) {
 
             }
@@ -6165,7 +6164,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             $("#TxtTransaccion_Pagos_Accion").dxRadioGroup({ value: data.IntAccion, disabled: solo_ver });
             $("#TxtTransaccion_Pagos_ReversaCartera").dxCheckBox({ value: data.IntRevCartera, disabled: solo_ver });
             $("#TxtTransaccion_Pagos_Concepto").dxLookup({ value: data.StrConceptoPago });
-            $("#TxtTransaccion_Pagos_OrigenConcepto").dxLookup({ value: data.IntOrigenConceptoPago.toString() });
+            $("#TxtTransaccion_Pagos_OrigenConcepto").dxLookup({ value: data.IntOrigenConceptoPago.toString(), disabled: solo_ver });
             //Set_TxtTransaccion_Pagos_TCarteraDife(data.StrTipoCarteraDiferencia),
             $("#TxtTransaccion_DocRefF9").dxSelectBox({ value: Lista_Datos_DocRefF9[SeleccionarItem(Lista_Datos_DocRefF9, data.IntDocRefF9)].Codigo, disabled: solo_ver });
             //$("#TxtTransaccion_Pagos_Abrev").dxCheckBox({ value: data.StrPagoAbr });
