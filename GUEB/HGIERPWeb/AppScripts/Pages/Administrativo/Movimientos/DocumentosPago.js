@@ -1719,7 +1719,9 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 			                    if (edicion_actual.EdicionAplicativo > 1) {
 			                        if (configuracion_recibo_documento_pago.origen_concepto_pago == 0) {
 			                            SrvDocumentos.ObtenerConceptoClase(options.data.Tr, data.value).then(function (res) {
-			                                $('#txtDocumento_Pago_Concepto_' + index_pago).dxTextBox({ value: res.StrConcepto });
+			                                $('#txtDocumento_Pago_Concepto_' + index_pago).dxTextBox({
+			                                    value: res.StrConcepto
+			                                });
 			                            })
 			                        } else {
 			                            $('#txtDocumento_Pago_Concepto_' + index_pago).dxTextBox({ value: configuracion_recibo_documento_pago.concepto_pago });
@@ -3458,6 +3460,7 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 
     //Crear Documento
     function CrearDocumentoNuevo(documento) {
+
         //console.log("Creando documento.....", documento);
 
         documento.StrTercero = txt_hgi_DocumentosPago_Tercero;
@@ -3465,6 +3468,17 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
         documento.DatVencimiento = $("#TxtDocumentosPago_Fecha").dxDateBox("instance").option().value;
         SrvDocumentos.GuardarDesdeDetallePago(documento).then(function (data) {
             //console.log("Creo documento.....", documento);
+            SrvDocPagos.GuardarDetalle(documento).then(function (data) {
+                $("#txtdocumento_detalle_pago_Boton_" + index_pago).hide();
+                consecutivoPago = 0;
+                LlenarEncabezado_DocumentoPago(data);
+                txt_hgi_ConDocumento_idSeguridad = data.IdSeguridad;
+
+                setTimeout(function () {
+                    $('input[accesskey="codigo_transaccion"]:last').focus();
+                    guardando_detalle_pago_en_proceso = false;
+                }, 2000);
+            });
         });
     }
 

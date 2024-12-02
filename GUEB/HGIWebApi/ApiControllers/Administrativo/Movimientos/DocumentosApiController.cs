@@ -349,13 +349,18 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
                 TblDocumentos documento = _documento.ConsultarPorCodigo(codigo_transaccion, codigo_documento);
 
-
-                if (documento == null)
-                    throw new ApplicationException("Documento no encontrado");
-
                 Ctrl_ProductosClase _clase = new Ctrl_ProductosClase(auth);
 
-                TblClases clase = _clase.Consultar(documento.StrClase);
+                TblClases clase;
+
+                if (documento == null)
+                {
+                    clase = _clase.Consultar("0");
+                }
+                else
+                {
+                    clase = _clase.Consultar(documento.StrClase);
+                }
 
                 object resultado = new
                 {
