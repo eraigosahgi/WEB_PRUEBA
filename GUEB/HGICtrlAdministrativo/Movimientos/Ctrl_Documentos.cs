@@ -593,8 +593,11 @@ namespace HGICtrlAdministrativo.Movimientos
 					}
 				}
 
-				///Guarda el documento
-				objeto = this.Add(objeto);
+                objeto.StrTranCostos = (!string.IsNullOrWhiteSpace(objeto.StrTranCostos)) ? objeto.StrTranCostos : "0";
+                objeto.StrDocCostos = (!string.IsNullOrWhiteSpace(objeto.StrDocCostos)) ? objeto.StrDocCostos : "0";
+
+                ///Guarda el documento
+                objeto = this.Add(objeto);
 
 			}
 			catch (Exception e)
