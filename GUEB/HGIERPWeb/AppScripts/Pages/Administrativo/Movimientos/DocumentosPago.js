@@ -1493,10 +1493,34 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
                             var datos = $("#txtdocumento_detalle_pago_Boton_" + registro_anterior);
                             setTimeout(function () {
                                 if (datos[0].accessKey == "si") {
-                                    $("#wait").show();
-                                    ActualizarDocumentoDetallePago(e.rows[e.prevRowIndex].data, registro_anterior);
+
+                                    var permite_guardar = true;
+                                    var tercero = $('#txtDocumento_Pago_Tercero_cursor_' + registro_anterior).val()
+
+                                    var result = DevExpress.validationEngine.validateGroup('ValidarGestionDocumentoDetallePagos_' + registro_anterior);
+
+                                    if (configuracion_recibo_documento_pago.pagos_bloquea_no_tercero && configuracion_recibo_documento_pago.pagos_maneja_tercero) {
+                                        if (tercero != txt_hgi_DocumentosPago_Tercero) {
+                                            permite_guardar = false;
+                                            var campo_tercero_pago = $('#txtDocumento_Pago_Tercero_' + registro_anterior).dxTextBox('instance');
+                                            campo_tercero_pago.option('validationStatus', 'invalid');
+                                            DevExpress.ui.notify("El documento no pertenece al tercero.", 'error', 3000);
+
+                                        } else {
+                                            var campo_tercero_pago = $('#txtDocumento_Pago_Tercero_' + registro_anterior).dxTextBox('instance');
+                                            campo_tercero_pago.option('validationStatus', 'valid');
+                                        }
+                                    }
+
+
+                                    if (permite_guardar == true && result.isValid == true) {
+                                        ActualizarDocumentoDetallePago(e.rows[e.prevRowIndex].data, registro_anterior);
+                                    } else {
+                                        DevExpress.ui.notify("Debe validar los campos que estan en color rojo para poder guardar", 'error', 3000);
+                                    }
+
                                 }
-                            }, 10);
+                            }, 50);
                         } catch (e) {
                         }
                     }
@@ -1717,11 +1741,14 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 			                    var edicion_actual = modulos.find(modulo => modulo.AplicacionCodigo == aplicacion_actual);
 
 			                    if (edicion_actual.EdicionAplicativo > 1) {
-			                        if (configuracion_recibo_documento_pago.origen_concepto_pago == 0) {
+			                        if (configuracion_recibo_documento_pago.origen_concepto_pago == 0 && options.data.Tr != '') {
 			                            SrvDocumentos.ObtenerConceptoClase(options.data.Tr, data.value).then(function (res) {
-			                                $('#txtDocumento_Pago_Concepto_' + index_pago).dxTextBox({
-			                                    value: res.StrConcepto
-			                                });
+			                                $('#txtDocumento_Pago_Concepto_' + index_pago).dxTextBox({ value: res.StrConcepto });
+			                                try {
+			                                    $('#txtDocumento_Pago_Tercero_' + index_pago).dxTextBox({ value: res.StrTercero });
+			                                } catch (e) {
+
+			                                }
 			                            })
 			                        } else {
 			                            $('#txtDocumento_Pago_Concepto_' + index_pago).dxTextBox({ value: configuracion_recibo_documento_pago.concepto_pago });
@@ -2639,7 +2666,7 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 
 			                    var result = e.validationGroup.validate();
 
-			                    if (configuracion_recibo_documento_pago.pagos_bloquea_no_tercero) {
+			                    if (configuracion_recibo_documento_pago.pagos_bloquea_no_tercero && configuracion_recibo_documento_pago.pagos_maneja_tercero) {
 			                        if (options.data.Tercero != txt_hgi_DocumentosPago_Tercero) {
 			                            result.isValid = false;
 			                            var campo_tercero_pago = $('#txtDocumento_Pago_Tercero_' + index_pago).dxTextBox('instance');
@@ -3918,6 +3945,7 @@ app.controller('F4ConceptosController', function F4ConceptosController($scope, $
                         if ($('#txtdocumento_detalle_pago_Valor_' + index_pago).dxNumberBox("option", "value") == null || $('#txtdocumento_detalle_pago_Valor_' + index_pago).dxNumberBox("option", "value") == '' || $('#txtdocumento_detalle_pago_Valor_cursor' + index_pago).val() == null) {
 
                             var transaccion = $("#txtDocumento_Pago_Transaccion_cursor_" + index_pago).val();
+                            var tercero = $("#txtDocumento_Pago_Tercero_cursor_" + index_pago).val();
                             var documento = $("#txtdocumento_documento_pago_cursor_" + index_pago).val();
                             var cuota = $("#txtdocumento_detalle_cuota_cursor_" + index_pago).val() ? $("#txtdocumento_detalle_cuota_cursor_" + index_pago).val() : 1;
 
@@ -3930,6 +3958,21 @@ app.controller('F4ConceptosController', function F4ConceptosController($scope, $
                                 saldoCateraDoc = resultadoFiltrado.Valor;
                                 $('#txtdocumento_detalle_pago_DocRef_' + index_pago).dxTextBox({ value: resultadoFiltrado.DocRef });
                                 $('#txtdocumento_detalle_pago_Valor_' + index_pago).dxNumberBox({ value: resultadoFiltrado.Valor });
+                            } else {
+                                if (transaccion != '' && tercero != '') {
+                                    SrvDocPagos.ObtenerCarteraTercero(transaccion, documento, tercero).then(function (data) {
+                                        const resultadoFiltrado = data.find(item =>
+                                            item.Tr == transaccion &&
+                                            item.Doc == documento &&
+                                            item.Cuota == cuota);
+
+                                        if (resultadoFiltrado) {
+                                            saldoCateraDoc = resultadoFiltrado.Valor;
+                                            $('#txtdocumento_detalle_pago_DocRef_' + index_pago).dxTextBox({ value: resultadoFiltrado.DocRef });
+                                            $('#txtdocumento_detalle_pago_Valor_' + index_pago).dxNumberBox({ value: resultadoFiltrado.Valor });
+                                        }
+                                    })
+                                }
                             }
                         }
                     }
@@ -4524,6 +4567,20 @@ app.controller('F4TercerosController', function F4TercerosController($scope, $ro
                         setTimeout(function () { $('#txtdocumento_detalle_pago_DocRef_cursor_' + index_pago).focus() }, 200);
                     }
                     //}
+                } else {
+
+                    if (configuracion_recibo_documento_pago.pagos_bloquea_no_tercero) {
+                        if (Codigo != txt_hgi_DocumentosPago_Tercero) {
+
+                            var campo_tercero_pago = $('#txtDocumento_Pago_Tercero_' + index_pago).dxTextBox('instance');
+                            campo_tercero_pago.option('validationStatus', 'invalid');
+                            DevExpress.ui.notify("El documento no pertenece al tercero.", 'error', 3000);
+
+                        } else {
+                            var campo_tercero_pago = $('#txtDocumento_Pago_Tercero_' + index_pago).dxTextBox('instance');
+                            campo_tercero_pago.option('validationStatus', 'valid');
+                        }
+                    }
                 }
             }
         }

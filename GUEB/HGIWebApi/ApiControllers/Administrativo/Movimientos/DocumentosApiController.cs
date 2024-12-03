@@ -366,6 +366,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                 {
                     clase.StrIdClase,
                     clase.StrConcepto,
+                    documento.StrTercero
                 };
 
                 //Respuesta exitosa
