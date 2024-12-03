@@ -412,6 +412,7 @@
     <Compile Include="ApiControllers\Crm\EventosAlertaApiController.cs" />
     <Compile Include="ApiControllers\Crm\FuentesApiController.cs" />
     <Compile Include="ApiControllers\Crm\GestionDocumentosApiController.cs" />
+    <Compile Include="ApiControllers\Crm\Gestion_Comercial\GestionTercerosApiController.cs" />
     <Compile Include="ApiControllers\Crm\Gestion_Comercial\OportunidadesApiController.cs" />
     <Compile Include="ApiControllers\Crm\Gestion_Documental\ClasesDocApiController.cs" />
     <Compile Include="ApiControllers\Crm\Gestion_Documental\TiposDocApiController.cs" />
@@ -647,6 +648,7 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="ApiControllers\Administrativo\PropiedadHorizontal\Asamblea\" />
+    <Folder Include="ApiControllers\Contable\Utilitarios\" />
     <Folder Include="ApiControllers\HGIServiciosWeb\" />
     <Folder Include="AppArchivos\Configuracion\" />
     <Folder Include="App_Data\" />
@@ -756,7 +758,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54065</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:55557/</IISUrl>
+          <IISUrl>http://localhost:60660/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>
