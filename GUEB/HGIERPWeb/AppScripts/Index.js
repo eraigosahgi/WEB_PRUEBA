@@ -1127,6 +1127,9 @@ app.controller("indexController", function ($http, $scope, $routeParams, $compil
 			case "Oportunidades":
 				PageInfo = { templateUrl: "../Pages/Crm/Gestion_Comercial/OportunidadesConsulta.html", tituloPagina: "Oportunidades", rutaPagina: "Oportunidades" };
 				break;
+		    case "GestionTerceros":
+		        PageInfo = { templateUrl: "../Pages/Crm/Gestion_Comercial/GestionTerceros.html", tituloPagina: "Gestión Terceros", rutaPagina: "GestionTerceros" };
+		        break;
 				// Gestion Documental
 			case "ClasesGestionDoc":
 				PageInfo = { templateUrl: "../Pages/Crm/Gestion_Documental/ClasesDocConsulta.html", tituloPagina: "Clases", rutaPagina: "ClasesGestionDoc" };

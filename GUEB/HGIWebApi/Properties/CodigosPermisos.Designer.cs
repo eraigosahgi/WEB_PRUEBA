@@ -754,6 +754,15 @@ namespace HGIWebApi.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 2710222.
+        /// </summary>
+        internal static string CrmGestionTerceros {
+            get {
+                return ResourceManager.GetString("CrmGestionTerceros", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 2710118.
         /// </summary>
         internal static string CrmNiveles {

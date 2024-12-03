@@ -177,7 +177,9 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="AppScripts\Pages\Administrativo\PropiedadHorizontal\Asamblea\" />
+    <Folder Include="AppScripts\Pages\Contable\Utilitarios\" />
     <Folder Include="AppScripts\Services\Administrativo\PropiedadHorizontal\Asamblea\" />
+    <Folder Include="AppScripts\Services\Contable\Utilitarios\" />
     <Folder Include="App_Data\" />
     <Folder Include="Productos\" />
     <Folder Include="Views\Pages\Administrativo\PropiedadHorizontal\Asamblea\" />
@@ -231,6 +233,7 @@
     <Content Include="AppScripts\Pages\Contable\Movimientos\ConDocumentos.js" />
     <Content Include="AppScripts\Pages\Contable\Procesos\CierreAnual.js" />
     <Content Include="AppScripts\Pages\Contable\Procesos\GruposContables.js" />
+    <Content Include="AppScripts\Pages\Crm\Gestion_Comercial\GestionTerceros.js" />
     <Content Include="AppScripts\Pages\Crm\Gestion_Comercial\Oportunidades.js" />
     <Content Include="AppScripts\Pages\Crm\Gestion_Documental\ClasesDoc.js" />
     <Content Include="AppScripts\Pages\Crm\Gestion_Documental\TiposDoc.js" />
@@ -426,6 +429,7 @@
     <Content Include="AppScripts\Services\Contable\Procesos\SrvActualizaMovimiento.js" />
     <Content Include="AppScripts\Services\Contable\Procesos\SrvCierreAnual.js" />
     <Content Include="AppScripts\Services\Contable\Procesos\SrvGruposContables.js" />
+    <Content Include="AppScripts\Services\Crm\Gestion_Comercial\SrvGestionTerceros.js" />
     <Content Include="AppScripts\Services\Crm\Gestion_Comercial\SrvOportunidades.js" />
     <Content Include="AppScripts\Services\Crm\Gestion_Documental\SrvClasesDoc.js" />
     <Content Include="AppScripts\Services\Crm\Gestion_Documental\SrvTiposDoc.js" />
@@ -3540,6 +3544,7 @@
     <Content Include="Views\Pages\Contable\Procesos\CierreAnualGestion.html" />
     <Content Include="Views\Pages\Contable\Procesos\GruposContablesConsulta.html" />
     <Content Include="Views\Pages\Contable\Procesos\GruposContablesGestion.html" />
+    <Content Include="Views\Pages\Crm\Gestion_Comercial\GestionTerceros.html" />
     <Content Include="Views\Pages\Crm\Gestion_Comercial\OportunidadesConsulta.html" />
     <Content Include="Views\Pages\Crm\Gestion_Comercial\OportunidadesGestion.html" />
     <Content Include="Views\Pages\Crm\Gestion_Documental\ClasesDocConsulta.html" />
