@@ -395,19 +395,19 @@ app.controller('DocumentosPagoConsultaController', function DocumentosPagoConsul
 						fieldHtml = "";
 				    try {
 
-				        /*if (options.column.dataField == "IntPago" || options.column.dataField == "IntBanco" || options.column.dataField == "IntDiferencia") {
+				        if (options.column.dataField == "IntPago" || options.column.dataField == "IntBanco" ) {
 				            if (fieldData != undefined) {
 				                var resultado = FormatoHgi.monto(fieldData, ptro_gen_valor_decimales);
 				                options.cellElement.html(resultado);
 				            }
-				        }*/
-				        if (options.column.dataField == "IntDiferencia") {
-				            if (fieldData != undefined) {
-				                if (fieldData != 0) {
-				                    existe_diferencia = true;
-				                }
-				            }
 				        }
+				        //if (options.column.dataField == "IntDiferencia") {
+				        //    if (fieldData != undefined) {
+				        //        if (fieldData != 0) {
+				        //            existe_diferencia = true;
+				        //        }
+				        //    }
+				        //}
 				    } catch (err) {
 				    }
 
@@ -495,38 +495,41 @@ app.controller('DocumentosPagoConsultaController', function DocumentosPagoConsul
 				    dataField: "Nombre_Tercero",
 				    dataType: "string"
 				},
-				//{
-				//    caption: "Pago",
-				//    dataField: "IntPago",
+				{
+				    caption: "Pago",
+				    dataField: "IntPago",
 
-				//},
-				//{
-				//    caption: "Banco",
-				//    dataField: "IntBanco",
+				},                               
+				{
+				    caption: "Banco",
+				    dataField: "IntBanco",
 
-				//},
-				//{
-				//    caption: "Diferencia",
-				//    dataField: "IntDiferencia",
-				//    //cellTemplate: function (container, options) {
+				},                
+				{
+				    caption: "Diferencia",
+				    //dataField: "IntDiferencia",
+				    cellTemplate: function (container, options) {
+				        console.log(options.data.IntBanco);
+				        console.log(options.data.IntPago);
+				        var valor = (options.data.IntBanco - options.data.IntPago);
 
-				//    //	if (options.value != 0) {
-				//    //		options.value = FormatoHgi.monto(options.value, ptro_gen_valor_decimales);
-				//    //		$("<div style='font-weight: 700; color: red;  padding:2px;'>")
-				//    //		//$("<div style='background-color: red; color: white;  padding:2px;'>")
-				//    //		.append(options.value)
-				//    //		.appendTo(container);
-				//    //	} else {
-				//    //		options.value = FormatoHgi.monto(options.value, ptro_gen_valor_decimales);
-				//    //		$("<div>")
-				//    //		.append(options.value)
-				//    //		.appendTo(container);
-				//    //	}
+				        if (valor != 0) {
+				            valor = FormatoHgi.monto(valor, ptro_gen_valor_decimales);
+				            $("<div style='font-weight: 700; color: red;  padding:2px; text-align: right;'>")
+				    		//$("<div style='background-color: red; color: white;  padding:2px;'>")
+				    		.append(valor)
+				    		.appendTo(container);
+				    	} else {
+				            valor = FormatoHgi.monto(valor, ptro_gen_valor_decimales);
+				            $("<div style='font-weight: 700; padding:2px; text-align: right;'>")
+				    		.append(valor)
+				    		.appendTo(container);
+				    	}
 
 
 
-				//    //},
-				//}
+				    },
+				}
 
                 ]
 
