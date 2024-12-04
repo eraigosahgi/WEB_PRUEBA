@@ -1,11 +1,5 @@
 ﻿<!--//Se deben mover estas clases al dx global una vez se terminen de validar las clases que se necesitan-->
 <style>
-	.dx-datagrid-headers {
-		color: orangered;
-		font-size: 14px;
-		font-weight: bold;
-	}
-
 	.dx-state-disabled.dx-widget, .dx-state-disabled .dx-widget {
 		opacity: 0.8;
 		-webkit-user-select: none;
@@ -17,10 +11,10 @@
 		cursor: default;
 	}
 
-
 	.totalesConDocumentos {
 		text-align: right;		
 	}
+
 	.DifenciaConDocumentos {
 		text-align: right;
 		/*background-color: red;
@@ -33,6 +27,15 @@
 		color: red;  
 		padding:2px;
 	}
+
+    /* Grid */
+    #gridConDocumentos .dx-datagrid .dx-row > td {
+        padding: 0px !important;
+    }
+    #gridConDocumentos .dx-datagrid-headers .dx-datagrid-table .dx-row > td {
+        padding: 5px !important;
+    }
+
 </style>
 
 <div class="card" ng-app="app" ng-controller="ConDocumentosGestionController" id="ConDocumentosGestionController">
@@ -108,19 +111,16 @@
 				</div>
 			</div>
 
-
 			<div class="row">
 
 				<div class="col-md-12">
-
-
-					<hr />
+					<hr style="margin-bottom: 0px" />
 					<!--Panel detalle del documento-->
-					<div class="card">
+					<div class="card" style="border: none;">
 						<div class="card-body">
 							<div class="row">
 								<div id="panel_ConDocumento_Detalle"></div>
-								<div id="gridConDocumentos" style="padding-top:10px; padding-left:0px; padding-right:0px; height:400px; "></div>
+								<div id="gridConDocumentos" style="padding-top:10px; padding-left:0px; padding-right:0px; height:417px; "></div>
 
 							</div>
 						</div>
@@ -130,8 +130,6 @@
 					<hr />
 					<div>
 						<div class="row">
-
-
 							<div class="col-md-4 ">
 								<div>
 									<div class="dx-field">
