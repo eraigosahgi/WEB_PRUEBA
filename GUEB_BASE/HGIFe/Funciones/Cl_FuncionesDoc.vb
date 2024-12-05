@@ -2736,830 +2736,832 @@ Public Class Cl_FuncionesDoc
 		End If
 	End Sub
 
-	''' <summary>
-	''' crea el detalle del documento realizando las validaciones
-	''' </summary>
-	''' <param name="PTransaccion"></param>
-	''' <param name="PDocumento"></param>
-	''' <param name="PProducto"></param>
-	''' <param name="PStrUnidad"></param>
-	''' <param name="PLote"></param>
-	''' <param name="PTalla"></param>
-	''' <param name="PColor"></param>
-	''' <param name="PstrDocRefD"></param>
-	''' <param name="PstrTercero1"></param>
-	''' <param name="PintCantidad"></param>
-	''' <param name="PintCantidadInv"></param>
-	''' <param name="PintPrecio1"></param>
-	''' <param name="PstrSerie"></param>
-	''' <param name="PstrSerie1"></param>
-	''' <param name="PstrSerie2"></param>
-	''' <param name="PstrSerie3"></param>
-	''' <param name="PintFactor"></param>
-	''' <param name="PDatFecha1"></param>
-	''' <param name="PDatFecha2"></param>
-	''' <param name="PstrBodega"></param>
-	''' <param name="PDescuentoTercero"></param>
-	''' <param name="PDescuentoU"></param>
-	''' <param name="PPorDescuento"></param>
-	''' <param name="PStrDependencia"></param>
-	''' <param name="PVendedor"></param>
-	''' <param name="PSucursal"></param>
-	''' <param name="PCCosto"></param>
-	''' <param name="PSubCCosto"></param>
-	''' <param name="PTipo"></param>
-	''' <param name="PintValorCosto"></param>
-	''' <param name="PDescripcion1"></param>
-	''' <param name="PActualizaPrecio0">no se usa en la funcion</param>
-	''' <param name="PMensaje"></param>
-	''' <param name="PmensajeRet">almacena la respuesta de la ejecucion</param>
-	''' <param name="PPedido">Indica si el detale que se esta insertando es desde el pedido</param>
-	''' <param name="ConvierteFE">Indica si es el detalle de un documento que era POS y lo convertieron a FE</param>
-	''' <param name="PDgrDetalle">Grid donde se actualizan los datos luego de recalcularlos (Solo para ERP)</param>
-	''' <param name="SoloRecalcula">Indica si se desea solo recalcular el detalle sin insertarlo en la base de datos. True para solo recalcular, False para insertar el detalle en la base de datos.</param>
-	''' <param name="IvaIncluidoDoc">Valor correspondiente al check IvaIncluido del documento</param>
-	''' <returns>Retorna verdadero si se crea correctamente el detalle del documento, de lo contrario, falso.</returns>
-	Public Shared Function CreaDetalleDocumentos(ByVal PTransaccion As String, ByVal PDocumento As Long, ByVal PProducto As String, ByVal PStrUnidad As String, ByVal PLote As String, ByVal PTalla As String, ByVal PColor As String, ByVal PstrDocRefD As String, ByVal PstrTercero1 As String, ByVal PintCantidad As Double, ByVal PintCantidadInv As Double, ByVal PintPrecio1 As Double, ByVal PstrSerie As String, ByVal PstrSerie1 As String, ByVal PstrSerie2 As String, ByVal PstrSerie3 As String, ByVal PintFactor As Double, ByVal PDatFecha1 As Date, ByVal PDatFecha2 As Date, ByVal PstrBodega As String, ByVal PDescuentoTercero As Boolean, ByVal PDescuentoU As Double, ByVal PPorDescuento As Double, ByVal PStrDependencia As String, ByVal PVendedor As String, ByVal PSucursal As String, ByVal PCCosto As String, ByVal PSubCCosto As String, ByVal PTipo As Byte, ByVal PintValorCosto As Double, ByVal PDescripcion1 As String, ByVal PActualizaPrecio0 As Boolean, ByVal PMensaje As Byte, ByRef PmensajeRet As String, Optional ByVal PPedido As Boolean = False, Optional ByVal PGratis As Boolean = False, Optional ByVal PValorBaseImpuesto As Double = 0, Optional ByVal IntValRteFuente As Double = 0, Optional ByVal StrUbicacion As String = "0", Optional ByVal ConvierteFE As Boolean = False, Optional ByVal PintValorMoneda As Double = 1, Optional PDgrDetalle As HgiGrid = Nothing, Optional SoloRecalcula As Boolean = False, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing, Optional ByVal IdSeguridadDet As String = Nothing, Optional ByVal ValorTotal As Double = 0, Optional ByVal ValorImpuesto2 As Double = 0, Optional IvaIncluidoDoc As Boolean = False) As Boolean
-		Dim Strsql As String
-		Dim MIntIva As Double
-		Dim MIntImpuesto1A As Double
-		Dim MIntImpuesto2A As Double
-		Dim MintVrTotal As Double
-		'Dim mstrUnidad1 As String
-		Dim PintSaldo As Double
-		Dim ControlExistencias As Byte
-		Dim MintPorDescuento As Double
-		Dim MintValDescuento As Double
-		Dim DecimalesDetTr As Byte
-		Dim PintVUSaldoF As Double
-		Dim TransaccionG As TblTransacciones
-		Dim PstrTerceroDocumento As String = ""
-		Dim RestaValor As Double
-		Dim IntFactorW As Decimal = 1
-		Dim Cmd As Cl_EjecutarSQL
-		Dim Lector As DataTable = New DataTable()
-		Dim IntCantidadw As Decimal
-		Dim IntBaseAjuste As Integer = 10
-		Dim IntVrSubTotal As Decimal
-		Dim VrIvaC As Decimal
-		Dim VrImpConsumo As Decimal
-		Dim VrImpPlastico As Double
+    ''' <summary>
+    ''' crea el detalle del documento realizando las validaciones
+    ''' </summary>
+    ''' <param name="PTransaccion"></param>
+    ''' <param name="PDocumento"></param>
+    ''' <param name="PProducto"></param>
+    ''' <param name="PStrUnidad"></param>
+    ''' <param name="PLote"></param>
+    ''' <param name="PTalla"></param>
+    ''' <param name="PColor"></param>
+    ''' <param name="PstrDocRefD"></param>
+    ''' <param name="PstrTercero1"></param>
+    ''' <param name="PintCantidad"></param>
+    ''' <param name="PintCantidadInv"></param>
+    ''' <param name="PintPrecio1"></param>
+    ''' <param name="PstrSerie"></param>
+    ''' <param name="PstrSerie1"></param>
+    ''' <param name="PstrSerie2"></param>
+    ''' <param name="PstrSerie3"></param>
+    ''' <param name="PintFactor"></param>
+    ''' <param name="PDatFecha1"></param>
+    ''' <param name="PDatFecha2"></param>
+    ''' <param name="PstrBodega"></param>
+    ''' <param name="PDescuentoTercero"></param>
+    ''' <param name="PDescuentoU"></param>
+    ''' <param name="PPorDescuento"></param>
+    ''' <param name="PStrDependencia"></param>
+    ''' <param name="PVendedor"></param>
+    ''' <param name="PSucursal"></param>
+    ''' <param name="PCCosto"></param>
+    ''' <param name="PSubCCosto"></param>
+    ''' <param name="PTipo"></param>
+    ''' <param name="PintValorCosto"></param>
+    ''' <param name="PDescripcion1"></param>
+    ''' <param name="PActualizaPrecio0">no se usa en la funcion</param>
+    ''' <param name="PMensaje"></param>
+    ''' <param name="PmensajeRet">almacena la respuesta de la ejecucion</param>
+    ''' <param name="PPedido">Indica si el detale que se esta insertando es desde el pedido</param>
+    ''' <param name="ConvierteFE">Indica si es el detalle de un documento que era POS y lo convertieron a FE</param>
+    ''' <param name="PDgrDetalle">Grid donde se actualizan los datos luego de recalcularlos (Solo para ERP)</param>
+    ''' <param name="SoloRecalcula">Indica si se desea solo recalcular el detalle sin insertarlo en la base de datos. True para solo recalcular, False para insertar el detalle en la base de datos.</param>
+    ''' <param name="IvaIncluidoDoc">Valor correspondiente al check IvaIncluido del documento</param>
+    ''' <returns>Retorna verdadero si se crea correctamente el detalle del documento, de lo contrario, falso.</returns>
 
-		Dim EmpresaActual As Integer = Cl_VariablesGlobales.EmpresaActual
-		Dim IdAplicativo As Integer = Cl_VariablesGlobales.IdAplicativo
-		Dim PedidoXTalla As Boolean = Cl_VariablesGlobales.PedidoXTalla
-		Dim PedidoXColor As Boolean = Cl_VariablesGlobales.PedidoXColor
-		Dim PedidoXVinculado As Boolean = Cl_VariablesGlobales.PedidoXVinculado
-		Dim PedidoXBodega As Boolean = Cl_VariablesGlobales.PedidoXBodega
-		Dim SaldoXLote As Boolean = Cl_VariablesGlobales.SaldoXLote
-		Dim SaldoXTalla As Boolean = Cl_VariablesGlobales.SaldoXTalla
-		Dim SaldoXColor As Boolean = Cl_VariablesGlobales.SaldoXColor
-		Dim AgnoActual As Integer = Cl_VariablesGlobales.AgnoActual
-		Dim PeriodoActual As Integer = Cl_VariablesGlobales.PeriodoActual
-		Dim FechaNula As Date = Cl_VariablesGlobales.FechaNula
-		Dim IntKardexAutomatico As Integer = Cl_VariablesGlobales.IntKardexAutomatico
-		Dim ValorUVT As Double = Cl_VariablesGlobales.ValorUVT
+    Public Shared Function CreaDetalleDocumentos(ByVal PTransaccion As String, ByVal PDocumento As Long, ByVal PProducto As String, ByVal PStrUnidad As String, ByVal PLote As String, ByVal PTalla As String, ByVal PColor As String, ByVal PstrDocRefD As String, ByVal PstrTercero1 As String, ByVal PintCantidad As Double, ByVal PintCantidadInv As Double, ByVal PintPrecio1 As Double, ByVal PstrSerie As String, ByVal PstrSerie1 As String, ByVal PstrSerie2 As String, ByVal PstrSerie3 As String, ByVal PintFactor As Double, ByVal PDatFecha1 As Date, ByVal PDatFecha2 As Date, ByVal PstrBodega As String, ByVal PDescuentoTercero As Boolean, ByVal PDescuentoU As Double, ByVal PPorDescuento As Double, ByVal PStrDependencia As String, ByVal PVendedor As String, ByVal PSucursal As String, ByVal PCCosto As String, ByVal PSubCCosto As String, ByVal PTipo As Byte, ByVal PintValorCosto As Double, ByVal PDescripcion1 As String, ByVal PActualizaPrecio0 As Boolean, ByVal PMensaje As Byte, ByRef PmensajeRet As String, Optional ByVal PPedido As Boolean = False, Optional ByVal PGratis As Boolean = False, Optional ByVal PValorBaseImpuesto As Double = 0, Optional ByVal IntValRteFuente As Double = 0, Optional ByVal StrUbicacion As String = "0", Optional ByVal ConvierteFE As Boolean = False, Optional ByVal PintValorMoneda As Double = 1, Optional PDgrDetalle As HgiGrid = Nothing, Optional SoloRecalcula As Boolean = False, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing, Optional ByVal IdSeguridadDet As String = Nothing, Optional ByVal ValorTotal As Double = 0, Optional ByVal ValorImpuesto2 As Double = 0, Optional IvaIncluidoDoc As Boolean = False) As Boolean
+        Dim Strsql As String
+        Dim MIntIva As Double
+        Dim MIntImpuesto1A As Double
+        Dim MIntImpuesto2A As Double
+        Dim MintVrTotal As Double
+        'Dim mstrUnidad1 As String
+        Dim PintSaldo As Double
+        Dim ControlExistencias As Byte
+        Dim MintPorDescuento As Double
+        Dim MintValDescuento As Double
+        Dim DecimalesDetTr As Byte
+        Dim PintVUSaldoF As Double
+        Dim TransaccionG As TblTransacciones
+        Dim PstrTerceroDocumento As String = ""
+        Dim RestaValor As Double
+        Dim IntFactorW As Decimal = 1
+        Dim Cmd As Cl_EjecutarSQL
+        Dim Lector As DataTable = New DataTable()
+        Dim IntCantidadw As Decimal
+        Dim IntBaseAjuste As Integer = 10
+        Dim IntVrSubTotal As Decimal
+        Dim VrIvaC As Decimal
+        Dim VrImpConsumo As Decimal
+        Dim VrImpPlastico As Double
+
+        Dim EmpresaActual As Integer = Cl_VariablesGlobales.EmpresaActual
+        Dim IdAplicativo As Integer = Cl_VariablesGlobales.IdAplicativo
+        Dim PedidoXTalla As Boolean = Cl_VariablesGlobales.PedidoXTalla
+        Dim PedidoXColor As Boolean = Cl_VariablesGlobales.PedidoXColor
+        Dim PedidoXVinculado As Boolean = Cl_VariablesGlobales.PedidoXVinculado
+        Dim PedidoXBodega As Boolean = Cl_VariablesGlobales.PedidoXBodega
+        Dim SaldoXLote As Boolean = Cl_VariablesGlobales.SaldoXLote
+        Dim SaldoXTalla As Boolean = Cl_VariablesGlobales.SaldoXTalla
+        Dim SaldoXColor As Boolean = Cl_VariablesGlobales.SaldoXColor
+        Dim AgnoActual As Integer = Cl_VariablesGlobales.AgnoActual
+        Dim PeriodoActual As Integer = Cl_VariablesGlobales.PeriodoActual
+        Dim FechaNula As Date = Cl_VariablesGlobales.FechaNula
+        Dim IntKardexAutomatico As Integer = Cl_VariablesGlobales.IntKardexAutomatico
+        Dim ValorUVT As Double = Cl_VariablesGlobales.ValorUVT
 
 
         Cl_Versiones.EstablecerConfiguracionRegional()
 
         If Not IsNothing(obj_variables_globales) Then
-			EmpresaActual = obj_variables_globales.EmpresaActual
-			IdAplicativo = obj_variables_globales.IdAplicativo
-			PedidoXTalla = obj_variables_globales.PedidoXTalla
-			PedidoXColor = obj_variables_globales.PedidoXColor
-			PedidoXVinculado = obj_variables_globales.PedidoXVinculado
-			PedidoXBodega = obj_variables_globales.PedidoXBodega
-			SaldoXLote = obj_variables_globales.SaldoXLote
-			SaldoXTalla = obj_variables_globales.SaldoXTalla
-			SaldoXColor = obj_variables_globales.SaldoXColor
-			AgnoActual = obj_variables_globales.AgnoActual
-			PeriodoActual = obj_variables_globales.PeriodoActual
-			FechaNula = obj_variables_globales.FechaNula
-			IntKardexAutomatico = obj_variables_globales.IntKardexAutomatico
-			ValorUVT = obj_variables_globales.ValorUVT
-		End If
-
-		'PintVUSaldoF = PintValorCosto
-
-		'obtiene la información de la transacción
-		Dim Transaccion As DataTable = Cl_FuncionesBD.GetTabla("TblTransacciones", PTransaccion, 0, obj_variables_globales)
-
-		'convierte el DataTable al objeto
-		TransaccionG = Transaccion.DataTableToList(Of TblTransacciones)().FirstOrDefault()
-
-		DecimalesDetTr = TransaccionG.IntDecimalesDet
-
-		'se optiene el tercero del documento
-		PstrTerceroDocumento = Cl_FuncionesBD.GetDocumentoCampoString(PTransaccion, PDocumento, "StrTercero", obj_variables_globales)
-
-		'720813-optimizacion
-		Dim producto As DataTable = Cl_FuncionesBD.GetTabla("TblProductos", PProducto, 0, obj_variables_globales)
-		Dim ProductoG As TblProductos = producto.DataTableToList(Of TblProductos)().FirstOrDefault()
-
-		Dim documento As DataTable = Cl_FuncionesBD.GetTabla("TblDocumentos", PTransaccion, PDocumento, obj_variables_globales)
-		Dim DocumentoG As TblDocumentos = documento.DataTableToList(Of TblDocumentos)().FirstOrDefault()
-
-		Try
-
-			If ProductoG.IntVigente = 0 Then 'If Cl_FuncionesBD.GetProductoCampoByte(PProducto, "IntVigente") = 0 Then
-				Return False
-				Exit Function
-			End If
-
-
-			If TransaccionG.IntTipoTransaccion = 20 Or TransaccionG.IntTipoTransaccion = 4 Then
-				ControlExistencias = TransaccionG.IntControlExistencias
-				If ProductoG.IntKardex = 0 Then 'If Cl_FuncionesBD.GetProductoCampoByte(PProducto, "IntKardex") = 0 Then
-					ControlExistencias = 0
-				End If
-			End If
-			'se valida si es pedido
-			If PPedido Then
-
-				'Se valida si ya se ingreso informacion con las condiciones dadas
-				If Cl_FuncionesBD.GetDetalleDocumentosCampoString(PTransaccion, PDocumento, PProducto, "IntCantidad", PedidoXBodega, PstrBodega, obj_variables_globales) <> 0 And PLote = "0" And PedidoXTalla = False And PedidoXColor = False And PedidoXVinculado = False Then
-					'Se valida si es el mismo pedido para que reste la cantidad y descargar el restante
-					If Cl_FuncionesBD.GetDetalleDocumentosCampoString(PTransaccion, PDocumento, PProducto, "IntDocRefD", False, "0", obj_variables_globales) = PstrDocRefD Then
-						'se valida si maneja pedido por serie.
-						If obj_variables_globales.PedidoXSerie = False Then
-							PintCantidad = PintCantidad - Cl_FuncionesBD.GetDetalleDocumentosCampoString(PTransaccion, PDocumento, PProducto, "Sum(IntCantidad)", False, "0", obj_variables_globales)
-						End If
-
-					End If
-				End If
-			End If
-
-			If Not TransaccionG.IntManFactor = 1 Then
-				PintFactor = 1
-			End If
-
-
-			If TransaccionG.IntNoCantidadFactor = 1 Then
-				IntFactorW = 1
-			Else
-				IntFactorW = PintFactor
-			End If
-
-			'[771439] - Si va hacer este calculo no puede ser de produccion porque en PstrSerie se lleva el codigo del producto principal
-			If TransaccionG.IntCalculoFactor = 1 And TransaccionG.IntProductoProduccion = 0 Then
-				'Cambiar por TransaccionG.IntCantidadxFactor
-				If TransaccionG.IntCantidadxFactor = 1 Then
-					PintFactor = PstrSerie * PstrSerie1 * PstrSerie2 * PstrSerie3
-				End If
-			End If
-
-			'Se agrega para el calculo de la cantidad cuando se maneja CantidadxFactor
-			If TransaccionG.IntCalculoFactor = 1 And TransaccionG.IntCantidadxFactor = 1 And TransaccionG.IntProductoProduccion = 0 Then
-				PstrSerie = If(PstrSerie = 0, 1, PstrSerie)
-				PstrSerie1 = If(PstrSerie1 = 0, 1, PstrSerie1)
-				PstrSerie2 = If(PstrSerie2 = 0, 1, PstrSerie2)
-				PstrSerie3 = If(PstrSerie3 = 0, 1, PstrSerie3)
-
-				PintCantidad = PstrSerie * PstrSerie1 * PstrSerie2 * PstrSerie3 * PintFactor
-			End If
-
-			If TransaccionG.IntProductoProduccion = 1 Then
-
-				If TransaccionG.IntNoCantidadFactor = 1 Then
-					'Valida si se encuentra en la pestaña de producción
-					'y si los valores de base y cantidad traen valores.
-					If DocumentoG.IntBaseP > 0 And DocumentoG.IntCantidadP > 0 Then
-						PintFactor = (PintCantidad / DocumentoG.IntBaseP / DocumentoG.IntCantidadP) * 100
-					Else
-						PintFactor = 0
-					End If
-
-				Else
-					PintCantidad = (PintFactor / 100) * DocumentoG.IntBaseP * DocumentoG.IntCantidadP
-				End If
-
-			End If
-
-			If ControlExistencias = 2 And ConvierteFE = False Then
-
-				'Se agrega validacion si la empresa maneja el inventario por lote
-				'Si estan enviando lote es por que lo asignan al momento de descargar el pedido
-				If SaldoXLote = True And PLote = "0" And PPedido = True And SaldoXTalla = False And SaldoXColor = False Then
-
-					Strsql = "SELECT QrySaldosInvCant.StrProducto as Producto" & vbCrLf
-					Strsql += ",QrySaldosInvCant.StrLote as Lote" & vbCrLf
-					Strsql += ",QrySaldosInvCant.StrUbicacion as Ubicacion" & vbCrLf
-					Strsql += ",QrySaldosInvCant.IntCantidadFinal as Cantidad" & vbCrLf
-					Strsql += ",TblLotes.DatProduccion as Fecha_Produccion" & vbCrLf
-					Strsql += ",TblLotes.DatVencimiento as Fecha_Vencimiento" & vbCrLf
-					Strsql += "From QrySaldosInvCant" & vbCrLf
-					Strsql += "inner join TblLotes on QrySaldosInvCant.StrProducto = TblLotes.StrProducto and QrySaldosInvCant.StrLote = TblLotes.StrLote" & vbCrLf
-					Strsql += "Where QrySaldosInvCant.intempresa = " & EmpresaActual & vbCrLf
-					Strsql += "And QrySaldosInvCant.IntAno = " & AgnoActual & vbCrLf
-					Strsql += "And QrySaldosInvCant.Intperiodo = " & PeriodoActual & vbCrLf
-					Strsql += "And QrySaldosInvCant.StrProducto = '" & PProducto & "'" & vbCrLf
-					Strsql += "And QrySaldosInvCant.intbodega = '" & PstrBodega & "'" & vbCrLf
-					Strsql += "And QrySaldosInvCant.IntCantidadFinal > 0" & vbCrLf
-					'Segun opcion ordena los lotes para descargar el proximo a vencer o el primero que se hizo
-					If Cl_FuncionesBD.GetEmpresaCampoInteger("IntFechaLote", obj_variables_globales) = 1 Then
-						Strsql += "order by TblLotes.DatVencimiento" & vbCrLf
-					Else
-						Strsql += "order by TblLotes.DatProduccion" & vbCrLf
-					End If
-
-					Cmd = New Cl_EjecutarSQL(1)
-					If Not IsNothing(obj_variables_globales) Then
-						Cmd.CerrarConexionSQL(obj_variables_globales)
-						Cmd = New Cl_EjecutarSQL(obj_variables_globales)
-					End If
-
-					Lector = Cmd.SelectSqlDataSet(Strsql, "TB1", True, obj_variables_globales).Tables("TB1")
-					Try
-						PintSaldo = Lector.Compute("Sum(Cantidad)", "Producto = Producto")
-					Catch ex As Exception
-						PintSaldo = 0
-					End Try
-
-				Else
-					'PintSaldo = Cl_FuncionesBD.GetInventarioSaldo(PProducto, PLote, PTalla, PColor, PstrBodega, true)
-					PintSaldo = Cl_FuncionesBD.GetInventarioSaldo(PProducto, PLote, PTalla, PColor, PstrBodega, StrUbicacion, True, True, True, True, obj_variables_globales)
-				End If
-
-				'No cambia la cantidad cuando se esta recalculando el detalle
-				If SoloRecalcula = False Then
-					If PintSaldo >= 0 Then
-						If PintCantidad > PintSaldo Then
-							PintCantidad = PintSaldo
-						End If
-					Else
-						PintCantidad = 0
-						PmensajeRet = "Saldo Insuficiente"
-						Return False
-						Exit Function
-					End If
-				End If
-			End If
-			'SE QUITA SEGUN CASO 430736
-			'If PintPrecio1 = 0 Then
-			'    If PActualizaPrecio0 Then
-
-			'        PintPrecio1 = Cl_FuncionesBD.GetProductoPrecio(PstrBodega, PstrTercero1, PProducto, 0, Date.Now)
-			'    End If
-
-			'End If
-
-			'Si se lleno el datatable es por que maneja lotes y se va empezar a descontar
-			If Lector IsNot Nothing And Lector.Rows.Count > 0 And PPedido = True Then
-
-				Dim cantidad_lote As Double
-
-				'Se asigna la cantidad segun el orden de los lotes
-				If PintCantidad >= Lector.Rows(0)("Cantidad") Then
-					cantidad_lote = Lector.Rows(0)("Cantidad")
-				Else
-					cantidad_lote = PintCantidad
-				End If
-				PintCantidad -= cantidad_lote
-				PintCantidadInv = cantidad_lote
-
-				If TransaccionG.IntNoCantidadFactor = 1 Then
-					MintVrTotal = cantidad_lote * PintPrecio1
-				Else
-
-					MintVrTotal = cantidad_lote * PintPrecio1 * PintFactor
-				End If
-
-
-
-				If TransaccionG.IntManImpuesto1 = 1 Then
-					MIntImpuesto1A = (MintVrTotal - MintValDescuento) * Cl_FuncionesBD.ProductoImpuesto1(PProducto, obj_variables_globales)
-					MIntImpuesto1A = MIntImpuesto1A + (cantidad_lote * Cl_FuncionesBD.GetProductoCampoDouble(PProducto, "intimpConsumo", obj_variables_globales)) * PintValorMoneda
-				Else
-					MIntImpuesto1A = 0
-				End If
-				MIntImpuesto1A = Math.Round(MIntImpuesto1A, DecimalesDetTr)
-
-				'se valida si la transaccion tiene o maneja impuesto saludable
-				If TransaccionG.IntManImpuesto2 = 1 Then
-					MIntImpuesto2A = (MintVrTotal - MintValDescuento) * Cl_FuncionesBD.ProductoImpuesto2(PProducto, obj_variables_globales)
-					'MIntImpuesto2A = MIntImpuesto1A + (PintCantidad * Cl_FuncionesBD.GetProductoCampoDouble(PProducto, "intimpConsumo")) * PintValorMoneda
-				Else
-					MIntImpuesto2A = 0
-				End If
-
-				MIntImpuesto2A = Math.Round(MIntImpuesto2A, DecimalesDetTr)
-
-				If SoloRecalcula = False Then
-					IvaIncluidoDoc = TransaccionG.IntIvaIncluido
-				End If
-
-				Cl_FuncionesDoc.CalculaValorTotalDetalle(IvaIncluidoDoc, TransaccionG, PstrTercero1, PProducto, 0, MIntImpuesto1A, RestaValor, TransaccionG.IntFactorFactor, cantidad_lote, cantidad_lote, PintPrecio1, MintVrTotal, IntFactorW, PintFactor, PStrUnidad, TransaccionG.IntValidaCantidadFactor, TransaccionG.IntDecimalesDet, IntCantidadw, obj_variables_globales)
-
-				If PDescuentoTercero Then
-					MintPorDescuento = Cl_FuncionesBD.GetTerceroCampoDouble(PstrTercero1, "IntDescuento", obj_variables_globales)
-
-					MintValDescuento = MintVrTotal * MintPorDescuento
-				Else
-					If PDescuentoU > 0 Then
-						MintValDescuento = PDescuentoU * cantidad_lote
-						If MintVrTotal = 0 Then
-							MintPorDescuento = 0
-						Else
-							MintPorDescuento = MintValDescuento / (MintVrTotal)
-						End If
-					Else
-						MintPorDescuento = PPorDescuento
-					End If
-
-					'MintValDescuento1 = (PintCantidad * PintPrecio1 * GintFactor) * MintPorDescuento
-					MintValDescuento = Math.Round(MintVrTotal * MintPorDescuento, DecimalesDetTr)
-
-				End If
-
-				If Cl_FuncionesBD.GetTransaccionIva(PTransaccion, PstrTercero1, obj_variables_globales) = 1 Then
-
-					If TransaccionG.IntIvaIncluido = 1 Then
-
-						MIntIva = (MintVrTotal - MintValDescuento) * Cl_FuncionesBD.ProductoIva(PProducto, PstrTercero1, obj_variables_globales)
-					Else
-						MIntIva = (MintVrTotal - MintValDescuento) * Cl_FuncionesBD.ProductoIva(PProducto, PstrTercero1, obj_variables_globales)
-					End If
-
-				Else
-					MIntIva = 0
-				End If
-				MIntIva = Math.Round(MIntIva, DecimalesDetTr)
-
-
-
-				'mstrUnidad1 = Cl_FuncionesBD.GetProductoCampoString(PProducto, "strUnidad")
-				'MintVrTotal = Round((PintCantidad * PintPrecio * GintFactor), GintDecimalesAdm)
-
-				MintVrTotal = Math.Round(MintVrTotal, DecimalesDetTr)
-
-				PValorBaseImpuesto = Decimal.Round(MintVrTotal, DecimalesDetTr, MidpointRounding.AwayFromZero) - Decimal.Round(MintValDescuento, DecimalesDetTr, MidpointRounding.AwayFromZero) + 0.00D
-				'Proceso para el producto que es gratis y no debe sumar a los totales
-				If TransaccionG.IntGratis > 0 And PGratis Then
-					MintVrTotal = Decimal.Round(0, DecimalesDetTr, MidpointRounding.AwayFromZero) + 0.00D
-				End If
-
-				'Se agrega para que calcule el Impuesto al plastico desde el detalle.
-				If TransaccionG.IntImpPlastico And ProductoG.IntImpPlastico Then
-					VrImpPlastico = cantidad_lote * ProductoG.IntPeso * 0.00005 * ValorUVT
-				Else
-					VrImpPlastico = 0
-				End If
-
-				Cl_Versiones.EstablecerConfiguracionRegional()
-
-				PintVUSaldoF = PintPrecio1
-
-				'Se agrega condición para que no inserte el detalle cuando se este recalculando el detalle por cambio de fila o columna
-				If SoloRecalcula = False Then
-
-					Strsql = "SELECT " & EmpresaActual & vbCrLf
-					Strsql += ",'" & PTransaccion & "'" & vbCrLf
-					Strsql += "," & PDocumento & vbCrLf
-					Strsql += ",'" & PProducto & "' " & vbCrLf
-					Strsql += ",'" & Lector.Rows(0)("lote") & "' " & vbCrLf
-					Strsql += ",'" & PTalla & "' " & vbCrLf
-					Strsql += ",'" & PColor & "' " & vbCrLf
-					Strsql += ",'" & PstrBodega & "' " & vbCrLf
-					Strsql += ",'" & PstrSerie & "'" & vbCrLf
-					Strsql += ",'" & PstrSerie1 & "'" & vbCrLf
-					Strsql += ",'" & PstrSerie2 & "'" & vbCrLf
-					Strsql += ",'" & PstrSerie3 & "'" & vbCrLf
-					Strsql += "," & cantidad_lote & vbCrLf
-					Strsql += "," & PintCantidadInv & vbCrLf
-					Strsql += ",'" & PStrUnidad & "'" & vbCrLf
-					Strsql += "," & PintFactor & vbCrLf
-					Strsql += "," & PintPrecio1 & vbCrLf
-					Strsql += "," & MintVrTotal & vbCrLf
-					Strsql += "," & MintPorDescuento & vbCrLf
-					Strsql += "," & MintValDescuento & vbCrLf
-					Strsql += "," & MIntIva & vbCrLf
-					Strsql += "," & MIntImpuesto1A & vbCrLf
-					Strsql += "," & MIntImpuesto2A & vbCrLf
-					Strsql += "," & PintValorCosto & vbCrLf
-					Strsql += "," & PintPrecio1 & vbCrLf
-					Strsql += ",'" & PstrDocRefD & "' " & vbCrLf
-					Strsql += "," & 0 & vbCrLf
-					Strsql += "," & 0 & vbCrLf
-					Strsql += "," & 0 & vbCrLf
-					Strsql += "," & 0 & vbCrLf
-					Strsql += "," & 0 & vbCrLf
-					Strsql += "," & PintVUSaldoF & vbCrLf
-					If PDatFecha1 = FechaNula Then
-						Strsql += ",Null" & vbCrLf
-					Else
-						Strsql += ",'" & PDatFecha1 & "'" & vbCrLf
-					End If
-					If PDatFecha2 = FechaNula Then
-						Strsql += ",Null" & vbCrLf
-					Else
-						Strsql += ",'" & PDatFecha2 & "'" & vbCrLf
-					End If
-
-					'Strsql += ",'" & PDatFecha1 & "'" & vbCrLf
-					'Strsql += ",'" & PDatFecha2 & "'" & vbCrLf
-					Strsql += ",'" & PSucursal & "'" & vbCrLf
-					Strsql += ",'" & PCCosto & "'" & vbCrLf
-					Strsql += ",'" & PSubCCosto & "'" & vbCrLf
-					Strsql += ",'" & PDescripcion1 & "'" & vbCrLf
-					Strsql += ",'" & PstrTercero1 & "'" & vbCrLf
-					Strsql += ",'" & PStrDependencia & "'" & vbCrLf
-					Strsql += ",'" & PVendedor & "'" & vbCrLf
-					Strsql += "," & PTipo & vbCrLf
-					Strsql += ",'" & PGratis & "'" & vbCrLf
-					Strsql += ",'" & PValorBaseImpuesto & "'" & vbCrLf
-					Strsql += ",'" & Lector.Rows(0)("Ubicacion") & "' " & vbCrLf
-					Strsql += ",'" & VrImpPlastico & "'" & vbCrLf
-
-					Dim respuesta As Boolean
-
-					If (IdAplicativo >= 23 And IdAplicativo < 30) And (IdSeguridadDet <> "" Or IdSeguridadDet <> Nothing) Then
-						Strsql += ",'" & IdSeguridadDet & "'" & vbCrLf
-						respuesta = Cl_FuncionesBD.TblDetalleDocumentosInsertar(Strsql, PMensaje, PmensajeRet, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, obj_variables_globales, IdSeguridadDet)
-					Else
-						respuesta = Cl_FuncionesBD.TblDetalleDocumentosInsertar(Strsql, PMensaje, PmensajeRet, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, obj_variables_globales)
-					End If
-
-					'Se valida si con lo que se ingreso ya termina segun lo pedido
-					If PintCantidad <> 0 And respuesta = True Then
-						Return True
-					Else
-						Return False
-					End If
-				End If
-
-			Else
-
-
-				If TransaccionG.IntNoCantidadFactor = 1 Then
-					MintVrTotal = PintCantidad * PintPrecio1
-				Else
-
-					MintVrTotal = PintCantidad * PintPrecio1 * PintFactor
-				End If
-
-				If Cl_FuncionesDoc.ValidaDescuentoMaximo(TransaccionG.IntValidaPorDescuento, PPorDescuento, PstrTercero1, ProductoG.StrIdProducto, PLote, TransaccionG.IntIdTransaccion, obj_variables_globales) = False Then
-					'ojo Prueba
-					'ValidaCampos(PDgrDetalle, PTransaccion, GStrTercero, GStrBodega, GDatFecha, "PDes", 0, "", IntPorDescuento, True, False, True, MBytManejaEnsamble, GBolIvaIncluido, GbytValidaDescuento, GBytMensajeMaximo, GBytMensajeMinimo, GintCapturaTotal, GIntPorDescuento, GintDescuentoCompuesto, MintTipoTransaccion, MintControlExistencias, IntValorUnitarioTr, MbytIncrementaSerie, MintValidaCantidad, MintValidaCosto, GintValidaPrecio, GBytListaPreciosMinimo, AsignaFactor, PBytControlFechaLote, PBytAsumeCantidadUno)
-					StrMensajeDescuento = "El descuento para el producto: " & ProductoG.StrIdProducto & " supero el Descuento Máximo permitido."
-					PPorDescuento = Cl_FuncionesDoc.DescuentoMaximo(PstrTercero1, ProductoG.StrIdProducto, obj_variables_globales)
-				Else
-					StrMensajeDescuento = ""
-
-				End If
-
-				If TransaccionG.IntCapturaTotal = 1 Then
-					Try
-						If SoloRecalcula Then
-							MintVrTotal = ValorTotal
-						End If
-
-						If PintCantidad <> 0 Then
-							PintPrecio1 = MintVrTotal / PintCantidad
-						Else
-							PintPrecio1 = 0
-						End If
-
-
-
-					Catch ex As Exception
-						PintPrecio1 = 0
-					End Try
-				Else
-
-					If TransaccionG.IntNoCantidadFactor = 1 Then
-						IntFactorW = 1
-						Try
-							IntCantidadw = PstrSerie * PstrSerie1 * PstrSerie2 * PstrSerie3
-						Catch ex As Exception
-							IntCantidadw = IntFactorW
-						End Try
-
-					Else
-						IntFactorW = PintFactor
-						'Para que el total del documento sea por la cantidad del documento cuando se tiene marcado IntCantidadxfactor
-						If PintFactor <> 0 Then
-							IntCantidadw = PintCantidad / PintFactor
-						End If
-					End If
-
-
-				End If
-
-				'Se agrega para calculo correcto del Impuesto 1 y 2 en el detalle del documento
-				'se valida que el documento no sea una compra electronica para que recalcule
-				If TransaccionG.IntTipoDocumentoElectronico <> 6 Then
-
-					If TransaccionG.IntManImpuesto1 = 1 And ProductoG.IntAIU <> 5 Then
-
-						Try
-							VrImpConsumo = ProductoG.IntImpConsumo * PintCantidad
-						Catch ex As Exception
-							VrImpConsumo = Cl_FuncionesBD.GetProductoCampoDouble(PProducto, "IntImpConsumo", obj_variables_globales) * PintCantidad
-						End Try
-
-
-					Else
-						VrImpConsumo = 0
-
-					End If
-
-					If TransaccionG.IntManImpuesto2 = 1 And ProductoG.IntAIU = 5 Then
-
-						Try
-							VrImpConsumo = ProductoG.IntImpConsumo * PintCantidad
-						Catch ex As Exception
-							VrImpConsumo = Cl_FuncionesBD.GetProductoCampoDouble(PProducto, "IntImpConsumo", obj_variables_globales) * PintCantidad
-						End Try
-
-					End If
-					MIntImpuesto1A = VrImpConsumo
-
-					If SoloRecalcula = False Then
-						IvaIncluidoDoc = TransaccionG.IntIvaIncluido
-					End If
-
-					CalculaValorTotalDetalle(IvaIncluidoDoc, TransaccionG, PstrTerceroDocumento, PProducto, 0, MIntImpuesto1A, RestaValor, TransaccionG.IntFactorFactor, PintCantidadInv, PintCantidad, PintPrecio1, MintVrTotal, IntFactorW, PintFactor, PStrUnidad, TransaccionG.IntValidaCantidadFactor, TransaccionG.IntDecimalesDet, IntCantidadw, obj_variables_globales)
-
-					If PDescuentoTercero Then
-						MintPorDescuento = Cl_FuncionesBD.GetTerceroCampoDouble(PstrTercero1, "IntDescuento", obj_variables_globales)
-					Else
-						MintPorDescuento = PPorDescuento
-					End If
-					If PintCantidad <> 0 Then
-
-						MintValDescuento = GetVrDescuento((MintVrTotal / PintCantidad), PintCantidad, PstrTercero1, DocumentoG.IntVinculado, PProducto, PTransaccion, DocumentoG.IntPorDescuento, MintPorDescuento, obj_variables_globales)
-					Else
-						MintValDescuento = 0
-					End If
-
-					'Se calcula el descuento
-					'[771399] Cuando se esta insertando un registro y este trae un valor de descuento, se asigna ese valor y no se calcula.
-					If SoloRecalcula = False And PDescuentoU > 0 Then
-						MintValDescuento = PDescuentoU
-						If PPorDescuento = 0 Then
-							MintPorDescuento = MintValDescuento / (MintVrTotal)
-						End If
-					Else
-						MintValDescuento = MintVrTotal * MintPorDescuento
-					End If
-
-					MintValDescuento = Math.Round(MintValDescuento, DecimalesDetTr)
-
-					MIntImpuesto2A = Math.Round(MIntImpuesto2A, DecimalesDetTr)
-
-					If Cl_FuncionesBD.GetTransaccionIva(PTransaccion, PstrTerceroDocumento, obj_variables_globales) = 1 Then
-						MIntIva = calcularValorIva(TransaccionG, PstrTercero1, ProductoG.StrIdProducto, (MintVrTotal - MintValDescuento), obj_variables_globales)
-					Else
-						MIntIva = 0
-					End If
-					MIntIva = Math.Round(MIntIva, DecimalesDetTr)
-				End If
-
-
-				'If TransaccionG.IntManImpuesto1 = 1 Then
-				'    MIntImpuesto1A = (MintVrTotal - MintValDescuento) * Cl_FuncionesBD.ProductoImpuesto1(PProducto)
-				'    MIntImpuesto1A = MIntImpuesto1A + (PintCantidad * Cl_FuncionesBD.GetProductoCampoDouble(PProducto, "intimpConsumo"))
-				'Else
-				'    MIntImpuesto1A = 0
-				'End If
-				'MIntImpuesto1A = Math.Round(MIntImpuesto1A, DecimalesDetTr)
-
-				'mstrUnidad1 = Cl_FuncionesBD.GetProductoCampoString(PProducto, "strUnidad")
-				'MintVrTotal = Round((PintCantidad * PintPrecio * GintFactor), GintDecimalesAdm)
-
-
-				MintVrTotal = Math.Round(MintVrTotal, DecimalesDetTr)
-
-				PValorBaseImpuesto = Decimal.Round(MintVrTotal, DecimalesDetTr, MidpointRounding.AwayFromZero) - Decimal.Round(MintValDescuento, DecimalesDetTr, MidpointRounding.AwayFromZero) + 0.00D
-
-				PintVUSaldoF = PintPrecio1
-
-				'[732524] - Si es un producto gratis no debe calcular retencion.
-				If PGratis = False Then
-					IntValRteFuente = Cl_FuncionesBD.RetencionProducto(PProducto, PstrTercero1, obj_variables_globales) * (MintVrTotal - MintValDescuento)
-				End If
-
-				'Se agrega para calculo del costo desde el detalle
-				If IntKardexAutomatico = 1 Then
-					'se valida el tipo costeo de la transaccion
-					Select Case TransaccionG.IntTipoCosteo
-								'Valor Costo
-						Case 3
-							If PGratis Then
-								PintValorCosto = 0
-							Else
-								If PintValorCosto = 0 Then
-									PintValorCosto = Cl_FuncionesBD.GetInventarioCosto(PProducto, PLote, PstrBodega, PTransaccion, False, obj_variables_globales) * PintCantidad
-								End If
-							End If
-
-								'Costo Doc Referencia
-						Case 4
-							Try
-								PintValorCosto = Cl_FuncionesBD.GetProductoCostoDocumento(DocumentoG.IntTranAux, DocumentoG.IntDocRef, PProducto, obj_variables_globales) * PintCantidad
-							Catch ex As Exception
-							End Try
-							'otro tipo de costeo
-						Case Else
-							PintValorCosto = Cl_FuncionesBD.GetInventarioCosto(PProducto, PLote, PstrBodega, PTransaccion, False, obj_variables_globales) * PintCantidad
-					End Select
-
-					PintValorCosto = Decimal.Round(PintValorCosto, TransaccionG.IntDecimalesDet, MidpointRounding.AwayFromZero)
-
-				End If
-
-				'Se agrega para calculo correcto del Impuesto 1 y 2 en el detalle del documento
-				'se valida que el documento no sea una compra electronica para que no redondee valores
-				If TransaccionG.IntTipoDocumentoElectronico <> 6 Then
-
-					'Se agrega para que calcule el Impuesto al plastico desde el detalle.
-					If TransaccionG.IntImpPlastico And ProductoG.IntImpPlastico Then
-						VrImpPlastico = PintCantidad * ProductoG.IntPeso * 0.00005 * ValorUVT
-					Else
-						VrImpPlastico = 0
-					End If
-
-					If TransaccionG.IntManImpuesto1 = 1 And ProductoG.IntAIU <> 5 Then
-						If VrImpConsumo = 0 Then
-							MIntImpuesto1A = Cl_FuncionesBD.ProductoImpuesto1(PProducto, obj_variables_globales) * (MintVrTotal - MintValDescuento)
-						Else
-							MIntImpuesto1A = VrImpConsumo
-						End If
-						VrImpConsumo = 0
-					ElseIf ProductoG.IntAIU <> 5 Or MIntImpuesto1A > 0 Then
-						MIntImpuesto1A = 0
-					End If
-
-					MIntImpuesto1A = Math.Round(MIntImpuesto1A, DecimalesDetTr)
-
-					MIntImpuesto2A = ValorImpuesto2
-					If TransaccionG.IntManImpuesto2 = 1 And ProductoG.IntAIU <> 5 And (TransaccionG.IntCxP = 0 Or Cl_FuncionesBD.GetTerceroCampoByte(DocumentoG.StrTercero, "IntImpuestoSaludable", obj_variables_globales)) Then
-						If VrImpConsumo = 0 Then
-							MIntImpuesto2A = Cl_FuncionesBD.ProductoImpuesto2(PProducto, obj_variables_globales) * (MintVrTotal - MintValDescuento)
-						Else
-							MIntImpuesto2A = VrImpConsumo
-						End If
-					ElseIf ProductoG.IntAIU = 5 And (TransaccionG.IntCxP = 0 Or Cl_FuncionesBD.GetTerceroCampoByte(DocumentoG.StrTercero, "IntImpuestoSaludable", obj_variables_globales)) Then
-						MIntImpuesto2A = VrImpConsumo
-					End If
-
-					MIntImpuesto2A = Math.Round(MIntImpuesto2A, DecimalesDetTr)
-
-					If TransaccionG.IntAjuste = 1 And MIntIva > 0 Then
-						If TransaccionG.IntTipoDocumentoElectronico = 0 Then
-							IntBaseAjuste = 10
-							IntVrSubTotal = MintVrTotal - MintValDescuento + MIntIva
-							VrIvaC = IntVrSubTotal Mod IntBaseAjuste
-							If IntVrSubTotal / IntBaseAjuste <> Int(IntVrSubTotal / IntBaseAjuste) Then
-								MIntIva = (Decimal.Round(IntVrSubTotal / IntBaseAjuste, TransaccionG.IntDecimalesDet, MidpointRounding.AwayFromZero) * IntBaseAjuste) - (MintVrTotal - MintValDescuento)
-							End If
-						End If
-					End If
-
-					If PValorBaseImpuesto = 0 Or TransaccionG.IntBaseImptoDet = 0 Then
-						PValorBaseImpuesto = Decimal.Round(MintVrTotal, TransaccionG.IntDecimalesDet, MidpointRounding.AwayFromZero) - Decimal.Round(MintValDescuento, TransaccionG.IntDecimalesDet, MidpointRounding.AwayFromZero) + 0.00D
-					End If
-
-					'Proceso para el producto que es gratis y no debe sumar a los totales
-					If TransaccionG.IntGratis > 0 And PGratis Then
-						MintVrTotal = Decimal.Round(0, DecimalesDetTr, MidpointRounding.AwayFromZero) + 0.00D
-					End If
-
-					MintValDescuento = Decimal.Round(MintValDescuento, TransaccionG.IntDecimalesDet, MidpointRounding.AwayFromZero)
-					MIntIva = Decimal.Round(MIntIva, TransaccionG.IntDecimalesDet, MidpointRounding.AwayFromZero)
-					MIntImpuesto1A = Decimal.Round(MIntImpuesto1A, TransaccionG.IntDecimalesDet, MidpointRounding.AwayFromZero)
-					MIntImpuesto2A = Decimal.Round(MIntImpuesto2A, TransaccionG.IntDecimalesDet, MidpointRounding.AwayFromZero)
-					MintVrTotal = Decimal.Round(MintVrTotal, TransaccionG.IntDecimalesDet, MidpointRounding.AwayFromZero)
-
-				End If
-
-				If TransaccionG.IntTipoDocumentoElectronico = 6 Then
-					MintPorDescuento = PPorDescuento
-					MintValDescuento = PDescuentoU
-				End If
-
-				'Se agrega condición para que no inserte el detalle cuando se este recalculando el detalle por cambio de fila o columna
-				If SoloRecalcula = False Then
-
-					Strsql = "SELECT " & EmpresaActual & vbCrLf
-					Strsql += ",'" & PTransaccion & "'" & vbCrLf
-					Strsql += "," & PDocumento & vbCrLf
-					Strsql += ",'" & PProducto & "' " & vbCrLf
-					Strsql += ",'" & PLote & "' " & vbCrLf
-					Strsql += ",'" & PTalla & "' " & vbCrLf
-					Strsql += ",'" & PColor & "' " & vbCrLf
-					Strsql += ",'" & PstrBodega & "' " & vbCrLf
-					Strsql += ",'" & PstrSerie & "'" & vbCrLf
-					Strsql += ",'" & PstrSerie1 & "'" & vbCrLf
-					Strsql += ",'" & PstrSerie2 & "'" & vbCrLf
-					Strsql += ",'" & PstrSerie3 & "'" & vbCrLf
-					Strsql += "," & PintCantidad & vbCrLf
-					Strsql += "," & PintCantidadInv & vbCrLf
-					Strsql += ",'" & PStrUnidad & "'" & vbCrLf
-					Strsql += "," & PintFactor & vbCrLf
-					Strsql += "," & PintPrecio1 & vbCrLf
-					Strsql += "," & MintVrTotal & vbCrLf
-					Strsql += "," & MintPorDescuento & vbCrLf
-					Strsql += "," & MintValDescuento & vbCrLf
-					Strsql += "," & MIntIva & vbCrLf
-					Strsql += "," & MIntImpuesto1A & vbCrLf
-					Strsql += "," & MIntImpuesto2A & vbCrLf
-					Strsql += "," & PintValorCosto & vbCrLf
-					Strsql += "," & PintPrecio1 & vbCrLf
-					Strsql += ",'" & PstrDocRefD & "' " & vbCrLf
-					Strsql += "," & 0 & vbCrLf
-					Strsql += "," & IntValRteFuente & vbCrLf
-					Strsql += "," & 0 & vbCrLf
-					Strsql += "," & 0 & vbCrLf
-					Strsql += "," & 0 & vbCrLf
-					Strsql += "," & PintVUSaldoF & vbCrLf
-					If PDatFecha1 = FechaNula Then
-						Strsql += ",Null" & vbCrLf
-					Else
-						Strsql += ",'" & PDatFecha1.ToString(Fecha.formato_fecha_hginet) & "'" & vbCrLf
-					End If
-					If PDatFecha2 = FechaNula Then
-						Strsql += ",Null" & vbCrLf
-					Else
-						Strsql += ",'" & PDatFecha2.ToString(Fecha.formato_fecha_hginet) & "'" & vbCrLf
-					End If
-
-					'Strsql += ",'" & PDatFecha1 & "'" & vbCrLf
-					'Strsql += ",'" & PDatFecha2 & "'" & vbCrLf
-					Strsql += ",'" & PSucursal & "'" & vbCrLf
-					Strsql += ",'" & PCCosto & "'" & vbCrLf
-					Strsql += ",'" & PSubCCosto & "'" & vbCrLf
-					Strsql += ",'" & PDescripcion1 & "'" & vbCrLf
-					Strsql += ",'" & PstrTercero1 & "'" & vbCrLf
-					Strsql += ",'" & PStrDependencia & "'" & vbCrLf
-					Strsql += ",'" & PVendedor & "'" & vbCrLf
-					Strsql += "," & PTipo & vbCrLf
-					Strsql += ",'" & PGratis & "'" & vbCrLf
-					Strsql += "," & PValorBaseImpuesto & vbCrLf
-					Strsql += ",'" & StrUbicacion & "'" & vbCrLf
-					Strsql += ",'" & VrImpPlastico & "'" & vbCrLf
-					'si es pedido retorna siempre falso para el manejo de insercion  de lotes
-					If PPedido Then
-						If (IdAplicativo >= 23 And IdAplicativo < 30) And (IdSeguridadDet <> "" Or IdSeguridadDet <> Nothing) Then
-							Strsql += ",'" & IdSeguridadDet & "'" & vbCrLf
-							Cl_FuncionesBD.TblDetalleDocumentosInsertar(Strsql, PMensaje, PmensajeRet, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, obj_variables_globales, IdSeguridadDet)
-						Else
-							Cl_FuncionesBD.TblDetalleDocumentosInsertar(Strsql, PMensaje, PmensajeRet, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, obj_variables_globales)
-						End If
-						Return False
-					Else
-						If (IdAplicativo >= 23 And IdAplicativo < 30) And (IdSeguridadDet <> "" Or IdSeguridadDet <> Nothing) Then
-							Strsql += ",'" & IdSeguridadDet & "'" & vbCrLf
-							Cl_FuncionesBD.TblDetalleDocumentosInsertar(Strsql, PMensaje, PmensajeRet, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, obj_variables_globales, IdSeguridadDet)
-						Else
-							Return Cl_FuncionesBD.TblDetalleDocumentosInsertar(Strsql, PMensaje, PmensajeRet, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, obj_variables_globales)
-						End If
-					End If
-				End If
-			End If
-
-			'Se agrega para actualizar los valores en la grid 
-			If Not IsNothing(PDgrDetalle) Then
-
-
-				With PDgrDetalle.GridView1
-
-					'se valida que el documento no sea una compra electronica para que recalcule
-					If TransaccionG.IntTipoDocumentoElectronico <> 6 Then
-						.SetRowCellValue(.FocusedRowHandle, "Cantidad", PintCantidad)
-						.SetRowCellValue(.FocusedRowHandle, "CantidadInv", PintCantidadInv)
-						.SetRowCellValue(.FocusedRowHandle, "VrUnitario", PintPrecio1)
-						.SetRowCellValue(.FocusedRowHandle, "Valor", MintVrTotal)
-						.SetRowCellValue(.FocusedRowHandle, "VrIva", MIntIva)
-						.SetRowCellValue(.FocusedRowHandle, "VrImpuesto1", MIntImpuesto1A)
-						.SetRowCellValue(.FocusedRowHandle, "VrImpuesto2", MIntImpuesto2A)
-						.SetRowCellValue(.FocusedRowHandle, "ImptoPlastico", VrImpPlastico)
-					End If
-					.SetRowCellValue(.FocusedRowHandle, "Factor", PintFactor)
-					.SetRowCellValue(.FocusedRowHandle, "VrCosto", PintValorCosto)
-					'PDgrDetalle.SetVrDefectoGrid("VrCosto", IntVrCosto, False, True)
-					IntValRteFuente = Decimal.Round(IntValRteFuente, TransaccionG.IntDecimalesDet, MidpointRounding.AwayFromZero)
-					.SetRowCellValue(.FocusedRowHandle, "PDes", MintPorDescuento)
-					.SetRowCellValue(.FocusedRowHandle, "VrDes", MintValDescuento)
-					.SetRowCellValue(.FocusedRowHandle, "ReteFte", IntValRteFuente)
-					.SetRowCellValue(.FocusedRowHandle, "VrBaseImpto", PValorBaseImpuesto)
-					.SetRowCellValue(.FocusedRowHandle, "BienCubierto", PGratis)
-					.SetRowCellValue(.FocusedRowHandle, "Total", (MintVrTotal + MIntIva + MIntImpuesto1A + MIntImpuesto2A) - MintValDescuento)
-
-				End With
-			End If
-
-		Catch ex As Exception
-			'Cl_Funciones.DesplegarError(ex)
-			'Return False
-			Throw New ApplicationException(ex.Message, ex.InnerException)
-		End Try
-
-		Return True
-	End Function
-
-	Public Shared Sub TotalizaDocumento(ByVal PTransaccion As String, ByVal PDocumento As Long, ByVal PEncabezado As Byte, ByVal PTotalesManual As Integer, Pinventario As Byte, ByVal PIntAnoCartera As Double, ByVal PIntPeriodoCartera As Double, Optional ByVal GintPuntos As Double = 0, Optional PBarraProceso As Boolean = True, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing)
+            EmpresaActual = obj_variables_globales.EmpresaActual
+            IdAplicativo = obj_variables_globales.IdAplicativo
+            PedidoXTalla = obj_variables_globales.PedidoXTalla
+            PedidoXColor = obj_variables_globales.PedidoXColor
+            PedidoXVinculado = obj_variables_globales.PedidoXVinculado
+            PedidoXBodega = obj_variables_globales.PedidoXBodega
+            SaldoXLote = obj_variables_globales.SaldoXLote
+            SaldoXTalla = obj_variables_globales.SaldoXTalla
+            SaldoXColor = obj_variables_globales.SaldoXColor
+            AgnoActual = obj_variables_globales.AgnoActual
+            PeriodoActual = obj_variables_globales.PeriodoActual
+            FechaNula = obj_variables_globales.FechaNula
+            IntKardexAutomatico = obj_variables_globales.IntKardexAutomatico
+            ValorUVT = obj_variables_globales.ValorUVT
+        End If
+
+        'PintVUSaldoF = PintValorCosto
+
+        'obtiene la información de la transacción
+        Dim Transaccion As DataTable = Cl_FuncionesBD.GetTabla("TblTransacciones", PTransaccion, 0, obj_variables_globales)
+
+        'convierte el DataTable al objeto
+        TransaccionG = Transaccion.DataTableToList(Of TblTransacciones)().FirstOrDefault()
+
+        DecimalesDetTr = TransaccionG.IntDecimalesDet
+
+        'se optiene el tercero del documento
+        PstrTerceroDocumento = Cl_FuncionesBD.GetDocumentoCampoString(PTransaccion, PDocumento, "StrTercero", obj_variables_globales)
+
+        '720813-optimizacion
+        Dim producto As DataTable = Cl_FuncionesBD.GetTabla("TblProductos", PProducto, 0, obj_variables_globales)
+        Dim ProductoG As TblProductos = producto.DataTableToList(Of TblProductos)().FirstOrDefault()
+
+        Dim documento As DataTable = Cl_FuncionesBD.GetTabla("TblDocumentos", PTransaccion, PDocumento, obj_variables_globales)
+        Dim DocumentoG As TblDocumentos = documento.DataTableToList(Of TblDocumentos)().FirstOrDefault()
+
+        Try
+
+            If ProductoG.IntVigente = 0 Then 'If Cl_FuncionesBD.GetProductoCampoByte(PProducto, "IntVigente") = 0 Then
+                Return False
+                Exit Function
+            End If
+
+
+            If TransaccionG.IntTipoTransaccion = 20 Or TransaccionG.IntTipoTransaccion = 4 Then
+                ControlExistencias = TransaccionG.IntControlExistencias
+                If ProductoG.IntKardex = 0 Then 'If Cl_FuncionesBD.GetProductoCampoByte(PProducto, "IntKardex") = 0 Then
+                    ControlExistencias = 0
+                End If
+            End If
+            'se valida si es pedido
+            If PPedido Then
+
+                'Se valida si ya se ingreso informacion con las condiciones dadas
+                If Cl_FuncionesBD.GetDetalleDocumentosCampoString(PTransaccion, PDocumento, PProducto, "IntCantidad", PedidoXBodega, PstrBodega, obj_variables_globales) <> 0 And PLote = "0" And PedidoXTalla = False And PedidoXColor = False And PedidoXVinculado = False Then
+                    'Se valida si es el mismo pedido para que reste la cantidad y descargar el restante
+                    If Cl_FuncionesBD.GetDetalleDocumentosCampoString(PTransaccion, PDocumento, PProducto, "IntDocRefD", False, "0", obj_variables_globales) = PstrDocRefD Then
+                        'se valida si maneja pedido por serie.
+                        If obj_variables_globales.PedidoXSerie = False Then
+                            PintCantidad = Cl_FuncionesBD.GetDetalleDocumentosCampoString(PTransaccion, PDocumento, PProducto, "IntCantidad", False, "0", obj_variables_globales)
+                            '    PintCantidad = PintCantidad - Cl_FuncionesBD.GetDetalleDocumentosCampoString(PTransaccion, PDocumento, PProducto, "Sum(IntCantidad)", False, "0", obj_variables_globales)
+                        End If
+
+                    End If
+            End If
+            End If
+
+            If Not TransaccionG.IntManFactor = 1 Then
+                PintFactor = 1
+            End If
+
+
+            If TransaccionG.IntNoCantidadFactor = 1 Then
+                IntFactorW = 1
+            Else
+                IntFactorW = PintFactor
+            End If
+
+            '[771439] - Si va hacer este calculo no puede ser de produccion porque en PstrSerie se lleva el codigo del producto principal
+            If TransaccionG.IntCalculoFactor = 1 And TransaccionG.IntProductoProduccion = 0 Then
+                'Cambiar por TransaccionG.IntCantidadxFactor
+                If TransaccionG.IntCantidadxFactor = 1 Then
+                    PintFactor = PstrSerie * PstrSerie1 * PstrSerie2 * PstrSerie3
+                End If
+            End If
+
+            'Se agrega para el calculo de la cantidad cuando se maneja CantidadxFactor
+            If TransaccionG.IntCalculoFactor = 1 And TransaccionG.IntCantidadxFactor = 1 And TransaccionG.IntProductoProduccion = 0 Then
+                PstrSerie = If(PstrSerie = 0, 1, PstrSerie)
+                PstrSerie1 = If(PstrSerie1 = 0, 1, PstrSerie1)
+                PstrSerie2 = If(PstrSerie2 = 0, 1, PstrSerie2)
+                PstrSerie3 = If(PstrSerie3 = 0, 1, PstrSerie3)
+
+                PintCantidad = PstrSerie * PstrSerie1 * PstrSerie2 * PstrSerie3 * PintFactor
+            End If
+
+            If TransaccionG.IntProductoProduccion = 1 Then
+
+                If TransaccionG.IntNoCantidadFactor = 1 Then
+                    'Valida si se encuentra en la pestaña de producción
+                    'y si los valores de base y cantidad traen valores.
+                    If DocumentoG.IntBaseP > 0 And DocumentoG.IntCantidadP > 0 Then
+                        PintFactor = (PintCantidad / DocumentoG.IntBaseP / DocumentoG.IntCantidadP) * 100
+                    Else
+                        PintFactor = 0
+                    End If
+
+                Else
+                    PintCantidad = (PintFactor / 100) * DocumentoG.IntBaseP * DocumentoG.IntCantidadP
+                End If
+
+            End If
+
+            If ControlExistencias = 2 And ConvierteFE = False Then
+
+                'Se agrega validacion si la empresa maneja el inventario por lote
+                'Si estan enviando lote es por que lo asignan al momento de descargar el pedido
+                If SaldoXLote = True And PLote = "0" And PPedido = True And SaldoXTalla = False And SaldoXColor = False Then
+
+                    Strsql = "SELECT QrySaldosInvCant.StrProducto as Producto" & vbCrLf
+                    Strsql += ",QrySaldosInvCant.StrLote as Lote" & vbCrLf
+                    Strsql += ",QrySaldosInvCant.StrUbicacion as Ubicacion" & vbCrLf
+                    Strsql += ",QrySaldosInvCant.IntCantidadFinal as Cantidad" & vbCrLf
+                    Strsql += ",TblLotes.DatProduccion as Fecha_Produccion" & vbCrLf
+                    Strsql += ",TblLotes.DatVencimiento as Fecha_Vencimiento" & vbCrLf
+                    Strsql += "From QrySaldosInvCant" & vbCrLf
+                    Strsql += "inner join TblLotes on QrySaldosInvCant.StrProducto = TblLotes.StrProducto and QrySaldosInvCant.StrLote = TblLotes.StrLote" & vbCrLf
+                    Strsql += "Where QrySaldosInvCant.intempresa = " & EmpresaActual & vbCrLf
+                    Strsql += "And QrySaldosInvCant.IntAno = " & AgnoActual & vbCrLf
+                    Strsql += "And QrySaldosInvCant.Intperiodo = " & PeriodoActual & vbCrLf
+                    Strsql += "And QrySaldosInvCant.StrProducto = '" & PProducto & "'" & vbCrLf
+                    Strsql += "And QrySaldosInvCant.intbodega = '" & PstrBodega & "'" & vbCrLf
+                    Strsql += "And QrySaldosInvCant.IntCantidadFinal > 0" & vbCrLf
+                    'Segun opcion ordena los lotes para descargar el proximo a vencer o el primero que se hizo
+                    If Cl_FuncionesBD.GetEmpresaCampoInteger("IntFechaLote", obj_variables_globales) = 1 Then
+                        Strsql += "order by TblLotes.DatVencimiento" & vbCrLf
+                    Else
+                        Strsql += "order by TblLotes.DatProduccion" & vbCrLf
+                    End If
+
+                    Cmd = New Cl_EjecutarSQL(1)
+                    If Not IsNothing(obj_variables_globales) Then
+                        Cmd.CerrarConexionSQL(obj_variables_globales)
+                        Cmd = New Cl_EjecutarSQL(obj_variables_globales)
+                    End If
+
+                    Lector = Cmd.SelectSqlDataSet(Strsql, "TB1", True, obj_variables_globales).Tables("TB1")
+                    Try
+                        PintSaldo = Lector.Compute("Sum(Cantidad)", "Producto = Producto")
+                    Catch ex As Exception
+                        PintSaldo = 0
+                    End Try
+
+                Else
+                    'PintSaldo = Cl_FuncionesBD.GetInventarioSaldo(PProducto, PLote, PTalla, PColor, PstrBodega, true)
+                    PintSaldo = Cl_FuncionesBD.GetInventarioSaldo(PProducto, PLote, PTalla, PColor, PstrBodega, StrUbicacion, True, True, True, True, obj_variables_globales)
+                End If
+
+                'No cambia la cantidad cuando se esta recalculando el detalle
+                If SoloRecalcula = False Then
+                    If PintSaldo >= 0 Then
+                        If PintCantidad > PintSaldo Then
+                            PintCantidad = PintSaldo
+                        End If
+                    Else
+                        PintCantidad = 0
+                        PmensajeRet = "Saldo Insuficiente"
+                        Return False
+                        Exit Function
+                    End If
+                End If
+            End If
+            'SE QUITA SEGUN CASO 430736
+            'If PintPrecio1 = 0 Then
+            '    If PActualizaPrecio0 Then
+
+            '        PintPrecio1 = Cl_FuncionesBD.GetProductoPrecio(PstrBodega, PstrTercero1, PProducto, 0, Date.Now)
+            '    End If
+
+            'End If
+
+            'Si se lleno el datatable es por que maneja lotes y se va empezar a descontar
+            If Lector IsNot Nothing And Lector.Rows.Count > 0 And PPedido = True Then
+
+                Dim cantidad_lote As Double
+
+                'Se asigna la cantidad segun el orden de los lotes
+                If PintCantidad >= Lector.Rows(0)("Cantidad") Then
+                    cantidad_lote = Lector.Rows(0)("Cantidad")
+                Else
+                    cantidad_lote = PintCantidad
+                End If
+                PintCantidad -= cantidad_lote
+                PintCantidadInv = cantidad_lote
+
+                If TransaccionG.IntNoCantidadFactor = 1 Then
+                    MintVrTotal = cantidad_lote * PintPrecio1
+                Else
+
+                    MintVrTotal = cantidad_lote * PintPrecio1 * PintFactor
+                End If
+
+
+
+                If TransaccionG.IntManImpuesto1 = 1 Then
+                    MIntImpuesto1A = (MintVrTotal - MintValDescuento) * Cl_FuncionesBD.ProductoImpuesto1(PProducto, obj_variables_globales)
+                    MIntImpuesto1A = MIntImpuesto1A + (cantidad_lote * Cl_FuncionesBD.GetProductoCampoDouble(PProducto, "intimpConsumo", obj_variables_globales)) * PintValorMoneda
+                Else
+                    MIntImpuesto1A = 0
+                End If
+                MIntImpuesto1A = Math.Round(MIntImpuesto1A, DecimalesDetTr)
+
+                'se valida si la transaccion tiene o maneja impuesto saludable
+                If TransaccionG.IntManImpuesto2 = 1 Then
+                    MIntImpuesto2A = (MintVrTotal - MintValDescuento) * Cl_FuncionesBD.ProductoImpuesto2(PProducto, obj_variables_globales)
+                    'MIntImpuesto2A = MIntImpuesto1A + (PintCantidad * Cl_FuncionesBD.GetProductoCampoDouble(PProducto, "intimpConsumo")) * PintValorMoneda
+                Else
+                    MIntImpuesto2A = 0
+                End If
+
+                MIntImpuesto2A = Math.Round(MIntImpuesto2A, DecimalesDetTr)
+
+                If SoloRecalcula = False Then
+                    IvaIncluidoDoc = TransaccionG.IntIvaIncluido
+                End If
+
+                Cl_FuncionesDoc.CalculaValorTotalDetalle(IvaIncluidoDoc, TransaccionG, PstrTercero1, PProducto, 0, MIntImpuesto1A, RestaValor, TransaccionG.IntFactorFactor, cantidad_lote, cantidad_lote, PintPrecio1, MintVrTotal, IntFactorW, PintFactor, PStrUnidad, TransaccionG.IntValidaCantidadFactor, TransaccionG.IntDecimalesDet, IntCantidadw, obj_variables_globales)
+
+                If PDescuentoTercero Then
+                    MintPorDescuento = Cl_FuncionesBD.GetTerceroCampoDouble(PstrTercero1, "IntDescuento", obj_variables_globales)
+
+                    MintValDescuento = MintVrTotal * MintPorDescuento
+                Else
+                    If PDescuentoU > 0 Then
+                        MintValDescuento = PDescuentoU * cantidad_lote
+                        If MintVrTotal = 0 Then
+                            MintPorDescuento = 0
+                        Else
+                            MintPorDescuento = MintValDescuento / (MintVrTotal)
+                        End If
+                    Else
+                        MintPorDescuento = PPorDescuento
+                    End If
+
+                    'MintValDescuento1 = (PintCantidad * PintPrecio1 * GintFactor) * MintPorDescuento
+                    MintValDescuento = Math.Round(MintVrTotal * MintPorDescuento, DecimalesDetTr)
+
+                End If
+
+                If Cl_FuncionesBD.GetTransaccionIva(PTransaccion, PstrTercero1, obj_variables_globales) = 1 Then
+
+                    If TransaccionG.IntIvaIncluido = 1 Then
+
+                        MIntIva = (MintVrTotal - MintValDescuento) * Cl_FuncionesBD.ProductoIva(PProducto, PstrTercero1, obj_variables_globales)
+                    Else
+                        MIntIva = (MintVrTotal - MintValDescuento) * Cl_FuncionesBD.ProductoIva(PProducto, PstrTercero1, obj_variables_globales)
+                    End If
+
+                Else
+                    MIntIva = 0
+                End If
+                MIntIva = Math.Round(MIntIva, DecimalesDetTr)
+
+
+
+                'mstrUnidad1 = Cl_FuncionesBD.GetProductoCampoString(PProducto, "strUnidad")
+                'MintVrTotal = Round((PintCantidad * PintPrecio * GintFactor), GintDecimalesAdm)
+
+                MintVrTotal = Math.Round(MintVrTotal, DecimalesDetTr)
+
+                PValorBaseImpuesto = Decimal.Round(MintVrTotal, DecimalesDetTr, MidpointRounding.AwayFromZero) - Decimal.Round(MintValDescuento, DecimalesDetTr, MidpointRounding.AwayFromZero) + 0.00D
+                'Proceso para el producto que es gratis y no debe sumar a los totales
+                If TransaccionG.IntGratis > 0 And PGratis Then
+                    MintVrTotal = Decimal.Round(0, DecimalesDetTr, MidpointRounding.AwayFromZero) + 0.00D
+                End If
+
+                'Se agrega para que calcule el Impuesto al plastico desde el detalle.
+                If TransaccionG.IntImpPlastico And ProductoG.IntImpPlastico Then
+                    VrImpPlastico = cantidad_lote * ProductoG.IntPeso * 0.00005 * ValorUVT
+                Else
+                    VrImpPlastico = 0
+                End If
+
+                Cl_Versiones.EstablecerConfiguracionRegional()
+
+                PintVUSaldoF = PintPrecio1
+
+                'Se agrega condición para que no inserte el detalle cuando se este recalculando el detalle por cambio de fila o columna
+                If SoloRecalcula = False Then
+
+                    Strsql = "SELECT " & EmpresaActual & vbCrLf
+                    Strsql += ",'" & PTransaccion & "'" & vbCrLf
+                    Strsql += "," & PDocumento & vbCrLf
+                    Strsql += ",'" & PProducto & "' " & vbCrLf
+                    Strsql += ",'" & Lector.Rows(0)("lote") & "' " & vbCrLf
+                    Strsql += ",'" & PTalla & "' " & vbCrLf
+                    Strsql += ",'" & PColor & "' " & vbCrLf
+                    Strsql += ",'" & PstrBodega & "' " & vbCrLf
+                    Strsql += ",'" & PstrSerie & "'" & vbCrLf
+                    Strsql += ",'" & PstrSerie1 & "'" & vbCrLf
+                    Strsql += ",'" & PstrSerie2 & "'" & vbCrLf
+                    Strsql += ",'" & PstrSerie3 & "'" & vbCrLf
+                    Strsql += "," & cantidad_lote & vbCrLf
+                    Strsql += "," & PintCantidadInv & vbCrLf
+                    Strsql += ",'" & PStrUnidad & "'" & vbCrLf
+                    Strsql += "," & PintFactor & vbCrLf
+                    Strsql += "," & PintPrecio1 & vbCrLf
+                    Strsql += "," & MintVrTotal & vbCrLf
+                    Strsql += "," & MintPorDescuento & vbCrLf
+                    Strsql += "," & MintValDescuento & vbCrLf
+                    Strsql += "," & MIntIva & vbCrLf
+                    Strsql += "," & MIntImpuesto1A & vbCrLf
+                    Strsql += "," & MIntImpuesto2A & vbCrLf
+                    Strsql += "," & PintValorCosto & vbCrLf
+                    Strsql += "," & PintPrecio1 & vbCrLf
+                    Strsql += ",'" & PstrDocRefD & "' " & vbCrLf
+                    Strsql += "," & 0 & vbCrLf
+                    Strsql += "," & 0 & vbCrLf
+                    Strsql += "," & 0 & vbCrLf
+                    Strsql += "," & 0 & vbCrLf
+                    Strsql += "," & 0 & vbCrLf
+                    Strsql += "," & PintVUSaldoF & vbCrLf
+                    If PDatFecha1 = FechaNula Then
+                        Strsql += ",Null" & vbCrLf
+                    Else
+                        Strsql += ",'" & PDatFecha1 & "'" & vbCrLf
+                    End If
+                    If PDatFecha2 = FechaNula Then
+                        Strsql += ",Null" & vbCrLf
+                    Else
+                        Strsql += ",'" & PDatFecha2 & "'" & vbCrLf
+                    End If
+
+                    'Strsql += ",'" & PDatFecha1 & "'" & vbCrLf
+                    'Strsql += ",'" & PDatFecha2 & "'" & vbCrLf
+                    Strsql += ",'" & PSucursal & "'" & vbCrLf
+                    Strsql += ",'" & PCCosto & "'" & vbCrLf
+                    Strsql += ",'" & PSubCCosto & "'" & vbCrLf
+                    Strsql += ",'" & PDescripcion1 & "'" & vbCrLf
+                    Strsql += ",'" & PstrTercero1 & "'" & vbCrLf
+                    Strsql += ",'" & PStrDependencia & "'" & vbCrLf
+                    Strsql += ",'" & PVendedor & "'" & vbCrLf
+                    Strsql += "," & PTipo & vbCrLf
+                    Strsql += ",'" & PGratis & "'" & vbCrLf
+                    Strsql += ",'" & PValorBaseImpuesto & "'" & vbCrLf
+                    Strsql += ",'" & Lector.Rows(0)("Ubicacion") & "' " & vbCrLf
+                    Strsql += ",'" & VrImpPlastico & "'" & vbCrLf
+
+                    Dim respuesta As Boolean
+
+                    If (IdAplicativo >= 23 And IdAplicativo < 30) And (IdSeguridadDet <> "" Or IdSeguridadDet <> Nothing) Then
+                        Strsql += ",'" & IdSeguridadDet & "'" & vbCrLf
+                        respuesta = Cl_FuncionesBD.TblDetalleDocumentosInsertar(Strsql, PMensaje, PmensajeRet, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, obj_variables_globales, IdSeguridadDet)
+                    Else
+                        respuesta = Cl_FuncionesBD.TblDetalleDocumentosInsertar(Strsql, PMensaje, PmensajeRet, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, obj_variables_globales)
+                    End If
+
+                    'Se valida si con lo que se ingreso ya termina segun lo pedido
+                    If PintCantidad <> 0 And respuesta = True Then
+                        Return True
+                    Else
+                        Return False
+                    End If
+                End If
+
+            Else
+
+
+                If TransaccionG.IntNoCantidadFactor = 1 Then
+                    MintVrTotal = PintCantidad * PintPrecio1
+                Else
+
+                    MintVrTotal = PintCantidad * PintPrecio1 * PintFactor
+                End If
+
+                If Cl_FuncionesDoc.ValidaDescuentoMaximo(TransaccionG.IntValidaPorDescuento, PPorDescuento, PstrTercero1, ProductoG.StrIdProducto, PLote, TransaccionG.IntIdTransaccion, obj_variables_globales) = False Then
+                    'ojo Prueba
+                    'ValidaCampos(PDgrDetalle, PTransaccion, GStrTercero, GStrBodega, GDatFecha, "PDes", 0, "", IntPorDescuento, True, False, True, MBytManejaEnsamble, GBolIvaIncluido, GbytValidaDescuento, GBytMensajeMaximo, GBytMensajeMinimo, GintCapturaTotal, GIntPorDescuento, GintDescuentoCompuesto, MintTipoTransaccion, MintControlExistencias, IntValorUnitarioTr, MbytIncrementaSerie, MintValidaCantidad, MintValidaCosto, GintValidaPrecio, GBytListaPreciosMinimo, AsignaFactor, PBytControlFechaLote, PBytAsumeCantidadUno)
+                    StrMensajeDescuento = "El descuento para el producto: " & ProductoG.StrIdProducto & " supero el Descuento Máximo permitido."
+                    PPorDescuento = Cl_FuncionesDoc.DescuentoMaximo(PstrTercero1, ProductoG.StrIdProducto, obj_variables_globales)
+                Else
+                    StrMensajeDescuento = ""
+
+                End If
+
+                If TransaccionG.IntCapturaTotal = 1 Then
+                    Try
+                        If SoloRecalcula Then
+                            MintVrTotal = ValorTotal
+                        End If
+
+                        If PintCantidad <> 0 Then
+                            PintPrecio1 = MintVrTotal / PintCantidad
+                        Else
+                            PintPrecio1 = 0
+                        End If
+
+
+
+                    Catch ex As Exception
+                        PintPrecio1 = 0
+                    End Try
+                Else
+
+                    If TransaccionG.IntNoCantidadFactor = 1 Then
+                        IntFactorW = 1
+                        Try
+                            IntCantidadw = PstrSerie * PstrSerie1 * PstrSerie2 * PstrSerie3
+                        Catch ex As Exception
+                            IntCantidadw = IntFactorW
+                        End Try
+
+                    Else
+                        IntFactorW = PintFactor
+                        'Para que el total del documento sea por la cantidad del documento cuando se tiene marcado IntCantidadxfactor
+                        If PintFactor <> 0 Then
+                            IntCantidadw = PintCantidad / PintFactor
+                        End If
+                    End If
+
+
+                End If
+
+                'Se agrega para calculo correcto del Impuesto 1 y 2 en el detalle del documento
+                'se valida que el documento no sea una compra electronica para que recalcule
+                If TransaccionG.IntTipoDocumentoElectronico <> 6 Then
+
+                    If TransaccionG.IntManImpuesto1 = 1 And ProductoG.IntAIU <> 5 Then
+
+                        Try
+                            VrImpConsumo = ProductoG.IntImpConsumo * PintCantidad
+                        Catch ex As Exception
+                            VrImpConsumo = Cl_FuncionesBD.GetProductoCampoDouble(PProducto, "IntImpConsumo", obj_variables_globales) * PintCantidad
+                        End Try
+
+
+                    Else
+                        VrImpConsumo = 0
+
+                    End If
+
+                    If TransaccionG.IntManImpuesto2 = 1 And ProductoG.IntAIU = 5 Then
+
+                        Try
+                            VrImpConsumo = ProductoG.IntImpConsumo * PintCantidad
+                        Catch ex As Exception
+                            VrImpConsumo = Cl_FuncionesBD.GetProductoCampoDouble(PProducto, "IntImpConsumo", obj_variables_globales) * PintCantidad
+                        End Try
+
+                    End If
+                    MIntImpuesto1A = VrImpConsumo
+
+                    If SoloRecalcula = False Then
+                        IvaIncluidoDoc = TransaccionG.IntIvaIncluido
+                    End If
+
+                    CalculaValorTotalDetalle(IvaIncluidoDoc, TransaccionG, PstrTerceroDocumento, PProducto, 0, MIntImpuesto1A, RestaValor, TransaccionG.IntFactorFactor, PintCantidadInv, PintCantidad, PintPrecio1, MintVrTotal, IntFactorW, PintFactor, PStrUnidad, TransaccionG.IntValidaCantidadFactor, TransaccionG.IntDecimalesDet, IntCantidadw, obj_variables_globales)
+
+                    If PDescuentoTercero Then
+                        MintPorDescuento = Cl_FuncionesBD.GetTerceroCampoDouble(PstrTercero1, "IntDescuento", obj_variables_globales)
+                    Else
+                        MintPorDescuento = PPorDescuento
+                    End If
+                    If PintCantidad <> 0 Then
+
+                        MintValDescuento = GetVrDescuento((MintVrTotal / PintCantidad), PintCantidad, PstrTercero1, DocumentoG.IntVinculado, PProducto, PTransaccion, DocumentoG.IntPorDescuento, MintPorDescuento, obj_variables_globales)
+                    Else
+                        MintValDescuento = 0
+                    End If
+
+                    'Se calcula el descuento
+                    '[771399] Cuando se esta insertando un registro y este trae un valor de descuento, se asigna ese valor y no se calcula.
+                    If SoloRecalcula = False And PDescuentoU > 0 Then
+                        MintValDescuento = PDescuentoU
+                        If PPorDescuento = 0 Then
+                            MintPorDescuento = MintValDescuento / (MintVrTotal)
+                        End If
+                    Else
+                        MintValDescuento = MintVrTotal * MintPorDescuento
+                    End If
+
+                    MintValDescuento = Math.Round(MintValDescuento, DecimalesDetTr)
+
+                    MIntImpuesto2A = Math.Round(MIntImpuesto2A, DecimalesDetTr)
+
+                    If Cl_FuncionesBD.GetTransaccionIva(PTransaccion, PstrTerceroDocumento, obj_variables_globales) = 1 Then
+                        MIntIva = calcularValorIva(TransaccionG, PstrTercero1, ProductoG.StrIdProducto, (MintVrTotal - MintValDescuento), obj_variables_globales)
+                    Else
+                        MIntIva = 0
+                    End If
+                    MIntIva = Math.Round(MIntIva, DecimalesDetTr)
+                End If
+
+
+                'If TransaccionG.IntManImpuesto1 = 1 Then
+                '    MIntImpuesto1A = (MintVrTotal - MintValDescuento) * Cl_FuncionesBD.ProductoImpuesto1(PProducto)
+                '    MIntImpuesto1A = MIntImpuesto1A + (PintCantidad * Cl_FuncionesBD.GetProductoCampoDouble(PProducto, "intimpConsumo"))
+                'Else
+                '    MIntImpuesto1A = 0
+                'End If
+                'MIntImpuesto1A = Math.Round(MIntImpuesto1A, DecimalesDetTr)
+
+                'mstrUnidad1 = Cl_FuncionesBD.GetProductoCampoString(PProducto, "strUnidad")
+                'MintVrTotal = Round((PintCantidad * PintPrecio * GintFactor), GintDecimalesAdm)
+
+
+                MintVrTotal = Math.Round(MintVrTotal, DecimalesDetTr)
+
+                PValorBaseImpuesto = Decimal.Round(MintVrTotal, DecimalesDetTr, MidpointRounding.AwayFromZero) - Decimal.Round(MintValDescuento, DecimalesDetTr, MidpointRounding.AwayFromZero) + 0.00D
+
+                PintVUSaldoF = PintPrecio1
+
+                '[732524] - Si es un producto gratis no debe calcular retencion.
+                If PGratis = False Then
+                    IntValRteFuente = Cl_FuncionesBD.RetencionProducto(PProducto, PstrTercero1, obj_variables_globales) * (MintVrTotal - MintValDescuento)
+                End If
+
+                'Se agrega para calculo del costo desde el detalle
+                If IntKardexAutomatico = 1 Then
+                    'se valida el tipo costeo de la transaccion
+                    Select Case TransaccionG.IntTipoCosteo
+                                'Valor Costo
+                        Case 3
+                            If PGratis Then
+                                PintValorCosto = 0
+                            Else
+                                If PintValorCosto = 0 Then
+                                    PintValorCosto = Cl_FuncionesBD.GetInventarioCosto(PProducto, PLote, PstrBodega, PTransaccion, False, obj_variables_globales) * PintCantidad
+                                End If
+                            End If
+
+                                'Costo Doc Referencia
+                        Case 4
+                            Try
+                                PintValorCosto = Cl_FuncionesBD.GetProductoCostoDocumento(DocumentoG.IntTranAux, DocumentoG.IntDocRef, PProducto, obj_variables_globales) * PintCantidad
+                            Catch ex As Exception
+                            End Try
+                            'otro tipo de costeo
+                        Case Else
+                            PintValorCosto = Cl_FuncionesBD.GetInventarioCosto(PProducto, PLote, PstrBodega, PTransaccion, False, obj_variables_globales) * PintCantidad
+                    End Select
+
+                    PintValorCosto = Decimal.Round(PintValorCosto, TransaccionG.IntDecimalesDet, MidpointRounding.AwayFromZero)
+
+                End If
+
+                'Se agrega para calculo correcto del Impuesto 1 y 2 en el detalle del documento
+                'se valida que el documento no sea una compra electronica para que no redondee valores
+                If TransaccionG.IntTipoDocumentoElectronico <> 6 Then
+
+                    'Se agrega para que calcule el Impuesto al plastico desde el detalle.
+                    If TransaccionG.IntImpPlastico And ProductoG.IntImpPlastico Then
+                        VrImpPlastico = PintCantidad * ProductoG.IntPeso * 0.00005 * ValorUVT
+                    Else
+                        VrImpPlastico = 0
+                    End If
+
+                    If TransaccionG.IntManImpuesto1 = 1 And ProductoG.IntAIU <> 5 Then
+                        If VrImpConsumo = 0 Then
+                            MIntImpuesto1A = Cl_FuncionesBD.ProductoImpuesto1(PProducto, obj_variables_globales) * (MintVrTotal - MintValDescuento)
+                        Else
+                            MIntImpuesto1A = VrImpConsumo
+                        End If
+                        VrImpConsumo = 0
+                    ElseIf ProductoG.IntAIU <> 5 Or MIntImpuesto1A > 0 Then
+                        MIntImpuesto1A = 0
+                    End If
+
+                    MIntImpuesto1A = Math.Round(MIntImpuesto1A, DecimalesDetTr)
+
+                    MIntImpuesto2A = ValorImpuesto2
+                    If TransaccionG.IntManImpuesto2 = 1 And ProductoG.IntAIU <> 5 And (TransaccionG.IntCxP = 0 Or Cl_FuncionesBD.GetTerceroCampoByte(DocumentoG.StrTercero, "IntImpuestoSaludable", obj_variables_globales)) Then
+                        If VrImpConsumo = 0 Then
+                            MIntImpuesto2A = Cl_FuncionesBD.ProductoImpuesto2(PProducto, obj_variables_globales) * (MintVrTotal - MintValDescuento)
+                        Else
+                            MIntImpuesto2A = VrImpConsumo
+                        End If
+                    ElseIf ProductoG.IntAIU = 5 And (TransaccionG.IntCxP = 0 Or Cl_FuncionesBD.GetTerceroCampoByte(DocumentoG.StrTercero, "IntImpuestoSaludable", obj_variables_globales)) Then
+                        MIntImpuesto2A = VrImpConsumo
+                    End If
+
+                    MIntImpuesto2A = Math.Round(MIntImpuesto2A, DecimalesDetTr)
+
+                    If TransaccionG.IntAjuste = 1 And MIntIva > 0 Then
+                        If TransaccionG.IntTipoDocumentoElectronico = 0 Then
+                            IntBaseAjuste = 10
+                            IntVrSubTotal = MintVrTotal - MintValDescuento + MIntIva
+                            VrIvaC = IntVrSubTotal Mod IntBaseAjuste
+                            If IntVrSubTotal / IntBaseAjuste <> Int(IntVrSubTotal / IntBaseAjuste) Then
+                                MIntIva = (Decimal.Round(IntVrSubTotal / IntBaseAjuste, TransaccionG.IntDecimalesDet, MidpointRounding.AwayFromZero) * IntBaseAjuste) - (MintVrTotal - MintValDescuento)
+                            End If
+                        End If
+                    End If
+
+                    If PValorBaseImpuesto = 0 Or TransaccionG.IntBaseImptoDet = 0 Then
+                        PValorBaseImpuesto = Decimal.Round(MintVrTotal, TransaccionG.IntDecimalesDet, MidpointRounding.AwayFromZero) - Decimal.Round(MintValDescuento, TransaccionG.IntDecimalesDet, MidpointRounding.AwayFromZero) + 0.00D
+                    End If
+
+                    'Proceso para el producto que es gratis y no debe sumar a los totales
+                    If TransaccionG.IntGratis > 0 And PGratis Then
+                        MintVrTotal = Decimal.Round(0, DecimalesDetTr, MidpointRounding.AwayFromZero) + 0.00D
+                    End If
+
+                    MintValDescuento = Decimal.Round(MintValDescuento, TransaccionG.IntDecimalesDet, MidpointRounding.AwayFromZero)
+                    MIntIva = Decimal.Round(MIntIva, TransaccionG.IntDecimalesDet, MidpointRounding.AwayFromZero)
+                    MIntImpuesto1A = Decimal.Round(MIntImpuesto1A, TransaccionG.IntDecimalesDet, MidpointRounding.AwayFromZero)
+                    MIntImpuesto2A = Decimal.Round(MIntImpuesto2A, TransaccionG.IntDecimalesDet, MidpointRounding.AwayFromZero)
+                    MintVrTotal = Decimal.Round(MintVrTotal, TransaccionG.IntDecimalesDet, MidpointRounding.AwayFromZero)
+
+                End If
+
+                If TransaccionG.IntTipoDocumentoElectronico = 6 Then
+                    MintPorDescuento = PPorDescuento
+                    MintValDescuento = PDescuentoU
+                End If
+
+                'Se agrega condición para que no inserte el detalle cuando se este recalculando el detalle por cambio de fila o columna
+                If SoloRecalcula = False Then
+
+                    Strsql = "SELECT " & EmpresaActual & vbCrLf
+                    Strsql += ",'" & PTransaccion & "'" & vbCrLf
+                    Strsql += "," & PDocumento & vbCrLf
+                    Strsql += ",'" & PProducto & "' " & vbCrLf
+                    Strsql += ",'" & PLote & "' " & vbCrLf
+                    Strsql += ",'" & PTalla & "' " & vbCrLf
+                    Strsql += ",'" & PColor & "' " & vbCrLf
+                    Strsql += ",'" & PstrBodega & "' " & vbCrLf
+                    Strsql += ",'" & PstrSerie & "'" & vbCrLf
+                    Strsql += ",'" & PstrSerie1 & "'" & vbCrLf
+                    Strsql += ",'" & PstrSerie2 & "'" & vbCrLf
+                    Strsql += ",'" & PstrSerie3 & "'" & vbCrLf
+                    Strsql += "," & PintCantidad & vbCrLf
+                    Strsql += "," & PintCantidadInv & vbCrLf
+                    Strsql += ",'" & PStrUnidad & "'" & vbCrLf
+                    Strsql += "," & PintFactor & vbCrLf
+                    Strsql += "," & PintPrecio1 & vbCrLf
+                    Strsql += "," & MintVrTotal & vbCrLf
+                    Strsql += "," & MintPorDescuento & vbCrLf
+                    Strsql += "," & MintValDescuento & vbCrLf
+                    Strsql += "," & MIntIva & vbCrLf
+                    Strsql += "," & MIntImpuesto1A & vbCrLf
+                    Strsql += "," & MIntImpuesto2A & vbCrLf
+                    Strsql += "," & PintValorCosto & vbCrLf
+                    Strsql += "," & PintPrecio1 & vbCrLf
+                    Strsql += ",'" & PstrDocRefD & "' " & vbCrLf
+                    Strsql += "," & 0 & vbCrLf
+                    Strsql += "," & IntValRteFuente & vbCrLf
+                    Strsql += "," & 0 & vbCrLf
+                    Strsql += "," & 0 & vbCrLf
+                    Strsql += "," & 0 & vbCrLf
+                    Strsql += "," & PintVUSaldoF & vbCrLf
+                    If PDatFecha1 = FechaNula Then
+                        Strsql += ",Null" & vbCrLf
+                    Else
+                        Strsql += ",'" & PDatFecha1.ToString(Fecha.formato_fecha_hginet) & "'" & vbCrLf
+                    End If
+                    If PDatFecha2 = FechaNula Then
+                        Strsql += ",Null" & vbCrLf
+                    Else
+                        Strsql += ",'" & PDatFecha2.ToString(Fecha.formato_fecha_hginet) & "'" & vbCrLf
+                    End If
+
+                    'Strsql += ",'" & PDatFecha1 & "'" & vbCrLf
+                    'Strsql += ",'" & PDatFecha2 & "'" & vbCrLf
+                    Strsql += ",'" & PSucursal & "'" & vbCrLf
+                    Strsql += ",'" & PCCosto & "'" & vbCrLf
+                    Strsql += ",'" & PSubCCosto & "'" & vbCrLf
+                    Strsql += ",'" & PDescripcion1 & "'" & vbCrLf
+                    Strsql += ",'" & PstrTercero1 & "'" & vbCrLf
+                    Strsql += ",'" & PStrDependencia & "'" & vbCrLf
+                    Strsql += ",'" & PVendedor & "'" & vbCrLf
+                    Strsql += "," & PTipo & vbCrLf
+                    Strsql += ",'" & PGratis & "'" & vbCrLf
+                    Strsql += "," & PValorBaseImpuesto & vbCrLf
+                    Strsql += ",'" & StrUbicacion & "'" & vbCrLf
+                    Strsql += ",'" & VrImpPlastico & "'" & vbCrLf
+                    'si es pedido retorna siempre falso para el manejo de insercion  de lotes
+                    If PPedido Then
+                        If (IdAplicativo >= 23 And IdAplicativo < 30) And (IdSeguridadDet <> "" Or IdSeguridadDet <> Nothing) Then
+                            Strsql += ",'" & IdSeguridadDet & "'" & vbCrLf
+                            Cl_FuncionesBD.TblDetalleDocumentosInsertar(Strsql, PMensaje, PmensajeRet, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, obj_variables_globales, IdSeguridadDet)
+                        Else
+                            Cl_FuncionesBD.TblDetalleDocumentosInsertar(Strsql, PMensaje, PmensajeRet, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, obj_variables_globales)
+                        End If
+                        Return False
+                    Else
+                        If (IdAplicativo >= 23 And IdAplicativo < 30) And (IdSeguridadDet <> "" Or IdSeguridadDet <> Nothing) Then
+                            Strsql += ",'" & IdSeguridadDet & "'" & vbCrLf
+                            Cl_FuncionesBD.TblDetalleDocumentosInsertar(Strsql, PMensaje, PmensajeRet, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, obj_variables_globales, IdSeguridadDet)
+                        Else
+                            Return Cl_FuncionesBD.TblDetalleDocumentosInsertar(Strsql, PMensaje, PmensajeRet, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, obj_variables_globales)
+                        End If
+                    End If
+                End If
+            End If
+
+            'Se agrega para actualizar los valores en la grid 
+            If Not IsNothing(PDgrDetalle) Then
+
+
+                With PDgrDetalle.GridView1
+
+                    'se valida que el documento no sea una compra electronica para que recalcule
+                    If TransaccionG.IntTipoDocumentoElectronico <> 6 Then
+                        .SetRowCellValue(.FocusedRowHandle, "Cantidad", PintCantidad)
+                        .SetRowCellValue(.FocusedRowHandle, "CantidadInv", PintCantidadInv)
+                        .SetRowCellValue(.FocusedRowHandle, "VrUnitario", PintPrecio1)
+                        .SetRowCellValue(.FocusedRowHandle, "Valor", MintVrTotal)
+                        .SetRowCellValue(.FocusedRowHandle, "VrIva", MIntIva)
+                        .SetRowCellValue(.FocusedRowHandle, "VrImpuesto1", MIntImpuesto1A)
+                        .SetRowCellValue(.FocusedRowHandle, "VrImpuesto2", MIntImpuesto2A)
+                        .SetRowCellValue(.FocusedRowHandle, "ImptoPlastico", VrImpPlastico)
+                    End If
+                    .SetRowCellValue(.FocusedRowHandle, "Factor", PintFactor)
+                    .SetRowCellValue(.FocusedRowHandle, "VrCosto", PintValorCosto)
+                    'PDgrDetalle.SetVrDefectoGrid("VrCosto", IntVrCosto, False, True)
+                    IntValRteFuente = Decimal.Round(IntValRteFuente, TransaccionG.IntDecimalesDet, MidpointRounding.AwayFromZero)
+                    .SetRowCellValue(.FocusedRowHandle, "PDes", MintPorDescuento)
+                    .SetRowCellValue(.FocusedRowHandle, "VrDes", MintValDescuento)
+                    .SetRowCellValue(.FocusedRowHandle, "ReteFte", IntValRteFuente)
+                    .SetRowCellValue(.FocusedRowHandle, "VrBaseImpto", PValorBaseImpuesto)
+                    .SetRowCellValue(.FocusedRowHandle, "BienCubierto", PGratis)
+                    .SetRowCellValue(.FocusedRowHandle, "Total", (MintVrTotal + MIntIva + MIntImpuesto1A + MIntImpuesto2A) - MintValDescuento)
+
+                End With
+            End If
+
+        Catch ex As Exception
+            'Cl_Funciones.DesplegarError(ex)
+            'Return False
+            Throw New ApplicationException(ex.Message, ex.InnerException)
+        End Try
+
+        Return True
+    End Function
+
+    Public Shared Sub TotalizaDocumento(ByVal PTransaccion As String, ByVal PDocumento As Long, ByVal PEncabezado As Byte, ByVal PTotalesManual As Integer, Pinventario As Byte, ByVal PIntAnoCartera As Double, ByVal PIntPeriodoCartera As Double, Optional ByVal GintPuntos As Double = 0, Optional PBarraProceso As Boolean = True, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing)
 		Dim Strsql As String
 		Dim GintValor As Double
 		Dim GintDescuento As Long
