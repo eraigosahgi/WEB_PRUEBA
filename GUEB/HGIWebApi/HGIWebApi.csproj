@@ -395,6 +395,7 @@
     <Compile Include="ApiControllers\Contable\Procesos\ActualizaMovimientoApiController.cs" />
     <Compile Include="ApiControllers\Contable\Procesos\CierreAnualApiController.cs" />
     <Compile Include="ApiControllers\Contable\Procesos\GruposContablesApiController.cs" />
+    <Compile Include="ApiControllers\Contable\Utilitarios\ExtractoApiController.cs" />
     <Compile Include="ApiControllers\Crm\ActividadesApiController.cs" />
     <Compile Include="ApiControllers\Crm\ActividadTipoEventoApiController.cs" />
     <Compile Include="ApiControllers\Crm\AgendaEstadosApiController.cs" />
@@ -648,7 +649,6 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="ApiControllers\Administrativo\PropiedadHorizontal\Asamblea\" />
-    <Folder Include="ApiControllers\Contable\Utilitarios\" />
     <Folder Include="ApiControllers\HGIServiciosWeb\" />
     <Folder Include="AppArchivos\Configuracion\" />
     <Folder Include="App_Data\" />

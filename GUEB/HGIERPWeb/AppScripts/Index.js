@@ -712,6 +712,10 @@ app.controller("indexController", function ($http, $scope, $routeParams, $compil
 			case "ActualizaMovimiento":
 				PageInfo = { templateUrl: "../Pages/Contable/Procesos/ActualizaMovimiento.html", tituloPagina: "Actualiza Movimiento", rutaPagina: "ActualizaMovimiento" }; //REVISAR REDIRECCIÓN
 				break;
+		    case "ExtractosBancarios":
+				PageInfo = { templateUrl: "../Pages/Contable/Utilitarios/ExtractoGestion.html", tituloPagina: "Extractos Bancarios", rutaPagina: "ExtractosBancarios" };
+				break;
+
 
 				/*INFORMES CONTABLES*/
 			case "InformesContables":

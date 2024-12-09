@@ -73,6 +73,7 @@
     <Compile Include="Procesos\Ctrl_ParCierreAnual.cs" />
     <Compile Include="Procesos\Ctrl_ProcesosContable.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Utilitarios\Ctrl_Extracto.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\..\HGInetERP\ERPWebBase\HGIErp\HGIErp.vbproj">
@@ -104,7 +105,6 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="Configuracion\" />
-    <Folder Include="Utilitarios\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">

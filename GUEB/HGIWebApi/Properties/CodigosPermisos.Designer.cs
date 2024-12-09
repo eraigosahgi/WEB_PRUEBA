@@ -394,6 +394,15 @@ namespace HGIWebApi.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 2420642.
+        /// </summary>
+        internal static string ConConciliacion {
+            get {
+                return ResourceManager.GetString("ConConciliacion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 2420211.
         /// </summary>
         internal static string ConDocumentosContables {
@@ -408,6 +417,15 @@ namespace HGIWebApi.Properties {
         internal static string ConEmpresas {
             get {
                 return ResourceManager.GetString("ConEmpresas", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 2420641.
+        /// </summary>
+        internal static string ConExtractos {
+            get {
+                return ResourceManager.GetString("ConExtractos", resourceCulture);
             }
         }
         

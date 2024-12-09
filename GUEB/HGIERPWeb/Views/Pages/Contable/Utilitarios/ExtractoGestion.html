@@ -1,0 +1,57 @@
+<style>
+    #BtnExtracto_Archivo .dx-fileuploader-content {
+        display: inline-flex !important;
+    }
+
+    #BtnExtracto_Archivo .dx-fileuploader-files-container {
+        margin-top: -10px !important;
+        padding: 0px;
+    }
+
+        #BtnExtracto_Archivo .dx-fileuploader-input-wrapper {
+        margin-top: -6px !important;
+    }
+</style>
+
+<div class="demo-container" ng-app="app" ng-controller="GestionExtractoController">
+
+    <form id="frmExtracto">
+        <div class="card">
+            <div class="dx-fieldset">
+                <div class="row">
+                    <div class='col-md-6 col-lg-4'>
+                        <div class="editor_personalizado" id='txtExtracto_StrBanco'></div>
+                    </div>
+                </div>
+
+                <hr style="margin-top:5px;" />
+
+                <div class="row">
+                    <div class='col-md-4'>
+                        <div class="editor_personalizado" id='txtExtracto_Origen'></div>
+                    </div>
+
+                    <div class='col-md-3'>
+                        <div class="editor_personalizado" id='txtExtracto_Decimales'></div>
+                    </div>
+                    <div class='col-md-5'>
+                        <div id='BtnExtracto_Archivo' style="margin-bottom: 20px;"></div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class='col-12' style="display: flex; justify-content: flex-end;">
+                        <div class="editor_personalizado" id='BtnExtracto_Importar'></div>
+                    </div>
+                </div>
+
+                <hr style="margin-top:5px;" />
+
+                <div id="gridExtracto"></div>
+
+            </div>
+
+        </div>
+    </form>
+</div>
+
