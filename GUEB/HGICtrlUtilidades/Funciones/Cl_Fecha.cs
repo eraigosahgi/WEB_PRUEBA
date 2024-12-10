@@ -304,5 +304,120 @@ namespace HGICtrlUtilidades
 			return TimeZoneInfo.ConvertTimeToUtc(fecha).ToString("o");
 		}
 
-	}
+        /// <summary>
+        /// Validacion para el formato de fecha
+        /// </summary>
+        /// <param name="PFecha"></param>
+        /// <param name="Opcion"></param>
+        /// <returns></returns>
+        public static DateTime FechaDeTexto(string PFecha, int Opcion, short anyoactual)
+        {
+            try
+            {
+                PFecha = PFecha.Replace(" ", "");
+                string Ano = "";
+                string Mes = "";
+                string Dia = "";
+                switch (Opcion)
+                {
+                    case 1:
+                        Ano = PFecha.Substring(0, 4);
+                        Mes = PFecha.Substring(4, 2);
+                        Dia = PFecha.Substring(6, 2);
+                        break;
+
+                    case 2:
+                        Ano = anyoactual.ToString();
+                        Mes = PFecha.Substring(0, 3);
+                        Mes = GetMesInteger(Mes.ToUpper()).ToString();
+                        Dia = PFecha.Substring(3, 2);
+                        break;
+
+                    case 3:
+                        Dia = PFecha.Substring(0, 2);
+                        Mes = PFecha.Substring(2, 2);
+                        Ano = PFecha.Substring(4, 4);
+                        break;
+
+                    case 4:
+                        Ano = PFecha.Substring(0, 2);
+                        Mes = PFecha.Substring(2, 2);
+                        Dia = PFecha.Substring(4, 2);
+                        break;
+                }
+
+                string fechaFormateada = Ano + "-" + Mes + "-" + Dia;
+                return DateTime.Parse(fechaFormateada); // Devuelve un DateTime
+            }
+            catch (Exception)
+            {
+                return DateTime.Parse(PFecha); // En caso de error, devuelve la fecha original como DateTime
+            }
+        }
+
+        public static int GetMesInteger(string Mes)
+        {
+            int NumMes = 0;
+
+            Mes = Mes.ToUpper().Trim();
+
+            switch (Mes)
+            {
+                case "ENE":
+                    NumMes = 1;
+                    break;
+
+                case "FEB":
+                    NumMes = 2;
+                    break;
+
+                case "MAR":
+                    NumMes = 3;
+                    break;
+
+                case "ABR":
+                    NumMes = 4;
+                    break;
+
+                case "MAY":
+                    NumMes = 5;
+                    break;
+
+                case "JUN":
+                    NumMes = 6;
+                    break;
+
+                case "JUL":
+                    NumMes = 7;
+                    break;
+
+                case "AGO":
+                    NumMes = 8;
+                    break;
+
+                case "SEP":
+                    NumMes = 9;
+                    break;
+
+                case "OCT":
+                    NumMes = 10;
+                    break;
+
+                case "NOV":
+                    NumMes = 11;
+                    break;
+
+                case "DIC":
+                    NumMes = 12;
+                    break;
+
+                default:
+                    throw new ArgumentException("Mes inválido: " + Mes);
+            }
+
+            return NumMes;
+        }
+
+
+    }
 }

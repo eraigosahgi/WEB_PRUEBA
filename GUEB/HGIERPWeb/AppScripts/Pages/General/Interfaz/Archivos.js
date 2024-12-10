@@ -104,7 +104,6 @@ app.controller('ArchivosController', function ArchivosController($scope, $rootSc
 		labelText: "",
 		invalidFileExtensionMessage: "El tipo de archivo no es permitido",
 		onValueChanged: function (e) {
-			console.log(e);
 			var files = e.value;
 			if (files.length > 0) {
 				var reader = new FileReader();

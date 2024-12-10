@@ -19,7 +19,8 @@ app.controller('GestionExtractoController', function GestionExtractoController($
 
     var Datos_Extracto_StrBanco = '',
         Datos_Extracto_Origen,
-        Datos_Extracto_Decimales;
+        Datos_Extracto_Decimales = 0,
+        Datos_Extracto_Ruta;
 
     var ValidarGestionExtracto = "ValidarGestionExtracto";
     $("#validacion_Extracto").dxValidationSummary(
@@ -79,12 +80,20 @@ app.controller('GestionExtractoController', function GestionExtractoController($
             var files = e.value;
 
             if (files.length > 0) {
-                nombre_archivo = files[0].name;
 
                 var reader = new FileReader();
+                reader.onloadend = function () {
+                    Datos_Extracto_Ruta = reader.result;
+                }
 
-                var url = reader.readAsDataURL(files[0]);
+                if (files) {
+                    reader.readAsDataURL(files[0]);
+                }
+
             }
+        },
+        onUploaded: function (e) {
+            Datos_Extracto_Ruta = e.request.response;
         },
     }).dxValidator({
         validationGroup: ValidarGestionExtracto,
@@ -183,7 +192,12 @@ app.controller('GestionExtractoController', function GestionExtractoController($
 
             var result = e.validationGroup.validate();
             if (result.isValid) {
-                console.log("click importar")
+                SrvExtracto.Importar(Datos_Extracto_StrBanco, Datos_Extracto_Origen, Datos_Extracto_Ruta, Datos_Extracto_Decimales).then(function (resp) {
+                    Maestro_Extracto_Obtener(Datos_Extracto_StrBanco)
+                }).catch(function (error) {
+                    console.log("Error:", error);
+                    Maestro_Extracto_Obtener(Datos_Extracto_StrBanco);
+                });
             }
         }
     });
@@ -399,14 +413,6 @@ app.controller('GestionExtractoController', function GestionExtractoController($
         });
     }
 
-    // Botón actualizar
-    $("#BtnActualizarExtracto").dxButton({
-        icon: "refresh", elementAttr: { title: "Actualizar" },
-        onClick: function (e) {
-            Maestro_Extracto_Obtener();
-        }
-    });
-
     //Carga los Datos al array
     $rootScope.cargarExtracto = function (data) {
         if (data != "") {
@@ -415,7 +421,6 @@ app.controller('GestionExtractoController', function GestionExtractoController($
                 AlmacenExtracto.push([{ type: "insert", data: Extracto_Storage }]);
             });
         }
-        //$("#gridExtracto").dxDataGrid("instance").refresh();
     }
 
 });
@@ -433,13 +438,13 @@ const listaOrigenBanco = [{
     Codigo: "Bogota",
     Descripcion: 'Bogota',
 }, {
-    Codigo: "CajaSocial",
+    Codigo: "Caja Social",
     Descripcion: 'Caja Social',
 }, {
     Codigo: "Popular",
     Descripcion: 'Popular',
 }, {
-    Codigo: "BBVA",
+    Codigo: "Bbva",
     Descripcion: 'BBVA',
 }, {
     Codigo: "Davivienda",

@@ -43,6 +43,16 @@ app.service('SrvExtracto', function ($http, $location, $q) {
         });
     }
 
+    //Importar
+    this.Importar = function (banco, origen, ruta, decimales) {
+        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Extracto/Importar?banco=' + banco + '&origen=' + origen + '&ruta=' + ruta + '&decimales=' + decimales, method: 'Post' }).then(function (response) {
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
+
     // Editar Extracto
     this.Editar = function (datos) {
         return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Extracto/Actualizar', data: datos, method: 'Put' }).then(function (response) {
