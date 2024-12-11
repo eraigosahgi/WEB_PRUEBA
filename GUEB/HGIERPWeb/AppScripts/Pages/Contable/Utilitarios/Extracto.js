@@ -67,7 +67,7 @@ app.controller('GestionExtractoController', function GestionExtractoController($
         tabIndex: codpermiso_Extracto + '4',
         accessKey: "StrArchivo",
         uploadMode: 'form',
-        maxFileSize: 2000000,
+        maxFileSize: 10000000,
         uploadedMessage: "Archivo cargado exitosamente.",
         invalidFileExtensionMessage: "Tipo de archivo no permitido.",
         invalidMaxFileSizeMessage: "El archivo supera el máximo peso permitido.",
@@ -89,7 +89,6 @@ app.controller('GestionExtractoController', function GestionExtractoController($
                 if (files) {
                     reader.readAsDataURL(files[0]);
                 }
-
             }
         },
         onUploaded: function (e) {
@@ -192,10 +191,17 @@ app.controller('GestionExtractoController', function GestionExtractoController($
 
             var result = e.validationGroup.validate();
             if (result.isValid) {
-                SrvExtracto.Importar(Datos_Extracto_StrBanco, Datos_Extracto_Origen, Datos_Extracto_Ruta, Datos_Extracto_Decimales).then(function (resp) {
+
+                var datos = {
+                    banco: Datos_Extracto_StrBanco,
+                    origen: Datos_Extracto_Origen,
+                    ruta: Datos_Extracto_Ruta,
+                    decimales: Datos_Extracto_Decimales
+                }
+
+                SrvExtracto.Importar(datos).then(function (resp) {
                     Maestro_Extracto_Obtener(Datos_Extracto_StrBanco)
                 }).catch(function (error) {
-                    console.log("Error:", error);
                     Maestro_Extracto_Obtener(Datos_Extracto_StrBanco);
                 });
             }

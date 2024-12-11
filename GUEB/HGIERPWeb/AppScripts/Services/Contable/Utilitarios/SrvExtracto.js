@@ -44,8 +44,8 @@ app.service('SrvExtracto', function ($http, $location, $q) {
     }
 
     //Importar
-    this.Importar = function (banco, origen, ruta, decimales) {
-        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Extracto/Importar?banco=' + banco + '&origen=' + origen + '&ruta=' + ruta + '&decimales=' + decimales, method: 'Post' }).then(function (response) {
+    this.Importar = function (datos) {
+        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Extracto/Importar/', data: datos, method: 'Post' }).then(function (response) {
             return response.data;
         }, function (response) {
             ErrorGeneral(response.data);
