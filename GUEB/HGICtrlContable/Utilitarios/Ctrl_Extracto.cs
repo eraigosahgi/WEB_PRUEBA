@@ -890,7 +890,6 @@ namespace HGICtrlAdministrativo
         }
         #endregion
 
-
         #region Actualizar
         /// <summary>
         /// Actualiza un registro existente en TblExtracto
@@ -1034,6 +1033,24 @@ namespace HGICtrlAdministrativo
             return datos;
         }
 
+        #endregion
+
+        //Metodos para la conciliacion bancaria
+        #region Conciliar
+        /// <summary>
+        /// Recalcula las diferencias
+        /// </summary>
+        /// <returns>datos</returns>
+        public void CalcularDiferenciasExtracto(string banco)
+        {
+
+            var anyo = autenticacion.App_Parametros.UsuarioAnyo;
+            var periodo = autenticacion.App_Parametros.UsuarioPeriodo;
+
+            var datos = (from item in context.TblExtracto
+                         select item).ToList();
+
+        }
         #endregion
 
     }

@@ -231,6 +231,7 @@
     <Content Include="AppScripts\Pages\Contable\Movimientos\ConDocumentos.js" />
     <Content Include="AppScripts\Pages\Contable\Procesos\CierreAnual.js" />
     <Content Include="AppScripts\Pages\Contable\Procesos\GruposContables.js" />
+    <Content Include="AppScripts\Pages\Contable\Utilitarios\ConciliacionBancaria.js" />
     <Content Include="AppScripts\Pages\Contable\Utilitarios\Extracto.js" />
     <Content Include="AppScripts\Pages\Crm\Gestion_Comercial\GestionTerceros.js" />
     <Content Include="AppScripts\Pages\Crm\Gestion_Comercial\Oportunidades.js" />
@@ -3544,6 +3545,7 @@
     <Content Include="Views\Pages\Contable\Procesos\CierreAnualGestion.html" />
     <Content Include="Views\Pages\Contable\Procesos\GruposContablesConsulta.html" />
     <Content Include="Views\Pages\Contable\Procesos\GruposContablesGestion.html" />
+    <Content Include="Views\Pages\Contable\Utilitarios\ConciliacionBancaria.html" />
     <Content Include="Views\Pages\Contable\Utilitarios\ExtractoGestion.html" />
     <Content Include="Views\Pages\Crm\Gestion_Comercial\GestionTerceros.html" />
     <Content Include="Views\Pages\Crm\Gestion_Comercial\OportunidadesConsulta.html" />

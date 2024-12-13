@@ -28,6 +28,8 @@ namespace HGIWebApi.ApiControllers
     {
 
         private string CodigoOpcion = CodigosPermisos.ConExtractos;
+        private string CodigoOpcion2 = CodigosPermisos.ConConciliacion;
+
 
         #region Insertar
         [JwtAuthentication]
@@ -70,9 +72,20 @@ namespace HGIWebApi.ApiControllers
             public string origen { get; set; }
             public string ruta { get; set; }
             public int decimales { get; set; }
+        }
+
+        public class ObjConciliar
+        {
+            public string banco { get; set; }
+            public string orden { get; set; }
+            public bool diferencias { get; set; }
+            public bool recalcula { get; set; }
 
         }
 
+        #endregion
+
+        #region Importar
         [JwtAuthentication]
         [HttpPost]
         public HttpResponseMessage Importar(ObjImportar Objeto)
@@ -145,7 +158,50 @@ namespace HGIWebApi.ApiControllers
             }
 
         }
+
         #endregion
+
+        //Metodos para la conciliacion bancaria
+        #region Conciliar
+        [JwtAuthentication]
+        [HttpGet]
+        public HttpResponseMessage Conciliar(ObjConciliar Objeto)
+        {
+            string banco = Objeto.banco;
+            string orden = Objeto.orden;
+            bool diferencias = Objeto.diferencias;
+            bool recalcula = Objeto.recalcula;
+
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion2, true, Crud.Consultar, User);
+
+                Ctrl_Extracto _ctrl = new Ctrl_Extracto(auth);
+
+                if (recalcula)
+                {
+                    _ctrl.CalcularDiferenciasExtracto(banco);
+                }
+
+                //Generamos respuesta de la petición
+                var resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                };
+                //Respuesta correcta
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+        #endregion
+
 
         #region Actualizar
         [JwtAuthentication]

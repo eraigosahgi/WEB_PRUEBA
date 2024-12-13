@@ -715,6 +715,9 @@ app.controller("indexController", function ($http, $scope, $routeParams, $compil
 		    case "ExtractosBancarios":
 				PageInfo = { templateUrl: "../Pages/Contable/Utilitarios/ExtractoGestion.html", tituloPagina: "Extractos Bancarios", rutaPagina: "ExtractosBancarios" };
 				break;
+		    case "ConciliacionBancaria":
+		        PageInfo = { templateUrl: "../Pages/Contable/Utilitarios/ConciliacionBancaria.html", tituloPagina: "Conciliacion Bancaria", rutaPagina: "ConciliacionBancaria" };
+		        break;
 
 
 				/*INFORMES CONTABLES*/
