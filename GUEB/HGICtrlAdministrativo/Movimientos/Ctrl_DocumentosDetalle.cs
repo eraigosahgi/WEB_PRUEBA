@@ -689,9 +689,9 @@ namespace HGICtrlAdministrativo.Movimientos
                             }
                         }
 
-                        if (producto.TblImpuesto1.intValor.Value > 0 && transaccion.IntManImpuesto1 == 1)
+                        if (producto.TblImpuesto1.intValor > 0 && transaccion.IntManImpuesto1 == 1)
                         {
-                            resta_procentaje += producto.TblImpuesto1.intValor.Value;
+                            resta_procentaje += producto.TblImpuesto1.intValor;
                         }
                         else if (producto.IntImpConsumo > 0 && transaccion.IntManImpuesto1 == 1)
                         {
@@ -704,9 +704,9 @@ namespace HGICtrlAdministrativo.Movimientos
                             TblImpuesto1 impuesto = _ctrtarfias.Consultar(producto.IntImpuesto2);
                             if (impuesto != null)
                             {
-                                if (impuesto.intValor.Value > 0)
+                                if (impuesto.intValor > 0)
                                 {
-                                    resta_procentaje += impuesto.intValor.Value;
+                                    resta_procentaje += impuesto.intValor;
                                 }
                             }
                         }
@@ -756,8 +756,8 @@ namespace HGICtrlAdministrativo.Movimientos
                     #region Calcula Impuesto al consumo
                     if (transaccion.IntManImpuesto1 == 1)
                     {
-                        if (producto.TblImpuesto1.intValor.Value > 0)
-                            objeto.IntVrImpuesto1 = decimal.Round(((objeto.IntValorTotal - objeto.IntValorDescuento) * producto.TblImpuesto1.intValor.Value), decimales_detalle, MidpointRounding.AwayFromZero);
+                        if (producto.TblImpuesto1.intValor > 0)
+                            objeto.IntVrImpuesto1 = decimal.Round(((objeto.IntValorTotal - objeto.IntValorDescuento) * producto.TblImpuesto1.intValor), decimales_detalle, MidpointRounding.AwayFromZero);
                         else if (producto.IntImpConsumo > 0)
                             objeto.IntVrImpuesto1 = decimal.Round((cantidad_calculada * producto.IntImpConsumo), decimales_detalle, MidpointRounding.AwayFromZero);
                     }
@@ -770,8 +770,8 @@ namespace HGICtrlAdministrativo.Movimientos
                         TblImpuesto1 impuesto = _ctrtarfias.Consultar(producto.IntImpuesto2);
                         if (impuesto != null)
                         {
-                            if (impuesto.intValor.Value > 0)
-                                objeto.IntVrImpuesto2 = decimal.Round(((objeto.IntValorTotal - objeto.IntValorDescuento) * impuesto.intValor.Value), decimales_detalle, MidpointRounding.AwayFromZero);
+                            if (impuesto.intValor > 0)
+                                objeto.IntVrImpuesto2 = decimal.Round(((objeto.IntValorTotal - objeto.IntValorDescuento) * impuesto.intValor), decimales_detalle, MidpointRounding.AwayFromZero);
                             //else if (producto.IntImpConsumo > 0)
                             //    objeto.IntVrImpuesto1 = decimal.Round((objeto.IntCantidad * producto.IntImpConsumo), decimales_detalle, MidpointRounding.AwayFromZero);
                         }

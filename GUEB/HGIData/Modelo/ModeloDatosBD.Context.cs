@@ -474,6 +474,7 @@ namespace HGIData.Modelo
         public virtual DbSet<QryCarteraTercero> QryCarteraTercero { get; set; }
         public virtual DbSet<QrySaldoPedidos> QrySaldoPedidos { get; set; }
         public virtual DbSet<TblEmpresas> TblEmpresas { get; set; }
+        public virtual DbSet<QrySaldosInvP> QrySaldosInvP { get; set; }
     
         public virtual ObjectResult<Sp_EntradasProductos_Result> Sp_EntradasProductos(string strProducto, Nullable<int> intEmpresa)
         {

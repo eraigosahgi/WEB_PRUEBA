@@ -1262,5 +1262,56 @@ namespace HGIDataMigraciones
 
 			return sql;
 		}
+
+
+		/// <summary>
+		/// Script versión 2024.4 Rev3
+		/// Código Versión: 20244103
+		/// </summary>
+		/// <returns></returns>
+		public static string GetScript_20244103(ObjAutenticacion auth)
+		{
+			string sql = @"
+				/********** CASO 785234 Actualización Campo y datos **********/
+
+				IF EXISTS(SELECT sys.objects.name,*
+				FROM sys.stats inner join sys.objects on sys.stats.object_id = sys.objects.object_id
+				WHERE sys.stats.name = ('intValor') and sys.objects.name='TblImpuesto1')
+				BEGIN
+					Drop statistics TblImpuesto1.intValor
+				END;
+
+				/*Se Inahiblitan todos los trigger de la tabla*/
+				ALTER TABLE TblImpuesto1 DISABLE TRIGGER ALL;
+
+				/*Actualizar para que todos los valores actuales no sean NULL*/
+				UPDATE TblImpuesto1
+				SET intValor = 0
+				WHERE intValor IS NULL;
+
+				/*Se habilitan todos los trigger de la tabla*/
+				ALTER TABLE TblImpuesto1 ENABLE TRIGGER ALL
+
+				/*Eliminar restricción*/
+				BEGIN TRY
+					ALTER TABLE TblImpuesto1
+					DROP CONSTRAINT DF_TblImpuesto1_intValor;
+				END TRY
+				BEGIN CATCH
+				END CATCH				
+
+				/*Modificar el campo para que no acepte valores NULL*/
+				ALTER TABLE TblImpuesto1
+				ALTER COLUMN intValor numeric(17, 5) NOT NULL;
+
+				/*Agregar un valor por defecto para futuras inserciones*/
+				ALTER TABLE TblImpuesto1
+				ADD CONSTRAINT DF_TblImpuesto1_intValor DEFAULT 0 FOR intValor;
+				";
+
+			return sql;
+		}
+
+
 	}
 }

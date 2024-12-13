@@ -62,7 +62,7 @@ namespace HGIDataMigraciones
 				Strsql += ",DatFecha" + Environment.NewLine;
 				Strsql += ",DatVencimiento" + Environment.NewLine;
 				Strsql += ",DatFechaActual" + Environment.NewLine;
-				Strsql += ",(CAST(Getdate() AS int) - CAST(DatVencimiento AS int) - 1) as IntEdadDoc" + Environment.NewLine;
+				Strsql += ",CAST(Getdate() AS int) - CAST(DatVencimiento AS int) as IntEdadDoc" + Environment.NewLine;
 				Strsql += ",DATEDIFF(day, DatVencimientoDoc, DatFechaActual) as IntEdadDocDoc" + Environment.NewLine;
 				Strsql += ",CASE" + Environment.NewLine;
 				Strsql += "When CAST(DatFechaActual AS int) - CAST(DatVencimiento AS int) < 0 THEN 1" + Environment.NewLine;

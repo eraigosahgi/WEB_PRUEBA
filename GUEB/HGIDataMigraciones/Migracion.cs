@@ -578,6 +578,14 @@ namespace HGIDataMigraciones
 				GestionVistas.QryCarteraWeb(auth);
 			}
 
+			//Version 2024.4 Rev3 (20244103)
+			if (Version < 20244103)
+			{
+				string sql = Version20244100.GetScript_20244103(auth);
+				EjcutarMigracion(empresa_identificacion, sql, "20244103", conexion_sql, Version);
+				GestionVistas.QryCarteraWeb(auth);
+			}
+
 		}
 
 		/// <summary>

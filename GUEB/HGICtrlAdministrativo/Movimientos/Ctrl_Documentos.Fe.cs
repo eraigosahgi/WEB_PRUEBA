@@ -879,9 +879,9 @@ namespace HGICtrlAdministrativo.Movimientos
 						TblImpuesto1 impuesto = _ctrtarfias.Consultar(item.TblProductos.IntImpuesto2);
 						if (impuesto != null)
 						{
-							if (impuesto.intValor.Value > 0)
+							if (impuesto.intValor > 0)
 							{
-								detalle_obj.ImpoConsumo2Porcentaje = decimal.Round(impuesto.intValor.Value * 100, 2, MidpointRounding.AwayFromZero) + 0;
+								detalle_obj.ImpoConsumo2Porcentaje = decimal.Round(impuesto.intValor * 100, 2, MidpointRounding.AwayFromZero) + 0;
 							}
 						}
 

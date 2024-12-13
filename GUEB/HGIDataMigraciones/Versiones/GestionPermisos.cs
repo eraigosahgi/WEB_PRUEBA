@@ -2129,7 +2129,7 @@ namespace HGIDataMigraciones
 				// 
 				// Utilitarios
 				// 
-				// script += ConstruirInsert(24, "24206", "Utilitarios", "Utilitarios", "Ppal", 1, "", "24", 0, 0)
+				script += GestionPermisoBD(24, "24206", "Utilitarios", "Utilitarios", "Ppal", 1, "", "24", 0, 0, "icon-primitive-dot");
 				// script += ConstruirInsert(24, "242061", "Generales", "UGGenerales", "Ppal", 1, "Utilidades Generales", "24206", 0, 0)
 				// script += ConstruirInsert(24, "2420611", "Visor Contable", "UGVisorContable", "Ppal", 3, "Visor Contable", "24206", 1, 0)
 				// script += ConstruirInsert(24, "2420612", "ConciliacionAdm", "UGConciliacionAdm", "Ppal", 3, "oncilia Informacion Administrativa y contable", "242061", 1, 0)
@@ -2147,9 +2147,9 @@ namespace HGIDataMigraciones
 				// script += ConstruirInsert(24, "2420635", "Mediciones", "UMediciones", "Ppal", 3, "Captura de Indicadores", "242063", 1, 0)
 				// script += ConstruirInsert(24, "2420636", "TransporteDatos", "UCTransporteDatos", "Ppal", 3, "Transporte de Datos", "242063", 1, 0)
 				// script += ConstruirInsert(24, "2420637", "Activar", "UCActivarFormato", "Ppal", 2, "Activar", "242063", 1, 0)
-				// script += ConstruirInsert(24, "242064", "Conciliación Bancaria", "UGConciliacion", "Ppal", 3, "Conciliación Bancaria", "24206", 0, 0)
-				// script += ConstruirInsert(24, "2420641", "Extractos", "UCBExtracto", "Ppal", 3, "Extractos Bancarios", "242064", 1, 0)
-				// script += ConstruirInsert(24, "2420642", "Conciliación", "UCBConciliacion", "Ppal", 3, "Conciliación Bancaria", "242064", 1, 0)
+				script += GestionPermisoBD(24, "242064", "Conciliación Bancaria", "UGConciliacion", "Ppal", 3, "Conciliación Bancaria", "24206", 0, 0, "icon-primitive-dot");
+				script += GestionPermisoBD(24, "2420641", "Extractos", "UCBExtracto", "Ppal", 3, "Extractos Bancarios", "242064", 1, 0, "icon-primitive-dot", "ExtractosBancarios");
+				script += GestionPermisoBD(24, "2420642", "Conciliación", "UCBConciliacion", "Ppal", 3, "Conciliación Bancaria", "242064", 1, 0, "icon-primitive-dot", "ConciliacionBancaria");
 
 				//Reportes
 				script += GestionPermisoBD(24, "24500", "Reportes", "Reportes", "Ppal", -1, "", "24", 0, 0, "icon-primitive-dot");
@@ -2775,7 +2775,7 @@ namespace HGIDataMigraciones
 				//Gestión Comercial
 				script += GestionPermisoBD(27, "271022", "Gestión Comercial", "CGGestionComercial", "Ppal", 3, "Gestión Comercial", "27102", 0, 1, "icon-primitive-dot");
 				script += GestionPermisoBD(27, "2710221", "Oportunidades", "CGCOportunidades", "Ppal", 3, "Oportunidades de Negocio", "271022", 1, 1, "icon-spotlight2", "Oportunidades");
-				//script += GestionPermisoBD(27, "2710222", "Gestion Terceros", "CGCGestionTerceros", "Ppal", 3, "Gestión de Terceros", "271022", 1, 1);
+				script += GestionPermisoBD(27, "2710222", "Gestión Terceros", "CGCGestionTerceros", "Ppal", 3, "Gestión de Terceros", "271022", 1, 1, "fas fa-people-carry","GestionTerceros");
 				//script += GestionPermisoBD(27, "2710223", "Tipo Encuestas", "ATipoEncuestas", "Ppal", 3, "Tipo Encuestas", "271022", 1, 0);
 				//script += GestionPermisoBD(27, "2710224", "Parametrización Puntos", "CGPuntos", "Ppal", 3, "Parametrización de Puntos", "271022", 1, 1);
 				//script += GestionPermisoBD(27, "2710225", "Ofertas", "CGOfertas", "Ppal", 3, "Ofertas", "271022", 1, 1);

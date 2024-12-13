@@ -1,0 +1,687 @@
+﻿using HGICtrlUtilidades.Funciones;
+using HGICtrlUtilidades.ManejoDatos;
+using HGIData.ControllerSql;
+using HGIData.Modelo;
+using HGIDataMigraciones;
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using static HGIDataMigraciones.Migracion;
+
+namespace HGICtrlGeneral.HGIErp_Funciones
+{
+	public class Cl_FuncionesBDErp : BaseObject<TblEmpresas>
+	{
+		#region Constructores 
+		public Cl_FuncionesBDErp(ModeloAutenticacion autenticacion) : base(autenticacion) { }
+		#endregion
+
+		public bool ValidaModificarDocumento(string PStrTransaccion, int PintDocumento)
+		{
+			try
+			{
+				TblFacturaE TransaccionG = context.TblFacturaE.Where(t => t.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa && t.IntTransaccion.Equals(PStrTransaccion) && t.IntDocumento == PintDocumento).FirstOrDefault();
+
+				if (TransaccionG != null)
+				{
+					if (TransaccionG.IntProceso < 3 | TransaccionG.IntProceso == 92 | TransaccionG.IntProceso == 93)
+						return true;
+					else
+						return false;
+				}
+				else
+					return true;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
+		public int GetAnoPeriodosAno(int PintAno, byte PbytApl)
+		{
+			try
+			{
+				int Periodo = 0;
+				switch (PbytApl)
+				{
+					case 1:
+					case 4:
+					case 23:
+					case 26:
+					case 27:
+						{
+							TblAnos Anyo = context.TblAnos.Where(t => t.IntIdAno == PintAno).FirstOrDefault();
+							Periodo = Anyo.IntPeriodosAdm;
+							break;
+						}
+
+					case 2:
+					case 24:
+						{
+							TblAnos Anyo = context.TblAnos.Where(t => t.IntIdAno == PintAno).FirstOrDefault();
+							Periodo = Anyo.IntPeriodosCon;
+							break;
+						}
+
+					case 3:
+					case 25:
+						{
+							TblEmpresas Empresa = context.TblEmpresas.Where(t => t.IntIdEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa).FirstOrDefault();
+							Periodo = Empresa.IntPeriodosNom;
+							break;
+						}
+				}
+
+				return Periodo;
+			}
+			catch (Exception ex)
+			{
+				return 0;
+			}
+		}
+
+		public void GeneraSaldosPedido(string PstrTercero, int PintAno, int PintPeriodo, long PintDocumento, byte PbytSinSaldoIni, bool PBarra)
+		{
+			string Strsql;
+			string StrCond1;
+			string StrCond2;
+			int EmpresaActual = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
+			int AgnoActual = autenticacion.App_Parametros.UsuarioAnyo;
+			int PeriodoActual = autenticacion.App_Parametros.UsuarioPeriodo;
+			int IdAplicativo = autenticacion.App_Codigo;
+			short PeriodosAno1 = Cl_VariablesGlobales.PeriodosAno1;
+
+			string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
+
+			if (GetPeriodoAbierto(AgnoActual, PeriodoActual, false, true) == false)
+				return;
+
+			Strsql = "DELETE FROM  TblSaldoPedidos " + Environment.NewLine;
+			Strsql += "WHERE IntEmpresa = " + EmpresaActual + Environment.NewLine;
+			Strsql += "AND IntAno = " + PintAno + Environment.NewLine;
+			Strsql += "AND IntPeriodo = " + PintPeriodo + Environment.NewLine;
+
+			if (PstrTercero != "0")
+				Strsql += "AND StrTercero = '" + PstrTercero + "'" + Environment.NewLine;
+
+			if (PintDocumento != 0)
+				Strsql += "AND IntDocumento = " + PintDocumento + Environment.NewLine;
+
+			Cl_Funciones.EjecutaInstruccion(Strsql, 1, conexion_sql);
+
+			TblEmpresas Empresa = context.TblEmpresas.Where(t => t.IntIdEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa).FirstOrDefault();
+
+			if (Empresa.IntPedidoIniciaEnPeriodo == 0 & PbytSinSaldoIni == 0)
+			{
+				Strsql = " INSERT INTO TblSaldoPedidos( IntEmpresa, IntAno, IntPeriodo, IntTransaccion, IntDocumento,StrTercero,IntBodega,StrVinculado,StrProducto,IntId,StrLote,StrTalla,StrColor,StrSerie1, IntDocumentoRef, IntValor, IntPedidoInicial, IntSaldoAnterior,IntPorDescuento)" + Environment.NewLine;
+				Strsql += "SELECT TblSaldoPedidos.IntEmpresa" + Environment.NewLine;
+				Strsql += "," + PintAno + Environment.NewLine;
+				Strsql += "," + PintPeriodo + Environment.NewLine;
+				Strsql += ",TblSaldoPedidos.IntTransaccion" + Environment.NewLine;
+				Strsql += ",TblSaldoPedidos.IntDocumento" + Environment.NewLine;
+				Strsql += ",'" + PstrTercero + "'" + Environment.NewLine;
+				Strsql += ",TblSaldoPedidos.IntBodega" + Environment.NewLine;
+				Strsql += ",StrVinculado" + Environment.NewLine;
+				Strsql += ",StrProducto" + Environment.NewLine;
+				Strsql += ",IntId" + Environment.NewLine;
+				Strsql += ",StrLote" + Environment.NewLine;
+				Strsql += ",StrTalla" + Environment.NewLine;
+				Strsql += ",StrColor" + Environment.NewLine;
+				Strsql += ",StrSerie" + Environment.NewLine;
+				Strsql += ",IntDocumentoRef" + Environment.NewLine;
+				Strsql += ",TblSaldoPedidos.IntValor" + Environment.NewLine;
+				Strsql += ",TblSaldoPedidos.IntPedidoInicial" + Environment.NewLine;
+				Strsql += ",TblSaldoPedidos.IntSaldoFinal" + Environment.NewLine;
+				Strsql += ",TblSaldoPedidos.IntPorDescuento" + Environment.NewLine;
+				Strsql += "From QrySaldoPedidos as TblSaldoPedidos" + Environment.NewLine;
+				Strsql += "inner join TblDocumentos on TblSaldoPedidos.IntEmpresa = TblDocumentos.IntEmpresa And TblSaldoPedidos.IntTransaccion = TblDocumentos.IntTransaccion And TblSaldoPedidos.IntDocumento = TblDocumentos.IntDocumento" + Environment.NewLine;
+				Strsql += "inner join TblTransacciones On TblDocumentos.IntEmpresa = TblTransacciones.IntEmpresa And TblDocumentos.IntTransaccion = TblTransacciones.IntIdTransaccion" + Environment.NewLine;
+				Strsql += "Where TblSaldoPedidos.IntEmpresa = " + EmpresaActual + Environment.NewLine;
+
+				if (PintPeriodo == 1)
+				{
+					Strsql += "And TblSaldoPedidos.IntAno = " + (PintAno - 1) + Environment.NewLine;
+					Strsql += "AND TblSaldoPedidos.IntPeriodo = " + PeriodosAno1 + Environment.NewLine;
+				}
+				else
+				{
+					Strsql += "AND TblSaldoPedidos.IntAno = " + PintAno + Environment.NewLine;
+					Strsql += "AND TblSaldoPedidos.IntPeriodo = " + (PintPeriodo - 1) + Environment.NewLine;
+				}
+
+				Strsql += "AND TblSaldoPedidos.IntSaldoFinal <>0" + Environment.NewLine;
+
+				if (Empresa.IntPedidoIgnoraNegativos == 1)
+					Strsql += "AND TblSaldoPedidos.IntSaldoFinal >0" + Environment.NewLine;
+
+				if (!PstrTercero.Equals("0"))
+					Strsql += "AND TblSaldoPedidos.StrTercero = '" + PstrTercero + "'" + Environment.NewLine;
+
+				if (PintDocumento != 0)
+					Strsql += "AND TblSaldoPedidos.IntDocumento = " + PintDocumento + Environment.NewLine;
+
+				StrCond1 = "AND TblTransacciones.IntGestionPedidos = 0" + Environment.NewLine;
+				StrCond2 = "AND TblTransacciones.IntGestionPedidos = 1" + Environment.NewLine;
+				StrCond2 += "AND TblDocumentos.IntGestion >= 1" + Environment.NewLine;
+
+				Cl_Funciones.EjecutaInstruccion(Strsql + StrCond1, 1, conexion_sql);
+				Cl_Funciones.EjecutaInstruccion(Strsql + StrCond2, 1, conexion_sql);
+			}
+		}
+
+		public decimal GetInventarioSaldo(string PProducto, string PLote, string PTalla, string PColor, string PBodega, string PUbicacion, short PXLote, short PXTalla, short PXColor, bool PXBodega)
+		{
+			try
+			{
+				int EmpresaActual = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
+				int AgnoActual = autenticacion.App_Parametros.UsuarioAnyo;
+				int PeriodoActual = autenticacion.App_Parametros.UsuarioPeriodo;
+
+				TblEmpresas datos_empresa = context.TblEmpresas.Where(t => t.IntIdEmpresa == EmpresaActual).FirstOrDefault();
+
+				short SaldoXLote = datos_empresa.IntInventarioLote;
+				short SaldoXTalla = datos_empresa.IntInvTalla;
+				short SaldoXColor = datos_empresa.IntInvColor;
+				short SaldoXUbicacion = datos_empresa.IntInvUbicacion;
+
+				string Strsql;
+				Strsql = "SELECT Sum(IntCantidadFinal) AS SumaDeIntCantidadFinal" + Environment.NewLine;
+				Strsql += "From QrySaldosInvCant as TblsaldosInv" + Environment.NewLine;
+				Strsql += "Where intempresa = " + EmpresaActual + Environment.NewLine;
+				Strsql += "AND intano = " + AgnoActual + Environment.NewLine;
+				Strsql += "And intperiodo = " + PeriodoActual + Environment.NewLine;
+				Strsql += "And StrProducto = '" + PProducto + "'" + Environment.NewLine;
+
+				if (PXBodega)
+					Strsql += "And intbodega = '" + PBodega + "'" + Environment.NewLine;
+
+				if (PXLote == 1)
+				{
+					if (SaldoXLote == 1)
+						Strsql += "And StrLote = '" + PLote + "'" + Environment.NewLine;
+				}
+
+				if (PXTalla == 1)
+				{
+					if (SaldoXTalla == 1)
+						Strsql += "And StrTalla = '" + PTalla + "'" + Environment.NewLine;
+				}
+
+				if (PXColor == 1)
+				{
+					if (SaldoXColor == 1)
+						Strsql += "And StrColor = '" + PColor + "'" + Environment.NewLine;
+				}
+
+				if (SaldoXUbicacion == 1)
+					Strsql += "And StrUbicacion = '" + PUbicacion + "'" + Environment.NewLine;
+
+				string conexion_sql = HGICtrlUtilidades.ManejoDatos.Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
+
+				DataTable dt = new DataTable();
+				var CMD = new HGICtrlUtilidades.ManejoDatos.Cl_EjecutarSQL(1, autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, autenticacion.App_Codigo, autenticacion.App_Usuario);
+				dt = CMD.SelectSqlDataSet(Strsql, "TB1").Tables["TB1"];
+
+				return Convert.ToDecimal(dt.Rows[0]["SumaDeIntCantidadFinal"]);
+			}
+			catch (Exception exception)
+			{
+				return 0;
+			}
+		}
+
+		public decimal GetInventarioCosto(string PStrProducto, string PStrLote, string PStrBodega, string PTransaccion, bool BolSubEnsamble)
+		{
+			try
+			{
+				decimal Vcosto;
+
+				TblTransacciones Transaccion = context.TblTransacciones.Where(t => t.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa && t.IntIdTransaccion.Equals(PTransaccion)).FirstOrDefault();
+
+				byte EnsambleRecalculaCosto = Cl_VariablesGlobales.EnsambleRecalculaCosto;
+
+				if (Transaccion.IntManEnsamble == 1)
+				{
+					TblEnsamble Ensamble = context.TblEnsamble.Where(t => t.StrProductoPPal.Equals(PTransaccion)).FirstOrDefault();
+
+					if (!Ensamble.StrProductoPPal.Equals("0") && EnsambleRecalculaCosto == 1 && !BolSubEnsamble)
+					{
+						Vcosto = GetInventarioCostoEnsamble(PStrProducto, PStrLote, PStrBodega, PTransaccion);
+					}
+					else
+					{
+						Vcosto = GetInventarioCostoProducto(PStrProducto, PStrLote, PStrBodega);
+					}
+				}
+				else
+				{
+					Vcosto = GetInventarioCostoProducto(PStrProducto, PStrLote, PStrBodega);
+				}
+
+				return Vcosto;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
+		public decimal GetInventarioCostoEnsamble(string PstrProducto, string PstrLote, string PstrBodega, string PTransaccion)
+		{
+			string StrProducto;
+			string StrBodega;
+			decimal IntCostoTotal;
+			decimal IntCantidad;
+			decimal IntCosto;
+			short IntEnsambleXBodega;
+			decimal IntPorcentajeProduccion;
+
+			TblProductos Producto = context.TblProductos.Where(t => t.StrIdProducto.Equals(PstrProducto)).FirstOrDefault();
+			IntPorcentajeProduccion = 1 + Producto.IntPorcentajeProduccion;
+
+			TblTransacciones Transaccion = context.TblTransacciones.Where(t => t.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa && t.IntIdTransaccion.Equals(PTransaccion)).FirstOrDefault();
+			IntEnsambleXBodega = Transaccion.IntEnsamblexBodega;
+
+			List<TblEnsamble> Ensamble = context.TblEnsamble.Where(t => t.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa && t.StrProductoPPal.Equals(PstrProducto)).OrderBy(x => x.StrProductoSecundario).ToList();
+
+			IntCostoTotal = 0;
+
+			foreach (var item in Ensamble)
+			{
+				StrProducto = item.StrProductoPPal;
+				StrBodega = item.StrBodega;
+				IntCantidad = item.IntCantidad;
+
+				if (IntEnsambleXBodega == 1)
+					PstrBodega = StrBodega;
+
+				if (StrProducto != PstrProducto)
+					IntCosto = GetInventarioCosto(StrProducto, PstrLote, PstrBodega, PTransaccion, true);
+				else
+					IntCosto = 0;
+
+				IntCosto = IntCosto * IntPorcentajeProduccion;
+				IntCostoTotal = IntCostoTotal + (IntCantidad * IntCosto);
+			}
+
+			return IntCostoTotal;
+		}
+
+		public decimal GetInventarioCostoProducto(string PStrProducto, string PStrLote, string PStrBodega)
+		{
+			ObjAutenticacion auth = new ObjAutenticacion();
+			auth.empresa_identificacion = autenticacion.Empresa_Identificacion;
+			auth.bd_servidor = autenticacion.BD_Servidor;
+			auth.bd_nombre = autenticacion.BD_Nombre;
+			auth.bd_usuario = autenticacion.BD_Usuario;
+			auth.bd_clave = autenticacion.BD_Clave;
+			auth.app_codigo = autenticacion.App_Codigo;
+			auth.app_edicion_codigo = auth.app_edicion_codigo;
+			auth.app_usuario = auth.app_usuario;
+			auth.modo_control_serial = auth.modo_control_serial;
+
+			GestionVistas.QrySaldosInvP(auth);
+
+			int EmpresaActual = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
+			string usuario_vista = autenticacion.App_Usuario;
+			int AgnoActual = autenticacion.App_Parametros.UsuarioAnyo;
+			int PeriodoActual = autenticacion.App_Parametros.UsuarioPeriodo;
+
+			TblEmpresas datos_empresa = context.TblEmpresas.Where(t => t.IntIdEmpresa == EmpresaActual).FirstOrDefault();
+			short IntCostoxLote = datos_empresa.IntCostoLote;
+			short IntCostoxBodega = datos_empresa.IntCostoBodega;
+
+			try
+			{
+				usuario_vista = usuario_vista.Replace(".", "");
+				usuario_vista = usuario_vista.Split('@').FirstOrDefault();
+			}
+			catch (Exception ex)
+			{
+			}
+
+			// Strsql = " SELECT Sum(IntValorTotalFinal) / (Sum(IntCantidadFinal) + .00001) " & vbCrLf
+			// se Pone IntValorFinal Para que incluya el ultimo Costo
+			List<QrySaldosInvP> SaldosInv = context.QrySaldosInvP.Where(t => t.IntEmpresa == EmpresaActual && t.IntAno == AgnoActual && t.IntPeriodo == PeriodoActual && t.StrProducto.Equals(PStrProducto)).ToList();
+
+			if (PStrBodega != "" & IntCostoxBodega == 1)
+				SaldosInv = SaldosInv.Where(x => x.IntBodega == PStrBodega).ToList();
+
+			if (IntCostoxLote == 1)
+				SaldosInv = SaldosInv.Where(x => x.StrLote == PStrLote).ToList();
+
+			try
+			{
+				return (SaldosInv.FirstOrDefault().IntValorFinal.HasValue) ? SaldosInv.FirstOrDefault().IntValorFinal.Value : 0;
+			}
+			catch (Exception ex)
+			{
+				return 0;
+			}
+		}
+
+		public bool GetPeriodoAbierto(int Pano, int Pperiodo, bool PSoloPeriodo, bool Pmensaje)
+		{
+			try
+			{
+				short Estado;
+
+				TblCalendarioEstado CalendarioEstado = context.TblCalendarioEstado.Where(t => t.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa && t.IntAno == autenticacion.App_Parametros.UsuarioAnyo && t.IntPeriodo == autenticacion.App_Parametros.UsuarioPeriodo && t.IntPeriodo == autenticacion.App_Codigo).FirstOrDefault();
+
+				Estado = (CalendarioEstado.IntCerrado.HasValue) ? CalendarioEstado.IntCerrado.Value : (short)0;
+
+				//AMTR GetPeriodoAbierto = true;
+
+				if (Estado == 1)
+				{
+					if (Pmensaje)
+					{
+						Cl_FuncionesErp funciones_erp = new Cl_FuncionesErp(autenticacion);
+						funciones_erp.MensajePeriodoGuardado(Pano, Pperiodo, autenticacion.App_Codigo);
+						return false;
+					}
+				}
+
+				return true;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
+		public decimal GetProductoPrecio(string PStrBodega, string PstrTercero, string PstrProducto, int Lista, DateTime PdatFecha, string PVinculado)
+		{
+			decimal VPrecio, PListaPrecio;
+
+			TblEmpresas datos_empresa = context.TblEmpresas.Where(t => t.IntIdEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa).FirstOrDefault();
+
+			short EnsambleRecalculaPrecio = datos_empresa.IntEnsambleRecalculaPrecio;
+
+			if (Lista == 0)
+				Lista = Convert.ToInt32(GetListaPrecioProducto(PStrBodega, PstrTercero, PstrProducto, PVinculado));
+
+			PListaPrecio = Lista;
+
+			TblEnsamble Ensamble = context.TblEnsamble.Where(t => t.StrProductoPPal.Equals(PstrProducto)).FirstOrDefault();
+
+			// se valida si el producto tiene ensamble y recalcula el precio de venta
+			if (Ensamble != null & EnsambleRecalculaPrecio == 1)
+				VPrecio = GetProductoEnsamblePrecio(PstrProducto, Lista);
+			else
+			{
+				VPrecio = GetTerceroProductoCampo(1, PstrTercero, PstrProducto, PVinculado);
+				// valida si el precio es cero para consukltar el precio por bodega
+				if (VPrecio == 0)
+					VPrecio = GetPrecioXBodega(1, PstrTercero, PstrProducto, PStrBodega, Lista);
+
+				TblProductos Producto = context.TblProductos.Where(t => t.StrIdProducto.Equals(PstrProducto)).FirstOrDefault();
+
+				var propiedad = typeof(TblProductos).GetProperty($"IntPrecio{Lista}");
+
+				// si el precio es cero trae la lista de precio del producto
+				if (VPrecio == 0)
+					VPrecio = Convert.ToDecimal(propiedad.GetValue(Producto));
+			}
+			return VPrecio;
+		}
+
+		public decimal GetListaPrecioProducto(string PStrBodega, string PstrTercero, string PstrProducto, string PVinculado)
+		{
+			decimal Lista = 1;
+
+			// consulta la lista de precios del tercero
+			if (Lista == 0)
+				Lista = GetTerceroProductoCampo(2, PstrTercero, PstrProducto, PVinculado);
+
+			// consulta la lista de precios por bodega segun el tipo de tercero
+			if (Lista == 0)
+				Lista = GetPrecioXBodega(2, PstrTercero, PstrProducto, PStrBodega, 0);
+
+			// consulta la lista de precios asociada a la bodega
+			if (Lista == 0)
+			{
+				TblBodegas bodega = context.TblBodegas.Where(t => t.IntIdBodega.Equals(PStrBodega)).FirstOrDefault();
+				Lista = (bodega.IntListaPrecio.HasValue) ? bodega.IntListaPrecio.Value : 1;
+			}
+
+			// consulta la lista de precios asociada el tipo de tercero
+			if (Lista == 0)
+			{
+				var resultado = (from item in context.TblTiposTercero
+								 join tercero in context.TblTerceros on item.IntIdTipoTercero equals tercero.IntTipoTercero
+								 where tercero.StrIdTercero.Equals(PstrTercero)
+								 select item).FirstOrDefault();
+
+				Lista = Convert.ToInt32(resultado.IntPrecio);
+			}
+
+			// si no encuentra ninguna lista toma la lista de precios 1
+			if (Lista == 0)
+				Lista = 1;
+
+			return Lista;
+		}
+
+		public decimal GetTerceroProductoCampo(byte PTipo, string PTercero, string PProducto, string PVinculado)
+		{
+			try
+			{
+				string Strsql;
+				decimal ValorCampo = 0;
+				string Linea;
+				string Grupo;
+
+				TblProductos Producto = context.TblProductos.Where(t => t.StrIdProducto.Equals(PProducto)).FirstOrDefault();
+
+				Linea = Producto.StrLinea;
+				Grupo = Producto.StrGrupo;
+
+				Strsql = "select intDescuento" + Environment.NewLine;
+				Strsql += "from TblProductosTercero" + Environment.NewLine;
+				Strsql += "where StrTercero = '" + PTercero + "'" + Environment.NewLine;
+
+				Strsql += "And (StrVinculado = '" + PVinculado + "'" + Environment.NewLine;
+				Strsql += "Or StrVinculado = '*')" + Environment.NewLine;
+
+				Strsql += "And (StrProducto = '" + PProducto + "'" + Environment.NewLine;
+				Strsql += "Or StrProducto = '*')" + Environment.NewLine;
+
+				Strsql += "And (StrGrupo = '" + Grupo + "'" + Environment.NewLine;
+				Strsql += "Or StrGrupo = '*')" + Environment.NewLine;
+
+				Strsql += "And (StrLinea = '" + Linea + "'" + Environment.NewLine;
+				Strsql += "Or StrLinea = '*')" + Environment.NewLine;
+
+				Strsql += "Order By StrProducto Desc" + Environment.NewLine;
+				Strsql += ",StrGrupo Desc" + Environment.NewLine;
+				Strsql += ",StrLinea Desc" + Environment.NewLine;
+
+				TblProductosTercero ProductosTercero = context.TblProductosTercero.Where(t => t.StrTercero.Equals(PTercero)
+				|| (t.StrVinculado.Equals(PVinculado) && t.StrVinculado.Equals("*"))
+				|| (t.StrProducto.Equals(PProducto) && t.StrProducto.Equals("*"))
+				|| (t.StrGrupo.Equals(Grupo) && t.StrGrupo.Equals("*"))
+				|| (t.StrLinea.Equals(Linea) && t.StrLinea.Equals("*"))).OrderBy(x => x.StrGrupo).ThenByDescending(x => x.StrLinea).FirstOrDefault();
+
+				switch (PTipo)
+				{
+					case 1:
+						{
+							ValorCampo = (ProductosTercero.IntPrecio.HasValue) ? ProductosTercero.IntPrecio.Value : 0;
+							break;
+						}
+					case 2:
+						{
+							ValorCampo = (ProductosTercero.IntLista.HasValue) ? ProductosTercero.IntLista.Value : 0;
+							break;
+						}
+					case 3:
+						{
+							ValorCampo = (ProductosTercero.IntDescuento.HasValue) ? ProductosTercero.IntDescuento.Value : 0;
+							break;
+						}
+				}
+
+				return ValorCampo;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
+		public decimal GetPrecioXBodega(byte PTipo, string PStrTercero, string PStrProducto, string PstrBodega, int Lista = 0)
+		{
+			try
+			{
+				decimal ValorCampo = 0;
+
+				var resultado = (from item in context.TblPreciosXBodegas
+								 join tipoTercero in context.TblTiposTercero on item.IntTipoTercero equals tipoTercero.IntIdTipoTercero
+								 join tercero in context.TblTerceros on tipoTercero.IntIdTipoTercero equals tercero.IntTipoTercero
+								 where item.IntBodega.Equals(PstrBodega)
+								 && tercero.StrIdTercero.Equals(PStrTercero)
+								 && (Lista == 0 || item.IntListaPrecios == Lista)
+								 && (item.StrProducto == PStrProducto || item.StrProducto == "*")
+								 select item).FirstOrDefault();
+
+				switch (PTipo)
+				{
+					case 1:
+						{
+							ValorCampo = resultado.IntValorUnitario;
+							break;
+						}
+					case 2:
+						{
+							ValorCampo = resultado.IntListaPrecios;
+							break;
+						}
+				}
+
+				return ValorCampo;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
+		public decimal GetProductoEnsamblePrecio(string PstrProducto, int PbytListaPrecio)
+		{
+			try
+			{
+				decimal PrTotal = 0;
+				decimal Cantidad;
+				decimal Precio;
+
+				var propiedad = typeof(TblProductos).GetProperty($"IntPrecio{PbytListaPrecio}");
+
+				var resultado = (from item in context.TblProductos
+								 join ensamble in context.TblEnsamble on item.StrIdProducto equals ensamble.StrProductoSecundario
+								 where ensamble.StrProductoPPal.Equals(PstrProducto)
+								 select new
+								 {
+									 item.StrIdProducto,
+									 ensamble.IntCantidad,
+									 Precio = (decimal)propiedad.GetValue(item)
+								 }).ToList();
+
+				Cantidad = Convert.ToDecimal(resultado.Sum(x => x.IntCantidad));
+				Precio = Convert.ToDecimal(resultado.Sum(x => x.Precio));
+				PrTotal = PrTotal + (Cantidad * Precio);
+
+				return PrTotal;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
+		public decimal GetProductoPrecioXCantidad(string PProducto, decimal PintCantidad)
+		{
+			try
+			{
+				decimal Precio = 0;
+
+				List<TblRangosPrecio> RangoPrecios = context.TblRangosPrecio.Where(t => t.StrProducto.Equals(PProducto)).OrderBy(x => x.IntCantidad).ToList();
+
+				foreach (TblRangosPrecio item in RangoPrecios)
+				{
+					if (PintCantidad <= item.IntCantidad)
+					{
+						Precio = item.IntValorUnitario;
+
+						// si  no hay precio busca el precio segun la lista de precio
+						if (Precio == 0)
+						{
+							Precio = GetProductoPrecioProducto(PProducto, item.IntListaPrecios);
+							if (Precio == 0)
+								Precio = GetProductoPrecioProducto(PProducto, 1);
+						}
+						break;
+					}
+				}
+
+				if (Precio == 0)
+					Precio = GetProductoPrecioProducto(PProducto, 1);
+
+				return Precio;
+			}
+			catch (Exception ex)
+			{
+				throw ex;
+			}
+		}
+
+		public decimal GetProductoPrecioProducto(string PstrProducto, int PbytLista)
+		{
+			try
+			{
+				if (PbytLista == 0)
+					PbytLista = 1;
+
+				var propiedad = typeof(TblProductos).GetProperty($"IntPrecio{PbytLista}");
+
+				var resultado = (from item in context.TblProductos
+								 where item.StrIdProducto.Equals(PstrProducto)
+								 select new { Precio = (decimal)propiedad.GetValue(item) }).FirstOrDefault();
+
+
+				return resultado.Precio;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
+		public decimal GetProductoCostoDocumento(string PTransaccion, long PDocumento, string PProducto)
+		{
+			try
+			{
+				var resultado = context.TblDetalleDocumentos
+					.Join(context.TblDocumentos, detalle => new { detalle.IntEmpresa, detalle.IntTransaccion, detalle.IntDocumento },
+					documento => new { documento.IntEmpresa, documento.IntTransaccion, documento.IntDocumento }, (detalle, documento) =>
+					new { detalle, documento })
+					.Where(x => x.documento.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
+					  && x.documento.IntTransaccion == PTransaccion
+					  && x.documento.IntDocumento == PDocumento
+					  && x.detalle.StrProducto == PProducto)
+					  .Select(x => x.detalle.IntValorCosto / (decimal?)x.detalle.IntCantidadDoc).FirstOrDefault();
+
+				return (resultado.HasValue) ? resultado.Value : 0;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
+	}
+}
