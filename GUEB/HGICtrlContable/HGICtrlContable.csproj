@@ -74,6 +74,8 @@
     <Compile Include="Procesos\Ctrl_ProcesosContable.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Utilitarios\Ctrl_Extracto.cs" />
+    <Compile Include="Utilitarios\Ctrl_ExtractoMov.cs" />
+    <Compile Include="Utilitarios\Ctrl_TmpExtracto.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\..\HGInetERP\ERPWebBase\HGIErp\HGIErp.vbproj">

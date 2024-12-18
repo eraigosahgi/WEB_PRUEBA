@@ -3,6 +3,7 @@ using DevExtreme.AspNet.Data.ResponseModel;
 using DevExtreme.AspNet.Mvc;
 using HGICtrlUtilidades;
 using HGICtrlUtilidades.Funciones;
+using HGICtrlUtilidades.ManejoDatos;
 using HGIData.ControllerSql;
 using HGIData.Modelo;
 using System;
@@ -970,6 +971,161 @@ namespace HGICtrlAdministrativo
             return datos;
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="tipo"></param>
+        /// <param name="banco"></param>
+        /// <param name="anyo"></param>
+        /// <param name="periodo"></param>
+        /// <param name="docref"></param>
+        /// <param name="fecha"></param>
+        /// <param name="valor"></param>
+        /// <returns></returns>
+        public string BuscaPagoExtractoExtracto(byte tipo, string banco, short anyo, short periodo, string docref, DateTime fecha, decimal valor)
+        {
+            string buscaPagoExtractoExtracto = "";
+
+
+            try
+            {
+                var query = from tblExtracto in context.TblExtracto
+                            where tblExtracto.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                                  && tblExtracto.IntAno == anyo
+                                  && tblExtracto.IntPeriodo == periodo
+                                  && tblExtracto.StrBanco == banco
+                                  && tblExtracto.IntConciliado == 0
+                                  && tblExtracto.IntValor == valor
+                            select tblExtracto;
+
+                if (tipo == 1)
+                {
+                    query = query.Where(item => item.DatFecha == fecha);
+                }
+
+                var result = query.FirstOrDefault();
+
+                if (result != null)
+                {
+                    result.IntConciliado = 1;
+
+                    this.Edit(result);
+
+                    buscaPagoExtractoExtracto = string.IsNullOrEmpty(result.StrDocumento) ? "0" : result.StrDocumento;
+                }
+
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException(ex.Message);
+            }
+
+            return buscaPagoExtractoExtracto;
+        }
+
+        public void BuscaExtracto(string banco, short anyo, short periodo)
+        {
+            string Documento;
+            decimal Valor;
+            DateTime Fecha;
+            string DocumentoExt;
+            bool Encontro;
+
+            Ctrl_TmpExtracto _ctrl_tmpextracto = new Ctrl_TmpExtracto(autenticacion);
+            Ctrl_ExtractoMov _ctrl_extractomov = new Ctrl_ExtractoMov(autenticacion);
+
+            try
+            {
+                var extractos = (from tblExtracto in context.TblExtracto
+                                 where tblExtracto.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                                       && tblExtracto.IntAno == anyo
+                                       && tblExtracto.IntPeriodo == periodo
+                                       && tblExtracto.StrBanco == banco
+                                       && tblExtracto.IntConciliado == 0
+                                 select tblExtracto).ToList();
+
+
+                TblExtractoMov objeto_extractomov = new TblExtractoMov();
+                TmpExtracto objeto_tmpextracto = new TmpExtracto();
+
+                foreach (var tblExtracto in extractos)
+                {
+                    Documento = tblExtracto.StrDocumento ?? "0";
+                    Valor = tblExtracto.IntValor;
+                    Fecha = tblExtracto.DatFecha.Value;
+                    DocumentoExt = "";
+                    Encontro = false;
+
+                    if (Encontro == false)
+                    {
+                        DocumentoExt = _ctrl_extractomov.BuscaPagoExtractoMov(1, banco, anyo, periodo, Documento, Fecha, Valor);
+
+                        if (!string.IsNullOrEmpty(DocumentoExt))
+                        {
+                            Encontro = true;
+                            tblExtracto.IntConciliado = 1;
+
+                            this.Edit(tblExtracto);
+
+                            objeto_tmpextracto.StrBanco = banco;
+                            objeto_tmpextracto.StrDocumentoM = DocumentoExt;
+                            objeto_tmpextracto.StrDocumentoE = Documento;
+                            objeto_tmpextracto.IntExtracto = Valor;
+                            objeto_tmpextracto.IntValor = Valor;
+                            objeto_tmpextracto.StrDetalle = "Por Fecha";
+                            objeto_tmpextracto.DatFecha = Fecha;
+                            objeto_tmpextracto.IntRecibo = 0;
+                            objeto_tmpextracto.IntTipoRecibo = "0";
+
+                            _ctrl_tmpextracto.Insertar(objeto_tmpextracto);
+                        }
+                    }
+
+                    if (Encontro == false)
+                    {
+                        DocumentoExt = _ctrl_extractomov.BuscaPagoExtractoMov(2, banco, anyo, periodo, Documento, Fecha, Valor);
+
+                        if (!string.IsNullOrEmpty(DocumentoExt))
+                        {
+                            Encontro = true;
+                            tblExtracto.IntConciliado = 1;
+
+                            this.Edit(tblExtracto);
+
+                            objeto_tmpextracto.StrBanco = banco;
+                            objeto_tmpextracto.StrDocumentoM = DocumentoExt;
+                            objeto_tmpextracto.StrDocumentoE = Documento;
+                            objeto_tmpextracto.IntExtracto = Valor;
+                            objeto_tmpextracto.IntValor = Valor;
+                            objeto_tmpextracto.StrDetalle = "Por Valor";
+                            objeto_tmpextracto.DatFecha = Fecha;
+                            objeto_tmpextracto.IntRecibo = 0;
+                            objeto_tmpextracto.IntTipoRecibo = "0";
+
+                            _ctrl_tmpextracto.Insertar(objeto_tmpextracto);
+                        }
+                    }
+
+                    if (Encontro == false)
+                    {
+
+                        objeto_tmpextracto.StrBanco = banco;
+                        objeto_tmpextracto.StrDocumentoE = Documento;
+                        objeto_tmpextracto.IntExtracto = Valor;
+                        objeto_tmpextracto.DatFecha = Fecha;
+                        objeto_tmpextracto.IntRecibo = 0;
+                        objeto_tmpextracto.IntTipoRecibo = "0";
+
+                        _ctrl_tmpextracto.Insertar(objeto_tmpextracto);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException(ex.Message);
+            }
+        }
+
 
         /// <summary>
         /// Obtiene todos los datos por banco, empresa y periodo
@@ -1041,15 +1197,65 @@ namespace HGICtrlAdministrativo
         /// Recalcula las diferencias
         /// </summary>
         /// <returns>datos</returns>
-        public void CalcularDiferenciasExtracto(string banco)
+        public void CalcularDiferenciasExtracto(string banco, int origen)
         {
+            try
+            {
 
-            var anyo = autenticacion.App_Parametros.UsuarioAnyo;
-            var periodo = autenticacion.App_Parametros.UsuarioPeriodo;
+                short anyo = autenticacion.App_Parametros.UsuarioAnyo;
+                short periodo = autenticacion.App_Parametros.UsuarioPeriodo;
+                string Strsql;
+                string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
 
-            var datos = (from item in context.TblExtracto
-                         select item).ToList();
+                // Borrar datos temporales de TmpExtracto y TblExtractoMov
+                Strsql = $"DELETE FROM TmpExtracto WHERE StrBanco='{banco}'";
+                Cl_Funciones.EjecutaInstruccion(Strsql, 1, conexion_sql);
 
+                Strsql = $"DELETE FROM TblExtractoMov WHERE StrBanco='{banco}'";
+                Cl_Funciones.EjecutaInstruccion(Strsql, 1, conexion_sql);
+
+                Ctrl_ExtractoMov _ext_mov = new Ctrl_ExtractoMov(autenticacion);
+
+                //Administrativo
+                if (origen == 1)
+                {
+                    _ext_mov.InsertarOrigenAdmin(banco, anyo, periodo);
+                }
+                else
+                {
+                    // Insertar valores relacionados con Debitos
+                    _ext_mov.InsertarValoresDebitos(banco, anyo, periodo);
+
+                    // Insertar valores relacionados con Créditos
+                    _ext_mov.InsertarValoresCreditos(banco, anyo, periodo);
+                }
+
+                // Actualizar el extracto
+                Strsql = "UPDATE TblExtracto " + Environment.NewLine;
+                Strsql += "SET IntConciliado = 0 " + Environment.NewLine;
+                Strsql += "WHERE IntAno = " + anyo + " " + Environment.NewLine;
+                Strsql += "AND IntPeriodo = " + periodo + " " + Environment.NewLine;
+                Strsql += "AND StrBanco = '" + banco + "'" + Environment.NewLine;
+                Cl_Funciones.EjecutaInstruccion(Strsql, 1, conexion_sql);
+
+                // Llamar a funciones de búsqueda de movimientos
+                _ext_mov.BuscaMovimiento(origen, 1, banco, anyo, periodo);
+                _ext_mov.BuscaMovimiento(origen, 2, banco, anyo, periodo);
+                _ext_mov.BuscaMovimiento(origen, 3, banco, anyo, periodo);
+                BuscaExtracto(banco, anyo, periodo);
+
+                // Actualizar las diferencias
+                Strsql = "UPDATE TmpExtracto " + Environment.NewLine;
+                Strsql += "SET IntDiferencia = (IntExtracto - Intvalor) " + Environment.NewLine;
+                Strsql += "WHERE StrBanco = '" + banco + "'" + Environment.NewLine;
+                Cl_Funciones.EjecutaInstruccion(Strsql, 1, conexion_sql);
+
+
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException(ex.Message);
+            }
         }
         #endregion
 

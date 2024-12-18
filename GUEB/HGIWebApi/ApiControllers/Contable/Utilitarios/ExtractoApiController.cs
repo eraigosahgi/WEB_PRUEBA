@@ -27,9 +27,29 @@ namespace HGIWebApi.ApiControllers
     public class ExtractoApiController : ApiController
     {
 
-        private string CodigoOpcion = CodigosPermisos.ConExtractos;
-        private string CodigoOpcion2 = CodigosPermisos.ConConciliacion;
+        private string CodigoOpcion = CodigosPermisos.Extractos;
+        private string CodigoOpcion2 = CodigosPermisos.Conciliacion;
 
+        /// <summary>
+        /// actualiza el permiso según la aplicación actual del Token
+        /// </summary>
+        private void ActualizarPermisoAplicacion()
+        {
+            int aplicacion = ValidacionesToken.ObtenerAplicacion(User);
+
+            switch (aplicacion)
+            {
+
+                case 24:
+                    CodigoOpcion = CodigosPermisos.ConExtractos;//Permiso Contable
+                    CodigoOpcion2 = CodigosPermisos.ConConciliacion;//Permiso Contable
+                    break;
+                default:
+                    CodigoOpcion = CodigosPermisos.Extractos; //Permiso administrativo
+                    CodigoOpcion = CodigosPermisos.Conciliacion; //Permiso administrativo
+                    break;
+            }
+        }
 
         #region Insertar
         [JwtAuthentication]
@@ -39,6 +59,9 @@ namespace HGIWebApi.ApiControllers
 
             try
             {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
                 Ctrl_Extracto _ctrl = new Ctrl_Extracto(auth);
@@ -80,6 +103,7 @@ namespace HGIWebApi.ApiControllers
             public string orden { get; set; }
             public bool diferencias { get; set; }
             public bool recalcula { get; set; }
+            public int origen { get; set; }
 
         }
 
@@ -97,6 +121,9 @@ namespace HGIWebApi.ApiControllers
 
             try
             {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
                 Ctrl_Extracto _ctrl = new Ctrl_Extracto(auth);
@@ -164,23 +191,27 @@ namespace HGIWebApi.ApiControllers
         //Metodos para la conciliacion bancaria
         #region Conciliar
         [JwtAuthentication]
-        [HttpGet]
+        [HttpPost]
         public HttpResponseMessage Conciliar(ObjConciliar Objeto)
         {
             string banco = Objeto.banco;
             string orden = Objeto.orden;
             bool diferencias = Objeto.diferencias;
             bool recalcula = Objeto.recalcula;
+            int origen = Objeto.origen;
 
             try
             {
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion2, true, Crud.Consultar, User);
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion2, true, Crud.Insertar, User);
 
                 Ctrl_Extracto _ctrl = new Ctrl_Extracto(auth);
 
                 if (recalcula)
                 {
-                    _ctrl.CalcularDiferenciasExtracto(banco);
+                    _ctrl.CalcularDiferenciasExtracto(banco, origen);
                 }
 
                 //Generamos respuesta de la petición
@@ -210,6 +241,8 @@ namespace HGIWebApi.ApiControllers
         {
             try
             {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
 
@@ -244,6 +277,8 @@ namespace HGIWebApi.ApiControllers
         {
             try
             {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
 
@@ -279,6 +314,9 @@ namespace HGIWebApi.ApiControllers
         {
             try
             {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
                 Ctrl_Extracto _ctrl = new Ctrl_Extracto(auth);
@@ -312,6 +350,9 @@ namespace HGIWebApi.ApiControllers
         {
             try
             {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
                 Ctrl_Extracto _ctrl = new Ctrl_Extracto(auth);
@@ -347,6 +388,9 @@ namespace HGIWebApi.ApiControllers
         {
             try
             {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
                 Ctrl_Extracto _objeto = new Ctrl_Extracto(auth);
                 var resultado = _objeto.Obtener(loadOptions);
@@ -365,6 +409,9 @@ namespace HGIWebApi.ApiControllers
         {
             try
             {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
                 Ctrl_Extracto _objeto = new Ctrl_Extracto(auth);
                 var resultado = _objeto.Obtener(loadOptions);

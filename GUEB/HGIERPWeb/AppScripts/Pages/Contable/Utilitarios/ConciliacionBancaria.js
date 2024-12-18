@@ -6,16 +6,18 @@ var AgregarConciliacion = false;
 var EditarConciliacion = false;
 var EliminarConciliacion = false;
 var CodigoConciliacionGlobal;
-var codpermiso_Conciliacion = "2420642";
+var codpermiso_Conciliacion = "20642";
 
 
 //Controlador de gestión de la Conciliacion
 app.controller('GestionConciliacionController', function GestionConciliacionController($scope, $rootScope, $location, SrvComboTabla, SrvListaGenerica, SrvExtracto) {
 
+    var aplicativo = JSON.parse(sessionStorage.getItem("AplicacionCodigo"));
+
     var Datos_Conciliacion_StrBanco = '',
         Datos_Conciliacion_SoloDiferencias,
-        Datos_Conciliacion_Recalcula,
-        Datos_Conciliacion_Orden;
+        Datos_Conciliacion_Recalcula = 1,
+        Datos_Conciliacion_Orden = 1;
 
     var ValidarGestionConciliacion = "ValidarGestionConciliacion";
     $("#validacion_Conciliacion").dxValidationSummary(
@@ -141,7 +143,17 @@ app.controller('GestionConciliacionController', function GestionConciliacionCont
 
             var result = e.validationGroup.validate();
             if (result.isValid) {
-                console.log("Genera")
+                var datos = {
+                    banco: Datos_Conciliacion_StrBanco,
+                    orden: Datos_Conciliacion_Orden,
+                    diferencias: Datos_Conciliacion_SoloDiferencias,
+                    recalcula: Datos_Conciliacion_Recalcula,
+                    origen: (aplicativo == 23) ? 1 : 2
+                }
+
+                SrvExtracto.Conciliar(datos).then(function (resp) {
+                    console.log(resp)
+                })
             }
         }
     });

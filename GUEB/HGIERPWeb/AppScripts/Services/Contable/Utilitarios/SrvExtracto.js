@@ -53,6 +53,16 @@ app.service('SrvExtracto', function ($http, $location, $q) {
         });
     }
 
+    //Conciliar
+    this.Conciliar = function (datos) {
+        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Extracto/Conciliar/', data: datos, method: 'Post' }).then(function (response) {
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
+
     // Editar Extracto
     this.Editar = function (datos) {
         return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Extracto/Actualizar', data: datos, method: 'Put' }).then(function (response) {

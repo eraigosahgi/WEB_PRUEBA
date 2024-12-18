@@ -6,7 +6,7 @@ var AgregarExtracto = false;
 var EditarExtracto = false;
 var EliminarExtracto = false;
 var CodigoExtractoGlobal;
-var codpermiso_Extracto = "2420641";
+var codpermiso_Extracto = "20641";
 
 Extracto_Storage = [];
 AlmacenExtracto = new DevExpress.data.ArrayStore({
@@ -358,6 +358,10 @@ app.controller('GestionExtractoController', function GestionExtractoController($
                 SrvExtracto.Guardar(ObjExtracto).then(function (resp) {
                     DevExpress.ui.notify("Registro guardado", 'success', 3000);
                 })
+            },
+            onRowRemoved: function (e) {
+                var datos = e.data;
+                $rootScope.EliminarExtracto(datos.IdSeguridad)
             },
             summary: {
                 totalItems: [{
