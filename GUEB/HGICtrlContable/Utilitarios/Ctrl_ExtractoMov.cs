@@ -76,7 +76,7 @@ namespace HGICtrlAdministrativo
             TblExtractoMov objeto_extractomov = new TblExtractoMov();
 
             foreach (var item in query)
-            {                
+            {
                 objeto_extractomov.StrBanco = banco;
                 objeto_extractomov.IntTransaccion = item.TblDocPagos.IntTipoRecibo;
                 objeto_extractomov.IntDocumento = item.TblDocPagos.IntRecibo;
@@ -98,28 +98,19 @@ namespace HGICtrlAdministrativo
         /// <param name="periodo"></param>
         public void InsertarValoresDebitos(string banco, short anyo, short periodo)
         {
-            var queryDebito = from tblConDetalleDocumentos in context.TblConDetalleDocumentos
-                              join tblConDocumentos in context.TblConDocumentos
-                                  on new { tblConDetalleDocumentos.IntEmpresa, tblConDetalleDocumentos.StrComprobante, tblConDetalleDocumentos.IntDocumento }
-                                  equals new { tblConDocumentos.IntEmpresa, tblConDocumentos.StrComprobante, tblConDocumentos.IntDocumento }
-                              join tblBancos in context.TblBancos
-                              on (autenticacion.App_Parametros.UsuarioModoContable == 1 ? tblConDetalleDocumentos.StrCuentaNIIF : tblConDetalleDocumentos.StrCuentaPCGA)
-                              equals (autenticacion.App_Parametros.UsuarioModoContable == 1 ? tblBancos.StrCuentaNIIF : tblBancos.StrCuentaPCGA)
-                              where tblConDocumentos.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
-                                    && tblConDocumentos.IntAno == anyo
-                                    && tblConDocumentos.IntPeriodo == periodo
-                                    && tblBancos.StrIdBanco == banco
-                                    && tblConDetalleDocumentos.IntDebito != 0
-                              select new
-                              {
-                                  tblBancos.StrIdBanco,
-                                  tblConDetalleDocumentos.StrComprobante,
-                                  tblConDetalleDocumentos.IntDocumento,
-                                  tblConDocumentos.DatFecha,
-                                  tblConDetalleDocumentos.StrReferencia,
-                                  IntNaturaleza = 1,
-                                  tblConDetalleDocumentos.IntDebito
-                              };
+            List<TblConDetalleDocumentos> queryDebito = (from tblConDetalleDocumentos in context.TblConDetalleDocumentos
+                                                         join tblConDocumentos in context.TblConDocumentos
+                                                             on new { tblConDetalleDocumentos.IntEmpresa, tblConDetalleDocumentos.StrComprobante, tblConDetalleDocumentos.IntDocumento }
+                                                             equals new { tblConDocumentos.IntEmpresa, tblConDocumentos.StrComprobante, tblConDocumentos.IntDocumento }
+                                                         join tblBancos in context.TblBancos
+                                                         on (autenticacion.App_Parametros.UsuarioModoContable == 1 ? tblConDetalleDocumentos.StrCuentaNIIF : tblConDetalleDocumentos.StrCuentaPCGA)
+                                                         equals (autenticacion.App_Parametros.UsuarioModoContable == 1 ? tblBancos.StrCuentaNIIF : tblBancos.StrCuentaPCGA)
+                                                         where tblConDocumentos.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                                                               && tblConDocumentos.IntAno == anyo
+                                                               && tblConDocumentos.IntPeriodo == periodo
+                                                               && tblBancos.StrIdBanco == banco
+                                                               && tblConDetalleDocumentos.IntDebito != 0
+                                                         select tblConDetalleDocumentos).ToList();
 
             TblExtractoMov objeto_extractomov = new TblExtractoMov();
 
@@ -130,8 +121,9 @@ namespace HGICtrlAdministrativo
                 objeto_extractomov.IntDocumento = item.IntDocumento;
                 objeto_extractomov.DatFecha = item.DatFecha;
                 objeto_extractomov.StrDocumento = item.StrReferencia;
-                objeto_extractomov.IntNaturaleza = Convert.ToInt16(item.IntNaturaleza);
+                objeto_extractomov.IntNaturaleza = 1;
                 objeto_extractomov.IntValor = item.IntDebito;
+                objeto_extractomov.IntConciliado = 0;
 
                 this.Add(objeto_extractomov);
             }
@@ -145,28 +137,19 @@ namespace HGICtrlAdministrativo
         /// <param name="periodo"></param>
         public void InsertarValoresCreditos(string banco, short anyo, short periodo)
         {
-            var queryDebito = from tblConDetalleDocumentos in context.TblConDetalleDocumentos
-                              join tblConDocumentos in context.TblConDocumentos
-                                  on new { tblConDetalleDocumentos.IntEmpresa, tblConDetalleDocumentos.StrComprobante, tblConDetalleDocumentos.IntDocumento }
-                                  equals new { tblConDocumentos.IntEmpresa, tblConDocumentos.StrComprobante, tblConDocumentos.IntDocumento }
-                              join tblBancos in context.TblBancos
-                              on (autenticacion.App_Parametros.UsuarioModoContable == 1 ? tblConDetalleDocumentos.StrCuentaNIIF : tblConDetalleDocumentos.StrCuentaPCGA)
-                              equals (autenticacion.App_Parametros.UsuarioModoContable == 1 ? tblBancos.StrCuentaNIIF : tblBancos.StrCuentaPCGA)
-                              where tblConDocumentos.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
-                                    && tblConDocumentos.IntAno == anyo
-                                    && tblConDocumentos.IntPeriodo == periodo
-                                    && tblBancos.StrIdBanco == banco
-                                    && tblConDetalleDocumentos.IntCredito != 0
-                              select new
-                              {
-                                  tblBancos.StrIdBanco,
-                                  tblConDetalleDocumentos.StrComprobante,
-                                  tblConDetalleDocumentos.IntDocumento,
-                                  tblConDocumentos.DatFecha,
-                                  tblConDetalleDocumentos.StrReferencia,
-                                  IntNaturaleza = 2,
-                                  tblConDetalleDocumentos.IntCredito
-                              };
+            List<TblConDetalleDocumentos> queryDebito = (from tblConDetalleDocumentos in context.TblConDetalleDocumentos
+                                                         join tblConDocumentos in context.TblConDocumentos
+                                                             on new { tblConDetalleDocumentos.IntEmpresa, tblConDetalleDocumentos.StrComprobante, tblConDetalleDocumentos.IntDocumento }
+                                                             equals new { tblConDocumentos.IntEmpresa, tblConDocumentos.StrComprobante, tblConDocumentos.IntDocumento }
+                                                         join tblBancos in context.TblBancos
+                                                         on (autenticacion.App_Parametros.UsuarioModoContable == 1 ? tblConDetalleDocumentos.StrCuentaNIIF : tblConDetalleDocumentos.StrCuentaPCGA)
+                                                         equals (autenticacion.App_Parametros.UsuarioModoContable == 1 ? tblBancos.StrCuentaNIIF : tblBancos.StrCuentaPCGA)
+                                                         where tblConDocumentos.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                                                               && tblConDocumentos.IntAno == anyo
+                                                               && tblConDocumentos.IntPeriodo == periodo
+                                                               && tblBancos.StrIdBanco == banco
+                                                               && tblConDetalleDocumentos.IntCredito != 0
+                                                         select tblConDetalleDocumentos).ToList();
 
             TblExtractoMov objeto_extractomov = new TblExtractoMov();
 
@@ -177,8 +160,10 @@ namespace HGICtrlAdministrativo
                 objeto_extractomov.IntDocumento = item.IntDocumento;
                 objeto_extractomov.DatFecha = item.DatFecha;
                 objeto_extractomov.StrDocumento = item.StrReferencia;
-                objeto_extractomov.IntNaturaleza = Convert.ToInt16(item.IntNaturaleza);
+                objeto_extractomov.IntNaturaleza = 2;
                 objeto_extractomov.IntValor = item.IntCredito;
+                objeto_extractomov.IntConciliado = 0;
+
 
                 this.Add(objeto_extractomov);
             }
@@ -206,9 +191,9 @@ namespace HGICtrlAdministrativo
                 }
 
                 List<TblExtractoMov> queryExtractoMov = (from tblExtractoMov in context.TblExtractoMov
-                                       where tblExtractoMov.StrBanco == banco
-                                             && tblExtractoMov.IntConciliado == 0
-                                       select tblExtractoMov).ToList();
+                                                         where tblExtractoMov.StrBanco == banco
+                                                               && tblExtractoMov.IntConciliado == 0
+                                                         select tblExtractoMov).ToList();
 
                 foreach (var item in queryExtractoMov)
                 {
