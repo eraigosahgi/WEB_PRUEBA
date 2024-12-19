@@ -1931,6 +1931,272 @@ namespace HGICtrlAdministrativo.Productos
 
         #endregion
 
+        #region ConsultarCodigo
+        /// <summary>
+        /// Obtiene el producto por el codigo
+        /// </summary>
+        /// <param name="producto"></param>
+        /// <returns></returns>
+        public string GetProductoItem(string producto, string tercero)
+        {
+            string codigo = "";
+            try
+            {
+                TblProductos prod = (from item in context.TblProductos
+                                     where item.StrIdProducto.Equals(producto)
+                                     select item).FirstOrDefault();
+
+                if (prod != null)
+                {
+                    codigo = prod.StrIdProducto;
+                }
+
+                if (string.IsNullOrEmpty(codigo))
+                {
+                    codigo = GetProductoAuxiliar(producto, tercero);
+                }
+
+                return codigo;
+            }
+            catch (Exception)
+            {
+                return string.Empty;
+            }
+        }
+
+        /// <summary>
+        /// Obtiene el codigo del producto por el codigo auxiliar
+        /// </summary>
+        /// <param name="producto"></param>
+        /// <returns></returns>
+        public string GetProductoAuxiliar(string producto, string tercero)
+        {
+            string codigo = "";
+            try
+            {
+                TblProductos prod = (from item in context.TblProductos
+                                     where item.Strauxiliar.Equals(producto)
+                                     select item).FirstOrDefault();
+
+                if (prod != null)
+                {
+                    codigo = prod.StrIdProducto;
+                }
+
+                if (string.IsNullOrEmpty(codigo))
+                {
+                    codigo = GetProductoCodigoAlterno(producto, tercero);
+                }
+
+                return codigo;
+            }
+            catch (Exception)
+            {
+                return string.Empty;
+            }
+        }
+
+        /// <summary>
+        /// Obtiene el codigo del producto por el codigo alterno
+        /// </summary>
+        /// <param name="producto"></param>
+        /// <returns></returns>
+        public string GetProductoCodigoAlterno(string producto, string tercero)
+        {
+            string codigo = "";
+            try
+            {
+                TblProductos prod = (from item in context.TblProductos
+                                     where item.StrCodAlterno.Equals(producto)
+                                     select item).FirstOrDefault();
+
+                if (prod != null)
+                {
+                    codigo = prod.StrIdProducto;
+                }
+
+                if (string.IsNullOrEmpty(codigo))
+                {
+                    codigo = GetProductoEquivalente(producto, tercero, false);
+                }
+
+                return codigo;
+            }
+            catch (Exception)
+            {
+                return string.Empty;
+            }
+        }
+
+        /// <summary>
+        /// Obtiene el codigo del producto por la tabla de equivalentes
+        /// </summary>
+        /// <param name="producto"></param>
+        /// <returns></returns>
+        public string GetProductoEquivalente(string producto, string tercero, bool soloEquivalente = false)
+        {
+            string codigo = "";
+            try
+            {
+                TblProductosEquivalentes prod = (from item in context.TblProductosEquivalentes
+                                                 where item.StrEquivalente.Equals(producto)
+                                                 select item).FirstOrDefault();
+
+                if (prod != null)
+                {
+                    codigo = prod.StrProducto;
+                }
+
+                if (string.IsNullOrEmpty(codigo))
+                {
+                    if (soloEquivalente)
+                    {
+                        codigo = "";
+                    }
+                    else
+                    {
+                        codigo = GetProductoLote(producto, tercero);
+                    }
+                }
+
+                return codigo;
+            }
+            catch (Exception)
+            {
+                return string.Empty;
+            }
+        }
+
+        /// <summary>
+        /// Obtiene el codigo del producto por lote
+        /// </summary>
+        /// <param name="producto"></param>
+        /// <param name="soloEquivalente"></param>
+        /// <returns></returns>
+        public string GetProductoLote(string producto, string tercero)
+        {
+            string codigo = "";
+            try
+            {
+                TblLotes prod = (from item in context.TblLotes
+                                 where item.StrLote.Equals(producto)
+                                 select item).FirstOrDefault();
+
+                if (prod != null)
+                {
+                    codigo = prod.StrProducto;
+                }
+
+                if (string.IsNullOrEmpty(codigo))
+                {
+                    codigo = GetProductoLoteXEan(producto, tercero);
+                }
+
+                return codigo;
+            }
+            catch (Exception)
+            {
+                return string.Empty;
+            }
+        }
+
+        /// <summary>
+        /// Obtiene el producto por el ean del lote
+        /// </summary>
+        /// <param name="producto"></param>
+        /// <returns></returns>
+        public string GetProductoLoteXEan(string producto, string tercero)
+        {
+            string codigo = "";
+            try
+            {
+                TblLotes prod = (from item in context.TblLotes
+                                 where item.StrEAN.Equals(producto)
+                                 select item).FirstOrDefault();
+
+                if (prod != null)
+                {
+                    codigo = prod.StrProducto;
+                }
+
+                if (string.IsNullOrEmpty(codigo))
+                {
+                    codigo = GetProductoLoteXSku(producto, tercero);
+                }
+
+                return codigo;
+            }
+            catch (Exception)
+            {
+                return string.Empty;
+            }
+        }
+
+        /// <summary>
+        /// Obtiene el producto por el sku del lote
+        /// </summary>
+        /// <param name="producto"></param>
+        /// <returns></returns>
+        public string GetProductoLoteXSku(string producto, string tercero)
+        {
+            string codigo = "";
+            try
+            {
+                TblLotes prod = (from item in context.TblLotes
+                                 where item.StrSKU.Equals(producto)
+                                 select item).FirstOrDefault();
+
+                if (prod != null)
+                {
+                    codigo = prod.StrProducto;
+                }
+
+                if (string.IsNullOrEmpty(codigo))
+                {
+                    codigo = GetProductoTercero(producto, tercero);
+                }
+
+                return codigo;
+            }
+            catch (Exception)
+            {
+                return string.Empty;
+            }
+        }
+
+        /// <summary>
+        /// Obtiene el producto por el tercero
+        /// </summary>
+        /// <param name="producto"></param>
+        /// <returns></returns>
+        public string GetProductoTercero(string producto, string tercero)
+        {
+            string codigo = "";
+            try
+            {
+                TblProductosTercero prod = (from item in context.TblProductosTercero
+                                            where item.StrRefTercero.Equals(producto)
+                                            && item.StrTercero.Equals(tercero)
+                                            select item).FirstOrDefault();
+
+                if (prod != null)
+                {
+                    codigo = prod.StrProducto;
+                }
+
+                if (string.IsNullOrEmpty(codigo))
+                {
+                    codigo = producto;
+                }
+
+                return codigo;
+            }
+            catch (Exception)
+            {
+                return string.Empty;
+            }
+        }
+        #endregion
 
         #endregion
 

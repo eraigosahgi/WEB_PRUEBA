@@ -195,9 +195,9 @@
 	}
 
 
-	//GetProductoItem ERP
-	this.ConsultarProductoItem = function (item) {
-		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Productos/ConsultarProductoItem?item=' + item).then(function (response) {
+	//GetProductoItem
+	this.ConsultarProductoItem = function (item, tercero) {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Productos/ConsultarProductoItem?item=' + item + '&tercero=' + tercero).then(function (response) {
 			return response.data;
 		}, function (response) {
 			ErrorGeneral(response.data);

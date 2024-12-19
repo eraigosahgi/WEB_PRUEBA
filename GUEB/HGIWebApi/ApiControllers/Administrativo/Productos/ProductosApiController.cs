@@ -1116,7 +1116,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
         [JwtAuthentication]
         [HttpGet]
         [Route("api/Productos/ConsultarProductoItem")]
-        public HttpResponseMessage ConsultarProductoItem(string item)
+        public HttpResponseMessage ConsultarProductoItem(string item, string tercero = "")
         {
             try
             {
@@ -1129,11 +1129,12 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 
                 List<TblProductos> productos = new List<TblProductos>();
 
-                HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
-				ObjVariablesGlobales obj_variables_globales = new ObjVariablesGlobales();
-				obj_variables_globales = proceso_admin.EstablecerConexion(auth.App_Codigo, auth.Empresa_Identificacion, auth.App_Parametros.UsuarioCodigoEmpresa, auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo, auth.App_Usuario, auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, "1");
+                //HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
+                //ObjVariablesGlobales obj_variables_globales = new ObjVariablesGlobales();
+                //obj_variables_globales = proceso_admin.EstablecerConexion(auth.App_Codigo, auth.Empresa_Identificacion, auth.App_Parametros.UsuarioCodigoEmpresa, auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo, auth.App_Usuario, auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, "1");
 
-                string codigo_producto = FworkHgi.Cl_FuncionesBD.GetProductoItem(item,ref obj_variables_globales);
+                //string codigo_producto = FworkHgi.Cl_FuncionesBD.GetProductoItem(item,ref obj_variables_globales);
+                string codigo_producto = _producto.GetProductoItem(item, tercero);
 
                 ObjLoteProducto Respuesta = new ObjLoteProducto();
 

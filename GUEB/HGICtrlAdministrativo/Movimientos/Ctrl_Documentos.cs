@@ -2521,7 +2521,7 @@ namespace HGICtrlAdministrativo.Movimientos
 
 			Task envio = proceso_admin.ProcesosInventario("1", objeto);
 
-			//Proceso que hace ERP
+			//Proceso happgi
 			TotalesDocumento(ref objeto);
 		}
 

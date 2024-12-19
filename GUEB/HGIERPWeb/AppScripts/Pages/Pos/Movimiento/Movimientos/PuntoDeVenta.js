@@ -12615,21 +12615,19 @@ app.controller('PuntoDeVenta_F4ProductosController', function PuntoDeVenta_F4Pro
 
         if (ProductoExiste == false) {
             //Si el codigo de producto, no existe, entonces se busca en todos los codigos relacionados(EAN,Equivalente)
-            SrvProductos.ConsultarProductoItem(Codigo).then(function (item) {
+            SrvProductos.ConsultarProductoItem(Codigo, txt_hgi_PuntoDeVenta_Tercero).then(function (item) {
                 if (item == "" || item.codigo_producto == "" || item.codigo_producto == null) {
                     $('#txtPuntoDeVenta_Detalle_Descripcion_' + documento_idControlProducto_PuntoVenta).text("");
                     $('#txtPuntoDeVenta_Detalle_Producto_cursor_' + documento_idControlProducto_PuntoVenta).focus();
                     DevExpress.ui.notify("Producto No Existe.", 'error', 3000);
                     $('#txtPuntoDeVenta_Detalle_Producto_cursor_' + documento_idControlProducto_PuntoVenta).val("")
-
-                    //$('#txtPuntoDeVenta_Detalle_Producto_cursor_' + documento_idControlProducto_PuntoVenta).attr('placeholder', Codigo);
                     return false;
                 } else {
                     cant_busquedas += 1;
                     //Se hace esta validación, ya que si el producto se modifica mientras la vista de documentos
                     //ya esta cargada, entonces no se podria ubicar el producto en la lista local del F4
                     if (cant_busquedas < 2) {
-                        seleccionarProducto_PuntoVenta(item);
+                        seleccionarProducto_PuntoVenta(item.codigo_producto);
                     }
                 }
             });
