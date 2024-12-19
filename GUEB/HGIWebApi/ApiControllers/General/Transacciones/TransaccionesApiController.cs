@@ -44,10 +44,10 @@ namespace HGIWebApi.ApiControllers
                 case 26:
                     CodigoOpcion = CodigosPermisos.PosTransacciones;//Permiso POS
                     break;
-				case 28:
-					CodigoOpcion = CodigosPermisos.WmsTransacciones;//Permiso WMS
-					break;
-				default:
+                case 28:
+                    CodigoOpcion = CodigosPermisos.WmsTransacciones;//Permiso WMS
+                    break;
+                default:
                     CodigoOpcion = CodigosPermisos.Transacciones; //Permiso administrativo
                     break;
             }
@@ -1293,9 +1293,10 @@ namespace HGIWebApi.ApiControllers
                 }
 
                 //Si es pago, busca el ultimo documento de esa transacción en la tabla de pagos
+                Ctrl_DocPagos _controlador_pago = new Ctrl_DocPagos(auth);
                 if (transaccion.IntCausacion == 2)
                 {
-                    Ctrl_DocPagos _controlador_pago = new Ctrl_DocPagos(auth);
+
                     consecutivo = _controlador_pago.ConsultarPagoConsecutivo(codigo_transaccion);
                 }
 
@@ -1314,11 +1315,11 @@ namespace HGIWebApi.ApiControllers
                     dias_siniva = false;
                 }
 
-                HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
-				ObjVariablesGlobales obj_variables_globales = new ObjVariablesGlobales();
-				obj_variables_globales = proceso_admin.EstablecerConexion(auth.App_Codigo, auth.Empresa_Identificacion, auth.App_Parametros.UsuarioCodigoEmpresa, auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo, auth.App_Usuario, auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, "1");
+                //            HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
+                //ObjVariablesGlobales obj_variables_globales = new ObjVariablesGlobales();
+                //obj_variables_globales = proceso_admin.EstablecerConexion(auth.App_Codigo, auth.Empresa_Identificacion, auth.App_Parametros.UsuarioCodigoEmpresa, auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo, auth.App_Usuario, auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, "1");
 
-				string temporal = string.Empty;
+                string temporal = string.Empty;
 
                 if (transaccion.IntPuntoVenta == 1 && !string.IsNullOrEmpty(usuario_caja_pos))
                 {
@@ -1331,9 +1332,9 @@ namespace HGIWebApi.ApiControllers
                 }
 
                 // Obtener último documento de la transacción
-                TblDocumentos ultimoDocumento = _documento.ConsultarPorCodigoDoc(codigo_transaccion, consecutivo);			
+                TblDocumentos ultimoDocumento = _documento.ConsultarPorCodigoDoc(codigo_transaccion, consecutivo);
 
-				var resultado = new
+                var resultado = new
                 {
                     /**
                      * Pestaña GENERAL
@@ -1473,7 +1474,7 @@ namespace HGIWebApi.ApiControllers
                     encabezado_pedido_transaccion = transaccion.IntTransaccionPedido,
                     encabezado_captura_cartera = (transaccion.IntCapCartera == 1) ? true : false,
                     encabezado_cartera_predeterminada = (transaccion.IntDefaultCartera == 1) ? true : false,
-                    encabezado_cartera_mancuotas = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntManCuotas == 1) ? true: false,
+                    encabezado_cartera_mancuotas = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntManCuotas == 1) ? true : false,
                     encabezado_cartera_intervalocuotas = transaccion.IntIntervaloCuotas,
                     encabezado_cartera_origeninteres = transaccion.IntCapPorIntereses,
                     encabezado_cartera_manintereses = transaccion.IntManInteres,
@@ -1524,8 +1525,8 @@ namespace HGIWebApi.ApiControllers
                     permite_ajuste = ((transaccion.IntPermiteAjuste == 1) && (auth.App_Edicion_Codigo >= 1)) ? true : false,
                     compra_electronica = (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.CompraElectronica.GetHashCode()) ? true : false,
                     concepto_pago = transaccion.StrConceptoPago,
-                    naturaleza = Cl_FuncionesBD.GetTransaccionNaturaleza(codigo_transaccion, true, ref obj_variables_globales),
-                    naturaleza_new = Cl_FuncionesBD.GetTransaccionNaturaleza(codigo_transaccion, false, ref obj_variables_globales),
+                    naturaleza = _controlador_pago.GetTransaccionNaturaleza(codigo_transaccion, true),//Cl_FuncionesBD.GetTransaccionNaturaleza(codigo_transaccion, true, ref obj_variables_globales),
+                    naturaleza_new = _controlador_pago.GetTransaccionNaturaleza(codigo_transaccion, false),//Cl_FuncionesBD.GetTransaccionNaturaleza(codigo_transaccion, false, ref obj_variables_globales),
                     // Validar estado Impresión en lote de documentos
                     permite_impresion_lote = (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NoAplica.GetHashCode()) ? (transaccion.IntImpresionLote == 1) ? true : false : false,
                     // Validar si transacción maneja anexos
