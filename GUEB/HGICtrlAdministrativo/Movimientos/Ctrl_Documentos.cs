@@ -861,9 +861,27 @@ namespace HGICtrlAdministrativo.Movimientos
 					#endregion
 				}
 
-				#region Calculo Autorete
+                try
+                {
 
-				decimal auto_retencion_calculada = CalculaAutoRetencion(transaccion, documento, detalles);
+                    Cl_FuncionesBDErp _ctrl_erp = new Cl_FuncionesBDErp(autenticacion);
+
+                    documento.IntRetIca = _ctrl_erp.GetRetenciondeIca(documento.IntTransaccion, documento.IntDocumento, documento.IntSubtotal, 0, documento.StrSucursal, documento.StrTercero);
+
+                    //HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
+                    //ObjVariablesGlobales obj_variables_globales = new ObjVariablesGlobales();
+                    //obj_variables_globales = proceso_admin.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
+
+                    //documento.IntRetIca = Convert.ToDecimal(FworkHgi.Cl_FuncionesBD.GetRetenciondeIca(documento.IntTransaccion, documento.IntDocumento, Convert.ToDouble(documento.IntSubtotal), 0, documento.StrSucursal, documento.StrTercero, ref obj_variables_globales));
+
+                }
+                catch (Exception ex)
+                {
+                }
+
+                #region Calculo Autorete
+
+                decimal auto_retencion_calculada = CalculaAutoRetencion(transaccion, documento, detalles);
 				documento.IntRetCree = decimal.Round(auto_retencion_calculada, decimales_totales, MidpointRounding.AwayFromZero);
 				#endregion
 
@@ -918,18 +936,6 @@ namespace HGICtrlAdministrativo.Movimientos
 					documento.IntBienCubierto = 0;
 				}
 
-
-				try
-				{
-					HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
-					ObjVariablesGlobales obj_variables_globales = new ObjVariablesGlobales();
-					obj_variables_globales = proceso_admin.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
-
-					documento.IntRetIca = Convert.ToDecimal(FworkHgi.Cl_FuncionesBD.GetRetenciondeIca(documento.IntTransaccion, documento.IntDocumento, Convert.ToDouble(documento.IntSubtotal), 0, documento.StrSucursal, documento.StrTercero, ref obj_variables_globales));
-				}
-				catch (Exception)
-				{
-				}
 
 				//Proceso para calcular cuotas
 				if (transaccion.IntPuntoVenta == 0 && transaccion.IntDefaultCartera == 1)
