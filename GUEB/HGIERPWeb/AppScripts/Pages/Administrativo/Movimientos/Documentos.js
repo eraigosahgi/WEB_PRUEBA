@@ -1161,6 +1161,8 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
         $("#txtDocumento_Fecha3").dxDateBox({ disabled: true, visible: true });
         $("#txtDocumento_Fecha4").dxDateBox({ disabled: true, visible: true });
 
+        //Ocultar grid cuotas inicio
+        $("#gridDocumentoCuotas").hide();
 
         //Detalle documento
         ConsultarDetalleProductos("");
