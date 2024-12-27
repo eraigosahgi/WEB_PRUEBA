@@ -36,6 +36,19 @@
 			}
 		});
 	}
+
+	this.ConsultarExistenciaxlotes = function (codigo_producto, bodega, lote, talla, color) {
+	    return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Productos/ConsultarExistenciaAdmin?codigo_producto=' + codigo_producto + '&bodega=' + bodega + '&lote=' + lote + '&talla=' + talla + '&color=' + color + '&Pxlotes=1').then(function (response) {
+	        return response.data;
+	        imagen_de_carga = true;
+	    }, function (response) {
+	        imagen_de_carga = true;
+	        if (response.data != "Producto no maneja kardex") {
+	            ErrorGeneral(response.data);
+	            return $q.reject(response.data);
+	        }
+	    });
+	}
 	//
 	this.ConsultarCosto = function (codigo_producto, bodega) {
 		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Productos/ConsultarCosto?producto=' + codigo_producto + '&bodega=' + bodega).then(function (response) {

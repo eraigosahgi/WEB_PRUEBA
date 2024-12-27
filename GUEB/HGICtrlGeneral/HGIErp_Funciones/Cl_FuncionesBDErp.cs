@@ -190,7 +190,7 @@ namespace HGICtrlGeneral.HGIErp_Funciones
                 short SaldoXUbicacion = datos_empresa.IntInvUbicacion;
 
                 string Strsql;
-                Strsql = "SELECT Sum(IntCantidadFinal) AS SumaDeIntCantidadFinal" + Environment.NewLine;
+                Strsql = "SELECT COALESCE(Sum(IntCantidadFinal),0) AS SumaDeIntCantidadFinal" + Environment.NewLine;
                 Strsql += "From QrySaldosInvCant as TblsaldosInv" + Environment.NewLine;
                 Strsql += "Where intempresa = " + EmpresaActual + Environment.NewLine;
                 Strsql += "AND intano = " + AgnoActual + Environment.NewLine;
@@ -808,8 +808,6 @@ namespace HGICtrlGeneral.HGIErp_Funciones
                 throw new ApplicationException(ex.Message);
             }
         }
-
-
 
         #endregion
 

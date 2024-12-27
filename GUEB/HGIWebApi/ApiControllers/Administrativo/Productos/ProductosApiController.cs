@@ -448,7 +448,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
         [JwtAuthentication]
         [HttpGet]
         [Route("api/Productos/ConsultarExistenciaAdmin")]
-        public HttpResponseMessage ConsultarExistenciaAdmin(string codigo_producto, string bodega = "0")
+        public HttpResponseMessage ConsultarExistenciaAdmin(string codigo_producto, string bodega = "0", string lote = "0", string talla = "0", string color = "0", short Pxlotes = 0)
         {
             try
             {
@@ -471,7 +471,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 
                     try
                     {
-                        inventario = ctrl_inventarios.ConsultarInventario(codigo_producto, bodega, "*", "*", "*");
+                        inventario = ctrl_inventarios.ConsultarInventario(codigo_producto, bodega, lote, talla, color, Pxlotes);
                     }
                     catch (Exception)
                     {
