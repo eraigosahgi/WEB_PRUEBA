@@ -239,7 +239,7 @@ namespace HGICtrlGeneral.Terceros
         public bool TerceroReferenciaValida(string StrTercero, string StrReferencia)
         {
             TblReferencias Referencias = Consultar(StrReferencia);
-            DateTime PdatFecha = DateTime.Now;
+            DateTime PdatFecha = DateTime.Today;
             string resultado = "";
             if (Referencias.IntValidacion == 1)
             {
