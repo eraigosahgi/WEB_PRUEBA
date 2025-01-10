@@ -20,7 +20,7 @@ namespace HGIData.Modelo
         public string IntTransaccion { get; set; }
         public int IntDocumento { get; set; }
         public string StrClase { get; set; }
-        public Nullable<int> IntCuota { get; set; }
+        public int IntCuota { get; set; }
         public string StrPrefijo { get; set; }
         public string StrGrupo { get; set; }
         public string StrTipoCartera { get; set; }

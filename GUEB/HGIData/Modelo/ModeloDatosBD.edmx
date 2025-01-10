@@ -9077,6 +9077,41 @@ advertencia 6002: La tabla o vista 'Dev_20244100.dbo.TmpTemporal' no tiene defin
           <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
         </EntityType>
         <!--Errores durante la generación:
+advertencia 6002: La tabla o vista 'Dev_20244100.dbo.QryCartera' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
+        <EntityType Name="QryCartera">
+          <Key>
+            <PropertyRef Name="IntEmpresa" />
+            <PropertyRef Name="IntAno" />
+            <PropertyRef Name="IntPeriodo" />
+            <PropertyRef Name="IntTransaccion" />
+            <PropertyRef Name="IntDocumento" />
+            <PropertyRef Name="IntCuota" />
+            <PropertyRef Name="StrPrefijo" />
+          </Key>
+          <Property Name="IntEmpresa" Type="smallint" Nullable="false" />
+          <Property Name="IntAno" Type="smallint" Nullable="false" />
+          <Property Name="IntPeriodo" Type="smallint" Nullable="false" />
+          <Property Name="IntTransaccion" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="IntDocumento" Type="int" Nullable="false" />
+          <Property Name="StrClase" Type="varchar" MaxLength="50" />
+          <Property Name="IntCuota" Type="int" Nullable="false" />
+          <Property Name="StrPrefijo" Type="varchar" MaxLength="1" Nullable="false" />
+          <Property Name="StrGrupo" Type="varchar" MaxLength="50" />
+          <Property Name="StrTipoCartera" Type="varchar" MaxLength="50" />
+          <Property Name="DatFecha" Type="datetime" />
+          <Property Name="DatVencimiento" Type="datetime" />
+          <Property Name="DatFechaActual" Type="datetime" />
+          <Property Name="IntEdadDoc" Type="int" />
+          <Property Name="IntEdadDocDoc" Type="int" />
+          <Property Name="IntGrupo" Type="int" />
+          <Property Name="IntVrDocumento" Type="numeric" Precision="38" Scale="5" />
+          <Property Name="IntSaldoI" Type="numeric" Precision="38" Scale="5" />
+          <Property Name="IntIngresos" Type="numeric" Precision="38" Scale="5" />
+          <Property Name="IntPagos" Type="numeric" Precision="38" Scale="5" />
+          <Property Name="IntSaldoF" Type="numeric" Precision="38" Scale="5" />
+          <Property Name="IntIntereses" Type="numeric" Precision="38" Scale="5" />
+        </EntityType>
+        <!--Errores durante la generación:
 advertencia 6002: La tabla o vista 'Dev_20244100.dbo.QryCarteraTercero' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
         <EntityType Name="QryCarteraTercero">
           <Key>
@@ -9143,6 +9178,34 @@ advertencia 6002: La tabla o vista 'Dev_20244100.dbo.QrySaldoPedidos' no tiene d
           <Property Name="IntDespachado" Type="numeric" Precision="38" Scale="8" />
           <Property Name="IntCancelado" Type="numeric" Precision="38" Scale="8" />
           <Property Name="IntSaldoFinal" Type="numeric" Precision="38" Scale="5" />
+        </EntityType>
+        <!--Errores durante la generación:
+advertencia 6002: La tabla o vista 'Dev_20244100.dbo.QrySaldosInvCant' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
+        <EntityType Name="QrySaldosInvCant">
+          <Key>
+            <PropertyRef Name="IntEmpresa" />
+            <PropertyRef Name="intano" />
+            <PropertyRef Name="intperiodo" />
+            <PropertyRef Name="StrProducto" />
+            <PropertyRef Name="intBodega" />
+            <PropertyRef Name="StrLote" />
+            <PropertyRef Name="StrTalla" />
+            <PropertyRef Name="StrColor" />
+            <PropertyRef Name="StrUbicacion" />
+          </Key>
+          <Property Name="IntEmpresa" Type="smallint" Nullable="false" />
+          <Property Name="intano" Type="smallint" Nullable="false" />
+          <Property Name="intperiodo" Type="smallint" Nullable="false" />
+          <Property Name="StrProducto" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="intBodega" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="StrLote" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="StrTalla" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="StrColor" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="StrUbicacion" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="IntSaldoI" Type="numeric" Precision="38" Scale="8" />
+          <Property Name="IntEntradas" Type="numeric" Precision="38" Scale="8" />
+          <Property Name="IntSalidas" Type="numeric" Precision="38" Scale="8" />
+          <Property Name="IntCantidadFinal" Type="numeric" Precision="38" Scale="8" />
         </EntityType>
         <!--Errores durante la generación:
 advertencia 6002: La tabla o vista 'Dev_20244100.dbo.QrySaldosInvP' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
@@ -13879,6 +13942,32 @@ advertencia 6002: La tabla o vista 'Dev_20244100.dbo.QrySaldosInvP' no tiene def
     [TmpTemporal].[IntMarcado] AS [IntMarcado]
     FROM [dbo].[TmpTemporal] AS [TmpTemporal]</DefiningQuery>
           </EntitySet>
+          <EntitySet Name="QryCartera" EntityType="Self.QryCartera" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [QryCartera].[IntEmpresa] AS [IntEmpresa], 
+    [QryCartera].[IntAno] AS [IntAno], 
+    [QryCartera].[IntPeriodo] AS [IntPeriodo], 
+    [QryCartera].[IntTransaccion] AS [IntTransaccion], 
+    [QryCartera].[IntDocumento] AS [IntDocumento], 
+    [QryCartera].[StrClase] AS [StrClase], 
+    [QryCartera].[IntCuota] AS [IntCuota], 
+    [QryCartera].[StrPrefijo] AS [StrPrefijo], 
+    [QryCartera].[StrGrupo] AS [StrGrupo], 
+    [QryCartera].[StrTipoCartera] AS [StrTipoCartera], 
+    [QryCartera].[DatFecha] AS [DatFecha], 
+    [QryCartera].[DatVencimiento] AS [DatVencimiento], 
+    [QryCartera].[DatFechaActual] AS [DatFechaActual], 
+    [QryCartera].[IntEdadDoc] AS [IntEdadDoc], 
+    [QryCartera].[IntEdadDocDoc] AS [IntEdadDocDoc], 
+    [QryCartera].[IntGrupo] AS [IntGrupo], 
+    [QryCartera].[IntVrDocumento] AS [IntVrDocumento], 
+    [QryCartera].[IntSaldoI] AS [IntSaldoI], 
+    [QryCartera].[IntIngresos] AS [IntIngresos], 
+    [QryCartera].[IntPagos] AS [IntPagos], 
+    [QryCartera].[IntSaldoF] AS [IntSaldoF], 
+    [QryCartera].[IntIntereses] AS [IntIntereses]
+    FROM [dbo].[QryCartera] AS [QryCartera]</DefiningQuery>
+          </EntitySet>
           <EntitySet Name="QryCarteraTercero" EntityType="Self.QryCarteraTercero" store:Type="Views" store:Schema="dbo">
             <DefiningQuery>SELECT 
     [QryCarteraTercero].[IntEmpresa] AS [IntEmpresa], 
@@ -13920,6 +14009,23 @@ advertencia 6002: La tabla o vista 'Dev_20244100.dbo.QrySaldosInvP' no tiene def
     [QrySaldoPedidos].[IntCancelado] AS [IntCancelado], 
     [QrySaldoPedidos].[IntSaldoFinal] AS [IntSaldoFinal]
     FROM [dbo].[QrySaldoPedidos] AS [QrySaldoPedidos]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="QrySaldosInvCant" EntityType="Self.QrySaldosInvCant" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [QrySaldosInvCant].[IntEmpresa] AS [IntEmpresa], 
+    [QrySaldosInvCant].[intano] AS [intano], 
+    [QrySaldosInvCant].[intperiodo] AS [intperiodo], 
+    [QrySaldosInvCant].[StrProducto] AS [StrProducto], 
+    [QrySaldosInvCant].[intBodega] AS [intBodega], 
+    [QrySaldosInvCant].[StrLote] AS [StrLote], 
+    [QrySaldosInvCant].[StrTalla] AS [StrTalla], 
+    [QrySaldosInvCant].[StrColor] AS [StrColor], 
+    [QrySaldosInvCant].[StrUbicacion] AS [StrUbicacion], 
+    [QrySaldosInvCant].[IntSaldoI] AS [IntSaldoI], 
+    [QrySaldosInvCant].[IntEntradas] AS [IntEntradas], 
+    [QrySaldosInvCant].[IntSalidas] AS [IntSalidas], 
+    [QrySaldosInvCant].[IntCantidadFinal] AS [IntCantidadFinal]
+    FROM [dbo].[QrySaldosInvCant] AS [QrySaldosInvCant]</DefiningQuery>
           </EntitySet>
           <EntitySet Name="QrySaldosInvP" EntityType="Self.QrySaldosInvP" store:Type="Views" store:Schema="dbo">
             <DefiningQuery>SELECT 
@@ -16929,6 +17035,8 @@ advertencia 6002: La tabla o vista 'Dev_20244100.dbo.QrySaldosInvP' no tiene def
             <End Role="TblVariablesDetalle" EntitySet="TblVariablesDetalle" />
           </AssociationSet>
           <EntitySet Name="QrySaldosInvP" EntityType="ModelBD.QrySaldosInvP" />
+          <EntitySet Name="QrySaldosInvCant" EntityType="ModelBD.QrySaldosInvCant" />
+          <EntitySet Name="QryCartera" EntityType="ModelBD.QryCartera" />
         </EntityContainer>
         <ComplexType Name="Sp_EntradasProductos_Result">
           <Property Type="String" Name="Tr" Nullable="false" MaxLength="50" />
@@ -30937,6 +31045,65 @@ advertencia 6002: La tabla o vista 'Dev_20244100.dbo.QrySaldosInvP' no tiene def
           <Property Name="IntValorFinal" Type="Decimal" Precision="38" Scale="5" />
           <Property Name="IntValorTotalFinal" Type="Decimal" Precision="38" Scale="6" />
         </EntityType>
+        <EntityType Name="QrySaldosInvCant">
+          <Key>
+            <PropertyRef Name="IntEmpresa" />
+            <PropertyRef Name="intano" />
+            <PropertyRef Name="intperiodo" />
+            <PropertyRef Name="StrProducto" />
+            <PropertyRef Name="intBodega" />
+            <PropertyRef Name="StrLote" />
+            <PropertyRef Name="StrTalla" />
+            <PropertyRef Name="StrColor" />
+            <PropertyRef Name="StrUbicacion" />
+          </Key>
+          <Property Name="IntEmpresa" Type="Int16" Nullable="false" />
+          <Property Name="intano" Type="Int16" Nullable="false" />
+          <Property Name="intperiodo" Type="Int16" Nullable="false" />
+          <Property Name="StrProducto" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="intBodega" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrLote" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrTalla" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrColor" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrUbicacion" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntSaldoI" Type="Decimal" Precision="38" Scale="8" />
+          <Property Name="IntEntradas" Type="Decimal" Precision="38" Scale="8" />
+          <Property Name="IntSalidas" Type="Decimal" Precision="38" Scale="8" />
+          <Property Name="IntCantidadFinal" Type="Decimal" Precision="38" Scale="8" />
+        </EntityType>
+        <EntityType Name="QryCartera">
+          <Key>
+            <PropertyRef Name="IntEmpresa" />
+            <PropertyRef Name="IntAno" />
+            <PropertyRef Name="IntPeriodo" />
+            <PropertyRef Name="IntTransaccion" />
+            <PropertyRef Name="IntDocumento" />
+            <PropertyRef Name="IntCuota" />
+            <PropertyRef Name="StrPrefijo" />
+          </Key>
+          <Property Name="IntEmpresa" Type="Int16" Nullable="false" />
+          <Property Name="IntAno" Type="Int16" Nullable="false" />
+          <Property Name="IntPeriodo" Type="Int16" Nullable="false" />
+          <Property Name="IntTransaccion" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntDocumento" Type="Int32" Nullable="false" />
+          <Property Name="StrClase" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntCuota" Type="Int32" Nullable="false" />
+          <Property Name="StrPrefijo" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="StrGrupo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrTipoCartera" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="DatFecha" Type="DateTime" Precision="3" />
+          <Property Name="DatVencimiento" Type="DateTime" Precision="3" />
+          <Property Name="DatFechaActual" Type="DateTime" Precision="3" />
+          <Property Name="IntEdadDoc" Type="Int32" />
+          <Property Name="IntEdadDocDoc" Type="Int32" />
+          <Property Name="IntGrupo" Type="Int32" />
+          <Property Name="IntVrDocumento" Type="Decimal" Precision="38" Scale="5" />
+          <Property Name="IntSaldoI" Type="Decimal" Precision="38" Scale="5" />
+          <Property Name="IntIngresos" Type="Decimal" Precision="38" Scale="5" />
+          <Property Name="IntPagos" Type="Decimal" Precision="38" Scale="5" />
+          <Property Name="IntSaldoF" Type="Decimal" Precision="38" Scale="5" />
+          <Property Name="IntIntereses" Type="Decimal" Precision="38" Scale="5" />
+        </EntityType>
       </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -39971,6 +40138,53 @@ advertencia 6002: La tabla o vista 'Dev_20244100.dbo.QrySaldosInvP' no tiene def
                 <ScalarProperty Name="StrLote" ColumnName="StrLote" />
                 <ScalarProperty Name="IntBodega" ColumnName="IntBodega" />
                 <ScalarProperty Name="StrProducto" ColumnName="StrProducto" />
+                <ScalarProperty Name="IntPeriodo" ColumnName="IntPeriodo" />
+                <ScalarProperty Name="IntAno" ColumnName="IntAno" />
+                <ScalarProperty Name="IntEmpresa" ColumnName="IntEmpresa" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="QrySaldosInvCant">
+            <EntityTypeMapping TypeName="ModelBD.QrySaldosInvCant">
+              <MappingFragment StoreEntitySet="QrySaldosInvCant">
+                <ScalarProperty Name="IntCantidadFinal" ColumnName="IntCantidadFinal" />
+                <ScalarProperty Name="IntSalidas" ColumnName="IntSalidas" />
+                <ScalarProperty Name="IntEntradas" ColumnName="IntEntradas" />
+                <ScalarProperty Name="IntSaldoI" ColumnName="IntSaldoI" />
+                <ScalarProperty Name="StrUbicacion" ColumnName="StrUbicacion" />
+                <ScalarProperty Name="StrColor" ColumnName="StrColor" />
+                <ScalarProperty Name="StrTalla" ColumnName="StrTalla" />
+                <ScalarProperty Name="StrLote" ColumnName="StrLote" />
+                <ScalarProperty Name="intBodega" ColumnName="intBodega" />
+                <ScalarProperty Name="StrProducto" ColumnName="StrProducto" />
+                <ScalarProperty Name="intperiodo" ColumnName="intperiodo" />
+                <ScalarProperty Name="intano" ColumnName="intano" />
+                <ScalarProperty Name="IntEmpresa" ColumnName="IntEmpresa" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="QryCartera">
+            <EntityTypeMapping TypeName="ModelBD.QryCartera">
+              <MappingFragment StoreEntitySet="QryCartera">
+                <ScalarProperty Name="IntIntereses" ColumnName="IntIntereses" />
+                <ScalarProperty Name="IntSaldoF" ColumnName="IntSaldoF" />
+                <ScalarProperty Name="IntPagos" ColumnName="IntPagos" />
+                <ScalarProperty Name="IntIngresos" ColumnName="IntIngresos" />
+                <ScalarProperty Name="IntSaldoI" ColumnName="IntSaldoI" />
+                <ScalarProperty Name="IntVrDocumento" ColumnName="IntVrDocumento" />
+                <ScalarProperty Name="IntGrupo" ColumnName="IntGrupo" />
+                <ScalarProperty Name="IntEdadDocDoc" ColumnName="IntEdadDocDoc" />
+                <ScalarProperty Name="IntEdadDoc" ColumnName="IntEdadDoc" />
+                <ScalarProperty Name="DatFechaActual" ColumnName="DatFechaActual" />
+                <ScalarProperty Name="DatVencimiento" ColumnName="DatVencimiento" />
+                <ScalarProperty Name="DatFecha" ColumnName="DatFecha" />
+                <ScalarProperty Name="StrTipoCartera" ColumnName="StrTipoCartera" />
+                <ScalarProperty Name="StrGrupo" ColumnName="StrGrupo" />
+                <ScalarProperty Name="StrPrefijo" ColumnName="StrPrefijo" />
+                <ScalarProperty Name="IntCuota" ColumnName="IntCuota" />
+                <ScalarProperty Name="StrClase" ColumnName="StrClase" />
+                <ScalarProperty Name="IntDocumento" ColumnName="IntDocumento" />
+                <ScalarProperty Name="IntTransaccion" ColumnName="IntTransaccion" />
                 <ScalarProperty Name="IntPeriodo" ColumnName="IntPeriodo" />
                 <ScalarProperty Name="IntAno" ColumnName="IntAno" />
                 <ScalarProperty Name="IntEmpresa" ColumnName="IntEmpresa" />

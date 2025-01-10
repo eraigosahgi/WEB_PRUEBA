@@ -132,6 +132,9 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>ModeloDatosBD.edmx</DependentUpon>
     </Compile>
+    <Compile Include="Modelo\QryCartera.cs">
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
+    </Compile>
     <Compile Include="Modelo\QryCarteraTercero.cs">
       <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
@@ -139,6 +142,9 @@
       <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\QrySaldoPedidos.cs">
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Modelo\QrySaldosInvCant.cs">
       <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\QrySaldosInvP.cs">
