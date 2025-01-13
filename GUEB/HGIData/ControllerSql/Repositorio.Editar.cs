@@ -3,6 +3,7 @@ using HGICtrlUtilidades.Recursos;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Data.Entity.Infrastructure;
 using System.Data.Entity.Validation;
 using System.Linq;
 using System.Reflection;
@@ -74,7 +75,12 @@ namespace HGIData.ControllerSql
 				}
 				throw new Exception(Mensaje);
 			}
-			catch (Exception exec)
+            catch (DbUpdateConcurrencyException exec)
+            {
+                Utilitario.Almacenar("ConcurrencyException" + exec.Message, "Editar");
+                throw new ApplicationException(exec.Message, exec.InnerException);
+            }
+            catch (Exception exec)
 			{
 				throw new ApplicationException(exec.Message, exec.InnerException);
 			}

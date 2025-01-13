@@ -3,6 +3,7 @@ using HGICtrlUtilidades.Recursos;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Data.Entity.Infrastructure;
 using System.Data.Entity.Validation;
 using System.Linq;
 using System.Text;
@@ -57,13 +58,15 @@ namespace HGIData.ControllerSql
 				}
 				throw new Exception(Mensaje);
 			}
-			catch (Exception exec)
+            catch (DbUpdateConcurrencyException exec)
+            {
+                Utilitario.Almacenar("ConcurrencyException" + exec.Message, "Insertar");
+                throw new ApplicationException(exec.Message, exec.InnerException);
+            }
+            catch (Exception exec)
 			{
-
 				Cl_RegistroLog.EscribirLog(exec, MensajeCategoria.BaseDatos, MensajeTipo.Error, MensajeAccion.creacion);
 				throw new ApplicationException(exec.Message, exec.InnerException);
-
-
 			}
 		}
 
