@@ -22,18 +22,19 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 
 		public class ResumenCartera
 		{
-			public string IntTransaccion { get; set; }
-			public string StrDescripcion { get; set; }
-			public int IntDocumento { get; set; }
-			public int IntCuota { get; set; }
-			public string StrGrupo { get; set; }
-			public string StrTipoCartera { get; set; }
-			public string StrLocal { get; set; }
-			public string IntDocRef { get; set; }
-			public string StrReferencia { get; set; }
-			public DateTime DatFecha { get; set; }
-			public int IntEdadDoc { get; set; }
-			public decimal IntSaldoF { get; set; }
+			public int Empresa { get; set; }
+			public string Tr { get; set; }
+			public string Des { get; set; }
+			public int Doc { get; set; }
+			public int Cuota { get; set; }
+			public string Grupo { get; set; }
+			public string Tc { get; set; }
+			public string Inmueble { get; set; }
+			public string DocRef { get; set; }
+			public string Referencia { get; set; }
+			public DateTime Fecha { get; set; }
+			public int Edad { get; set; }
+			public decimal Valor { get; set; }
 			public decimal Aplicar { get; set; }
 		}
 
@@ -727,18 +728,19 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 												&& ((Transaccion.IntMuestraCxcYCxp == 0) ? ((PAplicaA == 1) ? trx.IntCxC == 1 : (PAplicaA == 2) ? trx.IntCxP == 1 : trx.IntIdTransaccion != null) : trx.IntIdTransaccion != null)
 												select new ResumenCartera
 												{
-													IntTransaccion = cartera.IntTransaccion,
-													StrDescripcion = trx.StrDescripcion,
-													IntDocumento = cartera.IntDocumento,
-													IntCuota = cartera.IntCuota,
-													StrGrupo = cartera.StrGrupo,
-													StrTipoCartera = cartera.StrTipoCartera,
-													StrLocal = doc.StrLocal,
-													IntDocRef = doc.IntDocRef,
-													StrReferencia = doc.StrReferencia,
-													DatFecha = doc.DatFecha,
-													IntEdadDoc = (cartera.IntEdadDoc.HasValue) ? cartera.IntEdadDoc.Value : 0,
-													IntSaldoF = (cartera.IntSaldoF.HasValue) ? cartera.IntSaldoF.Value : 0,
+													Empresa = cartera.IntEmpresa,
+													Tr = cartera.IntTransaccion,
+													Des = trx.StrDescripcion,
+													Doc = cartera.IntDocumento,
+													Cuota = cartera.IntCuota,
+													Grupo = cartera.StrGrupo,
+													Tc = cartera.StrTipoCartera,
+													Inmueble = doc.StrLocal,
+													DocRef = doc.IntDocRef,
+													Referencia = doc.StrReferencia,
+													Fecha = doc.DatFecha,
+													Edad = (cartera.IntEdadDoc.HasValue) ? cartera.IntEdadDoc.Value : 0,
+													Valor = (cartera.IntSaldoF.HasValue) ? cartera.IntSaldoF.Value : 0,
 													Aplicar = (decimal)0
 												}).ToList();
 
