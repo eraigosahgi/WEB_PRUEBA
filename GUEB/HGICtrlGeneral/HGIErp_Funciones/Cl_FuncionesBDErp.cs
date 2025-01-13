@@ -451,7 +451,7 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 
 		public decimal GetListaPrecioProducto(string PStrBodega, string PstrTercero, string PstrProducto, string PVinculado)
 		{
-			decimal Lista = 1;
+			decimal Lista = 0;
 
 			// consulta la lista de precios del tercero
 			if (Lista == 0)
@@ -492,13 +492,17 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 			{
 				string Strsql;
 				decimal ValorCampo = 0;
-				string Linea;
-				string Grupo;
+				string Linea = "";
+				string Grupo = "";
 
 				TblProductos Producto = context.TblProductos.Where(t => t.StrIdProducto.Equals(PProducto)).FirstOrDefault();
 
-				Linea = Producto.StrLinea;
-				Grupo = Producto.StrGrupo;
+                if (Producto != null)
+                {
+                    Linea = Producto.StrLinea;
+                    Grupo = Producto.StrGrupo;
+                }
+
 
 				Strsql = "select intDescuento" + Environment.NewLine;
 				Strsql += "from TblProductosTercero" + Environment.NewLine;
@@ -568,19 +572,22 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 								 && (item.StrProducto == PStrProducto || item.StrProducto == "*")
 								 select item).FirstOrDefault();
 
-				switch (PTipo)
-				{
-					case 1:
-						{
-							ValorCampo = resultado.IntValorUnitario;
-							break;
-						}
-					case 2:
-						{
-							ValorCampo = resultado.IntListaPrecios;
-							break;
-						}
-				}
+                if (resultado != null)
+                {
+                    switch (PTipo)
+                    {
+                        case 1:
+                            {
+                                ValorCampo = resultado.IntValorUnitario;
+                                break;
+                            }
+                        case 2:
+                            {
+                                ValorCampo = resultado.IntListaPrecios;
+                                break;
+                            }
+                    } 
+                }
 
 				return ValorCampo;
 			}
@@ -610,9 +617,9 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 									 Precio = (decimal)propiedad.GetValue(item)
 								 }).ToList();
 
-				Cantidad = Convert.ToDecimal(resultado.Sum(x => x.IntCantidad));
-				Precio = Convert.ToDecimal(resultado.Sum(x => x.Precio));
-				PrTotal = PrTotal + (Cantidad * Precio);
+                    Cantidad = Convert.ToDecimal(resultado.Sum(x => x.IntCantidad));
+                    Precio = Convert.ToDecimal(resultado.Sum(x => x.Precio));
+                    PrTotal = PrTotal + (Cantidad * Precio); 
 
 				return PrTotal;
 			}
