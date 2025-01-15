@@ -3,12 +3,15 @@ using HGICtrlGeneral.Configuracion;
 using HGICtrlGeneral.HGIErp_Funciones;
 using HGIData.ControllerSql;
 using HGIData.Modelo;
+using HGIDataMigraciones;
 using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using static HGICtrlGeneral.HGIErp_Funciones.Cl_FuncionesBDErp;
+using static HGIDataMigraciones.Migracion;
 
 namespace HGICtrlAdministrativo.Movimientos
 {
@@ -294,17 +297,33 @@ namespace HGICtrlAdministrativo.Movimientos
 		/// <param name="transaccion_pago">TblTransacciones del pago</param>
 		/// <param name="Tercero">Identificacion del tercero</param>
 		/// <returns></returns>
-		public string ObtenerCarteraPago(TblTransacciones transaccion_pago, string Tercero)
+		public List<ResumenCartera> ObtenerCarteraPago(ModeloAutenticacion autenticacion, TblTransacciones transaccion_pago, string Tercero)
 		{
-			string datos_json = string.Empty;
 
-			HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
-			ObjVariablesGlobales obj_variables_globales = new ObjVariablesGlobales();
-			obj_variables_globales = proceso_admin.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
+            ObjAutenticacion auth = new ObjAutenticacion();
+            auth.empresa_identificacion = autenticacion.Empresa_Identificacion;
+            auth.bd_servidor = autenticacion.BD_Servidor;
+            auth.bd_nombre = autenticacion.BD_Nombre;
+            auth.bd_usuario = autenticacion.BD_Usuario;
+            auth.bd_clave = autenticacion.BD_Clave;
+            auth.app_codigo = autenticacion.App_Codigo;
+            auth.app_edicion_codigo = autenticacion.App_Edicion_Codigo;
+            auth.app_usuario = autenticacion.App_Usuario;
+            auth.modo_control_serial = 0;
 
-			datos_json = HGIErp.Ctrl_Administrativo.ObtenerCartera(Tercero, "0", transaccion_pago.IntIdTransaccion, (byte)transaccion_pago.IntTipoPago, ref obj_variables_globales);
+            //HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
+            //ObjVariablesGlobales obj_variables_globales = new ObjVariablesGlobales();
+            //obj_variables_globales = proceso_admin.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
 
-			return datos_json;
+            //datos_json = HGIErp.Ctrl_Administrativo.ObtenerCartera(Tercero, "0", transaccion_pago.IntIdTransaccion, (byte)transaccion_pago.IntTipoPago, ref obj_variables_globales);
+
+
+            Cl_FuncionesBDErp _ctrl = new Cl_FuncionesBDErp(autenticacion);
+
+            GestionVistas.QryCarteraEdad(auth, DateTime.Now);
+            List<ResumenCartera> StrSql = _ctrl.GetCartera(Tercero, "0", transaccion_pago.IntIdTransaccion, (byte)transaccion_pago.IntTipoPago, 1);
+
+            return StrSql;
 		}
 
 		/// <summary>

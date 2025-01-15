@@ -13,6 +13,7 @@ using System.Net;
 using System.Net.Http;
 using System.Web.Http;
 using WebApi.Jwt.Filters;
+using static HGICtrlGeneral.HGIErp_Funciones.Cl_FuncionesBDErp;
 
 namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 {
@@ -161,12 +162,10 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                 TblTransacciones transaccion = _Transacciones.Consultar(codigo_transaccion);
                 Ctrl_ProcesosAdmin _ProcesosAdmin = new Ctrl_ProcesosAdmin(auth);
 
-                string cart = _ProcesosAdmin.ObtenerCarteraPago(transaccion, codigo_tercero);
-
-                var resultado = JsonConvert.DeserializeObject(cart);
+                List<ResumenCartera> cart = _ProcesosAdmin.ObtenerCarteraPago(auth, transaccion, codigo_tercero);
 
                 //Respuesta exitosa
-                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+                return Request.CreateResponse(HttpStatusCode.OK, cart);
             }
             catch (Exception e)
             {
@@ -451,9 +450,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
             TblTransacciones transaccion = _Transacciones.Consultar(documento.IntTipoRecibo);
             Ctrl_ProcesosAdmin _ProcesosAdmin = new Ctrl_ProcesosAdmin(auth);
 
-            string cart = _ProcesosAdmin.ObtenerCarteraPago(transaccion, documento.StrTercero);
-
-            var datos = JsonConvert.DeserializeObject(cart);
+            List<ResumenCartera> datos = _ProcesosAdmin.ObtenerCarteraPago(auth, transaccion, documento.StrTercero);
 
             double total_pago = 0;
             double total_banco = 0;

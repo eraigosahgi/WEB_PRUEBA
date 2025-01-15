@@ -185,6 +185,10 @@
       <Project>{4C1F6A31-DA22-4274-AAFB-D158ED00C22A}</Project>
       <Name>HGICtrlUtilidades</Name>
     </ProjectReference>
+    <ProjectReference Include="..\HGIDataMigraciones\HGIDataMigraciones.csproj">
+      <Project>{d08ac494-ece0-441e-a0ed-75f0a9d0f5b0}</Project>
+      <Name>HGIDataMigraciones</Name>
+    </ProjectReference>
     <ProjectReference Include="..\HGIData\HGIData.csproj">
       <Project>{deceb87a-7f0f-4a15-9df0-f1e4510cdd70}</Project>
       <Name>HGIData</Name>
