@@ -30,5 +30,6 @@ namespace HGIData.Modelo
         public Nullable<decimal> IntReorden { get; set; }
         public string StrMoneda { get; set; }
         public System.Guid IdSeguridad { get; set; }
+        public decimal IntOrdCompras { get; set; }
     }
 }

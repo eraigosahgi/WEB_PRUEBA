@@ -130,6 +130,8 @@ namespace HGIData.Modelo
         public string StrTipoIDSeguridadSocial { get; set; }
         public string StrIdentificacionSeguridadSocial { get; set; }
         public decimal IntAcumRentaExenta { get; set; }
+        public string StrMailCorporativo { get; set; }
+        public Nullable<System.DateTime> DatFechaExpedicionDoc { get; set; }
     
         public virtual TblCargos TblCargos { get; set; }
         public virtual TblCCosto TblCCosto { get; set; }

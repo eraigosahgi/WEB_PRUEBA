@@ -115,7 +115,7 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 							{
 								List<QrySaldoPedidos> SaldosPedido = context.QrySaldoPedidos.Where(t => t.intEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa && t.IntAno == autenticacion.App_Parametros.UsuarioAnyo && t.IntPeriodo == autenticacion.App_Parametros.UsuarioPeriodo && t.IntTransaccion.Equals(PTransaccion) && t.StrProducto.Equals(PProducto) && t.IntSaldoFinal > 0).ToList();
 
-								Saldo = Saldo -SaldosPedido.Sum(x => x.IntSaldoFinal).Value;
+								Saldo = Saldo - SaldosPedido.Sum(x => x.IntSaldoFinal).Value;
 								if (Cantidad < 0)
 								{
 								}
@@ -456,6 +456,757 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 			}
 			return IntPrecioPorcentaje;
 		}
+
+		//public bool CreaDetalleDocumentos(string PTransaccion, long PDocumento, string PProducto, string PStrUnidad, string PLote, string PTalla, string PColor, string PstrDocRefD, string PstrTercero1, decimal PintCantidad, double PintCantidadInv, double PintPrecio1, decimal PstrSerie, decimal PstrSerie1, decimal PstrSerie2, decimal PstrSerie3, decimal PintFactor, DateTime PDatFecha1, DateTime PDatFecha2, string PstrBodega, bool PDescuentoTercero, double PDescuentoU, double PPorDescuento, string PStrDependencia, string PVendedor, string PSucursal, string PCCosto, string PSubCCosto, byte PTipo, double PintValorCosto, string PDescripcion1, bool PActualizaPrecio0, byte PMensaje, ref string PmensajeRet, bool PPedido = false, bool PGratis = false, double PValorBaseImpuesto = 0, double IntValRteFuente = 0, string StrUbicacion = "0", bool ConvierteFE = false, double PintValorMoneda = 1, bool SoloRecalcula = false, string IdSeguridadDet = null, double ValorTotal = 0, double ValorImpuesto2 = 0, short IvaIncluidoDoc = 0)
+		//{
+		//	string Strsql;
+		//	double MIntIva;
+		//	double MIntImpuesto1A;
+		//	double MIntImpuesto2A;
+		//	double MintVrTotal;
+		//	// Dim mstrUnidad1 As String
+		//	decimal PintSaldo;
+		//	int ControlExistencias = 0;
+		//	double MintPorDescuento;
+		//	double MintValDescuento;
+		//	short DecimalesDetTr;
+		//	double PintVUSaldoF;
+		//	TblTransacciones TransaccionG;
+		//	string PstrTerceroDocumento = "";
+		//	double RestaValor;
+		//	decimal IntFactorW = 1;
+		//	decimal IntCantidadw;
+		//	int IntBaseAjuste = 10;
+		//	decimal IntVrSubTotal;
+		//	decimal VrIvaC;
+		//	decimal VrImpConsumo;
+		//	double VrImpPlastico;
+
+		//	int EmpresaActual = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
+		//	int IdAplicativo = autenticacion.App_Codigo;
+
+		//	TblEmpresas Empresa = context.TblEmpresas.Where(t => t.IntIdEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa).FirstOrDefault();
+
+		//	int AgnoActual = autenticacion.App_Parametros.UsuarioAnyo;
+		//	int PeriodoActual = autenticacion.App_Parametros.UsuarioPeriodo;
+		//	short PedidoXTalla = Empresa.IntPedidosXTalla;
+		//	short PedidoXColor = Empresa.IntPedidosXColor;
+		//	short PedidoXVinculado = Empresa.IntPedidosXVinculado;
+		//	short PedidoXBodega = Empresa.IntPedidosXBodega;
+		//	short PedidoXSerie = Empresa.IntPedidosXLote;
+		//	short SaldoXLote = Empresa.IntInventarioLote;
+		//	short SaldoXTalla = Empresa.IntInvTalla;
+		//	short SaldoXColor = Empresa.IntInvColor;
+		//	DateTime FechaNula = new DateTime(1900, 01, 01);
+		//	int IntKardexAutomatico = Empresa.IntKardexAut;
+
+		//	TblAnos Anyo = context.TblAnos.Where(t => t.IntIdAno == autenticacion.App_Parametros.UsuarioAnyo).FirstOrDefault();
+		//	decimal ValorUVT = Anyo.IntUvt;
+		//	// PintVUSaldoF = PintValorCosto
+
+		//	Cl_FuncionesBDErp ctrl_erp = new Cl_FuncionesBDErp(autenticacion);
+
+		//	// convierte el DataTable al objeto
+		//	TransaccionG = context.TblTransacciones.Where(t => t.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa && t.IntIdTransaccion.Equals(PTransaccion)).FirstOrDefault();
+
+		//	DecimalesDetTr = TransaccionG.IntDecimalesDet;
+
+		//	TblDocumentos DocumentoG = context.TblDocumentos.Where(t => t.IntEmpresa == EmpresaActual && t.IntTransaccion.Equals(PTransaccion) && t.IntDocumento == PDocumento).FirstOrDefault();
+		//	PstrTerceroDocumento = DocumentoG.StrTercero;
+
+		//	// 720813-optimizacion
+		//	TblProductos ProductoG = context.TblProductos.Where(t => t.StrIdProducto.Equals(PProducto)).FirstOrDefault();
+
+		//	try
+		//	{
+		//		if (ProductoG.IntVigente == 0)
+		//			return false;
+
+		//		if (TransaccionG.IntTipoTransaccion == 20 | TransaccionG.IntTipoTransaccion == 4)
+		//		{
+		//			ControlExistencias = TransaccionG.IntControlExistencias;
+		//			if (ProductoG.IntKardex == 0)
+		//				ControlExistencias = 0;
+		//		}
+		//		// se valida si es pedido
+		//		if (PPedido)
+		//		{
+		//			TblDetalleDocumentos DetalleG = context.TblDetalleDocumentos.Where(t => t.IntEmpresa == EmpresaActual && t.IntTransaccion.Equals(PTransaccion) && t.IntDocumento == PDocumento && t.StrProducto.Equals(PProducto)).FirstOrDefault();
+
+		//			// Se valida si ya se ingreso informacion con las condiciones dadas
+		//			if (DetalleG.IntCantidad != 0 & PLote == "0" & PedidoXTalla == 0 & PedidoXColor == 0 & PedidoXVinculado == 0)
+		//			{
+		//				// Se valida si es el mismo pedido para que reste la cantidad y descargar el restante
+		//				if (DetalleG.IntDocRefD.ToString().Equals(PstrDocRefD))
+		//				{
+		//					// se valida si maneja pedido por serie.
+		//					if (PedidoXSerie == 0)
+		//						PintCantidad = DetalleG.IntCantidad;
+		//				}
+		//			}
+		//		}
+
+		//		if (TransaccionG.IntManFactor == 1)
+		//			PintFactor = 1;
+
+
+		//		if (TransaccionG.IntNoCantidadFactor == 1)
+		//			IntFactorW = 1;
+		//		else
+		//			IntFactorW = PintFactor;
+
+		//		// [771439] - Si va hacer este calculo no puede ser de produccion porque en PstrSerie se lleva el codigo del producto principal
+		//		if (TransaccionG.IntCalculoFactor == 1 & TransaccionG.IntProductoProduccion == 0)
+		//		{
+		//			// Cambiar por TransaccionG.IntCantidadxFactor
+		//			if (TransaccionG.IntCantidadxFactor == 1)
+		//				PintFactor = PstrSerie * PstrSerie1 * PstrSerie2 * PstrSerie3;
+		//		}
+
+		//		// Se agrega para el calculo de la cantidad cuando se maneja CantidadxFactor
+		//		if (TransaccionG.IntCalculoFactor == 1 & TransaccionG.IntCantidadxFactor == 1 & TransaccionG.IntProductoProduccion == 0)
+		//		{
+		//			PstrSerie = PstrSerie == 0 ? 1 : PstrSerie;
+		//			PstrSerie1 = PstrSerie1 == 0 ? 1 : PstrSerie1;
+		//			PstrSerie2 = PstrSerie2 == 0 ? 1 : PstrSerie2;
+		//			PstrSerie3 = PstrSerie3 == 0 ? 1 : PstrSerie3;
+
+		//			PintCantidad = PstrSerie * PstrSerie1 * PstrSerie2 * PstrSerie3 * PintFactor;
+		//		}
+
+		//		if (TransaccionG.IntProductoProduccion == 1)
+		//		{
+		//			if (TransaccionG.IntNoCantidadFactor == 1)
+		//			{
+		//				// Valida si se encuentra en la pestaña de producción
+		//				// y si los valores de base y cantidad traen valores.
+		//				if (DocumentoG.IntBaseP > 0 & DocumentoG.IntCantidadP > 0)
+		//					PintFactor = (PintCantidad / DocumentoG.IntBaseP / DocumentoG.IntCantidadP) * 100;
+		//				else
+		//					PintFactor = 0;
+		//			}
+		//			else
+		//				PintCantidad = (PintFactor / 100) * DocumentoG.IntBaseP * DocumentoG.IntCantidadP;
+		//		}
+
+
+		//		//var SaldoInv = new List<object>();
+		//		List<object> SaldoInv = new List<object>();
+
+		//		if (ControlExistencias == 2 & ConvierteFE == false)
+		//		{
+		//			// Se agrega validacion si la empresa maneja el inventario por lote
+		//			// Si estan enviando lote es por que lo asignan al momento de descargar el pedido
+		//			if (SaldoXLote == 1 & PLote == "0" & PPedido == true & SaldoXTalla == 0 & SaldoXColor == 0)
+		//			{
+		//				SaldoInv = context.QrySaldosInvCant.Join(
+		//					context.TblLotes,
+		//					saldo => new { saldo.StrProducto, saldo.StrLote },
+		//					lote => new { lote.StrProducto, lote.StrLote },
+		//					(saldo, lote) => new { saldo, lote }
+		//				)
+		//				.Where(joined =>
+		//					joined.saldo.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa &&
+		//					joined.saldo.intano == this.autenticacion.App_Parametros.UsuarioAnyo &&
+		//					joined.saldo.intperiodo == this.autenticacion.App_Parametros.UsuarioPeriodo &&
+		//					joined.saldo.StrProducto.Equals(PProducto) &&
+		//					joined.saldo.intBodega.Equals(PstrBodega) &&
+		//					joined.saldo.IntCantidadFinal > 0
+		//				).ToList();
+
+		//				// Segun opcion ordena los lotes para descargar el proximo a vencer o el primero que se hizo
+		//				if (Empresa.IntFechaLote == 1)
+		//					SaldoInv.OrderBy(x => x.lote.DatVencimiento);
+		//				else
+		//					SaldoInv.OrderBy(x => x.lote.DatProduccion);
+
+		//				try
+		//				{
+		//					PintSaldo = SaldoInv.Sum(x => (x.saldo.IntCantidadFinal.HasValue) ? x.saldo.IntCantidadFinal.Value : 0);
+		//				}
+		//				catch (Exception exception)
+		//				{
+		//					PintSaldo = 0;
+		//				}
+		//			}
+		//			else
+		//				// PintSaldo = Cl_FuncionesBD.GetInventarioSaldo(PProducto, PLote, PTalla, PColor, PstrBodega, true)
+		//				PintSaldo = ctrl_erp.GetInventarioSaldo(PProducto, PLote, PTalla, PColor, PstrBodega, StrUbicacion, 1, 1, 1, true);
+
+		//			// No cambia la cantidad cuando se esta recalculando el detalle
+		//			if (SoloRecalcula == false)
+		//			{
+		//				if (PintSaldo >= 0)
+		//				{
+		//					if (PintCantidad > PintSaldo)
+		//						PintCantidad = PintSaldo;
+		//				}
+		//				else
+		//				{
+		//					PintCantidad = 0;
+		//					PmensajeRet = "Saldo Insuficiente";
+		//					return false;
+
+		//				}
+		//			}
+		//		}
+		//		// SE QUITA SEGUN CASO 430736
+		//		// If PintPrecio1 = 0 Then
+		//		// If PActualizaPrecio0 Then
+
+		//		// PintPrecio1 = Cl_FuncionesBD.GetProductoPrecio(PstrBodega, PstrTercero1, PProducto, 0, Date.Now)
+		//		// End If
+
+		//		// End If
+
+		//		// Si se lleno el datatable es por que maneja lotes y se va empezar a descontar
+		//		if (Lector != null & Lector.Rows.Count > 0 & PPedido == true)
+		//		{
+		//			double cantidad_lote;
+
+		//			// Se asigna la cantidad segun el orden de los lotes
+		//			if (PintCantidad >= Lector.Rows(0)("Cantidad"))
+		//				cantidad_lote = Lector.Rows(0)("Cantidad");
+		//			else
+		//				cantidad_lote = PintCantidad;
+		//			PintCantidad -= cantidad_lote;
+		//			PintCantidadInv = cantidad_lote;
+
+		//			if (TransaccionG.IntNoCantidadFactor == 1)
+		//				MintVrTotal = cantidad_lote * PintPrecio1;
+		//			else
+		//				MintVrTotal = cantidad_lote * PintPrecio1 * PintFactor;
+
+
+
+		//			if (TransaccionG.IntManImpuesto1 == 1)
+		//			{
+		//				MIntImpuesto1A = (MintVrTotal - MintValDescuento) * Cl_FuncionesBD.ProductoImpuesto1(PProducto, obj_variables_globales);
+		//				MIntImpuesto1A = MIntImpuesto1A + (cantidad_lote * Cl_FuncionesBD.GetProductoCampoDouble(PProducto, "intimpConsumo", obj_variables_globales)) * PintValorMoneda;
+		//			}
+		//			else
+		//				MIntImpuesto1A = 0;
+		//			MIntImpuesto1A = Math.Round(MIntImpuesto1A, DecimalesDetTr);
+
+		//			// se valida si la transaccion tiene o maneja impuesto saludable
+		//			if (TransaccionG.IntManImpuesto2 == 1)
+		//				MIntImpuesto2A = (MintVrTotal - MintValDescuento) * Cl_FuncionesBD.ProductoImpuesto2(PProducto, obj_variables_globales);
+		//			else
+		//				MIntImpuesto2A = 0;
+
+		//			MIntImpuesto2A = Math.Round(MIntImpuesto2A, DecimalesDetTr);
+
+		//			if (SoloRecalcula == false)
+		//				IvaIncluidoDoc = TransaccionG.IntIvaIncluido;
+
+		//			Cl_FuncionesDoc.CalculaValorTotalDetalle(IvaIncluidoDoc, TransaccionG, PstrTercero1, PProducto, 0, MIntImpuesto1A, RestaValor, TransaccionG.IntFactorFactor, cantidad_lote, cantidad_lote, PintPrecio1, MintVrTotal, IntFactorW, PintFactor, PStrUnidad, TransaccionG.IntValidaCantidadFactor, TransaccionG.IntDecimalesDet, IntCantidadw, obj_variables_globales);
+
+		//			if (PDescuentoTercero)
+		//			{
+		//				MintPorDescuento = Cl_FuncionesBD.GetTerceroCampoDouble(PstrTercero1, "IntDescuento", obj_variables_globales);
+
+		//				MintValDescuento = MintVrTotal * MintPorDescuento;
+		//			}
+		//			else
+		//			{
+		//				if (PDescuentoU > 0)
+		//				{
+		//					MintValDescuento = PDescuentoU * cantidad_lote;
+		//					if (MintVrTotal == 0)
+		//						MintPorDescuento = 0;
+		//					else
+		//						MintPorDescuento = MintValDescuento / (MintVrTotal);
+		//				}
+		//				else
+		//					MintPorDescuento = PPorDescuento;
+
+		//				// MintValDescuento1 = (PintCantidad * PintPrecio1 * GintFactor) * MintPorDescuento
+		//				MintValDescuento = Math.Round(MintVrTotal * MintPorDescuento, DecimalesDetTr);
+		//			}
+
+		//			if (Cl_FuncionesBD.GetTransaccionIva(PTransaccion, PstrTercero1, obj_variables_globales) == 1)
+		//			{
+		//				if (TransaccionG.IntIvaIncluido == 1)
+		//					MIntIva = (MintVrTotal - MintValDescuento) * Cl_FuncionesBD.ProductoIva(PProducto, PstrTercero1, obj_variables_globales);
+		//				else
+		//					MIntIva = (MintVrTotal - MintValDescuento) * Cl_FuncionesBD.ProductoIva(PProducto, PstrTercero1, obj_variables_globales);
+		//			}
+		//			else
+		//				MIntIva = 0;
+		//			MIntIva = Math.Round(MIntIva, DecimalesDetTr);
+
+
+
+		//			// mstrUnidad1 = Cl_FuncionesBD.GetProductoCampoString(PProducto, "strUnidad")
+		//			// MintVrTotal = Round((PintCantidad * PintPrecio * GintFactor), GintDecimalesAdm)
+
+		//			MintVrTotal = Math.Round(MintVrTotal, DecimalesDetTr);
+
+		//			PValorBaseImpuesto = decimal.Round(MintVrTotal, DecimalesDetTr, MidpointRounding.AwayFromZero) - decimal.Round(MintValDescuento, DecimalesDetTr, MidpointRounding.AwayFromZero) + 0.00M;
+		//			// Proceso para el producto que es gratis y no debe sumar a los totales
+		//			if (TransaccionG.IntGratis > 0 & PGratis)
+		//				MintVrTotal = decimal.Round(0, DecimalesDetTr, MidpointRounding.AwayFromZero) + 0.00M;
+
+		//			// Se agrega para que calcule el Impuesto al plastico desde el detalle.
+		//			if (TransaccionG.IntImpPlastico & ProductoG.IntImpPlastico)
+		//				VrImpPlastico = cantidad_lote * ProductoG.IntPeso * 0.00005 * ValorUVT;
+		//			else
+		//				VrImpPlastico = 0;
+
+		//			Cl_Versiones.EstablecerConfiguracionRegional();
+
+		//			PintVUSaldoF = PintPrecio1;
+
+		//			// Se agrega condición para que no inserte el detalle cuando se este recalculando el detalle por cambio de fila o columna
+		//			if (SoloRecalcula == false)
+		//			{
+		//				Strsql = "SELECT " + EmpresaActual + Constants.vbCrLf;
+		//				Strsql += ",'" + PTransaccion + "'" + Constants.vbCrLf;
+		//				Strsql += "," + PDocumento + Constants.vbCrLf;
+		//				Strsql += ",'" + PProducto + "' " + Constants.vbCrLf;
+		//				Strsql += ",'" + Lector.Rows(0)("lote") + "' " + Constants.vbCrLf;
+		//				Strsql += ",'" + PTalla + "' " + Constants.vbCrLf;
+		//				Strsql += ",'" + PColor + "' " + Constants.vbCrLf;
+		//				Strsql += ",'" + PstrBodega + "' " + Constants.vbCrLf;
+		//				Strsql += ",'" + PstrSerie + "'" + Constants.vbCrLf;
+		//				Strsql += ",'" + PstrSerie1 + "'" + Constants.vbCrLf;
+		//				Strsql += ",'" + PstrSerie2 + "'" + Constants.vbCrLf;
+		//				Strsql += ",'" + PstrSerie3 + "'" + Constants.vbCrLf;
+		//				Strsql += "," + cantidad_lote + Constants.vbCrLf;
+		//				Strsql += "," + PintCantidadInv + Constants.vbCrLf;
+		//				Strsql += ",'" + PStrUnidad + "'" + Constants.vbCrLf;
+		//				Strsql += "," + PintFactor + Constants.vbCrLf;
+		//				Strsql += "," + PintPrecio1 + Constants.vbCrLf;
+		//				Strsql += "," + MintVrTotal + Constants.vbCrLf;
+		//				Strsql += "," + MintPorDescuento + Constants.vbCrLf;
+		//				Strsql += "," + MintValDescuento + Constants.vbCrLf;
+		//				Strsql += "," + MIntIva + Constants.vbCrLf;
+		//				Strsql += "," + MIntImpuesto1A + Constants.vbCrLf;
+		//				Strsql += "," + MIntImpuesto2A + Constants.vbCrLf;
+		//				Strsql += "," + PintValorCosto + Constants.vbCrLf;
+		//				Strsql += "," + PintPrecio1 + Constants.vbCrLf;
+		//				Strsql += ",'" + PstrDocRefD + "' " + Constants.vbCrLf;
+		//				Strsql += "," + 0 + Constants.vbCrLf;
+		//				Strsql += "," + 0 + Constants.vbCrLf;
+		//				Strsql += "," + 0 + Constants.vbCrLf;
+		//				Strsql += "," + 0 + Constants.vbCrLf;
+		//				Strsql += "," + 0 + Constants.vbCrLf;
+		//				Strsql += "," + PintVUSaldoF + Constants.vbCrLf;
+		//				if (PDatFecha1 == FechaNula)
+		//					Strsql += ",Null" + Constants.vbCrLf;
+		//				else
+		//					Strsql += ",'" + PDatFecha1 + "'" + Constants.vbCrLf;
+		//				if (PDatFecha2 == FechaNula)
+		//					Strsql += ",Null" + Constants.vbCrLf;
+		//				else
+		//					Strsql += ",'" + PDatFecha2 + "'" + Constants.vbCrLf;
+
+		//				// Strsql += ",'" & PDatFecha1 & "'" & vbCrLf
+		//				// Strsql += ",'" & PDatFecha2 & "'" & vbCrLf
+		//				Strsql += ",'" + PSucursal + "'" + Constants.vbCrLf;
+		//				Strsql += ",'" + PCCosto + "'" + Constants.vbCrLf;
+		//				Strsql += ",'" + PSubCCosto + "'" + Constants.vbCrLf;
+		//				Strsql += ",'" + PDescripcion1 + "'" + Constants.vbCrLf;
+		//				Strsql += ",'" + PstrTercero1 + "'" + Constants.vbCrLf;
+		//				Strsql += ",'" + PStrDependencia + "'" + Constants.vbCrLf;
+		//				Strsql += ",'" + PVendedor + "'" + Constants.vbCrLf;
+		//				Strsql += "," + PTipo + Constants.vbCrLf;
+		//				Strsql += ",'" + PGratis + "'" + Constants.vbCrLf;
+		//				Strsql += ",'" + PValorBaseImpuesto + "'" + Constants.vbCrLf;
+		//				Strsql += ",'" + Lector.Rows(0)("Ubicacion") + "' " + Constants.vbCrLf;
+		//				Strsql += ",'" + VrImpPlastico + "'" + Constants.vbCrLf;
+
+		//				bool respuesta;
+
+		//				if ((IdAplicativo >= 23 & IdAplicativo < 30) & (IdSeguridadDet != "" | IdSeguridadDet != null))
+		//				{
+		//					Strsql += ",'" + IdSeguridadDet + "'" + Constants.vbCrLf;
+		//					respuesta = Cl_FuncionesBD.TblDetalleDocumentosInsertar(Strsql, PMensaje, PmensajeRet, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, obj_variables_globales, IdSeguridadDet);
+		//				}
+		//				else
+		//					respuesta = Cl_FuncionesBD.TblDetalleDocumentosInsertar(Strsql, PMensaje, PmensajeRet, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, obj_variables_globales);
+
+		//				// Se valida si con lo que se ingreso ya termina segun lo pedido
+		//				if (PintCantidad != 0 & respuesta == true)
+		//					return true;
+		//				else
+		//					return false;
+		//			}
+		//		}
+		//		else
+		//		{
+		//			if (TransaccionG.IntNoCantidadFactor == 1)
+		//				MintVrTotal = PintCantidad * PintPrecio1;
+		//			else
+		//				MintVrTotal = PintCantidad * PintPrecio1 * PintFactor;
+
+		//			if (Cl_FuncionesDoc.ValidaDescuentoMaximo(TransaccionG.IntValidaPorDescuento, PPorDescuento, PstrTercero1, ProductoG.StrIdProducto, PLote, TransaccionG.IntIdTransaccion, obj_variables_globales) == false)
+		//			{
+		//				// ojo Prueba
+		//				// ValidaCampos(PDgrDetalle, PTransaccion, GStrTercero, GStrBodega, GDatFecha, "PDes", 0, "", IntPorDescuento, True, False, True, MBytManejaEnsamble, GBolIvaIncluido, GbytValidaDescuento, GBytMensajeMaximo, GBytMensajeMinimo, GintCapturaTotal, GIntPorDescuento, GintDescuentoCompuesto, MintTipoTransaccion, MintControlExistencias, IntValorUnitarioTr, MbytIncrementaSerie, MintValidaCantidad, MintValidaCosto, GintValidaPrecio, GBytListaPreciosMinimo, AsignaFactor, PBytControlFechaLote, PBytAsumeCantidadUno)
+		//				StrMensajeDescuento = "El descuento para el producto: " + ProductoG.StrIdProducto + " supero el Descuento Máximo permitido.";
+		//				PPorDescuento = Cl_FuncionesDoc.DescuentoMaximo(PstrTercero1, ProductoG.StrIdProducto, obj_variables_globales);
+		//			}
+		//			else
+		//				StrMensajeDescuento = "";
+
+		//			if (TransaccionG.IntCapturaTotal == 1)
+		//			{
+		//				try
+		//				{
+		//					if (SoloRecalcula)
+		//						MintVrTotal = ValorTotal;
+
+		//					if (PintCantidad != 0)
+		//						PintPrecio1 = MintVrTotal / PintCantidad;
+		//					else
+		//						PintPrecio1 = 0;
+		//				}
+
+
+		//				catch (Exception ex)
+		//				{
+		//					PintPrecio1 = 0;
+		//				}
+		//			}
+		//			else if (TransaccionG.IntNoCantidadFactor == 1)
+		//			{
+		//				IntFactorW = 1;
+		//				try
+		//				{
+		//					IntCantidadw = PstrSerie * PstrSerie1 * PstrSerie2 * PstrSerie3;
+		//				}
+		//				catch (Exception ex)
+		//				{
+		//					IntCantidadw = IntFactorW;
+		//				}
+		//			}
+		//			else
+		//			{
+		//				IntFactorW = PintFactor;
+		//				// Para que el total del documento sea por la cantidad del documento cuando se tiene marcado IntCantidadxfactor
+		//				if (PintFactor != 0)
+		//					IntCantidadw = PintCantidad / PintFactor;
+		//			}
+
+		//			// Se agrega para calculo correcto del Impuesto 1 y 2 en el detalle del documento
+		//			// se valida que el documento no sea una compra electronica para que recalcule
+		//			if (TransaccionG.IntTipoDocumentoElectronico != 6)
+		//			{
+		//				if (TransaccionG.IntManImpuesto1 == 1 & ProductoG.IntAIU != 5)
+		//				{
+		//					try
+		//					{
+		//						VrImpConsumo = ProductoG.IntImpConsumo * PintCantidad;
+		//					}
+		//					catch (Exception ex)
+		//					{
+		//						VrImpConsumo = Cl_FuncionesBD.GetProductoCampoDouble(PProducto, "IntImpConsumo", obj_variables_globales) * PintCantidad;
+		//					}
+		//				}
+		//				else
+		//					VrImpConsumo = 0;
+
+		//				if (TransaccionG.IntManImpuesto2 == 1 & ProductoG.IntAIU == 5)
+		//				{
+		//					try
+		//					{
+		//						VrImpConsumo = ProductoG.IntImpConsumo * PintCantidad;
+		//					}
+		//					catch (Exception ex)
+		//					{
+		//						VrImpConsumo = Cl_FuncionesBD.GetProductoCampoDouble(PProducto, "IntImpConsumo", obj_variables_globales) * PintCantidad;
+		//					}
+		//				}
+		//				MIntImpuesto1A = VrImpConsumo;
+
+		//				if (SoloRecalcula == false)
+		//					IvaIncluidoDoc = TransaccionG.IntIvaIncluido;
+
+		//				CalculaValorTotalDetalle(IvaIncluidoDoc, TransaccionG, PstrTerceroDocumento, PProducto, 0, MIntImpuesto1A, RestaValor, TransaccionG.IntFactorFactor, PintCantidadInv, PintCantidad, PintPrecio1, MintVrTotal, IntFactorW, PintFactor, PStrUnidad, TransaccionG.IntValidaCantidadFactor, TransaccionG.IntDecimalesDet, IntCantidadw, obj_variables_globales);
+
+		//				if (PDescuentoTercero)
+		//					MintPorDescuento = Cl_FuncionesBD.GetTerceroCampoDouble(PstrTercero1, "IntDescuento", obj_variables_globales);
+		//				else
+		//					MintPorDescuento = PPorDescuento;
+		//				if (PintCantidad != 0)
+		//					MintValDescuento = GetVrDescuento((MintVrTotal / PintCantidad), PintCantidad, PstrTercero1, DocumentoG.IntVinculado, PProducto, PTransaccion, DocumentoG.IntPorDescuento, MintPorDescuento, obj_variables_globales);
+		//				else
+		//					MintValDescuento = 0;
+
+		//				// Se calcula el descuento
+		//				// [771399] Cuando se esta insertando un registro y este trae un valor de descuento, se asigna ese valor y no se calcula.
+		//				if (SoloRecalcula == false & PDescuentoU > 0)
+		//				{
+		//					MintValDescuento = PDescuentoU;
+		//					if (PPorDescuento == 0)
+		//						MintPorDescuento = MintValDescuento / (MintVrTotal);
+		//				}
+		//				else
+		//					MintValDescuento = MintVrTotal * MintPorDescuento;
+
+		//				MintValDescuento = Math.Round(MintValDescuento, DecimalesDetTr);
+
+		//				MIntImpuesto2A = Math.Round(MIntImpuesto2A, DecimalesDetTr);
+
+		//				if (Cl_FuncionesBD.GetTransaccionIva(PTransaccion, PstrTerceroDocumento, obj_variables_globales) == 1)
+		//					MIntIva = calcularValorIva(TransaccionG, PstrTercero1, ProductoG.StrIdProducto, (MintVrTotal - MintValDescuento), obj_variables_globales);
+		//				else
+		//					MIntIva = 0;
+		//				MIntIva = Math.Round(MIntIva, DecimalesDetTr);
+		//			}
+
+
+		//			// If TransaccionG.IntManImpuesto1 = 1 Then
+		//			// MIntImpuesto1A = (MintVrTotal - MintValDescuento) * Cl_FuncionesBD.ProductoImpuesto1(PProducto)
+		//			// MIntImpuesto1A = MIntImpuesto1A + (PintCantidad * Cl_FuncionesBD.GetProductoCampoDouble(PProducto, "intimpConsumo"))
+		//			// Else
+		//			// MIntImpuesto1A = 0
+		//			// End If
+		//			// MIntImpuesto1A = Math.Round(MIntImpuesto1A, DecimalesDetTr)
+
+		//			// mstrUnidad1 = Cl_FuncionesBD.GetProductoCampoString(PProducto, "strUnidad")
+		//			// MintVrTotal = Round((PintCantidad * PintPrecio * GintFactor), GintDecimalesAdm)
+
+
+		//			MintVrTotal = Math.Round(MintVrTotal, DecimalesDetTr);
+
+		//			PValorBaseImpuesto = decimal.Round(MintVrTotal, DecimalesDetTr, MidpointRounding.AwayFromZero) - decimal.Round(MintValDescuento, DecimalesDetTr, MidpointRounding.AwayFromZero) + 0.00M;
+
+		//			PintVUSaldoF = PintPrecio1;
+
+		//			// [732524] - Si es un producto gratis no debe calcular retencion.
+		//			if (PGratis == false)
+		//				IntValRteFuente = Cl_FuncionesBD.RetencionProducto(PProducto, PstrTercero1, obj_variables_globales) * (MintVrTotal - MintValDescuento);
+
+		//			// Se agrega para calculo del costo desde el detalle
+		//			if (IntKardexAutomatico == 1)
+		//			{
+		//				// se valida el tipo costeo de la transaccion
+		//				switch (TransaccionG.IntTipoCosteo)
+		//				{
+		//					case 3:
+		//						{
+		//							if (PGratis)
+		//								PintValorCosto = 0;
+		//							else if (PintValorCosto == 0)
+		//								PintValorCosto = Cl_FuncionesBD.GetInventarioCosto(PProducto, PLote, PstrBodega, PTransaccion, false, obj_variables_globales) * PintCantidad;
+		//							break;
+		//						}
+
+		//					case 4:
+		//						{
+		//							try
+		//							{
+		//								PintValorCosto = Cl_FuncionesBD.GetProductoCostoDocumento(DocumentoG.IntTranAux, DocumentoG.IntDocRef, PProducto, obj_variables_globales) * PintCantidad;
+		//							}
+		//							catch (Exception ex)
+		//							{
+		//							}
+
+		//							break;
+		//						}
+
+		//					default:
+		//						{
+		//							PintValorCosto = Cl_FuncionesBD.GetInventarioCosto(PProducto, PLote, PstrBodega, PTransaccion, false, obj_variables_globales) * PintCantidad;
+		//							break;
+		//						}
+		//				}
+
+		//				PintValorCosto = decimal.Round(PintValorCosto, TransaccionG.IntDecimalesDet, MidpointRounding.AwayFromZero);
+		//			}
+
+		//			// Se agrega para calculo correcto del Impuesto 1 y 2 en el detalle del documento
+		//			// se valida que el documento no sea una compra electronica para que no redondee valores
+		//			if (TransaccionG.IntTipoDocumentoElectronico != 6)
+		//			{
+
+		//				// Se agrega para que calcule el Impuesto al plastico desde el detalle.
+		//				if (TransaccionG.IntImpPlastico & ProductoG.IntImpPlastico)
+		//					VrImpPlastico = PintCantidad * ProductoG.IntPeso * 0.00005 * ValorUVT;
+		//				else
+		//					VrImpPlastico = 0;
+
+		//				if (TransaccionG.IntManImpuesto1 == 1 & ProductoG.IntAIU != 5)
+		//				{
+		//					if (VrImpConsumo == 0)
+		//						MIntImpuesto1A = Cl_FuncionesBD.ProductoImpuesto1(PProducto, obj_variables_globales) * (MintVrTotal - MintValDescuento);
+		//					else
+		//						MIntImpuesto1A = VrImpConsumo;
+		//					VrImpConsumo = 0;
+		//				}
+		//				else if (ProductoG.IntAIU != 5 | MIntImpuesto1A > 0)
+		//					MIntImpuesto1A = 0;
+
+		//				MIntImpuesto1A = Math.Round(MIntImpuesto1A, DecimalesDetTr);
+
+		//				MIntImpuesto2A = ValorImpuesto2;
+		//				if (TransaccionG.IntManImpuesto2 == 1 & ProductoG.IntAIU != 5 & (TransaccionG.IntCxP == 0 | Cl_FuncionesBD.GetTerceroCampoByte(DocumentoG.StrTercero, "IntImpuestoSaludable", obj_variables_globales)))
+		//				{
+		//					if (VrImpConsumo == 0)
+		//						MIntImpuesto2A = Cl_FuncionesBD.ProductoImpuesto2(PProducto, obj_variables_globales) * (MintVrTotal - MintValDescuento);
+		//					else
+		//						MIntImpuesto2A = VrImpConsumo;
+		//				}
+		//				else if (ProductoG.IntAIU == 5 & (TransaccionG.IntCxP == 0 | Cl_FuncionesBD.GetTerceroCampoByte(DocumentoG.StrTercero, "IntImpuestoSaludable", obj_variables_globales)))
+		//					MIntImpuesto2A = VrImpConsumo;
+
+		//				MIntImpuesto2A = Math.Round(MIntImpuesto2A, DecimalesDetTr);
+
+		//				if (TransaccionG.IntAjuste == 1 & MIntIva > 0)
+		//				{
+		//					if (TransaccionG.IntTipoDocumentoElectronico == 0)
+		//					{
+		//						IntBaseAjuste = 10;
+		//						IntVrSubTotal = MintVrTotal - MintValDescuento + MIntIva;
+		//						VrIvaC = IntVrSubTotal % IntBaseAjuste;
+		//						if (IntVrSubTotal / (double)IntBaseAjuste != Conversion.Int(IntVrSubTotal / (double)IntBaseAjuste))
+		//							MIntIva = (decimal.Round(IntVrSubTotal / (double)IntBaseAjuste, TransaccionG.IntDecimalesDet, MidpointRounding.AwayFromZero) * IntBaseAjuste) - (MintVrTotal - MintValDescuento);
+		//					}
+		//				}
+
+		//				if (PValorBaseImpuesto == 0 | TransaccionG.IntBaseImptoDet == 0)
+		//					PValorBaseImpuesto = decimal.Round(MintVrTotal, TransaccionG.IntDecimalesDet, MidpointRounding.AwayFromZero) - decimal.Round(MintValDescuento, TransaccionG.IntDecimalesDet, MidpointRounding.AwayFromZero) + 0.00M;
+
+		//				// Proceso para el producto que es gratis y no debe sumar a los totales
+		//				if (TransaccionG.IntGratis > 0 & PGratis)
+		//					MintVrTotal = decimal.Round(0, DecimalesDetTr, MidpointRounding.AwayFromZero) + 0.00M;
+
+		//				MintValDescuento = decimal.Round(MintValDescuento, TransaccionG.IntDecimalesDet, MidpointRounding.AwayFromZero);
+		//				MIntIva = decimal.Round(MIntIva, TransaccionG.IntDecimalesDet, MidpointRounding.AwayFromZero);
+		//				MIntImpuesto1A = decimal.Round(MIntImpuesto1A, TransaccionG.IntDecimalesDet, MidpointRounding.AwayFromZero);
+		//				MIntImpuesto2A = decimal.Round(MIntImpuesto2A, TransaccionG.IntDecimalesDet, MidpointRounding.AwayFromZero);
+		//				MintVrTotal = decimal.Round(MintVrTotal, TransaccionG.IntDecimalesDet, MidpointRounding.AwayFromZero);
+		//			}
+
+		//			if (TransaccionG.IntTipoDocumentoElectronico == 6)
+		//			{
+		//				MintPorDescuento = PPorDescuento;
+		//				MintValDescuento = PDescuentoU;
+		//			}
+
+		//			// Se agrega condición para que no inserte el detalle cuando se este recalculando el detalle por cambio de fila o columna
+		//			if (SoloRecalcula == false)
+		//			{
+		//				Strsql = "SELECT " + EmpresaActual + Constants.vbCrLf;
+		//				Strsql += ",'" + PTransaccion + "'" + Constants.vbCrLf;
+		//				Strsql += "," + PDocumento + Constants.vbCrLf;
+		//				Strsql += ",'" + PProducto + "' " + Constants.vbCrLf;
+		//				Strsql += ",'" + PLote + "' " + Constants.vbCrLf;
+		//				Strsql += ",'" + PTalla + "' " + Constants.vbCrLf;
+		//				Strsql += ",'" + PColor + "' " + Constants.vbCrLf;
+		//				Strsql += ",'" + PstrBodega + "' " + Constants.vbCrLf;
+		//				Strsql += ",'" + PstrSerie + "'" + Constants.vbCrLf;
+		//				Strsql += ",'" + PstrSerie1 + "'" + Constants.vbCrLf;
+		//				Strsql += ",'" + PstrSerie2 + "'" + Constants.vbCrLf;
+		//				Strsql += ",'" + PstrSerie3 + "'" + Constants.vbCrLf;
+		//				Strsql += "," + PintCantidad + Constants.vbCrLf;
+		//				Strsql += "," + PintCantidadInv + Constants.vbCrLf;
+		//				Strsql += ",'" + PStrUnidad + "'" + Constants.vbCrLf;
+		//				Strsql += "," + PintFactor + Constants.vbCrLf;
+		//				Strsql += "," + PintPrecio1 + Constants.vbCrLf;
+		//				Strsql += "," + MintVrTotal + Constants.vbCrLf;
+		//				Strsql += "," + MintPorDescuento + Constants.vbCrLf;
+		//				Strsql += "," + MintValDescuento + Constants.vbCrLf;
+		//				Strsql += "," + MIntIva + Constants.vbCrLf;
+		//				Strsql += "," + MIntImpuesto1A + Constants.vbCrLf;
+		//				Strsql += "," + MIntImpuesto2A + Constants.vbCrLf;
+		//				Strsql += "," + PintValorCosto + Constants.vbCrLf;
+		//				Strsql += "," + PintPrecio1 + Constants.vbCrLf;
+		//				Strsql += ",'" + PstrDocRefD + "' " + Constants.vbCrLf;
+		//				Strsql += "," + 0 + Constants.vbCrLf;
+		//				Strsql += "," + IntValRteFuente + Constants.vbCrLf;
+		//				Strsql += "," + 0 + Constants.vbCrLf;
+		//				Strsql += "," + 0 + Constants.vbCrLf;
+		//				Strsql += "," + 0 + Constants.vbCrLf;
+		//				Strsql += "," + PintVUSaldoF + Constants.vbCrLf;
+		//				if (PDatFecha1 == FechaNula)
+		//					Strsql += ",Null" + Constants.vbCrLf;
+		//				else
+		//					Strsql += ",'" + PDatFecha1.ToString(Fecha.formato_fecha_hginet) + "'" + Constants.vbCrLf;
+		//				if (PDatFecha2 == FechaNula)
+		//					Strsql += ",Null" + Constants.vbCrLf;
+		//				else
+		//					Strsql += ",'" + PDatFecha2.ToString(Fecha.formato_fecha_hginet) + "'" + Constants.vbCrLf;
+
+		//				// Strsql += ",'" & PDatFecha1 & "'" & vbCrLf
+		//				// Strsql += ",'" & PDatFecha2 & "'" & vbCrLf
+		//				Strsql += ",'" + PSucursal + "'" + Constants.vbCrLf;
+		//				Strsql += ",'" + PCCosto + "'" + Constants.vbCrLf;
+		//				Strsql += ",'" + PSubCCosto + "'" + Constants.vbCrLf;
+		//				Strsql += ",'" + PDescripcion1 + "'" + Constants.vbCrLf;
+		//				Strsql += ",'" + PstrTercero1 + "'" + Constants.vbCrLf;
+		//				Strsql += ",'" + PStrDependencia + "'" + Constants.vbCrLf;
+		//				Strsql += ",'" + PVendedor + "'" + Constants.vbCrLf;
+		//				Strsql += "," + PTipo + Constants.vbCrLf;
+		//				Strsql += ",'" + PGratis + "'" + Constants.vbCrLf;
+		//				Strsql += "," + PValorBaseImpuesto + Constants.vbCrLf;
+		//				Strsql += ",'" + StrUbicacion + "'" + Constants.vbCrLf;
+		//				Strsql += ",'" + VrImpPlastico + "'" + Constants.vbCrLf;
+		//				// si es pedido retorna siempre falso para el manejo de insercion  de lotes
+		//				if (PPedido)
+		//				{
+		//					if ((IdAplicativo >= 23 & IdAplicativo < 30) & (IdSeguridadDet != "" | IdSeguridadDet != null))
+		//					{
+		//						Strsql += ",'" + IdSeguridadDet + "'" + Constants.vbCrLf;
+		//						Cl_FuncionesBD.TblDetalleDocumentosInsertar(Strsql, PMensaje, PmensajeRet, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, obj_variables_globales, IdSeguridadDet);
+		//					}
+		//					else
+		//						Cl_FuncionesBD.TblDetalleDocumentosInsertar(Strsql, PMensaje, PmensajeRet, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, obj_variables_globales);
+		//					return false;
+		//				}
+		//				else if ((IdAplicativo >= 23 & IdAplicativo < 30) & (IdSeguridadDet != "" | IdSeguridadDet != null))
+		//				{
+		//					Strsql += ",'" + IdSeguridadDet + "'" + Constants.vbCrLf;
+		//					Cl_FuncionesBD.TblDetalleDocumentosInsertar(Strsql, PMensaje, PmensajeRet, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, obj_variables_globales, IdSeguridadDet);
+		//				}
+		//				else
+		//					return Cl_FuncionesBD.TblDetalleDocumentosInsertar(Strsql, PMensaje, PmensajeRet, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, obj_variables_globales);
+		//			}
+		//		}
+
+		//		// Se agrega para actualizar los valores en la grid 
+		//		if (!IsNothing(PDgrDetalle))
+		//		{
+		//			{
+		//				var withBlock = PDgrDetalle.GridView1;
+
+		//				// se valida que el documento no sea una compra electronica para que recalcule
+		//				if (TransaccionG.IntTipoDocumentoElectronico != 6)
+		//				{
+		//					withBlock.SetRowCellValue(withBlock.FocusedRowHandle, "Cantidad", PintCantidad);
+		//					withBlock.SetRowCellValue(withBlock.FocusedRowHandle, "CantidadInv", PintCantidadInv);
+		//					withBlock.SetRowCellValue(withBlock.FocusedRowHandle, "VrUnitario", PintPrecio1);
+		//					withBlock.SetRowCellValue(withBlock.FocusedRowHandle, "Valor", MintVrTotal);
+		//					withBlock.SetRowCellValue(withBlock.FocusedRowHandle, "VrIva", MIntIva);
+		//					withBlock.SetRowCellValue(withBlock.FocusedRowHandle, "VrImpuesto1", MIntImpuesto1A);
+		//					withBlock.SetRowCellValue(withBlock.FocusedRowHandle, "VrImpuesto2", MIntImpuesto2A);
+		//					withBlock.SetRowCellValue(withBlock.FocusedRowHandle, "ImptoPlastico", VrImpPlastico);
+		//				}
+		//				withBlock.SetRowCellValue(withBlock.FocusedRowHandle, "Factor", PintFactor);
+		//				withBlock.SetRowCellValue(withBlock.FocusedRowHandle, "VrCosto", PintValorCosto);
+		//				// PDgrDetalle.SetVrDefectoGrid("VrCosto", IntVrCosto, False, True)
+		//				IntValRteFuente = decimal.Round(IntValRteFuente, TransaccionG.IntDecimalesDet, MidpointRounding.AwayFromZero);
+		//				withBlock.SetRowCellValue(withBlock.FocusedRowHandle, "PDes", MintPorDescuento);
+		//				withBlock.SetRowCellValue(withBlock.FocusedRowHandle, "VrDes", MintValDescuento);
+		//				withBlock.SetRowCellValue(withBlock.FocusedRowHandle, "ReteFte", IntValRteFuente);
+		//				withBlock.SetRowCellValue(withBlock.FocusedRowHandle, "VrBaseImpto", PValorBaseImpuesto);
+		//				withBlock.SetRowCellValue(withBlock.FocusedRowHandle, "BienCubierto", PGratis);
+		//				withBlock.SetRowCellValue(withBlock.FocusedRowHandle, "Total", (MintVrTotal + MIntIva + MIntImpuesto1A + MIntImpuesto2A) - MintValDescuento);
+		//			}
+		//		}
+		//	}
+		//	catch (Exception ex)
+		//	{
+		//		// Cl_Funciones.DesplegarError(ex)
+		//		// Return False
+		//		throw new ApplicationException(ex.Message, ex.InnerException);
+		//	}
+
+		//	return true;
+		//}
+
 
 	}
 }

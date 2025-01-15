@@ -1,4 +1,5 @@
-﻿using System;
+﻿using HGICtrlUtilidades;
+using System;
 using System.Collections.Generic;
 using System.Data.Entity;
 using System.Data.Entity.Core.EntityClient;
@@ -103,46 +104,54 @@ namespace HGIData.Modelo
 		/// <returns>datos de conexión con la base de datos</returns>
 		private static string GetConnectionSql(string servidor, string basedatos, string usuario = "", string clave = "")
 		{
-			// valida los datos de servidor y base de datos
-			if (string.IsNullOrWhiteSpace(servidor) || string.IsNullOrWhiteSpace(basedatos))
-				throw new ApplicationException("Error al obtener los datos de conexión con la base de datos.");
+			try
+			{
+				// valida los datos de servidor y base de datos
+				if (string.IsNullOrWhiteSpace(servidor) || string.IsNullOrWhiteSpace(basedatos))
+					throw new ApplicationException("Error al obtener los datos de conexión con la base de datos.");
 
-			// datos adicionales de la conexión
-			string metadataModel = "/Modelo.ModeloDatosBD.csdl|res://*/Modelo.ModeloDatosBD.ssdl|res://*/Modelo.ModeloDatosBD.msl";
+				// datos adicionales de la conexión
+				string metadataModel = "/Modelo.ModeloDatosBD.csdl|res://*/Modelo.ModeloDatosBD.ssdl|res://*/Modelo.ModeloDatosBD.msl";
 
-			// construye los datos básicos de conexión a SQL Server
-			string conexion = string.Format("server={0};database={1};", servidor, basedatos);
+				// construye los datos básicos de conexión a SQL Server
+				string conexion = string.Format("server={0};database={1};", servidor, basedatos);
 
-			// valida si se ingresaron datos de autenticación
-			if (!string.IsNullOrWhiteSpace(usuario) && !string.IsNullOrWhiteSpace(clave))
-				conexion = string.Format("{0}uid={1};pwd={2};", conexion, usuario, clave);
+				// valida si se ingresaron datos de autenticación
+				if (!string.IsNullOrWhiteSpace(usuario) && !string.IsNullOrWhiteSpace(clave))
+					conexion = string.Format("{0}uid={1};pwd={2};", conexion, usuario, clave);
 
-			// construye el texto de conexión de SQL Server
-			var sqlBuilder = new SqlConnectionStringBuilder(conexion);
-			sqlBuilder.ConnectTimeout = conex_time_out;
-			sqlBuilder.MultipleActiveResultSets = true;
-			//sqlBuilder.PersistSecurityInfo = false;
+				// construye el texto de conexión de SQL Server
+				var sqlBuilder = new SqlConnectionStringBuilder(conexion);
+				sqlBuilder.ConnectTimeout = conex_time_out;
+				sqlBuilder.MultipleActiveResultSets = true;
+				//sqlBuilder.PersistSecurityInfo = false;
 
-			// valida si se ingresaron o no los datos de autenticación
-			if (!string.IsNullOrWhiteSpace(usuario) && !string.IsNullOrWhiteSpace(clave))
-				sqlBuilder.IntegratedSecurity = false;
-			else
-				sqlBuilder.IntegratedSecurity = true;
+				// valida si se ingresaron o no los datos de autenticación
+				if (!string.IsNullOrWhiteSpace(usuario) && !string.IsNullOrWhiteSpace(clave))
+					sqlBuilder.IntegratedSecurity = false;
+				else
+					sqlBuilder.IntegratedSecurity = true;
 
-			// construye los datos de conexión necesarios para Entity Framework
-			var efConnection = new EntityConnectionStringBuilder();
+				// construye los datos de conexión necesarios para Entity Framework
+				var efConnection = new EntityConnectionStringBuilder();
 
-			// proveedor de base de datos
-			efConnection.Provider = "System.Data.SqlClient";
+				// proveedor de base de datos
+				efConnection.Provider = "System.Data.SqlClient";
 
-			// asigna la conexión creada de SQL Server
-			efConnection.ProviderConnectionString = sqlBuilder.ConnectionString;
+				// asigna la conexión creada de SQL Server
+				efConnection.ProviderConnectionString = sqlBuilder.ConnectionString;
 
-			// asigna datos adicionales de Entity Framework
-			efConnection.Metadata = string.Format(@"res://*{0}", metadataModel);
+				// asigna datos adicionales de Entity Framework
+				efConnection.Metadata = string.Format(@"res://*{0}", metadataModel);
 
-			// devuelve la cadena de conexión de Entity Framework
-			return efConnection.ToString();
+				// devuelve la cadena de conexión de Entity Framework
+				return efConnection.ToString();
+			}
+			catch (Exception exception)
+			{
+				Utilitario.Almacenar("BaseObject/BaseObject: " + exception.Message, "8902", "TRAZABILIDAD");
+				throw;
+			}
 		}
 
 

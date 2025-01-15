@@ -25,6 +25,7 @@ namespace HGIData.Modelo
         public int IntId { get; set; }
         public System.Guid IdSeguridad { get; set; }
         public int IntOrden { get; set; }
+        public decimal IntCosto { get; set; }
     
         public virtual TblProductos TblProductos { get; set; }
         public virtual TblProductos TblProductos1 { get; set; }

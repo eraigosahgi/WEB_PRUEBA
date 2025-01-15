@@ -61,6 +61,8 @@ namespace HGIData.ControllerSql
 			}
 			catch (Exception exec)
 			{
+				Utilitario.Almacenar("Repositorio.Eliminar/Add: " + exec.Message, "8902", "TRAZABILIDAD");
+				Cl_RegistroLog.EscribirLog(exec, MensajeCategoria.Auditoria, MensajeTipo.Error, MensajeAccion.creacion);
 				throw new ApplicationException(exec.Message, exec.InnerException);
 			}
 		}

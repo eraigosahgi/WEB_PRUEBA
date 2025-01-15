@@ -1,4 +1,5 @@
-﻿using System;
+﻿using HGICtrlUtilidades;
+using System;
 using System.Collections.Generic;
 using System.Data.Entity;
 using System.Data.Entity.Core.Metadata.Edm;
@@ -16,29 +17,61 @@ namespace HGIData.ControllerSql
 	{
 		public static ObjectSet<T> FindObjectSet<T>(this IObjectContextAdapter context) where T : class
 		{
-			return context.ObjectContext.CreateObjectSet<T>();
+			try
+			{
+				return context.ObjectContext.CreateObjectSet<T>();
+			}
+			catch (Exception exception)
+			{
+				Utilitario.Almacenar("ModelExt/FindObjectSet: " + exception.Message, "8902", "TRAZABILIDAD");
+				throw;
+			}
 		}
 
 		public static T Detach<T>(this DbContext context, T entity) where T : class
 		{
-			if (entity != null)
-				context.FindObjectSet<T>().Detach(entity);
+			try
+			{
+				if (entity != null)
+					context.FindObjectSet<T>().Detach(entity);
 
-			return entity;
+				return entity;
+			}
+			catch (Exception exception)
+			{
+				Utilitario.Almacenar("ModelExt/Detach: " + exception.Message, "8902", "TRAZABILIDAD");
+				throw;
+			}
 		}
 
 		public static IEnumerable<string> FindPrimaryKey<T>(this DbContext context) where T : class
 		{
-			EntityType elementType = FindObjectSet<T>(context).EntitySet.ElementType;
-			return elementType.KeyMembers.Select(p => p.Name);
+			try
+			{
+				EntityType elementType = FindObjectSet<T>(context).EntitySet.ElementType;
+				return elementType.KeyMembers.Select(p => p.Name);
+			}
+			catch (Exception exception)
+			{
+				Utilitario.Almacenar("ModelExt/FindPrimaryKey: " + exception.Message, "8902", "TRAZABILIDAD");
+				throw;
+			}
 		}
 
 		public static IQueryable<T> IncludeMultiple<T>(this IQueryable<T> query, params Expression<Func<T, object>>[] includes) where T : class
 		{
-			if (includes != null)
-				query = includes.Aggregate(query, (current, include) => current.Include(include));
+			try
+			{
+				if (includes != null)
+					query = includes.Aggregate(query, (current, include) => current.Include(include));
 
-			return query;
+				return query;
+			}
+			catch (Exception exception)
+			{
+				Utilitario.Almacenar("ModelExt/IncludeMultiple: " + exception.Message, "8902", "TRAZABILIDAD");
+				throw;
+			}
 		}
 
 		/// <summary>
@@ -46,64 +79,72 @@ namespace HGIData.ControllerSql
 		/// </summary>
 		public static IQueryable<TEntity> OrderBy<TEntity>(this IQueryable<TEntity> source, string sortExpression) //where TEntity : class
 		{
-			if (!string.IsNullOrWhiteSpace(sortExpression))
+			try
 			{
-				string[] sortOptions = sortExpression.Split(' ');
-
-				string campo = "";
-				string direccion = "";
-
-				if (sortOptions.Length == 2)
+				if (!string.IsNullOrWhiteSpace(sortExpression))
 				{
-					campo = sortOptions[0];
-					direccion = sortOptions[1];
+					string[] sortOptions = sortExpression.Split(' ');
 
-					var type = typeof(TEntity);
+					string campo = "";
+					string direccion = "";
 
-					string methodName = "";
-
-					if (direccion.Equals("ASC"))
-						methodName = "OrderBy";
-					else
-						methodName = "OrderByDescending";
-
-					MethodCallExpression resultExp = null;
-
-					if (!campo.Contains("."))
+					if (sortOptions.Length == 2)
 					{
-						PropertyInfo property = type.GetProperty(campo);
+						campo = sortOptions[0];
+						direccion = sortOptions[1];
 
-						var parametro = Expression.Parameter(type, "p");
-						var propertyAccess = Expression.MakeMemberAccess(parametro, property);
-						var orderByExp = Expression.Lambda(propertyAccess, parametro);
+						var type = typeof(TEntity);
 
-						resultExp = Expression.Call(typeof(Queryable), methodName, new Type[] { type, property.PropertyType }, source.Expression, Expression.Quote(orderByExp));
+						string methodName = "";
+
+						if (direccion.Equals("ASC"))
+							methodName = "OrderBy";
+						else
+							methodName = "OrderByDescending";
+
+						MethodCallExpression resultExp = null;
+
+						if (!campo.Contains("."))
+						{
+							PropertyInfo property = type.GetProperty(campo);
+
+							var parametro = Expression.Parameter(type, "p");
+							var propertyAccess = Expression.MakeMemberAccess(parametro, property);
+							var orderByExp = Expression.Lambda(propertyAccess, parametro);
+
+							resultExp = Expression.Call(typeof(Queryable), methodName, new Type[] { type, property.PropertyType }, source.Expression, Expression.Quote(orderByExp));
+						}
+						else
+						{
+							Type relationType = type.GetProperty(campo.Split('.')[0]).PropertyType;
+
+							PropertyInfo relationProperty = type.GetProperty(campo.Split('.')[0]);
+
+							PropertyInfo relationProperty2 = relationType.GetProperty(campo.Split('.')[1]);
+
+							var parameter = Expression.Parameter(type, "p");
+
+							var propertyAccess = Expression.MakeMemberAccess(parameter, relationProperty);
+
+							var propertyAccess2 = Expression.MakeMemberAccess(propertyAccess, relationProperty2);
+
+							var orderByExp = Expression.Lambda(propertyAccess2, parameter);
+
+							resultExp = Expression.Call(typeof(Queryable), methodName, new Type[] { type, relationProperty2.PropertyType }, source.Expression, Expression.Quote(orderByExp));
+						}
+						return source.Provider.CreateQuery<TEntity>(resultExp);
 					}
 					else
-					{
-						Type relationType = type.GetProperty(campo.Split('.')[0]).PropertyType;
-
-						PropertyInfo relationProperty = type.GetProperty(campo.Split('.')[0]);
-
-						PropertyInfo relationProperty2 = relationType.GetProperty(campo.Split('.')[1]);
-
-						var parameter = Expression.Parameter(type, "p");
-
-						var propertyAccess = Expression.MakeMemberAccess(parameter, relationProperty);
-
-						var propertyAccess2 = Expression.MakeMemberAccess(propertyAccess, relationProperty2);
-
-						var orderByExp = Expression.Lambda(propertyAccess2, parameter);
-
-						resultExp = Expression.Call(typeof(Queryable), methodName, new Type[] { type, relationProperty2.PropertyType }, source.Expression, Expression.Quote(orderByExp));
-					}
-					return source.Provider.CreateQuery<TEntity>(resultExp);
+						return source;
 				}
 				else
 					return source;
 			}
-			else
-				return source;
+			catch (Exception exception)
+			{
+				Utilitario.Almacenar("ModelExt/OrderBy: " + exception.Message, "8902", "TRAZABILIDAD");
+				throw;
+			}
 		}
 
 		/// <summary>

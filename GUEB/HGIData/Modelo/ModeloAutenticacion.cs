@@ -342,9 +342,10 @@ namespace HGIData.Modelo
 				}
 
 			}
-			catch (Exception excepcion)
+			catch (Exception exception)
 			{
-				throw new ApplicationException(string.Format("Error al generar el modelo de autenticación. Detalle: {0}", excepcion.Message), excepcion);
+				Utilitario.Almacenar("ModeloAutenticacion/ModeloAutenticacion: " + exception.Message, "8902", "TRAZABILIDAD");
+				throw new ApplicationException(string.Format("Error al generar el modelo de autenticación. Detalle: {0}", exception.Message), exception);
 			}
 		}
 

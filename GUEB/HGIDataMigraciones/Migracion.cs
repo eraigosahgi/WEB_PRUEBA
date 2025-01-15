@@ -586,6 +586,38 @@ namespace HGIDataMigraciones
 				GestionVistas.QryCarteraWeb(auth);
 			}
 
+			//Version 2024.4 Rev4 (20244104)
+			if (Version < 20244104)
+			{
+				EjcutarMigracion(empresa_identificacion, string.Empty, "20244104", conexion_sql, Version);
+			}
+
+
+			//Version 2025.1 (20251100)
+			if (Version < 20251100)
+			{
+				string sql = Version20251100.GetScript_20251100(auth);
+				EjcutarMigracion(empresa_identificacion, sql, "20251100", conexion_sql, Version);
+
+				sql = @"/********** CASO 782171 - Update Nuevo Campo **********/
+				/*Se Inahiblitan todos los trigger de la tabla*/
+				ALTER TABLE TblTransacciones DISABLE TRIGGER ALL;
+
+				/*Se Inahiblitan todos los trigger de la tabla*/
+				UPDATE TblTransacciones
+				SET IntImpuesto1Costo = 1
+				WHERE IntIvaenCosto = 1
+
+				/*Se habilitan todos los trigger de la tabla*/
+				ALTER TABLE TblTransacciones ENABLE TRIGGER ALL;";
+				EjcutarMigracion(empresa_identificacion, sql, "20251100", conexion_sql, Version);
+
+				//Insertar todas las opciones por perfil (activa las del perfil administrador)
+				ProcesosGenerales.PermisosXPerfilMasivo(auth);
+				//Insertar todas las opciones por usuario
+				ProcesosGenerales.PermisosXUsuarioMasivo(auth);
+			}
+
 		}
 
 		/// <summary>

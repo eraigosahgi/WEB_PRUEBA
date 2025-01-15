@@ -497,11 +497,11 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 
 				TblProductos Producto = context.TblProductos.Where(t => t.StrIdProducto.Equals(PProducto)).FirstOrDefault();
 
-                if (Producto != null)
-                {
-                    Linea = Producto.StrLinea;
-                    Grupo = Producto.StrGrupo;
-                }
+				if (Producto != null)
+				{
+					Linea = Producto.StrLinea;
+					Grupo = Producto.StrGrupo;
+				}
 
 
 				Strsql = "select intDescuento" + Environment.NewLine;
@@ -572,22 +572,22 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 								 && (item.StrProducto == PStrProducto || item.StrProducto == "*")
 								 select item).FirstOrDefault();
 
-                if (resultado != null)
-                {
-                    switch (PTipo)
-                    {
-                        case 1:
-                            {
-                                ValorCampo = resultado.IntValorUnitario;
-                                break;
-                            }
-                        case 2:
-                            {
-                                ValorCampo = resultado.IntListaPrecios;
-                                break;
-                            }
-                    } 
-                }
+				if (resultado != null)
+				{
+					switch (PTipo)
+					{
+						case 1:
+							{
+								ValorCampo = resultado.IntValorUnitario;
+								break;
+							}
+						case 2:
+							{
+								ValorCampo = resultado.IntListaPrecios;
+								break;
+							}
+					}
+				}
 
 				return ValorCampo;
 			}
@@ -617,9 +617,9 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 									 Precio = (decimal)propiedad.GetValue(item)
 								 }).ToList();
 
-                    Cantidad = Convert.ToDecimal(resultado.Sum(x => x.IntCantidad));
-                    Precio = Convert.ToDecimal(resultado.Sum(x => x.Precio));
-                    PrTotal = PrTotal + (Cantidad * Precio); 
+				Cantidad = Convert.ToDecimal(resultado.Sum(x => x.IntCantidad));
+				Precio = Convert.ToDecimal(resultado.Sum(x => x.Precio));
+				PrTotal = PrTotal + (Cantidad * Precio);
 
 				return PrTotal;
 			}
@@ -727,7 +727,6 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 												&& cartera.IntAno == AgnoActual
 												&& cartera.IntPeriodo == PeriodoActual
 												&& doc.StrTercero.Equals(PTercero)
-
 												&& (!PDependencia.Equals("0") ? doc.IntVinculado.Equals(PDependencia) : doc.IntTransaccion != null)
 												&& ((Porigen == 1) ? cartera.IntSaldoF != 0 : (Porigen == 2) ? cartera.IntSaldoF < 0 : cartera.IntTransaccion != null)
 
@@ -759,6 +758,173 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 			}
 		}
 
+
+		public decimal GetCarteraSaldo(string PStrTransaccion, long PDocumento, string PCuota, string PTercero, string PLocal, byte PTipoCartera, byte PTipoValor)
+		{
+			try
+			{
+				decimal resultado = (from cartera in context.QryCartera
+									 join trx in context.TblTransacciones on new { cartera.IntEmpresa, cartera.IntTransaccion } equals new { trx.IntEmpresa, IntTransaccion = trx.IntIdTransaccion }
+									 join doc in context.TblDocumentos on new { cartera.IntEmpresa, cartera.IntTransaccion, cartera.IntDocumento } equals new { doc.IntEmpresa, doc.IntTransaccion, doc.IntDocumento }
+									 where cartera.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
+									 && cartera.IntAno == autenticacion.App_Parametros.UsuarioAnyo
+									 && cartera.IntPeriodo == autenticacion.App_Parametros.UsuarioPeriodo
+									 && doc.StrTercero.Equals(PTercero)
+									 && (PStrTransaccion != "*") ? cartera.IntTransaccion.Equals(PStrTransaccion) : cartera.IntTransaccion != null
+									 && (PDocumento > 0) ? cartera.IntDocumento == PDocumento : cartera.IntDocumento != null
+									 && (PCuota != "0") ? cartera.IntCuota.Equals(PCuota) : cartera.IntEmpresa != null
+									 && (PTercero != "*" & PTercero != "0") ? doc.StrTercero.Equals(PTercero) : doc.StrTercero != null
+									 && (PLocal != "*" & PLocal != "0") ? doc.StrLocal.Equals(PLocal) : doc.StrLocal != null
+									 && ((PTipoCartera == 1) ? trx.IntCxC == 1 : (PTipoCartera == 2) ? trx.IntCxP == 1 : trx.IntIdTransaccion != null)
+									 select new
+									 {
+										 Saldo = (PTipoValor == 1) ? ((cartera.IntSaldoF.HasValue) ? cartera.IntSaldoF.Value : 0) : ((cartera.IntSaldoI.HasValue) ? cartera.IntSaldoI.Value : 0),
+									 }).Sum(x => x.Saldo);
+
+				return resultado;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
+		public decimal GetVentas(string PTransaccion, long PDocumento, string PTercero)
+		{
+			try
+			{
+				decimal resultado = (from doc in context.TblDocumentos
+									 join trx in context.TblTransacciones on new { doc.IntEmpresa, doc.IntTransaccion } equals new { trx.IntEmpresa, IntTransaccion = trx.IntIdTransaccion }
+									 where doc.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
+									 && doc.IntAno == autenticacion.App_Parametros.UsuarioAnyo
+									 && doc.IntPeriodo == autenticacion.App_Parametros.UsuarioPeriodo
+									 && trx.IntFactura == 1
+									 && (PTransaccion != "*") ? doc.IntTransaccion.Equals(PTransaccion) : doc.IntTransaccion != null
+									 && (PDocumento > 0) ? doc.IntDocumento == PDocumento : doc.IntDocumento != null
+									  && (PTercero != "*") ? doc.StrTercero.Equals(PTercero) : doc.StrTercero != null
+									 select new
+									 {
+										 doc.IntSubtotal,
+										 trx.IntOperacionDoc
+									 }).Sum(x => x.IntSubtotal * x.IntOperacionDoc);
+
+				return resultado;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
+		public decimal GetPagos(string PTransaccion, long PDocumento, string PTercero)
+		{
+			try
+			{
+				decimal resultado = (from forPago in context.TblForPagos
+									 join pago in context.TblDocPagos on new { forPago.IntEmpresa, forPago.IntTipoRecibo, forPago.IntRecibo } equals new { pago.IntEmpresa, pago.IntTipoRecibo, pago.IntRecibo }
+									 where pago.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
+									 && pago.IntAno == autenticacion.App_Parametros.UsuarioAnyo
+									 && pago.IntPeriodo == autenticacion.App_Parametros.UsuarioPeriodo
+									 && (PTransaccion != "*") ? pago.IntTipoRecibo.Equals(PTransaccion) : pago.IntTipoRecibo != null
+									 && (PDocumento > 0) ? pago.IntRecibo == PDocumento : pago.IntRecibo != null
+									 && (PTercero != "*") ? pago.StrTercero.Equals(PTercero) : pago.StrTercero != null
+									 select new
+									 {
+										 forPago.IntValor
+									 }).Sum(x => x.IntValor);
+
+				return resultado;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
+		public double GetPagosDias(byte PTipo, string PstrTercero, int PintAno, int PintPeriodo)
+		{
+			try
+			{
+				var data = (from detPago in context.TblDetallePagos
+							join pago in context.TblDocPagos on new { detPago.IntEmpresa, detPago.IntTipoRecibo, detPago.IntRecibo } equals new { pago.IntEmpresa, pago.IntTipoRecibo, pago.IntRecibo }
+							join cuota in context.TblDocumentosCuotas on new { detPago.IntEmpresa, detPago.IntTipoRecibo, detPago.IntRecibo } equals new { cuota.IntEmpresa, IntTipoRecibo = cuota.IntTransaccion, IntRecibo = cuota.IntDocumento }
+							where detPago.StrTercero.Equals(PstrTercero)
+							&& !cuota.IntTransaccion.Equals("0")
+							&& pago.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
+							&& pago.IntAno == autenticacion.App_Parametros.UsuarioAnyo
+							&& pago.IntPeriodo == autenticacion.App_Parametros.UsuarioPeriodo
+							group new { cuota, pago } by new { detPago.IntTipoRecibo, detPago.IntRecibo, detPago.IntCuota } into item
+							select new
+							{
+								Valor = item.Max(x => (x.pago.DatFecha - x.cuota.DatVencimiento).Value.Days)
+							});
+
+				double resultado = 0;
+				if (PTipo == 1)
+					resultado = data.Max(x => x.Valor);
+				else
+					resultado = data.Average(x => x.Valor);
+
+				return resultado;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
+		public double GetCarteraEdad(byte Ptipo, string PTercero)
+		{
+			try
+			{
+				var data = (from cartera in context.QryCartera
+							join doc in context.TblDocumentos on new { cartera.IntEmpresa, cartera.IntTransaccion, cartera.IntDocumento } equals new { doc.IntEmpresa, doc.IntTransaccion, doc.IntDocumento }
+							where cartera.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
+							&& cartera.IntAno == autenticacion.App_Parametros.UsuarioAnyo
+							&& cartera.IntPeriodo == autenticacion.App_Parametros.UsuarioPeriodo
+							&& cartera.IntSaldoF > 0
+							&& doc.StrTercero.Equals(PTercero)
+							select new
+							{
+								cartera.IntEdadDoc
+							});
+
+				int resultado = 0;
+				if (Ptipo == 1)
+					resultado = (data.Max(x => x.IntEdadDoc).HasValue) ? data.Max(x => x.IntEdadDoc).Value : 0;
+				else
+					resultado = (data.Average(x => x.IntEdadDoc).HasValue) ? data.Max(x => x.IntEdadDoc).Value : 0;
+
+				return resultado;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
+		public decimal GetCarteraDocumento(string PTransaccion, long PintDocumento)
+		{
+			try
+			{
+				var resultado = (from cartera in context.QryCartera
+								 where cartera.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
+								 && cartera.IntAno == autenticacion.App_Parametros.UsuarioAnyo
+								 && cartera.IntPeriodo == autenticacion.App_Parametros.UsuarioPeriodo
+								 && cartera.IntTransaccion.Equals(PTransaccion)
+								 && cartera.IntDocumento == PintDocumento
+								 select new
+								 {
+									 IntSaldoF = (cartera.IntSaldoF.HasValue) ? cartera.IntSaldoF.Value : 0,
+								 }).Sum(x => x.IntSaldoF);
+
+				return resultado;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
 
 		#region Calculo Rete Ica
 		public decimal GetRetenciondeIca(string PTransaccion, long PDocumento, decimal PIntBase, byte PTotalesManual, string PStrSucursal, string PStrTercero)

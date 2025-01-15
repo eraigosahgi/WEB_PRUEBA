@@ -25,19 +25,28 @@ namespace HGIData.ControllerSql
 		/// </summary>
 		public virtual void Validate(T entity, Accion accion)
 		{
-			if (this.properties_validate != null)
+			try
 			{
-				Type t = typeof(T);
-				PropertyInfo[] p = t.GetPropertiesInfo(this.properties_validate);
-
-				foreach (var propery in p)
+				if (this.properties_validate != null)
 				{
-					object value = propery.GetValue(entity, null);
+					Type t = typeof(T);
+					PropertyInfo[] p = t.GetPropertiesInfo(this.properties_validate);
 
-					if (value != null)
-						propery.SetValue(entity, value.ToString(), null);
+					foreach (var propery in p)
+					{
+						object value = propery.GetValue(entity, null);
+
+						if (value != null)
+							propery.SetValue(entity, value.ToString(), null);
+					}
 				}
 			}
+			catch (Exception exec)
+			{
+				Utilitario.Almacenar("Repositorio.Validar/List2: " + exec.Message, "8902", "TRAZABILIDAD");
+				Cl_RegistroLog.EscribirLog(exec, MensajeCategoria.Auditoria, MensajeTipo.Error, MensajeAccion.creacion);
+				throw new ApplicationException(exec.Message, exec.InnerException);
+			}			
 		}
 
 	}

@@ -56,6 +56,7 @@ namespace HGIDataMigraciones
 					script += GestionPermisoBD(1, "1011503", "DescuentoMax", "DescuentoMax", "DescuentoMax", 1, "DescuentoMax", "10115", 2, 0);
 					script += GestionPermisoBD(1, "1011504", "Margen", "Margen", "Margen", 1, "Margen", "10115", 2, 0);
 					script += GestionPermisoBD(1, "1011506", "Movimiento", "Movimiento", "Ppal", 1, "Movimiento", "10115", 2, 0);
+					script += GestionPermisoBD(1, "1011507", "Tercero Movimiento", "Tercero Movimiento", "Ppal", 1, "Tercero Movimiento", "10115", 2, 0);
 				}
 
 				script += GestionPermisoBD(1, "10116", "Ensamble", "AEnsamble", "Ppal", 2, "Opción para generar productos ensamblados de otros productos", "1011", 1, 1);
@@ -383,7 +384,7 @@ namespace HGIDataMigraciones
 				script += GestionPermisoBD(1, "1063120", "Desconectar Usuarios", "UDesconectarUsuarios", "Ppal", 1, "Desconectar Usuarios", "10631", 1, 0);
 				script += GestionPermisoBD(1, "1063121", "Elimina Documentos Temporales", "UEliminaDocumentosTmp", "Ppal", 1, "Elimina Documentos Temporales", "10631", 1, 0);
 				script += GestionPermisoBD(1, "1063122", "Crea Cuota Generica", "UCreaCuotas", "Ppal", 1, "Crea Cuota Generica", "10631", 1, 0);
-				script += GestionPermisoBD(1, "1063123", "Eliminar Registros Balanza", "UEliminarRegistros", "Ppal", 1, "Eliminar Registros Balanza", "10631", 1, 0);				
+				script += GestionPermisoBD(1, "1063123", "Eliminar Registros Balanza", "UEliminarRegistros", "Ppal", 1, "Eliminar Registros Balanza", "10631", 1, 0);
 
 				script += GestionPermisoBD(1, "10632", "Cambio Movimiento", "UCambioMvto", "Ppal", 1, "Cambio de Datos en tablas de movimiento", "1063", 1, 0);
 				script += GestionPermisoBD(1, "10633", "Transporte Datos", "UTransporteDatos", "Ppal", 2, "Transporte de Datos", "1063", 1, 0);
@@ -1050,6 +1051,8 @@ namespace HGIDataMigraciones
 				script += GestionPermisoBD(4, "402142", "Comanda", "CmdComanda", "Comanda", 3, "Permite imprimir la comanda", "40214", 1, 0);
 				script += GestionPermisoBD(4, "402143", "Abrir cajon", "CmdAbrirCajon", "AbrirCajon", 3, "Abre cajon moneder", "40214", 1, 0);
 				script += GestionPermisoBD(4, "402144", "DIAN", "BtnDIAN", "DIAN", 3, "Envia Documento A la DIAN", "40214", 1, 0);
+				script += GestionPermisoBD(4, "402145", "Mesa Vendedor", "Mesa Vendedor", "Ppal", 3, "Mesa Vendedor", "40214", 1, 0);
+
 				script += GestionPermisoBD(4, "40215", "Pagos", "MPagos", "Ppal", 3, "Pago de Documentos", "4021", 1, 1);
 				script += GestionPermisoBD(4, "40216", "Consulta Producto", "MconsultaProducto", "Ppal", 1, "Consulta de productos", "4021", 1, 0);
 				script += GestionPermisoBD(4, "4022", "Herramientas", "GHerramientas", "Ppal", 1, "Herramientas", "402", 0, 1);
@@ -1848,9 +1851,9 @@ namespace HGIDataMigraciones
 
 				// Utilitarios
 				script += GestionPermisoBD(23, "23106", "Utilitarios", "Utilitarios", "Ppal", -1, "", "23", 0, 1, "icon-primitive-dot");
-				//script += GestionPermisoBD(23, "231061", "Conciliación Bancaria", "UGConciliacion", "Ppal", 2, "Conciliación Bancaria", "23106", 0, 1);
-				//script += GestionPermisoBD(23, "2310611", "Extractos", "UCBExtracto", "Ppal", 2, "Extractos Bancarios", "231061", 1, 1);
-				//script += GestionPermisoBD(23, "2310612", "Conciliación", "UCBConciliacion", "Ppal", 2, "Conciliación Bancaria", "231061", 1, 0);
+				script += GestionPermisoBD(23, "231061", "Conciliación Bancaria", "UGConciliacion", "Ppal", 2, "Conciliación Bancaria", "23106", 0, 1, "icon-primitive-dot");
+				script += GestionPermisoBD(23, "2310611", "Extractos", "UCBExtracto", "Ppal", 2, "Extractos Bancarios", "231061", 1, 1, "icon-primitive-dot", "ExtractosBancarios");
+				script += GestionPermisoBD(23, "2310612", "Conciliación", "UCBConciliacion", "Ppal", 2, "Conciliación Bancaria", "231061", 1, 0, "icon-primitive-dot", "ConciliacionBancaria");
 				script += GestionPermisoBD(23, "231062", "Tesorería", "UGTesoreria", "Ppal", 1, "Tesorería", "23106", 0, 1, "icon-primitive-dot");
 				script += GestionPermisoBD(23, "2310621", "Dispersión de Fondos", "UTPagos", "Ppal", 1, "Pago Electrónicos", "231062", 1, 0, "fas fa-file-invoice-dollar", "DispersionFondosAd");
 				//script += GestionPermisoBD(23, "2310622", "Recaudo Empresarial", "URecaudoEmpresarial", "Ppal", 3, "Recaudo Empresarial", "231062", 1, 0);
@@ -2775,7 +2778,7 @@ namespace HGIDataMigraciones
 				//Gestión Comercial
 				script += GestionPermisoBD(27, "271022", "Gestión Comercial", "CGGestionComercial", "Ppal", 3, "Gestión Comercial", "27102", 0, 1, "icon-primitive-dot");
 				script += GestionPermisoBD(27, "2710221", "Oportunidades", "CGCOportunidades", "Ppal", 3, "Oportunidades de Negocio", "271022", 1, 1, "icon-spotlight2", "Oportunidades");
-				script += GestionPermisoBD(27, "2710222", "Gestión Terceros", "CGCGestionTerceros", "Ppal", 3, "Gestión de Terceros", "271022", 1, 1, "fas fa-people-carry","GestionTerceros");
+				script += GestionPermisoBD(27, "2710222", "Gestión Terceros", "CGCGestionTerceros", "Ppal", 3, "Gestión de Terceros", "271022", 1, 1, "fas fa-people-carry", "GestionTerceros");
 				//script += GestionPermisoBD(27, "2710223", "Tipo Encuestas", "ATipoEncuestas", "Ppal", 3, "Tipo Encuestas", "271022", 1, 0);
 				//script += GestionPermisoBD(27, "2710224", "Parametrización Puntos", "CGPuntos", "Ppal", 3, "Parametrización de Puntos", "271022", 1, 1);
 				//script += GestionPermisoBD(27, "2710225", "Ofertas", "CGOfertas", "Ppal", 3, "Ofertas", "271022", 1, 1);
@@ -2983,6 +2986,9 @@ namespace HGIDataMigraciones
 					script += GestionPermisoBD(1, "1011506", "Movimiento", "Movimiento", "Ppal", 1, "Movimiento", "10115", 2, 0)
 						+ ProcesosGenerales.PermisosXPerfil(1, "1011506") + ProcesosGenerales.PermisosXUsuario(1, "1011506");
 
+					script += GestionPermisoBD(1, "1011507", "Tercero Movimiento", "Tercero Movimiento", "Ppal", 1, "Tercero Movimiento", "10115", 2, 0)
+					+ ProcesosGenerales.PermisosXPerfil(1, "1011507") + ProcesosGenerales.PermisosXUsuario(1, "1011507");
+
 					//GRUPO DE TERCEROS
 					script += GestionPermisoBD(1, "1012201", "CupoCredito", "CupoCredito", "CupoCredito", 1, "CupoCredito", "10122", 2, 0)
 						+ ProcesosGenerales.PermisosXPerfil(1, "1012201") + ProcesosGenerales.PermisosXUsuario(1, "1012201");
@@ -3011,6 +3017,7 @@ namespace HGIDataMigraciones
 					script += EliminarPermisoBD(1, "1011504");
 					script += EliminarPermisoBD(1, "1011505");
 					script += EliminarPermisoBD(1, "1011506");
+					script += EliminarPermisoBD(1, "1011507");
 
 					//GRUPO DE TERCEROS
 					script += EliminarPermisoBD(1, "1012201");

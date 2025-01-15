@@ -1,4 +1,5 @@
-﻿using System;
+﻿using HGICtrlUtilidades;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
@@ -23,6 +24,8 @@ namespace HGIData.ControllerSql
 			}
 			catch (Exception exec)
 			{
+				Utilitario.Almacenar("Repositorio.Obtener/List1: " + exec.Message, "8902", "TRAZABILIDAD");
+				Cl_RegistroLog.EscribirLog(exec, MensajeCategoria.Auditoria, MensajeTipo.Error, MensajeAccion.creacion);
 				throw new ApplicationException(exec.Message, exec.InnerException);
 			}
 		}
@@ -39,6 +42,8 @@ namespace HGIData.ControllerSql
 			}
 			catch (Exception exec)
 			{
+				Utilitario.Almacenar("Repositorio.Obtener/List2: " + exec.Message, "8902", "TRAZABILIDAD");
+				Cl_RegistroLog.EscribirLog(exec, MensajeCategoria.Auditoria, MensajeTipo.Error, MensajeAccion.creacion);
 				throw new ApplicationException(exec.Message, exec.InnerException);
 			}
 		}

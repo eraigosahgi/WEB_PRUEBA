@@ -25,5 +25,6 @@ namespace HGIData.Modelo
         public decimal IntDiferencia { get; set; }
         public string StrDetalle { get; set; }
         public Nullable<System.DateTime> DatFecha { get; set; }
+        public string StrDescripcion { get; set; }
     }
 }

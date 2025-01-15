@@ -1,4 +1,5 @@
-﻿using HGICtrlUtilidades.Recursos;
+﻿using HGICtrlUtilidades;
+using HGICtrlUtilidades.Recursos;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -30,6 +31,7 @@ namespace HGIData.ControllerSql
 			}
 			catch (Exception exec)
 			{
+				Utilitario.Almacenar("Repositorio.Buscar/FindAllBy: " + exec.Message, "8902", "TRAZABILIDAD");
 				throw new ApplicationException(exec.Message, exec.InnerException);
 			}
 		}
@@ -51,6 +53,7 @@ namespace HGIData.ControllerSql
 			}
 			catch (Exception exec)
 			{
+				Utilitario.Almacenar("Repositorio.Buscar/FindFirstBy1: " + exec.Message, "8902", "TRAZABILIDAD");
 				throw new ApplicationException(exec.Message, exec.InnerException);
 			}
 		}
@@ -70,6 +73,7 @@ namespace HGIData.ControllerSql
 			}
 			catch (Exception exec)
 			{
+				Utilitario.Almacenar("Repositorio.Buscar/FindFirstBy2: " + exec.Message, "8902", "TRAZABILIDAD");
 				throw new ApplicationException(exec.Message, exec.InnerException);
 			}
 		}
