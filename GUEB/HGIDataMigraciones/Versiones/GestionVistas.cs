@@ -1442,8 +1442,53 @@ namespace HGIDataMigraciones
 			}
 		}
 
+		public static void QryCarteraEdad(ObjAutenticacion auth, DateTime PFecha)
+		{
+			string Strsql = string.Empty;
+			string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(auth.bd_servidor, auth.bd_nombre, 1, auth.bd_usuario, auth.bd_clave, 1, auth.app_usuario);
+			try
+			{
+				Cl_Version.EstablecerConfiguracionRegional();
 
+				Strsql = "Select IntEmpresa" + Environment.NewLine;
+				Strsql += ",IntAno" + Environment.NewLine;
+				Strsql += ",IntPeriodo" + Environment.NewLine;
+				Strsql += ",IntTransaccion" + Environment.NewLine;
+				Strsql += ",IntDocumento" + Environment.NewLine;
+				Strsql += ",StrClase" + Environment.NewLine;
+				Strsql += ",IntCuota" + Environment.NewLine;
+				Strsql += ",max(StrPrefijo) as StrPrefijo" + Environment.NewLine;
+				Strsql += ",StrGrupo" + Environment.NewLine;
+				Strsql += ",StrTipoCartera" + Environment.NewLine;
+				Strsql += ",max(DatFecha) as DatFecha" + Environment.NewLine;
+				Strsql += ",max(DatVencimiento) as DatVencimiento" + Environment.NewLine;
+				Strsql += ",max(DatVencimientoDoc) as DatVencimientoDoc" + Environment.NewLine;
+				Strsql += ",cast('" + PFecha.ToString(Cl_Fecha.formato_fecha_hginet) + "' as DateTime)  as DatFechaActual" + Environment.NewLine;
+				Strsql += ",Sum(IntVrDocumento) as IntVrDocumento" + Environment.NewLine;
+				Strsql += ",Sum(IntSaldoI) as IntSaldoI" + Environment.NewLine;
+				Strsql += ",Sum(IntIngresos) as IntIngresos" + Environment.NewLine;
+				Strsql += ",Sum(IntPagos) as IntPagos" + Environment.NewLine;
+				Strsql += ",Sum(IntSaldoI + IntIngresos - IntPagos) as IntSaldoF" + Environment.NewLine;
+				Strsql += ",Sum(IntIntereses) as IntIntereses" + Environment.NewLine;
+				Strsql += "from qrycarteradet" + Environment.NewLine;
+				Strsql += "Group by IntEmpresa" + Environment.NewLine;
+				Strsql += ",IntAno" + Environment.NewLine;
+				Strsql += ",IntPeriodo" + Environment.NewLine;
+				Strsql += ",IntTransaccion" + Environment.NewLine;
+				Strsql += ",IntDocumento" + Environment.NewLine;
+				Strsql += ",StrClase" + Environment.NewLine;
+				Strsql += ",IntCuota" + Environment.NewLine;
+				Strsql += ",StrGrupo" + Environment.NewLine;
+				Strsql += ",StrTipoCartera" + Environment.NewLine;
 
+				Cl_FuncionesBD.ActualizaConsulta("QryCarteraEdad", Strsql, conexion_sql);
+			}
+			catch (Exception exception)
+			{
+				string datos_validacion = string.Format("Mensaje QryCarteraEdad: {0} - ConexionBD: {1} - Script {2}", exception.Message, conexion_sql, Strsql);
+				Almacenar(datos_validacion, auth.empresa_identificacion);
+			}
+		}
 
 		/// <summary>
 		/// Script para gestión QryAcumulados
