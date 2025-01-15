@@ -7389,6 +7389,8 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
         });
 
         if (txt_hgi_Documento_idSeguridad == "" || txt_hgi_Documento_idSeguridad == undefined) {
+            $("#wait2").show();
+            $("#BtnGuardarDocumento").dxButton({ disabled: true });
             SrvDocumentos.Guardar(ObjDocumento).then(function (data) {
                 DevExpress.ui.notify("Documento guardado con exito", 'success', 3000);
                 $("#txtDocumento").val(data.IntDocumento);
@@ -7399,18 +7401,24 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                 $("#txtDocumento_Observaciones").dxTextArea({ value: data.StrObservaciones });
                 $("#txtDocumento_PorIntereses").dxNumberBox({ value: data.intPorIntereses });
                 $("#txtDocumento_IntIntereses").dxNumberBox({ value: data.IntIntereses });
-
                 ConsultarDetalleProductos(data);
                 LlenarEncabezado_Documento(data);
                 ValidaTopeUVT(data.IntSubtotal);
                 setTimeout(function () {
                     $('input[accesskey="codigo_producto"]:last').focus();
+                    $("#BtnGuardarDocumento").dxButton({ disabled: false });
+                    $("#wait2").hide();
                 }, 500);
+            }).catch(function (data) {
+                $("#BtnGuardarDocumento").dxButton({ disabled: false });
+                $("#wait2").hide();
             });
         } else {
             if (txt_hgi_Documento == "" || txt_hgi_Documento == undefined) {
                 DevExpress.ui.notify("Documento invalido", 'error', 6000);
             } else {
+                $("#wait2").show();
+                $("#BtnGuardarDocumento").dxButton({ disabled: true });
                 SrvDocumentos.Editar(ObjDocumento).then(function (data) {
                     DevExpress.ui.notify("Documento actualizado con exito", 'success', 3000);
                     $("#txtDocumento").val(data.IntDocumento);
@@ -7420,7 +7428,12 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                     ValidaTopeUVT(data.IntSubtotal);
                     setTimeout(function () {
                         $('input[accesskey="codigo_producto"]:last').focus();
+                        $("#BtnGuardarDocumento").dxButton({ disabled: false });
+                        $("#wait2").hide();
                     }, 500);
+                }).catch(function (data) {
+                    $("#BtnGuardarDocumento").dxButton({ disabled: false });
+                    $("#wait2").hide();
                 });
             }
         }

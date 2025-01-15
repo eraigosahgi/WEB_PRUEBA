@@ -3,6 +3,7 @@ using DevExtreme.AspNet.Data.ResponseModel;
 using DevExtreme.AspNet.Mvc;
 using HGICtrlUtilidades;
 using HGICtrlUtilidades.Funciones;
+using HGICtrlUtilidades.ManejoDatos;
 using HGIData.ControllerSql;
 using HGIData.Modelo;
 using System;
@@ -143,30 +144,25 @@ namespace HGICtrlAdministrativo
         }
 
 
-        public TblDocumentosCuotas EliminarAll(string transaccion, int documento)
+        public bool EliminarAll(string transaccion, int documento)
         {
-            List<TblDocumentosCuotas> objeto_retorno = null;
-
             try
             {
-                objeto_retorno = Consultar(transaccion, documento);
+                string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
 
-                if (objeto_retorno == null)
-                    throw new ApplicationException("No se encontraron datos.");
+                string Strsql = string.Format("ALTER TABLE TblDocumentosCuotas DISABLE TRIGGER ALL; DELETE FROM TblDocumentosCuotas WHERE IntEmpresa = {0} and IntTransaccion = '{1}' and IntDocumento = {2}; ALTER TABLE TblDocumentosCuotas ENABLE TRIGGER ALL;", this.autenticacion.App_Parametros.UsuarioCodigoEmpresa, transaccion, documento);
 
-                foreach (var item in objeto_retorno)
-                {
-                    this.Delete(item);
-                }
+                Cl_Funciones.EjecutaInstruccion(Strsql, 1, conexion_sql);
 
+                return true;
             }
             catch (Exception e)
             {
+                Utilitario.Almacenar("Ctrl_DocumentosCuotas/EliminarAll: " + e.Message + " - " + e.StackTrace, "8902", "TRAZABILIDAD");
                 throw new ApplicationException(e.Message, e.InnerException);
             }
-
-            return null;
         }
+
         #endregion
 
         #region Consultar

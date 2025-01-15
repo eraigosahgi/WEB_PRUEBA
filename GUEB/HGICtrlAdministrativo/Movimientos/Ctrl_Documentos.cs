@@ -938,7 +938,7 @@ namespace HGICtrlAdministrativo.Movimientos
 
 
 				//Proceso para calcular cuotas
-				if (transaccion.IntPuntoVenta == 0 && transaccion.IntDefaultCartera == 1)
+				if (transaccion.IntPuntoVenta == 0 && transaccion.IntDefaultCartera == 1 && autenticacion.App_Edicion_Codigo > 1)
 				{
 					//if ((transaccion.IntCxC == 1 && empresa.IntCalculaCartera == 1) || (transaccion.IntCxP == 1 && empresa.IntFormaCarteraCXP == 1))
 					//{
@@ -2472,20 +2472,22 @@ namespace HGICtrlAdministrativo.Movimientos
 			if (objeto == null)
 				throw new ApplicationException("No se encontraron datos.");
 
-			if (objeto.TblDetalleDocumentos == null)
+            Ctrl_DocumentosDetalle _detalle = new Ctrl_DocumentosDetalle(autenticacion);
+
+
+            if (objeto.TblDetalleDocumentos == null)
 			{
-				Ctrl_DocumentosDetalle _detalle = new Ctrl_DocumentosDetalle(autenticacion);
 				objeto.TblDetalleDocumentos = _detalle.Consultar(objeto.IntTransaccion, objeto.IntDocumento);
 			}
-			//Se agrega orden al proceso de actualización ya que se pierde el orden real[601757]
-			foreach (TblDetalleDocumentos item in objeto.TblDetalleDocumentos.OrderBy(x => x.IntId))
-			{
-				Ctrl_DocumentosDetalle _detalle = new Ctrl_DocumentosDetalle(autenticacion);
-				_detalle.Actualizar(item);
-			}
 
-			//Proceso Inventario
-			Ctrl_ProcesosAdmin proceso_admin = new Ctrl_ProcesosAdmin(autenticacion);
+            //Se agrega orden al proceso de actualización ya que se pierde el orden real[601757]
+            foreach (TblDetalleDocumentos item in objeto.TblDetalleDocumentos.OrderBy(x => x.IntId))
+            {
+                _detalle.Actualizar(item);
+            }
+
+            //Proceso Inventario
+            Ctrl_ProcesosAdmin proceso_admin = new Ctrl_ProcesosAdmin(autenticacion);
 			Task envio = proceso_admin.ProcesosInventario("1", objeto);
 
 			//Proceso que hace ERP

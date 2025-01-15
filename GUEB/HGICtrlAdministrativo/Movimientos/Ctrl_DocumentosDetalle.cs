@@ -311,7 +311,7 @@ namespace HGICtrlAdministrativo.Movimientos
 
                 string codigo_sucursal = objeto_bd.StrSucursal, codigo_ccosto = objeto_bd.StrCCosto, codigo_subcosto = objeto_bd.StrSubCCosto;
 
-                Eliminar(objeto_bd);
+                //Eliminar(objeto_bd);
 
                 objeto_bd.StrProducto = objeto.StrProducto;
                 objeto_bd.StrLote = objeto.StrLote;
@@ -392,7 +392,120 @@ namespace HGICtrlAdministrativo.Movimientos
 
                 objeto_bd = CalcularValores(objeto_bd);
 
-                objeto_bd = this.Add(objeto_bd);
+                //objeto_bd = this.Add(objeto_bd);
+
+                if (string.IsNullOrWhiteSpace(objeto_bd.StrDescripcion1))
+                    objeto_bd.StrDescripcion1 = "";
+
+                List<SqlParameter> sql_parametros = new List<SqlParameter>()
+                {
+                    new SqlParameter("@IdSeguridad", objeto_bd.IdSeguridad),
+                    new SqlParameter("@IntEmpresa", objeto_bd.IntEmpresa),
+                    new SqlParameter("@IntTransaccion", objeto_bd.IntTransaccion),
+                    new SqlParameter("@IntDocumento", objeto_bd.IntDocumento),
+                    new SqlParameter("@StrProducto", objeto_bd.StrProducto),
+                    new SqlParameter("@StrLote", objeto_bd.StrLote),
+                    new SqlParameter("@StrTalla", objeto_bd.StrTalla),
+                    new SqlParameter("@StrColor", objeto_bd.StrColor),
+                    new SqlParameter("@IntBodega", objeto_bd.IntBodega),
+                    new SqlParameter("@StrSerie", objeto_bd.StrSerie),
+                    new SqlParameter("@StrSerie1", objeto_bd.StrSerie1),
+                    new SqlParameter("@StrSerie2", objeto_bd.StrSerie2),
+                    new SqlParameter("@StrSerie3", objeto_bd.StrSerie3),
+                    new SqlParameter("@IntCantidadDoc", objeto_bd.IntCantidadDoc),
+                    new SqlParameter("@IntCantidad", objeto_bd.IntCantidad),
+                    new SqlParameter("@StrUnidad", objeto_bd.StrUnidad),
+                    new SqlParameter("@IntFactor", objeto_bd.IntFactor),
+                    new SqlParameter("@IntValorUnitario", objeto_bd.IntValorUnitario),
+                    new SqlParameter("@IntValorTotal", objeto_bd.IntValorTotal),
+                    new SqlParameter("@IntPorDescuento", objeto_bd.IntPorDescuento),
+                    new SqlParameter("@IntValorDescuento", objeto_bd.IntValorDescuento),
+                    new SqlParameter("@IntValorIva", objeto_bd.IntValorIva),
+                    new SqlParameter("@IntVrImpuesto1", objeto_bd.IntVrImpuesto1),
+                    new SqlParameter("@IntValorCosto", objeto_bd.IntValorCosto),
+                    new SqlParameter("@IntValorUnitarioW", objeto_bd.IntValorUnitarioW),
+                    new SqlParameter("@IntDocRefD", objeto_bd.IntDocRefD),
+                    new SqlParameter("@IntCostoAgregado", objeto_bd.IntCostoAgregado),
+                    new SqlParameter("@IntReteFte", objeto_bd.IntReteFte),
+                    new SqlParameter("@IntSaldoI", objeto_bd.IntSaldoI),
+                    new SqlParameter("@IntVUSaldoI", objeto_bd.IntVUSaldoI),
+                    new SqlParameter("@IntSaldoF", objeto_bd.IntSaldoF),
+                    new SqlParameter("@IntVUSaldoF", objeto_bd.IntVUSaldoF),
+                    new SqlParameter("@DatFecha1", objeto_bd.DatFecha1),
+                    new SqlParameter("@DatFecha2", objeto_bd.DatFecha2),
+                    new SqlParameter("@StrSucursal", objeto_bd.StrSucursal),
+                    new SqlParameter("@StrCCosto", objeto_bd.StrCCosto),
+                    new SqlParameter("@StrSubCCosto", objeto_bd.StrSubCCosto),
+                    new SqlParameter("@StrDescripcion1", objeto_bd.StrDescripcion1),
+                    new SqlParameter("@StrTercero", objeto_bd.StrTercero),
+                    new SqlParameter("@StrVinculado", objeto_bd.StrVinculado),
+                    new SqlParameter("@StrVendedor", objeto_bd.StrVendedor),
+                    new SqlParameter("@IntTipo", objeto_bd.IntTipo),
+                    new SqlParameter("@IntImpresion", objeto_bd.IntImpresion),
+                    new SqlParameter("@IntGratis", objeto_bd.IntGratis),
+                    new SqlParameter("@IntVlrBaseImpto", objeto_bd.IntVlrBaseImpto),
+                    new SqlParameter("@IntBienCubierto", objeto_bd.IntBienCubierto),
+                    new SqlParameter("@StrUbicacion", objeto_bd.StrUbicacion),
+                    new SqlParameter("@StrActivoFijo", objeto_bd.StrActivoFijo),
+                    new SqlParameter("@IntRegistroTransporte", objeto_bd.IntRegistroTransporte),
+                    new SqlParameter("@IntValorImpPlastico", objeto_bd.IntValorImpPlastico),
+                    new SqlParameter("@IntVrImpuesto2", objeto_bd.IntVrImpuesto2),
+                };
+
+                string sql_script = string.Format("UPDATE TblDetalleDocumentos set ")
+                    + "IntEmpresa= @IntEmpresa, "
+                    + "IntTransaccion= @IntTransaccion, "
+                    + "IntDocumento= @IntDocumento, "
+                    + "StrProducto= @StrProducto, "
+                    + "StrLote= @StrLote, "
+                    + "StrTalla = @StrTalla, "
+                    + "StrColor = @StrColor, "
+                    + "IntBodega = @IntBodega, "
+                    + "StrSerie = @StrSerie, "
+                    + "StrSerie1 = @StrSerie1, "
+                    + "StrSerie2 = @StrSerie2, "
+                    + "StrSerie3 = @StrSerie3, "
+                    + "IntCantidadDoc = @IntCantidadDoc, "
+                    + "IntCantidad = @IntCantidad, "
+                    + "StrUnidad = @StrUnidad, "
+                    + "IntFactor = @IntFactor, "
+                    + "IntValorUnitario = @IntValorUnitario, "
+                    + "IntValorTotal = @IntValorTotal, "
+                    + "IntPorDescuento = @IntPorDescuento, "
+                    + "IntValorDescuento = @IntValorDescuento, "
+                    + "IntValorIva = @IntValorIva, "
+                    + "IntVrImpuesto1 = @IntVrImpuesto1, "
+                    + "IntValorCosto = @IntValorCosto, "
+                    + "IntValorUnitarioW = @IntValorUnitarioW, "
+                    + "IntDocRefD = @IntDocRefD, "
+                    + "IntCostoAgregado = @IntCostoAgregado, "
+                    + "IntReteFte = @IntReteFte, "
+                    + "IntSaldoI = @IntSaldoI, "
+                    + "IntVUSaldoI = @IntVUSaldoI, "
+                    + "IntSaldoF = @IntSaldoF, "
+                    + "IntVUSaldoF = @IntVUSaldoF, "
+                    + "DatFecha1 = @DatFecha1, "
+                    + "DatFecha2 = @DatFecha2, "
+                    + "StrSucursal = @StrSucursal, "
+                    + "StrCCosto = @StrCCosto, "
+                    + "StrSubCCosto = @StrSubCCosto, "
+                    + "StrDescripcion1 = @StrDescripcion1, "
+                    + "StrTercero = @StrTercero, "
+                    + "StrVinculado = @StrVinculado, "
+                    + "StrVendedor = @StrVendedor, "
+                    + "IntTipo = @IntTipo, "
+                    + "IntImpresion = @IntImpresion, "
+                    + "IntGratis = @IntGratis, "
+                    + "IntVlrBaseImpto = @IntVlrBaseImpto, "
+                    + "IntBienCubierto = @IntBienCubierto, "
+                    + "StrUbicacion = @StrUbicacion, "
+                    + "StrActivoFijo = @StrActivoFijo, "
+                    + "IntRegistroTransporte = @IntRegistroTransporte, "
+                    + "IntValorImpPlastico = @IntValorImpPlastico, "
+                    + "IntVrImpuesto2 = @IntVrImpuesto2 "
+                    + "WHERE IdSeguridad = @IdSeguridad";
+
+                var datos = context.Database.ExecuteSqlCommand(sql_script, sql_parametros.ToArray());
 
                 //** PROCESO ERP **//
                 //string mensaje = "";
@@ -677,7 +790,7 @@ namespace HGICtrlAdministrativo.Movimientos
                         {
                             //Iva es calculado del detalle
                             if (transaccion.IntIva == 1)
-                            {                               
+                            {
                                 objeto.IntValorTotal = 1;
                                 iva_calculado = CalculaIva(transaccion, producto, objeto, documento.TblTerceros);
                                 objeto.IntValorIva = decimal.Round(iva_calculado, decimales_detalle, MidpointRounding.AwayFromZero);
@@ -712,7 +825,7 @@ namespace HGICtrlAdministrativo.Movimientos
                         }
 
                         objeto.IntValorTotal = ((cantidad_calculada * objeto.IntValorUnitario) - resta_valor) / (1 + resta_procentaje);
-                        val_unit_siniva = objeto.IntValorTotal / ((cantidad_calculada == 0) ? 1 : cantidad_calculada) ; // Se agrega validación temporal de la cantidad para la descarga de pedidos
+                        val_unit_siniva = objeto.IntValorTotal / ((cantidad_calculada == 0) ? 1 : cantidad_calculada); // Se agrega validación temporal de la cantidad para la descarga de pedidos
                         val_unit_siniva = decimal.Round(val_unit_siniva, decimales_detalle, MidpointRounding.AwayFromZero);
                         objeto.IntValorTotal = val_unit_siniva * cantidad_calculada;
                         objeto.IntValorTotal = decimal.Round(objeto.IntValorTotal, decimales_detalle, MidpointRounding.AwayFromZero);

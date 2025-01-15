@@ -63,6 +63,8 @@ app.controller("indexController", function ($http, $scope, $routeParams, $compil
 		document.getElementById('divpanelmaster').style.background = '#f05b41';
 
 		document.getElementById('divImgLoading').src = '../../assets/img/Loading.gif';
+		document.getElementById('divImgLoading2').src = '../../assets/img/Loading.gif';
+
 
 		document.getElementById('cuerpoimgCliente').style.display = 'none';
 
@@ -97,6 +99,7 @@ app.controller("indexController", function ($http, $scope, $routeParams, $compil
 		} catch (e) { }
 
 		document.getElementById('divImgLoading').src = '../../assets/img/LoadingERP.gif';
+        document.getElementById('divImgLoading2').src = '../../assets/img/LoadingERP.gif';
 
 		document.getElementById('ImgLogoApp').src = '../../../assets/img/LogoAplicacionBlanco.png';
 
