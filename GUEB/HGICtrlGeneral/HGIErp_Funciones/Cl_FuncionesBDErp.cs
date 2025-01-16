@@ -490,7 +490,6 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 		{
 			try
 			{
-				string Strsql;
 				decimal ValorCampo = 0;
 				string Linea = "";
 				string Grupo = "";
@@ -503,51 +502,33 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 					Grupo = Producto.StrGrupo;
 				}
 
-
-				Strsql = "select intDescuento" + Environment.NewLine;
-				Strsql += "from TblProductosTercero" + Environment.NewLine;
-				Strsql += "where StrTercero = '" + PTercero + "'" + Environment.NewLine;
-
-				Strsql += "And (StrVinculado = '" + PVinculado + "'" + Environment.NewLine;
-				Strsql += "Or StrVinculado = '*')" + Environment.NewLine;
-
-				Strsql += "And (StrProducto = '" + PProducto + "'" + Environment.NewLine;
-				Strsql += "Or StrProducto = '*')" + Environment.NewLine;
-
-				Strsql += "And (StrGrupo = '" + Grupo + "'" + Environment.NewLine;
-				Strsql += "Or StrGrupo = '*')" + Environment.NewLine;
-
-				Strsql += "And (StrLinea = '" + Linea + "'" + Environment.NewLine;
-				Strsql += "Or StrLinea = '*')" + Environment.NewLine;
-
-				Strsql += "Order By StrProducto Desc" + Environment.NewLine;
-				Strsql += ",StrGrupo Desc" + Environment.NewLine;
-				Strsql += ",StrLinea Desc" + Environment.NewLine;
-
 				TblProductosTercero ProductosTercero = context.TblProductosTercero.Where(t => t.StrTercero.Equals(PTercero)
-				|| (t.StrVinculado.Equals(PVinculado) && t.StrVinculado.Equals("*"))
-				|| (t.StrProducto.Equals(PProducto) && t.StrProducto.Equals("*"))
-				|| (t.StrGrupo.Equals(Grupo) && t.StrGrupo.Equals("*"))
-				|| (t.StrLinea.Equals(Linea) && t.StrLinea.Equals("*"))).OrderBy(x => x.StrGrupo).ThenByDescending(x => x.StrLinea).FirstOrDefault();
+				&& (t.StrVinculado.Equals(PVinculado) || t.StrVinculado.Equals("*"))
+				&& (t.StrProducto.Equals(PProducto) || t.StrProducto.Equals("*"))
+				&& (t.StrGrupo.Equals(Grupo) || t.StrGrupo.Equals("*"))
+				&& (t.StrLinea.Equals(Linea) || t.StrLinea.Equals("*"))).OrderBy(x => x.StrGrupo).ThenByDescending(x => x.StrLinea).FirstOrDefault();
 
-				switch (PTipo)
-				{
-					case 1:
-						{
-							ValorCampo = (ProductosTercero.IntPrecio.HasValue) ? ProductosTercero.IntPrecio.Value : 0;
-							break;
-						}
-					case 2:
-						{
-							ValorCampo = (ProductosTercero.IntLista.HasValue) ? ProductosTercero.IntLista.Value : 0;
-							break;
-						}
-					case 3:
-						{
-							ValorCampo = (ProductosTercero.IntDescuento.HasValue) ? ProductosTercero.IntDescuento.Value : 0;
-							break;
-						}
-				}
+                if (ProductosTercero != null)
+                {
+                    switch (PTipo)
+                    {
+                        case 1:
+                            {
+                                ValorCampo = (ProductosTercero.IntPrecio.HasValue) ? ProductosTercero.IntPrecio.Value : 0;
+                                break;
+                            }
+                        case 2:
+                            {
+                                ValorCampo = (ProductosTercero.IntLista.HasValue) ? ProductosTercero.IntLista.Value : 0;
+                                break;
+                            }
+                        case 3:
+                            {
+                                ValorCampo = (ProductosTercero.IntDescuento.HasValue) ? ProductosTercero.IntDescuento.Value : 0;
+                                break;
+                            }
+                    } 
+                }
 
 				return ValorCampo;
 			}
