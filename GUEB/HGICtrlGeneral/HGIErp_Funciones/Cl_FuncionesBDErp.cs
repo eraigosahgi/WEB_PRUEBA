@@ -907,16 +907,16 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 		{
 			try
 			{
-				var resultado = (from cartera in context.QryCartera
-								 where cartera.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
-								 && cartera.IntAno == autenticacion.App_Parametros.UsuarioAnyo
-								 && cartera.IntPeriodo == autenticacion.App_Parametros.UsuarioPeriodo
-								 && cartera.IntTransaccion.Equals(PTransaccion)
-								 && cartera.IntDocumento == PintDocumento
-								 select cartera.IntSaldoF).Sum(x => x.HasValue ? x.Value : 0);
+                List<QryCartera> resultado = (from cartera in context.QryCartera
+                                              where cartera.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                                              && cartera.IntAno == autenticacion.App_Parametros.UsuarioAnyo
+                                              && cartera.IntPeriodo == autenticacion.App_Parametros.UsuarioPeriodo
+                                              && cartera.IntTransaccion.Equals(PTransaccion)
+                                              && cartera.IntDocumento == PintDocumento
+                                              select cartera).ToList();
 
-				return resultado;
-			}
+                return resultado.Sum(x => x.IntSaldoF ?? 0);
+            }
 			catch (Exception exception)
 			{
 				throw new ApplicationException(exception.Message, exception.InnerException);
