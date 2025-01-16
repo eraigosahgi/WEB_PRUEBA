@@ -913,10 +913,7 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 								 && cartera.IntPeriodo == autenticacion.App_Parametros.UsuarioPeriodo
 								 && cartera.IntTransaccion.Equals(PTransaccion)
 								 && cartera.IntDocumento == PintDocumento
-								 select new
-								 {
-									 IntSaldoF = (cartera.IntSaldoF.HasValue) ? cartera.IntSaldoF.Value : 0,
-								 }).Sum(x => x.IntSaldoF);
+								 select cartera.IntSaldoF).Sum(x => x.HasValue ? x.Value : 0);
 
 				return resultado;
 			}
