@@ -422,13 +422,17 @@ namespace HGICtrlAdministrativo.Movimientos
 		public bool InsertarAjusteDetalle(string PTransaccion, long PDocumento, string PstrBodega, int PIntTipoTransaccion)
 		{
 
-			HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
-			ObjVariablesGlobales obj_variables_globales = new ObjVariablesGlobales();
-			obj_variables_globales = proceso_admin.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
+            //HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
+            //ObjVariablesGlobales obj_variables_globales = new ObjVariablesGlobales();
+            //obj_variables_globales = proceso_admin.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
 
-			bool respuesta = proceso_admin.CreaDetalleDocumentoAjuste(PTransaccion, PDocumento, PstrBodega, PIntTipoTransaccion, ref obj_variables_globales);
+            //bool respuesta = proceso_admin.CreaDetalleDocumentoAjuste(PTransaccion, PDocumento, PstrBodega, PIntTipoTransaccion, ref obj_variables_globales);
 
-			return respuesta;
+            Ctrl_DocumentosDetalle _ctrl = new Ctrl_DocumentosDetalle(autenticacion);
+            _ctrl.CreaDetalleDocumentosAjuste(PTransaccion, PDocumento, PstrBodega, PIntTipoTransaccion);
+
+
+            return true;
 		}
 
 		public bool CrearDocumentoAuxiliar(string PTransaccion, long PDocumento, int PIntAnyoCartera, int PIntPeriodoCartera, bool IntVrUnitarioProduccion, ObjVariablesGlobales obj_variables_globales = null)

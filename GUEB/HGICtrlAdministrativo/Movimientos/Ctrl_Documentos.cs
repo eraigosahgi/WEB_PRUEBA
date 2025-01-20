@@ -2716,10 +2716,12 @@ namespace HGICtrlAdministrativo.Movimientos
 
 			//Proceso Inventario
 			Ctrl_ProcesosAdmin proceso_admin = new Ctrl_ProcesosAdmin(autenticacion);
+            Ctrl_DocumentosDetalle _ctrl = new Ctrl_DocumentosDetalle(autenticacion);
 
-			proceso_admin.InsertarAjusteDetalle(objeto.IntTransaccion, objeto.IntDocumento, objeto.IntBodega, transaccion.IntTipoTransaccion);
+            _ctrl.CreaDetalleDocumentosAjuste(objeto.IntTransaccion, objeto.IntDocumento, objeto.IntBodega, transaccion.IntTipoTransaccion);
+            //proceso_admin.InsertarAjusteDetalle(objeto.IntTransaccion, objeto.IntDocumento, objeto.IntBodega, transaccion.IntTipoTransaccion);
 
-			Task envio = proceso_admin.ProcesosInventario("1", objeto);
+            Task envio = proceso_admin.ProcesosInventario("1", objeto);
 
 			//Proceso happgi
 			TotalesDocumento(ref objeto);

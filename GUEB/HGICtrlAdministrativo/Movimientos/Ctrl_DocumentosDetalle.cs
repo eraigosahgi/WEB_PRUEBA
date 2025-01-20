@@ -238,9 +238,9 @@ namespace HGICtrlAdministrativo.Movimientos
                 objeto.IntSaldoF = 0;
                 objeto.IntVUSaldoI = 0;
                 objeto.IntVUSaldoF = 0;
-                objeto.StrCCosto = detalle.StrCCosto;
-                objeto.StrSubCCosto = detalle.StrSubCCosto;
-                objeto.StrSucursal = detalle.StrSucursal;
+                objeto.StrCCosto = !string.IsNullOrWhiteSpace(detalle.StrCCosto) ? detalle.StrCCosto : "0";
+                objeto.StrSubCCosto = !string.IsNullOrWhiteSpace(detalle.StrSubCCosto) ? detalle.StrSubCCosto : "0";
+                objeto.StrSucursal = !string.IsNullOrWhiteSpace(detalle.StrSucursal) ? detalle.StrSucursal : "0";
                 objeto.StrTercero = "0";
                 objeto.StrVinculado = "0";
                 objeto.IntTipo = 0;
@@ -1117,6 +1117,67 @@ namespace HGICtrlAdministrativo.Movimientos
             catch (Exception e)
             {
                 throw;
+            }
+        }
+
+        public void CreaDetalleDocumentosAjuste(string PStrTransaccion, long PIntDocumento, string PStrBodega, int PIntTipoTransaccion)
+        {
+            try
+            {
+
+                var query = (from fisico in context.TblFisicoInf
+                             join producto in context.TblProductos
+                             on fisico.StrProducto equals producto.StrIdProducto
+                             where fisico.IntBodega == PStrBodega
+                             && ((PIntTipoTransaccion == 1 && fisico.IntDiferencia > 0) || (PIntTipoTransaccion != 1 && fisico.IntDiferencia < 0))
+                             select new
+                             {
+                                 IntEmpresa = fisico.IntEmpresa,
+                                 IntTransaccion = PStrTransaccion,
+                                 IntDocumento = PIntDocumento,
+                                 StrProducto = fisico.StrProducto,
+                                 StrLote = fisico.StrLote,
+                                 StrTalla = fisico.StrTalla,
+                                 StrColor = fisico.StrColor,
+                                 IntBodega = PStrBodega,
+                                 IntDiferencia = Math.Abs(fisico.IntDiferencia),
+                                 StrUnidad = producto.StrUnidad,
+                                 IntValorUnitario = fisico.IntCosto,
+                                 IntValorTotal = Math.Abs(fisico.IntDiferencia) * fisico.IntCosto,
+                                 StrUbicacion = fisico.StrUbicacion,
+                                 FechaHora = DateTime.Now
+                             }).ToList();
+
+                if (query != null)
+                {
+                    foreach (var item in query)
+                    {
+                        TblDetalleDocumentos objeto = new TblDetalleDocumentos();
+                       
+                        objeto.IntEmpresa = item.IntEmpresa;
+                        objeto.IntTransaccion = PStrTransaccion;
+                        objeto.IntDocumento = Convert.ToInt32(PIntDocumento);
+                        objeto.StrProducto = item.StrProducto;
+                        objeto.StrLote = item.StrLote;
+                        objeto.StrTalla = item.StrTalla;
+                        objeto.StrColor = item.StrColor;
+                        objeto.IntBodega = PStrBodega;
+                        objeto.IntCantidadDoc = Math.Abs(item.IntDiferencia);
+                        objeto.IntCantidad = Math.Abs(item.IntDiferencia);
+                        objeto.StrUnidad = item.StrUnidad;
+                        objeto.IntValorUnitario = item.IntValorUnitario;
+                        objeto.IntValorTotal = item.IntValorTotal;
+                        objeto.StrUbicacion = item.StrUbicacion;
+                        objeto.DatFecha1 = item.FechaHora;
+                        objeto.DatFecha2 = item.FechaHora;
+
+                        Insertar(objeto);
+                    } 
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException(ex.Message, ex.InnerException);
             }
         }
 
