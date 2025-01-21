@@ -109,10 +109,28 @@ namespace HGIDataMigraciones
 				BEGIN
 					ALTER TABLE TblMaxMinInf
 					ADD IntOrdCompras decimal(17,5) NOT NULL default(0);
-				END"
+				END
+
+
+				/********** Nuevo Campo TblAplicativosServidores - Ajuste .Dat ERP **********/
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'StrNombreCompania' AND TABLE_NAME = 'TblAplicativosServidores')
+				BEGIN
+					ALTER TABLE TblAplicativosServidores
+					ADD StrNombreCompania varchar(200) NULL;
+				END
+
+
+				/*Se Inahiblitan todos los trigger de la tabla*/
+				ALTER TABLE TblOpciones DISABLE TRIGGER ALL;
+				"
 
 			+ GestionPermisos.PermisosAdministrativo(auth)
-			+ GestionPermisos.PermisosPos(auth);
+			+ GestionPermisos.PermisosPos(auth)
+
+			+ @"/*Se Inahiblitan todos los trigger de la tabla*/
+				ALTER TABLE TblOpciones ENABLE TRIGGER ALL;";
 
 			return sql;
 		}

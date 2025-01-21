@@ -228,6 +228,7 @@ namespace HGIDataMigraciones
 				//script += ConstruirInsert(1, "1041198", "Factura Electronica", "IDocumentos", "Ppal", 1, "Factura Electronica", "10411", 1, 0);
 				script += GestionPermisoBD(1, "1041199", "Compras Electronicas", "IDocumentos", "Ppal", 1, "Compras Electronicas", "10411", 1, 0);
 				script += GestionPermisoBD(1, "10411A", "Formas De Pago", "IDocumentos", "Ppal", 1, "Formas De Pago", "10411", 1, 0);
+				script += GestionPermisoBD(1, "10411B", "Cuadre Fiscal Diario", "ICuadreFiscalDiario", "Ppal", 1, "Cuadre Fiscal Diario", "10411", 1, 0);
 				script += GestionPermisoBD(1, "10412", "Cartera", "ICartera", "Ppal", 1, "Informes de Cartera", "1041", 1, 0);
 				script += GestionPermisoBD(1, "104121", "Cartera x Edades", "ICarteraxEdades", "Ppal", 1, "Cartera x Edades", "10412", 1, 0);
 				script += GestionPermisoBD(1, "104122", "Cartera x Tipo", "ICarteraxTipo", "Ppal", 1, "Cartera x Tipo", "10412", 1, 0);
@@ -1107,6 +1108,7 @@ namespace HGIDataMigraciones
 				script += GestionPermisoBD(4, "4041191", "Documentos-Pago", "IDocumentos-Pago", "Ppal", 1, "Documentos-Pago", "40411", 1, 0);
 				script += GestionPermisoBD(4, "4041192", "Documentos-Detalle", "IDocumentos-Detalle", "Ppal", 1, "Documentos-Detalle", "40411", 1, 0);
 				script += GestionPermisoBD(4, "4041193", "Formas De Pago", "IDocumentos", "Ppal", 1, "Formas De Pago", "40411", 1, 0);
+				script += GestionPermisoBD(4, "4041194", "Cuadre Fiscal Diario", "ICuadreFiscalDiario", "Ppal", 1, "Cuadre Fiscal Diario", "40411", 1, 0);
 				script += GestionPermisoBD(4, "40412", "Cartera", "ICartera", "Ppal", 3, "Informes de Cartera", "4041", 1, 0);
 				script += GestionPermisoBD(4, "404121", "Cartera x Edades", "ICarteraxEdades", "Ppal", 3, "Cartera x Edades", "40412", 1, 0);
 				script += GestionPermisoBD(4, "404122", "Cartera x Tipo", "ICarteraxTipo", "Ppal", 3, "Cartera x Tipo", "40412", 1, 0);
