@@ -509,8 +509,6 @@ app.controller('DocumentosPagoConsultaController', function DocumentosPagoConsul
 				    caption: "Diferencia",
 				    //dataField: "IntDiferencia",
 				    cellTemplate: function (container, options) {
-				        console.log(options.data.IntBanco);
-				        console.log(options.data.IntPago);
 				        var valor = (options.data.IntBanco - options.data.IntPago);
 
 				        if (valor != 0) {

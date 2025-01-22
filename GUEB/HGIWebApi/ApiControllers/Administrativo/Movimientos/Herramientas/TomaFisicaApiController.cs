@@ -2,6 +2,8 @@
 using HGICtrlGeneral.Administrativo;
 using HGICtrlGeneral.Interfaz;
 using HGICtrlUtilidades;
+using HGICtrlUtilidades.Funciones;
+using HGICtrlUtilidades.ManejoDatos;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
 using HGIWebApi.Properties;
@@ -440,6 +442,34 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos.Herramientas
 
 
         }
+
+        #region Diferencia Fisico
+        [JwtAuthentication]
+        [HttpPut]
+        [Route("api/TomaFisica/DiferenciasFisico")]
+        public HttpResponseMessage DiferenciasFisico(byte PDiferencias, bool PSoloFisico1)
+        {
+            try
+            {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+
+                Ctrl_TomaFisica _TblFisico = new Ctrl_TomaFisica(auth);
+
+                _TblFisico.CalcularDiferenciasFisico(PDiferencias, PSoloFisico1);
+
+                return Request.CreateResponse(HttpStatusCode.OK, "ok"); ;
+            }
+            catch (Exception e)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
+        #endregion
+
+
 
 
     }

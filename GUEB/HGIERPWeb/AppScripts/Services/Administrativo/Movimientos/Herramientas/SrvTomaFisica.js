@@ -85,4 +85,14 @@
         });
     }
 
+    //Generar Diferencias Fisico
+    this.DiferenciasFisico = function (PDiferencias, PSoloFisico1) {
+        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/TomaFisica/DiferenciasFisico?PDiferencias=' + PDiferencias + '&PSoloFisico1=' + PSoloFisico1, method: 'Put' }).then(function (response) {
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
+
 });

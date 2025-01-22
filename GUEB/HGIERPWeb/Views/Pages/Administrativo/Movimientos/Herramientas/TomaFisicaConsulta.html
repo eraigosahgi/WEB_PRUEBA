@@ -1,25 +1,35 @@
-﻿
+﻿<style>
+    #gridTomaFisica .dx-datagrid .dx-row > td {
+        padding: 0px !important;
+    }
+    #gridTomaFisica .dx-datagrid-headers .dx-datagrid-table .dx-row > td {
+        padding: 5px !important;
+    }
+</style>
+
+
 <div class="card" ng-app="app" ng-controller="TomaFisicaController" id="TomaFisicaController">
 
     <div class="col-md-12">
         <div class="card-body">
             <div class="row">
-                <div class="col-md-5">
+                <div class="col-md-4">
                     <div class="dx-field">
-                        <div class="dx-field-label">Bodega</div>
-                        <div class="dx-field-value">
-                            <div data-hgi-combo="TxtTomaFisica_Bodega"></div>
-                        </div>
+                        <div class="editor_personalizado" id="TomaFisica_Bodega"></div>
                     </div>
                 </div>
                 <div class="col-md-4">
                     <div class="dx-field">
-                        <div class="dx-field-label">Cantidad</div>
-                        <div class="dx-field-value">
-                            <div id="TomaFisica_Cantidad"></div>
-                        </div>
+                        <div class="editor_personalizado" id="TomaFisica_Cantidad"></div>
                     </div>
                 </div>
+                <div class="col-md-4" style="margin-top: 3px; text-align: right;">
+                    <div ng-show="Edicion>1" id="BtnFinalizar" style="margin-bottom: 8px;"></div>
+                    <div id="BtnCargar" style="margin-bottom: 8px;"></div>
+                    <div id="BtnEliminar" style="margin-bottom: 8px;"></div>
+                    <div id="BtnImportar" style="float: right; margin-top: -7px; width: 230px; height: 90px; z-index: -1;"></div>
+                </div>
+
             </div>
 
             <div class="row" style="margin: 15px 0;">
@@ -31,31 +41,23 @@
 
             <!--<div id="summary_Toma_Fisica">-->
 
-            <div class="col-md-12 text-right" style="z-index: 9; margin-top:10px;">
-                <div id="BtnImportar" style="float:right;margin-top:-7px;width: 230px;height:60px;z-index:-1;"></div>
-                <div id="BtnEliminar"></div>
-                <div id="BtnCargar"></div>
-            </div>
-
             <br />
-            <br />
-
-            <div class="dx-field">
-                <div class="dx-field-label">Producto</div>
-                <div class="dx-field-value">
-                    <div id="TomaFisica_Producto"></div>
-                </div>
-            </div>
-
-            <div class="dx-field">
-                <div class="dx-field-label">Precio 1</div>
-                <div class="dx-field-value">
-                    <div id="TomaFisica_Precio1"></div>
-                </div>
-            </div>
-
             <hr />
+            <br />
 
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="dx-field">
+                        <div class="editor_personalizado" id="TomaFisica_Producto"></div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+
+                    <div class="dx-field">
+                        <div class="editor_personalizado" id="TomaFisica_Precio1"></div>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 
