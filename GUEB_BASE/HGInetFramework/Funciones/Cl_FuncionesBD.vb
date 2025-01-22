@@ -28454,14 +28454,14 @@ Public Class Cl_FuncionesBD
 				Strsql += "And IntEmpresa =" & EmpresaActual & vbCrLf
 		End Select
 
-		Dim cmd As Cl_EjecutarSQL = New Cl_EjecutarSQL(obj_variables_globales)
-		'If Not IsNothing(obj_variables_globales) Then
-		'	cmd.CerrarConexionSQL(obj_variables_globales)
-		'	cmd = New Cl_EjecutarSQL(obj_variables_globales)
-		'End If
-		Dt = cmd.SelectSqlDataSet(Strsql, "TB1", True, obj_variables_globales).Tables("TB1")
+		Dim cmd As Cl_EjecutarSQL = New Cl_EjecutarSQL()
+        If Not IsNothing(obj_variables_globales) Then
+            cmd.CerrarConexionSQL(obj_variables_globales)
+            cmd = New Cl_EjecutarSQL(obj_variables_globales)
+        End If
+        Dt = cmd.SelectSqlDataSet(Strsql, "TB1", True, obj_variables_globales).Tables("TB1")
 
-		Return Dt
+        Return Dt
 	End Function
 
 	Public Shared Function GetTblDetalleDocumento(ByVal PTabla As String, ByVal PTransaccion As String, ByVal PDumento As Long) As DataTable
