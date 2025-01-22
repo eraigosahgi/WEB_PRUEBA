@@ -183,43 +183,45 @@ namespace HGICtrlAdministrativo.Movimientos
                 {
                     if (string.IsNullOrWhiteSpace(detalle.StrSerie))
                     {
-                        throw new ApplicationException("La serie no valida");
+                        //throw new ApplicationException("La serie no valida");
+
+                        //Se agrega logica para validar que la serie no se repita en algún producto
+                        int numero_mas_alto = 0;
+                        List<TblDetalleDocumentos> _detalles = ConsultarporProducto(objeto.IntTransaccion, objeto.IntDocumento, objeto.StrProducto).ToList();
+                        try
+                        {
+
+                            if (_detalles.Count() > 0)
+                            {
+                                foreach (var item in _detalles)
+                                {
+                                    if (numero_mas_alto < Convert.ToInt32(item.StrSerie))
+                                    {
+                                        numero_mas_alto = Convert.ToInt32(item.StrSerie);
+                                    }
+                                }
+                            }
+                        }
+                        catch (Exception)
+                        {
+                            objeto.StrSerie = "1";
+                        }
+
+                        if (Convert.ToInt32(detalle.StrSerie) > numero_mas_alto)
+                        {
+                            objeto.StrSerie = detalle.StrSerie;
+                        }
+                        else
+                        {
+                            objeto.StrSerie = Convert.ToString(numero_mas_alto + 1);
+                        }
                     }
                     else
                     {
                         objeto.StrSerie = detalle.StrSerie;
                     }
 
-                    ////Se agrega logica para validar que la serie no se repita en algún producto
-                    //int numero_mas_alto = 0;
-                    //List<TblDetalleDocumentos> _detalles = ConsultarporProducto(objeto.IntTransaccion, objeto.IntDocumento, objeto.StrProducto).ToList();
-                    //try
-                    //{
 
-                    //    if (_detalles.Count() > 0)
-                    //    {
-                    //        foreach (var item in _detalles)
-                    //        {
-                    //            if (numero_mas_alto < Convert.ToInt32(item.StrSerie))
-                    //            {
-                    //                numero_mas_alto = Convert.ToInt32(item.StrSerie);
-                    //            }
-                    //        }
-                    //    }
-                    //}
-                    //catch (Exception)
-                    //{
-                    //    objeto.StrSerie = "1";
-                    //}
-
-                    //if (Convert.ToInt32(detalle.StrSerie) > numero_mas_alto)
-                    //{
-                    //    objeto.StrSerie = detalle.StrSerie;
-                    //}
-                    //else
-                    //{
-                    //    objeto.StrSerie = Convert.ToString(numero_mas_alto + 1);
-                    //}
                 }
 
                 objeto.StrSerie1 = !string.IsNullOrWhiteSpace(detalle.StrSerie1) ? detalle.StrSerie1 : "0";
