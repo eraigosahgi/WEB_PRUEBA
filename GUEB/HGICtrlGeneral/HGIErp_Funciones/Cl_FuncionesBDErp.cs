@@ -260,8 +260,9 @@ namespace HGICtrlGeneral.HGIErp_Funciones
                 decimal Vcosto;
 
                 TblTransacciones Transaccion = context.TblTransacciones.Where(t => t.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa && t.IntIdTransaccion.Equals(PTransaccion)).FirstOrDefault();
+                TblEmpresas datos_empresa = context.TblEmpresas.Where(t => t.IntIdEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa).FirstOrDefault();
 
-                byte EnsambleRecalculaCosto = Cl_VariablesGlobales.EnsambleRecalculaCosto;
+                short EnsambleRecalculaCosto = datos_empresa.IntEnsambleRecalculaCosto;
 
                 if (Transaccion.IntManEnsamble == 1)
                 {
@@ -332,54 +333,60 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 
         public decimal GetInventarioCostoProducto(string PStrProducto, string PStrLote, string PStrBodega)
         {
-            ObjAutenticacion auth = new ObjAutenticacion();
-            auth.empresa_identificacion = autenticacion.Empresa_Identificacion;
-            auth.bd_servidor = autenticacion.BD_Servidor;
-            auth.bd_nombre = autenticacion.BD_Nombre;
-            auth.bd_usuario = autenticacion.BD_Usuario;
-            auth.bd_clave = autenticacion.BD_Clave;
-            auth.app_codigo = autenticacion.App_Codigo;
-            auth.app_edicion_codigo = auth.app_edicion_codigo;
-            auth.app_usuario = auth.app_usuario;
-            auth.modo_control_serial = auth.modo_control_serial;
-
-            GestionVistas.QrySaldosInvP(auth);
-
-            int EmpresaActual = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
-            string usuario_vista = autenticacion.App_Usuario;
-            int AgnoActual = autenticacion.App_Parametros.UsuarioAnyo;
-            int PeriodoActual = autenticacion.App_Parametros.UsuarioPeriodo;
-
-            TblEmpresas datos_empresa = context.TblEmpresas.Where(t => t.IntIdEmpresa == EmpresaActual).FirstOrDefault();
-            short IntCostoxLote = datos_empresa.IntCostoLote;
-            short IntCostoxBodega = datos_empresa.IntCostoBodega;
-
             try
             {
-                usuario_vista = usuario_vista.Replace(".", "");
-                usuario_vista = usuario_vista.Split('@').FirstOrDefault();
+                ObjAutenticacion auth = new ObjAutenticacion();
+                auth.empresa_identificacion = autenticacion.Empresa_Identificacion;
+                auth.bd_servidor = autenticacion.BD_Servidor;
+                auth.bd_nombre = autenticacion.BD_Nombre;
+                auth.bd_usuario = autenticacion.BD_Usuario;
+                auth.bd_clave = autenticacion.BD_Clave;
+                auth.app_codigo = autenticacion.App_Codigo;
+                auth.app_edicion_codigo = autenticacion.App_Edicion_Codigo;
+                auth.app_usuario = autenticacion.App_Usuario;
+                auth.modo_control_serial = 0;
+
+
+                GestionVistas.QrySaldosInvP(auth);
+
+                int EmpresaActual = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
+                string usuario_vista = autenticacion.App_Usuario;
+                int AgnoActual = autenticacion.App_Parametros.UsuarioAnyo;
+                int PeriodoActual = autenticacion.App_Parametros.UsuarioPeriodo;
+
+                TblEmpresas datos_empresa = context.TblEmpresas.Where(t => t.IntIdEmpresa == EmpresaActual).FirstOrDefault();
+                short IntCostoxLote = datos_empresa.IntCostoLote;
+                short IntCostoxBodega = datos_empresa.IntCostoBodega;
+
+                try
+                {
+                    usuario_vista = usuario_vista.Replace(".", "");
+                    usuario_vista = usuario_vista.Split('@').FirstOrDefault();
+                }
+                catch (Exception ex)
+                {
+                }
+
+                Cl_EjecutarSQL Cmd = new Cl_EjecutarSQL(1, auth.bd_servidor, auth.bd_nombre, 1, auth.bd_usuario, auth.bd_clave, auth.app_codigo, auth.app_usuario);
+
+                string Strsql = "SELECT * FROM QrySaldosInvP" + autenticacion.App_Usuario + " Where IntEmpresa=" + EmpresaActual + " and IntAno=" + AgnoActual + " and IntPeriodo=" + PeriodoActual + " and StrProducto='" + PStrProducto + "'";
+
+                if (PStrBodega != "" & IntCostoxBodega == 1)
+                    Strsql += "And intbodega = '" + PStrBodega + "'" + Environment.NewLine;
+
+                if (IntCostoxLote == 1)
+                    Strsql += "And StrLote = '" + PStrLote + "'" + Environment.NewLine;
+
+                DataTable dt_saldosinv = new DataTable();
+                dt_saldosinv = Cmd.SelectSqlDataSet(Strsql, "TB1").Tables[0];
+
+                decimal valor_final = Convert.ToDecimal(dt_saldosinv.Rows[0]["IntValorFinal"]);
+
+                return valor_final;
             }
-            catch (Exception ex)
+            catch (Exception exception)
             {
-            }
-
-            // Strsql = " SELECT Sum(IntValorTotalFinal) / (Sum(IntCantidadFinal) + .00001) " & vbCrLf
-            // se Pone IntValorFinal Para que incluya el ultimo Costo
-            List<QrySaldosInvP> SaldosInv = context.QrySaldosInvP.Where(t => t.IntEmpresa == EmpresaActual && t.IntAno == AgnoActual && t.IntPeriodo == PeriodoActual && t.StrProducto.Equals(PStrProducto)).ToList();
-
-            if (PStrBodega != "" & IntCostoxBodega == 1)
-                SaldosInv = SaldosInv.Where(x => x.IntBodega == PStrBodega).ToList();
-
-            if (IntCostoxLote == 1)
-                SaldosInv = SaldosInv.Where(x => x.StrLote == PStrLote).ToList();
-
-            try
-            {
-                return (SaldosInv.FirstOrDefault().IntValorFinal.HasValue) ? SaldosInv.FirstOrDefault().IntValorFinal.Value : 0;
-            }
-            catch (Exception ex)
-            {
-                return 0;
+                throw new ApplicationException(exception.Message, exception.InnerException);
             }
         }
 
@@ -690,6 +697,41 @@ namespace HGICtrlGeneral.HGIErp_Funciones
             }
         }
 
+        public decimal ProductoIva(string StrCodProducto, string StrTercero)
+        {
+            try
+            {
+                var query = from iva in context.TblIvas
+                            join producto in context.TblProductos on iva.IntIdIva equals producto.IntIva
+                            join tercero in context.TblTerceros on StrTercero equals tercero.StrIdTercero
+                            where producto.StrIdProducto == StrCodProducto
+                            select tercero.IntContratoEstabilidad == 0 ? (iva.intValor.HasValue ? iva.intValor.Value : 0) : (iva.intValor2.HasValue ? iva.intValor2.Value : 0);
+
+                return query.FirstOrDefault();
+            }
+            catch (Exception exception)
+            {
+                throw new ApplicationException(exception.Message, exception.InnerException);
+            }
+        }
+
+        public decimal ProductoImpuesto1(string StrCodProducto)
+        {
+            try
+            {
+                var query = from item in context.TblImpuesto1
+                            join producto in context.TblProductos on item.IntIdCodigo equals producto.IntImpuesto1
+                            where producto.StrIdProducto == StrCodProducto
+                            select item.intValor;
+
+                return query.FirstOrDefault();
+            }
+            catch (Exception exception)
+            {
+                throw new ApplicationException(exception.Message, exception.InnerException);
+            }
+        }
+
         public List<ResumenCartera> GetCartera(string PTercero, string PDependencia, string PTransaccion, byte PAplicaA, byte Porigen)
         {
             try
@@ -739,34 +781,33 @@ namespace HGICtrlGeneral.HGIErp_Funciones
             }
         }
 
+        public decimal GetCarteraSaldo(string PStrTransaccion, long PDocumento, int PCuota, string PTercero, string PLocal, byte PTipoCartera, byte PTipoValor)
+        {
+            try
+            {
+                List<QryCartera> data = (from cartera in context.QryCartera
+                                         join trx in context.TblTransacciones on new { cartera.IntEmpresa, cartera.IntTransaccion } equals new { trx.IntEmpresa, IntTransaccion = trx.IntIdTransaccion }
+                                         join doc in context.TblDocumentos on new { cartera.IntEmpresa, cartera.IntTransaccion, cartera.IntDocumento } equals new { doc.IntEmpresa, doc.IntTransaccion, doc.IntDocumento }
+                                         where cartera.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                                         && cartera.IntAno == autenticacion.App_Parametros.UsuarioAnyo
+                                         && cartera.IntPeriodo == autenticacion.App_Parametros.UsuarioPeriodo
+                                         && (PStrTransaccion != "*") ? cartera.IntTransaccion.Equals(PStrTransaccion) : cartera.IntTransaccion != null
+                                         && (PDocumento > 0) ? cartera.IntDocumento == PDocumento : cartera.IntDocumento != null
+                                         && (PCuota != 0) ? cartera.IntCuota == PCuota : cartera.IntTransaccion != null
+                                         && (PTercero != "*" && PTercero != "0") ? doc.StrTercero.Equals(PTercero) : doc.StrTercero != null
+                                         && (PLocal != "*" && PLocal != "0") ? doc.StrLocal.Equals(PLocal) : doc.StrLocal != null
+                                         && ((PTipoCartera == 1) ? trx.IntCxC == 1 : (PTipoCartera == 2) ? trx.IntCxP == 1 : trx.IntIdTransaccion != null)
+                                         select cartera).ToList();
 
-		public decimal GetCarteraSaldo(string PStrTransaccion, long PDocumento, int PCuota, string PTercero, string PLocal, byte PTipoCartera, byte PTipoValor)
-		{
-			try
-			{
-				List<QryCartera> data = (from cartera in context.QryCartera
-										 join trx in context.TblTransacciones on new { cartera.IntEmpresa, cartera.IntTransaccion } equals new { trx.IntEmpresa, IntTransaccion = trx.IntIdTransaccion }
-										 join doc in context.TblDocumentos on new { cartera.IntEmpresa, cartera.IntTransaccion, cartera.IntDocumento } equals new { doc.IntEmpresa, doc.IntTransaccion, doc.IntDocumento }
-										 where cartera.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
-										 && cartera.IntAno == autenticacion.App_Parametros.UsuarioAnyo
-										 && cartera.IntPeriodo == autenticacion.App_Parametros.UsuarioPeriodo
-										 && (PStrTransaccion != "*") ? cartera.IntTransaccion.Equals(PStrTransaccion) : cartera.IntTransaccion != null
-										 && (PDocumento > 0) ? cartera.IntDocumento == PDocumento : cartera.IntDocumento != null
-										 && (PCuota != 0) ? cartera.IntCuota == PCuota : cartera.IntTransaccion != null
-										 && (PTercero != "*" && PTercero != "0") ? doc.StrTercero.Equals(PTercero) : doc.StrTercero != null
-										 && (PLocal != "*" && PLocal != "0") ? doc.StrLocal.Equals(PLocal) : doc.StrLocal != null
-										 && ((PTipoCartera == 1) ? trx.IntCxC == 1 : (PTipoCartera == 2) ? trx.IntCxP == 1 : trx.IntIdTransaccion != null)
-										 select cartera).ToList();
+                return data.Sum(x => x.IntSaldoF.Value);
+            }
+            catch (Exception exception)
+            {
+                throw new ApplicationException(exception.Message, exception.InnerException);
+            }
+        }
 
-				return data.Sum(x => x.IntSaldoF.Value);
-			}
-			catch (Exception exception)
-			{
-				throw new ApplicationException(exception.Message, exception.InnerException);
-			}
-		}
-
-		public decimal GetVentas(string PTransaccion, long PDocumento, string PTercero)
+        public decimal GetVentas(string PTransaccion, long PDocumento, string PTercero)
         {
             try
             {
@@ -1031,12 +1072,12 @@ namespace HGICtrlGeneral.HGIErp_Funciones
             try
             {
                 var docref = (from item in context.TblDocumentos
-                             where item.IntTransaccion == PstrTransaccion
-                             && item.StrTercero == PstrTercero
-                             && item.IntDocRef == PintDocumentoRef
-                             && item.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
-                             && item.IntDocumento != PintDocumento
-                             select item.IntDocumento).FirstOrDefault();
+                              where item.IntTransaccion == PstrTransaccion
+                              && item.StrTercero == PstrTercero
+                              && item.IntDocRef == PintDocumentoRef
+                              && item.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                              && item.IntDocumento != PintDocumento
+                              select item.IntDocumento).FirstOrDefault();
 
                 return docref;
             }

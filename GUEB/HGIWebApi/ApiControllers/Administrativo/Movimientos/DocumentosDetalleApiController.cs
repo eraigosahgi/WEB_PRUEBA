@@ -425,7 +425,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
         [JwtAuthentication]
         [HttpGet]
         [Route("api/DocumentosDetalle/ValidaVlrUnitario")]
-        public HttpResponseMessage ValidaVlrUnitario(string transaccion, string producto, string bodega, string tercero, DateTime fecha, double valor_unitario)
+        public HttpResponseMessage ValidaVlrUnitario(string transaccion, string producto, string bodega, string tercero, DateTime fecha, decimal valor_unitario)
         {
             try
             {

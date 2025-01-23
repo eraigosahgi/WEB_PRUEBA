@@ -80,13 +80,11 @@ namespace HGICtrlAdministrativo.Movimientos
 		/// <param name="Pvalor">Valor Unitario ingresado</param>
 		/// <param name="Mensaje">Mensaje de Validacion</param>
 		/// <returns>Respuesta: 1 - Alerta, 2 - Bloqueo</returns>
-		public int ValidaVlrUnitario(string PProducto, string PBodega, string PTransaccion, string PTercero, DateTime PFecha, double Pvalor, ref string Mensaje)
+		public int ValidaVlrUnitario(string PProducto, string PBodega, string PTransaccion, string PTercero, DateTime PFecha, decimal Pvalor, ref string Mensaje)
 		{
-			HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
-			ObjVariablesGlobales obj_variables_globales = new ObjVariablesGlobales();
-			obj_variables_globales = proceso_admin.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
 
 			int Respuesta = 0;
+            byte resp = 0;
 
 			TblTransacciones Transaccion = new TblTransacciones();
 			Ctrl_Transacciones _transaccion = new Ctrl_Transacciones(autenticacion);
@@ -96,10 +94,15 @@ namespace HGICtrlAdministrativo.Movimientos
 			string PVinvulado = "0";
 			bool IvaIncluido = Transaccion.IntIvaIncluido == 1 ? true : false;
 
+            //HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
+            //ObjVariablesGlobales obj_variables_globales = new ObjVariablesGlobales();
+            //obj_variables_globales = proceso_admin.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
 
-			Respuesta = proceso_admin.ValidaVrUnitario(PProducto, PBodega, PLote, Transaccion.IntIdTransaccion, PTercero, PVinvulado, PFecha, Pvalor, (byte)Transaccion.IntValidaCosto, (byte)Transaccion.IntValidaPrecio1, (byte)Transaccion.IntListaPreciosMinimo, IvaIncluido, ref Mensaje, ref obj_variables_globales);
+            //Respuesta = proceso_admin.ValidaVrUnitario(PProducto, PBodega, PLote, Transaccion.IntIdTransaccion, PTercero, PVinvulado, PFecha, Pvalor, (byte)Transaccion.IntValidaCosto, (byte)Transaccion.IntValidaPrecio1, (byte)Transaccion.IntListaPreciosMinimo, IvaIncluido, ref Mensaje, ref obj_variables_globales);
 
-
+            Cl_FuncionesDocErp _ctrl_funcionesDocErp = new Cl_FuncionesDocErp(autenticacion);
+            Respuesta = _ctrl_funcionesDocErp.ValidaVrUnitario(PProducto, PBodega, PLote, Transaccion.IntIdTransaccion, PTercero, PVinvulado, PFecha, Pvalor, (byte)Transaccion.IntValidaCosto, (byte)Transaccion.IntValidaPrecio1, (byte)Transaccion.IntListaPreciosMinimo,ref resp, ref Mensaje, IvaIncluido, true, 0,0,0);
+         
 			return Respuesta;
 		}
 

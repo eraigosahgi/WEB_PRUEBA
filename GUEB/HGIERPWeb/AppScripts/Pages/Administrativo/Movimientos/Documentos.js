@@ -2,7 +2,7 @@
 var txt_hgi_Documento_Transaccion;
 var txt_hgi_Documento_Tercero;
 var txt_hgi_Documento_Tercero_RefCia;
-var txt_hgi_Documento_Bodega;
+var txt_hgi_Documento_Bodega = '0';
 var txt_hgi_Documento_Pedido;
 var txt_hgi_Documento_Bodega_D;
 var txt_hgi_Documento_Ccosto;
@@ -9508,7 +9508,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
             if (configuracion_transaccion_documento.control_costo > 0 || valida_precio_minimo == true) {
                 var fecha_doc = $("#txtDocumento_Fecha").dxDateBox("instance").option().value;
                 imagen_de_carga = false;
-                SrvDocumentos.ValidaVlrUnitario(txt_hgi_Documento_Transaccion, options.data.StrProducto, '0', txt_hgi_Documento_Tercero, fecha_doc, n.value).then(function (data) {
+                SrvDocumentos.ValidaVlrUnitario(txt_hgi_Documento_Transaccion, options.data.StrProducto, txt_hgi_Documento_Bodega, txt_hgi_Documento_Tercero, fecha_doc, n.value).then(function (data) {
                     if (data.Resultado > 0) {
 
                         var index = options.rowIndex + 1;
@@ -9554,7 +9554,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
                 //transaccion, producto, bodega, tercero, fecha, valor_unitario
                 var fecha_doc = $("#txtDocumento_Fecha").dxDateBox("instance").option().value;
-                SrvDocumentos.ValidaVlrUnitario(txt_hgi_Documento_Transaccion, Producto, '0', txt_hgi_Documento_Tercero, fecha_doc, Precio).then(function (data) {
+                SrvDocumentos.ValidaVlrUnitario(txt_hgi_Documento_Transaccion, Producto, txt_hgi_Documento_Bodega, txt_hgi_Documento_Tercero, fecha_doc, Precio).then(function (data) {
                     //$("#lbldocumento_existencia").text("Existencia: " + data);
                     //$rootScope.ActualizarPrecioMinimo(index);					
                     return false;
