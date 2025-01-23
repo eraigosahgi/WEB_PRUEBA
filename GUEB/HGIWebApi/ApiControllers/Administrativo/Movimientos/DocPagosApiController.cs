@@ -244,7 +244,9 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
                 try
                 {
-                    pago.IntPago = Convert.ToDecimal(Cl_FuncionesBD.GetPagoTotalBanco(pago.IntTipoRecibo, pago.IntRecibo, ref obj_variables_globales));
+                    //pago.IntPago = Convert.ToDecimal(Cl_FuncionesBD.GetPagoTotalBanco(pago.IntTipoRecibo, pago.IntRecibo, ref obj_variables_globales));
+                    pago.IntPago = Convert.ToDecimal(_documento.GetPagoTotalBanco(pago.IntTipoRecibo, pago.IntRecibo));
+
                 }
                 catch (Exception ex)
                 {
@@ -298,7 +300,8 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
                 try
                 {
-                    pago.IntPago = Convert.ToDecimal(Cl_FuncionesBD.GetPagoTotalBanco(pago.IntTipoRecibo, pago.IntRecibo, ref obj_variables_globales));
+                    //pago.IntPago = Convert.ToDecimal(Cl_FuncionesBD.GetPagoTotalBanco(pago.IntTipoRecibo, pago.IntRecibo, ref obj_variables_globales));
+                    pago.IntPago = Convert.ToDecimal(_documento.GetPagoTotalBanco(pago.IntTipoRecibo, pago.IntRecibo));
 
                     //Cl_RegistroLog.Guardar("Pagos", "Pagos", "pago.IntPago ", pago.IntPago.ToString());
                 }
@@ -449,12 +452,13 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
             Ctrl_Transacciones _Transacciones = new Ctrl_Transacciones(auth);
             TblTransacciones transaccion = _Transacciones.Consultar(documento.IntTipoRecibo);
             Ctrl_ProcesosAdmin _ProcesosAdmin = new Ctrl_ProcesosAdmin(auth);
+            Ctrl_DocPagos _docpagos = new Ctrl_DocPagos(auth);
 
             List<ResumenCartera> datos = _ProcesosAdmin.ObtenerCarteraPago(auth, transaccion, documento.StrTercero);
 
-            double total_pago = 0;
-            double total_banco = 0;
-            double total_diferencia = 0;
+            decimal total_pago = 0;
+            decimal total_banco = 0;
+            decimal total_diferencia = 0;
 
             try
             {
@@ -466,8 +470,12 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                     obj_variables_globales = proceso_admin.EstablecerConexion(auth.App_Codigo, auth.Empresa_Identificacion, auth.App_Parametros.UsuarioCodigoEmpresa, auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo, auth.App_Usuario, auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, "1");
                 }
 
-                total_banco = Cl_FuncionesBD.GetPagoTotalBanco(documento.IntTipoRecibo, documento.IntRecibo, ref obj_variables_globales);
-                total_pago = Cl_FuncionesBD.GetPagoTotalDetalle(documento.IntTipoRecibo, documento.IntRecibo, ref obj_variables_globales);
+                //total_banco = Cl_FuncionesBD.GetPagoTotalBanco(documento.IntTipoRecibo, documento.IntRecibo, ref obj_variables_globales);
+                total_banco = _docpagos.GetPagoTotalBanco(documento.IntTipoRecibo, documento.IntRecibo);
+
+                //total_pago = Cl_FuncionesBD.GetPagoTotalDetalle(documento.IntTipoRecibo, documento.IntRecibo, ref obj_variables_globales);
+                total_pago = _docpagos.GetPagoTotalDetalle(documento.IntTipoRecibo, documento.IntRecibo);
+
                 total_diferencia = (total_banco - total_pago);
             }
             catch (Exception)

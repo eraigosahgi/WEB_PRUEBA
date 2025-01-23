@@ -226,9 +226,10 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
 				try
 				{
-					pago.IntPago = Convert.ToDecimal(Cl_FuncionesBD.GetPagoTotalBanco(pago.IntTipoRecibo, pago.IntRecibo, ref obj_variables_globales));
-				}
-				catch (Exception ex)
+					//pago.IntPago = Convert.ToDecimal(Cl_FuncionesBD.GetPagoTotalBanco(pago.IntTipoRecibo, pago.IntRecibo, ref obj_variables_globales));
+                    pago.IntPago = Convert.ToDecimal(_Pago.GetPagoTotalBanco(pago.IntTipoRecibo, pago.IntRecibo));
+                }
+                catch (Exception ex)
 				{
 					throw ex;
 				}

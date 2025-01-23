@@ -107,8 +107,9 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
 				Ctrl_MovimientoBancario _MovimientoBancario = new Ctrl_MovimientoBancario(auth);
+                Ctrl_DocPagos _docpagos = new Ctrl_DocPagos(auth);
 
-				TblForPagos.IntRegistro = _MovimientoBancario.ConsultarConsecutivo(TblForPagos.IntTipoRecibo, TblForPagos.IntRecibo) + 1;
+                TblForPagos.IntRegistro = _MovimientoBancario.ConsultarConsecutivo(TblForPagos.IntTipoRecibo, TblForPagos.IntRecibo) + 1;
 
 				//Guardamos registro
 				TblForPagos TblForPago = _MovimientoBancario.Insertar(TblForPagos);
@@ -122,9 +123,10 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
 				try
 				{
-					pago.IntPago = Convert.ToDecimal(Cl_FuncionesBD.GetPagoTotalBanco(pago.IntTipoRecibo, pago.IntRecibo, ref obj_variables_globales));
-				}
-				catch (Exception ex)
+                    //pago.IntPago = Convert.ToDecimal(Cl_FuncionesBD.GetPagoTotalBanco(pago.IntTipoRecibo, pago.IntRecibo, ref obj_variables_globales));
+                    pago.IntPago = Convert.ToDecimal(_docpagos.GetPagoTotalBanco(pago.IntTipoRecibo, pago.IntRecibo));
+                }
+                catch (Exception ex)
 				{
 					throw ex;
 				}
@@ -157,8 +159,9 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
 
 				Ctrl_MovimientoBancario _documento = new Ctrl_MovimientoBancario(auth);
+                Ctrl_DocPagos _docpagos= new Ctrl_DocPagos(auth);
 
-				banco_pago.IntEmpresa = auth.App_Parametros.UsuarioCodigoEmpresa;
+                banco_pago.IntEmpresa = auth.App_Parametros.UsuarioCodigoEmpresa;
 
 				TblForPagos detalle = _documento.ConsultarPorIdSeguridad(banco_pago.IdSeguridad);
 
@@ -189,9 +192,11 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
 				try
 				{
-					pago.IntPago = Convert.ToDecimal(Cl_FuncionesBD.GetPagoTotalBanco(pago.IntTipoRecibo, pago.IntRecibo, ref obj_variables_globales));
-				}
-				catch (Exception ex)
+					//pago.IntPago = Convert.ToDecimal(Cl_FuncionesBD.GetPagoTotalBanco(pago.IntTipoRecibo, pago.IntRecibo, ref obj_variables_globales));
+                    pago.IntPago = Convert.ToDecimal(_docpagos.GetPagoTotalBanco(pago.IntTipoRecibo, pago.IntRecibo));
+
+                }
+                catch (Exception ex)
 				{
 					throw ex;
 				}
