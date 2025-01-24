@@ -49,6 +49,17 @@ namespace HGICtrlGeneral.HGIErp_Funciones
             public decimal valor { get; set; }
         }
 
+        public class DetalleDoc
+        {
+            public Guid IdSeguridad { get; set; }
+            public string producto { get; set; }
+            public string descripcion { get; set; }
+            public decimal cantidad { get; set; }
+            public decimal valor { get; set; }
+            public decimal costo { get; set; }
+
+        }
+
         public bool ValidaModificarDocumento(string PStrTransaccion, int PintDocumento)
         {
             try
@@ -1125,6 +1136,38 @@ namespace HGICtrlGeneral.HGIErp_Funciones
                                               concepto = tblDetallePagos.StrConcepto,
                                               valor = tblDetallePagos.IntPago
                                           }).ToList();
+
+                return resp;
+            }
+            catch (Exception exception)
+            {
+                throw new ApplicationException(exception.Message, exception.InnerException);
+            }
+        }
+
+        public List<DetalleDoc> GetDetalleDocumentosXProductos(string PTransaccion, long PDocumento)
+        {
+            try
+            {
+                short EmpresaActual = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
+
+                List<DetalleDoc> resp = (from detalle in context.TblDetalleDocumentos
+                                         join producto in context.TblProductos
+                                         on detalle.StrProducto equals producto.StrIdProducto
+                                         where detalle.IntEmpresa == EmpresaActual
+                                            && detalle.IntTransaccion == PTransaccion
+                                            && detalle.IntDocumento == PDocumento
+                                            && detalle.IntCantidadDoc != 0
+                                         orderby detalle.StrProducto
+                                         select new DetalleDoc
+                                         {
+                                             IdSeguridad = Guid.NewGuid(),
+                                             producto = detalle.StrProducto,
+                                             descripcion = producto.StrDescripcion,
+                                             cantidad = detalle.IntCantidadDoc,
+                                             valor = detalle.IntValorUnitario,
+                                             costo = detalle.IntValorCosto / detalle.IntCantidadDoc
+                                         }).ToList();
 
                 return resp;
             }

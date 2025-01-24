@@ -450,61 +450,19 @@ namespace HGIWebApi.ApiControllers
 			try
 			{
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
-				Ctrl_Terceros _objeto = new Ctrl_Terceros(auth);
+                Cl_FuncionesBDErp _ctrl_funcionesBDErp = new Cl_FuncionesBDErp(auth);
+                List<DetalleDoc> productos = new List<DetalleDoc>();
 
-				HGIErp.Ctrl_Administrativo ctrl_adm = new HGIErp.Ctrl_Administrativo();
+                productos = _ctrl_funcionesBDErp.GetDetalleDocumentosXProductos(transaccion, documento);
 
-				ObjVariablesGlobales obj_variables_globales = new ObjVariablesGlobales();
-				obj_variables_globales = ctrl_adm.EstablecerConexion(auth.App_Codigo, auth.Empresa_Identificacion, auth.App_Parametros.UsuarioCodigoEmpresa, auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo, auth.App_Usuario, auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, "1");
-
-				DataTable movimientos = new DataTable();
-
-				string StrSql = Cl_FuncionesBD.GetSqlTblDetalleDocumentosXProductos(transaccion, documento, ref obj_variables_globales);
-
-				movimientos = FworkHgi.Cl_FuncionesBD.GetDetalleDocumentosXProductos(StrSql, ref obj_variables_globales);
-
-				List<Sp_Producto_Tercero> Lista_Sp_Producto_Tercero = new List<Sp_Producto_Tercero>();
-				Sp_Producto_Tercero r = new Sp_Producto_Tercero();
-
-				foreach (DataRow registro in movimientos.Rows)
-				{
-					try
-					{
-						r = new Sp_Producto_Tercero();
-
-						r.IdSeguridad = Guid.NewGuid();
-						r.producto = registro["producto"].ToString();
-						r.descripcion = registro["descripcion"].ToString();
-						r.cantidad = Convert.ToDecimal(registro["cantidad"].ToString());
-						r.valor = Convert.ToDecimal(registro["valor"].ToString());
-						r.costo = Convert.ToDecimal(registro["costo"].ToString());
-						Lista_Sp_Producto_Tercero.Add(r);
-
-					}
-					catch (Exception ex)
-					{
-					}
-				}
-
-				//Respuesta exitosa
-				return Request.CreateResponse(HttpStatusCode.OK, Lista_Sp_Producto_Tercero);
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, productos);
 			}
 			catch (Exception e)
 			{
 				//Aqui debemos colocar el objeto con el que se va a responder
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
-		}
-
-		public class Sp_Producto_Tercero
-		{
-			public Guid IdSeguridad { get; set; }
-			public string producto { get; set; }
-			public string descripcion { get; set; }
-			public decimal cantidad { get; set; }
-			public decimal valor { get; set; }
-			public decimal costo { get; set; }
-
 		}
 
 		#endregion
@@ -533,18 +491,6 @@ namespace HGIWebApi.ApiControllers
 				//Aqui debemos colocar el objeto con el que se va a responder
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
-		}
-
-		public class Sp_Pagos_Tercero
-		{
-			public Guid IdSeguridad { get; set; }
-			public string transaccion { get; set; }
-			public string descripcion { get; set; }
-			public string documento { get; set; }
-			public DateTime fecha { get; set; }
-			public string concepto { get; set; }
-			public decimal valor { get; set; }
-
 		}
 
 		#endregion
