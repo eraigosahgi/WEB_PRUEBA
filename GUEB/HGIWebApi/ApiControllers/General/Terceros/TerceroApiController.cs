@@ -1,5 +1,6 @@
 ﻿using DevExtreme.AspNet.Mvc;
 using FworkHgi;
+using HGICtrlGeneral.HGIErp_Funciones;
 using HGICtrlGeneral.Terceros;
 using HGICtrlGeneral.Usuarios;
 using HGICtrlUtilidades;
@@ -17,6 +18,7 @@ using System.Web;
 using System.Web.Http;
 //using HGICtrlGeneral.Localizacion;
 using WebApi.Jwt.Filters;
+using static HGICtrlGeneral.HGIErp_Funciones.Cl_FuncionesBDErp;
 using static HGICtrlGeneral.Terceros.Ctrl_Terceros;
 
 namespace HGIWebApi.ApiControllers
@@ -516,44 +518,15 @@ namespace HGIWebApi.ApiControllers
 			try
 			{
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
-				Ctrl_Terceros _objeto = new Ctrl_Terceros(auth);
-				HGIErp.Ctrl_Administrativo ctrl_adm = new HGIErp.Ctrl_Administrativo();
+                Cl_FuncionesBDErp _ctrl_funcionesBDErp = new Cl_FuncionesBDErp(auth);
 
-				ObjVariablesGlobales obj_variables_globales = new ObjVariablesGlobales();
-				obj_variables_globales = ctrl_adm.EstablecerConexion(auth.App_Codigo, auth.Empresa_Identificacion, auth.App_Parametros.UsuarioCodigoEmpresa, auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo, auth.App_Usuario, auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, "1");
+                List<DetallePago> movimientos = new List<DetallePago>();
 
-				DataTable movimientos = new DataTable();
+                movimientos = _ctrl_funcionesBDErp.GetTblDetallePagos(transaccion, documento);
 
-				string StrSql = Cl_FuncionesBD.GetSqlTblDetallePagos(transaccion, documento, ref obj_variables_globales);
 
-				movimientos = FworkHgi.Cl_FuncionesBD.GetTblDetallePagos(StrSql,ref obj_variables_globales);
-
-				List<Sp_Pagos_Tercero> Lista_Sp_Producto_Tercero = new List<Sp_Pagos_Tercero>();
-				Sp_Pagos_Tercero r = new Sp_Pagos_Tercero();
-
-				foreach (DataRow registro in movimientos.Rows)
-				{
-					try
-					{
-						r = new Sp_Pagos_Tercero();
-
-						r.IdSeguridad = Guid.NewGuid();
-						r.transaccion = registro["transaccion"].ToString();
-						r.descripcion = registro["descripcion"].ToString();
-						r.documento = registro["documento"].ToString();
-						r.fecha = Convert.ToDateTime(registro["fecha"].ToString());
-						r.concepto = registro["concepto"].ToString();
-						r.valor = Convert.ToDecimal(registro["valor"].ToString());
-						Lista_Sp_Producto_Tercero.Add(r);
-
-					}
-					catch (Exception ex)
-					{
-					}
-				}
-
-				//Respuesta exitosa
-				return Request.CreateResponse(HttpStatusCode.OK, Lista_Sp_Producto_Tercero);
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, movimientos);
 			}
 			catch (Exception e)
 			{

@@ -38,6 +38,17 @@ namespace HGICtrlGeneral.HGIErp_Funciones
             public decimal Aplicar { get; set; }
         }
 
+        public class DetallePago
+        {
+            public Guid IdSeguridad { get; set; }
+            public string transaccion { get; set; }
+            public string descripcion { get; set; }
+            public int documento { get; set; }
+            public DateTime fecha { get; set; }
+            public string concepto { get; set; }
+            public decimal valor { get; set; }
+        }
+
         public bool ValidaModificarDocumento(string PStrTransaccion, int PintDocumento)
         {
             try
@@ -1086,5 +1097,42 @@ namespace HGICtrlGeneral.HGIErp_Funciones
                 return 0;
             }
         }
+
+        public List<DetallePago> GetTblDetallePagos(string PTransaccion, long PDocumento)
+        {
+            try
+            {
+                short EmpresaActual = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
+
+                List<DetallePago> resp = (from tblDetallePagos in context.TblDetallePagos
+                                          join tblDocPagos in context.TblDocPagos
+                                              on new { tblDetallePagos.IntEmpresa, tblDetallePagos.IntTipoRecibo, tblDetallePagos.IntRecibo }
+                                              equals new { tblDocPagos.IntEmpresa, tblDocPagos.IntTipoRecibo, tblDocPagos.IntRecibo }
+                                          join tblTransacciones in context.TblTransacciones
+                                              on new { tblDocPagos.IntEmpresa, tblDocPagos.IntTipoRecibo }
+                                              equals new { tblTransacciones.IntEmpresa, IntTipoRecibo = tblTransacciones.IntIdTransaccion }
+                                          where tblDetallePagos.IntEmpresa == EmpresaActual
+                                                && tblDetallePagos.IntTransaccion == PTransaccion
+                                                && tblDetallePagos.IntDocumento == PDocumento
+                                          orderby tblDocPagos.DatFecha
+                                          select new DetallePago
+                                          {
+                                              IdSeguridad = Guid.NewGuid(),
+                                              transaccion = tblDocPagos.IntTipoRecibo,
+                                              descripcion = tblTransacciones.StrDescripcion,
+                                              documento = tblDocPagos.IntRecibo,
+                                              fecha = tblDocPagos.DatFecha,
+                                              concepto = tblDetallePagos.StrConcepto,
+                                              valor = tblDetallePagos.IntPago
+                                          }).ToList();
+
+                return resp;
+            }
+            catch (Exception exception)
+            {
+                throw new ApplicationException(exception.Message, exception.InnerException);
+            }
+        }
+
     }
 }
