@@ -373,49 +373,14 @@ namespace HGIWebApi.ApiControllers
 				ActualizarPermisoAplicacion();
 
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
-				Ctrl_Terceros _objeto = new Ctrl_Terceros(auth);
-				HGIErp.Ctrl_Administrativo ctrl_adm = new HGIErp.Ctrl_Administrativo();
 
-				ObjVariablesGlobales obj_variables_globales = new ObjVariablesGlobales();
-				obj_variables_globales = ctrl_adm.EstablecerConexion(auth.App_Codigo, auth.Empresa_Identificacion, auth.App_Parametros.UsuarioCodigoEmpresa, auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo, auth.App_Usuario, auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, "1");
+                Cl_FuncionesBDErp _ctrl_funcionesBDErp = new Cl_FuncionesBDErp(auth);
+                List<MovTercero> movimientos = new List<MovTercero>();
 
-				DataTable movimientos = new DataTable();
+                movimientos = _ctrl_funcionesBDErp.GetMovimiento(id_tercero);
 
-				movimientos = FworkHgi.Cl_FuncionesBD.GetMovimiento(id_tercero, ref obj_variables_globales);
-
-				List<Sp_Movimiento_Tercero> Lista_Sp_Movimiento_Tercero = new List<Sp_Movimiento_Tercero>();
-				Sp_Movimiento_Tercero r = new Sp_Movimiento_Tercero();
-
-
-				foreach (DataRow registro in movimientos.Rows)
-				{
-					try
-					{
-						r = new Sp_Movimiento_Tercero();
-
-						r.IdSeguridad = Guid.NewGuid();
-						r.Transaccion = registro["Transaccion"].ToString();
-						r.Documento = registro["Documento"].ToString();
-						r.DocRef = registro["DocRef"].ToString();
-						r.Descripcion = registro["Descripcion"].ToString();
-						r.Fecha = Convert.ToDateTime(registro["Fecha"].ToString());
-						r.Valor = Convert.ToDecimal(registro["Valor"].ToString());
-						r.Iva = Convert.ToDecimal(registro["Iva"].ToString());
-						r.Total = Convert.ToDecimal(registro["Total"].ToString());
-
-
-						Lista_Sp_Movimiento_Tercero.Add(r);
-
-					}
-					catch (Exception ex)
-					{
-
-
-					}
-				}
-
-				//Respuesta exitosa
-				return Request.CreateResponse(HttpStatusCode.OK, Lista_Sp_Movimiento_Tercero);
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, movimientos);
 
 			}
 			catch (Exception e)

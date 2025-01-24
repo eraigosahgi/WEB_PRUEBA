@@ -60,6 +60,21 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 
         }
 
+        public class MovTercero
+        {
+            public Guid IdSeguridad { get; set; }
+            public string Transaccion { get; set; }
+            public string Descripcion { get; set; }
+            public int Documento { get; set; }
+            public string DocRef { get; set; }
+            public DateTime Fecha { get; set; }
+            public decimal Valor { get; set; }
+            public decimal Iva { get; set; }
+            public decimal Total { get; set; }
+
+        }
+
+
         public bool ValidaModificarDocumento(string PStrTransaccion, int PintDocumento)
         {
             try
@@ -1168,6 +1183,39 @@ namespace HGICtrlGeneral.HGIErp_Funciones
                                              valor = detalle.IntValorUnitario,
                                              costo = detalle.IntValorCosto / detalle.IntCantidadDoc
                                          }).ToList();
+
+                return resp;
+            }
+            catch (Exception exception)
+            {
+                throw new ApplicationException(exception.Message, exception.InnerException);
+            }
+        }
+
+        public List<MovTercero> GetMovimiento(string tercero)
+        {
+            try
+            {
+                short EmpresaActual = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
+
+                List<MovTercero> resp = (from doc in context.TblDocumentos
+                                        join trans in context.TblTransacciones
+                                        on new { doc.IntEmpresa, doc.IntTransaccion } equals new { trans.IntEmpresa, IntTransaccion = trans.IntIdTransaccion }
+                                        where doc.IntEmpresa == EmpresaActual
+                                        && doc.StrTercero == tercero
+                                        orderby doc.DatFecha descending
+                                        select new MovTercero
+                                        {
+                                            IdSeguridad = Guid.NewGuid(),
+                                            Transaccion = doc.IntTransaccion,
+                                            Descripcion = trans.StrDescripcion,
+                                            Documento = doc.IntDocumento,
+                                            DocRef = doc.IntDocRef,
+                                            Fecha = doc.DatFecha,
+                                            Valor = doc.IntSubtotal,
+                                            Iva = doc.IntIva,
+                                            Total = doc.IntTotal
+                                        }).ToList();
 
                 return resp;
             }
