@@ -1,4 +1,5 @@
 ﻿using FworkHgi;
+using HGICtrlGeneral.HGIErp_Funciones;
 using HGICtrlUtilidades.ManejoDatos;
 using HGIData.ControllerSql;
 using HGIData.Modelo;
@@ -117,30 +118,23 @@ namespace HGICtrlGeneral.Utilitarios
 		{
 			try
 			{
-				string respuesta = string.Empty;
 
-				string PstrProducto;
-				string Strsql;
-				DataTable dt;
-				Strsql = " select StrIdProducto as Producto from TblProductos";
-				var Cmd = new HGICtrlUtilidades.ManejoDatos.Cl_EjecutarSQL(1, autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
-				dt = new DataTable();
-				dt = Cmd.SelectSql(Strsql);
-				int J;
+                List<TblProductos> productos = context.TblProductos.ToList();
+                Cl_FuncionesBDErp _ctrl_funcionesBDErp = new Cl_FuncionesBDErp(autenticacion);
 
+                foreach (var item in productos)
+                {
+                    try
+                    {
+                        _ctrl_funcionesBDErp.CreaLote(item.StrIdProducto);
+                    }
+                    catch (Exception)
+                    {
 
-				HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
-				ObjVariablesGlobales obj_variables_globales = new ObjVariablesGlobales();
-				obj_variables_globales = proceso_admin.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
+                    }
+                }
 
-				for (J = 0; J <= dt.Rows.Count - 1; J++)
-				{
-					PstrProducto = dt.Rows[J]["Producto"].ToString();
-
-					FworkHgi.Cl_FuncionesBD.CreaLote(PstrProducto,ref obj_variables_globales);
-				}
-
-				return "Proceso Realizado";
+                return "Proceso Realizado";
 			}
 			catch (Exception exception)
 			{
@@ -156,26 +150,21 @@ namespace HGICtrlGeneral.Utilitarios
 		{
 			try
 			{
-				string PstrProducto;
-				string PstrUnidad;
-				string Strsql;
-				var Cmd = new HGICtrlUtilidades.ManejoDatos.Cl_EjecutarSQL(1, autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
-				DataTable dt;
-				Strsql = " select StrIdProducto as Producto,StrUnidad as Unidad from TblProductos";
-				dt = new DataTable();
-				dt = Cmd.SelectSql(Strsql);
-				int J;
+                List<TblProductos> productos = context.TblProductos.ToList();
 
-				HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
-				ObjVariablesGlobales obj_variables_globales = new ObjVariablesGlobales();
-				obj_variables_globales = proceso_admin.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
+                Cl_FuncionesBDErp _ctrl_funcionesBDErp = new Cl_FuncionesBDErp(autenticacion);
 
-				for (J = 0; J <= dt.Rows.Count - 1; J++)
-				{
-					PstrProducto = dt.Rows[J]["Producto"].ToString();
-					PstrUnidad = dt.Rows[J]["Unidad"].ToString();
-					FworkHgi.Cl_FuncionesBD.CreaPresentacion(PstrProducto, PstrUnidad, true, ref obj_variables_globales);
-				}
+                foreach (var item in productos)
+                {
+                    try
+                    {
+                        _ctrl_funcionesBDErp.CreaPresentacion(item.StrIdProducto, item.StrUnidad, true);
+                    }
+                    catch (Exception)
+                    {
+
+                    }
+                }
 
 				return "Proceso Realizado";
 			}

@@ -69,7 +69,7 @@ app.controller('UtilidadesGeneralesController', function UtilidadesGeneralesCont
 	$rootScope.EjecutarUtilidad = function () {
 
 		SrvUtilidadesGenerales.UtilidadesGenerales(opcion_utilidad).then(function (response) {
-			LoadSwalBasic('info', 'Utilidades Generales', response, 'btn btn-info', 'Aceptar');
+			LoadSwalBasic('success', 'Utilidades Generales', response, 'btn btn-success', 'Aceptar');
 		});
 	};
 

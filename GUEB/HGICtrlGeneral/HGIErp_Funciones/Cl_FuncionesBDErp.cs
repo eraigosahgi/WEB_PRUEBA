@@ -1177,5 +1177,60 @@ namespace HGICtrlGeneral.HGIErp_Funciones
             }
         }
 
+        public void CreaPresentacion(string PstrProducto, string PstrUnidad, bool PModifica)
+        {
+            try
+            {
+                string Strsql;
+                string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
+
+                Strsql = "INSERT INTO TblPresentacion ( StrProducto, StrUnidad, IntCantidad )" + Environment.NewLine;
+                Strsql += "SELECT '" + PstrProducto + "' AS Expr1, '" + PstrUnidad + "' AS Expr2, 1 AS Expr3" + Environment.NewLine;
+                Cl_Funciones.EjecutaInstruccion(Strsql, 1, conexion_sql);
+
+                if (PModifica)
+                {
+                    Strsql = "Update TblPresentacion set intcantidad = 1" + Environment.NewLine;
+                    Strsql += "WHERE TblPresentacion.StrProducto = '" + PstrProducto + "'" + Environment.NewLine;
+                    Strsql += "AND TblPresentacion.StrUnidad = '" + PstrUnidad + "'" + Environment.NewLine;
+                    Cl_Funciones.EjecutaInstruccion(Strsql, 1, conexion_sql);
+                }
+            }
+            catch (Exception exception)
+            {
+                throw new ApplicationException(exception.Message, exception.InnerException);
+            }
+        }
+
+        public void CreaLote(string PstrProducto)
+        {
+            try
+            {
+                string Strsql;
+                int IntCostoxLote = context.TblEmpresas.Where(x => x.IntIdEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa).Select(x => x.IntCostoLote).FirstOrDefault();
+
+                string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
+
+                Strsql = "Insert into TblLotes(StrProducto,StrLote,StrTalla,StrColor)";
+                Strsql = Strsql + " Select '" + PstrProducto + "','0','0','0'";
+                Cl_Funciones.EjecutaInstruccion(Strsql, 1, conexion_sql);
+
+                if (IntCostoxLote == 1)
+                {
+                    Strsql = "Insert into TblLotes(StrProducto,StrLote,StrTalla,StrColor)" + Environment.NewLine;
+                    Strsql += "Select StrProducto,StrLote,'0','0' " + Environment.NewLine;
+                    Strsql += "From TblLotes " + Environment.NewLine;
+                    Strsql += "Where   StrProducto+StrLote Not In (Select StrProducto+StrLote from TblLotes where  StrTalla = '0' and StrColor ='0' ) " + Environment.NewLine;
+                    Strsql += "group by StrProducto,StrLote " + Environment.NewLine;
+                    Cl_Funciones.EjecutaInstruccion(Strsql, 1, conexion_sql);
+                }
+            }
+            catch (Exception exception)
+            {
+                throw new ApplicationException(exception.Message, exception.InnerException);
+            }
+        }
+
+
     }
 }
