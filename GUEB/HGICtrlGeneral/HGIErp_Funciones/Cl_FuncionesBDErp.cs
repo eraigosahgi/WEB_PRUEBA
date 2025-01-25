@@ -1199,23 +1199,23 @@ namespace HGICtrlGeneral.HGIErp_Funciones
                 short EmpresaActual = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
 
                 List<MovTercero> resp = (from doc in context.TblDocumentos
-                                        join trans in context.TblTransacciones
-                                        on new { doc.IntEmpresa, doc.IntTransaccion } equals new { trans.IntEmpresa, IntTransaccion = trans.IntIdTransaccion }
-                                        where doc.IntEmpresa == EmpresaActual
-                                        && doc.StrTercero == tercero
-                                        orderby doc.DatFecha descending
-                                        select new MovTercero
-                                        {
-                                            IdSeguridad = Guid.NewGuid(),
-                                            Transaccion = doc.IntTransaccion,
-                                            Descripcion = trans.StrDescripcion,
-                                            Documento = doc.IntDocumento,
-                                            DocRef = doc.IntDocRef,
-                                            Fecha = doc.DatFecha,
-                                            Valor = doc.IntSubtotal,
-                                            Iva = doc.IntIva,
-                                            Total = doc.IntTotal
-                                        }).ToList();
+                                         join trans in context.TblTransacciones
+                                         on new { doc.IntEmpresa, doc.IntTransaccion } equals new { trans.IntEmpresa, IntTransaccion = trans.IntIdTransaccion }
+                                         where doc.IntEmpresa == EmpresaActual
+                                         && doc.StrTercero == tercero
+                                         orderby doc.DatFecha descending
+                                         select new MovTercero
+                                         {
+                                             IdSeguridad = Guid.NewGuid(),
+                                             Transaccion = doc.IntTransaccion,
+                                             Descripcion = trans.StrDescripcion,
+                                             Documento = doc.IntDocumento,
+                                             DocRef = doc.IntDocRef,
+                                             Fecha = doc.DatFecha,
+                                             Valor = doc.IntSubtotal,
+                                             Iva = doc.IntIva,
+                                             Total = doc.IntTotal
+                                         }).ToList();
 
                 return resp;
             }
@@ -1279,6 +1279,50 @@ namespace HGICtrlGeneral.HGIErp_Funciones
             }
         }
 
+        public object LoteProximoVencer(string Producto, string Bodega, int TipoConsulta)
+        {
+            try
+            {
+                int EmpresaActual = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
+                int AgnoActual = autenticacion.App_Parametros.UsuarioAnyo;
+                int PeriodoActual = autenticacion.App_Parametros.UsuarioPeriodo;
+
+                var query = from saldo in context.QrySaldosInvCant
+                            join lote in context.TblLotes on new { saldo.StrProducto, saldo.StrLote, saldo.StrTalla, saldo.StrColor }
+                            equals new { lote.StrProducto, lote.StrLote, lote.StrTalla, lote.StrColor }
+                            where saldo.IntEmpresa == EmpresaActual
+                                  && saldo.intano == AgnoActual
+                                  && saldo.intperiodo == PeriodoActual
+                                  && saldo.StrProducto == Producto
+                                  && saldo.intBodega == Bodega
+                                  && saldo.IntCantidadFinal > 0
+                            orderby lote.DatVencimiento
+                            select new
+                            {
+                                Lote = saldo.StrLote,
+                                Talla = (TipoConsulta == 1 ? saldo.StrTalla : null),
+                                Color = (TipoConsulta == 1 ? saldo.StrColor : null),
+                                Saldo = (TipoConsulta == 1 ? saldo.IntCantidadFinal : 0),
+                                FechaProduccion = (TipoConsulta == 1 ? lote.DatProduccion : null),
+                                FechaVence = lote.DatVencimiento
+                            };
+
+
+                if (TipoConsulta == 0)
+                {
+                    return query.FirstOrDefault().Lote;
+                }
+                else
+                {
+                    return query.ToList();
+                }
+            }
+            catch (Exception exception)
+            {
+                throw new ApplicationException(exception.Message, exception.InnerException);
+            }
+
+        }
 
     }
 }

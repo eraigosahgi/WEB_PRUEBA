@@ -10794,7 +10794,8 @@ app.controller('F4ProductosController', function F4ProductosController($scope, $
                                     DevExpress.ui.notify("El lote próximo a vencer no tiene existencias", 'warning', 3000);
                                 }, 3000);
                             } else {
-                                DevExpress.ui.notify("El lote próximo a vencer no tiene existencias", 'warning', 3000);
+                                //DevExpress.ui.notify("El lote próximo a vencer no tiene existencias", 'warning', 3000);
+                                $("#txtDocumento_Detalle_Lote_" + documento_idControlProducto).dxTextBox({ value: "0" });
                             }
                         }
 
