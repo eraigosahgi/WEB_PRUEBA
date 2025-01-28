@@ -417,7 +417,12 @@ namespace HGICtrlGeneral.HGIErp_Funciones
                 DataTable dt_saldosinv = new DataTable();
                 dt_saldosinv = Cmd.SelectSqlDataSet(Strsql, "TB1").Tables[0];
 
-                decimal valor_final = Convert.ToDecimal(dt_saldosinv.Rows[0]["IntValorFinal"]);
+                decimal valor_final = 0;
+
+                if (dt_saldosinv.Rows.Count > 0)
+                {
+                    valor_final = Convert.ToDecimal(dt_saldosinv.Rows[0]["IntValorFinal"]);
+                }
 
                 return valor_final;
             }

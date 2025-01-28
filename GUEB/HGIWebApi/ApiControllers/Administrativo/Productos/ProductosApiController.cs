@@ -464,22 +464,25 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 
                 productos = _productos.Consultar(codigo_producto);
 
-                if (productos.IntKardex == 1)
+                if (productos != null)
                 {
-
-                    Ctrl_Inventarios ctrl_inventarios = new Ctrl_Inventarios(auth);
-
-                    try
+                    if (productos.IntKardex == 1)
                     {
-                        inventario = ctrl_inventarios.ConsultarInventario(codigo_producto, bodega, lote, talla, color, Pxlotes);
+
+                        Ctrl_Inventarios ctrl_inventarios = new Ctrl_Inventarios(auth);
+
+                        try
+                        {
+                            inventario = ctrl_inventarios.ConsultarInventario(codigo_producto, bodega, lote, talla, color, Pxlotes);
+                        }
+                        catch (Exception)
+                        {
+                        }
                     }
-                    catch (Exception)
+                    else
                     {
-                    }
-                }
-                else
-                {
-                    throw new ApplicationException("Producto no maneja kardex");
+                        throw new ApplicationException("Producto no maneja kardex");
+                    } 
                 }
 
 
