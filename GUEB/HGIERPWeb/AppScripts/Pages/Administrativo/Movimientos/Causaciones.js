@@ -1165,7 +1165,6 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
 			            //}
 			            //, 2000);
 			            $("#txt_filtro_DocumentosCausacion_Detalle_Cuenta_" + index).change(function (data) {
-			                console.log("ejecuta el change")
 			                options.value = $(this).val();
 
 			                if (configuracion_transaccion_documento_causacion.modo_contable_usuario == "0") {
@@ -3981,7 +3980,6 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
     }
 
     function TeclaEnterDocumentoDetalleCausacion(campo, index) {
-        console.log("Tecla Enter ", campo);
         var intervalo = 0;
         switch (campo) {
             //Naturaleza

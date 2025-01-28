@@ -2,6 +2,7 @@
 
 using FworkHgi;
 using HGICtrlGeneral.Configuracion;
+using HGICtrlGeneral.HGIErp_Funciones;
 using HGICtrlNomina.Movimientos;
 using HGICtrlUtilidades;
 using HGIData.Modelo;
@@ -224,19 +225,22 @@ namespace HGIWebApi.ApiControllers.Nomina.Procesos
 			{
 				ModeloAutenticacion autenticacion = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Consultar, User);
 
-				HGIErp.Ctrl_Nomina nomina_erp = new HGIErp.Ctrl_Nomina();
+				//HGIErp.Ctrl_Nomina nomina_erp = new HGIErp.Ctrl_Nomina();
 
-				ObjVariablesGlobales obj_variables_globales = new ObjVariablesGlobales();
+				//ObjVariablesGlobales obj_variables_globales = new ObjVariablesGlobales();
 
-				obj_variables_globales = nomina_erp.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
+				//obj_variables_globales = nomina_erp.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
 
 				Cl_Version.EstablecerConfiguracionRegional();
 
 				DateTime fecha_actual = Convert.ToDateTime(PFecha.ToString(Cl_Fecha.formato_fecha_hginet));
+                Cl_FuncionesBDErp _ctrl = new Cl_FuncionesBDErp(autenticacion);
 
-				long numero_doc = Cl_FuncionesBD.GetPagoDocI(PTransaccion, fecha_actual, ref obj_variables_globales);
+                //long numero_doc = Cl_FuncionesBD.GetPagoDocI(PTransaccion, fecha_actual, ref obj_variables_globales);
+                long numero_doc = _ctrl.GetPagoDocI(PTransaccion, fecha_actual);
 
-				return Request.CreateResponse(HttpStatusCode.OK, numero_doc);
+
+                return Request.CreateResponse(HttpStatusCode.OK, numero_doc);
 			}
 			catch (Exception e)
 			{
@@ -254,18 +258,20 @@ namespace HGIWebApi.ApiControllers.Nomina.Procesos
 			{
 				ModeloAutenticacion autenticacion = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Consultar, User);
 
-				HGIErp.Ctrl_Nomina nomina_erp = new HGIErp.Ctrl_Nomina();
+				//HGIErp.Ctrl_Nomina nomina_erp = new HGIErp.Ctrl_Nomina();
 
-				ObjVariablesGlobales obj_variables_globales = new ObjVariablesGlobales();
-				obj_variables_globales = nomina_erp.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
+				//ObjVariablesGlobales obj_variables_globales = new ObjVariablesGlobales();
+				//obj_variables_globales = nomina_erp.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
 
 				Cl_Version.EstablecerConfiguracionRegional();
 
 				DateTime fecha_actual = Convert.ToDateTime(PFecha.ToString(Cl_Fecha.formato_fecha_hginet));
+                Cl_FuncionesBDErp _ctrl = new Cl_FuncionesBDErp(autenticacion);
 
-				long numero_doc = Cl_FuncionesBD.GetPagoDocF(PTransaccion, fecha_actual, ref obj_variables_globales);
+                //long numero_doc = Cl_FuncionesBD.GetPagoDocF(PTransaccion, fecha_actual, ref obj_variables_globales);
+                long numero_doc = _ctrl.GetPagoDocF(PTransaccion, fecha_actual);
 
-				return Request.CreateResponse(HttpStatusCode.OK, numero_doc);
+                return Request.CreateResponse(HttpStatusCode.OK, numero_doc);
 			}
 			catch (Exception e)
 			{

@@ -1000,15 +1000,17 @@ namespace HGICtrlGeneral.HGIErp_Funciones
             int intBaseIca = (refe_fte != null) ? refe_fte.IntBaseIca : 0;
             decimal porcentajeIca = (refe_fte != null) ? refe_fte.IntPorcentajeIca : 0;
 
-            bool? intRetIca = (from item in context.TblRetRegimen
-                               where item.IntEmpresa.Equals(autenticacion.App_Parametros.UsuarioCodigoEmpresa)
-                               && item.IntTransaccion == PTransaccion
-                               && item.IntTerceroReg == tercero.IntRegimen
-                               && item.IntTerceroResp07 == (tercero.IntResp07 == 1)
-                               && item.IntTerceroResp09 == (tercero.IntResp09 == 1)
-                               && item.IntTerceroGranC == (tercero.IntGranContribuyente == 1)
-                               && item.IntTerceroAutoR == (tercero.IntAutoRetenedor == 1)
-                               select item).FirstOrDefault().IntRetIca;
+            TblRetRegimen ret_regimen = (from item in context.TblRetRegimen
+                                         where item.IntEmpresa.Equals(autenticacion.App_Parametros.UsuarioCodigoEmpresa)
+                                         && item.IntTransaccion == PTransaccion
+                                         && item.IntTerceroReg == tercero.IntRegimen
+                                         && item.IntTerceroResp07 == (tercero.IntResp07 == 1)
+                                         && item.IntTerceroResp09 == (tercero.IntResp09 == 1)
+                                         && item.IntTerceroGranC == (tercero.IntGranContribuyente == 1)
+                                         && item.IntTerceroAutoR == (tercero.IntAutoRetenedor == 1)
+                                         select item).FirstOrDefault();
+
+            bool? intRetIca = (ret_regimen != null) ? ret_regimen.IntRetIca : false;
 
             bool haceRetencionIca = Convert.ToBoolean(tercero.IntRetenedorIca);
 
@@ -1026,7 +1028,7 @@ namespace HGICtrlGeneral.HGIErp_Funciones
             string StrActividadEco = tercero.StrActividadEco;
             bool haceRetencionIca = Convert.ToBoolean(tercero.IntRetenedorIca);
 
-            bool? intRetIca = (from item in context.TblRetRegimen
+            TblRetRegimen ret_regimen = (from item in context.TblRetRegimen
                                where item.IntEmpresa.Equals(autenticacion.App_Parametros.UsuarioCodigoEmpresa)
                                && item.IntTransaccion == PTransaccion
                                && item.IntTerceroReg == tercero.IntRegimen
@@ -1034,7 +1036,9 @@ namespace HGICtrlGeneral.HGIErp_Funciones
                                && item.IntTerceroResp09 == (tercero.IntResp09 == 1)
                                && item.IntTerceroGranC == (tercero.IntGranContribuyente == 1)
                                && item.IntTerceroAutoR == (tercero.IntAutoRetenedor == 1)
-                               select item).FirstOrDefault().IntRetIca;
+                               select item).FirstOrDefault();
+
+            bool? intRetIca = (ret_regimen != null) ? ret_regimen.IntRetIca : false;
 
             var rete_ica = (from item in context.TblRetencionIca
                             where item.StrActividadEco == StrActividadEco
@@ -1103,6 +1107,119 @@ namespace HGICtrlGeneral.HGIErp_Funciones
         }
 
         #endregion
+
+        public decimal GetRetencionCree(string PTransaccion, long PDocumento, byte PCausacion, string PCodigoRet, decimal PintSubtotal, byte PTotalesManual, string PStrTercero)
+        {
+            try
+            {
+                string Actividad1 = "";
+                decimal CuantiaMin;
+                decimal BaseRet;
+                short HaceCree;
+                int BasexTercero;
+                int BasesRFte;
+
+                short EmpresaActual = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
+                TblEmpresas empresa_info = context.TblEmpresas.Where(x => x.IntIdEmpresa == EmpresaActual).FirstOrDefault();
+                TblTransacciones transaccion_info = context.TblTransacciones.Where(x => x.IntEmpresa == EmpresaActual && x.IntIdTransaccion == PTransaccion).FirstOrDefault();
+                short NoManejaBasesReteivaTercero = context.TblTerceros.Where(x => x.StrIdTercero == PStrTercero).Select(x => x.IntNoManejaBasesReteIva.Value).FirstOrDefault();
+
+                int NoManejaBasesReteIvaEmp = empresa_info.IntNoManejaBasesReteIva;
+                Actividad1 = empresa_info.StrActividad;
+                HaceCree = empresa_info.IntResp35;
+                decimal GetRetencionCree = 0;
+
+                if (PCausacion == 0)
+                    PCodigoRet = CodigoRetencionDocumento(PTransaccion, PDocumento, false);
+
+                CuantiaMin = 0; // No aplica bases para ReteCree
+
+                // Determina si usa el subtotal para el cálculo de la base
+                if (transaccion_info.IntBaseReteCreeAIU == 1)
+                    BaseRet = GetDocumentoSubTotalCalc(PTransaccion, PDocumento, 0, 0, 0, 1, 1, 0);
+                else
+                    BaseRet = PintSubtotal;
+
+                // BasexTercero y BasesRFte
+                BasexTercero = transaccion_info.IntBaseReteIvaXTercero;
+                BasesRFte = (BasexTercero == 1)
+                            ? NoManejaBasesReteivaTercero
+                            : NoManejaBasesReteIvaEmp;
+
+                // Condicional para el cálculo de ReteCree
+                if ((BaseRet >= CuantiaMin) || PTotalesManual == 2 || BasesRFte == 1 || PCausacion == 1)
+                {
+                    // Si la transacción es de tipo factura y está habilitado el cálculo de ReteCree
+                    if ((transaccion_info.IntFactura == 1 || transaccion_info.IntFactura == 2) && HaceCree == 1)
+                    {
+                        int IntTarifaCree = context.TblActividadEco.Where(x => x.StrIdActividadEco == Actividad1).FirstOrDefault().IntTarifaCree ?? 0;
+                        decimal PorTar = context.TblTarifasCree.Where(x => x.IntIdTarifaCree == IntTarifaCree).FirstOrDefault().IntPorTar ?? 0;
+                        GetRetencionCree = BaseRet * PorTar;
+                    }
+                }
+
+                return GetRetencionCree;
+            }
+            catch (Exception exception)
+            {
+                throw new ApplicationException(exception.Message, exception.InnerException);
+            }
+        }
+
+        public decimal GetDocumentoSubTotalCalc(string PTransaccion, long PDocumento, byte PBytKardex, byte PInteresTotales, byte PMarcado, byte PAIU, byte PDescuento, int PIntIntKardex)
+        {
+            try
+            {
+                short EmpresaActual = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
+
+                var query = from detalle in context.TblDetalleDocumentos
+                            join producto in context.TblProductos on detalle.StrProducto equals producto.StrIdProducto
+                            where detalle.IntEmpresa == EmpresaActual
+                                && detalle.IntTransaccion == PTransaccion
+                                && detalle.IntDocumento == PDocumento
+                            select new
+                            {
+                                detalle.IntValorTotal,
+                                detalle.IntValorDescuento,
+                                producto.IntKardex,
+                                producto.StrTipo,
+                                producto.IntMarcado,
+                                producto.IntAIU,
+                                producto.IntIncentivo
+                            };
+
+                // Filtrar según los parámetros proporcionados
+                if (PIntIntKardex == 1)
+                    query = query.Where(q => q.IntKardex == 1);
+
+                if (PInteresTotales == 1)
+                    query = query.Where(q => q.StrTipo != "2");
+
+                if (PBytKardex == 1)
+                    query = query.Where(q => q.IntKardex == 1);
+
+                if (PMarcado == 1)
+                    query = query.Where(q => q.IntMarcado == 1);
+
+                if (PAIU == 1)
+                    query = query.Where(q => q.IntAIU == 1);
+
+                int IntPersonalizacion = context.TblEmpresas.Where(x => x.IntIdEmpresa == EmpresaActual).FirstOrDefault().IntPh;
+                if (IntPersonalizacion == 1) //Se iguala a 1 mientras se mira el proceso de Cl_VariablesGlobales._IntPersonalizacion.PH
+                    query = query.Where(q => q.IntIncentivo == 0);
+
+                // Calcular el SubTotal dependiendo si hay descuento o no
+                decimal subTotal = PDescuento == 1 ? query.Sum(q => q.IntValorTotal - q.IntValorDescuento) : query.Sum(q => q.IntValorTotal);
+
+                return subTotal;
+            }
+            catch (Exception exception)
+            {
+                throw new ApplicationException(exception.Message, exception.InnerException);
+            }
+        }
+
+
 
         public long ValidaDocumentoReferencia(string PstrTransaccion, string PstrTercero, long PintDocumento, string PintDocumentoRef)
         {
@@ -1323,6 +1440,122 @@ namespace HGICtrlGeneral.HGIErp_Funciones
             }
 
         }
+
+        public long GetDocumentoConsecutivo(string PTransaccion)
+        {
+            try
+            {
+                int EmpresaActual = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
+
+                var documentoConsecutivo = (from doc in context.TblDocumentos
+                                            where doc.IntEmpresa == EmpresaActual && doc.IntTransaccion == PTransaccion
+                                            orderby doc.IntDocumento descending
+                                            select doc.IntDocumento).FirstOrDefault();
+
+                return documentoConsecutivo != 0 ? documentoConsecutivo : 0;
+            }
+            catch (Exception exception)
+            {
+                throw new ApplicationException(exception.Message, exception.InnerException);
+            }
+
+        }
+
+
+        #region Dispersion de fondos
+        public long GetPagoDocI(string PTransaccion, DateTime PFecha)
+        {
+            long Documento = 0;
+            int EmpresaActual = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
+
+            try
+            {
+                Documento = (from pago in context.TblDocPagos
+                             where pago.IntEmpresa == EmpresaActual
+                                   && pago.IntTipoRecibo == PTransaccion
+                                   && pago.DatFecha == PFecha
+                             select pago.IntRecibo).Min();
+            }
+            catch (Exception)
+            {
+                Documento = 0;
+            }
+
+            if (Documento == 0)
+            {
+                try
+                {
+                    Documento = (from pago in context.TblDocPagos
+                                 where pago.IntEmpresa == EmpresaActual
+                                       && pago.IntTipoRecibo == PTransaccion
+                                       && pago.DatFecha < PFecha
+                                 select pago.IntRecibo).Max();
+                }
+                catch (Exception)
+                {
+                    Documento = 0;
+                }
+            }
+
+            return Documento;
+        }
+
+
+        public long GetPagoDocF(string PTransaccion, DateTime PFecha)
+        {
+            long Documento = 0;
+            int EmpresaActual = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
+
+            try
+            {
+                Documento = (from pago in context.TblDocPagos
+                             where pago.IntEmpresa == EmpresaActual
+                                   && pago.IntTipoRecibo == PTransaccion
+                                   && pago.DatFecha == PFecha
+                             select pago.IntRecibo).Max();
+            }
+            catch (Exception)
+            {
+                Documento = 0;
+            }
+
+            if (Documento == 0)
+            {
+                try
+                {
+                    Documento = (from pago in context.TblDocPagos
+                                 where pago.IntEmpresa == EmpresaActual
+                                       && pago.IntTipoRecibo == PTransaccion
+                                       && pago.DatFecha > PFecha
+                                 select pago.IntRecibo).Min();
+                }
+                catch (Exception)
+                {
+                    Documento = 0;
+                }
+            }
+
+            if (Documento == 0)
+            {
+                try
+                {
+                    Documento = (from pago in context.TblDocPagos
+                                 where pago.IntEmpresa == EmpresaActual
+                                       && pago.IntTipoRecibo == PTransaccion
+                                       && pago.DatFecha < PFecha
+                                 select pago.IntRecibo).Max();
+                }
+                catch (Exception)
+                {
+                    Documento = 0;
+                }
+            }
+
+            return Documento;
+        }
+
+
+        #endregion
 
     }
 }
