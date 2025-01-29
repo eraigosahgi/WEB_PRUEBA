@@ -479,10 +479,10 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
                         {
                         }
                     }
-                    else
-                    {
-                        throw new ApplicationException("Producto no maneja kardex");
-                    } 
+                    //else
+                    //{
+                    //    throw new ApplicationException("Producto no maneja kardex");
+                    //} 
                 }
 
 
