@@ -1,4 +1,5 @@
 ﻿using FworkHgi;
+using HGICtrlGeneral.HGIErp_Funciones;
 using HGICtrlUtilidades;
 using HGIData.ControllerSql;
 using HGIData.Modelo;
@@ -63,13 +64,16 @@ namespace HGICtrlGeneral.Administrativo
 		public void ProcesarPedidos()
 		{
 
-			HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
-			ObjVariablesGlobales obj_variables_globales = new ObjVariablesGlobales();
-			obj_variables_globales = proceso_admin.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
+			//HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
+			//ObjVariablesGlobales obj_variables_globales = new ObjVariablesGlobales();
+			//obj_variables_globales = proceso_admin.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
 
-			proceso_admin.GeneraSaldoPedidos(autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, ref obj_variables_globales);
+			//proceso_admin.GeneraSaldoPedidos(autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, ref obj_variables_globales);
 
-		}
+            Cl_FuncionesBDErp _ctrl = new Cl_FuncionesBDErp(autenticacion);
+            _ctrl.GeneraSaldosPedido("0", autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, 0, 0, true);
+
+        }
 
 		#endregion
 

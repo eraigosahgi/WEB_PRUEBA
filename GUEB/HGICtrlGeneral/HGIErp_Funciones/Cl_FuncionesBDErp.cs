@@ -149,83 +149,90 @@ namespace HGICtrlGeneral.HGIErp_Funciones
             int AgnoActual = autenticacion.App_Parametros.UsuarioAnyo;
             int PeriodoActual = autenticacion.App_Parametros.UsuarioPeriodo;
             int IdAplicativo = autenticacion.App_Codigo;
-            short PeriodosAno1 = Cl_VariablesGlobales.PeriodosAno1;
-
-            string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
-
-            if (GetPeriodoAbierto(AgnoActual, PeriodoActual, false, true) == false)
-                return;
-
-            Strsql = "DELETE FROM  TblSaldoPedidos " + Environment.NewLine;
-            Strsql += "WHERE IntEmpresa = " + EmpresaActual + Environment.NewLine;
-            Strsql += "AND IntAno = " + PintAno + Environment.NewLine;
-            Strsql += "AND IntPeriodo = " + PintPeriodo + Environment.NewLine;
-
-            if (PstrTercero != "0")
-                Strsql += "AND StrTercero = '" + PstrTercero + "'" + Environment.NewLine;
-
-            if (PintDocumento != 0)
-                Strsql += "AND IntDocumento = " + PintDocumento + Environment.NewLine;
-
-            Cl_Funciones.EjecutaInstruccion(Strsql, 1, conexion_sql);
-
-            TblEmpresas Empresa = context.TblEmpresas.Where(t => t.IntIdEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa).FirstOrDefault();
-
-            if (Empresa.IntPedidoIniciaEnPeriodo == 0 & PbytSinSaldoIni == 0)
+            try
             {
-                Strsql = " INSERT INTO TblSaldoPedidos( IntEmpresa, IntAno, IntPeriodo, IntTransaccion, IntDocumento,StrTercero,IntBodega,StrVinculado,StrProducto,IntId,StrLote,StrTalla,StrColor,StrSerie1, IntDocumentoRef, IntValor, IntPedidoInicial, IntSaldoAnterior,IntPorDescuento)" + Environment.NewLine;
-                Strsql += "SELECT TblSaldoPedidos.IntEmpresa" + Environment.NewLine;
-                Strsql += "," + PintAno + Environment.NewLine;
-                Strsql += "," + PintPeriodo + Environment.NewLine;
-                Strsql += ",TblSaldoPedidos.IntTransaccion" + Environment.NewLine;
-                Strsql += ",TblSaldoPedidos.IntDocumento" + Environment.NewLine;
-                Strsql += ",'" + PstrTercero + "'" + Environment.NewLine;
-                Strsql += ",TblSaldoPedidos.IntBodega" + Environment.NewLine;
-                Strsql += ",StrVinculado" + Environment.NewLine;
-                Strsql += ",StrProducto" + Environment.NewLine;
-                Strsql += ",IntId" + Environment.NewLine;
-                Strsql += ",StrLote" + Environment.NewLine;
-                Strsql += ",StrTalla" + Environment.NewLine;
-                Strsql += ",StrColor" + Environment.NewLine;
-                Strsql += ",StrSerie" + Environment.NewLine;
-                Strsql += ",IntDocumentoRef" + Environment.NewLine;
-                Strsql += ",TblSaldoPedidos.IntValor" + Environment.NewLine;
-                Strsql += ",TblSaldoPedidos.IntPedidoInicial" + Environment.NewLine;
-                Strsql += ",TblSaldoPedidos.IntSaldoFinal" + Environment.NewLine;
-                Strsql += ",TblSaldoPedidos.IntPorDescuento" + Environment.NewLine;
-                Strsql += "From QrySaldoPedidos as TblSaldoPedidos" + Environment.NewLine;
-                Strsql += "inner join TblDocumentos on TblSaldoPedidos.IntEmpresa = TblDocumentos.IntEmpresa And TblSaldoPedidos.IntTransaccion = TblDocumentos.IntTransaccion And TblSaldoPedidos.IntDocumento = TblDocumentos.IntDocumento" + Environment.NewLine;
-                Strsql += "inner join TblTransacciones On TblDocumentos.IntEmpresa = TblTransacciones.IntEmpresa And TblDocumentos.IntTransaccion = TblTransacciones.IntIdTransaccion" + Environment.NewLine;
-                Strsql += "Where TblSaldoPedidos.IntEmpresa = " + EmpresaActual + Environment.NewLine;
+                int PeriodosAno1 = GetAnoPeriodosAno(AgnoActual, Convert.ToByte(IdAplicativo));
 
-                if (PintPeriodo == 1)
-                {
-                    Strsql += "And TblSaldoPedidos.IntAno = " + (PintAno - 1) + Environment.NewLine;
-                    Strsql += "AND TblSaldoPedidos.IntPeriodo = " + PeriodosAno1 + Environment.NewLine;
-                }
-                else
-                {
-                    Strsql += "AND TblSaldoPedidos.IntAno = " + PintAno + Environment.NewLine;
-                    Strsql += "AND TblSaldoPedidos.IntPeriodo = " + (PintPeriodo - 1) + Environment.NewLine;
-                }
+                string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
 
-                Strsql += "AND TblSaldoPedidos.IntSaldoFinal <>0" + Environment.NewLine;
+                if (GetPeriodoAbierto(AgnoActual, PeriodoActual, false, true) == false)
+                    return;
 
-                if (Empresa.IntPedidoIgnoraNegativos == 1)
-                    Strsql += "AND TblSaldoPedidos.IntSaldoFinal >0" + Environment.NewLine;
+                Strsql = "DELETE FROM  TblSaldoPedidos " + Environment.NewLine;
+                Strsql += "WHERE IntEmpresa = " + EmpresaActual + Environment.NewLine;
+                Strsql += "AND IntAno = " + PintAno + Environment.NewLine;
+                Strsql += "AND IntPeriodo = " + PintPeriodo + Environment.NewLine;
 
-                if (!PstrTercero.Equals("0"))
-                    Strsql += "AND TblSaldoPedidos.StrTercero = '" + PstrTercero + "'" + Environment.NewLine;
+                if (PstrTercero != "0")
+                    Strsql += "AND StrTercero = '" + PstrTercero + "'" + Environment.NewLine;
 
                 if (PintDocumento != 0)
-                    Strsql += "AND TblSaldoPedidos.IntDocumento = " + PintDocumento + Environment.NewLine;
+                    Strsql += "AND IntDocumento = " + PintDocumento + Environment.NewLine;
 
-                StrCond1 = "AND TblTransacciones.IntGestionPedidos = 0" + Environment.NewLine;
-                StrCond2 = "AND TblTransacciones.IntGestionPedidos = 1" + Environment.NewLine;
-                StrCond2 += "AND TblDocumentos.IntGestion >= 1" + Environment.NewLine;
+                Cl_Funciones.EjecutaInstruccion(Strsql, 1, conexion_sql);
 
-                Cl_Funciones.EjecutaInstruccion(Strsql + StrCond1, 1, conexion_sql);
-                Cl_Funciones.EjecutaInstruccion(Strsql + StrCond2, 1, conexion_sql);
+                TblEmpresas Empresa = context.TblEmpresas.Where(t => t.IntIdEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa).FirstOrDefault();
+
+                if (Empresa.IntPedidoIniciaEnPeriodo == 0 & PbytSinSaldoIni == 0)
+                {
+                    Strsql = " INSERT INTO TblSaldoPedidos( IntEmpresa, IntAno, IntPeriodo, IntTransaccion, IntDocumento,StrTercero,IntBodega,StrVinculado,StrProducto,IntId,StrLote,StrTalla,StrColor,StrSerie1, IntDocumentoRef, IntValor, IntPedidoInicial, IntSaldoAnterior,IntPorDescuento)" + Environment.NewLine;
+                    Strsql += "SELECT TblSaldoPedidos.IntEmpresa" + Environment.NewLine;
+                    Strsql += "," + PintAno + Environment.NewLine;
+                    Strsql += "," + PintPeriodo + Environment.NewLine;
+                    Strsql += ",TblSaldoPedidos.IntTransaccion" + Environment.NewLine;
+                    Strsql += ",TblSaldoPedidos.IntDocumento" + Environment.NewLine;
+                    Strsql += ",'" + PstrTercero + "'" + Environment.NewLine;
+                    Strsql += ",TblSaldoPedidos.IntBodega" + Environment.NewLine;
+                    Strsql += ",StrVinculado" + Environment.NewLine;
+                    Strsql += ",StrProducto" + Environment.NewLine;
+                    Strsql += ",IntId" + Environment.NewLine;
+                    Strsql += ",StrLote" + Environment.NewLine;
+                    Strsql += ",StrTalla" + Environment.NewLine;
+                    Strsql += ",StrColor" + Environment.NewLine;
+                    Strsql += ",StrSerie" + Environment.NewLine;
+                    Strsql += ",IntDocumentoRef" + Environment.NewLine;
+                    Strsql += ",TblSaldoPedidos.IntValor" + Environment.NewLine;
+                    Strsql += ",TblSaldoPedidos.IntPedidoInicial" + Environment.NewLine;
+                    Strsql += ",TblSaldoPedidos.IntSaldoFinal" + Environment.NewLine;
+                    Strsql += ",TblSaldoPedidos.IntPorDescuento" + Environment.NewLine;
+                    Strsql += "From QrySaldoPedidos as TblSaldoPedidos" + Environment.NewLine;
+                    Strsql += "inner join TblDocumentos on TblSaldoPedidos.IntEmpresa = TblDocumentos.IntEmpresa And TblSaldoPedidos.IntTransaccion = TblDocumentos.IntTransaccion And TblSaldoPedidos.IntDocumento = TblDocumentos.IntDocumento" + Environment.NewLine;
+                    Strsql += "inner join TblTransacciones On TblDocumentos.IntEmpresa = TblTransacciones.IntEmpresa And TblDocumentos.IntTransaccion = TblTransacciones.IntIdTransaccion" + Environment.NewLine;
+                    Strsql += "Where TblSaldoPedidos.IntEmpresa = " + EmpresaActual + Environment.NewLine;
+
+                    if (PintPeriodo == 1)
+                    {
+                        Strsql += "And TblSaldoPedidos.IntAno = " + (PintAno - 1) + Environment.NewLine;
+                        Strsql += "AND TblSaldoPedidos.IntPeriodo = " + PeriodosAno1 + Environment.NewLine;
+                    }
+                    else
+                    {
+                        Strsql += "AND TblSaldoPedidos.IntAno = " + PintAno + Environment.NewLine;
+                        Strsql += "AND TblSaldoPedidos.IntPeriodo = " + (PintPeriodo - 1) + Environment.NewLine;
+                    }
+
+                    Strsql += "AND TblSaldoPedidos.IntSaldoFinal <>0" + Environment.NewLine;
+
+                    if (Empresa.IntPedidoIgnoraNegativos == 1)
+                        Strsql += "AND TblSaldoPedidos.IntSaldoFinal >0" + Environment.NewLine;
+
+                    if (!PstrTercero.Equals("0"))
+                        Strsql += "AND TblSaldoPedidos.StrTercero = '" + PstrTercero + "'" + Environment.NewLine;
+
+                    if (PintDocumento != 0)
+                        Strsql += "AND TblSaldoPedidos.IntDocumento = " + PintDocumento + Environment.NewLine;
+
+                    StrCond1 = "AND TblTransacciones.IntGestionPedidos = 0" + Environment.NewLine;
+                    StrCond2 = "AND TblTransacciones.IntGestionPedidos = 1" + Environment.NewLine;
+                    StrCond2 += "AND TblDocumentos.IntGestion >= 1" + Environment.NewLine;
+
+                    Cl_Funciones.EjecutaInstruccion(Strsql + StrCond1, 1, conexion_sql);
+                    Cl_Funciones.EjecutaInstruccion(Strsql + StrCond2, 1, conexion_sql);
+                }
+            }
+            catch (Exception exception)
+            {
+                throw new ApplicationException(exception.Message, exception.InnerException);
             }
         }
 
@@ -438,20 +445,23 @@ namespace HGICtrlGeneral.HGIErp_Funciones
             {
                 short Estado;
 
-                TblCalendarioEstado CalendarioEstado = context.TblCalendarioEstado.Where(t => t.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa && t.IntAno == autenticacion.App_Parametros.UsuarioAnyo && t.IntPeriodo == autenticacion.App_Parametros.UsuarioPeriodo && t.IntPeriodo == autenticacion.App_Codigo).FirstOrDefault();
+                TblCalendarioEstado CalendarioEstado = context.TblCalendarioEstado.Where(t => t.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa && t.IntAno == autenticacion.App_Parametros.UsuarioAnyo && t.IntPeriodo == autenticacion.App_Parametros.UsuarioPeriodo && t.IntAplicativo == autenticacion.App_Codigo).FirstOrDefault();
 
-                Estado = (CalendarioEstado.IntCerrado.HasValue) ? CalendarioEstado.IntCerrado.Value : (short)0;
-
-                //AMTR GetPeriodoAbierto = true;
-
-                if (Estado == 1)
+                if (CalendarioEstado != null)
                 {
-                    if (Pmensaje)
+                    Estado = (CalendarioEstado.IntCerrado.HasValue) ? CalendarioEstado.IntCerrado.Value : (short)0;
+
+                    //AMTR GetPeriodoAbierto = true;
+
+                    if (Estado == 1)
                     {
-                        Cl_FuncionesErp funciones_erp = new Cl_FuncionesErp(autenticacion);
-                        funciones_erp.MensajePeriodoGuardado(Pano, Pperiodo, autenticacion.App_Codigo);
-                        return false;
-                    }
+                        if (Pmensaje)
+                        {
+                            Cl_FuncionesErp funciones_erp = new Cl_FuncionesErp(autenticacion);
+                            funciones_erp.MensajePeriodoGuardado(Pano, Pperiodo, autenticacion.App_Codigo);
+                            return false;
+                        }
+                    } 
                 }
 
                 return true;
@@ -1034,14 +1044,14 @@ namespace HGICtrlGeneral.HGIErp_Funciones
             bool haceRetencionIca = Convert.ToBoolean(tercero.IntRetenedorIca);
 
             TblRetRegimen ret_regimen = (from item in context.TblRetRegimen
-                               where item.IntEmpresa.Equals(autenticacion.App_Parametros.UsuarioCodigoEmpresa)
-                               && item.IntTransaccion == PTransaccion
-                               && item.IntTerceroReg == tercero.IntRegimen
-                               && item.IntTerceroResp07 == (tercero.IntResp07 == 1)
-                               && item.IntTerceroResp09 == (tercero.IntResp09 == 1)
-                               && item.IntTerceroGranC == (tercero.IntGranContribuyente == 1)
-                               && item.IntTerceroAutoR == (tercero.IntAutoRetenedor == 1)
-                               select item).FirstOrDefault();
+                                         where item.IntEmpresa.Equals(autenticacion.App_Parametros.UsuarioCodigoEmpresa)
+                                         && item.IntTransaccion == PTransaccion
+                                         && item.IntTerceroReg == tercero.IntRegimen
+                                         && item.IntTerceroResp07 == (tercero.IntResp07 == 1)
+                                         && item.IntTerceroResp09 == (tercero.IntResp09 == 1)
+                                         && item.IntTerceroGranC == (tercero.IntGranContribuyente == 1)
+                                         && item.IntTerceroAutoR == (tercero.IntAutoRetenedor == 1)
+                                         select item).FirstOrDefault();
 
             bool? intRetIca = (ret_regimen != null) ? ret_regimen.IntRetIca : false;
 
@@ -1561,6 +1571,5 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 
 
         #endregion
-
     }
 }
