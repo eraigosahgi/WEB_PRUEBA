@@ -9,6 +9,8 @@ using HGICtrlUtilidades;
 using DevExtreme.AspNet.Mvc;
 using DevExtreme.AspNet.Data.ResponseModel;
 using DevExtreme.AspNet.Data;
+using HGIDataMigraciones;
+using static HGIDataMigraciones.Migracion;
 
 namespace HGICtrlGeneral.Perfiles
 {
@@ -99,6 +101,25 @@ namespace HGICtrlGeneral.Perfiles
 
 
                 objeto_retorno = this.Add(objeto);
+
+                try
+                {
+                    ObjAutenticacion auth = new ObjAutenticacion();
+                    auth.empresa_identificacion = autenticacion.Empresa_Identificacion;
+                    auth.bd_servidor = autenticacion.BD_Servidor;
+                    auth.bd_nombre = autenticacion.BD_Nombre;
+                    auth.bd_usuario = autenticacion.BD_Usuario;
+                    auth.bd_clave = autenticacion.BD_Clave;
+                    auth.app_codigo = autenticacion.App_Codigo;
+                    auth.app_edicion_codigo = autenticacion.App_Edicion_Codigo;
+                    auth.app_usuario = autenticacion.App_Usuario;
+                    auth.modo_control_serial = 0;
+
+                    ProcesosGenerales.PermisosXPerfilMasivo(auth);
+                }
+                catch (Exception)
+                {
+                }
             }
             catch (Exception e)
             {

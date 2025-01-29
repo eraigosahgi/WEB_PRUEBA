@@ -821,22 +821,22 @@ namespace HGICtrlGeneral.Usuarios
                         if (Permiso_Usuario.Activado)
                             retorno.Activado = true;
 
-                        if (Permiso_Usuario.Anular )
+                        if (Permiso_Usuario.Anular)
                             retorno.Anular = true;
 
-                        if (Permiso_Usuario.Editar )
+                        if (Permiso_Usuario.Editar)
                             retorno.Editar = true;
 
-                        if (Permiso_Usuario.Eliminar )
+                        if (Permiso_Usuario.Eliminar)
                             retorno.Eliminar = true;
 
-                        if (Permiso_Usuario.Gestion )
+                        if (Permiso_Usuario.Gestion)
                             retorno.Gestion = true;
 
-                        if (Permiso_Usuario.Imprimir )
+                        if (Permiso_Usuario.Imprimir)
                             retorno.Imprimir = true;
 
-                        if (Permiso_Usuario.Ingresar )
+                        if (Permiso_Usuario.Ingresar)
                             retorno.Ingresar = true;
                     }
 
@@ -1135,7 +1135,7 @@ namespace HGICtrlGeneral.Usuarios
                             if (ex.Message.Contains("no existe"))
                             {
                                 item.IdSeguridad = Guid.NewGuid();
-                                this.Insertar(item); 
+                                this.Insertar(item);
                             }
                         }
                         catch (Exception)
@@ -1220,8 +1220,8 @@ namespace HGICtrlGeneral.Usuarios
                 if (opcion_usuario != null)
                     mensaje_adicional = string.Format("Código '{0}'", opcion_usuario.Usuario);
 
-				throw new ApplicationException(string.Format("{0} {1}", mensaje_adicional, e.Message), e.InnerException);
-			}
+                throw new ApplicationException(string.Format("{0} {1}", mensaje_adicional, e.Message), e.InnerException);
+            }
             return opcion_usuario;
         }
 
@@ -1245,8 +1245,8 @@ namespace HGICtrlGeneral.Usuarios
                 if (opcion_usuario != null)
                     mensaje_adicional = string.Format("Código '{0}'", opcion_usuario.Usuario);
 
-				throw new ApplicationException(string.Format("{0} {1}", mensaje_adicional, e.Message), e.InnerException);
-			}
+                throw new ApplicationException(string.Format("{0} {1}", mensaje_adicional, e.Message), e.InnerException);
+            }
             return true;
         }
 
