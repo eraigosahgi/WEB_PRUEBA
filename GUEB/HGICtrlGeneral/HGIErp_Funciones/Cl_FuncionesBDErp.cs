@@ -1234,8 +1234,6 @@ namespace HGICtrlGeneral.HGIErp_Funciones
             }
         }
 
-
-
         public long ValidaDocumentoReferencia(string PstrTransaccion, string PstrTercero, long PintDocumento, string PintDocumentoRef)
         {
             try
@@ -1476,7 +1474,6 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 
         }
 
-
         public int ValidaTerceroCarteraVencida(string PTercero)
         {
             try
@@ -1536,7 +1533,38 @@ namespace HGICtrlGeneral.HGIErp_Funciones
             }
         }
 
+        public decimal BaseCuenta(string PCuenta, decimal PValor)
+        {
+            decimal Vbase = 0;
+            decimal VPbase = 0;
+            decimal IntBase = 0;
 
+            int ModoActual = autenticacion.App_Parametros.UsuarioModoContable;
+
+            if (ModoActual == 1)
+            {
+                IntBase = context.TblPlanContableNIIF.Where(x => x.StrIdCuenta == PCuenta && x.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa).FirstOrDefault().IntBase;
+
+                if (IntBase == 1)
+                {
+                    VPbase = context.TblPlanContableNIIF.Where(x => x.StrIdCuenta == PCuenta && x.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa).FirstOrDefault().IntPorcentaje;
+                }
+            }
+            else
+            {
+                IntBase = context.TblPlanContablePCGA.Where(x => x.StrIdCuenta == PCuenta && x.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa).FirstOrDefault().IntBase;
+
+                if (IntBase == 1)
+                {
+                    VPbase = context.TblPlanContablePCGA.Where(x => x.StrIdCuenta == PCuenta && x.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa).FirstOrDefault().IntPorcentaje;
+                }
+            }
+
+            if (VPbase > 0)
+                Vbase = Math.Round(PValor / (VPbase), 0);
+
+            return Vbase;
+        }
 
 
         #region Dispersion de fondos

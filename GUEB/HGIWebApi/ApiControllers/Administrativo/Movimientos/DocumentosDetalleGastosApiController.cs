@@ -1,5 +1,6 @@
 ﻿using FworkHgi;
 using HGICtrlAdministrativo.Movimientos;
+using HGICtrlGeneral.HGIErp_Funciones;
 using HGICtrlUtilidades;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
@@ -238,7 +239,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 		[JwtAuthentication]
 		[HttpGet]
 		[Route("api/DocumentosDetalleGastos/BaseCuenta")]
-		public HttpResponseMessage BaseCuenta(string cuenta, double valor)
+		public HttpResponseMessage BaseCuenta(string cuenta, decimal valor)
 		{
 			try
 			{
@@ -247,15 +248,19 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				Ctrl_ProcesosAdmin _controlador = new Ctrl_ProcesosAdmin(auth);
 
 
-				long result = 0;
+				decimal result = 0;
 				try
 				{
-					HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
-					ObjVariablesGlobales obj_variables_globales = new ObjVariablesGlobales();
-					obj_variables_globales = proceso_admin.EstablecerConexion(auth.App_Codigo, auth.Empresa_Identificacion, auth.App_Parametros.UsuarioCodigoEmpresa, auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo, auth.App_Usuario, auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, "1");
+                    //HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
+                    //ObjVariablesGlobales obj_variables_globales = new ObjVariablesGlobales();
+                    //obj_variables_globales = proceso_admin.EstablecerConexion(auth.App_Codigo, auth.Empresa_Identificacion, auth.App_Parametros.UsuarioCodigoEmpresa, auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo, auth.App_Usuario, auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, "1");
 
-					result = FworkHgi.Cl_FuncionesBD.BaseCuenta(cuenta, valor, ref obj_variables_globales);
-				}
+                    //result = FworkHgi.Cl_FuncionesBD.BaseCuenta(cuenta, valor, ref obj_variables_globales);
+
+                    Cl_FuncionesBDErp _ctrl_funcionesBDErp = new Cl_FuncionesBDErp(auth);
+                    result = _ctrl_funcionesBDErp.BaseCuenta(cuenta, valor);
+
+                }
 				catch (Exception)
 				{
 					//Validar Error					
