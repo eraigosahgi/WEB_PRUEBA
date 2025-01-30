@@ -1443,6 +1443,32 @@ namespace HGIDataMigraciones
             }
         }
 
+        public static void QryCarteraVencida(ObjAutenticacion auth, int DiasBloqueo)
+        {
+            string StrSql;
+            string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(auth.bd_servidor, auth.bd_nombre, 1, auth.bd_usuario, auth.bd_clave, 1, auth.app_usuario);
+
+            try
+            {
+                StrSql = "select QryCarteraTercero.* from QryCarteraTercero" + Environment.NewLine;
+                if (DiasBloqueo > 0)
+                    StrSql += "Where intedaddoc > " + DiasBloqueo + Environment.NewLine;
+                else
+                {
+                    StrSql += "INNER JOIN TblTerceros on QryCarteraTercero.StrTercero = TblTerceros.StrIdTercero" + Environment.NewLine;
+                    StrSql += "INNER JOIN TblTiposTercero on TblTerceros.IntTipoTercero = TblTiposTercero.IntIdTipoTercero" + Environment.NewLine;
+                    StrSql += "Where intedaddoc > TblTiposTercero.IntDiasBloqueoCartera" + Environment.NewLine;
+                }
+
+                Cl_FuncionesBD.ActualizaConsulta("QryCarteraVencida", StrSql, conexion_sql);
+            }
+            catch (Exception exception)
+            {
+                throw new ApplicationException(exception.Message, exception.InnerException);
+            }
+        }
+
+
         public static void QryCarteraEdad(ObjAutenticacion auth, DateTime PFecha)
         {
             string Strsql = string.Empty;

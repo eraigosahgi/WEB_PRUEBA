@@ -461,7 +461,7 @@ namespace HGICtrlGeneral.HGIErp_Funciones
                             funciones_erp.MensajePeriodoGuardado(Pano, Pperiodo, autenticacion.App_Codigo);
                             return false;
                         }
-                    } 
+                    }
                 }
 
                 return true;
@@ -1475,6 +1475,68 @@ namespace HGICtrlGeneral.HGIErp_Funciones
             }
 
         }
+
+
+        public int ValidaTerceroCarteraVencida(string PTercero)
+        {
+            try
+            {
+                // Variables
+                int IntDias;
+                int DiasGracia;
+                int EmpresaActual = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
+                int AgnoActual = autenticacion.App_Parametros.UsuarioAnyo;
+                int PeriodoActual = autenticacion.App_Parametros.UsuarioPeriodo;
+
+                TblEmpresas info_empresa = context.TblEmpresas.Where(x => x.IntIdEmpresa == EmpresaActual).FirstOrDefault();
+
+                int ControlDias = info_empresa.IntControlDiasCartera;
+                int DiasBloqueo = info_empresa.IntDiasBloqueoCartera;
+
+                DiasGracia = context.TblTerceros.Where(x => x.StrIdTercero == PTercero).Select(x => x.IntDiasGracia ?? 0).FirstOrDefault();
+
+
+                if (ControlDias == 0)
+                    return 0;
+
+                ObjAutenticacion auth = new ObjAutenticacion();
+                auth.empresa_identificacion = autenticacion.Empresa_Identificacion;
+                auth.bd_servidor = autenticacion.BD_Servidor;
+                auth.bd_nombre = autenticacion.BD_Nombre;
+                auth.bd_usuario = autenticacion.BD_Usuario;
+                auth.bd_clave = autenticacion.BD_Clave;
+                auth.app_codigo = autenticacion.App_Codigo;
+                auth.app_edicion_codigo = autenticacion.App_Edicion_Codigo;
+                auth.app_usuario = autenticacion.App_Usuario;
+                auth.modo_control_serial = 0;
+
+                GestionVistas.QryCarteraVencida(auth, DiasBloqueo);
+
+                try
+                {
+                    IntDias = (from item in context.QryCarteraVencida
+                              where item.IntEmpresa == EmpresaActual
+                              && item.IntAno == AgnoActual
+                              && item.IntPeriodo == PeriodoActual
+                              && item.StrTercero == PTercero
+                              select item.IntEdadDoc ?? 0).FirstOrDefault();
+
+                    IntDias = IntDias - DiasGracia - DiasBloqueo;
+                }
+                catch (Exception)
+                {
+                    IntDias = 0;
+                }
+
+                return IntDias > 0 ? 1 : 0;
+            }
+            catch (Exception exception)
+            {
+                throw new ApplicationException(exception.Message, exception.InnerException);
+            }
+        }
+
+
 
 
         #region Dispersion de fondos

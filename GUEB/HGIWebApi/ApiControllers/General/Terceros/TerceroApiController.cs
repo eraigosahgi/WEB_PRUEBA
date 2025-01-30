@@ -838,7 +838,6 @@ namespace HGIWebApi.ApiControllers
 		/// </summary>
 		/// <param name="codigo_terero">Identificación del tercero.</param>
 		/// <returns>Estado cartera cliente. 1 = cartera vencida / 0 = cartera activa.</returns>
-		/// <author>Walter Rodríguez C.</author>
 		[JwtAuthentication]
 		[HttpGet]
 		[Route("api/Terceros/ValidarEstadoCartera")]
@@ -848,20 +847,23 @@ namespace HGIWebApi.ApiControllers
 			{
 				// Obtener datos de autenticación
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+                Cl_FuncionesBDErp _ctrl_funcionesBDErp = new Cl_FuncionesBDErp(auth);
 
-				// Variables globales
-				HGIErp.Ctrl_Administrativo ctrl_adm = new HGIErp.Ctrl_Administrativo();
-				ObjVariablesGlobales obj_variables_globales = new ObjVariablesGlobales();
-				obj_variables_globales = ctrl_adm.EstablecerConexion(auth.App_Codigo, auth.Empresa_Identificacion, auth.App_Parametros.UsuarioCodigoEmpresa, auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo, auth.App_Usuario, auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, "1");
+                // Variables globales
+                //HGIErp.Ctrl_Administrativo ctrl_adm = new HGIErp.Ctrl_Administrativo();
+                //ObjVariablesGlobales obj_variables_globales = new ObjVariablesGlobales();
+                //obj_variables_globales = ctrl_adm.EstablecerConexion(auth.App_Codigo, auth.Empresa_Identificacion, auth.App_Parametros.UsuarioCodigoEmpresa, auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo, auth.App_Usuario, auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, "1");
 
-				// Declarar variable
-				bool carteraVencida = false;
+                // Declarar variable
+                bool carteraVencida = false;
 
 				// Consultar estado de la cartera del tercero
-				int estadoCartera = Cl_FuncionesBD.ValidaTerceroCarteraVencida(codigo_tercero, ref obj_variables_globales);
+				//int estadoCartera = Cl_FuncionesBD.ValidaTerceroCarteraVencida(codigo_tercero, ref obj_variables_globales);
+                int estadoCartera = _ctrl_funcionesBDErp.ValidaTerceroCarteraVencida(codigo_tercero);
 
-				// Validar estado cartera
-				if (estadoCartera == 1)
+
+                // Validar estado cartera
+                if (estadoCartera == 1)
 				{
 					carteraVencida = true;
 				}
