@@ -337,6 +337,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
           <Property Name="StrUsuarioBd" Type="varchar" MaxLength="50" />
           <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
           <Property Name="IntEmpresaEcommerce" Type="smallint" Nullable="false" />
+          <Property Name="StrNombreCompania" Type="varchar" MaxLength="200" />
         </EntityType>
         <EntityType Name="TblAreas">
           <Key>
@@ -9139,6 +9140,23 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryCarteraTercero' no tiene defin
           <Property Name="IntCupo" Type="bigint" />
         </EntityType>
         <!--Errores durante la generación:
+advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryCarteraVencida' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
+        <EntityType Name="QryCarteraVencida">
+          <Key>
+            <PropertyRef Name="IntEmpresa" />
+            <PropertyRef Name="IntAno" />
+            <PropertyRef Name="IntPeriodo" />
+            <PropertyRef Name="StrTercero" />
+          </Key>
+          <Property Name="IntEmpresa" Type="smallint" Nullable="false" />
+          <Property Name="IntAno" Type="smallint" Nullable="false" />
+          <Property Name="IntPeriodo" Type="smallint" Nullable="false" />
+          <Property Name="StrTercero" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="IntSaldoF" Type="numeric" Precision="38" Scale="5" />
+          <Property Name="IntEdadDoc" Type="int" />
+          <Property Name="IntCupo" Type="bigint" />
+        </EntityType>
+        <!--Errores durante la generación:
 advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
         <EntityType Name="QrySaldoPedidos">
           <Key>
@@ -13989,6 +14007,17 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosInvP' no tiene definida 
     [QryCarteraTercero].[IntCupo] AS [IntCupo]
     FROM [dbo].[QryCarteraTercero] AS [QryCarteraTercero]</DefiningQuery>
           </EntitySet>
+          <EntitySet Name="QryCarteraVencida" EntityType="Self.QryCarteraVencida" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [QryCarteraVencida].[IntEmpresa] AS [IntEmpresa], 
+    [QryCarteraVencida].[IntAno] AS [IntAno], 
+    [QryCarteraVencida].[IntPeriodo] AS [IntPeriodo], 
+    [QryCarteraVencida].[StrTercero] AS [StrTercero], 
+    [QryCarteraVencida].[IntSaldoF] AS [IntSaldoF], 
+    [QryCarteraVencida].[IntEdadDoc] AS [IntEdadDoc], 
+    [QryCarteraVencida].[IntCupo] AS [IntCupo]
+    FROM [dbo].[QryCarteraVencida] AS [QryCarteraVencida]</DefiningQuery>
+          </EntitySet>
           <EntitySet Name="QrySaldoPedidos" EntityType="Self.QrySaldoPedidos" store:Type="Views" store:Schema="dbo">
             <DefiningQuery>SELECT 
     [QrySaldoPedidos].[intEmpresa] AS [intEmpresa], 
@@ -17047,6 +17076,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosInvP' no tiene definida 
           <EntitySet Name="QrySaldosInvP" EntityType="ModelBD.QrySaldosInvP" />
           <EntitySet Name="QrySaldosInvCant" EntityType="ModelBD.QrySaldosInvCant" />
           <EntitySet Name="QryCartera" EntityType="ModelBD.QryCartera" />
+          <EntitySet Name="QryCarteraVencida" EntityType="ModelBD.QryCarteraVencida" />
         </EntityContainer>
         <ComplexType Name="Sp_EntradasProductos_Result">
           <Property Type="String" Name="Tr" Nullable="false" MaxLength="50" />
@@ -17433,6 +17463,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosInvP' no tiene definida 
           <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
           <Property Name="IntEmpresaEcommerce" Type="Int16" Nullable="false" />
           <NavigationProperty Name="TblTerceros" Relationship="ModelBD.FK_TblAplicativosServidores_TblTerceros" FromRole="TblAplicativosServidores" ToRole="TblTerceros" />
+          <Property Name="StrNombreCompania" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
         </EntityType>
         <EntityType Name="TblAreas">
           <Key>
@@ -31124,6 +31155,21 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosInvP' no tiene definida 
           <Property Name="IntSaldoF" Type="Decimal" Precision="38" Scale="5" />
           <Property Name="IntIntereses" Type="Decimal" Precision="38" Scale="5" />
         </EntityType>
+        <EntityType Name="QryCarteraVencida">
+          <Key>
+            <PropertyRef Name="IntEmpresa" />
+            <PropertyRef Name="IntAno" />
+            <PropertyRef Name="IntPeriodo" />
+            <PropertyRef Name="StrTercero" />
+          </Key>
+          <Property Name="IntEmpresa" Type="Int16" Nullable="false" />
+          <Property Name="IntAno" Type="Int16" Nullable="false" />
+          <Property Name="IntPeriodo" Type="Int16" Nullable="false" />
+          <Property Name="StrTercero" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntSaldoF" Type="Decimal" Precision="38" Scale="5" />
+          <Property Name="IntEdadDoc" Type="Int32" />
+          <Property Name="IntCupo" Type="Int64" />
+        </EntityType>
       </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -31519,6 +31565,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosInvP' no tiene definida 
           <EntitySetMapping Name="TblAplicativosServidores">
             <EntityTypeMapping TypeName="ModelBD.TblAplicativosServidores">
               <MappingFragment StoreEntitySet="TblAplicativosServidores">
+                <ScalarProperty Name="StrNombreCompania" ColumnName="StrNombreCompania" />
                 <ScalarProperty Name="IntEmpresaEcommerce" ColumnName="IntEmpresaEcommerce" />
                 <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
                 <ScalarProperty Name="StrUsuarioBd" ColumnName="StrUsuarioBd" />
@@ -40215,6 +40262,19 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosInvP' no tiene definida 
                 <ScalarProperty Name="StrClase" ColumnName="StrClase" />
                 <ScalarProperty Name="IntDocumento" ColumnName="IntDocumento" />
                 <ScalarProperty Name="IntTransaccion" ColumnName="IntTransaccion" />
+                <ScalarProperty Name="IntPeriodo" ColumnName="IntPeriodo" />
+                <ScalarProperty Name="IntAno" ColumnName="IntAno" />
+                <ScalarProperty Name="IntEmpresa" ColumnName="IntEmpresa" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="QryCarteraVencida">
+            <EntityTypeMapping TypeName="ModelBD.QryCarteraVencida">
+              <MappingFragment StoreEntitySet="QryCarteraVencida">
+                <ScalarProperty Name="IntCupo" ColumnName="IntCupo" />
+                <ScalarProperty Name="IntEdadDoc" ColumnName="IntEdadDoc" />
+                <ScalarProperty Name="IntSaldoF" ColumnName="IntSaldoF" />
+                <ScalarProperty Name="StrTercero" ColumnName="StrTercero" />
                 <ScalarProperty Name="IntPeriodo" ColumnName="IntPeriodo" />
                 <ScalarProperty Name="IntAno" ColumnName="IntAno" />
                 <ScalarProperty Name="IntEmpresa" ColumnName="IntEmpresa" />

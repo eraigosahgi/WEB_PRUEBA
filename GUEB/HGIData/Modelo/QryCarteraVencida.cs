@@ -20,6 +20,6 @@ namespace HGIData.Modelo
         public string StrTercero { get; set; }
         public Nullable<decimal> IntSaldoF { get; set; }
         public Nullable<int> IntEdadDoc { get; set; }
-        public Nullable<int> IntCupo { get; set; }
+        public Nullable<long> IntCupo { get; set; }
     }
 }

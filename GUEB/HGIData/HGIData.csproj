@@ -138,6 +138,9 @@
     <Compile Include="Modelo\QryCarteraTercero.cs">
       <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
+    <Compile Include="Modelo\QryCarteraVencida.cs">
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
+    </Compile>
     <Compile Include="Modelo\QryFactor.cs">
       <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
