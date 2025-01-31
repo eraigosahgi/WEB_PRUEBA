@@ -413,7 +413,7 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 
                 Cl_EjecutarSQL Cmd = new Cl_EjecutarSQL(1, auth.bd_servidor, auth.bd_nombre, 1, auth.bd_usuario, auth.bd_clave, auth.app_codigo, auth.app_usuario);
 
-                string Strsql = "SELECT * FROM QrySaldosInvP" + autenticacion.App_Usuario + " Where IntEmpresa=" + EmpresaActual + " and IntAno=" + AgnoActual + " and IntPeriodo=" + PeriodoActual + " and StrProducto='" + PStrProducto + "'";
+                string Strsql = "SELECT * FROM QrySaldosInvP" + usuario_vista + " Where IntEmpresa=" + EmpresaActual + " and IntAno=" + AgnoActual + " and IntPeriodo=" + PeriodoActual + " and StrProducto='" + PStrProducto + "'";
 
                 if (PStrBodega != "" & IntCostoxBodega == 1)
                     Strsql += "And intbodega = '" + PStrBodega + "'" + Environment.NewLine;
