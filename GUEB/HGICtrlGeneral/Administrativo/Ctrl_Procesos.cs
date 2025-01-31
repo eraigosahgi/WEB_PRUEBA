@@ -80,23 +80,26 @@ namespace HGICtrlGeneral.Administrativo
 		public void ActivarDocumentos(int Tipotransaccion, string Transaccion, int DocumentoI, int DocumentoF)
 		{
 
-			HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
-			proceso_admin.ConexionBD(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
+            //HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
+            //proceso_admin.ConexionBD(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
 
-			proceso_admin.ActivarDocumento(Tipotransaccion, Transaccion, DocumentoI, DocumentoF);
+            //proceso_admin.ActivarDocumento(Tipotransaccion, Transaccion, DocumentoI, DocumentoF);
+            Cl_FuncionesBDErp _ctrl = new Cl_FuncionesBDErp(autenticacion);
+            _ctrl.ActivarDocumento(Tipotransaccion, Transaccion, DocumentoI, DocumentoF);
 
-		}
+
+        }
 
 
-		/// <summary>
-		/// Metodo que permite hacer la importacion de maestros a la tabla como en el ERP
-		/// </summary>
-		/// <param name="Actualiza">indica si actualiza la informacion que existe en el maestro lo actualiza con lo que llega</param>
-		/// <param name="tabla_afectar">Tabla del Maestro a importar</param>
-		/// <param name="ruta_archivo">ruta donde esta el archivo a importar</param>
-		/// <param name="tipo_archivo">solo se permite Excel y es la opcion 0, por ahora no hay mas estructuras</param>
-		/// <param name="Mensaje">donde se muestra el reporte si feu efectivo o no la importacion</param>
-		public void ImportarMaestros(bool Actualiza, string tabla_afectar, string ruta_archivo, ref string Mensaje)
+        /// <summary>
+        /// Metodo que permite hacer la importacion de maestros a la tabla como en el ERP
+        /// </summary>
+        /// <param name="Actualiza">indica si actualiza la informacion que existe en el maestro lo actualiza con lo que llega</param>
+        /// <param name="tabla_afectar">Tabla del Maestro a importar</param>
+        /// <param name="ruta_archivo">ruta donde esta el archivo a importar</param>
+        /// <param name="tipo_archivo">solo se permite Excel y es la opcion 0, por ahora no hay mas estructuras</param>
+        /// <param name="Mensaje">donde se muestra el reporte si feu efectivo o no la importacion</param>
+        public void ImportarMaestros(bool Actualiza, string tabla_afectar, string ruta_archivo, ref string Mensaje)
 		{
 
 			HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();

@@ -1653,6 +1653,43 @@ namespace HGICtrlGeneral.HGIErp_Funciones
             }
         }
 
+        public string ActivarDocumento(int TipoTransaccion, string Transaccion, long DocumentoIni, long DocumentoFin)
+        {
+            string Strsql = string.Empty;
+            string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
+
+            switch (TipoTransaccion)
+            {
+                case 1:
+                case 3:
+                    {
+                        Strsql = "Update TblDocumentos" + Environment.NewLine;
+                        Strsql += "set Impresiones = 0" + Environment.NewLine;
+                        Strsql += ", IntActivacion = IntActivacion+1" + Environment.NewLine;
+                        Strsql += "Where IntEmpresa = " + Cl_VariablesGlobales.EmpresaActual + Environment.NewLine;
+                        Strsql += "And IntTransaccion = '" + Transaccion + "'" + Environment.NewLine;
+                        Strsql += "And IntDocumento >= " + DocumentoIni + Environment.NewLine;
+                        Strsql += "And IntDocumento <= " + DocumentoFin + Environment.NewLine;
+                        break;
+                    }
+
+                case 2:
+                    {
+                        Strsql = "Update TblDocPagos" + Environment.NewLine;
+                        Strsql += "set Impresiones = 0" + Environment.NewLine;
+                        Strsql += ", IntActivacion = IntActivacion+1" + Environment.NewLine;
+                        Strsql += "Where IntEmpresa = " + Cl_VariablesGlobales.EmpresaActual + Environment.NewLine;
+                        Strsql += "And IntTipoRecibo = '" + Transaccion + "'" + Environment.NewLine;
+                        Strsql += "And IntRecibo >= " + DocumentoIni + Environment.NewLine;
+                        Strsql += "And IntRecibo <= " + DocumentoFin + Environment.NewLine;
+                        break;
+                    }
+            }
+
+            return Cl_Funciones.EjecutaInstruccion(Strsql, 1, conexion_sql);
+        }
+
+
         #region Dispersion de fondos
         public long GetPagoDocI(string PTransaccion, DateTime PFecha)
         {
