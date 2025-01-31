@@ -1512,11 +1512,11 @@ namespace HGICtrlGeneral.HGIErp_Funciones
                 try
                 {
                     IntDias = (from item in context.QryCarteraVencida
-                              where item.IntEmpresa == EmpresaActual
-                              && item.IntAno == AgnoActual
-                              && item.IntPeriodo == PeriodoActual
-                              && item.StrTercero == PTercero
-                              select item.IntEdadDoc ?? 0).FirstOrDefault();
+                               where item.IntEmpresa == EmpresaActual
+                               && item.IntAno == AgnoActual
+                               && item.IntPeriodo == PeriodoActual
+                               && item.StrTercero == PTercero
+                               select item.IntEdadDoc ?? 0).FirstOrDefault();
 
                     IntDias = IntDias - DiasGracia - DiasBloqueo;
                 }
@@ -1566,6 +1566,92 @@ namespace HGICtrlGeneral.HGIErp_Funciones
             return Vbase;
         }
 
+        public void GrabaPagoxFormaPago(string PstrTransaccion, long PintDocumento, string PstrTercero, DateTime datFecha, string Pstrvendedor, string caja)
+        {
+            try
+            {
+                string Strsql;
+                int EmpresaActual = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
+                int AgnoActual = autenticacion.App_Parametros.UsuarioAnyo;
+                int PeriodoActual = autenticacion.App_Parametros.UsuarioPeriodo;
+
+                string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
+
+                List<TblFormasdePago> formaspago = context.TblFormasdePago.ToList();
+                decimal cambio = context.TblDocumentos
+                    .Where(x => x.IntEmpresa == EmpresaActual
+                             && x.IntTransaccion == PstrTransaccion
+                             && x.IntDocumento == PintDocumento)
+                    .Select(x => x.IntCambio).FirstOrDefault();
+
+                Strsql = "Delete  from TblDocPagos" + Environment.NewLine;
+                Strsql += "Where Intempresa = " + EmpresaActual + Environment.NewLine;
+                Strsql += "And inttiporecibo = '" + PstrTransaccion + "'" + Environment.NewLine;
+                Strsql += "And intrecibo = " + PintDocumento + Environment.NewLine;
+
+                Cl_Funciones.EjecutaInstruccion(Strsql, 1, conexion_sql);
+
+                Strsql = "INSERT INTO TblDocPagos ( IntEmpresa, intTipoRecibo, IntRecibo, DatFecha,Datfechapago, StrTercero, IntAno, IntPeriodo,StrVendedor ) ";
+                Strsql += "Select " + EmpresaActual;
+                Strsql += ",'" + PstrTransaccion + "'";
+                Strsql += "," + PintDocumento;
+                Strsql += ",'" + datFecha + "'";
+                Strsql += ",'" + datFecha + "'";
+                Strsql += ",'" + PstrTercero + "'";
+                Strsql += "," + AgnoActual;
+                Strsql += "," + PeriodoActual;
+                Strsql += ",'" + Pstrvendedor + "'";
+
+                Cl_Funciones.EjecutaInstruccion(Strsql, 1, conexion_sql);
+
+                var dtpagos = context.TblDocumentosPago
+                             .Join(context.TblFormasdePago,
+                                    doc => doc.IntForPago,
+                                    fp => fp.IntIdFormaPago,
+                                    (doc, fp) => new { doc, fp })
+                             .Where(joined => joined.doc.IntEmpresa == EmpresaActual
+                                            && joined.doc.IntTransaccion == PstrTransaccion
+                                            && joined.doc.IntDocumento == PintDocumento
+                                            && joined.fp.IntFpGrupo != 5)
+                             .Select(joined => joined.doc)
+                             .OrderBy(doc => doc.IdRegistro)
+                             .ToList();
+
+                foreach (var item in dtpagos)
+                {
+                    string StrSql1 = "Insert Into TblForPagos(IntEmpresa,IntTipoRecibo,IntRecibo,IntRegistro,IntForPago,StrBanco,StrDocumento,IntValor,IntNaturaleza,Intturno,StrCaja)" + Environment.NewLine;
+                    StrSql1 += "Select " + EmpresaActual + Environment.NewLine;
+                    StrSql1 += ",'" + PstrTransaccion + "'" + Environment.NewLine;
+                    StrSql1 += "," + PintDocumento + Environment.NewLine;
+                    StrSql1 += "," + dtpagos.IndexOf(item) + Environment.NewLine;
+                    StrSql1 += "," + item.IntForPago + Environment.NewLine;
+                    StrSql1 += ",'" + item.StrBanco + "'" + Environment.NewLine;
+                    StrSql1 += ",'" + item.StrDocref + "'" + Environment.NewLine;
+
+                    var formaPago = formaspago.Where(x => x.IntIdFormaPago == item.IntForPago).Select(x => x.IntFpGrupo).FirstOrDefault();
+
+                    if (formaPago == 1)
+                    {
+                        decimal valor = item.IntValor;
+                        StrSql1 += "," + (valor - cambio) + Environment.NewLine;
+                    }
+                    else
+                    {
+                        StrSql1 += "," + item.IntValor + Environment.NewLine;
+                    }
+
+                    StrSql1 += ", 1" + Environment.NewLine;
+                    StrSql1 += ",'0'" + Environment.NewLine;
+                    StrSql1 += ",'" + caja + "'" + Environment.NewLine;
+
+                    Cl_Funciones.EjecutaInstruccion(StrSql1, 1, conexion_sql);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
 
         #region Dispersion de fondos
         public long GetPagoDocI(string PTransaccion, DateTime PFecha)
