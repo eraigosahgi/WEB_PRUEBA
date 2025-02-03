@@ -61,8 +61,20 @@ namespace HGIWebApi.ApiControllers.Nomina.Procesos
         [JwtAuthentication]
         [HttpDelete]
         [Route("api/LiquidarPeriodo/Eliminar")]
-        public HttpResponseMessage Eliminar(string banco, string forma_pago, string empleado)
+        public HttpResponseMessage Eliminar(string banco, string forma_pago, string sucursal, string ccosto, string subccosto, string empleado)
         {
+            if (string.IsNullOrEmpty(sucursal))
+            {
+                sucursal = "*";
+            }
+            if (string.IsNullOrEmpty(ccosto))
+            {
+                ccosto = "*";
+            }
+            if (string.IsNullOrEmpty(subccosto))
+            {
+                subccosto = "*";
+            }
             if (string.IsNullOrEmpty(empleado))
             {
                 empleado = "*";
@@ -75,7 +87,7 @@ namespace HGIWebApi.ApiControllers.Nomina.Procesos
 
 				HGICtrlNomina.Procesos.Ctrl_LiquidarPeriodo liquida = new HGICtrlNomina.Procesos.Ctrl_LiquidarPeriodo(auth);
 
-				liquida.EliminarLiquidacion(banco, forma_pago, empleado);
+				liquida.EliminarLiquidacion(banco, forma_pago, sucursal, ccosto, subccosto, empleado);
 				respuesta = "Liquidación Eliminada";
 
 				//Proceso de liquidar periodo

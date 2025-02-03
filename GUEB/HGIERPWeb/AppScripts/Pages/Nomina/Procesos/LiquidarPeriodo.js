@@ -97,7 +97,7 @@ app.controller('GestionLiquidarPeriodoController', function GestionLiquidarPerio
     });
 
     $rootScope.EliminarPeriodo = function (Periodo) {
-        SrvLiquidarPeriodo.Eliminar(txt_hgi_Banco, txt_hgi_txtMaestroLiquidarPeriodo_FormaDePago, txt_hgi_txtMaestroLiquidarPeriodo_Empleado).then(function (dato) {
+        SrvLiquidarPeriodo.Eliminar(txt_hgi_Banco, txt_hgi_txtMaestroLiquidarPeriodo_FormaDePago, '*', '*', '*', txt_hgi_txtMaestroLiquidarPeriodo_Empleado).then(function (dato) {
             AlmacenLiquidarPeriodo.push([{
                 type: "remove",
                 key: Periodo

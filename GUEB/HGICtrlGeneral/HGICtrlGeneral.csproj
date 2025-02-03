@@ -104,6 +104,7 @@
     <Compile Include="HGIErp_Funciones\Cl_FuncionesBDErp.cs" />
     <Compile Include="HGIErp_Funciones\Cl_FuncionesDocErp.cs" />
     <Compile Include="HGIErp_Funciones\Cl_FuncionesErp.cs" />
+    <Compile Include="HGIErp_Funciones\Cl_FuncionesNominaErp.cs" />
     <Compile Include="ImpuestosUnidades\Ctrl_Bancos.cs" />
     <Compile Include="ImpuestosUnidades\Ctrl_Transportadores.cs" />
     <Compile Include="Interfaz\Ctrl_Archivos.cs" />
