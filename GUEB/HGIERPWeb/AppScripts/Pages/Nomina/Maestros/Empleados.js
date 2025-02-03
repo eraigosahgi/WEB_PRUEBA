@@ -1,6 +1,7 @@
 ﻿var AgregarEmpleados = false;
 var EditarEmpleados = false;
 var EliminarEmpleados = false;
+var codpermiso_empleados = 30118;
 
 Empleados_Storage = [];
 AlmacenEmpleados = new DevExpress.data.ArrayStore({
@@ -46,11 +47,28 @@ var Datos_Empleado_TipoIden = "",
     Datos_Empleado_Cuenta = "",
     Datos_Empleado_TipoCuenta = 0,
     Datos_Empleado_EntidadFinanciera = "0",
+    Datos_Empleado_MailCorp = "",
+    Datos_Empleado_CiudadDoc = "",
+    Datos_Empleado_FechaExp = "",
     Datos_IdSeguridad = "",
     Proceso = "Nuevo";
 
 //Cotrolador de Consulta de Grid
 app.controller('ConsultaEmpleadosController', function ConsultaEmpleadosController($scope, $rootScope, $location, SrvEmpleados) {
+
+    var lista_modulos = JSON.parse(sessionStorage.getItem("ListadoModulos"));
+    if (lista_modulos != undefined || lista_modulos != null) {
+
+        for (var i = 0; i < lista_modulos.length; i++) {
+            if (lista_modulos[i].AplicacionCodigo == sessionStorage.getItem("AplicacionCodigo")) {
+                $rootScope.Edicion = lista_modulos[i].EdicionAplicativo;
+                break;
+            }
+        }
+        setTimeout(function (e) {
+            $rootScope.ValidaEdicionAplicativoEmpleado($rootScope.Edicion);
+        }, 1000);
+    }
 
     ObtenerEmpleados();
 
@@ -263,6 +281,116 @@ app.controller('ConsultaEmpleadosController', function ConsultaEmpleadosControll
 //Controlador de gestión del Empleado
 app.controller('GestionEmpleadosController', function GestionEmpleadosController($scope, $rootScope, $location, SrvEmpleados, SrvComboTabla, SrvListaGenerica, SrvDatosFijos, SrvEmpleadosContratos, SrvNetos, SrvTiposCotizantes) {
 
+    $scope.Edicion;
+
+    //Validar Edición
+    $rootScope.ValidaEdicionAplicativoEmpleado = function (edicion) {
+        $scope.Edicion = edicion;
+        //Controlar Tab según la edición del aplicativo		
+        switch (edicion) {
+            case -1: //Happgi Lite	
+                $("#txtEmpleado_Id").dxTextBox({ tabIndex: codpermiso_empleados + 01 });
+                $("#txtEmpleado_Nombre").dxTextBox({ tabIndex: -1 });
+                $("#txtEmpleado_TipoId").dxLookup({ tabIndex: codpermiso_empleados + 02 });
+                $("#txtEmpleado_PNombre").dxTextBox({ tabIndex: codpermiso_empleados + 03 });
+                $("#txtEmpleado_SNombre").dxTextBox({ tabIndex: codpermiso_empleados + 04 });
+                $("#txtEmpleado_PApellido").dxTextBox({ tabIndex: codpermiso_empleados + 05 });
+                $("#txtEmpleado_SApellido").dxTextBox({ tabIndex: codpermiso_empleados + 06 });
+                $("#txtEmpleado_Direccion").dxTextBox({ tabIndex: codpermiso_empleados + 07 });
+                $("#txtEmpleados_Mail").dxTextBox({ tabIndex: codpermiso_empleados + 08 });
+                $("#txtEmpleado_Sexo").dxRadioGroup({ tabIndex: codpermiso_empleados + 09 });
+                $("#txtEmpleado_Estado").dxRadioGroup({ tabIndex: codpermiso_empleados + 10 });
+                $("#txtEmpleado_Turno").dxLookup({ tabIndex: codpermiso_empleados + 11 });
+                $("#txtEmpleado_Ciudad").dxLookup({ tabIndex: codpermiso_empleados + 12 });
+                $("#txtEmpleado_Horas_Diaras").dxNumberBox({ tabIndex: codpermiso_empleados + 13 });
+                $("#txtEmpleado_TipoSalario").dxLookup({ tabIndex: codpermiso_empleados + 14 });
+                $("#txtEmpleado_ContratoActual").dxNumberBox({ tabIndex: codpermiso_empleados + 15 });
+                $("#txtEmpleado_SubTipoCotizante").dxLookup({ tabIndex: codpermiso_empleados + 16 });
+                $("#txtEmpleado_SalarioIntegral").dxCheckBox({ tabIndex: codpermiso_empleados + 17 });
+                $("#txtEmpleado_SubsidioTransporte").dxCheckBox({ tabIndex: codpermiso_empleados + 18 });
+                $("#txtEmpleado_RiesgoAFP").dxCheckBox({ tabIndex: codpermiso_empleados + 19 });
+                $("#txtEmpleado_FormaPago").dxLookup({ tabIndex: codpermiso_empleados + 20 });
+                $("#txtEmpleado_Cuenta").dxTextBox({ tabIndex: codpermiso_empleados + 21 });
+                $("#txtEmpleado_TipoCuenta").dxLookup({ tabIndex: codpermiso_empleados + 22 });
+                $("#txtEmpleado_EntidadFinanciera").dxLookup({ tabIndex: codpermiso_empleados + 23 });
+                $("#BtnGuardarEmpleado").dxButton({ tabIndex: codpermiso_empleados + 24 });
+
+                $("#txtEmpleados_FechaExp").dxDateBox({ tabIndex: -1 }).dxValidator({ validationRules: [] });
+                $("#txtEmpleado_CiudadDoc").dxLookup({ tabIndex: -1 }).dxValidator({ validationRules: [] });
+                $("#txtEmpleados_MailCorp").dxTextBox({ tabIndex: -1 }).dxValidator({ validationRules: [] });
+                break;
+
+            case 1://Happgi Plus
+                $("#txtEmpleado_Id").dxTextBox({ tabIndex: codpermiso_empleados + 01 });
+                $("#txtEmpleado_Nombre").dxTextBox({ tabIndex: -1 });
+                $("#txtEmpleado_TipoId").dxLookup({ tabIndex: codpermiso_empleados + 02 });
+                $("#txtEmpleado_PNombre").dxTextBox({ tabIndex: codpermiso_empleados + 03 });
+                $("#txtEmpleado_SNombre").dxTextBox({ tabIndex: codpermiso_empleados + 04 });
+                $("#txtEmpleado_PApellido").dxTextBox({ tabIndex: codpermiso_empleados + 05 });
+                $("#txtEmpleado_SApellido").dxTextBox({ tabIndex: codpermiso_empleados + 06 });
+                $("#txtEmpleado_Direccion").dxTextBox({ tabIndex: codpermiso_empleados + 07 });
+                $("#txtEmpleados_Mail").dxTextBox({ tabIndex: codpermiso_empleados + 08 });
+                $("#txtEmpleado_Sexo").dxRadioGroup({ tabIndex: codpermiso_empleados + 09 });
+                $("#txtEmpleado_Estado").dxRadioGroup({ tabIndex: codpermiso_empleados + 10 });
+                $("#txtEmpleado_Turno").dxLookup({ tabIndex: codpermiso_empleados + 11 });
+                $("#txtEmpleado_Ciudad").dxLookup({ tabIndex: codpermiso_empleados + 12 });
+                $("#txtEmpleado_Horas_Diaras").dxNumberBox({ tabIndex: codpermiso_empleados + 13 });
+                $("#txtEmpleado_TipoSalario").dxLookup({ tabIndex: codpermiso_empleados + 14 });
+                $("#txtEmpleado_ContratoActual").dxNumberBox({ tabIndex: codpermiso_empleados + 15 });
+                $("#txtEmpleado_SubTipoCotizante").dxLookup({ tabIndex: codpermiso_empleados + 16 });
+                $("#txtEmpleado_SalarioIntegral").dxCheckBox({ tabIndex: codpermiso_empleados + 17 });
+                $("#txtEmpleado_SubsidioTransporte").dxCheckBox({ tabIndex: codpermiso_empleados + 18 });
+                $("#txtEmpleado_RiesgoAFP").dxCheckBox({ tabIndex: codpermiso_empleados + 19 });
+                $("#txtEmpleado_FormaPago").dxLookup({ tabIndex: codpermiso_empleados + 20 });
+                $("#txtEmpleado_Cuenta").dxTextBox({ tabIndex: codpermiso_empleados + 21 });
+                $("#txtEmpleado_TipoCuenta").dxLookup({ tabIndex: codpermiso_empleados + 22 });
+                $("#txtEmpleado_EntidadFinanciera").dxLookup({ tabIndex: codpermiso_empleados + 23 });
+                $("#BtnGuardarEmpleado").dxButton({ tabIndex: codpermiso_empleados + 24 });
+
+
+                $("#txtEmpleados_FechaExp").dxDateBox({ tabIndex: -1 }).dxValidator({ validationRules: [] });
+                $("#txtEmpleado_CiudadDoc").dxLookup({ tabIndex: -1 }).dxValidator({ validationRules: [] });
+                $("#txtEmpleados_MailCorp").dxTextBox({ tabIndex: -1 }).dxValidator({ validationRules: [] });
+                break;
+
+            case 3://ERP Web
+                $("#txtEmpleado_Id").dxTextBox({ tabIndex: codpermiso_empleados + 01 });
+                $("#txtEmpleado_Nombre").dxTextBox({ tabIndex: -1 });
+                $("#txtEmpleado_TipoId").dxLookup({ tabIndex: codpermiso_empleados + 02 });
+                $("#txtEmpleado_PNombre").dxTextBox({ tabIndex: codpermiso_empleados + 03 });
+                $("#txtEmpleado_SNombre").dxTextBox({ tabIndex: codpermiso_empleados + 04 });
+                $("#txtEmpleado_PApellido").dxTextBox({ tabIndex: codpermiso_empleados + 05 });
+                $("#txtEmpleado_SApellido").dxTextBox({ tabIndex: codpermiso_empleados + 06 });
+                $("#txtEmpleado_Direccion").dxTextBox({ tabIndex: codpermiso_empleados + 07 });
+                $("#txtEmpleados_Mail").dxTextBox({ tabIndex: codpermiso_empleados + 08 });
+                $("#txtEmpleados_FechaExp").dxDateBox({ tabIndex: codpermiso_empleados + 09 });
+                $("#txtEmpleado_CiudadDoc").dxLookup({ tabIndex: codpermiso_empleados + 10 });
+                $("#txtEmpleados_MailCorp").dxTextBox({ tabIndex: codpermiso_empleados + 11 });
+                $("#txtEmpleado_Sexo").dxRadioGroup({ tabIndex: codpermiso_empleados + 12 });
+                $("#txtEmpleado_Estado").dxRadioGroup({ tabIndex: codpermiso_empleados + 13 });
+                $("#txtEmpleado_Turno").dxLookup({ tabIndex: codpermiso_empleados + 14 });
+                $("#txtEmpleado_Ciudad").dxLookup({ tabIndex: codpermiso_empleados + 15 });
+                $("#txtEmpleado_Horas_Diaras").dxNumberBox({ tabIndex: codpermiso_empleados + 16 });
+                $("#txtEmpleado_TipoSalario").dxLookup({ tabIndex: codpermiso_empleados + 17 });
+                $("#txtEmpleado_ContratoActual").dxNumberBox({ tabIndex: codpermiso_empleados + 18 });
+                $("#txtEmpleado_SubTipoCotizante").dxLookup({ tabIndex: codpermiso_empleados + 19 });
+                $("#txtEmpleado_SalarioIntegral").dxCheckBox({ tabIndex: codpermiso_empleados + 20 });
+                $("#txtEmpleado_SubsidioTransporte").dxCheckBox({ tabIndex: codpermiso_empleados + 21 });
+                $("#txtEmpleado_RiesgoAFP").dxCheckBox({ tabIndex: codpermiso_empleados + 22 });
+                $("#txtEmpleado_FormaPago").dxLookup({ tabIndex: codpermiso_empleados + 23 });
+                $("#txtEmpleado_Cuenta").dxTextBox({ tabIndex: codpermiso_empleados + 24 });
+                $("#txtEmpleado_TipoCuenta").dxLookup({ tabIndex: codpermiso_empleados + 25 });
+                $("#txtEmpleado_EntidadFinanciera").dxLookup({ tabIndex: codpermiso_empleados + 26 });
+                $("#BtnGuardarEmpleado").dxButton({ tabIndex: codpermiso_empleados + 27 });
+
+                break;
+
+            default:
+                break;
+        }
+
+    }
+
     var GrupoValidarEmpleadoGestion = "ValidarGestionEmpleados";
     $("#summary_Empleados").dxValidationSummary({
         validationGroup: GrupoValidarEmpleadoGestion
@@ -442,7 +570,66 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
             type: "stringLength",
             max: 200,
             min: 0,
-            message: "El correo electrónico no puede ser menor a 200 caracteres."
+            message: "El correo electrónico no puede ser mayor a 200 caracteres."
+        }]
+    });
+
+    //Fecha expedicion documento 
+    $("#txtEmpleados_FechaExp").dxDateBox({
+        tabIndex: 25301342,
+        label: "Fecha Exp. Doc.",
+        width: '100%',
+        displayFormat: "yyyy-MM-dd",
+        onValueChanged: function (e) {
+            Datos_Empleado_FechaExp = e.value;
+        }
+    });
+
+    // Ciudad Documento
+    CargarListaLookup("/api/Ciudades/ConsultarNew?valida_permiso=false", "txtEmpleado_CiudadDoc", "", "StrIdCiudad", "StrDescripcion", 9);
+    $("#txtEmpleado_CiudadDoc").dxLookup({
+        hint: "Ciudad donde labora el empleado.",
+        label: "Ciudad Documento",
+        placeholder: '',
+        dropDownOptions: {
+            hideOnOutsideClick: true,
+            showTitle: true,
+        },
+        onValueChanged: function (e) {
+            Datos_Empleado_CiudadDoc = e.value;
+
+            if (Datos_Empleado_CiudadDoc == '' || Datos_Empleado_CiudadDoc == null) {
+                $('#txtEmpleado_CiudadDoc').dxLookup({}).dxValidator({
+                    validationGroup: GrupoValidarEmpleadoGestion,
+                    validationRules: [{
+                        type: "required",
+                        message: "Ciudad del documento es requerido."
+                    }]
+                });
+            }
+        },
+    }).dxValidator({
+        validationGroup: GrupoValidarEmpleadoGestion,
+        validationRules: [{
+            type: "required",
+            message: "Ciudad Documento requerido."
+        }]
+    });
+
+    //Correo corporativo
+    $("#txtEmpleados_MailCorp").dxTextBox({
+        label: "Correo corporativo",
+        tabIndex: 10,
+        onValueChanged: function (data) {
+            Datos_Empleado_MailCorp = data.value;
+        }
+    }).dxValidator({
+        validationGroup: GrupoValidarEmpleadoGestion,
+        validationRules: [{
+            type: "stringLength",
+            max: 200,
+            min: 0,
+            message: "El correo corporativo no puede ser mayor a 200 caracteres."
         }]
     });
 
@@ -462,7 +649,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
 
     // Estado
     $("#txtEmpleado_Estado").dxRadioGroup({
-        tabIndex: 9,
+        tabIndex: 11,
         items: datos_estado,
         layout: "horizontal",
         displayExpr: "Descripcion",
@@ -486,7 +673,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
 
     /* Pestaña Laboral */
     //Turno 
-    CargarListaLookup("api/Turnos/ConsultarNew?valida_permiso=false", "txtEmpleado_Turno", "", "IntIdTurno", "StrDescripcion", 10);
+    CargarListaLookup("api/Turnos/ConsultarNew?valida_permiso=false", "txtEmpleado_Turno", "", "IntIdTurno", "StrDescripcion", 12);
     $("#txtEmpleado_Turno").dxLookup({
         hint: "Turno al que pertenece el empleado.",
         label: "Turno",
@@ -516,9 +703,8 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
         }]
     });
 
-
     // Ciudad
-    CargarListaLookup("/api/Ciudades/ConsultarNew?valida_permiso=false", "txtEmpleado_Ciudad", "", "StrIdCiudad", "StrDescripcion", 11);
+    CargarListaLookup("/api/Ciudades/ConsultarNew?valida_permiso=false", "txtEmpleado_Ciudad", "", "StrIdCiudad", "StrDescripcion", 13);
     $("#txtEmpleado_Ciudad").dxLookup({
         hint: "Ciudad donde labora el empleado.",
         label: "Ciudad",
@@ -834,6 +1020,25 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
                 });
             }
 
+            if ($scope.Edicion > 1) {
+                $('#txtEmpleados_FechaExp').dxDateBox({}).dxValidator({
+                    validationGroup: GrupoValidarEmpleadoGestion,
+                    validationRules: [{
+                        type: "required",
+                        message: "Fecha expedición es requerido."
+                    }]
+                });
+
+
+                $('#txtEmpleado_CiudadDoc').dxLookup({}).dxValidator({
+                    validationGroup: GrupoValidarEmpleadoGestion,
+                    validationRules: [{
+                        type: "required",
+                        message: "Ciudad Documento es requerido."
+                    }]
+                });
+            }
+
             //Turno 
             if (Datos_Empleado_Turno == '' || Datos_Empleado_Turno == null) {
                 $('#txtEmpleado_Turno').dxLookup({}).dxValidator({
@@ -945,6 +1150,9 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
                 StrCuentaBancaria: Datos_Empleado_Cuenta,
                 IntTipoCuenta: Datos_Empleado_TipoCuenta,
                 StrEntidadF: Datos_Empleado_EntidadFinanciera,
+                StrMailCorporativo: Datos_Empleado_MailCorp,
+                StrCiudadDoc: Datos_Empleado_CiudadDoc,
+                DatFechaExpedicionDoc: Datos_Empleado_FechaExp,
                 IdSeguridad: Datos_IdSeguridad
             });
 
@@ -978,6 +1186,9 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
                         StrCuentaBancaria: data.Datos.StrCuentaBancaria,
                         IntTipoCuenta: data.Datos.IntTipoCuenta,
                         StrEntidadF: data.Datos.StrEntidadF,
+                        StrMailCorporativo: data.Datos.StrMailCorporativo,
+                        StrCiudadDoc: data.Datos.StrCiudadDoc,
+                        DatFechaExpedicionDoc: data.Datos.DatFechaExpedicionDoc,
                         IdSeguridad: CodigoEmpleadoGlobal
                     }];
 
@@ -1046,6 +1257,9 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
                 StrCuentaBancaria: Datos_Empleado_Cuenta,
                 IntTipoCuenta: Datos_Empleado_TipoCuenta,
                 StrEntidadF: Datos_Empleado_EntidadFinanciera,
+                StrMailCorporativo: Datos_Empleado_MailCorp,
+                StrCiudadDoc: Datos_Empleado_CiudadDoc,
+                DatFechaExpedicionDoc: Datos_Empleado_FechaExp,
                 IdSeguridad: Datos_IdSeguridad
             });
 
@@ -1076,6 +1290,9 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
                     StrCuentaBancaria: data.Datos.StrCuentaBancaria,
                     IntTipoCuenta: data.Datos.IntTipoCuenta,
                     StrEntidadF: data.Datos.StrEntidadF,
+                    StrMailCorporativo: data.Datos.StrMailCorporativo,
+                    StrCiudadDoc: data.Datos.StrCiudadDoc,
+                    DatFechaExpedicionDoc: data.Datos.DatFechaExpedicionDoc,
                     IdSeguridad: CodigoEmpleadoGlobal
                 }
 
@@ -1173,6 +1390,11 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
         $("#txtEmpleado_SNombre").dxTextBox({ value: data.StrSNombre, disabled: solo_ver });
         $("#txtEmpleado_Direccion").dxTextBox({ value: data.StrDireccion, disabled: solo_ver });
         $("#txtEmpleados_Mail").dxTextBox({ value: data.StrMail, disabled: solo_ver });
+
+        $("#txtEmpleados_FechaExp").dxDateBox({ value: data.DatFechaExpedicionDoc, disabled: solo_ver });
+        $("#txtEmpleado_CiudadDoc").dxLookup({ value: data.StrCiudadDoc, disabled: solo_ver });
+        $("#txtEmpleados_MailCorp").dxTextBox({ value: data.StrMailCorporativo, disabled: solo_ver });
+
         $("#txtEmpleado_Estado").dxRadioGroup({ value: datos_estado[SeleccionarItem(datos_estado, data.IntEstado)].Codigo, disabled: solo_ver });
         $("#txtEmpleado_Sexo").dxRadioGroup({ value: sexo_empleado[SeleccionarItem(sexo_empleado, data.BolSexo)].Codigo, disabled: solo_ver });
         $("#txtEmpleado_TipoId").dxLookup({ value: data.StrTipoId, disabled: solo_ver });
@@ -1210,6 +1432,11 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
         $("#txtEmpleado_SNombre").dxTextBox({ value: "", disabled: false }).dxValidator({ validationRules: [] });
         $("#txtEmpleado_Direccion").dxTextBox({ value: "", disabled: false }).dxValidator({ validationRules: [] });
         $("#txtEmpleados_Mail").dxTextBox({ value: "", disabled: false }).dxValidator({ validationRules: [] });
+
+        $("#txtEmpleados_FechaExp").dxDateBox({ value: "", disabled: false }).dxValidator({ validationRules: [] });
+        $("#txtEmpleado_CiudadDoc").dxLookup({ value: "", disabled: false }).dxValidator({ validationRules: [] });
+        $("#txtEmpleados_MailCorp").dxTextBox({ value: "", disabled: false }).dxValidator({ validationRules: [] });
+
         $("#txtEmpleado_Estado").dxRadioGroup({ value: "", disabled: false }).dxValidator({ validationRules: [] });
         $("#txtEmpleado_Sexo").dxRadioGroup({ value: "", disabled: false }).dxValidator({ validationRules: [] });
         $("#txtEmpleado_TipoId").dxLookup({ value: "", disabled: false }).dxValidator({ validationRules: [] });

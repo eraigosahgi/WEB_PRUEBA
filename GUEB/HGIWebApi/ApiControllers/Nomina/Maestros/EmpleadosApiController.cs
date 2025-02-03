@@ -72,8 +72,11 @@ namespace HGIWebApi.ApiControllers.Nomina.Maestros
 							Empleados.StrCuentaBancaria,
 							Empleados.IntTipoCuenta,
 							Empleados.StrEntidadF,
+                            Empleados.StrCiudadDoc,
+                            Empleados.StrMailCorporativo,
+                            Empleados.DatFechaExpedicionDoc,
 
-						})
+                        })
 					};
 				}
 				else
@@ -377,8 +380,11 @@ namespace HGIWebApi.ApiControllers.Nomina.Maestros
 						TblEmpleados.InTFormaPago,
 						TblEmpleados.StrCuentaBancaria,
 						TblEmpleados.IntTipoCuenta,
-						TblEmpleados.StrEntidadF
-					}
+						TblEmpleados.StrEntidadF,
+                        TblEmpleados.StrCiudadDoc,
+                        TblEmpleados.StrMailCorporativo,
+                        TblEmpleados.DatFechaExpedicionDoc,
+                    }
 				};
 				//Respuesta correcta
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
@@ -437,7 +443,10 @@ namespace HGIWebApi.ApiControllers.Nomina.Maestros
 						TblEmpleados.StrCuentaBancaria,
 						TblEmpleados.IntTipoCuenta,
 						TblEmpleados.StrEntidadF,
-					}
+                        TblEmpleados.StrCiudadDoc,
+                        TblEmpleados.StrMailCorporativo,
+                        TblEmpleados.DatFechaExpedicionDoc,
+                    }
 				};
 
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
