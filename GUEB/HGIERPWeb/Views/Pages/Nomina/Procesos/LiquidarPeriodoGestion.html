@@ -1,39 +1,43 @@
 ﻿<div class="demo-container" ng-app="app" ng-controller="GestionLiquidarPeriodoController">
-
     <form id="frmLiquidarPeriodo">
         <div class="card">
             <div class="card-body">
-                <div class="dx-field">
-                    <div class="dx-field-label">Banco</div>
-                    <div class="dx-field-value">
-                        <div data-hgi-combo="txtMaestroLiquidarPeriodo_Banco"></div>
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="editor_personalizado" id="txtMaestroLiquidarPeriodo_Banco"></div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="editor_personalizado" id="txtMaestroLiquidarPeriodo_FormaDePago"></div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="editor_personalizado" id="txtMaestroLiquidarPeriodo_Empleado"></div>
                     </div>
                 </div>
 
-                <div class="dx-field">
-                    <div class="dx-field-label">Forma de pago</div>
-                    <div class="dx-field-value">
-                        <div data-hgi-combo="txtMaestroLiquidarPeriodo_FormaDePago"></div>
+                <div class="row" ng-show="Edicion>1">
+                    <div class="col-md-4">
+                        <div class="editor_personalizado" id="txtMaestroLiquidarPeriodo_Sucursal"></div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="editor_personalizado" id="txtMaestroLiquidarPeriodo_Ccosto"></div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="editor_personalizado" id="txtMaestroLiquidarPeriodo_Subccosto"></div>
                     </div>
                 </div>
 
-                <div class="dx-field">
-                    <div class="dx-field-label">Empleado</div>
-                    <div class="dx-field-value">
-                        <div id="txt_lista_txtMaestroLiquidarPeriodo_Empleado"></div>
-                    </div>
-                </div>
-
-                <div class="dx-field">
-                    <div class="col-md-12 text-right" style="z-index: 9; margin-top:20px;">
+                <div class="row">
+                    <div class="col-md-12" style="z-index: 9; display: flex; gap: 5px; flex-wrap: wrap; justify-content: flex-end;">
                         <div id="BtnLiquidarPeriodo"></div>
                         <div id="BtnEliminaLiquidacion"></div>
                     </div>
                 </div>
 
             </div>
-
         </div>
     </form>
-
 </div>
