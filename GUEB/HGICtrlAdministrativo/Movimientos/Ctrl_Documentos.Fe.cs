@@ -24,6 +24,8 @@ using HGICtrlGeneral.Movimientos;
 using System.IO;
 using System.IO.Compression;
 using HGICtrlPos;
+using HGICtrlUtilidades.ManejoDatos;
+using HGICtrlUtilidades.Funciones;
 
 namespace HGICtrlAdministrativo.Movimientos
 {
@@ -1334,5 +1336,37 @@ namespace HGICtrlAdministrativo.Movimientos
 
 			//**** Faltaria proceso para validar segun las opciones que tenga en la transaccion para saber cual lista llenar
 		}
-	}
+
+        public bool ActualizaDocAdquiriente(string IdRegistro, string Transaccion, int Documento, string Mensaje = "", byte IntEstado = 1)
+        {
+            string StrSql;
+            string Strmensaje;
+            string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
+
+            StrSql = "Update TblDocumentosAdquiriente" + Environment.NewLine;
+            StrSql += "Set IntTransaccion='" + Transaccion + "'" + Environment.NewLine;
+            StrSql += ",IntDocumento=" + Documento + Environment.NewLine;
+            if (Mensaje == "")
+                StrSql += ",IntEstado=" + IntEstado + Environment.NewLine;
+            else
+                // Se valida si el documento esta rechazado en plataforma y ponerlo como procesado
+                if (Mensaje.Contains("se encuentra rechazado"))
+                StrSql += ",IntEstado=  " + IntEstado + Environment.NewLine;
+            StrSql += ",StrMotivoRechazo='" + Mensaje + "'" + Environment.NewLine;
+            StrSql += "Where StrIdRegistro='" + IdRegistro + "'" + Environment.NewLine;
+            if (IntEstado == 0)
+            {
+                StrSql += "And IntTransaccion = '0'" + Environment.NewLine;
+                StrSql += "And IntDocumento = 0" + Environment.NewLine;
+            }
+
+            Strmensaje = Cl_Funciones.EjecutaInstruccion(StrSql, 1, conexion_sql);
+
+            if (Strmensaje == "OK")
+                return true;
+            else
+                return false;
+        }
+
+    }
 }

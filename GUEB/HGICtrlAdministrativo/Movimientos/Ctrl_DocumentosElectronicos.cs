@@ -725,16 +725,20 @@ namespace HGICtrlAdministrativo.Movimientos
 		{
 			try
 			{
-				HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
-				ObjVariablesGlobales obj_variables_globales = new ObjVariablesGlobales();
-				obj_variables_globales = proceso_admin.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
+                //HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
+                //ObjVariablesGlobales obj_variables_globales = new ObjVariablesGlobales();
+                //obj_variables_globales = proceso_admin.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
+
+                Ctrl_Documentos ctrl_DocFe = new Ctrl_Documentos(autenticacion);
 
 
-				if (datos.Rows.Count > 0)
+                if (datos.Rows.Count > 0)
 				{
-					for (int i = 0; i <= datos.Rows.Count - 1; i++)
-						HGIFe.Ctrl_FacturaE.ActualizaDocAdquiernte(datos.Rows[i]["IdDocumento"].ToString(), "0", 0, string.Empty,1,ref obj_variables_globales);
-				}
+                    for (int i = 0; i <= datos.Rows.Count - 1; i++)
+                        //HGIFe.Ctrl_FacturaE.ActualizaDocAdquiernte(datos.Rows[i]["IdDocumento"].ToString(), "0", 0, string.Empty,1,ref obj_variables_globales);
+                        ctrl_DocFe.ActualizaDocAdquiriente(datos.Rows[i]["IdDocumento"].ToString(), "0", 0, string.Empty, 1);
+
+                }
 
 				//Consulta
 				Ctrl_DocumentosElectronicos ctrl_documento = new Ctrl_DocumentosElectronicos(autenticacion);
