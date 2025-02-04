@@ -5,7 +5,6 @@ using HGICtrlUtilidades.Funciones;
 using HGICtrlUtilidades.ManejoDatos;
 using HGIData.ControllerSql;
 using HGIData.Modelo;
-using HGIFe;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -14,6 +13,7 @@ using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
+using HGICtrlFormatos.Controladores;
 
 
 namespace HGICtrlFormatos
@@ -944,13 +944,16 @@ namespace HGICtrlFormatos
 			ImprimeCantidad0 = Cl_FuncionesBD.GetTransaccionCampoByte(PTransaccion, "IntImprimeCant0", autenticacion.App_Parametros.UsuarioCodigoEmpresa, conexion_sql);
 			ImprimeImagnes = Cl_FuncionesBD.GetFormatoCampoInteger(PFormato, "IntImprimeImagenes", conexion_sql);
 
-			HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
-			FworkHgi.ObjVariablesGlobales obj_variables_globales = new FworkHgi.ObjVariablesGlobales();
-			obj_variables_globales = proceso_admin.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
+            //HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
+            //FworkHgi.ObjVariablesGlobales obj_variables_globales = new FworkHgi.ObjVariablesGlobales();
+            //obj_variables_globales = proceso_admin.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
+            //StrSql = Cl_FuncionesFormatos.GetSqlCausacion(PTransaccion, PDocumento, PFormato, ref obj_variables_globales);
 
-			StrSql = Cl_FuncionesFormatos.GetSqlCausacion(PTransaccion, PDocumento, PFormato, ref obj_variables_globales);
+            string marca_agua = context.TblFormatosNet.Where(x => x.IntIdFormato == PFormato).Select(x => x.StrMarcaAgua ?? "").FirstOrDefault();
+            StrSql = Cl_FuncionesFormatos.GetSqlCausacion(PTransaccion, PDocumento, marca_agua, autenticacion);
 
-			StrSql += PCondicion + Environment.NewLine;
+
+            StrSql += PCondicion + Environment.NewLine;
 			// StrSql += " Order By cast(TblDetalleDocumentos.StrSerie as Integer)"
 			// StrSql += " Order By TblDetalleDocumentos.IntId"
 

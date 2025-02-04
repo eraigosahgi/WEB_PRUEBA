@@ -285,5 +285,119 @@ namespace HGICtrlFormatos.Controladores
             }
         }
 
+        public static string GetSqlCausacion(string Transaccion, long Doc, string StrMarcaAgua, ModeloAutenticacion auth)
+        {
+            string Strsql = "";
+
+            int EmpresaActual = auth.App_Parametros.UsuarioCodigoEmpresa;
+            int ModoActual = auth.App_Parametros.UsuarioModoContable;
+            string Usuario = auth.App_Usuario;
+            string Nombre = auth.App_Parametros.UsuarioNombre;
+
+            try
+            {
+                Strsql = "SELECT TblDocumentos.IntEmpresa as Empresa" + Environment.NewLine;
+                Strsql += ",TblDocumentos.IntTransaccion as Transaccion" + Environment.NewLine;
+                Strsql += ",TblDocumentos.IntDocumento as Documento" + Environment.NewLine;
+                Strsql += ",TblDocumentos.DatFecha as Fecha" + Environment.NewLine;
+                Strsql += ",TblDocumentos.DatVencimiento as Vence" + Environment.NewLine;
+                Strsql += ",TblDocumentos.IntDocRef as DocRef" + Environment.NewLine;
+                Strsql += ",TblDocumentos.IntSubTotal as SubTotal" + Environment.NewLine;
+                Strsql += ",TblDocumentos.IntIva as Iva" + Environment.NewLine;
+                Strsql += ",TblDocumentos.IntRetFte as RetFte" + Environment.NewLine;
+                Strsql += ",TblDocumentos.IntRetCree as RetCree" + Environment.NewLine;
+                Strsql += ",TblDocumentos.IntNeto as Neto" + Environment.NewLine;
+                Strsql += ",TblDocumentos.IntTotal as Total" + Environment.NewLine;
+                Strsql += ",TblDocumentos.StrObservaciones as Observaciones" + Environment.NewLine;
+                Strsql += ",TblDocumentos.StrUsuarioGra as UsuarioGra" + Environment.NewLine;
+                Strsql += ",CASE TblDocumentos.IntEstado" + Environment.NewLine;
+                Strsql += "When 2 THEN 'ANULADO' " + Environment.NewLine;
+                Strsql += "else '" + StrMarcaAgua + "'" + Environment.NewLine;
+                Strsql += "End as MarcaAgua" + Environment.NewLine;
+
+
+                if (ModoActual == 1)
+                    Strsql += ",TblDetalleDocumentosGastos.StrCuentaNIIF as Cuenta" + Environment.NewLine;
+                else
+                    Strsql += ",TblDetalleDocumentosGastos.StrCuentaPCGA as Cuenta" + Environment.NewLine;
+                Strsql += ",TblDetalleDocumentosGastos.StrCuentaNIIF as CuentaNIIF" + Environment.NewLine;
+                Strsql += ",TblDetalleDocumentosGastos.StrCuentaPCGA as CuentaPCGA" + Environment.NewLine;
+
+                Strsql += ",TblDetalleDocumentosGastos.StrReferencia as DocRefDet" + Environment.NewLine;
+                Strsql += ",TblSucursales.StrIdSucursal as Sucursal" + Environment.NewLine;
+                Strsql += ",TblSucursales.StrDescripcion as SucursalDes" + Environment.NewLine;
+                Strsql += ",TblCCosto.StrIdCcosto as CCosto" + Environment.NewLine;
+                Strsql += ",TblCCosto.StrDescripcion as CCostoDes" + Environment.NewLine;
+                Strsql += ",TblSubCCosto.StrIdSubCcosto as SubCCosto" + Environment.NewLine;
+                Strsql += ",TblSubCCosto.StrDescripcion as SubCCostoDes" + Environment.NewLine;
+                Strsql += ",TblDetalleDocumentosGastos.StrDetalle as Detalle" + Environment.NewLine;
+
+                Strsql += ",(TblDetalleDocumentosGastos.IntValor) AS Valor" + Environment.NewLine;
+                Strsql += ",(TblDetalleDocumentosGastos.IntBase) AS Base" + Environment.NewLine;
+                Strsql += ",(CASE IntNaturaleza When 1 THEN (TblDetalleDocumentosGastos.IntValor)  ELSE 0 END) AS 'Debito'" + Environment.NewLine;
+                Strsql += ",(CASE IntNaturaleza When 2 THEN (TblDetalleDocumentosGastos.IntValor)  ELSE 0 END) AS 'Credito' " + Environment.NewLine;
+                Strsql += ",TblPlanContable.StrDescripcion as CuentaDes" + Environment.NewLine;
+
+
+                Strsql += ",TblTerceros.StrIdTercero as Tercero" + Environment.NewLine;
+                Strsql += ",TblTerceros.StrNombre as TerceroNombre" + Environment.NewLine;
+                Strsql += ",TblTerceros.StrDireccion as TerceroDireccion" + Environment.NewLine;
+                Strsql += ",TblTerceros.StrTelefono as TerceroTelefono" + Environment.NewLine;
+                Strsql += ",TblTerceros.StrEntidad as TerceroBanco" + Environment.NewLine;
+                Strsql += ",TblEntidades.StrDescripcion as EntidadDes" + Environment.NewLine;
+                Strsql += ",TblTerceros.StrCuenta as TerceroCuentaBanco" + Environment.NewLine;
+
+                Strsql += ",TblCiudades.StrIdCiudad as TerceroCiudadCod" + Environment.NewLine;
+                Strsql += ",TblCiudades.StrDescripcion as TerceroCiudadDes" + Environment.NewLine;
+
+
+                Strsql += ",TblTercerosDet.StrIdTercero as TerceroDet" + Environment.NewLine;
+                Strsql += ",TblTercerosDet.StrNombre as TerceroDetNombre" + Environment.NewLine;
+
+                Strsql += ",CASE TblTerceros.IntTipoCuenta" + Environment.NewLine;
+                Strsql += "When 2 THEN 'Ahorros' " + Environment.NewLine;
+                Strsql += "else 'Corriente'" + Environment.NewLine;
+                Strsql += "End as TipoCuentaBanco" + Environment.NewLine;
+
+                Strsql += ",TblEmpresas.StrEmpresa as EmpresaNombre" + Environment.NewLine;
+                Strsql += ",TblEmpresas.StrNit as EmpresaNit" + Environment.NewLine;
+                Strsql += ",TblEmpresas.StrDireccion as EmpresaDireccion" + Environment.NewLine;
+                Strsql += ",TblEmpresas.StrTelefono as EmpresaTelefono" + Environment.NewLine;
+                Strsql += ",TblTransacciones.StrDescripcion as TransaccionDes" + Environment.NewLine;
+                Strsql += ",TblClases.StrIdClase as Clase" + Environment.NewLine;
+                Strsql += ",TblClases.StrDescripcion as ClaseDes" + Environment.NewLine;
+                Strsql += ",'" + Usuario + "' as Usuario" + Environment.NewLine;
+                Strsql += ",'" + Nombre + "' as UsuarioNom" + Environment.NewLine;
+
+                Strsql += "FROM TblDetalleDocumentosGastos " + Environment.NewLine;
+                Strsql += "INNER JOIN TblEmpresas ON TblDetalleDocumentosGastos.IntEmpresa = TblEmpresas.IntIdEmpresa" + Environment.NewLine;
+                Strsql += "INNER JOIN TblTransacciones ON (TblDetalleDocumentosGastos.IntTransaccion = TblTransacciones.IntIdTransaccion and (TblDetalleDocumentosGastos.IntEmpresa = TblTransacciones.IntEmpresa))" + Environment.NewLine;
+                Strsql += "INNER JOIN TblDocumentos ON (TblDetalleDocumentosGastos.IntEmpresa = TblDocumentos.IntEmpresa and TblDetalleDocumentosGastos.IntTransaccion = TblDocumentos.IntTransaccion and TblDetalleDocumentosGastos.IntDocumento = TblDocumentos.IntDocumento )" + Environment.NewLine;
+                Strsql += "INNER JOIN TblTerceros ON TblDocumentos.StrTercero = TblTerceros.StrIdTercero " + Environment.NewLine;
+                Strsql += "INNER JOIN TblCiudades ON TblTerceros.StrCiudad = TblCiudades.StrIdCiudad " + Environment.NewLine;
+                Strsql += "INNER JOIN TblTerceros as TblTercerosDet ON TblDetalleDocumentosGastos.StrTercero = TblTercerosDet.StrIdTercero " + Environment.NewLine;
+                if (ModoActual == 1)
+                    Strsql += "LEFT JOIN TblPlanContableNIIF as TblPlanContable ON TblDetalleDocumentosGastos.Intempresa = TblPlancontable.Intempresa and TblDetalleDocumentosGastos.StrCuentaNIIF = TblPlanContable.StrIdCuenta" + Environment.NewLine;
+                else
+                    Strsql += "LEFT JOIN TblPlanContablePCGA as TblPlanContable ON TblDetalleDocumentosGastos.Intempresa = TblPlancontable.Intempresa and TblDetalleDocumentosGastos.StrCuentaPCGA = TblPlanContable.StrIdCuenta" + Environment.NewLine;
+
+                Strsql += "LEFT JOIN TblEntidades ON TblTerceros.StrEntidad = TblEntidades.StrIdEntidad" + Environment.NewLine;
+                Strsql += "LEFT JOIN TblClases ON TblDocumentos.StrClase = TblClases.StrIdClase " + Environment.NewLine;
+                Strsql += "LEFT JOIN TblSucursales ON TblDetalleDocumentosGastos.IntEmpresa = TblSucursales.IntEmpresa and  TblDetalleDocumentosGastos.StrSucursal = TblSucursales.StrIdSucursal" + Environment.NewLine;
+                Strsql += "LEFT JOIN TblCCosto ON TblDetalleDocumentosGastos.IntEmpresa = TblCCosto.IntEmpresa and TblDetalleDocumentosGastos.StrCCosto = TblCCosto.StrIdCCosto" + Environment.NewLine;
+                Strsql += "LEFT JOIN TblSubCCosto ON  TblDetalleDocumentosGastos.IntEmpresa = TblSubCCosto.IntEmpresa and TblDetalleDocumentosGastos.StrSubCCosto = TblSubCCosto.StrIdSubCCosto" + Environment.NewLine;
+                Strsql += "Where TblDocumentos.IntEmpresa = " + EmpresaActual + Environment.NewLine;
+                Strsql += "And TblDocumentos.IntTransaccion = '" + Transaccion + "'" + Environment.NewLine;
+                Strsql += "And TblDocumentos.intDocumento >= " + Doc + Environment.NewLine;
+                Strsql += "And TblDocumentos.IntDocumento <= " + Doc + Environment.NewLine;
+                return Strsql;
+            }
+            catch (Exception ex)
+            {
+                return "";
+            }
+        }
+
+
     }
 }
