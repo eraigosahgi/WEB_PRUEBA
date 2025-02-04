@@ -1104,7 +1104,8 @@ namespace HGIWebApi.ApiControllers.Configuracion
 					empresa.StrDesFecha2,
 					empresa.StrDesFecha3,
 					empresa.StrDesFecha4,
-				};
+                    empresa.IntCalculaCartera
+                };
 
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);

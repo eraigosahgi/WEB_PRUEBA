@@ -366,7 +366,7 @@ namespace HGICtrlAdministrativo.Movimientos
         /// </summary>
         /// <param name="documento"></param>
         /// <returns></returns>
-        public TblDocumentos ConvertirTempAConsecutivo(TblDocumentos documento)
+		public TblDocumentos ConvertirTempAConsecutivo(TblDocumentos documento)
         {
 
             try
@@ -2960,7 +2960,7 @@ namespace HGICtrlAdministrativo.Movimientos
                         Neto -= RetIva;
 
                     if (RetRegimen.IntRestaRetIca.Value)
-                        Neto -= PRetIca; 
+                        Neto -= PRetIca;
                 }
 
                 Strsql = "update TblDocumentos" + Environment.NewLine;
@@ -3249,6 +3249,35 @@ namespace HGICtrlAdministrativo.Movimientos
 
             return dt;
 
+        }
+
+        /// <summary>
+        /// Esta  la  consulta que Obtiene documentos en la gestion de  terceros
+        /// </summary>
+        /// <param name="codigo_transaccion"></param>
+        /// <returns></returns>
+        public List<TblDocumentos> ConsultarDocumentosGTercero(string codigo_Tercero, short factura)
+        {
+            try
+            {
+                List<TblDocumentos> datos;
+
+                datos = (from item in context.TblDocumentos
+                         join transaccion in context.TblTransacciones
+                                     on new { item.IntEmpresa, IntTransaccion = item.IntTransaccion }
+                                     equals new { transaccion.IntEmpresa, IntTransaccion = transaccion.IntIdTransaccion }
+                         where item.StrTercero.Equals(codigo_Tercero)
+                         && item.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                         && ((factura == 1) ? transaccion.IntFactura == 1 : item.IntTransaccion != null)
+                         orderby item.DatFecha descending
+                         select item).ToList();
+
+                return datos;
+            }
+            catch (Exception exception)
+            {
+                throw new ApplicationException(exception.Message, exception.InnerException);
+            }
         }
 
         public class ObjFiltrosPedidosHappgi

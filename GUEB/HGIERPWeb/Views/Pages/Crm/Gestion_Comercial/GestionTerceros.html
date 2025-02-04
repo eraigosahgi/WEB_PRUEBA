@@ -1,17 +1,334 @@
-﻿<div class="demo-container" ng-app="app" ng-controller="GestionGestionTercerosController">
+﻿<style>
+    #modal_GestionTercero_Historico .modal-dialog {
+        min-width: 400px;
+    }
 
+    .dx-scheduler-header.dx-widget .dx-toolbar.dx-widget.dx-visibility-change-handler.dx-collection .dx-toolbar-after .dx-item.dx-toolbar-item.dx-toolbar-button.dx-scheduler-view-switcher {
+        display: block !important;
+        z-index: -1 !important;
+    }
+
+
+</style>
+
+
+
+<div class="demo-container" ng-app="app" ng-controller="GestionGestionTercerosController">
     <form id="frmGestionTerceros">
         <div class="card">
             <div class="dx-fieldset">
                 <div class="row">
-                    <div class="col-md-4">
+                    <div class="col-md-5">
                         <div class='dx-field'>
                             <div class="editor_personalizado" id='txtGestionTerceros_Tercero'></div>
                         </div>
                     </div>
+
+                    <div class="col-md-2">
+                        <div class="dx-field">
+                            <div id="txtGestionTerceros_Facturas"></div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-2">
+                        <div class="dx-field">
+                            <div id="txtGestionTerceros_TrazaEmail"></div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div id="BtnGestionTerceroHistorico"></div>
+                    </div>
                 </div>
+
+                <div class="dx-fieldset">
+                    <div class="tab-content">
+                        <!--Panel Encabezado del tercero Documentos Cartera Emails-->
+                        <div class="menu dropdown-content wmin-xl- show">
+                            <ul class="nav nav-tabs" id="tabsuperior">
+                                <li class="nav-item"><a href="#tabs_gestion_terceros_Documentos" id="tabs_gestion_terceros_content_Documentos" class="nav-link border-left-0 active" data-toggle="tab"><i class="icon-file-presentation mr-2"></i> Documentos</a></li>
+                                <li class="nav-item"><a href="#tabs_gestion_terceros_Cartera" id="tabs_gestion_terceros_content_Cartera" class="nav-link border-right-0" data-toggle="tab"><i class="fas fa-file-invoice-dollar mr-2"></i> Cartera</a></li>
+                                <li class="nav-item"><a href="#tabs_gestion_terceros_Emails" id="tabs_gestion_terceros_content_Emails" class="nav-link border-right-0" data-toggle="tab"><i class="icon-mail5 mr-2"></i> Emails</a></li>
+                            </ul>
+                        </div> 
+
+                        <!--General-->
+                        <div class="tab-pane p-0 active" id="tabs_gestion_terceros_Documentos">
+                            <div id="Grid_Documentos_Tercero"></div>
+                        </div>
+
+                        <!--terceros-->
+                        <div class="tab-pane" id="tabs_gestion_terceros_Cartera">
+                            <div id="Grid_Cartera_Tercero"></div>
+                        </div>
+
+                        <!--Contactos-->
+                        <div class="tab-pane p-0" id="tabs_gestion_terceros_Emails">
+                            <div id="Grid_Emails_Tercero"></div>
+                        </div>
+                    </div>
+
+                    <!--Cierre de los tabs-->
+                </div>
+
+
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="tab-content">
+
+                            <!--Panel Encabezado del tercero Gestion Productos Pagos-->
+                            <div class="menu dropdown-content wmin-xl- show">
+                                <ul class="nav nav-tabs ">
+                                    <li class="nav-item"><a href="#tabs_gestion_terceros_Gestion" id="tabs_gestion_terceros_content_Gestion" class="nav-link border-left-0 active" data-toggle="tab"><i class="icon-height mr-2"></i> Gestion</a></li>
+                                    <li class="nav-item"><a href="#tabs_gestion_terceros_Productos" id="tabs_gestion_terceros_content_Productos" class="nav-link border-right-0" data-toggle="tab"><i class="font-size-icon fas fa-box-open mr-2"></i> Productos</a></li>
+                                     <li class="nav-item"><a href="#tabs_gestion_terceros_Pagos" id="tabs_gestion_terceros_content_Pagos" class="nav-link border-right-0" data-toggle="tab"><i class="font-size-icon icon-credit-card mr-2"></i> Pagos</a></li>
+                                    <li class="nav-item"><a href="#tabs_gestion_terceros_TrazaEmail" id="tabs_gestion_terceros_content_TrazaEmail" class="nav-link border-right-0" data-toggle="tab"><i class="font-size-icon icon-credit-card mr-2"></i> Traza Email</a></li>
+
+                                  
+
+                                </ul>
+
+                                <div class="tab-content">
+                                    <!--General-->
+                                    <div class="tab-pane p-0 active" id="tabs_gestion_terceros_Gestion">
+                                        <div id="Grid_GestionTercero_Gestion"></div>
+                                    </div>
+
+
+                                    <!--terceros-->
+
+                                    <div class="tab-pane p-0 " id="tabs_gestion_terceros_Productos">
+                                        <div id="Grid_GestionTercero_Productos"></div>
+                                    </div>
+
+                                 
+
+
+                                    <!--Contactos-->
+                                    <div class="tab-pane p-0" id="tabs_gestion_terceros_Pagos">
+                                        <div id="Grid_GestionTercero_Pagos"></div>
+                                    </div>
+
+                                    <!--Traza Mail-->
+                                    <div class="tab-pane p-0" id="tabs_gestion_terceros_TrazaEmail">
+                                        <div id="Grid_GestionTercero_TrazaEmail"></div>
+                                    </div>
+
+
+                                    <!--Cierre de los tabs-->
+                                </div>
+
+                                <hr />
+                            </div>
+                            <!--Panel de botones-->
+
+                        </div>
+
+                    </div>
+
+                </div>
+              
+  
+
+
+
+                <!--Modal historico-->
+
+                <div id="modal_GestionTercero_Historico" class="modal fade" tabindex="-1" role="dialog">
+                    <div class="modal-dialog modal-lg" role="document">
+                        <div class="modal-content">
+                            <div class="modal-header" style="display: flex; align-items: center; justify-content: space-between; position: relative;">
+                                <!--<h5 class="modal-title" style="flex: 1; text-align: center; margin: 0;">Herramientas de Gestión Informática</h5>-->
+                                <h5 class="modal-title" id="titulo_modal_historico" style="flex: 1; text-align: center; margin: 0;"></h5>
+
+                                <button type="button" style="border-style: none; background-color: transparent; color: #f05b41; font-weight: bold; font-size: 16px !important;" onclick="cerrarModal('modal_GestionTercero_Historico');">X</button>
+                            </div>
+
+                            <br />
+                            <div class="row" style="margin-right: 10px; margin-left: 10px">
+                                <div class="col-md-6">
+                                    <label class="font-weight-semibold">Informe Mes Actual</label>
+                                    <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
+                                    <div class='dx-field'>
+                                        <div class="editor_personalizado" id='txtGestionTerceros_modal_Cartera'></div>
+                                    </div>
+                                    <div class='dx-field'>
+                                        <div class="editor_personalizado" id='txtGestionTerceros_modal_Ventas'></div>
+                                    </div>
+                                    <div class='dx-field'>
+                                        <div class="editor_personalizado" id='txtGestionTerceros_modal_Pagos'></div>
+                                    </div>
+
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="font-weight-semibold">Días Mora</label>
+                                    <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
+                                    <div class='dx-field'>
+                                        <div class="editor_personalizado" id='txtGestionTerceros_modal_Mayor'></div>
+                                    </div>
+                                    <div class='dx-field'>
+                                        <div class="editor_personalizado" id='txtGestionTerceros_modal_Promedio'></div>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div class="row" style="margin-right: 10px; margin-left: 10px">
+                                <div class="col-md-6">
+                                    <label class="font-weight-semibold">Edad de pagos</label>
+                                    <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
+                                    <div class="row" style="margin-right: 10px; margin-left: 10px">
+                                        <div class="col-md-4">
+                                            <div class='dx-field'>
+                                                <div class="editor_personalizado"></div>
+                                            </div>
+                                            <div class='dx-field'>
+                                                <div class="editor_personalizado">Mes</div>
+                                            </div>
+                                            <div class='dx-field'>
+                                                <div class="editor_personalizado">Año</div>
+                                            </div>
+                                            <div class='dx-field'>
+                                                <div class="editor_personalizado">General</div>
+                                            </div>
+
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label class="font-weight-semibold">Promedio</label>
+                                            <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
+                                            <div class='dx-field'>
+                                                <div class="editor_personalizado" id='txtGestionTerceros_modal_MesPromedio'></div>
+                                            </div>
+                                            <div class='dx-field'>
+                                                <div class="editor_personalizado" id='txtGestionTerceros_modal_AñoPromedio'></div>
+                                            </div>
+                                            <div class='dx-field'>
+                                                <div class="editor_personalizado" id='txtGestionTerceros_modal_GeneralPromedio'></div>
+                                            </div>
+
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label class="font-weight-semibold">Mayor</label>
+                                            <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
+
+                                            <div class='dx-field'>
+                                                <div class="editor_personalizado" id='txtGestionTerceros_modal_MesMayor'></div>
+                                            </div>
+                                            <div class='dx-field'>
+                                                <div class="editor_personalizado" id='txtGestionTerceros_modal_AñoMayor'></div>
+                                            </div>
+                                            <div class='dx-field'>
+                                                <div class="editor_personalizado" id='txtGestionTerceros_modal_GeneralMayor'></div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="font-weight-semibold">Cupo Crédito</label>
+                                    <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
+                                    <div class='dx-field'>
+                                        <div class="editor_personalizado" id='txtGestionTerceros_modal_Total'></div>
+                                    </div>
+                                    <div class='dx-field'>
+                                        <div class="editor_personalizado" id='txtGestionTerceros_modal_Disponible'></div>
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div class="modal-footer" style="display: flex; justify-content: flex-end;">
+                                <button type="button" id="BtnGestionTerceroAceptarModal" class="btn btn-success" data-dismiss="modal">Aceptar</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!--Modal Citas-->
+
+                <div id="modal_GestionTercero_Cita" class="modal fade" tabindex="-1" role="dialog">
+                    <div class="modal-dialog modal-lg" role="document">
+                        <div class="modal-content">
+                            <div class="modal-header" style="display: flex; align-items: center; justify-content: space-between; position: relative;">
+                                <h5 class="modal-title" style="flex: 1; text-align: center; margin: 0; font-weight: bold;">Cita Gestión de Terceros</h5>
+                                <button type="button" style="border-style: none; background-color: transparent; color: #f05b41; font-weight: bold; font-size: 16px !important;" onclick="cerrarModal('modal_GestionTercero_Cita');">X</button>
+                            </div>
+
+                            <div class="modal-body">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <label class="font-weight-semibold">Datos de la Cita</label>
+                                        <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
+
+                                        <div class="dx-field">
+                                            <div class="editor_personalizado" id="txtCitas_Gestion_Terceros_CargarTercero"></div>
+                                        </div>
+                                        <div class="dx-field">
+                                            <div class="editor_personalizado" id="txtCitas_Gestion_Terceros_Dependencia"></div>
+                                        </div>
+                                        <div class="dx-field">
+                                            <div class="editor_personalizado" id="txtCitas_Gestion_Terceros_Oportunidad"></div>
+                                        </div>
+                                        <div class="dx-field">
+                                            <div class="editor_personalizado" id="txtCitas_Gestion_Terceros_Actividad"></div>
+                                        </div>
+                                        <div class="dx-field">
+                                            <div class="editor_personalizado" id="txtCitas_Gestion_Terceros_Parametro3Crm"></div>
+                                        </div>
+                                        <div class="dx-field">
+                                            <div class="editor_personalizado" id="txtCitas_Gestion_Terceros_FechaI"></div>
+                                        </div>
+                                        <div class="dx-field">
+                                            <div class="editor_personalizado" id="txtCitas_Gestion_Terceros_FechaF"></div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <label class="font-weight-semibold">Opciones Adicionales</label>
+                                        <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
+
+                                        <div class="dx-field">
+                                            <div class="editor_personalizado" id="txtCitas_Gestion_Terceros_AllDay"></div>
+                                        </div>
+                                        <div class="dx-field">
+                                            <div class="editor_personalizado" id="txtCitas_Gestion_Terceros_Recordar"></div>
+                                        </div>
+                                        <div class="dx-field">
+                                            <div class="editor_personalizado" id="txtCitas_Gestion_Terceros_HoraI"></div>
+                                        </div>
+                                        <div class="dx-field">
+                                            <div class="editor_personalizado" id="txtCitas_Gestion_Terceros_HoraF"></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-12">
+                                        <label class="font-weight-semibold">Observaciones</label>
+                                        <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
+                                        <div id="txtCitas_Gestion_Terceros_Observaciones"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="modal-footer" style="display: flex; justify-content: flex-end;">
+                                <button type="button" id="BtnGuardarCitas_Gestion_Terceros" class="btn btn-success">Guardar</button>
+                                <div class="BtnCancelarCitas ml-2"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
             </div>
         </div>
     </form>
 
+
+    <script>
+    </script>
 </div>
+
+
+
+

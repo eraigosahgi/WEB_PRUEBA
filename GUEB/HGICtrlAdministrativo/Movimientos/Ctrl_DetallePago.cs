@@ -23,6 +23,20 @@ namespace HGICtrlAdministrativo.Movimientos
         #region Consultar
 
 
+        #region Objetos
+
+
+        public class DetallePagoDto
+        {
+            public string IntTipoRecibo { get; set; }
+            public int IntRecibo { get; set; }
+            public DateTime DatFecha { get; set; }
+            public decimal IntPago { get; set; }
+            public string StrConcepto { get; set; }
+        }
+
+        #endregion
+
         public List<TblDetallePagos> ConsultarPorDocumento(string transaccion, int documento)
         {
             var datos = (from item in context.TblDetallePagos
@@ -250,5 +264,30 @@ namespace HGICtrlAdministrativo.Movimientos
         }
         #endregion
 
+
+        #region GestionTerceros
+
+        //  consultar  pagos de gestion de  terceros 
+        public List<DetallePagoDto> ConsultarPagosGestionTerceros(string codigo_transaccion, int codigo_documento)
+        {
+            var datos = (from item in context.TblDetallePagos
+                         join doc in context.TblDocPagos
+                         on new { item.IntEmpresa, item.IntTipoRecibo, item.IntRecibo } equals  new { doc.IntEmpresa, doc.IntTipoRecibo, doc.IntRecibo }
+                         where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                               && item.IntTransaccion.Equals(codigo_transaccion)
+                               && item.IntDocumento == codigo_documento
+                         select new DetallePagoDto
+                         {
+                             IntTipoRecibo = item.IntTipoRecibo,
+                             IntRecibo = item.IntRecibo,
+                             DatFecha = doc.DatFecha,
+                             IntPago = item.IntPago,
+                             StrConcepto = item.StrConcepto
+                         }).ToList();
+
+            return datos;
+        }
+
+        #endregion
     }
 }

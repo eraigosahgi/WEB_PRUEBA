@@ -420,6 +420,7 @@
     <Content Include="AppScripts\Services\Administrativo\PropiedadHorizontal\Generales\SrvLocalesPropietarios.js" />
     <Content Include="AppScripts\Services\Administrativo\PropiedadHorizontal\Generales\SrvNovedadesDocumentos.js" />
     <Content Include="AppScripts\Services\Configuracion\SrvCorreos.js" />
+    <Content Include="AppScripts\Services\Configuracion\SrvCorreosEnviados.js" />
     <Content Include="AppScripts\Services\Configuracion\SrvParametrosGenerales.js" />
     <Content Include="AppScripts\Services\Configuracion\SrvCalendario.js" />
     <Content Include="AppScripts\Services\Configuracion\SrvEmpresas.js" />
@@ -510,6 +511,7 @@
     <Content Include="AppScripts\Services\General\SrvComboTabla.js" />
     <Content Include="AppScripts\Services\General\SrvListaGenerica.js" />
     <Content Include="AppScripts\Services\General\SrvMenu.js" />
+    <Content Include="AppScripts\Services\General\SrvProcesosGeneralesERP.js" />
     <Content Include="AppScripts\Services\General\Terceros\SrvContactosReferencia.js" />
     <Content Include="AppScripts\Services\General\Terceros\SrvActividadesEconomicas.js" />
     <Content Include="AppScripts\Services\General\Terceros\SrvCargos.js" />
@@ -3916,7 +3918,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54620</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:53630/</IISUrl>
+          <IISUrl>http://localhost:58888/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

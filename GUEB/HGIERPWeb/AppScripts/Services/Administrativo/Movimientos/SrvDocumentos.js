@@ -319,6 +319,18 @@
         });
     }
 
+    
+    //Obtener Detalle Documento 
+    this.ObtenerDetalleDocumento = function ( codigo_transaccion, codigo_documento) {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/DocumentosDetalle/ConsultarDetalleDocumento?codigo_transaccion=' + codigo_transaccion + '&codigo_documento=' + codigo_documento + '&valida_permiso=false').then(function (response) {
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
+     
+
 
 
 });

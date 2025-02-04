@@ -381,6 +381,7 @@
     <Compile Include="ApiControllers\Administrativo\PropiedadHorizontal\General\NovedadesDocumentosApiController.cs" />
     <Compile Include="ApiControllers\Configuracion\CalendarioAdminApiController.cs" />
     <Compile Include="ApiControllers\Configuracion\CorreosApiController.cs" />
+    <Compile Include="ApiControllers\Configuracion\CorreosEnviadosApiController.cs" />
     <Compile Include="ApiControllers\Configuracion\DatosFijosApiController.cs" />
     <Compile Include="ApiControllers\Configuracion\EmpresasApiController.cs" />
     <Compile Include="ApiControllers\Configuracion\ParametrosGeneralesApiController.cs" />
@@ -408,6 +409,7 @@
     <Compile Include="ApiControllers\Crm\CrmParametro4ApiController.cs" />
     <Compile Include="ApiControllers\Crm\DescuentosApiController.cs" />
     <Compile Include="ApiControllers\Crm\DiagnosticosApiController.cs" />
+    <Compile Include="ApiControllers\Crm\DocumentosGestionApiController.cs" />
     <Compile Include="ApiControllers\Crm\EstadosApiController.cs" />
     <Compile Include="ApiControllers\Crm\EstadosXTipoEventoApiController.cs" />
     <Compile Include="ApiControllers\Crm\EventosAlertaApiController.cs" />
@@ -759,7 +761,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54065</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:55557/</IISUrl>
+          <IISUrl>http://localhost:60888/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>
