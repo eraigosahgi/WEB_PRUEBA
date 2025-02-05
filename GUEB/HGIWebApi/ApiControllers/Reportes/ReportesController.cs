@@ -1032,6 +1032,138 @@ namespace HGIWebApi.ApiControllers.Reportes
 
         }
 
+
+        public  string ConsultarOrigenIA(string parametros, string tipo_fecha, DateTime fecha_desde, DateTime fecha_hasta, string reporte,  ModeloAutenticacion auth, bool visor_gerencial = false)
+        {
+            string nit_cliente = string.Empty;
+            try
+            {
+                //ActualizarPermisoAplicacion();                
+
+                nit_cliente = auth.Empresa_Identificacion;
+
+                string reporte_url = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_url");
+
+                string script_sql;
+
+                Cl_ClienteRest<string> cliente_rest = new Cl_ClienteRest<string>(string.Format("{0}/api/Reportes/ConsultarStrReporte?reporte={1}", reporte_url, reporte), 1, "");
+                try
+                {
+                    script_sql = cliente_rest.GET();
+                }
+                catch (Exception ex)
+                {
+                    var cod = cliente_rest.CodHttp;
+                    throw new ApplicationException(ex.Message, ex.InnerException);
+                }
+
+                if (script_sql == null)
+                    throw new ApplicationException("Este reporte aún no tiene origen de datos configurados");
+
+               
+
+                MsSqlConnectionParameters connectionParameters = new MsSqlConnectionParameters(auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, MsSqlAuthorizationType.SqlServer);
+
+                DevExpress.DataAccess.Sql.SqlDataSource ds = new DevExpress.DataAccess.Sql.SqlDataSource(connectionParameters);
+
+                ///***************************************************************               
+                if (!string.IsNullOrEmpty(script_sql))
+                {
+                    ds.LoadFromXml(XElement.Parse(script_sql));
+                    SelectQuery query = ds.Queries[0] as SelectQuery;
+
+                    ds.Connection.Open();
+
+                    DBSchema schema = ds.Connection.GetDBSchema();
+                    string sql = query.GetSql(schema);
+
+                    if ((sql.Contains("@FechaDesde") || (sql.Contains("@FechaHasta"))) && tipo_fecha == "Ninguno")
+                    {
+                        throw new ApplicationException("Error 400 en la configuración de los filtros");
+                    }
+
+                    if (!string.IsNullOrEmpty(parametros))
+                    {
+                        parametros = parametros.Replace(",and,", "º");
+                        var param = parametros.Split('º');
+
+                        try
+                        {
+                            foreach (string item in param)
+                            {
+                                var datos = item.Split(',');
+                                string nombre_parametro = datos[0].ToString();
+                                string operador_logico = datos[1].ToString();
+                                string valor_parametro = datos[2].ToString();
+
+                                sql = RetornarScriptConParametros(sql, query.Parameters, nombre_parametro, valor_parametro);
+                            }
+                        }
+                        catch (Exception ex)
+                        {
+                            string ee = ex.Message;
+                        }
+                    }
+
+
+                    sql = RetornarScriptSinParametros(sql, query.Parameters, auth, tipo_fecha, fecha_desde, fecha_hasta);
+
+                    ds.Connection.Close();
+
+                    //Obtenemos los campos calculados                    
+                    List<TblReportesCampos> lista_campos = new List<TblReportesCampos>();
+                    ///
+                    try
+                    {
+                        var cliente_rest2 = new Cl_ClienteRest<List<TblReportesCampos>>(string.Format("{0}/api/Reportes/ConsultarCamposCalculados?reporte={1}", reporte_url, reporte), 1, "");
+                        try
+                        {
+                            lista_campos = cliente_rest2.GET();
+                        }
+                        catch (Exception ex)
+                        {
+                            var cod = cliente_rest2.CodHttp;
+                            throw new ApplicationException(ex.Message, ex.InnerException);
+                        }
+                    }
+                    catch (Exception)
+                    {
+
+                    }
+                    ///
+
+                    string lista_campos_calculados = string.Empty;
+
+                    foreach (var item in lista_campos)
+                    {
+                        lista_campos_calculados += string.Format("{0},", item.StrColumna);
+                    }
+
+                    if (!string.IsNullOrEmpty(lista_campos_calculados))
+                    {
+                        sql = sql.Replace("select", "select " + lista_campos_calculados);
+                    }
+
+                    string result = string.Empty;
+
+                    sql = "SET DATEFORMAT ymd " + sql;
+                    //Respuesta exitosa
+                    return sql;
+
+                                      
+                }
+
+                return "";
+
+            }
+            catch (Exception e)
+            {
+
+                return "";
+            }
+        }
+
+
         public DataTable ConsultarDatos(string query, ModeloAutenticacion auth)
         {
             string connectionString = string.Format("Server={0};Database={1};User Id={2};Password={3};Encrypt=True;TrustServerCertificate=True;", auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Usuario);
@@ -2849,7 +2981,7 @@ namespace HGIWebApi.ApiControllers.Reportes
 
                     campo.dataType = ObtenerTipoDatoSegunTipo(item.StrTipo);
                     campo.alignment = ObtenerAlineacionSegunTipoDato(item.StrTipo);
-                    campo.visible = (muestra_campos) ? true: false;
+                    campo.visible = (muestra_campos) ? true : false;
 
 
                     if (item.StrTipo == "price" || item.StrTipo == "currency" || item.StrTipo == "number" || item.StrTipo == "percent")

@@ -1013,6 +1013,12 @@ app.controller("indexController", function ($http, $scope, $routeParams, $compil
 				PageInfo = { templateUrl: "../Pages/Administrativo/PropiedadHorizontal/Generales/NovedadesDocumentosConsulta.html", tituloPagina: "Novedades", rutaPagina: "NovedadesDocumentos" };
 				break;
 
+
+		    case "IA":		        
+		        PageInfo = { templateUrl: "../Pages/IA/IA.html", tituloPagina: "Inteligencia Artificial", rutaPagina: "IA" };
+		        break;
+
+
 				//DocAyuda
 			case "Demo":
 				PageInfo = { templateUrl: "../Pages/Demo/Demo.html", tituloPagina: "", rutaPagina: "" };

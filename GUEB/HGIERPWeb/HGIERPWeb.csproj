@@ -350,6 +350,7 @@
     <Content Include="AppScripts\Pages\General\Usuarios\UsuariosPermisos.js" />
     <Content Include="AppScripts\Pages\General\Utilitarios\ActivarDocumentos.js" />
     <Content Include="AppScripts\Pages\General\Utilitarios\UtilidadesGenerales.js" />
+    <Content Include="AppScripts\Pages\IA\IA.js" />
     <Content Include="AppScripts\Pages\Login\Autenticacion.js" />
     <Content Include="AppScripts\Pages\Login\Registro.js" />
     <Content Include="AppScripts\Pages\Login\RestablecerClave.js" />
@@ -3757,6 +3758,7 @@
     <Content Include="Views\Pages\General\Usuarios\UsuariosPermisos.html" />
     <Content Include="Views\Pages\General\Utilitarios\ActivarDocumentos.html" />
     <Content Include="Views\Pages\General\Utilitarios\UtilidadesGenerales.html" />
+    <Content Include="Views\Pages\IA\IA.html" />
     <Content Include="Views\Pages\Login\Autenticacion.html" />
     <Content Include="Views\Pages\Login\Registro.html" />
     <Content Include="Views\Pages\Login\RestablecerClave.html" />
