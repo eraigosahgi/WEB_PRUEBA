@@ -2183,7 +2183,7 @@ Public Class Ctrl_FacturaE
                             StrSql += "," & item.Documento & vbCrLf
                             StrSql += ",'" & item.IdentificacionFacturador & "'" & vbCrLf
                             StrSql += ",'" & item.DatosFactura.Fecha & "'" & vbCrLf
-                            StrSql += "," & Cl_VariablesGlobales.EmpresaActual & vbCrLf
+                            StrSql += "," & obj_variables_globales.EmpresaActual & vbCrLf
                             StrSql += "," & item.IdProceso & vbCrLf
                             StrSql += ",'" & item.DescripcionProceso & "'" & vbCrLf
                             'StrSql += ",'" & item.MotivoRechazo & "'" & vbCrLf
