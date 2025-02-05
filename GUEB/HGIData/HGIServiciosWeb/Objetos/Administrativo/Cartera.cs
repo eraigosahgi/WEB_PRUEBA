@@ -2,7 +2,7 @@
 
 namespace HGIData.HGIServiciosWeb
 {
-    public class Cartera 
+    public class Cartera
     {
         public int Posicion { get; set; }
         public short CodigoEmpresa { get; set; }
@@ -30,13 +30,5 @@ namespace HGIData.HGIServiciosWeb
         public string DocumentoReferencia { get; set; }
         public string CodigoClase { get; set; }
         public DateTime ProgramacionPago { get; set; }
-        #region Constructores
-
-        /// <summary>
-        /// Constructor del objeto
-        /// </summary>
-        public Cartera() { }
-
-        #endregion
     }
 }
