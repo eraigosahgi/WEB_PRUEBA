@@ -637,14 +637,18 @@ namespace HGICtrlAdministrativo.Movimientos
         {
             try
             {
-                HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
-                FworkHgi.ObjVariablesGlobales obj_variables_globales = new FworkHgi.ObjVariablesGlobales();
-                obj_variables_globales = proceso_admin.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
+                //HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
+                //FworkHgi.ObjVariablesGlobales obj_variables_globales = new FworkHgi.ObjVariablesGlobales();
+                //obj_variables_globales = proceso_admin.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
 
-                FworkHgi.Cl_VariablesGlobales.StrUrlProvFacturaE = url_fe;
-                FworkHgi.Cl_Versiones.EstablecerConfiguracionRegional();
+                //FworkHgi.Cl_VariablesGlobales.StrUrlProvFacturaE = url_fe;
+                //FworkHgi.Cl_Versiones.EstablecerConfiguracionRegional();
 
-                HGIFe.Ctrl_FacturaE.Adquiriente(tipo_documento, fecha_inicio, fecha_fin, estado, ref obj_variables_globales);
+                //HGIFe.Ctrl_FacturaE.Adquiriente(tipo_documento, fecha_inicio, fecha_fin, estado, ref obj_variables_globales);
+
+                Cl_Version.EstablecerConfiguracionRegional();
+                Ctrl_Documentos _ctrl_docfe = new Ctrl_Documentos(autenticacion);
+                _ctrl_docfe.Adquiriente(tipo_documento, fecha_inicio, fecha_fin, estado, url_fe);
 
                 //Consulta
                 Ctrl_DocumentosElectronicos ctrl_documento = new Ctrl_DocumentosElectronicos(autenticacion);
