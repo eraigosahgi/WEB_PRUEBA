@@ -666,11 +666,14 @@ namespace HGICtrlAdministrativo.Movimientos
         {
             try
             {
-                HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
-                ObjVariablesGlobales obj_variables_globales = new ObjVariablesGlobales();
-                obj_variables_globales = proceso_admin.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
+                //HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
+                //ObjVariablesGlobales obj_variables_globales = new ObjVariablesGlobales();
+                //obj_variables_globales = proceso_admin.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
 
-                string sql_select = HGIFe.Ctrl_Autorizar.SqlConsultaDocAdquiriente(tipo_documento, fecha_inicio, fecha_fin.AddDays(1), estado, ref obj_variables_globales);
+                //string sql_select = HGIFe.Ctrl_Autorizar.SqlConsultaDocAdquiriente(tipo_documento, fecha_inicio, fecha_fin.AddDays(1), estado, ref obj_variables_globales);
+
+                Ctrl_Documentos _ctrl_docfe = new Ctrl_Documentos(autenticacion);
+                string sql_select = _ctrl_docfe.SqlConsultaDocAdquiriente(tipo_documento, fecha_inicio, fecha_fin.AddDays(1), estado);
 
                 DataTable dt = new DataTable();
                 var CMD = new HGICtrlUtilidades.ManejoDatos.Cl_EjecutarSQL(1, autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, autenticacion.App_Codigo, autenticacion.App_Usuario);

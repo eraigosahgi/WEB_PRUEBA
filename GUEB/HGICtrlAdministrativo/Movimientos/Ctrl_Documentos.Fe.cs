@@ -1523,14 +1523,20 @@ namespace HGICtrlAdministrativo.Movimientos
 
         public static void ActualizarEstadoDocumentos(string RutaFacturaE, string SerialFacturaFE, string NitempresaFE, string IdDocumentos)
         {
-            Thread TrdActualiza;
-            Cl_Version.EstablecerConfiguracionRegional();
+            try
+            {
+                Thread TrdActualiza;
+                Cl_Version.EstablecerConfiguracionRegional();
 
-            TrdActualiza = new Thread(() => Ctl_Factura.ActualizarEstadoProcesoERP(RutaFacturaE, SerialFacturaFE, NitempresaFE, IdDocumentos));
-            TrdActualiza.IsBackground = true;
-            TrdActualiza.Start();
+                TrdActualiza = new Thread(() => Ctl_Factura.ActualizarEstadoProcesoERP(RutaFacturaE, SerialFacturaFE, NitempresaFE, IdDocumentos));
+                TrdActualiza.IsBackground = true;
+                TrdActualiza.Start();
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException(ex.Message, ex.InnerException);
+            }
         }
-
 
         public bool ActualizaDocAdquiriente(string IdRegistro, string Transaccion, string Documento, string Mensaje = "", byte IntEstado = 1)
         {
@@ -1572,19 +1578,86 @@ namespace HGICtrlAdministrativo.Movimientos
 
         public bool GrabarDocAdquiriente(object PStrsql)
         {
-            string StrSql;
-            string Strmensaje;
-            string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
+            try
+            {
+                string StrSql;
+                string Strmensaje;
+                string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
 
-            StrSql = "INSERT INTO TblDocumentosAdquiriente(StrIdRegistro,IntTransaccion,IntDocumento,IntDocAdquiriente,StrTercero,DatFecha,IntEmpresa,IntProcesoDian,StrProcesoDes,StrRutaAcuse,StrRutaXML,IntTipo,IntEstado)" + Environment.NewLine;
+                StrSql = "INSERT INTO TblDocumentosAdquiriente(StrIdRegistro,IntTransaccion,IntDocumento,IntDocAdquiriente,StrTercero,DatFecha,IntEmpresa,IntProcesoDian,StrProcesoDes,StrRutaAcuse,StrRutaXML,IntTipo,IntEstado)" + Environment.NewLine;
 
-            StrSql += PStrsql;
-            Strmensaje = Cl_Funciones.EjecutaInstruccion(StrSql, 1, conexion_sql);
+                StrSql += PStrsql;
+                Strmensaje = Cl_Funciones.EjecutaInstruccion(StrSql, 1, conexion_sql);
 
-            if (Strmensaje == "OK")
-                return true;
-            else
-                return false;
+                if (Strmensaje == "OK")
+                    return true;
+                else
+                    return false;
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException(ex.Message, ex.InnerException);
+            }
+        }
+
+        public string SqlConsultaDocAdquiriente(int Tipo, DateTime DatFechaI, DateTime DatFechaF, int StrEstado)
+        {
+            string StrSql = string.Empty;
+
+            int EmpresaActual = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
+
+            StrSql = "Select ";
+            StrSql += " IntGestion as Eliminar" + Environment.NewLine;
+            StrSql += ",StrIdRegistro as IdDocumento" + Environment.NewLine;
+            StrSql += ",IntTransaccion as Transaccion" + Environment.NewLine;
+            StrSql += ",IntDocumento as Documento" + Environment.NewLine;
+            StrSql += ",IntDocAdquiriente as DocAdquiriente" + Environment.NewLine;
+            StrSql += ",StrTercero as Tercero" + Environment.NewLine;
+            StrSql += ", T.StrNombre NombreTercero " + Environment.NewLine;
+            StrSql += ",DatFecha As Fecha" + Environment.NewLine;
+            StrSql += ",IntEmpresa As Empresa" + Environment.NewLine;
+            StrSql += ",IntProcesoDian ProcesoCod " + Environment.NewLine;
+            StrSql += ",IntEstadoEvento As EstadoEvento" + Environment.NewLine;
+            StrSql += ",StrMotivoRechazo As Mensaje" + Environment.NewLine;
+            StrSql += ",StrRutaAcuse As RutaAcuse" + Environment.NewLine;
+            StrSql += ",StrRutaXML As RutaXML" + Environment.NewLine;
+            StrSql += ",IntTipo As Tipo" + Environment.NewLine;
+            StrSql += ",IntEstado As Estado" + Environment.NewLine;
+            StrSql += "From TblDocumentosAdquiriente" + Environment.NewLine;
+            StrSql += "LEFT join tblterceros t  On TblDocumentosAdquiriente.StrTercero = T.Stridtercero" + Environment.NewLine;
+
+            switch (StrEstado)
+            {
+                case 0:
+                    {
+                        StrSql += "Where IntTipo= " + Tipo + Environment.NewLine;
+                        StrSql += "And DatFecha >= '" + DatFechaI + "'" + Environment.NewLine;
+                        StrSql += "And DatFecha <= '" + DatFechaF + "'" + Environment.NewLine;
+                        StrSql += "AND  IntEmpresa = " + EmpresaActual + Environment.NewLine;
+                        break;
+                    }
+
+                case 1:
+                    {
+                        StrSql += "Where IntTipo= " + Tipo + Environment.NewLine;
+                        StrSql += "And IntEstado = 0" + Environment.NewLine;
+                        StrSql += "AND  IntEmpresa = " + EmpresaActual + Environment.NewLine;
+                        break;
+                    }
+
+                case 2:
+                    {
+                        StrSql += "Where IntEstado > 0" + Environment.NewLine;
+                        StrSql += "And DatFecha >= '" + DatFechaI + "'";
+                        StrSql += "And DatFecha <= '" + DatFechaF + "'";
+                        StrSql += "AND  IntEmpresa = " + EmpresaActual + Environment.NewLine;
+                        break;
+                    }
+            }
+
+            StrSql += "Order By  DatFecha ASC" + Environment.NewLine;
+
+            return StrSql;
         }
 
 
