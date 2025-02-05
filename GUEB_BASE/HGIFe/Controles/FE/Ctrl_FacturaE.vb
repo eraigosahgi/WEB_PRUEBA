@@ -2160,180 +2160,180 @@ Public Class Ctrl_FacturaE
 		Return ListaCuotas
 	End Function
 
-	Public Shared Sub Adquiriente(ByVal Tipo As Integer, ByVal DatFechaI As Date, ByVal DatFechaF As Date, ByVal ProcesadoERP As Integer)
-		Dim StrSql As String
-		Dim NitempresaFE As String = ""
-		Dim SerialFacturaFE As String = ""
-		Dim documentos As String = ""
-		Dim LotePeticion As Integer = 0
-		Dim SerialesActualizar As String = ""
+    Public Shared Sub Adquiriente(ByVal Tipo As Integer, ByVal DatFechaI As Date, ByVal DatFechaF As Date, ByVal ProcesadoERP As Integer, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing)
+        Dim StrSql As String
+        Dim NitempresaFE As String = ""
+        Dim SerialFacturaFE As String = ""
+        Dim documentos As String = ""
+        Dim LotePeticion As Integer = 0
+        Dim SerialesActualizar As String = ""
 
-		Try
-			NitempresaFE = Cl_FuncionesBD.GetEmpresaCampoString("StrNit")
-			SerialFacturaFE = Cl_FuncionesBD.GetEmpresaCampoString("StrSerialFacturaE")
-			Select Case Tipo
-				Case 1
-					'Factura
-					ListaFacturaConsulta = Ctl_Factura.ObtenerFacturaPorAdquiriente(Cl_VariablesGlobales.StrUrlProvFacturaE, SerialFacturaFE, NitempresaFE, DatFechaI, DatFechaF, ProcesadoERP)
-					For Each item As ServicioFactura.FacturaConsulta In ListaFacturaConsulta
-						If IsNothing(item.Error) And item.Aceptacion <> 2 Then
-							StrSql = "SELECT '" & item.CodigoRegistro & "'" & vbCrLf
-							StrSql += ",'0'" & vbCrLf
-							StrSql += ",0" & vbCrLf
-							StrSql += "," & item.Documento & vbCrLf
-							StrSql += ",'" & item.IdentificacionFacturador & "'" & vbCrLf
-							StrSql += ",'" & item.DatosFactura.Fecha & "'" & vbCrLf
-							StrSql += "," & Cl_VariablesGlobales.EmpresaActual & vbCrLf
-							StrSql += "," & item.IdProceso & vbCrLf
-							StrSql += ",'" & item.DescripcionProceso & "'" & vbCrLf
-							'StrSql += ",'" & item.MotivoRechazo & "'" & vbCrLf
-							StrSql += ",'" & item.UrlAcuse & "'" & vbCrLf
-							StrSql += ",'" & item.UrlXmlUbl & "'" & vbCrLf
-							StrSql += "," & Tipo & vbCrLf
-							StrSql += ",0" & vbCrLf
-							'se valida si se grabo el registro
-							If GrabarDocAdquiernte(StrSql) Then
-								'se suma una al lote de peticion para enviara a ctualziar
-								LotePeticion += 1
-								If SerialesActualizar = "" Then
-									SerialesActualizar = item.CodigoRegistro
-								Else
-									SerialesActualizar += "," & item.CodigoRegistro
-								End If
-
-
-								'se valida si e lote de peticion es 100
-								If LotePeticion = 100 Then
-									ActualizarEstadoDocumentos(Cl_VariablesGlobales.StrUrlProvFacturaE, SerialFacturaFE, NitempresaFE, SerialesActualizar)
-									'se reinician las variables de lotepoeticion y seriales
-									LotePeticion = 0
-									SerialesActualizar = ""
-									'si no es igual a 100 se valida si es la ultima iterecion para enviar la peticion
-								ElseIf item Is ListaFacturaConsulta.Last Then
-									ActualizarEstadoDocumentos(Cl_VariablesGlobales.StrUrlProvFacturaE, SerialFacturaFE, NitempresaFE, SerialesActualizar)
-								End If
-							Else
-
-								ActualizaDocAdquiernte(item.CodigoRegistro, "0", "0", "", 0)
-
-							End If
-						End If
-					Next
-
-				Case 2
-					'Nota Débito
-					ListaNDConsulta = Ctl_NotaDebito.ObtenerNotaDebitoPorAdquiriente(Cl_VariablesGlobales.StrUrlProvFacturaE, SerialFacturaFE, NitempresaFE, DatFechaI, DatFechaF)
-					For Each item As ServicioNotaDebito.NotaDebitoConsulta In ListaNDConsulta
-
-						If IsNothing(item.Error) And item.Aceptacion <> 2 Then
-							StrSql = "SELECT '" & item.CodigoRegistro & "'" & vbCrLf
-							StrSql += ",'0'" & vbCrLf
-							StrSql += ",0" & vbCrLf
-							StrSql += "," & item.Documento & vbCrLf
-							StrSql += ",'" & item.IdentificacionFacturador & "'" & vbCrLf
-							StrSql += ",'" & item.FechaUltimoProceso & "'" & vbCrLf
-							StrSql += "," & Cl_VariablesGlobales.EmpresaActual & vbCrLf
-							StrSql += "," & item.IdProceso & vbCrLf
-							StrSql += ",'" & item.DescripcionProceso & "'" & vbCrLf
-							'StrSql += ",'" & item.MotivoRechazo & "'" & vbCrLf
-							StrSql += ",'" & item.UrlAcuse & "'" & vbCrLf
-							StrSql += ",'" & item.UrlXmlUbl & "'" & vbCrLf
-							StrSql += "," & Tipo & vbCrLf
-							StrSql += ",0" & vbCrLf
-
-							'se valida si se grabo el registro
-							If GrabarDocAdquiernte(StrSql) Then
-								'se suma una al lote de peticion para enviara a ctualziar
-								LotePeticion += 1
-								If SerialesActualizar = "" Then
-									SerialesActualizar = item.CodigoRegistro
-								Else
-									SerialesActualizar += "," & item.CodigoRegistro
-								End If
+        Try
+            NitempresaFE = Cl_FuncionesBD.GetEmpresaCampoString("StrNit", obj_variables_globales)
+            SerialFacturaFE = Cl_FuncionesBD.GetEmpresaCampoString("StrSerialFacturaE", obj_variables_globales)
+            Select Case Tipo
+                Case 1
+                    'Factura
+                    ListaFacturaConsulta = Ctl_Factura.ObtenerFacturaPorAdquiriente(Cl_VariablesGlobales.StrUrlProvFacturaE, SerialFacturaFE, NitempresaFE, DatFechaI, DatFechaF, ProcesadoERP)
+                    For Each item As ServicioFactura.FacturaConsulta In ListaFacturaConsulta
+                        If IsNothing(item.Error) And item.Aceptacion <> 2 Then
+                            StrSql = "SELECT '" & item.CodigoRegistro & "'" & vbCrLf
+                            StrSql += ",'0'" & vbCrLf
+                            StrSql += ",0" & vbCrLf
+                            StrSql += "," & item.Documento & vbCrLf
+                            StrSql += ",'" & item.IdentificacionFacturador & "'" & vbCrLf
+                            StrSql += ",'" & item.DatosFactura.Fecha & "'" & vbCrLf
+                            StrSql += "," & Cl_VariablesGlobales.EmpresaActual & vbCrLf
+                            StrSql += "," & item.IdProceso & vbCrLf
+                            StrSql += ",'" & item.DescripcionProceso & "'" & vbCrLf
+                            'StrSql += ",'" & item.MotivoRechazo & "'" & vbCrLf
+                            StrSql += ",'" & item.UrlAcuse & "'" & vbCrLf
+                            StrSql += ",'" & item.UrlXmlUbl & "'" & vbCrLf
+                            StrSql += "," & Tipo & vbCrLf
+                            StrSql += ",0" & vbCrLf
+                            'se valida si se grabo el registro
+                            If GrabarDocAdquiernte(StrSql, obj_variables_globales) Then
+                                'se suma una al lote de peticion para enviara a ctualziar
+                                LotePeticion += 1
+                                If SerialesActualizar = "" Then
+                                    SerialesActualizar = item.CodigoRegistro
+                                Else
+                                    SerialesActualizar += "," & item.CodigoRegistro
+                                End If
 
 
-								'se valida si e lote de peticion es 100
-								If LotePeticion = 100 Then
-									ActualizarEstadoDocumentos(Cl_VariablesGlobales.StrUrlProvFacturaE, SerialFacturaFE, NitempresaFE, SerialesActualizar)
-									'se reinician las variables de lotepoeticion y seriales
-									LotePeticion = 0
-									SerialesActualizar = ""
-									'si no es igual a 100 se valida si es la ultima iterecion para enviar la peticion
-								ElseIf item Is ListaFacturaConsulta.Last Then
-									ActualizarEstadoDocumentos(Cl_VariablesGlobales.StrUrlProvFacturaE, SerialFacturaFE, NitempresaFE, SerialesActualizar)
-								End If
-							Else
+                                'se valida si e lote de peticion es 100
+                                If LotePeticion = 100 Then
+                                    ActualizarEstadoDocumentos(Cl_VariablesGlobales.StrUrlProvFacturaE, SerialFacturaFE, NitempresaFE, SerialesActualizar)
+                                    'se reinician las variables de lotepoeticion y seriales
+                                    LotePeticion = 0
+                                    SerialesActualizar = ""
+                                    'si no es igual a 100 se valida si es la ultima iterecion para enviar la peticion
+                                ElseIf item Is ListaFacturaConsulta.Last Then
+                                    ActualizarEstadoDocumentos(Cl_VariablesGlobales.StrUrlProvFacturaE, SerialFacturaFE, NitempresaFE, SerialesActualizar)
+                                End If
+                            Else
 
-								ActualizaDocAdquiernte(item.CodigoRegistro, "0", "0", "", 0)
+                                ActualizaDocAdquiernte(item.CodigoRegistro, "0", "0", "", 0)
 
-							End If
-						End If
+                            End If
+                        End If
+                    Next
 
-					Next
-				Case 3
-					'Nota Crédito
-					ListaNCConsulta = Ctl_NotaCredito.ObtenerNotaCreditoPorAdquiriente(Cl_VariablesGlobales.StrUrlProvFacturaE, SerialFacturaFE, NitempresaFE, DatFechaI, DatFechaF)
-					For Each item As ServicioNotaCredito.NotaCreditoConsulta In ListaNCConsulta
+                Case 2
+                    'Nota Débito
+                    ListaNDConsulta = Ctl_NotaDebito.ObtenerNotaDebitoPorAdquiriente(Cl_VariablesGlobales.StrUrlProvFacturaE, SerialFacturaFE, NitempresaFE, DatFechaI, DatFechaF)
+                    For Each item As ServicioNotaDebito.NotaDebitoConsulta In ListaNDConsulta
 
-						If IsNothing(item.Error) And item.Aceptacion <> 2 Then
-							StrSql = "SELECT '" & item.CodigoRegistro & "'" & vbCrLf
-							StrSql += ",'0'" & vbCrLf
-							StrSql += ",0" & vbCrLf
-							StrSql += "," & item.Documento & vbCrLf
-							StrSql += ",'" & item.IdentificacionFacturador & "'" & vbCrLf
-							StrSql += ",'" & item.FechaUltimoProceso & "'" & vbCrLf
-							StrSql += "," & Cl_VariablesGlobales.EmpresaActual & vbCrLf
-							StrSql += "," & item.IdProceso & vbCrLf
-							StrSql += ",'" & item.DescripcionProceso & "'" & vbCrLf
-							' StrSql += ",'" & item.MotivoRechazo & "'" & vbCrLf
-							StrSql += ",'" & item.UrlAcuse & "'" & vbCrLf
-							StrSql += ",'" & item.UrlXmlUbl & "'" & vbCrLf
-							StrSql += "," & Tipo & vbCrLf
-							StrSql += ",0" & vbCrLf
+                        If IsNothing(item.Error) And item.Aceptacion <> 2 Then
+                            StrSql = "SELECT '" & item.CodigoRegistro & "'" & vbCrLf
+                            StrSql += ",'0'" & vbCrLf
+                            StrSql += ",0" & vbCrLf
+                            StrSql += "," & item.Documento & vbCrLf
+                            StrSql += ",'" & item.IdentificacionFacturador & "'" & vbCrLf
+                            StrSql += ",'" & item.FechaUltimoProceso & "'" & vbCrLf
+                            StrSql += "," & Cl_VariablesGlobales.EmpresaActual & vbCrLf
+                            StrSql += "," & item.IdProceso & vbCrLf
+                            StrSql += ",'" & item.DescripcionProceso & "'" & vbCrLf
+                            'StrSql += ",'" & item.MotivoRechazo & "'" & vbCrLf
+                            StrSql += ",'" & item.UrlAcuse & "'" & vbCrLf
+                            StrSql += ",'" & item.UrlXmlUbl & "'" & vbCrLf
+                            StrSql += "," & Tipo & vbCrLf
+                            StrSql += ",0" & vbCrLf
 
-							'se valida si se grabo el registro
-							If GrabarDocAdquiernte(StrSql) Then
-								'se suma una al lote de peticion para enviara a ctualziar
-								LotePeticion += 1
-								If SerialesActualizar = "" Then
-									SerialesActualizar = item.CodigoRegistro
-								Else
-									SerialesActualizar += "," & item.CodigoRegistro
-								End If
+                            'se valida si se grabo el registro
+                            If GrabarDocAdquiernte(StrSql) Then
+                                'se suma una al lote de peticion para enviara a ctualziar
+                                LotePeticion += 1
+                                If SerialesActualizar = "" Then
+                                    SerialesActualizar = item.CodigoRegistro
+                                Else
+                                    SerialesActualizar += "," & item.CodigoRegistro
+                                End If
 
 
-								'se valida si e lote de peticion es 100
-								If LotePeticion = 100 Then
-									ActualizarEstadoDocumentos(Cl_VariablesGlobales.StrUrlProvFacturaE, SerialFacturaFE, NitempresaFE, SerialesActualizar)
-									'se reinician las variables de lotepoeticion y seriales
-									LotePeticion = 0
-									SerialesActualizar = ""
-									'si no es igual a 100 se valida si es la ultima iterecion para enviar la peticion
-								ElseIf item Is ListaFacturaConsulta.Last Then
-									ActualizarEstadoDocumentos(Cl_VariablesGlobales.StrUrlProvFacturaE, SerialFacturaFE, NitempresaFE, SerialesActualizar)
-								End If
-							Else
+                                'se valida si e lote de peticion es 100
+                                If LotePeticion = 100 Then
+                                    ActualizarEstadoDocumentos(Cl_VariablesGlobales.StrUrlProvFacturaE, SerialFacturaFE, NitempresaFE, SerialesActualizar)
+                                    'se reinician las variables de lotepoeticion y seriales
+                                    LotePeticion = 0
+                                    SerialesActualizar = ""
+                                    'si no es igual a 100 se valida si es la ultima iterecion para enviar la peticion
+                                ElseIf item Is ListaNDConsulta.Last Then
+                                    ActualizarEstadoDocumentos(Cl_VariablesGlobales.StrUrlProvFacturaE, SerialFacturaFE, NitempresaFE, SerialesActualizar)
+                                End If
+                            Else
 
-								ActualizaDocAdquiernte(item.CodigoRegistro, "0", "0", "", 0)
+                                ActualizaDocAdquiernte(item.CodigoRegistro, "0", "0", "", 0)
 
-							End If
-						End If
+                            End If
+                        End If
 
-					Next
+                    Next
+                Case 3
+                    'Nota Crédito
+                    ListaNCConsulta = Ctl_NotaCredito.ObtenerNotaCreditoPorAdquiriente(Cl_VariablesGlobales.StrUrlProvFacturaE, SerialFacturaFE, NitempresaFE, DatFechaI, DatFechaF)
+                    For Each item As ServicioNotaCredito.NotaCreditoConsulta In ListaNCConsulta
 
-			End Select
-		Catch ex As Exception
-			Throw New ApplicationException(ex.Message)
-		End Try
-	End Sub
-	''' <summary>
-	''' Actualiza el estado de los documentos en FActurae indicando que ya estan descargados
-	''' </summary>
-	''' <param name="RutaFacturaE">Sito al cual se envia la peticion</param>
-	''' <param name="SerialFacturaFE">serial del facturador</param>
-	''' <param name="NitempresaFE">Nit facturador</param>
-	''' <param name="IdDocumentos">Id de documentos separados por comas</param>
-	Public Shared Sub ActualizarEstadoDocumentos(ByVal RutaFacturaE As String, ByVal SerialFacturaFE As String, ByVal NitempresaFE As String, ByVal IdDocumentos As String)
+                        If IsNothing(item.Error) And item.Aceptacion <> 2 Then
+                            StrSql = "SELECT '" & item.CodigoRegistro & "'" & vbCrLf
+                            StrSql += ",'0'" & vbCrLf
+                            StrSql += ",0" & vbCrLf
+                            StrSql += "," & item.Documento & vbCrLf
+                            StrSql += ",'" & item.IdentificacionFacturador & "'" & vbCrLf
+                            StrSql += ",'" & item.FechaUltimoProceso & "'" & vbCrLf
+                            StrSql += "," & Cl_VariablesGlobales.EmpresaActual & vbCrLf
+                            StrSql += "," & item.IdProceso & vbCrLf
+                            StrSql += ",'" & item.DescripcionProceso & "'" & vbCrLf
+                            ' StrSql += ",'" & item.MotivoRechazo & "'" & vbCrLf
+                            StrSql += ",'" & item.UrlAcuse & "'" & vbCrLf
+                            StrSql += ",'" & item.UrlXmlUbl & "'" & vbCrLf
+                            StrSql += "," & Tipo & vbCrLf
+                            StrSql += ",0" & vbCrLf
+
+                            'se valida si se grabo el registro
+                            If GrabarDocAdquiernte(StrSql) Then
+                                'se suma una al lote de peticion para enviara a ctualziar
+                                LotePeticion += 1
+                                If SerialesActualizar = "" Then
+                                    SerialesActualizar = item.CodigoRegistro
+                                Else
+                                    SerialesActualizar += "," & item.CodigoRegistro
+                                End If
+
+
+                                'se valida si e lote de peticion es 100
+                                If LotePeticion = 100 Then
+                                    ActualizarEstadoDocumentos(Cl_VariablesGlobales.StrUrlProvFacturaE, SerialFacturaFE, NitempresaFE, SerialesActualizar)
+                                    'se reinician las variables de lotepoeticion y seriales
+                                    LotePeticion = 0
+                                    SerialesActualizar = ""
+                                    'si no es igual a 100 se valida si es la ultima iterecion para enviar la peticion
+                                ElseIf item Is ListaNCConsulta.Last Then
+                                    ActualizarEstadoDocumentos(Cl_VariablesGlobales.StrUrlProvFacturaE, SerialFacturaFE, NitempresaFE, SerialesActualizar)
+                                End If
+                            Else
+
+                                ActualizaDocAdquiernte(item.CodigoRegistro, "0", "0", "", 0)
+
+                            End If
+                        End If
+
+                    Next
+
+            End Select
+        Catch ex As Exception
+            Throw New ApplicationException(ex.Message)
+        End Try
+    End Sub
+    ''' <summary>
+    ''' Actualiza el estado de los documentos en FActurae indicando que ya estan descargados
+    ''' </summary>
+    ''' <param name="RutaFacturaE">Sito al cual se envia la peticion</param>
+    ''' <param name="SerialFacturaFE">serial del facturador</param>
+    ''' <param name="NitempresaFE">Nit facturador</param>
+    ''' <param name="IdDocumentos">Id de documentos separados por comas</param>
+    Public Shared Sub ActualizarEstadoDocumentos(ByVal RutaFacturaE As String, ByVal SerialFacturaFE As String, ByVal NitempresaFE As String, ByVal IdDocumentos As String)
 		Dim TrdActualiza As Thread
 		Cl_Versiones.EstablecerConfiguracionRegional()
 		TrdActualiza = New Thread(DirectCast(Sub() Ctl_Factura.ActualizarEstadoProcesoERP(Cl_VariablesGlobales.StrUrlProvFacturaE, SerialFacturaFE, NitempresaFE, IdDocumentos), ThreadStart))
@@ -2341,40 +2341,40 @@ Public Class Ctrl_FacturaE
 		TrdActualiza.Start()
 
 	End Sub
-	''' <summary>
-	''' Graba los documentos del adquieriente
-	''' </summary>
-	''' <param name="PStrsql">Consulto SQL con el Value</param>
-	''' <returns></returns>
-	''' <remarks></remarks>
-	Public Shared Function GrabarDocAdquiernte(ByVal PStrsql)
-		Dim StrSql As String
-		Dim Strmensaje As String
+    ''' <summary>
+    ''' Graba los documentos del adquieriente
+    ''' </summary>
+    ''' <param name="PStrsql">Consulto SQL con el Value</param>
+    ''' <returns></returns>
+    ''' <remarks></remarks>
+    Public Shared Function GrabarDocAdquiernte(ByVal PStrsql As String, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing)
+        Dim StrSql As String
+        Dim Strmensaje As String
 
-		'StrSql = "INSERT INTO TblDocumentosAdquiriente(StrIdRegistro,IntTransaccion,IntDocumento,IntDocAdquiriente,StrTercero,DatFecha,IntEmpresa,IntProcesoDian,StrProcesoDes,StrMotivoRechazo,StrRutaAcuse,IntTipo,IntEstado)" & vbCrLf
-		StrSql = "INSERT INTO TblDocumentosAdquiriente(StrIdRegistro,IntTransaccion,IntDocumento,IntDocAdquiriente,StrTercero,DatFecha,IntEmpresa,IntProcesoDian,StrProcesoDes,StrRutaAcuse,StrRutaXML,IntTipo,IntEstado)" & vbCrLf
+        'StrSql = "INSERT INTO TblDocumentosAdquiriente(StrIdRegistro,IntTransaccion,IntDocumento,IntDocAdquiriente,StrTercero,DatFecha,IntEmpresa,IntProcesoDian,StrProcesoDes,StrMotivoRechazo,StrRutaAcuse,IntTipo,IntEstado)" & vbCrLf
+        StrSql = "INSERT INTO TblDocumentosAdquiriente(StrIdRegistro,IntTransaccion,IntDocumento,IntDocAdquiriente,StrTercero,DatFecha,IntEmpresa,IntProcesoDian,StrProcesoDes,StrRutaAcuse,StrRutaXML,IntTipo,IntEstado)" & vbCrLf
 
-		StrSql += PStrsql
-		Strmensaje = Cl_Funciones.EjecutaInstruccion(StrSql, 0)
+        StrSql += PStrsql
+        Strmensaje = Cl_Funciones.EjecutaInstruccion(StrSql, 0, obj_variables_globales)
 
-		If Strmensaje = "OK" Then
-			Return True
-		Else
-			Return False
-		End If
-	End Function
+        If Strmensaje = "OK" Then
+            Return True
+        Else
+            Return False
+        End If
+    End Function
 
 
 
-	''' <summary>
-	''' Actualiza el documento del adquiriente
-	''' </summary>
-	''' <param name="IdRegistro">id documento de la plataforma</param>
-	''' <param name="Transaccion">transaccion</param>
-	''' <param name="Documento">documento</param>
-	''' <returns></returns>
-	''' <remarks></remarks>
-	Public Shared Function ActualizaDocAdquiernte(ByVal IdRegistro As String, ByVal Transaccion As String, ByVal Documento As Integer, Optional Mensaje As String = "", Optional ByVal IntEstado As Byte = 1, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing)
+    ''' <summary>
+    ''' Actualiza el documento del adquiriente
+    ''' </summary>
+    ''' <param name="IdRegistro">id documento de la plataforma</param>
+    ''' <param name="Transaccion">transaccion</param>
+    ''' <param name="Documento">documento</param>
+    ''' <returns></returns>
+    ''' <remarks></remarks>
+    Public Shared Function ActualizaDocAdquiernte(ByVal IdRegistro As String, ByVal Transaccion As String, ByVal Documento As Integer, Optional Mensaje As String = "", Optional ByVal IntEstado As Byte = 1, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing)
 		Dim StrSql As String
 		Dim Strmensaje As String
 
