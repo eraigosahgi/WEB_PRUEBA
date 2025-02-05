@@ -92,6 +92,14 @@
     <Compile Include="HGIServiciosWeb\Objetos\Administrativo\ResumenCarteraPorClases.cs" />
     <Compile Include="HGIServiciosWeb\Objetos\Administrativo\ResumenVentasVendedor.cs" />
     <Compile Include="HGIServiciosWeb\Objetos\Administrativo\TiposCartera.cs" />
+    <Compile Include="HGIServiciosWeb\Objetos\Configuracion\Calendario.cs" />
+    <Compile Include="HGIServiciosWeb\Objetos\Configuracion\Parametros.cs" />
+    <Compile Include="HGIServiciosWeb\Objetos\Configuracion\ParametrosCia.cs" />
+    <Compile Include="HGIServiciosWeb\Objetos\Configuracion\ParametrosMovil.cs" />
+    <Compile Include="HGIServiciosWeb\Objetos\Configuracion\ParametrosSmart.cs" />
+    <Compile Include="HGIServiciosWeb\Objetos\Configuracion\Transaccion.cs" />
+    <Compile Include="HGIServiciosWeb\Objetos\Configuracion\TransaccionLista.cs" />
+    <Compile Include="HGIServiciosWeb\Objetos\Configuracion\TransaccionOpcionExtra.cs" />
     <Compile Include="HGIServiciosWeb\Objetos\CRM\Agenda.cs" />
     <Compile Include="HGIServiciosWeb\Objetos\CRM\Oportunidades.cs" />
     <Compile Include="HGIServiciosWeb\Objetos\Error.cs" />
