@@ -76,7 +76,7 @@ namespace HGIData.ControllerSql
                 {
                     if (exec.InnerException.InnerException.Message.Contains("PRIMARY KEY"))
                     {
-                        throw new ApplicationException("Ya existe un registro con código '" + ((dynamic)entity).StrIdProducto + "'.");
+                        throw new ApplicationException("Ya existe un registro con el código ingresado.");
                     }
                 }
 
