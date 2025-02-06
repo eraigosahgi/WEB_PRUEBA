@@ -126,7 +126,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
             {
                 if (e.InnerException != null)
                 {
-                    if (e.InnerException.InnerException.Message.Contains("Violation of PRIMARY KEY"))
+                    if (e.InnerException.InnerException.Message.Contains("PRIMARY KEY"))
                     {
                         return Request.CreateResponse(HttpStatusCode.InternalServerError, "Ya existe un registro con código '" + TblProducto.StrIdProducto + "'.");
                     }
@@ -207,7 +207,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
             {
                 if (e.InnerException != null)
                 {
-                    if (e.InnerException.InnerException.Message.Contains("The DELETE statement conflicted with the REFERENCE"))
+                    if (e.InnerException.InnerException.Message.Contains("The DELETE statement conflicted with the REFERENCE") || e.InnerException.InnerException.Message.Contains("Instrucción DELETE en conflicto con la restricción REFERENCE"))
                     {
                         return Request.CreateResponse(HttpStatusCode.InternalServerError, "No se puede eliminar el producto porque ya tiene movimientos asociados");
                     }

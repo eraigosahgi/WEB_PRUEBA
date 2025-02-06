@@ -3,6 +3,7 @@ using HGICtrlUtilidades.Recursos;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Data.Entity.Infrastructure;
 using System.Data.Entity.Validation;
 using System.Linq;
 using System.Reflection;
@@ -59,10 +60,24 @@ namespace HGIData.ControllerSql
 				}
 				throw new Exception(Mensaje);
 			}
-			catch (Exception exec)
+            catch (DbUpdateConcurrencyException exec)
+            {
+                Utilitario.Almacenar("DbUpdateConcurrencyException: " + exec.Message, "8902", "TRAZABILIDAD");
+                throw new ApplicationException(exec.Message, exec.InnerException);
+            }
+            catch (Exception exec)
 			{
-				Utilitario.Almacenar("Repositorio.Eliminar/Add: " + exec.Message, "8902", "TRAZABILIDAD");
-				Cl_RegistroLog.EscribirLog(exec, MensajeCategoria.Auditoria, MensajeTipo.Error, MensajeAccion.creacion);
+                Utilitario.Almacenar("Repositorio.Eliminar/Add: " + exec.Message, "8902", "TRAZABILIDAD");
+                Cl_RegistroLog.EscribirLog(exec, MensajeCategoria.Auditoria, MensajeTipo.Error, MensajeAccion.creacion);
+
+                if (exec.InnerException != null)
+                {
+                    if (exec.InnerException.InnerException.Message.Contains("The DELETE statement conflicted with the REFERENCE") || exec.InnerException.InnerException.Message.Contains("Instrucción DELETE en conflicto con la restricción REFERENCE"))
+                    {
+                        throw new ApplicationException("No se puede eliminar el registro porque ya se encuentra asociado.");
+                    }
+                }
+
 				throw new ApplicationException(exec.Message, exec.InnerException);
 			}
 		}

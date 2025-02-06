@@ -49,27 +49,39 @@ namespace HGIData.ControllerSql
 			}
 			catch (DbEntityValidationException e)
 			{
-				var errorMessages = e.EntityValidationErrors
-					.SelectMany(eve => eve.ValidationErrors)
-					.Select(ve => $"- Campo: {ve.PropertyName}, Error: {ve.ErrorMessage}")
-					.ToList();
+                string Mensaje = "";
+                foreach (var eve in e.EntityValidationErrors)
+                {
+                    foreach (var ve in eve.ValidationErrors)
+                    {
+                        Mensaje += string.Format("- El campo: {0}, Tiene el siguiente error: {1}", ve.PropertyName, ve.ErrorMessage);
+                    }
+                }
 
-				var message = string.Join(Environment.NewLine, errorMessages);
-				Utilitario.Almacenar("DbEntityValidationException: " + e.Message + message, "8902", "TRAZABILIDAD");
-				Cl_RegistroLog.EscribirLog(new Exception(message), MensajeCategoria.Auditoria, MensajeTipo.Error, MensajeAccion.creacion);
-				throw new ApplicationException(message);
-			}
+                Utilitario.Almacenar("DbEntityValidationException: " + e.Message + Mensaje, "8902", "TRAZABILIDAD");
+                Cl_RegistroLog.EscribirLog(new Exception(Mensaje), MensajeCategoria.Auditoria, MensajeTipo.Error, MensajeAccion.creacion);
+                throw new Exception(Mensaje);
+            }
 			catch (DbUpdateConcurrencyException exec)
 			{
 				Utilitario.Almacenar("DbUpdateConcurrencyException: " + exec.Message, "8902", "TRAZABILIDAD");
-				throw new ApplicationException("Se produjo un error de concurrencia al intentar guardar la entidad.", exec);
-			}
+                throw new ApplicationException(exec.Message, exec.InnerException);
+            }
 			catch (Exception exec)
 			{
 				Utilitario.Almacenar("Repositorio.Insertar/Add: " + exec.Message, "8902", "TRAZABILIDAD");
 				Cl_RegistroLog.EscribirLog(exec, MensajeCategoria.Auditoria, MensajeTipo.Error, MensajeAccion.creacion);
-				throw new ApplicationException("Error inesperado al agregar la entidad.", exec);
-			}
+
+                if (exec.InnerException != null)
+                {
+                    if (exec.InnerException.InnerException.Message.Contains("PRIMARY KEY"))
+                    {
+                        throw new ApplicationException("Ya existe un registro con código '" + ((dynamic)entity).StrIdProducto + "'.");
+                    }
+                }
+
+                throw new ApplicationException(exec.Message, exec.InnerException);
+            }
 		}
 
 		/// <summary>

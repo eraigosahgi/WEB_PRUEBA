@@ -2003,7 +2003,6 @@ app.controller('GestionProductosController', function GestionProductosController
 
             //var existe_producto = MaestroExiste(AlmacenProductos, "StrIdProducto", "StrDescripcion", Datos_Producto_StrIdProducto);
             var existe_producto = MaestroExiste_v2(AlmacenProductos, "StrIdProducto", Datos_Producto_StrIdProducto, 'Productos')
-            console.log(Datos_Producto_StrIdProducto)
 
             if (!existe_producto) {
                 SrvProductos.Guardar(ObjProducto).then(function (data) {
@@ -2977,7 +2976,7 @@ app.controller('GestionProductosController', function GestionProductosController
         $("#txtIdProducto").dxTextBox({ disabled: false });
         $("#txtIdProducto").dxTextBox({ value: "" }).dxValidator({ validationRules: [] });
         $("#txtProducto_Descripcion").dxTextBox({ value: "", disabled: false }).dxValidator({ validationRules: [] });
-        $("#txtMaestroProductos_Unidad").dxLookup({ value: "0", disabled: false }).dxValidator({ validationRules: [] });
+        $("#txtMaestroProductos_Unidad").dxLookup({ value: "Und", disabled: false }).dxValidator({ validationRules: [] });
         //Set_TarifaIva("");
         $("#txtMaestroProductos_TarifaIva").dxLookup({ value: "0", disabled: false }).dxValidator({ validationRules: [] });
         //Set_TarifasRteFte("");
@@ -3007,7 +3006,7 @@ app.controller('GestionProductosController', function GestionProductosController
             $("#txtMaestroProductos_Clase").dxLookup({ value: "0", disabled: false }).dxValidator({ validationRules: [] });
             //Set_Tipo("");
             $("#txtMaestroProductos_Tipo").dxLookup({ value: "0", disabled: false }).dxValidator({ validationRules: [] });
-            $("#txtMaestroProductos_UnidadCompra").dxLookup({ value: "0", disabled: false }).dxValidator({ validationRules: [] });
+            $("#txtMaestroProductos_UnidadCompra").dxLookup({ value: "Und", disabled: false }).dxValidator({ validationRules: [] });
             //Set_Moneda("");
             $("#txtMaestroProductos_Moneda").dxLookup({ value: "0", disabled: false }).dxValidator({ validationRules: [] });
             //Set_Proveedor("");
@@ -3023,7 +3022,7 @@ app.controller('GestionProductosController', function GestionProductosController
             $("#txtMaestroProductos_PrecioVenta7").dxNumberBox({ value: "", disabled: false });
             $("#txtMaestroProductos_PrecioVenta8").dxNumberBox({ value: "", disabled: false });
             $("#txtMaestroProductos_PrecioCompra").dxNumberBox({ value: "", disabled: false });
-            $('#txtMaestroProductos_Captura').dxLookup({ value: "", disabled: false }).dxValidator({ validationRules: [] });
+            $('#txtMaestroProductos_Captura').dxLookup({ value: 0, disabled: false }).dxValidator({ validationRules: [] });
             $("#txtMaestroProductos_Descuento2").dxNumberBox({ value: "", disabled: false });
             $("#txtMaestroProductos_Descuento3").dxNumberBox({ value: "", disabled: false });
             $("#txtMaestroProductos_Descuento4").dxNumberBox({ value: "", disabled: false });
@@ -3172,7 +3171,7 @@ app.controller('GestionProductosController', function GestionProductosController
         var ObjProducto = ({
             StrIdProducto: Datos_Producto_StrIdProducto,
             StrDescripcion: Datos_Producto_StrDescripcion,
-            StrUnidad: $("#txtMaestroProductos_Unidad").dxLookup("instance").option().value,
+            StrUnidad: $("#txtMaestroProductos_Unidad").dxLookup("instance").option().value ? $("#txtMaestroProductos_Unidad").dxLookup("instance").option().value : "Und",
             IntIva: $("#txtMaestroProductos_TarifaIva").dxLookup("instance").option().value,
             IntRetencion: $("#txtMaestroProductos_TarifasRteFte").dxLookup("instance").option().value,
             IntImpuesto1: $("#txtMaestroProductos_TarifasImpuesto1").dxLookup("instance").option().value,
@@ -3182,7 +3181,7 @@ app.controller('GestionProductosController', function GestionProductosController
             StrGrupo: $("#txtProductos_StrGrupo").dxLookup("instance").option().value,
             StrClase: $("#txtMaestroProductos_Clase").dxLookup("instance").option().value,
             StrTipo: $("#txtMaestroProductos_Tipo").dxLookup("instance").option().value,
-            StrUndCompra: $("#txtMaestroProductos_UnidadCompra").dxLookup("instance").option().value,
+            StrUndCompra: $("#txtMaestroProductos_UnidadCompra").dxLookup("instance").option().value ? $("#txtMaestroProductos_UnidadCompra").dxLookup("instance").option().value : "Und",
             StrMoneda: $("#txtMaestroProductos_Moneda").dxLookup("instance").option().value,
             StrProveedor: $("#txtMaestroProductos_Proveedor").dxLookup("instance").option().value,
             StrCodAlterno: $("#txtMaestroProductos_CodigoAlterno").dxTextBox("instance").option().value,
