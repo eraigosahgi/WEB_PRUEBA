@@ -100,6 +100,14 @@
     <Compile Include="HGIServiciosWeb\Objetos\Configuracion\Transaccion.cs" />
     <Compile Include="HGIServiciosWeb\Objetos\Configuracion\TransaccionLista.cs" />
     <Compile Include="HGIServiciosWeb\Objetos\Configuracion\TransaccionOpcionExtra.cs" />
+    <Compile Include="HGIServiciosWeb\Objetos\Contable\ActivoFijo.cs" />
+    <Compile Include="HGIServiciosWeb\Objetos\Contable\CertificadoRetencion.cs" />
+    <Compile Include="HGIServiciosWeb\Objetos\Contable\DetalleCertificadoRetencion.cs" />
+    <Compile Include="HGIServiciosWeb\Objetos\Contable\DocumentoContable.cs" />
+    <Compile Include="HGIServiciosWeb\Objetos\Contable\DocumentoContableDetalle.cs" />
+    <Compile Include="HGIServiciosWeb\Objetos\Contable\GrupoActivo.cs" />
+    <Compile Include="HGIServiciosWeb\Objetos\Contable\GrupoContable.cs.cs" />
+    <Compile Include="HGIServiciosWeb\Objetos\Contable\PlanContable.cs" />
     <Compile Include="HGIServiciosWeb\Objetos\CRM\Agenda.cs" />
     <Compile Include="HGIServiciosWeb\Objetos\CRM\Oportunidades.cs" />
     <Compile Include="HGIServiciosWeb\Objetos\Error.cs" />
