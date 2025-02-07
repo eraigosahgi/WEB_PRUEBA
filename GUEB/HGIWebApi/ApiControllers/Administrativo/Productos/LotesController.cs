@@ -206,9 +206,29 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
                 ActualizarPermisoAplicacion();
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
-
                 Ctrl_ProductosLote ctrl_producto_lote = new Ctrl_ProductosLote(auth);
                 List<TblLotes> lotes = ctrl_producto_lote.ConsultarP(codigo_producto);
+
+                try
+                {
+                    if (lotes.Count == 0)
+                    {
+
+                        TblLotes lote_Defecto = new TblLotes();
+                        lote_Defecto.StrProducto = codigo_producto;
+                        lote_Defecto.StrLote = "0";
+                        lote_Defecto.StrTalla = "0";
+                        lote_Defecto.StrColor = "0";
+                        lote_Defecto.IntPrecio = 0;
+
+                        lotes.Add(ctrl_producto_lote.Insertar(lote_Defecto));
+
+
+                    }
+                }
+                catch (Exception)
+                {
+                }
 
                 var resultado = lotes.Select(item => new
                 {
@@ -500,9 +520,13 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
                 ActualizarPermisoAplicacion();
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+                string resultado = "asociado";
 
-                Ctrl_ProductosLote ctrl_producto_lote = new Ctrl_ProductosLote(auth);
-                string resultado = ctrl_producto_lote.ConsultarExistencia(codigo_producto, codigo_lote);
+                if (codigo_lote != "0")
+                {
+                    Ctrl_ProductosLote ctrl_producto_lote = new Ctrl_ProductosLote(auth);
+                    resultado = ctrl_producto_lote.ConsultarExistencia(codigo_producto, codigo_lote); 
+                }
 
                 //Respuesta exitosa
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);

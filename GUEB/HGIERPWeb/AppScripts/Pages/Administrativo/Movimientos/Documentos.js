@@ -5296,11 +5296,21 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                 GuardarEncabezado();
                 //Se debe Validar si se va a colocar dentro del tecla enter del tercero
                 $rootScope.ConsultarProductos();
-                $rootScope.ConsultarLotes("");
-                $rootScope.ConsultarTallas("", "");
-                $rootScope.ConsultarColores("", "", "");
                 $rootScope.ConsultarFormaPagosDocPos();
                 $rootScope.ConsultarBancosDocPos();
+
+                if (configuracion_transaccion_documento.det_mostrar_lote && Valores_Defecto.IntInventarioLote) {
+                    $rootScope.ConsultarLotes("");
+                }
+
+                if (configuracion_transaccion_documento.det_mostrar_talla && Valores_Defecto.IntInvTalla) {
+                    $rootScope.ConsultarTallas("", "");
+                }
+
+                if (configuracion_transaccion_documento.det_mostrar_color && Valores_Defecto.IntInvColor) {
+                    $rootScope.ConsultarColores("", "", "");
+                }
+
 
             } else {
                 abrirModal("modal_Documento_validacion");
@@ -5785,9 +5795,19 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
             txt_hgi_Documento_Bodega_D = data.IntBodegaDes;
             txt_hgi_Documento_idSeguridad = data.IdSeguridad;
             $rootScope.ConsultarProductos();
-            $rootScope.ConsultarLotes("");
-            $rootScope.ConsultarTallas("", "");
-            $rootScope.ConsultarColores("", "", "");
+
+            if (configuracion_transaccion_documento.det_mostrar_lote && Valores_Defecto.IntInventarioLote) {
+                $rootScope.ConsultarLotes("");
+            }
+
+            if (configuracion_transaccion_documento.det_mostrar_talla && Valores_Defecto.IntInvTalla) {
+                $rootScope.ConsultarTallas("", "");
+            }
+
+            if (configuracion_transaccion_documento.det_mostrar_color && Valores_Defecto.IntInvColor) {
+                $rootScope.ConsultarColores("", "", "");
+            }
+
             $rootScope.ConsultarFormaPagosDocPos();
             $rootScope.ConsultarBancosDocPos();
 
@@ -9321,9 +9341,18 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                         txt_hgi_Documento_Bodega = documento.IntBodega;
                         txt_hgi_Documento_Bodega_D = documento.IntBodegaDes;
                         $rootScope.ConsultarProductos();
-                        $rootScope.ConsultarLotes("");
-                        $rootScope.ConsultarTallas("", "");
-                        $rootScope.ConsultarColores("", "", "");
+
+                        if (configuracion_transaccion_documento.det_mostrar_lote && Valores_Defecto.IntInventarioLote) {
+                            $rootScope.ConsultarLotes("");
+                        }
+
+                        if (configuracion_transaccion_documento.det_mostrar_talla && Valores_Defecto.IntInvTalla) {
+                            $rootScope.ConsultarTallas("", "");
+                        }
+
+                        if (configuracion_transaccion_documento.det_mostrar_color && Valores_Defecto.IntInvColor) {
+                            $rootScope.ConsultarColores("", "", "");
+                        }
                         $rootScope.ConsultarFormaPagosDocPos();
                         $rootScope.ConsultarBancosDocPos();
 
