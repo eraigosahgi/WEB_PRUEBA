@@ -21,11 +21,11 @@ namespace HGIData.HGIServiciosWeb
         public string NombrePerfil { get; set; }
         public int TiempoSeguimientoGps { get; set; }
         public short UsuarioExterno { get; set; }
-        public Guid IdSeguridad { get; set; }
+        public System.Guid IdSeguridad { get; set; }
         public DateTime FechaSeguridad { get; set; }
         public short MuestraUsuarios { get; set; }
         public string TerceroSmart { get; set; }
-        public Guid IdToken { get; set; }
+        public System.Guid IdToken { get; set; }
         public DateTime FechaToken { get; set; }
         public string RutaInicioSmart { get; set; }
         public Error Error { get; set; }

@@ -20,19 +20,7 @@ namespace HGIData.HGIServiciosWeb
         public string Dato1 { get; set; }
         public Error Error { get; set; }
         public string CodigoSucursal { get; set; }
-        public Vendedor()
-        {
-            this.Codigo = "0";
-            this.Nombre = "";
-            this.CodigoCargo = "0";
-            this.Cedula = "";
-            this.CodigoSupervisor = "0";
-            this.ListaPrecio = 0;
-            this.CodigoReferencia = "0";
-            this.Clave = "";
-            this.Estado = 1;
-            this.Dato1 = "";
-        }
+      
 
     }
 }

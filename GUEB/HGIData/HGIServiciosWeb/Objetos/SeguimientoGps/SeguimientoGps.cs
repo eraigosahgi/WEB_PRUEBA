@@ -10,7 +10,7 @@ namespace HGIData.HGIServiciosWeb
     {
         public int Identificador { get; set; }
         public int Id { get; set; }
-        public DateTime Fecha { get; set; }
+        public System.DateTime Fecha { get; set; }
         public short Accion { get; set; }
         public string Usuario { get; set; }
         public string Transaccion { get; set; }
