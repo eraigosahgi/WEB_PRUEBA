@@ -1205,6 +1205,8 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 //Controlador de gestion de parametros
 app.controller('ComprobantesGestionFormularioController', function ComprobantesGestionFormularioController($scope, $rootScope, $location, SrvComboTabla, SrvListaGenerica, SrvComprobantes) {
 
+    var Valores_Defecto = JSON.parse(sessionStorage.getItem("Valores_Defecto"));
+
     var IdSeguridad;
     var Datos_Resp05;
     var Datos_Porcentaje;
@@ -2135,6 +2137,11 @@ app.controller('ComprobantesGestionFormularioController', function ComprobantesG
 
     //Guardar ParametrosContabilidadAdm
     function GuardarParametrosContabilidadAdm() {
+
+        if (Valores_Defecto.IntModoGral != 2) {
+            txt_hgi_txtMaestroGestionFormulario_CuentaEQ = "0";
+        }
+
         //Nuevo
         if (Proceso == "Nuevo") {
             var ObjParametrosContabilidadAdm = ({
@@ -2159,6 +2166,7 @@ app.controller('ComprobantesGestionFormularioController', function ComprobantesG
                 StrNaturaleza: Datos_Formulario_Naturaleza,
                 StrNit: Datos_Formulario_Tercero
             });
+
 
             SrvComprobantes.GuardarParametrosContabilidadAdm(ObjParametrosContabilidadAdm).then(function (data) {
 
@@ -2218,6 +2226,10 @@ app.controller('ComprobantesGestionFormularioController', function ComprobantesG
         }
         //Editar
         if (Proceso == "Editar") {
+
+            if (Valores_Defecto.IntModoGral != 2) {
+                txt_hgi_txtMaestroGestionFormulario_CuentaEQ = "0";
+            }
 
             var ObjParametrosContabilidadAdm = ({
                 IdSeguridad: IdSeguridad,
