@@ -1,4 +1,6 @@
-﻿using System;
+﻿using HGICtrlUtilidades.Recursos;
+using HGIData.Modelo;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -10,5 +12,7 @@ namespace HGIData.HGIServiciosWeb
     {
         public string TerceroParametro1 { get; set; }
         public string TerceroParametro2 { get; set; }
+
+      
     }
 }

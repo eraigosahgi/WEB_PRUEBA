@@ -106,7 +106,7 @@
     <Compile Include="HGIServiciosWeb\Objetos\Contable\DocumentoContable.cs" />
     <Compile Include="HGIServiciosWeb\Objetos\Contable\DocumentoContableDetalle.cs" />
     <Compile Include="HGIServiciosWeb\Objetos\Contable\GrupoActivo.cs" />
-    <Compile Include="HGIServiciosWeb\Objetos\Contable\GrupoContable.cs.cs" />
+    <Compile Include="HGIServiciosWeb\Objetos\Contable\GrupoContable.cs" />
     <Compile Include="HGIServiciosWeb\Objetos\Contable\PlanContable.cs" />
     <Compile Include="HGIServiciosWeb\Objetos\CRM\Actividad.cs" />
     <Compile Include="HGIServiciosWeb\Objetos\CRM\ActividadCasos.cs" />

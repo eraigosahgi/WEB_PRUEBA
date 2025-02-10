@@ -1,4 +1,6 @@
-﻿using System;
+﻿using HGICtrlUtilidades.Recursos;
+using HGIData.Modelo;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -30,5 +32,78 @@ namespace HGIData.HGIServiciosWeb
         public string RutaManual { get; set; }
         public short PlantillaEcommerce { get; set; }
 
+        /// <returns></returns>
+        public ParametrosSmart Convertir(TblEmpresas objeto_bd)
+        {
+            try
+            {
+                ParametrosSmart retorno = new ParametrosSmart();
+                if (objeto_bd == null)
+                    throw new ArgumentException(string.Format(RecursoMensajes.ArgumentNullError, "objeto_bd)", "TblEmpresas"));
+
+                retorno.CodigoEmpresa = objeto_bd.IntIdEmpresa;
+                //retorno.Color = Colores.ConvertirColor(objeto_bd.IntColorSmart);
+                //retorno.Logo = objeto_bd.LogoSmart;
+                retorno.Plantilla = objeto_bd.StrPlantilla;
+                retorno.TextoBoton = objeto_bd.StrBoton;
+                retorno.TituloFormulario = objeto_bd.StrTitulo1;
+                retorno.VisibilidadCompania = objeto_bd.IntVisibleCodCom;
+                retorno.VisibilidadDocTercero = objeto_bd.IntVisibleDocTer;
+                retorno.VisibilidadEmpresa = objeto_bd.IntVisibleCodEmp;
+                retorno.VisibilidadImagenes = objeto_bd.IntCargaVisible;
+                retorno.RutaTerminos = objeto_bd.StrRutaTerminos;
+                retorno.UrlUsuarioExterno = objeto_bd.StrInicioUsuarioExterno;
+                retorno.UrlUsuarioInterno = objeto_bd.StrInicioUsuarioInterno;
+                retorno.RutaOtros = objeto_bd.StrRutaOtros;
+                retorno.DescripcionOtros = objeto_bd.StrDescripcionOtros;
+                retorno.RutaManual = objeto_bd.StrRutaManual;
+                retorno.PlantillaEcommerce = objeto_bd.IntPlantillaEcomerce;
+
+                return retorno;
+
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// Convierte un objeto de servicios a objeto de base de datos
+        /// </summary>
+        /// <param name="objeto_ws" >objeto de servicios</param>
+        /// <returns type="TblEmpresas">objeto de base de datos</returns>
+        public TblEmpresas Convertir(ParametrosSmart objeto_ws)
+        {
+            try
+            {
+                TblEmpresas retorno = new TblEmpresas();
+                if (objeto_ws == null)
+                    throw new ArgumentException(string.Format(RecursoMensajes.ArgumentNullError, "objeto_ws", "ParametrosSmart"));
+
+                retorno.IntIdEmpresa = objeto_ws.CodigoEmpresa;
+                //retorno.LogoSmart = objeto_ws.Logo;
+                retorno.StrPlantilla = objeto_ws.Plantilla;
+                retorno.StrBoton = objeto_ws.TextoBoton;
+                retorno.StrTitulo1 = objeto_ws.TituloFormulario;
+                retorno.IntVisibleCodCom = objeto_ws.VisibilidadCompania;
+                retorno.IntVisibleDocTer = objeto_ws.VisibilidadDocTercero;
+                retorno.IntVisibleCodEmp = objeto_ws.VisibilidadEmpresa;
+                retorno.IntCargaVisible = objeto_ws.VisibilidadImagenes;
+                retorno.StrRutaTerminos = objeto_ws.RutaTerminos;
+                retorno.StrInicioUsuarioExterno = objeto_ws.UrlUsuarioExterno;
+                retorno.StrInicioUsuarioInterno = objeto_ws.UrlUsuarioInterno;
+                retorno.StrRutaOtros = objeto_ws.RutaOtros;
+                retorno.StrDescripcionOtros = objeto_ws.DescripcionOtros;
+                retorno.StrRutaManual = objeto_ws.RutaManual;
+                retorno.IntPlantillaEcomerce = objeto_ws.PlantillaEcommerce;
+
+                return retorno;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
     }
 }

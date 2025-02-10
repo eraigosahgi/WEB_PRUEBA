@@ -1,4 +1,6 @@
-﻿using System;
+﻿using HGICtrlUtilidades.Recursos;
+using HGIData.Modelo;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -11,6 +13,6 @@ namespace HGIData.HGIServiciosWeb
         public Tercero Tercero { get; set; }
         public Zona ZonaTercero { get; set; }
         public Vendedor Vendedor { get; set; }
-       
+
     }
 }

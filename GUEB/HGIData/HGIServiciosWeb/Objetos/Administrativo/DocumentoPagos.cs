@@ -1,4 +1,7 @@
-﻿using System;
+﻿using HGICtrlUtilidades;
+using HGICtrlUtilidades.Recursos;
+using HGIData.Modelo;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -39,5 +42,118 @@ namespace HGIData.HGIServiciosWeb
         public System.Guid IdSeguridad { get; set; }
         public string Moneda { get; set; }
         public string ParametroDoc { get; set; }
+
+
+        /// <summary>
+		/// Convierte un objeto de base de datos a objeto de servicios
+		/// </summary>
+		/// <param name="tbl_pagos" type="TblDocPagos">objeto de base de datos</param>
+		/// <returns type="DocumentoPagos">objeto de servicios</returns>
+		public DocumentoPagos Convertir(TblDocPagos objeto_bd)
+        {
+            try
+            {
+                DocumentoPagos retorno = new DocumentoPagos();
+                if (objeto_bd == null)
+                    throw new ArgumentException(string.Format(RecursoMensajes.ArgumentNullError, "TblDocPagos", "DocumentoPagos"));
+
+
+
+                retorno.Empresa = objeto_bd.IntEmpresa;
+                retorno.Transaccion = objeto_bd.IntTipoRecibo;
+                retorno.Documento = objeto_bd.IntRecibo;
+                retorno.Fecha = objeto_bd.DatFecha;
+                retorno.Tercero = objeto_bd.StrTercero;
+                retorno.Vinculado = objeto_bd.IntVinculado;
+                retorno.Recibido = objeto_bd.IntPago.HasValue ? objeto_bd.IntRecibido.Value : 0;
+                retorno.Observaciones = objeto_bd.StrObservaciones.FormatString();
+                retorno.Estado = objeto_bd.IntEstado.HasValue ? objeto_bd.IntEstado.Value : (short)0;
+                retorno.Ano = objeto_bd.IntAno;
+                retorno.Periodo = objeto_bd.IntPeriodo;
+                retorno.FechaPago = objeto_bd.DatFechaPago;
+                retorno.Beneficiario = objeto_bd.StrBeneficiario;
+                retorno.Pago = objeto_bd.IntPago.HasValue ? objeto_bd.IntPago.Value : 0;
+                retorno.Diferencia = objeto_bd.IntDiferencia.HasValue ? objeto_bd.IntDiferencia.Value : 0;
+                retorno.Exportado = objeto_bd.IntExportado.HasValue ? objeto_bd.IntExportado.Value : (short)0;
+                retorno.Copia = objeto_bd.StrCopia;
+                retorno.FechaGraba = objeto_bd.DatFechaGra.Value;
+                retorno.UsuarioGraba = objeto_bd.StrUsuarioGra;
+                retorno.Caja = objeto_bd.IntCaja;
+                retorno.Impresiones = objeto_bd.Impresiones.HasValue ? objeto_bd.Impresiones.Value : 0;
+                retorno.IdSeguridad = (objeto_bd.IdSeguridad != null) ? objeto_bd.IdSeguridad : Guid.Empty;
+
+                //if (retorno.Pago.Value > 0)
+                //    retorno.MontoEscrito = objeto_bd.IntPago.HasValue ? Numero.EnLetras((double)retorno.Pago.Value, "PESOS") : "";
+
+                //retorno.ParametroDoc = (!string.IsNullOrWhiteSpace(objeto_bd.StrParametroDoc)) ? objeto_bd.StrParametroDoc : "0";
+
+                //if (objeto_bd.TblDetallePagos != null || objeto_bd.TblDetallePagos.Count > 0 && _obj_completo)
+                //    retorno.PagoDetalle = (from detalle_pago in objeto_bd.TblDetallePagos select PagoDetalleBD.Convertir(detalle_pago)).ToList();
+
+                //if (objeto_bd.TblForPagos.Any() && _obj_completo)
+                //    retorno.PagoForma = (from forma_pago in objeto_bd.TblForPagos select PagoFormaBD.Convertir(forma_pago)).ToList();
+
+                return retorno;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// Convierte un objeto de servicios a objeto de base de datos
+        /// </summary>
+        /// <param name="cargo" type="DocumentoPagos">objeto de servicios</param>
+        /// <param name="_objeto_ws" >indica si convierte el objeto con detalles (true) o sólo el encabezado (false)</param>
+        /// <returns type="TblDocPagos">objeto de base de datos</returns>
+        public TblDocPagos Convertir(DocumentoPagos objeto_ws)
+        {
+            try
+            {
+                TblDocPagos retorno = new TblDocPagos();
+                if (objeto_ws == null)
+                    throw new ArgumentException(string.Format(RecursoMensajes.ArgumentNullError, "DocumentoPagos", "DocumentoPagos"));
+
+                //objeto_ws.Validar();
+
+                retorno.IntEmpresa = objeto_ws.Empresa;
+                retorno.IntTipoRecibo = objeto_ws.Transaccion;
+                retorno.IntRecibo = objeto_ws.Documento;
+                retorno.DatFecha = objeto_ws.Fecha.Date;
+                retorno.StrTercero = objeto_ws.Tercero;
+                retorno.IntVinculado = objeto_ws.Vinculado;
+                retorno.IntRecibido = objeto_ws.Recibido;
+                retorno.StrObservaciones = objeto_ws.Observaciones.FormatString();
+                retorno.IntEstado = objeto_ws.Estado;
+                retorno.IntAno = objeto_ws.Ano;
+                retorno.IntPeriodo = objeto_ws.Periodo;
+                retorno.DatFechaPago = objeto_ws.FechaPago.Date;
+                retorno.StrBeneficiario = objeto_ws.Beneficiario;
+                retorno.IntPago = objeto_ws.Pago;
+                retorno.IntDiferencia = objeto_ws.Diferencia;
+                retorno.IntExportado = objeto_ws.Exportado;
+                retorno.StrCopia = objeto_ws.Copia;
+                retorno.DatFechaGra = objeto_ws.FechaGraba;
+                retorno.StrUsuarioGra = objeto_ws.UsuarioGraba;
+                retorno.IntCaja = objeto_ws.Caja;
+                retorno.Impresiones = objeto_ws.Impresiones;
+                retorno.IdSeguridad = objeto_ws.IdSeguridad;
+                retorno.StrMoneda = (!string.IsNullOrEmpty(objeto_ws.Moneda) ? objeto_ws.Moneda : "0");
+                retorno.StrParametroDoc = (!string.IsNullOrEmpty(objeto_ws.ParametroDoc)) ? objeto_ws.ParametroDoc : "0";
+                retorno.IntPosFechado = 0;
+
+                //if (_objeto_completo && objeto_ws.PagoDetalle.Any())
+                //    retorno.TblDetallePagos.AddRange(from detalle_pago in objeto_ws.PagoDetalle select PagoDetalleBD.Convertir(detalle_pago));
+                //if (_objeto_completo && objeto_ws.PagoForma.Any())
+                //    retorno.TblForPagos.AddRange(from forma_pago in objeto_ws.PagoForma select PagoFormaBD.Convertir(forma_pago));
+
+                return retorno;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
     }
 }
