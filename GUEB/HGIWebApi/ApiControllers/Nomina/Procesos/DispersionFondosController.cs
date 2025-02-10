@@ -99,7 +99,8 @@ namespace HGIWebApi.ApiControllers.Nomina.Procesos
 			catch (Exception e)
 			{
 
-				string datos = e.Message.Replace("\r\n", "<br>");
+                //string datos = e.Message.Replace("\r\n", "<br>");
+                string datos = e.StackTrace;
 				//Aqui debemos colocar el objeto con el que se va a responder
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, datos);
 			}
