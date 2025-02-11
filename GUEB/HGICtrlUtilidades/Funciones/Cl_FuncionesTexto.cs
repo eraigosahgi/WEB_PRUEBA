@@ -25,5 +25,11 @@ namespace HGICtrlUtilidades.Funciones
 			return texto_retorno;
 		}
 
-	}
+        public static string QuitarSaltosLinea(string texto, string caracterReemplazar)
+        {
+            return texto.Replace(((char)10).ToString(), caracterReemplazar)
+                        .Replace(((char)13).ToString(), caracterReemplazar);
+        }
+
+    }
 }

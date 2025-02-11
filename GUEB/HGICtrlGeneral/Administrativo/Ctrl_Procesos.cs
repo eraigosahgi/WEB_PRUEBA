@@ -102,25 +102,28 @@ namespace HGICtrlGeneral.Administrativo
         public void ImportarMaestros(bool Actualiza, string tabla_afectar, string ruta_archivo, ref string Mensaje)
 		{
 
-			HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
-			ObjVariablesGlobales obj_variables_globales = new ObjVariablesGlobales();
-			obj_variables_globales = proceso_admin.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
+            //HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
+            //ObjVariablesGlobales obj_variables_globales = new ObjVariablesGlobales();
+            //obj_variables_globales = proceso_admin.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
 
-			proceso_admin.ImportarMaestrosHappgi(Actualiza, tabla_afectar, ruta_archivo, 0, ref Mensaje, ref obj_variables_globales);
+            //proceso_admin.ImportarMaestrosHappgi(Actualiza, tabla_afectar, ruta_archivo, 0, ref Mensaje, ref obj_variables_globales);
 
-		}
+            Cl_FuncionesBDErp _ctrl = new Cl_FuncionesBDErp(autenticacion);
+            _ctrl.ImportarArchivosHappgi(Actualiza, tabla_afectar, ruta_archivo, ref Mensaje);
+
+        }
 
 
-		/// <summary>
-		/// Metodo que permite hacer la importacion de archivos de excel para procesos como toma fisica, detalle de documentos, tiempo laborado, detalle de pago entre otros que se deben validar en proceso del erp
-		/// </summary>
-		/// <param name="tabla">tabla a afectar</param>
-		/// <param name="transaccion">si es un proceso de documento la transaccion correspondiente, para toma fisica se envia la bodega a importar</param>
-		/// <param name="documento">Si es un proceso de documento el consecutivo que se requiere de resto 0</param>
-		/// <param name="bodega">Si es un proceso de documento la bodega que se requiera de resto 0 incluyendo Toma Fisica</param>
-		/// <param name="ruta_archivo">Ruta donde se encuentra el archivo a importar y debe ser una ruta en el servidor</param>
-		/// <param name="Mensaje">Se retorna la respuesta del proceso y los mensajes de error si se presentan</param>
-		public void ImportarProcesoExcel(string tabla, string transaccion, long documento, string bodega, string ruta_archivo, ref string Mensaje)
+        /// <summary>
+        /// Metodo que permite hacer la importacion de archivos de excel para procesos como toma fisica, detalle de documentos, tiempo laborado, detalle de pago entre otros que se deben validar en proceso del erp
+        /// </summary>
+        /// <param name="tabla">tabla a afectar</param>
+        /// <param name="transaccion">si es un proceso de documento la transaccion correspondiente, para toma fisica se envia la bodega a importar</param>
+        /// <param name="documento">Si es un proceso de documento el consecutivo que se requiere de resto 0</param>
+        /// <param name="bodega">Si es un proceso de documento la bodega que se requiera de resto 0 incluyendo Toma Fisica</param>
+        /// <param name="ruta_archivo">Ruta donde se encuentra el archivo a importar y debe ser una ruta en el servidor</param>
+        /// <param name="Mensaje">Se retorna la respuesta del proceso y los mensajes de error si se presentan</param>
+        public void ImportarProcesoExcel(string tabla, string transaccion, long documento, string bodega, string ruta_archivo, ref string Mensaje)
 		{
 
 			HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();

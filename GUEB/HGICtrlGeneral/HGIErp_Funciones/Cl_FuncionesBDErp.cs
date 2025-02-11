@@ -1,4 +1,5 @@
 ﻿using HGICtrlGeneral.Configuracion;
+using HGICtrlUtilidades;
 using HGICtrlUtilidades.Funciones;
 using HGICtrlUtilidades.ManejoDatos;
 using HGIData.ControllerSql;
@@ -7,6 +8,8 @@ using HGIDataMigraciones;
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Data.OleDb;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -1380,6 +1383,47 @@ namespace HGICtrlGeneral.HGIErp_Funciones
             }
         }
 
+        public void CreaCategorias(string PstrProducto)
+        {
+            try
+            {
+                string Strsql;
+                string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
+
+                Strsql = "INSERT INTO TblProductosXCategoria (StrProducto, StrCategoria, IntValor)" + Environment.NewLine;
+                Strsql += "SELECT '" + PstrProducto + "', StrIdCategoria, 0 FROM TblCategoriasProd" + Environment.NewLine;
+                Strsql += "WHERE StrIdCategoria NOT IN (SELECT StrCategoria FROM TblProductosXCategoria WHERE StrProducto = '" + PstrProducto + "')" + Environment.NewLine;
+
+                Cl_Funciones.EjecutaInstruccion(Strsql, 1, conexion_sql);
+            }
+            catch (Exception exception)
+            {
+                throw new ApplicationException(exception.Message, exception.InnerException);
+            }
+        }
+
+        public void CreaImagenProducto(string PstrProducto)
+        {
+            try
+            {
+                string Strsql;
+                string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
+
+                int EmpresaActual = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
+
+                Strsql = "INSERT INTO TblImagenes(IntEmpresa, StrTabla, StrIdCodigo, StrDescripcion, IntOrden, Imagen, StrArchivo)";
+                Strsql += " SELECT " + EmpresaActual + ", 'TblProductos', '" + PstrProducto + "', 'Encabezado', 0, NULL, ''";
+
+                Cl_Funciones.EjecutaInstruccion(Strsql, 1, conexion_sql);
+            }
+            catch (Exception exception)
+            {
+                throw new ApplicationException(exception.Message, exception.InnerException);
+            }
+        }
+
+
+
         public void CreaLote(string PstrProducto)
         {
             try
@@ -1408,6 +1452,7 @@ namespace HGICtrlGeneral.HGIErp_Funciones
                 throw new ApplicationException(exception.Message, exception.InnerException);
             }
         }
+
 
         public object LoteProximoVencer(string Producto, string Bodega, int TipoConsulta)
         {
@@ -1687,6 +1732,503 @@ namespace HGICtrlGeneral.HGIErp_Funciones
             }
 
             return Cl_Funciones.EjecutaInstruccion(Strsql, 1, conexion_sql);
+        }
+
+        public void ImportarArchivosHappgi(bool PActualiza, string tabla_afectar, string ruta_archivo, ref string Mensaje)
+        {
+            DataTable dt = null;
+            string PArchivo = "";
+            string Linea = "";
+            int CodErr = 0;
+            int NumReg1 = 0;
+            string Producto;
+            string Unidad;
+            StreamWriter VPlano;
+            try
+            {
+                string Usuario = autenticacion.App_Usuario;
+                short EmpresaActual = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
+                string IdAplicativo = autenticacion.App_Nombre;
+
+                ObjAutenticacion auth = new ObjAutenticacion();
+                auth.empresa_identificacion = autenticacion.Empresa_Identificacion;
+                auth.bd_servidor = autenticacion.BD_Servidor;
+                auth.bd_nombre = autenticacion.BD_Nombre;
+                auth.bd_usuario = autenticacion.BD_Usuario;
+                auth.bd_clave = autenticacion.BD_Clave;
+                auth.app_codigo = autenticacion.App_Codigo;
+                auth.app_edicion_codigo = autenticacion.App_Edicion_Codigo;
+                auth.app_usuario = autenticacion.App_Usuario;
+                auth.modo_control_serial = 0;
+
+                Cl_EjecutarSQL cmd = new Cl_EjecutarSQL(1, auth.bd_servidor, auth.bd_nombre, 1, auth.bd_usuario, auth.bd_clave, auth.app_codigo, auth.app_usuario);
+
+
+                Cl_Version.EstablecerConfiguracionRegional();
+                string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
+                Cl_FuncionesErp _ctrl_funerp = new Cl_FuncionesErp(autenticacion);
+
+                string directorio = Path.GetDirectoryName(ruta_archivo);
+                PArchivo = Path.Combine(directorio, Usuario + "Log.txt");
+
+                EliminarArchivo(PArchivo);
+                VPlano = new StreamWriter(PArchivo, true, System.Text.Encoding.Default);
+
+                try
+                {
+                    System.Data.OleDb.OleDbConnection MyConnection;
+                    System.Data.DataSet DtSet;
+                    System.Data.OleDb.OleDbDataAdapter MyCommand;
+
+                    MyConnection = new System.Data.OleDb.OleDbConnection
+                    ("provider=Microsoft.Jet.OLEDB.4.0" + ";Data Source='" + ruta_archivo + "'" + ";Extended Properties='Excel 8.0" + ";HDR=yes" + ";IMEX=1'");
+                    MyCommand = new System.Data.OleDb.OleDbDataAdapter
+                        ("select * from [" + tabla_afectar + "$]", MyConnection);
+                    MyCommand.TableMappings.Add("Table", "TestTable");
+
+                    DtSet = new System.Data.DataSet();
+                    MyCommand.Fill(DtSet);
+                    MyConnection.Close();
+                    dt = DtSet.Tables[0];
+
+                }
+                catch (Exception ex)
+                {
+                    throw new ApplicationException(ex.Message, ex.InnerException);
+                }
+
+
+
+                // Importar los datos a la tabla
+                try
+                {
+                    if (dt.Rows.Count > 0)
+                    {
+                        int NroReg = 0; // Nro de registros del archivo
+                        int nroregingresados = 0; // Nro de registros ingresados
+                        int nroregactualizados = 0; // Nro de registros actualizados
+                        int NroRegnovalidos = 0; // Nro de registros actualizados
+                        int NroRegIgnorados = 0; // Nro de registros Ignorados
+                        int NroRegLeidos = 0; // Nro de registros del archivo
+                        int nroColorigen = 0;
+                        string sql = "";
+                        string sql2 = "";
+                        int i, j, k, z;
+                        string campos = "";
+                        string CamposUpd = "";
+                        string valores = "";
+                        string fi = "";
+
+                        string[] NCampoClave = new string[1];
+                        string[] Campoclave = new string[1];
+
+                        // Nro de registros a procesar
+                        NroReg = dt.Rows.Count;
+                        nroColorigen = dt.Columns.Count;
+
+                        // Validar si el nro de columnas de origen es el mismo del destino
+                        if (ValidarCampoTabla(nroColorigen, tabla_afectar, ""))
+                        {
+                            string vacio = "";
+                            int cero = 0;
+                            _ctrl_funerp.TablaCampo(ref tabla_afectar, ref NCampoClave, ref vacio, ref vacio, ref cero);
+
+                            // Armar el encabezado del sql insert con los campos
+                            // se valida si son las tablas que tienen empresa en su estructura para agregarla
+                            switch (tabla_afectar)
+                            {
+                                case "TblPlanContableNIIF":
+                                case "TblPlanContablePCGA":
+                                case "TblComprobantes":
+                                case "TblTransacciones":
+                                case "TblConActivos":
+                                case "TblParametrosContabilidadAdm":
+                                case "TblParametrosContabilidadNom":
+                                case "TblDetalleInformes":
+                                    {
+                                        campos = "IntEmpresa ,";
+                                        break;
+                                    }
+                            }
+
+                            for (z = 0; z < dt.Columns.Count; z++)
+                            {
+                                string name = dt.Columns[z].ColumnName.ToString();
+                                fi = Cl_FuncionesTexto.ReemplazaCaracter(name, " ", "");
+                                if (fi != "Foto")
+                                {
+                                    if (fi.ToLower() != "intid")
+                                    {
+                                        campos += fi + ",";
+                                    }
+                                }
+                            }
+
+
+                            // Armar cada detalle del insert
+                            i = 0;
+                            j = 0;
+
+                            Campoclave = new string[NCampoClave.Length];
+
+                            for (i = 0; i < dt.Rows.Count; i++)
+                            {
+                                CamposUpd = "";
+                                valores = "";
+                                // se valida si son las tablas que tienen empresa en su estructura para agregar la empresa actual
+                                switch (tabla_afectar)
+                                {
+                                    case "TblPlanContableNIIF":
+                                    case "TblPlanContablePCGA":
+                                    case "TblComprobantes":
+                                    case "TblTransacciones":
+                                    case "TblConActivos":
+                                    case "TblParametrosContabilidadAdm":
+                                    case "TblParametrosContabilidadNom":
+                                    case "TblDetalleInformes":
+                                        {
+                                            valores = EmpresaActual + ",";
+                                            break;
+                                        }
+                                }
+
+                                for (j = 0; j < dt.Columns.Count; j++)
+                                {
+                                    string name = dt.Columns[j].ColumnName.ToString();
+                                    fi = Cl_FuncionesTexto.ReemplazaCaracter(name, " ", "");
+                                    if (fi != "Foto")
+                                    {
+                                        if (fi.ToLower() != "intid")
+                                        {
+                                            try
+                                            {
+                                                for (k = 0; k < NCampoClave.Length; k++)
+                                                {
+                                                    if ((NCampoClave[k].ToLower()) == "intempresa")
+                                                    {
+                                                        Campoclave[k] = EmpresaActual.ToString();
+                                                    }
+                                                    else if ((fi).ToLower() == NCampoClave[k].ToLower())
+                                                    {
+                                                        Campoclave[k] = dt.Rows[i][j].ToString().Trim();
+                                                    }
+                                                }
+
+                                                switch (dt.Columns[j].ColumnName)
+                                                {
+                                                    case "Fecha":
+                                                        {
+                                                            try
+                                                            {
+                                                                dt.Rows[i][j] = Convert.ToDateTime(dt.Rows[i][j]);
+                                                            }
+                                                            catch (Exception ex)
+                                                            {
+                                                                dt.Rows[i][j] = DateTime.Now.Date;
+                                                            }
+
+                                                            break;
+                                                        }
+
+                                                    case "Str Id Producto":
+                                                        {
+                                                            dt.Rows[i][j] = dt.Rows[i][j].ToString().Trim();
+                                                            break;
+                                                        }
+                                                }
+
+
+                                                if (dt.Columns[j].ColumnName.Substring(0, 3) == "Dat")
+                                                {
+                                                    try
+                                                    {
+                                                        dt.Rows[i][j] = Convert.ToDateTime(dt.Rows[i][j]);
+                                                    }
+                                                    catch (Exception ex)
+                                                    {
+                                                        dt.Rows[i][j] = DateTime.Now.Date;
+                                                    }
+                                                }
+
+                                                if (fi != NCampoClave[0])
+                                                {
+                                                    CamposUpd += fi + "=";
+
+                                                    switch (TipoDato(tabla_afectar, fi))
+                                                    {
+                                                        case "String":
+                                                        case "DateTime":
+                                                            {
+                                                                if (fi == "StrNombre")
+                                                                    CamposUpd += "'" + (dt.Rows[i]["Str Apellido1"].ToString().Trim() + " " + dt.Rows[i]["Str Apellido2"].ToString().Trim() + " " + dt.Rows[j]["Str Nombre1"].ToString().Trim() + " " + dt.Rows[i]["Str Nombre2"].ToString().Trim()) + "'," + Environment.NewLine;
+                                                                else if (DBNull.Value.Equals(dt.Rows[i][j]))
+                                                                    CamposUpd += "'" + dt.Rows[i][j].ToString() + "'," + Environment.NewLine;
+                                                                else
+                                                                    CamposUpd += "'" + dt.Rows[i][j].ToString().Trim() + "'," + Environment.NewLine;
+                                                                break;
+                                                            }
+
+                                                        default:
+                                                            {
+                                                                CamposUpd += dt.Rows[i][j].ToString() + "," + Environment.NewLine;
+                                                                break;
+                                                            }
+                                                    }
+                                                }
+
+
+                                                if (tabla_afectar == "TblDetalleInformes" && j == 0)
+                                                {
+                                                    //valores += this.Tag + "," + Environment.NewLine;
+                                                }
+                                                else
+                                                {
+                                                    switch (TipoDato(tabla_afectar, fi))
+                                                    {
+                                                        case "String":
+                                                        case "DateTime":
+                                                            {
+                                                                try
+                                                                {
+                                                                    dt.Rows[i][j] = Cl_FuncionesTexto.QuitarSaltosLinea((dt.Rows[i][j]).ToString(), "");
+
+                                                                    if (fi == "StrNombre")
+                                                                    {
+                                                                        valores += "'" + dt.Rows[i]["Str Apellido1"].ToString() + " " + dt.Rows[i]["Str Apellido2"].ToString() + " " + dt.Rows[i]["Str Nombre1"].ToString() + " " + dt.Rows[i]["Str Nombre2"].ToString() + "'," + Environment.NewLine;
+                                                                    }
+                                                                    else if (dt.Rows[i][j] == DBNull.Value)
+                                                                    {
+                                                                        valores += "'" + dt.Rows[i][j] + "'," + Environment.NewLine;
+                                                                    }
+                                                                    else
+                                                                    {
+                                                                        valores += "'" + dt.Rows[i][j].ToString().Trim() + "'," + Environment.NewLine;
+                                                                    }
+                                                                }
+                                                                catch (Exception ex)
+                                                                {
+                                                                    valores += "'" + dt.Rows[i][j] + "'," + Environment.NewLine;
+                                                                }
+                                                                break;
+                                                            }
+
+                                                        case "smallint":
+                                                            {
+                                                                try
+                                                                {
+                                                                    valores += dt.Rows[i][j] + "," + Environment.NewLine;
+                                                                }
+                                                                catch (Exception ex)
+                                                                {
+                                                                    valores += "0" + "," + Environment.NewLine;
+                                                                }
+                                                                break;
+                                                            }
+
+                                                        default:
+                                                            {
+                                                                valores += dt.Rows[i][j] + "," + Environment.NewLine;
+                                                                break;
+                                                            }
+                                                    }
+                                                }
+
+                                            }
+                                            catch (Exception ex)
+                                            {
+                                                break;
+                                            }
+                                        }
+                                    }
+                                }
+
+                                try
+                                {
+                                    sql = "ALTER TABLE TblProductos DISABLE TRIGGER ALL" + Environment.NewLine;
+                                    sql += "Insert into " + tabla_afectar + Environment.NewLine;
+                                    sql += "(" + campos.Substring(0, campos.Length - 1) + ")" + Environment.NewLine;
+                                    sql += "values(" + valores.Substring(0, valores.Length - 3) + ")" + Environment.NewLine;
+                                    sql += "ALTER TABLE TblProductos ENABLE TRIGGER ALL; ";
+
+                                    sql2 = "ALTER TABLE TblProductos DISABLE TRIGGER ALL" + Environment.NewLine;
+                                    sql2 += "Update " + tabla_afectar + " set" + Environment.NewLine;
+                                    sql2 += CamposUpd.Substring(0, CamposUpd.Length - 3) + Environment.NewLine;
+                                    sql2 += "Where " + NCampoClave[0] + "='" + Campoclave[0] + "'" + Environment.NewLine;
+                                    sql += "ALTER TABLE TblProductos ENABLE TRIGGER ALL; ";
+
+                                    for (j = 1; j < NCampoClave.Length; j++)
+                                    {
+                                        sql2 += "And " + NCampoClave[j] + "='" + Campoclave[j] + "'" + Environment.NewLine;
+                                    }
+                                }
+                                catch (Exception ex)
+                                {
+                                }
+
+                                NroRegLeidos += 1;
+                                NroRegLeidos = i + 1;
+                                cmd.EjecutarSqlRegistros(sql, ref Linea, ref CodErr, ref NumReg1);
+
+                                if (Linea == "OK")
+                                {
+                                    nroregingresados += 1;
+                                    if (tabla_afectar == "TblProductos")
+                                    {
+                                        try
+                                        {
+                                            try
+                                            {
+                                                Producto = dt.Rows[i]["StrIdProducto"].ToString();
+                                            }
+                                            catch (Exception ex)
+                                            {
+                                                Producto = dt.Rows[i]["Str Id Producto"].ToString();
+                                            }
+
+                                            try
+                                            {
+                                                Unidad = dt.Rows[i]["StrUnidad"].ToString();
+                                            }
+                                            catch (Exception ex)
+                                            {
+                                                Unidad = dt.Rows[i]["Str Unidad"].ToString();
+                                            }
+
+
+                                            CreaPresentacion(Producto, Unidad, false);
+                                            CreaLote(Producto);
+                                            CreaCategorias(Producto);
+                                            CreaImagenProducto(Producto);
+                                        }
+                                        catch (Exception ex)
+                                        {
+                                        }
+                                    }
+                                }
+                                else if (PActualiza)
+                                {
+                                    cmd.EjecutarSqlRegistros(sql2, ref Linea, ref CodErr, ref NumReg1);
+                                    if (Linea == "OK")
+                                    {
+                                        if (NumReg1 > 0)
+                                        {
+                                            nroregactualizados += 1;
+                                        }
+                                        else
+                                        {
+                                            NroRegIgnorados += 1;
+                                            VPlano.WriteLine("Registro " + NroRegLeidos + " No Ingresado ni Actualizado");
+                                            VPlano.Flush();
+                                        }
+                                    }
+                                    else
+                                    {
+                                        NroRegnovalidos += 1;
+                                        VPlano.WriteLine("Registro " + NroRegLeidos + ": " + CodErr + ": " + Linea);
+                                        VPlano.Flush();
+                                    }
+                                }
+                                else
+                                {
+                                    NroRegIgnorados += 1;
+                                    if (Linea.Contains("PRIMARY KEY"))
+                                    {
+                                        Linea = "El Registro Ya Existe";
+                                    }
+                                    else
+                                    {
+                                        Linea.Contains("Sintaxis incorrecta cerca de");
+                                        Linea += " Valores A Insertar: " + valores;
+                                    }
+
+                                    Linea = Cl_FuncionesTexto.QuitarSaltosLinea(Linea, "");
+                                    VPlano.WriteLine("Registro " + NroRegLeidos + ": " + CodErr + ": " + Linea);
+                                    VPlano.Flush();
+                                }
+                            }
+
+
+                            VPlano.Close();
+                            VPlano = null;
+                            Mensaje = "Resultado de la importación" + Environment.NewLine;
+                            Mensaje += "Nro de registros procesados: " + NroRegLeidos + Environment.NewLine;
+                            Mensaje += "Nro de registros ingresados: " + nroregingresados + Environment.NewLine;
+                            Mensaje += "Nro de registros actualizados: " + nroregactualizados + Environment.NewLine;
+                            Mensaje += "Nro de registros Ignorados: " + NroRegIgnorados + Environment.NewLine;
+                            Mensaje += "Nro de registros nó validos: " + NroRegnovalidos;
+                        }
+
+                    }
+                }
+                catch (Exception ex)
+                {
+                    VPlano.Close();
+                    VPlano = null;
+                    throw new ApplicationException(ex.Message, ex.InnerException);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException(ex.Message, ex.InnerException);
+            }
+        }
+
+        private bool ValidarCampoTabla(int nrocolorigen, string tabla_afectar, string Condicion)
+        {
+            string conexion_sql = HGICtrlUtilidades.ManejoDatos.Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
+            DataTable dt = new DataTable();
+            var CMD = new HGICtrlUtilidades.ManejoDatos.Cl_EjecutarSQL(1, autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, autenticacion.App_Codigo, autenticacion.App_Usuario);
+
+            string sql;
+            int nroColDestino;
+            sql = "Select top 1 * from " + tabla_afectar + Environment.NewLine;
+            sql = sql + Condicion;
+
+            dt = CMD.SelectSqlDataSet(sql, "TB1").Tables[0];
+
+            nroColDestino = dt.Columns.Count;
+            nroColDestino = nrocolorigen;
+            if (nrocolorigen == nroColDestino)
+                return true;
+            else
+                return false;
+        }
+
+
+        public bool EliminarArchivo(string pvstrArchivo)
+        {
+            bool lreturn;
+            lreturn = false;
+            try
+            {
+                if (!string.IsNullOrEmpty(pvstrArchivo))
+                {
+                    if (System.IO.File.Exists(pvstrArchivo))
+                    {
+                        System.IO.File.Delete(pvstrArchivo);
+                        lreturn = true;
+                    }
+                }
+                return lreturn;
+            }
+            catch (Exception ex)
+            {
+                return false;
+            }
+        }
+
+        public string TipoDato(string PTabla, string pcampo)
+        {
+            try
+            {
+                Cl_EjecutarSQL Cmd = new Cl_EjecutarSQL();
+                string conexion_sql = HGICtrlUtilidades.ManejoDatos.Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
+                return Cmd.SelectSqlTipoDato("Select TOP 1 " + pcampo + " FROM " + PTabla, conexion_sql);
+            }
+            catch (Exception ex)
+            {
+                return "String";
+            }
         }
 
 
