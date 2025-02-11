@@ -47,21 +47,7 @@ namespace HGICtrlGeneral.Configuracion
 			}
 			catch (Exception e)
 			{
-				string mensaje_adicional = string.Empty;
-
-                if (objeto != null)
-                {
-                    if (e.InnerException.InnerException.Message.Contains("PRIMARY KEY"))
-                    {
-                        mensaje_adicional = string.Format("Ya existe un registro con periodo {1} y año {0}", objeto.IntAno, objeto.IntPeriodo);
-                    }
-                    else
-                    {
-                        mensaje_adicional = string.Format("Código '{0}-{1}'", objeto.IntAno, objeto.IntPeriodo);
-                    }
-                }
-
-				throw new ApplicationException(string.Format("{0} {1}", mensaje_adicional, e.Message), e.InnerException);
+				throw new ApplicationException(e.Message, e.InnerException);
 			}
 
 			return objeto_retorno;
