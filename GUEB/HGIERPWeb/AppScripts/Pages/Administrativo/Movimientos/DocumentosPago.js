@@ -395,7 +395,7 @@ app.controller('DocumentosPagoConsultaController', function DocumentosPagoConsul
 						fieldHtml = "";
 				    try {
 
-				        if (options.column.dataField == "IntPago" || options.column.dataField == "IntBanco" ) {
+				        if (options.column.dataField == "IntPago" || options.column.dataField == "IntBanco") {
 				            if (fieldData != undefined) {
 				                var resultado = FormatoHgi.monto(fieldData, ptro_gen_valor_decimales);
 				                options.cellElement.html(resultado);
@@ -499,12 +499,12 @@ app.controller('DocumentosPagoConsultaController', function DocumentosPagoConsul
 				    caption: "Pago",
 				    dataField: "IntPago",
 
-				},                               
+				},
 				{
 				    caption: "Banco",
 				    dataField: "IntBanco",
 
-				},                
+				},
 				{
 				    caption: "Diferencia",
 				    //dataField: "IntDiferencia",
@@ -517,12 +517,12 @@ app.controller('DocumentosPagoConsultaController', function DocumentosPagoConsul
 				    		//$("<div style='background-color: red; color: white;  padding:2px;'>")
 				    		.append(valor)
 				    		.appendTo(container);
-				    	} else {
+				        } else {
 				            valor = FormatoHgi.monto(valor, ptro_gen_valor_decimales);
 				            $("<div style='font-weight: 700; padding:2px; text-align: right;'>")
 				    		.append(valor)
 				    		.appendTo(container);
-				    	}
+				        }
 
 
 
@@ -2485,7 +2485,44 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 			                            if (detalle_doc == null || detalle_doc == "") {
 			                                $("#txtdocumento_documento_pago_cursor_" + indice).focus();
 			                            } else {
-			                                //SrvDocumentos.ObtenerPorDocumento(options.data.Tr, options.data.Doc).then(function (doc_cartera) {
+
+			                                var dataSource = $('#gridCartera').dxDataGrid('instance').option('dataSource');
+			                                var transaccion = $("#txtDocumento_Pago_Transaccion_cursor_" + index_pago).val();
+			                                var tercero = $("#txtDocumento_Pago_Tercero_cursor_" + index_pago).val();
+			                                var documento = $("#txtdocumento_documento_pago_cursor_" + index_pago).val();
+			                                var cuota = $("#txtdocumento_detalle_cuota_cursor_" + index_pago).val() ? $("#txtdocumento_detalle_cuota_cursor_" + index_pago).val() : 1;
+			                                const resultadoFiltrado = dataSource.find(item =>
+			                                    item.Tr == transaccion &&
+                                                item.Doc == documento &&
+                                                item.Cuota == cuota);
+
+			                                if (resultadoFiltrado) {
+			                                    saldoCateraDoc = resultadoFiltrado.Valor;
+			                                } else {
+			                                    if (transaccion != '' && tercero != '') {
+			                                        const resultadoFiltrado2 = lista_pago_descarga.find(item =>
+			                                            item.IntTransaccion == transaccion &&
+                                                        item.IntDocumento == documento &&
+                                                        item.IntCuota == cuota);
+
+			                                        if (resultadoFiltrado2) {
+			                                            saldoCateraDoc = resultadoFiltrado2.IntPago;
+			                                        } else {
+			                                            if (transaccion != '' && tercero != '') {
+			                                                var dataSource_pago = $('#gridDocumentos_DetallePago').dxDataGrid('instance').option('dataSource').store._array;
+
+			                                                const resultadoFiltrado3 = dataSource_pago.find(item =>
+			                                                    item.Tr == transaccion &&
+                                                                item.Doc == documento &&
+                                                                item.Cuota == cuota);
+
+			                                                if (resultadoFiltrado3) {
+			                                                    saldoCateraDoc = resultadoFiltrado3.Valor;
+			                                                }
+			                                            }
+			                                        }
+			                                    }
+			                                }
 
 			                                if (data.value > saldoCateraDoc) {
 			                                    $('#txtdocumento_detalle_pago_Valor_cursor_' + indice).focus();
@@ -2496,7 +2533,6 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 			                                    detalle.Valor = data.value;
 			                                    documento_detalle_pago_pendiente_Por_Actualizar(options.row.rowIndex + 1);
 			                                }
-			                                //});
 			                            }
 			                        } else {
 			                            detalle.Valor = data.value;
@@ -2504,40 +2540,11 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 			                        }
 			                    });
 			                },
-			                //onFocusOut: function (data) {
-			                //	if (options.value != data.component._parsedValue) {
-			                //		detalle = options.data;
-			                //		detalle.Valor = data.component._parsedValue;
-			                //		options.value = data.component._parsedValue;
-			                //		documento_detalle_pago_pendiente_Por_Actualizar(options.row.rowIndex + 1);
-			                //	}
-			                //},
-			                //onFocusIn: function (data) {
-			                //	//Valida si el tercero cambio
-			                //	var Valor = $("#txtdocumento_detalle_pago_Valor_cursor_" + (options.row.rowIndex + 1)).val();
-			                //	if (options.data.Valor != Valor) {
-			                //		documento_detalle_pago_pendiente_Por_Actualizar(options.row.rowIndex + 1);
-			                //	}
-			                //},
 			                onKeyDown: function (data) {
 			                    if (data.event.key == "Enter") {
 			                        var valor_enter = $("#txtdocumento_detalle_pago_Valor_cursor_" + index_pago).val();
 			                        if (valor_enter == null || valor_enter == undefined || valor_enter == '') {
 			                            data.event.preventDefault();
-			                        }
-
-			                        var dataSource = $('#gridCartera').dxDataGrid('instance').option('dataSource');
-			                        var transaccion = $("#txtDocumento_Pago_Transaccion_cursor_" + index_pago).val();
-			                        var documento = $("#txtdocumento_documento_pago_cursor_" + index_pago).val();
-			                        var cuota = $("#txtdocumento_detalle_cuota_cursor_" + index_pago).val() ? $("#txtdocumento_detalle_cuota_cursor_" + index_pago).val() : 1;
-
-			                        const resultadoFiltrado = dataSource.find(item =>
-			                            item.Tr == transaccion &&
-                                        item.Doc == documento &&
-                                        item.Cuota == cuota);
-
-			                        if (resultadoFiltrado) {
-			                            saldoCateraDoc = resultadoFiltrado.Valor;
 			                        }
 			                    }
 			                }
