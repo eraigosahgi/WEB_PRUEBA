@@ -1,4 +1,8 @@
-﻿using System;
+﻿using HGICtrlUtilidades;
+using HGICtrlUtilidades.Recursos;
+using HGIData.HGIServiciosWeb.Objetos.Terceros;
+using HGIData.Modelo;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Data;
@@ -93,94 +97,378 @@ namespace HGIData.HGIServiciosWeb
         public short ContratoEstabilidad { get; set; }
 
 
-        public Tercero()
+        /// <summary>
+        /// Convierte un objeto de base de datos a objeto de servicios
+        /// </summary>
+        /// <param name="objeto_bd" type="TblTerceros">objeto de base de datos</param>
+        /// <param name="objeto_bd" type="bool">objeto de base de datos</param>
+        /// <returns type="Tercero">objeto de servicios</returns>
+        public Tercero Convertir(TblTerceros objeto_bd, bool objeto_completo = false, string codigo_vinculado = "*", string codigo_vendedor_vinculado = "*", string codigo_ciudad_vinculado = "*", Vendedor obj_vendedor = null)
         {
-            this.Nombre = "Nombre";
-            this.TipoIdentificacion = "NI";
-            this.CodigoTipoTercero = "1";
-            this.CodigoVendedor = "0";
-            this.CodigoCiudad = "0";
-            this.CodigoBarrio = "0";
-            this.CodigoSector = "0";
-            this.CodigoActividadEconomica = "01";
-            this.CodigoTipoPersona = 1;
-            this.Responsabilidad05 = 1;
-            this.Responsabilidad07 = 1;
-            this.Responsabilidad35 = 1;
-            this.Estado = 1;
-            this.FechaIngreso = DateTime.Now;
-            this.FechaUltimaNegociacion = DateTime.Now;
-            this.CodigoParametro1 = "0";
-            this.CodigoParametro2 = "0";
-            this.CodigoRepresentanteLegal = "0";
-            this.CodigoRegimenTributario = 0;
-            this.Descuento = 0;
-            this.Puntos = 0;
-            this.CategoriaPuntos = "0";
-            //this.PorGenDocAux = 0;
-            //this.SaldoInicial = 0;
-            //this.SaldoFinal = 0;            
-            //this.Dato0 = 0;
-            //this.Dato1 = 0;
-            //this.Dato2 = 0;
+            try
+            {
+                if (objeto_bd == null)
+                    throw new ArgumentException(string.Format(RecursoMensajes.ArgumentNullError, "Terceros", "TblTerceros"));
+
+                Tercero retorno = new Tercero();
+
+                retorno.NumeroIdentificacion = objeto_bd.StrIdTercero.FormatString();
+                retorno.Nombre = objeto_bd.StrNombre.FormatString();
+                retorno.TipoIdentificacion = objeto_bd.StrTipoId.FormatString();
+                retorno.CodigoAuxiliar = objeto_bd.IntIdentificacion.FormatString();
+                retorno.DigitoVerificacion = (objeto_bd.IntDv.HasValue) ? objeto_bd.IntDv.Value : (short)0;
+                retorno.Apellido1 = objeto_bd.StrApellido1.FormatString();
+                retorno.Apellido2 = objeto_bd.StrApellido2.FormatString();
+                retorno.Nombre1 = objeto_bd.StrNombre1.FormatString();
+                retorno.Nombre2 = objeto_bd.StrNombre2.FormatString();
+                retorno.NombreComercial = objeto_bd.StrNombreComercial.FormatString();
+                retorno.Direccion = objeto_bd.StrDireccion.FormatString();
+                retorno.DireccionAlterna = objeto_bd.StrDireccion2.FormatString();
+                retorno.Telefono = objeto_bd.StrTelefono.FormatString();
+                retorno.Celular = objeto_bd.StrCelular.FormatString();
+                retorno.Fax = objeto_bd.StrFax.FormatString();
+                retorno.CodigoTipoTercero = objeto_bd.IntTipoTercero.FormatString();
+                retorno.Plazo = (objeto_bd.IntPlazo.HasValue) ? objeto_bd.IntPlazo.Value : (short)0;
+                retorno.CodigoVendedor = objeto_bd.StrVendedor.FormatString();
+                retorno.CodigoCiudad = objeto_bd.StrCiudad.FormatString();
+                retorno.CodigoBarrio = objeto_bd.StrBarrio.FormatString();
+                retorno.CodigoSector = objeto_bd.StrSector.FormatString();
+                retorno.CodigoActividadEconomica = objeto_bd.StrActividadEco.FormatString();
+                retorno.CodigoTipoPersona = objeto_bd.IntTipoPersona;
+                retorno.CodigoRegimenTributario = objeto_bd.IntRegimen;
+                retorno.Responsabilidad05 = objeto_bd.IntResp05;
+                retorno.Responsabilidad07 = objeto_bd.IntResp07;
+                retorno.Responsabilidad09 = objeto_bd.IntResp09;
+                retorno.Responsabilidad35 = objeto_bd.IntResp35;
+                retorno.AutoRetenedor = (objeto_bd.IntAutoRetenedor.HasValue) ? objeto_bd.IntAutoRetenedor.Value : (short)0;
+                retorno.RepresentanteLegal = objeto_bd.StrRepLegal.FormatString();
+                retorno.ContactoComercial = objeto_bd.StrContactoComercal.FormatString();
+                retorno.ContactoCartera = objeto_bd.StrContactoCartera.FormatString();
+                retorno.Email = objeto_bd.StrMail.FormatString();
+                retorno.PaginaWeb = objeto_bd.StrWeb.FormatString();
+                retorno.Cupo = (objeto_bd.IntCupo.HasValue) ? objeto_bd.IntCupo.Value : 0;
+                retorno.Descuento = objeto_bd.IntDescuento;
+                retorno.Contacto1 = objeto_bd.StrContactoTecnico1.FormatString();
+                retorno.Contacto2 = objeto_bd.StrContactoTecnico2.FormatString();
+                retorno.Estado = (objeto_bd.IntTEstado.HasValue) ? objeto_bd.IntTEstado.Value : (short)0;
+                retorno.FechaIngreso = (objeto_bd.DatFechaIngreso.HasValue) ? objeto_bd.DatFechaIngreso.Value : new DateTime();
+                retorno.FechaUltimaNegociacion = (objeto_bd.DatFechaUNegocio.HasValue) ? objeto_bd.DatFechaUNegocio.Value : new DateTime();
+                retorno.ManejaBaseRteFte = (objeto_bd.IntNoManejaBases.HasValue) ? objeto_bd.IntNoManejaBases.Value : (short)0;
+                retorno.ManejaBaseRteIva = (objeto_bd.IntNoManejaBasesReteIva.HasValue) ? objeto_bd.IntNoManejaBasesReteIva.Value : (short)0;
+                retorno.CodigoTipoCuentaBancaria = (objeto_bd.IntTipoCuenta.HasValue) ? objeto_bd.IntTipoCuenta.Value : (short)0;
+                retorno.NumeroCuentaBancaria = objeto_bd.StrCuenta.FormatString();
+                retorno.CodigoEntidadBancaria = objeto_bd.StrEntidad.FormatString();
+                retorno.ManejaRteIca = (objeto_bd.IntRetenedorIca.HasValue) ? objeto_bd.IntRetenedorIca.Value : (short)0;
+                retorno.CodigoParametro1 = objeto_bd.StrParametro1.FormatString();
+                retorno.CodigoParametro2 = objeto_bd.StrParametro2.FormatString();
+                retorno.Puntos = objeto_bd.InTPuntos;
+                retorno.Marcado = (objeto_bd.IntMarcado.HasValue) ? objeto_bd.IntMarcado.Value : (short)0;
+                retorno.DatoN1 = objeto_bd.IntDato1;
+                retorno.DatoN2 = objeto_bd.IntDato2;
+                retorno.DatoTexto0 = objeto_bd.StrDato0.FormatString();
+                retorno.DatoTexto1 = objeto_bd.StrDato1.FormatString();
+                retorno.DatoTexto2 = objeto_bd.StrDato2.FormatString();
+                retorno.DatoTexto3 = objeto_bd.StrDato3.FormatString();
+                retorno.DatoTexto4 = objeto_bd.StrDato4.FormatString();
+                retorno.DatoTexto5 = objeto_bd.StrDato5.FormatString();
+                retorno.DatoTexto6 = objeto_bd.StrDato6.FormatString();
+                retorno.DatoTexto7 = objeto_bd.StrDato7.FormatString();
+                retorno.ActualizaNombre = (objeto_bd.IntActualizaNombre.HasValue) ? objeto_bd.IntActualizaNombre.Value : (short)0;
+                retorno.CodigoRepresentanteLegal = objeto_bd.StrRepresentante.FormatString();
+                retorno.CodigoEan = objeto_bd.StrEan.FormatString();
+                retorno.Observaciones = objeto_bd.StrOtrosDatos.FormatString();
+                retorno.IdSeguridad = (objeto_bd.IdSeguridad != null) ? objeto_bd.IdSeguridad : Guid.Empty;
+                retorno.FechaCambioEstado = objeto_bd.DatFechaActEstado;
+
+                retorno.CodigoPostal = (objeto_bd.StrCodPostal != null) ? objeto_bd.StrCodPostal : string.Empty;
+                retorno.EmailFacturaElectronica = (objeto_bd.StrMailFE != null) ? objeto_bd.StrMailFE : string.Empty;
+
+                if (objeto_bd.TblCiudades != null)
+                    retorno.DescripcionCiudad = objeto_bd.TblCiudades.StrDescripcion.FormatString();
+
+                retorno.FechaRetiro = objeto_bd.DatFechaRetiro;
+                retorno.CodigoCausaRetiro = objeto_bd.StrCausaRetiro.FormatString();
+                retorno.FechaActualizacion = objeto_bd.DatFechaAct;
+                retorno.CategoriaPuntos = objeto_bd.StrCategoriaPuntos.FormatString();
+                retorno.DescuentoAuxiliar = objeto_bd.IntPorGenDocAux;
+                retorno.ContratoEstabilidad = (objeto_bd.IntContratoEstabilidad.HasValue) ? objeto_bd.IntContratoEstabilidad.Value : (short)0;
+                retorno.GranContribuyente = (objeto_bd.IntGranContribuyente.HasValue) ? objeto_bd.IntGranContribuyente.Value : (short)0;
+
+                if (!codigo_vendedor_vinculado.Equals("*") && obj_vendedor != null && obj_vendedor.Dato1.Equals("*"))
+                    codigo_vendedor_vinculado = "*";
+
+                //if (objeto_bd.TblVinculados.Any() && objeto_completo == true)
+                //{
+                //    // filtro para los vinculados del tercero
+                //    if (!codigo_vinculado.Equals("*") || !codigo_ciudad_vinculado.Equals("*") || !codigo_vendedor_vinculado.Equals("*"))
+                //    {
+                //        List<TblVinculados> vinculados_filtro = objeto_bd.TblVinculados.Where(_filtro =>
+                //        (_filtro.IntIdVinculado.Equals(codigo_vinculado) || codigo_vinculado.Equals("*") || codigo_vinculado.Equals("0"))
+                //        && (_filtro.StrVendedor.Equals(codigo_vendedor_vinculado) || _filtro.StrVendedor.Equals("0") || codigo_vendedor_vinculado.Equals("*") || codigo_vendedor_vinculado.Equals("0"))
+                //        && (_filtro.StrZona.Equals(codigo_ciudad_vinculado) || codigo_ciudad_vinculado.Equals("*") || codigo_ciudad_vinculado.Equals("0"))).ToList();
+
+                //        retorno.Vinculados = (from vinculado in vinculados_filtro select VinculadoBD.Convertir(vinculado)).ToList();
+                //    }
+                //    else
+                //        // carga todos los vinculados del tercero sin filtro
+                //        retorno.Vinculados = (from vinculado in objeto_bd.TblVinculados select VinculadoBD.Convertir(vinculado)).ToList();
+                //}
+
+                //// convierte los precios del tercero
+                //if (objeto_bd.TblProductosTercero != null && objeto_bd.TblProductosTercero.Any() && objeto_completo == true)
+                //{
+                //    retorno.ProductosPrecios = (from prod in objeto_bd.TblProductosTercero select TerceroProductoBD.Convertir(prod)).ToList();
+                //}
+
+
+                return retorno;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
         }
-
-
 
         /// <summary>
-        /// Calcula el digito de verificación de un documento 
+        /// Convierte un objeto de servicios a objeto de base de datos
         /// </summary>
-        /// <param name="documento_tercero" type="string">documento de identificación</param>
-        /// <returns type="int">digito de verificación</returns>
-        public static short CalcularDv(string documento_tercero)
+        /// <param name="objeto_ws" type="Tercero">objeto de servicios</param>
+        /// <returns type="TblTerceros">objeto de base de datos</returns>
+        public TblTerceros Convertir(Tercero objeto_ws, bool objeto_completo = false)
         {
-            int documento;
-            int dv = 0;
-
-            if (!string.IsNullOrEmpty(documento_tercero))
+            try
             {
-                if (Int32.TryParse(documento_tercero, out documento))
-                {
-                    Int32[] vpri = new int[16];
+                if (objeto_ws == null)
+                    throw new ArgumentException(string.Format(RecursoMensajes.ArgumentNullError, "Tercero", "Tercero"));
 
-                    string str_documento = documento_tercero;
+                //objeto_ws.Validar();
 
-                    int x = 0, y = 0, z = str_documento.Length;
-                    vpri[1] = 3;
-                    vpri[2] = 7;
-                    vpri[3] = 13;
-                    vpri[4] = 17;
-                    vpri[5] = 19;
-                    vpri[6] = 23;
-                    vpri[7] = 29;
-                    vpri[8] = 37;
-                    vpri[9] = 41;
-                    vpri[10] = 43;
-                    vpri[11] = 47;
-                    vpri[12] = 53;
-                    vpri[13] = 59;
-                    vpri[14] = 67;
-                    vpri[15] = 71;
+                TblTerceros retorno = new TblTerceros();
 
-                    for (int i = 0; i < z; i++)
-                    {
-                        y = Convert.ToInt32(documento_tercero.Substring(i, 1));
-                        x += (y * vpri[z - i]);
-                    }
-                    y = x % 11;
+                retorno.StrIdTercero = objeto_ws.NumeroIdentificacion.FormatString();
+                retorno.StrNombre = objeto_ws.Nombre.FormatString();
+                retorno.StrTipoId = objeto_ws.TipoIdentificacion.FormatString();
+                retorno.IntIdentificacion = objeto_ws.CodigoAuxiliar.FormatString();
+                retorno.IntDv = objeto_ws.DigitoVerificacion;
+                retorno.StrApellido1 = objeto_ws.Apellido1.FormatString();
+                retorno.StrApellido2 = objeto_ws.Apellido2.FormatString();
+                retorno.StrNombre1 = objeto_ws.Nombre1.FormatString();
+                retorno.StrNombre2 = objeto_ws.Nombre2.FormatString();
+                retorno.StrNombreComercial = objeto_ws.NombreComercial.FormatString();
+                retorno.StrDireccion = objeto_ws.Direccion.FormatString();
+                retorno.StrDireccion2 = objeto_ws.DireccionAlterna.FormatString();
+                retorno.StrTelefono = objeto_ws.Telefono.FormatString();
+                retorno.StrCelular = objeto_ws.Celular.FormatString();
+                retorno.StrFax = objeto_ws.Fax.FormatString();
+                retorno.IntTipoTercero = objeto_ws.CodigoTipoTercero.FormatString();
+                retorno.IntPlazo = objeto_ws.Plazo;
+                retorno.StrVendedor = objeto_ws.CodigoVendedor.FormatString();
+                retorno.StrCiudad = objeto_ws.CodigoCiudad.FormatString();
+                retorno.StrBarrio = objeto_ws.CodigoBarrio.FormatString();
+                retorno.StrSector = objeto_ws.CodigoSector.FormatString();
+                retorno.StrSucursal = objeto_ws.CodigoSucursal.FormatString();
+                retorno.StrActividadEco = objeto_ws.CodigoActividadEconomica.FormatString();
+                retorno.IntTipoPersona = objeto_ws.CodigoTipoPersona;
+                retorno.IntRegimen = objeto_ws.CodigoRegimenTributario;
+                retorno.IntResp05 = objeto_ws.Responsabilidad05;
+                retorno.IntResp07 = objeto_ws.Responsabilidad07;
+                retorno.IntResp09 = objeto_ws.Responsabilidad09;
+                retorno.IntResp35 = objeto_ws.Responsabilidad35;
+                retorno.IntAutoRetenedor = objeto_ws.AutoRetenedor;
+                retorno.StrRepLegal = objeto_ws.RepresentanteLegal.FormatString();
+                retorno.StrContactoComercal = objeto_ws.ContactoComercial.FormatString();
+                retorno.StrContactoCartera = objeto_ws.ContactoCartera.FormatString();
+                retorno.StrMail = objeto_ws.Email.FormatString();
+                retorno.StrWeb = objeto_ws.PaginaWeb.FormatString();
+                retorno.IntCupo = objeto_ws.Cupo;
+                retorno.IntDescuento = objeto_ws.Descuento;
+                retorno.StrContactoTecnico1 = objeto_ws.Contacto1.FormatString();
+                retorno.StrContactoTecnico2 = objeto_ws.Contacto2.FormatString();
+                retorno.IntTEstado = objeto_ws.Estado;
+                retorno.DatFechaIngreso = objeto_ws.FechaIngreso;
+                retorno.DatFechaUNegocio = objeto_ws.FechaUltimaNegociacion;
+                retorno.IntNoManejaBases = objeto_ws.ManejaBaseRteFte;
+                retorno.IntNoManejaBasesReteIva = objeto_ws.ManejaBaseRteIva;
+                retorno.IntTipoCuenta = objeto_ws.CodigoTipoCuentaBancaria;
+                retorno.StrCuenta = objeto_ws.NumeroCuentaBancaria.FormatString();
+                retorno.StrEntidad = objeto_ws.CodigoEntidadBancaria.FormatString();
+                retorno.IntRetenedorIca = objeto_ws.ManejaRteIca;
+                retorno.StrParametro1 = objeto_ws.CodigoParametro1.FormatString();
+                retorno.StrParametro2 = objeto_ws.CodigoParametro2.FormatString();
+                retorno.InTPuntos = objeto_ws.Puntos;
+                retorno.IntMarcado = objeto_ws.Marcado;
+                retorno.IntDato1 = objeto_ws.DatoN1;
+                retorno.IntDato2 = objeto_ws.DatoN2;
+                retorno.StrDato0 = objeto_ws.DatoTexto0.FormatString();
+                retorno.StrDato1 = objeto_ws.DatoTexto1.FormatString();
+                retorno.StrDato2 = objeto_ws.DatoTexto2.FormatString();
+                retorno.StrDato3 = objeto_ws.DatoTexto3.FormatString();
+                retorno.StrDato4 = objeto_ws.DatoTexto4.FormatString();
+                retorno.StrDato5 = objeto_ws.DatoTexto5.FormatString();
+                retorno.StrDato6 = objeto_ws.DatoTexto6.FormatString();
+                retorno.StrDato7 = objeto_ws.DatoTexto7.FormatString();
+                retorno.IntActualizaNombre = objeto_ws.ActualizaNombre;
+                retorno.StrRepresentante = objeto_ws.CodigoRepresentanteLegal.FormatString();
+                retorno.StrEan = objeto_ws.CodigoEan.FormatString();
+                retorno.DatFechaRetiro = objeto_ws.FechaRetiro;
+                retorno.StrCausaRetiro = objeto_ws.CodigoCausaRetiro.FormatString();
+                retorno.DatFechaAct = objeto_ws.FechaActualizacion;
+                retorno.StrOtrosDatos = objeto_ws.Observaciones.FormatString();
+                retorno.StrCategoriaPuntos = (string.IsNullOrEmpty(objeto_ws.CategoriaPuntos)) ? (objeto_ws.CategoriaPuntos) : "0";
+                retorno.IntPorGenDocAux = objeto_ws.DescuentoAuxiliar;
+                retorno.StrProvTecnologico = (!string.IsNullOrEmpty(objeto_ws.ProveedorTecnologico)) ? (objeto_ws.ProveedorTecnologico) : "0";
+                retorno.IdSeguridad = objeto_ws.IdSeguridad;
+                retorno.DatFechaActEstado = objeto_ws.FechaCambioEstado;
+                retorno.IntContratoEstabilidad = (objeto_ws.ContratoEstabilidad != null) ? objeto_ws.ContratoEstabilidad : (short)0;
 
-                    if (y > 1)
-                    {
-                        dv = 11 - y;
-                    }
-                    else
-                    {
-                        dv = y;
-                    }
-                }
+                retorno.StrCodPostal = (!string.IsNullOrEmpty(objeto_ws.CodigoPostal)) ? objeto_ws.CodigoPostal : string.Empty;
+                retorno.StrMailFE = (!string.IsNullOrEmpty(objeto_ws.EmailFacturaElectronica)) ? objeto_ws.EmailFacturaElectronica : string.Empty;
+                retorno.IntGranContribuyente = (objeto_ws.GranContribuyente != null) ? objeto_ws.GranContribuyente : (short)0;
+
+                //if (objeto_ws.Vinculados != null && objeto_ws.Vinculados.Count() > 0)
+                //    retorno.TblVinculados.AddRange(from vinculado in objeto_ws.Vinculados select VinculadoBD.Convertir(vinculado));
+
+                return retorno;
             }
-            return (short)dv;
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
         }
 
+
+
+
+
+   
+
+        /// <summary>
+        /// Convierte un objeto de base de datos a objeto de servicios
+        /// </summary>
+        /// <param name="_objeto" type="TblTerceros">objeto de base de datos</param>
+        /// <param name="_objeto" type="bool">objeto de base de datos</param>
+        /// <returns type="Tercero">objeto de servicios</returns>
+        //public  TerceroCompleto ConvertirCompleto(TblTerceros objeto_bd, bool objeto_completo = false, string codigo_vinculado = "*", string codigo_vendedor_vinculado = "*", string codigo_ciudad_vinculado = "*")
+        //{
+        //    try
+        //    {
+        //        if (objeto_bd == null)
+        //            throw new ArgumentException(string.Format(RecursoMensajes.ArgumentNullError, "objeto_bd", "TblTerceros"));
+
+        //        TerceroCompleto retorno = new TerceroCompleto();
+
+        //        retorno.NumeroIdentificacion = objeto_bd.StrIdTercero;
+        //        retorno.Nombre = objeto_bd.StrNombre;
+        //        retorno.TipoIdentificacion = objeto_bd.StrTipoId;
+        //        retorno.CodigoAuxiliar = objeto_bd.IntIdentificacion;
+        //        retorno.DigitoVerificacion = (objeto_bd.IntDv.HasValue) ? objeto_bd.IntDv.Value : (short)0;
+        //        retorno.Apellido1 = objeto_bd.StrApellido1;
+        //        retorno.Apellido2 = objeto_bd.StrApellido2;
+        //        retorno.Nombre1 = objeto_bd.StrNombre1;
+        //        retorno.Nombre2 = objeto_bd.StrNombre2;
+        //        retorno.NombreComercial = objeto_bd.StrNombreComercial;
+        //        retorno.Direccion = objeto_bd.StrDireccion;
+        //        retorno.DireccionAlterna = objeto_bd.StrDireccion2;
+        //        retorno.Telefono = objeto_bd.StrTelefono;
+        //        retorno.Celular = objeto_bd.StrCelular;
+        //        retorno.Fax = objeto_bd.StrFax;
+        //        retorno.CodigoTipoTercero = objeto_bd.IntTipoTercero;
+        //        retorno.Plazo = (objeto_bd.IntPlazo.HasValue) ? objeto_bd.IntPlazo.Value : (short)0;
+        //        retorno.CodigoVendedor = objeto_bd.StrVendedor;
+        //        retorno.CodigoCiudad = objeto_bd.StrCiudad;
+        //        retorno.DescripcionCiudad = objeto_bd.TblCiudades.StrDescripcion;
+        //        retorno.CodigoBarrio = objeto_bd.StrBarrio;
+        //        retorno.CodigoSector = objeto_bd.StrSector;
+        //        retorno.CodigoSucursal = objeto_bd.StrSucursal;
+        //        retorno.CodigoActividadEconomica = objeto_bd.StrActividadEco;
+        //        retorno.CodigoTipoPersona = objeto_bd.IntTipoPersona;
+        //        retorno.CodigoRegimenTributario = objeto_bd.IntRegimen;
+        //        retorno.Responsabilidad05 = objeto_bd.IntResp05;
+        //        retorno.Responsabilidad07 = objeto_bd.IntResp07;
+        //        retorno.Responsabilidad09 = objeto_bd.IntResp09;
+        //        retorno.Responsabilidad35 = objeto_bd.IntResp35;
+        //        retorno.AutoRetenedor = (objeto_bd.IntAutoRetenedor.HasValue) ? objeto_bd.IntAutoRetenedor.Value : (short)0;
+        //        retorno.RepresentanteLegal = objeto_bd.StrRepLegal;
+        //        retorno.ContactoComercial = objeto_bd.StrContactoComercal;
+        //        retorno.ContactoCartera = objeto_bd.StrContactoCartera;
+        //        retorno.Email = objeto_bd.StrMail;
+        //        retorno.PaginaWeb = objeto_bd.StrWeb;
+        //        retorno.Cupo = (objeto_bd.IntCupo.HasValue) ? objeto_bd.IntCupo.Value : 0;
+        //        retorno.Descuento = objeto_bd.IntDescuento;
+        //        retorno.Contacto1 = objeto_bd.StrContactoTecnico1;
+        //        retorno.Contacto2 = objeto_bd.StrContactoTecnico2;
+        //        retorno.Estado = (objeto_bd.IntTEstado.HasValue) ? objeto_bd.IntTEstado.Value : (short)0;
+        //        retorno.FechaIngreso = (objeto_bd.DatFechaIngreso.HasValue) ? objeto_bd.DatFechaIngreso.Value : new DateTime();
+        //        retorno.FechaUltimaNegociacion = (objeto_bd.DatFechaUNegocio.HasValue) ? objeto_bd.DatFechaUNegocio.Value : new DateTime();
+        //        retorno.ManejaBaseRteFte = (objeto_bd.IntNoManejaBases.HasValue) ? objeto_bd.IntNoManejaBases.Value : (short)0;
+        //        retorno.ManejaBaseRteIva = (objeto_bd.IntNoManejaBasesReteIva.HasValue) ? objeto_bd.IntNoManejaBasesReteIva.Value : (short)0;
+        //        retorno.CodigoTipoCuentaBancaria = (objeto_bd.IntTipoCuenta.HasValue) ? objeto_bd.IntTipoCuenta.Value : (short)0;
+        //        retorno.NumeroCuentaBancaria = objeto_bd.StrCuenta;
+        //        retorno.CodigoEntidadBancaria = objeto_bd.StrEntidad;
+        //        retorno.ManejaRteIca = (objeto_bd.IntRetenedorIca.HasValue) ? objeto_bd.IntRetenedorIca.Value : (short)0;
+        //        retorno.CodigoParametro1 = objeto_bd.StrParametro1;
+        //        retorno.CodigoParametro2 = objeto_bd.StrParametro2;
+        //        retorno.Puntos = objeto_bd.InTPuntos;
+        //        retorno.Marcado = (objeto_bd.IntMarcado.HasValue) ? objeto_bd.IntMarcado.Value : (short)0;
+        //        retorno.DatoN1 = objeto_bd.IntDato1;
+        //        retorno.DatoN2 = objeto_bd.IntDato2;
+        //        retorno.DatoTexto0 = objeto_bd.StrDato0;
+        //        retorno.DatoTexto1 = objeto_bd.StrDato1;
+        //        retorno.DatoTexto2 = objeto_bd.StrDato2;
+        //        retorno.DatoTexto3 = objeto_bd.StrDato3;
+        //        retorno.DatoTexto4 = objeto_bd.StrDato4;
+        //        retorno.DatoTexto5 = objeto_bd.StrDato5;
+        //        retorno.DatoTexto6 = objeto_bd.StrDato6;
+        //        retorno.DatoTexto7 = objeto_bd.StrDato7;
+        //        retorno.ActualizaNombre = (objeto_bd.IntActualizaNombre.HasValue) ? objeto_bd.IntActualizaNombre.Value : (short)0;
+        //        retorno.CodigoRepresentanteLegal = objeto_bd.StrRepresentante;
+        //        retorno.CodigoEan = objeto_bd.StrEan;
+        //        retorno.Observaciones = objeto_bd.StrOtrosDatos;
+        //        retorno.DescuentoAuxiliar = objeto_bd.IntPorGenDocAux;
+
+        //        retorno.FechaRetiro = objeto_bd.DatFechaRetiro;
+        //        retorno.CodigoCausaRetiro = objeto_bd.StrCausaRetiro;
+        //        retorno.FechaActualizacion = objeto_bd.DatFechaAct;
+        //        retorno.CategoriaPuntos = objeto_bd.StrCategoriaPuntos;
+
+        //        retorno.CodigoPostal = (objeto_bd.StrCodPostal != null) ? objeto_bd.StrCodPostal : string.Empty;
+        //        retorno.EmailFacturaElectronica = (objeto_bd.StrMailFE != null) ? objeto_bd.StrMailFE : string.Empty;
+        //        retorno.ContratoEstabilidad = (objeto_bd.IntContratoEstabilidad.HasValue) ? objeto_bd.IntContratoEstabilidad.Value : (short)0;
+
+        //        if (objeto_bd.TblVinculados.Any() && objeto_completo == true)
+        //        {
+
+        //            VinculadoBD ctrl_vinculado = new VinculadoBD();
+        //            ctrl_vinculado.Model_db = this.Model_db;
+
+        //            // filtro para los vinculados del tercero
+        //            if (!codigo_vinculado.Equals("*") || !codigo_ciudad_vinculado.Equals("*") || !codigo_vendedor_vinculado.Equals("*"))
+        //            {
+        //                List<TblVinculados> vinculados_filtro = objeto_bd.TblVinculados.Where(_filtro => (_filtro.IntIdVinculado.Equals(codigo_vinculado) || codigo_vinculado.Equals("*") || codigo_vinculado.Equals("0")) && (_filtro.StrVendedor.Equals(codigo_vendedor_vinculado) || codigo_vendedor_vinculado.Equals("*") || codigo_vendedor_vinculado.Equals("0")) && (_filtro.StrZona.Equals(codigo_ciudad_vinculado) || codigo_ciudad_vinculado.Equals("*") || codigo_ciudad_vinculado.Equals("0"))).ToList();
+
+        //                retorno.Vinculados = (from vinculado in vinculados_filtro select ctrl_vinculado.ConvertirCompleto(vinculado)).ToList();
+        //            }
+        //            else
+        //                // carga todos los vinculados del tercero sin filtro
+        //                retorno.Vinculados = (from vinculado in objeto_bd.TblVinculados select ctrl_vinculado.ConvertirCompleto(vinculado)).ToList();
+        //        }
+
+        //        if (objeto_bd.TblContactos.Any() && objeto_completo == true)
+        //        {
+        //            // carga todos los vinculados del tercero sin filtro
+        //            retorno.Contactos = (from contacto in objeto_bd.TblContactos select ContactoBD.Convertir(contacto)).ToList();
+        //        }
+
+        //        return retorno;
+        //    }
+        //    catch (Exception excepcion)
+        //    {
+        //        throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+        //    }
+
+
+        //}
+
+       
     }
 }
