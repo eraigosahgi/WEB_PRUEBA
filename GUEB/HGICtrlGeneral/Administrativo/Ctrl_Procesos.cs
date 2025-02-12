@@ -163,15 +163,18 @@ namespace HGICtrlGeneral.Administrativo
 		public void ImportarMovimiento(string ruta_archivo, int tipo_archivo, ref string Mensaje)
 		{
 
-			HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
-			proceso_admin.ConexionBD(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
+            //HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
+            //proceso_admin.ConexionBD(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
 
-			proceso_admin.ImportarMovimientoHappgi(ruta_archivo, tipo_archivo, ref Mensaje);
+            //proceso_admin.ImportarMovimientoHappgi(ruta_archivo, tipo_archivo, ref Mensaje);
 
-		}
+            Cl_FuncionesBDErp _ctrl = new Cl_FuncionesBDErp(autenticacion);
+            _ctrl.ImportarMovimientoHappgi(ruta_archivo, tipo_archivo, ref Mensaje);
+
+        }
 
 
 
-	}
+    }
 
 }

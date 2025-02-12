@@ -1692,9 +1692,9 @@ namespace HGICtrlGeneral.HGIErp_Funciones
                     Cl_Funciones.EjecutaInstruccion(StrSql1, 1, conexion_sql);
                 }
             }
-            catch (Exception ex)
+            catch (Exception exception)
             {
-                throw ex;
+                throw new ApplicationException(exception.Message, exception.InnerException);
             }
         }
 
@@ -1733,6 +1733,52 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 
             return Cl_Funciones.EjecutaInstruccion(Strsql, 1, conexion_sql);
         }
+
+        public void ImportarMovimientoHappgi(string ruta_archivo, int tipo_archivo, ref string Mensaje)
+        {
+            int AgnoActual = autenticacion.App_Parametros.UsuarioAnyo;
+            int PeriodoActual = autenticacion.App_Parametros.UsuarioPeriodo;
+            int IdAplicativo = autenticacion.App_Codigo;
+
+            try
+            {
+                if (GetEstadoAplicacion(true, AgnoActual, PeriodoActual, IdAplicativo))
+                {
+                    //ImportarDocumentos(); //SE DEBE CREAR METODO CUANDO SE IMPLEMENTE LA INTERFAZ EN EL ERP WEB
+                }
+                else
+                {
+                    Mensaje = "El Periodo esta guardado ";
+                }
+            }
+            catch (Exception exception)
+            {
+                throw new ApplicationException(exception.Message, exception.InnerException);
+            }
+
+        }
+
+        public bool GetEstadoAplicacion(bool PSoloPeriodo, int PIntAno, int PintPeriodo, int PbytApl, int PEmpresa = 0)
+        {
+            try
+            {
+                int EmpresaActual = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
+
+                if (PEmpresa == 0)
+                {
+                    PEmpresa = EmpresaActual;
+                }
+
+                int resp = context.TblCalendarioEstado.Where(x => x.IntEmpresa == PEmpresa && x.IntAno == PIntAno && x.IntPeriodo == PintPeriodo && x.IntAplicativo == PbytApl).Select(x => x.IntCerrado).FirstOrDefault().Value;
+                return (resp == 0) ? true : false;
+            }
+            catch (Exception ex)
+            {
+                return false;
+            }
+        }
+
+
 
         public void ImportarArchivosHappgi(bool PActualiza, string tabla_afectar, string ruta_archivo, ref string Mensaje)
         {
