@@ -1,4 +1,6 @@
-﻿using HGIData.ControllerSql;
+﻿using HGICtrlGeneral.HGIErp_Funciones;
+using HGICtrlUtilidades;
+using HGIData.ControllerSql;
 using HGIData.Modelo;
 using System;
 using System.Collections.Generic;
@@ -19,12 +21,15 @@ namespace HGICtrlContable.Procesos
 
 		public void Cierre_Anual(string Grupo, string Comprobante, long Documento, DateTime Fecha_Proceso, bool Detalle, string Tercero, string Descripcion_Detalle)
 		{
-			HGIErp.Ctrl_Contable proceso_contable = new HGIErp.Ctrl_Contable();
-			proceso_contable.ConexionBD(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
+			//HGIErp.Ctrl_Contable proceso_contable = new HGIErp.Ctrl_Contable();
+			//proceso_contable.ConexionBD(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
 
-			proceso_contable.Cierre_Anual(Grupo, Comprobante, Documento, Fecha_Proceso.Date, Detalle, Tercero, Descripcion_Detalle);
+			//proceso_contable.Cierre_Anual(Grupo, Comprobante, Documento, Fecha_Proceso.Date, Detalle, Tercero, Descripcion_Detalle);
 
-		}
+            Cl_Version.EstablecerConfiguracionRegional();
+            Cl_FuncionesContableErp _ctrl = new Cl_FuncionesContableErp(autenticacion);
+            _ctrl.Cierre_Anual(Grupo, Comprobante, Documento, Fecha_Proceso.Date, Detalle, Tercero, Descripcion_Detalle);
+        }
 
 
 		public void Actualizar_Movimiento()

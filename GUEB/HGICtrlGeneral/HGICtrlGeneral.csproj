@@ -120,6 +120,7 @@
     <Compile Include="Correos\Ctrl_Mail.cs" />
     <Compile Include="Ctrl_Imagenes.cs" />
     <Compile Include="HGIErp_Funciones\Cl_FuncionesBDErp.cs" />
+    <Compile Include="HGIErp_Funciones\Cl_FuncionesContableErp.cs" />
     <Compile Include="HGIErp_Funciones\Cl_FuncionesDocErp.cs" />
     <Compile Include="HGIErp_Funciones\Cl_FuncionesErp.cs" />
     <Compile Include="HGIErp_Funciones\Cl_FuncionesNominaErp.cs" />

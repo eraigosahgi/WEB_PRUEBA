@@ -446,25 +446,19 @@ namespace HGICtrlGeneral.HGIErp_Funciones
         {
             try
             {
-                short Estado;
+                bool Estado;
+                int IdAplicativo = autenticacion.App_Codigo;
 
-                TblCalendarioEstado CalendarioEstado = context.TblCalendarioEstado.Where(t => t.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa && t.IntAno == autenticacion.App_Parametros.UsuarioAnyo && t.IntPeriodo == autenticacion.App_Parametros.UsuarioPeriodo && t.IntAplicativo == autenticacion.App_Codigo).FirstOrDefault();
+                Estado = GetEstadoAplicacion(PSoloPeriodo, Pano, Pperiodo, IdAplicativo, 0);
 
-                if (CalendarioEstado != null)
+                if (!Estado)
                 {
-                    Estado = (CalendarioEstado.IntCerrado.HasValue) ? CalendarioEstado.IntCerrado.Value : (short)0;
-
-                    //AMTR GetPeriodoAbierto = true;
-
-                    if (Estado == 1)
+                    if (Pmensaje)
                     {
-                        if (Pmensaje)
-                        {
-                            Cl_FuncionesErp funciones_erp = new Cl_FuncionesErp(autenticacion);
-                            funciones_erp.MensajePeriodoGuardado(Pano, Pperiodo, autenticacion.App_Codigo);
-                            return false;
-                        }
+                        Cl_FuncionesErp funciones_erp = new Cl_FuncionesErp(autenticacion);
+                        funciones_erp.MensajePeriodoGuardado(Pano, Pperiodo, autenticacion.App_Codigo);
                     }
+                    return false;
                 }
 
                 return true;
@@ -474,6 +468,89 @@ namespace HGICtrlGeneral.HGIErp_Funciones
                 throw new ApplicationException(exception.Message, exception.InnerException);
             }
         }
+
+        public bool ValidaFechaPeriodo(DateTime PFecha, bool PbolMensaje)
+        {
+            try
+            {
+                int EmpresaActual = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
+                int AgnoActual = autenticacion.App_Parametros.UsuarioAnyo;
+                int PeriodoActual = autenticacion.App_Parametros.UsuarioPeriodo;
+                int IdAplicativo = autenticacion.App_Codigo;
+                DateTime FechaInicial = DateTime.Now;
+                DateTime FechaFinal = DateTime.Now;
+
+                if (IdAplicativo == 25)
+                {
+                    TblCalendarioNom calendario = context.TblCalendarioNom.Where(x => x.IntEmpresa == EmpresaActual && x.IntAno == AgnoActual && x.IntPeriodo == PeriodoActual).FirstOrDefault();
+                    if (calendario != null)
+                    {
+                        FechaInicial = calendario.DatFechaInicial.Value;
+                        FechaFinal = calendario.DatFechaFinal.Value;
+                    }
+                }
+                else
+                {
+                    TblCalendarioAdm calendario = context.TblCalendarioAdm.Where(x => x.IntAno == AgnoActual && x.IntPeriodo == PeriodoActual).FirstOrDefault();
+                    if (calendario != null)
+                    {
+                        FechaInicial = calendario.DatFechaInicial.Value;
+                        FechaFinal = calendario.DatFechaFinal.Value;
+                    }
+                }
+
+                PFecha = PFecha.Date;
+
+                if (PFecha < FechaInicial || PFecha > FechaFinal)
+                {
+                    if (PbolMensaje)
+                    {
+                        throw new ApplicationException("Fecha no pertenece al Periodo");
+                    }
+
+                    return false;
+                }
+                else
+                {
+                    return true;
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+
+        public bool ValidaDocCon(string PComprobante, long PDocumento)
+        {
+            string Strsql;
+            int EmpresaActual = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
+            int Registros;
+            string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
+
+            Strsql = "select Count(IntDocumento) from TblConDocumentos" + Environment.NewLine;
+            Strsql += "Where intempresa = " + EmpresaActual + Environment.NewLine;
+            Strsql += "And StrComprobante = '" + PComprobante + "'" + Environment.NewLine;
+            Strsql += "And intdocumento = " + PDocumento;
+
+            try
+            {
+                Registros = Convert.ToInt32(Cl_FuncionesBD.RetornaSql(Strsql, conexion_sql, true));
+                if (Registros > 0)
+                {
+                    return true;
+                }
+                else
+                {
+                    return false;
+                }
+            }
+            catch (Exception)
+            {
+                return false;
+            }
+        }
+
 
         public decimal GetProductoPrecio(string PStrBodega, string PstrTercero, string PstrProducto, int Lista, DateTime PdatFecha, string PVinculado)
         {
@@ -1758,19 +1835,27 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 
         }
 
+
         public bool GetEstadoAplicacion(bool PSoloPeriodo, int PIntAno, int PintPeriodo, int PbytApl, int PEmpresa = 0)
         {
             try
             {
                 int EmpresaActual = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
+                short Estado = 1;
 
                 if (PEmpresa == 0)
                 {
                     PEmpresa = EmpresaActual;
                 }
 
-                int resp = context.TblCalendarioEstado.Where(x => x.IntEmpresa == PEmpresa && x.IntAno == PIntAno && x.IntPeriodo == PintPeriodo && x.IntAplicativo == PbytApl).Select(x => x.IntCerrado).FirstOrDefault().Value;
-                return (resp == 0) ? true : false;
+                TblCalendarioEstado CalendarioEstado = context.TblCalendarioEstado.Where(t => t.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa && t.IntAno == autenticacion.App_Parametros.UsuarioAnyo && t.IntPeriodo == autenticacion.App_Parametros.UsuarioPeriodo && t.IntAplicativo == autenticacion.App_Codigo).FirstOrDefault();
+
+                if (CalendarioEstado != null)
+                {
+                    Estado = (CalendarioEstado.IntCerrado.HasValue) ? CalendarioEstado.IntCerrado.Value : (short)0;
+                }
+
+                return (Estado == 0) ? true : false;
             }
             catch (Exception ex)
             {
