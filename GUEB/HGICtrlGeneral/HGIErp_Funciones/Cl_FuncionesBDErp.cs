@@ -1912,7 +1912,7 @@ namespace HGICtrlGeneral.HGIErp_Funciones
                     System.Data.OleDb.OleDbDataAdapter MyCommand;
 
                     MyConnection = new System.Data.OleDb.OleDbConnection
-                    ("provider=Microsoft.Jet.OLEDB.4.0" + ";Data Source='" + ruta_archivo + "'" + ";Extended Properties='Excel 8.0" + ";HDR=yes" + ";IMEX=1'");
+                    ("provider=Microsoft.ACE.OLEDB.12.0" + ";Data Source='" + ruta_archivo + "'" + ";Extended Properties='Excel 8.0" + ";HDR=yes" + ";IMEX=1'");
                     MyCommand = new System.Data.OleDb.OleDbDataAdapter
                         ("select * from [" + tabla_afectar + "$]", MyConnection);
                     MyCommand.TableMappings.Add("Table", "TestTable");
