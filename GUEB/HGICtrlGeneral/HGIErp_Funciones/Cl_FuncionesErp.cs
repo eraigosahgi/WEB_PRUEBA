@@ -791,7 +791,7 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 
                 case "tblplancontable":
                 case "tblplancontablepcga":
-                case "tblplancontableneiif":
+                case "tblplancontableniif":
                     PArrclave = new string[2];
                     PArrclave[0] = "StrIdCuenta";
                     PArrclave[1] = "IntEmpresa";
