@@ -320,6 +320,125 @@ namespace HGICtrlGeneral.HGIErp_Funciones
             }
         }
 
+        public bool ActualizaMovimiento(int PintAno, int PintPeriodo, byte PbytSaldoAnterior)
+        {
+            Cl_FuncionesBDErp _ctrl_funbderp = new Cl_FuncionesBDErp(autenticacion);
+
+            if (_ctrl_funbderp.GetPeriodoAbierto(PintAno, PintPeriodo, false, true) == false)
+            {
+                return false;
+            }
+
+            if (PbytSaldoAnterior == 1)
+            {
+                CargaSaldos(PintAno, PintPeriodo);
+            }
+
+            return true;
+
+        }
+
+        public void CargaSaldos(int PintAno, int PintPeriodo)
+        {
+            string Strsql;
+            string MintDocumento;
+            string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
+            Cl_FuncionesBDErp _ctrl_funbderp = new Cl_FuncionesBDErp(autenticacion);
+            int EmpresaActual = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
+            byte IdAplicativo = Convert.ToByte(autenticacion.App_Codigo);
+
+            MintDocumento = PintAno + string.Format("{0:D2}", PintPeriodo);
+
+            try
+            {
+                Strsql = "ALTER TABLE TblConDocumentos DISABLE TRIGGER ALL" + Environment.NewLine;
+                Strsql += "ALTER TABLE TblConDetalleDocumentos DISABLE TRIGGER ALL" + Environment.NewLine;
+                Cl_Funciones.EjecutaInstruccion(Strsql, 1, conexion_sql);
+
+                Strsql = "Delete FROM TblConDocumentos" + Environment.NewLine;
+                Strsql += "WHERE TblConDocumentos.StrComprobante = '0'" + Environment.NewLine;
+                Strsql += "AND TblConDocumentos.IntEmpresa = " + EmpresaActual + Environment.NewLine;
+                Strsql += "AND TblConDocumentos.IntAno = " + PintAno + Environment.NewLine;
+                Strsql += "AND TblConDocumentos.IntPeriodo = " + PintPeriodo + Environment.NewLine;
+                Cl_Funciones.EjecutaInstruccion(Strsql, 1, conexion_sql);
+
+                Strsql = "INSERT INTO TblConDocumentos ( IntEmpresa, StrComprobante, IntDocumento, IntAno, IntPeriodo, DatFecha, IntTipo )" + Environment.NewLine;
+                Strsql += "SELECT " + EmpresaActual + " AS Expr1" + Environment.NewLine;
+                Strsql += ",'0' AS Expr2" + Environment.NewLine;
+                Strsql += "," + MintDocumento + Environment.NewLine;
+                Strsql += "," + PintAno + Environment.NewLine;
+                Strsql += "," + PintPeriodo + Environment.NewLine;
+                Strsql += ",'" + Cl_FuncionesBD.GetCalendarioAdmCampoDate(PintAno, PintPeriodo, "DatFechaInicial", conexion_sql) + "'" + Environment.NewLine;
+                Strsql += ",0" + Environment.NewLine;
+                Cl_Funciones.EjecutaInstruccion(Strsql, 1, conexion_sql);
+
+                if (PintPeriodo == 1)
+                {
+                    Strsql = "INSERT INTO TblConDetalleDocumentos ( IntEmpresa, StrComprobante, IntDocumento, StrCuentaNIIF, StrTercero, StrTercero2, StrSucursal, StrCCosto, StrSubCCosto, StrReferencia, IntSaldoAnt, StrDetalle, StrActivo, DatFecha)" + Environment.NewLine;
+                    Strsql += "SELECT TblConSaldos.IntEmpresa, 0 AS Expr1," + MintDocumento + Environment.NewLine;
+                    Strsql += ", TblConSaldos.StrCuenta, TblConSaldos.StrTercero, TblConSaldos.StrTercero2, TblConSaldos.StrSucursal, TblConSaldos.StrCCosto, TblConSaldos.StrSubCCosto, TblConSaldos.StrReferencia, Sum(TblConSaldos.IntSaldo) AS SumaDeIntSaldo, 'Saldo Inicial '  AS Expr2, TblConSaldos.StrActivo, TblConSaldos.DatFecha" + Environment.NewLine;
+                    Strsql += "FROM QryConsaldosNIIF  as TblConsaldos" + Environment.NewLine;
+                    Strsql += "INNER JOIN TblPlanContableNIIF as TblPlanContable  ON Tblconsaldos.Intempresa = TblPlancontable.Intempresa and TblPlanContable.StrIdCuenta = TblConSaldos.StrCuenta" + Environment.NewLine;
+                    Strsql += "INNER JOIN TblCalendarioAdm  ON TblCalendarioAdm.IntPeriodo + " + (_ctrl_funbderp.GetAnoPeriodosAno(PintAno, IdAplicativo) - 1) + " = TblConSaldos.IntPeriodo AND TblCalendarioAdm.IntAno - 1 = TblConSaldos.IntAno" + Environment.NewLine;
+                    Strsql += "Where TblCalendarioAdm.IntAno = " + PintAno + Environment.NewLine;
+                    Strsql += "And TblCalendarioAdm.IntPeriodo = " + PintPeriodo + Environment.NewLine;
+                    Strsql += "And TblConSaldos.IntSaldo <> 0" + Environment.NewLine;
+                    Strsql += "And TblConSaldos.IntEmpresa = " + EmpresaActual + Environment.NewLine;
+                    Strsql += "GROUP BY TblConSaldos.IntEmpresa, TblConSaldos.StrCuenta, TblConSaldos.StrTercero, TblConSaldos.StrTercero2, TblConSaldos.StrSucursal, TblConSaldos.StrCCosto, TblConSaldos.StrSubCCosto, TblConSaldos.StrReferencia, TblConSaldos.StrActivo, TblConSaldos.DatFecha" + Environment.NewLine;
+                    Cl_Funciones.EjecutaInstruccion(Strsql, 1, conexion_sql);
+
+                    Strsql = "INSERT INTO TblConDetalleDocumentos ( IntEmpresa, StrComprobante, IntDocumento, StrCuentaPCGA, StrTercero, StrTercero2, StrSucursal, StrCCosto, StrSubCCosto, StrReferencia, IntSaldoAnt, StrDetalle, StrActivo, DatFecha)" + Environment.NewLine;
+                    Strsql += "SELECT TblConSaldos.IntEmpresa, 0 AS Expr1," + MintDocumento + Environment.NewLine;
+                    Strsql += ", TblConSaldos.StrCuenta, TblConSaldos.StrTercero, TblConSaldos.StrTercero2, TblConSaldos.StrSucursal, TblConSaldos.StrCCosto, TblConSaldos.StrSubCCosto, TblConSaldos.StrReferencia, Sum(TblConSaldos.IntSaldo) AS SumaDeIntSaldo, 'Saldo Inicial '  AS Expr2, TblConSaldos.StrActivo, TblConSaldos.DatFecha" + Environment.NewLine;
+                    Strsql += "FROM QryConsaldosPCGA  as TblConsaldos" + Environment.NewLine;
+                    Strsql += "INNER JOIN TblPlanContablePCGA as TblPlanContable  ON Tblconsaldos.Intempresa = TblPlancontable.Intempresa and TblPlanContable.StrIdCuenta = TblConSaldos.StrCuenta" + Environment.NewLine;
+                    Strsql += "INNER JOIN TblCalendarioAdm  ON TblCalendarioAdm.IntPeriodo + " + (_ctrl_funbderp.GetAnoPeriodosAno(PintAno, IdAplicativo) - 1) + " = TblConSaldos.IntPeriodo AND TblCalendarioAdm.IntAno - 1 = TblConSaldos.IntAno" + Environment.NewLine;
+                    Strsql += "Where TblCalendarioAdm.IntAno = " + PintAno + Environment.NewLine;
+                    Strsql += "And TblCalendarioAdm.IntPeriodo = " + PintPeriodo + Environment.NewLine;
+                    Strsql += "And TblConSaldos.IntSaldo <> 0" + Environment.NewLine;
+                    Strsql += "And TblConSaldos.IntEmpresa = " + EmpresaActual + Environment.NewLine;
+                    Strsql += "GROUP BY TblConSaldos.IntEmpresa, TblConSaldos.StrCuenta, TblConSaldos.StrTercero, TblConSaldos.StrTercero2, TblConSaldos.StrSucursal, TblConSaldos.StrCCosto, TblConSaldos.StrSubCCosto, TblConSaldos.StrReferencia, TblConSaldos.StrActivo, TblConSaldos.DatFecha" + Environment.NewLine;
+                    Cl_Funciones.EjecutaInstruccion(Strsql, 1, conexion_sql);
+                }
+                else
+                {
+                    Strsql = "INSERT INTO TblConDetalleDocumentos ( IntEmpresa, StrComprobante, IntDocumento, StrCuentaPCGA, StrTercero, StrTercero2, StrSucursal, StrCCosto, StrSubCCosto, StrReferencia, IntSaldoAnt, StrDetalle, StrActivo, DatFecha )" + Environment.NewLine;
+                    Strsql += "SELECT TblConSaldos.IntEmpresa, 0 AS Expr1," + MintDocumento + Environment.NewLine;
+                    Strsql += ",TblConSaldos.StrCuenta, TblConSaldos.StrTercero, TblConSaldos.StrTercero2, TblConSaldos.StrSucursal, TblConSaldos.StrCCosto, TblConSaldos.StrSubCCosto, TblConSaldos.StrReferencia, Sum(TblConSaldos.IntSaldo) AS SumaDeIntSaldo, 'Saldo Inicial' AS Expr2, TblConSaldos.StrActivo, TblConSaldos.DatFecha" + Environment.NewLine;
+                    Strsql += "FROM QryConsaldosPCGA as TblConsaldos" + Environment.NewLine;
+                    Strsql += "INNER JOIN TblPlanContablePCGA as  TblPlanContable ON Tblconsaldos.Intempresa = TblPlancontable.Intempresa and TblPlanContable.StrIdCuenta = TblConSaldos.StrCuenta" + Environment.NewLine;
+                    Strsql += "INNER JOIN TblCalendarioAdm ON TblCalendarioAdm.IntAno = TblConSaldos.IntAno And TblConSaldos.IntPeriodo = TblCalendarioAdm.IntPeriodo -1" + Environment.NewLine;
+                    Strsql += "Where TblCalendarioAdm.IntAno = " + PintAno + Environment.NewLine;
+                    Strsql += "And TblCalendarioAdm.IntPeriodo = " + PintPeriodo + Environment.NewLine;
+                    Strsql += "And TblConSaldos.IntSaldo <> 0" + Environment.NewLine;
+                    Strsql += "And TblConSaldos.IntEmpresa = " + EmpresaActual + Environment.NewLine;
+                    Strsql += "GROUP BY TblConSaldos.IntEmpresa, TblConSaldos.StrCuenta, TblConSaldos.StrTercero, TblConSaldos.StrTercero2, TblConSaldos.StrSucursal, TblConSaldos.StrCCosto, TblConSaldos.StrSubCCosto, TblConSaldos.StrReferencia, TblConSaldos.StrActivo, TblConSaldos.DatFecha" + Environment.NewLine;
+                    Cl_Funciones.EjecutaInstruccion(Strsql, 1, conexion_sql);
+
+                    Strsql = "INSERT INTO TblConDetalleDocumentos ( IntEmpresa, StrComprobante, IntDocumento, StrCuentaNIIF, StrTercero, StrTercero2, StrSucursal, StrCCosto, StrSubCCosto, StrReferencia, IntSaldoAnt, StrDetalle, StrActivo, DatFecha )" + Environment.NewLine;
+                    Strsql += "SELECT TblConSaldos.IntEmpresa, 0 AS Expr1," + MintDocumento + Environment.NewLine;
+                    Strsql += ",TblConSaldos.StrCuenta, TblConSaldos.StrTercero, TblConSaldos.StrTercero2, TblConSaldos.StrSucursal, TblConSaldos.StrCCosto, TblConSaldos.StrSubCCosto, TblConSaldos.StrReferencia, Sum(TblConSaldos.IntSaldo) AS SumaDeIntSaldo, 'Saldo Inicial' AS Expr2, TblConSaldos.StrActivo, TblConSaldos.DatFecha" + Environment.NewLine;
+                    Strsql += "FROM QryConsaldosNIIF as TblConsaldos" + Environment.NewLine;
+                    Strsql += "INNER JOIN TblPlanContableNIIF as  TblPlanContable ON Tblconsaldos.Intempresa = TblPlancontable.Intempresa and TblPlanContable.StrIdCuenta = TblConSaldos.StrCuenta" + Environment.NewLine;
+                    Strsql += "INNER JOIN TblCalendarioAdm ON TblCalendarioAdm.IntAno = TblConSaldos.IntAno And TblConSaldos.IntPeriodo = TblCalendarioAdm.IntPeriodo -1" + Environment.NewLine;
+                    Strsql += "Where TblCalendarioAdm.IntAno = " + PintAno + Environment.NewLine;
+                    Strsql += "And TblCalendarioAdm.IntPeriodo = " + PintPeriodo + Environment.NewLine;
+                    Strsql += "And TblConSaldos.IntSaldo <> 0" + Environment.NewLine;
+                    Strsql += "And TblConSaldos.IntEmpresa = " + EmpresaActual + Environment.NewLine;
+                    Strsql += "GROUP BY TblConSaldos.IntEmpresa, TblConSaldos.StrCuenta, TblConSaldos.StrTercero, TblConSaldos.StrTercero2, TblConSaldos.StrSucursal, TblConSaldos.StrCCosto, TblConSaldos.StrSubCCosto, TblConSaldos.StrReferencia, TblConSaldos.StrActivo, TblConSaldos.DatFecha" + Environment.NewLine;
+                    Cl_Funciones.EjecutaInstruccion(Strsql, 1, conexion_sql);
+                }
+
+                Strsql = "ALTER TABLE TblConDocumentos ENABLE TRIGGER ALL" + Environment.NewLine;
+                Strsql += "ALTER TABLE TblConDetalleDocumentos ENABLE TRIGGER ALL" + Environment.NewLine;
+                Cl_Funciones.EjecutaInstruccion(Strsql, 1, conexion_sql);
+            }
+            catch (Exception exception)
+            {
+                throw new ApplicationException(exception.Message, exception.InnerException);
+            }
+        }
+
 
 
     }

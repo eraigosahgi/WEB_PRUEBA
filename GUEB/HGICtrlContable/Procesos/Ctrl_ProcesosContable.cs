@@ -34,12 +34,19 @@ namespace HGICtrlContable.Procesos
 
 		public void Actualizar_Movimiento()
 		{
-			HGIErp.Ctrl_Contable proceso_contable = new HGIErp.Ctrl_Contable();
-			proceso_contable.ConexionBD(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
+            //HGIErp.Ctrl_Contable proceso_contable = new HGIErp.Ctrl_Contable();
+            //proceso_contable.ConexionBD(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
 
-			proceso_contable.Actualiza_Movimiento(autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo);
+            //proceso_contable.Actualiza_Movimiento(autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo);
 
-		}
+            Cl_Version.EstablecerConfiguracionRegional();
+            int AgnoActual = autenticacion.App_Parametros.UsuarioAnyo;
+            int PeriodoActual = autenticacion.App_Parametros.UsuarioPeriodo;
+
+            Cl_FuncionesContableErp _ctrl = new Cl_FuncionesContableErp(autenticacion);
+            _ctrl.ActualizaMovimiento(AgnoActual, PeriodoActual, 1);
+
+        }
 
 
 
