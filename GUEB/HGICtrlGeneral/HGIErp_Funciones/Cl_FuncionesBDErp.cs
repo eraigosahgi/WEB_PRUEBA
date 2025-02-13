@@ -1925,6 +1925,8 @@ namespace HGICtrlGeneral.HGIErp_Funciones
                 }
                 catch (Exception ex)
                 {
+                    VPlano.Close();
+                    VPlano = null;
                     throw new ApplicationException(ex.Message, ex.InnerException);
                 }
 
@@ -2293,9 +2295,20 @@ namespace HGICtrlGeneral.HGIErp_Funciones
                 }
                 catch (Exception ex)
                 {
-                    VPlano.Close();
-                    VPlano = null;
+                    if (VPlano != null)
+                    {
+                        VPlano.Close();
+                        VPlano = null;
+                    }
                     throw new ApplicationException(ex.Message, ex.InnerException);
+                }
+                finally
+                {
+                    if (VPlano != null)
+                    {
+                        VPlano.Close();
+                        VPlano = null;
+                    }
                 }
             }
             catch (Exception ex)

@@ -135,7 +135,7 @@ namespace HGIWebApi.ApiControllers.General.Interfaz
 
                 //Se obtiene ruta del log con el resultado de los registros que se importaron
                 string directorio = Path.GetDirectoryName(archivos);
-                string archivo_log = string.Format(@"{0}log.txt", auth.App_Usuario);
+                string archivo_log = string.Format(@"{0}Log.txt", auth.App_Usuario);
                 string ruta_log = string.Format(@"{0}\{1}", directorio, archivo_log);
 
 
