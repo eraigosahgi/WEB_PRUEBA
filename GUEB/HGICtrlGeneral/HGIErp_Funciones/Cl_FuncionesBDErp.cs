@@ -1857,9 +1857,9 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 
                 return (Estado == 0) ? true : false;
             }
-            catch (Exception ex)
+            catch (Exception exception)
             {
-                return false;
+                throw new ApplicationException(exception.Message, exception.InnerException);
             }
         }
 
