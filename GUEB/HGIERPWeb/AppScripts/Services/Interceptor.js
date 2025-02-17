@@ -1,4 +1,5 @@
-﻿
+﻿var mensaje_sin_conexion_internet = "Sin conexión a Internet. Por favor verifique su conexión e inténtelo nuevamente.";
+
 var imagen_de_carga = true;
 var Interceptor = function ($q) {
 	return {
@@ -19,6 +20,10 @@ var Interceptor = function ($q) {
 			return result;
 		},
 		responseError: function (rejection) {
+
+			if (!navigator.onLine)
+				rejection.data = mensaje_sin_conexion_internet;
+
 			imagen_de_carga = true;
 			$('#wait').hide();
 			return $q.reject(rejection);
@@ -62,6 +67,10 @@ var myInterceptorToken = function ($q) {
 		responseError: function (rejection) {
 			imagen_de_carga = true;
 			$('#wait').hide();
+
+			if (!navigator.onLine)
+				rejection.data = mensaje_sin_conexion_internet;
+
 			if (rejection.data == undefined || rejection.data == null) {
 				rejection.data = "No fue posible la comunicación con el servidor, por favor intente nuevamente";
 				return $q.reject(rejection);
@@ -70,10 +79,10 @@ var myInterceptorToken = function ($q) {
 					sesionexpiro("No se encontraron los datos de autenticación en la sesión; ingrese nuevamente.");
 				}
 				if (rejection.data == "Se ha iniciado sesión desde otra ubicación.") {
-					sesionexpiro("Se ha iniciado sesión desde otra ubicación.");
+					sesionexpiro("Se ha iniciado sesión desde otra ubicación, por favor ingrese nuevamente.");
 				}
 				if (rejection.statusText == "Invalid token") {
-					sesionexpiro();
+					rejection.data = rejection.statusText;
 				}
 
 				if (rejection.data == "Otro usuario lo ha desconectado") {
@@ -100,6 +109,10 @@ var Interceptor2 = function ($q) {
 			return result;
 		},
 		responseError: function (rejection) {
+
+			if (!navigator.onLine)
+				rejection.data = mensaje_sin_conexion_internet;
+
 			return $q.reject(rejection);
 		}
 	}
