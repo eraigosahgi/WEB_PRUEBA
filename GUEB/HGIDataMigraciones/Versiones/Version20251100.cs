@@ -135,5 +135,29 @@ namespace HGIDataMigraciones
 			return sql;
 		}
 
+		public static string GetScript_20251101(ObjAutenticacion auth)
+		{
+			string sql = @"
+				/**************************************** VERSIÓN 2025.1 Rev1 ****************************************/
+
+				/********** CASO 799006 - Nuevos Campos **********/
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'IntTipoLecturaTicket' AND TABLE_NAME = 'TblUsuarios')
+				BEGIN
+					ALTER TABLE TblUsuarios
+					ADD IntTipoLecturaTicket smallint NOT NULL Default(0);
+				END
+ 
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'IntDivideLecturaTicket' AND TABLE_NAME = 'TblUnidades')
+				BEGIN
+					ALTER TABLE TblUnidades
+					ADD IntDivideLecturaTicket smallint NOT NULL Default(0);
+				END";
+
+			return sql;
+		}
 	}
 }

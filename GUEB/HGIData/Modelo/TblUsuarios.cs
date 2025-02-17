@@ -96,6 +96,7 @@ namespace HGIData.Modelo
         public string StrUsuarioDesconecta { get; set; }
         public Nullable<short> IntUltAppAuth { get; set; }
         public Nullable<System.DateTime> DatExpiracionTokenWS { get; set; }
+        public short IntTipoLecturaTicket { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblCitas> TblCitas { get; set; }

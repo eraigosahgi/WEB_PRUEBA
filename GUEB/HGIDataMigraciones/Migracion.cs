@@ -618,6 +618,13 @@ namespace HGIDataMigraciones
 				ProcesosGenerales.PermisosXUsuarioMasivo(auth);
 			}
 
+			//Version 2025.1 Rev1(20251101)
+			if (Version < 20251101)
+			{
+				string sql = Version20251100.GetScript_20251101(auth);
+				EjcutarMigracion(empresa_identificacion, sql, "20251101", conexion_sql, Version);
+			}
+
 		}
 
 		/// <summary>

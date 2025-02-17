@@ -25,6 +25,7 @@ namespace HGIData.Modelo
         public string StrDescripcion { get; set; }
         public string StrCodigoDIAN { get; set; }
         public System.Guid IdSeguridad { get; set; }
+        public short IntDivideLecturaTicket { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblConceptosNom> TblConceptosNom { get; set; }

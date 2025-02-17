@@ -8297,6 +8297,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
           <Property Name="StrDescripcion" Type="varchar" MaxLength="50" />
           <Property Name="StrCodigoDIAN" Type="varchar" MaxLength="6" />
           <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
+          <Property Name="IntDivideLecturaTicket" Type="smallint" Nullable="false" />
         </EntityType>
         <EntityType Name="TblUsuarios">
           <Key>
@@ -8370,6 +8371,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
           <Property Name="StrUsuarioDesconecta" Type="varchar" MaxLength="50" />
           <Property Name="IntUltAppAuth" Type="smallint" />
           <Property Name="DatExpiracionTokenWS" Type="datetime" />
+          <Property Name="IntTipoLecturaTicket" Type="smallint" Nullable="false" />
         </EntityType>
         <EntityType Name="TblUsuariosCaja">
           <Key>
@@ -25342,6 +25344,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosInvP' no tiene definida 
           <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
           <NavigationProperty Name="TblConceptosNom" Relationship="ModelBD.FK_TblConceptosNom_TblUnidades" FromRole="TblUnidades" ToRole="TblConceptosNom" />
           <NavigationProperty Name="TblProductos" Relationship="ModelBD.FK_TblProductos_TblUnidades" FromRole="TblUnidades" ToRole="TblProductos" />
+          <Property Name="IntDivideLecturaTicket" Type="Int16" Nullable="false" />
         </EntityType>
         <EntityType Name="TblUsuarios">
           <Key>
@@ -25424,6 +25427,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosInvP' no tiene definida 
           <NavigationProperty Name="TblUsuariosTemporales" Relationship="ModelBD.FK_TblUsuariosTemporales_TblUsuarios" FromRole="TblUsuarios" ToRole="TblUsuariosTemporales" />
           <NavigationProperty Name="TblUsuariosXPerfil" Relationship="ModelBD.FK_TblUsuariosXPerfil_TblUsuarios" FromRole="TblUsuarios" ToRole="TblUsuariosXPerfil" />
           <Property Name="DatExpiracionTokenWS" Type="DateTime" Precision="3" />
+          <Property Name="IntTipoLecturaTicket" Type="Int16" Nullable="false" />
         </EntityType>
         <EntityType Name="TblUsuariosCaja">
           <Key>
@@ -38721,6 +38725,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosInvP' no tiene definida 
           <EntitySetMapping Name="TblUnidades">
             <EntityTypeMapping TypeName="ModelBD.TblUnidades">
               <MappingFragment StoreEntitySet="TblUnidades">
+                <ScalarProperty Name="IntDivideLecturaTicket" ColumnName="IntDivideLecturaTicket" />
                 <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
                 <ScalarProperty Name="StrCodigoDIAN" ColumnName="StrCodigoDIAN" />
                 <ScalarProperty Name="StrDescripcion" ColumnName="StrDescripcion" />
@@ -38731,6 +38736,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosInvP' no tiene definida 
           <EntitySetMapping Name="TblUsuarios">
             <EntityTypeMapping TypeName="ModelBD.TblUsuarios">
               <MappingFragment StoreEntitySet="TblUsuarios">
+                <ScalarProperty Name="IntTipoLecturaTicket" ColumnName="IntTipoLecturaTicket" />
                 <ScalarProperty Name="DatExpiracionTokenWS" ColumnName="DatExpiracionTokenWS" />
                 <ScalarProperty Name="IntUltAppAuth" ColumnName="IntUltAppAuth" />
                 <ScalarProperty Name="StrUsuarioDesconecta" ColumnName="StrUsuarioDesconecta" />
