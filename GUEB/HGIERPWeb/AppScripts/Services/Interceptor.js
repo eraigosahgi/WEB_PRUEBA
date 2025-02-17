@@ -68,15 +68,22 @@ var myInterceptorToken = function ($q) {
 			imagen_de_carga = true;
 			$('#wait').hide();
 
-			if (!navigator.onLine)
+			if (!navigator.onLine) {
 				rejection.data = mensaje_sin_conexion_internet;
+				return $q.reject(rejection);
+			}
+
+			if (rejection.status === -1) {
+				rejection.data = mensaje_sin_conexion_internet;
+				return $q.reject(rejection);
+			}
 
 			if (rejection.data == undefined || rejection.data == null) {
-				rejection.data = "No fue posible la comunicación con el servidor, por favor intente nuevamente";
+				rejection.data = "No fue posible establecer conexión con el sitio " + sessionStorage.getItem("RutaServicios") + ".<br>Esto puede deberse a un problema con el servidor o con su conexión a Internet.<br>Por favor, intente nuevamente o verifique la conexión.";
 				return $q.reject(rejection);
 			} else {
 				if (rejection.data.ExceptionMessage == "No se encontraron los datos de autenticación en la sesión; ingrese nuevamente.") {
-					sesionexpiro("No se encontraron los datos de autenticación en la sesión; ingrese nuevamente.");
+					sesionexpiro("No se encontraron los datos de autenticación en la sesión; por favor ingrese nuevamente.");
 				}
 				if (rejection.data == "Se ha iniciado sesión desde otra ubicación.") {
 					sesionexpiro("Se ha iniciado sesión desde otra ubicación, por favor ingrese nuevamente.");
@@ -88,13 +95,11 @@ var myInterceptorToken = function ($q) {
 				if (rejection.data == "Otro usuario lo ha desconectado") {
 					sesionexpiro("Otro usuario lo ha desconectado.");
 				}
-
-
-				return $q.reject(rejection);
 			}
+			return $q.reject(rejection);
 		}
-	}
-}
+	};
+};
 
 
 var Interceptor2 = function ($q) {

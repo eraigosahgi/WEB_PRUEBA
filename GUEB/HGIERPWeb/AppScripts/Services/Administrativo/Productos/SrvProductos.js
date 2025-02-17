@@ -38,16 +38,16 @@
 	}
 
 	this.ConsultarExistenciaxlotes = function (codigo_producto, bodega, lote, talla, color) {
-	    return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Productos/ConsultarExistenciaAdmin?codigo_producto=' + codigo_producto + '&bodega=' + bodega + '&lote=' + lote + '&talla=' + talla + '&color=' + color + '&Pxlotes=1').then(function (response) {
-	        return response.data;
-	        imagen_de_carga = true;
-	    }, function (response) {
-	        imagen_de_carga = true;
-	        if (response.data != "Producto no maneja kardex") {
-	            ErrorGeneral(response.data);
-	            return $q.reject(response.data);
-	        }
-	    });
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Productos/ConsultarExistenciaAdmin?codigo_producto=' + codigo_producto + '&bodega=' + bodega + '&lote=' + lote + '&talla=' + talla + '&color=' + color + '&Pxlotes=1').then(function (response) {
+			return response.data;
+			imagen_de_carga = true;
+		}, function (response) {
+			imagen_de_carga = true;
+			if (response.data != "Producto no maneja kardex") {
+				ErrorGeneral(response.data);
+				return $q.reject(response.data);
+			}
+		});
 	}
 	//
 	this.ConsultarCosto = function (codigo_producto, bodega) {
@@ -63,7 +63,7 @@
 
 	//Obtener Saldos
 	this.ObtenerSaldos = function (id_producto) {
-	    return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Productos/ConsultarSaldos?id_producto=' + id_producto + '&valida_permiso=false').then(function (response) {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Productos/ConsultarSaldos?id_producto=' + id_producto + '&valida_permiso=false').then(function (response) {
 			return response.data;
 		}, function (response) {
 			ErrorGeneral(response.data);
@@ -150,7 +150,7 @@
 		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Productos/ValidarCantProductoEcommerce/', data: objeto, method: 'Post' }).then(function (response) {
 			return response.data;
 		}, function (response) {
-			var result = (response.data == null) ? "No fue posible la comunicación con el servidor, por favor intente nuevamente" : response.data;
+			var result = (response.data == null) ? "No fue posible establecer conexión con el sitio " + sessionStorage.getItem("RutaServicios") + ".<br>Esto puede deberse a un problema con el servidor o con su conexión a Internet.<br>Por favor, intente nuevamente o verifique la conexión." : response.data;
 			return $q.reject(result);
 		});
 	};
@@ -159,7 +159,7 @@
 		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Productos/ValidarListaEcommerce/', data: objeto, method: 'Post' }).then(function (response) {
 			return response.data;
 		}, function (response) {
-			var result = (response.data == null) ? "No fue posible la comunicación con el servidor, por favor intente nuevamente" : response.data;
+			var result = (response.data == null) ? "No fue posible establecer conexión con el sitio " + sessionStorage.getItem("RutaServicios") + ".<br>Esto puede deberse a un problema con el servidor o con su conexión a Internet.<br>Por favor, intente nuevamente o verifique la conexión." : response.data;
 			return $q.reject(result);
 		});
 	};

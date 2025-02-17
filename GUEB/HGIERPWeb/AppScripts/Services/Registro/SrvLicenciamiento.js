@@ -35,7 +35,7 @@
 		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Registro/RegistroClienteEcommerce/', data: respuesta_licencia, method: 'Post' }).then(function (response) {
 			return response.data;
 		}, function (response) {
-			var result = (response.data == null) ? "No fue posible la comunicación con el servidor, por favor intente nuevamente" : response.data;
+			var result = (response.data == null) ? "No fue posible establecer conexión con el sitio " + sessionStorage.getItem("RutaServicios") + ".<br>Esto puede deberse a un problema con el servidor o con su conexión a Internet.<br>Por favor, intente nuevamente o verifique la conexión." : response.data;
 			return $q.reject(result);
 		});
 	};
