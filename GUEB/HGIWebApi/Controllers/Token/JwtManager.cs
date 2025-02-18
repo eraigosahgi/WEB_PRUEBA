@@ -115,6 +115,11 @@ namespace WebApi.Jwt
                     if (datos_usuarios.IntEstadoUsuario == 0)
                         throw new ApplicationException("El usuario se encuentra inactivo.");
 
+                    if (usuario_codigo == usuario_clave)
+                    {
+                        throw new ApplicationException("Es necesario cambiar la contraseña.");
+                    }
+
                     if (datos_usuarios.IntUltAppAuth != null)
                     {
                         if (datos_usuarios.IntUltAppAuth != authentication.App_Codigo)

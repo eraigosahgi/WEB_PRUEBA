@@ -524,6 +524,11 @@ namespace HGIWebApi.ApiControllers
 
 				tabla_real.ColorUsuario = d;
 
+                if (tabla_real.StrIdUsuario == tabla_real.StrClave)
+                {
+                    throw new ApplicationException("El usuario y la clave deben ser diferentes.");
+                }
+
 				////Guardamos registro
 				TblUsuarios Usuario = _usuario.Insertar(tabla_real);
 
@@ -591,7 +596,12 @@ namespace HGIWebApi.ApiControllers
 
 				tabla_real.ColorUsuario = d;
 
-				TblUsuarios Usuario = _usuario.ActualizarGeneral(tabla_real);
+                if (tabla_real.StrIdUsuario == tabla_real.StrClave)
+                {
+                    throw new ApplicationException("El usuario y la clave deben ser diferentes.");
+                }
+
+                TblUsuarios Usuario = _usuario.ActualizarGeneral(tabla_real);
 
 				var resultado = new
 				{
