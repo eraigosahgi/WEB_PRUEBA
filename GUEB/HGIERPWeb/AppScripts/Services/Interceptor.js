@@ -73,11 +73,6 @@ var myInterceptorToken = function ($q) {
 				return $q.reject(rejection);
 			}
 
-			if (rejection.status === -1) {
-				rejection.data = mensaje_sin_conexion_internet;
-				return $q.reject(rejection);
-			}
-
 			if (rejection.data == undefined || rejection.data == null) {
 				rejection.data = "No fue posible establecer conexión con el sitio " + sessionStorage.getItem("RutaServicios") + ".<br>Esto puede deberse a un problema con el servidor o con su conexión a Internet.<br>Por favor, intente nuevamente o verifique la conexión.";
 				return $q.reject(rejection);
