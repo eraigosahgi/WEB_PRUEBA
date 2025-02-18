@@ -558,7 +558,7 @@ namespace HGIWebApi.ApiControllers.General.Contable
 		[JwtAuthentication]
 		[HttpGet]
 		[Route("api/PlanContable/ConsultarCuentaEquivalente")]
-		public HttpResponseMessage ConsultarCuentaEquivalente(bool cuenta_movimiento = false, bool valida_permiso = true)
+		public HttpResponseMessage ConsultarCuentaEquivalente(bool cuenta_movimiento = false, bool valida_permiso = false)
 		{
 			try
 			{

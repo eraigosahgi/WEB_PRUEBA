@@ -148,13 +148,13 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
         [JwtAuthentication]
 		[HttpGet]
 		[Route("api/ConceptosPago/ConsultarPorCodigo")]
-		public HttpResponseMessage ConsultarPorCodigo(string codigo)
+		public HttpResponseMessage ConsultarPorCodigo(string codigo, bool valida_permiso = true)
 		{
 			try
 			{
                 ActualizarPermisoAplicacion();
 
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
 				Ctrl_ConceptosPago _concepto = new Ctrl_ConceptosPago(auth);
 

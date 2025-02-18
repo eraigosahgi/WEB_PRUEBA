@@ -14,7 +14,7 @@
 		});
 	}
 
-	//Obtener todo
+	//Obtener por codigo con permiso
 	this.ObtenerPorCodigo = function (codigo) {
 		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/ConceptosPago/ConsultarPorCodigo?codigo=' + codigo).then(function (response) {
 			return response.data;
@@ -24,8 +24,18 @@
 		});
 	}
 
+    //Obtener por codigo sin permiso
+	this.ObtenerPorCodigoSinPermiso = function (codigo) {
+	    return $http.get(sessionStorage.getItem("RutaServicios") + '/api/ConceptosPago/ConsultarPorCodigo?codigo=' + codigo + '&valida_permiso=false').then(function (response) {
+	        return response.data;
+	    }, function (response) {
+	        ErrorGeneral(response.data);
+	        return $q.reject(response.data);
+	    });
+	}
+
 	this.ObtenerPorCodigoNew = function (codigo) {
-	    return $http.get(sessionStorage.getItem("RutaServicios") + '/api/ConceptosPago/ConsultarPorCodigo?codigo=' + codigo).then(function (response) {
+	    return $http.get(sessionStorage.getItem("RutaServicios") + '/api/ConceptosPago/ConsultarPorCodigo?codigo=' + codigo + '&valida_permiso=false').then(function (response) {
 	        return response.data;
 	    }, function (response) {
 	        return $q.reject(response.data);

@@ -2476,8 +2476,7 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 			                    var concepto = $("#txtDocumento_Pago_Concepto_cursor_" + indice).val();
 			                    $("#txtdocumento_detalle_pago_Boton_" + (options.row.rowIndex + 1)).show();
 
-			                    SrvConceptosPago.ObtenerPorCodigo(concepto).then(function (datos_concepto) {
-
+			                    SrvConceptosPago.ObtenerPorCodigoSinPermiso(concepto).then(function (datos_concepto) {
 			                        detalle = options.data;
 
 			                        if (datos_concepto.SaldoCartera == 1) {
@@ -3871,18 +3870,18 @@ app.controller('F4TransaccionesController', function F4TransaccionesController($
 app.controller('F4ConceptosController', function F4ConceptosController($scope, $rootScope, $location, SrvConceptosPago, SrvDocPagos) {
     $rootScope.ConsultarConceptos = function () {
         imagen_de_carga = false;
-        SrvConceptosPago.Obtener().then(function (data) {
+        SrvConceptosPago.ObtenerSinPermiso().then(function (data) {
             imagen_de_carga = true;
-            Datos_F4_Concepto = data.Datos;
+            Datos_F4_Concepto = data;
 
             $("#gridF4Conceptos").dxDataGrid({
-                dataSource: data.Datos,
+                dataSource: data,
                 rowAlternationEnabled: true,
                 showRowLines: true,
                 showColumnLines: true,
                 showBorders: true,
                 focusedRowEnabled: true,
-                keyExpr: "StrIdConceptoPago",
+                keyExpr: "Codigo",
                 filterRow: {
                     visible: true,
                     applyFilter: "auto"
@@ -3913,11 +3912,11 @@ app.controller('F4ConceptosController', function F4ConceptosController($scope, $
                 columns: [
                 {
                     caption: "Código",
-                    dataField: "StrIdConceptoPago"
+                    dataField: "Codigo"
                 },
                 {
                     caption: "Descripción",
-                    dataField: "StrDescripcion"
+                    dataField: "Descripcion"
                 }]
             });
 
@@ -3936,9 +3935,9 @@ app.controller('F4ConceptosController', function F4ConceptosController($scope, $
         var ConceptoExiste = false;
 
         for (i = 0; i < fLen; i++) {
-            if (Datos_F4_Concepto[i].StrIdConceptoPago == Codigo) {
+            if (Datos_F4_Concepto[i].Codigo == Codigo) {
                 $('#txtDocumento_Pago_Concepto_' + index_pago).dxTextBox({ value: Codigo });
-                SrvConceptosPago.ObtenerPorCodigo(Codigo).then(function (data) {
+                SrvConceptosPago.ObtenerPorCodigoSinPermiso(Codigo).then(function (data) {
                     Datos_Cuenta_Mov = { Codigo: data.Cuenta };
                     try {
                         $('#txtDocumento_Pago_Cuenta_' + index_pago).dxTextBox({ value: data.Cuenta });
@@ -4030,18 +4029,18 @@ app.controller('F4CuentasController', function F4CuentasController($scope, $root
 
     $rootScope.ConsultarCuentas = function () {
         imagen_de_carga = false;
-        SrvPlanContable.Obtener().then(function (data) {
+        SrvPlanContable.ObtenerSinPermiso().then(function (data) {
             imagen_de_carga = true;
-            Datos_F4_Cuenta = data.Datos;
+            Datos_F4_Cuenta = data;
 
             $("#gridF4Cuentas").dxDataGrid({
-                dataSource: data.Datos,
+                dataSource: data,
                 rowAlternationEnabled: true,
                 showRowLines: true,
                 showColumnLines: true,
                 showBorders: true,
                 focusedRowEnabled: true,
-                keyExpr: "IdCuenta",
+                keyExpr: "Codigo",
                 filterRow: {
                     visible: true,
                     applyFilter: "auto"
@@ -4072,7 +4071,7 @@ app.controller('F4CuentasController', function F4CuentasController($scope, $root
                 columns: [
                 {
                     caption: "Código",
-                    dataField: "IdCuenta"
+                    dataField: "Codigo"
                 },
                 {
                     caption: "Descripción",
@@ -4094,7 +4093,7 @@ app.controller('F4CuentasController', function F4CuentasController($scope, $root
         var CuentaExiste = false;
 
         for (i = 0; i < fLen; i++) {
-            if (Datos_F4_Cuenta[i].IdCuenta == Codigo) {
+            if (Datos_F4_Cuenta[i].Codigo == Codigo) {
 
                 $('#txtDocumento_Pago_Cuenta_' + index_pago).dxTextBox({ value: Codigo });
                 try {
@@ -4156,7 +4155,7 @@ app.controller('F4CuentasEQController', function F4CuentasEQController($scope, $
                 showColumnLines: true,
                 showBorders: true,
                 focusedRowEnabled: true,
-                keyExpr: "IdCuenta",
+                keyExpr: "Codigo",
                 filterRow: {
                     visible: true,
                     applyFilter: "auto"
@@ -4215,7 +4214,7 @@ app.controller('F4CuentasEQController', function F4CuentasEQController($scope, $
                 columns: [
                 {
                     caption: "Código",
-                    dataField: "IdCuenta"
+                    dataField: "Codigo"
                 },
                 {
                     caption: "Descripción",
@@ -4237,7 +4236,7 @@ app.controller('F4CuentasEQController', function F4CuentasEQController($scope, $
         var CuentaEQExiste = false;
 
         for (i = 0; i < fLen; i++) {
-            if (Datos_F4_CuentaEQ[i].IdCuenta == Codigo) {
+            if (Datos_F4_CuentaEQ[i].Codigo == Codigo) {
                 $('#txtDocumento_Pago_CuentaEQ_' + index_pago).dxTextBox({ value: Codigo });
 
                 if (cambia_foco) {
@@ -4925,7 +4924,7 @@ function AbrirModalPagosConceptos(control, tipo) {
             showColumnLines: true,
             showBorders: true,
             focusedRowEnabled: true,
-            keyExpr: "StrIdConceptoPago",
+            keyExpr: "Codigo",
             filterRow: {
                 visible: true,
                 applyFilter: "auto"
@@ -4939,11 +4938,11 @@ function AbrirModalPagosConceptos(control, tipo) {
             columns: [
             {
                 caption: "Código",
-                dataField: "StrIdConceptoPago"
+                dataField: "Codigo"
             },
             {
                 caption: "Descripción",
-                dataField: "StrDescripcion"
+                dataField: "Descripcion"
             }]
         });
 
@@ -5004,7 +5003,7 @@ function AbrirModalPagosCuentas(control, tipo) {
             showColumnLines: true,
             showBorders: true,
             focusedRowEnabled: true,
-            keyExpr: "IdCuenta",
+            keyExpr: "Codigo",
             filterRow: {
                 visible: true,
                 applyFilter: "auto"
@@ -5018,7 +5017,7 @@ function AbrirModalPagosCuentas(control, tipo) {
             columns: [
             {
                 caption: "Código",
-                dataField: "IdCuenta"
+                dataField: "Codigo"
             },
             {
                 caption: "Descripción",
@@ -5083,7 +5082,7 @@ function AbrirModalPagosCuentasEQ(control, tipo) {
             showColumnLines: true,
             showBorders: true,
             focusedRowEnabled: true,
-            keyExpr: "IdCuenta",
+            keyExpr: "Codigo",
             filterRow: {
                 visible: true,
                 applyFilter: "auto"
@@ -5097,7 +5096,7 @@ function AbrirModalPagosCuentasEQ(control, tipo) {
             columns: [
             {
                 caption: "Código",
-                dataField: "IdCuenta"
+                dataField: "Codigo"
             },
             {
                 caption: "Descripción",
