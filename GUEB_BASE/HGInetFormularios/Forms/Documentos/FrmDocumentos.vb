@@ -2631,13 +2631,14 @@ Public Class FrmDocumentos
 				StrSql += ",TblSaldoPedidos.StrColor As Color" & vbCrLf
 				StrSql += ",TblDetalleDocumentos.StrUbicacion as Ubicacion" & vbCrLf
 				StrSql += ",TblSaldoPedidos.IntValor As Valor" & vbCrLf
-				'StrSql += ",Sum(TblSaldoPedidos.IntSaldoFinal) As Saldo" & vbCrLf
+                'StrSql += ",Sum(TblSaldoPedidos.IntSaldoFinal) As Saldo" & vbCrLf
 
-				' Se agrega para que cuando se descargue pedidos desde Happgi o WMS Happgi, la cantidad que se inserte sea la de IntCantidadDoc del detalle
-				If IsNothing(obj_variables_globales) Then 'If Cl_VariablesGlobales.IdAplicativo <> 23 Or Cl_VariablesGlobales.IdAplicativo <> 28 Then
-					StrSql += ",(TblSaldoPedidos.IntSaldoFinal) As Saldo" & vbCrLf
-				Else
-					StrSql += ",TblDetalleDocumentos.IntCantidadDoc As Saldo" & vbCrLf
+                ' Se agrega para que cuando se descargue pedidos desde Happgi o WMS Happgi, la cantidad que se inserte sea la de IntCantidadDoc del detalle
+                'If IsNothing(obj_variables_globales) Then 'If Cl_VariablesGlobales.IdAplicativo <> 23 Or Cl_VariablesGlobales.IdAplicativo <> 28 Then
+                If IdAplicativo <> 28 Then
+                    StrSql += ",(TblSaldoPedidos.IntSaldoFinal) As Saldo" & vbCrLf
+                Else
+                    StrSql += ",TblDetalleDocumentos.IntCantidadDoc As Saldo" & vbCrLf
 				End If
 
 				StrSql += ",TblDetalleDocumentos.IntPorDescuento As PorDescuento" & vbCrLf
