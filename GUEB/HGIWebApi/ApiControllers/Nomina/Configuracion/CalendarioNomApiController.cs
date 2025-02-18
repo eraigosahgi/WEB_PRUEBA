@@ -1,4 +1,5 @@
 ﻿using DevExtreme.AspNet.Mvc;
+using HGICtrlGeneral.Administracion;
 using HGICtrlNomina.Configuracion;
 using HGICtrlNomina.Maestros;
 using HGICtrlUtilidades;
@@ -358,8 +359,48 @@ namespace HGIWebApi.ApiControllers.Nomina.Configuracion
 				//Guardamos registro
 				TblCalendarioNom datos = _objeto.Insertar(TblCalendarioNom);
 
-				//Generamos respuesta de la petición
-				var resultado = new
+                TblCalendarioEstado datos_estado = new TblCalendarioEstado();
+                datos_estado.IntEmpresa = auth.App_Parametros.UsuarioCodigoEmpresa;
+                datos_estado.IntAno = TblCalendarioNom.IntAno;
+                datos_estado.IntPeriodo = TblCalendarioNom.IntPeriodo;
+                datos_estado.IntAplicativo = Convert.ToInt16(auth.App_Codigo);
+                datos_estado.IntCerrado = 0;
+
+                Ctrl_CalendarioEstado _parametros = new Ctrl_CalendarioEstado(auth);
+
+                _parametros.CerrarCalendario(datos_estado);
+
+                short aplicativo_local = 1;
+
+                switch (datos_estado.IntAplicativo)
+                {
+                    case 23:
+                        aplicativo_local = 1;
+                        break;
+                    case 24:
+                        aplicativo_local = 2;
+                        break;
+                    case 25:
+                        aplicativo_local = 3;
+                        break;
+                    case 26:
+                        aplicativo_local = 4;
+                        break;
+                    default:
+                        break;
+                }
+
+                TblCalendarioEstado datos_local = new TblCalendarioEstado();
+                datos_local.IntEmpresa = auth.App_Parametros.UsuarioCodigoEmpresa;
+                datos_local.IntAno = TblCalendarioNom.IntAno;
+                datos_local.IntPeriodo = TblCalendarioNom.IntPeriodo;
+                datos_local.IntAplicativo = aplicativo_local;
+                datos_local.IntCerrado = 0;
+
+                _parametros.CerrarCalendario(datos_local);
+
+                //Generamos respuesta de la petición
+                var resultado = new
 				{
 					auth.App_Opcion_Usuario.Ingresar,
 					auth.App_Opcion_Usuario.Editar,

@@ -77,24 +77,9 @@ app.controller('CambioPeriodoController', function CambioPeriodoController($scop
         var cod_app = sessionStorage.getItem("AplicacionCodigo");
         var url = (sessionStorage.getItem("AplicacionCodigo") == "25") ? '/api/CalendarioNom/ObtenerPeriodos?anyo=' + Codigo + '&valida_permiso=false' : '/api/CalendarioAdmin/ObtenerPeriodos?anyo=' + Codigo + '&valida_permiso=false';
         CargarListaLookup(url, "TxtCambioPeriodo_Periodo", "Periodo", "IntPeriodo", "IntPeriodo", 2310524001);
+        $("#TxtCambioPeriodo_Periodo").dxLookup({ value: null });
     };
 
-    function LlenarFiltroPeriodo(data, Codigo) {
-        /*$('#txt_lista_Periodo').dxSelectBox({
-			dataSource: data
-		});*/
-        if (data != '') {
-            Actualiza_Maestro_Periodo(data);
-            //Actualiza el periodo en el MasterPage
-            //Actualizar_Periodo_Master_Page(data);
-
-            if (datos_usuario[0].IntAnoAd == Codigo) {
-                Set_Periodo(datos_usuario[0].IntPeriodoAd);
-            } else {
-                Set_Periodo(data[0].Codigo);
-            }
-        }
-    }
 
     // Año
     var url = (sessionStorage.getItem("AplicacionCodigo") == "25") ? '/api/CalendarioNom/ObtenerLista?valida_permiso=false' : '/api/CalendarioAdmin/ObtenerLista?valida_permiso=false';
@@ -321,6 +306,42 @@ app.controller('CambioPeriodoController', function CambioPeriodoController($scop
         type: "default",
         validationGroup: GrupoValidarCambioPeriodo,
         onClick: function (e) {
+
+            $("#TxtCambioPeriodo_Anyo").dxLookup({}).dxValidator({
+                validationGroup: GrupoValidarCambioPeriodo,
+                validationRules: [{
+                    type: "required",
+                    message: "Debe seleccionar el Año"
+                }]
+            });
+
+            // Periodo
+            $("#TxtCambioPeriodo_Periodo").dxLookup({}).dxValidator({
+                validationGroup: GrupoValidarCambioPeriodo,
+                validationRules: [{
+                    type: "required",
+                    message: "Debe seleccionar el Periodo"
+                }]
+            });
+
+            // Empresa
+            $("#TxtCambioPeriodo_Empresa").dxLookup({}).dxValidator({
+                validationGroup: GrupoValidarCambioPeriodo,
+                validationRules: [{
+                    type: "required",
+                    message: "Debe seleccionar la Empresa"
+                }]
+            });
+
+            // Modo
+            $("#TxtCambioPeriodo_ModoCon").dxLookup({}).dxValidator({
+                validationGroup: GrupoValidarCambioPeriodo,
+                validationRules: [{
+                    type: "required",
+                    message: "Debe seleccionar el Modo"
+                }]
+            });
+
             var result = e.validationGroup.validate();
             if (result.isValid) {
                 GuardarPeriodo();
