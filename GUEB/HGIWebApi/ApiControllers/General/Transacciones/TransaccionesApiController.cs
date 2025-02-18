@@ -723,7 +723,7 @@ namespace HGIWebApi.ApiControllers
         [JwtAuthentication]
         [HttpGet]
         [Route("api/Transacciones/ConsultarPagosNew")]
-        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = true)
+        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false)
         {
             try
             {
@@ -750,7 +750,7 @@ namespace HGIWebApi.ApiControllers
         [JwtAuthentication]
         [HttpGet]
         [Route("api/Transacciones/ConsultarPagosNew")]
-        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, bool valida_permiso = true)
+        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, bool valida_permiso = false)
         {
             try
             {
