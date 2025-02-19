@@ -705,7 +705,12 @@ namespace HGICtrlGeneral.Usuarios
 				if (datos_usuario == null)
 					throw new ApplicationException("El usuario no ha sido encontrado.");
 
-				bool token_vigente = ValidarIdCambioClave(id_seguridad);
+                if (datos_usuario.StrIdUsuario == usuario_clave)
+                {
+                    throw new ApplicationException("El usuario y la clave deben ser diferentes.");
+                }
+
+                bool token_vigente = ValidarIdCambioClave(id_seguridad);
 
 				datos_usuario.StrClave = Cl_Seguridad.Encripta(usuario_clave);
 				datos_usuario.IdSeguridad = Guid.NewGuid();

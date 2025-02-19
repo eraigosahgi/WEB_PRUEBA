@@ -196,7 +196,7 @@ app_registro.controller("ControllerAutenticacion", function ($scope, $http, $loc
                                 }
                             } catch (e) {
                                 $('#wait').hide();
-                                if (e.Error = "Es necesario cambiar la contraseña.") {
+                                if (e.message == "Es necesario cambiar la contraseña.") {
                                     LoadSwalConfirm3('warning', 'Notificación', 'Para garantizar la seguridad de tu cuenta, es necesario realizar el cambio de contraseña.', 'btn btn-warning', 'Aceptar', CambioClave, empresa_identificacion, usuario_codigo);
                                 } else {
                                     swal.fire({
