@@ -633,6 +633,28 @@ namespace HGICtrlAdministrativo.Movimientos
 
         #region Adquiriente
 
+
+        public string ConsultarRutaAdquriente(string documento, string tercero)
+        {
+            try
+            {
+                string ruta_pdf = "";
+                string ruta_xml = context.TblDocumentosAdquiriente.Where(x => x.IntDocAdquiriente == documento && x.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa && x.StrTercero == tercero).Select(x => x.StrRutaXML).FirstOrDefault();
+
+                if (!string.IsNullOrEmpty(ruta_xml))
+                {
+                    ruta_pdf = ruta_xml.Replace(".xml", ".pdf");
+
+                }
+
+                return ruta_pdf;
+            }
+            catch (Exception exception)
+            {
+                throw new ApplicationException(exception.Message, exception.InnerException);
+            }
+        }
+
         public DataTable Adquiriente(int tipo_documento, DateTime fecha_inicio, DateTime fecha_fin, int estado, string url_fe)
         {
             try

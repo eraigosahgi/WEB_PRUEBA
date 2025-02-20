@@ -116,7 +116,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
                 HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
 
-                Ctrl_GestionDocumentos _doc_gestion = new Ctrl_GestionDocumentos(auth);
+                Ctrl_DocumentosElectronicos _doc_elec = new Ctrl_DocumentosElectronicos(auth);
 
                 List<TblDocumentos> documentos = _documento.ConsultarGeneral(codigo_transaccion, fecha_inicial, fecha_final, numero_documento, tercero);
 
@@ -172,7 +172,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                             StrUrlAuditoria = (d.TblFacturaE != null) ? d.TblFacturaE.StrUrlAuditoria : string.Empty,
                             IdSeguridad = (d.TblFacturaE != null) ? d.TblFacturaE.IdSeguridad.ToString() : string.Empty,
                         },
-                        url_compraelec = (d.TblTransacciones.IntTipoDocumentoElectronico == 6) ? _doc_gestion.ConsultarRutaArchivo(d.IntTransaccion, d.IntDocumento) : string.Empty
+                        url_compraelec = (d.TblTransacciones.IntTipoDocumentoElectronico == 6) ? _doc_elec.ConsultarRutaAdquriente(d.IntDocRef, d.StrTercero) : string.Empty
 
                     })
                 };
