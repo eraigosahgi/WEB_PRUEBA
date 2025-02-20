@@ -534,8 +534,12 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 
 				        ///***********************************************************************
 				        if (options.data.tipo_documento > 0) {
-				            //var linkPDF = (options.data.facturae.StrRutaPDF != null && options.data.facturae.StrRutaPDF != "") ? '<a style="margin-top:-15px; margin-left:10px; display: inline-block;"   href="' + options.data.facturae.StrRutaPDF + '" target="_blank"; class="icon-file-pdf" title="ver PDF"></a>' : ""
-				            var linkPDF = (options.data.facturae.StrRutaPDF != null && options.data.facturae.StrRutaPDF != "" && options.data.facturae.IntEstado == 300) ? '<a style="margin-left:10px; display: inline-block; cursor:pointer;" title="Imprimir" class="icon-file-pdf" title="ver PDF"></a>' : "";
+				            if (options.data.tipo_documento == 6) {
+				                var linkPDF = (options.data.url_compraelec != null && options.data.url_compraelec != "") ? '<a style="margin-left:10px; display: inline-block; cursor:pointer;" title="Imprimir" class="icon-file-pdf" title="ver PDF"></a>' : "";
+				            } else {
+				                //var linkPDF = (options.data.facturae.StrRutaPDF != null && options.data.facturae.StrRutaPDF != "") ? '<a style="margin-top:-15px; margin-left:10px; display: inline-block;"   href="' + options.data.facturae.StrRutaPDF + '" target="_blank"; class="icon-file-pdf" title="ver PDF"></a>' : ""
+				                var linkPDF = (options.data.facturae.StrRutaPDF != null && options.data.facturae.StrRutaPDF != "" && options.data.facturae.IntEstado == 300) ? '<a style="margin-left:10px; display: inline-block; cursor:pointer;" title="Imprimir" class="icon-file-pdf" title="ver PDF"></a>' : "";
+				            }
 				        } else {
 				            var linkPDF = '<a style="margin-left:10px; display: inline-block; cursor:pointer;" title="Imprimir" class="icon-file-pdf" title="ver PDF"></a>';
 				        }
@@ -587,40 +591,48 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 								    onClick: function () {
 
 								        if (options.data.tipo_documento > 0) {
-								            if (options.data.facturae.StrRutaPDF != null && options.data.facturae.StrRutaPDF) {
-								                //window.open(options.data.facturae.StrRutaPDF);
-
-								                $.ajax({
-								                    url: sessionStorage.getItem("RutaServicios") + '/api/DocumentosElectronicos/ObtenerURLArchivo',
-								                    type: 'POST',
-								                    data: {
-								                        id_transaccion: options.data.StrTransaccion,
-								                        doc_idSeguridad: options.data.facturae.IdSeguridad,
-								                        url_archivo: options.data.facturae.StrRutaPDF,
-								                        tipo: 0
-								                    },
-								                    headers:
-													{
-													    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-													},
-								                    success: function (datos) {
-								                        //Abrimos url del archivo
-								                        window.open(datos);
-								                    }
-								                });
-
-								            } else {
-
-								                if (options.data.IdSeguridad == null) {
-								                    LoadSwalBasic('error', 'Proceso', "Documento sin Id de Seguridad", 'btn btn-danger', 'Aceptar');
+								            if (options.data.tipo_documento == 6) {
+								                if (options.data.url_compraelec != null && options.data.url_compraelec != "" && options.data.url_compraelec) {
+								                    window.open(options.data.url_compraelec);
 								                } else {
-								                    SrvDocumentosElectronicos.ObtenerDocumento(options.data.IdSeguridad, options.data.StrTransaccion).then(function (data) {
-								                        if (data.Ruta_Plataforma != "No se encontró una configuración para el ambiente y la versión solicitados.") {
-								                            window.open(data.Ruta_Plataforma + "/Views/ReportDesigner/ReportViewer.aspx?Documento=" + data.Documento + "&Configuracion=" + data.Configuracion);
-								                        } else {
-								                            LoadSwalBasic('error', 'Proceso', "Debe configurar un ambiente en la transacción", 'btn btn-danger', 'Aceptar');
+								                    LoadSwalBasic('error', 'Proceso', "No se encuentra PDF almacenado para este documento", 'btn btn-danger', 'Aceptar');
+								                }
+								            } else {
+								                if (options.data.facturae.StrRutaPDF != null && options.data.facturae.StrRutaPDF) {
+								                    //window.open(options.data.facturae.StrRutaPDF);
+
+								                    $.ajax({
+								                        url: sessionStorage.getItem("RutaServicios") + '/api/DocumentosElectronicos/ObtenerURLArchivo',
+								                        type: 'POST',
+								                        data: {
+								                            id_transaccion: options.data.StrTransaccion,
+								                            doc_idSeguridad: options.data.facturae.IdSeguridad,
+								                            url_archivo: options.data.facturae.StrRutaPDF,
+								                            tipo: 0
+								                        },
+								                        headers:
+                                                        {
+                                                            'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                                        },
+								                        success: function (datos) {
+								                            //Abrimos url del archivo
+								                            window.open(datos);
 								                        }
 								                    });
+
+								                } else {
+
+								                    if (options.data.IdSeguridad == null) {
+								                        LoadSwalBasic('error', 'Proceso', "Documento sin Id de Seguridad", 'btn btn-danger', 'Aceptar');
+								                    } else {
+								                        SrvDocumentosElectronicos.ObtenerDocumento(options.data.IdSeguridad, options.data.StrTransaccion).then(function (data) {
+								                            if (data.Ruta_Plataforma != "No se encontró una configuración para el ambiente y la versión solicitados.") {
+								                                window.open(data.Ruta_Plataforma + "/Views/ReportDesigner/ReportViewer.aspx?Documento=" + data.Documento + "&Configuracion=" + data.Configuracion);
+								                            } else {
+								                                LoadSwalBasic('error', 'Proceso', "Debe configurar un ambiente en la transacción", 'btn btn-danger', 'Aceptar');
+								                            }
+								                        });
+								                    }
 								                }
 								            }
 								        }

@@ -152,6 +152,21 @@ namespace HGICtrlAdministrativo
             return datos;
         }
 
+        /// <summary>
+        /// Obtiene ruta archivo
+        /// </summary>
+        /// <returns>datos</returns>
+        public string ConsultarRutaArchivo(string transaccion, int documento)
+        {
+            var datos = (from item in context.TblGestionDocumentos
+                         where item.IntTransaccion == transaccion
+                         && item.IntDocumento == documento
+                         && item.IntEmpresa ==  autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                         select item.StrArchivo).FirstOrDefault();
+
+            return datos;
+        }
+
 
         /// <summary>
         /// Consulta Generica por devexpress de filtros y paginacion

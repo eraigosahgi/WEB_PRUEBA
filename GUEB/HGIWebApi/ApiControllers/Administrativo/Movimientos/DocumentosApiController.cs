@@ -1,6 +1,7 @@
 ﻿using DevExpress.DataAccess.ConnectionParameters;
 using DevExtreme.AspNet.Mvc;
 using FworkHgi;
+using HGICtrlAdministrativo;
 using HGICtrlAdministrativo.Informes;
 using HGICtrlAdministrativo.Movimientos;
 using HGICtrlAdministrativo.Productos;
@@ -115,6 +116,8 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
                 HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
 
+                Ctrl_GestionDocumentos _doc_gestion = new Ctrl_GestionDocumentos(auth);
+
                 List<TblDocumentos> documentos = _documento.ConsultarGeneral(codigo_transaccion, fecha_inicial, fecha_final, numero_documento, tercero);
 
                 object resultado;
@@ -168,14 +171,11 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                             StrMotivoRechazo = (d.TblFacturaE != null) ? d.TblFacturaE.StrMotivoRechazo : string.Empty,
                             StrUrlAuditoria = (d.TblFacturaE != null) ? d.TblFacturaE.StrUrlAuditoria : string.Empty,
                             IdSeguridad = (d.TblFacturaE != null) ? d.TblFacturaE.IdSeguridad.ToString() : string.Empty,
-                        }
+                        },
+                        url_compraelec = (d.TblTransacciones.IntTipoDocumentoElectronico == 6) ? _doc_gestion.ConsultarRutaArchivo(d.IntTransaccion, d.IntDocumento) : string.Empty
 
                     })
                 };
-
-
-
-
 
                 //Respuesta exitosa
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);

@@ -474,7 +474,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
 				try
 				{
-					if (obj.url_archivo.Contains("mifacturaenlinea"))
+					if (obj.url_archivo.Contains("mifacturaenlinea") || obj.url_archivo.Contains("files.hgidocs"))
 					{
 						throw new ApplicationException("Ir a actualizar HGIDocs");
 					}
