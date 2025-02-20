@@ -10,6 +10,8 @@ using DevExtreme.AspNet.Mvc;
 using DevExtreme.AspNet.Data.ResponseModel;
 using DevExtreme.AspNet.Data;
 using System.Data.SqlClient;
+using HGICtrlUtilidades.ManejoDatos;
+using HGICtrlUtilidades.Funciones;
 
 namespace HGICtrlAdministrativo.Productos
 {
@@ -208,6 +210,30 @@ namespace HGICtrlAdministrativo.Productos
             }
 
             return objeto_retorno;
+        }
+
+        /// <summary>
+        /// Eliminar todos los lotes de un producto
+        /// </summary>
+        /// <param name="IdSeguridad"></param>
+        /// <returns></returns>
+        public void EliminarAllProducto(string codigo_producto)
+        {
+            string Strsql = "";
+            try
+            {
+                string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
+
+                Strsql = "DELETE FROM  TblLotes " + Environment.NewLine;
+                Strsql += "WHERE StrProducto = '" + codigo_producto +"'" + Environment.NewLine;
+
+                Cl_Funciones.EjecutaInstruccion(Strsql, 1, conexion_sql);
+
+            }
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
         }
         #endregion
 

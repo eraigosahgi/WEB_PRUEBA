@@ -193,6 +193,10 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 
                 producto = _producto.Eliminar(producto);
 
+                Ctrl_ProductosLote _producto_lote = new Ctrl_ProductosLote(auth);
+
+                _producto_lote.EliminarAllProducto(codigo_producto);
+
                 var resultado = new
                 {
                     auth.App_Opcion_Usuario.Ingresar,
