@@ -557,14 +557,6 @@ namespace HGIWebApi.ApiControllers.General.Formatos
 			}
 			catch (Exception e)
 			{
-                if (e.InnerException != null)
-                {
-                    if (e.InnerException.InnerException.Message.Contains("Violation of PRIMARY KEY"))
-                    {
-                        return Request.CreateResponse(HttpStatusCode.InternalServerError, "Ya existe un registro con código '" + TblFormatosNet.IntIdFormato + "'.");
-                    }
-                }
-
                 //Aqui debemos colocar el objeto con el que se va a responder
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
