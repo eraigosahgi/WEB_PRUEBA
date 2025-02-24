@@ -99,7 +99,7 @@ app.controller("indexController", function ($http, $scope, $routeParams, $compil
 		} catch (e) { }
 
 		document.getElementById('divImgLoading').src = '../../assets/img/LoadingERP.gif';
-        document.getElementById('divImgLoading2').src = '../../assets/img/LoadingERP.gif';
+		document.getElementById('divImgLoading2').src = '../../assets/img/LoadingERP.gif';
 
 		document.getElementById('ImgLogoApp').src = '../../../assets/img/LogoAplicacionBlanco.png';
 
@@ -664,13 +664,13 @@ app.controller("indexController", function ($http, $scope, $routeParams, $compil
 			case "TerParametro2":
 				PageInfo = { templateUrl: "../Pages/General/Terceros/TerParametro2Consulta.html", tituloPagina: "Maestro de Parametro 2", rutaPagina: "Parametro 2" };
 				break;
-		    case "TerParametro3":
-		        PageInfo = { templateUrl: "../Pages/General/Terceros/TerParametro3Consulta.html", tituloPagina: "Maestro de Parametro 3", rutaPagina: "Parametro 3" };
-		        break;
-            case "TerParametro4":
+			case "TerParametro3":
+				PageInfo = { templateUrl: "../Pages/General/Terceros/TerParametro3Consulta.html", tituloPagina: "Maestro de Parametro 3", rutaPagina: "Parametro 3" };
+				break;
+			case "TerParametro4":
 				PageInfo = { templateUrl: "../Pages/General/Terceros/TerParametro4Consulta.html", tituloPagina: "Maestro de Parametro 4", rutaPagina: "Parametro 4" };
 				break;
-            case "TerParametro5":
+			case "TerParametro5":
 				PageInfo = { templateUrl: "../Pages/General/Terceros/TerParametro5Consulta.html", tituloPagina: "Maestro de Parametro 5", rutaPagina: "Parametro 5" };
 				break;
 			case "Parentesco":
@@ -715,12 +715,12 @@ app.controller("indexController", function ($http, $scope, $routeParams, $compil
 			case "ActualizaMovimiento":
 				PageInfo = { templateUrl: "../Pages/Contable/Procesos/ActualizaMovimiento.html", tituloPagina: "Actualiza Movimiento", rutaPagina: "ActualizaMovimiento" }; //REVISAR REDIRECCIÓN
 				break;
-		    case "ExtractosBancarios":
+			case "ExtractosBancarios":
 				PageInfo = { templateUrl: "../Pages/Contable/Utilitarios/ExtractoGestion.html", tituloPagina: "Extractos Bancarios", rutaPagina: "ExtractosBancarios" };
 				break;
-		    case "ConciliacionBancaria":
-		        PageInfo = { templateUrl: "../Pages/Contable/Utilitarios/ConciliacionBancaria.html", tituloPagina: "Conciliacion Bancaria", rutaPagina: "ConciliacionBancaria" };
-		        break;
+			case "ConciliacionBancaria":
+				PageInfo = { templateUrl: "../Pages/Contable/Utilitarios/ConciliacionBancaria.html", tituloPagina: "Conciliacion Bancaria", rutaPagina: "ConciliacionBancaria" };
+				break;
 
 
 				/*INFORMES CONTABLES*/
@@ -848,12 +848,12 @@ app.controller("indexController", function ($http, $scope, $routeParams, $compil
 			case "ADRProduccion":
 				$routeParams.reporte = 2350016;
 				PageInfo = { templateUrl: "../Pages/General/Reportes/Reportes.html", tituloPagina: "Reportes", rutaPagina: "Reportes" };
-				break;			
+				break;
 			case "ADRCostos":
 				$routeParams.reporte = 2350022;
 				PageInfo = { templateUrl: "../Pages/General/Reportes/Reportes.html", tituloPagina: "Reportes", rutaPagina: "Reportes" };
 				//PageInfo = { templateUrl: "../Pages/General/Reportes/Administrativo/ADRCostos.html", tituloPagina: "Reportes Costos Administrativo", rutaPagina: "Reportes Costos Administrativo" };
-				break;			
+				break;
 			case "ADRSeguridad":
 				$routeParams.reporte = 2350051;
 				PageInfo = { templateUrl: "../Pages/General/Reportes/Reportes.html", tituloPagina: "Reportes", rutaPagina: "Reportes" };
@@ -1014,9 +1014,9 @@ app.controller("indexController", function ($http, $scope, $routeParams, $compil
 				break;
 
 
-		    case "IA":		        
-		        PageInfo = { templateUrl: "../Pages/IA/IA.html", tituloPagina: "Inteligencia Artificial", rutaPagina: "IA" };
-		        break;
+			case "IA":
+				PageInfo = { templateUrl: "../Pages/IA/IA.html", tituloPagina: "Inteligencia Artificial", rutaPagina: "IA" };
+				break;
 
 
 				//DocAyuda
@@ -1143,9 +1143,9 @@ app.controller("indexController", function ($http, $scope, $routeParams, $compil
 			case "Oportunidades":
 				PageInfo = { templateUrl: "../Pages/Crm/Gestion_Comercial/OportunidadesConsulta.html", tituloPagina: "Oportunidades", rutaPagina: "Oportunidades" };
 				break;
-		    case "GestionTerceros":
-		        PageInfo = { templateUrl: "../Pages/Crm/Gestion_Comercial/GestionTerceros.html", tituloPagina: "Gestión Terceros", rutaPagina: "GestionTerceros" };
-		        break;
+			case "GestionTerceros":
+				PageInfo = { templateUrl: "../Pages/Crm/Gestion_Comercial/GestionTerceros.html", tituloPagina: "Gestión Terceros", rutaPagina: "GestionTerceros" };
+				break;
 				// Gestion Documental
 			case "ClasesGestionDoc":
 				PageInfo = { templateUrl: "../Pages/Crm/Gestion_Documental/ClasesDocConsulta.html", tituloPagina: "Clases", rutaPagina: "ClasesGestionDoc" };
@@ -1670,10 +1670,14 @@ app.controller("indexController", function ($http, $scope, $routeParams, $compil
 	}
 
 	$scope.CerrarSession = function () {
-		SrvUsuarios.CerrarSession().then(function (Datos) {
-			sessionStorage.clear();
+		try {
+			SrvUsuarios.CerrarSession().then(function (Datos) {
+				sessionStorage.clear();
+				window.location.assign("../../Views/Pages/Login/Autenticacion.html");
+			});
+		} catch (e) {
 			window.location.assign("../../Views/Pages/Login/Autenticacion.html");
-		});
+		}
 	}
 
 	var datos_usuario = JSON.parse(sessionStorage.getItem("DatosUsuario"));

@@ -73,8 +73,14 @@ var myInterceptorToken = function ($q) {
 				return $q.reject(rejection);
 			}
 
-			if (rejection.data == undefined || rejection.data == null) {
-				rejection.data = "No fue posible establecer conexión con el sitio " + sessionStorage.getItem("RutaServicios") + ".<br>Esto puede deberse a un problema con el servidor o con su conexión a Internet.<br>Por favor, intente nuevamente o verifique la conexión.";
+			if (rejection.data == undefined || rejection.data == null || rejection.data == "") {
+				var mensaje_desconexion = "No fue posible establecer conexión con el sitio " + sessionStorage.getItem("RutaServicios") + ".<br>Esto puede deberse a un problema con el servidor o con su conexión a Internet.<br>Por favor, intente nuevamente o verifique la conexión.";
+
+				if (rejection.data == "")
+					sesionexpiro(mensaje_desconexion);
+				else
+					rejection.data = mensaje_desconexion;
+
 				return $q.reject(rejection);
 			} else {
 				if (rejection.data.ExceptionMessage == "No se encontraron los datos de autenticación en la sesión; ingrese nuevamente.") {

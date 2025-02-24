@@ -662,7 +662,7 @@ function LoadNoty(tipo_alerta, mensaje_alerta) {
 
 function sesionexpiro(mensaje) {
 
-	if (mensaje == "Invalid token" || (mensaje == undefined || mensaje == null))
+	if (mensaje == "Invalid token" || (mensaje == undefined || mensaje == null || mensaje == ""))
 		mensaje = "Lo sentimos, la sesión ha expirado.";
 
 	LoadSwalRedirect('warning', 'Alerta', mensaje, 'btn btn-warning', 'Aceptar', '../../Views/Pages/Login/Autenticacion.html');
