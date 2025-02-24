@@ -589,16 +589,16 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 								$(linkPDF).dxButton({
 								    elementAttr: { title: "Vista Previa" },
 								    onClick: function () {
-
 								        if (options.data.tipo_documento > 0) {
 								            if (options.data.tipo_documento == 6) {
 								                $.ajax({
 								                    url: sessionStorage.getItem("RutaServicios") + '/api/DocumentosElectronicos/ObtenerRutaAdquriente',
 								                    type: 'POST',
 								                    data: {
+								                        IntDocumento: options.data.IntDocumento,
 								                        IntDocRef: options.data.IntDocRef,
 								                        StrTercero: options.data.StrTercero,
-								                        IntTransaccion: options.data.IntTransaccion
+								                        IntTransaccion: options.data.StrTransaccion
 								                    },
 								                    headers:
                                                     {
@@ -5448,6 +5448,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                                 url: sessionStorage.getItem("RutaServicios") + '/api/DocumentosElectronicos/ObtenerRutaAdquriente',
                                 type: 'POST',
                                 data: {
+                                    IntDocumento: txt_hgi_Documento,
                                     IntDocRef: txt_hgi_DocRef,
                                     StrTercero: txt_hgi_Documento_Tercero,
                                     IntTransaccion: txt_hgi_Documento_Transaccion

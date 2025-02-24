@@ -545,6 +545,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
         public class objurl_archivocompra
         {
+            public int IntDocumento { get; set; }
             public string IntDocRef { get; set; }
             public string StrTercero { get; set; }
             public string IntTransaccion { get; set; }
@@ -564,7 +565,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcionAdquiriente, false, Crud.Consultar, User);
 
                 Ctrl_DocumentosElectronicos _doc_elec = new Ctrl_DocumentosElectronicos(auth);
-                string ruta_archivo =  _doc_elec.ConsultarRutaAdquriente(obj.IntDocRef, obj.StrTercero, obj.IntTransaccion);
+                string ruta_archivo =  _doc_elec.ConsultarRutaAdquriente(obj.IntDocumento, obj.IntDocRef, obj.StrTercero, obj.IntTransaccion);
 
                 return Request.CreateResponse(HttpStatusCode.OK, ruta_archivo);
             }

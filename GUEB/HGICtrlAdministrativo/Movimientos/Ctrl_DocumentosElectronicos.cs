@@ -547,7 +547,7 @@ namespace HGICtrlAdministrativo.Movimientos
         }
 
 
-        public void ConsultarEstadoFE(List<Guid> list_id_documento, string idtransaccion, bool compra_electronica = false, Guid id_compra_guid = new Guid())
+        public void ConsultarEstadoFE(List<Guid> list_id_documento, string idtransaccion, bool compra_electronica = false, Guid id_compra_guid = new Guid(), string nit_tercero = "")
         {
             //List<TblFacturaE> objeto_respuesta = null;
 
@@ -601,18 +601,18 @@ namespace HGICtrlAdministrativo.Movimientos
             //Convierto el listado de guid a un string separado por comas
             string list_doc_peticion = Cl_Coleccion.ConvertirListGuidToString(list_id_documento, ",");
 
-
-
-            respuesta_Fe = HGInetFeAPI.Ctl_Documentos.ObtenerPorCodigoRegistro(url_plataforma, empresa.StrSerialFacturaE, empresa.StrNit, list_doc_peticion, tipo_doc);
-            obeto_respuesta_Fe = respuesta_Fe;
-
             //objeto_respuesta = Actualizar(obeto_respuesta_Fe, transaccion);
             if (compra_electronica)
             {
+                respuesta_Fe = HGInetFeAPI.Ctl_Documentos.ObtenerPorCodigoRegistro(url_plataforma, empresa.StrSerialFacturaE, nit_tercero, list_doc_peticion, tipo_doc);
+                obeto_respuesta_Fe = respuesta_Fe;
                 ActualizarDocAdquiriente(id_compra_guid, obeto_respuesta_Fe);
             }
             else
             {
+                respuesta_Fe = HGInetFeAPI.Ctl_Documentos.ObtenerPorCodigoRegistro(url_plataforma, empresa.StrSerialFacturaE, empresa.StrNit, list_doc_peticion, tipo_doc);
+                obeto_respuesta_Fe = respuesta_Fe;
+
                 Actualizar(obeto_respuesta_Fe, transaccion);
             }
 
@@ -680,7 +680,7 @@ namespace HGICtrlAdministrativo.Movimientos
         #region Adquiriente
 
 
-        public string ConsultarRutaAdquriente(string documento, string tercero, string transaccion)
+        public string ConsultarRutaAdquriente(int documento, string doc_ref, string tercero, string transaccion)
         {
 
             List<Guid> guids = new List<Guid>();
@@ -688,7 +688,7 @@ namespace HGICtrlAdministrativo.Movimientos
             try
             {
                 string ruta_pdf = "";
-                TblDocumentosAdquiriente doc_adquiriente = context.TblDocumentosAdquiriente.Where(x => x.IntDocAdquiriente == documento && x.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa && x.StrTercero == tercero).FirstOrDefault();
+                TblDocumentosAdquiriente doc_adquiriente = context.TblDocumentosAdquiriente.Where(x => x.IntDocAdquiriente == doc_ref && x.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa && x.StrTercero == tercero && x.IntTransaccion == transaccion && x.IntDocumento == documento).FirstOrDefault();
                 string ruta_xml = doc_adquiriente.StrRutaXML;
                 Guid IdRegistro = new Guid(doc_adquiriente.StrIdRegistro);
                 Guid IdSeguridad = doc_adquiriente.IdSeguridad;
@@ -720,9 +720,9 @@ namespace HGICtrlAdministrativo.Movimientos
                     catch (Exception)
                     {
                         guids.Add(IdRegistro);
-                        ConsultarEstadoFE(guids, transaccion, true, IdSeguridad);
+                        ConsultarEstadoFE(guids, transaccion, true, IdSeguridad, tercero);
 
-                        ruta_xml = context.TblDocumentosAdquiriente.Where(x => x.IntDocAdquiriente == documento && x.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa && x.StrTercero == tercero).Select(x => x.StrRutaXML).FirstOrDefault();
+                        ruta_xml = context.TblDocumentosAdquiriente.Where(x => x.IntDocAdquiriente == doc_ref && x.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa && x.StrTercero == tercero && x.IntTransaccion == transaccion && x.IntDocumento == documento).Select(x => x.StrRutaXML).FirstOrDefault();
                         if (!string.IsNullOrEmpty(ruta_xml))
                         {
                             ruta_pdf = ruta_xml.Replace(".xml", ".pdf");
