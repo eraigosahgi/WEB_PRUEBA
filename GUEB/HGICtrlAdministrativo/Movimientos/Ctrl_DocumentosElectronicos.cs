@@ -7,12 +7,15 @@ using System.Threading.Tasks;
 using HGIData.Modelo;
 using HGICtrlGeneral.Configuracion;
 using HGICtrlUtilidades;
+using HGICtrlUtilidades.Funciones;
 using System.Configuration;
 using HGICtrlGeneral;
 using HGInetFeAPI.ServicioDocumento;
 using HGICtrlUtilidades.ManejoDatos;
 using System.Data;
 using FworkHgi;
+using System.IO;
+using System.Net;
 
 namespace HGICtrlAdministrativo.Movimientos
 {
@@ -544,7 +547,7 @@ namespace HGICtrlAdministrativo.Movimientos
         }
 
 
-        public void ConsultarEstadoFE(List<Guid> list_id_documento, string idtransaccion)
+        public void ConsultarEstadoFE(List<Guid> list_id_documento, string idtransaccion, bool compra_electronica = false, Guid id_compra_guid = new Guid())
         {
             //List<TblFacturaE> objeto_respuesta = null;
 
@@ -555,8 +558,12 @@ namespace HGICtrlAdministrativo.Movimientos
             Ctrl_Transacciones _transaccion = new Ctrl_Transacciones(autenticacion);
             TblTransacciones transaccion = _transaccion.Consultar(idtransaccion);
 
-            if (transaccion == null || transaccion.IntTipoDocumentoElectronico == 0 || transaccion.IntEstadoFacturaE == 0)
-                throw new ApplicationException("Transacción mal parametrizada");
+
+            if (transaccion.IntTipoDocumentoElectronico != 6)
+            {
+                if (transaccion == null || transaccion.IntTipoDocumentoElectronico == 0 || transaccion.IntEstadoFacturaE == 0)
+                    throw new ApplicationException("Transacción mal parametrizada");
+            }
 
             //Obtengo el serial de FE de la empresa
             Ctrl_Empresas _empresa = new Ctrl_Empresas(autenticacion);
@@ -578,7 +585,7 @@ namespace HGICtrlAdministrativo.Movimientos
                 }
                 else
                 {
-                    tipo_doc = transaccion.IntTipoDocumentoElectronico;
+                    tipo_doc = transaccion.IntTipoDocumentoElectronico == 6 ? 1 : transaccion.IntTipoDocumentoElectronico;
                 }
             }
 
@@ -600,9 +607,48 @@ namespace HGICtrlAdministrativo.Movimientos
             obeto_respuesta_Fe = respuesta_Fe;
 
             //objeto_respuesta = Actualizar(obeto_respuesta_Fe, transaccion);
-            Actualizar(obeto_respuesta_Fe, transaccion);
+            if (compra_electronica)
+            {
+                ActualizarDocAdquiriente(id_compra_guid, obeto_respuesta_Fe);
+            }
+            else
+            {
+                Actualizar(obeto_respuesta_Fe, transaccion);
+            }
 
             //return objeto_respuesta;
+        }
+
+        public void ActualizarDocAdquiriente(Guid codigo, object obj_respuesta_Fe)
+        {
+            if (obj_respuesta_Fe == null)
+                throw new ApplicationException("No se encontraron datos.");
+
+            string conexion_sql = HGICtrlUtilidades.ManejoDatos.Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
+
+            //Guid new_codigo = new Guid(codigo);
+
+            var respuesta_Fe = (dynamic)null;
+
+            respuesta_Fe = obj_respuesta_Fe;
+
+            TblDocumentosAdquiriente doc = null;
+
+            foreach (var item in respuesta_Fe)
+            {
+                doc = context.TblDocumentosAdquiriente.Where(x => x.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa && x.IdSeguridad == codigo).FirstOrDefault();
+
+                if (doc != null)
+                {
+                    string Strsql = "Update TblDocumentosAdquiriente set StrRutaXML = '" + item.UrlXmlUbl + "'" + Environment.NewLine;
+                    Strsql += "WHERE TblDocumentosAdquiriente.IntEmpresa = '" + autenticacion.App_Parametros.UsuarioCodigoEmpresa + "'" + Environment.NewLine;
+                    Strsql += "AND TblDocumentosAdquiriente.IdSeguridad = '" + codigo + "'" + Environment.NewLine;
+                    HGICtrlUtilidades.Funciones.Cl_Funciones.EjecutaInstruccion(Strsql, 1, conexion_sql);
+                }
+
+            }
+
+
         }
 
 
@@ -634,20 +680,62 @@ namespace HGICtrlAdministrativo.Movimientos
         #region Adquiriente
 
 
-        public string ConsultarRutaAdquriente(string documento, string tercero)
+        public string ConsultarRutaAdquriente(string documento, string tercero, string transaccion)
         {
+
+            List<Guid> guids = new List<Guid>();
+
             try
             {
                 string ruta_pdf = "";
-                string ruta_xml = context.TblDocumentosAdquiriente.Where(x => x.IntDocAdquiriente == documento && x.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa && x.StrTercero == tercero).Select(x => x.StrRutaXML).FirstOrDefault();
+                TblDocumentosAdquiriente doc_adquiriente = context.TblDocumentosAdquiriente.Where(x => x.IntDocAdquiriente == documento && x.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa && x.StrTercero == tercero).FirstOrDefault();
+                string ruta_xml = doc_adquiriente.StrRutaXML;
+                Guid IdRegistro = new Guid(doc_adquiriente.StrIdRegistro);
+                Guid IdSeguridad = doc_adquiriente.IdSeguridad;
 
                 if (!string.IsNullOrEmpty(ruta_xml))
                 {
                     ruta_pdf = ruta_xml.Replace(".xml", ".pdf");
 
+                    try
+                    {
+                        if (ruta_pdf.Contains("mifacturaenlinea") || ruta_pdf.Contains("files.hgidocs"))
+                        {
+                            throw new ApplicationException("Ir a actualizar HGIDocs");
+                        }
+
+                        HttpWebRequest request = (HttpWebRequest)HttpWebRequest.Create(string.Format(ruta_pdf));
+
+                        request.Method = "GET";
+
+                        ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls | SecurityProtocolType.Ssl3 | SecurityProtocolType.Tls11 | SecurityProtocolType.Tls12;
+
+                        HttpWebResponse response = request.GetResponse() as HttpWebResponse;
+
+                        using (StreamReader reader = new StreamReader(response.GetResponseStream()))
+                        {
+                            return ruta_pdf;
+                        }
+                    }
+                    catch (Exception)
+                    {
+                        guids.Add(IdRegistro);
+                        ConsultarEstadoFE(guids, transaccion, true, IdSeguridad);
+
+                        ruta_xml = context.TblDocumentosAdquiriente.Where(x => x.IntDocAdquiriente == documento && x.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa && x.StrTercero == tercero).Select(x => x.StrRutaXML).FirstOrDefault();
+                        if (!string.IsNullOrEmpty(ruta_xml))
+                        {
+                            ruta_pdf = ruta_xml.Replace(".xml", ".pdf");
+                        }
+                        else
+                        {
+                            ruta_pdf = "";
+                        }
+                    }
                 }
 
                 return ruta_pdf;
+
             }
             catch (Exception exception)
             {

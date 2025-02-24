@@ -592,11 +592,26 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 
 								        if (options.data.tipo_documento > 0) {
 								            if (options.data.tipo_documento == 6) {
-								                if (options.data.url_compraelec != null && options.data.url_compraelec != "" && options.data.url_compraelec) {
-								                    window.open(options.data.url_compraelec);
-								                } else {
-								                    LoadSwalBasic('error', 'Proceso', "No se encuentra PDF almacenado para este documento", 'btn btn-danger', 'Aceptar');
-								                }
+								                $.ajax({
+								                    url: sessionStorage.getItem("RutaServicios") + '/api/DocumentosElectronicos/ObtenerRutaAdquriente',
+								                    type: 'POST',
+								                    data: {
+								                        IntDocRef: options.data.IntDocRef,
+								                        StrTercero: options.data.StrTercero,
+								                        IntTransaccion: options.data.IntTransaccion
+								                    },
+								                    headers:
+                                                    {
+                                                        'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                                    },
+								                    success: function (datos) {
+								                        //Abrimos url del archivo
+								                        window.open(datos);
+								                    },
+								                    error: function (error) {
+								                        LoadSwalBasic('error', 'Proceso', "No se encuentra PDF almacenado para este documento", 'btn btn-danger', 'Aceptar');
+								                    }
+								                });
 								            } else {
 								                if (options.data.facturae.StrRutaPDF != null && options.data.facturae.StrRutaPDF) {
 								                    //window.open(options.data.facturae.StrRutaPDF);
@@ -5429,11 +5444,26 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                 SrvDocumentos.RecalcularValores(txt_hgi_Documento_idSeguridad).then(function (data) {
                     if (configuracion_transaccion_documento.tipo_documento > 0) {
                         if (configuracion_transaccion_documento.tipo_documento == 6) {
-                            if (url_compraelec != null && url_compraelec != "" && url_compraelec) {
-                                window.open(url_compraelec);
-                            } else {
-                                LoadSwalBasic('error', 'Proceso', "No se encuentra PDF almacenado para este documento", 'btn btn-danger', 'Aceptar');
-                            }
+                            $.ajax({
+                                url: sessionStorage.getItem("RutaServicios") + '/api/DocumentosElectronicos/ObtenerRutaAdquriente',
+                                type: 'POST',
+                                data: {
+                                    IntDocRef: txt_hgi_DocRef,
+                                    StrTercero: txt_hgi_Documento_Tercero,
+                                    IntTransaccion: txt_hgi_Documento_Transaccion
+                                },
+                                headers:
+                                {
+                                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                },
+                                success: function (datos) {
+                                    //Abrimos url del archivo
+                                    window.open(datos);
+                                },
+                                error: function (error) {
+                                    LoadSwalBasic('error', 'Proceso', "No se encuentra PDF almacenado para este documento", 'btn btn-danger', 'Aceptar');
+                                }
+                            });
                         }
                         else {
                             if (url_pdf != "" && url_pdf != undefined && url_pdf != null) {

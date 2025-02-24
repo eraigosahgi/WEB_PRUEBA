@@ -172,7 +172,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                             StrUrlAuditoria = (d.TblFacturaE != null) ? d.TblFacturaE.StrUrlAuditoria : string.Empty,
                             IdSeguridad = (d.TblFacturaE != null) ? d.TblFacturaE.IdSeguridad.ToString() : string.Empty,
                         },
-                        url_compraelec = (d.TblTransacciones.IntTipoDocumentoElectronico == 6) ? _doc_elec.ConsultarRutaAdquriente(d.IntDocRef, d.StrTercero) : string.Empty
+                        url_compraelec = (d.TblTransacciones.IntTipoDocumentoElectronico == 6) ? "CompraElectronica" : string.Empty
 
                     })
                 };
@@ -675,13 +675,6 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                     inactivar_btnimprimir = true;
                 }
             }
-            string url_compraelec = string.Empty;
-
-            if (transaccion.IntTipoDocumentoElectronico == 6)
-            {
-                Ctrl_DocumentosElectronicos _doc_elec = new Ctrl_DocumentosElectronicos(auth);
-                url_compraelec = _doc_elec.ConsultarRutaAdquriente(documento.IntDocRef, documento.StrTercero);
-            }
 
             Ctrl_Productos _producto = new Ctrl_Productos(auth);
 
@@ -742,7 +735,6 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                 documento.StrClase,
                 documento.IntOtrosCobros,
                 documento.StrParametroDoc,
-                url_compraelec,
                 detalles = documento.TblDetalleDocumentos.Select(det => new
                 {
                     det.IntTransaccion,
