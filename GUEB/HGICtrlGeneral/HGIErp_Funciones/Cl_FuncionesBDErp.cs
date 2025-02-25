@@ -2470,5 +2470,52 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 
 
         #endregion
+
+        public void CrearQryBd(bool PTodos)
+        {
+            try
+            {
+
+                ObjAutenticacion auth = new ObjAutenticacion();
+                auth.empresa_identificacion = autenticacion.Empresa_Identificacion;
+                auth.bd_servidor = autenticacion.BD_Servidor;
+                auth.bd_nombre = autenticacion.BD_Nombre;
+                auth.bd_usuario = autenticacion.BD_Usuario;
+                auth.bd_clave = autenticacion.BD_Clave;
+                auth.app_codigo = autenticacion.App_Codigo;
+                auth.app_edicion_codigo = autenticacion.App_Edicion_Codigo;
+                auth.app_usuario = autenticacion.App_Usuario;
+                auth.modo_control_serial = 0;
+
+                Cl_Version.EstablecerConfiguracionRegional();
+
+                int EmpresaActual = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
+
+                TblEmpresas info_empresa = context.TblEmpresas.Where(x => x.IntIdEmpresa == EmpresaActual).FirstOrDefault();
+                bool BitEdadXFDoc = info_empresa.BitEdadXFDoc.Value;
+                int DiasBloqueo = info_empresa.IntDiasBloqueoCartera;
+                short BloqueoDiasXDependencia = info_empresa.IntDiasXDependencia ?? 0;
+                int IntCalculaCartera = info_empresa.IntCalculaCartera;
+                int IntTipoCartera = info_empresa.IntTipoCartera;
+                int IntFormaCarteraCXP = info_empresa.IntFormaCarteraCXP;
+
+                if (PTodos)
+                {
+                    //PENDIENTES OTROS QRYS
+                }
+
+                GestionVistas.QryCarteraIng(auth, IntCalculaCartera, IntFormaCarteraCXP, EmpresaActual, IntTipoCartera);
+                GestionVistas.QryCarteraPag(auth, IntCalculaCartera);
+                GestionVistas.QryCarteraDet(auth, EmpresaActual);
+                GestionVistas.QryCarteraEdad(auth, DateTime.Now);
+                GestionVistas.QryCartera(auth, BitEdadXFDoc, DiasBloqueo, BloqueoDiasXDependencia);
+                GestionVistas.QryCarGrupo(auth);
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException(ex.Message, ex.InnerException);
+
+            }
+        }
     }
 }

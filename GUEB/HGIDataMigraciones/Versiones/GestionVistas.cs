@@ -1443,6 +1443,99 @@ namespace HGIDataMigraciones
             }
         }
 
+        public static void QryCartera(ObjAutenticacion auth, bool BitEdadXFDoc, int DiasBloqueo, short BloqueoDiasXDependencia)
+        {
+            string Strsql = string.Empty;
+            string StrFecha = string.Empty;
+            string StrFechaDoc = string.Empty;
+            string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(auth.bd_servidor, auth.bd_nombre, 1, auth.bd_usuario, auth.bd_clave, 1, auth.app_usuario);
+
+            try
+            {
+                Cl_Version.EstablecerConfiguracionRegional();
+
+                if (BitEdadXFDoc)
+                {
+                    StrFecha = "DatFecha";
+                    StrFecha = "CAST(DatFechaActual AS int) - CAST(DatFecha AS int)";
+                }
+                else
+                {
+                    StrFecha = "DatVencimiento";
+                    StrFecha = "CAST(DatFechaActual AS int) - CAST(DatVencimiento AS int)";
+                }
+
+                StrFechaDoc = "CAST(DatFechaActual AS int) - CAST(DatVencimientoDoc AS int) -1";
+                StrFechaDoc = "DATEDIFF(day, DatVencimientoDoc,DatFechaActual)";
+
+                Strsql = "Select IntEmpresa" + Environment.NewLine;
+                Strsql += ",IntAno" + Environment.NewLine;
+                Strsql += ",IntPeriodo" + Environment.NewLine;
+                Strsql += ",IntTransaccion" + Environment.NewLine;
+                Strsql += ",IntDocumento" + Environment.NewLine;
+                Strsql += ",StrClase" + Environment.NewLine;
+                Strsql += ",IntCuota" + Environment.NewLine;
+
+                // Strsql += ",isnull(StrPrefijo,'0') as StrPrefijo" + Environment.NewLine;
+                Strsql += ",isnull(StrPrefijo,'') as StrPrefijo" + Environment.NewLine;
+                // Strsql += ",'0' as StrPrefijo" + Environment.NewLine;
+                Strsql += ",StrGrupo" + Environment.NewLine;
+                Strsql += ",StrTipoCartera" + Environment.NewLine;
+                Strsql += ",DatFecha" + Environment.NewLine;
+                Strsql += ",DatVencimiento" + Environment.NewLine;
+                Strsql += ",DatFechaActual" + Environment.NewLine;
+                Strsql += "," + StrFecha + " as IntEdadDoc" + Environment.NewLine;
+                Strsql += "," + StrFechaDoc + " as IntEdadDocDoc" + Environment.NewLine;
+                Strsql += ",CASE" + Environment.NewLine;
+                Strsql += "When " + StrFecha + " < 0 THEN 1" + Environment.NewLine;
+                Strsql += "When " + StrFecha + " >= 0 and  " + StrFecha + " <= 30 THEN 2" + Environment.NewLine;
+                Strsql += "When " + StrFecha + " > 30 and " + StrFecha + " <= 60 THEN 3" + Environment.NewLine;
+                Strsql += "When " + StrFecha + " > 60 and " + StrFecha + " <= 90 THEN 4" + Environment.NewLine;
+                Strsql += "When " + StrFecha + " > 90 and " + StrFecha + " <= 120 THEN 5" + Environment.NewLine;
+                Strsql += "When " + StrFecha + " > 120  THEN 6" + Environment.NewLine;
+                Strsql += "End as IntGrupo" + Environment.NewLine;
+                Strsql += ",IntVrDocumento" + Environment.NewLine;
+                Strsql += ",IntSaldoI" + Environment.NewLine;
+                Strsql += ",IntIngresos" + Environment.NewLine;
+                Strsql += ",IntPagos" + Environment.NewLine;
+                Strsql += ",IntSaldoF" + Environment.NewLine;
+                Strsql += ",IntIntereses" + Environment.NewLine;
+                Strsql += "From QryCarteraEdad" + Environment.NewLine;
+
+                Cl_FuncionesBD.ActualizaConsulta("QryCartera", Strsql, conexion_sql);
+
+                Strsql = "select " + Environment.NewLine;
+                Strsql += "QryCartera.IntEmpresa" + Environment.NewLine;
+                Strsql += ",QryCartera.IntAno" + Environment.NewLine;
+                Strsql += ",QryCartera.IntPeriodo" + Environment.NewLine;
+                Strsql += ",TblTerceros.StridTercero as StrTercero" + Environment.NewLine;
+                if (BloqueoDiasXDependencia == 1)
+                    Strsql += ",TblDocumentos.IntVinculado as IntVinculado" + Environment.NewLine;
+                Strsql += ",Sum(qrycartera.IntSaldoF) as IntSaldoF" + Environment.NewLine;
+                Strsql += ",Max(qrycartera.IntEdadDoc) as IntEdadDoc" + Environment.NewLine;
+                Strsql += ",TblTerceros.IntCupo" + Environment.NewLine;
+                Strsql += "from QryCartera" + Environment.NewLine;
+                Strsql += "inner join tblTransacciones on QryCartera.IntEmpresa = tblTransacciones.IntEmpresa and QryCartera.IntTransaccion = tblTransacciones.IntidTransaccion" + Environment.NewLine;
+                Strsql += "inner join tblDocumentos on QryCartera.IntEmpresa = tblDocumentos.IntEmpresa and QryCartera.IntTransaccion = tblDocumentos.IntTransaccion And QryCartera.IntDocumento = tblDocumentos.IntDocumento" + Environment.NewLine;
+                Strsql += "inner join tblTerceros on TblDocumentos.StrTercero = TblTerceros.StrIdTercero" + Environment.NewLine;
+                Strsql += "Where TblTransacciones.IntCxc = 1" + Environment.NewLine;
+
+                Strsql += "And QryCartera.IntSaldoF > 0" + Environment.NewLine;
+                Strsql += "And QryCartera.StrTipoCartera <> '9'" + Environment.NewLine;
+                Strsql += "Group by QryCartera.IntEmpresa,QryCartera.IntAno,QryCartera.IntPeriodo,TblTerceros.StridTercero,TblTerceros.intCupo" + Environment.NewLine;
+                if (BloqueoDiasXDependencia == 1)
+                    Strsql += ",TblDocumentos.IntVinculado ";
+
+                Cl_FuncionesBD.ActualizaConsulta("QryCarteraTercero", Strsql, conexion_sql);
+
+                QryCarteraVencida(auth, DiasBloqueo);
+            }
+            catch (Exception exception)
+            {
+                throw new ApplicationException(exception.Message, exception.InnerException);
+            }
+        }
+
         public static void QryCarteraVencida(ObjAutenticacion auth, int DiasBloqueo)
         {
             string StrSql;
@@ -1467,7 +1560,6 @@ namespace HGIDataMigraciones
                 throw new ApplicationException(exception.Message, exception.InnerException);
             }
         }
-
 
         public static void QryCarteraEdad(ObjAutenticacion auth, DateTime PFecha)
         {
@@ -1516,6 +1608,448 @@ namespace HGIDataMigraciones
                 Almacenar(datos_validacion, auth.empresa_identificacion);
             }
         }
+
+        public static void QryCarGrupo(ObjAutenticacion auth)
+        {
+            string StrSql;
+            string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(auth.bd_servidor, auth.bd_nombre, 1, auth.bd_usuario, auth.bd_clave, 1, auth.app_usuario);
+
+            StrSql = "SELECT  TblCartera.IntEmpresa" + Environment.NewLine;
+            StrSql += ",TblCartera.IntAno" + Environment.NewLine;
+            StrSql += ",TblCartera.IntPeriodo" + Environment.NewLine;
+            StrSql += ",TblCartera.IntTransaccion" + Environment.NewLine;
+            StrSql += ",TblCartera.IntDocumento" + Environment.NewLine;
+            StrSql += ",TblCartera.IntCuota" + Environment.NewLine;
+            StrSql += ",TblCartera.StrGrupo" + Environment.NewLine;
+            StrSql += ",TblCartera.StrTipoCartera" + Environment.NewLine;
+            StrSql += ",TblCartera.DatFecha" + Environment.NewLine;
+            StrSql += ",TblCartera.DatVencimiento" + Environment.NewLine;
+            StrSql += ",TblCartera.IntEdadDoc" + Environment.NewLine;
+            StrSql += ",TblCartera.IntSaldoF" + Environment.NewLine;
+
+            StrSql += ",TblDocumentos.IntDocRef" + Environment.NewLine;
+            StrSql += ",TblDocumentos.StrLocal" + Environment.NewLine;
+            StrSql += ",TblDocumentos.StrTercero" + Environment.NewLine;
+            StrSql += ",TblDocumentos.StrDVendedor" + Environment.NewLine;
+
+            int J;
+            for (J = 1; J <= 3; J++)
+            {
+                StrSql += ",(CASE TblCartera.intCuota When '" + J + "' THEN (TblCartera.IntSaldoI)   ELSE 0 END) AS 'SaldoAnt" + J + "'" + Environment.NewLine;
+                StrSql += ",(CASE TblCartera.intCuota When '" + J + "' THEN (TblCartera.IntIngresos)  ELSE 0 END) AS 'Ingresos" + J + "'" + Environment.NewLine;
+                StrSql += ",(CASE TblCartera.intCuota When '" + J + "' THEN (TblCartera.IntPagos)  ELSE 0 END) AS 'Pagos" + J + "'" + Environment.NewLine;
+                StrSql += ",(CASE TblCartera.intCuota When '" + J + "' THEN (TblCartera.IntSaldoF)   ELSE 0 END) AS 'Saldo" + J + "'" + Environment.NewLine;
+            }
+            StrSql += ",(TblCartera.IntSaldoI)    AS SaldoAnt" + Environment.NewLine;
+            StrSql += ",(TblCartera.IntIngresos)  AS Ingresos" + Environment.NewLine;
+            StrSql += ",(TblCartera.IntPagos)  AS Pagos" + Environment.NewLine;
+            StrSql += ",(TblCartera.IntSaldoF)  AS Saldo" + Environment.NewLine;
+
+            StrSql += "FROM QryCartera as TblCartera " + Environment.NewLine;
+            StrSql += "INNER JOIN  TblDocumentos on TblCartera.IntEmpresa = TblDocumentos.IntEmpresa And TblCartera.IntTransaccion = TblDocumentos.IntTransaccion And TblCartera.IntDocumento = TblDocumentos.IntDocumento " + Environment.NewLine;
+            StrSql += "left join TblGrupos on TblCartera.StrGrupo = TblGrupos.StrIdGrupo " + Environment.NewLine;
+
+            Cl_FuncionesBD.ActualizaConsulta("QryCarGrupo", StrSql, conexion_sql);
+        }
+
+        public static void QryCarteraDet(ObjAutenticacion auth, int EmpresaActual)
+        {
+            string StrSql;
+            string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(auth.bd_servidor, auth.bd_nombre, 1, auth.bd_usuario, auth.bd_clave, 1, auth.app_usuario);
+
+            StrSql = "Select TblCartera.intEmpresa" + Environment.NewLine;
+            StrSql += ",TblCartera.intAno" + Environment.NewLine;
+            StrSql += ",TblCartera.intPeriodo" + Environment.NewLine;
+            StrSql += ",TblCartera.intTransaccion" + Environment.NewLine;
+            StrSql += ",TblCartera.intDocumento" + Environment.NewLine;
+            StrSql += ",TblCartera.DatFecha" + Environment.NewLine;
+            StrSql += ",TblCartera.DatVencimiento" + Environment.NewLine;
+            StrSql += ",TblDocumentos.DatVencimiento as DatVencimientoDoc" + Environment.NewLine;
+            StrSql += ",TblDocumentos.StrClase as StrClase" + Environment.NewLine;
+            StrSql += ",TblCartera.intCuota" + Environment.NewLine;
+            StrSql += ",TblCartera.StrGrupo" + Environment.NewLine;
+            StrSql += ",TblCartera.StrTipoCartera" + Environment.NewLine;
+            StrSql += ",TblCartera.StrPrefijo" + Environment.NewLine;
+            StrSql += ",IntValorDocumento as IntVrDocumento" + Environment.NewLine;
+            StrSql += ",IntValorInicial as IntSaldoI" + Environment.NewLine;
+            StrSql += ",0 as IntIngresos" + Environment.NewLine;
+            StrSql += ",0 as IntPagos" + Environment.NewLine;
+            StrSql += ",0 as IntIntereses" + Environment.NewLine;
+            StrSql += "From TblCartera" + Environment.NewLine;
+            StrSql += "Inner Join TblDocumentos On TblCartera.IntEmpresa = TblDocumentos.IntEmpresa And TblCartera.IntTransaccion = TblDocumentos.IntTransaccion And TblCartera.IntDocumento = TblDocumentos.IntDocumento" + Environment.NewLine;
+
+            StrSql += "Union all" + Environment.NewLine;
+            StrSql += "Select intEmpresa" + Environment.NewLine;
+            StrSql += ",intAnoCartera" + Environment.NewLine;
+            StrSql += ",intPeriodoCartera" + Environment.NewLine;
+            StrSql += ",intTransaccion" + Environment.NewLine;
+            StrSql += ",intDocumento" + Environment.NewLine;
+            StrSql += ",DatFecha" + Environment.NewLine;
+            StrSql += ",DatVencimiento" + Environment.NewLine;
+            StrSql += ",DatVencimientoDoc" + Environment.NewLine;
+            StrSql += ",StrClase" + Environment.NewLine;
+            StrSql += ",intCuota" + Environment.NewLine;
+            StrSql += ",StrGrupo" + Environment.NewLine;
+            StrSql += ", StrTipoCartera" + Environment.NewLine;
+            StrSql += ",Null as StrPrefijo" + Environment.NewLine;
+            StrSql += ",IntVrDocumento" + Environment.NewLine;
+            StrSql += ",0 as IntSaldoI" + Environment.NewLine;
+            StrSql += ",IntValor as IntIngresos" + Environment.NewLine;
+            // StrSql += ",round(IntValor,0) as IntIngresos" + Environment.NewLine;
+            StrSql += ",0 as IntPagos" + Environment.NewLine;
+            StrSql += ",IntIntereses" + Environment.NewLine;
+
+            StrSql += "from QryCarteraIng" + EmpresaActual + Environment.NewLine;
+            StrSql += "Union all" + Environment.NewLine;
+
+            StrSql += "Select intEmpresa" + Environment.NewLine;
+            StrSql += ",intAno" + Environment.NewLine;
+            StrSql += ",intPeriodo" + Environment.NewLine;
+            StrSql += ",intTransaccion" + Environment.NewLine;
+            StrSql += ",intDocumento" + Environment.NewLine;
+            // StrSql += ",Null as DatFecha" + Environment.NewLine;
+            // StrSql += ",null as DatVencimiento" + Environment.NewLine;
+            StrSql += ",DatFecha" + Environment.NewLine;
+            StrSql += ",DatVencimiento" + Environment.NewLine;
+            StrSql += ",DatVencimientoDoc" + Environment.NewLine;
+            StrSql += ",StrClase" + Environment.NewLine;
+            StrSql += ",intCuota" + Environment.NewLine;
+            StrSql += ",StrGrupo" + Environment.NewLine;
+            StrSql += ",StrTipoCartera" + Environment.NewLine;
+            StrSql += ",StrPrefijo" + Environment.NewLine;
+            StrSql += ",0 as IntVrDocumento" + Environment.NewLine;
+            StrSql += ",0 as IntSaldoI" + Environment.NewLine;
+            StrSql += ",0 as IntIngresos" + Environment.NewLine;
+            StrSql += ",IntPagos as IntPagos" + Environment.NewLine;
+            StrSql += ",0 as IntIntereses" + Environment.NewLine;
+            StrSql += "from QryCarteraPag" + Environment.NewLine;
+
+            Cl_FuncionesBD.ActualizaConsulta("QryCarteraDet", StrSql, conexion_sql);
+        }
+
+        public static void QryCarteraPag(ObjAutenticacion auth, int CalculaCartera)
+        {
+            string StrSql;
+            string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(auth.bd_servidor, auth.bd_nombre, 1, auth.bd_usuario, auth.bd_clave, 1, auth.app_usuario);
+            
+            StrSql = "SELECT TblDocPagos.IntEmpresa" + Environment.NewLine;
+            StrSql += ",TblDocPagos.IntAno" + Environment.NewLine;
+            StrSql += ",TblDocPagos.IntPeriodo" + Environment.NewLine;
+            StrSql += ",TblDetallePagos.IntTransaccion" + Environment.NewLine;
+            StrSql += ",TblDetallePagos.IntDocumento" + Environment.NewLine;
+            StrSql += ",TblDocumentos.StrClase" + Environment.NewLine;
+            StrSql += ",TblDetallePagos.IntCuota" + Environment.NewLine;
+            StrSql += ",TblDetallePagos.StrGrupo" + Environment.NewLine;
+            StrSql += ",TblDetallePagos.StrTipoCartera" + Environment.NewLine;
+            StrSql += ",TblDetallePagos.intPago*TblTrPago.IntAccion as IntPagos" + Environment.NewLine;
+            StrSql += ",TblDocumentos.DatFecha" + Environment.NewLine;
+
+            switch (CalculaCartera)
+            {
+                case 1: // Cuotas
+                    {
+                        StrSql += ",isnull(TblDocumentosCuotas.DatVencimiento,TblDocumentos.DatFecha)as DatVencimiento" + Environment.NewLine;
+                        break;
+                    }
+
+                default:
+                    {
+                        StrSql += ",isnull(TblDocumentos.DatVencimiento,TblDocumentos.DatFecha)as DatVencimiento" + Environment.NewLine;
+                        break;
+                    }
+            }
+
+            StrSql += ",isnull(TblDocumentos.DatVencimiento,TblDocumentos.DatFecha)as DatVencimientoDoc" + Environment.NewLine;
+            // StrSql += ",TblDocumentosCuotas.DatVencimiento" + Environment.NewLine;
+            StrSql += ",CASE When TblDocPagos.IntEstado = 0 THEN  TblTrPago.StrPagoAbr else '' end  as StrPrefijo" + Environment.NewLine;
+            StrSql += ",TblDetallePagos.IntDocRef" + Environment.NewLine;
+            StrSql += "FROM TblDetallePagos" + Environment.NewLine;
+            StrSql += "inner join TblDocPagos ON TblDetallePagos.IntEmpresa = TblDocPagos.IntEmpresa AND TblDetallePagos.IntTipoRecibo = TblDocPagos.IntTipoRecibo And TblDetallePagos.IntRecibo = TblDocPagos.IntRecibo" + Environment.NewLine;
+            StrSql += "inner join TblConceptosPago ON  TblDetallePagos.StrConcepto = TblConceptosPago.StrIdConceptoPago" + Environment.NewLine;
+            StrSql += "inner Join TblTransacciones  On TblDetallePagos.IntEmpresa = TblTransacciones.IntEmpresa And TblDetallePagos.IntTipoRecibo = TblTransacciones.IntidTransaccion" + Environment.NewLine;
+            StrSql += "inner Join TblTransacciones AS TblTRPago On TblDocPagos.IntEmpresa = TblTRPago.IntEmpresa And TblDocPagos.IntTipoRecibo = TblTRPago.IntidTransaccion" + Environment.NewLine;
+            StrSql += "Left Join TblDocumentos On TblDetallePagos.IntEmpresa = TblDocumentos.IntEmpresa And TblDetallePagos.IntTransaccion = TblDocumentos.IntTransaccion And TblDetallePagos.IntDocumento = TblDocumentos.IntDocumento" + Environment.NewLine;
+            // ojo caso 302867
+            StrSql += "Left Join TblDocumentosCuotas On TblDetallePagos.IntEmpresa = TblDocumentosCuotas.IntEmpresa And TblDetallePagos.IntTransaccion = TblDocumentosCuotas.IntTransaccion And TblDetallePagos.IntDocumento = TblDocumentosCuotas.IntDocumento  And TblDetallePagos.IntCuota = TblDocumentosCuotas.IntCuota" + Environment.NewLine;
+            StrSql += "WHERE TblConceptosPago.intcartera = 1" + Environment.NewLine;
+            StrSql += "And TblDetallePagos.intTransaccion <> '0'" + Environment.NewLine;
+
+            Cl_FuncionesBD.ActualizaConsulta("QryCarteraPag", StrSql, conexion_sql);
+        }
+
+        public static void QryCarteraIng(ObjAutenticacion auth, int CalculaCartera, int FormaCartera, int EmpresaActual, int TipoCartera)
+        {
+            string StrSql = "";
+            string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(auth.bd_servidor, auth.bd_nombre, 1, auth.bd_usuario, auth.bd_clave, 1, auth.app_usuario);
+
+            StrSql = GetSqlCartera(CalculaCartera, 1, TipoCartera);
+            StrSql += "UNION all" + Environment.NewLine;
+            StrSql += GetSqlCartera(FormaCartera, 2, TipoCartera);
+
+            Cl_FuncionesBD.ActualizaConsulta("QryCarteraIng" + EmpresaActual, StrSql, conexion_sql);
+        }
+
+        public static string GetSqlCartera(int PTipoCartera, byte PVCxCP, int ManejaTipoCartera)
+        {
+            string Strsql = "";
+            // If PVCxCP = 2 Then
+            // PTipoCartera = 2
+            // End If
+            switch (PTipoCartera)
+            {
+                case 0: // General
+                    {
+                        Strsql = "Select TblDocumentos.IntEmpresa" + Environment.NewLine;
+                        Strsql += ",TblDocumentos.IntTransaccion" + Environment.NewLine;
+                        Strsql += ",TblDocumentos.IntDocumento" + Environment.NewLine;
+                        Strsql += ",TblDocumentos.StrClase" + Environment.NewLine;
+                        Strsql += ",'1' as IntCuota" + Environment.NewLine;
+                        Strsql += ",'0' as StrGrupo" + Environment.NewLine;
+                        if (ManejaTipoCartera == 1)
+                            Strsql += ",TblDocumentos.StrTipoCartera As StrTipoCartera" + Environment.NewLine;
+                        else
+                            Strsql += ",'0' as StrTipoCartera" + Environment.NewLine;
+
+                        Strsql += ",TblDocumentos.intAnoCartera" + Environment.NewLine;
+                        Strsql += ",TblDocumentos.intPeriodoCartera" + Environment.NewLine;
+                        Strsql += ",TblDocumentos.DatFecha" + Environment.NewLine;
+                        Strsql += ",isnull(TblDocumentos.DatVencimiento,TblDocumentos.DatFecha) as DatVencimiento" + Environment.NewLine;
+                        Strsql += ",isnull(TblDocumentos.DatVencimiento,TblDocumentos.DatFecha) as DatVencimientoDoc" + Environment.NewLine;
+                        Strsql += ",CASE IntSoloNeto When  1 THEN ROUND(TblDocumentos.IntNeto,IntDecimalesCartera)  ELSE ROUND(TblDocumentos.IntTotal,IntDecimalesCartera)  END AS IntVrDocumento" + Environment.NewLine;
+                        Strsql += ",CASE IntSoloNeto When  1 THEN ROUND(TblDocumentos.IntNeto,IntDecimalesCartera)  ELSE ROUND(TblDocumentos.IntTotal,IntDecimalesCartera)  END AS IntValor" + Environment.NewLine;
+                        Strsql += ",TblDocumentos.IntIntereses" + Environment.NewLine;
+                        Strsql += "FROM TblDocumentos" + Environment.NewLine;
+                        Strsql += "INNER JOIN TblTransacciones ON TblTransacciones.IntEmpresa = TblDocumentos.IntEmpresa AND TblTransacciones.IntIdTransaccion = TblDocumentos.IntTransaccion" + Environment.NewLine;
+                        Strsql += "Where TblDocumentos.IntCartera = 1" + Environment.NewLine;
+                        switch (PVCxCP)
+                        {
+                            case 1:
+                                {
+                                    Strsql += "And TblTransacciones.IntCxC = 1" + Environment.NewLine;
+                                    break;
+                                }
+
+                            case 2:
+                                {
+                                    Strsql += "And TblTransacciones.IntCxP = 1" + Environment.NewLine;
+                                    break;
+                                }
+
+                            default:
+                                {
+                                    break;
+                                }
+                        }
+
+                        break;
+                    }
+
+                case 1: // Cuotas
+                    {
+                        Strsql = "Select TblDocumentos.IntEmpresa" + Environment.NewLine;
+                        Strsql += ",TblDocumentos.IntTransaccion" + Environment.NewLine;
+                        Strsql += ",TblDocumentos.IntDocumento" + Environment.NewLine;
+                        Strsql += ",TblDocumentos.StrClase" + Environment.NewLine;
+                        Strsql += ",cast(TblDocumentosCuotas.IntCuota as varchar) as IntCuota" + Environment.NewLine;
+                        Strsql += ",'0' as StrGrupo" + Environment.NewLine;
+                        if (ManejaTipoCartera == 1)
+                            Strsql += ",TblDocumentos.StrTipoCartera As StrTipoCartera" + Environment.NewLine;
+                        else
+                            Strsql += ",'0' as StrTipoCartera" + Environment.NewLine;
+                        Strsql += ",TblDocumentos.intAnoCartera" + Environment.NewLine;
+                        Strsql += ",TblDocumentos.intPeriodoCartera" + Environment.NewLine;
+                        Strsql += ",TblDocumentos.DatFecha" + Environment.NewLine;
+                        Strsql += ",isnull(TblDocumentosCuotas.DatVencimiento,TblDocumentos.DatFecha)as DatVencimiento" + Environment.NewLine;
+                        Strsql += ",isnull(TblDocumentos.DatVencimiento,TblDocumentos.DatFecha)as DatVencimientoDoc" + Environment.NewLine;
+                        Strsql += ",TblDocumentosCuotas.IntValor as IntVrDocumento" + Environment.NewLine;
+                        Strsql += ",ROUND(TblDocumentosCuotas.IntValor, IntDecimalesCartera) IntValor " + Environment.NewLine;
+                        Strsql += ",ROUND(TblDocumentos.IntIntereses,IntDecimalesCartera) IntIntereses " + Environment.NewLine;
+                        Strsql += "FROM TblDocumentos" + Environment.NewLine;
+                        Strsql += "INNER JOIN TblDocumentosCuotas ON TblDocumentos.IntEmpresa = TblDocumentosCuotas.IntEmpresa and   TblDocumentos.IntTransaccion = TblDocumentosCuotas.IntTransaccion and TblDocumentos.IntDocumento = TblDocumentosCuotas.IntDocumento" + Environment.NewLine;
+                        Strsql += "INNER JOIN TblTransacciones ON TblTransacciones.IntEmpresa = TblDocumentos.IntEmpresa AND TblTransacciones.IntIdTransaccion = TblDocumentos.IntTransaccion" + Environment.NewLine;
+                        Strsql += "Where TblDocumentos.IntCartera = 1" + Environment.NewLine;
+                        switch (PVCxCP)
+                        {
+                            case 1:
+                                {
+                                    Strsql += "And TblTransacciones.IntCxC = 1" + Environment.NewLine;
+                                    break;
+                                }
+
+                            case 2:
+                                {
+                                    Strsql += "And TblTransacciones.IntCxP = 1" + Environment.NewLine;
+                                    break;
+                                }
+
+                            default:
+                                {
+                                    break;
+                                }
+                        }
+
+
+                        Strsql += "UNION" + Environment.NewLine;
+                        Strsql += "Select TblDocumentos.IntEmpresa" + Environment.NewLine;
+                        Strsql += ",TblDocumentos.IntTransaccion" + Environment.NewLine;
+                        Strsql += ",TblDocumentos.IntDocumento" + Environment.NewLine;
+                        Strsql += ",TblDocumentos.StrClase" + Environment.NewLine;
+                        Strsql += ",'1' as IntCuota" + Environment.NewLine;
+                        Strsql += ",'0' as StrGrupo" + Environment.NewLine;
+                        if (ManejaTipoCartera == 1)
+                            Strsql += ",TblDocumentos.StrTipoCartera As StrTipoCartera" + Environment.NewLine;
+                        else
+                            Strsql += ",'0' as StrTipoCartera" + Environment.NewLine;
+                        Strsql += ",TblDocumentos.intAnoCartera" + Environment.NewLine;
+                        Strsql += ",TblDocumentos.intPeriodoCartera" + Environment.NewLine;
+                        Strsql += ",TblDocumentos.DatFecha" + Environment.NewLine;
+                        Strsql += ",isnull(TblDocumentos.DatVencimiento,TblDocumentos.DatFecha)as DatVencimiento" + Environment.NewLine;
+                        Strsql += ",isnull(TblDocumentos.DatVencimiento,TblDocumentos.DatFecha)as DatVencimientoDoc" + Environment.NewLine;
+                        Strsql += ",CASE IntSoloNeto When  1 THEN ROUND (TblDocumentos.IntNeto, IntDecimalesCartera)  ELSE ROUND(TblDocumentos.IntTotal, IntDecimalesCartera)  END AS IntVrDocumento" + Environment.NewLine;
+                        Strsql += ",CASE IntSoloNeto When  1 THEN ROUND (TblDocumentos.IntNeto, IntDecimalesCartera)  ELSE ROUND(TblDocumentos.IntTotal, IntDecimalesCartera)  END AS IntValor" + Environment.NewLine;
+                        Strsql += ",TblDocumentos.IntIntereses" + Environment.NewLine;
+                        Strsql += "FROM TblDocumentos" + Environment.NewLine;
+                        Strsql += "INNER JOIN TblTransacciones ON TblTransacciones.IntEmpresa = TblDocumentos.IntEmpresa AND TblTransacciones.IntIdTransaccion = TblDocumentos.IntTransaccion" + Environment.NewLine;
+                        Strsql += "Where TblDocumentos.IntCartera = 1" + Environment.NewLine;
+                        switch (PVCxCP)
+                        {
+                            case 1:
+                                {
+                                    Strsql += "And TblTransacciones.IntCxC = 1" + Environment.NewLine;
+                                    break;
+                                }
+
+                            case 2:
+                                {
+                                    Strsql += "And TblTransacciones.IntCxP = 1" + Environment.NewLine;
+                                    break;
+                                }
+
+                            default:
+                                {
+                                    break;
+                                }
+                        }
+                        Strsql += "And TblTransacciones.IntCausacion = 3" + Environment.NewLine;
+                        break;
+                    }
+
+                case 2:
+                case 3: // Grupo tipo
+                    {
+                        Strsql = "Select TblDocumentos.IntEmpresa" + Environment.NewLine;
+                        Strsql += ",TblDocumentos.IntTransaccion" + Environment.NewLine;
+                        Strsql += ",TblDocumentos.IntDocumento" + Environment.NewLine;
+                        Strsql += ",TblDocumentos.StrClase" + Environment.NewLine;
+                        Strsql += ",TblProductos.StrTipo as IntCuota" + Environment.NewLine;
+                        switch (PTipoCartera)
+                        {
+                            case 2:
+                                {
+                                    Strsql += ",TblProductos.StrGrupo" + Environment.NewLine;
+                                    break;
+                                }
+
+                            case 3:
+                                {
+                                    Strsql += ",'0' as StrGrupo" + Environment.NewLine;
+                                    break;
+                                }
+                        }
+                        if (ManejaTipoCartera == 1)
+                            Strsql += ",TblDocumentos.StrTipoCartera As StrTipoCartera" + Environment.NewLine;
+                        else
+                            Strsql += ",'0' as StrTipoCartera" + Environment.NewLine;
+                        Strsql += ",TblDocumentos.intAnoCartera" + Environment.NewLine;
+                        Strsql += ",TblDocumentos.intPeriodoCartera" + Environment.NewLine;
+                        Strsql += ",TblDocumentos.DatFecha" + Environment.NewLine;
+                        Strsql += ",isnull(TblDocumentos.DatVencimiento,TblDocumentos.DatFecha)as DatVencimiento" + Environment.NewLine;
+                        Strsql += ",isnull(TblDocumentos.DatVencimiento,TblDocumentos.DatFecha)as DatVencimientoDoc" + Environment.NewLine;
+                        Strsql += ",round(Sum(TblDetalleDocumentos.IntValorTotal - TblDetalleDocumentos.IntValorDescuento + TblDetalleDocumentos.IntValorIva),IntDecimalesCartera) as IntVrDocumento" + Environment.NewLine;
+                        Strsql += ",round(Sum(TblDetalleDocumentos.IntValorTotal - TblDetalleDocumentos.IntValorDescuento + TblDetalleDocumentos.IntValorIva),IntDecimalesCartera) as IntValor" + Environment.NewLine;
+                        Strsql += ",round(Sum(TblDocumentos.IntIntereses), IntDecimalesCartera ) as IntIntereses" + Environment.NewLine;
+
+                        Strsql += "FROM TblDocumentos" + Environment.NewLine;
+                        Strsql += "INNER JOIN TblDetalleDocumentos ON TblDocumentos.IntEmpresa = TblDetalleDocumentos.IntEmpresa AND TblDocumentos.IntTransaccion = TblDetalleDocumentos.IntTransaccion AND TblDocumentos.IntDocumento = TblDetalleDocumentos.IntDocumento" + Environment.NewLine;
+                        Strsql += "INNER JOIN TblProductos ON TblDetalleDocumentos.StrProducto = TblProductos.StrIdProducto" + Environment.NewLine;
+                        Strsql += "INNER JOIN TblTransacciones ON TblTransacciones.IntEmpresa = TblDocumentos.IntEmpresa AND TblTransacciones.IntIdTransaccion = TblDocumentos.IntTransaccion" + Environment.NewLine;
+                        Strsql += "Where TblDocumentos.IntCartera = 1" + Environment.NewLine;
+                        Strsql += "And TblTransacciones.IntCausacion <> 3" + Environment.NewLine;
+
+                        switch (PVCxCP)
+                        {
+                            case 1:
+                                Strsql += "And TblTransacciones.IntCxC = 1" + Environment.NewLine;
+                                break;
+                            case 2:
+                                Strsql += "And TblTransacciones.IntCxP = 1" + Environment.NewLine;
+                                break;
+                            default:
+                                break;
+                        }
+
+                        Strsql += "Group by  TblDocumentos.IntEmpresa, TblDocumentos.IntTransaccion, TblDocumentos.IntDocumento,  TblDocumentos.IntAnoCartera, TblDocumentos.IntPeriodoCartera,TblDocumentos.StrClase, IntDecimalesCartera" + Environment.NewLine;
+                        Strsql += ",TblProductos.StrTipo, TblDocumentos.IntDocRef, TblDocumentos.DatFecha, TblDocumentos.DatVencimiento, TblDocumentos.StrTercero, TblDocumentos.StrDVendedor, TblDocumentos.StrReferencia" + Environment.NewLine;
+
+                        switch (PTipoCartera)
+                        {
+                            case 2:
+                                Strsql += ",TblProductos.StrGrupo" + Environment.NewLine;
+                                break;
+                            case 3:
+                                break;
+                        }
+
+                        if (ManejaTipoCartera == 1)
+                            Strsql += ",TblDocumentos.StrTipoCartera " + Environment.NewLine;
+
+                        Strsql += "UNION" + Environment.NewLine;
+                        Strsql += "Select TblDocumentos.IntEmpresa" + Environment.NewLine;
+                        Strsql += ",TblDocumentos.IntTransaccion" + Environment.NewLine;
+                        Strsql += ",TblDocumentos.IntDocumento" + Environment.NewLine;
+                        Strsql += ",TblDocumentos.StrClase" + Environment.NewLine;
+                        Strsql += ",'1' as IntCuota" + Environment.NewLine;
+                        Strsql += ",'0' as StrGrupo" + Environment.NewLine;
+
+                        if (ManejaTipoCartera == 1)
+                            Strsql += ",TblDocumentos.StrTipoCartera As StrTipoCartera" + Environment.NewLine;
+                        else
+                            Strsql += ",'0' as StrTipoCartera" + Environment.NewLine;
+
+                        Strsql += ",TblDocumentos.intAnoCartera" + Environment.NewLine;
+                        Strsql += ",TblDocumentos.intPeriodoCartera" + Environment.NewLine;
+                        Strsql += ",TblDocumentos.DatFecha" + Environment.NewLine;
+                        Strsql += ",isnull(TblDocumentos.DatVencimiento,TblDocumentos.DatFecha)as DatVencimiento" + Environment.NewLine;
+                        Strsql += ",isnull(TblDocumentos.DatVencimiento,TblDocumentos.DatFecha)as DatVencimientoDoc" + Environment.NewLine;
+                        Strsql += ",CASE IntSoloNeto When  1 THEN ROUND (TblDocumentos.IntNeto, IntDecimalesCartera)  ELSE ROUND(TblDocumentos.IntTotal, IntDecimalesCartera)  END AS IntVrDocumento" + Environment.NewLine;
+                        Strsql += ",CASE IntSoloNeto When  1 THEN ROUND (TblDocumentos.IntNeto, IntDecimalesCartera)  ELSE ROUND(TblDocumentos.IntTotal, IntDecimalesCartera)  END AS IntValor" + Environment.NewLine;
+
+                        Strsql += ",TblDocumentos.IntIntereses" + Environment.NewLine;
+                        Strsql += "FROM TblDocumentos" + Environment.NewLine;
+                        Strsql += "INNER JOIN TblTransacciones ON TblTransacciones.IntEmpresa = TblDocumentos.IntEmpresa AND TblTransacciones.IntIdTransaccion = TblDocumentos.IntTransaccion" + Environment.NewLine;
+                        Strsql += "Where TblDocumentos.IntCartera = 1" + Environment.NewLine;
+
+                        switch (PVCxCP)
+                        {
+                            case 1:
+                                Strsql += "And TblTransacciones.IntCxC = 1" + Environment.NewLine;
+                                break;
+                            case 2:
+                                Strsql += "And TblTransacciones.IntCxP = 1" + Environment.NewLine;
+                                break;
+                            default:
+                                break;
+                        }
+
+                        Strsql += "And TblTransacciones.IntCausacion = 3" + Environment.NewLine;
+                        break;
+                    }
+            }
+
+            return Strsql;
+        }
+
+
 
         /// <summary>
         /// Script para gestión QryAcumulados

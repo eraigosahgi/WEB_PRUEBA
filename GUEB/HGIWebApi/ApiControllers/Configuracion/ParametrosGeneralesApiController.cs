@@ -1,5 +1,6 @@
 ﻿using HGICtrlGeneral;
 using HGICtrlGeneral.Configuracion;
+using HGICtrlGeneral.HGIErp_Funciones;
 using HGICtrlGeneral.Usuarios;
 using HGICtrlUtilidades;
 using HGICtrlUtilidades.Objetos;
@@ -112,6 +113,9 @@ namespace HGIWebApi.ApiControllers.Configuracion
                 Ctrl_Empresas _empresa = new Ctrl_Empresas(auth);
                 TblEmpresa.IntIdEmpresa = auth.App_Parametros.UsuarioCodigoEmpresa;
                 TblEmpresas empresa = _empresa.ActualizarParametros(TblEmpresa);
+
+                Cl_FuncionesBDErp _ctrl_funbderp = new Cl_FuncionesBDErp(auth);
+                _ctrl_funbderp.CrearQryBd(true);
 
                 //Proceso para actualizar los parametros en tblopciones para gestionar el menu
                 try
