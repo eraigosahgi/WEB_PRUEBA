@@ -605,7 +605,6 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
                                                         'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
                                                     },
 								                    success: function (datos) {
-								                        console.log(datos)
 								                        //Abrimos url del archivo
 								                        window.open(datos);
 								                    },
