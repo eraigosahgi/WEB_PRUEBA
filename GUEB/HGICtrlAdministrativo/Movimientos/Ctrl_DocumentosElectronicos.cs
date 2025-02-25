@@ -16,6 +16,7 @@ using System.Data;
 using FworkHgi;
 using System.IO;
 using System.Net;
+using HGInetFeAPI;
 
 namespace HGICtrlAdministrativo.Movimientos
 {
@@ -552,6 +553,7 @@ namespace HGICtrlAdministrativo.Movimientos
             //List<TblFacturaE> objeto_respuesta = null;
 
             List<DocumentoRespuesta> respuesta_Fe = new List<DocumentoRespuesta>();
+
             var obeto_respuesta_Fe = (dynamic)null;
             int tipo_doc = 1;
 
@@ -604,15 +606,16 @@ namespace HGICtrlAdministrativo.Movimientos
             //objeto_respuesta = Actualizar(obeto_respuesta_Fe, transaccion);
             if (compra_electronica)
             {
-                respuesta_Fe = HGInetFeAPI.Ctl_Documentos.ObtenerPorCodigoRegistro(url_plataforma, empresa.StrSerialFacturaE, nit_tercero, list_doc_peticion, tipo_doc);
-                obeto_respuesta_Fe = respuesta_Fe;
+                List<HGInetFeAPI.ServicioFactura.FacturaConsulta> respuesta_consulta = new List<HGInetFeAPI.ServicioFactura.FacturaConsulta>();
+
+                respuesta_consulta = Ctl_Factura.ObtenerPorIdSeguridadAdquiriente(url_plataforma, empresa.StrSerialFacturaE, empresa.StrNit, list_doc_peticion);
+                obeto_respuesta_Fe = respuesta_consulta;
                 ActualizarDocAdquiriente(id_compra_guid, obeto_respuesta_Fe);
             }
             else
             {
                 respuesta_Fe = HGInetFeAPI.Ctl_Documentos.ObtenerPorCodigoRegistro(url_plataforma, empresa.StrSerialFacturaE, empresa.StrNit, list_doc_peticion, tipo_doc);
                 obeto_respuesta_Fe = respuesta_Fe;
-
                 Actualizar(obeto_respuesta_Fe, transaccion);
             }
 

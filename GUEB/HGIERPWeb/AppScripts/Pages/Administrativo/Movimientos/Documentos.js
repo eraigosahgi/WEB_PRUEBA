@@ -605,11 +605,12 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
                                                         'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
                                                     },
 								                    success: function (datos) {
+								                        console.log(datos)
 								                        //Abrimos url del archivo
 								                        window.open(datos);
 								                    },
 								                    error: function (error) {
-								                        LoadSwalBasic('error', 'Proceso', "No se encuentra PDF almacenado para este documento", 'btn btn-danger', 'Aceptar');
+								                        LoadSwalBasic('error', 'Proceso', error.responseJSON, 'btn btn-danger', 'Aceptar');
 								                    }
 								                });
 								            } else {
@@ -5462,7 +5463,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                                     window.open(datos);
                                 },
                                 error: function (error) {
-                                    LoadSwalBasic('error', 'Proceso', "No se encuentra PDF almacenado para este documento", 'btn btn-danger', 'Aceptar');
+                                    LoadSwalBasic('error', 'Proceso', error.responseJSON, 'btn btn-danger', 'Aceptar');
                                 }
                             });
                         }
