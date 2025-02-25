@@ -691,10 +691,17 @@ namespace HGICtrlAdministrativo.Movimientos
             try
             {
                 string ruta_pdf = "";
+                string ruta_xml = "";
+                Guid IdRegistro = new Guid();
+                Guid IdSeguridad = new Guid();
                 TblDocumentosAdquiriente doc_adquiriente = context.TblDocumentosAdquiriente.Where(x => x.IntDocAdquiriente == doc_ref && x.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa && x.StrTercero == tercero && x.IntTransaccion == transaccion && x.IntDocumento == documento).FirstOrDefault();
-                string ruta_xml = doc_adquiriente.StrRutaXML;
-                Guid IdRegistro = new Guid(doc_adquiriente.StrIdRegistro);
-                Guid IdSeguridad = doc_adquiriente.IdSeguridad;
+
+                if (doc_adquiriente != null)
+                {
+                    ruta_xml = doc_adquiriente.StrRutaXML;
+                    IdRegistro = new Guid(doc_adquiriente.StrIdRegistro);
+                    IdSeguridad = doc_adquiriente.IdSeguridad; 
+                }
 
                 if (!string.IsNullOrEmpty(ruta_xml))
                 {
@@ -735,6 +742,10 @@ namespace HGICtrlAdministrativo.Movimientos
                             ruta_pdf = "";
                         }
                     }
+                }
+                else
+                {
+                    throw new ApplicationException("No se encuentra PDF almacenado para este documento");
                 }
 
                 return ruta_pdf;

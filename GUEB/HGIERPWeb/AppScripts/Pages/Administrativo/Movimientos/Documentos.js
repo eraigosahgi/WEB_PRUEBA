@@ -591,11 +591,12 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 								    onClick: function () {
 								        if (options.data.tipo_documento > 0) {
 								            if (options.data.tipo_documento == 6) {
+								                $("#wait").show();
 								                $.ajax({
 								                    url: sessionStorage.getItem("RutaServicios") + '/api/DocumentosElectronicos/ObtenerRutaAdquriente',
 								                    type: 'POST',
 								                    data: {
-								                        IntDocumento: options.data.IntDocumento,
+								                        IntDocumento: options.data.documento,
 								                        IntDocRef: options.data.IntDocRef,
 								                        StrTercero: options.data.StrTercero,
 								                        IntTransaccion: options.data.StrTransaccion
@@ -607,8 +608,10 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 								                    success: function (datos) {
 								                        //Abrimos url del archivo
 								                        window.open(datos);
+								                        $("#wait").hide();
 								                    },
 								                    error: function (error) {
+								                        $("#wait").hide();
 								                        LoadSwalBasic('error', 'Proceso', error.responseJSON, 'btn btn-danger', 'Aceptar');
 								                    }
 								                });
@@ -5444,6 +5447,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                 SrvDocumentos.RecalcularValores(txt_hgi_Documento_idSeguridad).then(function (data) {
                     if (configuracion_transaccion_documento.tipo_documento > 0) {
                         if (configuracion_transaccion_documento.tipo_documento == 6) {
+                            $("#wait").show();
                             $.ajax({
                                 url: sessionStorage.getItem("RutaServicios") + '/api/DocumentosElectronicos/ObtenerRutaAdquriente',
                                 type: 'POST',
@@ -5460,8 +5464,10 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                                 success: function (datos) {
                                     //Abrimos url del archivo
                                     window.open(datos);
+                                    $("#wait").hide();
                                 },
                                 error: function (error) {
+                                    $("#wait").hide();
                                     LoadSwalBasic('error', 'Proceso', error.responseJSON, 'btn btn-danger', 'Aceptar');
                                 }
                             });
