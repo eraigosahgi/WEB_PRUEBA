@@ -9,29 +9,30 @@ namespace HGICtrlUtilidades
 {
 	public enum TipoIdentificacion
 	{
-		[Description("NI - Numero de Identificación Tributaria")]
-		[AmbientValue("NI")]
-		NI = 31,
 
-		[Description("CC - Cedula de Ciudadania")]
-		[AmbientValue("CC")]
-		CC = 13,
-
-		[Description("CE - Cedula de Extranjería")]
-		[AmbientValue("CE")]
-		CE = 22,
+		[Description("RC - Registro Civil")]
+		[AmbientValue("RC")]
+		RC = 11,
 
 		[Description("TI - Tarjeta de Identidad")]
 		[AmbientValue("TI")]
 		TI = 12,
 
+		[Description("CC - Cedula de Ciudadania")]
+		[AmbientValue("CC")]
+		CC = 13,
+
 		[Description("TE - Tarjeta de Extranjería")]
 		[AmbientValue("TE")]
 		TE = 21,
 
-		[Description("RC - Registro Civil")]
-		[AmbientValue("RC")]
-		RC = 11,
+		[Description("CE - Cedula de Extranjería")]
+		[AmbientValue("CE")]
+		CE = 22,
+
+		[Description("NI - Numero de Identificación Tributaria")]
+		[AmbientValue("NI")]
+		NI = 31,
 
 		[Description("PA - Pasaporte")]
 		[AmbientValue("PA")]
@@ -40,6 +41,15 @@ namespace HGICtrlUtilidades
 		[Description("DE - Tipo de Documento Extranjero")]
 		[AmbientValue("DE")]
 		DE = 42,
+
+		//[Description("PEP")]
+		//[AmbientValue("PEP")]
+		//PEP = 47,
+
+		/*Permiso de extranjeros*/
+		[Description("PT - Permiso por Protección Temporal")]
+		[AmbientValue("PT")]
+		PT = 48,
 
 		//Se comenta ya que en la base de datos solo permite dos posiciones
 		//[659383]
@@ -53,15 +63,9 @@ namespace HGICtrlUtilidades
 		//NUIP = 91,
 
 		/*Permiso de extranjeros*/
-		[Description("PE - Permiso Especial de permanencia")]
+		/*[Description("PE - Permiso Especial de permanencia")]
 		[AmbientValue("PE")]
-        PE = 92,
+        PE = 92,*/
 
-        /*Permiso de extranjeros*/
-        [Description("PT - Permiso por Protección Temporal")]
-        [AmbientValue("PT")]
-        PT = 43,
-
-
-    }
+	}
 }
