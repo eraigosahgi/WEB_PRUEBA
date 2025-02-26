@@ -39,7 +39,7 @@ namespace WebApi.Jwt
         /// <param name="usuario_codigo"></param>
         /// <param name="usuario_clave"></param>
         /// <returns></returns>
-        public static AutenticacionRespuesta GenerateToken(RespuestaLicenciaHappgi respuesta_licenciamiento, string empresa_identificacion, string usuario_codigo, string usuario_clave, string codigo_app = "", bool almacenar_licencia = false)
+        public static AutenticacionRespuesta GenerateToken(RespuestaLicenciaHappgi respuesta_licenciamiento, string empresa_identificacion, string usuario_codigo, string usuario_clave, string codigo_app = "", bool almacenar_licencia = false, bool cambio_modulo = false)
         {
             AutenticacionRespuesta respuesta_token = new AutenticacionRespuesta();
 
@@ -156,7 +156,15 @@ namespace WebApi.Jwt
                     try
                     {
                         //creamos un nuevo guid en el campo idToken, para validar en los permisos si ingreso el mismo usuario en otra sesión.
-                        datos_usuarios.IdToken = Guid.NewGuid();
+                        if (!cambio_modulo)
+                        {
+                            datos_usuarios.IdToken = Guid.NewGuid();
+                            datos_usuarios.IntEstadoAd = 0;
+                            datos_usuarios.IntEstadoCo = 0;
+                            datos_usuarios.IntEstadoNo = 0;
+                            datos_usuarios.IntEstadoPo = 0;
+                        }
+
 
                         //Creamos una lista para valida rcual fue el ultimo modulo usado
                         /*List<UltimoIngreso> Lista_UltimoIngreso = new List<UltimoIngreso>()  {
@@ -169,10 +177,7 @@ namespace WebApi.Jwt
 						//Validamos cual fue el ultimo modulo al que ingreso el usuario
 						Modulo = Lista_UltimoIngreso.OrderByDescending(x => x.fecha).FirstOrDefault().modulo;*/
 
-                        datos_usuarios.IntEstadoAd = 0;
-                        datos_usuarios.IntEstadoCo = 0;
-                        datos_usuarios.IntEstadoNo = 0;
-                        datos_usuarios.IntEstadoPo = 0;
+
                         //Colocamos todos los modulos usados en cero(0) para colocar en 1(en uso o conectado) solo al modulo actual
                         switch (Modulo)
                         {
@@ -781,7 +786,7 @@ namespace WebApi.Jwt
                 }
 
                 RespuestaLicenciaHappgi respuesta_licenciamiento = ObtenerLicencia(datos_token.IdentificacionEmpresa);
-                respuesta_token = GenerateToken(respuesta_licenciamiento, datos_token.IdentificacionEmpresa, datos_token.CodigoUsuario, datos_token.ClaveUsuario, codigo_app);
+                respuesta_token = GenerateToken(respuesta_licenciamiento, datos_token.IdentificacionEmpresa, datos_token.CodigoUsuario, datos_token.ClaveUsuario, codigo_app, false, true);
             }
             catch (Exception excepcion)
             {
@@ -843,12 +848,12 @@ namespace WebApi.Jwt
                 datos_licencia.FechaConsulta = Cl_Fecha.GetFecha();
                 datos_licencia.IdentificacionEmpresa = identificacion_empresa;
 
-				// obtiene el parámetro de configuración para consultar la URL de Plataforma
-				string url_plataforma_licencia = Cl_InfoConfiguracionServer.ObtenerAppSettings("UrlPortalLicenciamiento");
+                // obtiene el parámetro de configuración para consultar la URL de Plataforma
+                string url_plataforma_licencia = Cl_InfoConfiguracionServer.ObtenerAppSettings("UrlPortalLicenciamiento");
 
 
-				// obtiene el parámetro de configuración para almacenar los archivos físicos
-				string ruta_fisica = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaFisicaPlataforma");
+                // obtiene el parámetro de configuración para almacenar los archivos físicos
+                string ruta_fisica = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaFisicaPlataforma");
 
                 Cl_ValidacionesLicencia ctl_licencia = new Cl_ValidacionesLicencia();
 

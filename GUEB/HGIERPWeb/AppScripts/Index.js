@@ -8,6 +8,18 @@
 /// <reference path="E:\Desarrollo\nmarin\TroncoHappgiParaMergeNatalia\HGIERPWeb\Views/Pages/Nomina/Procesos/LiquidarPeriodoGestion.html" />
 /// <reference path="E:\Desarrollo\nmarin\Proyectos\Rama Happgi\HGIERPWeb\Views/Pages/General/Terceros/VendedoresConsulta.html" />
 
+
+// Escucha el mensaje enviado desde la ventana principal
+window.addEventListener('message', function(event) {
+    if (event.origin !== window.location.origin) return; // Verifica el origen por seguridad
+    const receivedData = event.data;
+
+    
+    SessionStorageToken(receivedData);    
+    window.location.assign("../../Views/Masters/Master.html");
+}, false);
+
+
 DevExpress.config({ decimalSeparator: '.' });
 DevExpress.config({ thousandsSeparator: ',' });
 
@@ -1329,40 +1341,52 @@ app.controller("indexController", function ($http, $scope, $routeParams, $compil
 		if (datos_app.Notificacion)
 
 			SrvUsuarios.CambioModulo(datos_app.AplicacionCodigo).then(function (response) {
+			    console.log(response);
+
+
+               
+
+// Abre una nueva pestaña
+            const newWindow = window.open('../Masters/Master', '_blank');
+
+            newWindow.onload = function () {
+                // Envía los datos a la nueva pestaña usando postMessage
+                newWindow.postMessage(response, '*');
+            };
 
 				try {
-					if (response != null) {
+					//if (response != null) {
 
-						if (response.Notificacion != null) {
-							if (response.Notificacion.Codigo == 7 || response.Notificacion.Codigo == 8) {
-								sessionStorage.setItem("AplicacionCodigo", datos_app.AplicacionCodigo)
-								SessionStorageToken(response);
-								sessionStorage.setItem("TipoAlerta", response.Notificacion.Codigo);
-								sessionStorage.setItem("CargaAlerta", 1);
-								sessionStorage.setItem("MensajeCargaAlerta", response.Notificacion.Mensaje);
-								window.location.assign('Master.html');
-							} else if (response.Notificacion.Codigo == 9) {
-								datos = JSON.parse(response.Notificacion.Mensaje);
-								UsuariosConectados(datos.Usuarios);
-								sessionStorage.setItem("Token", datos.respuesta_token.JwtToken);
-								abrirModal("modal_No_hay_Conexiones_Disponibles");
-							}
-							else
-								throw new Error(response.Notificacion.Mensaje);
-						}
-						else {
-							if (response.JwtToken != null && response.JwtToken != "") {
-								sessionStorage.setItem("AplicacionCodigo", datos_app.AplicacionCodigo);
-								SessionStorageToken(response);
-								//#!/Master.html
-								window.location.assign('Master.html');
+					//	if (response.Notificacion != null) {
+					//		if (response.Notificacion.Codigo == 7 || response.Notificacion.Codigo == 8) {
+					//			sessionStorage.setItem("AplicacionCodigo", datos_app.AplicacionCodigo)
+					//			SessionStorageToken(response);
+					//			sessionStorage.setItem("TipoAlerta", response.Notificacion.Codigo);
+					//			sessionStorage.setItem("CargaAlerta", 1);
+					//			sessionStorage.setItem("MensajeCargaAlerta", response.Notificacion.Mensaje);
+					//			window.location.assign('Master.html');
+					//		} else if (response.Notificacion.Codigo == 9) {
+					//			datos = JSON.parse(response.Notificacion.Mensaje);
+					//			UsuariosConectados(datos.Usuarios);
+					//			sessionStorage.setItem("Token", datos.respuesta_token.JwtToken);
+					//			abrirModal("modal_No_hay_Conexiones_Disponibles");
+					//		}
+					//		else
+					//			throw new Error(response.Notificacion.Mensaje);
+					//	}
+					//	else {
+					//		if (response.JwtToken != null && response.JwtToken != "") {
+					//			sessionStorage.setItem("AplicacionCodigo", datos_app.AplicacionCodigo);
+					//			SessionStorageToken(response);
+					//			//#!/Master.html
+					//			window.location.assign('Master.html');
 
-							} else {
-								LoadSwalRedirect('warning', 'Notificación', 'Autenticación inválida.', 'btn btn-warning', 'Aceptar', 'Autenticacion.html');
-							}
-						}
+					//		} else {
+					//			LoadSwalRedirect('warning', 'Notificación', 'Autenticación inválida.', 'btn btn-warning', 'Aceptar', 'Autenticacion.html');
+					//		}
+					//	}
 
-					}
+					//}
 				} catch (e) {
 					$('#wait').hide();
 					swal.fire({
