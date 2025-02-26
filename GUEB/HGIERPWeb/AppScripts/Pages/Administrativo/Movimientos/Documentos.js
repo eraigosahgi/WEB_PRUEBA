@@ -1959,7 +1959,15 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                 $("#txtDocumento_Plazo").dxNumberBox({ value: 0 });
             } else {
                 txt_hgi_Documento_fecha_vence = new Date(data.value).toDateString();
-                $("#txtDocumento_Plazo").dxNumberBox({ value: dateDiff(txt_hgi_Documento_fecha_vence, txt_hgi_Documento_fecha) });
+
+                var fecha1 = new Date(txt_hgi_Documento_fecha_vence).toISOString();
+                var fecha2 = new Date(txt_hgi_Documento_fecha).toISOString();
+
+                var diferencia = new Date(fecha1) - new Date(fecha2);
+
+                var diferenciaDias = diferencia / (1000 * 3600 * 24);
+
+                $("#txtDocumento_Plazo").dxNumberBox({ value: Math.round(diferenciaDias) });
             }
         },
         onKeyDown: function (data) {
