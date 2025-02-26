@@ -656,7 +656,7 @@ namespace HGIWebApi.ApiControllers
 
                 // Consultar transacciones 
                 Ctrl_OpcionesExtrasPorUsuario _objeto = new Ctrl_OpcionesExtrasPorUsuario(auth);
-                var transaccionesPermisos = _objeto.ConsultarPermisosExtra(auth.App_Usuario, 1, "*");
+                var transaccionesPermisos = _objeto.ConsultarPermisosExtra(auth.App_Usuario, "1", "*");
 
                 var transaccionesPermitidas = transaccionesPermisos.Select(e => e.Opcion);
                 var transaccionesPosPermitidas = transaccionesPos.Where(e => transaccionesPermitidas.Contains(e.IntIdTransaccion)).ToList();

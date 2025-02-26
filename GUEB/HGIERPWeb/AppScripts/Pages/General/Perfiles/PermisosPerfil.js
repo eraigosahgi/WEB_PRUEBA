@@ -415,7 +415,7 @@ app.controller('PermisosPerfilConsultaController', function PermisosPerfilConsul
                             //key: 'IntIdTransaccion',
                             key: 'Opcion',
 
-                            loadUrl: sessionStorage.getItem("RutaServicios") + '/api/OpcExtrasXUsuario/ObtenerListaConPermisos?tipo=' + 1,
+                            loadUrl: sessionStorage.getItem("RutaServicios") + '/api/OpcExtrasXUsuario/ObtenerListaConPermisos?tipo=1',
                             //loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Transacciones/ObtenerLista',
                             onBeforeSend(method, ajaxOptions) {
                                 ajaxOptions.headers = {

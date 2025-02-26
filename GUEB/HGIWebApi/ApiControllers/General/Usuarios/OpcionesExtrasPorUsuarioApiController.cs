@@ -292,7 +292,7 @@ namespace HGIWebApi.ApiControllers.General.Usuarios
 
         [JwtAuthentication]
         [HttpGet]
-        public HttpResponseMessage ObtenerListaConPermisos(int tipo, string filtro = "*", bool valida_permiso = true)
+        public HttpResponseMessage ObtenerListaConPermisos(string tipo, string filtro = "*", bool valida_permiso = true)
         {
             try
             {

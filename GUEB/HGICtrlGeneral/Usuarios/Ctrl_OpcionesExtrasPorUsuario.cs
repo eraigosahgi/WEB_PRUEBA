@@ -153,16 +153,18 @@ namespace HGICtrlGeneral.Usuarios
         /// Consulta permisos extra
         /// </summary>
         /// <returns></returns>
-        public List<PermisoUsuario> ConsultarPermisosExtra(string Usuario, int tipo, string filtro = "*")
+        public List<PermisoUsuario> ConsultarPermisosExtra(string Usuario, string tipo, string filtro = "*")
         {
             try
             {
+                int tipo_trx = 0;
+                int.TryParse(tipo, out tipo_trx);
 
                 List<PermisoUsuario> lista_permisos = (from OpcExtUsuario in context.TblOpcExtrasXUsuario
                                                        join transaccion in context.TblTransacciones on OpcExtUsuario.StrValor equals transaccion.IntIdTransaccion
                                                        where OpcExtUsuario.Usuario.Equals(Usuario)
                                                        && OpcExtUsuario.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
-                                                       && OpcExtUsuario.IntTipo == tipo
+                                                       && (OpcExtUsuario.IntTipo == tipo_trx || tipo.Equals("*"))
                                                        && (OpcExtUsuario.StrValor == filtro || filtro.Equals("*"))
                                                        && transaccion.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
 
@@ -335,16 +337,18 @@ namespace HGICtrlGeneral.Usuarios
         /// Obtiene todos los datos
         /// </summary>
         /// <returns>listadoPerfil</returns>
-        public List<PermisoUsuario> ObtenerTodos(int tipo, string filtro = "*")
+        public List<PermisoUsuario> ObtenerTodos(string tipo, string filtro = "*")
         {
             try
             {
+                int tipo_trx = 0;
+                int.TryParse(tipo, out tipo_trx);
 
                 // obtiene aplicaciones relacionadas
                 //List<int> ids_apps = ObtenerAplicacionesRelacionadas(this.autenticacion.App_Codigo);
 
-                List<PermisoUsuario> listadoUsuario=
-                     
+                List<PermisoUsuario> listadoUsuario =
+
                     (from transaccion in context.TblTransacciones
                      where transaccion.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
 
@@ -359,7 +363,7 @@ namespace HGICtrlGeneral.Usuarios
                          Gestion = true,
                          Opcion = transaccion.IntIdTransaccion,
                          Descripcion = transaccion.StrDescripcion,
-                         Tipo = tipo
+                         Tipo = tipo_trx
                      }).Distinct().ToList();
 
 
@@ -376,10 +380,12 @@ namespace HGICtrlGeneral.Usuarios
         /// Obtiene todos los datos por perfil
         /// </summary>
         /// <returns>listadoPerfil</returns>
-        public List<PermisoPerfil> ObtenerPorPerfil(string perfil, int tipo, string filtro = "*")
+        public List<PermisoPerfil> ObtenerPorPerfil(string perfil, string tipo, string filtro = "*")
         {
             try
             {
+                int tipo_trx = 0;
+                int.TryParse(tipo, out tipo_trx);
 
                 // obtiene aplicaciones relacionadas
                 //List<int> ids_apps = ObtenerAplicacionesRelacionadas(this.autenticacion.App_Codigo);
@@ -390,7 +396,7 @@ namespace HGICtrlGeneral.Usuarios
                      join transaccion in context.TblTransacciones on OpcExtPerfil.StrValor equals transaccion.IntIdTransaccion
                      where OpcExtPerfil.Perfil.Equals(perfil)
                      && OpcExtPerfil.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
-                     && OpcExtPerfil.IntTipo == tipo
+                     && (OpcExtPerfil.IntTipo == tipo_trx || tipo.Equals("*"))
                      && (OpcExtPerfil.StrValor == filtro || filtro.Equals("*"))
                      && transaccion.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
 
