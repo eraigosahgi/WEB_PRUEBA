@@ -6,7 +6,8 @@ AlmacenContabilidad = new DevExpress.data.ArrayStore({
 
 var
 Datos_Contabilidad_Grupo,
-Datos_Contabilidad_Hgi
+Datos_Contabilidad_Hgi,
+Datos_Contabilidad_Transaccion;
 
 app.controller('ContabilidadController', function ContabilidadControllers($scope, $rootScope, $location, SrvContabilidad, SrvComboTabla, SrvListaGenerica, SrvTransacciones) {
 
@@ -16,26 +17,39 @@ app.controller('ContabilidadController', function ContabilidadControllers($scope
 	});
 
     // Transacción
-    SrvListaGenerica.ObtenerFiltro({
-        Nombre: 'Contabilidad_Transaccion',
-        Titulo: 'Transacción',
-        urlapi: '/api/Transacciones/ObtenerLista?valida_permiso=false',
-        index: 1,
-        //Grupo_Validacion: ValidarGestionContabilidad,
-        LargoCodigo: 3,
-        LargoTexto: 9,
-        Campo_Codigo: "IntIdTransaccion",
-        Campo_Descripcion: "StrDescripcion",
-        EsFiltro: true
-    }).then(function (Datos) {
-        $scope.TxtContabilidad_Transaccion = Datos;
-        setTimeout(function () {
-            $("#txt_filtro_Contabilidad_Transaccion").focus();
-        }, 1000);
+    CargarListaLookup("api/Transacciones/ObtenerLista?valida_permiso=false", "TxtContabilidad_Transaccion", "Transacción", "IntIdTransaccion", "StrDescripcion", 1);
+    $("#TxtContabilidad_Transaccion").dxLookup({
+        label: "Transacción",
+        tabIndex: 1,
+        dropDownOptions: {
+            hideOnOutsideClick: true,
+            showTitle: true,
+        },
+        onValueChanged: function (e) {
+
+            Datos_Contabilidad_Transaccion = e.value;
+
+            if (Datos_Contabilidad_Transaccion == undefined || Datos_Contabilidad_Transaccion == '') {
+                $('#TxtContabilidad_Transaccion').dxLookup({}).dxValidator({
+                    validationGroup: ValidarGestionContabilidad,
+                    validationRules: [{
+                        type: "required",
+                        message: "Debe indicar la transacción"
+                    }]
+                });
+            }
+        },
+    }).dxValidator({
+        validationGroup: ValidarGestionContabilidad,
+        validationRules: [{
+            type: "required",
+            message: "Debe indicar la transacción"
+        }]
     });
 
     // Grupo
     $("#txtContabilidad_Grupo").dxNumberBox({
+        label: "Grupo",
         tabIndex: 2,
         value: 1,
         name: "Contabilidad_Grupo",

@@ -11,7 +11,8 @@ app.controller('UtilidadesGeneralesController', function UtilidadesGeneralesCont
 
 	SrvUtilidadesGenerales.ObtenerProcesosUtilidad().then(function (response) {
 
-		$('#TxtUtilidadesGenerales_Utilidad').dxSelectBox({
+	    $('#TxtUtilidadesGenerales_Utilidad').dxSelectBox({
+            label: "Utilidad",
 			placeholder: "Seleccione una Utilidad",
 			showClearButton: true,
 			dataSource: response,
@@ -19,7 +20,6 @@ app.controller('UtilidadesGeneralesController', function UtilidadesGeneralesCont
 			valueExpr: "Opcion",
 			onValueChanged: function (data) {
 				opcion_utilidad = data.value;
-				console.log(opcion_utilidad);
 			}
 		}).dxValidator({
 			validationGroup: GrupoValidar_UtilidadesGenerales,

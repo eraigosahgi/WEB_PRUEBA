@@ -8,6 +8,7 @@ var CodigoActivarDocumentosGlobal;
 
 var
 Datos_ActivarDocumentos_DocPagos,
+Datos_ActivarDocumentos_Transaccion,
 Datos_ActivarDocumentos_DocumentoI,
 Datos_ActivarDocumentos_DocumentoF;
 
@@ -41,42 +42,110 @@ app.controller('ActivarDocumentosController', function ActivarDocumentosControll
     });
 
     // Transacción
-    SrvListaGenerica.ObtenerFiltro({
-        Titulo: 'Transacción',
-        Nombre: 'Transaccion',
-        urlapi: 'api/Transacciones/ObtenerLista?valida_permiso=false',
-        ValidarVacio: true,
-        index: 1,
-        LargoCodigo: 3,
-        LargoTexto: 9,
-        Campo_Codigo: "IntIdTransaccion",
-        Campo_Descripcion: "StrDescripcion",
-        Grupo_Validacion: GrupoValidarActivarDocumentos,
-    }).then(function (Datos) {
-        $scope.txtActivarDocumentos_Transaccion = Datos;
+    CargarListaLookup("api/Transacciones/ObtenerLista?valida_permiso=false", "txtActivarDocumentos_Transaccion", "Transacción", "IntIdTransaccion", "StrDescripcion", 1);
+    $("#txtActivarDocumentos_Transaccion").dxLookup({
+        label: "Transacción",
+        tabIndex: 1,
+        dropDownOptions: {
+            hideOnOutsideClick: true,
+            showTitle: true,
+        },
+        onValueChanged: function (e) {
+
+            Datos_ActivarDocumentos_Transaccion = e.value;
+
+            if (Datos_ActivarDocumentos_Transaccion == undefined || Datos_ActivarDocumentos_Transaccion == '') {
+                $('#txtActivarDocumentos_Transaccion').dxLookup({}).dxValidator({
+                    validationGroup: GrupoValidarActivarDocumentos,
+                    validationRules: [{
+                        type: "required",
+                        message: "Debe indicar la transacción"
+                    }]
+                });
+            } 
+        },
+    }).dxValidator({
+        validationGroup: GrupoValidarActivarDocumentos,
+        validationRules: [{
+            type: "required",
+            message: "Debe indicar la transacción"
+        }]
     });
 
     // Documento I.
     $("#txtActivarDocumentos_DocumentoI").dxTextBox({
+        label: "Documento I",
         tabIndex: 2,
         Nombre: "Documento_I",
         onValueChanged: function (data) {
-            Datos_ActivarDocumentos_DocumentoI = data.value;
+            Datos_ActivarDocumentos_DocumentoI = data.value
 
+            if (Datos_ActivarDocumentos_DocumentoI == '' || Datos_ActivarDocumentos_DocumentoI == null || Datos_ActivarDocumentos_DocumentoI.length > 50) {
+                $('#txtActivarDocumentos_DocumentoI').dxTextBox({}).dxValidator({
+                    validationGroup: GrupoValidarActivarDocumentos,
+                    validationRules: [{
+                        type: "required",
+                        message: "Debe indicar el código inicial"
+                    }, {
+                        type: "stringLength",
+                        max: 50,
+                        min: 1,
+                        message: "Código inicial no puede ser mayor a 50 caracteres"
+                    }]
+                });
+            }
         }
+    }).dxValidator({
+        validationGroup: GrupoValidarActivarDocumentos,
+        validationRules: [{
+            type: "required",
+            message: "Debe indicar el código inicial"
+        }, {
+            type: "stringLength",
+            max: 50,
+            min: 1,
+            message: "Código inicial no puede ser mayor a 50 caracteres"
+        }]
     });
 
     // Documento F.
     $("#txtActivarDocumentos_DocumentoF").dxTextBox({
+        label: "Documento F",
         tabIndex: 3,
         name: "documentoF",
         onValueChanged: function (data) {
             Datos_ActivarDocumentos_DocumentoF = data.value;
+
+            if (Datos_ActivarDocumentos_DocumentoF == '' || Datos_ActivarDocumentos_DocumentoF == null || Datos_ActivarDocumentos_DocumentoF.length > 50) {
+                $('#txtActivarDocumentos_DocumentoF').dxTextBox({}).dxValidator({
+                    validationGroup: GrupoValidarActivarDocumentos,
+                    validationRules: [{
+                        type: "required",
+                        message: "Debe indicar el código final"
+                    }, {
+                        type: "stringLength",
+                        max: 50,
+                        min: 1,
+                        message: "Código final no puede ser mayor a 50 caracteres"
+                    }]
+                });
+            }
         },
         onFocusIn: function (data) {
             $("#txtActivarDocumentos_DocumentoF").dxTextBox({ value: Datos_ActivarDocumentos_DocumentoI });
         },
 
+    }).dxValidator({
+        validationGroup: GrupoValidarActivarDocumentos,
+        validationRules: [{
+            type: "required",
+            message: "Debe indicar el código final"
+        }, {
+            type: "stringLength",
+            max: 50,
+            min: 1,
+            message: "Código final no puede ser mayor a 50 caracteres"
+        }]
     });
 
     //Botón guardar
@@ -102,7 +171,7 @@ app.controller('ActivarDocumentosController', function ActivarDocumentosControll
         //Nuevo
         if (Proceso == "Activar") {
 
-            SrvActivarDocumentos.Activar(Datos_ActivarDocumentos_DocPagos, txt_hgi_Transaccion, Datos_ActivarDocumentos_DocumentoI, Datos_ActivarDocumentos_DocumentoF).then(function (data) {
+            SrvActivarDocumentos.Activar(Datos_ActivarDocumentos_DocPagos, Datos_ActivarDocumentos_Transaccion, Datos_ActivarDocumentos_DocumentoI, Datos_ActivarDocumentos_DocumentoF).then(function (data) {
                 LoadSwalBasic('success', 'Notificación', 'Proceso Finalizado', 'btn btn-success', 'Aceptar');
 
             }, function (response) {

@@ -19,7 +19,8 @@ app.controller('ArchivosController', function ArchivosController($scope, $rootSc
 	});
 
 	// Tabla
-	$("#txtTabla").dxSelectBox({
+    $("#txtTabla").dxSelectBox({
+        label: "Tabla",
 		tabIndex: 0,
 		placeholder: "Seleccione el maestro",
 		items: Maestro_opciones(),
