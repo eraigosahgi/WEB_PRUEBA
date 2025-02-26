@@ -34,6 +34,17 @@ app.controller('TomaFisicaController', function TomaFisicaController($scope, $ro
 
     var datos_usuario = JSON.parse(sessionStorage.getItem("DatosUsuario"));
 
+    var lista_modulos = JSON.parse(sessionStorage.getItem("ListadoModulos"));
+    if (lista_modulos != undefined || lista_modulos != null) {
+
+        for (var i = 0; i < lista_modulos.length; i++) {
+            if (lista_modulos[i].AplicacionCodigo == sessionStorage.getItem("AplicacionCodigo")) {
+                $rootScope.Edicion = lista_modulos[i].EdicionAplicativo;
+                break;
+            }
+        }
+    }
+
     var ValidarGestionTomaFisica = "ValidarGestionTomaFisica";
     $("#summary_Toma_Fisica").dxValidationSummary({
 	    validationGroup: ValidarGestionTomaFisica
@@ -71,7 +82,7 @@ app.controller('TomaFisicaController', function TomaFisicaController($scope, $ro
                 // Validar si eligieron bodega
                 if (txt_hgi_TomaFisica_Bodega) {
                     // Enfocar botón Cargar
-                    $("#BtnCargar").focus();
+                    $("#BtnCargarTF").focus();
                 } else {
                     // Enfocar lista Bodegas
                     envia_foco_al_siguiente_campo(99);
@@ -84,7 +95,7 @@ app.controller('TomaFisicaController', function TomaFisicaController($scope, $ro
     });
 
     // Botón Cargar
-    $("#BtnCargar").dxButton({
+    $("#BtnCargarTF").dxButton({
         //tabIndex: 2,
         icon: 'search',
         text: "Cargar",
@@ -120,7 +131,7 @@ app.controller('TomaFisicaController', function TomaFisicaController($scope, $ro
     });
 
     // Botón Finalizar
-    $("#BtnFinalizar").dxButton({
+    $("#BtnFinalizarTF").dxButton({
         //tabIndex: 2,
         icon: 'check',
         text: "Finalizar",
@@ -139,15 +150,14 @@ app.controller('TomaFisicaController', function TomaFisicaController($scope, $ro
 
             var result = e.validationGroup.validate();
             if (result.isValid) {
-                LoadSwalConfirm('warning', 'Proceso', '¿Desea finalizar el proceso?', 'btn btn-warning', 'Aceptar', 'btn btn-light', 'Cancelar', GenerarDiferenciaFisico);
+                GenerarDiferenciaFisico();
             }
         }
     });
 
     function GenerarDiferenciaFisico() {
         SrvTomaFisica.DiferenciasFisico(1, true).then(function (datos) {
-            LoadSwalBasic('success', 'Proceso Finalizado', '', 'btn btn-success', 'Aceptar');
-            //DevExpress.ui.notify("Proceso Finalizado", 'sucess', 3000);
+            LoadSwalBasic('success', 'Proceso Finalizado', 'Se ha ejecutado el proceso de toma física correctamente.\nYa puede realizar los ajustes de su inventario.', 'btn btn-success', 'Aceptar');
         });
     }
 
@@ -175,7 +185,7 @@ app.controller('TomaFisicaController', function TomaFisicaController($scope, $ro
     //});
 
     // Botón Importar
-    $('#BtnImportar').dxFileUploader({
+    $('#BtnImportarTF').dxFileUploader({
         allowedFileExtensions: [".xlsx"],
         uploadMode: "form",
         selectButtonText: "Importar",
@@ -204,7 +214,7 @@ app.controller('TomaFisicaController', function TomaFisicaController($scope, $ro
             SrvTomaFisica.ImportarArchivos("TblFisico", txt_hgi_TomaFisica_Bodega, 0, txt_hgi_TomaFisica_Bodega, Datos_TomaFisica_Importar).then(function (datos) {
 
                 //Respuesta de la importación del archivo
-                $('#BtnImportar').dxFileUploader({ value: [] });
+                $('#BtnImportarTF').dxFileUploader({ value: [] });
 
                 LoadSwalBasic('success', 'Resultado de la importación', datos, 'btn btn-success', 'Aceptar');
 
@@ -241,7 +251,7 @@ app.controller('TomaFisicaController', function TomaFisicaController($scope, $ro
     });
 
     // Botón para eliminar la toma física
-    $("#BtnEliminar").dxButton({
+    $("#BtnEliminarTF").dxButton({
         text: "Eliminar",
         icon: "close",
         type: "danger",
