@@ -1131,16 +1131,21 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
             else if (!variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla'])
                 LoadSwalBasic('error', 'Notificación', "Debe seleccionar un reporte para continuar.", 'btn btn-danger', 'Aceptar');
             else {
+                LoadSwalConfirm('warning', 'Notificación', "¿Desea eliminar la plantilla?", 'btn btn-warning', 'Aceptar', 'btn btn-light', 'Cancelar', variablesDinamicas[reporteKey + '_Eliminar_Plantilla'], variablesDinamicas['txt_hgi_' + reporteKey + '_IdSeguridad']);
 
-                SrvPlantillasReportes.Eliminar(variablesDinamicas['txt_hgi_' + reporteKey + '_IdSeguridad']).then(function (result) {
-                    variablesDinamicas[reporteKey + '_Evento_Lista']();
-                    $("#" + reporteKey + "_GridReportes").dxDataGrid({ dataSource: null });
-                    variablesDinamicas[reporteKey + '_CargarPlantillas']();
-                    $("#" + reporteKey + "_Lista_Plantillas").dxLookup({ value: '' });
-                });
             }
         }
     });
+
+    // Funcion confirmación eliminar plantilla
+    variablesDinamicas[reporteKey + '_Eliminar_Plantilla'] = function (codigo) {
+        SrvPlantillasReportes.Eliminar(codigo).then(function (result) {
+            variablesDinamicas[reporteKey + '_Evento_Lista']();
+            $("#" + reporteKey + "_GridReportes").dxDataGrid({ dataSource: null });
+            variablesDinamicas[reporteKey + '_CargarPlantillas']();
+            $("#" + reporteKey + "_Lista_Plantillas").dxLookup({ value: '' });
+        });
+    }
 
     // Botón Copiar plantilla
     $("#" + reporteKey + "_BtnCopiarPlantilla").dxButton({
