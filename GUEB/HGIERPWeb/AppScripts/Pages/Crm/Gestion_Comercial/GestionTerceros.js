@@ -1,39 +1,5 @@
 ﻿//DevExpress.localization.locale(navigator.language);
 
-
-var Agregar = false;
-var Editar = false;
-var Eliminar = false;
-var CodigoGestionTercerosGlobal;
-var codpermiso_GestionTerceros = 2710222;
-var CalculaCartera;
-
-var Datos_GestionTerceros_Tercero = "";
-var Datos_GestionTerceros_Tercero_Nombre = "";
-var Datos_GestionTerceros_Facturas = 1;
-var Datos_GestionTerceros_TrazaEmail = 0;
-
-var Datos_GestionTerceros_FechaINew = Date.now(),
-    Datos_GestionTerceros_HoraINew = Date.now(),
-    Datos_GestionTerceros_FechaFNew = Date.now(),
-    Datos_GestionTerceros_HoraFNew = Date.now(),
-    Datos_GestionTerceros_RecordarNew = false,
-    Datos_GestionTerceros_AllDayNew = false,
-    Datos_GestionTerceros_TerceroNew,
-    Datos_GestionTerceros_DependenciaNew = '0',
-    Datos_GestionTerceros_OportunidadNew = '0',
-    Datos_GestionTerceros_ActividadNew = '0',
-    Datos_GestionTerceros_Parametro3CrmNew = '0',
-    Datos_GestionTerceros_ClasificarNew = '0',
-    Datos_GestionTerceros_EstadoNew = '0',
-    Datos_GestionTerceros_RecursoNew,
-    Datos_GestionTerceros_ObservacionesNew = "";
-
-
-var hora_inicio = Date.now(),
-    hora_fin = Date.now();
-
-
 // Grid 1 Documentos 
 GestionTerceros_Storage = [];
 AlmacenGestionTerceros = new DevExpress.data.ArrayStore({
@@ -80,6 +46,37 @@ AlmacenGestion_Tercero_Pagos = new DevExpress.data.ArrayStore({
 
 app.controller('GestionGestionTercerosController', function GestionGestionTercerosController($scope, $rootScope, $location, SrvComboTabla, SrvListaGenerica, SrvGestionTerceros, SrvDocumentos, SrvVinculados, SrvCitas, SrvCorreosEnviados, SrvProcesosGeneralesERP, SrvEmpresas) {
 
+    var Agregar = false;
+    var Editar = false;
+    var Eliminar = false;
+    var CodigoGestionTercerosGlobal;
+    var codpermiso_GestionTerceros = 2710222;
+    var CalculaCartera;
+
+    var Datos_GestionTerceros_Tercero = "";
+    var Datos_GestionTerceros_Tercero_Nombre = "";
+    var Datos_GestionTerceros_Facturas = 1;
+    var Datos_GestionTerceros_TrazaEmail = 0;
+
+    var Datos_GestionTerceros_FechaINew = Date.now(),
+        Datos_GestionTerceros_HoraINew = Date.now(),
+        Datos_GestionTerceros_FechaFNew = Date.now(),
+        Datos_GestionTerceros_HoraFNew = Date.now(),
+        Datos_GestionTerceros_RecordarNew = false,
+        Datos_GestionTerceros_AllDayNew = false,
+        Datos_GestionTerceros_TerceroNew,
+        Datos_GestionTerceros_DependenciaNew = '0',
+        Datos_GestionTerceros_OportunidadNew = '0',
+        Datos_GestionTerceros_ActividadNew = '0',
+        Datos_GestionTerceros_Parametro3CrmNew = '0',
+        Datos_GestionTerceros_ClasificarNew = '0',
+        Datos_GestionTerceros_EstadoNew = '0',
+        Datos_GestionTerceros_RecursoNew,
+        Datos_GestionTerceros_ObservacionesNew = "";
+
+    var hora_inicio = Date.now(),
+        hora_fin = Date.now();
+
     $('#tabs_gestion_terceros_content_TrazaEmail').hide();
 
     var ValidarCitasNew = "ValidarCitasNew";
@@ -99,9 +96,7 @@ app.controller('GestionGestionTercerosController', function GestionGestionTercer
             showTitle: true,
         },
         onSelectionChanged: function (e) {
-            Datos_GestionTerceros_Tercero_Nombre = e.selectedItem.StrNombre
-           
-        
+            Datos_GestionTerceros_Tercero_Nombre = e.selectedItem.StrNombre      
         },
         onValueChanged: function (data) {
             // Obtener valor campo
@@ -125,7 +120,7 @@ app.controller('GestionGestionTercerosController', function GestionGestionTercer
 
     $("#txtGestionTerceros_Facturas").dxCheckBox({
         tabIndex: codpermiso_GestionTerceros + 2,
-        value: true,
+        value: Datos_GestionTerceros_Facturas,
         text: 'Factura',
         onValueChanged: function (data) {
             Datos_GestionTerceros_Facturas = (data.value) ? 1 : 0;
@@ -155,9 +150,6 @@ app.controller('GestionGestionTercerosController', function GestionGestionTercer
         }
     });
 
-
-
-    //  Ocultar CheckBox factura en los tab  CARTERA EMAILS DESDE  EL INCIIO
     $(document).ready(function () {
         const tabVisibility = {
             '#tabs_gestion_terceros_Documentos': true,
@@ -171,7 +163,6 @@ app.controller('GestionGestionTercerosController', function GestionGestionTercer
             $("#txtGestionTerceros_Facturas").dxCheckBox("instance").option("visible", visible);
         });
     });
-
 
     // Funcion para ocultar y mostrar tab de email
     $('#tabs_gestion_terceros_content_Documentos').click(function () {
@@ -216,11 +207,8 @@ app.controller('GestionGestionTercerosController', function GestionGestionTercer
         $('#tabs_gestion_terceros_content_TrazaEmail').hide();
 
     });
-    //Mostrar vacio en data grid emails traza
 
-    $('#tabs_gestion_terceros_content_Emails').click(function () {
-     
-     
+    $('#tabs_gestion_terceros_content_Emails').click(function () {         
         $("#Grid_GestionTercero_TrazaEmail").dxDataGrid({
             dataSource: [],
             noDataText: "Sin datos disponibles",
@@ -259,47 +247,40 @@ app.controller('GestionGestionTercerosController', function GestionGestionTercer
 
     });
 
-
     /// ********** 
     // funciones  para  recargar cuando cambiamos de tab 
     // funcion para cuando cambie en tab de  documetos y cartera recargue la linea  posicion 0 del data grid 
-
     $('a[data-toggle="tab"]').on('shown.bs.tab', function (e) {
-        const activeTab = $(e.target).attr('href'); // Obtener el tab activo      
+        const activeTab = $(e.target).attr('href');   
         if (activeTab === '#tabs_gestion_terceros_Documentos') {
 
             const dataGridDocumentos = $("#Grid_Documentos_Tercero").dxDataGrid("instance");
             if (dataGridDocumentos) {
-                const firstRow = dataGridDocumentos.getDataSource().items()[0]; // Obtener la fila 0
+                const firstRow = dataGridDocumentos.getDataSource().items()[0]; 
                 if (firstRow) {
-                    // Realiza tus acciones con los datos de la fila 0
                     Maestro_GestionTerceros_Obtener_Gestion(firstRow.IntTransaccion, firstRow.IntDocumento);
                 }
             }
         } else if (activeTab === '#tabs_gestion_terceros_Cartera') {
             const dataGridCartera = $("#Grid_Cartera_Tercero").dxDataGrid("instance");
             if (dataGridCartera) {
-                const firstRow = dataGridCartera.getDataSource().items()[0]; // Obtener la fila 0
+                const firstRow = dataGridCartera.getDataSource().items()[0];
                 if (firstRow) {
-                    // Realiza tus acciones con los datos de la fila 0
                     Maestro_GestionTerceros_Obtener_Gestion(firstRow.Tr, firstRow.Doc);
                 }
             }
         }
     });
 
-    // funcion para cuando cambie en tab de  gestion productos y pagos recargue la linea posicion 0 del data grid de cartera 
-
+    // funcion para cuando cambie en tab de gestion productos y pagos recargue la linea posicion 0 del data grid de cartera 
     $('a[data-toggle="tab"]').on('shown.bs.tab', function (e) {
-        const activeTab = $(e.target).attr('href'); // Tab recién activado
-        const previousTab = $(e.relatedTarget).attr('href'); // Tab desde el cual se salió     
+        const activeTab = $(e.target).attr('href'); 
+        const previousTab = $(e.relatedTarget).attr('href');     
         if (previousTab === '#tabs_gestion_terceros_Cartera') {
-            // Si venimos desde el tab Cartera
             const carteraGridInstance = $("#Grid_Cartera_Tercero").dxDataGrid("instance");
             if (carteraGridInstance) {
                 const firstRow = carteraGridInstance.getDataSource().items()[0];
                 if (firstRow) {
-
                     if (activeTab === '#tabs_gestion_terceros_Gestion') {
                         Maestro_GestionTerceros_Obtener_Gestion(firstRow.Tr, firstRow.Doc);
                     }
@@ -313,8 +294,6 @@ app.controller('GestionGestionTercerosController', function GestionGestionTercer
             }
         }
     });
-
-
 
     $("#BtnGestionTerceroHistorico").dxButton({
         text: "Histórico",
@@ -331,11 +310,10 @@ app.controller('GestionGestionTercerosController', function GestionGestionTercer
         stylingMode: "contained",
         onClick: function () {
             cerrarModal('modal_GestionTercero_Historico');
-
         }
     });
 
-    /// Validacion de si escogio tercero cuando presione boton historico
+    // Validacion de si escogio tercero cuando presione boton historico
     function validarSeleccionTercero() {
        
         if (!Datos_GestionTerceros_Tercero) {
@@ -343,176 +321,160 @@ app.controller('GestionGestionTercerosController', function GestionGestionTercer
             cerrarModal('modal_GestionTercero_Historico');
             return  false ; 
         }
-
         return true;
     }
     
-
-
-
- //   Abrir modaL Historico
+    // Abrir modaL Historico
     function obtenerGestionTercerosHitorico() {
         if (!validarSeleccionTercero()) {
             return;
         }
         var PTercero = Datos_GestionTerceros_Tercero;
        
-
-        SrvGestionTerceros.ObtenerDatosHistoricos(PTercero).then(function (response) {
-            
-
-        // Título dinámico del modal
-        var tituloDinamico = Datos_GestionTerceros_Tercero_Nombre || validarSeleccionTercero();
+        SrvGestionTerceros.ObtenerDatosHistoricos(PTercero).then(function (response) {           
+            // Título dinámico del modal
+            var tituloDinamico = Datos_GestionTerceros_Tercero_Nombre || validarSeleccionTercero();
      
-        $("#titulo_modal_historico").text(tituloDinamico);
+            $("#titulo_modal_historico").text(tituloDinamico);
 
-        // Configuración de dxNumberBox en el modal
-        $("#txtGestionTerceros_modal_Cartera").dxNumberBox({
-            label: "Cartera",
-            min: 0,
-            value: response.CarteraSaldo,
-            readOnly: true,
-            format: {
-                type: "fixedPoint",
-                precision: ptro_gen_valor_decimales
-            },
-        });
+            $("#txtGestionTerceros_modal_Cartera").dxNumberBox({
+                label: "Cartera",
+                min: 0,
+                value: response.CarteraSaldo,
+                readOnly: true,
+                format: {
+                    type: "fixedPoint",
+                    precision: ptro_gen_valor_decimales
+                },
+            });
 
-        $("#txtGestionTerceros_modal_Ventas").dxNumberBox({
-            label: "Ventas",
-            min: 0,
-            value: response.Ventas,
-            readOnly: true,
-            format: {
-                type: "fixedPoint",
-                precision: ptro_gen_valor_decimales
-            },
-        });
+            $("#txtGestionTerceros_modal_Ventas").dxNumberBox({
+                label: "Ventas",
+                min: 0,
+                value: response.Ventas,
+                readOnly: true,
+                format: {
+                    type: "fixedPoint",
+                    precision: ptro_gen_valor_decimales
+                },
+            });
 
-        $("#txtGestionTerceros_modal_Pagos").dxNumberBox({
-            label: "Pagos",
-            min: 0,
-            value: response.Pagos,
-            readOnly: true,
-            format: {
-                type: "fixedPoint",
-                precision: ptro_gen_valor_decimales
-            },
-        });
+            $("#txtGestionTerceros_modal_Pagos").dxNumberBox({
+                label: "Pagos",
+                min: 0,
+                value: response.Pagos,
+                readOnly: true,
+                format: {
+                    type: "fixedPoint",
+                    precision: ptro_gen_valor_decimales
+                },
+            });
 
-        $("#txtGestionTerceros_modal_Mayor").dxNumberBox({
-            label: "Mayor",
-            min: 0,
-            value: response.DiasMoraMayor,
-            readOnly: true,
-            format: {
-                type: "fixedPoint",
-                precision: ptro_gen_valor_decimales
-            },
-        });
+            $("#txtGestionTerceros_modal_Mayor").dxNumberBox({
+                label: "Mayor",
+                min: 0,
+                value: response.DiasMoraMayor,
+                readOnly: true,
+                format: {
+                    type: "fixedPoint",
+                    precision: ptro_gen_valor_decimales
+                },
+            });
 
-        $("#txtGestionTerceros_modal_Promedio").dxNumberBox({
-            label: "Promedio",
-            min: 0,
-            value: response.DiasMoraPromedio,
-            readOnly: true,
-            format: {
-                type: "fixedPoint",
-                precision: ptro_gen_valor_decimales
-            },
-        });
+            $("#txtGestionTerceros_modal_Promedio").dxNumberBox({
+                label: "Promedio",
+                min: 0,
+                value: response.DiasMoraPromedio,
+                readOnly: true,
+                format: {
+                    type: "fixedPoint",
+                    precision: ptro_gen_valor_decimales
+                },
+            });
 
-        $("#txtGestionTerceros_modal_MesPromedio").dxNumberBox({
-            min: 111,
-            value: response.PagosPromedioMes,
-            readOnly: true,
-            format: {
-                type: "fixedPoint",
-                precision: ptro_gen_valor_decimales
-            },
-        });
+            $("#txtGestionTerceros_modal_MesPromedio").dxNumberBox({
+                min: 111,
+                value: response.PagosPromedioMes,
+                readOnly: true,
+                format: {
+                    type: "fixedPoint",
+                    precision: ptro_gen_valor_decimales
+                },
+            });
 
-        $("#txtGestionTerceros_modal_AñoPromedio").dxNumberBox({
-            min: 111,
-            value: response.PagoPromedioAño,
-            readOnly: true,
-            format: {
-                type: "fixedPoint",
-                precision: ptro_gen_valor_decimales
-            },
-        });
+            $("#txtGestionTerceros_modal_AñoPromedio").dxNumberBox({
+                min: 111,
+                value: response.PagoPromedioAño,
+                readOnly: true,
+                format: {
+                    type: "fixedPoint",
+                    precision: ptro_gen_valor_decimales
+                },
+            });
 
-        $("#txtGestionTerceros_modal_GeneralPromedio").dxNumberBox({
-            min: 111,
-            value: response.PagoPromedioGeneral,
-            readOnly: true,
-            format: {
-                type: "fixedPoint",
-                precision: ptro_gen_valor_decimales
-            },
-        });
+            $("#txtGestionTerceros_modal_GeneralPromedio").dxNumberBox({
+                min: 111,
+                value: response.PagoPromedioGeneral,
+                readOnly: true,
+                format: {
+                    type: "fixedPoint",
+                    precision: ptro_gen_valor_decimales
+                },
+            });
 
-        $("#txtGestionTerceros_modal_MesMayor").dxNumberBox({
-            min: 111,
-            value: response.PagosMayorMes,
-            readOnly: true,
-            format: {
-                type: "fixedPoint",
-                precision: ptro_gen_valor_decimales
-            },
-        });
+            $("#txtGestionTerceros_modal_MesMayor").dxNumberBox({
+                min: 111,
+                value: response.PagosMayorMes,
+                readOnly: true,
+                format: {
+                    type: "fixedPoint",
+                    precision: ptro_gen_valor_decimales
+                },
+            });
 
-        $("#txtGestionTerceros_modal_AñoMayor").dxNumberBox({
-            min: 111,
-            value: response.PagoMayorAño,
-            readOnly: true,
-            format: {
-                type: "fixedPoint",
-                precision: ptro_gen_valor_decimales
-            },
-        });
+            $("#txtGestionTerceros_modal_AñoMayor").dxNumberBox({
+                min: 111,
+                value: response.PagoMayorAño,
+                readOnly: true,
+                format: {
+                    type: "fixedPoint",
+                    precision: ptro_gen_valor_decimales
+                },
+            });
 
-        $("#txtGestionTerceros_modal_GeneralMayor").dxNumberBox({
-            min: 111,
-            value: response.PagoMayorGeneral,
-            readOnly: true,
-            format: {
-                type: "fixedPoint",
-                precision: ptro_gen_valor_decimales
-            },
-        });
+            $("#txtGestionTerceros_modal_GeneralMayor").dxNumberBox({
+                min: 111,
+                value: response.PagoMayorGeneral,
+                readOnly: true,
+                format: {
+                    type: "fixedPoint",
+                    precision: ptro_gen_valor_decimales
+                },
+            });
 
-        $("#txtGestionTerceros_modal_Total").dxNumberBox({
-            label: "Total",
-            min: 111,
-            value: response.CupocreditoTotal1,
-            readOnly: true,
-            format: {
-                type: "fixedPoint",
-                precision: ptro_gen_valor_decimales
-            },
-        });
+            $("#txtGestionTerceros_modal_Total").dxNumberBox({
+                label: "Total",
+                min: 111,
+                value: response.CupocreditoTotal1,
+                readOnly: true,
+                format: {
+                    type: "fixedPoint",
+                    precision: ptro_gen_valor_decimales
+                },
+            });
 
-        $("#txtGestionTerceros_modal_Disponible").dxNumberBox({
-            label: "Disponible",
-            min: 111,
-            value: response.CupoCreditoDisponible,
-            readOnly: true,
-            format: {
-                type: "fixedPoint",
-                precision: ptro_gen_valor_decimales
-            },
-        });
-        }).catch(function (error) {
-            console.error("Error al consumir el servicio:", error);
-        });
-
-        }
-
-
-    //Carga los Datos al array
-    /// ************Cargar primer data grid  tab  Documentos 
-    // cargar los datos de data en el ArrayStore
+            $("#txtGestionTerceros_modal_Disponible").dxNumberBox({
+                label: "Disponible",
+                min: 111,
+                value: response.CupoCreditoDisponible,
+                readOnly: true,
+                format: {
+                    type: "fixedPoint",
+                    precision: ptro_gen_valor_decimales
+                },
+            });
+        })
+    }
 
     $rootScope.cargarGestionTerceros = function (data) {
         if (data != "") {
@@ -523,10 +485,8 @@ app.controller('GestionGestionTercerosController', function GestionGestionTercer
         }
     }
 
-    // vaciar cuando  abre este  el data grid sin infomacion 
     Maestro_GestionTerceros_Obtener("", 1)
-    //  
-    // mostrar datos en data grid de tab documentos   Primer grid
+
     function Maestro_GestionTerceros_Obtener(Tercero, Facturas) {
         $("#Grid_Documentos_Tercero").dxDataGrid({
             loadPanel: {
@@ -544,15 +504,12 @@ app.controller('GestionGestionTercerosController', function GestionGestionTercer
         });
 
         SrvGestionTerceros.ObtenerDocumentosTercero(Tercero, Facturas).then(function (response) {
-
             $rootScope.ConsultarDocumentosGTercero(response)
         });
 
     }
 
     $rootScope.ConsultarDocumentosGTercero = function (data) {
-        //$('#wait').show();
-
         data = data.Datos ? data.Datos : [];
         GestionTerceros = data;
         $rootScope.cargarGestionTerceros(GestionTerceros);
@@ -569,6 +526,9 @@ app.controller('GestionGestionTercerosController', function GestionGestionTercer
                 visible: true,
                 showPageSizeSelector: true,
                 allowedPageSizes: [10, 25, 50]
+            },
+            sorting: {
+                mode: "multiple", 
             },
             remoteOperations: true,
             allowColumnReordering: true,
@@ -591,51 +551,46 @@ app.controller('GestionGestionTercerosController', function GestionGestionTercer
                     caption: 'Transaccion',
                     dataField: 'IntTransaccion',
                 },
-
-              {
-                  dataField: 'IntDocumento',
-                  caption: 'Documento',
-              },
-              {
-                  dataField: 'IntDocRef',
-                  caption: 'Doc Ref',
-              },
-              {
-                  dataField: 'DatFecha',
-                  caption: 'Fecha',
-                  dataType: "date",
-                  format: "yyyy-MM-dd",
-              },
-              {
-                  dataField: 'IntValor',
-                  caption: 'Valor',
-                  format: {
-                      type: "fixedPoint",
-                      precision: ptro_gen_valor_decimales
-                  },
-              },
-              {
-                  dataField: 'IntIva',
-                  caption: 'IVA',
-                  format: {
-                      type: "fixedPoint",
-                      precision: ptro_gen_valor_decimales
-                  },
-              },
-              {
-                  dataField: 'IntTotal',
-                  caption: 'Total',
-                  format: {
-                      type: "fixedPoint",
-                      precision: ptro_gen_valor_decimales
-                  },
-              },
-
+                {
+                    dataField: 'IntDocumento',
+                    caption: 'Documento',
+                },
+                {
+                    dataField: 'IntDocRef',
+                    caption: 'Doc Ref',
+                },
+                {
+                    dataField: 'DatFecha',
+                    caption: 'Fecha',
+                    dataType: "date",
+                    format: "yyyy-MM-dd",
+                    sortOrder: 'desc'
+                },
+                {
+                    dataField: 'IntValor',
+                    caption: 'Valor',
+                    format: {
+                        type: "fixedPoint",
+                        precision: ptro_gen_valor_decimales
+                    },
+                },
+                {
+                    dataField: 'IntIva',
+                    caption: 'IVA',
+                    format: {
+                        type: "fixedPoint",
+                        precision: ptro_gen_valor_decimales
+                    },
+                },
+                {
+                    dataField: 'IntTotal',
+                    caption: 'Total',
+                    format: {
+                        type: "fixedPoint",
+                        precision: ptro_gen_valor_decimales
+                    },
+                }
             ],
-            onContentReady(e) {
-
-            },
-
             onSelectionChanged(selectedItems) {
                 const data = selectedItems.selectedRowsData[0];
                 if (data) {
@@ -650,9 +605,6 @@ app.controller('GestionGestionTercerosController', function GestionGestionTercer
         });
     }
 
-
-    /// ************Cargar primer data grid  tab  Cartera
-    // cargar los datos de data en el ArrayStore
     $rootScope.cargarCarteraTerceros = function (data) {
         if (data != "") {
             data.forEach(function (d) {
@@ -662,10 +614,8 @@ app.controller('GestionGestionTercerosController', function GestionGestionTercer
         }
     }
 
-    // vaciar cuando  abre este  el data grid sin infomacion 
     Maestro_CarteraTerceros_Obtener("", "", "", 1, 1)
 
-    // mostrar datos en data grid de tab cartera   Primer grid
     function Maestro_CarteraTerceros_Obtener(PTercero, PDependencia, PTransaccion, PAplicaA, Porigen) {
         $("#Grid_Cartera_Tercero").dxDataGrid({
             loadPanel: {
@@ -698,15 +648,11 @@ app.controller('GestionGestionTercerosController', function GestionGestionTercer
         var Porigen = 1;
 
         SrvProcesosGeneralesERP.ConsultarCartera(PTercero, PDependencia, PTransaccion, PAplicaA, Porigen).then(function (response) {
-
             $rootScope.ConsultarCarteraGTercero(response)
-
         });
-
     }
 
     $rootScope.ConsultarCarteraGTercero = function (data) {
-        //$('#wait').show();
         SrvEmpresas.ConsultarAutenticadaSinPermiso().then(function (response) {
 
             CalculaCartera = response.IntCalculaCartera
@@ -714,7 +660,6 @@ app.controller('GestionGestionTercerosController', function GestionGestionTercer
 
             $rootScope.cargarCarteraTerceros(CarteraTerceros);
 
-            //  validacion columnas de Cuota Tipo Grupo
             let CuotaVisble = false;
             let GrupoVisble = false;
             let TextoColCuota = "";
@@ -728,14 +673,12 @@ app.controller('GestionGestionTercerosController', function GestionGestionTercer
 
             GrupoTexto = (CalculaCartera === 2) ? "Grupo" : "";
 
-            //  cargar primer data  grid  de cartera 
             $("#Grid_Cartera_Tercero").dxDataGrid({
                 dataSource: {
                     store: AlmacenCarteraTerceros,
                     reshapeOnPush: true,
                     pushAggregationTimeout: 100,
                 },
-
                 paging: {
                     pageSize: 10,
                 },
@@ -743,6 +686,9 @@ app.controller('GestionGestionTercerosController', function GestionGestionTercer
                     visible: true,
                     showPageSizeSelector: true,
                     allowedPageSizes: [10, 25, 50]
+                },
+                sorting: {
+                    mode: "multiple",
                 },
                 remoteOperations: true,
                 allowColumnReordering: true,
@@ -804,6 +750,7 @@ app.controller('GestionGestionTercerosController', function GestionGestionTercer
                     {
                         caption: 'Edad',
                         dataField: 'Edad',
+                        sortOrder: 'desc'
                     },
                     {
                         caption: 'Valor',
@@ -814,7 +761,6 @@ app.controller('GestionGestionTercerosController', function GestionGestionTercer
                         },
                     }
                 ],
-
                 onSelectionChanged(selectedItems) {
                     const data = selectedItems.selectedRowsData[0];
                     if (data) {
@@ -822,20 +768,14 @@ app.controller('GestionGestionTercerosController', function GestionGestionTercer
                         Maestro_GestionTerceros_Obtener_Gestion(data.Tr, data.Doc)
                         Maestro_GestionTerceros_Obtener_Productos(data.Tr, data.Doc)
                         Maestro_GestionTerceros_Obtener_Pagos(data.Tr, data.Doc)
-
                     }
                 }
             });
 
-        }, function (error) {
-
-            console.error("Error al consultar IntCalculaCartera:", error);
         });
-        //data = data.Datos ? data.Datos : [];
 
     }
 
-    /// ************Cargar segundo data grid  tab  Productos 
     $rootScope.cargarGestionTercerosProductos = function (data) {
         if (data != "") {
             data.forEach(function (d) {
@@ -846,7 +786,7 @@ app.controller('GestionGestionTercerosController', function GestionGestionTercer
     }
 
     Maestro_GestionTerceros_Obtener_Productos("", 0)
-    /// mostrar datos en data grid de tab Productos segundo data grid 
+
     function Maestro_GestionTerceros_Obtener_Productos(codigo_transaccion, codigo_documento) {
         $("#Grid_GestionTercero_Productos").dxDataGrid({
             loadPanel: {
@@ -871,10 +811,6 @@ app.controller('GestionGestionTercerosController', function GestionGestionTercer
     }
 
     $rootScope.Consulta_GestionTerceros_productos = function (data) {
-        //$('#wait').show();
-
-        //data = data.Datos ? data.Datos : [];
-
         GestionTercerosProductos = data;
         $rootScope.cargarGestionTercerosProductos(GestionTercerosProductos);
 
@@ -959,8 +895,6 @@ app.controller('GestionGestionTercerosController', function GestionGestionTercer
 
     }
 
-
-    ///************ Cargar segundo data grid  tab  Pagos 
     $rootScope.cargarGestionTercerosPagos = function (data) {
         if (data != "") {
             data.forEach(function (d) {
@@ -971,34 +905,26 @@ app.controller('GestionGestionTercerosController', function GestionGestionTercer
     }
 
     Maestro_GestionTerceros_Obtener_Pagos("", 0)
+
     function Maestro_GestionTerceros_Obtener_Pagos(codigo_transaccion, codigo_documento) {
-        // Desactivar el panel de carga para el grid
         $("#Grid_GestionTercero_Pagos").dxDataGrid({
             loadPanel: {
                 enabled: false,
             },
         });
 
-        // Limpiar el array de datos almacenados
         Gestion_Tercero_Pagos_Storage = [];
 
-        // Asegúrate de inicializar correctamente AlmacenGestion_Tercero_Pagos
         AlmacenGestion_Tercero_Pagos = new DevExpress.data.ArrayStore({
             key: "IdSeguridad",
             data: Gestion_Tercero_Pagos_Storage,
             onPush: function (changes) {
-                // Refrescar el grid después de insertar los datos
                 $("#Grid_GestionTercero_Pagos").dxDataGrid("instance").refresh();
             },
         });
 
-        // Llamada a la función para consultar pagos
         SrvGestionTerceros.ConsultarPagosGestionTerceros(codigo_transaccion, codigo_documento).then(function (response) {
-
-            // Llamar a la función para procesar la respuesta
             $rootScope.Consulta_GestionTerceros_Pagos(response);
-        }).catch(function (error) {
-            console.error("Error al consultar pagos:", error);
         });
     }
 
@@ -1038,10 +964,6 @@ app.controller('GestionGestionTercerosController', function GestionGestionTercer
             },
             focusedRowEnabled: true,
             columns: [
-                 //{
-                 //    caption: 'Transacción',
-                 //    dataField: 'IntTipoRecibo',
-                 //},
                  {
                      caption: 'Transacción ',
                      dataField: 'IntTipoRecibo',
@@ -1060,11 +982,9 @@ app.controller('GestionGestionTercerosController', function GestionGestionTercer
                              if (!item) {
                                  return '';
                              }
-
                              return `${item.IntIdTransaccion} - ${item.StrDescripcion}`;
                          },
                      }
-
                  },
                  {
                      caption: 'Documento',
@@ -1090,15 +1010,11 @@ app.controller('GestionGestionTercerosController', function GestionGestionTercer
                            type: 'fixedPoint',
                            precision: ptro_gen_valor_decimales_d
                        }
-
                    },
-
             ]
         })
     };
 
-
-    ///************  consultar Cargar segundo data grid  tab  Gestion 
     $rootScope.ConsultarDocumentosGestion = function (data) {
         if (data != "") {
             data.forEach(function (d) {
@@ -1109,19 +1025,16 @@ app.controller('GestionGestionTercerosController', function GestionGestionTercer
     }
 
     Maestro_GestionTerceros_Obtener_Gestion("", 0)
-    // modal de Gestion
+
     function Maestro_GestionTerceros_Obtener_Gestion(codigo_transaccion, codigo_documento) {
-        // Desactivar el panel de carga para el grid
         $("#Grid_GestionTercero_Gestion").dxDataGrid({
             loadPanel: {
                 enabled: false,
             },
         });
 
-        // Limpiar el array de datos almacenados
         Gestion_Tercero_Gestion_Storage = [];
 
-        // Inicializar correctamente AlmacenGestion_Tercero_Gestion
         AlmacenGestion_Tercero_Gestion = new DevExpress.data.ArrayStore({
             key: "IdSeguridad",
             data: Gestion_Tercero_Gestion_Storage,
@@ -1131,18 +1044,14 @@ app.controller('GestionGestionTercerosController', function GestionGestionTercer
         });
 
 
-        // Llamada a la función para consultar la gestión
         SrvGestionTerceros.ConsultarDocumentosGestion(codigo_transaccion, codigo_documento).then(function (response) {
-            // Llamar a la función para procesar la respuesta
             $rootScope.Consulta_GestionTerceros_Gestion(response);
-
         }).catch(function (error) {
 
         });
 
         $rootScope.Consulta_GestionTerceros_Gestion = function (data) {
             GestiontercerosGestion = data.Datos;
-
             $rootScope.ConsultarDocumentosGestion(GestiontercerosGestion);
         }
 
@@ -1197,8 +1106,6 @@ app.controller('GestionGestionTercerosController', function GestionGestionTercer
                     validationCancelChanges: "Cancelar cambios"
                 },
             },
-
-            // Actualizar Documeto Gestion 
             onRowUpdated: function (e) {
                 var datos = e.data;
 
@@ -1213,8 +1120,6 @@ app.controller('GestionGestionTercerosController', function GestionGestionTercer
                     DevExpress.ui.notify("Registro actualizado con éxito", 'success', 3000);
                 })
             },
-
-            // Insertar Documeto Gestion 
             onRowInserted: function (e) {
                 var datos = e.data;
                 var ObjDocumentoGestion = ({
@@ -1226,18 +1131,14 @@ app.controller('GestionGestionTercerosController', function GestionGestionTercer
 
                 SrvGestionTerceros.InsertarDocumentoGestion(ObjDocumentoGestion).then(function (response) {
                     DevExpress.ui.notify("Registro almacenado con éxito", 'success', 3000);
-
                 })
 
 
             },
-
-            // Eliminar Documeto Gestion 
             onRowRemoved: function (e) {
                 var datos = e.data;
                 SrvGestionTerceros.EliminarDocumentoGestion(datos.IdSeguridad).then(function (response) {
                     DevExpress.ui.notify("Registro Eliminado con éxito", 'success', 3000);
-
                 })
             },
             columns: [
@@ -1260,7 +1161,6 @@ app.controller('GestionGestionTercerosController', function GestionGestionTercer
                     dataType: 'string',
                     allowEditing: true,
                 }, {
-                    // Button abrir modal  citas 
                     type: "buttons",
                     buttons: [
                         "edit",
@@ -1274,19 +1174,14 @@ app.controller('GestionGestionTercerosController', function GestionGestionTercer
 
                                 Datos_GestionTerceros_HoraINew = new Date();
                                 Datos_GestionTerceros_HoraFNew = new Date();
-                                // sumar 30 minutos a  hora final de cita
                                 Datos_GestionTerceros_HoraFNew.setMinutes(Datos_GestionTerceros_HoraFNew.getMinutes() + 30);
-                                // Actualizar hora inicial de la  interfaz de agenda (modal)
                                 $('#txtCitas_Gestion_Terceros_HoraI').dxDateBox("instance").option("value", Datos_GestionTerceros_HoraINew);
                                 $('#txtCitas_Gestion_Terceros_HoraF').dxDateBox("instance").option("value", Datos_GestionTerceros_HoraFNew);
-
                             }
                         }
                     ]
                 }
-
             ],
-
             onInitNewRow: function (e) {
                 var Usuario = JSON.parse(sessionStorage.getItem("DatosUsuario"))
 
@@ -1301,13 +1196,8 @@ app.controller('GestionGestionTercerosController', function GestionGestionTercer
 
         //************************************************************************
         /// Modal Citas  Citas Gestion tercero  
-
-
         function limpiarNewForm() {
-
-            //$("#txtCitas_Gestion_Terceros_CargarTercero").dxValidator("instance").reset();
             $('#txtCitas_Gestion_Terceros_CargarTercero').dxLookup({}).dxValidator({ validationRules: [] });
-
             $('#txtCitas_Gestion_Terceros_Dependencia').dxDropDownBox({}).dxValidator({ validationRules: [] });
             $('#txtCitas_Gestion_Terceros_Oportunidad').dxLookup({}).dxValidator({ validationRules: [] });
             $('#txtCitas_Gestion_Terceros_Actividad').dxLookup({}).dxValidator({ validationRules: [] });
@@ -1320,7 +1210,6 @@ app.controller('GestionGestionTercerosController', function GestionGestionTercer
             $('#txtCitas_Gestion_Terceros_HoraI').dxDateBox({}).dxValidator({ validationRules: [] });
             $('#txtCitas_Gestion_Terceros_HoraF').dxDateBox({}).dxValidator({ validationRules: [] });
             $('#txtCitas_Gestion_Terceros_Observaciones').dxTextArea({}).dxValidator({ validationRules: [] });
-
         }
 
         function AbrirFormNew(data) {
@@ -1330,7 +1219,6 @@ app.controller('GestionGestionTercerosController', function GestionGestionTercer
             hora_inicio = obtenerHora(data.DatInicio, false);
             hora_fin = obtenerHora(data.DatFinal, false);
 
-
             $("#BtnGestionterceroCerrarCita").dxButton({
                 icon: "close",
                 type: "normal",
@@ -1339,14 +1227,12 @@ app.controller('GestionGestionTercerosController', function GestionGestionTercer
                 }
             });
 
-            // Botón Guardar
             $("#BtnGuardarCitas_Gestion_Terceros").dxButton({
                 icon: "save",
                 text: "Guardar",
                 type: "success",
                 validationGroup: ValidarCitasNew,
                 onClick: function (e) {
-                    // Verificar si el tercero está seleccionado
                     if (!Datos_GestionTerceros_TerceroNew) {
                         var lookupInstance = $("#txtCitas_Gestion_Terceros_CargarTercero")
                             .dxLookup({})
@@ -1359,24 +1245,20 @@ app.controller('GestionGestionTercerosController', function GestionGestionTercer
                             })
                             .dxValidator("instance");
 
-                        // Validar y detener la ejecución si no es válido
                         var validationResult = lookupInstance.validate();
                         if (!validationResult.isValid) {
                             return;
                         }
                     }
 
-                    // Validar el grupo completo
                     var result = e.validationGroup.validate();
                     if (result.isValid) {
-                        // Guardar datos si la validación es exitosa
                         GuardarCita(true, "");
                         cerrarModal('modal_GestionTercero_Cita');
                     }
                 }
             });
 
-            // Botón Cancelar
             $(".BtnCancelarCitas").dxButton({
                 icon: "close",
                 text: "Cancelar",
@@ -1387,7 +1269,6 @@ app.controller('GestionGestionTercerosController', function GestionGestionTercer
                 }
             });
 
-            ////  Declarar Valores_Defecto
             var Valores_Defecto = JSON.parse(sessionStorage.getItem("Valores_Defecto"));
             const usuario_actual = JSON.parse(sessionStorage.getItem("DatosUsuario"));
 
@@ -1396,7 +1277,7 @@ app.controller('GestionGestionTercerosController', function GestionGestionTercer
             } else {
                 $('#label_tooltip_param3crm').text("Parámetro 3:")
             }
-            ///// validar citas
+
             var ValidarCitasNew = "ValidarCitasNew";
 
             $("#Validar_Citas_New").dxValidationSummary(
@@ -1404,8 +1285,6 @@ app.controller('GestionGestionTercerosController', function GestionGestionTercer
                 validationGroup: ValidarCitasNew
             });
 
-
-            //Tercero
             CargarListaLookupC("api/Terceros/Obtener", "txtCitas_Gestion_Terceros_CargarTercero", "Terceros", "StrIdTercero", "StrNombre", codpermiso_Citas);
             $("#txtCitas_Gestion_Terceros_CargarTercero").dxLookup({
                 label: "Tercero",
@@ -1421,12 +1300,9 @@ app.controller('GestionGestionTercerosController', function GestionGestionTercer
                     envia_foco_al_siguiente_campo(index)
                 },
                 onValueChanged: function (res) {
-                    // Obtener valor campo
                     Datos_GestionTerceros_TerceroNew = res.value;
 
-                    // Validar si el campo está vacío
                     if (Datos_GestionTerceros_TerceroNew == undefined || Datos_GestionTerceros_TerceroNew == '') {
-                        // Agregar validación
                         $("#txtCitas_Gestion_Terceros_CargarTercero").dxLookup({}).dxValidator({
                             validationGroup: ValidarCitasNew,
                             validationRules: [{
@@ -1591,7 +1467,6 @@ app.controller('GestionGestionTercerosController', function GestionGestionTercer
                                         dataGrid.selectRows(args.value, false);
                                         e.component.close();
                                         Datos_GestionTerceros_DependenciaNew = args.value;
-                                        console.log("cambio", args.value)
                                     });
 
                                     return $dataGrid;
@@ -1661,7 +1536,6 @@ app.controller('GestionGestionTercerosController', function GestionGestionTercer
                     return $dataGrid;
                 }
             });
-
 
             //Oportunidad
             CargarListaLookupC("api/Oportunidades/ConsultarNew?valida_permiso=false", "txtCitas_Gestion_Terceros_Oportunidad", "Oportunidades", "IdOportunidad", "Nombre", codpermiso_Citas);
@@ -1914,7 +1788,6 @@ app.controller('GestionGestionTercerosController', function GestionGestionTercer
                     }
                 }
             });
-
         }
 
         //Recordar
@@ -1943,7 +1816,6 @@ app.controller('GestionGestionTercerosController', function GestionGestionTercer
                     var index = Number($("#txtCitas_Gestion_Terceros_Recordar").dxCheckBox("instance").option().tabIndex);
                     envia_foco_al_siguiente_campo(index)
                 }
-
             }
         });
 
@@ -2073,60 +1945,19 @@ app.controller('GestionGestionTercerosController', function GestionGestionTercer
                     ),
                     StrObservaciones: Datos_GestionTerceros_ObservacionesNew
                 });
-                console.log(ObjNewCita)
                 imagen_de_carga = false;
                 SrvCitas.Guardar(ObjNewCita).then(function (data) {
                     data = data.Datos;
                     limpiarNewForm();
 
-                    //popup_form_new.hide();
                     DevExpress.ui.notify("Se realizo la agenda correctamente.", 'success', 3000);
 
                 });
-            }// else {
-
-            //    Datos_GestionTerceros_FechaIAct = new Date(Datos_GestionTerceros_FechaIAct);
-            //    Datos_GestionTerceros_FechaFAct = new Date(Datos_GestionTerceros_FechaFAct);
-            //    Datos_GestionTerceros_HoraIAct = new Date(Datos_GestionTerceros_HoraIAct);
-            //    Datos_GestionTerceros_HoraFAct = new Date(Datos_GestionTerceros_HoraFAct);
-
-            //    var ObjActCita = ({
-            //        IdCita: IdCita,
-            //        StrTercero: Datos_GestionTerceros_TerceroAct,
-            //        StrVinculado: Datos_GestionTerceros_DependenciaAct,
-            //        Oportunidad: Datos_GestionTerceros_OportunidadAct,
-            //        StrActividad: Datos_GestionTerceros_ActividadAct,
-            //        StrParametro1: Datos_GestionTerceros_Parametro3CrmAct,
-            //        IntClasificacion: Datos_GestionTerceros_ClasificarAct,
-            //        IntEstado: Datos_GestionTerceros_EstadoAct,
-            //        StrUsuario: Datos_GestionTerceros_RecursoAct,
-            //        BitTodoDia: Datos_GestionTerceros_AllDayAct,
-            //        BitRecordar: Datos_GestionTerceros_RecordarAct,
-            //        BitAgendar: true,
-            //        DatInicio: new Date(
-            //            Datos_GestionTerceros_FechaIAct.getFullYear(),
-            //            Datos_GestionTerceros_FechaIAct.getMonth(),
-            //            Datos_GestionTerceros_FechaIAct.getDate(),
-            //            Datos_GestionTerceros_HoraIAct.getHours(),
-            //            Datos_GestionTerceros_HoraIAct.getMinutes()
-            //        ),
-            //        DatFinal: new Date(
-            //            Datos_GestionTerceros_FechaFAct.getFullYear(),
-            //            Datos_GestionTerceros_FechaFAct.getMonth(),
-            //            Datos_GestionTerceros_FechaFAct.getDate(),
-            //            Datos_GestionTerceros_HoraFAct.getHours(),
-            //            Datos_GestionTerceros_HoraFAct.getMinutes()
-            //        ),
-            //        StrObservaciones: Datos_GestionTerceros_ObservacionesAct
-            //    });
-
-            //    imagen_de_carga = false;
-            //}
+            }
         }
 
     }
 
-    ///   ************* Consultar primer data grid tab Emails
     $rootScope.cargarEmailTerceros = function (data) {
         if (data != "") {
             data.forEach(function (d) {
@@ -2136,11 +1967,9 @@ app.controller('GestionGestionTercerosController', function GestionGestionTercer
         }
     }
 
-    //  Mostrar datos en data grid de tab Emails Primer grid
     Maestro_EmailTerceros_Obtener("")
 
-    function Maestro_EmailTerceros_Obtener(codigo_Tercero) {
-    
+    function Maestro_EmailTerceros_Obtener(codigo_Tercero) { 
         $("#Grid_Emails_Tercero").dxDataGrid({
             loadPanel: {
                 enabled: false,
@@ -2157,10 +1986,7 @@ app.controller('GestionGestionTercerosController', function GestionGestionTercer
 
         SrvCorreosEnviados.ConsultarTrazaEmail(codigo_Tercero).then(function (response) {
             $rootScope.ConsultarEmailTerceros(response)
-        });
-
-
-   
+        });   
     }
 
     $rootScope.ConsultarEmailTerceros = function (data) {
@@ -2169,13 +1995,11 @@ app.controller('GestionGestionTercerosController', function GestionGestionTercer
 
         $rootScope.cargarEmailTerceros(EmailTerceros);
 
-
         $("#Grid_Emails_Tercero").dxDataGrid({
             dataSource: {
                 store: AlmacenEmailTerceros,
                 reshapeOnPush: true,
                 pushAggregationTimeout: 100,
-
             },
             paging: {
                 pageSize: 10,
@@ -2258,7 +2082,6 @@ app.controller('GestionGestionTercerosController', function GestionGestionTercer
                     var id_mensaje = data.StrIdServidor;
 
                     if (!id_mensaje) {
-                        console.error("Error: ID del mensaje está vacío o no es válido.");
                         return;
                     }
 
@@ -2269,15 +2092,9 @@ app.controller('GestionGestionTercerosController', function GestionGestionTercer
                         type: "POST",
                         data: { id_mensaje: id_mensaje },
                         success: function (response) {
-
                             $("#tabs_gestion_terceros_TrazaEmail").show();
 
-                            var datos = response.Seguimiento && response.Seguimiento.length > 0
-                                ? response.Seguimiento.map(function (item) {
-                                    return item;
-                                })
-                                : [];
-
+                            var datos = response.Seguimiento && response.Seguimiento.length > 0 ? response.Seguimiento.map(function (item) { return item; }) : [];
 
                             $("#Grid_GestionTercero_TrazaEmail").dxDataGrid({
                                 dataSource: datos,
@@ -2342,13 +2159,9 @@ app.controller('GestionGestionTercerosController', function GestionGestionTercer
                             });
                         },
                     });
-                } else {
-                    console.log("No hay datos seleccionados");
                 }
             }
-
         })
-
     }
 
 });

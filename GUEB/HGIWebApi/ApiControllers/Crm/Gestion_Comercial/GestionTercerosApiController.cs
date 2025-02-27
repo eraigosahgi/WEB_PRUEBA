@@ -102,24 +102,28 @@ namespace HGIWebApi.ApiControllers
             {
 
                 ModeloAutenticacion autenticacion = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+                int AgnoActual = autenticacion.App_Parametros.UsuarioAnyo;
+                int PeriodoActual = autenticacion.App_Parametros.UsuarioPeriodo;
+
                 /// llama la s instancias
                 Cl_FuncionesBDErp ctrl_erp = new Cl_FuncionesBDErp(autenticacion);
                 Ctrl_Terceros ctrl_Terco = new Ctrl_Terceros(autenticacion);
 
                 /* Cartera  */
-                decimal carteraSaldo = ctrl_erp.GetCarteraSaldo("*", 0, 0, PTercero, "0", 1, 1);
+                decimal carteraSaldo = ctrl_erp.GetCarteraSaldo("*", 0, "0", PTercero, "0", 1, 1);
 
                 /*Ventas  */
-                decimal ventas = ctrl_erp.GetVentas("*", 8, PTercero);
+                decimal ventas = ctrl_erp.GetVentas("*", 0, PTercero);
 
                 /* Pagos */
                 decimal pagos = ctrl_erp.GetPagos("*", 0, PTercero);
 
                 //Pagos Promedio Mes
-                var pagosPromedioMes = ctrl_erp.GetPagosDias(0, PTercero, Cl_VariablesGlobales.AgnoActual, Cl_VariablesGlobales.PeriodoActual);
+                var pagosPromedioMes = ctrl_erp.GetPagosDias(0, PTercero, AgnoActual, PeriodoActual);
 
                 // Pagos Promedio Año 
-                var PagoPromedioAño = ctrl_erp.GetPagosDias(0, PTercero, Cl_VariablesGlobales.AgnoActual, 0);
+                var PagoPromedioAño = ctrl_erp.GetPagosDias(0, PTercero, AgnoActual, 0);
 
                 // Pagos Promedio General 
                 var PagoPromedioGeneral = ctrl_erp.GetPagosDias(0, PTercero, 0, 0);
@@ -139,10 +143,10 @@ namespace HGIWebApi.ApiControllers
                 var cupoCreditoDisponible = cupocreditoTotal1 - carteraSaldo;
 
                 //Pagos Mayor Mes
-                var pagosMayorMes = ctrl_erp.GetPagosDias(1, PTercero, Cl_VariablesGlobales.AgnoActual, Cl_VariablesGlobales.PeriodoActual);
+                var pagosMayorMes = ctrl_erp.GetPagosDias(1, PTercero, AgnoActual, PeriodoActual);
 
                 // Pagos Mayor Año 
-                var PagoMayorAño = ctrl_erp.GetPagosDias(1, PTercero, Cl_VariablesGlobales.AgnoActual, 0);
+                var PagoMayorAño = ctrl_erp.GetPagosDias(1, PTercero, AgnoActual, 0);
 
                 // Pagos Mayor General 
                 var PagoMayorGeneral = ctrl_erp.GetPagosDias(1, PTercero, 0, 0);

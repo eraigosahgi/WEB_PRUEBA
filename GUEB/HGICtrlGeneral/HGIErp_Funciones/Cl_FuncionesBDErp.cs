@@ -551,7 +551,6 @@ namespace HGICtrlGeneral.HGIErp_Funciones
             }
         }
 
-
         public decimal GetProductoPrecio(string PStrBodega, string PstrTercero, string PstrProducto, int Lista, DateTime PdatFecha, string PVinculado)
         {
             decimal VPrecio, PListaPrecio;
@@ -913,25 +912,64 @@ namespace HGICtrlGeneral.HGIErp_Funciones
             }
         }
 
-        public decimal GetCarteraSaldo(string PStrTransaccion, long PDocumento, int PCuota, string PTercero, string PLocal, byte PTipoCartera, byte PTipoValor)
+        public decimal GetCarteraSaldo(string PStrTransaccion, long PDocumento, string PCuota, string PTercero, string PLocal, byte PTipoCartera, byte PTipoValor)
         {
+            string StrSql = "";
+            string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
+
+            switch (PTipoValor)
+            {
+                case 1:
+                    {
+                        StrSql = "SELECT  Sum(IntSaldoF) as Saldo" + Environment.NewLine;
+                        break;
+                    }
+
+                case 2:
+                    {
+                        StrSql = "SELECT  Sum(IntSaldoI) as Saldo" + Environment.NewLine;
+                        break;
+                    }
+            }
+
+            int EmpresaActual = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
+            int AgnoActual = autenticacion.App_Parametros.UsuarioAnyo;
+            int PeriodoActual = autenticacion.App_Parametros.UsuarioPeriodo;
+
+
+            StrSql += "FROM QryCartera as TblCartera" + Environment.NewLine;
+            StrSql += "Inner Join TblDocumentos On TblCartera.intEmpresa = TblDocumentos.intEmpresa And TblCartera.IntTransaccion = TblDocumentos.IntTransaccion and TblCartera.intDocumento = TblDocumentos.intDocumento" + Environment.NewLine;
+            StrSql += "Inner Join TblTransacciones On TblDocumentos.intEmpresa = TblTransacciones.intEmpresa And TblDocumentos.IntTransaccion = TblTransacciones.IntIdTransaccion " + Environment.NewLine;
+            StrSql += "WHERE TblCartera.IntEmpresa = " + EmpresaActual + Environment.NewLine;
+            StrSql += "AND TblCartera.IntAno = " + AgnoActual + Environment.NewLine;
+            StrSql += "AND TblCartera.IntPeriodo = " + PeriodoActual + Environment.NewLine;
+            if (PStrTransaccion != "*")
+                StrSql += "AND TblCartera.IntTransaccion = '" + PStrTransaccion + "'" + Environment.NewLine;
+            if (PDocumento > 0)
+                StrSql += "AND TblCartera.IntDocumento = " + PDocumento + Environment.NewLine;
+            if (PCuota != "0")
+                StrSql += "AND TblCartera.IntCuota = '" + PCuota + "'" + Environment.NewLine;
+            if (PTercero != "*" && PTercero != "0")
+                StrSql += "AND StrTercero = '" + PTercero + "'" + Environment.NewLine;
+            if (PLocal != "*" && PLocal != "0")
+                StrSql += "AND StrLocal = '" + PLocal + "'" + Environment.NewLine;
+            switch (PTipoCartera)
+            {
+                case 1:
+                    {
+                        StrSql += "And TblTransacciones.IntCxC = 1" + Environment.NewLine;
+                        break;
+                    }
+                case 2:
+                    {
+                        StrSql += "And TblTransacciones.IntCxP = 1" + Environment.NewLine;
+                        break;
+                    }
+            }
+
             try
             {
-                List<QryCartera> data = (from cartera in context.QryCartera
-                                         join trx in context.TblTransacciones on new { cartera.IntEmpresa, cartera.IntTransaccion } equals new { trx.IntEmpresa, IntTransaccion = trx.IntIdTransaccion }
-                                         join doc in context.TblDocumentos on new { cartera.IntEmpresa, cartera.IntTransaccion, cartera.IntDocumento } equals new { doc.IntEmpresa, doc.IntTransaccion, doc.IntDocumento }
-                                         where cartera.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
-                                         && cartera.IntAno == autenticacion.App_Parametros.UsuarioAnyo
-                                         && cartera.IntPeriodo == autenticacion.App_Parametros.UsuarioPeriodo
-                                         && (PStrTransaccion != "*") ? cartera.IntTransaccion.Equals(PStrTransaccion) : cartera.IntTransaccion != null
-                                         && (PDocumento > 0) ? cartera.IntDocumento == PDocumento : cartera.IntDocumento != null
-                                         && (PCuota != 0) ? cartera.IntCuota == PCuota : cartera.IntTransaccion != null
-                                         && (PTercero != "*" && PTercero != "0") ? doc.StrTercero.Equals(PTercero) : doc.StrTercero != null
-                                         && (PLocal != "*" && PLocal != "0") ? doc.StrLocal.Equals(PLocal) : doc.StrLocal != null
-                                         && ((PTipoCartera == 1) ? trx.IntCxC == 1 : (PTipoCartera == 2) ? trx.IntCxP == 1 : trx.IntIdTransaccion != null)
-                                         select cartera).ToList();
-
-                return data.Sum(x => x.IntSaldoF.Value);
+                return Convert.ToDecimal(Cl_FuncionesBD.RetornaSql(StrSql, conexion_sql, true));
             }
             catch (Exception exception)
             {
@@ -941,24 +979,31 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 
         public decimal GetVentas(string PTransaccion, long PDocumento, string PTercero)
         {
+            string StrSql;
+            string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
+
+            int EmpresaActual = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
+            int AgnoActual = autenticacion.App_Parametros.UsuarioAnyo;
+            int PeriodoActual = autenticacion.App_Parametros.UsuarioPeriodo;
+
+            StrSql = "SELECT  COALESCE(Sum(IntSubTotal *  TblTransacciones.IntOperacionDoc),0) as IntValor" + Environment.NewLine;
+            StrSql += "FROM TblDocumentos" + Environment.NewLine;
+            StrSql += "Inner Join TblTransacciones  On TblDocumentos.intEmpresa = TblTransacciones.intEmpresa And TblDocumentos.IntTransaccion = TblTransacciones.IntIdTransaccion" + Environment.NewLine;
+            StrSql += "WHERE TblDocumentos.IntEmpresa = " + EmpresaActual + Environment.NewLine;
+            StrSql += "AND TblDocumentos.IntAno = " + AgnoActual + Environment.NewLine;
+            StrSql += "AND TblDocumentos.IntPeriodo = " + PeriodoActual + Environment.NewLine;
+            StrSql += "AND TblTransacciones.IntFactura = 1" + Environment.NewLine;
+            if (PTransaccion != "*")
+                StrSql += "aND TblDocumentos.IntTransaccion = '" + PTransaccion + "'" + Environment.NewLine;
+            if (PDocumento > 0)
+                StrSql += "AND TblDocumentos.IntDocumento = " + PDocumento + Environment.NewLine;
+
+            if (PTercero != "*")
+                StrSql += "AND TblDocumentos.StrTercero = '" + PTercero + "'" + Environment.NewLine;
+
             try
             {
-                decimal resultado = (from doc in context.TblDocumentos
-                                     join trx in context.TblTransacciones on new { doc.IntEmpresa, doc.IntTransaccion } equals new { trx.IntEmpresa, IntTransaccion = trx.IntIdTransaccion }
-                                     where doc.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
-                                     && doc.IntAno == autenticacion.App_Parametros.UsuarioAnyo
-                                     && doc.IntPeriodo == autenticacion.App_Parametros.UsuarioPeriodo
-                                     && trx.IntFactura == 1
-                                     && (PTransaccion != "*") ? doc.IntTransaccion.Equals(PTransaccion) : doc.IntTransaccion != null
-                                     && (PDocumento > 0) ? doc.IntDocumento == PDocumento : doc.IntDocumento != null
-                                      && (PTercero != "*") ? doc.StrTercero.Equals(PTercero) : doc.StrTercero != null
-                                     select new
-                                     {
-                                         doc.IntSubtotal,
-                                         trx.IntOperacionDoc
-                                     }).Sum(x => x.IntSubtotal * x.IntOperacionDoc);
-
-                return resultado;
+                return Convert.ToDecimal(Cl_FuncionesBD.RetornaSql(StrSql, conexion_sql, true));
             }
             catch (Exception exception)
             {
@@ -968,22 +1013,31 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 
         public decimal GetPagos(string PTransaccion, long PDocumento, string PTercero)
         {
+            string StrSql;
+            string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
+
+            int EmpresaActual = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
+            int AgnoActual = autenticacion.App_Parametros.UsuarioAnyo;
+            int PeriodoActual = autenticacion.App_Parametros.UsuarioPeriodo;
+
+
+            StrSql = "SELECT  COALESCE(Sum(IntValor),0)" + Environment.NewLine;
+            StrSql += "FROM TblForPagos" + Environment.NewLine;
+            StrSql += "Inner Join TblDocPagos On TblForPagos.intEmpresa = TblDocPagos.intEmpresa And TblForPagos.IntTipoRecibo = TblDocPagos.IntTipoRecibo and TblForPagos.IntRecibo = TblDocPagos.IntRecibo" + Environment.NewLine;
+            StrSql += "WHERE TblDocPagos.IntEmpresa = " + EmpresaActual + Environment.NewLine;
+            StrSql += "AND TblDocPagos.IntAno = " + AgnoActual + Environment.NewLine;
+            StrSql += "AND TblDocPagos.IntPeriodo = " + PeriodoActual + Environment.NewLine;
+            if (PTransaccion != "*")
+                StrSql += "aND TblDocPagos.IntTipoRecibo = '" + PTransaccion + "'" + Environment.NewLine;
+            if (PDocumento > 0)
+                StrSql += "AND TblDocPagos.IntRecibo = " + PDocumento + Environment.NewLine;
+
+            if (PTercero != "*")
+                StrSql += "AND TblDocPagos.StrTercero = '" + PTercero + "'" + Environment.NewLine;
+
             try
             {
-                decimal resultado = (from forPago in context.TblForPagos
-                                     join pago in context.TblDocPagos on new { forPago.IntEmpresa, forPago.IntTipoRecibo, forPago.IntRecibo } equals new { pago.IntEmpresa, pago.IntTipoRecibo, pago.IntRecibo }
-                                     where pago.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
-                                     && pago.IntAno == autenticacion.App_Parametros.UsuarioAnyo
-                                     && pago.IntPeriodo == autenticacion.App_Parametros.UsuarioPeriodo
-                                     && (PTransaccion != "*") ? pago.IntTipoRecibo.Equals(PTransaccion) : pago.IntTipoRecibo != null
-                                     && (PDocumento > 0) ? pago.IntRecibo == PDocumento : pago.IntRecibo != null
-                                     && (PTercero != "*") ? pago.StrTercero.Equals(PTercero) : pago.StrTercero != null
-                                     select new
-                                     {
-                                         forPago.IntValor
-                                     }).Sum(x => x.IntValor);
-
-                return resultado;
+                return Convert.ToDecimal(Cl_FuncionesBD.RetornaSql(StrSql, conexion_sql, true));
             }
             catch (Exception exception)
             {
@@ -993,29 +1047,47 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 
         public double GetPagosDias(byte PTipo, string PstrTercero, int PintAno, int PintPeriodo)
         {
+            string StrSql;
+            string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
+
+            switch (PTipo)
+            {
+                case 0:
+                    {
+                        StrSql = "Select Avg" + Environment.NewLine;
+                        break;
+                    }
+
+                case 1:
+                    {
+                        StrSql = "Select Max" + Environment.NewLine;
+                        break;
+                    }
+
+                default:
+                    {
+                        StrSql = "Select Avg" + Environment.NewLine;
+                        break;
+                    }
+            }
+
+            StrSql += "(valor) From (Select max(DATEDIFF(day,TblDocumentosCuotas.DatVencimiento,TblDocPagos.datFecha)) AS Valor" + Environment.NewLine;
+            StrSql += "FROM TblDetallePagos " + Environment.NewLine;
+            StrSql += "INNER JOIN TblDocPagos ON TblDetallePagos.IntEmpresa = TblDocPagos.IntEmpresa And TblDetallePagos.IntTipoRecibo  = TblDocPagos.IntTipoRecibo And  TblDetallePagos.IntRecibo = TblDocPagos.IntRecibo" + Environment.NewLine;
+            StrSql += "INNER JOIN TblDocumentosCuotas as TblDocumentosCuotas ON TblDetallePagos.IntEmpresa = TblDocumentosCuotas.IntEmpresa And TblDetallePagos.IntTransaccion  = TblDocumentosCuotas.IntTransaccion And  TblDetallePagos.IntDocumento = TblDocumentosCuotas.IntDocumento" + Environment.NewLine;
+            StrSql += "And  TblDetallePagos.IntCuota = TblDocumentosCuotas.IntCuota" + Environment.NewLine;
+            StrSql += "WHERE TblDetallePagos.StrTercero= '" + PstrTercero + "'" + Environment.NewLine;
+            StrSql += "and TblDocumentosCuotas.IntTransaccion <> '0'" + Environment.NewLine;
+            if (PintAno > 0)
+                StrSql = StrSql + " AND TblDocPagos.IntAno = " + PintAno + Environment.NewLine;
+            if (PintPeriodo > 0)
+                StrSql = StrSql + " AND TblDocPagos.IntPeriodo = " + PintPeriodo + Environment.NewLine;
+
+            StrSql += "Group by TblDetallePagos.IntTipoRecibo,TblDetallePagos.IntRecibo,TblDetallePagos.IntCuota) T";
+
             try
             {
-                var data = (from detPago in context.TblDetallePagos
-                            join pago in context.TblDocPagos on new { detPago.IntEmpresa, detPago.IntTipoRecibo, detPago.IntRecibo } equals new { pago.IntEmpresa, pago.IntTipoRecibo, pago.IntRecibo }
-                            join cuota in context.TblDocumentosCuotas on new { detPago.IntEmpresa, detPago.IntTipoRecibo, detPago.IntRecibo } equals new { cuota.IntEmpresa, IntTipoRecibo = cuota.IntTransaccion, IntRecibo = cuota.IntDocumento }
-                            where detPago.StrTercero.Equals(PstrTercero)
-                            && !cuota.IntTransaccion.Equals("0")
-                            && pago.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
-                            && pago.IntAno == autenticacion.App_Parametros.UsuarioAnyo
-                            && pago.IntPeriodo == autenticacion.App_Parametros.UsuarioPeriodo
-                            group new { cuota, pago } by new { detPago.IntTipoRecibo, detPago.IntRecibo, detPago.IntCuota } into item
-                            select new
-                            {
-                                Valor = item.Max(x => (x.pago.DatFecha - x.cuota.DatVencimiento).Value.Days)
-                            });
-
-                double resultado = 0;
-                if (PTipo == 1)
-                    resultado = data.Max(x => x.Valor);
-                else
-                    resultado = data.Average(x => x.Valor);
-
-                return resultado;
+                return Convert.ToDouble(Cl_FuncionesBD.RetornaSql(StrSql, conexion_sql, true));
             }
             catch (Exception exception)
             {
@@ -1025,27 +1097,38 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 
         public double GetCarteraEdad(byte Ptipo, string PTercero)
         {
+            string StrSql;
+            string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
+
+            StrSql = "SELECT ";
+            switch (Ptipo)
+            {
+                case 1:
+                    {
+                        StrSql += "Max";
+                        break;
+                    }
+                case 2:
+                    {
+                        StrSql += "Avg";
+                        break;
+                    }
+            }
+
+            int AgnoActual = autenticacion.App_Parametros.UsuarioAnyo;
+            int PeriodoActual = autenticacion.App_Parametros.UsuarioPeriodo;
+
+            StrSql += "(TblCartera.IntEdadDoc) AS Dias" + Environment.NewLine;
+            StrSql += "From QryCartera as TblCartera" + Environment.NewLine;
+            StrSql += "Inner Join TblDocumentos On TblCartera.intEmpresa = TblDocumentos.intEmpresa And TblCartera.IntTransaccion = TblDocumentos.IntTransaccion and TblCartera.intDocumento = TblDocumentos.intDocumento" + Environment.NewLine;
+            StrSql += "Where TblCartera.IntAno = " + AgnoActual + Environment.NewLine;
+            StrSql += "and TblCartera.IntPeriodo = " + PeriodoActual + Environment.NewLine;
+            StrSql += "and TblCartera.IntSaldoF > 0 " + Environment.NewLine;
+            StrSql += "And TblDocumentos.StrTercero = '" + PTercero + "'" + Environment.NewLine;
+
             try
             {
-                var data = (from cartera in context.QryCartera
-                            join doc in context.TblDocumentos on new { cartera.IntEmpresa, cartera.IntTransaccion, cartera.IntDocumento } equals new { doc.IntEmpresa, doc.IntTransaccion, doc.IntDocumento }
-                            where cartera.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
-                            && cartera.IntAno == autenticacion.App_Parametros.UsuarioAnyo
-                            && cartera.IntPeriodo == autenticacion.App_Parametros.UsuarioPeriodo
-                            && cartera.IntSaldoF > 0
-                            && doc.StrTercero.Equals(PTercero)
-                            select new
-                            {
-                                cartera.IntEdadDoc
-                            });
-
-                int resultado = 0;
-                if (Ptipo == 1)
-                    resultado = (data.Max(x => x.IntEdadDoc).HasValue) ? data.Max(x => x.IntEdadDoc).Value : 0;
-                else
-                    resultado = (data.Average(x => x.IntEdadDoc).HasValue) ? data.Max(x => x.IntEdadDoc).Value : 0;
-
-                return resultado;
+                return Convert.ToDouble(Cl_FuncionesBD.RetornaSql(StrSql, conexion_sql, true));
             }
             catch (Exception exception)
             {
