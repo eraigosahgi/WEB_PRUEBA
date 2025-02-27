@@ -185,7 +185,7 @@ app.controller('DocumentosCausacionesConsultaController', function DocumentosCau
     });
 
     //Carga de transacciones
-    SrvTransacciones.ObtenerCausacionesSinPermiso().then(function (datos) {
+    SrvTransacciones.ObtenerPorTipo(3).then(function (datos) {
         var DocumentosCausacionesDatosTransacciones = function () {
             return new DevExpress.data.CustomStore({
                 loadMode: "raw",
@@ -750,7 +750,7 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
     SrvComboTabla.ObtenerFiltro({
         Titulo: "Transacción",
         Nombre: 'Causacion_Transaccion',
-        urlapi2: '/api/Transacciones/ConsultarCausaciones',
+        urlapi2: '/api/Transacciones/ObtenerLista?tipo=3',
         ValidarVacio: true,
         index: 0,
         LargoCodigo: 3,

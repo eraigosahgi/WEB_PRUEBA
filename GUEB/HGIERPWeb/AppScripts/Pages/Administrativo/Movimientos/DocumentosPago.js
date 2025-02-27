@@ -632,7 +632,7 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
     });
 
     // Transacción
-    CargarListaLookup("/api/Transacciones/ConsultarPagosNew", "TxtDocumentosPago_Transaccion", "Transacciones", "IntIdTransaccion", "StrDescripcion", 20000);
+    CargarListaLookup("/api/Transacciones/ObtenerLista?tipo=2", "TxtDocumentosPago_Transaccion", "Transacciones", "IntIdTransaccion", "StrDescripcion", 20000);
     $("#TxtDocumentosPago_Transaccion").dxLookup({
         label: "Transacción",
         tabIndex: 20000,

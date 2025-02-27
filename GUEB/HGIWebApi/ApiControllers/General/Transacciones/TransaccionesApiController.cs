@@ -448,10 +448,18 @@ namespace HGIWebApi.ApiControllers
 
                 List<TblTransacciones> transacciones = _transaccion.ConsultarTipo(tipo);
 
+
+                // Consultar permisos extras
+                Ctrl_OpcionesExtrasPorUsuario _objeto = new Ctrl_OpcionesExtrasPorUsuario(auth);
+                var transaccionesPermisos = _objeto.ConsultarPermisosExtra(auth.App_Usuario, "1", "*");
+
+                var transaccionesOpcionPermitidas = transaccionesPermisos.Select(e => e.Opcion);
+                var transaccionesPermitidas = transacciones.Where(e => transaccionesOpcionPermitidas.Contains(e.IntIdTransaccion)).ToList();
+
                 object resultado;
 
                 //Resultado de validación sin permisos
-                resultado = transacciones.Select(d => new
+                resultado = transaccionesPermitidas.Select(d => new
                 {
                     Codigo = d.IntIdTransaccion,
                     Descripcion = d.StrDescripcion,
@@ -654,7 +662,7 @@ namespace HGIWebApi.ApiControllers
                 Ctrl_Transacciones _transaccion = new Ctrl_Transacciones(auth);
                 var transaccionesPos = _transaccion.ObtenerPos();
 
-                // Consultar transacciones 
+                // Consultar permisos extras
                 Ctrl_OpcionesExtrasPorUsuario _objeto = new Ctrl_OpcionesExtrasPorUsuario(auth);
                 var transaccionesPermisos = _objeto.ConsultarPermisosExtra(auth.App_Usuario, "1", "*");
 

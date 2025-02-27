@@ -14,6 +14,7 @@ using DevExtreme.AspNet.Data.ResponseModel;
 using DevExtreme.AspNet.Data;
 using Newtonsoft.Json.Linq;
 using Newtonsoft.Json;
+using HGICtrlGeneral.Usuarios;
 
 namespace HGICtrlGeneral.Configuracion
 {
@@ -99,7 +100,13 @@ namespace HGICtrlGeneral.Configuracion
                 try
                 {
 
-                    resultado = DataSourceLoader.Load((context.TblTransacciones).Where(x => x.IntCausacion == tipo), loadOptions);
+                    // Consultar permisos extras
+                    Ctrl_OpcionesExtrasPorUsuario _objeto = new Ctrl_OpcionesExtrasPorUsuario(autenticacion);
+                    var transaccionesPermisos = _objeto.ConsultarPermisosExtra(autenticacion.App_Usuario, "1", "*");
+
+                    var transaccionesPermitidas = transaccionesPermisos.Select(e => e.Opcion).ToList();
+
+                    resultado = DataSourceLoader.Load((context.TblTransacciones).Where(x => x.IntCausacion == tipo && transaccionesPermitidas.Contains(x.IntIdTransaccion)), loadOptions);
 
                     return resultado;
                 }
