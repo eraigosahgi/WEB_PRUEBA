@@ -610,7 +610,9 @@ namespace HGICtrlAdministrativo.Movimientos
 
                 respuesta_consulta = Ctl_Factura.ObtenerPorIdSeguridadAdquiriente(url_plataforma, empresa.StrSerialFacturaE, empresa.StrNit, list_doc_peticion);
                 obeto_respuesta_Fe = respuesta_consulta;
-                ActualizarDocAdquiriente(id_compra_guid, obeto_respuesta_Fe);
+
+                if (obeto_respuesta_Fe.Count != 0)
+                    ActualizarDocAdquiriente(id_compra_guid, obeto_respuesta_Fe);
             }
             else
             {
