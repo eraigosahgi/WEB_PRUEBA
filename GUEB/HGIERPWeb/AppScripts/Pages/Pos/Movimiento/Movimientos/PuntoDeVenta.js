@@ -12554,7 +12554,7 @@ app.controller('PuntoDeVenta_F4ProductosController', function PuntoDeVenta_F4Pro
                 detalle.StrSubCCosto = txt_hgi_PuntoDeVenta_SubCcosto;
 
                 if (configuracion_transaccion_puntoventa.maneja_lote_vencimiento && configuracion_transaccion_puntoventa.det_mostrar_lote && Valores_Defecto.IntInventarioLote) {
-                    SrvLotes.ObtenerLoteVencimiento(Codigo.codigo_producto, txt_hgi_PuntoDeVenta_Bodega, 0).then(function (item) {
+                    SrvLotes.ObtenerLoteVencimiento(Codigo, txt_hgi_PuntoDeVenta_Bodega, 0).then(function (item) {
                         if (item) {
                             $("#txtPuntoDeVenta_Detalle_Lote_" + documento_idControlProducto_PuntoVenta).dxTextBox({ value: item });
                         } else {
