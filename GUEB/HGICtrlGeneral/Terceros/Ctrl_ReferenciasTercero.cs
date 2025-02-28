@@ -35,6 +35,11 @@ namespace HGICtrlAdministrativo
         {
             TblReferenciasTercero objeto_retorno = null;
 
+            DateTime fechaInicial = objeto.DatFechaI;
+            DateTime fechaFinal = objeto.DatFechaF.Value;
+
+            objeto.DatFechaF = fechaFinal.Date;
+
             try
             {
                 if (objeto == null)
@@ -44,7 +49,11 @@ namespace HGICtrlAdministrativo
 
                 if (objeto.DatFechaI ==  DateTime.MinValue)
                 {
-                    objeto.DatFechaI = DateTime.Now;
+                    objeto.DatFechaI = DateTime.Now.Date;
+                }
+                else
+                {
+                    objeto.DatFechaI = fechaInicial.Date;
                 }
 
                 if (objeto.IntRenovacion == null)
@@ -213,8 +222,7 @@ namespace HGICtrlAdministrativo
         {
             List<TblReferenciasTercero> datos;
             var fecha_actual = DateTime.Now.Date;
-            var fecha_final = fecha_actual.AddDays(1).AddSeconds(-1);
-
+            var fecha_final = fecha_actual;
 
             if (vigentes)
             {
