@@ -8022,24 +8022,26 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
             ocultar_tab_ubicacion = false;
         }
 
-        if (datos.encabezado_referencia1_alfa == false) {
+        if (datos.encabezado_referencia1_maneja) {
+            if (datos.encabezado_referencia1_alfa == false) {
 
-            $("#txtDocumento_Referencia1").dxTextBox({}).dxValidator({
-                validationGroup: ValidarGestionDocumento,
-                validationRules: [{
-                    type: "pattern",
-                    pattern: "^[0-9]+$",
-                    message: "El campo " + datos.encabezado_referencia1_texto + " no debe contener letras ni caracteres especiales."
-                }]
-            });
-        } else {
-            $("#txtDocumento_Referencia1").dxTextBox({}).dxValidator({
-                validationGroup: ValidarGestionDocumento,
-                validationRules: [{
-                    type: "required",
-                    message: "El campo " + datos.encabezado_referencia1_texto + " es requerido"
-                }]
-            });
+                $("#txtDocumento_Referencia1").dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionDocumento,
+                    validationRules: [{
+                        type: "pattern",
+                        pattern: "^[0-9]+$",
+                        message: "El campo " + datos.encabezado_referencia1_texto + " no debe contener letras ni caracteres especiales."
+                    }]
+                });
+            } else {
+                $("#txtDocumento_Referencia1").dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionDocumento,
+                    validationRules: [{
+                        type: "required",
+                        message: "El campo " + datos.encabezado_referencia1_texto + " es requerido"
+                    }]
+                });
+            }
         }
 
         if (datos.punto_venta == true) {
