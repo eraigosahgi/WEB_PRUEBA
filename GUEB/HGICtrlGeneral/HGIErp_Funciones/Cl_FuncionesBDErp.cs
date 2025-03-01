@@ -1613,50 +1613,57 @@ namespace HGICtrlGeneral.HGIErp_Funciones
             }
         }
 
-
         public object LoteProximoVencer(string Producto, string Bodega, int TipoConsulta)
         {
-            try
+            string Strsql;
+            string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
+
+            ObjAutenticacion auth = new ObjAutenticacion();
+            auth.empresa_identificacion = autenticacion.Empresa_Identificacion;
+            auth.bd_servidor = autenticacion.BD_Servidor;
+            auth.bd_nombre = autenticacion.BD_Nombre;
+            auth.bd_usuario = autenticacion.BD_Usuario;
+            auth.bd_clave = autenticacion.BD_Clave;
+            auth.app_codigo = autenticacion.App_Codigo;
+            auth.app_edicion_codigo = autenticacion.App_Edicion_Codigo;
+            auth.app_usuario = autenticacion.App_Usuario;
+            auth.modo_control_serial = 0;
+
+            Cl_EjecutarSQL Cmd = new Cl_EjecutarSQL(1, auth.bd_servidor, auth.bd_nombre, 1, auth.bd_usuario, auth.bd_clave, auth.app_codigo, auth.app_usuario);
+
+            int EmpresaActual = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
+            int AgnoActual = autenticacion.App_Parametros.UsuarioAnyo;
+            int PeriodoActual = autenticacion.App_Parametros.UsuarioPeriodo;
+
+            if (TipoConsulta == 0)
             {
-                int EmpresaActual = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
-                int AgnoActual = autenticacion.App_Parametros.UsuarioAnyo;
-                int PeriodoActual = autenticacion.App_Parametros.UsuarioPeriodo;
-
-                var query = from saldo in context.QrySaldosInvCant
-                            join lote in context.TblLotes on new { saldo.StrProducto, saldo.StrLote, saldo.StrTalla, saldo.StrColor }
-                            equals new { lote.StrProducto, lote.StrLote, lote.StrTalla, lote.StrColor }
-                            where saldo.IntEmpresa == EmpresaActual
-                                  && saldo.intano == AgnoActual
-                                  && saldo.intperiodo == PeriodoActual
-                                  && saldo.StrProducto == Producto
-                                  && saldo.intBodega == Bodega
-                                  && saldo.IntCantidadFinal > 0
-                            orderby lote.DatVencimiento
-                            select new
-                            {
-                                Lote = saldo.StrLote,
-                                Talla = (TipoConsulta == 1 ? saldo.StrTalla : null),
-                                Color = (TipoConsulta == 1 ? saldo.StrColor : null),
-                                Saldo = (TipoConsulta == 1 ? saldo.IntCantidadFinal : 0),
-                                FechaProduccion = (TipoConsulta == 1 ? lote.DatProduccion : null),
-                                FechaVence = lote.DatVencimiento
-                            };
-
-
-                if (TipoConsulta == 0)
-                {
-                    return query.FirstOrDefault().Lote;
-                }
-                else
-                {
-                    return query.ToList();
-                }
+                Strsql = "SELECT Top 1" + Environment.NewLine;
+                Strsql += "QrySaldosInvCant.StrLote as Lote" + Environment.NewLine;
             }
-            catch (Exception exception)
+            else
             {
-                throw new ApplicationException(exception.Message, exception.InnerException);
+                Strsql = "SELECT QrySaldosInvCant.StrLote as Lote" + Environment.NewLine;
+                Strsql += ",QrySaldosInvCant.StrTalla as Talla" + Environment.NewLine;
+                Strsql += ",QrySaldosInvCant.StrColor as Color" + Environment.NewLine;
+                Strsql += ",QrySaldosInvCant.IntCantidadFinal as Saldo" + Environment.NewLine;
+                Strsql += ",TblLotes.DatProduccion as FechaProduccion" + Environment.NewLine;
+                Strsql += ",TblLotes.DatVencimiento As FechaVence" + Environment.NewLine;
             }
 
+            Strsql += "From QrySaldosInvCant" + Environment.NewLine;
+            Strsql += "inner join TblLotes on QrySaldosInvCant.StrProducto = TblLotes.StrProducto and QrySaldosInvCant.StrLote = TblLotes.StrLote and QrySaldosInvCant.StrTalla = TblLotes.StrTalla AND QrySaldosInvCant.StrColor = TblLotes.StrColor" + Environment.NewLine;
+            Strsql += "WHERE QrySaldosInvCant.intempresa = '" + EmpresaActual + "'" + Environment.NewLine;
+            Strsql += "AND QrySaldosInvCant.IntAno = " + AgnoActual + Environment.NewLine;
+            Strsql += "AND QrySaldosInvCant.Intperiodo = " + PeriodoActual + Environment.NewLine;
+            Strsql += "AND QrySaldosInvCant.StrProducto = '" + Producto + "'" + Environment.NewLine;
+            Strsql += "AND QrySaldosInvCant.intbodega = '" + Bodega + "'" + Environment.NewLine;
+            Strsql += "AND QrySaldosInvCant.IntCantidadFinal > 0" + Environment.NewLine;
+            Strsql += "order by TblLotes.DatVencimiento" + Environment.NewLine;
+
+            if (TipoConsulta == 0)
+                return Cl_FuncionesBD.RetornaSql(Strsql, conexion_sql, true);
+            else
+                return Cmd.SelectSqlDataSet(Strsql, "TB1").Tables[0];
         }
 
         public long GetDocumentoConsecutivo(string PTransaccion)

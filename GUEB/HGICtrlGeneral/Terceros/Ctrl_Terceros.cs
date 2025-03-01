@@ -345,7 +345,7 @@ namespace HGICtrlGeneral.Terceros
 
                 objeto_retorno = Consultar(objeto.IdSeguridad.ToString());
 
-                objeto = Convertir(objeto);
+                //objeto = Convertir(objeto);
 
                 if (objeto_retorno == null)
                     throw new ApplicationException("Registro No encontrado.");

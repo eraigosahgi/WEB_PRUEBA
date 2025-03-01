@@ -5838,7 +5838,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 
             SrvTransacciones.Editar(ObjTransacciones).then(function (data) {
 
-                var TransaccionActualizada = ContruirObjeto(data);
+                //var TransaccionActualizada = ContruirObjeto(data);
 
                 //Si solo cambio datos de la transacción, entonces solo hacemos update
                 //AlmacenTransacciones.push([{

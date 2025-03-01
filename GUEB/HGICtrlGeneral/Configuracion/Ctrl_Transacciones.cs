@@ -395,7 +395,7 @@ namespace HGICtrlGeneral.Configuracion
                 if (objeto_retorno == null)
                     throw new ApplicationException("Registro no encontrado.");
 
-                objeto = Convertir(objeto);
+                //objeto = Convertir(objeto);
 
                 #region Validar_Happgi_Plus
                 //Si la edición es mayor o igual a 1 entonces podemos actualizar ese campo, de lo contrario
@@ -404,7 +404,7 @@ namespace HGICtrlGeneral.Configuracion
                 {
                     //General
                     objeto_retorno.IntPuntoVenta = objeto.IntPuntoVenta;
-                    objeto_retorno.IntActualizaConsecutivo = objeto.IntPuntoVenta; //SE LE ASIGNA PUNTO DE VENTA PARA QUE PONGA CONSECUTIVO AL IMPRIMIR SI ES PUNTO DE VENTA
+                    //objeto_retorno.IntActualizaConsecutivo = objeto.IntPuntoVenta; //SE LE ASIGNA PUNTO DE VENTA PARA QUE PONGA CONSECUTIVO AL IMPRIMIR SI ES PUNTO DE VENTA
                     objeto_retorno.IntPrecioUnitario = objeto.IntPrecioUnitario;
                     objeto_retorno.IntFormatoFactura = objeto.IntFormatoFactura;
                     objeto_retorno.IntCausacion = objeto.IntCausacion;

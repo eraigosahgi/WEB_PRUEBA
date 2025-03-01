@@ -9612,27 +9612,6 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
             $("#lbldocumento_existencia").text("");
         }
 
-
-        //if (configuracion_transaccion_documento.det_capturar_costo || configuracion_transaccion_documento.det_mostrar_costo || configuracion_transaccion_documento.det_costo_precio_unitario) {
-        //    if (Producto != "") {
-        //        imagen_de_carga = false;
-        //        SrvProductos.ConsultarCosto(Producto, txt_hgi_Documento_Bodega).then(function (costo) {
-        //            try {
-        //                var cantidad_productos = $('#txtDocumento_Detalle_Cantidad_' + index).dxNumberBox("instance").option().value;
-
-        //                if (detalle_documento_actual.IdSeguridad == "" || detalle_documento_actual.IdSeguridad == undefined) {
-        //                    $('#txtDocumento_Detalle_VrCosto_' + index).dxNumberBox({ value: (costo * cantidad_productos) });
-        //                    if (configuracion_transaccion_documento.det_costo_precio_unitario) {
-        //                        $('#txtDocumento_Detalle_ValorUnitario_' + index).dxNumberBox({ value: costo });
-        //                    }
-        //                }
-        //            } catch (e) {
-        //                console.log("sendRequest: ", e);
-        //            }
-        //        });
-        //    }
-        //}
-
     }
 
 
