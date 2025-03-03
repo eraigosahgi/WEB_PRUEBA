@@ -172,6 +172,12 @@ namespace HGIWebApi.ApiControllers.General.Interfaz
             }
             catch (Exception e)
             {
+
+                if (e.Message.Contains("TblPlanContableNIIF") || e.Message.Contains("TblPlanContablePCGA"))
+                {
+                    return Request.CreateResponse(HttpStatusCode.InternalServerError, "No se puede importar este archivo en el modo contable actual.");
+                }
+
                 //Aqui debemos colocar el objeto con el que se va a responder
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
             }
