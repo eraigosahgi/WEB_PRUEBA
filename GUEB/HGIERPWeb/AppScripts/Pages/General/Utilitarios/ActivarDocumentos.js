@@ -7,7 +7,7 @@ AlmacenActivarDocumentos = new DevExpress.data.ArrayStore({
 var CodigoActivarDocumentosGlobal;
 
 var
-Datos_ActivarDocumentos_DocPagos,
+Datos_ActivarDocumentos_DocPagos = 1,
 Datos_ActivarDocumentos_Transaccion,
 Datos_ActivarDocumentos_DocumentoI,
 Datos_ActivarDocumentos_DocumentoF;
@@ -22,6 +22,7 @@ app.controller('ActivarDocumentosController', function ActivarDocumentosControll
 
     // Documentos / Pagos
     $("#txtActivarDocumentos_Documentos_Pagos").dxRadioGroup({
+        value: Datos_ActivarDocumentos_DocPagos,
         tabIndex: 0,
         items: documentos_pagos,
         layout: "horizontal",
