@@ -197,8 +197,8 @@ namespace HGIWebApi.Controllers.Autenticacion
 				{
 					if (valida_permiso)
 					{
-						if (opcion_usuario.Edicion < modelo_autenticacion.App_Edicion_Codigo)
-							throw new ApplicationException(string.Format("Este método no se encuentra disponible para la edición {0}-{1}", modelo_autenticacion.App_Edicion_Codigo, modelo_autenticacion.App_Edicion_Nombre));
+						if (opcion_usuario.Edicion > modelo_autenticacion.App_Edicion_Codigo)
+							throw new ApplicationException(string.Format("Este método no se encuentra disponible para {0}", modelo_autenticacion.App_Edicion_Nombre));
 
 						switch (tipo_operacion)
 						{

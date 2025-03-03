@@ -2659,7 +2659,7 @@ namespace HGIWebApi.ApiControllers
 				if (string.IsNullOrWhiteSpace(codigo_empresa))
 					throw new Exception("El Código de la Empresa es obligatorio.");
 
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, false, Crud.Consultar, User);
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
 
 				Ctrl_Transacciones _transaccion = new Ctrl_Transacciones(auth);
 				List<TblTransacciones> datos = _transaccion.Consultar(codigo_empresa, codigo_transaccion);
@@ -2692,7 +2692,7 @@ namespace HGIWebApi.ApiControllers
 				if (string.IsNullOrWhiteSpace(tipo_transaccion))
 					throw new Exception("El Código de Usuario es obligatorio.");
 
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, false, Crud.Consultar, User);
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
 
 				Ctrl_Transacciones _transaccion = new Ctrl_Transacciones(auth);
 				List<HGIData.HGIServiciosWeb.Objetos.Configuracion.TransaccionLista> resultado = _transaccion.ConsultarLista(codigo_transaccion, tipo_transaccion, codigo_usuario);

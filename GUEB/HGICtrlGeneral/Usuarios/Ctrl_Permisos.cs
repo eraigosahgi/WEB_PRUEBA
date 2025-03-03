@@ -219,10 +219,7 @@ namespace HGICtrlGeneral.Usuarios
 													   join Opcion in context.TblOpciones on OpcUsuario.Opcion equals Opcion.IdOpcion
 													   where OpcUsuario.Usuario.Equals(StrIdUsuario)
 													   && OpcUsuario.Activado == true
-													   //&& (OpcUsuario.Opcion.Equals(opcion_usuario) || opcion_usuario.Equals("*"))
 													   && opcion_usuario.Contains(OpcUsuario.Opcion)
-													   && Opcion.Aplicacion == this.autenticacion.App_Codigo
-													   && Opcion.Edicion <= this.autenticacion.App_Edicion_Codigo
 													   select new PermisoUsuario
 													   {
 														   Activado = OpcUsuario.Activado,
@@ -259,10 +256,7 @@ namespace HGICtrlGeneral.Usuarios
 					List<PermisoPerfil> lista_permisos_perfil = (from OpcPerfil in context.TblOpcXPerfil
 																 join Opcion in context.TblOpciones on OpcPerfil.Opcion equals Opcion.IdOpcion
 																 where (OpcPerfil.Perfil.Equals(item) || item.Equals("*"))
-																 //&& (Opcion.IdOpcion.Equals(opcion_usuario) || opcion_usuario.Equals("*"))
 																 && (opcion_usuario.Contains(OpcPerfil.Opcion))
-																 && OpcPerfil.Aplicacion == this.autenticacion.App_Codigo
-																 && Opcion.Edicion <= this.autenticacion.App_Edicion_Codigo
 																 select new PermisoPerfil
 																 {
 																	 Aplicacion = Opcion.Aplicacion.ToString(),
