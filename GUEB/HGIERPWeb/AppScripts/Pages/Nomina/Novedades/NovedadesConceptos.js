@@ -209,7 +209,7 @@ app.controller('ConsultaNovedadesConceptosController', function ($scope, $rootSc
 					).append($("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
 						elementAttr: { title: "Eliminar" },
 						onClick: function () {
-							LoadSwalConfirm('error', 'Eliminar', '¿Desea eliminar el registro ' + options.data.IdSeguridad + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarNovedad, options.data.IdSeguridad);
+							LoadSwalConfirm('error', 'Eliminar', '¿Desea eliminar el registro?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarNovedad, options.data.IdSeguridad);
 						}
 					}).removeClass("dx-button dx-button-normal dx-widget")
 					).append($("")).appendTo(container);

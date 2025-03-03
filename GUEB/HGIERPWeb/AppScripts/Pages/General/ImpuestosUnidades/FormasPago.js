@@ -127,36 +127,36 @@ app.controller('ConsultaFormasPagoController', function ConsultaFormasPagoContro
 			        Editar = (Editar == true || Editar == "inline-block") ? "inline-block" : "none";
 			        Eliminar = (Eliminar == true || Eliminar == "inline-block") ? "inline-block" : "none";
 
-			            $("<div style='display: flex; justify-content: space-around; flex-wrap: nowrap;'>")
-                        .append(
-                                $("<a style='scale: 1.2; text-decoration: none; margin-right:10px; display:inline-block' title='Ver' class='dx-link dx-link-edit dx-icon-info dx-ver-gestion'></a>&nbsp;&nbsp; ").dxButton({
+			        $("<div style='display: flex; justify-content: space-around; flex-wrap: nowrap;'>")
+                    .append(
+                            $("<a style='scale: 1.2; text-decoration: none; margin-right:10px; display:inline-block' title='Ver' class='dx-link dx-link-edit dx-icon-info dx-ver-gestion'></a>&nbsp;&nbsp; ").dxButton({
                                 elementAttr: { title: "Ver" },
                                 onClick: function () {
                                     FormasPagoIrAGestion();
                                     $rootScope.editarFormaPago(options.data, true);
                                 }
                             }).removeClass("dx-button dx-button-normal dx-widget")
-                        )
-						.append(
-                                $("<a style='scale: 1.2; text-decoration: none; margin-right:10px; display:" + Editar + " ' title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
-							    elementAttr: { title: "Editar" },
-							    onClick: function () {
-							        FormasPagoIrAGestion();
-							        $rootScope.editarFormaPago(options.data);
-							    }
-							}).removeClass("dx-button dx-button-normal dx-widget")
-					    )
-					    .append(
-                                $("<a style='scale: 1.2; text-decoration: none; display:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash dx-eliminar-gestion'></a>&nbsp;&nbsp;").dxButton({
-							    elementAttr: { title: "Eliminar" },
-							    onClick: function () {
-							        //Eliminar
-							        LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ' + options.data.IntIdFormaPago + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarFormaPago, options.data.IntIdFormaPago);
-							    }
-							}).removeClass("dx-button dx-button-normal dx-widget")
-					    )
-						.append($(""))
-						.appendTo(container);
+                    )
+                    .append(
+                            $("<a style='scale: 1.2; text-decoration: none; margin-right:10px; display:" + Editar + " ' title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+                                elementAttr: { title: "Editar" },
+                                onClick: function () {
+                                    FormasPagoIrAGestion();
+                                    $rootScope.editarFormaPago(options.data);
+                                }
+                            }).removeClass("dx-button dx-button-normal dx-widget")
+                    )
+                    .append(
+                            $("<a style='scale: 1.2; text-decoration: none; display:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash dx-eliminar-gestion'></a>&nbsp;&nbsp;").dxButton({
+                                elementAttr: { title: "Eliminar" },
+                                onClick: function () {
+                                    //Eliminar
+                                    LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ' + options.data.IntIdFormaPago + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarFormaPago, options.data.IntIdFormaPago);
+                                }
+                            }).removeClass("dx-button dx-button-normal dx-widget")
+                    )
+                    .append($(""))
+                    .appendTo(container);
 			    }
 			},
 			{
@@ -270,28 +270,26 @@ app.controller('GestionFormasPagoController', function GestionFormasPagoControll
             Datos_FormaPago_IntIdFormaPago = parseInt(data.value);
 
             // Validar campo vacío
-            if (Datos_FormaPago_IntIdFormaPago == '' || Datos_FormaPago_IntIdFormaPago == null || Datos_FormaPago_IntIdFormaPago.length > 4) {
-                $('#txtFormaPago_Id').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionFormasPago,
-                    validationRules: [
-                        {
-                            type: "required",
-                            message: "Código requerido(a)"
-                        },
-                        {
-                            type: "stringLength",
-                            max: 4,
-                            min: 0,
-                            message: "El código no permite más 4 caracteres"
-                        },
-                        {
-                            type: "pattern",
-                            pattern: "^[0-9]+$",
-                            message: "El código no debe contener letras ni caracteres especiales."
-                        }
-                    ]
-                });
-            }
+            $('#txtFormaPago_Id').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionFormasPago,
+                validationRules: [
+                    {
+                        type: "required",
+                        message: "Código requerido(a)"
+                    },
+                    {
+                        type: "stringLength",
+                        max: 4,
+                        min: 0,
+                        message: "El código no permite más 4 caracteres"
+                    },
+                    {
+                        type: "pattern",
+                        pattern: "^[0-9]+$",
+                        message: "El código no debe contener letras ni caracteres especiales."
+                    }
+                ]
+            });
         },
         //onFocusOut: function (data) {
         //	if (Proceso == "Nuevo") {
@@ -538,31 +536,28 @@ app.controller('GestionFormasPagoController', function GestionFormasPagoControll
         onClick: function (e) {
 
             // Validar campo vacío
-            if (Datos_FormaPago_IntIdFormaPago == '' || Datos_FormaPago_IntIdFormaPago == null || Datos_FormaPago_IntIdFormaPago.length > 4) {
-                $('#txtFormaPago_Id').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionFormasPago,
-                    validationRules: [
-                        {
-                            type: "required",
-                            message: "Código requerido(a)"
-                        },
-                        {
-                            type: "stringLength",
-                            max: 4,
-                            min: 0,
-                            message: "El código no permite más 4 caracteres"
-                        },
-                        {
-                            type: "pattern",
-                            pattern: "^[0-9]+$",
-                            message: "El código no debe contener letras ni caracteres especiales."
-                        }
-                    ]
-                });
-            }
+            $('#txtFormaPago_Id').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionFormasPago,
+                validationRules: [
+                    {
+                        type: "required",
+                        message: "Código requerido(a)"
+                    },
+                    {
+                        type: "stringLength",
+                        max: 4,
+                        min: 0,
+                        message: "El código no permite más 4 caracteres"
+                    },
+                    {
+                        type: "pattern",
+                        pattern: "^[0-9]+$",
+                        message: "El código no debe contener letras ni caracteres especiales."
+                    }
+                ]
+            });
 
             // Validar campo vacío
-            if (Datos_FormaPago_StrDescripcion == '' || Datos_FormaPago_StrDescripcion == null || Datos_FormaPago_StrDescripcion.length > 50) {
                 $('#txtFormaPago_Descripcion').dxTextBox({}).dxValidator({
                     validationGroup: ValidarGestionFormasPago,
                     validationRules: [
@@ -578,7 +573,6 @@ app.controller('GestionFormasPagoController', function GestionFormasPagoControll
                         }
                     ]
                 });
-            }
 
 
             // Validar campo vacío

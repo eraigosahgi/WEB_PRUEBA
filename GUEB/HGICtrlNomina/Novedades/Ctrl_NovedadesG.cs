@@ -95,12 +95,7 @@ namespace HGICtrlNomina.Novedades
 			}
 			catch (Exception e)
 			{
-				string mensaje_adicional = string.Empty;
-
-				if (objeto != null)
-					mensaje_adicional = string.Format("Código '{0}'", objeto.IntProceso);
-
-				throw new ApplicationException(string.Format("{0} {1}", mensaje_adicional, e.Message), e.InnerException);
+				throw new ApplicationException(e.Message, e.InnerException);
 			}
 
 			return objeto_retorno;
@@ -146,15 +141,10 @@ namespace HGICtrlNomina.Novedades
 			}
 			catch (Exception e)
 			{
-				string mensaje_adicional = string.Empty;
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
 
-				if (objeto != null)
-					mensaje_adicional = string.Format("Código '{0}'", objeto.IdSeguridad);
-
-				throw new ApplicationException(string.Format("{0} {1}", mensaje_adicional, e.Message), e.InnerException);
-			}
-
-			return objeto_retorno;
+            return objeto_retorno;
 		}
 
 		#endregion Actualizar
@@ -180,15 +170,10 @@ namespace HGICtrlNomina.Novedades
 			}
 			catch (Exception e)
 			{
-				string mensaje_adicional = string.Empty;
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
 
-				if (objeto != null)
-					mensaje_adicional = string.Format("Codigo '{0}'", objeto.IdSeguridad);
-
-				throw new ApplicationException(string.Format("{0} {1}", mensaje_adicional, e.Message), e.InnerException);
-			}
-
-			return objeto_retorno;
+            return objeto_retorno;
 		}
 
 		#endregion Eliminar

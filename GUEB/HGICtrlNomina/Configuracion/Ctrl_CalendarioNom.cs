@@ -199,25 +199,10 @@ namespace HGICtrlNomina.Configuracion
 			}
 			catch (Exception e)
 			{
-				string mensaje_adicional = string.Empty;
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
 
-				if (objeto != null)
-				{
-					if (e.InnerException.InnerException.Message.Contains("PRIMARY KEY"))
-					{
-						mensaje_adicional = string.Format("Ya existe un registro con periodo {1} y año {0}.", objeto.IntAno, objeto.IntPeriodo);
-					}
-					else
-					{
-						mensaje_adicional = string.Format("Código '{0}-{1}'.", objeto.IntAno, objeto.IntPeriodo);
-					}
-				}
-
-				//ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
-				throw new ApplicationException(string.Format("{0} {1}", mensaje_adicional, e.Message), e.InnerException);
-			}
-
-			return objeto_retorno;
+            return objeto_retorno;
 		}
 		#endregion
 

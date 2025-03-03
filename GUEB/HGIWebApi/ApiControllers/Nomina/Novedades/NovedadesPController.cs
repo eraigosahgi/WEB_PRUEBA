@@ -225,7 +225,6 @@ namespace HGIWebApi.ApiControllers.Nomina.Novedades
 		}
 		#endregion
 
-
 		#region Insertar
 		[JwtAuthentication]
 		[HttpPost]
