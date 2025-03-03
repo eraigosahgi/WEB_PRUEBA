@@ -43,8 +43,8 @@ namespace HGIWebApi.Controllers.Autenticacion
 				ModeloAutenticacion modelo_autenticacion = new ModeloAutenticacion(datos_token.IdentificacionEmpresa, datos_token.ServidorBd, datos_token.BaseDatos, datos_token.UsuarioBd, datos_token.ClaveBd, datos_token.CodigoAplicativo, datos_token.EdicionAplicativo, datos_token.CodigoUsuario, MotorBd.Sql, true, datos_token.IpServicios, datos_token.CodigoCia);
 
 				modelo_autenticacion.App_Parametros = LlenarParametros(datos_token);
-                modelo_autenticacion.Periodo_de_gracia = datos_token.PeriodoDeGracia;
-                Ctrl_Permisos clase_permisos = new Ctrl_Permisos(modelo_autenticacion);
+				modelo_autenticacion.Periodo_de_gracia = datos_token.PeriodoDeGracia;
+				Ctrl_Permisos clase_permisos = new Ctrl_Permisos(modelo_autenticacion);
 
 				//TblOpcXUsuario opcion_usuario = clase_permisos.Consultar(datos_token.CodigoUsuario, codigo_opcion);
 
@@ -139,6 +139,107 @@ namespace HGIWebApi.Controllers.Autenticacion
 		}
 
 
+		/// <summary>
+		/// Valida los permisos de usuario para HGI Servicios Web
+		/// </summary>
+		/// <param name="codigo_opcion">códigos de las opciones de permisos.</param>
+		/// <param name="valida_permiso">tipo de operación (consultar, crear, editar, eliminar).</param>
+		/// <param name="tipo_operacion">tipo de proceso (consulta, creación, edición, etc)</param>
+		/// <param name="edicion_app">edición del aplicativo</param>
+		/// <param name="User"></param>
+		/// <returns></returns>
+		public static ModeloAutenticacion ValidarPermisosWS(List<string> codigo_opcion, bool valida_permiso, Crud tipo_operacion = Crud.Consultar, System.Security.Principal.IPrincipal User = null)
+		{
+			try
+			{
+				TokenApiController clase = new TokenApiController();
+				var identity = User?.Identity as ClaimsIdentity;
+
+				ObjAuth datos_token = new ObjAuth();
+				datos_token = clase.ObtenerClaims(identity);
+
+				ModeloAutenticacion modelo_autenticacion = new ModeloAutenticacion(datos_token.IdentificacionEmpresa, datos_token.ServidorBd, datos_token.BaseDatos, datos_token.UsuarioBd, datos_token.ClaveBd, datos_token.CodigoAplicativo, datos_token.EdicionAplicativo, datos_token.CodigoUsuario, MotorBd.Sql, true, datos_token.IpServicios, datos_token.CodigoCia);
+
+				modelo_autenticacion.App_Parametros = LlenarParametros(datos_token);
+
+				Ctrl_Permisos clase_permisos = new Ctrl_Permisos(modelo_autenticacion);
+
+				//Se hace con validación de permisos para no enviar todas las peticiones a este metodo que es muy pesado
+				PermisoUsuario opcion_usuario = new PermisoUsuario();
+				if (valida_permiso && datos_token.CodigoAplicativo != CodigosAplicativo.HGInetMovil.GetHashCode() || valida_permiso && datos_token.CodigoAplicativo != CodigosAplicativo.HGInetSmart.GetHashCode())
+				{
+					opcion_usuario = clase_permisos.ConsultarPorUsuario(datos_token.CodigoUsuario, codigo_opcion, datos_token.PeriodoDeGracia).FirstOrDefault();
+				}
+
+				Ctrl_Usuarios controlador_usuario = new Ctrl_Usuarios(modelo_autenticacion);
+
+				TblUsuarios usuario = controlador_usuario.Consultar(datos_token.CodigoUsuario);
+				modelo_autenticacion.App_Parametros.UsuarioNombre = usuario.StrNombre;
+				modelo_autenticacion.App_Parametros.UsuarioMoneda = usuario.StrMoneda;
+
+				//valida el modo en que esta trabajando
+				modelo_autenticacion.App_Parametros.UsuarioModoContable = controlador_usuario.modo_contable(usuario);
+
+				if (opcion_usuario == null)
+					throw new ApplicationException(string.Format("El usuario no tiene permisos para la ejecución"));
+
+				/*if ((usuario.IdToken.ToString() != datos_token.UsuarioToken))
+				{
+					throw new Exception("Se ha iniciado sesión desde otra ubicación.");
+				}
+
+				if (usuario.IntEstadoAd == 0 && usuario.IntEstadoCo == 0 && usuario.IntEstadoNo == 0 && usuario.IntEstadoPo == 0)
+				{
+					throw new Exception("Otro usuario lo ha desconectado");
+				}*/
+
+				if (opcion_usuario != null)
+				{
+					if (valida_permiso)
+					{
+						if (opcion_usuario.Edicion < modelo_autenticacion.App_Edicion_Codigo)
+							throw new ApplicationException(string.Format("Este método no se encuentra disponible para la edición {0}-{1}", modelo_autenticacion.App_Edicion_Codigo, modelo_autenticacion.App_Edicion_Nombre));
+
+						switch (tipo_operacion)
+						{
+							case Crud.Consultar:
+								if (!opcion_usuario.Activado)
+									throw new Exception("El usuario no tiene permisos para esta ejecución.");
+								break;
+
+							case Crud.Insertar:
+								if (!opcion_usuario.Ingresar)
+									throw new Exception("El usuario no tiene permisos para esta ejecución.");
+								break;
+
+							case Crud.Actualizar:
+								if (!opcion_usuario.Editar)
+									throw new Exception("El usuario no tiene permisos para esta ejecución.");
+								break;
+
+							case Crud.Eliminar:
+								if (!opcion_usuario.Eliminar)
+									throw new Exception("El usuario no tiene permisos para esta ejecución.");
+								break;
+						}
+					}
+				}
+				else
+				{
+					if (valida_permiso)
+						throw new Exception("No se encontró el permiso para esta ejecución.");
+				}
+
+				modelo_autenticacion.App_Opcion_Usuario = opcion_usuario;
+
+				return modelo_autenticacion;
+			}
+			catch (Exception exception)
+			{
+				Cl_RegistroLog.EscribirLog(exception, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.validacion);
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
 
 		private static AutenticacionParametros LlenarParametros(ObjAuth datos_token)
 		{
@@ -159,9 +260,9 @@ namespace HGIWebApi.Controllers.Autenticacion
 				auth_parametros.NumeroAccesosApp = datos_token.NumeroAccesosApp;
 				auth_parametros.NumeroEmpresasApp = datos_token.NumeroEmpresasApp;
 				auth_parametros.NumeroCompaniasApp = datos_token.NumeroCompaniasApp;
-                auth_parametros.PeriodoDeGracia = datos_token.PeriodoDeGracia;
+				auth_parametros.PeriodoDeGracia = datos_token.PeriodoDeGracia;
 
-                return auth_parametros;
+				return auth_parametros;
 			}
 			catch (Exception excepcion)
 			{

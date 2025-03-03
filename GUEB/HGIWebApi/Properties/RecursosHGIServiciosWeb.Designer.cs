@@ -61,7 +61,7 @@ namespace HGIWebApi.Properties {
         }
         
         /// <summary>
-        ///   Busca una cadena traducida similar a 2021117.
+        ///   Busca una cadena traducida similar a 20251110.
         /// </summary>
         public static string Version_Codigo {
             get {
@@ -70,7 +70,7 @@ namespace HGIWebApi.Properties {
         }
         
         /// <summary>
-        ///   Busca una cadena traducida similar a 2021.1 Rev7.
+        ///   Busca una cadena traducida similar a 2025.1.
         /// </summary>
         public static string Version_Descripcion {
             get {

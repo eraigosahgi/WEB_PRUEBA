@@ -118,11 +118,11 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="Version_Codigo" xml:space="preserve">
-    <value>2021117</value>
+    <value>20251110</value>
     <comment>código de la versión actual del aplicativo</comment>
   </data>
   <data name="Version_Descripcion" xml:space="preserve">
-    <value>2021.1 Rev7</value>
+    <value>2025.1</value>
     <comment>descripción de la versión actual del aplicativo</comment>
   </data>
 </root>

@@ -15,15 +15,14 @@ using DevExtreme.AspNet.Data;
 using Newtonsoft.Json.Linq;
 using Newtonsoft.Json;
 using HGICtrlGeneral.Usuarios;
+using HGICtrlUtilidades.Objetos;
 
 namespace HGICtrlGeneral.Configuracion
 {
     public class Ctrl_Transacciones : BaseObject<TblTransacciones>
     {
 
-
         #region Consultar
-
 
         public List<TblTransacciones> ConsultarDescargaPedidos(string transaccion_pedido)
         {
@@ -34,7 +33,8 @@ namespace HGICtrlGeneral.Configuracion
 
             return datos;
         }
-        /// <summary>
+        
+		/// <summary>
         /// Obtiene todos los datos
         /// </summary>
         /// <returns>objetos</returns>
@@ -47,7 +47,6 @@ namespace HGICtrlGeneral.Configuracion
 
             return datos;
         }
-
 
         /// <summary>
         /// Obtiene transacciones punto de venta
@@ -62,14 +61,12 @@ namespace HGICtrlGeneral.Configuracion
             return datos;
         }
 
-
         /// <summary>
         /// Obtiene lista de transacciones
         /// </summary>
         /// <param name="loadOptions"></param>
         /// <param name="transaccion_tipo_pos"></param>
         /// <returns></returns>
-        /// 
         public LoadResult Obtener(DataSourceLoadOptions loadOptions, int tipo, bool valida_pv = false)
         {
             try
@@ -120,7 +117,6 @@ namespace HGICtrlGeneral.Configuracion
                 throw new ApplicationException(excepcion.Message, excepcion.InnerException);
             }
         }
-
 
         /// <summary>
         /// Obtiene lista de transacciones
@@ -251,7 +247,6 @@ namespace HGICtrlGeneral.Configuracion
             return datos;
         }
 
-
         /// <summary>
         /// Obtiene la transacción según el comprobante
         /// </summary>
@@ -326,12 +321,93 @@ namespace HGICtrlGeneral.Configuracion
             }
         }
 
+		/// <summary>
+		/// ******* MÉTODO SERVICIOS WEB *******
+		/// Obtiene las transacciones por empresa
+		/// </summary>
+		/// <param name="codigo_empresa">código de la empresa</param>
+		/// <param name="codigo_transaccion">código de la transacción</param>
+		/// <returns></returns>
+		public List<TblTransacciones> Consultar(string codigo_empresa, string codigo_transaccion)
+		{
+			try
+			{
+				short id_empresa = -1;
+				short.TryParse(codigo_empresa, out id_empresa);
 
-        #endregion
+				var datos = (from item in context.TblTransacciones
+							 where (item.IntEmpresa == id_empresa || codigo_empresa.Equals("*"))
+								&& (item.IntIdTransaccion.Equals(codigo_transaccion) || codigo_transaccion.Equals("*"))
+							 select item).ToList();
 
-        #region Constructores 
+				return datos;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
 
-        public Ctrl_Transacciones(ModeloAutenticacion autenticacion) : base(autenticacion) { }
+		/// <summary>
+		/// ******* MÉTODO SERVICIOS WEB *******
+		/// Obtiene las transacciones Código y Descripcioón
+		/// </summary>
+		/// <param name="codigo_empresa">código de la empresa</param>
+		/// <param name="codigo_transaccion">código de la transacción</param>
+		/// <returns>Objeto de  tipo TransaccionLista</returns>
+		public List<HGIData.HGIServiciosWeb.Objetos.Configuracion.TransaccionLista> ConsultarLista(string codigo_transaccion, string tipo_transaccion = "*", string codigo_usuario = "*")
+		{
+			try
+			{
+				List<string> transacciones = Cl_Coleccion.ConvertirLista(codigo_transaccion, ',');
+
+				short tipo_trx = 0;
+				short.TryParse(tipo_transaccion, out tipo_trx);
+
+				List<HGIData.HGIServiciosWeb.Objetos.Configuracion.TransaccionLista> lista_transacciones = (from item in context.TblTransacciones
+																											where (transacciones.Contains(item.IntIdTransaccion) || codigo_transaccion.Equals("*"))
+																											&& (item.IntCausacion == tipo_trx || tipo_transaccion.Equals("*"))
+																											&& item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+																											select new HGIData.HGIServiciosWeb.Objetos.Configuracion.TransaccionLista
+																											{
+																												CodigoTransaccion = item.IntIdTransaccion,
+																												DescripcionTransaccion = item.StrDescripcion
+																											}).ToList();
+
+				if (lista_transacciones.Any())
+				{
+					if (!codigo_usuario.Equals("*"))
+					{
+						Ctrl_OpcionesExtrasPorUsuario ctrl_opc_extra = new Ctrl_OpcionesExtrasPorUsuario(autenticacion);
+
+						// obtiene las transacciones asociadas a un usuario o a su perfil                        
+						List<PermisoUsuario> transacciones_usuario = ctrl_opc_extra.ConsultarPermisosExtra(codigo_usuario, "1");
+
+						// filtra las transacciones asociadas al usuario y asignados al vendedor
+						if (transacciones_usuario.Any())
+						{
+							List<string> codigos_transacciones = transacciones_usuario.Select(_x => _x.Opcion).ToList();
+
+							List<HGIData.HGIServiciosWeb.Objetos.Configuracion.TransaccionLista> transacciones_filtradas = lista_transacciones.Where(x => codigos_transacciones.Contains(x.CodigoTransaccion)).ToList();
+
+							return transacciones_filtradas;
+						}
+					}
+				}
+
+				return lista_transacciones;
+			}
+			catch (Exception excepcion)
+			{
+				throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+			}
+		}
+
+		#endregion
+
+		#region Constructores 
+
+		public Ctrl_Transacciones(ModeloAutenticacion autenticacion) : base(autenticacion) { }
 
         #endregion
 

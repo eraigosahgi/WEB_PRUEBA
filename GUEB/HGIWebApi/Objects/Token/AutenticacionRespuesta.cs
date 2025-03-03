@@ -17,4 +17,11 @@ namespace HGIWebApi.Objects
 		public DateTime PasswordExpiration { get; set; }
 		public Notificacion Notificacion { get; set; }
 	}
+
+	public class AutenticacionRespuestaWS
+	{
+		public string JwtToken { get; set; }
+		public DateTime PasswordExpiration { get; set; }
+		public Notificacion Notificacion { get; set; }
+	}
 }

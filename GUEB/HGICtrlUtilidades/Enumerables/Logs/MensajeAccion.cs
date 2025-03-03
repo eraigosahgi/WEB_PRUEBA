@@ -22,6 +22,8 @@ namespace HGICtrlUtilidades
 		ninguna,
 		envio,
 		lectura,
-		escritura
+		escritura,
+		autenticacion,
+		validacion
 	}
 }

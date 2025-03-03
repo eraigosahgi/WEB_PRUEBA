@@ -226,6 +226,7 @@
     <Content Include="AppEmails\plantilla_restablecer_clave_erp_web.html" />
     <Content Include="AppEmails\plantilla_verificar_correo_ecommerce.html" />
     <Content Include="AppScripts\HGIServiciosWeb\img\Logo-HGI.png" />
+    <Content Include="AppScripts\HGIServiciosWeb\img\LogoHGIServiciosWeb-Azul.png" />
     <Content Include="AppScripts\HGIServiciosWeb\img\LogoHGIServiciosWeb-Blanco.png" />
     <Content Include="AppScripts\Pages\Administracion\ReportDesignerWeb.js" />
     <Content Include="AppScripts\Services\Administracion\SrvFormatosNet.js" />
@@ -528,6 +529,11 @@
     <Compile Include="ApiControllers\Pos\Movimiento\Movimientos\MovimientosCajaApiController.cs" />
     <Compile Include="ApiControllers\Reportes\ReportesAplicacionApiController.cs" />
     <Compile Include="ApiControllers\Reportes\ReportesController.cs" />
+    <Compile Include="Properties\CodigosPermisosWS.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>CodigosPermisosWS.resx</DependentUpon>
+    </Compile>
     <Compile Include="Controllers\HGIServiciosWeb\Ctrl_ValidacionesAplicativo.cs" />
     <Compile Include="ApiControllers\Nomina\Configuracion\CalendarioNomApiController.cs" />
     <Compile Include="ApiControllers\Nomina\Configuracion\ConceptosNomController.cs" />
@@ -654,7 +660,6 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="ApiControllers\Administrativo\PropiedadHorizontal\Asamblea\" />
-    <Folder Include="ApiControllers\HGIServiciosWeb\" />
     <Folder Include="AppArchivos\Configuracion\" />
     <Folder Include="App_Data\" />
     <Folder Include="Models\" />
@@ -735,6 +740,10 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="Properties\CodigosPermisosWS.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>CodigosPermisosWS.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
     <EmbeddedResource Include="Properties\RecursosHGIServiciosWeb.resx">
       <Generator>PublicResXFileCodeGenerator</Generator>
       <LastGenOutput>RecursosHGIServiciosWeb.Designer.cs</LastGenOutput>
@@ -781,7 +790,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54065</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:61000/</IISUrl>
+          <IISUrl>http://localhost:55557/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

@@ -1,0 +1,570 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Administrativo_ActividadesCasos" xml:space="preserve">
+    <value>11-1-5-1-13</value>
+    <comment>Opción de permiso en HGInet para la gestión de actividades</comment>
+  </data>
+  <data name="Administrativo_ActividadesTipoEvento" xml:space="preserve">
+    <value>11-1-5-1-14</value>
+    <comment>Opción de permiso en HGInet para la gestión de tipo evento</comment>
+  </data>
+  <data name="Administrativo_AdmonTurno" xml:space="preserve">
+    <value>11-1-6-1-1</value>
+  </data>
+  <data name="Administrativo_Agenda" xml:space="preserve">
+    <value>11-1-5-2-2</value>
+    <comment>Opción de permiso en HGInet para la gestión de agenda</comment>
+  </data>
+  <data name="Administrativo_AreaClasificacion" xml:space="preserve">
+    <value>11-1-5-1-2</value>
+    <comment>Opción de permiso en HGInet para la gestión de area clasificacion</comment>
+  </data>
+  <data name="Administrativo_AreaEstado" xml:space="preserve">
+    <value>11-1-5-1-3</value>
+    <comment>Opción de permiso en HGInet para la gestión de area estado</comment>
+  </data>
+  <data name="Administrativo_Areas" xml:space="preserve">
+    <value>11-1-5-1-1</value>
+    <comment>Opción de permiso en HGInet para la gestión de areas</comment>
+  </data>
+  <data name="Administrativo_Bancos" xml:space="preserve">
+    <value>11-1-1-4-5</value>
+    <comment>Opción de permiso en HGInet para la gestión de bancos</comment>
+  </data>
+  <data name="Administrativo_Barrios" xml:space="preserve">
+    <value>11-1-1-3-7</value>
+    <comment>Opción de permiso en HGInet para la gestión de barrios</comment>
+  </data>
+  <data name="Administrativo_Bodegas" xml:space="preserve">
+    <value>11-1-1-3-1</value>
+    <comment>Opción de permiso en HGInet para la gestión de bodegas</comment>
+  </data>
+  <data name="Administrativo_CambioMoneda" xml:space="preserve">
+    <value>11-1-1-4-8</value>
+    <comment>Opcion de permiso en HGInet para obtener el Cambio de moneda</comment>
+  </data>
+  <data name="Administrativo_Cartera" xml:space="preserve">
+    <value>11-1-3-1</value>
+    <comment>Opción de permiso en HGInet para la gestión de cartera</comment>
+  </data>
+  <data name="Administrativo_Casos" xml:space="preserve">
+    <value>11-1-5-2-3</value>
+    <comment>Opción de permiso en HGInet para la gestión de casos</comment>
+  </data>
+  <data name="Administrativo_Categorias" xml:space="preserve">
+    <value>11-1-1-1-7</value>
+    <comment>Opción de permiso en HGInet para la gestión de categorias</comment>
+  </data>
+  <data name="Administrativo_Causas" xml:space="preserve">
+    <value>11-1-5-1-6</value>
+    <comment>Opción de permiso en HGInet para la gestión de causas</comment>
+  </data>
+  <data name="Administrativo_CentrosCostos" xml:space="preserve">
+    <value>11-1-1-3-5</value>
+    <comment>Opción de permiso en HGInet para la gestión de centro de costos</comment>
+  </data>
+  <data name="Administrativo_Ciudades" xml:space="preserve">
+    <value>11-1-1-3-3</value>
+    <comment>Opción de permiso en HGInet para la gestión de ciudades</comment>
+  </data>
+  <data name="Administrativo_Clases" xml:space="preserve">
+    <value>11-1-1-1-3</value>
+    <comment>Opción de permiso en HGInet para la gestión de clases</comment>
+  </data>
+  <data name="Administrativo_ClasesGestionDocumental" xml:space="preserve">
+    <value>11-1-5-4-2</value>
+    <comment>Opción de permiso en HGInet para la gestión de clases gestion documental</comment>
+  </data>
+  <data name="Administrativo_Colores" xml:space="preserve">
+    <value>11-1-1-1-9</value>
+    <comment>Opción de permiso en HGInet para obtener los colores</comment>
+  </data>
+  <data name="Administrativo_Competidores" xml:space="preserve">
+    <value>11-1-5-1-7</value>
+    <comment>Opción de permiso en HGInet para la gestión de competidores</comment>
+  </data>
+  <data name="Administrativo_ConceptosPago" xml:space="preserve">
+    <value>11-1-1-4-2</value>
+    <comment>Opción de permiso en HGInet para la gestión de conceptos pago</comment>
+  </data>
+  <data name="Administrativo_Contrato" xml:space="preserve">
+    <value>11-1-5-2-1</value>
+    <comment>Opción de permiso en HGInet para la gestión de contrato</comment>
+  </data>
+  <data name="Administrativo_DiagnosticosCasos" xml:space="preserve">
+    <value>11-1-5-1-11</value>
+    <comment>Opción de permiso en HGInet para la gestión de diagnosticos casos</comment>
+  </data>
+  <data name="Administrativo_Documentos" xml:space="preserve">
+    <value>11-1-2-1-1</value>
+    <comment>Opción de permiso en HGInet para la gestión de documentos</comment>
+  </data>
+  <data name="Administrativo_DocumentosGestionDocumental" xml:space="preserve">
+    <value>11-1-5-4-1</value>
+    <comment>Opción de permiso en HGInet para la gestión de documentos de gestion documental</comment>
+  </data>
+  <data name="Administrativo_Empresas" xml:space="preserve">
+    <value>11-1-1-5-1</value>
+    <comment>Opción de permiso en HGInet para la gestión de empresas</comment>
+  </data>
+  <data name="Administrativo_Estados" xml:space="preserve">
+    <value>11-1-5-1-4</value>
+    <comment>Opción de permiso en HGInet para la gestión de estados</comment>
+  </data>
+  <data name="Administrativo_FormasPago" xml:space="preserve">
+    <value>11-1-1-4-6</value>
+    <comment>Opción de permiso en HGInet para la gestión de formas de pago</comment>
+  </data>
+  <data name="Administrativo_Fuentes" xml:space="preserve">
+    <value>11-1-5-1-8</value>
+    <comment>Opción de permiso en HGInet para la gestión de fuentes</comment>
+  </data>
+  <data name="Administrativo_Grupos" xml:space="preserve">
+    <value>11-1-1-1-2</value>
+    <comment>Opción de permiso en HGInet para la gestión de grupos</comment>
+  </data>
+  <data name="Administrativo_Lineas" xml:space="preserve">
+    <value>11-1-1-1-1</value>
+    <comment>Opción de permiso en HGInet para la gestión de lineas</comment>
+  </data>
+  <data name="Administrativo_LineasRef" xml:space="preserve">
+    <value>11-1-5-1-15</value>
+    <comment>Opción de permiso en HGInet para la gestión de lineas referencia</comment>
+  </data>
+  <data name="Administrativo_Llamadas" xml:space="preserve">
+    <value>11-1-5-2-4</value>
+    <comment>Opción de permiso en HGInet para la gestión de llamadas</comment>
+  </data>
+  <data name="Administrativo_MarcaRef" xml:space="preserve">
+    <value>11-1-5-1-16</value>
+    <comment>Opción de permiso en HGInet para la gestión de marca referencia</comment>
+  </data>
+  <data name="Administrativo_Niveles" xml:space="preserve">
+    <value>11-1-5-1-10</value>
+    <comment>Opción de permiso en HGInet para la gestión de niveles</comment>
+  </data>
+  <data name="Administrativo_Oportunidades" xml:space="preserve">
+    <value>11-1-5-3-1</value>
+    <comment>Opción de permiso en HGInet para la gestión de oportunidades</comment>
+  </data>
+  <data name="Administrativo_OportunidadesEdades" xml:space="preserve">
+    <value>11-1-5-1-17</value>
+    <comment>Opción de permiso en HGInet para la gestión de oportunidades edades</comment>
+  </data>
+  <data name="Administrativo_OportunidadesPresupuesto" xml:space="preserve">
+    <value>11-1-5-1-18</value>
+    <comment>Opción de permiso en HGInet para la gestión de oportunidades presupuesto</comment>
+  </data>
+  <data name="Administrativo_Pagos" xml:space="preserve">
+    <value>11-1-2-1-2</value>
+    <comment>Opción de permiso en HGInet para la gestión de pagos</comment>
+  </data>
+  <data name="Administrativo_Parametro1Productos" xml:space="preserve">
+    <value>11-1-1-1-6</value>
+    <comment>Opción de permiso en HGInet para la gestión de parametro 1 de productos</comment>
+  </data>
+  <data name="Administrativo_Parametros" xml:space="preserve">
+    <value>11-1-1-2-3</value>
+    <comment>Opción de permiso en HGInet para la gestión de parametros</comment>
+  </data>
+  <data name="Administrativo_ParametrosCia" xml:space="preserve">
+    <value>11-1-4-2-1</value>
+    <comment>Opción de permiso en HGInet para la gestión de parametros de la compañia</comment>
+  </data>
+  <data name="Administrativo_Permisos" xml:space="preserve">
+    <value>11-1-4-1-2</value>
+    <comment>Opción de permiso en HGInet para la gestión de permisos</comment>
+  </data>
+  <data name="Administrativo_Productos" xml:space="preserve">
+    <value>11-1-1-1-5</value>
+    <comment>Opción de permiso en HGInet para la gestión de productos</comment>
+  </data>
+  <data name="Administrativo_ReferenciasCasos" xml:space="preserve">
+    <value>11-1-5-1-5</value>
+    <comment>Opción de permiso en HGInet para la gestión de referencias casos</comment>
+  </data>
+  <data name="Administrativo_Resultados" xml:space="preserve">
+    <value>11-1-5-1-9</value>
+    <comment>Opción de permiso en HGInet para la gestión de resultados</comment>
+  </data>
+  <data name="Administrativo_RetencionFuente" xml:space="preserve">
+    <value>11-1-1-4-3</value>
+    <comment>Opción de permiso en HGInet para la gestión de retención en la fuente</comment>
+  </data>
+  <data name="Administrativo_SubCentrosCostos" xml:space="preserve">
+    <value>11-1-1-3-6</value>
+    <comment>Opción de permiso en HGInet para la gestión de subcentros costos</comment>
+  </data>
+  <data name="Administrativo_Sucursales" xml:space="preserve">
+    <value>11-1-1-3-4</value>
+    <comment>Opción de permiso en HGInet para la gestión de sucursales</comment>
+  </data>
+  <data name="Administrativo_Tallas" xml:space="preserve">
+    <value>11-1-1-1-8</value>
+    <comment>Opción de permiso en HGInet para obtener las tallas</comment>
+  </data>
+  <data name="Administrativo_TarifasImpuesto1" xml:space="preserve">
+    <value>11-1-1-4-7</value>
+    <comment>Opción de permiso en HGInet para la gestión de tarifas impuesto 1</comment>
+  </data>
+  <data name="Administrativo_TarifasIva" xml:space="preserve">
+    <value>11-1-1-4-1</value>
+    <comment>Opción de permiso en HGInet para la gestión de tarifas de iva</comment>
+  </data>
+  <data name="Administrativo_Terceros" xml:space="preserve">
+    <value>11-1-1-2-2</value>
+    <comment>Opción de permiso en HGInet para la gestión de tercero</comment>
+  </data>
+  <data name="Administrativo_TipoEvento" xml:space="preserve">
+    <value>11-1-5-1-19</value>
+    <comment>Opción de permiso en HGInet para la gestión de tipo evento</comment>
+  </data>
+  <data name="Administrativo_Tipos" xml:space="preserve">
+    <value>11-1-1-1-4</value>
+    <comment>Opción de permiso en HGInet para la gestión de tipos</comment>
+  </data>
+  <data name="Administrativo_TiposCartera" xml:space="preserve">
+    <value>11-1-1-5-3</value>
+    <comment>Opcion de permiso en HGInet Para  la gestion de tipos de cartera </comment>
+  </data>
+  <data name="Administrativo_TiposGestionDocumental" xml:space="preserve">
+    <value>11-1-5-4-3</value>
+    <comment>Opción de permiso en HGInet para la gestión de tipos gentión documental</comment>
+  </data>
+  <data name="Administrativo_TiposTercero" xml:space="preserve">
+    <value>11-1-1-2-1</value>
+    <comment>Opción de permiso en HGInet para la gestión de tipos tercero</comment>
+  </data>
+  <data name="Administrativo_Transacciones" xml:space="preserve">
+    <value>11-1-1-5-2</value>
+    <comment>Opción de permiso en HGInet para la gestión de transacciones</comment>
+  </data>
+  <data name="Administrativo_Ubicaciones" xml:space="preserve">
+    <value>11-1-1-3-2</value>
+    <comment>Opción de permiso en HGInet para la gestión de ubicaciones</comment>
+  </data>
+  <data name="Administrativo_Unidades" xml:space="preserve">
+    <value>11-1-1-4-4</value>
+    <comment>Opción de permiso en HGInet para la gestión de unidades</comment>
+  </data>
+  <data name="Administrativo_Usuarios" xml:space="preserve">
+    <value>11-1-4-1-1</value>
+    <comment>Opción de permiso en HGInet para la gestión de usuarios</comment>
+  </data>
+  <data name="Administrativo_Vendedores" xml:space="preserve">
+    <value>11-1-1-2-5</value>
+    <comment>Opción de permiso en HGInet para la gestión de vendedores</comment>
+  </data>
+  <data name="Administrativo_Versiones" xml:space="preserve">
+    <value>11-1-5-1-12</value>
+    <comment>Opción de permiso en HGInet para la gestión de versiones</comment>
+  </data>
+  <data name="Administrativo_Zona" xml:space="preserve">
+    <value>11-1-1-3-8</value>
+    <comment>Opción de permiso en HGInet para la gestion de  las Zonas</comment>
+  </data>
+  <data name="CodigoAppHGICRM" xml:space="preserve">
+    <value>12</value>
+  </data>
+  <data name="Contable_Activos" xml:space="preserve">
+    <value>11-2-1-4-1</value>
+    <comment>Opción de permiso en HGInet para la gestión de activos</comment>
+  </data>
+  <data name="Contable_Bancos" xml:space="preserve">
+    <value>11-2-1-1-6</value>
+    <comment>Opción de permiso en HGInet para la gestión de bancos</comment>
+  </data>
+  <data name="Contable_CentrosCostos" xml:space="preserve">
+    <value>11-2-1-1-3</value>
+    <comment>Opción de permiso en HGInet para la gestión de centro de costos</comment>
+  </data>
+  <data name="Contable_CertificadosRetenciones" xml:space="preserve">
+    <value>11-2-3-1-1-1</value>
+    <comment>Opción de permiso en HGInet para la gestión de certificado de retenciones</comment>
+  </data>
+  <data name="Contable_Ciudades" xml:space="preserve">
+    <value>11-2-1-1-5</value>
+    <comment>Opción de permiso en HGInet para la gestión de ciudades</comment>
+  </data>
+  <data name="Contable_DocumentosContables" xml:space="preserve">
+    <value>11-2-2-1-1</value>
+    <comment>Opción de permiso en HGInet para la gestión de documentos contables </comment>
+  </data>
+  <data name="Contable_Empresas" xml:space="preserve">
+    <value>11-2-1-3-1</value>
+    <comment>Opción de permiso en HGInet para la gestión de  empresas</comment>
+  </data>
+  <data name="Contable_Estados" xml:space="preserve">
+    <value>11-2-1-1-7</value>
+    <comment>Opción de permiso en HGInet para la gestión de estados</comment>
+  </data>
+  <data name="Contable_GruposActivos" xml:space="preserve">
+    <value>11-2-1-4-2</value>
+    <comment>Opción de permiso en HGInet para la gestión de grupos activos</comment>
+  </data>
+  <data name="Contable_GruposContables" xml:space="preserve">
+    <value>11-2-1-2-2</value>
+    <comment>Opción de permiso en HGInet para la gestión de grupos contables</comment>
+  </data>
+  <data name="Contable_InformesTributarios" xml:space="preserve">
+    <value>11-2-3-1-1</value>
+    <comment>Opción de permiso en HGInet para la gestión de informes tributarios</comment>
+  </data>
+  <data name="Contable_PlanCuentas" xml:space="preserve">
+    <value>11-2-1-1-1</value>
+    <comment>Opción de permiso en HGInet para la gestión de plan de cuentas</comment>
+  </data>
+  <data name="Contable_SubCentrosCostos" xml:space="preserve">
+    <value>11-2-1-1-4</value>
+    <comment>Opción de permiso en HGInet para la gestión de subcentrosde costos</comment>
+  </data>
+  <data name="Contable_Sucursales" xml:space="preserve">
+    <value>11-2-1-1-2</value>
+    <comment>Opción de permiso en HGInet para la gestión de sucursales</comment>
+  </data>
+  <data name="Contable_Terceros" xml:space="preserve">
+    <value>11-2-1-2-1</value>
+    <comment>Opción de permiso en HGInet para la gestión de terceros</comment>
+  </data>
+  <data name="Contable_Ubicaciones" xml:space="preserve">
+    <value>11-2-1-4-3</value>
+    <comment>Opción de permiso en HGInet para la gestión de ubicaciones</comment>
+  </data>
+  <data name="EcommerceServiciosMagento" xml:space="preserve">
+    <value>11-1-1-2-5</value>
+    <comment>Opción de permiso en HGInet para la sincronización ecommerce entre HGInet y Magento</comment>
+  </data>
+  <data name="Nomina_Bancos" xml:space="preserve">
+    <value>11-3-1-3-2</value>
+    <comment>Opción de permiso en HGInet para la gestión de bancos</comment>
+  </data>
+  <data name="Nomina_Cargos" xml:space="preserve">
+    <value>11-3-1-1-4</value>
+    <comment>Opción de permiso en HGInet para la gestión de cargos</comment>
+  </data>
+  <data name="Nomina_CentrosCostos" xml:space="preserve">
+    <value>11-3-1-1-2</value>
+    <comment>Opción de permiso en HGInet para la gestión de centros costos</comment>
+  </data>
+  <data name="Nomina_Ciudades" xml:space="preserve">
+    <value>11-3-1-3-1</value>
+    <comment>Opción de permiso en HGInet para la gestión de Ciudades</comment>
+  </data>
+  <data name="Nomina_ClasesGestionDocumental" xml:space="preserve">
+    <value>11-3-6-2</value>
+    <comment>Opción de permiso en HGInet para la gestión de clases gestión documental</comment>
+  </data>
+  <data name="Nomina_Conceptos" xml:space="preserve">
+    <value>11-3-1-3-4</value>
+    <comment>Opción de permiso en HGInet para la gestión de conceptos</comment>
+  </data>
+  <data name="Nomina_Diagnosticos" xml:space="preserve">
+    <value>11-3-1-1-6</value>
+    <comment>Opción de permiso en HGInet para la gestión de diagnosticos</comment>
+  </data>
+  <data name="Nomina_DocumentosGestionDocumental" xml:space="preserve">
+    <value>11-3-6-1</value>
+    <comment>Opción de permiso en HGInet para la gestión de documentos de gestión documental</comment>
+  </data>
+  <data name="Nomina_Empleados" xml:space="preserve">
+    <value>11-3-1-1-5</value>
+    <comment>Opción de permiso en HGInet para la gestión de empleados</comment>
+  </data>
+  <data name="Nomina_Empresas" xml:space="preserve">
+    <value>11-3-1-3-3</value>
+    <comment>Opción de permiso en HGInet para la gestión de empresas</comment>
+  </data>
+  <data name="Nomina_FormasPago" xml:space="preserve">
+    <value>11-3-1-3-5</value>
+    <comment>Opción de permiso en HGInet para la gestión de formas de pago</comment>
+  </data>
+  <data name="Nomina_Liquidacion" xml:space="preserve">
+    <value>11-3-3-1-1</value>
+    <comment>Opción de permiso en HGInet para la gestión de liquidación</comment>
+  </data>
+  <data name="Nomina_LiquidacionDef" xml:space="preserve">
+    <value>11-3-3-2-1-2</value>
+    <comment>Opción de permiso en HGInet para la gestión de liquidación Definitiva</comment>
+  </data>
+  <data name="Nomina_Novedades" xml:space="preserve">
+    <value>11-3-4-1-1</value>
+    <comment>Opción de permiso en HGInet para la gestión de novedades</comment>
+  </data>
+  <data name="Nomina_Regimenes" xml:space="preserve">
+    <value>11-3-1-2-1</value>
+    <comment>Opción de permiso en HGInet para la gestión de regimenes</comment>
+  </data>
+  <data name="Nomina_RetencionFuente" xml:space="preserve">
+    <value>11-3-5-1</value>
+    <comment>Opción de permiso en HGInet para la gestión de retencion en la fuente</comment>
+  </data>
+  <data name="Nomina_SubCentrosCostos" xml:space="preserve">
+    <value>11-3-1-1-3</value>
+    <comment>Opción de permiso en HGInet para la gestión de SubCentrosCostos</comment>
+  </data>
+  <data name="Nomina_Sucursales" xml:space="preserve">
+    <value>11-3-1-1-1</value>
+    <comment>Opción de permiso en HGInet para la gestión de sucursales</comment>
+  </data>
+  <data name="Nomina_TiemposLaborados" xml:space="preserve">
+    <value>11-3-2-1-1</value>
+    <comment>Opción de permiso en HGInet para la gestión de tiempos laborados</comment>
+  </data>
+  <data name="Nomina_TiposGestionDocumental" xml:space="preserve">
+    <value>11-3-6-3</value>
+    <comment>Opción de permiso en HGInet para la gestión de tipos gestion documental</comment>
+  </data>
+  <data name="Nomina_Turnos" xml:space="preserve">
+    <value>11-3-1-1-7</value>
+    <comment>Opción de permiso en HGInet para la gestión de turnos</comment>
+  </data>
+  <data name="Nomina_Vacaciones" xml:space="preserve">
+    <value>11-3-3-2-1-1</value>
+    <comment>Opción de permiso en HGInet para la gestión de vacaciones</comment>
+  </data>
+  <data name="ServicioAplicaciones" xml:space="preserve">
+    <value>11-1-1-2-5</value>
+    <comment>Opción de permiso en HGInet para obtener las licencias de los aplicativos</comment>
+  </data>
+  <data name="ServicioPuntosColombiaInforme" xml:space="preserve">
+    <value>12-1-2051</value>
+    <comment>Opción de permiso Para informes de puntos colombia</comment>
+  </data>
+  <data name="SmartSeguimientoGps" xml:space="preserve">
+    <value>12-10-1</value>
+    <comment>Opción de permiso en HGInet para el seguimiento</comment>
+  </data>
+  <data name="Smart_HistoricoClics" xml:space="preserve">
+    <value>12-1-7031</value>
+    <comment>Opción de permiso en HGInet para obtener la versión del aplicativo</comment>
+  </data>
+  <data name="Smart_Indicadores" xml:space="preserve">
+    <value>12-1-204</value>
+    <comment>Opción de permiso en HGInet para obtener los indicadores</comment>
+  </data>
+  <data name="Smart_OportunidadesEntradas" xml:space="preserve">
+    <value>12-1-203</value>
+    <comment>Opción de permiso en HGInet para la consulta de ingresos al almacen</comment>
+  </data>
+  <data name="ValidacionesAplicativos" xml:space="preserve">
+    <value />
+    <comment>Opción de permiso en HGInet para obtener la versión del aplicativo</comment>
+  </data>
+</root>

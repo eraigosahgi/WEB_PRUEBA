@@ -18,6 +18,7 @@ namespace HGICtrlUtilidades
 		Licencia,
 		Sonda,
 		Convertir,
-		Auditoria
+		Auditoria,
+		HGIServiciosWeb
 	}
 }

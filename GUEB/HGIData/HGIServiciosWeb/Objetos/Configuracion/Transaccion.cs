@@ -86,7 +86,7 @@ namespace HGIData.HGIServiciosWeb
         public short ManejaImpuesto1 { get; set; }
         public short ManejaImpuesto2 { get; set; }
 
-        public Transaccion Convertir(TblTransacciones objeto_bd, string usuario = null)
+        public static Transaccion Convertir(TblTransacciones objeto_bd, string usuario = null)
         {
             try
             {

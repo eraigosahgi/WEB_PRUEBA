@@ -588,49 +588,49 @@ namespace HGIWebApi.ApiControllers
 					Utilitario.Almacenar("ConfiguracionInicial antes de actualizar usuario", empresa.StrNit);
 					_ctrlUsuario.Actualizar(usuario);
 					Utilitario.Almacenar("ConfiguracionInicial despues de actualizar usuario", empresa.StrNit);
-                  
-                    try
-                    {
-                        Utilitario.Almacenar("ConfiguracionInicial va a comenzar a grabar el documento cero por defecto", empresa.StrNit);
-                        Ctrl_Documentos _doc = new Ctrl_Documentos(autenticacion);
-                        TblDocumentos doc = new TblDocumentos();
 
-                        doc.StrCCosto = "0";
-                        doc.StrSubCCosto = "0";
-                        doc.StrSucursal = "0";
-                        doc.StrClase = "0";
-                        doc.IntTransaccion = "0";
-                        doc.StrTercero = "0";
-                        Utilitario.Almacenar("ConfiguracionInicial antes  del Convertir documento", empresa.StrNit);
-                        _doc.Convertir(doc);
-                        Utilitario.Almacenar("ConfiguracionInicial despues  del Convertir documento", empresa.StrNit);
-                        doc.IntEmpresa = 1;
-                        doc.IntDocumento = 0;
-                        doc.IntDocRef = "0";
-                        doc.DatFecha = Cl_Fecha.GetFecha();
-                        doc.DatFecha1 = Cl_Fecha.GetFecha();
-                        doc.DatFecha2 = Cl_Fecha.GetFecha();
-                        doc.DatFecha3 = Cl_Fecha.GetFecha();
-                        doc.DatFecha4 = Cl_Fecha.GetFecha();
-                        doc.DatFechaGra = Cl_Fecha.GetFecha();
-                        doc.DatVencimiento = Cl_Fecha.GetFecha();
-                        doc.DatVencimientoPuntos = Cl_Fecha.GetFecha();
-                        doc.DatFeclDescuentoFin = Cl_Fecha.GetFecha();
+					try
+					{
+						Utilitario.Almacenar("ConfiguracionInicial va a comenzar a grabar el documento cero por defecto", empresa.StrNit);
+						Ctrl_Documentos _doc = new Ctrl_Documentos(autenticacion);
+						TblDocumentos doc = new TblDocumentos();
 
-                        Utilitario.Almacenar("ConfiguracionInicial lleno los campos del documento", empresa.StrNit);
-                        //Guardamos registro transacción
-                        _doc.Add(doc);
-                        Utilitario.Almacenar("ConfiguracionInicial grabo documento cero", empresa.StrNit);
-                    }
-                    catch (Exception ex)
-                    {
-                        Utilitario.Almacenar("Error ConfiguracionInicial grabando la documento cero " + ex.Message, empresa.StrNit);
-                        Utilitario.Almacenar("Error ConfiguracionInicial grabando la documento cero " + ex.Message, empresa.StrNit);
-                        Utilitario.Almacenar("Error ConfiguracionInicial grabando la documento cero " + ex.Message, empresa.StrNit);
-                    }
+						doc.StrCCosto = "0";
+						doc.StrSubCCosto = "0";
+						doc.StrSucursal = "0";
+						doc.StrClase = "0";
+						doc.IntTransaccion = "0";
+						doc.StrTercero = "0";
+						Utilitario.Almacenar("ConfiguracionInicial antes  del Convertir documento", empresa.StrNit);
+						_doc.Convertir(doc);
+						Utilitario.Almacenar("ConfiguracionInicial despues  del Convertir documento", empresa.StrNit);
+						doc.IntEmpresa = 1;
+						doc.IntDocumento = 0;
+						doc.IntDocRef = "0";
+						doc.DatFecha = Cl_Fecha.GetFecha();
+						doc.DatFecha1 = Cl_Fecha.GetFecha();
+						doc.DatFecha2 = Cl_Fecha.GetFecha();
+						doc.DatFecha3 = Cl_Fecha.GetFecha();
+						doc.DatFecha4 = Cl_Fecha.GetFecha();
+						doc.DatFechaGra = Cl_Fecha.GetFecha();
+						doc.DatVencimiento = Cl_Fecha.GetFecha();
+						doc.DatVencimientoPuntos = Cl_Fecha.GetFecha();
+						doc.DatFeclDescuentoFin = Cl_Fecha.GetFecha();
+
+						Utilitario.Almacenar("ConfiguracionInicial lleno los campos del documento", empresa.StrNit);
+						//Guardamos registro transacción
+						_doc.Add(doc);
+						Utilitario.Almacenar("ConfiguracionInicial grabo documento cero", empresa.StrNit);
+					}
+					catch (Exception ex)
+					{
+						Utilitario.Almacenar("Error ConfiguracionInicial grabando la documento cero " + ex.Message, empresa.StrNit);
+						Utilitario.Almacenar("Error ConfiguracionInicial grabando la documento cero " + ex.Message, empresa.StrNit);
+						Utilitario.Almacenar("Error ConfiguracionInicial grabando la documento cero " + ex.Message, empresa.StrNit);
+					}
 
 
-                }
+				}
 
 				Utilitario.Almacenar("ConfiguracionInicial retorna true", empresa.StrNit);
 				return true;
@@ -783,10 +783,10 @@ namespace HGIWebApi.ApiControllers
 				try
 				{
 
-                    Utilitario.Almacenar("Datos: ","8888");
+					Utilitario.Almacenar("Datos: ", "8888");
 
-                    //Si desde la licencia, viene el usuario o la clave en null, se coloca la clave generica de base de datos de hgi
-                    if (string.IsNullOrWhiteSpace(respuesta_licenciamiento.InfoServidor.UsuarioBd))
+					//Si desde la licencia, viene el usuario o la clave en null, se coloca la clave generica de base de datos de hgi
+					if (string.IsNullOrWhiteSpace(respuesta_licenciamiento.InfoServidor.UsuarioBd))
 					{
 						respuesta_licenciamiento.InfoServidor.UsuarioBd = "Hgi";
 					}
@@ -804,16 +804,44 @@ namespace HGIWebApi.ApiControllers
 
 				//Se valida si tiene algun proceso de actualizacion pendiente
 				HGIDataMigraciones.Migracion.ValidarCambios(authentication.Empresa_Identificacion, authentication.BD_Servidor, authentication.BD_Nombre, authentication.BD_Usuario, authentication.BD_Clave, authentication.App_Codigo, authentication.App_Edicion_Codigo, authentication.App_Usuario);
-                Utilitario.Almacenar("Paso MIgracion: ", "8888");
-                //Se valida autenticacion y se crea el token
-                AutenticacionRespuesta respuesta_token = JwtManager.GenerateToken(respuesta_licenciamiento, empresa_identificacion, usuario_codigo, usuario_clave, string.Empty, true);
+				Utilitario.Almacenar("Paso MIgracion: ", "8888");
+				//Se valida autenticacion y se crea el token
+				AutenticacionRespuesta respuesta_token = JwtManager.GenerateToken(respuesta_licenciamiento, empresa_identificacion, usuario_codigo, usuario_clave, string.Empty, true);
 				return Request.CreateResponse(HttpStatusCode.OK, respuesta_token);
 
 			}
 			catch (Exception excepcion)
 			{
-                Utilitario.Almacenar(excepcion.StackTrace,"8888");
-                return Request.CreateResponse(HttpStatusCode.Unauthorized, excepcion.Message);
+				Utilitario.Almacenar(excepcion.StackTrace, "8888");
+				return Request.CreateResponse(HttpStatusCode.Unauthorized, excepcion.Message);
+			}
+		}
+
+
+		/// <summary>
+		/// Autenticación para HGI Servicios Web - HGI CRM - HGI Móvil
+		/// </summary>
+		/// <param name="respuesta_licenciamiento"></param>
+		/// <param name="empresa_identificacion"></param>
+		/// <param name="usuario_codigo"></param>
+		/// <param name="usuario_clave"></param>
+		/// <returns></returns>
+		[AllowAnonymous]
+		[HttpPost]
+		[Route("Api/Autenticar")]
+		public HttpResponseMessage Autenticar(string empresa_identificacion, string usuario, string clave, string cod_compania, int cod_empresa, int id_aplicativo = 11)
+		{
+			try
+			{
+				//Se valida autenticacion y se genera el token de usuario
+				AutenticacionRespuestaWS respuesta_token = JwtManager.GenerateTokenWS(empresa_identificacion, usuario, clave, cod_compania, cod_empresa, id_aplicativo);
+
+				return Request.CreateResponse(HttpStatusCode.OK, respuesta_token);
+			}
+			catch (Exception excepcion)
+			{
+				Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.autenticacion);
+				return Request.CreateResponse(HttpStatusCode.Unauthorized, excepcion.Message);
 			}
 		}
 
@@ -824,9 +852,9 @@ namespace HGIWebApi.ApiControllers
 		{
 			try
 			{
-                Utilitario.Almacenar("Api/AuthenticationEcommerce ", "8888");
+				Utilitario.Almacenar("Api/AuthenticationEcommerce ", "8888");
 
-                if (respuesta_licenciamiento == null)
+				if (respuesta_licenciamiento == null)
 					throw new ApplicationException("No se encontró la licencia de uso del producto.");
 
 				AutenticacionRespuesta respuesta_token = JwtManager.GenerateTokenEcommerce(respuesta_licenciamiento, true);
@@ -835,8 +863,8 @@ namespace HGIWebApi.ApiControllers
 			}
 			catch (Exception excepcion)
 			{
-                Utilitario.Almacenar("Error: Api/AuthenticationEcommerce " + excepcion.StackTrace, "8888");
-                return Request.CreateResponse(HttpStatusCode.Unauthorized, excepcion.Message);
+				Utilitario.Almacenar("Error: Api/AuthenticationEcommerce " + excepcion.StackTrace, "8888");
+				return Request.CreateResponse(HttpStatusCode.Unauthorized, excepcion.Message);
 			}
 		}
 
