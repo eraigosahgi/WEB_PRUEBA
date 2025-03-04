@@ -12,18 +12,22 @@ using System.Net;
 using System.Net.Http;
 using System.Web.Http;
 using WebApi.Jwt.Filters;
+using HGICtrlGeneral.Usuarios;
+using HGICtrlGeneral.Configuracion;
+
 
 namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
 {
 	public class BancosApiController : ApiController
 	{
-		private string CodigoOpcion = CodigosPermisos.Bancos;
+        private string CodigoOpcion = CodigosPermisos.Bancos;
+        private List<string> CodigoOpcionWS = new List<string>() { CodigosPermisosWS.Administrativo_Bancos, CodigosPermisosWS.Nomina_Bancos, CodigosPermisosWS.Contable_Bancos };
 
-		#region ActualizarPermisoAplicacion
-		/// <summary>
-		/// actualiza el permiso según la aplicación actual del Token
-		/// </summary>
-		private void ActualizarPermisoAplicacion()
+        #region ActualizarPermisoAplicacion
+        /// <summary>
+        /// actualiza el permiso según la aplicación actual del Token
+        /// </summary>
+        private void ActualizarPermisoAplicacion()
 		{
 			int aplicacion = ValidacionesToken.ObtenerAplicacion(User);
 
@@ -44,11 +48,11 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
 
 			}
 		}
-		#endregion
+        #endregion
 
-		#region Consultar
-		//GET: api/BancosApi
-		[JwtAuthentication]
+        #region Consultar
+        //GET: api/BancosApi
+        [JwtAuthentication]
 		[HttpGet]
 		[Route("api/Bancos/Consultar")]
 		public HttpResponseMessage Consultar(bool valida_permiso = true)
@@ -234,10 +238,40 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
 		}
-		#endregion
+        #endregion
 
-		#region Insertar
-		[JwtAuthentication]
+        #region Servicios web
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/Bancos/Obtener")]
+        public HttpResponseMessage Obtener(string codigo_banco)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(codigo_banco))
+                    throw new Exception("El Código del Bancos es obligatorio.");
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_Bancos ctrl_bancos = new Ctrl_Bancos(auth);
+                List<TblBancos> datos = ctrl_bancos.ConsultarCodigo(codigo_banco);
+
+                List<HGIData.HGIServiciosWeb.Banco> resultado = (from item in datos select HGIData.HGIServiciosWeb.Banco.Convertir(item)).ToList();
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+        #endregion
+
+        #region Insertar
+        [JwtAuthentication]
 		[HttpPost]
 		[Route("api/Bancos/Insertar")]
 		public HttpResponseMessage Insertar(TblBancos TblBancos)

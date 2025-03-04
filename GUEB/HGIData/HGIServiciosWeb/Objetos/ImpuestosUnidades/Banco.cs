@@ -29,7 +29,7 @@ namespace HGIData.HGIServiciosWeb
 		/// </summary>
 		/// <param name="_bancos" type="TblBancos">objeto de base de datos</param>
 		/// <returns type="Banco">objeto de servicios</returns>
-		public Banco Convertir(TblBancos objeto_bd)
+		public static Banco Convertir(TblBancos objeto_bd)
         {
             try
             {

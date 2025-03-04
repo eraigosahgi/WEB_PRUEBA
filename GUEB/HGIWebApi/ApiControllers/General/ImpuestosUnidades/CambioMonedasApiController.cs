@@ -21,6 +21,7 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
     {
 
 		private string CodigoOpcion = CodigosPermisos.Monedas;
+        private List<string> CodigoOpcionWS = new List<string>() { CodigosPermisosWS.Administrativo_CambioMoneda };
 
         #region Actualizar
         [JwtAuthentication]
@@ -267,5 +268,36 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
         }
         #endregion
 
+
+        #region Servicios web
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/CambioMoneda/Obtener")]
+        public HttpResponseMessage Obtener(string codigo, DateTime fecha_inicial, DateTime fecha_final)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(codigo))
+                    throw new Exception("El Código del cambio de moneda es obligatorio.");
+
+                if (fecha_inicial > fecha_final)
+                    throw new Exception("La fecha inicial debe ser menor que la fecha final.");
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_MonedasCambio ctrl_bancos = new Ctrl_MonedasCambio(auth);
+                List<TblCambioMonedas> datos = ctrl_bancos.Consultar(codigo, fecha_inicial, fecha_final);
+
+                List<HGIData.HGIServiciosWeb.CambioMoneda> resultado = (from item in datos select HGIData.HGIServiciosWeb.CambioMoneda.Convertir(item)).ToList();
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+        #endregion
     }
 }

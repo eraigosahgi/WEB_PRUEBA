@@ -83,6 +83,24 @@ namespace HGICtrlGeneral.ImpuestosUnidades
             return datos;
         }
 
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene la lista de bancos o uno especifico por código
+        /// </summary>
+        /// <param name="codigo">código del banco</param>
+        /// <returns>lista de tipo TblBancos</returns>
+        public List<TblBancos> ConsultarCodigo(string codigo)
+        {
+            if (string.IsNullOrEmpty(codigo))
+                throw new ApplicationException("No se encontró el código.");
+
+            var datos = (from item in context.TblBancos
+                         where (item.StrIdBanco.Equals(codigo) || codigo.Equals("*"))
+                         select item).ToList();
+
+            return datos;
+        }
+
         public List<Resultado_Saldos> ConsultarSaldos(string id_banco)
         {
 
