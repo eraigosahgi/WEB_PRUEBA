@@ -32,7 +32,7 @@ app.controller('ConsultaTurnosController', function ConsultaTurnosController($sc
         });
         SrvTurnos.Obtener().then(function (response) {
             $rootScope.consultarTurnos(response);
-        });         
+        });
 
     }
 
@@ -41,7 +41,7 @@ app.controller('ConsultaTurnosController', function ConsultaTurnosController($sc
             data.forEach(function (d) {
                 Documentos = d;
                 AlmacenTurnos.push([{ type: "insert", data: Documentos }]);
-            });         
+            });
         }
     }
     ////**************************************************************************
@@ -221,7 +221,7 @@ app.controller('ConsultaTurnosController', function ConsultaTurnosController($sc
                 dataField: "IntHoraI",
                 dataType: 'datetime',
                 format: "hh:mm a",
-            }, 
+            },
             {
                 caption: "Hora Final",
                 dataField: "IntHoraF",
@@ -286,6 +286,19 @@ app.controller('GestionTurnosController', function GestionTurnosController($scop
         accessKey: "IntIdTurno",
         onValueChanged: function (data) {
             Datos_Turnos_IntIdTurno = data.value;
+
+            $("#txtTurno_Id").dxNumberBox({}).dxValidator({
+                validationGroup: ValidarGestionTurnos,
+                validationRules: [{
+                    type: "required",
+                    message: "Debe indicar el código"
+                }, {
+                    type: "stringLength",
+                    max: 3,
+                    min: 1,
+                    message: "El código no puede ser mayor a 3 digitos"
+                }]
+            });
         }
     }).dxValidator({
         validationGroup: ValidarGestionTurnos,
@@ -294,9 +307,9 @@ app.controller('GestionTurnosController', function GestionTurnosController($scop
             message: "Debe indicar el código"
         }, {
             type: "stringLength",
-            max: 50,
+            max: 3,
             min: 1,
-            message: "El código no puede ser mayor a 50 digitos"
+            message: "El código no puede ser mayor a 3 digitos"
         }]
     });
 
@@ -307,6 +320,19 @@ app.controller('GestionTurnosController', function GestionTurnosController($scop
         name: "controlDescripcion",
         onValueChanged: function (data) {
             Datos_Turnos_StrDescripcion = data.value;
+
+            $("#txtTurno_Descripcion").dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionTurnos,
+                validationRules: [{
+                    type: "required",
+                    message: "Debe indicar la descripción"
+                }, {
+                    type: "stringLength",
+                    max: 50,
+                    min: 0,
+                    message: "La descripción no puede ser mayor a 50 caracteres"
+                }]
+            });
         }
     }).dxValidator({
         validationGroup: ValidarGestionTurnos,
@@ -386,12 +412,12 @@ app.controller('GestionTurnosController', function GestionTurnosController($scop
         onValueChanged: function (data) {
             Datos_Turnos_IntHorasBase = data.value;
         }
-    //}).dxValidator({
-    //    validationGroup: ValidarGestionTurnos,
-    //    validationRules: [{
-    //        type: "required",
-    //        message: "Debe indicar la hora base"
-    //    }]
+        //}).dxValidator({
+        //    validationGroup: ValidarGestionTurnos,
+        //    validationRules: [{
+        //        type: "required",
+        //        message: "Debe indicar la hora base"
+        //    }]
     });
 
 
@@ -423,21 +449,21 @@ app.controller('GestionTurnosController', function GestionTurnosController($scop
         validationGroup: ValidarGestionTurnos,
         onClick: function (e) {
 
-            $("#txtTurno_Id").dxNumberBox({ }).dxValidator({
+            $("#txtTurno_Id").dxNumberBox({}).dxValidator({
                 validationGroup: ValidarGestionTurnos,
                 validationRules: [{
                     type: "required",
                     message: "Debe indicar el código"
                 }, {
                     type: "stringLength",
-                    max: 50,
+                    max: 3,
                     min: 1,
-                    message: "El código no puede ser mayor a 50 digitos"
+                    message: "El código no puede ser mayor a 3 digitos"
                 }]
             });
 
 
-            $("#txtTurno_Descripcion").dxTextBox({ }).dxValidator({
+            $("#txtTurno_Descripcion").dxTextBox({}).dxValidator({
                 validationGroup: ValidarGestionTurnos,
                 validationRules: [{
                     type: "required",
@@ -565,7 +591,7 @@ app.controller('GestionTurnosController', function GestionTurnosController($scop
                 CodigoTurnosGlobal = data.Datos.IntIdTurno;
                 LimpiarTurnos();
                 FocoRegistro(data.Datos.IntIdTurno);
-                
+
                 LoadSwalConfirm('success', 'Actualizar', 'Registro almacenado correctente. ¿Desea actualizar las horas en los empleados que tengan este turno?', 'btn btn-success', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.Actualizarhorasturno, TurnosActualizado);
 
                 TurnosIrAConsulta();
