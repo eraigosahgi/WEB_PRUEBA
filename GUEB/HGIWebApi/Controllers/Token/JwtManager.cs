@@ -554,33 +554,39 @@ namespace WebApi.Jwt
 				//Obtiene la licencia del aplicativo
 				RespuestaLicenciamiento respuesta_licenciamiento = new RespuestaLicenciamiento();
 
+				ValidarLicencia objeto_licencia = new ValidarLicencia();
+				objeto_licencia.CodigoAplicativo = id_aplicativo.ToString();
+				objeto_licencia.FechaConsulta = Cl_Fecha.GetFecha();
+				objeto_licencia.IdentificacionEmpresa = empresa_identificacion;
+				objeto_licencia.CodigoCompania = cod_compania;
+
+				Peticion objeto_peticion = new Peticion();
+				objeto_peticion.CodigoAplicativo = id_aplicativo.ToString();
+				objeto_peticion.IdentificacionEmpresa = empresa_identificacion;
+
+				string RutaPlataformaServicios = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPlataformaServicios");
+
 				try
 				{
-					ValidarLicencia objeto_licencia = new ValidarLicencia();
-					objeto_licencia.CodigoAplicativo = id_aplicativo.ToString();
-					objeto_licencia.FechaConsulta = Cl_Fecha.GetFecha();
-					objeto_licencia.IdentificacionEmpresa = empresa_identificacion;
-					objeto_licencia.CodigoCompania = cod_compania;
+					Cl_ValidacionesLicencia ctl_licencia = new Cl_ValidacionesLicencia();
+					respuesta_licenciamiento = ctl_licencia.ValidarLicencia(objeto_peticion, objeto_licencia, RutaPlataformaServicios);
 
-					Peticion objeto_peticion = new Peticion();
-					objeto_peticion.CodigoAplicativo = id_aplicativo.ToString();
-					objeto_peticion.IdentificacionEmpresa = empresa_identificacion;
-
-					string RutaPlataformaServicios = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPlataformaServicios");
-
-					try
+					if (respuesta_licenciamiento != null)
 					{
-						Cl_ValidacionesLicencia ctl_licencia = new Cl_ValidacionesLicencia();
-						respuesta_licenciamiento = ctl_licencia.ValidarLicencia(objeto_peticion, objeto_licencia, RutaPlataformaServicios);
-					}
-					catch (Exception e)
-					{
-						string mensaje_adicional = string.Format("Error al obtener la licencia de la empresa con identificación '{0}' en '{1}'.", empresa_identificacion, RutaPlataformaServicios);
-						throw new ApplicationException(string.Format("", e.Message, mensaje_adicional), e.InnerException);
+						// si la respuesta es Ok, se almacena la información de la licencia.
+						if (respuesta_licenciamiento.Notificacion != null)
+						{
+							if (respuesta_licenciamiento.Notificacion.Codigo != NotificacionCodigo.OK)
+							{
+								throw new ApplicationException(respuesta_licenciamiento.Notificacion.Mensaje);
+							}
+						}
 					}
 				}
-				catch (Exception)
+				catch (Exception e)
 				{
+					string mensaje_adicional = string.Format("Error al obtener la licencia de la empresa con identificación '{0}'.", empresa_identificacion);
+					throw new ApplicationException(string.Format("{0} - {1}", e.Message, mensaje_adicional), e.InnerException);
 				}
 
 				if (respuesta_licenciamiento == null)
