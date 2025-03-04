@@ -37,10 +37,10 @@ app.controller('ConsultaNovedadesController', function ($scope, $rootScope, $loc
 		Maestro_Novedades_Obtener();
 	}
 
-	CargarListaLookup("/api/Empleados/ConsultarNew?valida_permiso=false", "TxtNovedades_Empleados", "", "StrIdEmpleado", "StrNombre", 4);
+	CargarListaLookup("/api/Empleados/ConsultarNew?valida_permiso=false", "TxtNovedades_Empleados", "", "StrIdEmpleado", "StrNombre", 253021101);
 	$("#TxtNovedades_Empleados").dxLookup({
 	    label: "Empleado",
-	    tabIndex: 4,
+	    tabIndex: 253021101,
 	    dropDownOptions: {
 	        hideOnOutsideClick: true,
 	        showTitle: true,
@@ -295,10 +295,10 @@ app.controller('GestionNovedadesController', function ($scope, $rootScope, $loca
     var ValidarGestionNovedades = "ValidarGestionNovedades";
     $("#summary_Novedades").dxValidationSummary({ validationGroup: ValidarGestionNovedades });
 
-    CargarListaLookup("/api/ConceptosNom/ConsultarNew?valida_permiso=false", "TxtNovedades_Concepto", "", "StrIdConcepto", "StrDescripcion", 100);
+    CargarListaLookup("/api/ConceptosNom/ConsultarNew?valida_permiso=false", "TxtNovedades_Concepto", "", "StrIdConcepto", "StrDescripcion", 253021102);
     $("#TxtNovedades_Concepto").dxLookup({
         label: "Concepto",
-        tabIndex: 100,
+        tabIndex: 253021102,
         dropDownOptions: {
             hideOnOutsideClick: true,
             showTitle: true,
@@ -323,7 +323,7 @@ app.controller('GestionNovedadesController', function ($scope, $rootScope, $loca
     $("#txtNovedades_Contrato").dxNumberBox({
         min: 0,
         label: "Contrato",
-		tabIndex: 101,
+        tabIndex: 253021103,
 		inputAttr: {
 			style: "width: 100%; text-align:right;",
 		},
@@ -343,7 +343,7 @@ app.controller('GestionNovedadesController', function ($scope, $rootScope, $loca
     $("#txtNovedades_Documento").dxNumberBox({
         min: 0,
         label: "Documento",
-		tabIndex: 102,
+        tabIndex: 253021104,
 		inputAttr: {
 			style: "width: 100%; text-align:right;",
 		},
@@ -363,7 +363,7 @@ app.controller('GestionNovedadesController', function ($scope, $rootScope, $loca
     $("#txtNovedades_Cantidad").dxNumberBox({
         min: 0,
         label: "Cantidad",
-		tabIndex: 103,
+        tabIndex: 253021105,
 		format: {
 			type: "fixedPoint",
 			precision: ptro_gen_IntDecimalesNom
@@ -375,14 +375,14 @@ app.controller('GestionNovedadesController', function ($scope, $rootScope, $loca
 		validationGroup: ValidarGestionNovedades,
 		validationRules: [{
 			type: "required",
-			message: "Debe Indicar la Cantidad"
+			message: "Debe indicar la cantidad"
 		}]
 	});
 
     $("#txtNovedades_Valor").dxNumberBox({
         min: 0,
         label: "Valor",
-		tabIndex: 104,
+        tabIndex: 253021106,
 		value: 0,
 		format: {
 			type: "fixedPoint",
@@ -395,7 +395,7 @@ app.controller('GestionNovedadesController', function ($scope, $rootScope, $loca
 		validationGroup: ValidarGestionNovedades,
 		validationRules: [{
 			type: "required",
-			message: "Debe Indicar el Valor"
+			message: "Debe indicar el valor"
 		}]
 	});
 
@@ -404,7 +404,7 @@ app.controller('GestionNovedadesController', function ($scope, $rootScope, $loca
 		value: new Date().toDateString(),
 		dataType: "date",
 		displayFormat: "yyyy-MM-dd",
-		tabIndex: 105,
+		tabIndex: 253021107,
     }).dxValidator({
         validationGroup: ValidarGestionNovedades,
         validationRules: [{
@@ -418,7 +418,7 @@ app.controller('GestionNovedadesController', function ($scope, $rootScope, $loca
 		value: new Date().toDateString(),
 		dataType: "date",
 		displayFormat: "yyyy-MM-dd",
-		tabIndex: 106,
+		tabIndex: 253021108,
     }).dxValidator({
         validationGroup: ValidarGestionNovedades,
         validationRules: [{
@@ -430,7 +430,7 @@ app.controller('GestionNovedadesController', function ($scope, $rootScope, $loca
     $("#txtNovedades_Observaciones").dxTextArea({
         height: 113,
         label: "Observaciones",
-		tabIndex: 107,
+        tabIndex: 253021109,
 		value: ""
 	}).dxTextArea("instance");
 
@@ -490,17 +490,18 @@ app.controller('GestionNovedadesController', function ($scope, $rootScope, $loca
 	$rootScope.nuevaNovedad = function () {
 		limpiarNovedad();
 		Proceso = "Nuevo";
-		setTimeout(function () {
-			$('#txt_filtro_Novedades_Concepto').focus();
-		}, 500);
+
+		var index = $("#TxtNovedades_Concepto").dxLookup("instance").option().tabIndex - 1;
+		envia_foco_al_siguiente_campo(index);
+
 	}
 
 	//Editar
 	$rootScope.editarNovedad = function (data) {
-		Proceso = "Editar";
-		setTimeout(function () {
-		    $('#TxtNovedades_Concepto').focus();
-		}, 500);
+	    Proceso = "Editar";
+
+	    var index = $("#TxtNovedades_Concepto").dxLookup("instance").option().tabIndex - 1;
+	    envia_foco_al_siguiente_campo(index);
 
 		$("#TxtNovedades_Concepto").dxLookup({ value: data.StrConcepto });
 		$("#txtNovedades_Contrato").dxNumberBox({ value: data.IntContrato });
@@ -575,7 +576,7 @@ app.controller('GestionNovedadesController', function ($scope, $rootScope, $loca
 
 	//Botoón guardar
 	$("#BtnGuardarNovedad").dxButton({
-		tabIndex: 108,
+	    tabIndex: 253021110,
 		icon: 'save',
 		text: "Guardar",
 		type: "default",
@@ -656,7 +657,7 @@ app.controller('GestionNovedadesController', function ($scope, $rootScope, $loca
 	});
 
 	$("#BtnCancelarNovedad").dxButton({
-		tabIndex: 109,
+	    tabIndex: 253021111,
 		icon: "close",
 		text: "Cerrar",
 		type: "normal",
