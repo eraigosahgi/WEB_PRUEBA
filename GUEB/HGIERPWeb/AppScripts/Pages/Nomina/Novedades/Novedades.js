@@ -10,6 +10,10 @@ AlmacenNovedades = new DevExpress.data.ArrayStore({
 	data: Novedades_Storage
 });
 
+var txt_hgi_Novedades_Empleados;
+var txt_hgi_Novedades_Concepto;
+
+
 //Controlador de Consulta de Grid
 app.controller('ConsultaNovedadesController', function ($scope, $rootScope, $location, $routeParams, SrvNovedadesP, SrvListaGenerica, SrvComboTabla, SrvConceptosNom, SrvEmpleados, SrvCalendario) {
     
@@ -33,20 +37,18 @@ app.controller('ConsultaNovedadesController', function ($scope, $rootScope, $loc
 		Maestro_Novedades_Obtener();
 	}
 
-	SrvListaGenerica.ObtenerFiltro({
-		Titulo: "Empleado",
-		Nombre: 'Novedades_Empleados',
-		urlapi: '/api/Empleados/ConsultarNew?valida_permiso=false',
-		Nombre_Function: "TeclaEnterNovedadesPorEmpleado();",
-		ValidarVacio: true,
-		index: 4,
-		LargoCodigo: 4,
-		LargoTexto: 8,
-		Campo_Seguridad: "IdSeguridad",
-		Campo_Codigo: "StrIdEmpleado",
-		Campo_Descripcion: "StrNombre",
-	}).then(function (Datos) {
-		$scope.TxtNovedades_Empleados = Datos;
+	CargarListaLookup("/api/Empleados/ConsultarNew?valida_permiso=false", "TxtNovedades_Empleados", "", "StrIdEmpleado", "StrNombre", 4);
+	$("#TxtNovedades_Empleados").dxLookup({
+	    label: "Empleado",
+	    tabIndex: 4,
+	    dropDownOptions: {
+	        hideOnOutsideClick: true,
+	        showTitle: true,
+	    },
+	    onValueChanged: function (e) {
+	        txt_hgi_Novedades_Empleados = e.value;
+	        Maestro_Novedades_Obtener();
+	    },
 	});
 
 	var Novedades_tipo = [{ Codigo: 0, Descripcion: 'Del Periodo', }, { Codigo: 1, Descripcion: 'General', }, ];
@@ -185,30 +187,31 @@ app.controller('ConsultaNovedadesController', function ($scope, $rootScope, $loc
 			columns: [
 			{
 				caption: "Gestión",
-				width: "auto",
+				width: 70,
 				visible: (estadoPeriodo == 1) ? false : true,
 				cellTemplate: function (container, options) {
 
-					Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
-					Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
+				    Editar = (Editar == true || Editar == "inline-block") ? "inline-block" : "none";
+				    Eliminar = (Eliminar == true || Eliminar == "inline-block") ? "inline-block" : "none";
 
-					$("<div>")
-						.append(
-							$("<a style='display: inline-block; text-decoration: none;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
-								elementAttr: { title: "Editar" },
-								onClick: function () {
-									NovedadesIrAGestion();
-									var data = $rootScope.convertir_novedades_a_formulario(options.data);
+				    $("<div style='display: flex; justify-content: space-around; flex-wrap: nowrap;'>")
+                    .append(
+                        $("<a style='scale: 1.2; text-decoration: none; margin-right:10px; display:" + Editar + " ' title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+                            elementAttr: { title: "Editar" },
+							onClick: function () {
+								NovedadesIrAGestion();
+								var data = $rootScope.convertir_novedades_a_formulario(options.data);
 
-									$rootScope.editarNovedad(data);
-								}
-							}).removeClass("dx-button dx-button-normal dx-widget")
-					).append($("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
-						elementAttr: { title: "Eliminar" },
-						onClick: function () {
-							LoadSwalConfirm('error', 'Eliminar', '¿Desea eliminar el registro ' + options.data.IdSeguridad + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarNovedad, options.data.IdSeguridad);
-						}
-					}).removeClass("dx-button dx-button-normal dx-widget")
+								$rootScope.editarNovedad(data);
+							}
+						}).removeClass("dx-button dx-button-normal dx-widget")
+					).append(
+                        $("<a style='scale: 1.2; text-decoration: none; display:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash dx-eliminar-gestion'></a>&nbsp;&nbsp;").dxButton({
+                            elementAttr: { title: "Eliminar" },
+						    onClick: function () {
+							    LoadSwalConfirm('error', 'Eliminar', '¿Desea eliminar el registro ' + options.data.IdSeguridad + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarNovedad, options.data.IdSeguridad);
+						    }
+					    }).removeClass("dx-button dx-button-normal dx-widget")
 					).append($("")).appendTo(container);
 				}
 			},
@@ -287,28 +290,39 @@ app.controller('ConsultaNovedadesController', function ($scope, $rootScope, $loc
 //Controlador de gestión 
 app.controller('GestionNovedadesController', function ($scope, $rootScope, $location, SrvListaGenerica, SrvComboTabla, SrvNovedadesP, SrvEmpleados) {
 
-	SrvListaGenerica.ObtenerFiltro({
-		Titulo: "Concepto",
-		Nombre: 'Novedades_Concepto',
-		urlapi: '/api/ConceptosNom/ConsultarNew?valida_permiso=false',
-		Grupo_Validacion: "ValidarGestionNovedades",
-		Nombre_Function: "TeclaEnterNovedadesConcepto();",
-		ValidarVacio: true,
-		index: 100,
-		LargoCodigo: 3,
-		LargoTexto: 9,
-		Campo_Codigo: "StrIdConcepto",
-		Campo_Descripcion: "StrDescripcion",
-	}).then(function (Datos) {
-		$scope.TxtNovedades_Concepto = Datos;
-	});
+    var Proceso = "Nuevo";
 
-	var Proceso = "Nuevo";
+    var ValidarGestionNovedades = "ValidarGestionNovedades";
+    $("#summary_Novedades").dxValidationSummary({ validationGroup: ValidarGestionNovedades });
 
-	var ValidarGestionNovedades = "ValidarGestionNovedades";
-	$("#summary_Novedades").dxValidationSummary({ validationGroup: ValidarGestionNovedades });
+    CargarListaLookup("/api/ConceptosNom/ConsultarNew?valida_permiso=false", "TxtNovedades_Concepto", "", "StrIdConcepto", "StrDescripcion", 100);
+    $("#TxtNovedades_Concepto").dxLookup({
+        label: "Concepto",
+        tabIndex: 100,
+        dropDownOptions: {
+            hideOnOutsideClick: true,
+            showTitle: true,
+        },
+        onValueChanged: function (e) {
+            txt_hgi_Novedades_Concepto = e.value;
 
-	$("#txtNovedades_Contrato").dxNumberBox({
+            if (txt_hgi_Novedades_Empleados != undefined && txt_hgi_Novedades_Empleados != "" && txt_hgi_Novedades_Concepto != undefined && txt_hgi_Novedades_Concepto != "") {
+                SrvEmpleados.ObtenerPorEmpleado(txt_hgi_Novedades_Empleados).then(function (response) {
+                    $("#txtNovedades_Contrato").dxNumberBox({ value: response.Contrato });
+                });
+            }
+        },
+    }).dxValidator({
+        validationGroup: ValidarGestionNovedades,
+        validationRules: [{
+            type: "required",
+            message: "Debe indicar el concepto"
+        }]
+    });
+
+    $("#txtNovedades_Contrato").dxNumberBox({
+        min: 0,
+        label: "Contrato",
 		tabIndex: 101,
 		inputAttr: {
 			style: "width: 100%; text-align:right;",
@@ -317,16 +331,18 @@ app.controller('GestionNovedadesController', function ($scope, $rootScope, $loca
 		validationGroup: ValidarGestionNovedades,
 		validationRules: [{
 			type: "required",
-			message: "Debe Indicar el Numero de Contrato"
+			message: "Debe indicar el número de contrato"
 		}, {
 			type: "stringLength",
 			max: 6,
 			min: 1,
-			message: "El código del Contrato no puede ser mayor a 6 caracteres"
+			message: "El código del contrato no puede ser mayor a 6 caracteres"
 		}]
 	});
 
-	$("#txtNovedades_Documento").dxNumberBox({
+    $("#txtNovedades_Documento").dxNumberBox({
+        min: 0,
+        label: "Documento",
 		tabIndex: 102,
 		inputAttr: {
 			style: "width: 100%; text-align:right;",
@@ -335,16 +351,18 @@ app.controller('GestionNovedadesController', function ($scope, $rootScope, $loca
 		validationGroup: ValidarGestionNovedades,
 		validationRules: [{
 			type: "required",
-			message: "Debe Indicar el Numero de Contrato"
+			message: "Debe indicar el número de documento"
 		}, {
 			type: "stringLength",
 			max: 6,
 			min: 1,
-			message: "El código del Contrato no puede ser mayor a 6 caracteres"
+			message: "El código del documento no puede ser mayor a 6 caracteres"
 		}]
 	});
 
-	$("#txtNovedades_Cantidad").dxNumberBox({
+    $("#txtNovedades_Cantidad").dxNumberBox({
+        min: 0,
+        label: "Cantidad",
 		tabIndex: 103,
 		format: {
 			type: "fixedPoint",
@@ -361,7 +379,9 @@ app.controller('GestionNovedadesController', function ($scope, $rootScope, $loca
 		}]
 	});
 
-	$("#txtNovedades_Valor").dxNumberBox({
+    $("#txtNovedades_Valor").dxNumberBox({
+        min: 0,
+        label: "Valor",
 		tabIndex: 104,
 		value: 0,
 		format: {
@@ -379,21 +399,37 @@ app.controller('GestionNovedadesController', function ($scope, $rootScope, $loca
 		}]
 	});
 
-	$("#txtNovedades_FechaInicial").dxDateBox({
+    $("#txtNovedades_FechaInicial").dxDateBox({
+        label: "Fecha Inicial",
 		value: new Date().toDateString(),
 		dataType: "date",
 		displayFormat: "yyyy-MM-dd",
 		tabIndex: 105,
-	});
+    }).dxValidator({
+        validationGroup: ValidarGestionNovedades,
+        validationRules: [{
+            type: "required",
+            message: "Debe la fecha inicial"
+        }]
+    });
 
-	$("#txtNovedades_FechaFinal").dxDateBox({
+    $("#txtNovedades_FechaFinal").dxDateBox({
+        label: "Fecha Final",
 		value: new Date().toDateString(),
 		dataType: "date",
 		displayFormat: "yyyy-MM-dd",
 		tabIndex: 106,
-	});
+    }).dxValidator({
+        validationGroup: ValidarGestionNovedades,
+        validationRules: [{
+            type: "required",
+            message: "Debe indicar la fecha final"
+        }]
+    });
 
-	$("#txtNovedades_Observaciones").dxTextArea({
+    $("#txtNovedades_Observaciones").dxTextArea({
+        height: 113,
+        label: "Observaciones",
 		tabIndex: 107,
 		value: ""
 	}).dxTextArea("instance");
@@ -462,15 +498,11 @@ app.controller('GestionNovedadesController', function ($scope, $rootScope, $loca
 	//Editar
 	$rootScope.editarNovedad = function (data) {
 		Proceso = "Editar";
-
-		try {
-			Set_Novedades_Concepto(data.StrConcepto);
-		} catch (e) {
-		}
 		setTimeout(function () {
-			$('#txt_filtro_Novedades_Concepto').focus();
+		    $('#TxtNovedades_Concepto').focus();
 		}, 500);
 
+		$("#TxtNovedades_Concepto").dxLookup({ value: data.StrConcepto });
 		$("#txtNovedades_Contrato").dxNumberBox({ value: data.IntContrato });
 		$("#txtNovedades_Documento").dxNumberBox({ value: data.IntDocumento });
 		$("#txtNovedades_Cantidad").dxNumberBox({ value: data.IntHoras });
@@ -482,18 +514,15 @@ app.controller('GestionNovedadesController', function ($scope, $rootScope, $loca
 	}
 
 	limpiarNovedad = function () {
-
-		$("#txtNovedades_Contrato").dxNumberBox({ value: "" });
-		$("#txtNovedades_Documento").dxNumberBox({ value: "" });
-		$("#txtNovedades_Cantidad").dxNumberBox({ value: 0 });
-		$("#txtNovedades_Valor").dxNumberBox({ value: 0 });
-		$("#txtNovedades_FechaInicial").dxDateBox({ value: new Date().toDateString() });
-		$("#txtNovedades_FechaFinal").dxDateBox({ value: new Date().toDateString() });
+	    $("#TxtNovedades_Concepto").dxLookup({ value: "" }).dxValidator({ validationRules: [] });
+	    $("#txtNovedades_Contrato").dxNumberBox({ value: null }).dxValidator({ validationRules: [] });
+	    $("#txtNovedades_Documento").dxNumberBox({ value: null }).dxValidator({ validationRules: [] });
+	    $("#txtNovedades_Cantidad").dxNumberBox({ value: 0 }).dxValidator({ validationRules: [] });
+	    $("#txtNovedades_Valor").dxNumberBox({ value: 0 }).dxValidator({ validationRules: [] });
+	    $("#txtNovedades_FechaInicial").dxDateBox({ value: new Date().toDateString() }).dxValidator({ validationRules: [] });
+	    $("#txtNovedades_FechaFinal").dxDateBox({ value: new Date().toDateString() }).dxValidator({ validationRules: [] });
 		$("#txtNovedades_Observaciones").dxTextArea({ value: "" });
-		try {
-			Set_Novedades_Concepto("");
-		} catch (e) {
-		}
+
 		Proceso = "Nuevo";
 		$('.validation-summary-errors').remove();
 	}
@@ -552,6 +581,73 @@ app.controller('GestionNovedadesController', function ($scope, $rootScope, $loca
 		type: "default",
 		validationGroup: ValidarGestionNovedades,
 		onClick: function (e) {
+
+		    $("#TxtNovedades_Concepto").dxLookup({}).dxValidator({
+		        validationGroup: ValidarGestionNovedades,
+		        validationRules: [{
+		            type: "required",
+		            message: "Debe indicar el concepto"
+		        }]
+		    });
+
+		    $("#txtNovedades_Contrato").dxNumberBox({}).dxValidator({
+		        validationGroup: ValidarGestionNovedades,
+		        validationRules: [{
+		            type: "required",
+		            message: "Debe indicar el número de contrato"
+		        }, {
+		            type: "stringLength",
+		            max: 6,
+		            min: 1,
+		            message: "El código del contrato no puede ser mayor a 6 caracteres"
+		        }]
+		    });
+
+		    $("#txtNovedades_Documento").dxNumberBox({}).dxValidator({
+		        validationGroup: ValidarGestionNovedades,
+		        validationRules: [{
+		            type: "required",
+		            message: "Debe indicar el número de documento"
+		        }, {
+		            type: "stringLength",
+		            max: 6,
+		            min: 1,
+		            message: "El código del documento no puede ser mayor a 6 caracteres"
+		        }]
+		    });
+
+		    $("#txtNovedades_Cantidad").dxNumberBox({}).dxValidator({
+		        validationGroup: ValidarGestionNovedades,
+		        validationRules: [{
+		            type: "required",
+		            message: "Debe Indicar la Cantidad"
+		        }]
+		    });
+
+		    $("#txtNovedades_Valor").dxNumberBox({}).dxValidator({
+		        validationGroup: ValidarGestionNovedades,
+		        validationRules: [{
+		            type: "required",
+		            message: "Debe Indicar el Valor"
+		        }]
+		    });
+
+		    $("#txtNovedades_FechaInicial").dxDateBox({}).dxValidator({
+		        validationGroup: ValidarGestionNovedades,
+		        validationRules: [{
+		            type: "required",
+		            message: "Debe la fecha inicial"
+		        }]
+		    });
+
+		    $("#txtNovedades_FechaFinal").dxDateBox({}).dxValidator({
+		        validationGroup: ValidarGestionNovedades,
+		        validationRules: [{
+		            type: "required",
+		            message: "Debe indicar la fecha final"
+		        }]
+		    });
+
 			var result = e.validationGroup.validate();
 			if (result.isValid) {
 				GuardarNovedad();
@@ -578,23 +674,7 @@ app.controller('GestionNovedadesController', function ($scope, $rootScope, $loca
 		}
 	}
 
-	$scope.TeclaEnterNovedadesConceptoCtrl = function () {
-		if (txt_hgi_Novedades_Empleados != undefined && txt_hgi_Novedades_Empleados != "") {
-			SrvEmpleados.ObtenerPorEmpleado(txt_hgi_Novedades_Empleados).then(function (response) {
-				$("#txtNovedades_Contrato").dxNumberBox({ value: response.Contrato });
-			});
-		}
-	}
-
 });
-
-function TeclaEnterNovedadesPorEmpleado() {
-	angular.element('#ConsultaNovedadesController').scope().TeclaEnterNovedadesPorEmpleadoCtrl();
-}
-
-function TeclaEnterNovedadesConcepto() {
-	angular.element('#GestionNovedadesController').scope().TeclaEnterNovedadesConceptoCtrl();
-}
 
 //Gestionar consulta y edición
 function NovedadesIrAConsulta() {
