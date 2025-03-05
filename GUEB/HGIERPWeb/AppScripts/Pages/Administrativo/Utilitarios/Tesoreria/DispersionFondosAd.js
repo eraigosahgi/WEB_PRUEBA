@@ -222,7 +222,7 @@ app.controller('DispersionFondosAdController', function DispersionFondosAdContro
 
 	//Botón Eliminar items
 	$("#BtnEliminarDispersionFondosAd").dxButton({
-		icon: "trash",
+		icon: "close",
 		text: "Eliminar",
 		type: 'danger',
 		visible: false,

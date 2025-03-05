@@ -38,23 +38,28 @@
         vertical-align: middle !important;
     }
 
-    .dx-datagrid-rowsview table.dx-datagrid-table tr td.remover_padding {
+    #gridDocumentos_DetallePago .dx-datagrid-rowsview table.dx-datagrid-table tr td.remover_padding,
+    #gridMovimiento_Bancario .dx-datagrid-rowsview table.dx-datagrid-table tr td.remover_padding{
         padding: 0;
     }
 
-        .dx-datagrid-rowsview table.dx-datagrid-table tr td.remover_padding div.dx-texteditor,
-        .dx-datagrid-rowsview table.dx-datagrid-table tr td.remover_padding div.dx-texteditor-container input {
-            /* border: none; */
-            border-radius: 0;
-            background-color: transparent;
-            border-style: none !important;
-            /*text-align: right !important;*/
-        }
+    #gridDocumentos_DetallePago .dx-datagrid-rowsview table.dx-datagrid-table tr td.remover_padding div.dx-texteditor,
+    #gridDocumentos_DetallePago .dx-datagrid-rowsview table.dx-datagrid-table tr td.remover_padding div.dx-texteditor-container input,
+    #gridMovimiento_Bancario .dx-datagrid-rowsview table.dx-datagrid-table tr td.remover_padding div.dx-texteditor,
+    #gridMovimiento_Bancario .dx-datagrid-rowsview table.dx-datagrid-table tr td.remover_padding div.dx-texteditor-container input {
+        border-radius: 0;
+        background-color: transparent;
+        border-style: none !important;
+    }
 
-    .dx-datagrid-rowsview .dx-row-focused.dx-data-row > td:not(.dx-focused),
-    .dx-datagrid-rowsview .dx-row-focused.dx-data-row > td:not(.dx-focused) .dx-texteditor-input,
-    .dx-datagrid-rowsview table.dx-datagrid-table tr.dx-row-focused td.remover_padding div.dx-texteditor-container input,
-    .dx-datagrid-rowsview table.dx-datagrid-table tr.dx-row-focused td.remover_padding div.dx-texteditor-container input::placeholder {
+    #gridDocumentos_DetallePago .dx-datagrid-rowsview .dx-row-focused.dx-data-row > td:not(.dx-focused),
+    #gridDocumentos_DetallePago .dx-datagrid-rowsview .dx-row-focused.dx-data-row > td:not(.dx-focused) .dx-texteditor-input,
+    #gridDocumentos_DetallePago .dx-datagrid-rowsview table.dx-datagrid-table tr.dx-row-focused td.remover_padding div.dx-texteditor-container input,
+    #gridDocumentos_DetallePago .dx-datagrid-rowsview table.dx-datagrid-table tr.dx-row-focused td.remover_padding div.dx-texteditor-container input::placeholder,
+    #gridMovimiento_Bancario .dx-datagrid-rowsview .dx-row-focused.dx-data-row > td:not(.dx-focused),
+    #gridMovimiento_Bancario .dx-datagrid-rowsview .dx-row-focused.dx-data-row > td:not(.dx-focused) .dx-texteditor-input,
+    #gridMovimiento_Bancario .dx-datagrid-rowsview table.dx-datagrid-table tr.dx-row-focused td.remover_padding div.dx-texteditor-container input,
+    #gridMovimiento_Bancario .dx-datagrid-rowsview table.dx-datagrid-table tr.dx-row-focused td.remover_padding div.dx-texteditor-container input::placeholder {
         color: #fff;
     }
 
