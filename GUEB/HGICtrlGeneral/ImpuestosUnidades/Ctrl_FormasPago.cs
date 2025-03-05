@@ -79,6 +79,28 @@ namespace HGICtrlGeneral.ImpuestosUnidades
 		}
 
         /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene la lista de las formas de pago o uno especifico por código
+        /// </summary>
+        /// <param name="codigo">código del concepto de pago</param>
+        /// <returns>Lista de tipo TblFormasdePago </returns>
+        public List<TblFormasdePago> Consultar(string codigo)
+        {
+            if (string.IsNullOrEmpty(codigo))
+                throw new ApplicationException("No se encontró el código.");
+
+            short codigo_new = 0;
+
+            short.TryParse(codigo, out codigo_new);
+
+            var datos = (from item in context.TblFormasdePago
+                         where (item.IntIdFormaPago == codigo_new || codigo.Equals("*"))
+                         select item).ToList();
+
+            return datos;
+        }
+
+        /// <summary>
         /// Obtiene datos por código
         /// </summary>
         /// <param name="codigo">código</param>

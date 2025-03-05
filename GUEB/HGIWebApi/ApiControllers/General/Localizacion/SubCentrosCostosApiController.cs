@@ -17,6 +17,8 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
     public class SubCentrosCostosApiController : ApiController
     {
         private string CodigoOpcion = CodigosPermisos.SubCentrosCosto;
+        private List<string> CodigoOpcionWS = new List<string>() { CodigosPermisosWS.Administrativo_SubCentrosCostos, CodigosPermisosWS.Nomina_SubCentrosCostos, CodigosPermisosWS.Contable_SubCentrosCostos };
+
 
         #region ActualizarPermisoAplicacion
         /// <summary>
@@ -31,7 +33,7 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
                 case 25:
                     CodigoOpcion = CodigosPermisos.NomSubCentrosCosto;//Permiso Nomina
                     break;
-				default:
+                default:
                     CodigoOpcion = CodigosPermisos.SubCentrosCosto; //Permiso administrativo
                     break;
             }
@@ -326,6 +328,34 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
 
         }
 
+        #endregion
+
+        #region Servicios web
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/SubCentrosCostos/Obtener")]
+        public HttpResponseMessage Obtener(string codigo)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(codigo))
+                    throw new Exception("El Código del concepto de pago es obligatorio.");
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_SubcentrosCostos ctrl_SubcentrosCostos = new Ctrl_SubcentrosCostos(auth);
+                List<TblSubCCosto> datos = ctrl_SubcentrosCostos.ConsultarCodigo(codigo);
+
+                List<HGIData.HGIServiciosWeb.SubCentroCosto> resultado = (from item in datos select HGIData.HGIServiciosWeb.SubCentroCosto.Convertir(item)).ToList();
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
         #endregion
     }
 }

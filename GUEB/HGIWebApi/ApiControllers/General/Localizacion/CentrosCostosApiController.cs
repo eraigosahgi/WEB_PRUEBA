@@ -17,9 +17,10 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
     public class CentrosCostosApiController : ApiController
     {
         private string CodigoOpcion = CodigosPermisos.CentrosCosto;
+        private List<string> CodigoOpcionWS = new List<string>() { CodigosPermisosWS.Administrativo_CentrosCostos, CodigosPermisosWS.Nomina_CentrosCostos, CodigosPermisosWS.Contable_CentrosCostos };
 
 
-       #region ActualizarPermisoAplicacion
+        #region ActualizarPermisoAplicacion
         /// <summary>
         /// actualiza el permiso según la aplicación actual del Token
         /// </summary>
@@ -31,9 +32,9 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
             {
 
                 case 25:
-                    CodigoOpcion =  CodigosPermisos.NomCentrosCostos;//Permiso Nomina
+                    CodigoOpcion = CodigosPermisos.NomCentrosCostos;//Permiso Nomina
                     break;
-				default:
+                default:
                     CodigoOpcion = CodigosPermisos.CentrosCosto; //Permiso administrativo
                     break;
             }
@@ -97,59 +98,59 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
 
         }
 
-		// GET: api/CentrosCostosApi
-		[JwtAuthentication]
-		[HttpGet]
-		[Route("api/CentrosCostos/ConsultarPorCodigo")]
-		public HttpResponseMessage ConsultarPorCodigo(bool valida_permiso, string codigo_objeto)
-		{
-			try
-			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+        // GET: api/CentrosCostosApi
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/CentrosCostos/ConsultarPorCodigo")]
+        public HttpResponseMessage ConsultarPorCodigo(bool valida_permiso, string codigo_objeto)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
-				Ctrl_CentrosCostos _consulta = new Ctrl_CentrosCostos(auth);
+                Ctrl_CentrosCostos _consulta = new Ctrl_CentrosCostos(auth);
 
-				TblCCosto objeto = _consulta.Consultar(codigo_objeto);
+                TblCCosto objeto = _consulta.Consultar(codigo_objeto);
 
 
-				object resultado;
+                object resultado;
 
-				if (valida_permiso)
-				{
+                if (valida_permiso)
+                {
 
-					resultado = new
-					{
-						auth.App_Opcion_Usuario.Ingresar,
-						auth.App_Opcion_Usuario.Editar,
-						auth.App_Opcion_Usuario.Eliminar,
-						Datos = new
-						{
-							objeto.IdSeguridad,
-							objeto.StrIdCCosto,
-							objeto.StrDescripcion,
-							objeto.IntEstado,
-						}
-					};
-				}
-				else
-				{
-					//Resultado de validación sin permisos
-					resultado = new
-					{
-						Codigo = objeto.StrIdCCosto,
-						Descripcion = objeto.StrDescripcion,
-					};
-				}
+                    resultado = new
+                    {
+                        auth.App_Opcion_Usuario.Ingresar,
+                        auth.App_Opcion_Usuario.Editar,
+                        auth.App_Opcion_Usuario.Eliminar,
+                        Datos = new
+                        {
+                            objeto.IdSeguridad,
+                            objeto.StrIdCCosto,
+                            objeto.StrDescripcion,
+                            objeto.IntEstado,
+                        }
+                    };
+                }
+                else
+                {
+                    //Resultado de validación sin permisos
+                    resultado = new
+                    {
+                        Codigo = objeto.StrIdCCosto,
+                        Descripcion = objeto.StrDescripcion,
+                    };
+                }
 
-				//Respuesta exitosa
-				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (Exception e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-			}
-		}
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
 
         /// <summary>
         /// Metodos para obtener listas
@@ -339,6 +340,36 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
             }
 
+        }
+
+        #endregion
+
+        #region Servicios web
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/CentrosCostos/Obtener")]
+        public HttpResponseMessage Obtener(string codigo)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(codigo))
+                    throw new Exception("El Código del centro de costo es obligatorio.");
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_CentrosCostos ctrl_CentrosCostos = new Ctrl_CentrosCostos(auth);
+                List<TblCCosto> datos = ctrl_CentrosCostos.ConsultarCodigo(codigo);
+
+                List<HGIData.HGIServiciosWeb.CentroCosto> resultado = (from item in datos select HGIData.HGIServiciosWeb.CentroCosto.Convertir(item)).ToList();
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
         }
 
         #endregion

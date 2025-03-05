@@ -11,6 +11,7 @@ using System.Net;
 using System.Net.Http;
 using System.Web.Http;
 using WebApi.Jwt.Filters;
+using HGICtrlGeneral.ImpuestosUnidades;
 
 namespace HGIWebApi.ApiControllers
 {
@@ -18,6 +19,7 @@ namespace HGIWebApi.ApiControllers
 	{
 
 		private string CodigoOpcion = CodigosPermisos.TabladeRetenciónenlaFte;
+        private List<string> CodigoOpcionWS = new List<string>() { CodigosPermisosWS.Administrativo_RetencionFuente, CodigosPermisosWS.Nomina_RetencionFuente };
 
         #region ActualizarPermisoAplicacion
         /// <summary>
@@ -350,6 +352,34 @@ namespace HGIWebApi.ApiControllers
 			}
 
 		}
+        #endregion
+
+        #region Servicios web
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/TarifasRetencion/Obtener")]
+        public HttpResponseMessage Obtener(string codigo)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(codigo))
+                    throw new Exception("El Código del concepto de pago es obligatorio.");
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_TarifasRetenciones ctrl_TarifasRetenciones = new Ctrl_TarifasRetenciones(auth);
+                List<TblRetencionFte> datos = ctrl_TarifasRetenciones.ConsultarLista(codigo);
+
+                List<HGIData.HGIServiciosWeb.RetencionFuente> resultado = (from item in datos select HGIData.HGIServiciosWeb.RetencionFuente.Convertir(item)).ToList();
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
         #endregion
     }
 }

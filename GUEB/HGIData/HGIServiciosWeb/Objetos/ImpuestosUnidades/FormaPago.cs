@@ -19,7 +19,7 @@ namespace HGIData.HGIServiciosWeb
 		/// </summary>
 		/// <param name="_objeto" type="TblFormasdePago">objeto de base de datos</param>
 		/// <returns type="FormaPago">objeto de servicios</returns>
-		public FormaPago Convertir(TblFormasdePago objeto_bd)
+		public static FormaPago Convertir(TblFormasdePago objeto_bd)
 		{
 			try
 			{

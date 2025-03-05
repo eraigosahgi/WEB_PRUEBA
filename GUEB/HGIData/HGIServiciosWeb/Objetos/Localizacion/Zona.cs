@@ -18,7 +18,7 @@ namespace HGIData.HGIServiciosWeb
 		/// </summary>
 		/// <param name="objeto_bd" type="TblZonas">objeto de base de datos</param>
 		/// <returns type="Zona">objeto de servicios</returns>
-		public Zona Convertir(TblZonas objeto_bd)
+		public static Zona Convertir(TblZonas objeto_bd)
 		{
 			try
 			{

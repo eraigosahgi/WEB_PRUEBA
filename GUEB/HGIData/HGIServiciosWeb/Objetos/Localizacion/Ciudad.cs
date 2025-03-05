@@ -22,7 +22,7 @@ namespace HGIData.HGIServiciosWeb
 		/// </summary>
 		/// <param name="objeto_bd" type="TblCiudades">objeto de base de datos</param>
 		/// <returns type="Ciudad">objeto de servicios</returns>
-		public Ciudad Convertir(TblCiudades objeto_bd)
+		public static Ciudad Convertir(TblCiudades objeto_bd)
 		{
 			try
 			{

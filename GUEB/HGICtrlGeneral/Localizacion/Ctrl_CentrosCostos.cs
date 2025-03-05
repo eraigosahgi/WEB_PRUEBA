@@ -158,6 +158,25 @@ namespace HGICtrlGeneral.Localizacion
 		}
 
         /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene la lista de centros de costo en la fuente o uno especifico por código
+        /// </summary>
+        /// <param name="codigo">codigo</param>
+        /// <returns>Lista de TblCCosto</returns>
+        public List <TblCCosto> ConsultarCodigo(string codigo)
+        {
+            if (string.IsNullOrEmpty(codigo))
+                throw new ApplicationException("No se encontró el código.");
+
+            var datos = (from item in context.TblCCosto
+                         where (item.StrIdCCosto.Equals(codigo) || codigo.Equals("*")
+                         && item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa)
+                         select item).ToList();
+
+            return datos;
+        }
+
+        /// <summary>
         /// Obtener lista Centros de costo
         /// </summary>
         /// <returns></returns>

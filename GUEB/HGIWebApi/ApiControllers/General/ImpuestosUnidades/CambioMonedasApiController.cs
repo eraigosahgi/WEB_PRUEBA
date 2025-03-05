@@ -268,7 +268,6 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
         }
         #endregion
 
-
         #region Servicios web
         [JwtAuthentication]
         [HttpGet]
@@ -298,6 +297,6 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
             }
         }
-        #endregion
+        #endregion    
     }
 }

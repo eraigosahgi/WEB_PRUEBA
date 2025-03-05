@@ -58,29 +58,48 @@ namespace HGICtrlGeneral.ImpuestosUnidades
 			return datos;
 		}
 
-		/// <summary>
-		/// Obtiene datos por código
-		/// </summary>
-		/// <param name="codigo">código</param>
-		/// <returns>objeto</returns>
-		public TblRetencionFte Consultar(string codigo)
+        /// <summary>
+        /// ******* MÉTODO PARA ERP WEB - HAPPGI - SERVICIOS WEB *******
+        /// Obtiene datos por código
+        /// </summary>
+        /// <param name="codigo">código</param>
+        /// <returns>objeto</returns>
+        public TblRetencionFte Consultar(string codigo)
 		{
 			if (string.IsNullOrEmpty(codigo))
 				throw new ApplicationException("No se encontró el código.");
 
 			var datos = (from item in context.TblRetencionFte
-						 where item.IntIdRetencion.Equals(codigo)
-						 select item).FirstOrDefault();
+						 where (item.IntIdRetencion.Equals(codigo) || codigo.Equals("*"))
+                         select item).FirstOrDefault();
 
 			return datos;
 		}
 
-		/// <summary>
-		/// Crear
-		/// </summary>
-		/// <param name="objeto">datos del objeto</param>
-		/// <returns>objeto</returns>
-		public TblRetencionFte Insertar(TblRetencionFte objeto)
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene la lista de tarifas de retención en la fuente o uno especifico por código
+        /// </summary>
+        /// <param name="codigo">codigo</param>
+        /// <returns>Lista de TblRetencionFte</returns>
+        public List <TblRetencionFte> ConsultarLista(string codigo)
+        {
+            if (string.IsNullOrEmpty(codigo))
+                throw new ApplicationException("No se encontró el código.");
+
+            var datos = (from item in context.TblRetencionFte
+                         where (item.IntIdRetencion.Equals(codigo) || codigo.Equals("*"))
+                         select item).ToList();
+
+            return datos;
+        }
+
+        /// <summary>
+        /// Crear
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <returns>objeto</returns>
+        public TblRetencionFte Insertar(TblRetencionFte objeto)
 		{
 			TblRetencionFte objeto_retorno = null;
 

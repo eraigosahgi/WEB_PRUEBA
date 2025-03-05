@@ -26,7 +26,7 @@ namespace HGIData.HGIServiciosWeb
 		/// </summary>
 		/// <param name="objeto_bd" type="TblBodegas">objeto de base de datos</param>
 		/// <returns type="Bodega">objeto de servicios</returns>
-		public Bodega Convertir(TblBodegas objeto_bd)
+		public static Bodega Convertir(TblBodegas objeto_bd)
 		{
 			try
 			{

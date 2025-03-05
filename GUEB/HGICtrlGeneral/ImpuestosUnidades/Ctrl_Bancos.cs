@@ -88,7 +88,7 @@ namespace HGICtrlGeneral.ImpuestosUnidades
         /// Obtiene la lista de bancos o uno especifico por código
         /// </summary>
         /// <param name="codigo">código del banco</param>
-        /// <returns>lista de tipo TblBancos</returns>
+        /// <returns>Lista de tipo TblBancos</returns>
         public List<TblBancos> ConsultarCodigo(string codigo)
         {
             if (string.IsNullOrEmpty(codigo))

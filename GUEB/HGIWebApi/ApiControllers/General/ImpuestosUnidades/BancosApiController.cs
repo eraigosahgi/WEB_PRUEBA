@@ -250,7 +250,7 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
             try
             {
                 if (string.IsNullOrWhiteSpace(codigo_banco))
-                    throw new Exception("El Código del Bancos es obligatorio.");
+                    throw new Exception("El Código del Banco es obligatorio.");
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
 

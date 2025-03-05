@@ -18,12 +18,14 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
 	{
 
 		private string CodigoOpcion = CodigosPermisos.Sucursales;
+        private List<string> CodigoOpcionWS = new List<string>() { CodigosPermisosWS.Administrativo_Sucursales, CodigosPermisosWS.Nomina_Sucursales, CodigosPermisosWS.Contable_Sucursales };
 
-		#region ActualizarPermisoAplicacion
-		/// <summary>
-		/// actualiza el permiso según la aplicación actual del Token
-		/// </summary>
-		private void ActualizarPermisoAplicacion()
+
+        #region ActualizarPermisoAplicacion
+        /// <summary>
+        /// actualiza el permiso según la aplicación actual del Token
+        /// </summary>
+        private void ActualizarPermisoAplicacion()
 		{
 			int aplicacion = ValidacionesToken.ObtenerAplicacion(User);
 
@@ -351,6 +353,34 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
 
 		}
 
-		#endregion
-	}
+        #endregion
+
+        #region Servicios web
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/Sucursales/Obtener")]
+        public HttpResponseMessage Obtener(string codigo)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(codigo))
+                    throw new Exception("El Código de la sucursal es obligatorio.");
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_Sucursales ctrl_Sucursales = new Ctrl_Sucursales(auth);
+                List<TblSucursales> datos = ctrl_Sucursales.ConsultarCodigo(codigo);
+
+                List<HGIData.HGIServiciosWeb.Sucursal> resultado = (from item in datos select HGIData.HGIServiciosWeb.Sucursal.Convertir(item)).ToList();
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+        #endregion
+    }
 }

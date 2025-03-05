@@ -17,6 +17,7 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
     public class ZonasApiController : ApiController
     {
         private string CodigoOpcion = CodigosPermisos.Zonas;
+        private List<string> CodigoOpcionWS = new List<string>() { CodigosPermisosWS.Administrativo_Zona };
 
         /// <summary>
         /// actualiza el permiso según la aplicación actual del Token
@@ -333,5 +334,33 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
 
         #endregion
 
+
+        #region Servicios web
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/Zonas/Obtener")]
+        public HttpResponseMessage Obtener(string codigo)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(codigo))
+                    throw new Exception("El Código de la zona es obligatorio.");
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_Zonas ctrl_Zonas = new Ctrl_Zonas(auth);
+                List<TblZonas> datos = ctrl_Zonas.ConsultarCodigo(codigo);
+
+                List<HGIData.HGIServiciosWeb.Zona> resultado = (from item in datos select HGIData.HGIServiciosWeb.Zona.Convertir(item)).ToList();
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+        #endregion
     }
 }

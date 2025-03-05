@@ -173,6 +173,25 @@ namespace HGICtrlGeneral.Localizacion
 		}
 
         /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene la lista de sucursales o una especifica por código
+        /// </summary>
+        /// <param name="codigo">codigo</param>
+        /// <returns>Lista de TblSucursales</returns>
+        public List<TblSucursales> ConsultarCodigo(string codigo)
+        {
+            if (string.IsNullOrEmpty(codigo))
+                throw new ApplicationException("No se encontró el código.");
+
+            var datos = (from item in context.TblSucursales
+                         where (item.StrIdSucursal.Equals(codigo) || codigo.Equals("*"))
+                         && item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                         select item).ToList();
+
+            return datos;
+        }
+
+        /// <summary>
         /// Obtiene la lista de Sucursales.
         /// </summary>
         /// <returns></returns>

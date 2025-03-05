@@ -142,6 +142,25 @@ namespace HGICtrlGeneral.Localizacion
 		}
 
         /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene la lista de ciudades o uno especifico por código
+        /// </summary>
+        /// <param name="codigo">codigo</param>
+        /// <returns>Lista de TblCiudades</returns>
+
+        public List<TblCiudades> ConsultarCodigo(string codigo)
+        {
+            if (string.IsNullOrEmpty(codigo))
+                throw new ApplicationException("No se encontró el código.");
+
+            var datos = (from item in context.TblCiudades
+                         where (item.StrIdCiudad.Equals(codigo) || codigo.Equals("*"))
+                         select item).ToList();
+
+            return datos;
+        }
+
+        /// <summary>
         /// Obtiene lista de las Ciudades.
         /// </summary>
         /// <returns></returns>

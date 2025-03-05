@@ -172,6 +172,24 @@ namespace HGICtrlGeneral
 
             return datos;
         }
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene la lista de ubicaciones o uno especifico por código
+        /// </summary>
+        /// <param name="codigo">codigo</param>
+        /// <returns>Lista de TblUbicaciones</returns>
+        public List<TblUbicaciones> ConsultarCodigo(string codigo)
+        {
+            if (codigo == null)
+                throw new ApplicationException("No se encontró el código.");
+
+            var datos = (from item in context.TblUbicaciones
+                         where (item.StrIdUbicacion == codigo || codigo.Equals("*"))
+                         select item).ToList();
+
+            return datos;
+        }
+
 
         #endregion
 

@@ -18,6 +18,8 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
     {
 
         private string CodigoOpcion = CodigosPermisos.FormasdePago;
+        private List<string> CodigoOpcionWS = new List<string>() { CodigosPermisosWS.Administrativo_FormasPago, CodigosPermisosWS.Nomina_FormasPago };
+
 
 
         #region ActualizarPermisoAplicacion
@@ -469,6 +471,34 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
             }
 
+        }
+        #endregion
+
+        #region Servicios web
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/FormasPago/Obtener")]
+        public HttpResponseMessage Obtener(string codigo)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(codigo))
+                    throw new Exception("El Código de la forma de pago es obligatorio.");
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_FormasPago ctrl_FormasPago = new Ctrl_FormasPago(auth);
+                List<TblFormasdePago> datos = ctrl_FormasPago.Consultar(codigo);
+
+                List<HGIData.HGIServiciosWeb.FormaPago> resultado = (from item in datos select HGIData.HGIServiciosWeb.FormaPago.Convertir(item)).ToList();
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
         }
         #endregion
     }

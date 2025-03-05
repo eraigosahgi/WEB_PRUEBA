@@ -19,7 +19,7 @@ namespace HGIData.HGIServiciosWeb
 		/// </summary>
 		/// <param name="objeto_bd" type="TblUbicaciones">objeto de base de datos</param>
 		/// <returns type="Ubicacion">objeto de servicios</returns>
-		public Ubicacion Convertir(TblUbicaciones objeto_bd)
+		public static Ubicacion Convertir(TblUbicaciones objeto_bd)
 		{
 			try
 			{

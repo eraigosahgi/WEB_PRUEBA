@@ -73,11 +73,31 @@ namespace HGICtrlGeneral.ImpuestosUnidades
             if (string.IsNullOrEmpty(codigo))
                 throw new ApplicationException("No se encontró el código.");
 
-            
+
 
             var datos = (from item in context.TblConceptosPago
                          where item.StrIdConceptoPago.Equals(codigo)
                          select item).FirstOrDefault();
+
+            return datos;
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene la lista de conceptos de pago o uno especifico por código
+        /// </summary>
+        /// <param name="codigo">código del concepto de pago</param>
+        /// <returns>codigo</returns>
+        public List<TblConceptosPago> ConsultarCodigo(string codigo)
+        {
+            if (string.IsNullOrEmpty(codigo))
+                throw new ApplicationException("No se encontró el código.");
+
+
+
+            var datos = (from item in context.TblConceptosPago
+                         where item.StrIdConceptoPago.Equals(codigo) || codigo.Equals("*")
+                         select item).ToList();
 
             return datos;
         }
@@ -144,7 +164,7 @@ namespace HGICtrlGeneral.ImpuestosUnidades
                     new SqlParameter("@IntActualizaValor", objeto.IntActualizaValor),
                     new SqlParameter("@IntComision", objeto.IntComision),
                     new SqlParameter("@IntOperacion", objeto.IntOperacion),
-                    new SqlParameter("@IntValidasaldocartera", objeto.IntValidasaldocartera), 
+                    new SqlParameter("@IntValidasaldocartera", objeto.IntValidasaldocartera),
                     new SqlParameter("@IdSeguridad", objeto.IdSeguridad)
                 };
 
