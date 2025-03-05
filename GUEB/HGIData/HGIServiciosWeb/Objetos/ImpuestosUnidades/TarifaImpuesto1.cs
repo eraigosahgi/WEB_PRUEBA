@@ -8,62 +8,63 @@ using System.Threading.Tasks;
 
 namespace HGIData.HGIServiciosWeb
 {
-    public class TarifaImpuesto1
-    {
-        public string Codigo { get; set; }
-        public string Descripcion { get; set; }
-        public System.Nullable<decimal> Valor { get; set; }
+	public class TarifaImpuesto1
+	{
+		public string Codigo { get; set; }
+		public string Descripcion { get; set; }
+		public System.Nullable<decimal> Valor { get; set; }
 
-        /// <summary>
+		/// <summary>
 		/// Convierte un objeto de base de datos a objeto de servicios
 		/// </summary>
 		/// <param name="objeto_bd" type="TblImpuesto1">objeto de base de datos</param>
 		/// <returns type="TarifaImpuesto1">objeto de servicios</returns>
-		//public TarifaImpuesto1 Convertir(TblImpuesto1 objeto_bd)
-  //      {
-            //try
-            //{
-            //    if (objeto_bd == null)
-            //        throw new ArgumentException(string.Format(RecursoMensajes.ArgumentNullError, "TblImpuesto1", "TarifaImpuesto1"));
+		public TarifaImpuesto1 Convertir(TblImpuesto1 objeto_bd)
+		{
+			try
+			{
+				TarifaImpuesto1 retorno = new TarifaImpuesto1();
 
-            //    TarifaImpuesto1 retorno = new TarifaImpuesto1(
-            //        objeto_bd.IntIdCodigo,
-            //        objeto_bd.StrDescripcion,
-            //        objeto_bd.intValor);
+				if (objeto_bd == null)
+					throw new ArgumentException(string.Format(RecursoMensajes.ArgumentNullError, "TblImpuesto1", "TarifaImpuesto1"));
 
-                //return retorno;
-            //}
-            //catch (Exception excepcion)
-            //{
-            //    throw new ApplicationException(excepcion.Message, excepcion.InnerException);
-            //}
-        //}
+				retorno.Codigo = objeto_bd.IntIdCodigo;
+				retorno.Descripcion = objeto_bd.StrDescripcion;
+				retorno.Valor = objeto_bd.intValor;
 
-        /// <summary>
-        /// Convierte un objeto de servicios a objeto de base de datos
-        /// </summary>
-        /// <param name="_objeto_serv" type="TarifaImpuesto1">objeto de servicios</param>
-        /// <returns type="TblImpuesto1">objeto de base de datos</returns>
-        public TblImpuesto1 Convertir(TarifaImpuesto1 objeto_ws)
-        {
-            try
-            {
-                if (objeto_ws == null)
-                    throw new ArgumentException(string.Format(RecursoMensajes.ArgumentNullError, "TarifaImpuesto1", "TarifaImpuesto1"));
+				return retorno;
+			}
+			catch (Exception excepcion)
+			{
+				throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+			}
+		}
 
-                //objeto_ws.Validar();
+		/// <summary>
+		/// Convierte un objeto de servicios a objeto de base de datos
+		/// </summary>
+		/// <param name="_objeto_serv" type="TarifaImpuesto1">objeto de servicios</param>
+		/// <returns type="TblImpuesto1">objeto de base de datos</returns>
+		public TblImpuesto1 Convertir(TarifaImpuesto1 objeto_ws)
+		{
+			try
+			{
+				if (objeto_ws == null)
+					throw new ArgumentException(string.Format(RecursoMensajes.ArgumentNullError, "TarifaImpuesto1", "TarifaImpuesto1"));
 
-                TblImpuesto1 retorno = new TblImpuesto1();
-                retorno.IntIdCodigo = objeto_ws.Codigo;
-                retorno.StrDescripcion = objeto_ws.Descripcion;
-                retorno.intValor = objeto_ws.Valor.Value;
+				//objeto_ws.Validar();
 
-                return retorno;
-            }
-            catch (Exception excepcion)
-            {
-                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
-            }
-        }
-    }
+				TblImpuesto1 retorno = new TblImpuesto1();
+				retorno.IntIdCodigo = objeto_ws.Codigo;
+				retorno.StrDescripcion = objeto_ws.Descripcion;
+				retorno.intValor = objeto_ws.Valor.Value;
+
+				return retorno;
+			}
+			catch (Exception excepcion)
+			{
+				throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+			}
+		}
+	}
 }
