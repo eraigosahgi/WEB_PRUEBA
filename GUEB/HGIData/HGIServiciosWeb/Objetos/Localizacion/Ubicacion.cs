@@ -8,62 +8,63 @@ using System.Threading.Tasks;
 
 namespace HGIData.HGIServiciosWeb
 {
-   public class Ubicacion
-    {
-        public string Codigo { get; set; }
-        public string Descripcion { get; set; }
-        public int Estado { get; set; }
+	public class Ubicacion
+	{
+		public string Codigo { get; set; }
+		public string Descripcion { get; set; }
+		public int Estado { get; set; }
 
-        /// <summary>
-        /// Convierte un objeto de base de datos a objeto de servicios
-        /// </summary>
-        /// <param name="objeto_bd" type="TblUbicaciones">objeto de base de datos</param>
-        /// <returns type="Ubicacion">objeto de servicios</returns>
-        //public Ubicacion Convertir(TblUbicaciones objeto_bd)
-        //      {
-        //          try
-        //          {
-        //              if (objeto_bd == null)
-        //                  throw new ArgumentException(string.Format(RecursoMensajes.ArgumentNullError, "TblUbicaciones", "Ubicacion"));
+		/// <summary>
+		/// Convierte un objeto de base de datos a objeto de servicios
+		/// </summary>
+		/// <param name="objeto_bd" type="TblUbicaciones">objeto de base de datos</param>
+		/// <returns type="Ubicacion">objeto de servicios</returns>
+		public Ubicacion Convertir(TblUbicaciones objeto_bd)
+		{
+			try
+			{
+				Ubicacion retorno = new Ubicacion();
 
-        //              Ubicacion retorno = new Ubicacion(
-        //                  objeto_bd.StrIdUbicacion,
-        //                  objeto_bd.IntEstado,
-        //                  objeto_bd.StrDescripcion);
+				if (objeto_bd == null)
+					throw new ArgumentException(string.Format(RecursoMensajes.ArgumentNullError, "TblUbicaciones", "Ubicacion"));
 
-        //              return retorno;
-        //          }
-        //          catch (Exception excepcion)
-        //          {
-        //              throw new ApplicationException(excepcion.Message, excepcion.InnerException);
-        //          }
-        //      }
+				retorno.Codigo = objeto_bd.StrIdUbicacion;
+				retorno.Descripcion = objeto_bd.StrDescripcion;
+				retorno.Estado = objeto_bd.IntEstado;
 
-        /// <summary>
-        /// Convierte un objeto de servicios a objeto de base de datos
-        /// </summary>
-        /// <param name="objeto_ws" type="Ubicacion">objeto de servicios</param>
-        /// <returns type="TblUbicaciones">objeto de base de datos</returns>
-        public TblUbicaciones Convertir(Ubicacion objeto_ws)
-        {
-            try
-            {
-                if (objeto_ws == null)
-                    throw new ArgumentException(string.Format(RecursoMensajes.ArgumentNullError, "Ubicacion", "Ubicacion"));
+				return retorno;
+			}
+			catch (Exception excepcion)
+			{
+				throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+			}
+		}
 
-                //objeto_ws.Validar();
+		/// <summary>
+		/// Convierte un objeto de servicios a objeto de base de datos
+		/// </summary>
+		/// <param name="objeto_ws" type="Ubicacion">objeto de servicios</param>
+		/// <returns type="TblUbicaciones">objeto de base de datos</returns>
+		public TblUbicaciones Convertir(Ubicacion objeto_ws)
+		{
+			try
+			{
+				if (objeto_ws == null)
+					throw new ArgumentException(string.Format(RecursoMensajes.ArgumentNullError, "Ubicacion", "Ubicacion"));
 
-                TblUbicaciones retorno = new TblUbicaciones();
-                retorno.StrIdUbicacion = objeto_ws.Codigo;
-                retorno.StrDescripcion = objeto_ws.Descripcion;
-                retorno.IntEstado = objeto_ws.Estado;
+				//objeto_ws.Validar();
 
-                return retorno;
-            }
-            catch (Exception excepcion)
-            {
-                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
-            }
-        }
-    }
+				TblUbicaciones retorno = new TblUbicaciones();
+				retorno.StrIdUbicacion = objeto_ws.Codigo;
+				retorno.StrDescripcion = objeto_ws.Descripcion;
+				retorno.IntEstado = objeto_ws.Estado;
+
+				return retorno;
+			}
+			catch (Exception excepcion)
+			{
+				throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+			}
+		}
+	}
 }
