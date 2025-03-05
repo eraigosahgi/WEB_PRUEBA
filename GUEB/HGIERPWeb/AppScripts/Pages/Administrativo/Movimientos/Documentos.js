@@ -12117,8 +12117,13 @@ app.controller('F4BancosDocPosController', function F4BancosDocPosController($sc
 $(window).focus(function (e) {
     try {
         if (Documento_impreso) {
-            angular.element('#DocumentosGestionController').scope().ConsultarDocumentoCtrl();
-            Documento_impreso = false;
+            $("#wait2").show();
+            setTimeout(function () {
+                angular.element('#DocumentosGestionController').scope().ConsultarDocumentoCtrl();
+                Documento_impreso = false;
+                $("#wait2").hide();
+            }, 2000);
+
         }
     } catch (e) {
 
