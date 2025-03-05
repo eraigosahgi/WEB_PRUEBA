@@ -24,7 +24,7 @@ namespace HGIData.HGIServiciosWeb
         /// </summary>
         /// <param name="objeto_bd">objeto de base de datos</param>
         /// <returns></returns>
-        public ConceptoPago Convertir(TblConceptosPago objeto_bd)
+        public static ConceptoPago Convertir(TblConceptosPago objeto_bd)
         {
             try
             {

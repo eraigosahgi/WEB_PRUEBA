@@ -19,7 +19,7 @@ namespace HGIData.HGIServiciosWeb
 		/// </summary>
 		/// <param name="objeto_bd" type="TblSucursales">objeto de base de datos</param>
 		/// <returns type="Sucursal">objeto de servicios</returns>
-		public Sucursal Convertir(TblSucursales objeto_bd)
+		public static Sucursal Convertir(TblSucursales objeto_bd)
         {
             try
             {

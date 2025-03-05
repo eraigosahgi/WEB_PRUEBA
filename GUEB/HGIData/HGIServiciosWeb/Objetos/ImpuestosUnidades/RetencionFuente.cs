@@ -23,7 +23,7 @@ namespace HGIData.HGIServiciosWeb
 		/// </summary>
 		/// <param name="_retencion_fte" type="TblUnidades">objeto de base de datos</param>
 		/// <returns type="RetencionFuente">objeto de servicios</returns>
-		public RetencionFuente Convertir(TblRetencionFte objeto_bd)
+		public static RetencionFuente Convertir(TblRetencionFte objeto_bd)
         {
             try
             {

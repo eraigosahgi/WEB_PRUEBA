@@ -19,7 +19,7 @@ namespace HGIData.HGIServiciosWeb
 		/// </summary>
 		/// <param name="objeto_bd" type="TblCCosto">objeto de base de datos</param>
 		/// <returns type="CentroCosto">objeto de servicios</returns>
-		public CentroCosto Convertir(TblCCosto objeto_bd)
+		public static CentroCosto Convertir(TblCCosto objeto_bd)
         {
             try
             {
