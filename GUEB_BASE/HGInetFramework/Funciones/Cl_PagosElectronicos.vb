@@ -750,101 +750,104 @@ Public Class Cl_PagosElectronicos
 	'''    Cl_FuncionesForms
 	''' </see></remarks>
 	Public Shared Function GeneraPlano(ByVal Banco As String, ByVal POrigen As Byte, ByVal PBanco As String, ByVal PbolMatricula As Boolean, ByVal PEditar As Boolean, ByVal PArchivo As String, ByVal PFechaElab As Date, ByVal PFechaApl As Date, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing) As Boolean
-		Dim PBytFormato As Byte
-		Origen = POrigen
-		Try
-			GeneraPlano = False
+        Dim PBytFormato As Byte
+        Dim VPlano As StreamWriter = Nothing
 
-			Entidad = Cl_FuncionesBD.GetBancoCampoString(Banco, "StrEntidad", obj_variables_globales)
-			'Cl_Funciones.IniciarBarrarProgreso("Generando Archivo Plano", True, False)
-			Cl_FuncionesArchivos.EliminarArchivo(PArchivo)
-			Cl_Versiones.EstablecerConfiguracionRegional()
-			Dim VPlano As New StreamWriter(PArchivo, True, System.Text.Encoding.UTF8)
-			'StrCondicion = StrCondicion & Cl_FuncionesBD.GetCondCombo(Nivel1.Combo, Nivel1.Combo.LblNombre.Text)
+        Origen = POrigen
+        Try
+            GeneraPlano = False
 
-			PBytFormato = Cl_FuncionesBD.GetBancoCampoByte(PBanco, "intConsElectronica", obj_variables_globales)
-			IntConsecutivo = 0
-			Select Case PBytFormato
-				Case 0
-					'Occidente
-					EncabezadoOccidente(PBanco, PFechaElab, PFechaApl, VPlano, obj_variables_globales)
-				Case 1
-					If Not PbolMatricula Then
-						Call Cl_PagosElectronicos.EncabezadoBancolombiaPab(PBanco, POrigen, PFechaElab, PFechaApl, VPlano, obj_variables_globales)
-					End If
-				Case 2
-					'Bogota
-					Call Cl_PagosElectronicos.EncabezadoBogota(PBanco, PFechaElab, PFechaApl, VPlano, obj_variables_globales)
-				Case 3
-					'Caja Social
-					Call Cl_PagosElectronicos.DetallePlano(False, PBanco, PFechaElab, PFechaApl, PBytFormato, PbolMatricula, VPlano, obj_variables_globales)
-				Case 4
-					If Not PbolMatricula Then
-						Call Cl_PagosElectronicos.EncabezadoBancolombiaSap(PBanco, POrigen, PFechaElab, PFechaApl, VPlano, obj_variables_globales)
-					End If
+            Entidad = Cl_FuncionesBD.GetBancoCampoString(Banco, "StrEntidad", obj_variables_globales)
+            'Cl_Funciones.IniciarBarrarProgreso("Generando Archivo Plano", True, False)
+            Cl_FuncionesArchivos.EliminarArchivo(PArchivo)
+            Cl_Versiones.EstablecerConfiguracionRegional()
+            VPlano = New StreamWriter(PArchivo, True, System.Text.Encoding.UTF8)
+            'StrCondicion = StrCondicion & Cl_FuncionesBD.GetCondCombo(Nivel1.Combo, Nivel1.Combo.LblNombre.Text)
 
-				Case 5
-				Case 6
-					'Davivienda
-					Call Cl_PagosElectronicos.EncabezadoDavivienda(PBanco, POrigen, PFechaElab, PFechaApl, VPlano, obj_variables_globales)
-				Case 7
-				Case 8
-					'Av Villas
-					Call Cl_PagosElectronicos.EncabezadoAvVillas(PBanco, PFechaElab, PFechaApl, VPlano, obj_variables_globales)
+            PBytFormato = Cl_FuncionesBD.GetBancoCampoByte(PBanco, "intConsElectronica", obj_variables_globales)
+            IntConsecutivo = 0
+            Select Case PBytFormato
+                Case 0
+                    'Occidente
+                    EncabezadoOccidente(PBanco, PFechaElab, PFechaApl, VPlano, obj_variables_globales)
+                Case 1
+                    If Not PbolMatricula Then
+                        Call Cl_PagosElectronicos.EncabezadoBancolombiaPab(PBanco, POrigen, PFechaElab, PFechaApl, VPlano, obj_variables_globales)
+                    End If
+                Case 2
+                    'Bogota
+                    Call Cl_PagosElectronicos.EncabezadoBogota(PBanco, PFechaElab, PFechaApl, VPlano, obj_variables_globales)
+                Case 3
+                    'Caja Social
+                    Call Cl_PagosElectronicos.DetallePlano(False, PBanco, PFechaElab, PFechaApl, PBytFormato, PbolMatricula, VPlano, obj_variables_globales)
+                Case 4
+                    If Not PbolMatricula Then
+                        Call Cl_PagosElectronicos.EncabezadoBancolombiaSap(PBanco, POrigen, PFechaElab, PFechaApl, VPlano, obj_variables_globales)
+                    End If
 
-				Case 9
-					'Colpatria
-					EncabezadoColpatria(PBanco, PFechaElab, PFechaApl, VPlano, POrigen, obj_variables_globales)
-				Case 10
+                Case 5
+                Case 6
+                    'Davivienda
+                    Call Cl_PagosElectronicos.EncabezadoDavivienda(PBanco, POrigen, PFechaElab, PFechaApl, VPlano, obj_variables_globales)
+                Case 7
+                Case 8
+                    'Av Villas
+                    Call Cl_PagosElectronicos.EncabezadoAvVillas(PBanco, PFechaElab, PFechaApl, VPlano, obj_variables_globales)
 
-				Case 11
-				Case 12
-					'Banco pichincha
-				Case 13
-					EncabezadoPichincha(PBanco, PFechaElab, PFechaApl, VPlano, obj_variables_globales)
-				Case Else
-					Cl_FuncionesForms.MensajeCritico("No Existe Consignacion Electronica para Este Banco", obj_variables_globales)
-			End Select
-			Call Cl_PagosElectronicos.DetallePlano(False, PBanco, PFechaElab, PFechaApl, PBytFormato, PbolMatricula, VPlano, obj_variables_globales)
+                Case 9
+                    'Colpatria
+                    EncabezadoColpatria(PBanco, PFechaElab, PFechaApl, VPlano, POrigen, obj_variables_globales)
+                Case 10
 
-			Select Case PBytFormato
-				Case 0
-					Call Cl_PagosElectronicos.TotalesOccidente(PBanco, POrigen, PFechaElab, PFechaApl, VPlano, obj_variables_globales)
-				Case 1
-				Case 2
+                Case 11
+                Case 12
+                    'Banco pichincha
+                Case 13
+                    EncabezadoPichincha(PBanco, PFechaElab, PFechaApl, VPlano, obj_variables_globales)
+                Case Else
+                    Cl_FuncionesForms.MensajeCritico("No Existe Consignacion Electronica para Este Banco", obj_variables_globales)
+            End Select
+            Call Cl_PagosElectronicos.DetallePlano(False, PBanco, PFechaElab, PFechaApl, PBytFormato, PbolMatricula, VPlano, obj_variables_globales)
 
-				Case 3
+            Select Case PBytFormato
+                Case 0
+                    Call Cl_PagosElectronicos.TotalesOccidente(PBanco, POrigen, PFechaElab, PFechaApl, VPlano, obj_variables_globales)
+                Case 1
+                Case 2
 
-				Case 4
+                Case 3
 
-				Case 5
-				Case 6
-				Case 7
-				Case 8
-					Call Cl_PagosElectronicos.TotalesAvVillas(PBanco, POrigen, PFechaElab, PFechaApl, VPlano, obj_variables_globales)
-				Case 9
-					Call Cl_PagosElectronicos.TotalesColpatria(PBanco, POrigen, PFechaElab, PFechaApl, VPlano, obj_variables_globales)
-				Case 10
-				Case 11
-				Case 12
-				Case 13
-				Case Else
-					Cl_FuncionesForms.MensajeCritico("No Existe Consignacion Electronica para Este Banco")
-			End Select
+                Case 4
 
-			'Close #1
+                Case 5
+                Case 6
+                Case 7
+                Case 8
+                    Call Cl_PagosElectronicos.TotalesAvVillas(PBanco, POrigen, PFechaElab, PFechaApl, VPlano, obj_variables_globales)
+                Case 9
+                    Call Cl_PagosElectronicos.TotalesColpatria(PBanco, POrigen, PFechaElab, PFechaApl, VPlano, obj_variables_globales)
+                Case 10
+                Case 11
+                Case 12
+                Case 13
+                Case Else
+                    Cl_FuncionesForms.MensajeCritico("No Existe Consignacion Electronica para Este Banco")
+            End Select
 
-			'If ChkMail.Value = 1 Then
-			'CerrarMail()
-			'End If
-			VPlano.Close()
-			Cl_Funciones.PararBarraProgreso()
-			If PEditar Then
-				Shell("notepad " & PArchivo, vbMaximizedFocus)
-			End If
-			GeneraPlano = True
-		Catch ex As Exception
-			Cl_Funciones.PararBarraProgreso()
+            'Close #1
+
+            'If ChkMail.Value = 1 Then
+            'CerrarMail()
+            'End If
+            VPlano.Close()
+            Cl_Funciones.PararBarraProgreso()
+            If PEditar Then
+                Shell("notepad " & PArchivo, vbMaximizedFocus)
+            End If
+            GeneraPlano = True
+        Catch ex As Exception
+            VPlano.Close()
+            Cl_Funciones.PararBarraProgreso()
 			Throw ex
 		End Try
 	End Function
