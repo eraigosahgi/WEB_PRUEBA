@@ -614,6 +614,7 @@ app.controller('DocumentosPagoConsultaController', function DocumentosPagoConsul
 app.controller('DocumentosPagoController', function DocumentosPagoController($scope, $routeParams, $rootScope, $location, SrvComboTabla, SrvListaGenerica, SrvDocPagos, SrvTerceros, SrvTransacciones, SrvConceptosPago, SrvPlanContable, SrvDocPagos, SrvDatosFijos, SrvFormasPago, SrvBancos, SrvDocumentos) {
 
     var Valores_Defecto = JSON.parse(sessionStorage.getItem("Valores_Defecto"));
+    var Documento_impreso_pagos = false;
 
     var now = new Date().toDateString();
 
@@ -868,6 +869,23 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
         }
     });
 
+    $(window).focus(function (e) {
+        try {
+            if (Documento_impreso_pagos) {
+                $("#wait2").show();
+                setTimeout(function () {
+                    $rootScope.ConsultarDocumentoPago($("#TxtDocumentosPago_Documento_Cursor").val(), txt_hgi_DocumentosPago_Transaccion);
+                    //angular.element('#DocumentosGestionController').scope().ConsultarDocumentoCtrl();
+                    Documento_impreso_pagos = false;
+                    $("#wait2").hide();
+                }, 4000);
+
+            }
+        } catch (e) {
+
+        }
+    });
+
     $("#BtnImprimirDocumentosPago").dxButton({
         tabIndex: 14,
         icon: "print",
@@ -875,6 +893,8 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
         type: "default",
         disabled: true,
         onClick: function (e) {
+            Documento_impreso_pagos = true;
+
             if (configuracion_recibo_documento_pago.tipo_documento > 0) {
                 if (url_pdf != "" && url_pdf != undefined && url_pdf != null) {
                     window.open(url_pdf);

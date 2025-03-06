@@ -12122,7 +12122,7 @@ $(window).focus(function (e) {
                 angular.element('#DocumentosGestionController').scope().ConsultarDocumentoCtrl();
                 Documento_impreso = false;
                 $("#wait2").hide();
-            }, 2000);
+            }, 4000);
 
         }
     } catch (e) {
