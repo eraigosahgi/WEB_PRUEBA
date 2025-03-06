@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace HGIData.HGIServiciosWeb.Objetos.Contable
 {
-    class GrupoContable
+    public class GrupoContable
     {
         public short Codigo { get; set; }
         public string Descripcion { get; set; }
@@ -18,24 +18,25 @@ namespace HGIData.HGIServiciosWeb.Objetos.Contable
 		/// </summary>
 		/// <param name="_objeto" type="TblConGrupos">objeto de base de datos</param>
 		/// <returns type="GrupoContable">objeto de servicios</returns>
-		//public GrupoContable Convertir(TblConGrupos objeto_bd)
-  //      {
-  //          try
-  //          {
-  //              if (objeto_bd == null)
-  //                  throw new ArgumentException(string.Format(RecursoMensajes.ArgumentNullError, "TblConGrupos", "GrupoContable"));
+		public static GrupoContable Convertir(TblConGrupos objeto_bd)
+        {
+            try
+            {
+                GrupoContable retorno = new GrupoContable();
 
-  //              GrupoContable retorno = new GrupoContable(
-  //                  objeto_bd.IntIdConGrupo,
-  //                  objeto_bd.StrDescripcion);
+                if (objeto_bd == null)
+                    throw new ArgumentException(string.Format(RecursoMensajes.ArgumentNullError, "TblConGrupos", "GrupoContable"));
 
-  //              return retorno;
-  //          }
-  //          catch (Exception excepcion)
-  //          {
-  //              throw new ApplicationException(excepcion.Message, excepcion.InnerException);
-  //          }
-  //      }
+                retorno.Codigo = objeto_bd.IntIdConGrupo;
+                retorno.Descripcion = objeto_bd.StrDescripcion;
+
+                return retorno;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
 
         /// <summary>
         /// Convierte un objeto de servicios a objeto de base de datos

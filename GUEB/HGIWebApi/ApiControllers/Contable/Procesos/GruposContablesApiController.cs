@@ -17,11 +17,12 @@ namespace HGIWebApi.ApiControllers.Contable.Procesos
 	public class GruposContablesApiController : ApiController
 	{
 		private string CodigoOpcion = CodigosPermisos.ConGruposContables;
+        private List<string> CodigoOpcionWS = new List<string>() { CodigosPermisosWS.Contable_GruposContables };
 
-		#region Consultar
+        #region Consultar
 
-		// GET: api/TiposTercerosApi
-		[JwtAuthentication]
+        // GET: api/TiposTercerosApi
+        [JwtAuthentication]
 		[HttpGet]
 		[Route("api/GruposContables/Consultar")]
 		public HttpResponseMessage Consultar(bool valida_permiso = true)
@@ -324,7 +325,38 @@ namespace HGIWebApi.ApiControllers.Contable.Procesos
 
 		}
 
-		#endregion
+        #endregion
 
-	}
+        #region Servicios web
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/GruposContables/Obtener")]
+        public HttpResponseMessage Obtener(string codigo)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(codigo))
+                    throw new Exception("El código del grupo contable es obligatorio.");
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_GruposContables ctrl_GruposContables = new Ctrl_GruposContables(auth);
+                List<TblConGrupos> datos = ctrl_GruposContables.ConsultarCodigo(codigo);
+
+                List<HGIData.HGIServiciosWeb.Objetos.Contable.GrupoContable> resultado = (from item in datos select HGIData.HGIServiciosWeb.Objetos.Contable.GrupoContable.Convertir(item)).ToList();
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+        #endregion
+
+
+    }
 }

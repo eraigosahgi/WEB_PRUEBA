@@ -19,6 +19,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
     {
         //Se debe ubicar el permiso real
         private string CodigoOpcion = CodigosPermisos.Clases;
+        private List<string> CodigoOpcionWS = new List<string>() { CodigosPermisosWS.Administrativo_Clases };
 
         /// <summary>
         /// actualiza el permiso según la aplicación actual del Token
@@ -437,5 +438,34 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
             }
         }
+
+        #region Servicios web
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/Clases/Obtener")]
+        public HttpResponseMessage Obtener(string codigo)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(codigo))
+                    throw new Exception("El código de la clase es obligatorio.");
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_ProductosClase ctrl_ProductosClase = new Ctrl_ProductosClase(auth);
+                List<TblClases> datos = ctrl_ProductosClase.ConsultarCodigo(codigo);
+
+                List<HGIData.HGIServiciosWeb.Clase> resultado = (from item in datos select HGIData.HGIServiciosWeb.Clase.Convertir(item)).ToList();
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+        #endregion
+
     }
 }

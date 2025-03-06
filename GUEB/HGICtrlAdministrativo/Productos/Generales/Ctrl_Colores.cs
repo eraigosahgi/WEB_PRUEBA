@@ -177,11 +177,25 @@ namespace HGICtrlAdministrativo
             return datos;
         }
 
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene la lista de colores o uno especifico por código
+        /// </summary>
+        /// <param name="codigo">codigo</param>
+        /// <returns>Lista de TblColores</returns>
+        public List<TblColores> ConsultarCodigo(string codigo)
+        {
+            if (string.IsNullOrEmpty(codigo))
+                throw new ApplicationException("No se encontró el código.");
+
+            var datos = (from item in context.TblColores
+                         where (item.StrIdColor.Equals(codigo) || codigo.Equals("*"))
+                         select item).ToList();
+
+            return datos;
+        }
+
         #endregion
-
-
-       
-
     }
 }
 

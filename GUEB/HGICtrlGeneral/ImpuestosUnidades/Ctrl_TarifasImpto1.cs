@@ -169,6 +169,23 @@ namespace HGICtrlGeneral.ImpuestosUnidades
 			return datos;
 		}
 
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene la lista de TarifaImpuesto1 o uno especifico por código
+        /// </summary>
+        /// <param name="codigo">codigo</param>
+        /// <returns>Lista de TblImpuesto1</returns>
+        public List<TblImpuesto1> ConsultarCodigo(string codigo) 
+        {
+            if (string.IsNullOrEmpty(codigo))
+                throw new ApplicationException("No se encontró el código.");
 
-	}
+            var datos = (from item in context.TblImpuesto1
+                         where (item.IntIdCodigo.Equals(codigo) || codigo.Equals("*"))
+                         select item).ToList();
+
+            return datos;
+        }
+
+    }
 }

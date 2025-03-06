@@ -11,6 +11,7 @@ using System.Net;
 using System.Net.Http;
 using System.Web.Http;
 using WebApi.Jwt.Filters;
+using HGICtrlGeneral.ImpuestosUnidades;
 
 namespace HGIWebApi.ApiControllers
 {
@@ -18,6 +19,8 @@ namespace HGIWebApi.ApiControllers
 	{
 
 		private string CodigoOpcion = CodigosPermisos.TarifasdeIva;
+        private List<string> CodigoOpcionWS = new List<string>() { CodigosPermisosWS.Administrativo_TarifasIva };
+
 
         #region ActualizarPermisoAplicacion
         /// <summary>
@@ -120,6 +123,7 @@ namespace HGIWebApi.ApiControllers
             }
         }
 
+        #region ObtenerLista
         [JwtAuthentication]
         [HttpGet]
         [Route("api/TarifasIva/ObtenerLista")]
@@ -142,7 +146,9 @@ namespace HGIWebApi.ApiControllers
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
             }
         }
+        #endregion
 
+        #region Consultar
         // GET: api/UnidadesApi
         [JwtAuthentication]
 		[HttpGet]
@@ -185,8 +191,10 @@ namespace HGIWebApi.ApiControllers
 
 
 		}
-		
-		[JwtAuthentication]
+        #endregion
+
+        #region Insertar
+        [JwtAuthentication]
 		[HttpPost]
 		[Route("api/TarifasIva/Insertar")]
 		public HttpResponseMessage Insertar(TblIvas objeto)
@@ -230,8 +238,10 @@ namespace HGIWebApi.ApiControllers
 			}
 
 		}
+        #endregion  
 
-		[JwtAuthentication]
+        #region Actualizar
+        [JwtAuthentication]
 		[HttpPut]
 		[Route("api/TarifasIva/Actualizar")]
 		public HttpResponseMessage Actualizar(TblIvas objeto, string codigo)
@@ -269,8 +279,10 @@ namespace HGIWebApi.ApiControllers
 			}
 
 		}
+        #endregion
 
-		[JwtAuthentication]
+        #region Eliminar
+        [JwtAuthentication]
 		[HttpDelete]
 		[Route("api/TarifasIva/Eliminar")]
 		public HttpResponseMessage Eliminar(string codigo)
@@ -318,5 +330,35 @@ namespace HGIWebApi.ApiControllers
 			}
 
 		}
-	}
+        #endregion
+
+        #region Servicios web
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/TarifasIva/Obtener")]
+        public HttpResponseMessage Obtener(string codigo)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(codigo))
+                    throw new Exception("El código de la tarifa iva es obligatorio.");
+
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_TarifasIva ctrl_TarifasIva = new Ctrl_TarifasIva(auth);
+                List<TblIvas> datos = ctrl_TarifasIva.ConsultarCodigo(codigo);
+
+                List<HGIData.HGIServiciosWeb.Iva> resultado = (from item in datos select HGIData.HGIServiciosWeb.Iva.Convertir(item)).ToList();
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+        #endregion    
+    }
 }

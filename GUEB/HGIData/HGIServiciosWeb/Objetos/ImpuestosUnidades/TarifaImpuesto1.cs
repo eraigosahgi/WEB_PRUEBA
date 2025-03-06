@@ -19,7 +19,7 @@ namespace HGIData.HGIServiciosWeb
 		/// </summary>
 		/// <param name="objeto_bd" type="TblImpuesto1">objeto de base de datos</param>
 		/// <returns type="TarifaImpuesto1">objeto de servicios</returns>
-		public TarifaImpuesto1 Convertir(TblImpuesto1 objeto_bd)
+		public static TarifaImpuesto1 Convertir(TblImpuesto1 objeto_bd)
 		{
 			try
 			{

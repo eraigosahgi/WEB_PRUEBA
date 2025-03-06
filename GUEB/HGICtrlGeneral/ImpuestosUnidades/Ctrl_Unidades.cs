@@ -75,12 +75,30 @@ namespace HGICtrlGeneral.ImpuestosUnidades
 			return datos;
 		}
 
-		/// <summary>
-		/// Crear
-		/// </summary>
-		/// <param name="objeto">datos del objeto</param>
-		/// <returns>objeto</returns>
-		public TblUnidades Insertar(TblUnidades objeto)
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene la lista de unidades o una especifico por código
+        /// </summary>
+        /// <param name="codigo">codigo</param>
+        /// <returns>Lista de TblUnidades</returns>
+        public List<TblUnidades> ConsultarCodigo(string codigo)
+        {
+            if (string.IsNullOrEmpty(codigo))
+                throw new ApplicationException("No se encontró el código.");
+
+            var datos = (from item in context.TblUnidades
+                         where (item.StrIdUnidad.Equals(codigo) || codigo.Equals("*"))
+                         select item).ToList();
+
+            return datos;
+        }
+
+        /// <summary>
+        /// Crear
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <returns>objeto</returns>
+        public TblUnidades Insertar(TblUnidades objeto)
 		{
 			TblUnidades objeto_retorno = null;
 
@@ -167,7 +185,5 @@ namespace HGICtrlGeneral.ImpuestosUnidades
 
             return objeto_retorno;
 		}
-
-
 	}
 }

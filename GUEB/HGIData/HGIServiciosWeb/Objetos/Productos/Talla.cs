@@ -18,7 +18,7 @@ namespace HGIData.HGIServiciosWeb
         /// </summary>
         /// <param name="objeto_bd">objeto de tipo TblTallas</param>
         /// <returns></returns>
-        public Talla Convertir(TblTallas objeto_bd)
+        public static Talla Convertir(TblTallas objeto_bd)
         {
             try
             {

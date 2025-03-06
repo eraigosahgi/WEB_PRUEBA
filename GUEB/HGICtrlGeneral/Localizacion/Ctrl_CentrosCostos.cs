@@ -159,7 +159,7 @@ namespace HGICtrlGeneral.Localizacion
 
         /// <summary>
         /// ******* MÉTODO SERVICIOS WEB *******
-        /// Obtiene la lista de centros de costo en la fuente o uno especifico por código
+        /// Obtiene la lista de centros de costo o uno especifico por código
         /// </summary>
         /// <param name="codigo">codigo</param>
         /// <returns>Lista de TblCCosto</returns>

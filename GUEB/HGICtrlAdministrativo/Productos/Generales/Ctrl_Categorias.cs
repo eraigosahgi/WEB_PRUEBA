@@ -47,13 +47,30 @@ namespace HGICtrlAdministrativo.Productos
 
 			return datos;
 		}
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene la lista de la categoría del producto o uno especifico por código
+        /// </summary>
+        /// <param name="codigo">codigo</param>
+        /// <returns>Lista de TblCategoriasProd</returns>
+        public List<TblCategoriasProd> ConsultarCodigo(string codigo)
+        {
+            if (string.IsNullOrEmpty(codigo))
+                throw new ApplicationException("No se encontró el código.");
 
-		/// <summary>
-		/// Obtiene la categoría por id de seguridad.
-		/// </summary>
-		/// <param name="IdSeguridad"></param>
-		/// <returns></returns>
-		public TblCategoriasProd Consultar(Guid IdSeguridad)
+            var datos = (from item in context.TblCategoriasProd
+                         where (item.StrIdCategoria.Equals(codigo) || codigo.Equals("*"))
+                         select item).ToList();
+
+            return datos;
+        }
+
+        /// <summary>
+        /// Obtiene la categoría por id de seguridad.
+        /// </summary>
+        /// <param name="IdSeguridad"></param>
+        /// <returns></returns>
+        public TblCategoriasProd Consultar(Guid IdSeguridad)
 		{
 			var datos = (from item in context.TblCategoriasProd
 						 where item.IdSeguridad == IdSeguridad

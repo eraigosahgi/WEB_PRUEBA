@@ -11,6 +11,7 @@ using System.Net;
 using System.Net.Http;
 using System.Web.Http;
 using WebApi.Jwt.Filters;
+using HGICtrlGeneral.ImpuestosUnidades;
 
 namespace HGIWebApi.ApiControllers
 {
@@ -18,6 +19,8 @@ namespace HGIWebApi.ApiControllers
 	{
 
 		private string CodigoOpcion = CodigosPermisos.Unidades;
+        private List<string> CodigoOpcionWS = new List<string>() { CodigosPermisosWS.Administrativo_Unidades };
+
 
         #region ActualizarPermisoAplicacion
         /// <summary>
@@ -39,6 +42,7 @@ namespace HGIWebApi.ApiControllers
         }
         #endregion
 
+        #region Consultar
         // GET: api/UnidadesApi
         [JwtAuthentication]
 		[HttpGet]
@@ -135,8 +139,10 @@ namespace HGIWebApi.ApiControllers
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
 		}
+        #endregion
 
-		[JwtAuthentication]
+        #region Consultar
+        [JwtAuthentication]
 		[HttpGet]
 		[Route("api/Unidades/ObtenerLista")]
 		public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false)
@@ -181,8 +187,9 @@ namespace HGIWebApi.ApiControllers
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
 			}
 		}
+        #endregion
 
-		[JwtAuthentication]
+        [JwtAuthentication]
 		[HttpPost]
 		[Route("api/Unidades/Insertar")]
 		public HttpResponseMessage Insertar(TblUnidades TblUnidad)
@@ -310,5 +317,35 @@ namespace HGIWebApi.ApiControllers
 			}
 
 		}
-	}
+
+        #region Servicios web
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/Unidades/Obtener")]
+        public HttpResponseMessage Obtener(string codigo)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(codigo))
+                    throw new Exception("El código de la unidad es obligatorio.");
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_Unidades ctrl_Unidades = new Ctrl_Unidades(auth);
+                List<TblUnidades> datos = ctrl_Unidades.ConsultarCodigo(codigo);
+
+                List<HGIData.HGIServiciosWeb.Unidad> resultado = (from item in datos select HGIData.HGIServiciosWeb.Unidad.Convertir(item)).ToList();
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+        #endregion
+    }
 }

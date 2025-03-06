@@ -17,11 +17,12 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos.Generales
 	public class CategoriasProdApiController : ApiController
 	{
 		private string CodigoOpcion = CodigosPermisos.Categorias;
+        private List<string> CodigoOpcionWS = new List<string>() { CodigosPermisosWS.Administrativo_Categorias };
 
-		#region Consultar
+        #region Consultar
 
-		// GET: api/CategoriasProdApi
-		[JwtAuthentication]
+        // GET: api/CategoriasProdApi
+        [JwtAuthentication]
 		[HttpGet]
 		[Route("api/CategoriasProd/Consultar")]
 		public HttpResponseMessage Consultar(bool valida_permiso = true)
@@ -372,7 +373,37 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos.Generales
 			}
 
 		}
-		#endregion
+        #endregion
 
-	}
+        #region Servicios web
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/CategoriasProd/Obtener")]
+        public HttpResponseMessage Obtener(string codigo)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(codigo))
+                    throw new Exception("El código de la categoría del producto es obligatorio.");
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_Categorias ctrl_Categorias = new Ctrl_Categorias(auth);
+                List<TblCategoriasProd> datos = ctrl_Categorias.ConsultarCodigo(codigo);
+
+                List<HGIData.HGIServiciosWeb.Categoria> resultado = (from item in datos select HGIData.HGIServiciosWeb.Categoria.Convertir(item)).ToList();
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+        #endregion
+
+    }
 }

@@ -17,7 +17,7 @@ namespace HGIData.HGIServiciosWeb
 		/// </summary>
 		/// <param name="_unidad" type="TblUnidades">objeto de base de datos</param>
 		/// <returns type="Unidad">objeto de servicios</returns>
-		public  Unidad Convertir(TblUnidades objeto_bd)
+		public static Unidad Convertir(TblUnidades objeto_bd)
         {
             try
             {

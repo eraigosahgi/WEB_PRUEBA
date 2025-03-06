@@ -19,7 +19,7 @@ namespace HGIData.HGIServiciosWeb
         /// </summary>
         /// <param name="_ivas" type="TblUnidades">objeto de base de datos</param>
         /// <returns type="Iva">objeto de servicios</returns>
-        public Iva Convertir(TblIvas objeto_bd)
+        public static Iva Convertir(TblIvas objeto_bd)
         {
             try
             {

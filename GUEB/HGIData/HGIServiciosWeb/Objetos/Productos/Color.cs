@@ -17,7 +17,7 @@ namespace HGIData.HGIServiciosWeb
         /// </summary>
         /// <param name="objeto_bd">objeto de tipo TblColores</param>
         /// <returns></returns>
-        public Color Convertir(TblColores objeto_bd)
+        public static Color Convertir(TblColores objeto_bd)
         {
             try
             {

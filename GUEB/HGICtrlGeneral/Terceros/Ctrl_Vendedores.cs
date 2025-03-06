@@ -214,12 +214,29 @@ namespace HGICtrlGeneral.Terceros
 
 			return datos;
 		}
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene la lista de vendedores o uno especifico por código
+        /// </summary>
+        /// <param name="codigo">codigo</param>
+        /// <returns>Lista de TblVendedores</returns>
+        public List<TblVendedores> ConsultarCodigo(string codigo)
+        {
+            if (string.IsNullOrEmpty(codigo))
+                throw new ApplicationException("No se encontró el código.");
 
-		/// <summary>
-		/// Obtiene la lista de los Vendedores.
-		/// </summary>
-		/// <returns></returns>
-		public LoadResult Obtener(DataSourceLoadOptions loadOptions)
+            var datos = (from item in context.TblVendedores
+                         where (item.StrIdVendedor.Equals(codigo) || codigo.Equals("*"))
+                         select item).ToList();
+
+            return datos;
+        }
+
+        /// <summary>
+        /// Obtiene la lista de los Vendedores.
+        /// </summary>
+        /// <returns></returns>
+        public LoadResult Obtener(DataSourceLoadOptions loadOptions)
 		{
 			try
 			{

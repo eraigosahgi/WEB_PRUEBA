@@ -17,8 +17,9 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
     public class BarriosApiController : ApiController
     {
         private string CodigoOpcion = CodigosPermisos.Barrios;
+        private List<string> CodigoOpcionWS = new List<string>() { CodigosPermisosWS.Administrativo_Barrios };
 
-		private void ActualizarPermisoAplicacion()
+        private void ActualizarPermisoAplicacion()
 		{
 			int aplicacion = ValidacionesToken.ObtenerAplicacion(User);
 
@@ -309,6 +310,36 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
             }
 
+        }
+
+        #endregion
+
+        #region Servicios web
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/Barrios/Obtener")]
+        public HttpResponseMessage Obtener(string codigo)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(codigo))
+                    throw new Exception("El código de barrio es obligatorio.");
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_Barrios ctrl_Barrios = new Ctrl_Barrios(auth);
+                List<TblBarrios> datos = ctrl_Barrios.ConsultarCodigo(codigo);
+
+                List<HGIData.HGIServiciosWeb.Barrio> resultado = (from item in datos select HGIData.HGIServiciosWeb.Barrio.Convertir(item)).ToList();
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
         }
 
         #endregion

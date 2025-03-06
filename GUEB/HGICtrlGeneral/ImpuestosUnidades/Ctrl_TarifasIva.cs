@@ -175,8 +175,25 @@ namespace HGICtrlGeneral.ImpuestosUnidades
 
 			return datos;
 		}
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene la lista de las tarifas de iva o uno especifico por código
+        /// </summary>
+        /// <param name="codigo">codigo</param>
+        /// <returns>Lista de TblIvas</returns>
+        public List<TblIvas> ConsultarCodigo(string codigo)
+        {
+            if (string.IsNullOrEmpty(codigo))
+                throw new ApplicationException("No se encontró el código.");
 
-		public List<TblIvas> ConsultarPorValor(decimal valor_iva)
+            var datos = (from item in context.TblIvas
+                         where (item.IntIdIva.Equals(codigo) || codigo.Equals("*"))
+                         select item).ToList();
+
+            return datos;
+        }
+
+        public List<TblIvas> ConsultarPorValor(decimal valor_iva)
 		{
 			var datos = (from item in context.TblIvas
 						 where item.intValor == valor_iva

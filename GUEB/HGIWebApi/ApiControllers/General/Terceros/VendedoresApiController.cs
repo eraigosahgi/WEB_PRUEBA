@@ -14,6 +14,7 @@ using System.Net;
 using System.Net.Http;
 using System.Web.Http;
 using WebApi.Jwt.Filters;
+using HGICtrlGeneral.Terceros;
 
 namespace HGIWebApi.ApiControllers
 {
@@ -21,6 +22,8 @@ namespace HGIWebApi.ApiControllers
     {
 
         private string CodigoOpcion = CodigosPermisos.Vendedores;
+        private List<string> CodigoOpcionWS = new List<string>() { CodigosPermisosWS.Administrativo_Vendedores };
+
 
         /// <summary>
         /// actualiza el permiso según la aplicación actual del Token
@@ -441,5 +444,35 @@ namespace HGIWebApi.ApiControllers
 
         }
         #endregion
+
+        #region Servicios web
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/Vendedores/Obtener")]
+        public HttpResponseMessage Obtener(string codigo)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(codigo))
+                    throw new Exception("El código del vendedor es obligatorio.");
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_Vendedores ctrl_Vendedores = new Ctrl_Vendedores(auth);
+                List<TblVendedores> datos = ctrl_Vendedores.ConsultarCodigo(codigo);
+
+                List<HGIData.HGIServiciosWeb.Vendedor> resultado = (from item in datos select HGIData.HGIServiciosWeb.Vendedor.Convertir(item)).ToList();
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+        #endregion
+
     }
 }

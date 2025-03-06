@@ -21,28 +21,28 @@ namespace HGIData.HGIServiciosWeb
 		/// </summary>
 		/// <param name="objeto_bd" type="TblClases">objeto de base de datos</param>
 		/// <returns type="Clase">objeto de servicios</returns>
-		//public Clase Convertir(TblClases objeto_bd)
-  //      {
-  //          try
-  //          {
-  //              if (objeto_bd == null)
-  //                  throw new ArgumentException(string.Format(RecursoMensajes.ArgumentNullError, "TblClases", "Clase"));
+		public static Clase Convertir(TblClases objeto_bd)
+        {
+            try
+            {
+                Clase retorno = new Clase();
 
-  //              Clase retorno = new Clase(
-  //                  objeto_bd.StrIdClase,
-  //                  objeto_bd.StrDescripcion,
-  //                  objeto_bd.StrConcepto,
-  //                  objeto_bd.StrIdBanco,
-  //                  objeto_bd.StrIdBancoTCredito
-  //                  );
+                if (objeto_bd == null)
+                    throw new ArgumentException(string.Format(RecursoMensajes.ArgumentNullError, "TblClases", "Clase"));
 
-  //              return retorno;
-  //          }
-  //          catch (Exception excepcion)
-  //          {
-  //              throw new ApplicationException(excepcion.Message, excepcion.InnerException);
-  //          }
-  //      }
+                retorno.Codigo = objeto_bd.StrIdClase;
+                retorno.Descripcion = objeto_bd.StrDescripcion;
+                retorno.CodigoConcepto = objeto_bd.StrConcepto;
+                retorno.CodigoBanco = objeto_bd.StrIdBanco;
+                retorno.CodigoBancoTarjetaCredito = objeto_bd.StrIdBancoTCredito;
+
+                return retorno;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
 
         /// <summary>
         /// Convierte un objeto de servicios a objeto de base de datos
