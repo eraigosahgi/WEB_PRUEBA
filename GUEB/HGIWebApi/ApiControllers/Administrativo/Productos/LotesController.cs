@@ -8,6 +8,7 @@ using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
 using HGIWebApi.Properties;
 using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -19,8 +20,8 @@ using WebApi.Jwt.Filters;
 
 namespace HGIWebApi.ApiControllers.Administrativo.Productos
 {
-	public class LotesController : ApiController
-	{
+    public class LotesController : ApiController
+    {
 
         private string CodigoOpcion = CodigosPermisos.Productos;
 
@@ -46,58 +47,58 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
         #region Consultar
 
         [JwtAuthentication]
-		[HttpGet]
-		[Route("api/Lotes/Consultar")]
-		public HttpResponseMessage Consultar()
-		{
-			try
-			{
+        [HttpGet]
+        [Route("api/Lotes/Consultar")]
+        public HttpResponseMessage Consultar()
+        {
+            try
+            {
                 //Metodo para actualizar el permiso según la aplicación
                 ActualizarPermisoAplicacion();
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
-				Ctrl_ProductosLote ctrl_producto_lote = new Ctrl_ProductosLote(auth);
+                Ctrl_ProductosLote ctrl_producto_lote = new Ctrl_ProductosLote(auth);
 
-				List<TblLotes> lotes = ctrl_producto_lote.Consultar();
+                List<TblLotes> lotes = ctrl_producto_lote.Consultar();
 
-				var resultado = lotes.Select(item => new
-				{
-					item.DatProduccion,
-					item.DatVencimiento,
-					item.IdSeguridad,
-					item.IntCotizacion,
-					item.IntDescuentoMax,
-					item.IntDias,
-					item.IntFactor,
-					item.IntId,
-					item.IntPeso,
-					item.IntPrecio,
-					item.IntProceso,
-					item.StrColor,
-					item.StrDescripcion,
-					item.StrEAN,
-					item.StrLote,
-					item.StrProducto,
-					item.StrSKU,
-					item.StrTalla,
-					item.StrUbicacion,
-					item.StrUltUbicacion,
-					item.StrUsuarioUbico,
-					//item.IntOrden,
-					//item.IntEstado,
-				});
+                var resultado = lotes.Select(item => new
+                {
+                    item.DatProduccion,
+                    item.DatVencimiento,
+                    item.IdSeguridad,
+                    item.IntCotizacion,
+                    item.IntDescuentoMax,
+                    item.IntDias,
+                    item.IntFactor,
+                    item.IntId,
+                    item.IntPeso,
+                    item.IntPrecio,
+                    item.IntProceso,
+                    item.StrColor,
+                    item.StrDescripcion,
+                    item.StrEAN,
+                    item.StrLote,
+                    item.StrProducto,
+                    item.StrSKU,
+                    item.StrTalla,
+                    item.StrUbicacion,
+                    item.StrUltUbicacion,
+                    item.StrUsuarioUbico,
+                    //item.IntOrden,
+                    //item.IntEstado,
+                });
 
-				//Respuesta exitosa
-				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (Exception e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-			}
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
 
-		}
+        }
 
 
         [JwtAuthentication]
@@ -142,58 +143,58 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
         }
 
         [JwtAuthentication]
-		[HttpGet]
-		[Route("api/Lotes/ConsultarPorProducto")]
-		public HttpResponseMessage ConsultarPorProducto(string codigo_producto)
-		{
-			try
-			{
+        [HttpGet]
+        [Route("api/Lotes/ConsultarPorProducto")]
+        public HttpResponseMessage ConsultarPorProducto(string codigo_producto)
+        {
+            try
+            {
                 //Metodo para actualizar el permiso según la aplicación
                 ActualizarPermisoAplicacion();
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
-				Ctrl_ProductosLote ctrl_producto_lote = new Ctrl_ProductosLote(auth);
-				List<TblLotes> lotes = ctrl_producto_lote.Consultar(codigo_producto);
+                Ctrl_ProductosLote ctrl_producto_lote = new Ctrl_ProductosLote(auth);
+                List<TblLotes> lotes = ctrl_producto_lote.Consultar(codigo_producto);
 
-				var resultado = lotes.Select(item => new
-				{
-					item.DatProduccion,
-					item.DatVencimiento,
-					item.IdSeguridad,
-					item.IntCotizacion,
-					item.IntDescuentoMax,
-					item.IntDias,
-					item.IntFactor,
-					item.IntId,
-					item.IntPeso,
-					item.IntPrecio,
-					item.IntProceso,
-					item.StrColor,
-					item.StrDescripcion,
-					item.StrEAN,
-					item.StrLote,
-					item.StrProducto,
-					item.StrSKU,
-					item.StrTalla,
-					item.StrUbicacion,
-					item.StrUltUbicacion,
-					item.StrUsuarioUbico,
-					//item.IntOrden,
-					//item.IntEstado,
-				});
+                var resultado = lotes.Select(item => new
+                {
+                    item.DatProduccion,
+                    item.DatVencimiento,
+                    item.IdSeguridad,
+                    item.IntCotizacion,
+                    item.IntDescuentoMax,
+                    item.IntDias,
+                    item.IntFactor,
+                    item.IntId,
+                    item.IntPeso,
+                    item.IntPrecio,
+                    item.IntProceso,
+                    item.StrColor,
+                    item.StrDescripcion,
+                    item.StrEAN,
+                    item.StrLote,
+                    item.StrProducto,
+                    item.StrSKU,
+                    item.StrTalla,
+                    item.StrUbicacion,
+                    item.StrUltUbicacion,
+                    item.StrUsuarioUbico,
+                    //item.IntOrden,
+                    //item.IntEstado,
+                });
 
-				//Respuesta exitosa
-				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (Exception e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-			}
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
 
-			//select datos).OrderByDescending(x => x.DatFechaDocumento).Skip(Desde).Take(Hasta).ToList();			
-		}
+            //select datos).OrderByDescending(x => x.DatFechaDocumento).Skip(Desde).Take(Hasta).ToList();			
+        }
 
         [JwtAuthentication]
         [HttpGet]
@@ -340,7 +341,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
                 Ctrl_Tallas _talla = new Ctrl_Tallas(auth);
 
                 Ctrl_ProductosLote ctrl_producto_lote = new Ctrl_ProductosLote(auth);
-                var lotes = ctrl_producto_lote.Consultar(codigo_producto, codigo_lote).GroupBy(x=>x.StrTalla).ToList();
+                var lotes = ctrl_producto_lote.Consultar(codigo_producto, codigo_lote).GroupBy(x => x.StrTalla).ToList();
 
                 List<TblTallas> tallas = new List<TblTallas>();
                 foreach (var item in lotes)
@@ -363,7 +364,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
             //select datos).OrderByDescending(x => x.DatFechaDocumento).Skip(Desde).Take(Hasta).ToList();			
         }
 
-        
+
 
         [JwtAuthentication]
         [HttpGet]
@@ -382,7 +383,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
                 Ctrl_ProductosLote ctrl_producto_lote = new Ctrl_ProductosLote(auth);
                 var lotes = ctrl_producto_lote.ConsultarPxLxT(codigo_producto, codigo_lote, codigo_talla).GroupBy(x => x.StrColor).ToList();
 
-                List<TblColores> colores = new List<TblColores>();              
+                List<TblColores> colores = new List<TblColores>();
 
                 foreach (var item in lotes)
                 {
@@ -433,81 +434,81 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
         }
 
         [JwtAuthentication]
-		[HttpGet]
-		[Route("api/Lotes/ConsultarLote")]
-		public HttpResponseMessage ConsultarLote(string codigo_producto, string codigo_lote, string codigo_talla, string codigo_color)
-		{
-			try
-			{
+        [HttpGet]
+        [Route("api/Lotes/ConsultarLote")]
+        public HttpResponseMessage ConsultarLote(string codigo_producto, string codigo_lote, string codigo_talla, string codigo_color)
+        {
+            try
+            {
                 //Metodo para actualizar el permiso según la aplicación
                 ActualizarPermisoAplicacion();
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
-				Ctrl_ProductosLote ctrl_producto_lote = new Ctrl_ProductosLote(auth);
-				TblLotes datos = ctrl_producto_lote.Consultar(codigo_producto, codigo_lote, codigo_talla, codigo_color);
+                Ctrl_ProductosLote ctrl_producto_lote = new Ctrl_ProductosLote(auth);
+                TblLotes datos = ctrl_producto_lote.Consultar(codigo_producto, codigo_lote, codigo_talla, codigo_color);
 
-				var resultado = new
-				{
-					datos.DatProduccion,
-					datos.DatVencimiento,
-					datos.IdSeguridad,
-					datos.IntCotizacion,
-					datos.IntDescuentoMax,
-					datos.IntDias,
-					datos.IntFactor,
-					datos.IntId,
-					datos.IntPeso,
-					datos.IntPrecio,
-					datos.IntProceso,
-					datos.StrColor,
-					datos.StrDescripcion,
-					datos.StrEAN,
-					datos.StrLote,
-					datos.StrProducto,
-					datos.StrSKU,
-					datos.StrTalla,
-					datos.StrUbicacion,
-					datos.StrUltUbicacion,
-					datos.StrUsuarioUbico,
-					//datos.IntOrden,
-					//datos.IntEstado,
-				};
+                var resultado = new
+                {
+                    datos.DatProduccion,
+                    datos.DatVencimiento,
+                    datos.IdSeguridad,
+                    datos.IntCotizacion,
+                    datos.IntDescuentoMax,
+                    datos.IntDias,
+                    datos.IntFactor,
+                    datos.IntId,
+                    datos.IntPeso,
+                    datos.IntPrecio,
+                    datos.IntProceso,
+                    datos.StrColor,
+                    datos.StrDescripcion,
+                    datos.StrEAN,
+                    datos.StrLote,
+                    datos.StrProducto,
+                    datos.StrSKU,
+                    datos.StrTalla,
+                    datos.StrUbicacion,
+                    datos.StrUltUbicacion,
+                    datos.StrUsuarioUbico,
+                    //datos.IntOrden,
+                    //datos.IntEstado,
+                };
 
-				//Respuesta exitosa
-				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (Exception e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-			}
-		}
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
 
-		[JwtAuthentication]
-		[HttpGet]
-		[Route("api/Lotes/PrecioLoteProducto")]
-		public HttpResponseMessage PrecioLoteProducto(string codigo_producto, string codigo_lote, string codigo_talla, string codigo_color)
-		{
-			try
-			{
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Lotes/PrecioLoteProducto")]
+        public HttpResponseMessage PrecioLoteProducto(string codigo_producto, string codigo_lote, string codigo_talla, string codigo_color)
+        {
+            try
+            {
                 //Metodo para actualizar el permiso según la aplicación
                 ActualizarPermisoAplicacion();
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
-				Ctrl_ProductosLote ctrl_producto_lote = new Ctrl_ProductosLote(auth);
-				decimal resultado = ctrl_producto_lote.PrecioLoteProducto(codigo_producto, codigo_lote, codigo_talla, codigo_color);
+                Ctrl_ProductosLote ctrl_producto_lote = new Ctrl_ProductosLote(auth);
+                decimal resultado = ctrl_producto_lote.PrecioLoteProducto(codigo_producto, codigo_lote, codigo_talla, codigo_color);
 
-				//Respuesta exitosa
-				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (Exception e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-			}
-		}
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
 
         [JwtAuthentication]
         [HttpGet]
@@ -525,7 +526,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
                 if (codigo_lote != "0")
                 {
                     Ctrl_ProductosLote ctrl_producto_lote = new Ctrl_ProductosLote(auth);
-                    resultado = ctrl_producto_lote.ConsultarExistencia(codigo_producto, codigo_lote); 
+                    resultado = ctrl_producto_lote.ConsultarExistencia(codigo_producto, codigo_lote);
                 }
 
                 //Respuesta exitosa
@@ -613,7 +614,14 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 
                 newRegistro.StrProducto = param_filtro;
 
-                JsonConvert.PopulateObject(values, newRegistro);
+                var values_object = JsonConvert.DeserializeObject<JObject>(values);
+
+                bool estado = values_object["IntEstado"].ToObject<bool>();
+                values_object["IntEstado"] = (estado) ? (short)1 : (short)0;
+
+                var final_values = JsonConvert.SerializeObject(values_object);
+
+                JsonConvert.PopulateObject(final_values, newRegistro);
 
                 //Guardamos registro
                 _ctrl.Insertar(newRegistro);
@@ -692,7 +700,14 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
                     throw new ApplicationException("No se encontro registro" + key);
                 }
 
-                JsonConvert.PopulateObject(values, registro);
+                var values_object = JsonConvert.DeserializeObject<JObject>(values);
+
+                bool estado = values_object["IntEstado"].ToObject<bool>();
+                values_object["IntEstado"] = (estado) ? (short)1 : (short)0;
+
+                var final_values = JsonConvert.SerializeObject(values_object);
+
+                JsonConvert.PopulateObject(final_values, registro);
 
                 _ctrl.Actualizar(registro);
 
