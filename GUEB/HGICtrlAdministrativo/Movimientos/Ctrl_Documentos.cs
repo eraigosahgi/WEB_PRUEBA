@@ -1161,23 +1161,75 @@ namespace HGICtrlAdministrativo.Movimientos
 
             long num_doc = -1;
             long.TryParse(numero_documento, out num_doc);
+            List<string> Lstcodigo_transaccion = null;
 
             if (num_doc > 0)
             {
-                var datos_Documento = (from Doc in context.TblDocumentos.Include("TblDetalleDocumentos").Include("TblDocumentosPago")
-                                       where Doc.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
-                                        && Doc.IntDocumento == num_doc
-                                        && Doc.TblTransacciones.IntCausacion != 3
-                                       select Doc).ToList();
 
-                return datos_Documento;
+                Ctrl_Transacciones _transaccion = new Ctrl_Transacciones(autenticacion);
+
+                List<TblTransacciones> transacciones = _transaccion.ConsultarTipo(1);
+
+                Ctrl_OpcionesExtrasPorUsuario _objeto = new Ctrl_OpcionesExtrasPorUsuario(autenticacion);
+                var transaccionesPermisos = _objeto.ConsultarPermisosExtra(autenticacion.App_Usuario, "1", "*");
+
+                var transaccionesOpcionPermitidas = transaccionesPermisos.Select(e => e.Opcion);
+                var transaccionesPermitidas = transacciones.Where(e => transaccionesOpcionPermitidas.Contains(e.IntIdTransaccion)).ToList();
+
+                Lstcodigo_transaccion = transaccionesPermitidas
+                    .Select(e => e.IntIdTransaccion.ToString())
+                    .ToList();
+
+                fecha_inicial = fecha_inicial.Date;
+
+                fecha_final = new DateTime(fecha_final.Year, fecha_final.Month, fecha_final.Day, 23, 59, 59, 999);
+
+                if (string.IsNullOrEmpty(tercero))
+                {
+                    tercero = "*";
+                }
+
+                if (autenticacion.App_Codigo == 26)
+                {
+                    var datos = (from Doc in context.TblDocumentos.Include("TblDetalleDocumentos").Include("TblDocumentosPago")
+                                 where Doc.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                                  && Doc.IntDocumento == num_doc
+                                  && Doc.TblTransacciones.IntCausacion != 3
+                                  && Doc.TblTransacciones.IntPuntoVenta == 0
+                                  && (Lstcodigo_transaccion.Contains(Doc.IntTransaccion.ToString()) || codigo_transaccion.Equals("*"))
+                                 select Doc).ToList();
+
+                    return datos;
+                }
+                else
+                {
+                    var datos = (from Doc in context.TblDocumentos.Include("TblDetalleDocumentos").Include("TblDocumentosPago")
+                                 where Doc.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                                  && Doc.IntDocumento == num_doc
+                                  && Doc.TblTransacciones.IntCausacion != 3
+                                  && (Lstcodigo_transaccion.Contains(Doc.IntTransaccion.ToString()) || codigo_transaccion.Equals("*"))
+                                 select Doc).ToList();
+
+                    return datos;
+                }
             }
 
-            List<string> Lstcodigo_transaccion = null;
             if (string.IsNullOrEmpty(codigo_transaccion))
             {
-                codigo_transaccion = "*";
-                Lstcodigo_transaccion = Cl_Coleccion.ConvertirLista(codigo_transaccion, ',');
+
+                Ctrl_Transacciones _transaccion = new Ctrl_Transacciones(autenticacion);
+
+                List<TblTransacciones> transacciones = _transaccion.ConsultarTipo(1);
+
+                Ctrl_OpcionesExtrasPorUsuario _objeto = new Ctrl_OpcionesExtrasPorUsuario(autenticacion);
+                var transaccionesPermisos = _objeto.ConsultarPermisosExtra(autenticacion.App_Usuario, "1", "*");
+
+                var transaccionesOpcionPermitidas = transaccionesPermisos.Select(e => e.Opcion);
+                var transaccionesPermitidas = transacciones.Where(e => transaccionesOpcionPermitidas.Contains(e.IntIdTransaccion)).ToList();
+
+                Lstcodigo_transaccion = transaccionesPermitidas
+                    .Select(e => e.IntIdTransaccion.ToString())
+                    .ToList();
             }
             else
             {
@@ -1187,9 +1239,6 @@ namespace HGICtrlAdministrativo.Movimientos
             fecha_inicial = fecha_inicial.Date;
 
             fecha_final = new DateTime(fecha_final.Year, fecha_final.Month, fecha_final.Day, 23, 59, 59, 999);
-
-
-
 
             if (string.IsNullOrEmpty(tercero))
             {
@@ -1237,23 +1286,59 @@ namespace HGICtrlAdministrativo.Movimientos
 
             long num_doc = -1;
             long.TryParse(numero_documento, out num_doc);
+            List<string> Lstcodigo_transaccion = null;
 
             if (num_doc > 0)
             {
+                Ctrl_Transacciones _transaccion = new Ctrl_Transacciones(autenticacion);
+
+                List<TblTransacciones> transacciones = _transaccion.ConsultarTipo(3);
+
+                Ctrl_OpcionesExtrasPorUsuario _objeto = new Ctrl_OpcionesExtrasPorUsuario(autenticacion);
+                var transaccionesPermisos = _objeto.ConsultarPermisosExtra(autenticacion.App_Usuario, "1", "*");
+
+                var transaccionesOpcionPermitidas = transaccionesPermisos.Select(e => e.Opcion);
+                var transaccionesPermitidas = transacciones.Where(e => transaccionesOpcionPermitidas.Contains(e.IntIdTransaccion)).ToList();
+
+
+                Lstcodigo_transaccion = transaccionesPermitidas
+                    .Select(e => e.IntIdTransaccion.ToString())
+                    .ToList();
+
+                fecha_inicial = fecha_inicial.Date;
+
+                fecha_final = new DateTime(fecha_final.Year, fecha_final.Month, fecha_final.Day, 23, 59, 59, 999);
+
+                if (string.IsNullOrEmpty(tercero))
+                {
+                    tercero = "*";
+                }
+
                 var datos_Documento = (from Doc in context.TblDocumentos.Include("TblDetalleDocumentosGastos")
                                        where Doc.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
                                        && Doc.TblTransacciones.IntCausacion == 3
-                                        && Doc.IntDocumento == num_doc
+                                       && Doc.IntDocumento == num_doc
+                                       && (Lstcodigo_transaccion.Contains(Doc.TblTransacciones.IntIdTransaccion.ToString()) || codigo_transaccion.Equals("*"))
                                        select Doc).ToList();
 
                 return datos_Documento;
             }
 
-            List<string> Lstcodigo_transaccion = null;
             if (string.IsNullOrEmpty(codigo_transaccion))
             {
-                codigo_transaccion = "*";
-                Lstcodigo_transaccion = Cl_Coleccion.ConvertirLista(codigo_transaccion, ',');
+                Ctrl_Transacciones _transaccion = new Ctrl_Transacciones(autenticacion);
+
+                List<TblTransacciones> transacciones = _transaccion.ConsultarTipo(3);
+
+                Ctrl_OpcionesExtrasPorUsuario _objeto = new Ctrl_OpcionesExtrasPorUsuario(autenticacion);
+                var transaccionesPermisos = _objeto.ConsultarPermisosExtra(autenticacion.App_Usuario, "1", "*");
+
+                var transaccionesOpcionPermitidas = transaccionesPermisos.Select(e => e.Opcion);
+                var transaccionesPermitidas = transacciones.Where(e => transaccionesOpcionPermitidas.Contains(e.IntIdTransaccion)).ToList();
+
+                Lstcodigo_transaccion = transaccionesPermitidas
+                    .Select(e => e.IntIdTransaccion.ToString())
+                    .ToList();
             }
             else
             {
