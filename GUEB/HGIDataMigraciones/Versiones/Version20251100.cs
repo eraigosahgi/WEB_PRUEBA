@@ -9,6 +9,12 @@ namespace HGIDataMigraciones
 {
 	public class Version20251100
 	{
+
+		/// <summary>
+		/// Script versión 2025.1
+		/// Código Versión: 20251100
+		/// </summary>
+		/// <returns></returns>
 		public static string GetScript_20251100(ObjAutenticacion auth)
 		{
 			string sql = @"
@@ -123,8 +129,7 @@ namespace HGIDataMigraciones
 
 
 				/*Se Inahiblitan todos los trigger de la tabla*/
-				ALTER TABLE TblOpciones DISABLE TRIGGER ALL;
-				"
+				ALTER TABLE TblOpciones DISABLE TRIGGER ALL;"
 
 			+ GestionPermisos.PermisosAdministrativo(auth)
 			+ GestionPermisos.PermisosPos(auth)
@@ -135,6 +140,11 @@ namespace HGIDataMigraciones
 			return sql;
 		}
 
+		/// <summary>
+		/// Script versión 2025.1 Rev1
+		/// Código Versión: 20251101
+		/// </summary>
+		/// <returns></returns>
 		public static string GetScript_20251101(ObjAutenticacion auth)
 		{
 			string sql = @"
@@ -159,5 +169,219 @@ namespace HGIDataMigraciones
 
 			return sql;
 		}
+
+
+		/// <summary>
+		/// Script versión 2025.1 Rev2
+		/// Código Versión: 20251102
+		/// </summary>
+		/// <returns></returns>
+		public static string GetScript_20251102(ObjAutenticacion auth)
+		{
+			string sql = @"
+				/**************************************** VERSIÓN 2025.1 Rev2 ****************************************/
+				
+				/********** CASO 801288 - Se eliminan permisos **********/
+				ALTER TABLE TblOpcXPerfil DISABLE TRIGGER ALL
+				DELETE FROM TblOpcXPerfil WHERE Opcion = '3064' OR Opcion = '30631'
+				ALTER TABLE TblOpcXPerfil ENABLE TRIGGER ALL
+
+				ALTER TABLE TblOpcXUsuario DISABLE TRIGGER ALL
+				DELETE FROM TblOpcXUsuario WHERE Opcion = '3064' OR Opcion = '30631'
+				ALTER TABLE TblOpcXUsuario ENABLE TRIGGER ALL
+
+				ALTER TABLE Tblopciones DISABLE TRIGGER ALL
+				DELETE FROM Tblopciones WHERE IdOpcion = '3064' OR IdOpcion = '30631'
+				ALTER TABLE Tblopciones ENABLE TRIGGER ALL
+
+				/*Se Inahiblitan todos los trigger de la tabla*/
+				ALTER TABLE TblOpciones DISABLE TRIGGER ALL;"
+
+				+ GestionPermisos.PermisosHappgiNomina(auth)
+				+ GestionPermisos.PermisosNomina(auth)
+				+ GestionPermisos.PermisosHappgiCRM(auth)
+
+				+ @"/*Se Inahiblitan todos los trigger de la tabla*/
+				ALTER TABLE TblOpciones ENABLE TRIGGER ALL;";
+
+			return sql;
+		}
+
+
+		/// <summary>
+		/// Script versión 2025.1 Rev3
+		/// Código Versión: 20251103
+		/// </summary>
+		/// <returns></returns>
+		public static string GetScript_20251103(ObjAutenticacion auth)
+		{
+			string sql = @"
+				/**************************************** VERSIÓN 2025.1 Rev3 ****************************************/
+				
+				/********** Nuevos Campos TblUsuarios **********/
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'IdTokenCo' AND TABLE_NAME = 'TblUsuarios')
+				BEGIN
+					ALTER TABLE TblUsuarios
+					ADD IdTokenCo uniqueidentifier NULL;
+				END
+
+
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'IdTokenNo' AND TABLE_NAME = 'TblUsuarios')
+				BEGIN
+					ALTER TABLE TblUsuarios
+					ADD IdTokenNo uniqueidentifier NULL;
+				END
+
+
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'IdTokenPos' AND TABLE_NAME = 'TblUsuarios')
+				BEGIN
+					ALTER TABLE TblUsuarios
+					ADD IdTokenPos uniqueidentifier NULL;
+				END
+
+
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'IntEmpresaCrm' AND TABLE_NAME = 'TblUsuarios')
+				BEGIN
+					ALTER TABLE TblUsuarios
+					ADD IntEmpresaCrm smallint NOT NULL DEFAULT(1);
+				END
+
+
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'IntAnoCrm' AND TABLE_NAME = 'TblUsuarios')
+				BEGIN
+					ALTER TABLE TblUsuarios
+					ADD IntAnoCrm smallint NOT NULL DEFAULT(YEAR(getdate()));
+				END
+
+
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'IntPeriodoCrm' AND TABLE_NAME = 'TblUsuarios')
+				BEGIN
+					ALTER TABLE TblUsuarios
+					ADD IntPeriodoCrm smallint NOT NULL DEFAULT(MONTH(getdate()));
+				END
+
+
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'IntEstadoCrm' AND TABLE_NAME = 'TblUsuarios')
+				BEGIN
+					ALTER TABLE TblUsuarios
+					ADD IntEstadoCrm smallint NOT NULL DEFAULT(0);
+				END
+
+
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'IdTokenCrm' AND TABLE_NAME = 'TblUsuarios')
+				BEGIN
+					ALTER TABLE TblUsuarios
+					ADD IdTokenCrm uniqueidentifier NULL;
+				END
+
+
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'IntEmpresaWms' AND TABLE_NAME = 'TblUsuarios')
+				BEGIN
+					ALTER TABLE TblUsuarios
+					ADD IntEmpresaWms smallint NOT NULL DEFAULT(1);
+				END
+
+
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'IntAnoWms' AND TABLE_NAME = 'TblUsuarios')
+				BEGIN
+					ALTER TABLE TblUsuarios
+					ADD IntAnoWms smallint NOT NULL DEFAULT(YEAR(getdate()));
+				END
+
+
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'IntPeriodoWms' AND TABLE_NAME = 'TblUsuarios')
+				BEGIN
+					ALTER TABLE TblUsuarios
+					ADD IntPeriodoWms smallint NOT NULL DEFAULT(MONTH(getdate()));
+				END
+
+
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'IntEstadoWms' AND TABLE_NAME = 'TblUsuarios')
+				BEGIN
+					ALTER TABLE TblUsuarios
+					ADD IntEstadoWms smallint NOT NULL DEFAULT(0);
+				END
+
+
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'IdTokenWms' AND TABLE_NAME = 'TblUsuarios')
+				BEGIN
+					ALTER TABLE TblUsuarios
+					ADD IdTokenWms uniqueidentifier NULL;
+				END
+
+
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'IntEmpresaPh' AND TABLE_NAME = 'TblUsuarios')
+				BEGIN
+					ALTER TABLE TblUsuarios
+					ADD IntEmpresaPh smallint NOT NULL DEFAULT(1);
+				END
+
+
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'IntAnoPh' AND TABLE_NAME = 'TblUsuarios')
+				BEGIN
+					ALTER TABLE TblUsuarios
+					ADD IntAnoPh smallint NOT NULL DEFAULT(YEAR(getdate()));
+				END
+
+
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'IntPeriodoPh' AND TABLE_NAME = 'TblUsuarios')
+				BEGIN
+					ALTER TABLE TblUsuarios
+					ADD IntPeriodoPh smallint NOT NULL DEFAULT(MONTH(getdate()));
+				END
+
+
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'IntEstadoPh' AND TABLE_NAME = 'TblUsuarios')
+				BEGIN
+					ALTER TABLE TblUsuarios
+					ADD IntEstadoPh smallint NOT NULL DEFAULT(0);
+				END
+
+
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'IdTokenPh' AND TABLE_NAME = 'TblUsuarios')
+				BEGIN
+					ALTER TABLE TblUsuarios
+					ADD IdTokenPh uniqueidentifier NULL;
+				END";
+
+			return sql;
+		}
+
 	}
 }

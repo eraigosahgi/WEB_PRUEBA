@@ -723,10 +723,15 @@ namespace HGIDataMigraciones
 					WHERE sys.stats.name = ('IntPorcentajeProduccion') and sys.objects.name='TblProductos')
 					BEGIN
 						Drop statistics TblProductos.IntPorcentajeProduccion
-					END;
+				END;
 
-				ALTER TABLE TblProductos
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'IntPorcentajeProduccion' AND TABLE_NAME = 'TblProductos')
+				BEGIN
+					ALTER TABLE TblProductos
 				ALTER COLUMN IntPorcentajeProduccion numeric(17,5) NOT NULL;
+				END
 
 				UPDATE TblRegistro SET IntVersionBd = '2023211'				
 				";

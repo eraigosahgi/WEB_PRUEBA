@@ -892,11 +892,11 @@ namespace HGIDataMigraciones
 
 				//Utilitarios
 				script += GestionPermisoBD(3, "306", "Utilitarios", "Utilitarios", "Ppal", 1, "", "3", 0, 1);
-				script += GestionPermisoBD(3, "3061", "Exportar Datos", "UGGenerarDatos", "Ppal", 1, "Exportar Datos", "306", 0, 0);
+				script += GestionPermisoBD(3, "3061", "Generar Datos", "UGGenerarDatos", "Ppal", 1, "Exportar Datos", "306", 0, 0);
 				script += GestionPermisoBD(3, "30611", "Planilla Unica", "UPlanillaU", "Ppal", 1, "Planilla Unica", "3061", 1, 0);
 				script += GestionPermisoBD(3, "30612", "Dispersión de Fondos", "UPagosElectronicos", "Ppal", 3, "Pagos Electronicos", "3061", 1, 0);
 				script += GestionPermisoBD(3, "30613", "UGPP", "UPlanillaUGPP", "Ppal", 3, "Genera Archivos UGPP", "3061", 1, 0);
-				script += GestionPermisoBD(3, "3062", "Utilitadades", "UGUtilitarios", "Ppal", 1, "Utilitarios", "306", 0, 0);
+				script += GestionPermisoBD(3, "3062", "Utilitarios", "UGUtilitarios", "Ppal", 1, "Utilitarios", "306", 0, 0);
 				script += GestionPermisoBD(3, "30621", "Cambio Movimiento", "UCambioMvto", "Ppal", 1, "Cambio de Movimiento", "3062", 1, 0);
 				script += GestionPermisoBD(3, "30622", "Cambio Salarios", "UCambioSalario", "Ppal", 3, "Cambio de Salarios", "3062", 1, 0);
 				script += GestionPermisoBD(3, "30623", "Retencion en la fuente", "UGenPRetFte", "Ppal", 3, "Genera porcentajes para el procedimiento 2", "3062", 1, 0);
@@ -910,9 +910,9 @@ namespace HGIDataMigraciones
 				}
 
 				script += GestionPermisoBD(3, "30627", "Generar Factura", "UGenerarFactura", "Ppal", 3, "Generar Factura", "3062", 1, 0);
-				script += GestionPermisoBD(3, "3063", "Correos", "UGCorreos", "Ppal", 3, "Correos", "306", 0, 0);
-				script += GestionPermisoBD(3, "30631", "Gestion", "UGestionCorreos", "Ppal", 3, "Gestion de Correos", "3063", 1, 0);
-				script += GestionPermisoBD(3, "3064", "Visor", "UGVisor", "Ppal", 2, "Visor", "3063", 0, 0);
+				script += GestionPermisoBD(3, "3063", "Visor", "UGCorreos", "Ppal", 3, "Correos", "306", 0, 0);
+				//script += GestionPermisoBD(3, "30631", "Gestion", "UGestionCorreos", "Ppal", 3, "Gestion de Correos", "3063", 1, 0);
+				//script += GestionPermisoBD(3, "3064", "Visor", "UGVisor", "Ppal", 2, "Visor", "3063", 0, 0);
 				script += GestionPermisoBD(3, "30641", "Visor", "UVisor", "Ppal", 3, "Visor", "3063", 1, 0);
 				script += GestionPermisoBD(3, "3065", "Gestión Documental", "CGGestionDocumental", "Ppal", 3, "Gestión Documental", "306", 0, 1);
 				script += GestionPermisoBD(3, "30651", "Documentos", "UGestionDocumental", "Ppal", 3, "Gestión Documental", "3065", 1, 1);
@@ -2203,9 +2203,9 @@ namespace HGIDataMigraciones
 
 				// GRUPO DE MAESTROS
 				script += GestionPermisoBD(25, "253011", "Maestros", "AGMaestros", "Ppal", -1, "", "25301", 0, 1, "icon-primitive-dot");
-				// script += ConstruirInsert(25, "2530111", "Sucursales", "ASucursales", "Ppal", 1, "Maestro de Sucursales", "253011", 1, 1, "icon-location4", "Sucursales")
-				// script += ConstruirInsert(25, "2530112", "Centros de Costo", "ACCostos", "Ppal", 1, "Maestro de Centros de Costo", "253011", 1, 1, "icon-cash", "CentrosCostos")
-				// script += ConstruirInsert(25, "2530113", "SubCentros de Costo", "ASubCCostos", "Ppal", 1, "Maestro de SubCentros de Costo", "253011", 1, 1, "icon-coin-dollar", "SubCentrosCostos")
+				script += GestionPermisoBD(25, "2530111", "Sucursales", "ASucursales", "Ppal", 3, "Maestro de Sucursales", "253011", 1, 1, "icon-location4", "Sucursales");
+				script += GestionPermisoBD(25, "2530112", "Centros de Costo", "ACCostos", "Ppal", 3, "Maestro de Centros de Costo", "253011", 1, 1, "icon-cash", "CentrosCostos");
+				script += GestionPermisoBD(25, "2530113", "SubCentros de Costo", "ASubCCostos", "Ppal", 3, "Maestro de SubCentros de Costo", "253011", 1, 1, "icon-coin-dollar", "SubCentrosCostos");
 				// script += GestionPermisoBD(25, "2530114", "Cargos", "ACargos", "Ppal", 1, "Maestro de Cargos", "253011", 1, 1, "icon-briefcase", "Cargos");
 				// script += ConstruirInsert(25, "2530115", "Instituciones", "AInstituciones", "Ppal", 1, "Maestro de Instituciones", "253011", 1, 1)
 				// script += ConstruirInsert(25, "2530116", "Títulos", "ATitulos", "Ppal", 1, "Maestro de Títulos", "253011", 1, 1)
