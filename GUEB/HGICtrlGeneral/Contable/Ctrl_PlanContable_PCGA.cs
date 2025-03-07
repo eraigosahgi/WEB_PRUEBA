@@ -45,10 +45,35 @@ namespace HGICtrlGeneral.Contable
 			return datos;
 		}
 
-		/// <summary>
-		/// Obtiene la cuenta contable por id de seguridad
-		/// <returns>objeto</returns>
-		public TblPlanContablePCGA Consultar(Guid id_seguridad)
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene la lista de plan contable PCGA o uno especifico por código
+        /// </summary>
+        /// <param name="codigo">codigo</param>
+        /// <returns>Lista de TblPlanContableNIIF</returns>
+        public List<TblPlanContablePCGA> ConsultarCodigo(string codigo)
+        {
+            try
+            {
+                if (string.IsNullOrEmpty(codigo))
+                    throw new ApplicationException("No se encontró el código.");
+
+                var datos = (from item in context.TblPlanContablePCGA
+                             where (item.StrIdCuenta.Equals(codigo) || codigo.Equals("*"))
+                             select item).ToList();
+
+                return datos;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// Obtiene la cuenta contable por id de seguridad
+        /// <returns>objeto</returns>
+        public TblPlanContablePCGA Consultar(Guid id_seguridad)
 		{
 			context.Configuration.LazyLoadingEnabled = false;
 			var datos = (from item in context.TblPlanContablePCGA.AsNoTracking()

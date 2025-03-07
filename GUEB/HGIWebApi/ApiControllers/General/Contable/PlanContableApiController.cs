@@ -22,8 +22,10 @@ namespace HGIWebApi.ApiControllers.General.Contable
 	public class PlanContableApiController : ApiController
 	{
 		private string CodigoOpcion = CodigosPermisos.ConPlandeCuentas;
+        private List<string> CodigoOpcionWS = new List<string>() { CodigosPermisosWS.Contable_PlanCuentas };
 
-		private void ActualizarPermisoAplicacion()
+
+        private void ActualizarPermisoAplicacion()
 		{
 			int aplicacion = ValidacionesToken.ObtenerAplicacion(User);
 
@@ -880,7 +882,62 @@ namespace HGIWebApi.ApiControllers.General.Contable
 
 		}
 
-		#endregion
+        #endregion
 
-	}
+        #region Servicios web
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/PlanContable/ObtenerNIIF")]
+        public HttpResponseMessage ObtenerNIIF(string codigo)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(codigo))
+                    throw new Exception("El Código del Plan Contable es obligatorio.");
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_PlanContable_NIIF ctrl_PlanContable_NIIF = new Ctrl_PlanContable_NIIF(auth);
+                List<TblPlanContableNIIF> datos = ctrl_PlanContable_NIIF.ConsultarCodigo(codigo);
+
+                List<HGIData.HGIServiciosWeb.PlanContable> resultado = (from item in datos select HGIData.HGIServiciosWeb.PlanContable.Convertir(item)).ToList();
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/PlanContable/ObtenerPCGA")]
+        public HttpResponseMessage ObtenerPCGA(string codigo)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(codigo))
+                    throw new Exception("El Código del Plan Contable es obligatorio.");
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_PlanContable_PCGA ctrl_PlanContable_PCGA = new Ctrl_PlanContable_PCGA(auth);
+                List<TblPlanContablePCGA> datos = ctrl_PlanContable_PCGA.ConsultarCodigo(codigo);
+
+                List<HGIData.HGIServiciosWeb.PlanContable> resultado = (from item in datos select HGIData.HGIServiciosWeb.PlanContable.Convertir(item)).ToList();
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+        #endregion
+
+    }
 }

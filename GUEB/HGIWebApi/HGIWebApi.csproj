@@ -391,6 +391,7 @@
     <Compile Include="ApiControllers\Configuracion\PlantillasCorreoApiController.cs" />
     <Compile Include="ApiControllers\Configuracion\TiposCarteraApiController.cs" />
     <Compile Include="ApiControllers\Contable\ActivosFijos\ActivosContablesApiController.cs" />
+    <Compile Include="ApiControllers\Contable\ActivosFijos\GruposActivosApiController.cs" />
     <Compile Include="ApiControllers\Contable\Configuracion\ComprobantesApiController.cs" />
     <Compile Include="ApiControllers\Contable\Configuracion\ParametrosContabilidadAdmApiController.cs" />
     <Compile Include="ApiControllers\Contable\Informes\InformeContableApiController.cs" />

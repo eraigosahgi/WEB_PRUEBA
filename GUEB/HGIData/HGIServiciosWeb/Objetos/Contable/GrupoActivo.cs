@@ -18,24 +18,25 @@ namespace HGIData.HGIServiciosWeb
         /// </summary>
         /// <param name="_objeto" type="TblGrupoActivos">objeto de base de datos</param>
         /// <returns type="GrupoActivo">objeto de servicios</returns>
-        //public GrupoActivo Convertir(TblGrupoActivos objeto_bd)
-        //{
-        //    try
-        //    {
-        //        if (objeto_bd == null)
-        //            throw new ArgumentException(string.Format(RecursoMensajes.ArgumentNullError, "TblGrupoActivos", "GrupoActivo"));
+        public static GrupoActivo Convertir(TblGrupoActivos objeto_bd)
+        {
+            try
+            {
+                if (objeto_bd == null)
+                    throw new ArgumentException(string.Format(RecursoMensajes.ArgumentNullError, "TblGrupoActivos", "GrupoActivo"));
 
-        //        GrupoActivo retorno = new GrupoActivo(
-        //            objeto_bd.StrIdGrupoActivo,
-        //            objeto_bd.StrDescripcion);
+                GrupoActivo retorno = new GrupoActivo();
 
-        //        return retorno;
-        //    }
-        //    catch (Exception excepcion)
-        //    {
-        //        throw new ApplicationException(excepcion.Message, excepcion.InnerException);
-        //    }
-        //}
+                retorno.Codigo = objeto_bd.StrIdGrupoActivo;
+                retorno.Descripcion = objeto_bd.StrDescripcion;
+
+                return retorno;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
 
         /// <summary>
         /// Convierte un objeto de servicios a objeto de base de datos
