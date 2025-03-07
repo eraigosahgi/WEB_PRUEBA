@@ -213,16 +213,6 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos.Herramientas
             }
             catch (Exception e)
             {
-
-                if (e.InnerException != null)
-                {
-                    if (e.InnerException.InnerException.Message.Contains("Violation of PRIMARY KEY"))
-                    {
-                        return Request.CreateResponse(HttpStatusCode.InternalServerError, "Ya existe un registro para este producto.");
-                    }
-                }
-
-                //Aqui debemos colocar el objeto con el que se va a responder
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
             }
 

@@ -2648,6 +2648,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                 showColumnLines: true,
                 showBorders: true,
                 focusedRowEnabled: true,
+                allowColumnResizing: true,
                 key: ["IdSeguridad"],
                 filterRow: {
                     visible: true,
@@ -2858,6 +2859,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                         caption: 'Ciudad',
                         dataField: 'StrCiudad',
                         dataType: 'string',
+                        width: "5%",
                         validationRules: [
                             {
                                 type: "stringLength",
@@ -2894,6 +2896,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                         caption: 'Mail',
                         dataField: 'StrMail',
                         dataType: 'string',
+                        width: "15%",
                         validationRules: [
                             {
                                 type: "stringLength",
@@ -2905,7 +2908,8 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                     {
                         caption: 'Perfil',
                         dataField: 'IntPerfil',
-                        dataType: 'number'
+                        dataType: 'number',
+                        width: "5%",
                     }
                 ]
             });
