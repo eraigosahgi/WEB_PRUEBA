@@ -16,11 +16,12 @@ namespace HGIWebApi.ApiControllers.Contable.ActivosFijos
 	public class ActivosContablesApiController : ApiController
 	{
 		private string CodigoOpcion = CodigosPermisos.Contabilidad;
+        private List<string> CodigoOpcionWS = new List<string>() { CodigosPermisosWS.Contable_Activos };
 
-		#region Consultar
+        #region Consultar
 
-		// GET: api/TiposTercerosApi
-		[JwtAuthentication]
+        // GET: api/TiposTercerosApi
+        [JwtAuthentication]
 		[HttpGet]
 		[Route("api/ActivosContables/Consultar")]
 		public HttpResponseMessage Consultar(bool valida_permiso = true)
@@ -507,7 +508,36 @@ namespace HGIWebApi.ApiControllers.Contable.ActivosFijos
 
 		}
 
-		#endregion
+        #endregion
 
-	}
+        #region Servicios web
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/Activos/Obtener")]
+        public HttpResponseMessage Obtener(string codigo)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(codigo))
+                    throw new Exception("El Código de Activo es obligatorio.");
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_Activos ctrl_Activos = new Ctrl_Activos(auth);
+                List<TblConActivos> datos = ctrl_Activos.ConsultarCodigo(codigo);
+
+                List<HGIData.HGIServiciosWeb.ActivoFijo> resultado = (from item in datos select HGIData.HGIServiciosWeb.ActivoFijo.Convertir(item)).ToList();
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+        #endregion
+    }
 }

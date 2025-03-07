@@ -344,7 +344,7 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
             try
             {
                 if (string.IsNullOrWhiteSpace(codigo))
-                    throw new Exception("El Código de la zona es obligatorio.");
+                    throw new Exception("El Código de la Zona es obligatorio.");
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
 

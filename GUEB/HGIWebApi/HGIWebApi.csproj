@@ -389,6 +389,7 @@
     <Compile Include="ApiControllers\Configuracion\ParametrosGeneralesApiController.cs" />
     <Compile Include="ApiControllers\Configuracion\PendientesApiController.cs" />
     <Compile Include="ApiControllers\Configuracion\PlantillasCorreoApiController.cs" />
+    <Compile Include="ApiControllers\Configuracion\TiposCarteraApiController.cs" />
     <Compile Include="ApiControllers\Contable\ActivosFijos\ActivosContablesApiController.cs" />
     <Compile Include="ApiControllers\Contable\Configuracion\ComprobantesApiController.cs" />
     <Compile Include="ApiControllers\Contable\Configuracion\ParametrosContabilidadAdmApiController.cs" />
@@ -790,7 +791,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54065</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:55557/</IISUrl>
+          <IISUrl>http://localhost:61078/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

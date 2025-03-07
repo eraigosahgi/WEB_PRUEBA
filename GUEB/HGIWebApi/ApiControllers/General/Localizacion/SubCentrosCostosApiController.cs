@@ -339,7 +339,7 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
             try
             {
                 if (string.IsNullOrWhiteSpace(codigo))
-                    throw new Exception("El Código del concepto de pago es obligatorio.");
+                    throw new Exception("El Código del SubCentro de Costo es obligatorio.");
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
 

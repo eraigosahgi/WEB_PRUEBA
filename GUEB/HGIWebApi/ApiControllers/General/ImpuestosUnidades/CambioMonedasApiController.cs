@@ -277,7 +277,7 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
             try
             {
                 if (string.IsNullOrWhiteSpace(codigo))
-                    throw new Exception("El Código del cambio de moneda es obligatorio.");
+                    throw new Exception("El Código del Cambio de Moneda es obligatorio.");
 
                 if (fecha_inicial > fecha_final)
                     throw new Exception("La fecha inicial debe ser menor que la fecha final.");

@@ -417,7 +417,7 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
             try
             {
                 if (string.IsNullOrWhiteSpace(codigo))
-                    throw new Exception("El Código de la bodega es obligatorio.");
+                    throw new Exception("El Código de la Bodega es obligatorio.");
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
 

@@ -346,7 +346,7 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
             try
             {
                 if (string.IsNullOrWhiteSpace(codigo))
-                    throw new Exception("El Código de la tarifasImpto1 es obligatorio.");
+                    throw new Exception("El Código de la TarifasImpto1 es obligatorio.");
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
 

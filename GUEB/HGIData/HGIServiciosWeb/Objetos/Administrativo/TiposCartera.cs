@@ -45,7 +45,7 @@ namespace HGIData.HGIServiciosWeb
         /// <param name="obj">Objeto de tipo TblTiposCartera</param>
         /// <returns>TiposCartera</returns>
         /// 
-        public TiposCartera Convertir(TblTiposCartera objeto_ws)
+        public static TiposCartera Convertir(TblTiposCartera objeto_ws)
         {
             try
             {

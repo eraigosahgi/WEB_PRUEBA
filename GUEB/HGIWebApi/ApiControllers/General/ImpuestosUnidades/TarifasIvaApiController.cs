@@ -341,7 +341,7 @@ namespace HGIWebApi.ApiControllers
             try
             {
                 if (string.IsNullOrWhiteSpace(codigo))
-                    throw new Exception("El código de la tarifa iva es obligatorio.");
+                    throw new Exception("El Código de la Tarifa Iva es obligatorio.");
 
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);

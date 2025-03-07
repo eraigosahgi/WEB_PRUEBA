@@ -354,7 +354,7 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
             try
             {
                 if (string.IsNullOrWhiteSpace(codigo))
-                    throw new Exception("El Código del centro de costo es obligatorio.");
+                    throw new Exception("El Código del Centro de Costo es obligatorio.");
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
 

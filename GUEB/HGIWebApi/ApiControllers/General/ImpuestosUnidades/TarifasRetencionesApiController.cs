@@ -363,7 +363,7 @@ namespace HGIWebApi.ApiControllers
             try
             {
                 if (string.IsNullOrWhiteSpace(codigo))
-                    throw new Exception("El Código del concepto de pago es obligatorio.");
+                    throw new Exception("El Código de la Tarifa de Retención es obligatorio.");
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
 

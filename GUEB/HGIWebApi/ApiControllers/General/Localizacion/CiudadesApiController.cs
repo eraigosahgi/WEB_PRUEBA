@@ -652,7 +652,7 @@ namespace HGIWebApi.ApiControllers
             try
             {
                 if (string.IsNullOrWhiteSpace(codigo))
-                    throw new Exception("El Código de la ciudad es obligatorio.");
+                    throw new Exception("El Código de la Ciudad es obligatorio.");
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
 

@@ -392,7 +392,7 @@ namespace HGIWebApi.ApiControllers
             try
             {
                 if (string.IsNullOrWhiteSpace(codigo))
-                    throw new Exception("El código del color es obligatorio.");
+                    throw new Exception("El Código del Color es obligatorio.");
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
 

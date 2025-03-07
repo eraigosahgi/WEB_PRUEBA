@@ -54,7 +54,7 @@ namespace HGIData.HGIServiciosWeb
         /// </summary>
         /// /// <param name="_objeto" type="TblConActivos">objeto de base de datos</param>
         /// <returns type="objeto_bd">objeto de servicios</returns>
-        public ActivoFijo Convertir(TblConActivos objeto_bd)
+        public static ActivoFijo Convertir(TblConActivos objeto_bd)
         {
             try
             {

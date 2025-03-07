@@ -483,7 +483,7 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
             try
             {
                 if (string.IsNullOrWhiteSpace(codigo))
-                    throw new Exception("El Código de la forma de pago es obligatorio.");
+                    throw new Exception("El Código de la Forma de Pago es obligatorio.");
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
 

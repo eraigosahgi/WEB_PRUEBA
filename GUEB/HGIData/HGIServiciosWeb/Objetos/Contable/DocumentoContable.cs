@@ -12,21 +12,7 @@ namespace HGIData.HGIServiciosWeb
     {
         public short Empresa { get; set; }
         public string IdComprobante { get; set; }
-        //public int Documento
-        //{
-        //    get { return _documento; }
-        //    set
-        //    {
-        //        _documento = value;
-        //        if (this._comprobante_detalle != null)
-        //        {
-        //            foreach (var item in this._comprobante_detalle)
-        //            {
-        //                item.Documento = value;
-        //            }
-        //        }
-        //    }
-        //}
+        public int Documento { get; set; }
         public short Ano { get; set; }
         public short Periodo { get; set; }
         public System.DateTime Fecha { get; set; }
@@ -42,7 +28,7 @@ namespace HGIData.HGIServiciosWeb
 		/// </summary>
 		/// <param name="_objeto" type="TblConDocumentos">objeto de base de datos</param>
 		/// <returns type="Comprobante">objeto de servicios</returns>
-		public DocumentoContable Convertir(TblConDocumentos objeto_bd)
+		public static DocumentoContable Convertir(TblConDocumentos objeto_bd)
         {
             try
             {

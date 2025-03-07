@@ -297,7 +297,7 @@ namespace HGIWebApi.ApiControllers
             try
             {
                 if (string.IsNullOrWhiteSpace(codigo))
-                    throw new Exception("El código del talla es obligatorio.");
+                    throw new Exception("El Código de la Talla es obligatorio.");
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
 

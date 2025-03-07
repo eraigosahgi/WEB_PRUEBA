@@ -194,9 +194,26 @@ namespace HGICtrlContable.ActivosFijos
 			}
 		}
 
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene la lista de activos o uno especifico por código
+        /// </summary>
+        /// <param name="codigo">codigo</param>
+        /// <returns>Lista de TblCategoriasProd</returns>
+        public List<TblConActivos> ConsultarCodigo(string codigo)
+        {
+            if (string.IsNullOrEmpty(codigo))
+                throw new ApplicationException("No se encontró el código.");
 
-		#endregion
+            var datos = (from item in context.TblConActivos
+                         where (item.StrIdActivo.Equals(codigo) || codigo.Equals("*"))
+                         select item).ToList();
+
+            return datos;
+        }
+
+        #endregion
 
 
-	}
+    }
 }

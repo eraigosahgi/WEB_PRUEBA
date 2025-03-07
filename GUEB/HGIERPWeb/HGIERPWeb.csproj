@@ -385,6 +385,7 @@
     <Content Include="AppScripts\Pages\Wms\Recepcion\WmsOrdenDeCompra.js" />
     <Content Include="AppScripts\Pages\Wms\Recepcion\WmsUbicar.js" />
     <Content Include="AppScripts\Services\Administracion\SrvFormatosNet.js" />
+    <Content Include="AppScripts\Services\Administrativo\Movimientos\Herramientas\JavaScript.js" />
     <Content Include="AppScripts\Services\Administrativo\Movimientos\Herramientas\SrvTomaFisica.js" />
     <Content Include="AppScripts\Services\Administrativo\Movimientos\SrvConceptosDocAdicionalDIAN.js" />
     <Content Include="AppScripts\Services\Administrativo\Movimientos\SrvConceptosNotasDIAN.js" />
@@ -3938,7 +3939,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54620</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:58888/</IISUrl>
+          <IISUrl>http://localhost:58878/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

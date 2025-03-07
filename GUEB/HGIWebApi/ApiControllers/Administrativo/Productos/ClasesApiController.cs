@@ -448,7 +448,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
             try
             {
                 if (string.IsNullOrWhiteSpace(codigo))
-                    throw new Exception("El código de la clase es obligatorio.");
+                    throw new Exception("El Código de la Clase es obligatorio.");
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
 

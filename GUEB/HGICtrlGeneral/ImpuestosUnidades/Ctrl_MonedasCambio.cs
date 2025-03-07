@@ -75,10 +75,10 @@ namespace HGICtrlGeneral.ImpuestosUnidades
         /// ******* MÉTODO SERVICIOS WEB *******
         /// Obtiene los cambios de moneda por código y fechas
         /// </summary>
-        /// <param name="codigo"></param>
-        /// <param name="fecha_inicial"></param>
-        /// <param name="fecha_final"></param>
-        /// <returns></returns>
+        /// <param name="codigo">codigo</param>
+        /// <param name="fecha_inicial">fecha_final</param>
+        /// <param name="fecha_final">fecha_final</param>
+        /// <returns>Lista de tipo tabla TblCambioMonedas</returns>
         public List <TblCambioMonedas> Consultar(string codigo, DateTime fecha_inicial, DateTime fecha_final)
         {
             if (string.IsNullOrEmpty(codigo))

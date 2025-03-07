@@ -337,7 +337,7 @@ namespace HGIWebApi.ApiControllers.Contable.Procesos
             try
             {
                 if (string.IsNullOrWhiteSpace(codigo))
-                    throw new Exception("El código del grupo contable es obligatorio.");
+                    throw new Exception("El Código del Grupo Contable es obligatorio.");
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
 

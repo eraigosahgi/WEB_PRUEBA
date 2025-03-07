@@ -18,8 +18,10 @@ namespace HGIWebApi.ApiControllers.Contable.Movimientos
 	{
 
 		private string CodigoOpcion = CodigosPermisos.ConDocumentosContables;
+        private List<string> CodigoOpcionWS = new List<string>() { CodigosPermisosWS.Contable_DocumentosContables };
 
-		[JwtAuthentication]
+
+        [JwtAuthentication]
 		[HttpGet]
 		[Route("api/ConDocumentos/ConsultaGeneral")]
 		public HttpResponseMessage ConsultaGeneral(string codigo_comprobante, DateTime fecha_inicial, DateTime fecha_final, string numero_documento)
@@ -476,5 +478,46 @@ namespace HGIWebApi.ApiControllers.Contable.Movimientos
 			}
 
 		}
-	}
+
+        #region Servicios web
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/DocumentosContables/Obtener")]
+        public HttpResponseMessage Obtener(string empresa, string comprobante, string documento, DateTime fecha_inicial, DateTime fecha_final)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(empresa))
+                    throw new Exception("El Código de la Empresa es obligatorio.");
+                if (string.IsNullOrWhiteSpace(comprobante))
+                    throw new Exception("El Código del Comprobante es obligatorio.");
+                if (string.IsNullOrWhiteSpace(documento))
+                    throw new Exception("El Código de la Documento es obligatorio.");
+                if (fecha_inicial == null)
+                    throw new Exception("Fecha Inicial de consulta inválida.");
+                if (fecha_final == null)
+                    throw new Exception("Fecha Final de consulta inválida.");
+                if (fecha_inicial > fecha_final)
+                    throw new Exception("La Fecha Inicial debe ser menor que la fecha final.");
+
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_ConDocumentos ctrl_ConDocumentos = new Ctrl_ConDocumentos(auth);
+                List<TblConDocumentos> datos = ctrl_ConDocumentos.ConsultarDocumentoContable(empresa, comprobante, documento, fecha_inicial, fecha_final);
+
+                List<HGIData.HGIServiciosWeb.DocumentoContable> resultado = (from item in datos select HGIData.HGIServiciosWeb.DocumentoContable.Convertir(item)).ToList();
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+        #endregion
+    }
 }
