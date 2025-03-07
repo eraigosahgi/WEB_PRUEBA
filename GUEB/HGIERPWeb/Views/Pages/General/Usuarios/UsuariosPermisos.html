@@ -2,39 +2,12 @@
 
 <div class="card" ng-app="app" ng-controller="UsuariosPermisosController" id="UsuariosPermisosController">
 
-
-
     <div class="card-body">
-
-        <!--<div class="row">
-            <div class="col-md-6">
-                <div class="dx-field">
-                    <div class="dx-field-label">Usuario</div>
-                    <div class="dx-field-value">
-                        <div data-hgi-combo="UsuariosPermisos_Usuario"></div>
-                    </div>
-                </div>
-
-
-            </div>
-            <div class="col-md-6 text-right">
-                <div style="margin-right:20px; margin-bottom:20px; z-index:9999 ">
-                    <div id="BtnGuardarPermisosUsuario"></div>
-                </div>
-            </div>
-
-
-        </div>-->
 
         <div class="col-12">
             <div class="row">
-
-                <div class="col-4" style="margin-top:5px ;text-align:right">
-                    <label>Usuario:</label>
-                </div>
-
                 <div class="col-4">
-                    <div data-hgi-combo="UsuariosPermisos_Usuario"></div>
+                    <div class="editor_personalizado" id="UsuariosPermisos_Usuario"></div>
                 </div>
 
                 <div class="col-4" style="text-align:left">
@@ -48,7 +21,7 @@
 
         <hr />
 
-        <div class="row">
+        <div class="row" id="contenedor_permisos_usuario">
 
             <div class="col-md-12">
 

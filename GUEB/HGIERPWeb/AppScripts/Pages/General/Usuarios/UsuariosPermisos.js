@@ -21,6 +21,8 @@ var usuario;
 
 app.controller('UsuariosPermisosController', function UsuariosPermisosController($scope, $rootScope, $location, SrvComboTabla, SrvListaGenerica, SrvUsuarios, SrvOpcionesPorUsuario) {
 
+    $('#contenedor_permisos_usuario').hide();
+
     var lista_modulos = JSON.parse(sessionStorage.getItem("ListadoModulos"));
     if (lista_modulos != undefined || lista_modulos != null) {
 
@@ -37,26 +39,60 @@ app.controller('UsuariosPermisosController', function UsuariosPermisosController
         validationGroup: ValidarGestionPermisos
     });
 
-    //Carga inicial General******************************************************************************************
-    ///Transacción
-    SrvListaGenerica.ObtenerFiltro({
-        Titulo: "Usuario",
-        Nombre: 'UsuariosPermisos_Usuario',
-        urlapi: '/api/Usuarios/ConsultarNew?valida_permiso=false',
-        ValidarVacio: true,
-        index: 0,
-        LargoCodigo: 3,
-        LargoTexto: 9,
-        Campo_Codigo: "StrIdUsuario",
-        Campo_Descripcion: "StrNombre",
-        Nombre_Function: "TeclaEnterPermisosUsuario();",
-        Grupo_Validacion: "ValidarGestionPermisos"
-    }).then(function (Datos) {
-        $scope.UsuariosPermisos_Usuario = Datos;
-        setTimeout(function () {
-            $("#txt_filtro_UsuariosPermisos_Usuario").focus();
-        }, 1000);
+    var Lista_TrxOpcExt = [];
+
+    $.ajax({
+        type: "GET",
+        url: sessionStorage.getItem("RutaServicios") + '/api/OpcExtrasXUsuario/ObtenerListaConPermisos?tipo=1',
+        headers:
+       {
+           'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+       },
+        success: function (datos) {
+            Lista_TrxOpcExt = datos;
+        },
+    }).fail(function (response) {
+        DevExpress.ui.notify(response, 'error', 9000);
     });
+
+    //Carga inicial General******************************************************************************************
+
+    ///Usuario
+    CargarListaLookup("/api/Usuarios/ConsultarNew?valida_permiso=false", "UsuariosPermisos_Usuario", "", "StrIdUsuario", "StrNombre", 0);
+    $("#UsuariosPermisos_Usuario").dxLookup({
+        label: "Usuario",
+        placeholder: '',
+        dropDownOptions: {
+            hideOnOutsideClick: true,
+            showTitle: true,
+        },
+        onValueChanged: function (e) {
+            txt_hgi_UsuariosPermisos_Usuario = e.value;
+
+            TeclaEnterPermisosUsuario(txt_hgi_UsuariosPermisos_Usuario)
+
+            if (txt_hgi_UsuariosPermisos_Usuario == '' || txt_hgi_UsuariosPermisos_Usuario == null) {
+
+                $('#contenedor_permisos_usuario').hide();
+                $('#UsuariosPermisos_Usuario').dxLookup({}).dxValidator({
+                    validationGroup: ValidarGestionPermisos,
+                    validationRules: [{
+                        type: "required",
+                        message: "Debe seleccionar un usuario."
+                    }]
+                });
+            } else {
+                $('#contenedor_permisos_usuario').show();
+            }
+        },
+    }).dxValidator({
+        validationGroup: ValidarGestionPermisos,
+        validationRules: [{
+            type: "required",
+            message: "Debe seleccionar un usuario."
+        }]
+    });
+
 
     //ConsultarPermisos();
     //Consultar Permisos
@@ -387,23 +423,14 @@ app.controller('UsuariosPermisosController', function UsuariosPermisosController
                 {
                     caption: 'Transacción',
                     dataField: 'StrValor',
-                    width:"auto",
+                    width: "20%",
                     lookup: {
-                        dataSource: DevExpress.data.AspNet.createStore({
-                            //key: 'IntIdTransaccion',
-                            key: 'Opcion',
-
-                            loadUrl: sessionStorage.getItem("RutaServicios") + '/api/OpcExtrasXUsuario/ObtenerListaConPermisos?tipo=1' ,
-                            //loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Transacciones/ObtenerLista',
-                            onBeforeSend(method, ajaxOptions) {
-                                ajaxOptions.headers = {
-                                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-                                };
-                            },
-                        }),
+                        dataSource: Lista_TrxOpcExt,
                         valueExpr: 'Opcion',
-                        displayExpr: 'Descripcion',
-                        //searchExpr: ['IntIdTransaccion', 'StrDescripcion']
+                        searchExpr: ['Opcion', 'Descripcion'],
+                        displayExpr: function (item) {
+                            return item.Opcion + ' - ' + item.Descripcion;
+                        },
                     },
                     validationRules: [{
                         type: 'required',
@@ -468,7 +495,7 @@ app.controller('UsuariosPermisosController', function UsuariosPermisosController
                     dataField: 'IntEstadoDoc',
                     lookup: {
                         dataSource: {
-                            
+
                             store: {
                                 type: 'array',
                                 data: [
@@ -693,7 +720,7 @@ app.controller('UsuariosPermisosController', function UsuariosPermisosController
         return objeto;
     }
 
-    $scope.TeclaEnterPermisosUsuarioCtrl = function (usuario) {
+    function TeclaEnterPermisosUsuario(usuario) {
         AlmacenPermisosActualizados.clear();
         PermisosUsuario = [];
         OpcionesUsuario = [];
@@ -760,10 +787,6 @@ app.controller('UsuariosPermisosController', function UsuariosPermisosController
 
 });
 
-function TeclaEnterPermisosUsuario() {
-    console.log(txt_hgi_UsuariosPermisos_Usuario);
-    angular.element('#UsuariosPermisosController').scope().TeclaEnterPermisosUsuarioCtrl(txt_hgi_UsuariosPermisos_Usuario);
-}
 
 
 

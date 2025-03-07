@@ -41,6 +41,22 @@ app.controller('PermisosPerfilConsultaController', function PermisosPerfilConsul
         validationGroup: ValidarGestionPermisosPerfil
     });
 
+    var Lista_TrxOpcExt_Perfil = [];
+
+    $.ajax({
+        type: "GET",
+        url: sessionStorage.getItem("RutaServicios") + '/api/OpcExtrasXUsuario/ObtenerListaConPermisos?tipo=1',
+        headers:
+       {
+           'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+       },
+        success: function (datos) {
+            Lista_TrxOpcExt_Perfil = datos;
+        },
+    }).fail(function (response) {
+        DevExpress.ui.notify(response, 'error', 9000);
+    });
+
     //Carga inicial General******************************************************************************************
     
     ///Perfil
@@ -409,23 +425,14 @@ app.controller('PermisosPerfilConsultaController', function PermisosPerfilConsul
                 {
                     caption: 'Transacción',
                     dataField: 'StrValor',
-                    width: "auto",
+                    width: "20%",
                     lookup: {
-                        dataSource: DevExpress.data.AspNet.createStore({
-                            //key: 'IntIdTransaccion',
-                            key: 'Opcion',
-
-                            loadUrl: sessionStorage.getItem("RutaServicios") + '/api/OpcExtrasXUsuario/ObtenerListaConPermisos?tipo=1',
-                            //loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Transacciones/ObtenerLista',
-                            onBeforeSend(method, ajaxOptions) {
-                                ajaxOptions.headers = {
-                                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-                                };
-                            },
-                        }),
+                        dataSource: Lista_TrxOpcExt_Perfil,
                         valueExpr: 'Opcion',
-                        displayExpr: 'Descripcion',
-                        //searchExpr: ['Opcion', 'Descripcion']
+                        searchExpr: ['Opcion', 'Descripcion'],
+                        displayExpr: function (item) {
+                            return item.Opcion + ' - ' + item.Descripcion;
+                        },
                     },
                     validationRules: [{
                         type: 'required',
