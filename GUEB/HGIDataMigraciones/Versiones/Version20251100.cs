@@ -218,6 +218,16 @@ namespace HGIDataMigraciones
 			string sql = @"
 				/**************************************** VERSIÓN 2025.1 Rev3 ****************************************/
 				
+				/********** CASO 802712 - Nuevo Campo **********/
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'IntBusquedaPosTactil' AND TABLE_NAME = 'TblTransacciones')
+				BEGIN
+					ALTER TABLE TblTransacciones
+					ADD IntBusquedaPosTactil smallint NOT NULL DEFAULT(0);
+				END
+
+
 				/********** Nuevos Campos TblUsuarios **********/
 				IF not exists
 				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS

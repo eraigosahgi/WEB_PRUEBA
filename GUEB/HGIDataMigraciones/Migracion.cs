@@ -637,7 +637,26 @@ namespace HGIDataMigraciones
 				//Insertar todas las opciones por usuario
 				ProcesosGenerales.PermisosXUsuarioMasivo(auth);
 			}
+			
+			//Version 2025.1 Rev3 (20251103)
+			if (Version < 20251103)
+			{
+				string sql = Version20251100.GetScript_20251103(auth);
+				EjcutarMigracion(empresa_identificacion, sql, "20251103", conexion_sql, Version);
 
+
+				sql = @"/********** Update Nuevos Campos **********/
+
+				/*Se Inahiblitan todos los trigger de la tabla*/
+				ALTER TABLE TblUsuarios DISABLE TRIGGER ALL;
+
+				UPDATE TblUsuarios
+				SET IntEmpresaCrm = IntEmpresaAd, IntAnoCrm = IntAnoAd, IntPeriodoCrm = IntPeriodoAd, IntEmpresaWms = IntEmpresaAd, IntAnoWms = IntAnoAd, IntPeriodoWms = IntPeriodoAd, IntEmpresaPh = IntEmpresaAd, IntAnoPh = IntAnoAd, IntPeriodoPh = IntPeriodoAd
+
+				/*Se habilitan todos los trigger de la tabla*/
+				ALTER TABLE TblUsuarios ENABLE TRIGGER ALL;";
+				EjcutarMigracion(empresa_identificacion, sql, "20251103", conexion_sql, Version);
+			}
 		}
 
 		/// <summary>
@@ -664,8 +683,20 @@ namespace HGIDataMigraciones
 					ALTER TABLE TblRegistro ENABLE TRIGGER ALL";
 
 				sql = sql + update_version;
-
 				Cl_Funciones.EjecutaInstruccion(sql, 1, conexion_sql);
+
+
+				string script_usuarios = @"
+					/*Se Inahiblitan todos los trigger de la tabla*/
+					ALTER TABLE TblUsuarios DISABLE TRIGGER ALL;
+
+					UPDATE TblUsuarios SET IntEstadoAd = 0, IntEstadoCo = 0, IntEstadoNo = 0, IntEstadoPo = 0, IntEstadoCrm = 0, IntEstadoWms = 0, IntEstadoPh = 0
+						
+					/*Se habilitan todos los trigger de la tabla*/
+					ALTER TABLE TblUsuarios ENABLE TRIGGER ALL;";
+
+				Cl_Funciones.EjecutaInstruccion(script_usuarios, 1, conexion_sql);
+
 			}
 			catch (Exception e)
 			{
