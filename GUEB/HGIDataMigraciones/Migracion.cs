@@ -686,7 +686,11 @@ namespace HGIDataMigraciones
 				Cl_Funciones.EjecutaInstruccion(sql, 1, conexion_sql);
 
 
-				string script_usuarios = @"
+				int Version = Convert.ToInt32(version);
+
+				if (Version >= 20251103)
+				{
+					string script_usuarios = @"
 					/*Se Inahiblitan todos los trigger de la tabla*/
 					ALTER TABLE TblUsuarios DISABLE TRIGGER ALL;
 
@@ -695,7 +699,9 @@ namespace HGIDataMigraciones
 					/*Se habilitan todos los trigger de la tabla*/
 					ALTER TABLE TblUsuarios ENABLE TRIGGER ALL;";
 
-				Cl_Funciones.EjecutaInstruccion(script_usuarios, 1, conexion_sql);
+					Cl_Funciones.EjecutaInstruccion(script_usuarios, 1, conexion_sql);
+				}
+					
 
 			}
 			catch (Exception e)
