@@ -689,6 +689,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                 mensaje_contable = msg_excep,
                 documento.IntTransaccion,
                 documento.IntDocumento,
+                documento.IntVinculado,
                 documento.StrTercero,
                 documento.StrTerceroAux,
                 documento.DatFecha,

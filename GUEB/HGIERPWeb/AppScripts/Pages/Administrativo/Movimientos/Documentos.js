@@ -1,6 +1,7 @@
 ﻿//variables globales del documento
 var txt_hgi_Documento_Transaccion;
 var txt_hgi_Documento_Tercero;
+var txt_hgi_Documento_Dependencia;
 var txt_hgi_Documento_Tercero_RefCia;
 var txt_hgi_Documento_Bodega = '0';
 var txt_hgi_Documento_Pedido;
@@ -1129,6 +1130,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
         // Pestaña General
         //Set_Documento_Tercero(configuracion_transaccion_documento.defecto_tercero);
         $('#Documento_Tercero').dxLookup({ value: "" }).dxValidator({ validationRules: [] });
+        $('#Documento_Dependencia').dxLookup({ value: "" }).dxValidator({ validationRules: [] });
         $('#Documento_Tercero_RefCia').dxLookup({ value: "" }).dxValidator({ validationRules: [] });
         Set_Documento_Vendedor("0");
         $('#Documento_Bodega').dxLookup({ value: "" }).dxValidator({ validationRules: [] });
@@ -1164,6 +1166,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
         //Bloquear campos al limpiar
         $('#Documento_Tercero').dxLookup({ disabled: true, visible: true });
+        $('#Documento_Dependencia').dxLookup({ disabled: true, visible: true });
         $('#Documento_Tercero_RefCia').dxLookup({ disabled: true, visible: true });
         $('#Documento_Vendedor').dxLookup({ disabled: true, visible: true });
         $('#Documento_Bodega').dxLookup({ disabled: true, visible: true });
@@ -1503,19 +1506,11 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
         },
         label: 'Tercero',
         onValueChanged: function (e) {
-
-            SrvTerceros.ObtenerObservacion(e.value).then(function (obs_tercero) {
-                if (obs_tercero != null && obs_tercero != "") {
-                    $('#Documento_Tercero').dxLookup({ hint: obs_tercero });
-                    $("#Documento_Tercero").css("color", "red");
-                } else {
-                    $("#Documento_Tercero").css("color", "black");
-                }
-            });
-
             // A function that is executed after slecct is changed.
             txt_hgi_Documento_Tercero = e.value;
             var index = $("#Documento_Tercero").dxLookup("instance").option().tabIndex;
+            $("#Documento_Dependencia").dxLookup("instance").option("value", null);
+
 
             if (txt_hgi_Documento_Tercero == undefined || txt_hgi_Documento_Tercero == '') {
                 // Agregar validación
@@ -1533,14 +1528,67 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                 // Enfocar Tercero
                 //listaLookupTercero.focus();
                 envia_foco_al_siguiente_campo(0);
+                CargarListaLookup("/api/Vinculados/ConsultarNew?tercero=" + txt_hgi_Documento_Tercero + "&valida_permiso=false", "Documento_Dependencia", "", "IntIdVinculado", "StrNombre");
+                $("#Documento_Dependencia").dxLookup("instance").option("value", null);
+
             } else {
                 $scope.TeclaEnterDocumentoTercerosCtrl(txt_hgi_Documento_Tercero);
+
+                SrvTerceros.ObtenerObservacion(e.value).then(function (obs_tercero) {
+                    if (obs_tercero != null && obs_tercero != "") {
+                        $('#Documento_Tercero').dxLookup({ hint: obs_tercero });
+                        $("#Documento_Tercero").css("color", "red");
+                    } else {
+                        $("#Documento_Tercero").css("color", "black");
+                    }
+                });
+
+                CargarListaLookup("/api/Vinculados/ConsultarNew?tercero=" + txt_hgi_Documento_Tercero + "&valida_permiso=false", "Documento_Dependencia", "", "IntIdVinculado", "StrNombre");
             }
 
             // Enfocar siguiente campo			
             envia_foco_al_siguiente_campo(index);
         },
     });
+
+
+    //var listaLookupDependencia = CargarListaLookup("/api/Vinculados/ConsultarPorTercero?tercero=" + txt_hgi_Documento_Tercero + "&valida_permiso=false", "Documento_Dependencia", "", "IntIdVinculado", "StrNombre");
+    var listaDocumentoDependencia = $("#Documento_Dependencia").dxLookup({
+        dropDownOptions: {
+            hideOnOutsideClick: true,
+            showTitle: true,
+        },
+        label: 'Dependencia',
+        onValueChanged: function (e) {
+
+            txt_hgi_Documento_Dependencia = e.value;
+            var index = $("#Documento_Dependencia").dxLookup("instance").option().tabIndex;
+
+            if (txt_hgi_Documento_Dependencia == undefined || txt_hgi_Documento_Dependencia == '') {
+                // Agregar validación
+                $("#Documento_Dependencia").dxLookup({
+                    // ...
+                    validationMessagePosition: 'right'
+                }).dxValidator({
+                    validationGroup: ValidarGestionDocumento,
+                    validationRules: [{
+                        type: "required",
+                        message: "Debe seleccionar la dependencia"
+                    }]
+                });
+
+                // Enfocar Dependencia
+                listaDocumentoDependencia.focus();
+
+            } else {
+                $scope.TeclaEnterDocumentoDependenciaCtrl(txt_hgi_Documento_Dependencia);
+            }
+
+            // Enfocar siguiente campo			
+            envia_foco_al_siguiente_campo(index);
+        },
+    });
+
 
     // Cargar lista Vendedores
     var listaLookupVendedor = CargarListaLookup("api/Vendedores/ObtenerLista?valida_permiso=false", "Documento_Vendedor", "Vendedores", "StrIdVendedor", "StrNombre");
@@ -5857,6 +5905,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
             //Se debe Validar si se va a colocar dentro del tecla enter del tercero
             txt_hgi_Documento_Tercero = data.StrTercero;
             txt_hgi_Documento_Tercero_RefCia = data.StrTerceroAux;
+            txt_hgi_Documento_Dependencia = data.IntVinculado;
             txt_hgi_Documento_Vendedor = data.StrDVendedor;
             txt_hgi_Documento_Bodega = data.IntBodega;
             txt_hgi_Documento_Bodega_D = data.IntBodegaDes;
@@ -6147,6 +6196,8 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
         txt_hgi_Documento_idSeguridad = data.IdSeguridad;
         $('#Documento_Tercero').dxLookup({ value: data.StrTercero, disabled: true });
+
+        $('#Documento_Dependencia').dxLookup({ value: data.IntVinculado, disabled: true });
 
         $("#txtDocumento_Referencia").dxNumberBox({ value: data.IntDocRef });
         if (configuracion_transaccion_documento.documento_referencia) {
@@ -6462,6 +6513,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
             // Bloquear campos pestaña General
             $('#Documento_Tercero').dxLookup({ disabled: true });
             $('#Documento_Tercero_RefCia').dxLookup({ disabled: true });
+            $('#Documento_Dependencia').dxLookup({ disabled: true });
             $("#Documento_Vendedor").dxLookup({ disabled: true });
             $("#Documento_Bodega").dxLookup({ disabled: true });
             $("#Documento_Bodega_D").dxLookup({ disabled: true });
@@ -6495,6 +6547,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                 // Bloquear campos pestaña General
                 $('#Documento_Tercero').dxLookup({ disabled: true });
                 $('#Documento_Tercero_RefCia').dxLookup({ disabled: true });
+                $('#Documento_Dependencia').dxLookup({ disabled: true });
                 $("#Documento_Vendedor").dxLookup({ disabled: true });
                 $("#Documento_Bodega").dxLookup({ disabled: true });
                 $("#Documento_Bodega_D").dxLookup({ disabled: true });
@@ -7250,6 +7303,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
         // Pestaña General
         Set_Documento_Tercero(configuracion_transaccion_documento.defecto_tercero);
         $("#Documento_Tercero_RefCia").dxLookup({ value: configuracion_transaccion_documento.defecto_terceroAux });
+        $('#Documento_Dependencia').dxLookup({ value: "" });
         Set_Documento_Vendedor("0");
         Set_Documento_Bodega(configuracion_transaccion_documento.defecto_bodega);
         Set_Documento_Bodega_D(configuracion_transaccion_documento.defecto_bodega_d);
@@ -7285,6 +7339,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		 */
         // Pestaña General
         Desbloquear_Documento_Tercero();
+        Desbloquear_Documento_Dependencia();
         Desbloquear_Documento_Vendedor();
         Desbloquear_Documento_Bodega();
         Desbloquear_Documento_Bodega_D();
@@ -7479,6 +7534,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
             IntTransaccion: txt_hgi_Documento_Transaccion,
             StrTercero: txt_hgi_Documento_Tercero,
             StrTerceroAux: txt_hgi_Documento_Tercero_RefCia,
+            IntVinculado: txt_hgi_Documento_Dependencia,
             StrDVendedor: txt_hgi_Documento_Vendedor,
             IntTranAux: txt_hgi_Documento_transaccion_ref,
             IntDocRef: txt_hgi_DocRef,
@@ -7776,6 +7832,13 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
             Bloquear_Documento_Tercero();
         }
 
+        if (configuracion_transaccion_documento.encabezado_maneja_dependencia) {
+            Desbloquear_Documento_Dependencia();
+        } else {
+            Bloquear_Documento_Dependencia();
+        }
+
+
         $("#txtDocumento_Observaciones").dxTextArea({ value: datos.observaciones });
 
         if (datos.encabezado_cartera_origeninteres == 2) {
@@ -8002,7 +8065,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
         }
 
         //Cuotas
-        if (configuracion_transaccion_documento.encabezado_cartera_mancuotas && ($rootScope.Edicion > 1)) {
+        if (configuracion_transaccion_documento.encabezado_cartera_mancuotas) {
 
             // Habilita pestaña
             ocultar_tab_ubicacion = false;
@@ -8073,61 +8136,70 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                 } else if (configuracion_transaccion_documento.formas_pago) {
                     setTimeout(function () { $('#Documento_FormasPagoDIAN').focus(); }, intervalo_cambio);
                 } else {
-                    act_ubi = true;
                     if (configuracion_transaccion_documento.encabezado_maneja_sucursal) {
+                        act_ubi = true;
                         ActivarTabUbicacion();
                         setTimeout(function () { $('#Documento_Sucursal').focus(); }, intervalo_cambio);
                         break;
                     }
 
                     if (configuracion_transaccion_documento.encabezado_maneja_ccosto) {
+                        act_ubi = true;
                         ActivarTabUbicacion();
                         setTimeout(function () { $('#Documento_Ccosto').focus(); }, intervalo_cambio);
                         break;
                     }
 
                     if (configuracion_transaccion_documento.encabezado_maneja_Subccosto) {
+                        act_ubi = true;
                         ActivarTabUbicacion();
                         setTimeout(function () { $('#Documento_SubCcosto').focus(); }, intervalo_cambio);
                         break;
                     }
 
                     if (configuracion_transaccion_documento.notas_dian) {
+                        act_ubi = true;
                         ActivarTabUbicacion();
                         setTimeout(function () { $('#Documento_NotasDIAN').focus(); }, intervalo_cambio);
                         break;
                     }
 
                     if (configuracion_transaccion_documento.encabezado_cartera_mancuotas) {
+                        act_ubi = true;
                         ActivarTabUbicacion();
                         setTimeout(function () { $('#Documento_Cuotas').focus(); }, intervalo_cambio);
                         break;
                     }
 
                     if (configuracion_transaccion_documento.encabezado_referencia1_maneja) {
+                        act_ubi = true;
                         ActivarTabUbicacion();
                         setTimeout(function () { $('#txtDocumento_Referencia1_Index').focus(); }, intervalo_cambio);
                         break;
                     }
 
                     if (configuracion_transaccion_documento.maneja_moneda) {
+                        act_ubi = true;
                         ActivarTabUbicacion();
                         setTimeout(function () { $('#Documento_Moneda').focus(); }, intervalo_cambio);
                         break;
                     }
 
                     if (configuracion_transaccion_documento.formas_pago) {
+                        act_ubi = true;
                         ActivarTabUbicacion();
                         setTimeout(function () { $('#Documento_FormasPagoDIAN').focus(); }, intervalo_cambio);
                         break;
                     }
 
                     if (configuracion_transaccion_documento.concepto_adicional) {
+                        act_ubi = true;
                         ActivarTabUbicacion();
                         setTimeout(function () { $('#Documento_Cpto_Doc_Adicional').focus(); }, intervalo_cambio);
                         break;
                     }
                     if (configuracion_transaccion_documento.fechas_adicional) {
+                        act_ubi = true;
                         ActivarTabUbicacion();
                         setTimeout(function () { $('input[accesskey="txtDocumento_Fecha1"]').focus(); }, intervalo_cambio);
                         break;
@@ -8136,66 +8208,75 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                 }
                 break;
             case "txtDocumento_Descuento":
-                act_ubi = true;
                 if (configuracion_transaccion_documento.formas_pago) {
                     setTimeout(function () { $('#Documento_FormasPagoDIAN').focus(); }, intervalo_cambio);
                     break;
                 }
 
                 if (configuracion_transaccion_documento.encabezado_maneja_sucursal) {
+                    act_ubi = true;
                     ActivarTabUbicacion();
                     setTimeout(function () { $('#Documento_Sucursal').focus(); }, intervalo_cambio);
                     break;
                 }
 
                 if (configuracion_transaccion_documento.encabezado_maneja_ccosto) {
+                    act_ubi = true;
                     ActivarTabUbicacion();
                     setTimeout(function () { $('#Documento_Ccosto').focus(); }, intervalo_cambio);
                     break;
                 }
 
                 if (configuracion_transaccion_documento.encabezado_maneja_Subccosto) {
+                    act_ubi = true;
                     ActivarTabUbicacion();
                     setTimeout(function () { $('#Documento_SubCcosto').focus(); }, intervalo_cambio);
                     break;
                 }
 
                 if (configuracion_transaccion_documento.notas_dian) {
+                    act_ubi = true;
                     ActivarTabUbicacion();
                     setTimeout(function () { $('#Documento_NotasDIAN').focus(); }, intervalo_cambio);
                     break;
                 }
 
                 if (configuracion_transaccion_documento.encabezado_cartera_mancuotas) {
+                    act_ubi = true;
                     ActivarTabUbicacion();
                     setTimeout(function () { $('#Documento_Cuotas').focus(); }, intervalo_cambio);
                     break;
                 }
 
                 if (configuracion_transaccion_documento.encabezado_referencia1_maneja) {
+                    act_ubi = true;
                     ActivarTabUbicacion();
                     setTimeout(function () { $('#txtDocumento_Referencia1_Index').focus(); }, intervalo_cambio);
                     break;
                 }
 
                 if (configuracion_transaccion_documento.maneja_moneda) {
+                    act_ubi = true;
                     ActivarTabUbicacion();
                     setTimeout(function () { $('#Documento_Moneda').focus(); }, intervalo_cambio);
                     break;
                 }
 
-                if (configuracion_transaccion_documento.formas_pago) {
-                    ActivarTabUbicacion();
-                    setTimeout(function () { $('#Documento_FormasPagoDIAN').focus(); }, intervalo_cambio);
-                    break;
-                }
+                //if (configuracion_transaccion_documento.formas_pago) {
+                //    act_ubi = true;
+                //    ActivarTabUbicacion();
+                //    setTimeout(function () { $('#Documento_FormasPagoDIAN').focus(); }, intervalo_cambio);
+                //    break;
+                //}
 
                 if (configuracion_transaccion_documento.concepto_adicional) {
+                    act_ubi = true;
                     ActivarTabUbicacion();
                     setTimeout(function () { $('#Documento_Cpto_Doc_Adicional').focus(); }, intervalo_cambio);
                     break;
                 }
                 if (configuracion_transaccion_documento.fechas_adicional) {
+                    act_ubi = true;
                     ActivarTabUbicacion();
                     setTimeout(function () { $('input[accesskey="txtDocumento_Fecha1"]').focus(); }, intervalo_cambio);
                     break;
@@ -8204,61 +8285,69 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                 break;
 
             case "Documento_FormasPagoDIAN":
-                act_ubi = true;
                 if (configuracion_transaccion_documento.encabezado_maneja_sucursal) {
+                    act_ubi = true;
                     ActivarTabUbicacion();
                     setTimeout(function () { $('#Documento_Sucursal').focus(); }, intervalo_cambio);
                     break;
                 }
 
                 if (configuracion_transaccion_documento.encabezado_maneja_ccosto) {
+                    act_ubi = true;
                     ActivarTabUbicacion();
                     setTimeout(function () { $('#Documento_Ccosto').focus(); }, intervalo_cambio);
                     break;
                 }
 
                 if (configuracion_transaccion_documento.encabezado_maneja_Subccosto) {
+                    act_ubi = true;
                     ActivarTabUbicacion();
                     setTimeout(function () { $('#Documento_SubCcosto').focus(); }, intervalo_cambio);
                     break;
                 }
 
                 if (configuracion_transaccion_documento.notas_dian) {
+                    act_ubi = true;
                     ActivarTabUbicacion();
                     setTimeout(function () { $('#Documento_NotasDIAN').focus(); }, intervalo_cambio);
                     break;
                 }
 
                 if (configuracion_transaccion_documento.encabezado_cartera_mancuotas) {
+                    act_ubi = true;
                     ActivarTabUbicacion();
                     setTimeout(function () { $('#Documento_Cuotas').focus(); }, intervalo_cambio);
                     break;
                 }
 
                 if (configuracion_transaccion_documento.encabezado_referencia1_maneja) {
+                    act_ubi = true;
                     ActivarTabUbicacion();
                     setTimeout(function () { $('#txtDocumento_Referencia1_Index').focus(); }, intervalo_cambio);
                     break;
                 }
 
                 if (configuracion_transaccion_documento.maneja_moneda) {
+                    act_ubi = true;
                     ActivarTabUbicacion();
                     setTimeout(function () { $('#Documento_Moneda').focus(); }, intervalo_cambio);
                     break;
                 }
 
-                if (configuracion_transaccion_documento.formas_pago) {
-                    ActivarTabUbicacion();
-                    setTimeout(function () { $('#Documento_FormasPagoDIAN').focus(); }, intervalo_cambio);
-                    break;
-                }
+                //if (configuracion_transaccion_documento.formas_pago) {
+                //    ActivarTabUbicacion();
+                //    setTimeout(function () { $('#Documento_FormasPagoDIAN').focus(); }, intervalo_cambio);
+                //    break;
+                //}
 
                 if (configuracion_transaccion_documento.concepto_adicional) {
+                    act_ubi = true;
                     ActivarTabUbicacion();
                     setTimeout(function () { $('#Documento_Cpto_Doc_Adicional').focus(); }, intervalo_cambio);
                     break;
                 }
                 if (configuracion_transaccion_documento.fechas_adicional) {
+                    act_ubi = true;
                     ActivarTabUbicacion();
                     setTimeout(function () { $('input[accesskey="txtDocumento_Fecha1"]').focus(); }, intervalo_cambio);
                     break;
@@ -8362,10 +8451,10 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                     break;
                 }
 
-                if (configuracion_transaccion_documento.formas_pago) {
-                    setTimeout(function () { $('#Documento_FormasPagoDIAN').focus(); }, intervalo_cambio);
-                    break;
-                }
+                //if (configuracion_transaccion_documento.formas_pago) {
+                //    setTimeout(function () { $('#Documento_FormasPagoDIAN').focus(); }, intervalo_cambio);
+                //    break;
+                //}
 
                 if (configuracion_transaccion_documento.concepto_adicional) {
                     setTimeout(function () { $('#Documento_Cpto_Doc_Adicional').focus(); }, intervalo_cambio);
@@ -8410,10 +8499,10 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                     break;
                 }
 
-                if (configuracion_transaccion_documento.formas_pago) {
-                    setTimeout(function () { $('#Documento_FormasPagoDIAN').focus(); }, intervalo_cambio);
-                    break;
-                }
+                //if (configuracion_transaccion_documento.formas_pago) {
+                //    setTimeout(function () { $('#Documento_FormasPagoDIAN').focus(); }, intervalo_cambio);
+                //    break;
+                //}
 
                 if (configuracion_transaccion_documento.concepto_adicional) {
                     setTimeout(function () { $('#Documento_Cpto_Doc_Adicional').focus(); }, intervalo_cambio);
@@ -8456,10 +8545,10 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                     break;
                 }
 
-                if (configuracion_transaccion_documento.formas_pago) {
-                    setTimeout(function () { $('#Documento_FormasPagoDIAN').focus(); }, intervalo_cambio);
-                    break;
-                }
+                //if (configuracion_transaccion_documento.formas_pago) {
+                //    setTimeout(function () { $('#Documento_FormasPagoDIAN').focus(); }, intervalo_cambio);
+                //    break;
+                //}
 
                 if (configuracion_transaccion_documento.concepto_adicional) {
                     setTimeout(function () { $('#Documento_Cpto_Doc_Adicional').focus(); }, intervalo_cambio);
@@ -8498,10 +8587,10 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                     break;
                 }
 
-                if (configuracion_transaccion_documento.formas_pago) {
-                    setTimeout(function () { $('#Documento_FormasPagoDIAN').focus(); }, intervalo_cambio);
-                    break;
-                }
+                //if (configuracion_transaccion_documento.formas_pago) {
+                //    setTimeout(function () { $('#Documento_FormasPagoDIAN').focus(); }, intervalo_cambio);
+                //    break;
+                //}
 
                 if (configuracion_transaccion_documento.concepto_adicional) {
                     setTimeout(function () { $('#Documento_Cpto_Doc_Adicional').focus(); }, intervalo_cambio);
@@ -8619,10 +8708,10 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                 break;
 
             case "Documento_Moneda":
-                if (configuracion_transaccion_documento.formas_pago) {
-                    setTimeout(function () { $('#Documento_FormasPagoDIAN').focus(); }, intervalo_cambio);
-                    break;
-                }
+                //if (configuracion_transaccion_documento.formas_pago) {
+                //    setTimeout(function () { $('#Documento_FormasPagoDIAN').focus(); }, intervalo_cambio);
+                //    break;
+                //}
 
                 if (configuracion_transaccion_documento.concepto_adicional) {
                     setTimeout(function () { $('#Documento_Cpto_Doc_Adicional').focus(); }, intervalo_cambio);
@@ -8635,13 +8724,13 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                 setTimeout(function () { $('#BtnGuardarDocumento').focus(); }, intervalo_cambio);
                 break;
 
-            case "Documento_FormasPagoDIAN":
-                if (configuracion_transaccion_documento.concepto_adicional) {
-                    setTimeout(function () { $('#Documento_Cpto_Doc_Adicional').focus(); }, intervalo_cambio);
-                    break;
-                }
-                setTimeout(function () { $('#BtnGuardarDocumento').focus(); }, intervalo_cambio);
-                break;
+                //case "Documento_FormasPagoDIAN":
+                //    if (configuracion_transaccion_documento.concepto_adicional) {
+                //        setTimeout(function () { $('#Documento_Cpto_Doc_Adicional').focus(); }, intervalo_cambio);
+                //        break;
+                //    }
+                //    setTimeout(function () { $('#BtnGuardarDocumento').focus(); }, intervalo_cambio);
+                //    break;
 
             case "Documento_Cpto_Doc_Adicional":
                 if (configuracion_transaccion_documento.fechas_adicional) {
@@ -8747,6 +8836,12 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
         Actualiza_TabIndex_Documento_Tercero(index);
         index += 1;
 
+        // Dependencia
+        if (configuracion_transaccion_documento.encabezado_maneja_dependencia) {
+            Actualiza_TabIndex_Documento_Dependencia(index);
+            index += 1;
+        }
+
         // Tercero Rcia
         if (configuracion_transaccion_documento.encabezado_maneja_terceroRfcia) {
             $("#Documento_Tercero_RefCia").dxLookup({ tabIndex: index });
@@ -8776,7 +8871,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
             index += 1;
             if (manejaCartera) {
                 // Pedido
-                if (configuracion_transaccion_documento.encabezado_maneja_pedido) {
+                if (configuracion_transaccion_documento.encabezado_maneja_pedido && txt_hgi_Documento != null && txt_hgi_Documento != "") {
                     Actualiza_TabIndex_Documento_Pedido(index);
                     index += 1;
                     ActivarF8Pedido();
@@ -8890,7 +8985,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                 $("#txtDocumento_Fecha_Vence").dxDateBox({ tabIndex: -1 });
 
                 // Pedido
-                if (configuracion_transaccion_documento.encabezado_maneja_pedido) {
+                if (configuracion_transaccion_documento.encabezado_maneja_pedido && txt_hgi_Documento != null && txt_hgi_Documento != "") {
                     Actualiza_TabIndex_Documento_Pedido(index);
                     index += 1;
                     ActivarF8Pedido();
@@ -9005,7 +9100,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
             $("#txtDocumento_Cartera").dxCheckBox({ tabIndex: -1 });
             if (manejaCartera) {
                 // Pedido
-                if (configuracion_transaccion_documento.encabezado_maneja_pedido) {
+                if (configuracion_transaccion_documento.encabezado_maneja_pedido && txt_hgi_Documento != null && txt_hgi_Documento != "") {
                     Actualiza_TabIndex_Documento_Pedido(index);
                     index += 1;
                     ActivarF8Pedido();
@@ -9119,7 +9214,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
             else {
                 $("#txtDocumento_Fecha_Vence").dxDateBox({ tabIndex: -1 });
                 // Pedido
-                if (configuracion_transaccion_documento.encabezado_maneja_pedido) {
+                if (configuracion_transaccion_documento.encabezado_maneja_pedido && txt_hgi_Documento != null && txt_hgi_Documento != "") {
                     Actualiza_TabIndex_Documento_Pedido(index);
                     index += 1;
                     ActivarF8Pedido();
@@ -9309,6 +9404,10 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
     }
 
+    $scope.TeclaEnterDocumentoDependenciaCtrl = function (data) {
+        TeclaEnterDocumento("txt_hgi_Documento_Dependencia");
+    }
+
     $scope.TeclaEnterDocumentoVendedorCtrl = function (data) {
         TeclaEnterDocumento("txt_filtro_Documento_Vendedor");
     }
@@ -9407,6 +9506,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                         //Se debe Validar si se va a colocar dentro del tecla enter del tercero
                         txt_hgi_Documento_Tercero = documento.StrTercero;
                         txt_hgi_Documento_Tercero_RefCia = documento.StrTerceroAux;
+                        txt_hgi_Documento_Dependencia = documento.IntVinculado;
                         txt_hgi_Documento_Vendedor = documento.StrDVendedor;
                         txt_hgi_Documento_Bodega = documento.IntBodega;
                         txt_hgi_Documento_Bodega_D = documento.IntBodegaDes;
@@ -12918,6 +13018,20 @@ function Actualiza_TabIndex_Documento_Tercero(index) {
 }
 function Set_Documento_Tercero(Tercero) {
     $('#Documento_Tercero').dxLookup({ value: Tercero });
+}
+
+// Lista Dependencias
+function Desbloquear_Documento_Dependencia() {
+    $('#Documento_Dependencia').dxLookup({ disabled: false, visible: true });
+}
+function Bloquear_Documento_Dependencia() {
+    $('#Documento_Dependencia').dxLookup({ disabled: true, visible: false });
+}
+function Actualiza_TabIndex_Documento_Dependencia(index) {
+    $("#Documento_Dependencia").dxLookup({ tabIndex: index });
+}
+function Set_Documento_Dependencia(Dependencia) {
+    $('#Documento_Dependencia').dxLookup({ value: Dependencia });
 }
 
 // Lista Vendedores

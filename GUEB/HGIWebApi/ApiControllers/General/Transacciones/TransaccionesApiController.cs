@@ -1383,8 +1383,11 @@ namespace HGIWebApi.ApiControllers
 					//Clase
 					encabezado_maneja_clase = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntManClase == 1) ? true : false,
 
-					//habilita el vendedor en el documento
-					encabezado_maneja_Vendedor = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntVendedor == 1) ? true : false,
+                    //Dependencia
+                    encabezado_maneja_dependencia = (auth.App_Edicion_Codigo <= 1) ? false : (transaccion.IntVinculado == 1) ? true : false,
+
+                    //habilita el vendedor en el documento
+                    encabezado_maneja_Vendedor = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntVendedor == 1) ? true : false,
 
 					//habilita el vendedor en el documento
 					encabezado_maneja_VendedorUsuario = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntVendedorUsuario == 1) ? true : false,
@@ -1483,17 +1486,17 @@ namespace HGIWebApi.ApiControllers
 					encabezado_pedido_transaccion = transaccion.IntTransaccionPedido,
 					encabezado_captura_cartera = (transaccion.IntCapCartera == 1) ? true : false,
 					encabezado_cartera_predeterminada = (transaccion.IntDefaultCartera == 1) ? true : false,
-					encabezado_cartera_mancuotas = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntManCuotas == 1) ? true : false,
+					encabezado_cartera_mancuotas = (auth.App_Edicion_Codigo <= 1) ? false : (transaccion.IntManCuotas == 1) ? true : false,
 					encabezado_cartera_intervalocuotas = transaccion.IntIntervaloCuotas,
 					encabezado_cartera_origeninteres = transaccion.IntCapPorIntereses,
 					encabezado_cartera_manintereses = transaccion.IntManInteres,
 					encabezado_totales_manuales = (transaccion.IntTotalesManual == 1) ? true : false,
 					encabezado_carga_documento_F8 = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntCargarF8 == 1) ? true : false,
-					det_mostrar_factor = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntManFactor == 1) ? true : false,
+					det_mostrar_factor = (auth.App_Edicion_Codigo <= 1) ? false : (transaccion.IntManFactor == 1) ? true : false,
 					det_str_factor = string.IsNullOrEmpty(transaccion.StrFactorTexto) ? "Factor" : transaccion.StrFactorTexto,
-					transaccion_maneja_IntCalculoFactor = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntCalculoFactor == 1) ? true : false,
-					transaccion_maneja_IntCantidadxFactor = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntCantidadxFactor == 1) ? true : false,
-					asigna_factor = (auth.App_Edicion_Codigo < 1) ? 0 : transaccion.IntAsignaFactor,
+					transaccion_maneja_IntCalculoFactor = (auth.App_Edicion_Codigo <= 1) ? false : (transaccion.IntCalculoFactor == 1) ? true : false,
+					transaccion_maneja_IntCantidadxFactor = (auth.App_Edicion_Codigo <= 1) ? false : (transaccion.IntCantidadxFactor == 1) ? true : false,
+					asigna_factor = (auth.App_Edicion_Codigo <= 1) ? 0 : transaccion.IntAsignaFactor,
 
 					//Parametros
 					encabezado_maneja_terceroRfcia = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntTerceroRfcia == 1) ? true : false,

@@ -811,7 +811,7 @@ namespace HGICtrlGeneral.Configuracion
                     //objeto.IntManClase = 0;
                     //objeto.IntVendedor = 0;
                     //objeto.IntVendedorUsuario = 0;
-                    objeto.IntVinculado = 0;
+                    //objeto.IntVinculado = 0;
                     objeto.IntImagenes = 0;
                     objeto.IntCasos = 0;
                     objeto.IntPagos = 0;

@@ -218,7 +218,7 @@ namespace HGICtrlAdministrativo
         /// </summary>
         /// <param name="loadOptions"></param>
         /// <returns>resultado</returns>
-        public LoadResult Obtener(DataSourceLoadOptions loadOptions)
+        public LoadResult Obtener(DataSourceLoadOptions loadOptions, string tercero = "*")
         {
             try
             {
@@ -226,7 +226,14 @@ namespace HGICtrlAdministrativo
                 context.Configuration.LazyLoadingEnabled = false;
                 try
                 {
-                    resultado = DataSourceLoader.Load(context.TblVinculados, loadOptions);
+                    if (tercero != "*")
+                    {
+                        resultado = DataSourceLoader.Load(context.TblVinculados.Where(x => x.StrTercero == tercero), loadOptions);
+                    }
+                    else
+                    {
+                        resultado = DataSourceLoader.Load(context.TblVinculados, loadOptions);
+                    }
                     return resultado;
                 }
                 catch (Exception e)

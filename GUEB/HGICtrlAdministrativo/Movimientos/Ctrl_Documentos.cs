@@ -117,7 +117,7 @@ namespace HGICtrlAdministrativo.Movimientos
                 if (string.IsNullOrWhiteSpace(objeto.IntBodega))
                     objeto.IntBodega = "0";
 
-                objeto.IntVinculado = "0";
+                objeto.IntVinculado = (!string.IsNullOrWhiteSpace(objeto.IntVinculado)) ? objeto.IntVinculado : "0";
                 objeto.StrTerceroAux = (!string.IsNullOrWhiteSpace(objeto.StrTerceroAux)) ? objeto.StrTerceroAux : "0";
                 objeto.StrProductoP = "0";
                 objeto.StrLoteP = "0";
@@ -254,7 +254,7 @@ namespace HGICtrlAdministrativo.Movimientos
                 if (string.IsNullOrWhiteSpace(objeto.IntBodega))
                     objeto.IntBodega = "0";
 
-                objeto.IntVinculado = "0";
+                objeto.IntVinculado = (!string.IsNullOrWhiteSpace(objeto.IntVinculado)) ? objeto.IntVinculado : "0";
                 objeto.StrTerceroAux = (!string.IsNullOrWhiteSpace(objeto.StrTerceroAux)) ? objeto.StrTerceroAux : "0";
                 objeto.StrProductoP = "0";
                 objeto.StrLoteP = "0";
@@ -796,6 +796,7 @@ namespace HGICtrlAdministrativo.Movimientos
                 if (Validaciones_documento(objeto, objeto.IntTransaccion, 1, 1) == true)
                 {
                     objeto_bd.StrTercero = objeto.StrTercero;
+                    objeto_bd.IntVinculado = objeto.IntVinculado;
                     objeto_bd.StrTerceroAux = objeto.StrTerceroAux != null ? objeto.StrTerceroAux : "";
                     objeto_bd.IntTranAux = objeto.IntTranAux;
                     objeto_bd.IntDocRef = objeto.IntDocRef;

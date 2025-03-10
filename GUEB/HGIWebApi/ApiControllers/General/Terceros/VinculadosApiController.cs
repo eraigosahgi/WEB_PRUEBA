@@ -280,7 +280,7 @@ namespace HGIWebApi.ApiControllers
 
         [JwtAuthentication]
         [HttpGet]
-        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = true)
+        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, int skip, int take, string tercero = "*" , bool valida_permiso = true)
         {
             try
             {
@@ -289,7 +289,7 @@ namespace HGIWebApi.ApiControllers
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
                 Ctrl_Vinculados _objeto = new Ctrl_Vinculados(auth);
-                var resultado = _objeto.Obtener(loadOptions);
+                var resultado = _objeto.Obtener(loadOptions, tercero);
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }
             catch (Exception ex)
@@ -301,7 +301,7 @@ namespace HGIWebApi.ApiControllers
 
         [JwtAuthentication]
         [HttpGet]
-        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, bool valida_permiso = true)
+        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, string tercero = "*" , bool valida_permiso = true)
         {
             try
             {
@@ -310,7 +310,7 @@ namespace HGIWebApi.ApiControllers
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
                 Ctrl_Vinculados _objeto = new Ctrl_Vinculados(auth);
-                var resultado = _objeto.Obtener(loadOptions);
+                var resultado = _objeto.Obtener(loadOptions, tercero);
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }
             catch (Exception ex)
