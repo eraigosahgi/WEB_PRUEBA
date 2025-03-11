@@ -285,6 +285,8 @@ namespace HGIWebApi.ApiControllers
 							transaccion.IntTransaccionGenDocumento,
 							transaccion.IntPorcentajeGen,
 							transaccion.IntTipoComprobante,
+							transaccion.IntManejaPuntos,
+							transaccion.DatVencePuntos,
 
 							//DIAN
 							transaccion.IntControlRangos,
@@ -1104,6 +1106,8 @@ namespace HGIWebApi.ApiControllers
 						transaccion.IntPorcentajeGen,
 						transaccion.IntTransaccionPedido,
 						transaccion.IntTipoComprobante,
+						transaccion.IntManejaPuntos,
+						transaccion.DatVencePuntos,
 
 						//DIAN
 						transaccion.IntControlRangos,
@@ -1830,6 +1834,8 @@ namespace HGIWebApi.ApiControllers
 							transaccion.IntPorcentajeGen,
 							transaccion.IntTransaccionPedido,
 							transaccion.IntTipoComprobante,
+							transaccion.IntManejaPuntos,
+							transaccion.DatVencePuntos,
 
 							//DIAN
 							transaccion.IntControlRangos,
@@ -2170,6 +2176,8 @@ namespace HGIWebApi.ApiControllers
 							transaccion.IntPorcentajeGen,
 							transaccion.IntTransaccionPedido,
 							transaccion.IntTipoComprobante,
+							transaccion.IntManejaPuntos,
+							transaccion.DatVencePuntos,
 
 							//DIAN
 							transaccion.IntControlRangos,
@@ -2505,6 +2513,8 @@ namespace HGIWebApi.ApiControllers
 							transaccion.IntPorcentajeGen,
 							transaccion.IntTransaccionPedido,
 							transaccion.IntTipoComprobante,
+							transaccion.IntManejaPuntos,
+							transaccion.DatVencePuntos,
 
 							//DIAN
 							transaccion.IntControlRangos,
