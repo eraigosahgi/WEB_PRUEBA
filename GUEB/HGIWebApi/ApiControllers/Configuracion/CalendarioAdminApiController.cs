@@ -404,6 +404,8 @@ namespace HGIWebApi.ApiControllers.Configuracion
                 switch (datos_estado.IntAplicativo)
                 {
                     case 23:
+                    case 27:
+                    case 28:
                         aplicativo_local = 1;
                         break;
                     case 24:

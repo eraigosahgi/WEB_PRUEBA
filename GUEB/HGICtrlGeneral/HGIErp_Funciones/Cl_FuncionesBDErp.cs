@@ -1,4 +1,5 @@
-﻿using HGICtrlGeneral.Configuracion;
+﻿using HGICtrlGeneral.Administracion;
+using HGICtrlGeneral.Configuracion;
 using HGICtrlUtilidades;
 using HGICtrlUtilidades.Funciones;
 using HGICtrlUtilidades.ManejoDatos;
@@ -1932,6 +1933,10 @@ namespace HGICtrlGeneral.HGIErp_Funciones
             try
             {
                 int EmpresaActual = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
+                short UsuarioAnyo = autenticacion.App_Parametros.UsuarioAnyo;
+                short UsuarioPeriodo = autenticacion.App_Parametros.UsuarioPeriodo;
+                int App_Codigo = autenticacion.App_Codigo;
+
                 short Estado = 1;
 
                 if (PEmpresa == 0)
@@ -1939,11 +1944,57 @@ namespace HGICtrlGeneral.HGIErp_Funciones
                     PEmpresa = EmpresaActual;
                 }
 
-                TblCalendarioEstado CalendarioEstado = context.TblCalendarioEstado.Where(t => t.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa && t.IntAno == autenticacion.App_Parametros.UsuarioAnyo && t.IntPeriodo == autenticacion.App_Parametros.UsuarioPeriodo && t.IntAplicativo == autenticacion.App_Codigo).FirstOrDefault();
+                TblCalendarioEstado CalendarioEstado = context.TblCalendarioEstado.Where(t => t.IntEmpresa == EmpresaActual && t.IntAno == UsuarioAnyo && t.IntPeriodo == UsuarioPeriodo && t.IntAplicativo == App_Codigo).FirstOrDefault();
 
                 if (CalendarioEstado != null)
                 {
                     Estado = (CalendarioEstado.IntCerrado.HasValue) ? CalendarioEstado.IntCerrado.Value : (short)0;
+                }
+                else
+                {
+                    TblCalendarioEstado datos_estado = new TblCalendarioEstado();
+                    datos_estado.IntEmpresa = EmpresaActual;
+                    datos_estado.IntAno = UsuarioAnyo;
+                    datos_estado.IntPeriodo = UsuarioPeriodo;
+                    datos_estado.IntAplicativo = Convert.ToInt16(App_Codigo);
+                    datos_estado.IntCerrado = 0;
+
+                    Ctrl_CalendarioEstado _parametros = new Ctrl_CalendarioEstado(autenticacion);
+
+                    _parametros.CerrarCalendario(datos_estado);
+
+                    short aplicativo_local = 1;
+
+                    switch (datos_estado.IntAplicativo)
+                    {
+                        case 23:
+                        case 27:
+                        case 28:
+                            aplicativo_local = 1;
+                            break;
+                        case 24:
+                            aplicativo_local = 2;
+                            break;
+                        case 25:
+                            aplicativo_local = 3;
+                            break;
+                        case 26:
+                            aplicativo_local = 4;
+                            break;
+                        default:
+                            break;
+                    }
+
+                    TblCalendarioEstado datos_local = new TblCalendarioEstado();
+                    datos_local.IntEmpresa = EmpresaActual;
+                    datos_local.IntAno = UsuarioAnyo;
+                    datos_local.IntPeriodo = UsuarioPeriodo;
+                    datos_local.IntAplicativo = aplicativo_local;
+                    datos_local.IntCerrado = 0;
+
+                    _parametros.CerrarCalendario(datos_local);
+
+                    return true;
                 }
 
                 return (Estado == 0) ? true : false;
