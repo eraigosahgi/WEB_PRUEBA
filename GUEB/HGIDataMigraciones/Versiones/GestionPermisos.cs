@@ -1894,6 +1894,7 @@ namespace HGIDataMigraciones
 				//script += GestionPermisoBD(23, "2310637", "Admon turno", "UAdmonTurno", "Ppal", 3, "Administracion de turno", "231063", 1, 0);
 				//script += GestionPermisoBD(23, "2310638", "Mvto Caja", "UMovCaja", "Ppal", 3, "Movimientos de caja", "231063", 1, 0);
 				//script += GestionPermisoBD(23, "2310639", "Rango Intereses", "URangoIntereses", "Ppal", 3, "Control Rango Intereses", "231063", 1, 0);
+				script += GestionPermisoBD(23, "2310640", "Parametrización Puntos", "UPuntos", "Ppal", 3, "Parametrización de Puntos", "231063", 1, 0, "icon-flickr3", "ParametrizacionPuntos");
 				//script += GestionPermisoBD(23, "231064", "Intercambio de Datos", "UGIntercambioDatos", "Ppal", 3, "Intercambio De Datos", "23106", 0, 0);
 				//script += GestionPermisoBD(23, "2310641", "Documentos Edi", "UIEdi", "Ppal", 3, "Documentos Edi", "231064", 1, 0);
 				//script += GestionPermisoBD(23, "2310642", "Documentos Wap", "UIWap", "Ppal", 3, "Documentos Wap", "231064", 1, 0);
@@ -2573,7 +2574,7 @@ namespace HGIDataMigraciones
 				script += GestionPermisoBD(26, "264031", "Generales", "Generales", "Ppal", 1, "Generales", "26403", 0, 0, "icon-primitive-dot");
 				script += GestionPermisoBD(26, "2640311", "Inventario", "PInventario", "Ppal", 1, "Generación de Inventario", "264031", 1, 0, "icon-clipboard5", "Procesos/Inventario");
 				script += GestionPermisoBD(26, "2640312", "Cartera", "PCartera", "Ppal", 1, "Generación de Cartera", "264031", 1, 0, "fas fa-file-invoice-dollar", "Cartera");
-				//script += GestionPermisoBD(26, "2640314", "Puntos", "PPuntos", "Ppal", 3, "Puntos", "264031", 1, 0);
+				script += GestionPermisoBD(26, "2640314", "Puntos", "PPuntos", "Ppal", 3, "Puntos", "264031", 1, 0);
 
 				//Opciones.idOpcion = "1033"
 				//Opciones.nOpcion = "Pedidos"
@@ -2625,7 +2626,9 @@ namespace HGIDataMigraciones
 				script += GestionPermisoBD(26, "264061411", "Quita Espacios", "UQuitaEspacios", "Ppal", 1, "Quita Espacios", "2640614", 1, 0, "icon-primitive-dot");
 				script += GestionPermisoBD(26, "264061412", "Crea Lotes", "UCreaLotes", "Ppal", 1, "Crea Lotes", "2640614", 1, 0, "icon-primitive-dot");
 				//script += GestionPermisoBD(26, "2640615", "Asignar Precios", "UAsingnarPreciosVenta", "Ppal", 2, "Asignar Precios de Venta", "264061", 1, 0);
-				//script += GestionPermisoBD(26, "2640616", "Puntos", "UPuntos", "Ppal", 3, "parametrizacion de Puntos", "264061", 1, 0);
+				script += GestionPermisoBD(26, "2640616", "Parametrización Puntos", "UPuntos", "Ppal", 3, "Parametrización de Puntos", "264061", 1, 0, "icon-flickr3", "ParametrizacionPuntos");
+
+
 				//script += GestionPermisoBD(26, "2640617", "Ofertas", "UOfertas", "Ppal", 3, "parametrizacion de Ofertas", "264061", 1, 0);
 
 				//Otras Aplicaciones
