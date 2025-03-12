@@ -2574,7 +2574,7 @@ namespace HGIDataMigraciones
 				script += GestionPermisoBD(26, "264031", "Generales", "Generales", "Ppal", 1, "Generales", "26403", 0, 0, "icon-primitive-dot");
 				script += GestionPermisoBD(26, "2640311", "Inventario", "PInventario", "Ppal", 1, "Generación de Inventario", "264031", 1, 0, "icon-clipboard5", "Procesos/Inventario");
 				script += GestionPermisoBD(26, "2640312", "Cartera", "PCartera", "Ppal", 1, "Generación de Cartera", "264031", 1, 0, "fas fa-file-invoice-dollar", "Cartera");
-				script += GestionPermisoBD(26, "2640314", "Puntos", "PPuntos", "Ppal", 3, "Puntos", "264031", 1, 0);
+				//script += GestionPermisoBD(26, "2640314", "Puntos", "PPuntos", "Ppal", 3, "Puntos", "264031", 1, 0);
 
 				//Opciones.idOpcion = "1033"
 				//Opciones.nOpcion = "Pedidos"
