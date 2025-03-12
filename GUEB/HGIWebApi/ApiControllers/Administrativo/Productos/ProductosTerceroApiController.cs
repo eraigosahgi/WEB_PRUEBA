@@ -43,29 +43,10 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
             }
         }
 
-  //      private void ActualizarPermisoMaestro(int maestro)
-		//{
-		//	/*
-		//	 1 = PRODUCTOS
-		//	 2 = TERCEROS
-		//	*/
-
-		//	switch (maestro)
-		//	{
-		//		case 1:
-  //                  //Metodo para actualizar el permiso según la aplicación
-  //                  ActualizarPermisoAplicacion();
-  //                  break;
-		//		case 2:
-		//			CodigoOpcion = CodigosPermisos.Terceros;
-		//			break;
-		//	}
-		//}
-
 		#region Insertar
 		[JwtAuthentication]
 		[HttpPost]
-		public HttpResponseMessage Insertar(FormDataCollection form, string param_filtro)
+		public HttpResponseMessage Insertar(FormDataCollection form, string param_filtro, bool productos = true)
 		{
 			try
 			{
@@ -79,16 +60,16 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 
                 var newRegistro = new TblProductosTercero();
 
-                newRegistro.StrProducto = param_filtro;
+                if (productos)
+                {
+                    newRegistro.StrProducto = param_filtro;
+                }
+                else
+                {
+                    newRegistro.StrTercero = param_filtro;
+                }
 
                 JsonConvert.PopulateObject(values, newRegistro);
-
-                //Le damos un valor por defecto a los campos que no se guardan en la grid
-                newRegistro.StrLinea = "*";
-                newRegistro.StrGrupo = "*";
-                newRegistro.StrVinculado = "0";
-                newRegistro.IntLista = 0;
-                newRegistro.IntDescuento = 0;
 
                 //Guardamos registro
                 _ctrl.Insertar(newRegistro);

@@ -37,6 +37,14 @@ namespace HGICtrlAdministrativo.Productos
                 if (objeto == null)
                     throw new ApplicationException("No se encontraron datos.");
 
+                objeto.StrMoneda = string.IsNullOrEmpty(objeto.StrMoneda) ? "0" : objeto.StrMoneda;
+                objeto.StrRefTercero = string.IsNullOrEmpty(objeto.StrRefTercero) ? "0" : objeto.StrRefTercero;
+                objeto.StrLinea = string.IsNullOrEmpty(objeto.StrLinea) ? "*" : objeto.StrLinea; 
+                objeto.StrGrupo = string.IsNullOrEmpty(objeto.StrGrupo) ? "*" : objeto.StrGrupo;
+                objeto.StrVinculado = string.IsNullOrEmpty(objeto.StrVinculado) ? "0" : objeto.StrVinculado;
+                objeto.IntLista = objeto.IntLista == null ? 0 : objeto.IntLista;
+                objeto.IntDescuento = objeto.IntDescuento == null ? 0 : objeto.IntDescuento;
+
                 objeto_retorno = this.Add(objeto);
             }
             catch (Exception e)

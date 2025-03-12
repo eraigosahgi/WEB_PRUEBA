@@ -21,7 +21,7 @@ var TotalRegistros = 20;
 var CantRegCargados = 0;
 
 var
-Datos_Tercero_Codigo= "",
+Datos_Tercero_Codigo = "",
 Datos_Tercero_Nombre,
 Datos_Tercero_PApellido = "",
 Datos_Tercero_SApellido = "",
@@ -448,7 +448,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                 $("#txtTercero_Sector").dxLookup({ tabIndex: codpermiso_Terceros + 19 });
                 $("#txtTercero_Sucursal").dxLookup({ tabIndex: codpermiso_Terceros + 20 });
                 $("#txtTercero_Barrio").dxLookup({ tabIndex: codpermiso_Terceros + 21 });
-                $("#txtTercero_Vendedor").dxLookup({ tabIndex: codpermiso_Terceros + 22 });               
+                $("#txtTercero_Vendedor").dxLookup({ tabIndex: codpermiso_Terceros + 22 });
                 $("#txtTercero_LineaNegocio").dxTextBox({ tabIndex: codpermiso_Terceros + 23 });
                 $("#txtTercero_Descuento").dxNumberBox({ tabIndex: codpermiso_Terceros + 24 });
                 $("#txtTercero_DocumentoAuxiliar").dxNumberBox({ tabIndex: codpermiso_Terceros + 25 });
@@ -2067,7 +2067,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
         type: "default",
         validationGroup: GrupoValidarTerceroGestion,
         onClick: function (e) {
-            
+
             if (Datos_Tercero_Codigo == "" || Datos_Tercero_Codigo == undefined || Datos_Tercero_Codigo.length > 50) {
                 // Validar campo vacío
                 $('#txtTercero_Id').dxTextBox({}).dxValidator({
@@ -2252,7 +2252,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                 StrParametro2: Datos_Tercero_StrParametro2,
                 StrParametro3: Datos_Tercero_StrParametro3,
                 StrParametro4: Datos_Tercero_StrParametro4,
-                StrParametro5:Datos_Tercero_StrParametro5,
+                StrParametro5: Datos_Tercero_StrParametro5,
                 StrOtrosDatos: Datos_Tercero_Observaciones,
                 //IdSeguridad: Datos_Tercero_IdSeguridad
 
@@ -2575,6 +2575,9 @@ app.controller('GestionTercerosController', function GestionTercerosController($
         $("#tabs_tercero_Parametros").show();
         $("#tabs_tercero_Parametros").removeClass("active");
 
+        $("#tabs_tercero_Precios").hide();
+        $("#tabs_tercero_Precios").removeClass("active");
+
         $("#tabs_tercero_Mvto").hide();
         $("#tabs_tercero_content_Mvto").removeClass("active");
 
@@ -2587,12 +2590,26 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 
     }
 
+    $rootScope.dependencias = function () {
+        return new DevExpress.data.AspNet.createStore({
+            key: 'IntIdVinculado',
+            loadUrl: sessionStorage.getItem("RutaServicios") + 'api/Vinculados/ConsultarNew?tercero=' + Datos_Tercero_Codigo + '&valida_permiso=false',
+            onBeforeSend(method, ajaxOptions) {
+                ajaxOptions.headers = {
+                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                };
+            }
+        });
+    };
+
     $rootScope.editarTercero = function (data, solo_ver) {
+
+        Datos_Tercero_Codigo = data.StrIdTercero;
+
         //Se agrega este proceso para validar si el usuario le dio ver o editar
         if (solo_ver == undefined) {
             solo_ver = false;
         }
-
 
         //Consultar Contactos
         function ConsultarContactos(parametro_filtro, limpia, solo_ver) {
@@ -2916,6 +2933,333 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 
         }
 
+        //Consultar Precios
+        function consultarPrecios(parametro_filtro, solo_ver) {
+
+            //Grid precios
+            $("#gridTercerosPrecios").dxDataGrid({
+                dataSource: DevExpress.data.AspNet.createStore({
+                    key: 'IdSeguridad',
+                    loadUrl: sessionStorage.getItem("RutaServicios") + 'api/ProductosTercero/ConsultarNew',
+                    insertUrl: sessionStorage.getItem("RutaServicios") + 'api/ProductosTercero/Insertar?param_filtro=' + parametro_filtro + '&productos=false',
+                    updateUrl: sessionStorage.getItem("RutaServicios") + 'api/ProductosTercero/ActualizarNew',
+                    deleteUrl: sessionStorage.getItem("RutaServicios") + 'api/ProductosTercero/Eliminar',
+                    onBeforeSend: function (method, ajaxOptions) {
+
+                        ajaxOptions.data.filter = "['StrTercero','" + parametro_filtro + "']"
+
+                        ajaxOptions.headers = {
+                            'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                        };
+                    }
+                }),
+                sorting: {
+                    mode: 'multiple',
+                },
+                keyboardNavigation: {
+                    enterKeyAction: 'startEdit',
+                    enterKeyDirection: 'row',
+                    editOnKeyPress: true,
+                },
+                editing: {
+                    mode: "row",
+                    startEditAction: 'dblClick',
+                    allowUpdating: !solo_ver,
+                    allowAdding: !solo_ver,
+                    allowDeleting: !solo_ver,
+                    useIcons: true,
+                    newRowPosition: 'last',
+                    "texts": {
+                        addRow: "Agregar una fila",
+                        cancelAllChanges: "Descartar cambios",
+                        cancelRowChanges: "Cancelar",
+                        confirmDeleteMessage: "¿Está seguro que quiere eliminar este registro?",
+                        deleteRow: "Eliminar",
+                        editRow: "Editar",
+                        saveAllChanges: "Salvar cambios",
+                        saveRowChanges: "Salvar",
+                        undeleteRow: "Recuperar",
+                        validationCancelChanges: "Cancelar cambios"
+                    },
+                },
+                allowColumnResizing: true,
+                rowAlternationEnabled: true,
+                showRowLines: true,
+                showColumnLines: true,
+                showBorders: true,
+                focusedRowEnabled: true,
+                key: ["IdSeguridad"],
+                filterRow: {
+                    visible: true,
+                    //applyFilter: "auto"
+                },
+                headerFilter: {
+                    visible: true
+                },
+
+                // Insertar
+                onRowInserted: function (e) {
+                    $("#gridTercerosPrecios").dxDataGrid({ focusedRowKey: "" });
+                    DevExpress.ui.notify("Registro guardado", 'success', 3000);
+                },
+
+                //Actualizar
+                onRowUpdated: function (e) {
+                    DevExpress.ui.notify("Registro actualizado", 'success', 3000);
+                },
+
+                //Eliminar
+                onRowRemoved: function (e) {
+                    DevExpress.ui.notify("Registro eliminado con éxito", 'success', 3000);
+                    var rows = $('#gridTercerosPrecios').dxDataGrid('instance').getVisibleRows();
+                    if (rows.length == 0) {
+                        $('#gridTercerosPrecios').dxDataGrid('instance').addRow();
+                    }
+                },
+
+                onInitNewRow: function (e) {
+                    e.data = {
+                        IntPrecio: 0,
+                        IntDescuento: 0.0
+                    }
+                },
+                onToolbarPreparing: function (e) {
+                    var dataGrid = e.component;
+
+                    e.toolbarOptions.items.unshift({
+                        location: "after",
+                        widget: "dxButton",
+                        options: {
+                            icon: "refresh", elementAttr: { title: "Actualizar" },
+                            onClick: function () {
+                                $("#gridTercerosPrecios").dxDataGrid("instance").refresh();
+                            }
+                        }
+                    })
+                },
+                columns: [
+                    {
+                        caption: 'StrTercero',
+                        dataField: 'StrTercero',
+                        visible: false
+                    },
+                    {
+                        caption: 'Linea',
+                        dataField: 'StrLinea',
+                        lookup: {
+                            dataSource: DevExpress.data.AspNet.createStore({
+                                key: 'StrIdLinea',
+                                loadUrl: sessionStorage.getItem("RutaServicios") + 'api/Lineas/ConsultarNew?valida_permiso=false',
+
+                                onBeforeSend(method, ajaxOptions) {
+
+                                    ajaxOptions.headers = {
+                                        'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                    };
+                                },
+                            }),
+                            valueExpr: 'StrIdLinea',
+                            displayExpr: function (item) {
+                                return item.StrIdLinea + ' - ' + item.StrDescripcion;
+                            },
+                            searchExpr: ['StrIdLinea', 'StrDescripcion']
+                        },
+                        validationRules: [
+                            {
+                                type: 'required',
+                                message: 'Este campo es requerido.',
+                            },
+                        ],
+                    },
+                    {
+                        caption: 'Grupo',
+                        dataField: 'StrGrupo',
+                        lookup: {
+                            dataSource: DevExpress.data.AspNet.createStore({
+                                key: 'StrIdGrupo',
+                                loadUrl: sessionStorage.getItem("RutaServicios") + 'api/Grupos/Obtener?valida_permiso=false',
+
+                                onBeforeSend(method, ajaxOptions) {
+
+                                    ajaxOptions.headers = {
+                                        'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                    };
+                                },
+                            }),
+                            valueExpr: 'StrIdGrupo',
+                            displayExpr: function (item) {
+                                return item.StrIdGrupo + ' - ' + item.StrDescripcion;
+                            },
+                            searchExpr: ['StrIdGrupo', 'StrDescripcion']
+                        },
+                        validationRules: [
+                            {
+                                type: 'required',
+                                message: 'Este campo es requerido.',
+                            },
+                        ],
+                    },
+                    {
+                        caption: 'Producto',
+                        dataField: 'StrProducto',
+                        lookup: {
+                            dataSource: DevExpress.data.AspNet.createStore({
+                                key: 'StrIdProducto',
+                                loadUrl: sessionStorage.getItem("RutaServicios") + 'api/Productos/Obtener?valida_permiso=false',
+
+                                onBeforeSend(method, ajaxOptions) {
+
+                                    ajaxOptions.headers = {
+                                        'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                    };
+                                },
+                            }),
+                            dropDownOptions: {
+                                hideOnOutsideClick: true,
+                                showTitle: true,
+                                width: 500
+                            },
+                            valueExpr: 'StrIdProducto',
+                            displayExpr: function (item) {
+                                return item.StrIdProducto + ' - ' + item.StrDescripcion;
+                            },
+                            searchExpr: ['StrIdProducto', 'StrDescripcion']
+                        },
+                        validationRules: [
+                            {
+                                type: 'required',
+                                message: 'Este campo es requerido.',
+                            },
+                        ],
+                    },
+                    {
+                        caption: 'Precio',
+                        dataField: 'IntPrecio',
+                        dataType: "number",
+                        format: {
+                            type: "fixedPoint",
+                            precision: ptro_gen_precio_decimales,
+                        },
+                        editorOptions: {
+                            format: {
+                                type: "fixedPoint",
+                                precision: ptro_gen_precio_decimales,
+                            }
+                        }
+                    },
+                    {
+                        caption: 'Lista',
+                        dataField: 'IntLista',
+                    },
+                    {
+                        caption: 'Porcentaje',
+                        dataField: 'IntDescuento',
+                        dataType: "number",
+                        format: {
+                            type: "percent",
+                            precision: ptro_gen_porcentaje_decimales,
+                        },
+                        editorOptions: {
+                            format: {
+                                type: "percent",
+                                precision: ptro_gen_porcentaje_decimales,
+                            }
+                        }
+                    },
+                    {
+                        caption: 'Dependencia',
+                        dataField: 'StrVinculado',
+                        editCellTemplate: dropDownBoxEditorTemplate,
+                        lookup: {
+                            dataSource: $rootScope.dependencias(),
+                            valueExpr: "IntIdVinculado",
+                            displayExpr: function (item) {
+                                return item.IntIdVinculado + ' - ' + item.StrNombre;
+                            },
+                        },
+                        validationRules: [
+                            {
+                                type: 'required',
+                                message: 'Este campo es requerido.',
+                            },
+                        ],
+                    }
+                ]
+            });
+
+        }
+
+
+        function dropDownBoxEditorTemplate(cellElement, cellInfo) {
+            const selectedRowKeys = cellInfo.value !== null && cellInfo.value !== undefined ? [cellInfo.value] : []
+            return $('<div>').dxDropDownBox({
+                dropDownOptions: { width: 500, hideOnOutsideClick: true },
+                value: cellInfo.value,
+                valueExpr: 'IntIdVinculado',
+                displayExpr: function (item) {
+                    return item.IntIdVinculado + ' - ' + item.StrNombre;
+                }, placeholder: "",
+                showClearButton: false,
+                dataSource: $rootScope.dependencias(),
+                contentTemplate(e) {
+                    var value = e.component.option("value");
+                    $dataGrid = $("<div>").dxDataGrid({
+                        dataSource: e.component.option("dataSource"),
+                        allowColumnResizing: true,
+                        columns:
+                        [{
+                            caption: "Codigo",
+                            dataField: "IntIdVinculado",
+
+                        },
+                        {
+                            caption: "Descripción",
+                            dataField: "StrNombre",
+
+                        },
+                        {
+                            caption: "Dirección",
+                            dataField: "StrDireccion",
+
+                        },
+                        {
+                            caption: "Ciudad",
+                            dataField: "StrZona",
+
+                        },
+                        {
+                            caption: "Bodega",
+                            dataField: "StrBodega",
+
+                        }],
+                        hoverStateEnabled: true,
+                        paging: { enabled: true, pageSize: 10 },
+                        filterRow: { visible: true },
+                        scrolling: { mode: 'virtual' },
+                        selection: { mode: 'single' },
+                        selectedRowKeys: value,
+                        height: '100%',
+                        showBorders: true,
+                        onSelectionChanged(selectedItems) {
+
+                            e.component.option('value', selectedItems.selectedRowKeys[0]);
+                            cellInfo.setValue(selectedItems.selectedRowKeys[0]);
+
+                        },
+                    });
+
+                    dataGrid = $dataGrid.dxDataGrid('instance');
+
+                    e.component.on('valueChanged', (args) => {
+                        dataGrid.selectRows(args.value, false);
+                        e.component.close();
+                    });
+
+                    return $dataGrid;
+                },
+            });
+        }
+
         //Consutlar Cargos de contactos
         function ConsultarContactosCargo(parametro_filtro, parametro_filtro2, solo_ver) {
 
@@ -3224,7 +3568,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
         //Consultar Vinculados
         function consultarVinculados(parametro_filtro, solo_ver) {
 
-            //Grid usuarios caja
+            //Grid vinculados
             $("#gridTercerosVinculados").dxDataGrid({
                 dataSource: DevExpress.data.AspNet.createStore({
                     key: 'IdSeguridad',
@@ -3256,9 +3600,9 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                 editing: {
                     mode: "row",
                     startEditAction: 'dblClick',
-                    allowUpdating: false,
-                    allowAdding: false,
-                    allowDeleting: false,
+                    allowUpdating: !solo_ver,
+                    allowAdding: !solo_ver,
+                    allowDeleting: !solo_ver,
                     useIcons: true,
                     newRowPosition: 'last',
                     "texts": {
@@ -3274,6 +3618,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                         validationCancelChanges: "Cancelar cambios"
                     },
                 },
+                allowColumnResizing: true,
                 rowAlternationEnabled: true,
                 showRowLines: true,
                 showColumnLines: true,
@@ -3328,10 +3673,10 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                             IntIdVinculado: 0,
                             StrNombre: "Dependencia",
                             StrBodega: "0",
-                            StrZona: "0",
-                            StrSector: txt_hgi_Sector,
-                            StrBarrio: txt_hgi_Barrio,
-                            StrVendedor: txt_hgi_Vendedor,
+                            StrZona: Datos_Tercero_Ciudad,
+                            StrSector: Datos_Tercero_Sector,
+                            StrBarrio: Datos_Tercero_Barrio,
+                            StrVendedor: Datos_Tercero_Vendedor,
                             IntTipoTercero: Datos_Tercero_TipoTercero,
                             IntEstado: true
                         }
@@ -3339,6 +3684,15 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                         setTimeout(function () {
                             $('#gridTercerosVinculados').dxDataGrid('instance').saveEditData()
                         }, 200);
+                    } else {
+                        e.data = {
+                            StrBodega: "0",
+                            StrZona: Datos_Tercero_Ciudad,
+                            StrSector: Datos_Tercero_Sector,
+                            StrBarrio: Datos_Tercero_Barrio,
+                            StrVendedor: Datos_Tercero_Vendedor,
+                            IntEstado: true
+                        }
                     }
                 },
 
@@ -3365,7 +3719,6 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                     {
                         caption: 'Codigo',
                         dataField: 'IntIdVinculado',
-                        width: 80,
                         validationRules: [
                             {
                                 type: 'required',
@@ -3382,7 +3735,6 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                     {
                         caption: 'Descripcion',
                         dataField: 'StrNombre',
-                        width: 100,
                         validationRules: [
                             {
                                 type: "stringLength",
@@ -3395,7 +3747,6 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                     {
                         caption: 'Direccion',
                         dataField: 'StrDireccion',
-                        width: 100,
                         validationRules: [
                             {
                                 type: "stringLength",
@@ -3408,20 +3759,18 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                     {
                         caption: 'Correo',
                         dataField: 'StrMail',
-                        width: 80,
                         validationRules: [
-                            {
-                                type: "stringLength",
-                                max: 50,
-                                min: 0,
-                                message: "El correo no puede tener mas de 50 caracteres."
-                            }
+                             {
+                                 type: "stringLength",
+                                 max: 50,
+                                 min: 0,
+                                 message: "El correo no puede tener mas de 50 caracteres."
+                             }
                         ],
                     },
                     {
                         caption: 'Contacto',
                         dataField: 'StrContacto',
-                        width: 100,
                         validationRules: [
                             {
                                 type: "stringLength",
@@ -3434,7 +3783,6 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                     {
                         caption: 'Telefono',
                         dataField: 'StrTelefono',
-                        width: 100,
                         validationRules: [
                             {
                                 type: "stringLength",
@@ -3447,7 +3795,6 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                     {
                         caption: 'Bodega',
                         dataField: 'StrBodega',
-                        width: 80,
                         lookup: {
                             dataSource: DevExpress.data.AspNet.createStore({
                                 key: 'IntIdBodega',
@@ -3480,11 +3827,10 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                     {
                         caption: 'Ciudad',
                         dataField: 'StrZona',
-                        width: 80,
                         lookup: {
                             dataSource: DevExpress.data.AspNet.createStore({
-                                key: 'StrIdZona',
-                                loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Zonas/ConsultarNew',
+                                key: 'StrIdCiudad',
+                                loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Ciudades/ConsultarNew?valida_permiso=false',
 
                                 onBeforeSend(method, ajaxOptions) {
 
@@ -3493,11 +3839,15 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                                     };
                                 },
                             }),
-                            valueExpr: 'StrIdZona',
+                            valueExpr: 'StrIdCiudad',
                             displayExpr: 'StrDescripcion',
-                            searchExpr: ['StrIdZona', 'StrDescripcion']
+                            searchExpr: ['StrIdCiudad', 'StrDescripcion']
                         },
                         validationRules: [
+                            {
+                                type: 'required',
+                                message: 'Este campo es requerido.',
+                            },
                             {
                                 type: "stringLength",
                                 max: 50,
@@ -3509,7 +3859,6 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                     {
                         caption: 'Sector',
                         dataField: 'StrSector',
-                        width: 80,
                         lookup: {
                             dataSource: DevExpress.data.AspNet.createStore({
                                 key: 'StrIdSector',
@@ -3528,6 +3877,10 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                         },
                         validationRules: [
                             {
+                                type: 'required',
+                                message: 'Este campo es requerido.',
+                            },
+                            {
                                 type: "stringLength",
                                 max: 50,
                                 min: 0,
@@ -3538,7 +3891,6 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                     {
                         caption: 'Barrio',
                         dataField: 'StrBarrio',
-                        width: 80,
                         lookup: {
                             dataSource: DevExpress.data.AspNet.createStore({
                                 key: 'StrIdBarrio',
@@ -3557,6 +3909,10 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                         },
                         validationRules: [
                             {
+                                type: 'required',
+                                message: 'Este campo es requerido.',
+                            },
+                            {
                                 type: "stringLength",
                                 max: 50,
                                 min: 0,
@@ -3567,7 +3923,6 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                     {
                         caption: 'Vendedor',
                         dataField: 'StrVendedor',
-                        width: 100,
                         lookup: {
                             dataSource: DevExpress.data.AspNet.createStore({
                                 key: 'StrIdVendedor',
@@ -3586,6 +3941,10 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                         },
                         validationRules: [
                             {
+                                type: 'required',
+                                message: 'Este campo es requerido.',
+                            },
+                            {
                                 type: "stringLength",
                                 max: 50,
                                 min: 0,
@@ -3596,7 +3955,6 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                     {
                         caption: 'Ean',
                         dataField: 'StrEan',
-                        width: 60,
                         validationRules: [
                             {
                                 type: "stringLength",
@@ -3609,7 +3967,6 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                     {
                         caption: 'Cupo',
                         dataField: 'IntCupo',
-                        width: 80,
                         format: {
                             type: "fixedPoint",
                             precision: ptro_gen_porcentaje_decimales,
@@ -3621,11 +3978,15 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                             }
                         }
                     },
-
+                    {
+                        caption: 'Estado',
+                        dataField: 'IntEstado',
+                        dataType: 'boolean',
+                        value: 0,
+                    },
                     {
                         caption: 'Tipo Tercero',
                         dataField: 'IntTipoTercero',
-                        width: 100,
                         lookup: {
                             dataSource: DevExpress.data.AspNet.createStore({
                                 key: 'IntIdTipoTercero',
@@ -3644,6 +4005,10 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                         },
                         validationRules: [
                             {
+                                type: 'required',
+                                message: 'Este campo es requerido.',
+                            },
+                            {
                                 type: "stringLength",
                                 max: 50,
                                 min: 0,
@@ -3651,20 +4016,12 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                             }
                         ],
                     },
-                    {
-                        caption: 'Estado',
-                        dataField: 'IntEstado',
-                        dataType: 'boolean',
-                        value: 0,
-                        width: 80,
-                    }
+
                 ]
             });
         }
 
-
         CodigoTerceroGlobal = data.IdSeguridad;
-
 
         Proceso = "Editar";
 
@@ -3673,11 +4030,16 @@ app.controller('GestionTercerosController', function GestionTercerosController($
         LimpiarProductos(data.StrIdTercero);
         LimpiarPagos(data.StrIdTercero);
 
+        $rootScope.dependencias();
+
         //Consultar Contactos
         ConsultarContactos(data.StrIdTercero, false, solo_ver);
 
+        //Consultar vinculados
+        consultarPrecios(data.StrIdTercero, solo_ver);
+
         //Consultar cargos de contactos
-        ConsultarContactosCargo("","", solo_ver);
+        ConsultarContactosCargo("", "", solo_ver);
 
         //Consultar referencias de contactos
         ConsultarContactosReferencia("", "", solo_ver);
@@ -3697,6 +4059,9 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 
         $("#tabs_tercero_Parametros").show();
         $("#tabs_tercero_Parametros").removeClass("active");
+
+        $("#tabs_tercero_Precios").show();
+        $("#tabs_tercero_Precios").removeClass("active");
 
         $("#tabs_tercero_Mvto").show();
         $("#tabs_tercero_Mvto").removeClass("active");

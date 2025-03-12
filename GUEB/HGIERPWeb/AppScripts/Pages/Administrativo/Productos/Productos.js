@@ -2424,6 +2424,7 @@ app.controller('GestionProductosController', function GestionProductosController
                         validationCancelChanges: "Cancelar cambios"
                     },
                 },
+                allowColumnResizing: true,
                 rowAlternationEnabled: true,
                 showRowLines: true,
                 showColumnLines: true,
@@ -2506,12 +2507,12 @@ app.controller('GestionProductosController', function GestionProductosController
                         dataField: 'IntPrecio',
                         format: {
                             type: "fixedPoint",
-                            precision: ptro_gen_porcentaje_decimales,
+                            precision: ptro_gen_precio_decimales,
                         },
                         editorOptions: {
                             format: {
                                 type: "fixedPoint",
-                                precision: ptro_gen_porcentaje_decimales,
+                                precision: ptro_gen_precio_decimales,
                             }
                         },
                         validationRules: [{
