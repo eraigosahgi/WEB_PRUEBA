@@ -1,1535 +1,1535 @@
 ﻿<!DOCTYPE html>
 <style>
+	.dx-ver-gestion {
+		color: black !important;
+	}
 
-    .dx-ver-gestion {
-        color: black !important;
-    }
+	.dx-editor-outlined {
+		opacity: unset !important;
+	}
 
-    .dx-editor-outlined {
-        opacity: unset !important;
-    }
+	.editor_personalizado {
+		height: 28px !important;
+		margin-bottom: 12px !important;
+		opacity: unset !important;
+		user-select: text !important;
+	}
 
-    .editor_personalizado {
-        height: 28px !important;
-        margin-bottom: 12px !important;
-        opacity: unset !important;
-        user-select: text !important;
-    }
+	.dx-lookup-empty .dx-lookup-field {
+		color: black !important;
+	}
 
-    .dx-lookup-empty .dx-lookup-field {
-        color: black !important;
-    }
+	.dx-datagrid .dx-datagrid-content .dx-datagrid-table .dx-row .dx-command-edit-with-icons .dx-link {
+		font-size: 16.8px !important;
+		margin: 0 3px !important;
+		text-decoration: none !important;
+	}
 
-    .dx-datagrid .dx-datagrid-content .dx-datagrid-table .dx-row .dx-command-edit-with-icons .dx-link {
-        font-size: 16.8px !important;
-        margin: 0 3px !important;
-        text-decoration: none !important;
-    }
+	.dx-icon-trash {
+		color: red !important;
+		text-decoration: none !important;
+	}
 
-    .dx-icon-trash {
-        color: red !important;
-        text-decoration: none !important;
-    }
+	.dx-icon-edit {
+		text-decoration: none !important;
+	}
 
-    .dx-icon-edit {
-        text-decoration: none !important;
-    }
+	.dx-checkbox-text {
+		opacity: unset !important;
+	}
 
-    .dx-checkbox-text {
-        opacity: unset !important;
-    }
+	.dx-editor-outlined.dx-texteditor-with-label.dx-invalid .dx-texteditor-label .dx-label span::after,
+	.dx-editor-outlined.dx-texteditor-with-label .dx-texteditor-label .dx-label span,
+	.dx-editor-outlined.dx-texteditor-with-label .dx-texteditor-label .dx-label span {
+		font-size: 12px !important;
+		margin-top: -2px !important;
+		top: -2px !important;
+		color: black !important;
+		background-color: white !important;
+	}
 
-    .dx-editor-outlined.dx-texteditor-with-label.dx-invalid .dx-texteditor-label .dx-label span::after,
-    .dx-editor-outlined.dx-texteditor-with-label .dx-texteditor-label .dx-label span,
-    .dx-editor-outlined.dx-texteditor-with-label .dx-texteditor-label .dx-label span {
-        font-size: 12px !important;
-        margin-top: -2px !important;
-        top: -2px !important;
-        color: black !important;
-        background-color: white !important;
-    }
+	@media only screen and (min-width: 768px) {
+		.columna_espacio_general {
+			margin-bottom: 38px;
+		}
 
-    @media only screen and (min-width: 768px) {
-        .columna_espacio_general {
-            margin-bottom: 38px;
-        }
+		.espacio-imagen {
+			margin-top: 40px;
+		}
+	}
 
-        .espacio-imagen {
-            margin-top: 40px;
-        }
+	@media only screen and (max-width: 768px) {
+		.columna_espacio_checks {
+			margin-bottom: 12px;
+		}
 
-    }
-
-    @media only screen and (max-width: 768px) {
-        .columna_espacio_checks {
-            margin-bottom: 12px;
-        }
-
-        .espacio-imagen {
-            margin-top: 10px;
-        }
-    }
-
+		.espacio-imagen {
+			margin-top: 10px;
+		}
+	}
 </style>
 <head>
-    <title></title>
+	<title></title>
 
-    <!--Plantilla-->
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta http-equiv="Expires" content="0">
-    <meta http-equiv="Last-Modified" content="0">
-    <meta http-equiv="Cache-Control" content="no-cache, mustrevalidate">
-    <meta http-equiv="Pragma" content="no-cache">
+	<!--Plantilla-->
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+	<meta http-equiv="Expires" content="0">
+	<meta http-equiv="Last-Modified" content="0">
+	<meta http-equiv="Cache-Control" content="no-cache, mustrevalidate">
+	<meta http-equiv="Pragma" content="no-cache">
 
-    <!-- Fuente -->
-    <link href="https://fonts.googleapis.com/css?family=Roboto:400,300,100,500,700,900" rel="stylesheet" type="text/css">
-    <link href="../../../../global_assets/css/icons/icomoon/styles.min.css" rel="stylesheet" type="text/css">
-    <link href="../../../../global_assets/css/icons/fontawesome/styles.min.css" rel="stylesheet" type="text/css">
-    <link href="../../../../global_assets/css/icons/material/styles.min.css" rel="stylesheet" type="text/css">
-    <!--// Fuente -->
-    <!-- Estilos CSS -->
-    <link href="../../assets/css/bootstrap_limitless.min.css" rel="stylesheet" type="text/css">
-    <link href="../../assets/css/layout.min.css" rel="stylesheet" type="text/css">
-    <link href="../../assets/css/components.min.css" rel="stylesheet" type="text/css">
-    <!--<link href="../../assets/css/colors.min.css" rel="stylesheet" type="text/css">-->
-    <!--<link href="../../assets/css/style_happgi.css" rel="stylesheet">
-    <link href="../../assets/css/dx_happgi.css" rel="stylesheet">-->
-    <link id="estilos" rel="stylesheet" />
-    <link id="estilos2" href="../../assets/css/components.min.css" rel="stylesheet" type="text/css">
-    <link id="estilos3" href="../../assets/css/bootstrap.min.css" rel="stylesheet" type="text/css">
-    <!--// Estilos CSS -->
-    <!-- Estilos CSS generales -->
-    <link href="../../assets/css/estilos_app.css" rel="stylesheet" />
-    <!-- Estilos CSS generales -->
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css">
-    <!-- Scripts -->
-    <script src="../../../../global_assets/js/main/jquery.min.js"></script>
-    <script src="../../../../global_assets/js/main/bootstrap.bundle.min.js"></script>
-    <script src="../../../../global_assets/js/plugins/loaders/blockui.min.js"></script>
-    <script src="../../../../global_assets/js/plugins/ui/slinky.min.js"></script>
+	<!-- Fuente -->
+	<link href="https://fonts.googleapis.com/css?family=Roboto:400,300,100,500,700,900" rel="stylesheet" type="text/css">
+	<link href="../../../../global_assets/css/icons/icomoon/styles.min.css" rel="stylesheet" type="text/css">
+	<link href="../../../../global_assets/css/icons/fontawesome/styles.min.css" rel="stylesheet" type="text/css">
+	<link href="../../../../global_assets/css/icons/material/styles.min.css" rel="stylesheet" type="text/css">
+	<!--// Fuente -->
+	<!-- Estilos CSS -->
+	<link href="../../assets/css/bootstrap_limitless.min.css" rel="stylesheet" type="text/css">
+	<link href="../../assets/css/layout.min.css" rel="stylesheet" type="text/css">
+	<link href="../../assets/css/components.min.css" rel="stylesheet" type="text/css">
+	<!--<link href="../../assets/css/colors.min.css" rel="stylesheet" type="text/css">-->
+	<!--<link href="../../assets/css/style_happgi.css" rel="stylesheet">
+	<link href="../../assets/css/dx_happgi.css" rel="stylesheet">-->
+	<link id="estilos" rel="stylesheet" />
+	<link id="estilos2" href="../../assets/css/components.min.css" rel="stylesheet" type="text/css">
+	<link id="estilos3" href="../../assets/css/bootstrap.min.css" rel="stylesheet" type="text/css">
+	<!--// Estilos CSS -->
+	<!-- Estilos CSS generales -->
+	<link href="../../assets/css/estilos_app.css" rel="stylesheet" />
+	<!-- Estilos CSS generales -->
+	<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css">
+	<!-- Scripts -->
+	<script src="../../../../global_assets/js/main/jquery.min.js"></script>
+	<script src="../../../../global_assets/js/main/bootstrap.bundle.min.js"></script>
+	<script src="../../../../global_assets/js/plugins/loaders/blockui.min.js"></script>
+	<script src="../../../../global_assets/js/plugins/ui/slinky.min.js"></script>
 
-    <script src="../../../../global_assets/js/plugins/visualization/d3/d3.min.js"></script>
-    <script src="../../../../global_assets/js/plugins/visualization/d3/d3_tooltip.js"></script>
-    <script src="../../../../global_assets/js/plugins/forms/styling/switchery.min.js"></script>
-    <script src="../../../../global_assets/js/plugins/ui/moment/moment.min.js"></script>
-    <script src="../../../../global_assets/js/plugins/pickers/daterangepicker.js"></script>
-    <script src="../../../global_assets/js/plugins/notifications/sweet_alert.min.js"></script>
+	<script src="../../../../global_assets/js/plugins/visualization/d3/d3.min.js"></script>
+	<script src="../../../../global_assets/js/plugins/visualization/d3/d3_tooltip.js"></script>
+	<script src="../../../../global_assets/js/plugins/forms/styling/switchery.min.js"></script>
+	<script src="../../../../global_assets/js/plugins/ui/moment/moment.min.js"></script>
+	<script src="../../../../global_assets/js/plugins/pickers/daterangepicker.js"></script>
+	<script src="../../../global_assets/js/plugins/notifications/sweet_alert.min.js"></script>
 
-    <script src="../../../../global_assets/js/demo_pages/dashboard.js"></script>
-    <script src="../../../../global_assets/js/demo_charts/pages/dashboard/light/streamgraph.js"></script>
-    <script src="../../../../global_assets/js/demo_charts/pages/dashboard/light/sparklines.js"></script>
-    <script src="../../../../global_assets/js/demo_charts/pages/dashboard/light/lines.js"></script>
-    <script src="../../../../global_assets/js/demo_charts/pages/dashboard/light/areas.js"></script>
-    <script src="../../../../global_assets/js/demo_charts/pages/dashboard/light/donuts.js"></script>
-    <script src="../../../../global_assets/js/demo_charts/pages/dashboard/light/bars.js"></script>
-    <script src="../../../../global_assets/js/demo_charts/pages/dashboard/light/progress.js"></script>
-    <script src="../../../../global_assets/js/demo_charts/pages/dashboard/light/pies.js"></script>
-    <script src="../../../../global_assets/js/demo_charts/pages/dashboard/light/bullets.js"></script>
+	<script src="../../../../global_assets/js/demo_pages/dashboard.js"></script>
+	<script src="../../../../global_assets/js/demo_charts/pages/dashboard/light/streamgraph.js"></script>
+	<script src="../../../../global_assets/js/demo_charts/pages/dashboard/light/sparklines.js"></script>
+	<script src="../../../../global_assets/js/demo_charts/pages/dashboard/light/lines.js"></script>
+	<script src="../../../../global_assets/js/demo_charts/pages/dashboard/light/areas.js"></script>
+	<script src="../../../../global_assets/js/demo_charts/pages/dashboard/light/donuts.js"></script>
+	<script src="../../../../global_assets/js/demo_charts/pages/dashboard/light/bars.js"></script>
+	<script src="../../../../global_assets/js/demo_charts/pages/dashboard/light/progress.js"></script>
+	<script src="../../../../global_assets/js/demo_charts/pages/dashboard/light/pies.js"></script>
+	<script src="../../../../global_assets/js/demo_charts/pages/dashboard/light/bullets.js"></script>
 
-    <script src="../../assets/js/jquery.min.js"></script>
+	<script src="../../assets/js/jquery.min.js"></script>
 
-    <script src="../../Scripts/angular.js"></script>
+	<script src="../../Scripts/angular.js"></script>
 
-    <script src="../../assets/js/angular-route.js"></script>
+	<script src="../../assets/js/angular-route.js"></script>
 
-    <script src="../../assets/js/jszip.min.js"></script>
-    <script src="../../../assets/js/jspdf.umd.min.js"></script>
-    <script src="../../../assets/js/jspdf.plugin.autotable.min.js"></script>
+	<script src="../../assets/js/jszip.min.js"></script>
+	<script src="../../../assets/js/jspdf.umd.min.js"></script>
+	<script src="../../../assets/js/jspdf.plugin.autotable.min.js"></script>
 
-    <script src="../../../assets/js/dx-quill.min.js"></script>
-    <script src="../../../assets/js/dx.all.js"></script>
-    <script src="../../../assets/js/dx.messages.es.js"></script>
-    <script src="../../Scripts/dx.aspnet.data.js"></script>
+	<script src="../../../assets/js/dx-quill.min.js"></script>
+	<script src="../../../assets/js/dx.all.js"></script>
+	<script src="../../../assets/js/dx.messages.es.js"></script>
+	<script src="../../Scripts/dx.aspnet.data.js"></script>
 
-    <script src="../../AppScripts/Config.js?vjs202502241"></script>
-    <!--// Scripts -->
-    <!-- Configuración Plataforma -->
-    <script src="../../AppScripts/Services/Interceptor.js?vjs202502241"></script>
-    <script src="../../AppScripts/Index.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/Demo/Demo.js?vjs202502241"></script>
-    <!-- /Configuración Plataforma -->
-    <!-- Generales -->
-    <script src="../../AppScripts/Services/General/SrvComboTabla.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/General/SrvListaGenerica.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/General/DatosFijos.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/General/SrvMenu.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/General/Transacciones/SrvTransacciones.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/General/Transacciones/SrvRegimenTrib.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/General/Transacciones/Transacciones.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/General/ApiFE/SrvFEResolucion.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/General/ImpuestosUnidades/Bancos.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/General/ImpuestosUnidades/SrvBancos.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/Pos/Archivos/ImpuestosUnidades/Denominaciones.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Pos/Archivos/ImpuestosUnidades/SrvDenominaciones.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/General/ImpuestosUnidades/TarifasCree.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/General/ImpuestosUnidades/SrvTarifasCree.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/General/ImpuestosUnidades/EntidadesFinancieras.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/General/ImpuestosUnidades/SrvEntidadesFinancieras.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/Crm/Maestros/Causas.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/General/Terceros/SrvCausas.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/General/ImpuestosUnidades/SrvConceptosPago.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/General/ImpuestosUnidades/ConceptosPago.js"></script>
-    <script src="../../AppScripts/Services/General/ImpuestosUnidades/SrvUnidades.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/General/ImpuestosUnidades/Unidades.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/General/ImpuestosUnidades/SrvTarifasIva.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/General/ImpuestosUnidades/TarifasIva.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/General/ImpuestosUnidades/SrvMonedas.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/General/ImpuestosUnidades/Monedas.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/General/ImpuestosUnidades/TarifasRetenciones.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/General/ImpuestosUnidades/SrvTarifasRetenciones.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/General/ImpuestosUnidades/SrvTarifasImpto1.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/General/ImpuestosUnidades/TarifasImpto1.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/General/ImpuestosUnidades/SrvFormasPago.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/General/ImpuestosUnidades/FormasPago.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/General/SrvAyuda.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/General/Localizacion/SrvBodegas.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/General/Localizacion/Bodegas.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/General/Localizacion/SrvBarrios.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/General/Localizacion/SubCentrosCostos.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/General/Localizacion/SrvSubCentrosCostos.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/General/Localizacion/CentrosCostos.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/General/Localizacion/SrvCentrosCostos.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/General/Localizacion/Sectores.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/General/Localizacion/SrvSectores.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/General/Localizacion/Zonas.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/General/Localizacion/SrvZonas.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/General/Localizacion/Sucursales.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/General/Localizacion/SrvSucursales.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/General/Localizacion/Barrios.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/General/Localizacion/SrvBarrios.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/General/Localizacion/Ciudades.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/General/Localizacion/SrvCiudades.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/General/Terceros/Vendedores.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/General/Terceros/SrvVendedores.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/General/Terceros/TiposTerceros.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/General/Terceros/SrvTiposTerceros.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/General/Terceros/SrvTerceros.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/General/Terceros/Terceros.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/General/Terceros/SrvVinculados.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/General/Terceros/SrvActividadesEconomicas.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/General/Terceros/ActividadesEconomicas.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/General/Terceros/SrvCargos.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/General/Terceros/Cargos.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/General/Terceros/TerParametro1.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/General/Terceros/SrvTerParametro1.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/General/Terceros/TerParametro2.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/General/Terceros/SrvTerParametro2.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/General/Terceros/TerParametro3.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/General/Terceros/SrvTerParametro3.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/General/Terceros/TerParametro4.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/General/Terceros/SrvTerParametro4.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/General/Terceros/TerParametro5.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/General/Terceros/SrvTerParametro5.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/General/Terceros/SrvProfesiones.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/General/Terceros/Parentesco.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/General/Terceros/SrvParentesco.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/Crm/Maestros/Descuentos.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Crm/Maestros/SrvDescuentos.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/General/Terceros/SrvContactos.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/General/Terceros/SrvContactosCargo.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/General/Terceros/SrvContactosReferencia.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/General/Usuarios/SrvUsuarios.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/General/Usuarios/SrvUsuarios.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/General/Usuarios/Usuarios.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/General/Usuarios/SrvOpcionesPorUsuario.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/General/Usuarios/UsuariosPermisos.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/General/Perfiles/Perfiles.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/General/Perfiles/SrvPerfiles.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/General/Perfiles/SrvPermisosPerfil.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/General/Perfiles/PermisosPerfil.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/General/Perfiles/UsuariosPerfil.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/General/Perfiles/SrvUsuariosPerfil.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Administrativo/Productos/SrvProductosTercero.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/General/SrvProcesosGeneralesERP.js?vjs202502241"></script>  
+	<script src="../../AppScripts/Config.js?vjs202502241"></script>
+	<!--// Scripts -->
+	<!-- Configuración Plataforma -->
+	<script src="../../AppScripts/Services/Interceptor.js?vjs202502241"></script>
+	<script src="../../AppScripts/Index.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/Demo/Demo.js?vjs202502241"></script>
+	<!-- /Configuración Plataforma -->
+	<!-- Generales -->
+	<script src="../../AppScripts/Services/General/SrvComboTabla.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/General/SrvListaGenerica.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/General/DatosFijos.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/General/SrvMenu.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/General/Transacciones/SrvTransacciones.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/General/Transacciones/SrvRegimenTrib.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/General/Transacciones/Transacciones.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/General/ApiFE/SrvFEResolucion.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/General/ImpuestosUnidades/Bancos.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/General/ImpuestosUnidades/SrvBancos.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/Pos/Archivos/ImpuestosUnidades/Denominaciones.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Pos/Archivos/ImpuestosUnidades/SrvDenominaciones.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/General/ImpuestosUnidades/TarifasCree.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/General/ImpuestosUnidades/SrvTarifasCree.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/General/ImpuestosUnidades/EntidadesFinancieras.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/General/ImpuestosUnidades/SrvEntidadesFinancieras.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/Crm/Maestros/Causas.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/General/Terceros/SrvCausas.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/General/ImpuestosUnidades/SrvConceptosPago.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/General/ImpuestosUnidades/ConceptosPago.js"></script>
+	<script src="../../AppScripts/Services/General/ImpuestosUnidades/SrvUnidades.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/General/ImpuestosUnidades/Unidades.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/General/ImpuestosUnidades/SrvTarifasIva.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/General/ImpuestosUnidades/TarifasIva.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/General/ImpuestosUnidades/SrvMonedas.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/General/ImpuestosUnidades/Monedas.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/General/ImpuestosUnidades/TarifasRetenciones.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/General/ImpuestosUnidades/SrvTarifasRetenciones.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/General/ImpuestosUnidades/SrvTarifasImpto1.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/General/ImpuestosUnidades/TarifasImpto1.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/General/ImpuestosUnidades/SrvFormasPago.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/General/ImpuestosUnidades/FormasPago.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/General/SrvAyuda.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/General/Localizacion/SrvBodegas.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/General/Localizacion/Bodegas.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/General/Localizacion/SrvBarrios.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/General/Localizacion/SubCentrosCostos.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/General/Localizacion/SrvSubCentrosCostos.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/General/Localizacion/CentrosCostos.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/General/Localizacion/SrvCentrosCostos.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/General/Localizacion/Sectores.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/General/Localizacion/SrvSectores.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/General/Localizacion/Zonas.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/General/Localizacion/SrvZonas.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/General/Localizacion/Sucursales.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/General/Localizacion/SrvSucursales.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/General/Localizacion/Barrios.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/General/Localizacion/SrvBarrios.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/General/Localizacion/Ciudades.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/General/Localizacion/SrvCiudades.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/General/Terceros/Vendedores.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/General/Terceros/SrvVendedores.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/General/Terceros/TiposTerceros.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/General/Terceros/SrvTiposTerceros.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/General/Terceros/SrvTerceros.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/General/Terceros/Terceros.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/General/Terceros/SrvVinculados.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/General/Terceros/SrvActividadesEconomicas.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/General/Terceros/ActividadesEconomicas.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/General/Terceros/SrvCargos.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/General/Terceros/Cargos.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/General/Terceros/TerParametro1.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/General/Terceros/SrvTerParametro1.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/General/Terceros/TerParametro2.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/General/Terceros/SrvTerParametro2.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/General/Terceros/TerParametro3.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/General/Terceros/SrvTerParametro3.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/General/Terceros/TerParametro4.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/General/Terceros/SrvTerParametro4.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/General/Terceros/TerParametro5.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/General/Terceros/SrvTerParametro5.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/General/Terceros/SrvProfesiones.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/General/Terceros/Parentesco.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/General/Terceros/SrvParentesco.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/Crm/Maestros/Descuentos.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Crm/Maestros/SrvDescuentos.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/General/Terceros/SrvContactos.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/General/Terceros/SrvContactosCargo.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/General/Terceros/SrvContactosReferencia.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/General/Usuarios/SrvUsuarios.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/General/Usuarios/SrvUsuarios.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/General/Usuarios/Usuarios.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/General/Usuarios/SrvOpcionesPorUsuario.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/General/Usuarios/UsuariosPermisos.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/General/Perfiles/Perfiles.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/General/Perfiles/SrvPerfiles.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/General/Perfiles/SrvPermisosPerfil.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/General/Perfiles/PermisosPerfil.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/General/Perfiles/UsuariosPerfil.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/General/Perfiles/SrvUsuariosPerfil.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Administrativo/Productos/SrvProductosTercero.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/General/SrvProcesosGeneralesERP.js?vjs202502241"></script>
 
-    <script src="../../AppScripts/Services/General/PlataformaServicios/SrvPSConfiguraciones.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/General/Informes/InformesDocumentos.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/General/Informes/SrvInformes.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/General/Informes/InformesCostos.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/General/Informes/InformesInventarios.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/General/Informes/InformesCartera.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/General/Informes/InformesTesoreria.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/General/Informes/InformesPedidos.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/General/Informes/SrvPlantillas.js?vjs202502241"></script>
-    <!-- /Generales -->
-    <!-- Administracion -->
-    <script src="../../AppScripts/Pages/Administracion/CambioPeriodo.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Administracion/SrvFormatosNet.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/Administracion/FormatosNet.js?vjs202502241"></script>
-    <!-- /Administracion -->
-    <!-- Configuracion -->
-    <script src="../../AppScripts/Services/Configuracion/SrvEmpresas.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/Configuracion/Empresas.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Configuracion/SrvCalendario.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/Configuracion/Calendario.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/Configuracion/ParametrosGenerales.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Configuracion/SrvParametrosGenerales.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Configuracion/SrvCorreos.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Configuracion/SrvCorreosEnviados.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/General/PlataformaServicios/SrvPSConfiguraciones.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/General/Informes/InformesDocumentos.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/General/Informes/SrvInformes.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/General/Informes/InformesCostos.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/General/Informes/InformesInventarios.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/General/Informes/InformesCartera.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/General/Informes/InformesTesoreria.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/General/Informes/InformesPedidos.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/General/Informes/SrvPlantillas.js?vjs202502241"></script>
+	<!-- /Generales -->
+	<!-- Administracion -->
+	<script src="../../AppScripts/Pages/Administracion/CambioPeriodo.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Administracion/SrvFormatosNet.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/Administracion/FormatosNet.js?vjs202502241"></script>
+	<!-- /Administracion -->
+	<!-- Configuracion -->
+	<script src="../../AppScripts/Services/Configuracion/SrvEmpresas.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/Configuracion/Empresas.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Configuracion/SrvCalendario.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/Configuracion/Calendario.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/Configuracion/ParametrosGenerales.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Configuracion/SrvParametrosGenerales.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Configuracion/SrvCorreos.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Configuracion/SrvCorreosEnviados.js?vjs202502241"></script>
 
-    <!-- /Configuracion -->
-    <!-- PROCESOS HGI -->
-    <script src="../../AppScripts/Services/Registro/SrvLicenciamiento.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Registro/SrvRegistro.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/Utilitarios/Hgi/Registro.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/Utilitarios/Hgi/NuevoClientes.js"></script>
-    <!-- /PROCESOS HGI -->
-    <!-- Administrativo -->
-    <script src="../../AppScripts/Services/Administrativo/Productos/SrvProductos.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Administrativo/Productos/SrvClases.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/Administrativo/Productos/Clases.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/Administrativo/Productos/Tipos.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Administrativo/Productos/SrvTipos.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/Administrativo/Productos/Productos.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/Administrativo/Productos/ProdParametro1.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/Administrativo/Productos/ProdParametro2.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/Administrativo/Productos/ProdParametro3.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/Administrativo/Productos/ProdParametro4.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/Administrativo/Productos/ProdParametro5.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/Administrativo/Productos/ProdParametro6.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/Administrativo/Productos/Grupos.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Administrativo/Productos/SrvGrupos.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/Administrativo/Productos/Lineas.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Administrativo/Productos/SrvLineas.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/Administrativo/Productos/Ensamble.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Administrativo/Productos/SrvEnsamble.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/Administrativo/Productos/Establecimientos.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Administrativo/Productos/SrvEstablecimientos.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/Administrativo/Productos/EstacionesPos.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Administrativo/Productos/SrvEstacionesPos.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/Administrativo/Productos/Colores.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Administrativo/Productos/SrvColores.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/Administrativo/Productos/Tallas.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Administrativo/Productos/SrvTallas.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Administrativo/Productos/SrvLotes.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Administrativo/Productos/Generales/SrvCategoriasProd.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/Administrativo/Productos/Generales/CategoriasProd.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Administrativo/Productos/Generales/SrvCaracteristicas.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/Administrativo/Productos/Generales/Caracteristicas.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Administrativo/Productos/SrvProdParametro1.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Administrativo/Productos/SrvProdParametro2.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Administrativo/Productos/SrvProdParametro3.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Administrativo/Productos/SrvProdParametro4.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Administrativo/Productos/SrvProdParametro5.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Administrativo/Productos/SrvProdParametro6.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Administrativo/Movimientos/SrvDocumentosElectronicos.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Administrativo/Movimientos/SrvConceptosDocAdicionalDIAN.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Administrativo/Movimientos/SrvConceptosNotasDIAN.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/Administrativo/Movimientos/DocumentosElectronicos.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/Administrativo/Movimientos/DocsElectronicosAdquiriente.js?vjs2021313"></script>
-    <script src="../../AppScripts/Services/Administrativo/Movimientos/SrvDocumentos.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/Administrativo/Movimientos/Documentos.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Administrativo/Movimientos/SrvDocPagos.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/Administrativo/Movimientos/DocumentosPago.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/Administrativo/Movimientos/Causaciones.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Administrativo/Movimientos/SrvDocumentosCausaciones.js?vjs202502241"></script>
-    <!--Herramientas-->
+	<!-- /Configuracion -->
+	<!-- PROCESOS HGI -->
+	<script src="../../AppScripts/Services/Registro/SrvLicenciamiento.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Registro/SrvRegistro.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/Utilitarios/Hgi/Registro.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/Utilitarios/Hgi/NuevoClientes.js"></script>
+	<!-- /PROCESOS HGI -->
+	<!-- Administrativo -->
+	<script src="../../AppScripts/Services/Administrativo/Productos/SrvProductos.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Administrativo/Productos/SrvClases.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/Administrativo/Productos/Clases.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/Administrativo/Productos/Tipos.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Administrativo/Productos/SrvTipos.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/Administrativo/Productos/Productos.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/Administrativo/Productos/ProdParametro1.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/Administrativo/Productos/ProdParametro2.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/Administrativo/Productos/ProdParametro3.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/Administrativo/Productos/ProdParametro4.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/Administrativo/Productos/ProdParametro5.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/Administrativo/Productos/ProdParametro6.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/Administrativo/Productos/Grupos.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Administrativo/Productos/SrvGrupos.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/Administrativo/Productos/Lineas.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Administrativo/Productos/SrvLineas.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/Administrativo/Productos/Ensamble.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Administrativo/Productos/SrvEnsamble.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/Administrativo/Productos/Establecimientos.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Administrativo/Productos/SrvEstablecimientos.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/Administrativo/Productos/EstacionesPos.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Administrativo/Productos/SrvEstacionesPos.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/Administrativo/Productos/Colores.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Administrativo/Productos/SrvColores.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/Administrativo/Productos/Tallas.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Administrativo/Productos/SrvTallas.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Administrativo/Productos/SrvLotes.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Administrativo/Productos/Generales/SrvCategoriasProd.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/Administrativo/Productos/Generales/CategoriasProd.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Administrativo/Productos/Generales/SrvCaracteristicas.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/Administrativo/Productos/Generales/Caracteristicas.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Administrativo/Productos/SrvProdParametro1.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Administrativo/Productos/SrvProdParametro2.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Administrativo/Productos/SrvProdParametro3.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Administrativo/Productos/SrvProdParametro4.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Administrativo/Productos/SrvProdParametro5.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Administrativo/Productos/SrvProdParametro6.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Administrativo/Movimientos/SrvDocumentosElectronicos.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Administrativo/Movimientos/SrvConceptosDocAdicionalDIAN.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Administrativo/Movimientos/SrvConceptosNotasDIAN.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/Administrativo/Movimientos/DocumentosElectronicos.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/Administrativo/Movimientos/DocsElectronicosAdquiriente.js?vjs2021313"></script>
+	<script src="../../AppScripts/Services/Administrativo/Movimientos/SrvDocumentos.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/Administrativo/Movimientos/Documentos.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Administrativo/Movimientos/SrvDocPagos.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/Administrativo/Movimientos/DocumentosPago.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/Administrativo/Movimientos/Causaciones.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Administrativo/Movimientos/SrvDocumentosCausaciones.js?vjs202502241"></script>
+	<!--Herramientas-->
 
-    <script src="../../AppScripts/Pages/Administrativo/Movimientos/Herramientas/TomaFisica.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Administrativo/Movimientos/Herramientas/SrvTomaFisica.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/Administrativo/Movimientos/Herramientas/TomaFisica.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Administrativo/Movimientos/Herramientas/SrvTomaFisica.js?vjs202502241"></script>
 
-    <!--Utilitarios-->
-    <script src="../../AppScripts/Services/General/Utilitarios/SrvActivarDocumentos.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/General/Utilitarios/ActivarDocumentos.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/General/Utilitarios/SrvUtilidadesGenerales.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/General/Utilitarios/UtilidadesGenerales.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Nomina/Utilitarios/SrvDispersionFondos.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/Administrativo/Utilitarios/Tesoreria/DispersionFondosAd.js?vjs202502241"></script>
+	<!--Utilitarios-->
+	<script src="../../AppScripts/Services/General/Utilitarios/SrvActivarDocumentos.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/General/Utilitarios/ActivarDocumentos.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/General/Utilitarios/SrvUtilidadesGenerales.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/General/Utilitarios/UtilidadesGenerales.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Nomina/Utilitarios/SrvDispersionFondos.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/Administrativo/Utilitarios/Tesoreria/DispersionFondosAd.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/General/Utilitarios/ParametrizacionPuntos.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/General/Utilitarios/SrvParametrizacionPuntos.js?vjs202502241"></script>
 
-    <!-- /Administrativo -->
+	<!-- /Administrativo -->
+	<!-- Contable -->
+	<script src="../../AppScripts/Services/Contable/Configuracion/SrvComprobantes.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/General/Contable/SrvPlanContable.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Contable/Movimientos/SrvConDocumentos.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/Contable/Movimientos/ConDocumentos.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/Contable/Informes/InformesContables.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/Contable/Comprobantes/Comprobantes.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/General/Contable/PlanContable.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Contable/Procesos/SrvGruposContables.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/Contable/Procesos/GruposContables.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Contable/Procesos/SrvCierreAnual.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/Contable/Procesos/CierreAnual.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Contable/Procesos/SrvActualizaMovimiento.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Contable/Utilitarios/SrvExtracto.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/Contable/Utilitarios/Extracto.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/Contable/Utilitarios/ConciliacionBancaria.js?vjs202502241"></script>
+	<!-- /Contable -->
+	<!-- Nomina -->
+	<script src="../../AppScripts/Pages/Nomina/Configuracion/ConceptosNom.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Nomina/Configuracion/SrvConceptosNom.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Nomina/Configuracion/SrvConceptosNomDIAN.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/Nomina/Configuracion/CalendarioNom.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Nomina/Configuracion/SrvCalendarioNom.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Nomina/Configuracion/SrvNoLiquidables.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Nomina/Configuracion/SrvFestivos.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/Nomina/Maestros/Turnos.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Nomina/Maestros/SrvTurnos.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/Nomina/Maestros/Empleados.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Nomina/Maestros/SrvEmpleados.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Nomina/Maestros/SrvEmpleadosContratos.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Nomina/Maestros/SrvTiposCotizantes.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Nomina/Maestros/SrvNetos.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/Nomina/Procesos/LiquidarPeriodo.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Nomina/Procesos/SrvLiquidarPeriodo.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/Nomina/Informes/PlanillaPago.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/Nomina/Informes/InformeLiquidacion.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/Contable/Informes/InformesTributarios.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/Nomina/Herramientas/Administracion/ParametrosAno.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Nomina/Herramientas/Administracion/SrvParametrosAno.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/Nomina/Novedades/Novedades.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/Nomina/Novedades/NovedadesConceptos.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Nomina/Novedades/SrvNovedades.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/Nomina/Movimientos/LiquidacionNom.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Nomina/Movimientos/SrvLiquidacionNom.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Configuracion/SrvPlantillasCorreo.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Nomina/NominaE/SrvDocumentosNominaElectronica.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/Nomina/NominaE/DocumentosNominaElectronica.js?vjs202502241"></script>
 
-    <!-- Contable -->
-    <script src="../../AppScripts/Services/Contable/Configuracion/SrvComprobantes.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/General/Contable/SrvPlanContable.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Contable/Movimientos/SrvConDocumentos.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/Contable/Movimientos/ConDocumentos.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/Contable/Informes/InformesContables.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/Contable/Comprobantes/Comprobantes.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/General/Contable/PlanContable.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Contable/Procesos/SrvGruposContables.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/Contable/Procesos/GruposContables.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Contable/Procesos/SrvCierreAnual.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/Contable/Procesos/CierreAnual.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Contable/Procesos/SrvActualizaMovimiento.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Contable/Utilitarios/SrvExtracto.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/Contable/Utilitarios/Extracto.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/Contable/Utilitarios/ConciliacionBancaria.js?vjs202502241"></script>
-    <!-- /Contable -->
+	<!--Interfaz-->
+	<script src="../../AppScripts/Pages/General/Interfaz/Contabilidad.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/General/Interfaz/SrvContabilidad.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/General/Interfaz/Archivos.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/General/Interfaz/SrvArchivos.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/General/Interfaz/Movimiento.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/General/Interfaz/SrvMovimiento.js?vjs202502241"></script>
 
-    <!-- Nomina -->
-    <script src="../../AppScripts/Pages/Nomina/Configuracion/ConceptosNom.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Nomina/Configuracion/SrvConceptosNom.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Nomina/Configuracion/SrvConceptosNomDIAN.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/Nomina/Configuracion/CalendarioNom.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Nomina/Configuracion/SrvCalendarioNom.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Nomina/Configuracion/SrvNoLiquidables.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Nomina/Configuracion/SrvFestivos.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/Nomina/Maestros/Turnos.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Nomina/Maestros/SrvTurnos.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/Nomina/Maestros/Empleados.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Nomina/Maestros/SrvEmpleados.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Nomina/Maestros/SrvEmpleadosContratos.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Nomina/Maestros/SrvTiposCotizantes.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Nomina/Maestros/SrvNetos.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/Nomina/Procesos/LiquidarPeriodo.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Nomina/Procesos/SrvLiquidarPeriodo.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/Nomina/Informes/PlanillaPago.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/Nomina/Informes/InformeLiquidacion.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/Contable/Informes/InformesTributarios.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/Nomina/Herramientas/Administracion/ParametrosAno.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Nomina/Herramientas/Administracion/SrvParametrosAno.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/Nomina/Novedades/Novedades.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/Nomina/Novedades/NovedadesConceptos.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Nomina/Novedades/SrvNovedades.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/Nomina/Movimientos/LiquidacionNom.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Nomina/Movimientos/SrvLiquidacionNom.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Configuracion/SrvPlantillasCorreo.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Nomina/NominaE/SrvDocumentosNominaElectronica.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/Nomina/NominaE/DocumentosNominaElectronica.js?vjs202502241"></script>
+	<!-- /Nomina -->
+	<script src="../../AppScripts/Services/General/ProcesosGenerales.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/General/ProcesosCartera.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/General/ProcesosPedidos.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/Nomina/Utilitarios/PlanillaUnica.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/Nomina/Utilitarios/DispersionFondos.js?vjs202502241"></script>
+	<!-- /Reportes -->
+	<script src="../../AppScripts/Pages/General/Reportes/Reportes.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/General/Reportes/SrvReportes.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/General/Reportes/SrvPlantillaReportes.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/General/Reportes/ReportesGestion.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/Documentacion/DocAyuda.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/General/Reportes/Administrativo/ADRDocumentos.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/General/Reportes/Administrativo/ADSRCartera.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/General/Reportes/Administrativo/ADRInventarios.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/General/Reportes/Administrativo/ADRPedidos.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/General/Reportes/Administrativo/ADRTesoreria.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/General/Reportes/Administrativo/ADRCostos.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/General/Reportes/Contable/CONRContables.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/General/Reportes/Contable/CONRTributarios.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/General/Reportes/Nomina/NOMRInformesNomina.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/General/Reportes/Nomina/NOMRPlanillaPago.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/General/Reportes/POS/POSRCartera.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/General/Reportes/POS/POSRCostos.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/General/Reportes/POS/POSRDocumentos.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/General/Reportes/POS/POSRInventarios.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/General/Reportes/POS/POSRMaestros.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/General/Reportes/POS/POSRPuntoDeVenta.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/General/Reportes/POS/POSRSeguridad.js?vjs202502241"></script>
 
-    <!--Interfaz-->
-    <script src="../../AppScripts/Pages/General/Interfaz/Contabilidad.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/General/Interfaz/SrvContabilidad.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/General/Interfaz/Archivos.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/General/Interfaz/SrvArchivos.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/General/Interfaz/Movimiento.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/General/Interfaz/SrvMovimiento.js?vjs202502241"></script>
+	<!-- Propiedad Horizontal -->
+	<script src="../../AppScripts/Pages/Administrativo/PropiedadHorizontal/General/Locales.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/Administrativo/PropiedadHorizontal/General/LocalesApertura.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/Administrativo/PropiedadHorizontal/General/FacturaSerie.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/Administrativo/PropiedadHorizontal/General/NovedadesDocumentos.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Administrativo/PropiedadHorizontal/Generales/SrvLocales.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Administrativo/PropiedadHorizontal/Generales/SrvLocalesApertura.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Administrativo/PropiedadHorizontal/Generales/SrvFacturaSerie.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Administrativo/PropiedadHorizontal/Generales/SrvNovedadesDocumentos.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Administrativo/PropiedadHorizontal/Generales/SrvLocalesPropietarios.js?vjs202502241"></script>
+	<!-- /Propiedad Horizontal -->
+	<!-- POS -->
+	<!-- Archivos -->
+	<script src="../../AppScripts/Pages/Pos/Archivos/Productos/Cajas.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Pos/Archivos/Productos/SrvCajas.js?vjs202502241"></script>
+	<!--/ Archivos -->
+	<!-- Movimientos de Caja -->
+	<script src="../../AppScripts/Pages/Pos/Movimiento/Movimientos/MovimientosCaja.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Pos/Movimiento/Movimientos/SrvMovimientosCaja.js?vjs202502241"></script>
+	<!--/ Movimientos de Caja -->
+	<!-- Punto de venta -->
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/Modaal/0.4.4/js/modaal.min.js"></script>
+	<script src="../../AppScripts/Pages/Pos/Movimiento/Movimientos/PuntoDeVenta.js?vjs202502241"></script>
+	<!--<script src="../../AppScripts/Services/Pos/Movimiento/Movimientos/SrvMovimientosCaja.js?vjs202502241"></script>-->
+	<!--/ Punto de venta -->
+	<!-- Parámetro 1 Doc-->
+	<script src="../../AppScripts/Pages/General/Localizacion/DocParametro1.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/General/Localizacion/SrvDocParametro1.js?vjs202502241"></script>
+	<!--/ Parámetro 1 Doc-->
+	<!-- POS Parámetro 1 -->
+	<script src="../../AppScripts/Pages/Pos/Archivos/Productos/POSParametro1.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Pos/Archivos/Productos/SrvPOSParametro1.js?vjs202502241"></script>
+	<!--/ POS Parámetro 1 -->
+	<!-- POS Parámetro 2 -->
+	<script src="../../AppScripts/Pages/Pos/Archivos/Productos/POSParametro2.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Pos/Archivos/Productos/SrvPOSParametro2.js?vjs202502241"></script>
+	<!--/ POS Parámetro 2 -->
+	<!-- Detalles movimientos de caja -->
+	<script src="../../AppScripts/Services/Pos/Movimiento/Movimientos/SrvDetalleMovCaja.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Pos/Movimiento/Movimientos/SrvDetalleMovCaja1.js?vjs202502241"></script>
+	<!--// POS -->
+	<!-- CRM -->
+	<!-- Maestros -->
+	<script src="../../AppScripts/Pages/Crm/Maestros/Areas.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Crm/Maestros/SrvAreas.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/Crm/Maestros/Estados.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Crm/Maestros/SrvEstados.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/Crm/Maestros/Referencias.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Crm/Maestros/SrvReferencias.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/Crm/Maestros/Fuentes.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Crm/Maestros/SrvFuentes.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/Crm/Maestros/Resultados.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Crm/Maestros/SrvResultados.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/Crm/Maestros/NivelEvento.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Crm/Maestros/SrvNivelEvento.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/Crm/Maestros/TiposEvento.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Crm/Maestros/SrvTiposEvento.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/Crm/Maestros/Versiones.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Crm/Maestros/SrvVersiones.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/Crm/Maestros/Diagnosticos.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Crm/Maestros/SrvDiagnosticos.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/Crm/Maestros/Actividades.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Crm/Maestros/SrvActividades.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/Crm/Maestros/ReferenciaMarca.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Crm/Maestros/SrvReferenciaMarca.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/Crm/Maestros/ReferenciaLinea.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Crm/Maestros/SrvReferenciaLinea.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Crm/Maestros/SrvEventosAlerta.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Crm/Maestros/SrvActividadTipoEvento.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Crm/Maestros/SrvEstadosXTipoEvento.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Crm/Maestros/SrvAgendaEstados.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/Crm/Maestros/Competidores.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Crm/Maestros/SrvCompetidores.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/Crm/Maestros/CrmParametro1.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Crm/Maestros/SrvCrmParametro1.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/Crm/Maestros/CrmParametro2.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Crm/Maestros/SrvCrmParametro2.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/Crm/Maestros/CrmParametro3.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Crm/Maestros/SrvCrmParametro3.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/Crm/Maestros/CrmParametro4.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Crm/Maestros/SrvCrmParametro4.js?vjs202502241"></script>
+	<!-- /Maestros -->
+	<!-- Servicio -->
+	<script src="../../AppScripts/Pages/Crm/Servicio/Casos.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Crm/Servicio/SrvCasos.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Crm/Servicio/SrvGestionDocumentos.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Crm/Servicio/SrvDetalleEventos.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/Crm/Servicio/PrioridadesEventos.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Crm/Servicio/SrvPrioridadesEventos.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/Crm/Servicio/Citas.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Crm/Servicio/SrvCitas.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/Crm/Servicio/ReferenciasTercero.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Crm/Servicio/SrvReferenciasTercero.js?vjs202502241"></script>
+	<!--// Servicio -->
+	<!-- Gestión Comercial -->
+	<script src="../../AppScripts/Pages/Crm/Gestion_Comercial/Oportunidades.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Crm/Gestion_Comercial/SrvOportunidades.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/Crm/Gestion_Comercial/GestionTerceros.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Crm/Gestion_Comercial/SrvGestionTerceros.js?vjs202502241"></script>
+	<!--// Gestión Comercial -->
+	<!-- Gestión Documental -->
+	<script src="../../AppScripts/Pages/Crm/Gestion_Documental/ClasesDoc.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Crm/Gestion_Documental/SrvClasesDoc.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/Crm/Gestion_Documental/TiposDoc.js?vjs202502241"></script>
+	<script src="../../AppScripts/Services/Crm/Gestion_Documental/SrvTiposDoc.js?vjs202502241"></script>
+	<!--// Gestión ComercialDocumental -->
+	<!-- Visor Gerencial -->
+	<script src="../../AppScripts/Pages/Crm/VisorGerencial/VisorGerencial.js?vjs202502241"></script>
+	<!--// Visor Gerencial -->
+	<!--/// CRM -->
+	<!-- /Documentación -->
+	<script src="../../AppScripts/Pages/Documentacion/Documentacion.js?vjs202502241"></script>
 
-    <!-- /Nomina -->
-    <script src="../../AppScripts/Services/General/ProcesosGenerales.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/General/ProcesosCartera.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/General/ProcesosPedidos.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/Nomina/Utilitarios/PlanillaUnica.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/Nomina/Utilitarios/DispersionFondos.js?vjs202502241"></script>
-    <!-- /Reportes -->
-    <script src="../../AppScripts/Pages/General/Reportes/Reportes.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/General/Reportes/SrvReportes.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/General/Reportes/SrvPlantillaReportes.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/General/Reportes/ReportesGestion.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/Documentacion/DocAyuda.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/General/Reportes/Administrativo/ADRDocumentos.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/General/Reportes/Administrativo/ADSRCartera.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/General/Reportes/Administrativo/ADRInventarios.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/General/Reportes/Administrativo/ADRPedidos.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/General/Reportes/Administrativo/ADRTesoreria.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/General/Reportes/Administrativo/ADRCostos.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/General/Reportes/Contable/CONRContables.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/General/Reportes/Contable/CONRTributarios.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/General/Reportes/Nomina/NOMRInformesNomina.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/General/Reportes/Nomina/NOMRPlanillaPago.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/General/Reportes/POS/POSRCartera.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/General/Reportes/POS/POSRCostos.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/General/Reportes/POS/POSRDocumentos.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/General/Reportes/POS/POSRInventarios.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/General/Reportes/POS/POSRMaestros.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/General/Reportes/POS/POSRPuntoDeVenta.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/General/Reportes/POS/POSRSeguridad.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/IA/IA.js?vjs202502241"></script>
 
-    <!-- Propiedad Horizontal -->
-    <script src="../../AppScripts/Pages/Administrativo/PropiedadHorizontal/General/Locales.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/Administrativo/PropiedadHorizontal/General/LocalesApertura.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/Administrativo/PropiedadHorizontal/General/FacturaSerie.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/Administrativo/PropiedadHorizontal/General/NovedadesDocumentos.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Administrativo/PropiedadHorizontal/Generales/SrvLocales.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Administrativo/PropiedadHorizontal/Generales/SrvLocalesApertura.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Administrativo/PropiedadHorizontal/Generales/SrvFacturaSerie.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Administrativo/PropiedadHorizontal/Generales/SrvNovedadesDocumentos.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Administrativo/PropiedadHorizontal/Generales/SrvLocalesPropietarios.js?vjs202502241"></script>
-    <!-- /Propiedad Horizontal -->
-    <!-- POS -->
-    <!-- Archivos -->
-    <script src="../../AppScripts/Pages/Pos/Archivos/Productos/Cajas.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Pos/Archivos/Productos/SrvCajas.js?vjs202502241"></script>
-    <!--/ Archivos -->
-    <!-- Movimientos de Caja -->
-    <script src="../../AppScripts/Pages/Pos/Movimiento/Movimientos/MovimientosCaja.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Pos/Movimiento/Movimientos/SrvMovimientosCaja.js?vjs202502241"></script>
-    <!--/ Movimientos de Caja -->
-    <!-- Punto de venta -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/Modaal/0.4.4/js/modaal.min.js"></script>
-    <script src="../../AppScripts/Pages/Pos/Movimiento/Movimientos/PuntoDeVenta.js?vjs202502241"></script>
-    <!--<script src="../../AppScripts/Services/Pos/Movimiento/Movimientos/SrvMovimientosCaja.js?vjs202502241"></script>-->
-    <!--/ Punto de venta -->
-    <!-- Parámetro 1 Doc-->
-    <script src="../../AppScripts/Pages/General/Localizacion/DocParametro1.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/General/Localizacion/SrvDocParametro1.js?vjs202502241"></script>
-    <!--/ Parámetro 1 Doc-->
-    <!-- POS Parámetro 1 -->
-    <script src="../../AppScripts/Pages/Pos/Archivos/Productos/POSParametro1.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Pos/Archivos/Productos/SrvPOSParametro1.js?vjs202502241"></script>
-    <!--/ POS Parámetro 1 -->
-    <!-- POS Parámetro 2 -->
-    <script src="../../AppScripts/Pages/Pos/Archivos/Productos/POSParametro2.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Pos/Archivos/Productos/SrvPOSParametro2.js?vjs202502241"></script>
-    <!--/ POS Parámetro 2 -->
-    <!-- Detalles movimientos de caja -->
-    <script src="../../AppScripts/Services/Pos/Movimiento/Movimientos/SrvDetalleMovCaja.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Pos/Movimiento/Movimientos/SrvDetalleMovCaja1.js?vjs202502241"></script>
-    <!--// POS -->
-    <!-- CRM -->
-    <!-- Maestros -->
-    <script src="../../AppScripts/Pages/Crm/Maestros/Areas.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Crm/Maestros/SrvAreas.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/Crm/Maestros/Estados.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Crm/Maestros/SrvEstados.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/Crm/Maestros/Referencias.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Crm/Maestros/SrvReferencias.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/Crm/Maestros/Fuentes.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Crm/Maestros/SrvFuentes.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/Crm/Maestros/Resultados.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Crm/Maestros/SrvResultados.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/Crm/Maestros/NivelEvento.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Crm/Maestros/SrvNivelEvento.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/Crm/Maestros/TiposEvento.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Crm/Maestros/SrvTiposEvento.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/Crm/Maestros/Versiones.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Crm/Maestros/SrvVersiones.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/Crm/Maestros/Diagnosticos.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Crm/Maestros/SrvDiagnosticos.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/Crm/Maestros/Actividades.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Crm/Maestros/SrvActividades.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/Crm/Maestros/ReferenciaMarca.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Crm/Maestros/SrvReferenciaMarca.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/Crm/Maestros/ReferenciaLinea.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Crm/Maestros/SrvReferenciaLinea.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Crm/Maestros/SrvEventosAlerta.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Crm/Maestros/SrvActividadTipoEvento.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Crm/Maestros/SrvEstadosXTipoEvento.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Crm/Maestros/SrvAgendaEstados.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/Crm/Maestros/Competidores.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Crm/Maestros/SrvCompetidores.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/Crm/Maestros/CrmParametro1.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Crm/Maestros/SrvCrmParametro1.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/Crm/Maestros/CrmParametro2.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Crm/Maestros/SrvCrmParametro2.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/Crm/Maestros/CrmParametro3.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Crm/Maestros/SrvCrmParametro3.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/Crm/Maestros/CrmParametro4.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Crm/Maestros/SrvCrmParametro4.js?vjs202502241"></script>
-    <!-- /Maestros -->
-    <!-- Servicio -->
-    <script src="../../AppScripts/Pages/Crm/Servicio/Casos.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Crm/Servicio/SrvCasos.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Crm/Servicio/SrvGestionDocumentos.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Crm/Servicio/SrvDetalleEventos.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/Crm/Servicio/PrioridadesEventos.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Crm/Servicio/SrvPrioridadesEventos.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/Crm/Servicio/Citas.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Crm/Servicio/SrvCitas.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/Crm/Servicio/ReferenciasTercero.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Crm/Servicio/SrvReferenciasTercero.js?vjs202502241"></script>
-    <!--// Servicio -->
-    <!-- Gestión Comercial -->
-    <script src="../../AppScripts/Pages/Crm/Gestion_Comercial/Oportunidades.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Crm/Gestion_Comercial/SrvOportunidades.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/Crm/Gestion_Comercial/GestionTerceros.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Crm/Gestion_Comercial/SrvGestionTerceros.js?vjs202502241"></script>
-    <!--// Gestión Comercial -->
-    <!-- Gestión Documental -->
-    <script src="../../AppScripts/Pages/Crm/Gestion_Documental/ClasesDoc.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Crm/Gestion_Documental/SrvClasesDoc.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/Crm/Gestion_Documental/TiposDoc.js?vjs202502241"></script>
-    <script src="../../AppScripts/Services/Crm/Gestion_Documental/SrvTiposDoc.js?vjs202502241"></script>
-    <!--// Gestión ComercialDocumental -->
-    <!-- Visor Gerencial -->
-    <script src="../../AppScripts/Pages/Crm/VisorGerencial/VisorGerencial.js?vjs202502241"></script>
-    <!--// Visor Gerencial -->
-    <!--/// CRM -->
-    <!-- /Documentación -->
-    <script src="../../AppScripts/Pages/Documentacion/Documentacion.js?vjs202502241"></script>
+	<!-- Suscripción -->
+	<script src="../../AppScripts/Pages/Suscripcion/PLanes.js?vjs202502241"></script>
+	<!--/ Suscripción -->
+	<!--<script src="https://stackpath.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js" integrity="sha384-aJ21OjlMXNL5UyIl/XNwTMqvzeRMZH2w8c5cRVpzpU8Y5bApTppSuUkhZXN0VxHd" crossorigin="anonymous"></script>-->
+	<script src="../../../assets/js/bootstrap.min.js"></script>
 
-    <script src="../../AppScripts/Pages/IA/IA.js?vjs202502241"></script>
 
-    <!-- Suscripción -->
-    <script src="../../AppScripts/Pages/Suscripcion/PLanes.js?vjs202502241"></script>
-    <!--/ Suscripción -->
-    <!--<script src="https://stackpath.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js" integrity="sha384-aJ21OjlMXNL5UyIl/XNwTMqvzeRMZH2w8c5cRVpzpU8Y5bApTppSuUkhZXN0VxHd" crossorigin="anonymous"></script>-->
-    <script src="../../../assets/js/bootstrap.min.js"></script>
 
-    
+	<!-- WMS -->
+	<script src="../../AppScripts/Pages/Wms/Autorizar/WmsGestionarDocumento.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/Wms/Alistamiento/WmsPedidos.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/Wms/Alistamiento/WmsPicking.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/Wms/Recepcion/WmsOrdenDeCompra.js?vjs202502241"></script>
+	<script src="../../AppScripts/Pages/Wms/Recepcion/WmsUbicar.js?vjs202502241"></script>
 
-    <!-- WMS -->
-    <script src="../../AppScripts/Pages/Wms/Autorizar/WmsGestionarDocumento.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/Wms/Alistamiento/WmsPedidos.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/Wms/Alistamiento/WmsPicking.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/Wms/Recepcion/WmsOrdenDeCompra.js?vjs202502241"></script>
-    <script src="../../AppScripts/Pages/Wms/Recepcion/WmsUbicar.js?vjs202502241"></script>
+	<style>
+		.dx-invalid-message-content {
+			max-width: none !important;
+		}
 
-    <style>
-        .dx-invalid-message-content {
-            max-width: none !important;
-        }
+		.dx-lookup-field {
+			/*color: black !important;*/
+		}
+		/*dialog tener todos los elemetos definitivos, section pasaran a un archivo css defs hapggi*/
+		.form-control {
+			padding: 6px;
+			height: calc(1.5385em + 0.275rem + 2px);
+		}
 
-        .dx-lookup-field {
-            /*color: black !important;*/
-        }
-        /*dialog tener todos los elemetos definitivos, section pasaran a un archivo css defs hapggi*/
-        .form-control {
-            padding: 6px;
-            height: calc(1.5385em + 0.275rem + 2px);
-        }
+		.dx-texteditor.dx-state-readonly {
+			border-style: solid !important;
+		}
 
-        .dx-texteditor.dx-state-readonly {
-            border-style: solid !important;
-        }
+		/* Documentos */
+		.dx-field {
+			margin: 1px !important;
+			position: relative;
+			padding: 1px !important;
+		}
 
-        /* Documentos */
-        .dx-field {
-            margin: 1px !important;
-            position: relative;
-            padding: 1px !important;
-        }
+		.dx-texteditor.dx-editor-outlined, .dx-button {
+			border-radius: 4px;
+		}
 
-        .dx-texteditor.dx-editor-outlined, .dx-button {
-            border-radius: 4px;
-        }
+		.dx-tab {
+			padding: 10px !important;
+		}
 
-        .dx-tab {
-            padding: 10px !important;
-        }
+		tr.dx-row-focused .dx-button-mode-contained {
+			background-color: transparent;
+			color: #fff;
+		}
 
-        tr.dx-row-focused .dx-button-mode-contained {
-            background-color: transparent;
-            color: #fff;
-        }
+		td .dx-button-mode-contained {
+			background-color: transparent;
+			color: #f05b41;
+		}
 
-        td .dx-button-mode-contained {
-            background-color: transparent;
-            color: #f05b41;
-        }
+		/* Facturación Electrónica */
+		.dx-calendar-navigator-next-view.dx-button .dx-icon, .dx-calendar-navigator-previous-view.dx-button .dx-icon {
+			margin-top: 8px;
+			margin-left: 5px;
+		}
 
-        /* Facturación Electrónica */
-        .dx-calendar-navigator-next-view.dx-button .dx-icon, .dx-calendar-navigator-previous-view.dx-button .dx-icon {
-            margin-top: 8px;
-            margin-left: 5px;
-        }
+		/* Modal Mis Servicios */
+		#modal_MisServicios {
+			position: absolute !important;
+			top: 7% !important;
+			height: 93vh;
+			padding: 0 !important;
+		}
 
-        /* Modal Mis Servicios */
-        #modal_MisServicios {
-            position: absolute !important;
-            top: 7% !important;
-            height: 93vh;
-            padding: 0 !important;
-        }
+			#modal_MisServicios .modal-header {
+				/*background-color: #FF5100 !important;*/
+				padding: 15px 1.25rem;
+			}
 
-            #modal_MisServicios .modal-header {
-                /*background-color: #FF5100 !important;*/
-                padding: 15px 1.25rem;
-            }
+			#modal_MisServicios img#imgMisServicios {
+				width: 100%;
+				height: auto;
+			}
 
-            #modal_MisServicios img#imgMisServicios {
-                width: 100%;
-                height: auto;
-            }
+			#modal_MisServicios #fechaContrato .dx-field-label {
+				color: #333;
+				font-size: 13px;
+				font-family: 'Roboto';
+				width: 100% !important;
+				padding: 0;
+			}
 
-            #modal_MisServicios #fechaContrato .dx-field-label {
-                color: #333;
-                font-size: 13px;
-                font-family: 'Roboto';
-                width: 100% !important;
-                padding: 0;
-            }
+			#modal_MisServicios #fechaContrato span {
+				font-weight: bold;
+			}
 
-            #modal_MisServicios #fechaContrato span {
-                font-weight: bold;
-            }
+			#modal_MisServicios #lblplanMisServicios {
+				padding-top: 20px;
+				font-weight: bold;
+				color: #FF5100;
+			}
 
-            #modal_MisServicios #lblplanMisServicios {
-                padding-top: 20px;
-                font-weight: bold;
-                color: #FF5100;
-            }
+			#modal_MisServicios .valorPropiedadPlan span {
+				font-weight: bold;
+			}
+		/*#modal_MisServicios #btnRenovarPlan, #btnCambiarPlan {
+			background-color: #FF5100;
+			color: #fff;
+			border: 0;
+			font-size: 13px;
+			font-family: 'Roboto';
+		}
+		#modal_MisServicios #btnRenovarPlan:hover, #btnCambiarPlan:hover {
+			background-color: #e14700;
+		}*/
+		#btnCambiarPlan {
+			border-color: #e35100;
+		}
 
-            #modal_MisServicios .valorPropiedadPlan span {
-                font-weight: bold;
-            }
-        /*#modal_MisServicios #btnRenovarPlan, #btnCambiarPlan {
-            background-color: #FF5100;
-            color: #fff;
-            border: 0;
-            font-size: 13px;
-            font-family: 'Roboto';
-        }
-        #modal_MisServicios #btnRenovarPlan:hover, #btnCambiarPlan:hover {
-            background-color: #e14700;
-        }*/
-        #btnCambiarPlan {
-            border-color: #e35100;
-        }
+			#btnCambiarPlan:hover {
+				background-color: #e35100;
+				color: #fff;
+			}
 
-            #btnCambiarPlan:hover {
-                background-color: #e35100;
-                color: #fff;
-            }
+		#btnRenovarPlan:hover {
+			background-color: #c53f00 !important;
+		}
 
-        #btnRenovarPlan:hover {
-            background-color: #c53f00 !important;
-        }
+		/* Modal Historial de recargas */
+		#gridHistorialRecargasPlan td.centrarTextoVerticalmente {
+			vertical-align: middle !important;
+		}
 
-        /* Modal Historial de recargas */
-        #gridHistorialRecargasPlan td.centrarTextoVerticalmente {
-            vertical-align: middle !important;
-        }
+		#gridHistorialRecargasPlan .dxb-bullet {
+			width: 100%;
+		}
 
-        #gridHistorialRecargasPlan .dxb-bullet {
-            width: 100%;
-        }
+		@media (max-width: 3840px) {
+			.floatd {
+				display: block;
+			}
 
-        @media (max-width: 3840px) {
-            .floatd{
-                display: block;
-            }
+			.floatm {
+				display: none;
+			}
+		}
 
-            .floatm{
-                display: none;
-            }
-        }
+		@media (max-width: 1024px) {
+			.floatd {
+				display: none;
+			}
 
-        @media (max-width: 1024px) {
-            .floatd{
-                display: none;
-            }
+			.floatm {
+				display: block;
+			}
+		}
 
-            .floatm{
-                display:block;
-            }
-        }
+		.floatd {
+			position: fixed;
+			width: 45px;
+			height: 45px;
+			bottom: 5px;
+			left: 1%;
+			background-color: #25d366;
+			color: #FFF;
+			border-radius: 50px;
+			text-align: center;
+			font-size: 30px;
+			box-shadow: 2px 2px 3px #999;
+			z-index: 100;
+		}
 
-        .floatd {
-            position: fixed;
-            width: 45px;
-            height: 45px;
-            bottom: 5px;
-            left: 1%;
-            background-color: #25d366;
-            color: #FFF;
-            border-radius: 50px;
-            text-align: center;
-            font-size: 30px;
-            box-shadow: 2px 2px 3px #999;
-            z-index: 100;
-        }
+			.floatd:hover {
+				text-decoration: none;
+				color: #25d366;
+				background-color: #fff;
+			}
 
-        .floatd:hover {
-            text-decoration: none;
-            color: #25d366;
-            background-color: #fff;
-        }
+		.floatm {
+			position: fixed;
+			width: 45px;
+			height: 45px;
+			bottom: 5px;
+			left: 1%;
+			background-color: #25d366;
+			color: #FFF;
+			border-radius: 50px;
+			text-align: center;
+			font-size: 30px;
+			box-shadow: 2px 2px 3px #999;
+			z-index: 100;
+		}
 
-        .floatm {
-            position: fixed;
-            width: 45px;
-            height: 45px;
-            bottom: 5px;
-            left: 1%;
-            background-color: #25d366;
-            color: #FFF;
-            border-radius: 50px;
-            text-align: center;
-            font-size: 30px;
-            box-shadow: 2px 2px 3px #999;
-            z-index: 100;
-        }
+			.floatm:hover {
+				text-decoration: none;
+				color: #25d366;
+				background-color: #fff;
+			}
 
-        .floatm:hover {
-            text-decoration: none;
-            color: #25d366;
-            background-color: #fff;
-        }
+		.whats_text {
+			display: block;
+			top: 30%;
+			left: 110%;
+			width: 60px;
+			margin-right: 10px;
+			margin-top: 7px;
+			transform: translateY(-50%);
+			position: absolute;
+			background-color: #fff;
+			border-radius: 20px;
+			box-shadow: 2px 2px 3px #999;
+			font-size: 12px;
+			font-family: Arial, Helvetica, sans-serif;
+			color: #43474e;
+			line-height: 1.5;
+			padding: 5px;
+			letter-spacing: -.03em;
+		}
 
-        .whats_text {
-            display: block;
-            top: 30%;
-            left: 110%;
-            width: 60px;
-            margin-right: 10px;
-            margin-top: 7px;
-            transform: translateY(-50%);
-            position: absolute;
-            background-color: #fff;
-            border-radius: 20px;
-            box-shadow: 2px 2px 3px #999;
-            font-size: 12px;
-            font-family: Arial, Helvetica, sans-serif;
-            color: #43474e;
-            line-height: 1.5;
-            padding: 5px;
-            letter-spacing: -.03em;
-        }
+			.whats_text:hover {
+				background-color: #25d366;
+				color: #fff;
+			}
 
-        .whats_text:hover{
-            background-color:#25d366;
-            color: #fff;
-        }
+		:fullscreen {
+			.floatd;
 
-        :fullscreen{
-            .floatd {
-                      display: none;
-                   }
-            }
-        /**
-         * Mis Servicios
-         */
-        @media (max-height: 670px), screen and (orientation: portrait) {
-            #modal_MisServicios .modal-body {
-                min-height: 300px;
-                max-height: 60vh;
-                overflow-y: scroll;
-            }
-        }
+		{
+			display: none;
+		}
 
-        .dx-editor-outlined.dx-texteditor-with-label.dx-invalid .dx-texteditor-label .dx-label span,
-        .dx-editor-outlined.dx-texteditor-with-label .dx-texteditor-label .dx-label span,
-        .dx-editor-outlined.dx-texteditor-with-label .dx-texteditor-label .dx-label span {
-            font-size: 12px !important;
-            margin-top: -2px !important;
-            top: -2px !important;
-            color: black !important;
-            background-color: white !important;
-        }
+		}
+		/**
+		 * Mis Servicios
+		 */
+		@media (max-height: 670px), screen and (orientation: portrait) {
+			#modal_MisServicios .modal-body {
+				min-height: 300px;
+				max-height: 60vh;
+				overflow-y: scroll;
+			}
+		}
 
-        .editor_personalizado {
-            height: 28px;
-            margin-bottom: 12px;
-        }
-    </style>
+		.dx-editor-outlined.dx-texteditor-with-label.dx-invalid .dx-texteditor-label .dx-label span,
+		.dx-editor-outlined.dx-texteditor-with-label .dx-texteditor-label .dx-label span,
+		.dx-editor-outlined.dx-texteditor-with-label .dx-texteditor-label .dx-label span {
+			font-size: 12px !important;
+			margin-top: -2px !important;
+			top: -2px !important;
+			color: black !important;
+			background-color: white !important;
+		}
 
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-8Q9FGDP5NN"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
-        gtag('js', new Date());
+		.editor_personalizado {
+			height: 28px;
+			margin-bottom: 12px;
+		}
+	</style>
 
-        gtag('config', 'G-8Q9FGDP5NN');
-        gtag('send', 'event', 'Pagina Vista', 'index', 'Desarrollo');
-    </script>
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-8Q9FGDP5NN"></script>
+	<script>
+		window.dataLayer = window.dataLayer || [];
+		function gtag() { dataLayer.push(arguments); }
+		gtag('js', new Date());
+
+		gtag('config', 'G-8Q9FGDP5NN');
+		gtag('send', 'event', 'Pagina Vista', 'index', 'Desarrollo');
+	</script>
 
 </head>
 <body data-ng-app="app" data-ng-controller="indexController">
 
-    <div id="divpanelmaster" class="navbar navbar-expand-md navbar-dark" style="height:50px">
-        <div class="wmin-0 mr-0">
-            <a href="Master.html" class="d-inline-block">
-                <!--<img src="../../assets/img/LogoAppBlanco.png" class="img-responsive" style="margin-top:3%; width:100% !important;" />-->
-                <img src="" class="img-responsive" id="ImgLogoApp" style="margin-top:3%;max-width:100% !important; min-width: 10% !important;height: 30px; padding-right:4%" />
-            </a>
-        </div>
-
-        <div class="d-md-none">
-            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbar-mobile">
-                <i class="icon-tree5"></i>
-            </button>
-        </div>
-
-        <div class="collapse navbar-collapse" id="navbar-mobile">
-            <ul class="navbar-nav">
-                <li class="nav-item dropdown">
-                    <a id="LinkManualUsuarioApp" class="navbar-nav-link" href="#" target="_blank" title="Ver Manual de Usuario"><i class="icon-address-book2"></i></a>
-                </li>
-
-                <li class="nav-item dropdown">
-                    <a class="navbar-nav-link dropdown-toggle" data-toggle="dropdown">
-                        <span id="IconoModulo" style="margin-right:1%"></span>
-                        <span id="LblAplicacionActual"></span>
-                    </a>
-                    <div class="dropdown-menu dropdown-menu-left">
-                        <a class="dropdown-item" data-ng-repeat="item in ListadoAplicaciones" data-ng-click="CambiarAplicacion(item)">
-                            <span>
-                                <span class="{{item.AplicacionIcono}}"></span>
-                                <span class='font-weight-normal'>{{item.AplicacionDescripcion}}</span>
-                            </span>
-                        </a>
-                    </div>
-                </li>
-
-                <li class="nav-item dropdown dropdown-user" style="margin-top:2px;">
-                    <a class="badge badge-pill mr-md-auto" style="cursor:pointer; margin-top:30%" title="Usuarios Conectados." ng-click="UsuariosConectados()">
-                        <i class="icon-users4"></i>
-                    </a>
-
-                </li>
-            </ul>
-
-            <span class="navbar-text ml-md-3"></span>
-
-            <ul id="divpanelmaster" class="navbar-nav ml-md-auto" style="height:50px">
-                <li class="nav-item" style="margin-top:14px;margin-right:14px">
-                    <label id="lbl_titulo_modoc"></label>
-                </li>
-
-                <li class="nav-item" style="margin-top:14px;margin-right:10px">
-                    <label id="lbl_titulo_periodo" style="margin-right:3px"></label><i id="icono_estado_calendario_master_page"></i>
-                    <div id="tooltip_titulo_periodo"></div>
-                </li>
-
-                <li class="nav-item dropdown">
-                    <a class="navbar-nav-link dropdown-toggle" data-toggle="dropdown">
-                        <span class="icon-office" style="margin-right:1%"></span>
-                        <span id="LblEmpresaAutenticada"></span>
-                    </a>
-                    <div class="dropdown-menu dropdown-menu-right">
-                        <a class="dropdown-item" data-ng-repeat="item in ListadoEmpresas" data-ng-click="CambiarEmpresa(item)">
-                            <span>
-                                <span class='font-weight-semibold' style='margin-right:2%'>{{item.StrTipoId}}:</span><span class='font-weight-normal'>{{item.StrNit}}</span><br /><span class='opacity-75'>{{item.StrEmpresa}}</span>
-                            </span>
-                        </a>
-                    </div>
-                </li>
-
-                <li class="nav-item dropdown dropdown-user" style="margin-top:3px;">
-                    <a class="navbar-nav-link dropdown-toggle" data-toggle="dropdown">
-                        <span class="icon-vcard" style="margin-right:1%"></span>
-                        <span id="LblUsuarioNombre"></span>
-                    </a>
-                    <div class="dropdown-menu dropdown-menu-right" style="width: 230px;">
-                        <span style="margin-left:5%"><i class="icon-user" style="margin-right:5%"></i><span id="LblUsuarioCodigo"></span></span><br />
-                        <span style="margin-left:5%"><i class="icon-envelop" style="margin-right:5%"></i><span id="LblUsuarioMail"></span></span>
-                        <div class="dropdown-divider"></div>
-                        <a class="dropdown-item" data-ng-click="ListaTabsMenu('2310524','Cambio Periodo','CambioPeriodo',false)"><i class="icon-calendar2"></i>Cambiar Periodo</a>
-                        <a id="lstMisServicios" class="dropdown-item" data-ng-click="ObtenerMisServicios(true);"><i class="icon-info22"></i>Mis Servicios</a>
-                        <!--<a class="dropdown-item"><i class="icon-cog2"></i>Perfil</a>-->
-                        <div class="dropdown-divider"></div>
-                        <a class="dropdown-item" ng-click="CerrarSession();"><i class="icon-switch2"></i> Cerrar</a>
-                    </div>
-                </li>
-
-                <li id="LinkSpanAlertaPlan" class="nav-item dropdown dropdown-user" style="margin-top:2px;">
-                    <a class="badge badge-pill mr-md-auto" data-ng-click="ObtenerMisServicios(true);" style="cursor:pointer; margin-top:30%" title="¡Es hora de renovar tu plan!" onclick="">
-                        <i id="SpanAlertaPlan" style="color:red;" class="icon-bell3"></i>
-                    </a>
-                </li>
-
-                <li id="itemMenu_InfoAplicacion" class="nav-item dropdown dropdown-user" style="margin-top:2px;">
-                    <a class="badge badge-pill mr-md-auto" style="cursor:pointer; margin-top:30%" title="Acerca de..." onclick="abrirModal('modal_InfoAplicacion');">
-                        <i class="icon-info22"></i>
-                    </a>
-                </li>
-            </ul>
-        </div>
-    </div>
-
-    <div class="navbar navbar-expand-md navbar-light">
-
-        <div class="text-center d-md-none w-100" style="text-align: left !important;">
-            <button type="button" class="navbar-toggler dropdown-toggle collapsed" data-toggle="collapse" data-target="#navbar-navigation" aria-expanded="false">
-                <i class="icon-menu2 mr-2"></i>
-                Menu
-            </button>
-        </div>
-        <!-- Menu -->
-        <div class="navbar-collapse collapse" id="navbar-navigation">
-            <div data-hgi-menu="Menu">
-
-            </div>
-            <!--<ul class="nav-item nav-item-levels mega-menu-full"><a class="navbar-nav-link dropdown-toggle" data-toggle="dropdown"><i class="font-size-icon icon-primitive-dot mr-2"></i>Ayuda</a>  <div class="dropdown-menu dropdown-content"> <div class="dropdown-content-body"><div class="row"><div class="col-md-3"><div class="font-size-menu line-height-sm font-weight-semibold text-uppercase mt-1">Ayuda<div><div class="dropdown-divider mb-2"></div><div class="dropdown-item-group mb-3 mb-md-0"><ul class="list-unstyled"><li id="menu_2530421"><a id="link_2530421" class="dropdown-item rounded" href="https://www.youtube.com/channel/UCeHqR2JPESYPk_zCy2EmlGw" target="_blank"><i class="font-size-icon icon-youtube"></i><span style="margin: -10px">Canal YouTube</span></a></li><li id="menu_2530422"><a id="link_Manual_Usuario_Menu" class="dropdown-item rounded" href="https://mi.happgi.com/Manuales/ManualUsuarioHappgiAdministracion.pdf" target="_blank"><i class="font-size-icon icon-address-book2"></i><span style="margin: -10px">Manual Usuario</span></a><li id="LinkManualUsuarioApp2"><a class="dropdown-item rounded" href="https://zoom.us/join?descargar=+Ingresar" target="_blank"><i class="font-size-icon icon-video-camera2"></i><span style="margin: -10px">Soporte Remoto</span></a></li></ul></div></div></div></div></div></div></div></ul>-->
-
-        </div>
-        <!-- Menu -->
-
-    </div>
-
-    <!-- main content -->
-    <!-- page content -->
-    <div class="content-wrapper" style="margin-top:10px;">
-
-        <div id="wait" style="display: none; z-index: 9999;">
-            <div class="modal" style="opacity: 0.4; display: block;"></div>
-            <div>
-                <img id="divImgLoading" class="divImgLoading" style="position: absolute; left: 43%; top: 30%; z-index: 9999; width: 10%; height: auto;" />
-            </div>
-        </div>
-
-        <div id="wait2" style="display: none; z-index: 9999;">
-            <div class="modal" style="opacity: 0.4; display: block;"></div>
-            <div>
-                <img id="divImgLoading2" class="divImgLoading2" style="position: absolute; left: 43%; top: 30%; z-index: 9999; width: 10%; height: auto;" />
-            </div>
-        </div>
-
-        <div class="page-header" style="display:none">
-            <div class="page-header-content header-elements-md-inline">
-                <div style="height:40px; margin-top:10px;">
-                    <label id="lbltituloPagina" style="font-size:16px;"></label>
-                </div>
-                <div class="header-elements d-none py-0 mb-3 mb-md-0">
-                    <div class="breadcrumb">
-                        <a href="Master.html" class="breadcrumb-item"><i class="icon-home2 mr-2"></i> Inicio</a>
-                        <label id="lblRutaPagina" class="breadcrumb-item active"></label>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!--Contenido de las paginas-->
-        <div class="content" style="background-color:white">
-            <div id="TabsMenu"></div>
-            <div id="FondoIndex">
-                <img id="cuerpoimgCliente" style="position: absolute;" />
-                <img id="cuerpo" class="img-responsive" style="width: 60%;  margin-left: 20%; margin-right: 20%; opacity: 0.1;" />
-                <!--<img id="cuerpoERP" align="right" style="display:none" class="img-responsive"  />-->
-            </div>
-            <!--<div ng-view></div>-->
-        </div>
-
-        <div class="float" ng-show="AplicativoW>0">
-            <a href="https://web.whatsapp.com/send?phone=573107421367&amp;text=¡Hola!%20tengo%20algunas%20dudas%20referentes%20al%20aplicativo." class="floatd" target="_blank">
-                <div class="whats_text">
-                    <span>Soporte</span>
-                </div>
-                <i class="fa fa-whatsapp my-float"></i>
-            </a>
-            <a href="https://wa.me/573107421367?text=¡Hola!%20tengo%20algunas%20dudas%20referentes%20al%20aplicativo." class="floatm" target="_blank">
-                <div class="whats_text">
-                    <span>Soporte</span>
-                </div>
-                <i class="fa fa-whatsapp my-float"></i>
-            </a>
-        </div>
-
-        <div id="panelfondo" style="opacity: 0.4; "></div>
-        <div id="panelfondoComboTabla" style="opacity: 0.4; "></div>
-    </div>
-    <!-- /main content -->
-    <!-- /page content -->
-    <!-- Footer -->
-    <div style="text-align:center; font-size: 10px; color:#919191;">
-        <!--<div class="text-center d-lg-none w-100">
-            <button type="button" class="navbar-toggler dropdown-toggle" data-toggle="collapse" data-target="#navbar-footer">
-                <i class="icon-unfold mr-2"></i>
-                Footer
-            </button>
-        </div>-->
-        <!--<div class="navbar-collapse collapse" id="navbar-footer">-->
-        <span class="navbar-text text-center">
-            Copyright © 2020 {{AplicacionERPHappgi}} {{VersionAplicativo}} by <a href="http://www.hgi.com.co" target="_blank" style="color:#919191; text-decoration: underline;">HGI S.A.S.</a> Todos los derechos reservados.
-        </span>
-
-        <!--<img src="../../assets/img/LogoAplicacion.png" style="width:6% !important;" />-->
-        <!--<ul class="navbar-nav ml-lg-auto">
-            <li class="nav-item"><a href="https://kopyov.ticksy.com/" class="navbar-nav-link" target="_blank"><i class="icon-lifebuoy mr-2"></i> Support</a></li>
-            <li class="nav-item"><a href="http://demo.interface.club/limitless/docs/" class="navbar-nav-link" target="_blank"><i class="icon-file-text2 mr-2"></i> Docs</a></li>
-            <li class="nav-item"><a href="https://themeforest.net/item/limitless-responsive-web-application-kit/13080328?ref=kopyov" class="navbar-nav-link font-weight-semibold"><span class="text-pink-400"><i class="icon-cart2 mr-2"></i> Purchase</span></a></li>
-        </ul>-->
-        <!--</div>-->
-    </div>
-    <!-- /footer -->
-    <!--Modal de gestión de Cambio de Periodo-->
-    <!--<div id="modal_CambioPeriodo" class="modal fade" style="display: none;">
-
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <div id="EncabezadoModal" class="modal-header">
-                    <h5 style="margin-bottom: 10px;" class="card-body align-items-md-left justify-content-md-between flex-md-wrap">Cambio de Periodo</h5>
-                    <button type="button" id="cerrrarModal" class="close" onclick="cerrarModal('modal_CambioPeriodo');">×</button>
-                </div>
-                <div>
-                    <div data-ng-include="'../Pages/Administracion/CambioPeriodo.html'"></div>
-                </div>
-            </div>
-        </div>
-    </div>-->
-    <!--/Modal de gestión de Cambio de Periodo-->
-    <!--Usuarios Conectados-->
-    <div id="modal_UsuariosConectados" class="modal fade" aria-modal="true" style="padding-right: 17px;">
-        <div class="modal-dialog modal-sm">
-            <div class="modal-content">
-                <div class="modal-header bg-default-600" style="background-color:#293a50">
-                    <h6 class="modal-title">Usuarios Conectados</h6>
-                    <button type="button" id="cerrrarModal" class="close" onclick="cerrarModal('modal_UsuariosConectados');">×</button>
-                </div>
-                <div class="modal-body">
-
-                    <div class="text-center mb-3">
-                        <div class="card-body">
-                            <div class="row">
-                                <div id="gridUsuariosConectados"></div>
-                            </div>
-
-                            <!--<style>
-                                .row{
-                                    box-shadow: 10px 10px 5px lightgray;
-                                }
-
-                            </style>-->
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-        </div>
-    </div>
-    <!--/Usuarios Conectados-->
-    <!--Modal Info. Aplicación-->
-    <div id="modal_InfoAplicacion" class="modal fade" aria-modal="true" style="padding-right: 17px;">
-        <div class="modal-dialog modal-sm">
-            <div class="modal-content">
-                <div class="modal-header bg-warning-600" style="background-color:{{color_aplicativo}}">
-                    <h6 class="modal-title">Acerca de...</h6>
-                    <button type="button" id="cerrrarModal" class="close" onclick="cerrarModal('modal_InfoAplicacion');">×</button>
-                </div>
-
-                <div class="modal-body">
-
-                    <div class="text-center mb-3">
-                        <img src="../../../assets/img/LogoAplicacion.png" class="img-responsive" style="width: 60%; height: 60%; margin-left: 15%; margin-right: 15%;" />
-                        <h4 class="mb-0"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Happgi Versión {{VersionAplicativo}}</font></font></h4>
-                        <span class="d-block" style="margin-top: 5%;"><font style="vertical-align: inherit;"><p style="vertical-align: inherit;">happgi es una aplicación web, diseñada para una rápida implementación, enfocada en procesos ágiles y amigable al usuario, desde la cual podrá gestionar la información de sus clientes, productos y documentos, permitiendo la generación, almacenamiento y transmisión de las facturas de venta, notas crédito y notas débito.</p></font></span>
-
-
-                        <div id="div_redes" style="text-align: center; margin-top: 20%;">
-                            <a href="http://www.happgi.com" target="_blank"><i class="icon-earth" style="color: black"></i></a>
-
-                            &nbsp;
-                            <a href="https://www.facebook.com/happgiOficial/" target="_blank"><i class="icon-facebook2" style="color: black"></i></a>
-
-                            &nbsp;
-                            <a href="http://twitter.com/happgiOficial/" target="_blank"><i class="icon-twitter2" style="color: black"></i></a>
-
-                            &nbsp;
-                            <a href="https://www.linkedin.com/in/happgi-software-empresarial-0a917a1a4" target="_blank"><i class="icon-linkedin" style="color: black"></i></a>
-
-                            &nbsp;
-                            <a href="https://www.youtube.com/channel/UCeHqR2JPESYPk_zCy2EmlGw?view_as=subscriber" target="_blank"><i class="icon-youtube" style="color: black; font-size:large"></i></a>
-
-                        </div>
-
-                        <div id="div_copyright">
-                            <h6 style="text-align: center">
-                                <a href="http://www.happgi.com" target="_blank" title="">http://www.happgi.com</a>
-                                <br />
-                                <a href="mailto:comercial@happgi.com">comercial@happgi.com</a>
-                            </h6>
-                            <span class="navbar-text text-center">
-                                Copyright © 2020 Happgi {{VersionAplicativo}} by <a href="http://www.hgi.com.co" target="_blank">HGI S.A.S.</a><br /> Todos los derechos reservados.
-                            </span>
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-        </div>
-    </div>
-    <!--/Modal Info. Aplicación-->
-    <!-- Modal Suscripción -->
-    <div id="modal_MisServicios" class="modal fade">
-        <div class="modal-dialog">
-
-            <div class="modal-content">
-                <div class="modal-header bg-warning-600" style="background-color:{{color_aplicativo}}">
-                    <h5 class="modal-title">Detalles de tu plan actual</h5>
-                    <button type="button" id="cerrrarModal" class="close" onclick="cerrarModal('modal_MisServicios');">×</button>
-                </div>
-
-                <div class="modal-body">
-                    <div class="row">
-                        <div class="col-md-3">
-                            <img id="imgMisServicios" src="" class="img-responsive" />
-                        </div>
-
-                        <div class="col-md-2"><p id="lblplanMisServicios" style="color:{{color_aplicativo}}"></p></div>
-
-                        <div id="fechaContrato" class="col-md-7" style="text-align: right;">
-                            <div class="dx-field">
-                                <div class="dx-field-label">Comprado el <b>{{MisServicios_FechaInicio | date:'yyyy-MM-dd'}}</b></div>
-                            </div>
-
-                            <div class="dx-field">
-                                <div class="dx-field-label">Vence el <b>{{MisServicios_FechaVencimiento | date:'yyyy-MM-dd'}}</b></div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="row">
-                        <div class="col-md-6" style="margin-top:3.5% !important">
-
-                            <div class="table-responsive">
-                                <table class="table" style="border-top:none !important">
-                                    <thead>
-                                        <tr>
-                                            <th></th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <tr id="pnlPlanesLabel" style="display:none">
-                                            <td style="border-top:none !important">
-                                                <div class="dx-field">
-                                                    <div class="dx-field-label" id="LblDesPlanCampo">Planes: </div>
-                                                    <div class="dx-field-value" style="display: flex !important;">
-                                                        <div id="listaPlanes"></div>
-                                                        <div>
-                                                            <label class="valorPropiedadPlan" style="margin-top:10%; margin-left:4%" id="LblValorPlan"></label>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td style="border-top:none !important">
-                                                <div class="dx-field">
-                                                    <div class="dx-field-label">Módulos: </div>
-                                                    <div class="dx-field-value">
-                                                        <div id="pnlModulosLabel">
-                                                            <div data-ng-repeat="item in ListadodeServicios" style="margin-bottom:5px;">
-                                                                <div style="font-weight: 500;">{{item.AplicacionDescripcion}}</div>
-                                                            </div>
-                                                        </div>
-                                                        <div id="modulosPlan" style="min-height: auto; display:none"></div>
-                                                    </div>
-                                                </div>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td style="border-top:none !important">
-                                                <div class="dx-field">
-                                                    <div class="dx-field-label">Usuarios: </div>
-                                                    <div class="dx-field-value" style="display: flex !important;">
-                                                        <div id="cantUsuariosPlan" style="display:none; width:80px;"></div>
-                                                        <div id="pnlUsuariosLabel">
-                                                            <label class="valorPropiedadPlan" style="margin-top:10%; margin-left:4%" id="LblCantUsuariosPlan"></label>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td style="border-top:none !important">
-                                                <div class="dx-field">
-                                                    <div class="dx-field-label">Documentos: </div>
-                                                    <div class="dx-field-value" style="margin-top:5px;">
-                                                        <div class="valorPropiedadPlan"><span id="lblcantidadDocumentos"></span></div>
-                                                    </div>
-                                                </div>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td style="border-top:none !important">
-                                                <div id="LblPlanActual"></div>
-                                            </td>
-                                        </tr>
-
-                                    </tbody>
-                                </table>
-                            </div>
-
-                            <hr>
-
-                            <div id="detalle_consumo_plan" class="row">
-                                <div class="col-md-10">
-                                    <div id="porcentaje_consumo_plan"></div>
-
-                                    <span id="lblPorcentajeConsumo" style="color: white;position: absolute;top: 5px;left: 0;right: 0;text-align: center;">0%</span>
-                                </div>
-
-                                <div class="col-md-2">
-                                    <div id="btnHistorialRecargasPlan" style="margin-top: 2px;"></div>
-                                </div>
-
-                                <div class="col-md-12">
-                                    <div class="row">
-                                        <div class="col-md-4">
-                                            <label id="lblDocComprados">Comprados: 0</label>
-                                        </div>
-
-                                        <div class="col-md-4">
-                                            <label id="lblDocProcesados">Consumidos: 0</label>
-                                        </div>
-
-                                        <div class="col-md-4">
-                                            <label id="lblDocDisponibles">Disponibles: 0</label>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="col-md-6">
-                            <div class="table-responsive" id="TblPreciosPlan">
-                                <table class="table">
-                                    <thead>
-                                        <tr>
-                                            <th>Precio</th>
-                                            <th>Total</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <tr>
-                                            <td>
-                                                <div class="dx-field" style="margin-top:2% !important;">
-                                                    <span class="text-muted" id="LblPlanPrecio"></span>
-                                                </div>
-                                            </td>
-                                            <td>
-                                                <div class="dx-field" style="margin-top:2% !important;">
-                                                    <span class="text-muted" id="LblPlanTotal"></span>
-                                                </div>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td>
-                                                <div data-ng-repeat="itemP in ListaModulosPrecio" class="dx-field" style="margin-top:2% !important;">
-                                                    <span class="text-muted" id="LblModuloPrecio{{itemT.CodigoApp}}">{{itemP.ModuloPrecio}}</span>
-                                                </div>
-                                            </td>
-                                            <td>
-                                                <div data-ng-repeat="itemT in ListaModulosTotal" class="dx-field" style="margin-top:2% !important;">
-                                                    <span class="text-muted" id="LblModuloTotal{{itemT.CodigoApp}}">{{itemT.ModuloTotal}}</span>
-                                                </div>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td>
-                                                <div class="dx-field" style="margin-top:2% !important;">
-                                                    <span class="text-muted" id="LblUsuariosPrecio"></span>
-                                                </div>
-                                            </td>
-                                            <td>
-                                                <div class="dx-field" style="margin-top:2% !important;">
-                                                    <span class="text-muted" id="LblUsuariosTotal"></span>
-                                                </div>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <th>Total:</th>
-                                            <td class="text-end text-primary"><h5 class="fw-semibold" id="LblPlanValorTotal"></h5></td>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="modal-footer text-right">
-                    <div id="btnRecargarDocPlan"></div>
-                    <div id="btnCambiarPlan"></div>
-                    <div id="btnRenovarPlan"></div>
-                    <div id="btnCancelarCambioPlan"></div>
-                    <div id="btnAceptarCambioPlan"></div>
-                </div>
-            </div>
-
-            <!-- Resumen costo plan -->
-            <div class="dropdown-menu dropdown-content" id="DivSaldos">
-                <div class="dropdown-content-heading">
-                    <asp:Label>Saldo de Documentos</asp:Label>
-                </div>
-
-                <ul class="media-list dropdown-content-body width-400">
-                    <li class="media">
-                        <div class="media-body">
-                            <div id="divDatosPlan">
-                                <div class="col-md-12">
-                                    <div class="col-md-12" style="width: 50px;">
-                                        <div id="Div1">
-                                            <div class="bullet Hgi_plan"></div>
-                                        </div>
-                                    </div>
-
-                                    <label id="lblPlanpostpago"></label>
-
-                                    <div class="col-md-1" style="margin-top: 5px; left: 27%;">
-                                        <label style="color: white;" id="lblPorcentaje">0%</label>
-                                    </div>
-                                </div>
-
-                                <div class="col-md-12">
-                                    <div class="col-md-4">
-                                        <label id="lblComprados"></label>
-                                    </div>
-
-                                    <div class="col-md-4">
-                                        <label id="lblProcesados"></label>
-                                    </div>
-
-                                    <div class="col-md-4">
-                                        <label id="lblDisponibles"></label>
-                                    </div>
-                                </div>
-                                <br />
-                            </div>
-                        </div>
-                    </li>
-                </ul>
-            </div>
-            <!--/ Resumen costo plan -->
-            <!--<div i
-            d="div_copyright">
-                <span class="navbar-text text-center">
-                    Copyright © 2020 Happgi {{VersionAplicativo}} by <a href="http://www.hgi.com.co" target="_blank">HGI S.A.S.</a><br /> Todos los derechos reservados.
-                </span>
-            </div>-->
-
-        </div>
-
-    </div>
-    </div>
-    <!--/ Modal Suscripción -->
-    <!-- Modal Recarga documento -->
-    <div id="modal_RecargaDocumento" class="modal fade">
-        <div class="modal-dialog">
-
-            <div class="modal-content">
-                <div class="modal-header bg-warning-600" style="background-color:{{color_aplicativo}}">
-                    <h5 class="modal-title">Recargas</h5>
-                    <button type="button" id="cerrrarModal" class="close" onclick="cerrarModal('modal_RecargaDocumento');">×</button>
-                </div>
-
-                <div class="modal-body">
-                    <div class="row">
-                        <div class="col-md-12">
-                            <div class="dx-field">
-                                <div class="dx-field-label">Recarga:</div>
-                                <div class="dx-field-value">
-                                    <div id="listaDocumentos"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="row">
-                        <div class="col-md-8"></div>
-
-                        <div class="col-md-4">
-                            <div class="dx-field">
-                                <div class="dx-field-label" style="font-weight: 500; color: #333;">Valor:</div>
-                                <div class="dx-field-value">
-                                    <h6 class="fw-semibold" id="valorRecargaDoc" style="text-align: end; margin: 0;">$ 0</h6>
-                                </div>
-                            </div>
-
-                            <div class="dx-field">
-                                <div class="dx-field-label" style="font-weight: 500; color: #333;">IVA:</div>
-                                <div class="dx-field-value">
-                                    <h6 class="fw-semibold" id="ivaRecargaDoc" style="text-align: end; margin: 0;">$ 0</h6>
-                                </div>
-                            </div>
-
-                            <div class="dx-field">
-                                <div class="dx-field-label" style="font-weight: 700; font-size: .8125rem; color: #333;">Total:</div>
-                                <div class="dx-field-value">
-                                    <h4 class="fw-semibold" id="valorTotalRecarga" style="color: #2196f3 !important; text-align: end; margin: 0;">$ 0</h4>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="modal-footer text-right">
-                    <div id="btnCancelarRecarga"></div>
-                    <div id="btnAceptarRecarga"></div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!--/ Modal Recarga documento -->
-    <!-- Modal Historial recargas plan -->
-    <div id="modal_HistorialCompraPlan" class="modal fade">
-        <div class="modal-dialog" style="max-width: 72%;">
-
-            <div class="modal-content">
-                <div class="modal-header bg-warning-600" style="background-color:{{color_aplicativo}}">
-                    <h5 class="modal-title">Historial recargas de documentos de tu plan</h5>
-                    <button type="button" id="cerrrarModal" class="close" onclick="cerrarModal('modal_HistorialCompraPlan');">×</button>
-                </div>
-
-                <div class="modal-body">
-                    <div class="row">
-                        <div class="col-md-12">
-                            <div id="gridHistorialRecargasPlan"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!--/ Modal Historial recargas plan -->
-
-    <div class="modal" id="ModalValidaciones">
-        <div class="modal-dialog">
-            <div class="modal-content" style="text-align: center;">
-                <!-- Modal Header -->
-                <div>
-                    <div class="swal2-header"><ul class="swal2-progress-steps" style="display: none;"></ul><div class="swal2-icon swal2-error" style="display: none;"><span class="swal2-x-mark"><span class="swal2-x-mark-line-left"></span><span class="swal2-x-mark-line-right"></span></span></div><div class="swal2-icon swal2-question" style="display: none;"></div><div class="swal2-icon swal2-warning swal2-animate-warning-icon" style="display: flex;"></div><div class="swal2-icon swal2-info" style="display: none;"></div><div class="swal2-icon swal2-success" style="display: none;"><div class="swal2-success-circular-line-left" style="background-color: rgb(255, 255, 255);"></div><span class="swal2-success-line-tip"></span> <span class="swal2-success-line-long"></span><div class="swal2-success-ring"></div> <div class="swal2-success-fix" style="background-color: rgb(255, 255, 255);"></div><div class="swal2-success-circular-line-right" style="background-color: rgb(255, 255, 255);"></div></div><img class="swal2-image" style="display: none;"><h2 class="swal2-title" id="swal2-title" style="display: flex;">Notificación</h2><button type="button" class="swal2-close" aria-label="Close this dialog" style="display: none;">×</button></div>
-                </div>
-
-                <!-- Modal body -->
-                <div class="modal-body">
-                    <p id="lblValidacion"></p>
-                </div>
-
-                <!-- Modal footer -->
-                <div class="modal-footer" style="justify-content: center !important;">
-                    <button type="button" class="btn btn-danger" onclick="CerrarMensajeValidaciones();">Aceptar</button>
-                </div>
-
-            </div>
-        </div>
-    </div>
-
-    <!--Modal No hay accesos disponibles-->
-    <div id="modal_No_hay_Conexiones_Disponibles" class="modal fade" style="display: none;">
-
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <div id="EncabezadoModal" class="modal-header">
-                    <h5 style="margin-bottom: 10px;" class="card-body align-items-md-left justify-content-md-between flex-md-wrap">No hay accesos disponibles, si desea desconectar a un usuario, debe seleccionarlo y presionar el botón Desconectar</h5>
-                    <button type="button" id="cerrrarModal" class="close" onclick="cerrarModal('modal_No_hay_Conexiones_Disponibles');">×</button>
-
-                </div>
-                <div class="row">
-                    <div style="padding:40px;" id="Grid_Conexiones_Disponibles"></div>
-                    <div style="margin: 20px;padding-right: 60px;margin-top: -20px;" class="col-md-12 text-right">
-                        <div id="Btn_Descontar_Usuario"></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-
-    <div class="d3-tip" style="position: absolute; top: 0px; display: none; pointer-events: none; box-sizing: border-box;"></div>
-    <div class="d3-tip" style="position: absolute; top: 0px; display: none; pointer-events: none; box-sizing: border-box;"></div>
-    <div class="d3-tip" style="position: absolute; top: 0px; display: none; pointer-events: none; box-sizing: border-box;"></div>
-    <div class="d3-tip" style="position: absolute; top: 0px; display: none; pointer-events: none; box-sizing: border-box;"></div>
-    <div class="d3-tip" style="position: absolute; top: 0px; display: none; pointer-events: none; box-sizing: border-box;"></div>
-    <div class="d3-tip" style="position: absolute; top: 0px; display: none; pointer-events: none; box-sizing: border-box;"></div>
-    <div class="d3-tip" style="position: absolute; top: 0px; display: none; pointer-events: none; box-sizing: border-box;"></div>
-    <div class="d3-tip" style="position: absolute; top: 0px; display: none; pointer-events: none; box-sizing: border-box;"></div>
-
-    <div id="modal_ayuda_aplicacion" class="modal fade" aria-modal="true" tabindex="-1" role="dialog" aria-labelledby="modal_ayuda_aplicacion" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered modal-lg" role="document">
-            <div class="modal-content">
-                <div class="modal-header bg-warning-600" style="background-color:{{color_aplicativo}}">
-                    <div>
-                        <i id="lblIconoAyuda" class="font-size-icon icon-list3"></i>
-                    </div>
-                    <div class="col-md-8">
-                        <span style="margin: -60px" id="lblTituloAyuda">Lineas</span>
-                    </div>
-                    <div class="col-md-2">
-                        <button type="button" id="cerrrarModal" class="close" onclick="cerrarModal('modal_ayuda_aplicacion');">×</button>
-                    </div>
-                </div>
-
-                <div>
-
-                    <embed id="lblTextoAyuda" src="https://www.happgi.com/" width="100%" height="500" frameborder="0" style="border:0" allowfullscreen />
-                    <!--<div id="lblTextoAyuda">-->
-                    <!-- <img src="../../../assets/img/LogoAplicacion.png" class="img-responsive" style="width: 60%; height: 60%; margin-left: 15%; margin-right: 15%;" />
-                    <span class="d-block" style="margin-top: 5%;"><font style="vertical-align: inherit;"><p style="vertical-align: inherit;" id="lblTextoAyuda"></p></font></span>  -->
-                    <!--</div>-->
-                    <!--<a id="lblLinkAyuda" style="display:none" href="" target="_blank" title="Ir al siguiente enlace"></a>-->
-                </div>
-
-            </div>
-        </div>
-    </div>
+	<div id="divpanelmaster" class="navbar navbar-expand-md navbar-dark" style="height:50px">
+		<div class="wmin-0 mr-0">
+			<a href="Master.html" class="d-inline-block">
+				<!--<img src="../../assets/img/LogoAppBlanco.png" class="img-responsive" style="margin-top:3%; width:100% !important;" />-->
+				<img src="" class="img-responsive" id="ImgLogoApp" style="margin-top:3%;max-width:100% !important; min-width: 10% !important;height: 30px; padding-right:4%" />
+			</a>
+		</div>
+
+		<div class="d-md-none">
+			<button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbar-mobile">
+				<i class="icon-tree5"></i>
+			</button>
+		</div>
+
+		<div class="collapse navbar-collapse" id="navbar-mobile">
+			<ul class="navbar-nav">
+				<li class="nav-item dropdown">
+					<a id="LinkManualUsuarioApp" class="navbar-nav-link" href="#" target="_blank" title="Ver Manual de Usuario"><i class="icon-address-book2"></i></a>
+				</li>
+
+				<li class="nav-item dropdown">
+					<a class="navbar-nav-link dropdown-toggle" data-toggle="dropdown">
+						<span id="IconoModulo" style="margin-right:1%"></span>
+						<span id="LblAplicacionActual"></span>
+					</a>
+					<div class="dropdown-menu dropdown-menu-left">
+						<a class="dropdown-item" data-ng-repeat="item in ListadoAplicaciones" data-ng-click="CambiarAplicacion(item)">
+							<span>
+								<span class="{{item.AplicacionIcono}}"></span>
+								<span class='font-weight-normal'>{{item.AplicacionDescripcion}}</span>
+							</span>
+						</a>
+					</div>
+				</li>
+
+				<li class="nav-item dropdown dropdown-user" style="margin-top:2px;">
+					<a class="badge badge-pill mr-md-auto" style="cursor:pointer; margin-top:30%" title="Usuarios Conectados." ng-click="UsuariosConectados()">
+						<i class="icon-users4"></i>
+					</a>
+
+				</li>
+			</ul>
+
+			<span class="navbar-text ml-md-3"></span>
+
+			<ul id="divpanelmaster" class="navbar-nav ml-md-auto" style="height:50px">
+				<li class="nav-item" style="margin-top:14px;margin-right:14px">
+					<label id="lbl_titulo_modoc"></label>
+				</li>
+
+				<li class="nav-item" style="margin-top:14px;margin-right:10px">
+					<label id="lbl_titulo_periodo" style="margin-right:3px"></label><i id="icono_estado_calendario_master_page"></i>
+					<div id="tooltip_titulo_periodo"></div>
+				</li>
+
+				<li class="nav-item dropdown">
+					<a class="navbar-nav-link dropdown-toggle" data-toggle="dropdown">
+						<span class="icon-office" style="margin-right:1%"></span>
+						<span id="LblEmpresaAutenticada"></span>
+					</a>
+					<div class="dropdown-menu dropdown-menu-right">
+						<a class="dropdown-item" data-ng-repeat="item in ListadoEmpresas" data-ng-click="CambiarEmpresa(item)">
+							<span>
+								<span class='font-weight-semibold' style='margin-right:2%'>{{item.StrTipoId}}:</span><span class='font-weight-normal'>{{item.StrNit}}</span><br /><span class='opacity-75'>{{item.StrEmpresa}}</span>
+							</span>
+						</a>
+					</div>
+				</li>
+
+				<li class="nav-item dropdown dropdown-user" style="margin-top:3px;">
+					<a class="navbar-nav-link dropdown-toggle" data-toggle="dropdown">
+						<span class="icon-vcard" style="margin-right:1%"></span>
+						<span id="LblUsuarioNombre"></span>
+					</a>
+					<div class="dropdown-menu dropdown-menu-right" style="width: 230px;">
+						<span style="margin-left:5%"><i class="icon-user" style="margin-right:5%"></i><span id="LblUsuarioCodigo"></span></span><br />
+						<span style="margin-left:5%"><i class="icon-envelop" style="margin-right:5%"></i><span id="LblUsuarioMail"></span></span>
+						<div class="dropdown-divider"></div>
+						<a class="dropdown-item" data-ng-click="ListaTabsMenu('2310524','Cambio Periodo','CambioPeriodo',false)"><i class="icon-calendar2"></i>Cambiar Periodo</a>
+						<a id="lstMisServicios" class="dropdown-item" data-ng-click="ObtenerMisServicios(true);"><i class="icon-info22"></i>Mis Servicios</a>
+						<!--<a class="dropdown-item"><i class="icon-cog2"></i>Perfil</a>-->
+						<div class="dropdown-divider"></div>
+						<a class="dropdown-item" ng-click="CerrarSession();"><i class="icon-switch2"></i> Cerrar</a>
+					</div>
+				</li>
+
+				<li id="LinkSpanAlertaPlan" class="nav-item dropdown dropdown-user" style="margin-top:2px;">
+					<a class="badge badge-pill mr-md-auto" data-ng-click="ObtenerMisServicios(true);" style="cursor:pointer; margin-top:30%" title="¡Es hora de renovar tu plan!" onclick="">
+						<i id="SpanAlertaPlan" style="color:red;" class="icon-bell3"></i>
+					</a>
+				</li>
+
+				<li id="itemMenu_InfoAplicacion" class="nav-item dropdown dropdown-user" style="margin-top:2px;">
+					<a class="badge badge-pill mr-md-auto" style="cursor:pointer; margin-top:30%" title="Acerca de..." onclick="abrirModal('modal_InfoAplicacion');">
+						<i class="icon-info22"></i>
+					</a>
+				</li>
+			</ul>
+		</div>
+	</div>
+
+	<div class="navbar navbar-expand-md navbar-light">
+
+		<div class="text-center d-md-none w-100" style="text-align: left !important;">
+			<button type="button" class="navbar-toggler dropdown-toggle collapsed" data-toggle="collapse" data-target="#navbar-navigation" aria-expanded="false">
+				<i class="icon-menu2 mr-2"></i>
+				Menu
+			</button>
+		</div>
+		<!-- Menu -->
+		<div class="navbar-collapse collapse" id="navbar-navigation">
+			<div data-hgi-menu="Menu">
+
+			</div>
+			<!--<ul class="nav-item nav-item-levels mega-menu-full"><a class="navbar-nav-link dropdown-toggle" data-toggle="dropdown"><i class="font-size-icon icon-primitive-dot mr-2"></i>Ayuda</a>  <div class="dropdown-menu dropdown-content"> <div class="dropdown-content-body"><div class="row"><div class="col-md-3"><div class="font-size-menu line-height-sm font-weight-semibold text-uppercase mt-1">Ayuda<div><div class="dropdown-divider mb-2"></div><div class="dropdown-item-group mb-3 mb-md-0"><ul class="list-unstyled"><li id="menu_2530421"><a id="link_2530421" class="dropdown-item rounded" href="https://www.youtube.com/channel/UCeHqR2JPESYPk_zCy2EmlGw" target="_blank"><i class="font-size-icon icon-youtube"></i><span style="margin: -10px">Canal YouTube</span></a></li><li id="menu_2530422"><a id="link_Manual_Usuario_Menu" class="dropdown-item rounded" href="https://mi.happgi.com/Manuales/ManualUsuarioHappgiAdministracion.pdf" target="_blank"><i class="font-size-icon icon-address-book2"></i><span style="margin: -10px">Manual Usuario</span></a><li id="LinkManualUsuarioApp2"><a class="dropdown-item rounded" href="https://zoom.us/join?descargar=+Ingresar" target="_blank"><i class="font-size-icon icon-video-camera2"></i><span style="margin: -10px">Soporte Remoto</span></a></li></ul></div></div></div></div></div></div></div></ul>-->
+
+		</div>
+		<!-- Menu -->
+
+	</div>
+
+	<!-- main content -->
+	<!-- page content -->
+	<div class="content-wrapper" style="margin-top:10px;">
+
+		<div id="wait" style="display: none; z-index: 9999;">
+			<div class="modal" style="opacity: 0.4; display: block;"></div>
+			<div>
+				<img id="divImgLoading" class="divImgLoading" style="position: absolute; left: 43%; top: 30%; z-index: 9999; width: 10%; height: auto;" />
+			</div>
+		</div>
+
+		<div id="wait2" style="display: none; z-index: 9999;">
+			<div class="modal" style="opacity: 0.4; display: block;"></div>
+			<div>
+				<img id="divImgLoading2" class="divImgLoading2" style="position: absolute; left: 43%; top: 30%; z-index: 9999; width: 10%; height: auto;" />
+			</div>
+		</div>
+
+		<div class="page-header" style="display:none">
+			<div class="page-header-content header-elements-md-inline">
+				<div style="height:40px; margin-top:10px;">
+					<label id="lbltituloPagina" style="font-size:16px;"></label>
+				</div>
+				<div class="header-elements d-none py-0 mb-3 mb-md-0">
+					<div class="breadcrumb">
+						<a href="Master.html" class="breadcrumb-item"><i class="icon-home2 mr-2"></i> Inicio</a>
+						<label id="lblRutaPagina" class="breadcrumb-item active"></label>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!--Contenido de las paginas-->
+		<div class="content" style="background-color:white">
+			<div id="TabsMenu"></div>
+			<div id="FondoIndex">
+				<img id="cuerpoimgCliente" style="position: absolute;" />
+				<img id="cuerpo" class="img-responsive" style="width: 60%;  margin-left: 20%; margin-right: 20%; opacity: 0.1;" />
+				<!--<img id="cuerpoERP" align="right" style="display:none" class="img-responsive"  />-->
+			</div>
+			<!--<div ng-view></div>-->
+		</div>
+
+		<div class="float" ng-show="AplicativoW>0">
+			<a href="https://web.whatsapp.com/send?phone=573107421367&amp;text=¡Hola!%20tengo%20algunas%20dudas%20referentes%20al%20aplicativo." class="floatd" target="_blank">
+				<div class="whats_text">
+					<span>Soporte</span>
+				</div>
+				<i class="fa fa-whatsapp my-float"></i>
+			</a>
+			<a href="https://wa.me/573107421367?text=¡Hola!%20tengo%20algunas%20dudas%20referentes%20al%20aplicativo." class="floatm" target="_blank">
+				<div class="whats_text">
+					<span>Soporte</span>
+				</div>
+				<i class="fa fa-whatsapp my-float"></i>
+			</a>
+		</div>
+
+		<div id="panelfondo" style="opacity: 0.4; "></div>
+		<div id="panelfondoComboTabla" style="opacity: 0.4; "></div>
+	</div>
+	<!-- /main content -->
+	<!-- /page content -->
+	<!-- Footer -->
+	<div style="text-align:center; font-size: 10px; color:#919191;">
+		<!--<div class="text-center d-lg-none w-100">
+			<button type="button" class="navbar-toggler dropdown-toggle" data-toggle="collapse" data-target="#navbar-footer">
+				<i class="icon-unfold mr-2"></i>
+				Footer
+			</button>
+		</div>-->
+		<!--<div class="navbar-collapse collapse" id="navbar-footer">-->
+		<span class="navbar-text text-center">
+			Copyright © 2020 {{AplicacionERPHappgi}} {{VersionAplicativo}} by <a href="http://www.hgi.com.co" target="_blank" style="color:#919191; text-decoration: underline;">HGI S.A.S.</a> Todos los derechos reservados.
+		</span>
+
+		<!--<img src="../../assets/img/LogoAplicacion.png" style="width:6% !important;" />-->
+		<!--<ul class="navbar-nav ml-lg-auto">
+			<li class="nav-item"><a href="https://kopyov.ticksy.com/" class="navbar-nav-link" target="_blank"><i class="icon-lifebuoy mr-2"></i> Support</a></li>
+			<li class="nav-item"><a href="http://demo.interface.club/limitless/docs/" class="navbar-nav-link" target="_blank"><i class="icon-file-text2 mr-2"></i> Docs</a></li>
+			<li class="nav-item"><a href="https://themeforest.net/item/limitless-responsive-web-application-kit/13080328?ref=kopyov" class="navbar-nav-link font-weight-semibold"><span class="text-pink-400"><i class="icon-cart2 mr-2"></i> Purchase</span></a></li>
+		</ul>-->
+		<!--</div>-->
+	</div>
+	<!-- /footer -->
+	<!--Modal de gestión de Cambio de Periodo-->
+	<!--<div id="modal_CambioPeriodo" class="modal fade" style="display: none;">
+
+		<div class="modal-dialog">
+			<div class="modal-content">
+				<div id="EncabezadoModal" class="modal-header">
+					<h5 style="margin-bottom: 10px;" class="card-body align-items-md-left justify-content-md-between flex-md-wrap">Cambio de Periodo</h5>
+					<button type="button" id="cerrrarModal" class="close" onclick="cerrarModal('modal_CambioPeriodo');">×</button>
+				</div>
+				<div>
+					<div data-ng-include="'../Pages/Administracion/CambioPeriodo.html'"></div>
+				</div>
+			</div>
+		</div>
+	</div>-->
+	<!--/Modal de gestión de Cambio de Periodo-->
+	<!--Usuarios Conectados-->
+	<div id="modal_UsuariosConectados" class="modal fade" aria-modal="true" style="padding-right: 17px;">
+		<div class="modal-dialog modal-sm">
+			<div class="modal-content">
+				<div class="modal-header bg-default-600" style="background-color:#293a50">
+					<h6 class="modal-title">Usuarios Conectados</h6>
+					<button type="button" id="cerrrarModal" class="close" onclick="cerrarModal('modal_UsuariosConectados');">×</button>
+				</div>
+				<div class="modal-body">
+
+					<div class="text-center mb-3">
+						<div class="card-body">
+							<div class="row">
+								<div id="gridUsuariosConectados"></div>
+							</div>
+
+							<!--<style>
+								.row{
+									box-shadow: 10px 10px 5px lightgray;
+								}
+
+							</style>-->
+
+						</div>
+
+					</div>
+
+				</div>
+
+			</div>
+		</div>
+	</div>
+	<!--/Usuarios Conectados-->
+	<!--Modal Info. Aplicación-->
+	<div id="modal_InfoAplicacion" class="modal fade" aria-modal="true" style="padding-right: 17px;">
+		<div class="modal-dialog modal-sm">
+			<div class="modal-content">
+				<div class="modal-header bg-warning-600" style="background-color:{{color_aplicativo}}">
+					<h6 class="modal-title">Acerca de...</h6>
+					<button type="button" id="cerrrarModal" class="close" onclick="cerrarModal('modal_InfoAplicacion');">×</button>
+				</div>
+
+				<div class="modal-body">
+
+					<div class="text-center mb-3">
+						<img src="../../../assets/img/LogoAplicacion.png" class="img-responsive" style="width: 60%; height: 60%; margin-left: 15%; margin-right: 15%;" />
+						<h4 class="mb-0"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Happgi Versión {{VersionAplicativo}}</font></font></h4>
+						<span class="d-block" style="margin-top: 5%;"><font style="vertical-align: inherit;"><p style="vertical-align: inherit;">happgi es una aplicación web, diseñada para una rápida implementación, enfocada en procesos ágiles y amigable al usuario, desde la cual podrá gestionar la información de sus clientes, productos y documentos, permitiendo la generación, almacenamiento y transmisión de las facturas de venta, notas crédito y notas débito.</p></font></span>
+
+
+						<div id="div_redes" style="text-align: center; margin-top: 20%;">
+							<a href="http://www.happgi.com" target="_blank"><i class="icon-earth" style="color: black"></i></a>
+
+							&nbsp;
+							<a href="https://www.facebook.com/happgiOficial/" target="_blank"><i class="icon-facebook2" style="color: black"></i></a>
+
+							&nbsp;
+							<a href="http://twitter.com/happgiOficial/" target="_blank"><i class="icon-twitter2" style="color: black"></i></a>
+
+							&nbsp;
+							<a href="https://www.linkedin.com/in/happgi-software-empresarial-0a917a1a4" target="_blank"><i class="icon-linkedin" style="color: black"></i></a>
+
+							&nbsp;
+							<a href="https://www.youtube.com/channel/UCeHqR2JPESYPk_zCy2EmlGw?view_as=subscriber" target="_blank"><i class="icon-youtube" style="color: black; font-size:large"></i></a>
+
+						</div>
+
+						<div id="div_copyright">
+							<h6 style="text-align: center">
+								<a href="http://www.happgi.com" target="_blank" title="">http://www.happgi.com</a>
+								<br />
+								<a href="mailto:comercial@happgi.com">comercial@happgi.com</a>
+							</h6>
+							<span class="navbar-text text-center">
+								Copyright © 2020 Happgi {{VersionAplicativo}} by <a href="http://www.hgi.com.co" target="_blank">HGI S.A.S.</a><br /> Todos los derechos reservados.
+							</span>
+						</div>
+
+					</div>
+
+				</div>
+
+			</div>
+		</div>
+	</div>
+	<!--/Modal Info. Aplicación-->
+	<!-- Modal Suscripción -->
+	<div id="modal_MisServicios" class="modal fade">
+		<div class="modal-dialog">
+
+			<div class="modal-content">
+				<div class="modal-header bg-warning-600" style="background-color:{{color_aplicativo}}">
+					<h5 class="modal-title">Detalles de tu plan actual</h5>
+					<button type="button" id="cerrrarModal" class="close" onclick="cerrarModal('modal_MisServicios');">×</button>
+				</div>
+
+				<div class="modal-body">
+					<div class="row">
+						<div class="col-md-3">
+							<img id="imgMisServicios" src="" class="img-responsive" />
+						</div>
+
+						<div class="col-md-2"><p id="lblplanMisServicios" style="color:{{color_aplicativo}}"></p></div>
+
+						<div id="fechaContrato" class="col-md-7" style="text-align: right;">
+							<div class="dx-field">
+								<div class="dx-field-label">Comprado el <b>{{MisServicios_FechaInicio | date:'yyyy-MM-dd'}}</b></div>
+							</div>
+
+							<div class="dx-field">
+								<div class="dx-field-label">Vence el <b>{{MisServicios_FechaVencimiento | date:'yyyy-MM-dd'}}</b></div>
+							</div>
+						</div>
+					</div>
+
+					<div class="row">
+						<div class="col-md-6" style="margin-top:3.5% !important">
+
+							<div class="table-responsive">
+								<table class="table" style="border-top:none !important">
+									<thead>
+										<tr>
+											<th></th>
+										</tr>
+									</thead>
+									<tbody>
+										<tr id="pnlPlanesLabel" style="display:none">
+											<td style="border-top:none !important">
+												<div class="dx-field">
+													<div class="dx-field-label" id="LblDesPlanCampo">Planes: </div>
+													<div class="dx-field-value" style="display: flex !important;">
+														<div id="listaPlanes"></div>
+														<div>
+															<label class="valorPropiedadPlan" style="margin-top:10%; margin-left:4%" id="LblValorPlan"></label>
+														</div>
+													</div>
+												</div>
+											</td>
+										</tr>
+										<tr>
+											<td style="border-top:none !important">
+												<div class="dx-field">
+													<div class="dx-field-label">Módulos: </div>
+													<div class="dx-field-value">
+														<div id="pnlModulosLabel">
+															<div data-ng-repeat="item in ListadodeServicios" style="margin-bottom:5px;">
+																<div style="font-weight: 500;">{{item.AplicacionDescripcion}}</div>
+															</div>
+														</div>
+														<div id="modulosPlan" style="min-height: auto; display:none"></div>
+													</div>
+												</div>
+											</td>
+										</tr>
+										<tr>
+											<td style="border-top:none !important">
+												<div class="dx-field">
+													<div class="dx-field-label">Usuarios: </div>
+													<div class="dx-field-value" style="display: flex !important;">
+														<div id="cantUsuariosPlan" style="display:none; width:80px;"></div>
+														<div id="pnlUsuariosLabel">
+															<label class="valorPropiedadPlan" style="margin-top:10%; margin-left:4%" id="LblCantUsuariosPlan"></label>
+														</div>
+													</div>
+												</div>
+											</td>
+										</tr>
+										<tr>
+											<td style="border-top:none !important">
+												<div class="dx-field">
+													<div class="dx-field-label">Documentos: </div>
+													<div class="dx-field-value" style="margin-top:5px;">
+														<div class="valorPropiedadPlan"><span id="lblcantidadDocumentos"></span></div>
+													</div>
+												</div>
+											</td>
+										</tr>
+										<tr>
+											<td style="border-top:none !important">
+												<div id="LblPlanActual"></div>
+											</td>
+										</tr>
+
+									</tbody>
+								</table>
+							</div>
+
+							<hr>
+
+							<div id="detalle_consumo_plan" class="row">
+								<div class="col-md-10">
+									<div id="porcentaje_consumo_plan"></div>
+
+									<span id="lblPorcentajeConsumo" style="color: white;position: absolute;top: 5px;left: 0;right: 0;text-align: center;">0%</span>
+								</div>
+
+								<div class="col-md-2">
+									<div id="btnHistorialRecargasPlan" style="margin-top: 2px;"></div>
+								</div>
+
+								<div class="col-md-12">
+									<div class="row">
+										<div class="col-md-4">
+											<label id="lblDocComprados">Comprados: 0</label>
+										</div>
+
+										<div class="col-md-4">
+											<label id="lblDocProcesados">Consumidos: 0</label>
+										</div>
+
+										<div class="col-md-4">
+											<label id="lblDocDisponibles">Disponibles: 0</label>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+
+						<div class="col-md-6">
+							<div class="table-responsive" id="TblPreciosPlan">
+								<table class="table">
+									<thead>
+										<tr>
+											<th>Precio</th>
+											<th>Total</th>
+										</tr>
+									</thead>
+									<tbody>
+										<tr>
+											<td>
+												<div class="dx-field" style="margin-top:2% !important;">
+													<span class="text-muted" id="LblPlanPrecio"></span>
+												</div>
+											</td>
+											<td>
+												<div class="dx-field" style="margin-top:2% !important;">
+													<span class="text-muted" id="LblPlanTotal"></span>
+												</div>
+											</td>
+										</tr>
+										<tr>
+											<td>
+												<div data-ng-repeat="itemP in ListaModulosPrecio" class="dx-field" style="margin-top:2% !important;">
+													<span class="text-muted" id="LblModuloPrecio{{itemT.CodigoApp}}">{{itemP.ModuloPrecio}}</span>
+												</div>
+											</td>
+											<td>
+												<div data-ng-repeat="itemT in ListaModulosTotal" class="dx-field" style="margin-top:2% !important;">
+													<span class="text-muted" id="LblModuloTotal{{itemT.CodigoApp}}">{{itemT.ModuloTotal}}</span>
+												</div>
+											</td>
+										</tr>
+										<tr>
+											<td>
+												<div class="dx-field" style="margin-top:2% !important;">
+													<span class="text-muted" id="LblUsuariosPrecio"></span>
+												</div>
+											</td>
+											<td>
+												<div class="dx-field" style="margin-top:2% !important;">
+													<span class="text-muted" id="LblUsuariosTotal"></span>
+												</div>
+											</td>
+										</tr>
+										<tr>
+											<th>Total:</th>
+											<td class="text-end text-primary"><h5 class="fw-semibold" id="LblPlanValorTotal"></h5></td>
+										</tr>
+									</tbody>
+								</table>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="modal-footer text-right">
+					<div id="btnRecargarDocPlan"></div>
+					<div id="btnCambiarPlan"></div>
+					<div id="btnRenovarPlan"></div>
+					<div id="btnCancelarCambioPlan"></div>
+					<div id="btnAceptarCambioPlan"></div>
+				</div>
+			</div>
+
+			<!-- Resumen costo plan -->
+			<div class="dropdown-menu dropdown-content" id="DivSaldos">
+				<div class="dropdown-content-heading">
+					<asp:Label>Saldo de Documentos</asp:Label>
+				</div>
+
+				<ul class="media-list dropdown-content-body width-400">
+					<li class="media">
+						<div class="media-body">
+							<div id="divDatosPlan">
+								<div class="col-md-12">
+									<div class="col-md-12" style="width: 50px;">
+										<div id="Div1">
+											<div class="bullet Hgi_plan"></div>
+										</div>
+									</div>
+
+									<label id="lblPlanpostpago"></label>
+
+									<div class="col-md-1" style="margin-top: 5px; left: 27%;">
+										<label style="color: white;" id="lblPorcentaje">0%</label>
+									</div>
+								</div>
+
+								<div class="col-md-12">
+									<div class="col-md-4">
+										<label id="lblComprados"></label>
+									</div>
+
+									<div class="col-md-4">
+										<label id="lblProcesados"></label>
+									</div>
+
+									<div class="col-md-4">
+										<label id="lblDisponibles"></label>
+									</div>
+								</div>
+								<br />
+							</div>
+						</div>
+					</li>
+				</ul>
+			</div>
+			<!--/ Resumen costo plan -->
+			<!--<div i
+			d="div_copyright">
+				<span class="navbar-text text-center">
+					Copyright © 2020 Happgi {{VersionAplicativo}} by <a href="http://www.hgi.com.co" target="_blank">HGI S.A.S.</a><br /> Todos los derechos reservados.
+				</span>
+			</div>-->
+
+		</div>
+
+	</div>
+	</div>
+	<!--/ Modal Suscripción -->
+	<!-- Modal Recarga documento -->
+	<div id="modal_RecargaDocumento" class="modal fade">
+		<div class="modal-dialog">
+
+			<div class="modal-content">
+				<div class="modal-header bg-warning-600" style="background-color:{{color_aplicativo}}">
+					<h5 class="modal-title">Recargas</h5>
+					<button type="button" id="cerrrarModal" class="close" onclick="cerrarModal('modal_RecargaDocumento');">×</button>
+				</div>
+
+				<div class="modal-body">
+					<div class="row">
+						<div class="col-md-12">
+							<div class="dx-field">
+								<div class="dx-field-label">Recarga:</div>
+								<div class="dx-field-value">
+									<div id="listaDocumentos"></div>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<div class="row">
+						<div class="col-md-8"></div>
+
+						<div class="col-md-4">
+							<div class="dx-field">
+								<div class="dx-field-label" style="font-weight: 500; color: #333;">Valor:</div>
+								<div class="dx-field-value">
+									<h6 class="fw-semibold" id="valorRecargaDoc" style="text-align: end; margin: 0;">$ 0</h6>
+								</div>
+							</div>
+
+							<div class="dx-field">
+								<div class="dx-field-label" style="font-weight: 500; color: #333;">IVA:</div>
+								<div class="dx-field-value">
+									<h6 class="fw-semibold" id="ivaRecargaDoc" style="text-align: end; margin: 0;">$ 0</h6>
+								</div>
+							</div>
+
+							<div class="dx-field">
+								<div class="dx-field-label" style="font-weight: 700; font-size: .8125rem; color: #333;">Total:</div>
+								<div class="dx-field-value">
+									<h4 class="fw-semibold" id="valorTotalRecarga" style="color: #2196f3 !important; text-align: end; margin: 0;">$ 0</h4>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="modal-footer text-right">
+					<div id="btnCancelarRecarga"></div>
+					<div id="btnAceptarRecarga"></div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!--/ Modal Recarga documento -->
+	<!-- Modal Historial recargas plan -->
+	<div id="modal_HistorialCompraPlan" class="modal fade">
+		<div class="modal-dialog" style="max-width: 72%;">
+
+			<div class="modal-content">
+				<div class="modal-header bg-warning-600" style="background-color:{{color_aplicativo}}">
+					<h5 class="modal-title">Historial recargas de documentos de tu plan</h5>
+					<button type="button" id="cerrrarModal" class="close" onclick="cerrarModal('modal_HistorialCompraPlan');">×</button>
+				</div>
+
+				<div class="modal-body">
+					<div class="row">
+						<div class="col-md-12">
+							<div id="gridHistorialRecargasPlan"></div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!--/ Modal Historial recargas plan -->
+
+	<div class="modal" id="ModalValidaciones">
+		<div class="modal-dialog">
+			<div class="modal-content" style="text-align: center;">
+				<!-- Modal Header -->
+				<div>
+					<div class="swal2-header"><ul class="swal2-progress-steps" style="display: none;"></ul><div class="swal2-icon swal2-error" style="display: none;"><span class="swal2-x-mark"><span class="swal2-x-mark-line-left"></span><span class="swal2-x-mark-line-right"></span></span></div><div class="swal2-icon swal2-question" style="display: none;"></div><div class="swal2-icon swal2-warning swal2-animate-warning-icon" style="display: flex;"></div><div class="swal2-icon swal2-info" style="display: none;"></div><div class="swal2-icon swal2-success" style="display: none;"><div class="swal2-success-circular-line-left" style="background-color: rgb(255, 255, 255);"></div><span class="swal2-success-line-tip"></span> <span class="swal2-success-line-long"></span><div class="swal2-success-ring"></div> <div class="swal2-success-fix" style="background-color: rgb(255, 255, 255);"></div><div class="swal2-success-circular-line-right" style="background-color: rgb(255, 255, 255);"></div></div><img class="swal2-image" style="display: none;"><h2 class="swal2-title" id="swal2-title" style="display: flex;">Notificación</h2><button type="button" class="swal2-close" aria-label="Close this dialog" style="display: none;">×</button></div>
+				</div>
+
+				<!-- Modal body -->
+				<div class="modal-body">
+					<p id="lblValidacion"></p>
+				</div>
+
+				<!-- Modal footer -->
+				<div class="modal-footer" style="justify-content: center !important;">
+					<button type="button" class="btn btn-danger" onclick="CerrarMensajeValidaciones();">Aceptar</button>
+				</div>
+
+			</div>
+		</div>
+	</div>
+
+	<!--Modal No hay accesos disponibles-->
+	<div id="modal_No_hay_Conexiones_Disponibles" class="modal fade" style="display: none;">
+
+		<div class="modal-dialog">
+			<div class="modal-content">
+				<div id="EncabezadoModal" class="modal-header">
+					<h5 style="margin-bottom: 10px;" class="card-body align-items-md-left justify-content-md-between flex-md-wrap">No hay accesos disponibles, si desea desconectar a un usuario, debe seleccionarlo y presionar el botón Desconectar</h5>
+					<button type="button" id="cerrrarModal" class="close" onclick="cerrarModal('modal_No_hay_Conexiones_Disponibles');">×</button>
+
+				</div>
+				<div class="row">
+					<div style="padding:40px;" id="Grid_Conexiones_Disponibles"></div>
+					<div style="margin: 20px;padding-right: 60px;margin-top: -20px;" class="col-md-12 text-right">
+						<div id="Btn_Descontar_Usuario"></div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+
+	<div class="d3-tip" style="position: absolute; top: 0px; display: none; pointer-events: none; box-sizing: border-box;"></div>
+	<div class="d3-tip" style="position: absolute; top: 0px; display: none; pointer-events: none; box-sizing: border-box;"></div>
+	<div class="d3-tip" style="position: absolute; top: 0px; display: none; pointer-events: none; box-sizing: border-box;"></div>
+	<div class="d3-tip" style="position: absolute; top: 0px; display: none; pointer-events: none; box-sizing: border-box;"></div>
+	<div class="d3-tip" style="position: absolute; top: 0px; display: none; pointer-events: none; box-sizing: border-box;"></div>
+	<div class="d3-tip" style="position: absolute; top: 0px; display: none; pointer-events: none; box-sizing: border-box;"></div>
+	<div class="d3-tip" style="position: absolute; top: 0px; display: none; pointer-events: none; box-sizing: border-box;"></div>
+	<div class="d3-tip" style="position: absolute; top: 0px; display: none; pointer-events: none; box-sizing: border-box;"></div>
+
+	<div id="modal_ayuda_aplicacion" class="modal fade" aria-modal="true" tabindex="-1" role="dialog" aria-labelledby="modal_ayuda_aplicacion" aria-hidden="true">
+		<div class="modal-dialog modal-dialog-scrollable modal-dialog-centered modal-lg" role="document">
+			<div class="modal-content">
+				<div class="modal-header bg-warning-600" style="background-color:{{color_aplicativo}}">
+					<div>
+						<i id="lblIconoAyuda" class="font-size-icon icon-list3"></i>
+					</div>
+					<div class="col-md-8">
+						<span style="margin: -60px" id="lblTituloAyuda">Lineas</span>
+					</div>
+					<div class="col-md-2">
+						<button type="button" id="cerrrarModal" class="close" onclick="cerrarModal('modal_ayuda_aplicacion');">×</button>
+					</div>
+				</div>
+
+				<div>
+
+					<embed id="lblTextoAyuda" src="https://www.happgi.com/" width="100%" height="500" frameborder="0" style="border:0" allowfullscreen />
+					<!--<div id="lblTextoAyuda">-->
+					<!-- <img src="../../../assets/img/LogoAplicacion.png" class="img-responsive" style="width: 60%; height: 60%; margin-left: 15%; margin-right: 15%;" />
+					<span class="d-block" style="margin-top: 5%;"><font style="vertical-align: inherit;"><p style="vertical-align: inherit;" id="lblTextoAyuda"></p></font></span>  -->
+					<!--</div>-->
+					<!--<a id="lblLinkAyuda" style="display:none" href="" target="_blank" title="Ir al siguiente enlace"></a>-->
+				</div>
+
+			</div>
+		</div>
+	</div>
 
 </body>
