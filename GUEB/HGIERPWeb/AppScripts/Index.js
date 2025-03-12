@@ -567,7 +567,7 @@ app.controller("indexController", function ($http, $scope, $routeParams, $compil
 				PageInfo = { templateUrl: "../Pages/Administrativo/Utilitarios/Tesoreria/DispersionFondosAd.html", tituloPagina: "Dispersión de Fondos", rutaPagina: "DispersionFondosAd" };
 				break;
 			case "ParametrizacionPuntos":
-				PageInfo = { templateUrl: "../Pages/Administrativo/Utilitarios/Tesoreria/DispersionFondosAd.html", tituloPagina: "Parametrización Puntos", rutaPagina: "ParametrizacionPuntos" };
+				PageInfo = { templateUrl: "../Pages/General/Utilitarios/ParametrizacionPuntos.html", tituloPagina: "Parametrización Puntos", rutaPagina: "ParametrizacionPuntos" };
 				break;
 
 				/*TRANSACCIONES*/
