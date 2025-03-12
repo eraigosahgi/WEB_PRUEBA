@@ -1074,4 +1074,10 @@
   <data name="Extractos" xml:space="preserve">
     <value>2310611</value>
   </data>
+  <data name="AdminParametrizacionPuntos" xml:space="preserve">
+    <value>2310640</value>
+  </data>
+  <data name="PosParametrizacionPuntos" xml:space="preserve">
+    <value>2640616</value>
+  </data>
 </root>

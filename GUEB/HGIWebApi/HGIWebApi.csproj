@@ -492,6 +492,7 @@
     <Compile Include="ApiControllers\General\Usuarios\OpcionesExtrasPorUsuarioApiController.cs" />
     <Compile Include="ApiControllers\General\Usuarios\UsuariosTemporalesApiController.cs" />
     <Compile Include="ApiControllers\General\Utilitarios\ActivarDocumentosApiController.cs" />
+    <Compile Include="ApiControllers\General\Utilitarios\ParametrizacionPuntosApiController.cs" />
     <Compile Include="ApiControllers\General\Utilitarios\UtilidadesGeneralesApiController.cs" />
     <Compile Include="ApiControllers\Herramientas\Interfaz\InterfazContableApiController.cs" />
     <Compile Include="ApiControllers\General\Localizacion\CentrosCostosApiController.cs" />
@@ -792,7 +793,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54065</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:61078/</IISUrl>
+          <IISUrl>http://localhost:65515/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

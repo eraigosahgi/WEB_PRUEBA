@@ -133,6 +133,15 @@ namespace HGIWebApi.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 2310640.
+        /// </summary>
+        internal static string AdminParametrizacionPuntos {
+            get {
+                return ResourceManager.GetString("AdminParametrizacionPuntos", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 23199101.
         /// </summary>
         internal static string AdminPlandeCuentas {
@@ -2154,6 +2163,15 @@ namespace HGIWebApi.Properties {
         internal static string PosMovimientosCaja {
             get {
                 return ResourceManager.GetString("PosMovimientosCaja", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 2640616.
+        /// </summary>
+        internal static string PosParametrizacionPuntos {
+            get {
+                return ResourceManager.GetString("PosParametrizacionPuntos", resourceCulture);
             }
         }
         

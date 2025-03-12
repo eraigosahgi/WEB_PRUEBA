@@ -10,13 +10,13 @@
 
 
 // Escucha el mensaje enviado desde la ventana principal
-window.addEventListener('message', function(event) {
-    if (event.origin !== window.location.origin) return; // Verifica el origen por seguridad
-    const receivedData = event.data;
+window.addEventListener('message', function (event) {
+	if (event.origin !== window.location.origin) return; // Verifica el origen por seguridad
+	const receivedData = event.data;
 
-    
-    SessionStorageToken(receivedData);    
-    window.location.assign("../../Views/Masters/Master.html");
+
+	SessionStorageToken(receivedData);
+	window.location.assign("../../Views/Masters/Master.html");
 }, false);
 
 
@@ -565,6 +565,9 @@ app.controller("indexController", function ($http, $scope, $routeParams, $compil
 				break;
 			case "DispersionFondosAd":
 				PageInfo = { templateUrl: "../Pages/Administrativo/Utilitarios/Tesoreria/DispersionFondosAd.html", tituloPagina: "Dispersión de Fondos", rutaPagina: "DispersionFondosAd" };
+				break;
+			case "ParametrizacionPuntos":
+				PageInfo = { templateUrl: "../Pages/Administrativo/Utilitarios/Tesoreria/DispersionFondosAd.html", tituloPagina: "Parametrización Puntos", rutaPagina: "ParametrizacionPuntos" };
 				break;
 
 				/*TRANSACCIONES*/
@@ -1341,18 +1344,18 @@ app.controller("indexController", function ($http, $scope, $routeParams, $compil
 		if (datos_app.Notificacion)
 
 			SrvUsuarios.CambioModulo(datos_app.AplicacionCodigo).then(function (response) {
-			    console.log(response);
+				console.log(response);
 
 
-               
 
-// Abre una nueva pestaña
-            const newWindow = window.open('../Masters/Master', '_blank');
 
-            newWindow.onload = function () {
-                // Envía los datos a la nueva pestaña usando postMessage
-                newWindow.postMessage(response, '*');
-            };
+				// Abre una nueva pestaña
+				const newWindow = window.open('../Masters/Master', '_blank');
+
+				newWindow.onload = function () {
+					// Envía los datos a la nueva pestaña usando postMessage
+					newWindow.postMessage(response, '*');
+				};
 
 				try {
 					//if (response != null) {
