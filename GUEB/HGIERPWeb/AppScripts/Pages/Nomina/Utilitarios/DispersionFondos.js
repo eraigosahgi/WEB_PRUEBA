@@ -21,7 +21,8 @@ app.controller('DispersionFondosController', function DispersionFondosController
 
 	// Banco
 	CargarListaLookupGen("/api/Bancos/ConsultarNew/?valida_permiso=false", "DispersionFondo_Banco", "Bancos", "StrIdBanco", "StrDescripcion", 1, "", "DispersionFondo_Banco", "");
-	$("#txt_lista_DispersionFondo_Banco").dxLookup({
+    $("#txt_lista_DispersionFondo_Banco").dxLookup({
+        label: "Banco",
 		tabIndex: 1,
 		showClearButton: true,
 		clearButtonText: 'Limpiar',
@@ -54,6 +55,7 @@ app.controller('DispersionFondosController', function DispersionFondosController
 	// Entidad Financiera
 	CargarListaLookupGen("/api/EntidadesFinancieras/ConsultarNew/?valida_permiso=false", "DispersionFondo_Entidad", "Entidades Financieras", "StrIdEntidad", "StrDescripcion", 2, "", "", "TODOS");
 	$("#txt_lista_DispersionFondo_Entidad").dxLookup({
+        label: "Entidad",
 		showClearButton: true,
 		clearButtonText: 'Limpiar',
 		//onValueChanged: function (e) {
@@ -65,6 +67,7 @@ app.controller('DispersionFondosController', function DispersionFondosController
 	// Empleado
 	CargarListaLookupGen("/api/Empleados/ConsultarNew/?valida_permiso=false", "DispersionFondo_Empleado", "Empleados", "StrIdEmpleado", "StrNombre", 3, "", "", "TODOS");
 	$("#txt_lista_DispersionFondo_Empleado").dxLookup({
+	    label: "Empleado",
 		showClearButton: true,
 		clearButtonText: 'Limpiar',
 		//onValueChanged: function (e) {
@@ -94,6 +97,7 @@ app.controller('DispersionFondosController', function DispersionFondosController
 	// Sucursal
 	CargarListaLookupGen("/api/Sucursales/ObtenerLista/?valida_permiso=false", "DispersionFondo_Sucursal", "Sucursales", "StrIdSucursal", "StrDescripcion", 4, "", "", "TODOS");
 	$("#txt_lista_DispersionFondo_Sucursal").dxLookup({
+	    label: "Sucursal",
 		showClearButton: true,
 		clearButtonText: 'Limpiar',
 		//onValueChanged: function (e) {
@@ -105,6 +109,7 @@ app.controller('DispersionFondosController', function DispersionFondosController
 	// Centro de costo
 	CargarListaLookupGen("/api/CentrosCostos/ObtenerLista/?valida_permiso=false", "DispersionFondo_cCosto", "Centros de costo", "StrIdCCosto", "StrDescripcion", 5, "", "", "TODOS");
 	$("#txt_lista_DispersionFondo_cCosto").dxLookup({
+	    label: "Centro de costo",
 		showClearButton: true,
 		clearButtonText: 'Limpiar',
 		//onValueChanged: function (e) {
@@ -116,6 +121,7 @@ app.controller('DispersionFondosController', function DispersionFondosController
 	// Subcentro de costo
 	CargarListaLookupGen("/api/SubCentrosCostos/ObtenerLista/?valida_permiso=false", "DispersionFondo_subcCosto", "Subcentros de costo", "StrIdSubCCosto", "StrDescripcion", 6, "", "", "TODOS");
 	$("#txt_lista_DispersionFondo_subcCosto").dxLookup({
+	    label: "Subcentro de costo",
 		showClearButton: true,
 		clearButtonText: 'Limpiar',
 		//onValueChanged: function (e) {
@@ -194,6 +200,7 @@ app.controller('DispersionFondosController', function DispersionFondosController
 
 	// Elaboración
 	$("#dispersionFondo_FechaElaboracion").dxDateBox({
+	    label: "Elaboración",
 		tabIndex: 12,
 		type: "date",
 		displayFormat: "yyyy-MM-dd",
@@ -205,6 +212,7 @@ app.controller('DispersionFondosController', function DispersionFondosController
 
 	// Aplica
 	$("#dispersionFondo_FechaAplica").dxDateBox({
+	    label: "Aplica",
 		tabIndex: 13,
 		type: "date",
 		displayFormat: "yyyy-MM-dd",
@@ -240,9 +248,16 @@ app.controller('DispersionFondosController', function DispersionFondosController
 		icon: 'save',
 		text: "Generar plano",
 		type: "default",
+		validationGroup: ValidarDispersionFondos,
 		onClick: function (e) {
-			// Ejecutar función para generar el archivo plano
-			generarArchivoPlanoDispersionFondo();
+		    var result = e.validationGroup.validate();
+		    if (result.isValid) {
+		        // Ejecutar función para generar el archivo plano
+		        generarArchivoPlanoDispersionFondo();
+		    } else {
+		        //Mostrar mensaje requerido
+		        DevExpress.ui.notify("Los campos resaltados son obligatorios.", 'error', 3000);
+		    }
 		}
 	});
 	

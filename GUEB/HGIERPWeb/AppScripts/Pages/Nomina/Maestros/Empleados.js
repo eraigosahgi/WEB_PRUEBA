@@ -406,12 +406,26 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
             Datos_Empleado_Codigo = data.value;
 
             envia_foco_al_siguiente_campo(data.component._options._optionManager._options.tabIndex);
+
+            $("#txtEmpleado_Id").dxTextBox({}).dxValidator({
+                validationGroup: GrupoValidarEmpleadoGestion,
+                validationRules: [{
+                    type: "required",
+                    message: "El número de identificación es requerido."
+                },
+                {
+                    type: "stringLength",
+                    max: 50,
+                    min: 6,
+                    message: "El número de identificación no puede ser mayor a 50 digitos ni menor a 6."
+                },
+                {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "El número de identificación no debe contener caracteres especiales."
+                }]
+            });
         },
-        //onFocusOut: function (data) {
-        //    if (Proceso == "Nuevo") {
-        //        MaestroExiste(AlmacenEmpleados, "StrIdEmpleado", "StrNombre", data.component._changedValue);
-        //    }
-        //}
     }).dxValidator({
         validationGroup: GrupoValidarEmpleadoGestion,
         validationRules: [{
@@ -423,7 +437,12 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
 		    max: 50,
 		    min: 6,
 		    message: "El número de identificación no puede ser mayor a 50 digitos ni menor a 6."
-		}]
+		},
+        {
+            type: "pattern",
+            pattern: "^[a-zA-Z0-9]+$",
+            message: "El número de identificación no debe contener caracteres especiales."
+        }]
     });
 
     // Nombre
@@ -497,6 +516,11 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
                     max: 12,
                     min: 1,
                     message: "El primer nombre no puede tener más de 12 caracteres."
+                },
+                {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "El primer nombre no debe contener caracteres especiales."
                 }]
             });
         }
@@ -511,6 +535,11 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
             max: 12,
             min: 1,
             message: "El primer nombre no puede tener más de 12 caracteres."
+        },
+        {
+            type: "pattern",
+            pattern: "^[a-zA-Z0-9]+$",
+            message: "El primer nombre no debe contener caracteres especiales."
         }]
     });
 
@@ -531,6 +560,11 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
                     max: 12,
                     min: 0,
                     message: "El segundo nombre no puede tener más de 12 caracteres."
+                },
+                {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "El segundo nombre no debe contener caracteres especiales."
                 }]
             });
 
@@ -543,6 +577,11 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
             max: 12,
             min: 0,
             message: "El segundo nombre no puede tener más de 12 caracteres."
+        },
+        {
+            type: "pattern",
+            pattern: "^[a-zA-Z0-9]+$",
+            message: "El segundo nombre no debe contener caracteres especiales."
         }]
     });
 
@@ -565,6 +604,11 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
                     max: 12,
                     min: 1,
                     message: "El primer apellido no puede tener más de 12 caracteres."
+                },
+                {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "El primer apellido no debe contener caracteres especiales."
                 }]
             });
         }
@@ -579,6 +623,11 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
             max: 12,
             min: 1,
             message: "El primer apellido no puede tener más de 12 caracteres."
+        },
+        {
+            type: "pattern",
+            pattern: "^[a-zA-Z0-9]+$",
+            message: "El primer apellido no debe contener caracteres especiales."
         }]
     });
 
@@ -599,6 +648,11 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
                     max: 12,
                     min: 0,
                     message: "El segundo apellido no puede tener más de 12 caracteres."
+                },
+                {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "El segundo apellido no debe contener caracteres especiales."
                 }]
             });
         }
@@ -610,6 +664,11 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
             max: 12,
             min: 0,
             message: "El segundo apellido no puede tener más de 12 caracteres."
+        },
+        {
+            type: "pattern",
+            pattern: "^[a-zA-Z0-9]+$",
+            message: "El segundo apellido no debe contener caracteres especiales."
         }]
     });
 
@@ -1068,6 +1127,11 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
                         max: 50,
                         min: 6,
                         message: "El número de identificación no puede ser mayor a 50 digitos ni menor a 6."
+                    },
+                    {
+                        type: "pattern",
+                        pattern: "^[a-zA-Z0-9]+$",
+                        message: "El número de identificación no debe contener caracteres especiales."
                     }]
                 });
             }
@@ -1094,6 +1158,10 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
                     max: 12,
                     min: 1,
                     message: "El primer nombre no puede tener más de 12 caracteres."
+                }, {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "El primer nombre no debe contener caracteres especiales."
                 }]
             });
 
@@ -1106,6 +1174,10 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
                     max: 12,
                     min: 0,
                     message: "El segundo nombre no puede tener más de 12 caracteres."
+                }, {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "El segundo nombre no debe contener caracteres especiales."
                 }]
             });
 
@@ -1120,6 +1192,10 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
                     max: 12,
                     min: 1,
                     message: "El primer apellido no puede tener más de 12 caracteres."
+                }, {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "El primer apellido no debe contener caracteres especiales."
                 }]
             });
 
@@ -1132,6 +1208,10 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
                     max: 12,
                     min: 0,
                     message: "El segundo apellido no puede tener más de 12 caracteres."
+                }, {
+                    type: "pattern",
+                    pattern: "^[a-zA-Z0-9]+$",
+                    message: "El segundo apellido no debe contener caracteres especiales."
                 }]
             });
 

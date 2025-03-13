@@ -98,8 +98,8 @@ namespace HGICtrlNomina.Novedades
 				if (objeto == null)
 					throw new ApplicationException("No se encontraron datos.");
 
-				objeto.DatFecha = Cl_Fecha.GetFecha();
-				objeto.IntEmpresa = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
+                objeto.DatFecha = new DateTime(1900, 1, 1, 0, 0, 0, 0);
+                objeto.IntEmpresa = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
 				objeto.IntAno = autenticacion.App_Parametros.UsuarioAnyo;
 				objeto.IntPeriodo = autenticacion.App_Parametros.UsuarioPeriodo;
 				objeto.IntNomina = 1;

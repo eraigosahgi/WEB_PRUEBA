@@ -173,9 +173,19 @@ namespace HGIWebApi.ApiControllers.General.Interfaz
             catch (Exception e)
             {
 
-                if (e.Message.Contains("TblPlanContableNIIF") || e.Message.Contains("TblPlanContablePCGA"))
+                if (e.Message.Contains("TblPlanContableNIIF") && (obj_generar.tabla_afectar == "TblPlanContableNIIF"))
                 {
                     return Request.CreateResponse(HttpStatusCode.InternalServerError, "No se puede importar este archivo en el modo contable actual.");
+                }
+
+                if (e.Message.Contains("TblPlanContablePCGA") && (obj_generar.tabla_afectar == "TblPlanContablePCGA"))
+                {
+                    return Request.CreateResponse(HttpStatusCode.InternalServerError, "No se puede importar este archivo en el modo contable actual.");
+                }
+
+                if (e.Message.Contains("no es un nombre válido") || e.Message.Contains("is not a valid name"))
+                {
+                    return Request.CreateResponse(HttpStatusCode.InternalServerError, "Verifique que el archivo a importar sea el correspondiente a la tabla seleccionada e inténtelo nuevamente");
                 }
 
                 //Aqui debemos colocar el objeto con el que se va a responder

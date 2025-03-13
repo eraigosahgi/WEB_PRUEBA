@@ -479,6 +479,12 @@ function Set_hgi_datos_Lista(Valor, Datos_hgi, txt_hgi, nombre_hgi, txt_IdSeguri
 
 function CargarListaLookupGen(url, Nombre, titulo, codigo, descripcion, index, Nombre_Function, Requerido, opcionTodos) {
 
+    if (opcionTodos != null || opcionTodos != undefined) {
+        opcionTodos = opcionTodos.toLowerCase();
+    } else {
+        opcionTodos = "";
+    }
+
 	$('#txt_lista_' + Nombre).dxLookup({
 		tabIndex: index,
 		//*****************************************************************
@@ -560,16 +566,16 @@ function CargarListaLookupGen(url, Nombre, titulo, codigo, descripcion, index, N
 			}
 
 			// Validar si se debe color texto TODOS a la lista
-			if (opcionTodos == 'TODOS' && e.value == null) {
-				$('#txt_lista_' + Nombre + ' > div.dx-lookup-field-wrapper > div.dx-lookup-field').text('TODOS');
+			if (opcionTodos == 'todos' && e.value == null) {
+				$('#txt_lista_' + Nombre + ' > div.dx-lookup-field-wrapper > div.dx-lookup-field').text('Todos');
 				window["txt_hgi_" + Nombre] = '*';
 			}
 		},
 		fieldTemplate: function (datos) {
 			try {
 				// Validar si se debe color texto TODOS a la lista
-				if (datos == null && opcionTodos == 'TODOS') {
-					$('#txt_lista_' + Nombre + ' > div.dx-lookup-field-wrapper > div.dx-lookup-field').text('TODOS');
+				if (datos == null && opcionTodos == 'todos') {
+					$('#txt_lista_' + Nombre + ' > div.dx-lookup-field-wrapper > div.dx-lookup-field').text('Todos');
 					window["txt_hgi_" + Nombre] = '*';
 				} else {
 					return datos[descripcion];
