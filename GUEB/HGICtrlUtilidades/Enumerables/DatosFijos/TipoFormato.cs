@@ -24,17 +24,17 @@ namespace HGICtrlUtilidades
 		[Description("Planilla")]
 		Planilla = 5,
 
-        [Description("Recaudos")]
+		[Description("Terceros")]
+		Terceros = 8,
+
+		[Description("Recaudos")]
         Recaudos = 12,
 
         /*[Description("Caso")]
 		Caso = 6,
 
 		[Description("Productos")]
-		Productos = 7,
-	
-		[Description("Terceros")]
-		Terceros = 8,
+		Productos = 7,		
 
 		[Description("Asamblea")]
 		Asamblea = 9,

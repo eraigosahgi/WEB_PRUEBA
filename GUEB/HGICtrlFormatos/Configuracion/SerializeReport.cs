@@ -87,14 +87,17 @@ namespace HGICtrlFormatos
                     this.ColumnasRecaudos(ref dataSet, ref principal, nombre_tipo, datos_formato);
                     break;
 
-                /*case TipoFormato.Caso:
+				case TipoFormato.Terceros:
+					this.ColumnasTercero(ref dataSet, ref principal, nombre_tipo, datos_formato);
+					break;
+
+				/*case TipoFormato.Caso:
 					break;
 
 				case TipoFormato.Productos:
 					break;
 
-				case TipoFormato.Terceros:
-					break;
+				
 
 				case TipoFormato.Asamblea:
 					break;
@@ -132,7 +135,7 @@ namespace HGICtrlFormatos
 				case TipoFormato.Ven_Contratos:
 					break;
 					*/
-                default:
+				default:
 					break;
 			}
 
