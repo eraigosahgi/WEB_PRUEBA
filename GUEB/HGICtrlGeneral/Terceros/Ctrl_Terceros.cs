@@ -12,6 +12,11 @@ using DevExtreme.AspNet.Mvc;
 using DevExtreme.AspNet.Data.ResponseModel;
 using DevExtreme.AspNet.Data;
 using Newtonsoft.Json;
+using HGIData.HGIServiciosWeb;
+using HGICtrlUtilidades.Recursos;
+using HGICtrlGeneral.Usuarios;
+using HGICtrlAdministrativo;
+
 
 namespace HGICtrlGeneral.Terceros
 {
@@ -352,7 +357,7 @@ namespace HGICtrlGeneral.Terceros
 
                 //if (this.autenticacion.App_Codigo == 25)
                 //{
-                    objeto_retorno.StrNombre = ((string.IsNullOrEmpty(objeto.StrApellido1)) ? " " : objeto.StrApellido1) + ((string.IsNullOrEmpty(objeto.StrApellido2)) ? " " : (" " + objeto.StrApellido2)) + ((string.IsNullOrEmpty(objeto.StrNombre1)) ? " " : (" " + objeto.StrNombre1)) + ((string.IsNullOrEmpty(objeto.StrNombre2)) ? " " : (" " + objeto.StrNombre2));
+                objeto_retorno.StrNombre = ((string.IsNullOrEmpty(objeto.StrApellido1)) ? " " : objeto.StrApellido1) + ((string.IsNullOrEmpty(objeto.StrApellido2)) ? " " : (" " + objeto.StrApellido2)) + ((string.IsNullOrEmpty(objeto.StrNombre1)) ? " " : (" " + objeto.StrNombre1)) + ((string.IsNullOrEmpty(objeto.StrNombre2)) ? " " : (" " + objeto.StrNombre2));
 
                 //}
                 //else
@@ -544,7 +549,106 @@ namespace HGICtrlGeneral.Terceros
 
         }
 
+        #region Servicios web
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene el Parametro2 por codigo
+        /// </summary>
+        /// <param name="codigo_tercero">codigo_tercero</param>
+        /// <returns>Tercero</returns>
+        public Tercero ObtenerTercero(string codigo_tercero)
+        {
+            try
+            {
+                Tercero tercero = new Tercero();
+                TblTerceros respuesta = new TblTerceros();
+
+                if (!string.IsNullOrWhiteSpace(codigo_tercero))
+                    respuesta = ObtenerCodigoTercero(codigo_tercero, "*", "*", "*", "*", "*").FirstOrDefault();
+                //Valida si la consulta recupero información de la consulta.
+                if (respuesta != null)
+                    tercero = tercero.Convertir(respuesta, true);
+
+                return tercero;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene los terceros por filtros
+        /// </summary>
+        /// <param name="numero_identificacion">numero_identificacion</param>
+        /// <param name="codigo_auxiliar">codigo_auxiliar</param>
+        /// <param name="codigo_estado">codigo_estado</param>
+        /// <param name="tipo_tercero">tipo_tercero</param>
+        /// <param name="codigo_ciudad">codigo_ciudad</param>
+        /// <param name="codigo_vendedor">codigo_vendedor</param>
+        /// <param name="tercero_vinculado">tercero_vinculado</param>
+        /// <returns>Enumerable de tipo TblTerceros</returns>
+        public List<TblTerceros> ObtenerCodigoTercero(string numero_identificacion, string codigo_auxiliar, string codigo_estado, string tipo_tercero, string codigo_ciudad, string codigo_vendedor, bool tercero_vinculado = true)
+        {
+            try
+            {
+                List<TblTerceros> nuevosterceros = null;
+                short id_estado = -1;
+                short.TryParse(codigo_estado, out id_estado);
+
+                List<string> terceros = new List<string> { numero_identificacion };
+
+                var _tercero = (from tercero in context.TblTerceros
+                                where
+                                (terceros.Contains(tercero.StrIdTercero) || numero_identificacion.Equals("*"))
+                                && (tercero.IntIdentificacion.Equals(codigo_auxiliar) || codigo_auxiliar.Equals("*"))
+                                && (tercero.IntTEstado == id_estado || codigo_estado.Equals("*"))
+                                && (tercero.IntTipoTercero.Equals(tipo_tercero) || tipo_tercero.Equals("*"))
+                                && (tercero.StrCiudad.Equals(codigo_ciudad) || codigo_ciudad.Equals("*"))
+                                && (tercero.StrVendedor.Equals(codigo_vendedor) || codigo_vendedor.Equals("*")
+                                || ((tercero_vinculado) ? tercero.TblVinculados.Where(_v => _v.StrVendedor.Equals(codigo_vendedor)).Any() : false))
+                                select tercero).ToList();
 
 
+                if (_tercero.Any())
+                {
+                    if (!codigo_vendedor.Equals("*"))
+                    {
+                        // obtiene el usuario de acuerdo con el vendedor asignado
+                        Ctrl_Usuarios usuarios = new Ctrl_Usuarios(autenticacion);
+
+                        TblUsuarios usuario = new TblUsuarios();
+                        usuario = usuarios.ObtenerUsuarioPorVendedor(codigo_vendedor);
+
+                        string cod_usuario = "";
+
+                        if (usuario != null)
+                            cod_usuario = usuario.StrIdUsuario;
+
+                        // obtiene los tipos de terceros asociados a un usuario o a su perfil
+                        Ctrl_TiposTercero tiposterceros = new Ctrl_TiposTercero(autenticacion);
+                        List<TerceroTipo> listaTipo = tiposterceros.ObtenerPorUsuario(cod_usuario, Convert.ToString(autenticacion.App_Parametros.UsuarioCodigoEmpresa));
+
+                        // filtra los terceros de acuerdo con los tipos de terceros asociados al usuario y asignados al vendedor
+                        if (listaTipo.Any())
+                        {
+                            List<string> tipotercero = listaTipo.Select(_x => _x.Codigo).ToList();
+
+                            nuevosterceros = _tercero.Where(x => tipotercero.Contains(x.IntTipoTercero)).ToList();
+
+                            return nuevosterceros;
+                        }
+                    }
+                }
+
+                return _tercero;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        #endregion
     }
 }

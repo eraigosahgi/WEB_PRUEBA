@@ -3,7 +3,9 @@ using DevExtreme.AspNet.Data.ResponseModel;
 using DevExtreme.AspNet.Mvc;
 using HGICtrlUtilidades;
 using HGICtrlUtilidades.Funciones;
+using HGICtrlUtilidades.Recursos;
 using HGIData.ControllerSql;
+using HGIData.HGIServiciosWeb;
 using HGIData.Modelo;
 using Newtonsoft.Json.Linq;
 using System;
@@ -193,8 +195,58 @@ namespace HGICtrlGeneral.Terceros
 
         //    return datos;
         //}
+
+        #endregion
+
+        #region Servicios web
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene la causa por codigo
+        /// </summary>
+        /// <param name="codigo_causa">codigo_causa</param>
+        /// <returns>Causa por Código</returns>
+        public Causa ObtenerCausa(string codigo_causa)
+        {
+            try
+            {
+                Causa _causa = new Causa();
+
+                return _causa.Convertir(ConsultarCausa(codigo_causa, "*").FirstOrDefault());
+
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// obtiene las causas por codigo y/o tipo
+        /// </summary>
+        /// <param name="codigo_causa">codigo_causa</param>
+        /// <param name="tipo_causa"></param>
+        /// <returns>Objeto de tipo TblCausas</returns>
+        public List<TblCausas> ConsultarCausa(string codigo_causa, string tipo_causa)
+        {
+            try
+            {
+                List<string> tipos = new List<string> { tipo_causa.ToString() };
+
+                var causas = (from causa in context.TblCausas
+                             where (causa.StrIdCausa.Equals(codigo_causa) || codigo_causa.Equals("*"))
+                             && (tipos.Contains(causa.IntTipo.ToString()) || tipo_causa.Equals("*"))
+                             select causa).ToList();
+                return causas;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+        #endregion
+
     }
-    #endregion
 }
 
 

@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace HGIData.HGIServiciosWeb
 {
-   public class AgendaDetallada
+   public class AgendaDetallada : AgendaBase
     {
         public Area Area { get; set; }
         public Tercero Tercero { get; set; }

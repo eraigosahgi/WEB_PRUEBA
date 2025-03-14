@@ -30,7 +30,7 @@ namespace HGIData.HGIServiciosWeb
         /// </summary>
         /// <param name="objeto_bd" type="TblVendedores">objeto de base de datos</param>
         /// <returns type="Vendedor">objeto de servicios</returns>
-        public static Vendedor Convertir(TblVendedores objeto_bd)
+        public Vendedor Convertir(TblVendedores objeto_bd)
         {
             try
             {

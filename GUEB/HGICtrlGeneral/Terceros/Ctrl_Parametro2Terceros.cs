@@ -3,7 +3,9 @@ using DevExtreme.AspNet.Data.ResponseModel;
 using DevExtreme.AspNet.Mvc;
 using HGICtrlUtilidades;
 using HGICtrlUtilidades.Funciones;
+using HGICtrlUtilidades.Recursos;
 using HGIData.ControllerSql;
+using HGIData.HGIServiciosWeb;
 using HGIData.Modelo;
 using System;
 using System.Collections.Generic;
@@ -235,5 +237,52 @@ namespace HGICtrlGeneral.Terceros
         }
         #endregion
 
+        #region Servicios web
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene el Parametro2 por codigo
+        /// </summary>
+        /// <param name="codigo">codigo de Parametro2</param>
+        /// <returns>Parametro2</returns>
+        public TerceroParametro2 ObtenerParametro2(string codigo)
+        {
+            try
+            {
+
+                TerceroParametro2 _parame2 = new TerceroParametro2();
+
+                if (!string.IsNullOrWhiteSpace(codigo))
+                    _parame2 = _parame2.Convertir(Obtener(codigo).FirstOrDefault(), "");
+
+                return _parame2;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene el Parametro2 del Tercero por codigo
+        /// </summary>
+        /// <param name="codigo">codigo parametro2</param>
+        /// <returns>parametro2</returns>
+        public List<TblTerParametro2> Obtener(string codigo)
+        {
+            try
+            {
+                var parametro2 = (from _param2 in context.TblTerParametro2
+                                 where (_param2.StrIdParametro.Equals(codigo) || codigo.Equals("*"))
+                                 select _param2).ToList();
+                return parametro2;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+
+        }
+        #endregion
     }
 }

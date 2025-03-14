@@ -1,9 +1,13 @@
 using DevExtreme.AspNet.Data;
 using DevExtreme.AspNet.Data.ResponseModel;
 using DevExtreme.AspNet.Mvc;
+using HGICtrlAdministrativo;
+using HGICtrlGeneral.Terceros;
+using HGICtrlGeneral.Usuarios;
 using HGICtrlUtilidades;
 using HGICtrlUtilidades.Funciones;
 using HGIData.ControllerSql;
+using HGIData.HGIServiciosWeb;
 using HGIData.Modelo;
 using System;
 using System.Collections.Generic;
@@ -250,9 +254,439 @@ namespace HGICtrlCrm
 
             return datos;
         }
-
         #endregion
 
+        #region Servicios web
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene la lista de Oportunidades por codigo, nombre, email, telefono, estado, usuario,vendedor, fuente, resultado, parametro1, parametro2
+        /// </summary>
+        /// <param name="codigo_oportunidad">codigo</param>
+        /// <param name="nombre_oportunidad">nombre</param>
+        /// <param name="email_oportunidad">email</param>
+        /// <param name="telefono_oportunidad">telefono</param>
+        /// <param name="estado">estado</param>
+        /// <param name="usuario">usuario</param>
+        /// <param name="codigo_vendedor">vendedor</param>
+        /// <param name="codigo_fuente">fuente</param>
+        /// <param name="codigo_resultado">Resultado</param>
+        /// <param name="parametro1"parametro1></param>
+        /// <param name="parametro2">parametro2</param>
+        /// <param name="actividad_comercia">Actividad Comercial</param>
+        /// <returns>Lista de tipo TblOportunidades</returns>
+
+        public List<TblOportunidades> ConsultarLista(string codigo_oportunidad, string nombre_oportunidad, string email_oportunidad,
+            string telefono_oportunidad, string codigo_estado, string usuario, string codigo_vendedor, string codigo_fuente,
+            string codigo_resultado, string parametro1, string parametro2, string actividad_comercial)
+        {
+            try
+            {
+                var datos = (from item in context.TblOportunidades
+                             where (item.IdOportunidad.Equals(codigo_oportunidad) || codigo_oportunidad.Equals("*"))
+                             && (item.Nombre.Contains(nombre_oportunidad) || nombre_oportunidad.Equals("*"))
+                             && (item.Email.Contains(email_oportunidad) || email_oportunidad.Equals("*"))
+                             && (item.Telefono.Contains(telefono_oportunidad) || telefono_oportunidad.Equals("*"))
+                             && (item.Estado.Equals(codigo_estado) || codigo_estado.Equals("*"))
+                             && (item.Usuario.Contains(usuario) || usuario.Equals("*"))
+                             && (item.Vendedor.Equals(codigo_vendedor) || codigo_vendedor.Equals("*"))
+                             && (item.Fuente.Equals(codigo_fuente) || codigo_fuente.Equals("*"))
+                             && (item.Resultado.Equals(codigo_resultado) || codigo_resultado.Equals("*"))
+                             && (item.Parametro1.Equals(parametro1) || parametro1.Equals("*"))
+                             && (item.Parametro2.Equals(parametro2) || parametro2.Equals("*"))
+                             && item.Empresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                             select item).ToList();
+                return datos;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        ///  Obtiene la lista de Fecha de Oportunidades, nombre, email, telefono, estado, 
+        ///  usuario,vendedor, fuente, resultado, parametro1, parametro2, actividad_comercial, fecha_inicial
+        ///  fecha_final
+        /// </summary>
+        /// <param name="codigo_oportunidad">codigo</param>
+        /// <param name="nombre_oportunidad">nombre</param>
+        /// <param name="email_oportunidad">email</param>
+        /// <param name="telefono_oportunidad">telefono</param>
+        /// <param name="estado">estado</param>
+        /// <param name="usuario">usuario</param>
+        /// <param name="codigo_vendedor">vendedor</param>
+        /// <param name="codigo_fuente">fuente</param>
+        /// <param name="codigo_resultado">Resultado</param>
+        /// <param name="parametro1"parametro1></param>
+        /// <param name="parametro2">parametro2</param>
+		/// <param name="actividad_comercia">Actividad Comercial</param>
+        /// <param name="fecha_inicial">Fecha Inicio</param>
+        /// <param name="fecha_final">Fecha Final</param>
+        /// <returns>>Lista de Fecha de Fecha de Oportunidades</returns>
+        public List<TblOportunidades> ConsultarFechaCreacion(string codigo_oportunidad, string nombre_oportunidad, string email_oportunidad,
+            string telefono_oportunidad, string codigo_estado, string usuario, string codigo_vendedor, string codigo_fuente,
+            string codigo_resultado, string parametro1, string parametro2, string actividad_comercial,
+            DateTime fecha_inicial, DateTime fecha_final)
+        {
+            try
+            {
+                var datos = (from item in context.TblOportunidades
+                             where (item.IdOportunidad.Equals(codigo_oportunidad) || codigo_oportunidad.Equals("*"))
+                             && (item.Nombre.Contains(nombre_oportunidad) || nombre_oportunidad.Equals("*"))
+                             && (item.Email.Contains(email_oportunidad) || email_oportunidad.Equals("*"))
+                             && (item.Telefono.Contains(telefono_oportunidad) || telefono_oportunidad.Equals("*"))
+                             && (item.Estado.Equals(codigo_estado) || codigo_estado.Equals("*"))
+                             && (item.Usuario.Contains(usuario) || usuario.Equals("*"))
+                             && (item.Vendedor.Equals(codigo_vendedor) || codigo_vendedor.Equals("*"))
+                             && (item.Fuente.Equals(codigo_fuente) || codigo_fuente.Equals("*"))
+                             && (item.Resultado.Equals(codigo_resultado) || codigo_resultado.Equals("*"))
+                             && (item.Parametro1.Equals(parametro1) || parametro1.Equals("*"))
+                             && (item.Parametro2.Equals(parametro2) || parametro2.Equals("*"))
+                             && item.Empresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                             && (item.Fecha >= fecha_inicial && item.Fecha <= fecha_final)
+                             select item).ToList();
+                return datos;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        ///  Obtiene la lista de Cierre Estimado de Oportunidades, nombre, email, telefono, estado, 
+        ///  usuario,vendedor, fuente, resultado, parametro1, parametro2, actividad_comercial, fecha_inicial
+        ///  fecha_final
+        /// </summary>
+        /// <param name="codigo_oportunidad">codigo</param>
+        /// <param name="nombre_oportunidad">nombre</param>
+        /// <param name="email_oportunidad">email</param>
+        /// <param name="telefono_oportunidad">telefono</param>
+        /// <param name="estado">estado</param>
+        /// <param name="usuario">usuario</param>
+        /// <param name="codigo_vendedor">vendedor</param>
+        /// <param name="codigo_fuente">fuente</param>
+        /// <param name="codigo_resultado">Resultado</param>
+        /// <param name="parametro1"parametro1></param>
+        /// <param name="parametro2">parametro2</param>
+		/// <param name="actividad_comercia">Actividad Comercial</param>
+        /// <param name="fecha_inicial">Fecha Inicio</param>
+        /// <param name="fecha_final">Fecha Final</param>
+        /// <returns>>Lista de Cierre Estimado</returns>
+        public List<TblOportunidades> ConsultarCierreEstimado(string codigo_oportunidad, string nombre_oportunidad, string email_oportunidad,
+            string telefono_oportunidad, string codigo_estado, string usuario, string codigo_vendedor, string codigo_fuente,
+            string codigo_resultado, string parametro1, string parametro2, string actividad_comercial,
+            DateTime fecha_inicial, DateTime fecha_final)
+        {
+            try
+            {
+                var datos = (from item in context.TblOportunidades
+                             where (item.IdOportunidad.Equals(codigo_oportunidad) || codigo_oportunidad.Equals("*"))
+                             && (item.Nombre.Contains(nombre_oportunidad) || nombre_oportunidad.Equals("*"))
+                             && (item.Email.Contains(email_oportunidad) || email_oportunidad.Equals("*"))
+                             && (item.Telefono.Contains(telefono_oportunidad) || telefono_oportunidad.Equals("*"))
+                             && (item.Estado.Equals(codigo_estado) || codigo_estado.Equals("*"))
+                             && (item.Usuario.Contains(usuario) || usuario.Equals("*"))
+                             && (item.Vendedor.Equals(codigo_vendedor) || codigo_vendedor.Equals("*"))
+                             && (item.Fuente.Equals(codigo_fuente) || codigo_fuente.Equals("*"))
+                             && (item.Resultado.Equals(codigo_resultado) || codigo_resultado.Equals("*"))
+                             && (item.Parametro1.Equals(parametro1) || parametro1.Equals("*"))
+                             && (item.Parametro2.Equals(parametro2) || parametro2.Equals("*"))
+                             && item.Empresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                             && (item.CierreEst >= fecha_inicial && item.CierreEst <= fecha_final)
+                             select item).ToList();
+                return datos;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        ///  Obtiene la lista los Cierres de Oportunidades, nombre, email, telefono, estado, 
+        ///  usuario,vendedor, fuente, resultado, parametro1, parametro2, actividad_comercial, fecha_inicial
+        ///  fecha_final
+        /// </summary>
+        /// <param name="codigo_oportunidad">codigo</param>
+        /// <param name="nombre_oportunidad">nombre</param>
+        /// <param name="email_oportunidad">email</param>
+        /// <param name="telefono_oportunidad">telefono</param>
+        /// <param name="estado">estado</param>
+        /// <param name="usuario">usuario</param>
+        /// <param name="codigo_vendedor">vendedor</param>
+        /// <param name="codigo_fuente">fuente</param>
+        /// <param name="codigo_resultado">Resultado</param>
+        /// <param name="parametro1"parametro1></param>
+        /// <param name="parametro2">parametro2</param>
+		/// <param name="actividad_comercia">Actividad Comercial</param>
+        /// <param name="fecha_inicial">Fecha Inicio</param>
+        /// <param name="fecha_final">Fecha Final</param>
+        /// <returns>>Lista de Cierre </returns>
+        public List<TblOportunidades> ConsultarCierre(string codigo_oportunidad, string nombre_oportunidad, string email_oportunidad,
+            string telefono_oportunidad, string codigo_estado, string usuario, string codigo_vendedor, string codigo_fuente,
+            string codigo_resultado, string parametro1, string parametro2, string actividad_comercial,
+            DateTime fecha_inicial, DateTime fecha_final)
+        {
+            try
+            {
+                var datos = (from item in context.TblOportunidades
+                             where (item.IdOportunidad.Equals(codigo_oportunidad) || codigo_oportunidad.Equals("*"))
+                             && (item.Nombre.Contains(nombre_oportunidad) || nombre_oportunidad.Equals("*"))
+                             && (item.Email.Contains(email_oportunidad) || email_oportunidad.Equals("*"))
+                             && (item.Telefono.Contains(telefono_oportunidad) || telefono_oportunidad.Equals("*"))
+                             && (item.Estado.Equals(codigo_estado) || codigo_estado.Equals("*"))
+                             && (item.Usuario.Contains(usuario) || usuario.Equals("*"))
+                             && (item.Vendedor.Equals(codigo_vendedor) || codigo_vendedor.Equals("*"))
+                             && (item.Fuente.Equals(codigo_fuente) || codigo_fuente.Equals("*"))
+                             && (item.Resultado.Equals(codigo_resultado) || codigo_resultado.Equals("*"))
+                             && (item.Parametro1.Equals(parametro1) || parametro1.Equals("*"))
+                             && (item.Parametro2.Equals(parametro2) || parametro2.Equals("*"))
+                             && item.Empresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                             && (item.CierreEst >= fecha_inicial && item.CierreEst <= fecha_final)
+                             select item).ToList();
+                return datos;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene las Oportunidades Detallada 
+        /// </summary>
+        /// <param name="codigo_oportunidad">codigo_oportunidad</param>
+        /// <param name="nombre_oportunidad">nombre_oportunidad</param>
+        /// <param name="email_oportunidad">email_oportunidad</param>
+        /// <param name="telefono_oportunidad">"telefono_oportunidad</param>
+        /// <param name="codigo_estado">codigo_estado</param>
+        /// <param name="usuario">usuario</param>
+        /// <param name="codigo_vendedor">codigo_vendedor</param>
+        /// <param name="codigo_fuente">codigo_fuente</param>
+        /// <param name="codigo_resultado">codigo_resultado</param>
+        /// <param name="parametro1">parametro1</param>
+        /// <param name="parametro2">parametro2</param>
+        /// <param name="actividad_comercial">actividad_comercial</param>
+        /// <param name="cargar_agenda">cargar_agenda</param>
+        /// <returns>Oportunidades Detallada</returns>
+        public List<OportunidadesDetallada> ConsultaDetallada(string codigo_oportunidad, string nombre_oportunidad, string email_oportunidad,
+          string telefono_oportunidad, string codigo_estado, string usuario, string codigo_vendedor, string codigo_fuente,
+          string codigo_resultado, string parametro1, string parametro2, string actividad_comercial, bool cargar_agenda = true)
+        {
+            try
+            {
+
+                #region Controladores
+                Ctrl_Citas _agenda = new Ctrl_Citas(autenticacion);
+
+                Ctrl_Competidores _competidor = new Ctrl_Competidores(autenticacion);
+
+                Ctrl_Usuarios _usuario_oportunidad = new Ctrl_Usuarios(autenticacion);
+
+                Ctrl_Estados _estado = new Ctrl_Estados(autenticacion);
+
+                Ctrl_Cargos _cargo_tercero = new Ctrl_Cargos(autenticacion);
+
+                Ctrl_Vendedores _vendedor = new Ctrl_Vendedores(autenticacion);
+
+                Ctrl_Fuentes _fuente = new Ctrl_Fuentes(autenticacion);
+
+                Ctrl_Resultados _resultado = new Ctrl_Resultados(autenticacion);
+
+                Ctrl_Causas _causa = new Ctrl_Causas(autenticacion);
+
+                Ctrl_Parametro1Terceros _parametro1 = new Ctrl_Parametro1Terceros(autenticacion);
+
+                Ctrl_Parametro2Terceros _parametro2 = new Ctrl_Parametro2Terceros(autenticacion);
+
+                Ctrl_Terceros _tercero = new Ctrl_Terceros(autenticacion);
+
+                #endregion
+
+                List<OportunidadesDetallada> datos = (from item in context.TblOportunidades
+                                                      where (item.IdOportunidad.Equals(codigo_oportunidad) || codigo_oportunidad.Equals("*"))
+                                                      && (item.Nombre.Contains(nombre_oportunidad) || nombre_oportunidad.Equals("*"))
+                                                      && (item.Email.Contains(email_oportunidad) || email_oportunidad.Equals("*"))
+                                                      && (item.Telefono.Contains(telefono_oportunidad) || telefono_oportunidad.Equals("*"))
+                                                      && (item.Estado.Equals(codigo_estado) || codigo_estado.Equals("*"))
+                                                      && (item.Usuario.Contains(usuario) || usuario.Equals("*"))
+                                                      && (item.Vendedor.Equals(codigo_vendedor) || codigo_vendedor.Equals("*"))
+                                                      && (item.Fuente.Equals(codigo_fuente) || codigo_fuente.Equals("*"))
+                                                      && (item.Resultado.Equals(codigo_resultado) || codigo_resultado.Equals("*"))
+                                                      && (item.Parametro1.Equals(parametro1) || parametro1.Equals("*"))
+                                                      && (item.Parametro2.Equals(parametro2) || parametro2.Equals("*"))
+                                                      && item.Empresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                                                      select item).AsEnumerable().Select(item => new OportunidadesDetallada
+                                                      {
+                                                          CodigoOportunidad = item.IdOportunidad,
+                                                          Fecha = (item.Fecha.HasValue) ? item.Fecha.Value : new DateTime(1900, 1, 1),
+                                                          FechaCierreEst = (item.CierreEst.HasValue) ? item.CierreEst.Value : new DateTime(1900, 1, 1),
+                                                          FechaCierre = (item.FechaCierre.HasValue) ? item.FechaCierre.Value : new DateTime(1900, 1, 1),
+                                                          Nombre = item.Nombre,
+                                                          Email = item.Email,
+                                                          Direccion = item.Direccion,
+                                                          Telefono = item.Telefono,
+                                                          Contacto = item.Contacto,
+                                                          Contacto2 = item.Contacto2,
+                                                          TelefonolContacto2 = item.TelContacto2,
+                                                          Satisfaccion = item.Satisfaccion,
+                                                          Interes = item.Interes,
+                                                          Presupuesto = item.Presupuesto,
+                                                          Empresa = (item.Empresa.HasValue) ? item.Empresa.Value : 0,
+                                                          ProveedorActualOportunidad = _competidor.ObtenerCompetidor(string.IsNullOrEmpty(item.PrActual) ? "0" : item.PrActual),
+                                                          CompetidorActualOportunidad = _competidor.ObtenerCompetidor(string.IsNullOrEmpty(item.PrCompetidor) ? "0" : item.PrCompetidor),
+                                                          UsuarioOportunidad = _usuario_oportunidad.ObtenerUsuarioPorCodigo(item.Usuario),
+                                                          Estado = _estado.ObtenerEstado(item.Estado != null ? item.Estado : string.Empty),
+                                                          CargoTercero = _cargo_tercero.ObtenerTerceroCargo((item.Cargo != null) ? item.Cargo : "0"),
+                                                          VendedorOportunidad = _vendedor.ObtenerVendedor((item.Vendedor != null) ? item.Vendedor : "0"),
+                                                          Fuente = _fuente.ObtenerFuente((item.Fuente != null) ? item.Fuente : "0"),
+                                                          ResultadoOportunidad = _resultado.ObtenerResultado((item.Resultado != null) ? item.Resultado : "0"),
+                                                          Causa = _causa.ObtenerCausa((item.Causa != null) ? item.Causa : "0"),
+                                                          Parametro1Oportunidad = _parametro1.ObtenerParametro1((item.Parametro1 != null) ? item.Parametro1 : "0"),
+                                                          Parametro2Oportunidad = _parametro2.ObtenerParametro2((item.Parametro2 != null) ? item.Parametro2 : "0"),
+                                                          Observaciones = item.Observaciones,
+                                                          Tercero = _tercero.ObtenerTercero((item.StrTercero != null) ? item.StrTercero : "0"),
+                                                          IdSeguridad = (item.IdSeguridad != null) ? item.IdSeguridad : Guid.Empty,
+                                                      }).ToList();
+
+                if (cargar_agenda)
+                {
+                    foreach (OportunidadesDetallada item in datos)
+                    {
+                        if (item.Agenda == null)
+                        {
+                            item.Agenda = new List<AgendaDetallada>();
+                        }
+
+                        item.Agenda.AddRange(_agenda.ObtenerDetallada("*", "*", "*", "*", "*", item.CodigoOportunidad));
+                    }
+                }
+
+                return datos;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene la lista de Oportunidades por Código
+        /// </summary>
+        /// <param name="codigo_oportunidad"></param>
+        /// <returns>Lista Oportunidades por código de TblOportunidades</returns>
+        public List<TblOportunidades> ConsultarPorcodigo(string codigo_oportunidad)
+        {
+            try
+            {
+                var datos = (from item in context.TblOportunidades
+                             where (item.IdOportunidad.Equals(codigo_oportunidad) || codigo_oportunidad.Equals("*"))
+                             select item).ToList();
+                return datos;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtener Oportunidades por codigo 
+        /// </summary>
+        /// <param name="codigo_tercero">codigo_tercero</param>
+        /// <returns>Oportunidades por codigo</returns>
+        public Oportunidades ObtenerOportunidades(string codigo_oportunidad)
+        {
+            try
+            {
+                Oportunidades chance = new Oportunidades();
+                return chance.Convertir(ConsultarOportunidades(codigo_oportunidad, "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*").FirstOrDefault());
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene la Oportunidades por codigo, nombre, email, telefono, estado,usuario,vendedor, fuente, resultado, parametro1 del tercero, codigo de la empresa
+        /// </summary>
+        /// <param name="codigo_oportunidad">codigo_oportunidad</param>
+        /// <param name="nombre_oportunidad">nombre_oportunidad</param>
+        /// <param name="email_oportunidad">email_oportunidad</param>
+        /// <param name="telefono_oportunidad">telefono_oportunidad</param>
+        /// <param name="codigo_estado">codigo_estadoparam>
+        /// <param name="usuario">usuario</param>
+        /// <param name="codigo_vendedor">codigo_vendedor</param>
+        /// <param name="codigo_fuente">codigo_fuenteparam>
+        /// <param name="codigo_resultado">codigo_resultado</param>
+        /// <param name="parametro1">parametro1</param>
+        /// <param name="parametro2">parametro2</param>
+        /// <param name="actividad_comercial">actividad_comercial</param>
+        /// <returns></returns>
+        public List<TblOportunidades> ConsultarOportunidades(string codigo_oportunidad, string nombre_oportunidad, string email_oportunidad,
+            string telefono_oportunidad, string codigo_estado, string usuario, string codigo_vendedor, string codigo_fuente,
+            string codigo_resultado, string parametro1, string parametro2, string actividad_comercial)
+        {
+            try
+            {
+                var oportunidades = (from oportunidad in context.TblOportunidades
+                                     where (oportunidad.IdOportunidad.Equals(codigo_oportunidad) || codigo_oportunidad.Equals("*"))
+                                     && (oportunidad.Nombre.Contains(nombre_oportunidad) || nombre_oportunidad.Equals("*"))
+                                     && (oportunidad.Email.Contains(email_oportunidad) || email_oportunidad.Equals("*"))
+                                     && (oportunidad.Telefono.Contains(telefono_oportunidad) || telefono_oportunidad.Equals("*"))
+                                     && (oportunidad.Estado.Equals(codigo_estado) || codigo_estado.Equals("*"))
+                                     && (oportunidad.Usuario.Contains(usuario) || usuario.Equals("*"))
+                                     && (oportunidad.Vendedor.Equals(codigo_vendedor) || codigo_vendedor.Equals("*"))
+                                     && (oportunidad.Fuente.Equals(codigo_fuente) || codigo_fuente.Equals("*"))
+                                     && (oportunidad.Resultado.Equals(codigo_resultado) || codigo_resultado.Equals("*"))
+                                     && (oportunidad.Parametro1.Equals(parametro1) || parametro1.Equals("*"))
+                                     && (oportunidad.Parametro2.Equals(parametro2) || parametro2.Equals("*"))
+                                     && (oportunidad.Empresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa)
+                                     select oportunidad).ToList();
+                return oportunidades;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******.
+        /// Obtiene los terceros que contengan el filtro de búsqueda en los campos de código, email o telefono.
+        /// </summary>
+        /// <param name="filtro_busqueda">filtro_busqueda</param>
+        /// <returns>filtro de búsqueda en los campos de código, email o telefono</returns>
+        public List<TblOportunidades> ConsultarFiltro(string filtro_busqueda)
+        {
+            if (string.IsNullOrEmpty(filtro_busqueda))
+                throw new ApplicationException("No se encontró el Filtro_Busqueda.");
+            try
+            {
+
+                var datos = (from item in context.TblOportunidades
+                             where (item.IdOportunidad.Contains(filtro_busqueda))
+                             || item.Email.Contains(filtro_busqueda)
+                             || item.Telefono.Contains(filtro_busqueda) || filtro_busqueda.Equals("*")
+                             select item).ToList();
+
+                return datos;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+        #endregion
     }
 }
 

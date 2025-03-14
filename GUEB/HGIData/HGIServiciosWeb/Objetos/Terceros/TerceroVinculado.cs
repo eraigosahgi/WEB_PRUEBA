@@ -1,4 +1,6 @@
-﻿using System;
+﻿using HGICtrlUtilidades.Recursos;
+using HGIData.Modelo;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -37,8 +39,42 @@ namespace HGIData.HGIServiciosWeb
         }
 
         /// <summary>
-        /// Constructor del objeto
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Convierte un objeto de base de datos a objeto de servicios
         /// </summary>
+        /// <param name="objeto_bd">objeto_bd</param>
+        /// <returns>Objeto de servicios</returns>
+        public static TerceroVinculado Convertir(TblVinculados objeto_bd)
+        {
+            try
+            {
+                if (objeto_bd == null)
+                    throw new ArgumentException(string.Format(RecursoMensajes.ArgumentNullError, "objeto_bd", "TblVinculados"));
+
+                TerceroVinculado vinculado = new TerceroVinculado();
+
+                vinculado.CodigoTercero = objeto_bd.StrTercero;
+                vinculado.Codigo = objeto_bd.IntIdVinculado;
+                vinculado.Nombre = objeto_bd.StrNombre;
+                vinculado.Direccion = objeto_bd.StrDireccion;
+                vinculado.CodigoZona = objeto_bd.StrZona;
+                vinculado.CodigoSector = objeto_bd.StrSector;
+                vinculado.CodigoBarrio = objeto_bd.StrBarrio;
+                vinculado.Telefono = objeto_bd.StrTelefono;
+                vinculado.CodigoVendedor = objeto_bd.StrVendedor;
+                vinculado.CodigoEan = objeto_bd.StrEan;
+                vinculado.Contacto = objeto_bd.StrContacto;
+                vinculado.NombreVendedor = objeto_bd.TblVendedores.StrNombre;
+
+                return vinculado;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+
 
 
 

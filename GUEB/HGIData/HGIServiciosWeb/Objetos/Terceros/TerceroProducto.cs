@@ -29,7 +29,7 @@ namespace HGIData.HGIServiciosWeb
         /// </summary>
         /// <param name="objeto_bd" type="TblProductosTercero">objeto de base de datos</param>
         /// <returns type="TerceroProducto">objeto de servicios</returns>
-        public TerceroProducto Convertir(TblProductosTercero objeto_bd)
+        public static TerceroProducto Convertir(TblProductosTercero objeto_bd)
         {
             try
             {

@@ -2,6 +2,7 @@ using DevExtreme.AspNet.Data;
 using DevExtreme.AspNet.Data.ResponseModel;
 using DevExtreme.AspNet.Mvc;
 using HGIData.ControllerSql;
+using HGIData.HGIServiciosWeb;
 using HGIData.Modelo;
 using System;
 using System.Collections.Generic;
@@ -213,6 +214,44 @@ namespace HGICtrlCrm
         //    return datos;
         //}
 
+        #endregion
+
+        #region Servicios web
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// obtiene las areas por codigo de la cita
+        /// </summary>
+        /// <param name="codigo_cita">codigo de la cita</param>
+        /// <returns>Areas por código de la cita</returns>
+        public Area ObtenerAreaCita(int codigo_cita)
+        {
+            try
+            {
+                Area area = (from areas in context.TblAreas
+                             join _usuarios in context.TblUsuarios on areas.StrIdArea equals _usuarios.StrArea
+                             join cita in context.TblCitas on _usuarios.StrIdUsuario equals cita.StrUsuario
+                             where (cita.IdCita == codigo_cita)
+                             select new Area
+                             {
+                                 CodigoArea = areas.StrIdArea,
+                                 Descripcion = areas.StrDescripcion,
+                                 CargarFestivos = (areas.BitCargarFestivos.HasValue) ? areas.BitCargarFestivos.Value : false,
+                                 DiasLaborales = (areas.IntDiasLaborales.HasValue) ? areas.IntDiasLaborales.Value : 0,
+                                 //FotoArea = areas.FotoArea,
+                                 HoraFinal = (areas.DatHoraFinal.HasValue) ? areas.DatHoraFinal.Value : new DateTime(1990, 1, 1, 00, 00, 00),
+                                 HoraInicio = (areas.DatHoraInicio.HasValue) ? areas.DatHoraInicio.Value : new DateTime(1990, 1, 1, 00, 00, 00),
+                                 MostrarFotosAgenda = areas.BitMostrarFotosAgenda.HasValue ? areas.BitMostrarFotosAgenda.Value : false,
+                                 RecordarCita = (areas.BitRecordarCitas.HasValue) ? areas.BitRecordarCitas.Value : false,
+                                 RecordarCitaAntes = (areas.IntRecordarCitasAntes.HasValue) ? areas.IntRecordarCitasAntes.Value : 0,
+
+                             }).FirstOrDefault();
+                return area;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
         #endregion
 
     }

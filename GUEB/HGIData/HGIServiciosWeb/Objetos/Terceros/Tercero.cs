@@ -197,28 +197,28 @@ namespace HGIData.HGIServiciosWeb
                 if (!codigo_vendedor_vinculado.Equals("*") && obj_vendedor != null && obj_vendedor.Dato1.Equals("*"))
                     codigo_vendedor_vinculado = "*";
 
-                //if (objeto_bd.TblVinculados.Any() && objeto_completo == true)
-                //{
-                //    // filtro para los vinculados del tercero
-                //    if (!codigo_vinculado.Equals("*") || !codigo_ciudad_vinculado.Equals("*") || !codigo_vendedor_vinculado.Equals("*"))
-                //    {
-                //        List<TblVinculados> vinculados_filtro = objeto_bd.TblVinculados.Where(_filtro =>
-                //        (_filtro.IntIdVinculado.Equals(codigo_vinculado) || codigo_vinculado.Equals("*") || codigo_vinculado.Equals("0"))
-                //        && (_filtro.StrVendedor.Equals(codigo_vendedor_vinculado) || _filtro.StrVendedor.Equals("0") || codigo_vendedor_vinculado.Equals("*") || codigo_vendedor_vinculado.Equals("0"))
-                //        && (_filtro.StrZona.Equals(codigo_ciudad_vinculado) || codigo_ciudad_vinculado.Equals("*") || codigo_ciudad_vinculado.Equals("0"))).ToList();
+                if (objeto_bd.TblVinculados.Any() && objeto_completo == true)
+                {
+                    // filtro para los vinculados del tercero
+                    if (!codigo_vinculado.Equals("*") || !codigo_ciudad_vinculado.Equals("*") || !codigo_vendedor_vinculado.Equals("*"))
+                    {
+                        List<TblVinculados> vinculados_filtro = objeto_bd.TblVinculados.Where(_filtro =>
+                        (_filtro.IntIdVinculado.Equals(codigo_vinculado) || codigo_vinculado.Equals("*") || codigo_vinculado.Equals("0"))
+                        && (_filtro.StrVendedor.Equals(codigo_vendedor_vinculado) || _filtro.StrVendedor.Equals("0") || codigo_vendedor_vinculado.Equals("*") || codigo_vendedor_vinculado.Equals("0"))
+                        && (_filtro.StrZona.Equals(codigo_ciudad_vinculado) || codigo_ciudad_vinculado.Equals("*") || codigo_ciudad_vinculado.Equals("0"))).ToList();
 
-                //        retorno.Vinculados = (from vinculado in vinculados_filtro select VinculadoBD.Convertir(vinculado)).ToList();
-                //    }
-                //    else
-                //        // carga todos los vinculados del tercero sin filtro
-                //        retorno.Vinculados = (from vinculado in objeto_bd.TblVinculados select VinculadoBD.Convertir(vinculado)).ToList();
-                //}
+                        retorno.Vinculados = (from vinculado in vinculados_filtro select TerceroVinculado.Convertir(vinculado)).ToList();
+                    }
+                    else
+                        // carga todos los vinculados del tercero sin filtro
+                        retorno.Vinculados = (from vinculado in objeto_bd.TblVinculados select TerceroVinculado.Convertir(vinculado)).ToList();
+                }
 
-                //// convierte los precios del tercero
-                //if (objeto_bd.TblProductosTercero != null && objeto_bd.TblProductosTercero.Any() && objeto_completo == true)
-                //{
-                //    retorno.ProductosPrecios = (from prod in objeto_bd.TblProductosTercero select TerceroProductoBD.Convertir(prod)).ToList();
-                //}
+                // convierte los precios del tercero
+                if (objeto_bd.TblProductosTercero != null && objeto_bd.TblProductosTercero.Any() && objeto_completo == true)
+                {
+                    retorno.ProductosPrecios = (from prod in objeto_bd.TblProductosTercero select TerceroProducto.Convertir(prod)).ToList();
+                }
 
 
                 return retorno;
@@ -340,7 +340,7 @@ namespace HGIData.HGIServiciosWeb
 
 
 
-   
+
 
         /// <summary>
         /// Convierte un objeto de base de datos a objeto de servicios

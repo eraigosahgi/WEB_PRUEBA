@@ -2,6 +2,7 @@ using DevExtreme.AspNet.Data;
 using DevExtreme.AspNet.Data.ResponseModel;
 using DevExtreme.AspNet.Mvc;
 using HGIData.ControllerSql;
+using HGIData.HGIServiciosWeb;
 using HGIData.Modelo;
 using System;
 using System.Collections.Generic;
@@ -155,6 +156,29 @@ namespace HGICtrlCrm
                 throw new ApplicationException(e.Message, e.InnerException);
             }
         }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene el estado por el código
+        /// </summary>
+        /// <param name="codigo_estado">codigo_estado</param>
+        /// <returns>Obtiene el estado</returns>
+        public Estado ObtenerEstado(string codigo_estado)
+        {
+            Estado _estado = (from estado in context.TblEstado
+                              where estado.IntIdEstado.Equals(codigo_estado)
+                              select new Estado
+                              {
+                                  CodigoEstado = estado.IntIdEstado,
+                                  Descripcion = estado.StrDescripcion,
+                                  Habilitado = estado.IntEstado,
+                                  Visibilidad = estado.IntVisibilidad,
+                                  Editar = estado.IntEditar
+                              }).FirstOrDefault();
+
+            return _estado;
+        }
+
 
         /// <summary>
         /// Consulta lista de estados de caso compatibles con el control de DevExtreme dxLookup

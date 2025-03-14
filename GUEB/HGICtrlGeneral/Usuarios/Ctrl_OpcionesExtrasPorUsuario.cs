@@ -11,6 +11,8 @@ using System.Data.SqlClient;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using HGICtrlGeneral.Terceros;
+using HGICtrlUtilidades.Enumerables;
 
 namespace HGICtrlGeneral.Usuarios
 {
@@ -491,8 +493,34 @@ namespace HGICtrlGeneral.Usuarios
 
             return datos;
         }
-
         #endregion
 
+        #region Servicios web
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene los permisos por usuario
+        /// </summary>
+        /// <param name="codigo_usuario">codigo_usuario</param>
+        /// <param name="codigo_empresa">codigo_empresa</param>
+        /// <param name="tipo">codigo_empresa</param>
+        /// <returns>Permiso</returns>
+        public List<TblOpcExtrasXUsuario> ObtenerPermisosPorUsuario(string codigo_usuario, int codigo_empresa, TipoOpcionExtra tipo)
+        {
+            try
+            {
+                var _permisoporusuario = (from permiso in context.TblOpcExtrasXUsuario
+                                         where permiso.IntEmpresa == codigo_empresa
+                                         && permiso.Usuario.Equals(codigo_usuario)
+                                         && permiso.IntTipo == tipo.GetHashCode()
+                                         select permiso).ToList();
+
+                return _permisoporusuario;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+        #endregion
     }
 }

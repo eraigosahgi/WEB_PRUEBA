@@ -4,6 +4,7 @@ using DevExtreme.AspNet.Mvc;
 using HGICtrlUtilidades;
 using HGICtrlUtilidades.Funciones;
 using HGIData.ControllerSql;
+using HGIData.HGIServiciosWeb;
 using HGIData.Modelo;
 using System;
 using System.Collections.Generic;
@@ -170,6 +171,32 @@ namespace HGICtrlCrm
                          select item).FirstOrDefault();
 
             return datos;
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene competidores
+        /// </summary>
+        /// <param name="codigo">codigo</param>
+        /// <returns>Obtiene competidores</returns>
+        public Competidores ObtenerCompetidor(string codigo)
+        {
+            try
+            {
+                Competidores datos = (from item in context.TblCompetidores
+                                            where (item.IdCompetidor.Equals(codigo) || codigo.Equals("*"))
+                                            select new Competidores
+                                            {
+                                                CodigoCompetidor = item.IdCompetidor,
+                                                Descripcion = item.StrDescripcion
+                                            }).FirstOrDefault();
+
+                return datos;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
         }
 
         #endregion

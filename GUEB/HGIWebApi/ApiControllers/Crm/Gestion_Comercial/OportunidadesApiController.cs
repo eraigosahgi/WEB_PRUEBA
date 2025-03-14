@@ -19,6 +19,7 @@ using System.Web;
 using System.Web.Http;
 using WebApi.Jwt.Filters;
 using HGICtrlCrm;
+using HGIData.HGIServiciosWeb;
 
 namespace HGIWebApi.ApiControllers
 {
@@ -29,6 +30,8 @@ namespace HGIWebApi.ApiControllers
         //VERIFICAR QUE EXISTA EL CODIGO DE PERMISO
         //En caso de no existir crearlo con el nombre del controlador
         private string CodigoOpcion = CodigosPermisos.CrmOportunidades;
+        private List<string> CodigoOpcionWS = new List<string>() { CodigosPermisosWS.Administrativo_Oportunidades };
+
 
 
         #region Insertar
@@ -319,9 +322,8 @@ namespace HGIWebApi.ApiControllers
         }
         #endregion
 
-        //Convertir
         #region Convertir
-
+        //Convertir
         /// <summary>
         /// Crea el objeto de retorno para la API
         /// </summary>
@@ -420,8 +422,244 @@ namespace HGIWebApi.ApiControllers
 
         #endregion
 
+        #region Servicios web
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/Oportunidades/Obtener")]
+        public HttpResponseMessage Obtener(string codigo_oportunidad, string nombre_oportunidad, string email_oportunidad,
+            string telefono_oportunidad, string codigo_estado, string usuario, string codigo_vendedor, string codigo_fuente,
+            string codigo_resultado, string parametro1, string parametro2, string actividad_comercial)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(codigo_oportunidad))
+                    throw new Exception("El Código de la Oportunidad es obligatorio.");
+                if (string.IsNullOrWhiteSpace(nombre_oportunidad))
+                    throw new Exception("El Nombre de la Oportunidad es obligatorio.");
+                if (string.IsNullOrWhiteSpace(email_oportunidad))
+                    throw new Exception("El Email de la Oportunidad es obligatorio.");
+                if (string.IsNullOrWhiteSpace(telefono_oportunidad))
+                    throw new Exception("El Teléfono de la Oportunidad es obligatorio.");
+                if (string.IsNullOrWhiteSpace(codigo_estado))
+                    throw new Exception("El Código del Estado es obligatorio.");
+                if (string.IsNullOrWhiteSpace(usuario))
+                    throw new Exception("El Usuario es obligatorio.");
+                if (string.IsNullOrWhiteSpace(codigo_vendedor))
+                    throw new Exception("El Código del Vendedor es obligatorio.");
+                if (string.IsNullOrWhiteSpace(codigo_fuente))
+                    throw new Exception("El Código Fuente es obligatorio.");
+                if (string.IsNullOrWhiteSpace(codigo_resultado))
+                    throw new Exception("El Código de la Forma de Pago es obligatorio.");
+                if (string.IsNullOrWhiteSpace(parametro1))
+                    throw new Exception("El Parametro1 es obligatorio.");
+                if (string.IsNullOrWhiteSpace(parametro2))
+                    throw new Exception("El Parametro2 es obligatorio.");
+                if (string.IsNullOrWhiteSpace(actividad_comercial))
+                    throw new Exception("La Actividad Comercial es obligatoria.");
 
 
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_Oportunidades ctrl_Oportunidades = new Ctrl_Oportunidades(auth);
+                List<TblOportunidades> datos = ctrl_Oportunidades.ConsultarLista(codigo_oportunidad, nombre_oportunidad, email_oportunidad, telefono_oportunidad, codigo_estado, usuario, codigo_vendedor, codigo_fuente, codigo_resultado,
+                    parametro1, parametro2, actividad_comercial);
+
+                Oportunidades opportunity = new Oportunidades();
+                List<HGIData.HGIServiciosWeb.Oportunidades> resultado = (from item in datos select opportunity.Convertir(item)).ToList();
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/Oportunidades/ObtenerPorFechas")]
+        public HttpResponseMessage ObtenerPorFechas(string codigo_oportunidad, string nombre_oportunidad, string email_oportunidad,
+            string telefono_oportunidad, string codigo_estado, string usuario, string codigo_vendedor, string codigo_fuente,
+            string codigo_resultado, string parametro1, string parametro2, string actividad_comercial,
+            DateTime fecha_inicial, DateTime fecha_final, int opcion_fecha)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(codigo_oportunidad))
+                    throw new Exception("El Código de la Oportunidad es obligatorio.");
+                if (string.IsNullOrWhiteSpace(nombre_oportunidad))
+                    throw new Exception("El Nombre de la Oportunidad es obligatorio.");
+                if (string.IsNullOrWhiteSpace(email_oportunidad))
+                    throw new Exception("El Email de la Oportunidad es obligatorio.");
+                if (string.IsNullOrWhiteSpace(telefono_oportunidad))
+                    throw new Exception("El Teléfono de la Oportunidad es obligatorio.");
+                if (string.IsNullOrWhiteSpace(codigo_estado))
+                    throw new Exception("El Código del Estado es obligatorio.");
+                if (string.IsNullOrWhiteSpace(usuario))
+                    throw new Exception("El Usuario es obligatorio.");
+                if (string.IsNullOrWhiteSpace(codigo_vendedor))
+                    throw new Exception("El Código del Vendedor es obligatorio.");
+                if (string.IsNullOrWhiteSpace(codigo_fuente))
+                    throw new Exception("El Código Fuente es obligatorio.");
+                if (string.IsNullOrWhiteSpace(codigo_resultado))
+                    throw new Exception("El Código de la Forma de Pago es obligatorio.");
+                if (string.IsNullOrWhiteSpace(parametro1))
+                    throw new Exception("El Parametro1 es obligatorio.");
+                if (string.IsNullOrWhiteSpace(parametro2))
+                    throw new Exception("El Parametro2 es obligatorio.");
+                if (string.IsNullOrWhiteSpace(actividad_comercial))
+                    throw new Exception("La Actividad Comercial es obligatoria.");
+                if (fecha_inicial > fecha_final)
+                    throw new Exception("La fecha inicial debe ser menor que la fecha final.");
+                if (fecha_inicial == null)
+                    throw new Exception("La Fecha de Inicio es oblitaroria.");
+                if (fecha_final == null)
+                    throw new Exception("La Fecha de Fin es obligatoria.");
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_Oportunidades ctrl_Oportunidades = new Ctrl_Oportunidades(auth);
+
+                List<TblOportunidades> datos = null;
+
+                switch (opcion_fecha)
+                {
+                    case 1:
+                        datos = ctrl_Oportunidades.ConsultarFechaCreacion(codigo_oportunidad, nombre_oportunidad, email_oportunidad, telefono_oportunidad, codigo_estado, usuario, codigo_vendedor, codigo_fuente, codigo_resultado,
+                    parametro1, parametro2, actividad_comercial, fecha_inicial, fecha_final);
+                        break;
+                    case 2:
+                        datos = ctrl_Oportunidades.ConsultarCierreEstimado(codigo_oportunidad, nombre_oportunidad, email_oportunidad, telefono_oportunidad, codigo_estado, usuario, codigo_vendedor, codigo_fuente, codigo_resultado,
+                    parametro1, parametro2, actividad_comercial, fecha_inicial, fecha_final);
+                        break;
+                    case 3:
+                        datos = ctrl_Oportunidades.ConsultarCierre(codigo_oportunidad, nombre_oportunidad, email_oportunidad, telefono_oportunidad, codigo_estado, usuario, codigo_vendedor, codigo_fuente, codigo_resultado,
+                     parametro1, parametro2, actividad_comercial, fecha_inicial, fecha_final);
+                        break;
+                }
+
+                Oportunidades opportunity = new Oportunidades();
+                List<HGIData.HGIServiciosWeb.Oportunidades> resultado = (from item in datos select opportunity.Convertir(item)).ToList();
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/Oportunidades/ObtenerDetallada")]
+        public HttpResponseMessage ObtenerDetallada(string codigo_oportunidad, string nombre_oportunidad, string email_oportunidad,
+            string telefono_oportunidad, string codigo_estado, string usuario, string codigo_vendedor, string codigo_fuente,
+            string codigo_resultado, string parametro1, string parametro2, string actividad_comercial)
+        {
+            try
+            {
+                List<OportunidadesDetallada> oportunidad = new List<OportunidadesDetallada>();
+
+                if (string.IsNullOrWhiteSpace(codigo_oportunidad))
+                    throw new Exception("El Código de la Oportunidad es obligatorio.");
+                if (string.IsNullOrWhiteSpace(nombre_oportunidad))
+                    throw new Exception("El Nombre de la Oportunidad es obligatorio.");
+                if (string.IsNullOrWhiteSpace(email_oportunidad))
+                    throw new Exception("El Email de la Oportunidad es obligatorio.");
+                if (string.IsNullOrWhiteSpace(telefono_oportunidad))
+                    throw new Exception("El Teléfono de la Oportunidad es obligatorio.");
+                if (string.IsNullOrWhiteSpace(codigo_estado))
+                    throw new Exception("El Código del Estado es obligatorio.");
+                if (string.IsNullOrWhiteSpace(usuario))
+                    throw new Exception("El Usuario es obligatorio.");
+                if (string.IsNullOrWhiteSpace(codigo_vendedor))
+                    throw new Exception("El Código del Vendedor es obligatorio.");
+                if (string.IsNullOrWhiteSpace(codigo_fuente))
+                    throw new Exception("El Código Fuente es obligatorio.");
+                if (string.IsNullOrWhiteSpace(codigo_resultado))
+                    throw new Exception("El Código de la Forma de Pago es obligatorio.");
+                if (string.IsNullOrWhiteSpace(parametro1))
+                    throw new Exception("El Parametro1 es obligatorio.");
+                if (string.IsNullOrWhiteSpace(parametro2))
+                    throw new Exception("El Parametro2 es obligatorio.");
+                if (string.IsNullOrWhiteSpace(actividad_comercial))
+                    throw new Exception("La Actividad Comercial es obligatoria.");
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_Oportunidades ctrl_Oportunidades = new Ctrl_Oportunidades(auth);
+                List<OportunidadesDetallada> datos = ctrl_Oportunidades.ConsultaDetallada(codigo_oportunidad, nombre_oportunidad, email_oportunidad, telefono_oportunidad, codigo_estado, usuario, codigo_vendedor, codigo_fuente, codigo_resultado,
+                    parametro1, parametro2, actividad_comercial);
+
+                return Request.CreateResponse(HttpStatusCode.OK, datos);
+
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/Oportunidades/ObtenerPorcodigo")]
+        public HttpResponseMessage ObtenerPorcodigo(string codigo_oportunidad)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(codigo_oportunidad))
+                    throw new Exception("El Código de la Oportunidad es obligatorio.");
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_Oportunidades ctrl_Oportunidades = new Ctrl_Oportunidades(auth);
+                List<TblOportunidades> datos = ctrl_Oportunidades.ConsultarPorcodigo(codigo_oportunidad);
+
+                Oportunidades opportunity = new Oportunidades();
+
+                List<HGIData.HGIServiciosWeb.Oportunidades> resultado = (from item in datos select opportunity.Convertir(item)).ToList();
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+
+
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/Oportunidades/ObtenerFiltro")]
+        public HttpResponseMessage ObtenerFiltro(string filtro_busqueda)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(filtro_busqueda))
+                    throw new Exception("El Código de filtro_busqueda es obligatorio.");
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_Oportunidades ctrl_Oportunidades = new Ctrl_Oportunidades(auth);
+                List<TblOportunidades> datos = ctrl_Oportunidades.ConsultarFiltro(filtro_busqueda);
+
+                Oportunidades opportunity = new Oportunidades();
+                List<HGIData.HGIServiciosWeb.Oportunidades> resultado = (from item in datos select opportunity.Convertir(item)).ToList();
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+        #endregion
     }
-
 }

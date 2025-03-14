@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace HGIData.HGIServiciosWeb
 {
-    public class OportunidadesDetallada
+    public class OportunidadesDetallada : Oportunidades
     {
         public List<AgendaDetallada> Agenda { get; set; }
         public Competidores ProveedorActualOportunidad { get; set; }

@@ -1,9 +1,12 @@
 using DevExtreme.AspNet.Data;
 using DevExtreme.AspNet.Data.ResponseModel;
 using DevExtreme.AspNet.Mvc;
+using HGICtrlGeneral.Terceros;
+using HGICtrlGeneral.Usuarios;
 using HGICtrlUtilidades;
 using HGICtrlUtilidades.Funciones;
 using HGIData.ControllerSql;
+using HGIData.HGIServiciosWeb;
 using HGIData.Modelo;
 using System;
 using System.Collections.Generic;
@@ -384,9 +387,9 @@ namespace HGICtrlCrm
             if (muestra_usuarios == 1)
             {
                 usuarios = (from item in context.TblUsuarios
-                                where item.StrArea.Equals(area)
-                                && item.IntEstadoUsuario != 0
-                                select item).Select(x => x.StrIdUsuario).ToList();
+                            where item.StrArea.Equals(area)
+                            && item.IntEstadoUsuario != 0
+                            select item).Select(x => x.StrIdUsuario).ToList();
             }
             else
             {
@@ -467,6 +470,73 @@ namespace HGICtrlCrm
                          select item).FirstOrDefault();
 
             return datos;
+        }
+        #endregion
+
+        #region Servicios web
+        public List<AgendaDetallada> ObtenerDetallada(string codigo_area, string usuario, string codigo_tercero, string codigo_estado, string codigo_actividad, string codigo_oportunidad)
+        {
+            try
+            {
+                Ctrl_Areas _areas = new Ctrl_Areas(autenticacion);
+                Ctrl_Terceros _tercero = new Ctrl_Terceros(autenticacion);
+                Ctrl_Usuarios _usuario = new Ctrl_Usuarios(autenticacion);
+                Ctrl_Oportunidades _oportunidad = new Ctrl_Oportunidades(autenticacion);
+                Ctrl_Actividades _actividad = new Ctrl_Actividades(autenticacion);
+                Ctrl_AgendaEstados _estado = new Ctrl_AgendaEstados(autenticacion);
+                Ctrl_AgendaEstados _clasificacion = new Ctrl_AgendaEstados(autenticacion);
+
+                if (string.IsNullOrWhiteSpace(usuario))
+                    usuario = "*";
+                if (string.IsNullOrWhiteSpace(codigo_tercero))
+                    codigo_tercero = "*";
+                if (string.IsNullOrWhiteSpace(codigo_estado))
+                    codigo_estado = "*";
+                if (string.IsNullOrWhiteSpace(codigo_actividad))
+                    codigo_actividad = "*";
+                if (string.IsNullOrWhiteSpace(codigo_area))
+                    codigo_area = "*";
+                if (string.IsNullOrWhiteSpace(codigo_oportunidad))
+                    codigo_oportunidad = "*";
+
+                short codigoestado_new = 0;
+
+                short.TryParse(codigo_estado, out codigoestado_new);
+
+                List<AgendaDetallada> _reporte = (from _agendas in context.TblCitas
+                                                  join areas in context.TblUsuarios on _agendas.StrUsuario equals areas.StrIdUsuario
+                                                  where (areas.StrArea.Equals(codigo_area) || codigo_area.Equals("*"))
+                                                    && (_agendas.StrUsuario.Equals(usuario) || usuario.Equals("*"))
+                                                    && (_agendas.StrTercero.Equals(codigo_tercero) || codigo_tercero.Equals("*"))
+                                                    && (_agendas.IntEstado == codigoestado_new || codigo_estado.Equals("*"))
+                                                    && (_agendas.StrActividad.Equals(codigo_actividad) || codigo_actividad.Equals("*"))
+                                                    && (_agendas.Oportunidad.Equals(codigo_oportunidad) || codigo_oportunidad.Equals("*"))
+                                                  select _agendas).AsEnumerable().Select(_agendas => new AgendaDetallada
+                                                  {
+                                                      CodigoAgenda = _agendas.IdCita,
+                                                      Agendar = _agendas.BitAgendar.Value,
+                                                      TodoDia = (_agendas.BitTodoDia.HasValue) ? _agendas.BitTodoDia.Value : false,
+                                                      Recordar = (_agendas.BitRecordar.HasValue) ? _agendas.BitRecordar.Value : false,
+                                                      Observaciones = _agendas.StrObservaciones,
+                                                      FechaCreacion = _agendas.DatFechaCreo,
+                                                      FechaInicio = _agendas.DatInicio.Value,
+                                                      FechaFinal = _agendas.DatFinal.Value,
+                                                      Usuario = _usuario.ObtenerUsuarioPorCodigo(_agendas.StrUsuario),
+                                                      Tercero = _tercero.ObtenerTercero(_agendas.StrTercero),
+                                                      Area = _areas.ObtenerAreaCita(_agendas.IdCita),
+                                                      Actividad = _actividad.ObtenerPorCodigo(_agendas.StrActividad),
+                                                      Oportunidad = _oportunidad.ObtenerOportunidades(_agendas.Oportunidad),
+                                                      Estado = _estado.ObtenerEstadoPorArea(_agendas.IntEstado.ToString(), _agendas.TblUsuarios.StrArea),
+                                                      Clasificacion = _clasificacion.ObtenerClasificacionPorArea(_agendas.IntClasificacion.ToString(), _agendas.TblUsuarios.StrArea),
+                                                      UsuarioCreacion = _usuario.ObtenerUsuarioPorCodigo(_agendas.StrUsuarioCreo),
+                                                      IdSeguridad = (_agendas.IdSeguridad != null) ? _agendas.IdSeguridad : Guid.Empty
+                                                  }).ToList();
+                return _reporte;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
         }
         #endregion
 

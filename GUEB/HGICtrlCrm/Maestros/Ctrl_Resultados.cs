@@ -2,6 +2,7 @@ using DevExtreme.AspNet.Data;
 using DevExtreme.AspNet.Data.ResponseModel;
 using DevExtreme.AspNet.Mvc;
 using HGIData.ControllerSql;
+using HGIData.HGIServiciosWeb;
 using HGIData.Modelo;
 using System;
 using System.Collections.Generic;
@@ -151,8 +152,34 @@ objeto_retorno.IdSeguridad = objeto.IdSeguridad;
                 throw new ApplicationException(e.Message, e.InnerException);
             }
         }
-		
-		/// <summary>
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene el resultado por Código
+        /// </summary>
+        /// <param name="codigo_resultado">codigo_resultado</param>
+        /// <returns>Resutaldos</returns>
+        public Resultado ObtenerResultado(string codigo_resultado)
+        {
+            try
+            {
+                Resultado resultados = (from _resultado in context.TblResultados
+                                        where _resultado.IdResultado.Equals(codigo_resultado)
+                                        select new Resultado
+                                        {
+                                            CodigoResultado = _resultado.IdResultado,
+                                            Descripcion = _resultado.StrDescripcion
+                                        }).FirstOrDefault();
+
+                return resultados;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
         /// Obtiene datos por cÃ³digo
         /// </summary>
         /// <param name="codigo">cÃ³digo</param>

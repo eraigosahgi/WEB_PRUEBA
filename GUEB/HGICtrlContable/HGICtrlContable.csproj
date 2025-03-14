@@ -85,6 +85,7 @@
     </Compile>
     <Compile Include="ActivosFijos\Ctrl_GruposActivos.cs" />
     <Compile Include="ActivosFijos\Ctrl_Activos.cs" />
+    <Compile Include="Movimientos\Ctrl_ConCertificados.cs" />
     <Compile Include="Movimientos\Ctrl_ConDocumentos.cs" />
     <Compile Include="Movimientos\Ctrl_ConDocumentos.Formato.cs" />
     <Compile Include="Movimientos\Ctrl_ConDocumentosDetalle.cs" />

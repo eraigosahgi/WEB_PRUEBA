@@ -3,7 +3,9 @@ using DevExtreme.AspNet.Data.ResponseModel;
 using DevExtreme.AspNet.Mvc;
 using HGICtrlUtilidades;
 using HGICtrlUtilidades.Funciones;
+using HGICtrlUtilidades.Recursos;
 using HGIData.ControllerSql;
+using HGIData.HGIServiciosWeb;
 using HGIData.Modelo;
 using System;
 using System.Collections.Generic;
@@ -263,8 +265,44 @@ namespace HGICtrlAdministrativo
 
             return datos;
         }
-
         #endregion
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Convierte un objeto de base de datos a objeto de servicios
+        /// </summary>
+        /// <param name="_vinculado">_vinculado</param>
+        /// <returns>Objeto de servicios</returns>
+        public static TerceroVinculado Convertir(TblVinculados _vinculado)
+        {
+            try
+            {
+                if (_vinculado == null)
+                    throw new ArgumentException(string.Format(RecursoMensajes.ArgumentNullError, "_vinculado", "TblVinculados"));
+
+                TerceroVinculado vinculado = new TerceroVinculado();
+
+                vinculado.CodigoTercero = _vinculado.StrTercero;
+                vinculado.Codigo = _vinculado.IntIdVinculado;
+                vinculado.Nombre = _vinculado.StrNombre;
+                vinculado.Direccion = _vinculado.StrDireccion;
+                vinculado.CodigoZona = _vinculado.StrZona;
+                vinculado.CodigoSector = _vinculado.StrSector;
+                vinculado.CodigoBarrio = _vinculado.StrBarrio;
+                vinculado.Telefono = _vinculado.StrTelefono;
+                vinculado.CodigoVendedor = _vinculado.StrVendedor;
+                vinculado.CodigoEan = _vinculado.StrEan;
+                vinculado.Contacto = _vinculado.StrContacto;
+                vinculado.NombreVendedor = _vinculado.TblVendedores.StrNombre;
+
+                return vinculado;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
 
     }
 }

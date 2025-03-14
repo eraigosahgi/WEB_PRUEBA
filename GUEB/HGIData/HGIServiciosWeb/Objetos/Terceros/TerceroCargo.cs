@@ -67,5 +67,6 @@ namespace HGIData.HGIServiciosWeb
                 throw new ApplicationException(excepcion.Message, excepcion.InnerException);
             }
         }
+
     }
 }

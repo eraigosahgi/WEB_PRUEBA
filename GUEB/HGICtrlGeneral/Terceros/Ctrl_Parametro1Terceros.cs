@@ -3,7 +3,9 @@ using DevExtreme.AspNet.Data.ResponseModel;
 using DevExtreme.AspNet.Mvc;
 using HGICtrlUtilidades;
 using HGICtrlUtilidades.Funciones;
+using HGICtrlUtilidades.Recursos;
 using HGIData.ControllerSql;
+using HGIData.HGIServiciosWeb;
 using HGIData.Modelo;
 using System;
 using System.Collections.Generic;
@@ -188,6 +190,54 @@ namespace HGICtrlGeneral.Terceros
             return datos;
         }
         #endregion
+
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene el Parametro1  por codigo
+        /// </summary>
+        /// <param name="codigo">codigo</param>
+        /// <returns>parametro1</returns>
+        public TerceroParametro1 ObtenerParametro1(string codigo)
+        {
+            try
+            {
+
+                TerceroParametro1 _parame1 = new TerceroParametro1();
+
+                if (!string.IsNullOrWhiteSpace(codigo))
+                    _parame1 = _parame1.Convertir(Obtener(codigo).FirstOrDefault(), "");
+
+                return _parame1;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene el Parametro1 del Tercero por codigo
+        /// </summary>
+        /// <param name="codigo">codigo parametro1</param>
+        /// <returns>parametro1</returns>
+        public List<TblTerParametro1> Obtener(string codigo)
+        {
+            try
+            {
+                var parametro1 = (from _param1 in context.TblTerParametro1
+                                 where (_param1.StrIdParametro.Equals(codigo) || codigo.Equals("*"))
+                                 select _param1).ToList();
+                return parametro1;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+
+        }
+
 
     }
 }

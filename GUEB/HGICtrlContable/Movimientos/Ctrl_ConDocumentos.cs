@@ -160,6 +160,7 @@ namespace HGICtrlContable.Movimientos
 
             return datos;
         }
+      
         /// <summary>
         /// Crear
         /// </summary>

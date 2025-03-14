@@ -397,6 +397,7 @@
     <Compile Include="ApiControllers\Contable\Informes\InformeContableApiController.cs" />
     <Compile Include="ApiControllers\Contable\Movimientos\ConDocumentosApiController.cs" />
     <Compile Include="ApiControllers\Contable\Movimientos\ConDocumentosDetalleApiController.cs" />
+    <Compile Include="ApiControllers\Contable\Movimientos\Utilidades\ConCertificadosApiController.cs" />
     <Compile Include="ApiControllers\Contable\Procesos\ActualizaMovimientoApiController.cs" />
     <Compile Include="ApiControllers\Contable\Procesos\CierreAnualApiController.cs" />
     <Compile Include="ApiControllers\Contable\Procesos\GruposContablesApiController.cs" />

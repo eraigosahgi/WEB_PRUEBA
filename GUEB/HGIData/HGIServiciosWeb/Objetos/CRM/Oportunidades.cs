@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace HGIData.HGIServiciosWeb
 {
-    public class Oportunidades
+    public class Oportunidades : OportunidadesBase
     {
         public string Cargo { get; set; }
         public string Usuario { get; set; }

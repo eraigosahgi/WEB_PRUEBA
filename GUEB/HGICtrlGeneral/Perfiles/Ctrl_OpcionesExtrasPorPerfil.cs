@@ -1,6 +1,7 @@
 ﻿using DevExtreme.AspNet.Data;
 using DevExtreme.AspNet.Data.ResponseModel;
 using DevExtreme.AspNet.Mvc;
+using HGICtrlUtilidades.Enumerables;
 using HGIData.ControllerSql;
 using HGIData.Modelo;
 using Newtonsoft.Json.Linq;
@@ -217,5 +218,33 @@ namespace HGICtrlGeneral.Perfiles
         }
 
         #endregion
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene los permisos por perfil con el codigo del usuario
+        /// </summary>
+        /// <param name="codigo_usuario">codigo_usuario</param>
+        /// <param name="codigo_empresa">codigo_empresa</param>
+        /// <param name="tipo">codigo_empresa</param>
+        /// <returns>Permiso</returns>
+        public List<TblOpcExtrasXPerfil> ObtenerPermisosPorPerfilUsuario(string codigo_usuarios, int codigo_empresa, TipoOpcionExtra tipo)
+        {
+            try
+            {
+                var _permisopoperfil = (from permiso in context.TblOpcExtrasXPerfil
+                                       join usuarios_perfil in context.TblUsuariosXPerfil on permiso.Perfil equals usuarios_perfil.Perfil
+                                       where permiso.IntEmpresa == codigo_empresa
+                                       && usuarios_perfil.Usuario.Equals(codigo_usuarios)
+                                       && permiso.IntTipo == tipo.GetHashCode()
+                                       select permiso).ToList();
+
+                return _permisopoperfil;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
     }
 }

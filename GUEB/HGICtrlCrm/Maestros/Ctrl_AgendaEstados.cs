@@ -8,6 +8,7 @@ using System.Collections.Generic;
 using System.Data.SqlClient;
 using System.Linq;
 using System.Drawing;
+using HGIData.HGIServiciosWeb;
 
 
 
@@ -291,8 +292,82 @@ namespace HGICtrlCrm
             return datos;
         }
 
-		#endregion		
-	
-	}
+        #endregion
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene la Area Estados por codigo
+        /// </summary>
+        /// <param name="codigo">codigo</param>
+        /// <param name="codigo_area">codigo_area</param>
+        /// <returns>Area Estados por codigo</returns>
+        #region Servicios web
+        public AreaEstados ObtenerEstadoPorArea(string codigo, string codigo_area)
+        {
+            try
+            {
+                short codigoarea_new = 0;
+                short.TryParse(codigo, out codigoarea_new);
+
+                AreaEstados area_estado = (from _estado in context.TblAgendaEstados
+                                           where (_estado.IntCodigo == codigoarea_new || codigo.Equals("*"))
+                                           && (_estado.IntTipo == 2)
+                                           && (_estado.StrIdArea.Equals(codigo_area) || codigo_area.Equals("*"))
+
+                                           select new AreaEstados
+                                           {
+                                               Codigo = _estado.IntCodigo,
+                                               CodigoArea = _estado.StrIdArea,
+                                               Tipo = _estado.IntTipo,
+                                               Nombre = _estado.StrNombre,
+                                               Color = _estado.StrValor,
+                                               //ColorRgba = Colores.ConvertirColor(_estado.StrValor)
+                                           }).FirstOrDefault();
+                return area_estado;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene las areas clasificacion del area por codigo
+        /// </summary>
+        /// <param name="codigo"></param>
+        /// <param name="codigo_area"></param>
+        /// <returns>Clasificacion del area por codigo</returns>
+        public AreaClasificacion ObtenerClasificacionPorArea(string codigo, string codigo_area)
+        {
+            try
+            {
+                short codigoclacificacion_new = 0;
+
+                short.TryParse(codigo, out codigoclacificacion_new);
+
+                AreaClasificacion area_clasificacion = (from _clasificacion in context.TblAgendaEstados
+                                                        where (_clasificacion.IntCodigo == codigoclacificacion_new || codigo.Equals("*"))
+                                                        && (_clasificacion.IntTipo == 1)
+                                                        && (_clasificacion.StrIdArea.Equals(codigo_area) || codigo_area.Equals("*"))
+                                                        select new AreaClasificacion
+                                                        {
+                                                            Codigo = _clasificacion.IntCodigo,
+                                                            CodigoArea = _clasificacion.StrIdArea,
+                                                            Tipo = _clasificacion.IntTipo,
+                                                            Nombre = _clasificacion.StrNombre,
+                                                            Color = _clasificacion.StrValor,
+                                                            //ColorRgba = LibreriaGlobalHGInet.Formato.Colores.ConvertirColor(_clasificacion.StrValor)
+                                                        }).FirstOrDefault();
+                return area_clasificacion;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+        
+        #endregion
+    }
 }
 

@@ -1,9 +1,14 @@
 ﻿using DevExtreme.AspNet.Data;
 using DevExtreme.AspNet.Data.ResponseModel;
 using DevExtreme.AspNet.Mvc;
+using HGICtrlGeneral.Perfiles;
+using HGICtrlGeneral.Usuarios;
 using HGICtrlUtilidades;
+using HGICtrlUtilidades.Enumerables;
 using HGICtrlUtilidades.Funciones;
+using HGICtrlUtilidades.Recursos;
 using HGIData.ControllerSql;
+using HGIData.HGIServiciosWeb;
 using HGIData.Modelo;
 using System;
 using System.Collections.Generic;
@@ -14,128 +19,128 @@ using System.Threading.Tasks;
 
 namespace HGICtrlGeneral.Terceros
 {
-	public class Ctrl_TiposTercero : BaseObject<TblTiposTercero>
-	{
+    public class Ctrl_TiposTercero : BaseObject<TblTiposTercero>
+    {
 
-		#region Constructores 
+        #region Constructores 
 
-		public Ctrl_TiposTercero(ModeloAutenticacion autenticacion) : base(autenticacion) { }
+        public Ctrl_TiposTercero(ModeloAutenticacion autenticacion) : base(autenticacion) { }
 
-		#endregion
+        #endregion
 
 
-		/// <summary>
-		/// Crear
-		/// </summary>
-		/// <param name="objeto">datos del objeto</param>
-		/// <returns>objeto</returns>
-		public TblTiposTercero Insertar(TblTiposTercero objeto)
-		{
-			TblTiposTercero objeto_retorno = null;
+        /// <summary>
+        /// Crear
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <returns>objeto</returns>
+        public TblTiposTercero Insertar(TblTiposTercero objeto)
+        {
+            TblTiposTercero objeto_retorno = null;
 
-			try
-			{
-				if (objeto == null)
-					throw new ApplicationException("No se encontraron datos.");
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
 
-				objeto_retorno = this.Add(objeto);
-			}
-			catch (Exception e)
-			{
-                throw new ApplicationException(e.Message, e.InnerException);
+                objeto_retorno = this.Add(objeto);
             }
-
-			return objeto_retorno;
-		}
-
-		/// <summary>
-		/// Actualizar
-		/// </summary>
-		/// <param name="objeto">datos del objeto</param>
-		/// <param name="codigo">código actual</param>
-		/// <returns>objeto</returns>
-		public TblTiposTercero Actualizar(TblTiposTercero objeto, string codigo)
-		{
-			TblTiposTercero objeto_retorno = null;
-
-			try
-			{
-				if (objeto == null)
-					throw new ApplicationException("No se encontraron datos.");
-
-				if (string.IsNullOrEmpty(codigo))
-					codigo = objeto.IntIdTipoTercero;
-
-				//Se crea lista de parametros	
-				List<SqlParameter> sql_parametros = new List<SqlParameter>()
-				{
-					new SqlParameter("@codigo", codigo),
-					new SqlParameter("@IntIdTipoTercero", objeto.IntIdTipoTercero),
-					new SqlParameter("@StrDescripcion", Cl_FuncionesBD.ValidarDato(objeto.StrDescripcion)),
-					new SqlParameter("@IntPrecio", (objeto.IntPrecio.HasValue) ? objeto.IntPrecio.Value : 0),
-					new SqlParameter("@IntDiasBloqueoCartera", objeto.IntDiasBloqueoCartera),
-					new SqlParameter("@IdSeguridad", objeto.IdSeguridad)
-				};
-
-				string cambio_codigo = (codigo != objeto.IntIdTipoTercero) ? "IntIdTipoTercero = @IntIdTipoTercero," : string.Empty;
-
-				string sql_script = string.Format("UPDATE TblTiposTercero set {0} ", cambio_codigo)
-				+ "StrDescripcion = @StrDescripcion, "
-				+ "IntPrecio = @IntPrecio, "
-				+ "IntDiasBloqueoCartera = @IntDiasBloqueoCartera, "
-				+ "IdSeguridad = @IdSeguridad "
-				+ "WHERE IntIdTipoTercero = @codigo";
-
-				var datos = context.Database.ExecuteSqlCommand(sql_script, sql_parametros.ToArray());
-
-				objeto_retorno = Consultar(objeto.IntIdTipoTercero);
-
-			}
-			catch (Exception e)
-			{
-                throw new ApplicationException(e.Message, e.InnerException);
-            }
-
-			return objeto_retorno;
-		}
-
-		/// <summary>
-		/// Eliminar
-		/// </summary>
-		/// <param name="objeto">datos del objeto</param>
-		/// <returns>objeto</returns>
-		public TblTiposTercero Eliminar(TblTiposTercero objeto)
-		{
-			TblTiposTercero objeto_retorno = null;
-
-			try
-			{
-				if (objeto == null)
-					throw new ApplicationException("No se encontraron datos.");
-
-				this.Delete(objeto);
-				objeto_retorno = objeto;
-			}
-			catch (Exception e)
-			{
+            catch (Exception e)
+            {
                 throw new ApplicationException(e.Message, e.InnerException);
             }
 
             return objeto_retorno;
-		}
+        }
+
+        /// <summary>
+        /// Actualizar
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <param name="codigo">código actual</param>
+        /// <returns>objeto</returns>
+        public TblTiposTercero Actualizar(TblTiposTercero objeto, string codigo)
+        {
+            TblTiposTercero objeto_retorno = null;
+
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
+
+                if (string.IsNullOrEmpty(codigo))
+                    codigo = objeto.IntIdTipoTercero;
+
+                //Se crea lista de parametros	
+                List<SqlParameter> sql_parametros = new List<SqlParameter>()
+                {
+                    new SqlParameter("@codigo", codigo),
+                    new SqlParameter("@IntIdTipoTercero", objeto.IntIdTipoTercero),
+                    new SqlParameter("@StrDescripcion", Cl_FuncionesBD.ValidarDato(objeto.StrDescripcion)),
+                    new SqlParameter("@IntPrecio", (objeto.IntPrecio.HasValue) ? objeto.IntPrecio.Value : 0),
+                    new SqlParameter("@IntDiasBloqueoCartera", objeto.IntDiasBloqueoCartera),
+                    new SqlParameter("@IdSeguridad", objeto.IdSeguridad)
+                };
+
+                string cambio_codigo = (codigo != objeto.IntIdTipoTercero) ? "IntIdTipoTercero = @IntIdTipoTercero," : string.Empty;
+
+                string sql_script = string.Format("UPDATE TblTiposTercero set {0} ", cambio_codigo)
+                + "StrDescripcion = @StrDescripcion, "
+                + "IntPrecio = @IntPrecio, "
+                + "IntDiasBloqueoCartera = @IntDiasBloqueoCartera, "
+                + "IdSeguridad = @IdSeguridad "
+                + "WHERE IntIdTipoTercero = @codigo";
+
+                var datos = context.Database.ExecuteSqlCommand(sql_script, sql_parametros.ToArray());
+
+                objeto_retorno = Consultar(objeto.IntIdTipoTercero);
+
+            }
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
+
+            return objeto_retorno;
+        }
+
+        /// <summary>
+        /// Eliminar
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <returns>objeto</returns>
+        public TblTiposTercero Eliminar(TblTiposTercero objeto)
+        {
+            TblTiposTercero objeto_retorno = null;
+
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
+
+                this.Delete(objeto);
+                objeto_retorno = objeto;
+            }
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
+
+            return objeto_retorno;
+        }
 
 
-		/// <summary>
-		/// Obtiene todos los datos
-		/// </summary>
-		/// <returns>objetos</returns>
-		public List<TblTiposTercero> Consultar()
-		{
-			var datos = (from item in context.TblTiposTercero
-						 select item).ToList();
+        /// <summary>
+        /// Obtiene todos los datos
+        /// </summary>
+        /// <returns>objetos</returns>
+        public List<TblTiposTercero> Consultar()
+        {
+            var datos = (from item in context.TblTiposTercero
+                         select item).ToList();
 
-			return datos;
-		}
+            return datos;
+        }
 
         /// <summary>
         /// Obtiene la lista de los tipos de terceros.
@@ -170,18 +175,57 @@ namespace HGICtrlGeneral.Terceros
         /// <param name="codigo">código</param>
         /// <returns>objeto</returns>
         public TblTiposTercero Consultar(string codigo)
-		{
-			if (string.IsNullOrEmpty(codigo))
-				throw new ApplicationException("No se encontró el código.");
+        {
+            if (string.IsNullOrEmpty(codigo))
+                throw new ApplicationException("No se encontró el código.");
 
-			var datos = (from item in context.TblTiposTercero
-						 where item.IntIdTipoTercero.Equals(codigo)
-						 select item).FirstOrDefault();
+            var datos = (from item in context.TblTiposTercero
+                         where item.IntIdTipoTercero.Equals(codigo)
+                         select item).FirstOrDefault();
 
-			return datos;
-		}
+            return datos;
+        }
 
+        #region Servicios web
+        
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene los tipos de Terceros que tiene permisos el usuario configuradas bien sea por perfil o por usuarios
+        /// </summary>
+        /// <param name="codigo_usuario">codigo_usuario</param>
+        /// <param name="codigo_empresa">codigo_usuario</param>
+        /// <returns>Tipos Terceros con Permisos</returns>
+        public List<TerceroTipo> ObtenerPorUsuario(string codigo_usuario, string codigo_empresa)
+        {
+            int CodigoEmpresa;
 
+            int.TryParse(codigo_empresa, out CodigoEmpresa);
 
-	}
+            Ctrl_OpcionesExtrasPorUsuario OpcionesExtrasUsuario = new Ctrl_OpcionesExtrasPorUsuario(autenticacion);
+            Ctrl_OpcionesExtrasPorPerfil OpcionesExtrasPerfil = new Ctrl_OpcionesExtrasPorPerfil(autenticacion);
+
+            List<TerceroTipo> tipoterceros = new List<TerceroTipo>();
+
+            // obtiene todas los tipos de terceros
+            List<TblTiposTercero> tipoterceros_db = Consultar();
+            TerceroTipo tercero_tipo = new TerceroTipo();
+            //Obtiene los Tipos de Terceros por usuarios.
+            List<TblOpcExtrasXUsuario> _permisos_usuarios = OpcionesExtrasUsuario.ObtenerPermisosPorUsuario(codigo_usuario, CodigoEmpresa, TipoOpcionExtra.TipoTercero);
+            foreach (var item in _permisos_usuarios)
+            {
+                tipoterceros.Add(tercero_tipo.Convertir(tipoterceros_db.Where(_tipotercero => _tipotercero.IntIdTipoTercero.Equals(item.StrValor)).FirstOrDefault()));
+            }
+            //Obtiene los Tipos de Terceros por perfil.
+            List<TblOpcExtrasXPerfil> _permisos_perfil = OpcionesExtrasPerfil.ObtenerPermisosPorPerfilUsuario(codigo_usuario, CodigoEmpresa, TipoOpcionExtra.TipoTercero);
+            foreach (var item in _permisos_perfil)
+            {
+
+                tipoterceros.Add(tercero_tipo.Convertir(tipoterceros_db.Where(_tipotercero => _tipotercero.IntIdTipoTercero.Equals(item.StrValor)).FirstOrDefault()));
+            }
+
+            return tipoterceros.GroupBy(_x => _x.Codigo).Select(g => g.First()).ToList(); /// Revisar CUIDADO LE MODIFIQUE 
+        }
+        #endregion
+
+    }
 }

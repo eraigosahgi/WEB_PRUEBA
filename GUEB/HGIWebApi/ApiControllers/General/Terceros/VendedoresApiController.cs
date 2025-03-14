@@ -15,6 +15,7 @@ using System.Net.Http;
 using System.Web.Http;
 using WebApi.Jwt.Filters;
 using HGICtrlGeneral.Terceros;
+using HGIData.HGIServiciosWeb;
 
 namespace HGIWebApi.ApiControllers
 {
@@ -462,7 +463,8 @@ namespace HGIWebApi.ApiControllers
                 Ctrl_Vendedores ctrl_Vendedores = new Ctrl_Vendedores(auth);
                 List<TblVendedores> datos = ctrl_Vendedores.ConsultarCodigo(codigo);
 
-                List<HGIData.HGIServiciosWeb.Vendedor> resultado = (from item in datos select HGIData.HGIServiciosWeb.Vendedor.Convertir(item)).ToList();
+                Vendedor _vendedor = new Vendedor();
+                List<HGIData.HGIServiciosWeb.Vendedor> resultado = (from item in datos select _vendedor.Convertir(item)).ToList();
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }

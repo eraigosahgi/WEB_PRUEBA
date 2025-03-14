@@ -2,6 +2,7 @@ using DevExtreme.AspNet.Data;
 using DevExtreme.AspNet.Data.ResponseModel;
 using DevExtreme.AspNet.Mvc;
 using HGIData.ControllerSql;
+using HGIData.HGIServiciosWeb;
 using HGIData.Modelo;
 using System;
 using System.Collections.Generic;
@@ -175,12 +176,12 @@ namespace HGICtrlCrm
                     }
                 }
                 catch (Exception)
-                {                    
+                {
                 }
-            }         
+            }
             return resultado;
         }
-
+    
 
         /// <summary>
         /// Consulta Generica por devexpress de filtros y paginacion
@@ -243,6 +244,61 @@ namespace HGICtrlCrm
             }
         }
 
+        #endregion
+
+        #region Servicios web
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// obtiene las actividades por codigo
+        /// </summary>
+        /// <param name="codigo_actividad">codigo_actividad</param>
+        /// <returns>Actividades por codigo</returns>
+        public Actividad ObtenerPorCodigo(string codigo_actividad)
+        {
+            try
+            {
+                Actividad act = new Actividad();
+
+                if (!string.IsNullOrWhiteSpace(codigo_actividad))
+                    return act.Convertir(ObtenerCodigo(codigo_actividad, "*").FirstOrDefault());
+
+                return act;
+
+            }
+            catch (Exception excepcion)
+            {
+
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene las actividades por codigo y/o tipo
+        /// </summary>
+        /// <param name="codigo_actividad">codigo_actividad</param>
+        /// <param name="tipo_actividad">tipo_actividad</param>
+        /// <returns>Objeto de tipo TblActividades</returns>
+        public List<TblActividades> ObtenerCodigo(string codigo_actividad, string tipo_actividad)
+        {
+            try
+            {
+                //Tipo Actividad int to string 
+                int tipo = -1;
+                int.TryParse(tipo_actividad, out tipo);
+
+                var actividades = (from actividad in context.TblActividades
+                                   where (actividad.StrIdActividad.Equals(codigo_actividad) || codigo_actividad.Equals("*"))
+                              && (actividad.IntTipo == tipo || tipo_actividad.Equals("*"))
+                                   select actividad).ToList();
+                return actividades;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
 
         #endregion
 

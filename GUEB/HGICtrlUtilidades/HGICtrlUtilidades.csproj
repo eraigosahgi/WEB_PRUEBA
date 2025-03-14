@@ -162,6 +162,7 @@
     <Compile Include="Enumerables\Generales\Crud.cs" />
     <Compile Include="Enumerables\Generales\MotorBd.cs" />
     <Compile Include="Enumerables\Generales\NotificacionCodigo.cs" />
+    <Compile Include="Enumerables\Generales\TipoOpcionExtra.cs" />
     <Compile Include="Enumerables\Logs\MensajeAccion.cs" />
     <Compile Include="Enumerables\Logs\MensajeCategoria.cs" />
     <Compile Include="Enumerables\Logs\MensajeTipo.cs" />
