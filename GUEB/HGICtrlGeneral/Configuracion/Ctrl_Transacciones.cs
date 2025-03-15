@@ -629,9 +629,10 @@ namespace HGICtrlGeneral.Configuracion
 					objeto_retorno.IntFecha1 = objeto.IntFecha1;
 					objeto_retorno.IntFecha2 = objeto.IntFecha2;
 					objeto_retorno.IntManDocRefD = objeto.IntManDocRefD;
+                    objeto_retorno.IntVinculado = objeto.IntVinculado;
 
-					//Cartera
-					objeto_retorno.IntDescuentoAplicacion = objeto.IntDescuentoAplicacion;
+                    //Cartera
+                    objeto_retorno.IntDescuentoAplicacion = objeto.IntDescuentoAplicacion;
 					objeto_retorno.IntDescuentoPrioridad1 = objeto.IntDescuentoPrioridad1;
 					objeto_retorno.IntDescuentoPrioridad2 = objeto.IntDescuentoPrioridad2;
 					objeto_retorno.IntDescuentoPrioridad3 = objeto.IntDescuentoPrioridad3;

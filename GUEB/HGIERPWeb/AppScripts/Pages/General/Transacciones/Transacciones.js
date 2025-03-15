@@ -6043,7 +6043,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 			$("#TxtTransaccion_Clase").dxCheckBox({ value: data.IntManClase, disabled: solo_ver });
 			$("#TxtTransaccion_Vendedor").dxCheckBox({ value: data.IntVendedor, disabled: solo_ver });
 			$("#TxtTransaccion_VendedorUsuario").dxCheckBox({ value: data.IntVendedorUsuario, disabled: solo_ver });
-			//$("#TxtTransaccion_Dependencia").dxCheckBox({ value: data.IntVinculado });
+			$("#TxtTransaccion_Dependencia").dxCheckBox({ value: data.IntVinculado, disabled: solo_ver });
 			//$("#TxtTransaccion_Imagenes").dxCheckBox({ value: data.IntImagenes });
 			//$("#TxtTransaccion_Casos").dxCheckBox({ value: data.IntCasos });
 			//$("#TxtTransaccion_Doc_Pagos").dxCheckBox({ value: data.IntPagos });
@@ -6394,91 +6394,91 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 			$("#TxtTransaccion_Formato_lista").dxLookup({ value: "", disabled: false });
 			$("#TxtTransaccion_Formato").dxNumberBox({ value: "", disabled: false });
 
-			$("#TxtTransaccion_PuntoVenta").dxCheckBox({ value: "", disabled: false });
+			$("#TxtTransaccion_PuntoVenta").dxCheckBox({ value: 0, disabled: false });
 			//$("#TxtTransaccion_ValidacionF3").dxSelectBox({ value: "0" });
 			$("#TxtTransaccion_Precio_Unitario").dxLookup({ value: 1, disabled: false });
 			$("#TxtTransaccion_Origen_Precio_Unitario").dxLookup({ value: 0, disabled: false });
 
-			$("#TxtTransaccion_ControlFecha").dxCheckBox({ value: "", disabled: false });
-			$("#TxtTransaccion_BloqueoFecha").dxCheckBox({ value: "", disabled: false });
-			//$("#TxtTransaccion_NoControlPeriodo").dxCheckBox({ value: "" });
-			$("#TxtTransaccion_ValidaDocRef").dxCheckBox({ value: "", disabled: false });
-			$("#TxtTransaccion_IntControlFechaLote").dxCheckBox({ value: "", disabled: false });
-			$("#TxtTransaccion_IntControlCreaEncabezadoDoc").dxCheckBox({ value: "", disabled: Valores_Defecto.IntTempxUsuario ? false : true });
+			$("#TxtTransaccion_ControlFecha").dxCheckBox({ value: 0, disabled: false });
+			$("#TxtTransaccion_BloqueoFecha").dxCheckBox({ value: 0, disabled: false });
+			//$("#TxtTransaccion_NoControlPeriodo").dxCheckBox({ value: 0 });
+			$("#TxtTransaccion_ValidaDocRef").dxCheckBox({ value: 0, disabled: false });
+			$("#TxtTransaccion_IntControlFechaLote").dxCheckBox({ value: 0, disabled: false });
+			$("#TxtTransaccion_IntControlCreaEncabezadoDoc").dxCheckBox({ value: 0, disabled: Valores_Defecto.IntTempxUsuario ? false : true });
 			$("#Transaccion_IntOpcionImpresion").dxRadioGroup({ value: 0, disabled: false });
-			//$("#TxtTransaccion_ControlCambios").dxCheckBox({ value: "" });
+			//$("#TxtTransaccion_ControlCambios").dxCheckBox({ value: 0 });
 			//$("#TxtTransaccion_ImprimeCantidad").dxCheckBox({ value: true });
-			//$("#TxtTransaccion_EmailAutomatico").dxCheckBox({ value: "" });
-			//$("#TxtTransaccion_ImpresionLote").dxCheckBox({ value: "" });
-			//$("#TxtTransaccion_ValidaEstado").dxCheckBox({ value: "" });
+			//$("#TxtTransaccion_EmailAutomatico").dxCheckBox({ value: 0 });
+			//$("#TxtTransaccion_ImpresionLote").dxCheckBox({ value: 0 });
+			//$("#TxtTransaccion_ValidaEstado").dxCheckBox({ value: 0 });
 
 			//Documentos
-			$("#TxtTransaccion_Sucursal").dxCheckBox({ value: "", disabled: false });
-			$("#TxtTransaccion_CCosto").dxCheckBox({ value: "", disabled: false });
-			$("#TxtTransaccion_SubCCosto").dxCheckBox({ value: "", disabled: false });
-			$("#TxtTransaccion_Clase").dxCheckBox({ value: "", disabled: false });
-			$("#TxtTransaccion_Vendedor").dxCheckBox({ value: "", disabled: false });
-			$("#TxtTransaccion_VendedorUsuario").dxCheckBox({ value: "", disabled: false });
-			//$("#TxtTransaccion_Dependencia").dxCheckBox({ value: "" });
-			//$("#TxtTransaccion_Imagenes").dxCheckBox({ value: "" });
-			//$("#TxtTransaccion_Casos").dxCheckBox({ value: "" });
-			//$("#TxtTransaccion_Doc_Pagos").dxCheckBox({ value: "" });
-			$("#TxtTransaccion_Doc_Bodega").dxCheckBox({ value: "", disabled: false });
-			$("#TxtTransaccion_Doc_Bodega_Aux").dxCheckBox({ value: "", disabled: false });
-			//$("#TxtTransaccion_Doc_Tipo_Evento").dxCheckBox({ value: "" });
-			$("#TxtTransaccion_Detalle_Sucursal").dxCheckBox({ value: "", disabled: false });
-			$("#TxtTransaccion_Detalle_CCosto").dxCheckBox({ value: "", disabled: false });
-			$("#TxtTransaccion_Detalle_SubCCosto").dxCheckBox({ value: "", disabled: false });
-			//$("#TxtTransaccion_Detalle_Vendedor").dxCheckBox({ value: "" });
-			//$("#TxtTransaccion_Detalle_Tercero").dxCheckBox({ value: "" });
-			//$("#TxtTransaccion_Detalle_Dependencia").dxCheckBox({ value: "" });
-			$("#TxtTransaccion_Detalle_Existencias").dxCheckBox({ value: "", disabled: false });
-			$("#TxtTransaccion_Detalle_Lote").dxCheckBox({ value: "", disabled: false });
-			$("#TxtTransaccion_Detalle_LoteVence").dxCheckBox({ value: "", disabled: true });
-			$("#TxtTransaccion_Detalle_Talla").dxCheckBox({ value: "", disabled: false });
-			$("#TxtTransaccion_Detalle_Color").dxCheckBox({ value: "", disabled: false });
-			$("#TxtTransaccion_Detalle_Fecha1").dxCheckBox({ value: "", disabled: false });
-			$("#TxtTransaccion_Detalle_Fecha2").dxCheckBox({ value: "", disabled: false });
-			$("#TxtTransaccion_Detalle_ManejaDocRef").dxCheckBox({ value: "", disabled: false });
+			$("#TxtTransaccion_Sucursal").dxCheckBox({ value: 0, disabled: false });
+			$("#TxtTransaccion_CCosto").dxCheckBox({ value: 0, disabled: false });
+			$("#TxtTransaccion_SubCCosto").dxCheckBox({ value: 0, disabled: false });
+			$("#TxtTransaccion_Clase").dxCheckBox({ value: 0, disabled: false });
+			$("#TxtTransaccion_Vendedor").dxCheckBox({ value: 0, disabled: false });
+			$("#TxtTransaccion_VendedorUsuario").dxCheckBox({ value: 0, disabled: false });
+			$("#TxtTransaccion_Dependencia").dxCheckBox({ value: 0, disabled: false });
+			//$("#TxtTransaccion_Imagenes").dxCheckBox({ value: 0 });
+			//$("#TxtTransaccion_Casos").dxCheckBox({ value: 0 });
+			//$("#TxtTransaccion_Doc_Pagos").dxCheckBox({ value: 0 });
+			$("#TxtTransaccion_Doc_Bodega").dxCheckBox({ value: 0, disabled: false });
+			$("#TxtTransaccion_Doc_Bodega_Aux").dxCheckBox({ value: 0, disabled: false });
+			//$("#TxtTransaccion_Doc_Tipo_Evento").dxCheckBox({ value: 0 });
+			$("#TxtTransaccion_Detalle_Sucursal").dxCheckBox({ value: 0, disabled: false });
+			$("#TxtTransaccion_Detalle_CCosto").dxCheckBox({ value: 0, disabled: false });
+			$("#TxtTransaccion_Detalle_SubCCosto").dxCheckBox({ value: 0, disabled: false });
+			//$("#TxtTransaccion_Detalle_Vendedor").dxCheckBox({ value: 0 });
+			//$("#TxtTransaccion_Detalle_Tercero").dxCheckBox({ value: 0 });
+			//$("#TxtTransaccion_Detalle_Dependencia").dxCheckBox({ value: 0 });
+			$("#TxtTransaccion_Detalle_Existencias").dxCheckBox({ value: 0, disabled: false });
+			$("#TxtTransaccion_Detalle_Lote").dxCheckBox({ value: 0, disabled: false });
+			$("#TxtTransaccion_Detalle_LoteVence").dxCheckBox({ value: 0, disabled: true });
+			$("#TxtTransaccion_Detalle_Talla").dxCheckBox({ value: 0, disabled: false });
+			$("#TxtTransaccion_Detalle_Color").dxCheckBox({ value: 0, disabled: false });
+			$("#TxtTransaccion_Detalle_Fecha1").dxCheckBox({ value: 0, disabled: false });
+			$("#TxtTransaccion_Detalle_Fecha2").dxCheckBox({ value: 0, disabled: false });
+			$("#TxtTransaccion_Detalle_ManejaDocRef").dxCheckBox({ value: 0, disabled: false });
 
-			//$("#TxtTransaccion_Detalle_Bodega").dxCheckBox({ value: "" });
+			//$("#TxtTransaccion_Detalle_Bodega").dxCheckBox({ value: 0 });
 			$("#TxtTransaccion_Detalle_AutoincSerie").dxCheckBox({ value: 1, disabled: false });
 			$("#TxtTransaccion_Detalle_IntManSerie").dxCheckBox({ value: 0, disabled: false });
 			$("#TxtTransaccion_Detalle_IntManSerie1").dxCheckBox({ value: 0, disabled: false });
 			$("#TxtTransaccion_Detalle_IntManSerie2").dxCheckBox({ value: 0, disabled: false });
 			$("#TxtTransaccion_Detalle_IntManSerie3").dxCheckBox({ value: 0, disabled: false });
-			//$("#TxtTransaccion_Detalle_Maneja_Doc_Ref").dxCheckBox({ value: "" });
-			$("#TxtTransaccion_Tribu_Actualiza_Iva_Incluido").dxCheckBox({ value: "", disabled: false });
-			//$("#TxtTransaccion_Tribu_BasesTrip").dxCheckBox({ value: "" });
-			//$("#TxtTransaccion_Tribu_Iva_Monofasico").dxCheckBox({ value: "" });
-			$("#TxtTransaccion_Tribu_FormatoFecha_Corta_Larga").dxCheckBox({ value: "", disabled: false });
-			$("#TxtTransaccion_Observacion_Tercero").dxCheckBox({ value: "", disabled: false });
+			//$("#TxtTransaccion_Detalle_Maneja_Doc_Ref").dxCheckBox({ value: 0 });
+			$("#TxtTransaccion_Tribu_Actualiza_Iva_Incluido").dxCheckBox({ value: 0, disabled: false });
+			//$("#TxtTransaccion_Tribu_BasesTrip").dxCheckBox({ value: 0 });
+			//$("#TxtTransaccion_Tribu_Iva_Monofasico").dxCheckBox({ value: 0 });
+			$("#TxtTransaccion_Tribu_FormatoFecha_Corta_Larga").dxCheckBox({ value: 0, disabled: false });
+			$("#TxtTransaccion_Observacion_Tercero").dxCheckBox({ value: 0, disabled: false });
 
 			//Cartera
-			$("#TxtTransaccion_Cartera_CuentaCobrar").dxCheckBox({ value: "", disabled: false });
-			$("#TxtTransaccion_Cartera_CuentaPagar").dxCheckBox({ value: "", disabled: false });
-			$("#TxtTransaccion_Cartera_CapturaCartera").dxCheckBox({ value: "", disabled: false });
-			//$("#TxtTransaccion_Cartera_CapturaCarteraOtroPeriodo").dxCheckBox({ value: "" });
+			$("#TxtTransaccion_Cartera_CuentaCobrar").dxCheckBox({ value: 0, disabled: false });
+			$("#TxtTransaccion_Cartera_CuentaPagar").dxCheckBox({ value: 0, disabled: false });
+			$("#TxtTransaccion_Cartera_CapturaCartera").dxCheckBox({ value: 0, disabled: false });
+			//$("#TxtTransaccion_Cartera_CapturaCarteraOtroPeriodo").dxCheckBox({ value: 0 });
 			$("#TxtTransaccion_Cartera_CarteraPredeterm").dxCheckBox({ value: 1, disabled: false });
 			$("#TxtTransaccion_Cartera_IntManCuotas").dxCheckBox({ value: 0, disabled: false });
 			$("#TxtTransaccion_Cartera_IntIntervaloCuotas").dxLookup({ value: 0, disabled: false });
 			$("#TxtTransaccion_Cartera_IntCapPorIntereses").dxLookup({ value: 0, disabled: false });
 			$("#TxtTransaccion_Cartera_IntManInteres").dxLookup({ value: 0, disabled: false });
 			$("#TxtTransaccion_Cartera_TotalNeto").dxRadioGroup({ value: 0, disabled: false });
-			//$("#TxtTransaccion_Cartera_PermitePago").dxCheckBox({ value: "" });
+			//$("#TxtTransaccion_Cartera_PermitePago").dxCheckBox({ value: 0 });
 			//Set_TxtTransaccion_Cartera_Transaccion("03A");
-			//$("#TxtTransaccion_Cartera_CapturaValorT").dxCheckBox({ value: "" });
-			$("#TxtTransaccion_Cartera_TotalManual").dxCheckBox({ value: "", disabled: false });
-			//$("#TxtTransaccion_Cartera_MuestraCantidadK").dxCheckBox({ value: "" });
-			//$("#TxtTransaccion_Cartera_Fletes").dxCheckBox({ value: "" });
-			//$("#TxtTransaccion_Cartera_IvaEnFletes").dxCheckBox({ value: "" });
-			//$("#TxtTransaccion_Cartera_FleteXCiudad").dxCheckBox({ value: "" });
+			//$("#TxtTransaccion_Cartera_CapturaValorT").dxCheckBox({ value: 0 });
+			$("#TxtTransaccion_Cartera_TotalManual").dxCheckBox({ value: 0, disabled: false });
+			//$("#TxtTransaccion_Cartera_MuestraCantidadK").dxCheckBox({ value: 0 });
+			//$("#TxtTransaccion_Cartera_Fletes").dxCheckBox({ value: 0 });
+			//$("#TxtTransaccion_Cartera_IvaEnFletes").dxCheckBox({ value: 0 });
+			//$("#TxtTransaccion_Cartera_FleteXCiudad").dxCheckBox({ value: 0 });
 			$("#TxtTransaccion_Cartera_AsumeCantidad").dxLookup({ value: "0", disabled: false });
 			$("#TxtTransaccion_Cartera_CantidadMinima").dxNumberBox({ value: 0, disabled: false });
-			//$("#TxtTransaccion_Cartera_ValidaPrecioMinimo").dxCheckBox({ value: "" });
-			//$("#TxtTransaccion_Cartera_ActualizaMoneda").dxCheckBox({ value: "" });
-			$("#TxtTransaccion_Cartera_CargarConF8").dxCheckBox({ value: "", disabled: false });
-			//$("#TxtTransaccion_Cartera_Ajuste").dxCheckBox({ value: "" });
+			//$("#TxtTransaccion_Cartera_ValidaPrecioMinimo").dxCheckBox({ value: 0 });
+			//$("#TxtTransaccion_Cartera_ActualizaMoneda").dxCheckBox({ value: 0 });
+			$("#TxtTransaccion_Cartera_CargarConF8").dxCheckBox({ value: 0, disabled: false });
+			//$("#TxtTransaccion_Cartera_Ajuste").dxCheckBox({ value: 0 });
 			$("#TxtTransaccion_Cartera_Descuento_Aplicacion").dxLookup({ value: "", disabled: false });
 			$("#TxtTransaccion_Cartera_Descuento_Prioridad1").dxLookup({ value: "", disabled: false });
 			$("#TxtTransaccion_Cartera_Descuento_Prioridad2").dxLookup({ value: "", disabled: false });
@@ -6488,14 +6488,14 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 			$("#txtTransaccion_TipoMvto").dxLookup({ value: "0", disabled: false });
 			$("#txtTransaccion_Costeo").dxLookup({ value: 1, disabled: false });
 			$("#TxtTransaccion_Control_Existencias").dxRadioGroup({ value: datos_control_existencias[0].Codigo, disabled: false });
-			$("#TxtTransaccion_PermiteAjuste").dxCheckBox({ value: "", disabled: false });
-			$("#TxtTransaccion_Validad_Cantidad").dxCheckBox({ value: "", disabled: false });
-			//$("#TxtTransaccion_Unidad_Media").dxCheckBox({ value: "" });
-			//$("#TxtTransaccion_CambiaVr_Unitario").dxCheckBox({ value: "" });
-			$("#TxtTransaccion_Regraba_Doc").dxCheckBox({ value: "", disabled: false });
-			$("#TxtTransaccion_MuestraCosto").dxCheckBox({ value: "", disabled: false });
-			$("#TxtTransaccion_CapturaCosto").dxCheckBox({ value: "", disabled: false });
-			//$("#TxtTransaccion_ImpuestosCosto").dxCheckBox({ value: "" });
+			$("#TxtTransaccion_PermiteAjuste").dxCheckBox({ value: 0, disabled: false });
+			$("#TxtTransaccion_Validad_Cantidad").dxCheckBox({ value: 0, disabled: false });
+			//$("#TxtTransaccion_Unidad_Media").dxCheckBox({ value: 0 });
+			//$("#TxtTransaccion_CambiaVr_Unitario").dxCheckBox({ value: 0 });
+			$("#TxtTransaccion_Regraba_Doc").dxCheckBox({ value: 0, disabled: false });
+			$("#TxtTransaccion_MuestraCosto").dxCheckBox({ value: 0, disabled: false });
+			$("#TxtTransaccion_CapturaCosto").dxCheckBox({ value: 0, disabled: false });
+			//$("#TxtTransaccion_ImpuestosCosto").dxCheckBox({ value: 0 });
 			$("#TxtTransaccion_Valida_Costo").dxRadioGroup({ value: datos_valida_costo[0].Codigo, disabled: false });
 			$("#txtTransaccion_IntCalculoFactor").dxCheckBox({ value: 0, disabled: false });
 			$("#txtTransaccion_IntManFactor").dxCheckBox({ value: 0, disabled: false });
@@ -6505,14 +6505,14 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 			$("#txtTransaccion_IntCantidadxFactor").dxCheckBox({ value: 0, disabled: false });
 
 			//  Pedidos
-			$("#TxtTransaccion_ManejaPedido").dxCheckBox({ value: "", disabled: false });
+			$("#TxtTransaccion_ManejaPedido").dxCheckBox({ value: 0, disabled: false });
 			$("#TxtTransaccion_Transaccion").dxLookup({ value: "0", disabled: true });
 			$("#TxtTransaccion_Pedido").dxLookup({ value: 0, disabled: false });
-			$("#TxtTransaccion_GestionPedidos").dxCheckBox({ value: "", disabled: false });
-			$("#TxtTransaccion_GeneraDocAux").dxCheckBox({ value: "", disabled: false });
-			$("#TxtTransaccion_BodegaAux").dxCheckBox({ value: "", disabled: false });
-			$("#TxtTransaccion_TerceroAux").dxCheckBox({ value: "", disabled: false });
-			$("#TxtTransaccion_DocAuxCartera").dxCheckBox({ value: "", disabled: false });
+			$("#TxtTransaccion_GestionPedidos").dxCheckBox({ value: 0, disabled: false });
+			$("#TxtTransaccion_GeneraDocAux").dxCheckBox({ value: 0, disabled: false });
+			$("#TxtTransaccion_BodegaAux").dxCheckBox({ value: 0, disabled: false });
+			$("#TxtTransaccion_TerceroAux").dxCheckBox({ value: 0, disabled: false });
+			$("#TxtTransaccion_DocAuxCartera").dxCheckBox({ value: 0, disabled: false });
 			$("#TxtTransaccion_TransaccionPedidos").dxLookup({ value: "03A", disabled: false });
 			$("#TxtTransaccion_Porcentaje").dxNumberBox({ value: 0, disabled: false });
 			$("#TxtTransaccion_Pagos_Concepto").dxLookup({ value: "0", disabled: true });
@@ -6521,11 +6521,11 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 			//Set_TxtTransaccion_Pagos_TCarteraDife("0"),
 
 			//Dian
-			$("#TxtTransaccion_Dian_ControlRangos").dxCheckBox({ value: "", disabled: false });
-			$("#TxtTransaccion_Dian_ManejaAnexos").dxCheckBox({ value: "", disabled: false });
-			$("#TxtTransaccion_Dian_EnviaEmailDependencia").dxCheckBox({ value: "", disabled: false });
-			$("#TxtTransaccion_Dian_Mandatario").dxCheckBox({ value: "", disabled: false });
-			$("#TxtTransaccion_Dian_AgrupaDetalle").dxCheckBox({ value: "", disabled: false });
+			$("#TxtTransaccion_Dian_ControlRangos").dxCheckBox({ value: 0, disabled: false });
+			$("#TxtTransaccion_Dian_ManejaAnexos").dxCheckBox({ value: 0, disabled: false });
+			$("#TxtTransaccion_Dian_EnviaEmailDependencia").dxCheckBox({ value: 0, disabled: false });
+			$("#TxtTransaccion_Dian_Mandatario").dxCheckBox({ value: 0, disabled: false });
+			$("#TxtTransaccion_Dian_AgrupaDetalle").dxCheckBox({ value: 0, disabled: false });
 
 
 			//--Doc Ref XML
@@ -6534,15 +6534,15 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 			$("#TxtTransaccion_Dian_AdditionalDocumentReference").dxLookup({ value: "0", disabled: false });
 			$("#TxtTransaccion_Dian_Fecha_AdditionalDocument").dxLookup({ value: "0", disabled: false });
 
-			//$("#TxtTransaccion_Parametros_Referencia2").dxCheckBox({ value: "" });
+			//$("#TxtTransaccion_Parametros_Referencia2").dxCheckBox({ value: 0 });
 			//$("#TxtTransaccion_Texto2").dxTextBox({ value: "" });
-			//$("#TxtTransaccion_Parametros_AlfaRef2").dxCheckBox({ value: "" });
-			//$("#TxtTransaccion_Parametros_Referencia3").dxCheckBox({ value: "" });
+			//$("#TxtTransaccion_Parametros_AlfaRef2").dxCheckBox({ value: 0 });
+			//$("#TxtTransaccion_Parametros_Referencia3").dxCheckBox({ value: 0 });
 			//$("#TxtTransaccion_Texto3").dxTextBox({ value: "" });
-			//$("#TxtTransaccion_Parametros_AlfaRef3").dxCheckBox({ value: "" });
+			//$("#TxtTransaccion_Parametros_AlfaRef3").dxCheckBox({ value: 0 });
 
-			//$("#TxtTransaccion_Parametros_ActualizaRef").dxCheckBox({ value: "" });
-			$("#TxtTransaccion_Parametros_Fechas").dxCheckBox({ value: "", disabled: false });
+			//$("#TxtTransaccion_Parametros_ActualizaRef").dxCheckBox({ value: 0 });
+			$("#TxtTransaccion_Parametros_Fechas").dxCheckBox({ value: 0, disabled: false });
 			$("#TxtTransaccion_Fecha1").dxTextBox({ value: "", disabled: true });
 			$("#TxtTransaccion_Fecha2").dxTextBox({ value: "", disabled: true });
 			$("#TxtTransaccion_Fecha3").dxTextBox({ value: "", disabled: true });
@@ -6550,29 +6550,29 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 			$("#TxtTransaccion_TerceroRefCia").dxCheckBox({ value: 0, disabled: false });
 			$("#TxtTransaccion_TextoNombre").dxTextBox({ value: "", disabled: true });
 			//$("#TxtTransaccion_Texto_Doc").dxSelectBox({ value: 0 });
-			//$("#TxtTransaccion_AdjuntaFormatoPDF").dxCheckBox({ value: "" });
+			//$("#TxtTransaccion_AdjuntaFormatoPDF").dxCheckBox({ value: 0 });
 
 			//pagos
 			$("#TxtTransaccion_Pagos_AplicaA").dxRadioGroup({ value: "", disabled: false });
-			$("#TxtTransaccion_Pagos_TerceroDetalle").dxCheckBox({ value: "", disabled: false });
-			$("#TxtTransaccion_Pagos_Tercero2Detalle").dxCheckBox({ value: "", disabled: false });
-			$("#TxtTransaccion_Pagos_Cuenta").dxCheckBox({ value: "", disabled: false });
-			$("#TxtTransaccion_Pagos_Base").dxCheckBox({ value: "", disabled: false });
-			$("#TxtTransaccion_Pagos_Beneficiario").dxCheckBox({ value: "", disabled: false });
-			$("#TxtTransaccion_Pagos_Detalle").dxCheckBox({ value: "", disabled: false });
-			$("#TxtTransaccion_Pagos_MuestraCxc_CxP").dxCheckBox({ value: "", disabled: false });
-			$("#TxtTransaccion_Pagos_Bloqueo_NoTercero").dxCheckBox({ value: "", disabled: false });
+			$("#TxtTransaccion_Pagos_TerceroDetalle").dxCheckBox({ value: 0, disabled: false });
+			$("#TxtTransaccion_Pagos_Tercero2Detalle").dxCheckBox({ value: 0, disabled: false });
+			$("#TxtTransaccion_Pagos_Cuenta").dxCheckBox({ value: 0, disabled: false });
+			$("#TxtTransaccion_Pagos_Base").dxCheckBox({ value: 0, disabled: false });
+			$("#TxtTransaccion_Pagos_Beneficiario").dxCheckBox({ value: 0, disabled: false });
+			$("#TxtTransaccion_Pagos_Detalle").dxCheckBox({ value: 0, disabled: false });
+			$("#TxtTransaccion_Pagos_MuestraCxc_CxP").dxCheckBox({ value: 0, disabled: false });
+			$("#TxtTransaccion_Pagos_Bloqueo_NoTercero").dxCheckBox({ value: 0, disabled: false });
 
-			//$("#TxtTransaccion_Pagos_Comision").dxCheckBox({ value: "" });
-			//$("#TxtTransaccion_Pagos_BloqueaPagos").dxCheckBox({ value: "" });
-			//$("#TxtTransaccion_Pagos_ManejaMoneda").dxCheckBox({ value: "" });
-			//$("#TxtTransaccion_Pagos_NoMuestraCartera").dxCheckBox({ value: "" });
+			//$("#TxtTransaccion_Pagos_Comision").dxCheckBox({ value: 0 });
+			//$("#TxtTransaccion_Pagos_BloqueaPagos").dxCheckBox({ value: 0 });
+			//$("#TxtTransaccion_Pagos_ManejaMoneda").dxCheckBox({ value: 0 });
+			//$("#TxtTransaccion_Pagos_NoMuestraCartera").dxCheckBox({ value: 0 });
 			$("#TxtTransaccion_Pagos_Accion").dxRadioGroup({ value: 0, disabled: false });
-			$("#TxtTransaccion_Pagos_ReversaCartera").dxCheckBox({ value: "", disabled: false });
+			$("#TxtTransaccion_Pagos_ReversaCartera").dxCheckBox({ value: 0, disabled: false });
 			$("#TxtTransaccion_Pagos_OrigenConcepto").dxLookup({ value: "0", disabled: false });
 			$("#TxtTransaccion_DocRefF9").dxSelectBox({ value: "0", disabled: false });
-			//$("#TxtTransaccion_Pagos_Abrev").dxCheckBox({ value: "" });
-			//$("#TxtTransaccion_Pagos_FormaPago").dxCheckBox({ value: "" });
+			//$("#TxtTransaccion_Pagos_Abrev").dxCheckBox({ value: 0 });
+			//$("#TxtTransaccion_Pagos_FormaPago").dxCheckBox({ value: 0 });
 
 			//Defecto
 			$("#TxtTransaccion_TerceroDef").dxLookup({ value: "0", disabled: false });
@@ -6601,15 +6601,15 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 		$("#TxtTransaccion_TipoDocElectronico").dxLookup({ value: "0", disabled: false });
 		$("#TxtTransaccion_ControlUVT").dxLookup({ value: "0", disabled: false });
 
-		$("#TxtTransaccion_Activa").dxCheckBox({ value: "", disabled: false });
-		$("#TxtTransaccion_ControlConsecutivo").dxCheckBox({ value: "", disabled: false });
+		$("#TxtTransaccion_Activa").dxCheckBox({ value: 0, disabled: false });
+		$("#TxtTransaccion_ControlConsecutivo").dxCheckBox({ value: 0, disabled: false });
 		$("#TxtTransaccion_Visible").dxCheckBox({ value: 1, disabled: false });
 
 		//DOCUMENTOS
-		$("#TxtTransaccion_Doc_ManejaDocRef").dxCheckBox({ value: "", disabled: false });
-		$("#TxtTransaccion_Doc_ManejaMoneda").dxCheckBox({ value: "", disabled: false });
-		$("#TxtTransaccion_Doc_Cpto_Doc_Adicional").dxCheckBox({ value: "", disabled: false });
-		$("#TxtTransaccion_Doc_Forma_Pago_Documento").dxCheckBox({ value: "", disabled: false });
+		$("#TxtTransaccion_Doc_ManejaDocRef").dxCheckBox({ value: 0, disabled: false });
+		$("#TxtTransaccion_Doc_ManejaMoneda").dxCheckBox({ value: 0, disabled: false });
+		$("#TxtTransaccion_Doc_Cpto_Doc_Adicional").dxCheckBox({ value: 0, disabled: false });
+		$("#TxtTransaccion_Doc_Forma_Pago_Documento").dxCheckBox({ value: 0, disabled: false });
 		$("#TxtTransaccion_Doc_Producto_Gratis").dxCheckBox({ value: 0, disabled: false });
 		$("#TxtTransaccion_Detalle_IntCampoProdDet").dxLookup({ value: 0, disabled: false });
 		$("#TxtTransaccion_Doc_IntIvaIncluido").dxCheckBox({ value: 0, disabled: false });
@@ -6647,12 +6647,12 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 		//Parametros
 		$("#TxtTransaccion_Parametros_Referencia1").dxCheckBox({ value: 0, disabled: false });
 		$("#TxtTransaccion_Texto1").dxTextBox({ value: "", disabled: true });
-		$("#TxtTransaccion_Parametros_AlfaRef1").dxCheckBox({ value: "", disabled: true });
+		$("#TxtTransaccion_Parametros_AlfaRef1").dxCheckBox({ value: 0, disabled: true });
 
 		//IMPUESTOS
-		$("#TxtTransaccion_Impto_ReteFteTercero").dxCheckBox({ value: "", disabled: false });
-		$("#TxtTransaccion_Impto_ReteIvaTercero").dxCheckBox({ value: "", disabled: false });
-		$("#TxtTransaccion_Impto_ReteCreeProducto").dxCheckBox({ value: "", disabled: false });
+		$("#TxtTransaccion_Impto_ReteFteTercero").dxCheckBox({ value: 0, disabled: false });
+		$("#TxtTransaccion_Impto_ReteIvaTercero").dxCheckBox({ value: 0, disabled: false });
+		$("#TxtTransaccion_Impto_ReteCreeProducto").dxCheckBox({ value: 0, disabled: false });
 		//Defecto
 		$("#TxtTransaccion_CboCptoDocAdicional").dxLookup({ value: "0", disabled: false });
 
