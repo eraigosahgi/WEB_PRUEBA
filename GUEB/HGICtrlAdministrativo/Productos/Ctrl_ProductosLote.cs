@@ -479,8 +479,11 @@ namespace HGICtrlAdministrativo.Productos
 			try
 			{
 				decimal precio = 0;
+                codigo_lote = string.IsNullOrEmpty(codigo_lote) ? "0" : codigo_lote;
+                codigo_talla = string.IsNullOrEmpty(codigo_talla) ? "0" : codigo_talla;
+                codigo_color = string.IsNullOrEmpty(codigo_color) ? "0" : codigo_color;
 
-				TblLotes lote = Consultar(codigo_producto, codigo_lote, codigo_talla, codigo_color);
+                TblLotes lote = Consultar(codigo_producto, codigo_lote, codigo_talla, codigo_color);
 
 				if (lote != null)
 				{

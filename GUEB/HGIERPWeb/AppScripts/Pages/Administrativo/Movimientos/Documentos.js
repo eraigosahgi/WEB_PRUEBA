@@ -10954,24 +10954,30 @@ app.controller('F4ProductosController', function F4ProductosController($scope, $
                 $("#txtDocumento_Detalle_Fecha1_" + documento_idControlProducto).dxDateBox({ value: new Date(txt_hgi_Documento_fecha).toDateString() });
                 $("#txtDocumento_Detalle_Fecha2_" + documento_idControlProducto).dxDateBox({ value: new Date(txt_hgi_Documento_fecha).toDateString() });
 
+                if ($rootScope.Edicion <= 1) {
+                    if (Codigo.Precio != undefined && configuracion_transaccion_documento.det_origen_valor_unitario == 3) {
+                        $("#txtDocumento_Detalle_ValorUnitario_" + documento_idControlProducto).dxNumberBox({ value: Codigo.Precio });
+                    } else {
+                        $("#txtDocumento_Detalle_ValorUnitario_" + documento_idControlProducto).dxNumberBox({ value: Datos_F4_Producto[i].Precio });
+                    }
 
-                if (Codigo.Precio != undefined && configuracion_transaccion_documento.det_origen_valor_unitario == 3) {
-                    $("#txtDocumento_Detalle_ValorUnitario_" + documento_idControlProducto).dxNumberBox({ value: Codigo.Precio });
+                    $("#txtDocumento_Detalle_ValorUnitario_Sin_" + documento_idControlProducto).dxNumberBox({ value: Datos_F4_Producto[i].PreciosinIva });
+                    documento_detalle_activo.StrProducto = Codigo.codigo_producto;
+
+                    if (txt_hgi_Documento_Descuento > 0) {
+                        $("#txtDocumento_Detalle_Porcentaje_Des_" + documento_idControlProducto).dxNumberBox({ value: txt_hgi_Documento_Descuento });
+                        detalle.IntPorDescuento = txt_hgi_Documento_Descuento;
+                    }
                 } else {
-                    $("#txtDocumento_Detalle_ValorUnitario_" + documento_idControlProducto).dxNumberBox({ value: Datos_F4_Producto[i].Precio });
-                }
+                    SrvProductos.ObtenerValorUnitario(txt_hgi_Documento_Bodega, txt_hgi_Documento_Tercero, txt_hgi_Documento_Dependencia, Codigo.codigo_producto, "0", "0", "0", configuracion_transaccion_documento.det_cantidad_minima, txt_hgi_Documento_fecha, txt_hgi_Documento_Transaccion).then(function (resp) {
+                        $("#txtDocumento_Detalle_ValorUnitario_" + documento_idControlProducto).dxNumberBox({ value: resp });
+                        documento_detalle_activo.StrProducto = Codigo.codigo_producto;
 
-                $("#txtDocumento_Detalle_ValorUnitario_Sin_" + documento_idControlProducto).dxNumberBox({ value: Datos_F4_Producto[i].PreciosinIva });
-                documento_detalle_activo.StrProducto = Codigo.codigo_producto;
-
-                if (txt_hgi_Documento_Descuento > 0) {
-                    $("#txtDocumento_Detalle_Porcentaje_Des_" + documento_idControlProducto).dxNumberBox({ value: txt_hgi_Documento_Descuento });
-                    detalle.IntPorDescuento = txt_hgi_Documento_Descuento;
-
-                    //txtDocumento_Detalle_VrDes_
-                    //detalle.IntValorDescuento = (Datos_F4_Producto[i].Precio * txt_hgi_Documento_Descuento) * configuracion_transaccion_documento.det_cantidad_minima;
-                    //$("#txtDocumento_Detalle_VrDes_" + documento_idControlProducto).dxNumberBox({ value: detalle.IntValorDescuento });
-
+                        if (txt_hgi_Documento_Descuento > 0) {
+                            $("#txtDocumento_Detalle_Porcentaje_Des_" + documento_idControlProducto).dxNumberBox({ value: txt_hgi_Documento_Descuento });
+                            detalle.IntPorDescuento = txt_hgi_Documento_Descuento;
+                        }
+                    });
                 }
 
                 if (configuracion_transaccion_documento.det_mostrar_serie) {
@@ -11267,6 +11273,7 @@ app.controller('F4LotesController', function F4LotesController($scope, $rootScop
 
     var cant_busquedas_lote = 0;
     function seleccionarLote(Codigo) {
+
         fLen = Datos_F4_Lotes.length;
 
         var LoteExiste = false;

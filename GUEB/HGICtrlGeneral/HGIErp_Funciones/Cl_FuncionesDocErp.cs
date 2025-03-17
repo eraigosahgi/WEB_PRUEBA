@@ -239,13 +239,18 @@ namespace HGICtrlGeneral.HGIErp_Funciones
             return true;
         }
 
-        public decimal ProductoVrUnitario(string PstrBodega, string PstrTercero, string PVinculado, string PstrProducto, string PstrUnidad, string PstrLote, string PstrTalla, string PstrColor, decimal Pintcantidad, DateTime PdatFecha, byte GintCapturaTotal, byte IntValorUnitarioTr, bool GBolIvaIncluido, string PTransaccion)
+        public decimal ProductoVrUnitario(string PstrBodega, string PstrTercero, string PVinculado, string PstrProducto, string PstrLote, string PstrTalla, string PstrColor, decimal Pintcantidad, DateTime PdatFecha, string PTransaccion)
         {
             try
             {
                 TblTransacciones Transaccion = context.TblTransacciones.Where(t => t.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa && t.IntIdTransaccion.Equals(PTransaccion)).FirstOrDefault();
                 TblProductos Productos = context.TblProductos.Where(t => t.StrIdProducto.Equals(PstrProducto)).FirstOrDefault();
                 Cl_FuncionesBDErp ctrl_erp = new Cl_FuncionesBDErp(autenticacion);
+
+                string PstrUnidad = Productos.StrUnidad;
+                short GintCapturaTotal = Transaccion.IntCapturaTotal;
+                short IntValorUnitarioTr = Transaccion.IntPrecioUnitario;
+                bool GBolIvaIncluido = Convert.ToBoolean(Transaccion.IntIvaIncluido);
 
                 if (GintCapturaTotal == 0)
                 {
