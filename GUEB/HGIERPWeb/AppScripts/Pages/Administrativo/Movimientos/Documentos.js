@@ -10953,6 +10953,7 @@ app.controller('F4ProductosController', function F4ProductosController($scope, $
                 $("#txtDocumento_Detalle_Cantidad_" + documento_idControlProducto).dxNumberBox({ value: configuracion_transaccion_documento.det_cantidad_minima });
                 $("#txtDocumento_Detalle_Fecha1_" + documento_idControlProducto).dxDateBox({ value: new Date(txt_hgi_Documento_fecha).toDateString() });
                 $("#txtDocumento_Detalle_Fecha2_" + documento_idControlProducto).dxDateBox({ value: new Date(txt_hgi_Documento_fecha).toDateString() });
+                $("#txtDocumento_Detalle_ValorUnitario_Sin_" + documento_idControlProducto).dxNumberBox({ value: Datos_F4_Producto[i].PreciosinIva });
 
                 if ($rootScope.Edicion <= 1) {
                     if (Codigo.Precio != undefined && configuracion_transaccion_documento.det_origen_valor_unitario == 3) {
@@ -10961,7 +10962,6 @@ app.controller('F4ProductosController', function F4ProductosController($scope, $
                         $("#txtDocumento_Detalle_ValorUnitario_" + documento_idControlProducto).dxNumberBox({ value: Datos_F4_Producto[i].Precio });
                     }
 
-                    $("#txtDocumento_Detalle_ValorUnitario_Sin_" + documento_idControlProducto).dxNumberBox({ value: Datos_F4_Producto[i].PreciosinIva });
                     documento_detalle_activo.StrProducto = Codigo.codigo_producto;
 
                     if (txt_hgi_Documento_Descuento > 0) {
