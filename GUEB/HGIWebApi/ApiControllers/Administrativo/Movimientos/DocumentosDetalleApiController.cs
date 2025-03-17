@@ -534,6 +534,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                 documento.IntTransaccion,
                 documento.IntDocumento,
                 documento.StrTercero,
+                documento.IntVinculado,
                 documento.StrTerceroAux,
                 documento.DatFecha,
                 documento.IntTranAux,
