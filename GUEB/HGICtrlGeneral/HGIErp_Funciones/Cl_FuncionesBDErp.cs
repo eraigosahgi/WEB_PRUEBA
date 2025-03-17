@@ -1051,43 +1051,47 @@ namespace HGICtrlGeneral.HGIErp_Funciones
             string StrSql;
             string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
 
-            switch (PTipo)
-            {
-                case 0:
-                    {
-                        StrSql = "Select Avg" + Environment.NewLine;
-                        break;
-                    }
+			switch (PTipo)
+			{
+				case 0:
+					{
+						StrSql = "Select COALESCE(Avg(valor), 0) " + Environment.NewLine;
+						break;
+					}
 
-                case 1:
-                    {
-                        StrSql = "Select Max" + Environment.NewLine;
-                        break;
-                    }
+				case 1:
+					{
+						StrSql = "Select COALESCE(Max(valor), 0) " + Environment.NewLine;
+						break;
+					}
 
-                default:
-                    {
-                        StrSql = "Select Avg" + Environment.NewLine;
-                        break;
-                    }
-            }
+				default:
+					{
+						StrSql = "Select COALESCE(Avg(valor), 0) " + Environment.NewLine;
+						break;
+					}
+			}
 
-            StrSql += "(valor) From (Select max(DATEDIFF(day,TblDocumentosCuotas.DatVencimiento,TblDocPagos.datFecha)) AS Valor" + Environment.NewLine;
-            StrSql += "FROM TblDetallePagos " + Environment.NewLine;
-            StrSql += "INNER JOIN TblDocPagos ON TblDetallePagos.IntEmpresa = TblDocPagos.IntEmpresa And TblDetallePagos.IntTipoRecibo  = TblDocPagos.IntTipoRecibo And  TblDetallePagos.IntRecibo = TblDocPagos.IntRecibo" + Environment.NewLine;
-            StrSql += "INNER JOIN TblDocumentosCuotas as TblDocumentosCuotas ON TblDetallePagos.IntEmpresa = TblDocumentosCuotas.IntEmpresa And TblDetallePagos.IntTransaccion  = TblDocumentosCuotas.IntTransaccion And  TblDetallePagos.IntDocumento = TblDocumentosCuotas.IntDocumento" + Environment.NewLine;
-            StrSql += "And  TblDetallePagos.IntCuota = TblDocumentosCuotas.IntCuota" + Environment.NewLine;
-            StrSql += "WHERE TblDetallePagos.StrTercero= '" + PstrTercero + "'" + Environment.NewLine;
-            StrSql += "and TblDocumentosCuotas.IntTransaccion <> '0'" + Environment.NewLine;
-            if (PintAno > 0)
-                StrSql = StrSql + " AND TblDocPagos.IntAno = " + PintAno + Environment.NewLine;
-            if (PintPeriodo > 0)
-                StrSql = StrSql + " AND TblDocPagos.IntPeriodo = " + PintPeriodo + Environment.NewLine;
+			StrSql += "FROM (" + Environment.NewLine;
+			StrSql += "    SELECT MAX(DATEDIFF(day, TblDocumentosCuotas.DatVencimiento, TblDocPagos.datFecha)) AS Valor" + Environment.NewLine;
+			StrSql += "    FROM TblDetallePagos " + Environment.NewLine;
+			StrSql += "    INNER JOIN TblDocPagos ON TblDetallePagos.IntEmpresa = TblDocPagos.IntEmpresa AND TblDetallePagos.IntTipoRecibo = TblDocPagos.IntTipoRecibo AND TblDetallePagos.IntRecibo = TblDocPagos.IntRecibo" + Environment.NewLine;
+			StrSql += "    INNER JOIN TblDocumentosCuotas AS TblDocumentosCuotas ON TblDetallePagos.IntEmpresa = TblDocumentosCuotas.IntEmpresa AND TblDetallePagos.IntTransaccion = TblDocumentosCuotas.IntTransaccion AND TblDetallePagos.IntDocumento = TblDocumentosCuotas.IntDocumento" + Environment.NewLine;
+			StrSql += "    AND TblDetallePagos.IntCuota = TblDocumentosCuotas.IntCuota" + Environment.NewLine;
+			StrSql += "    WHERE TblDetallePagos.StrTercero = '" + PstrTercero + "'" + Environment.NewLine;
+			StrSql += "    AND TblDocumentosCuotas.IntTransaccion <> '0'" + Environment.NewLine;
 
-            StrSql += "Group by TblDetallePagos.IntTipoRecibo,TblDetallePagos.IntRecibo,TblDetallePagos.IntCuota) T";
+			if (PintAno > 0)
+				StrSql = StrSql + " AND TblDocPagos.IntAno = " + PintAno + Environment.NewLine;
+			if (PintPeriodo > 0)
+				StrSql = StrSql + " AND TblDocPagos.IntPeriodo = " + PintPeriodo + Environment.NewLine;
 
-            try
-            {
+			StrSql += "GROUP BY TblDetallePagos.IntTipoRecibo, TblDetallePagos.IntRecibo, TblDetallePagos.IntCuota" + Environment.NewLine;
+			StrSql += ") AS T";
+
+
+			try
+			{
                 return Convert.ToDouble(Cl_FuncionesBD.RetornaSql(StrSql, conexion_sql, true));
             }
             catch (Exception exception)
