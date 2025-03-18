@@ -750,7 +750,7 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
     SrvComboTabla.ObtenerFiltro({
         Titulo: "Transacción",
         Nombre: 'Causacion_Transaccion',
-        urlapi2: '/api/Transacciones/ObtenerLista?tipo=3',
+        urlapi2: '/api/Transacciones/ConsultarCausaciones',
         ValidarVacio: true,
         index: 0,
         LargoCodigo: 3,
