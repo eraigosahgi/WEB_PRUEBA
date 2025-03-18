@@ -1051,47 +1051,47 @@ namespace HGICtrlGeneral.HGIErp_Funciones
             string StrSql;
             string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
 
-			switch (PTipo)
-			{
-				case 0:
-					{
-						StrSql = "Select COALESCE(Avg(valor), 0) " + Environment.NewLine;
-						break;
-					}
+            switch (PTipo)
+            {
+                case 0:
+                    {
+                        StrSql = "Select COALESCE(Avg(valor), 0) " + Environment.NewLine;
+                        break;
+                    }
 
-				case 1:
-					{
-						StrSql = "Select COALESCE(Max(valor), 0) " + Environment.NewLine;
-						break;
-					}
+                case 1:
+                    {
+                        StrSql = "Select COALESCE(Max(valor), 0) " + Environment.NewLine;
+                        break;
+                    }
 
-				default:
-					{
-						StrSql = "Select COALESCE(Avg(valor), 0) " + Environment.NewLine;
-						break;
-					}
-			}
+                default:
+                    {
+                        StrSql = "Select COALESCE(Avg(valor), 0) " + Environment.NewLine;
+                        break;
+                    }
+            }
 
-			StrSql += "FROM (" + Environment.NewLine;
-			StrSql += "    SELECT MAX(DATEDIFF(day, TblDocumentosCuotas.DatVencimiento, TblDocPagos.datFecha)) AS Valor" + Environment.NewLine;
-			StrSql += "    FROM TblDetallePagos " + Environment.NewLine;
-			StrSql += "    INNER JOIN TblDocPagos ON TblDetallePagos.IntEmpresa = TblDocPagos.IntEmpresa AND TblDetallePagos.IntTipoRecibo = TblDocPagos.IntTipoRecibo AND TblDetallePagos.IntRecibo = TblDocPagos.IntRecibo" + Environment.NewLine;
-			StrSql += "    INNER JOIN TblDocumentosCuotas AS TblDocumentosCuotas ON TblDetallePagos.IntEmpresa = TblDocumentosCuotas.IntEmpresa AND TblDetallePagos.IntTransaccion = TblDocumentosCuotas.IntTransaccion AND TblDetallePagos.IntDocumento = TblDocumentosCuotas.IntDocumento" + Environment.NewLine;
-			StrSql += "    AND TblDetallePagos.IntCuota = TblDocumentosCuotas.IntCuota" + Environment.NewLine;
-			StrSql += "    WHERE TblDetallePagos.StrTercero = '" + PstrTercero + "'" + Environment.NewLine;
-			StrSql += "    AND TblDocumentosCuotas.IntTransaccion <> '0'" + Environment.NewLine;
+            StrSql += "FROM (" + Environment.NewLine;
+            StrSql += "    SELECT MAX(DATEDIFF(day, TblDocumentosCuotas.DatVencimiento, TblDocPagos.datFecha)) AS Valor" + Environment.NewLine;
+            StrSql += "    FROM TblDetallePagos " + Environment.NewLine;
+            StrSql += "    INNER JOIN TblDocPagos ON TblDetallePagos.IntEmpresa = TblDocPagos.IntEmpresa AND TblDetallePagos.IntTipoRecibo = TblDocPagos.IntTipoRecibo AND TblDetallePagos.IntRecibo = TblDocPagos.IntRecibo" + Environment.NewLine;
+            StrSql += "    INNER JOIN TblDocumentosCuotas AS TblDocumentosCuotas ON TblDetallePagos.IntEmpresa = TblDocumentosCuotas.IntEmpresa AND TblDetallePagos.IntTransaccion = TblDocumentosCuotas.IntTransaccion AND TblDetallePagos.IntDocumento = TblDocumentosCuotas.IntDocumento" + Environment.NewLine;
+            StrSql += "    AND TblDetallePagos.IntCuota = TblDocumentosCuotas.IntCuota" + Environment.NewLine;
+            StrSql += "    WHERE TblDetallePagos.StrTercero = '" + PstrTercero + "'" + Environment.NewLine;
+            StrSql += "    AND TblDocumentosCuotas.IntTransaccion <> '0'" + Environment.NewLine;
 
-			if (PintAno > 0)
-				StrSql = StrSql + " AND TblDocPagos.IntAno = " + PintAno + Environment.NewLine;
-			if (PintPeriodo > 0)
-				StrSql = StrSql + " AND TblDocPagos.IntPeriodo = " + PintPeriodo + Environment.NewLine;
+            if (PintAno > 0)
+                StrSql = StrSql + " AND TblDocPagos.IntAno = " + PintAno + Environment.NewLine;
+            if (PintPeriodo > 0)
+                StrSql = StrSql + " AND TblDocPagos.IntPeriodo = " + PintPeriodo + Environment.NewLine;
 
-			StrSql += "GROUP BY TblDetallePagos.IntTipoRecibo, TblDetallePagos.IntRecibo, TblDetallePagos.IntCuota" + Environment.NewLine;
-			StrSql += ") AS T";
+            StrSql += "GROUP BY TblDetallePagos.IntTipoRecibo, TblDetallePagos.IntRecibo, TblDetallePagos.IntCuota" + Environment.NewLine;
+            StrSql += ") AS T";
 
 
-			try
-			{
+            try
+            {
                 return Convert.ToDouble(Cl_FuncionesBD.RetornaSql(StrSql, conexion_sql, true));
             }
             catch (Exception exception)
@@ -1587,8 +1587,6 @@ namespace HGICtrlGeneral.HGIErp_Funciones
             }
         }
 
-
-
         public void CreaLote(string PstrProducto)
         {
             try
@@ -1669,6 +1667,45 @@ namespace HGICtrlGeneral.HGIErp_Funciones
                 return Cl_FuncionesBD.RetornaSql(Strsql, conexion_sql, true);
             else
                 return Cmd.SelectSqlDataSet(Strsql, "TB1").Tables[0];
+        }
+
+        public object GetSaldosLoteF5(string codigo_producto, string codigo_bodega)
+        {
+            string StrSql = "";
+            string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
+
+            int EmpresaActual = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
+            int AgnoActual = autenticacion.App_Parametros.UsuarioAnyo;
+            int PeriodoActual = autenticacion.App_Parametros.UsuarioPeriodo;
+
+            StrSql = "Select TblLotes.StrLote as StrLote" + Environment.NewLine;
+            StrSql += ",TblLotes.DatVencimiento as DatVencimiento" + Environment.NewLine;
+            StrSql += ",TblLotes.DatProduccion as DatProduccion" + Environment.NewLine;
+            StrSql += ",IntBodega as IntBodega" + Environment.NewLine;
+            StrSql += ",IntCantidadFinal as IntCantidadFinal" + Environment.NewLine;
+            StrSql += ",IdSeguridad as IdSeguridad" + Environment.NewLine;
+            StrSql += "from TblLotes" + Environment.NewLine;
+            StrSql += "Left JOIN QrySaldosInv as TblSaldosInv on (TblLotes.StrProducto = TblSaldosInv.StrProducto" + Environment.NewLine;
+            StrSql += "And TblLotes.StrLote = TblSaldosInv.StrLote  And TblLotes.StrTalla = TblSaldosInv.StrTalla And TblLotes.StrColor = TblSaldosInv.StrColor)" + Environment.NewLine;
+            StrSql += "Where IntEmpresa=" + EmpresaActual + Environment.NewLine;
+            StrSql += "And IntAno=" + AgnoActual + Environment.NewLine;
+            StrSql += "And IntPeriodo=" + PeriodoActual + Environment.NewLine;
+            StrSql += "And TblLotes.StrProducto='" + codigo_producto + "'" + Environment.NewLine;
+            StrSql += "And IntBodega='" + codigo_bodega + "'" + Environment.NewLine;
+            StrSql += "And IntCantidadFinal <> 0" + Environment.NewLine; 
+
+            try
+            {
+                DataTable dt = new DataTable();
+                var CMD = new Cl_EjecutarSQL(1, autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, autenticacion.App_Codigo, autenticacion.App_Usuario);
+                dt = CMD.SelectSqlDataSet(StrSql, "TB1").Tables["TB1"];
+
+                return dt;
+            }
+            catch (Exception exception)
+            {
+                throw new ApplicationException(exception.Message, exception.InnerException);
+            }
         }
 
         public long GetDocumentoConsecutivo(string PTransaccion)
@@ -1931,7 +1968,6 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 
         }
 
-
         public bool GetEstadoAplicacion(bool PSoloPeriodo, int PIntAno, int PintPeriodo, int PbytApl, int PEmpresa = 0)
         {
             try
@@ -2008,8 +2044,6 @@ namespace HGICtrlGeneral.HGIErp_Funciones
                 throw new ApplicationException(exception.Message, exception.InnerException);
             }
         }
-
-
 
         public void ImportarArchivosHappgi(bool PActualiza, string tabla_afectar, string ruta_archivo, ref string Mensaje)
         {
@@ -2484,7 +2518,6 @@ namespace HGICtrlGeneral.HGIErp_Funciones
                 return false;
         }
 
-
         public bool EliminarArchivo(string pvstrArchivo)
         {
             bool lreturn;
@@ -2520,7 +2553,6 @@ namespace HGICtrlGeneral.HGIErp_Funciones
                 return "String";
             }
         }
-
 
         #region Dispersion de fondos
         public long GetPagoDocI(string PTransaccion, DateTime PFecha)

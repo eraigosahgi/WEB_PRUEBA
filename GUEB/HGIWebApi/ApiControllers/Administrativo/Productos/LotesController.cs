@@ -2,6 +2,7 @@
 using HGICtrlAdministrativo;
 using HGICtrlAdministrativo.Movimientos;
 using HGICtrlAdministrativo.Productos;
+using HGICtrlGeneral.HGIErp_Funciones;
 using HGICtrlUtilidades;
 using HGICtrlUtilidades.Objetos.Generales;
 using HGIData.Modelo;
@@ -282,37 +283,8 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
-                //Ctrl_ProductosLote ctrl_producto_lote = new Ctrl_ProductosLote(auth);
-                //List<TblLotes> lotes = ctrl_producto_lote.ConsultarP(codigo_producto);
                 Ctrl_ProcesosAdmin ctrl_admin = new Ctrl_ProcesosAdmin(auth);
                 var resultado = ctrl_admin.LoteProximoVencer(codigo_producto, codigo_bodega, tipo_consulta);
-
-                //var resultado = lotes.Select(item => new
-                //{
-                //    item.DatProduccion,
-                //    item.DatVencimiento,
-                //    item.IdSeguridad,
-                //    item.IntCotizacion,
-                //    item.IntDescuentoMax,
-                //    item.IntDias,
-                //    item.IntFactor,
-                //    item.IntId,
-                //    item.IntPeso,
-                //    item.IntPrecio,
-                //    item.IntProceso,
-                //    item.StrColor,
-                //    item.StrDescripcion,
-                //    item.StrEAN,
-                //    item.StrLote,
-                //    item.StrProducto,
-                //    item.StrSKU,
-                //    item.StrTalla,
-                //    item.StrUbicacion,
-                //    item.StrUltUbicacion,
-                //    item.StrUsuarioUbico,
-                //    //item.IntOrden,
-                //    //item.IntEstado,
-                //});
 
                 //Respuesta exitosa
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
@@ -322,8 +294,31 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
                 //Aqui debemos colocar el objeto con el que se va a responder
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
             }
+        }
 
-            //select datos).OrderByDescending(x => x.DatFechaDocumento).Skip(Desde).Take(Hasta).ToList();			
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Lotes/ConsultarSaldosLotes")]
+        public HttpResponseMessage ConsultarSaldosLotes(string codigo_producto, string codigo_bodega, bool valida_permiso = false)
+        {
+            try
+            {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+                Cl_FuncionesBDErp _ctrl = new Cl_FuncionesBDErp(auth);
+                object resultado = _ctrl.GetSaldosLoteF5(codigo_producto, codigo_bodega);
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
         }
 
         [JwtAuthentication]

@@ -106,7 +106,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
 
             //Consulta todas las cajas
             $('#txtMovimientosCaja_StrIdCaja').dxLookup({
-                //tabIndex: codpermiso_MovimientosCaja + '1',
+                label: "Caja",
                 accessKey: 'MovimientosCaja_StrIdCaja',
                 dataSource: DevExpress.data.AspNet.createStore({
                     key: 'StrIdCaja',
@@ -190,7 +190,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
         else {
             // Consulta las cajas asignadas a ese usuario
             $('#txtMovimientosCaja_StrIdCaja').dxLookup({
-                //tabIndex: codpermiso_MovimientosCaja + '1',
+                label: "Caja",
                 accessKey: 'MovimientosCaja_StrIdCaja',
                 dataSource: DevExpress.data.AspNet.createStore({
                     key: 'StrIdCaja',
@@ -289,8 +289,8 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
 
     // Caja
     var LookupMovimientosDeCaja_Caja = $("#txtMovimientosCaja_StrIdCaja").dxLookup({
+        label: "Caja",
         tabIndex: codpermiso_MovimientosCaja + '3',
-        //tabIndex: 1,
         accessKey: 'MovimientosCaja_StrIdCaja',
         dropDownOptions: {
             hideOnOutsideClick: true,
@@ -409,6 +409,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
 
             // Fecha de apertura
             $('#txtMovimientosCaja_DatFechaA').dxDateBox({
+                label: "Fecha de apertura",
                 tabIndex: -1,
                 accessKey: 'MovimientosCaja_DatFechaA',
                 type: 'datetime',
@@ -425,6 +426,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
 
             // Fecha de cierre
             $('#txtMovimientosCaja_DatFechaC').dxDateBox({
+                label: "Fecha de cierre",
                 tabIndex: -1,
                 accessKey: 'MovimientosCaja_DatFechaC',
                 type: 'datetime',
@@ -441,6 +443,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
 
             // Usuario de apertura
             $('#txtMovimientosCaja_StrIdUsuarioA').dxTextBox({
+                label: "Usuario de apertura",
                 tabIndex: -1,
                 accessKey: 'MovimientosCaja_StrIdUsuarioA',
                 value: Datos_MovimientosCaja_StrIdUsuarioA,
@@ -454,6 +457,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
 
             // Usuario de cierre
             $('#txtMovimientosCaja_StrIdUsuarioC').dxTextBox({
+                label: "Usuario de cierre",
                 tabIndex: -1,
                 accessKey: 'MovimientosCaja_StrIdUsuarioC',
                 value: Datos_MovimientosCaja_StrIdUsuarioC,
@@ -474,6 +478,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
     // Usuario
     var listaLookupMovimientosDeCaja_Usuario = CargarListaLookup("/api/Usuarios/ConsultarNew?valida_permiso=false", "txtMovimientosCaja_Usuario", "Usuarios", "StrIdUsuario", "StrNombre", 402124);
     var listaLookupMovimientosDeCaja_Usuario = $("#txtMovimientosCaja_Usuario").dxLookup({
+        label: "Usuario",
         disabled: true,
         readOnly: true,
         tabIndex: codpermiso_MovimientosCaja + '4',
@@ -630,6 +635,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
 
             //Se cargan los campos del modal
             var modal_caja = $(".AbrirCaja_StrIdCaja").dxLookup({
+                label: "Caja",
                 disabled: true,
                 dropDownOptions: {
                     hideOnOutsideClick: true,
@@ -651,6 +657,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
             });
 
             var modal_usuario = $(".AbrirCaja_StrIdUsuario").dxLookup({
+                label: "Usuario",
                 disabled: true,
                 dropDownOptions: {
                     hideOnOutsideClick: true,
@@ -672,6 +679,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
             });
 
             $('.AbrirCaja_DocRef').dxTextBox({
+                label: "Docuemnto Ref",
                 tabIndex: 402125,
                 onValueChanged: function (data) {
                     Datos_MovimientosCaja_Detalle_DocRef = data.value;
@@ -679,8 +687,9 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
             });
 
             $('.AbrirCaja_Observaciones').dxTextArea({
+                label: "Observaciones",
                 tabIndex: 402126,
-                height: 80,
+                height: 50,
                 onValueChanged: function (data) {
                     Datos_MovimientosCaja_Detalle_Observaciones = data.value;
                 },
@@ -762,6 +771,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
 
                 //Se cargan los campos del modal
                 var modal_caja = $(".AbrirCaja_StrIdCaja").dxLookup({
+                    label: "Caja",
                     disabled: true,
                     dropDownOptions: {
                         hideOnOutsideClick: true,
@@ -783,6 +793,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                 });
 
                 var modal_usuario = $(".AbrirCaja_StrIdUsuario").dxLookup({
+                    label: "Usuario",
                     disabled: true,
                     dropDownOptions: {
                         hideOnOutsideClick: true,
@@ -804,6 +815,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                 });
 
                 $('.AbrirCaja_DocRef').dxTextBox({
+                    label: "Documento Ref",
                     tabIndex: 402125,
                     onValueChanged: function (data) {
                         Datos_MovimientosCaja_Detalle_DocRef = data.value;
@@ -811,8 +823,9 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                 });
 
                 $('.AbrirCaja_Observaciones').dxTextArea({
+                    label: "Observaciones",
                     tabIndex: 402126,
-                    height: 80,
+                    height: 50,
                     onValueChanged: function (data) {
                         Datos_MovimientosCaja_Detalle_Observaciones = data.value;
                     },
@@ -902,6 +915,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
 
             //Se cargan los campos del modal
             var modal_caja = $(".AbrirCaja_StrIdCaja").dxLookup({
+                label: "Caja",
                 disabled: true,
                 dropDownOptions: {
                     hideOnOutsideClick: true,
@@ -923,6 +937,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
             });
 
             var modal_usuario = $(".AbrirCaja_StrIdUsuario").dxLookup({
+                label: "Usuario",
                 disabled: true,
                 dropDownOptions: {
                     hideOnOutsideClick: true,
@@ -944,6 +959,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
             });
 
             $('.AbrirCaja_DocRef').dxTextBox({
+                label: "Documento Ref",
                 tabIndex: 402125,
                 onValueChanged: function (data) {
                     Datos_MovimientosCaja_Detalle_DocRef = data.value;
@@ -951,8 +967,9 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
             });
 
             $('.AbrirCaja_Observaciones').dxTextArea({
+                label: "Observaciones",
                 tabIndex: 402126,
-                height: 80,
+                height: 50,
                 onValueChanged: function (data) {
                     Datos_MovimientosCaja_Detalle_Observaciones = data.value;
                 },
@@ -1132,19 +1149,9 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                 items: [
                     {
                         location: 'before',
-                        template() {
-                            return $('<div>')
-                                .addClass('mr-1')
-                                .append(
-                                $('<span>')
-                                    .text('Desde: ')
-                                );
-                        },
-                    },
-                    {
-                        location: 'before',
                         widget: 'dxDateBox',
                         options: {
+                            label: "Desde",
                             value: fecha_inicio_filtro,
                             width: '100%',
                             displayFormat: "yyyy-MM-dd",
@@ -1156,21 +1163,11 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                             },
                         },
                     },
-                     {
-                         location: 'before',
-                         template() {
-                             return $('<div>')
-                                 .addClass('mr-1 ml-2')
-                                 .append(
-                                 $('<span>')
-                                     .text('Hasta: ')
-                                 );
-                         },
-                     },
                     {
                         location: 'before',
                         widget: 'dxDateBox',
                         options: {
+                            label: "Hasta",
                             value: fecha_fin_filtro,
                             width: '100%',
                             displayFormat: "yyyy-MM-dd",

@@ -77,6 +77,15 @@ app.service('SrvLotes', function ($http, $location, $q) {
 
 	this.ObtenerExistencia = function (codigo_producto, codigo_lote) {
 	    return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Lotes/ConsultarExistencia?codigo_producto=' + codigo_producto + '&codigo_lote=' + codigo_lote).then(function (response) {
+	        return response.data;
+	    }, function (response) {
+	        ErrorGeneral(response.data);
+	        return $q.reject(response.data);
+	    });
+	}
+
+	this.ObtenerSaldosLotes = function (codigo_producto, codigo_bodega) {
+	    return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Lotes/ConsultarSaldosLotes?codigo_producto=' + codigo_producto + '&codigo_bodega=' + codigo_bodega).then(function (response) {
 			return response.data;
 		}, function (response) {
 			ErrorGeneral(response.data);
