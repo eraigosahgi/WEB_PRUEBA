@@ -154,7 +154,7 @@ namespace HGICtrlAdministrativo.Productos
             return datos;
         }
 
-		public LoadResult Obtener(DataSourceLoadOptions loadOptions)
+		public LoadResult Obtener(DataSourceLoadOptions loadOptions, bool todos = false)
 		{
 			try
 			{
@@ -164,7 +164,35 @@ namespace HGICtrlAdministrativo.Productos
 				{
 					resultado = DataSourceLoader.Load(context.TblGrupos, loadOptions);
 
-					return resultado;
+                    if (todos)
+                    {
+                        var todosItem = new
+                        {
+                            IdSeguridad = Guid.NewGuid(),
+                            Imagen = (string)null,
+                            IntDescuento = 0.0m,
+                            IntDescuentoMax = 0.0m,
+                            IntPorcentaje = 0.0m,
+                            IntUVT = 0,
+                            IntVendedorDetalle = 0,
+                            IntVerGrupo = 0,
+                            Prioridad = 0,
+                            StrDescripcion = "Todos",
+                            StrIdGrupo = "*",
+                            StrIdLinea = "0",
+                            TblProductos = new List<object>(),
+                            TipGrupo = "0"
+                        };
+
+                        var gruposList = (resultado.data as IEnumerable<object>)?.ToList() ?? new List<object>();
+                        gruposList.Insert(0, todosItem);
+
+                        resultado.data = gruposList;
+                        resultado.totalCount = gruposList.Count;
+
+                    }
+
+                    return resultado;
 				}
 				catch (Exception ex)
 				{

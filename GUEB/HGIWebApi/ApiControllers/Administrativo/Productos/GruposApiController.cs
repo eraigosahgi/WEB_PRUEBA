@@ -299,7 +299,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Grupos
 		[JwtAuthentication]
 		[HttpGet]
 		[Route("api/Grupos/Obtener")]
-		public HttpResponseMessage Obtener(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = true)
+		public HttpResponseMessage Obtener(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = true, bool todos = false)
 		{
 			try
 			{
@@ -310,7 +310,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Grupos
 
 				Ctrl_ProductosGrupos _productoGrupos = new Ctrl_ProductosGrupos(auth);
 
-				var resultado = _productoGrupos.Obtener(loadOptions);
+				var resultado = _productoGrupos.Obtener(loadOptions, todos);
 
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
 			}
@@ -323,7 +323,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Grupos
 		[JwtAuthentication]
 		[HttpGet]
 		[Route("api/Grupos/Obtener")]
-		public HttpResponseMessage Obtener(DataSourceLoadOptions loadOptions, bool valida_permiso = true)
+		public HttpResponseMessage Obtener(DataSourceLoadOptions loadOptions, bool valida_permiso = true, bool todos = false)
 		{
 			try
 			{
@@ -334,7 +334,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Grupos
 
 				Ctrl_ProductosGrupos _productoGrupos = new Ctrl_ProductosGrupos(auth);
 
-				var resultado = _productoGrupos.Obtener(loadOptions);
+				var resultado = _productoGrupos.Obtener(loadOptions, todos);
 
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
 			}

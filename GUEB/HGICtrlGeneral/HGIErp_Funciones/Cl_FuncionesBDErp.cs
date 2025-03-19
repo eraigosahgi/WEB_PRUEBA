@@ -625,13 +625,14 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 			return Lista;
 		}
 
-		public decimal GetTerceroProductoCampo(byte PTipo, string PTercero, string PProducto, string PVinculado)
-		{
-			try
-			{
-				decimal ValorCampo = 0;
-				string Linea = "";
-				string Grupo = "";
+        public decimal GetTerceroProductoCampo(byte PTipo, string PTercero, string PProducto, string PVinculado)
+        {
+            try
+            {
+                string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
+                decimal ValorCampo = 0;
+                string Linea = "";
+                string Grupo = "";
 
 				TblProductos Producto = context.TblProductos.Where(t => t.StrIdProducto.Equals(PProducto)).FirstOrDefault();
 
@@ -641,33 +642,44 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 					Grupo = Producto.StrGrupo;
 				}
 
-				TblProductosTercero ProductosTercero = context.TblProductosTercero.Where(t => t.StrTercero.Equals(PTercero)
-				&& (t.StrVinculado.Equals(PVinculado) || t.StrVinculado.Equals("*"))
-				&& (t.StrProducto.Equals(PProducto) || t.StrProducto.Equals("*"))
-				&& (t.StrGrupo.Equals(Grupo) || t.StrGrupo.Equals("*"))
-				&& (t.StrLinea.Equals(Linea) || t.StrLinea.Equals("*"))).OrderBy(x => x.StrGrupo).ThenByDescending(x => x.StrLinea).FirstOrDefault();
+                string strsql = string.Empty;
 
-				if (ProductosTercero != null)
-				{
-					switch (PTipo)
-					{
-						case 1:
-							{
-								ValorCampo = (ProductosTercero.IntPrecio.HasValue) ? ProductosTercero.IntPrecio.Value : 0;
-								break;
-							}
-						case 2:
-							{
-								ValorCampo = (ProductosTercero.IntLista.HasValue) ? ProductosTercero.IntLista.Value : 0;
-								break;
-							}
-						case 3:
-							{
-								ValorCampo = (ProductosTercero.IntDescuento.HasValue) ? ProductosTercero.IntDescuento.Value : 0;
-								break;
-							}
-					}
-				}
+                // Usando Environment.NewLine para saltos de línea
+                switch (PTipo)
+                {
+                    case 1:
+                        strsql += "select intprecio" + Environment.NewLine;
+                        break;
+                    case 2:
+                        strsql += "select intLista" + Environment.NewLine;
+                        break;
+                    case 3:
+                        strsql += "select intDescuento" + Environment.NewLine;
+                        break;
+                }
+
+                strsql += "from TblProductosTercero" + Environment.NewLine;
+                strsql += "where StrTercero = '" + PTercero + "'" + Environment.NewLine;
+                strsql += "And (StrVinculado = '" + PVinculado + "'" + Environment.NewLine;
+                strsql += "Or StrVinculado = '*')" + Environment.NewLine;
+                strsql += "And (StrProducto = '" + PProducto + "'" + Environment.NewLine;
+                strsql += "Or StrProducto = '*')" + Environment.NewLine;
+                strsql += "And (StrGrupo = '" + Grupo + "'" + Environment.NewLine;
+                strsql += "Or StrGrupo = '*')" + Environment.NewLine;
+                strsql += "And (StrLinea = '" + Linea + "'" + Environment.NewLine;
+                strsql += "Or StrLinea = '*')" + Environment.NewLine;
+                strsql += "Order By StrProducto Desc" + Environment.NewLine;
+                strsql += ",StrGrupo Desc" + Environment.NewLine;
+                strsql += ",StrLinea Desc" + Environment.NewLine;
+
+                try
+                {
+                    ValorCampo = Convert.ToDecimal(Cl_FuncionesBD.RetornaSql(strsql, conexion_sql, true));
+                }
+                catch (Exception exception)
+                {
+                    ValorCampo = 0;
+                }
 
 				return ValorCampo;
 			}

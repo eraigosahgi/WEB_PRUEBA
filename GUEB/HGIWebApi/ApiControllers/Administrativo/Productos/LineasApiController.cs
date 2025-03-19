@@ -247,7 +247,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
         [JwtAuthentication]
         [HttpGet]
         [Route("api/Lineas/ConsultarNew")]
-        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = true)
+        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = true, bool todos = false)
         {
             try
             {
@@ -256,7 +256,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
                 Ctrl_ProductosLinea _productoLinea = new Ctrl_ProductosLinea(auth);
-                var resultado = _productoLinea.Obtener(loadOptions);
+                var resultado = _productoLinea.Obtener(loadOptions, todos);
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }
             catch (Exception ex)
@@ -268,7 +268,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
         [JwtAuthentication]
         [HttpGet]
         [Route("api/Lineas/ConsultarNew")]
-        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, bool valida_permiso = true)
+        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, bool valida_permiso = true, bool todos = false)
         {
             try
             {
@@ -277,7 +277,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
                 Ctrl_ProductosLinea _productoLinea = new Ctrl_ProductosLinea(auth);
-                var resultado = _productoLinea.Obtener(loadOptions);
+                var resultado = _productoLinea.Obtener(loadOptions, todos);
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }
             catch (Exception ex)

@@ -3049,7 +3049,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                         lookup: {
                             dataSource: DevExpress.data.AspNet.createStore({
                                 key: 'StrIdLinea',
-                                loadUrl: sessionStorage.getItem("RutaServicios") + 'api/Lineas/ConsultarNew?valida_permiso=false',
+                                loadUrl: sessionStorage.getItem("RutaServicios") + 'api/Lineas/ConsultarNew?valida_permiso=false&todos=true',
 
                                 onBeforeSend(method, ajaxOptions) {
 
@@ -3077,7 +3077,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                         lookup: {
                             dataSource: DevExpress.data.AspNet.createStore({
                                 key: 'StrIdGrupo',
-                                loadUrl: sessionStorage.getItem("RutaServicios") + 'api/Grupos/Obtener?valida_permiso=false',
+                                loadUrl: sessionStorage.getItem("RutaServicios") + 'api/Grupos/Obtener?valida_permiso=false&todos=true',
 
                                 onBeforeSend(method, ajaxOptions) {
 
@@ -3105,7 +3105,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                         lookup: {
                             dataSource: DevExpress.data.AspNet.createStore({
                                 key: 'StrIdProducto',
-                                loadUrl: sessionStorage.getItem("RutaServicios") + 'api/Productos/Obtener?valida_permiso=false',
+                                loadUrl: sessionStorage.getItem("RutaServicios") + 'api/Productos/Obtener?valida_permiso=false&todos=true',
 
                                 onBeforeSend(method, ajaxOptions) {
 

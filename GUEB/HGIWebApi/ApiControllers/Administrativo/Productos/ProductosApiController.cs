@@ -731,7 +731,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
         [JwtAuthentication]
         [HttpGet]
         [Route("api/Productos/Obtener")]
-        public HttpResponseMessage Obtener(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = true)
+        public HttpResponseMessage Obtener(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = true, bool todos = false)
         {
             try
             {
@@ -742,7 +742,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 
                 Ctrl_Productos _objeto = new Ctrl_Productos(auth);
 
-                var resultado = _objeto.Obtener(loadOptions);
+                var resultado = _objeto.Obtener(loadOptions, todos);
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }
@@ -755,7 +755,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
         [JwtAuthentication]
         [HttpGet]
         [Route("api/Productos/Obtener")]
-        public HttpResponseMessage Obtener(DataSourceLoadOptions loadOptions, bool valida_permiso = true)
+        public HttpResponseMessage Obtener(DataSourceLoadOptions loadOptions, bool valida_permiso = true, bool todos = false)
         {
             try
             {
@@ -766,7 +766,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 
                 Ctrl_Productos _objeto = new Ctrl_Productos(auth);
 
-                var resultado = _objeto.Obtener(loadOptions);
+                var resultado = _objeto.Obtener(loadOptions, todos);
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }
