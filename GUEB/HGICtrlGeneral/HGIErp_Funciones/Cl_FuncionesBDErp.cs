@@ -961,26 +961,24 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 		{
 			string StrSql = "";
 			string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
+			int EmpresaActual = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
+			int AgnoActual = autenticacion.App_Parametros.UsuarioAnyo;
+			int PeriodoActual = autenticacion.App_Parametros.UsuarioPeriodo;
 
 			switch (PTipoValor)
 			{
 				case 1:
 					{
-						StrSql = "SELECT  Sum(IntSaldoF) as Saldo" + Environment.NewLine;
+						StrSql = "SELECT  Sum(COALESCE(IntSaldoF, 0)) as Saldo" + Environment.NewLine;
 						break;
 					}
 
 				case 2:
 					{
-						StrSql = "SELECT  Sum(IntSaldoI) as Saldo" + Environment.NewLine;
+						StrSql = "SELECT  Sum(COALESCE(IntSaldoI, 0)) as Saldo" + Environment.NewLine;
 						break;
 					}
-			}
-
-			int EmpresaActual = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
-			int AgnoActual = autenticacion.App_Parametros.UsuarioAnyo;
-			int PeriodoActual = autenticacion.App_Parametros.UsuarioPeriodo;
-
+			}			
 
 			StrSql += "FROM QryCartera as TblCartera" + Environment.NewLine;
 			StrSql += "Inner Join TblDocumentos On TblCartera.intEmpresa = TblDocumentos.intEmpresa And TblCartera.IntTransaccion = TblDocumentos.IntTransaccion and TblCartera.intDocumento = TblDocumentos.intDocumento" + Environment.NewLine;
@@ -988,16 +986,22 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 			StrSql += "WHERE TblCartera.IntEmpresa = " + EmpresaActual + Environment.NewLine;
 			StrSql += "AND TblCartera.IntAno = " + AgnoActual + Environment.NewLine;
 			StrSql += "AND TblCartera.IntPeriodo = " + PeriodoActual + Environment.NewLine;
+
 			if (PStrTransaccion != "*")
 				StrSql += "AND TblCartera.IntTransaccion = '" + PStrTransaccion + "'" + Environment.NewLine;
+
 			if (PDocumento > 0)
 				StrSql += "AND TblCartera.IntDocumento = " + PDocumento + Environment.NewLine;
+
 			if (PCuota != "0")
 				StrSql += "AND TblCartera.IntCuota = '" + PCuota + "'" + Environment.NewLine;
+
 			if (PTercero != "*" && PTercero != "0")
 				StrSql += "AND StrTercero = '" + PTercero + "'" + Environment.NewLine;
+
 			if (PLocal != "*" && PLocal != "0")
 				StrSql += "AND StrLocal = '" + PLocal + "'" + Environment.NewLine;
+
 			switch (PTipoCartera)
 			{
 				case 1:
@@ -1031,15 +1035,17 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 			int AgnoActual = autenticacion.App_Parametros.UsuarioAnyo;
 			int PeriodoActual = autenticacion.App_Parametros.UsuarioPeriodo;
 
-			StrSql = "SELECT  COALESCE(Sum(IntSubTotal *  TblTransacciones.IntOperacionDoc),0) as IntValor" + Environment.NewLine;
+			StrSql = "SELECT COALESCE(Sum(IntSubTotal *  TblTransacciones.IntOperacionDoc),0) as IntValor" + Environment.NewLine;
 			StrSql += "FROM TblDocumentos" + Environment.NewLine;
 			StrSql += "Inner Join TblTransacciones  On TblDocumentos.intEmpresa = TblTransacciones.intEmpresa And TblDocumentos.IntTransaccion = TblTransacciones.IntIdTransaccion" + Environment.NewLine;
 			StrSql += "WHERE TblDocumentos.IntEmpresa = " + EmpresaActual + Environment.NewLine;
 			StrSql += "AND TblDocumentos.IntAno = " + AgnoActual + Environment.NewLine;
 			StrSql += "AND TblDocumentos.IntPeriodo = " + PeriodoActual + Environment.NewLine;
 			StrSql += "AND TblTransacciones.IntFactura = 1" + Environment.NewLine;
+
 			if (PTransaccion != "*")
 				StrSql += "aND TblDocumentos.IntTransaccion = '" + PTransaccion + "'" + Environment.NewLine;
+
 			if (PDocumento > 0)
 				StrSql += "AND TblDocumentos.IntDocumento = " + PDocumento + Environment.NewLine;
 
