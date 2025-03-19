@@ -868,44 +868,88 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 		{
 			try
 			{
+				string Strsql = string.Empty;
 				int EmpresaActual = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
 				int AgnoActual = autenticacion.App_Parametros.UsuarioAnyo;
 				int PeriodoActual = autenticacion.App_Parametros.UsuarioPeriodo;
 
+				Strsql = "Select TblCartera.IntEmpresa as Empresa" + Environment.NewLine;
+				Strsql += ",TblCartera.IntTransaccion as Tr" + Environment.NewLine;
+				Strsql += ",TblTransacciones.StrDescripcion as Des" + Environment.NewLine;
+				Strsql += ",TblCartera.IntDocumento as Doc" + Environment.NewLine;
+				Strsql += ",TblCartera.IntCuota as Cuota" + Environment.NewLine;
+				Strsql += ",TblCartera.StrGrupo as Grupo" + Environment.NewLine;
+				Strsql += ",TblCartera.StrTipoCartera as Tc" + Environment.NewLine;
+				Strsql += ",TblDocumentos.StrLocal as Inmueble" + Environment.NewLine;
+				Strsql += ",TblDocumentos.IntDocRef as DocRef" + Environment.NewLine;
+				Strsql += ",TblDocumentos.StrReferencia as Referencia" + Environment.NewLine;
+				Strsql += ",TblDocumentos.DatFecha as Fecha" + Environment.NewLine;
+				Strsql += ",IntEdadDoc as Edad" + Environment.NewLine;
+				Strsql += ",TblCartera.IntSaldoF as Valor" + Environment.NewLine;
+
+				if (Porigen == 2)
+					Strsql += ", CAST(0  AS decimal(6,2))  as Aplicar" + Environment.NewLine;
+
+				Strsql += "From QryCartera as TblCartera" + Environment.NewLine;
+				Strsql += "inner join TblTransacciones on TblCartera.IntEmpresa = TblTransacciones.IntEmpresa and TblCartera.IntTransaccion = TblTransacciones.IntIdTransaccion" + Environment.NewLine;
+				Strsql += "inner join TblDocumentos on TblCartera.IntEmpresa = TblDocumentos.IntEmpresa and TblCartera.IntTransaccion = TblDocumentos.IntTransaccion and TblCartera.IntDocumento = TblDocumentos.IntDocumento" + Environment.NewLine;
+				Strsql += "Where TblCartera.IntEmpresa = " + EmpresaActual + Environment.NewLine;
+				Strsql += "And TblCartera.IntAno =" + AgnoActual + Environment.NewLine;
+				Strsql += "And TblCartera.IntPeriodo =" + PeriodoActual + Environment.NewLine;
+				Strsql += "And TblDocumentos.StrTercero = '" + PTercero + "'" + Environment.NewLine;
+
+				if (PDependencia != "0")
+					Strsql += "And TblDocumentos.IntVinculado = '" + PDependencia + "'" + Environment.NewLine;
+
+				switch (Porigen)
+				{
+					case 1:
+						{
+							Strsql += "And TblCartera.IntSaldoF <> 0" + Environment.NewLine;
+							break;
+						}
+
+					case 2:
+						{
+							Strsql += "And TblCartera.IntSaldoF < 0" + Environment.NewLine;
+							break;
+						}
+				}
+
 				TblTransacciones Transaccion = context.TblTransacciones.Where(x => x.IntEmpresa == EmpresaActual && x.IntIdTransaccion.Equals(PTransaccion)).FirstOrDefault();
 
-				List<ResumenCartera> Cartera = (from cartera in context.QryCartera
-												join trx in context.TblTransacciones on new { cartera.IntEmpresa, cartera.IntTransaccion } equals new { trx.IntEmpresa, IntTransaccion = trx.IntIdTransaccion }
-												join doc in context.TblDocumentos on new { cartera.IntEmpresa, cartera.IntTransaccion, cartera.IntDocumento } equals new { doc.IntEmpresa, doc.IntTransaccion, doc.IntDocumento }
-												orderby cartera.IntEdadDoc, cartera.IntTransaccion, cartera.IntDocumento
-												where cartera.IntEmpresa == EmpresaActual
-												&& cartera.IntAno == AgnoActual
-												&& cartera.IntPeriodo == PeriodoActual
-												&& doc.StrTercero.Equals(PTercero)
-												&& (!PDependencia.Equals("0") ? doc.IntVinculado.Equals(PDependencia) : doc.IntTransaccion != null)
-												&& ((Porigen == 1) ? cartera.IntSaldoF != 0 : (Porigen == 2) ? cartera.IntSaldoF < 0 : cartera.IntTransaccion != null)
+				// ojo muestra cxc y cxp
+				if (Transaccion.IntMuestraCxcYCxp == 0)
+				{
+					// If 1 = 2 Then
+					switch (PAplicaA)
+					{
+						case 1:
+							{
+								Strsql += "And TblTransacciones.IntCxC = 1" + Environment.NewLine;
+								break;
+							}
 
-												//ojo muestra cxc y cxp
-												&& ((Transaccion.IntMuestraCxcYCxp == 0) ? ((PAplicaA == 1) ? trx.IntCxC == 1 : (PAplicaA == 2) ? trx.IntCxP == 1 : trx.IntIdTransaccion != null) : trx.IntIdTransaccion != null)
-												select new ResumenCartera
-												{
-													Empresa = cartera.IntEmpresa,
-													Tr = cartera.IntTransaccion,
-													Des = trx.StrDescripcion,
-													Doc = cartera.IntDocumento,
-													Cuota = cartera.IntCuota,
-													Grupo = cartera.StrGrupo,
-													Tc = cartera.StrTipoCartera,
-													Inmueble = doc.StrLocal,
-													DocRef = doc.IntDocRef,
-													Referencia = doc.StrReferencia,
-													Fecha = doc.DatFecha,
-													Edad = (cartera.IntEdadDoc.HasValue) ? cartera.IntEdadDoc.Value : 0,
-													Valor = (cartera.IntSaldoF.HasValue) ? cartera.IntSaldoF.Value : 0,
-													Aplicar = (decimal)0
-												}).ToList();
+						case 2:
+							{
+								Strsql += "And TblTransacciones.IntCxP = 1" + Environment.NewLine;
+								break;
+							}
+					}
+				}
 
-				return Cartera.ToList();
+				Strsql += "order by IntEdadDoc Desc" + Environment.NewLine;
+				Strsql += ",TblCartera.IntTransaccion" + Environment.NewLine;
+				Strsql += ",TblCartera.IntDocumento" + Environment.NewLine;
+
+				DataTable dt = new DataTable();
+				var CMD = new Cl_EjecutarSQL(1, autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, autenticacion.App_Codigo, autenticacion.App_Usuario);
+				dt = CMD.SelectSqlDataSet(Strsql, "TB1").Tables["TB1"];
+
+				Converter converter = new Converter();
+				List<ResumenCartera> retorno = converter.ConvertDataTableToList<ResumenCartera>(dt);
+
+				return retorno;
 			}
 			catch (Exception exception)
 			{
@@ -1123,9 +1167,9 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 			int AgnoActual = autenticacion.App_Parametros.UsuarioAnyo;
 			int PeriodoActual = autenticacion.App_Parametros.UsuarioPeriodo;
 
-			StrSql += "(TblCartera.IntEdadDoc) AS Dias" + Environment.NewLine;
+			StrSql += "(COALESCE((TblCartera.IntEdadDoc), 0)) AS Dias" + Environment.NewLine;
 			StrSql += "From QryCartera as TblCartera" + Environment.NewLine;
-			StrSql += "Inner Join TblDocumentos On TblCartera.intEmpresa = TblDocumentos.intEmpresa And TblCartera.IntTransaccion = TblDocumentos.IntTransaccion and TblCartera.intDocumento = TblDocumentos.intDocumento" + Environment.NewLine;
+			StrSql += "Inner Join TblDocumentos On TblCartera.intEmpresa = TblDocumentos.intEmpresa And TblCartera.IntTransaccion = TblDocumentos.IntTransaccion And TblCartera.intDocumento = TblDocumentos.intDocumento" + Environment.NewLine;
 			StrSql += "Where TblCartera.IntAno = " + AgnoActual + Environment.NewLine;
 			StrSql += "and TblCartera.IntPeriodo = " + PeriodoActual + Environment.NewLine;
 			StrSql += "and TblCartera.IntSaldoF > 0 " + Environment.NewLine;

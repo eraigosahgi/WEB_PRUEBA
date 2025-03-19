@@ -490,4 +490,38 @@ namespace HGICtrlUtilidades.ManejoDatos
 
 
     }
+
+
+	public class Converter
+	{
+		public List<T> ConvertDataTableToList<T>(DataTable dt) where T : new()
+		{
+			List<T> list = new List<T>();
+
+			// Recorremos las filas del DataTable
+			foreach (DataRow row in dt.Rows)
+			{
+				T obj = new T(); // Creamos una nueva instancia de la clase T
+
+				// Recorremos las columnas del DataTable
+				foreach (DataColumn column in dt.Columns)
+				{
+					// Intentamos obtener la propiedad de la clase T que coincida con el nombre de la columna
+					System.Reflection.PropertyInfo property = obj.GetType().GetProperty(column.ColumnName);
+
+					if (property != null && row[column] != DBNull.Value)
+					{
+						// Asignamos el valor de la columna a la propiedad correspondiente
+						property.SetValue(obj, Convert.ChangeType(row[column], property.PropertyType));
+					}
+				}
+
+				// Añadimos el objeto a la lista
+				list.Add(obj);
+			}
+
+			return list;
+		}
+	}
+
 }
