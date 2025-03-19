@@ -285,6 +285,9 @@ app.controller('TomaFisicaController', function TomaFisicaController($scope, $ro
 
     //Actualización 
     function ActualizarDocumentoDetalle(data, indexFila) {
+
+        $("#gridTomaFisica").dxDataGrid({ disabled: true });
+
         //Se actualizan los datos del grid
         var ObjTomaFisica = ({
             IntBodega: txt_hgi_TomaFisica_Bodega,
@@ -299,13 +302,19 @@ app.controller('TomaFisicaController', function TomaFisicaController($scope, $ro
         SrvTomaFisica.Editar(ObjTomaFisica).then(function (data) {
             SrvTomaFisica.ObtenerBodega(txt_hgi_TomaFisica_Bodega, datos_usuario[0].IntAnoAd, datos_usuario[0].IntPeriodoAd).then(function (response) {
                 ObtenerBodega(response.Datos, indexFila);
+            }).catch(function (e) {
+                $("#gridTomaFisica").dxDataGrid({ disabled: false });
             });
+        }).catch(function (e) {
+            $("#gridTomaFisica").dxDataGrid({ disabled: false });
         });
     }
 
     // Guarda lista productos toma física
     GuardarTomaFisica = function (data, filaCampo) {
 
+        $("#gridTomaFisica").dxDataGrid({ disabled: true });
+        
         //Insertar
         var ObjTomaFisica = ({
             IntBodega: txt_hgi_TomaFisica_Bodega,
@@ -317,7 +326,6 @@ app.controller('TomaFisicaController', function TomaFisicaController($scope, $ro
         });
 
         SrvTomaFisica.Guardar(ObjTomaFisica).then(function (data) {
-
             var nuevaTomaFisica = [{
                 IntBodega: data.Datos.IntBodega,
                 StrProducto: data.Datos.StrProducto,
@@ -328,21 +336,16 @@ app.controller('TomaFisicaController', function TomaFisicaController($scope, $ro
                 IdSeguridad: data.Datos.IdSeguridad
             }];
 
-            // Mostrar modal de confirmación
-            DevExpress.ui.notify("Producto agregado exitosamente a la toma física.", 'success', 3000);
-            //LoadSwalBasic('success', 'Notificación', 'Producto agregado exitosamente a la toma física.', 'btn btn-success', 'Aceptar');
-
             // Refrescar grid
             SrvTomaFisica.ObtenerBodega(txt_hgi_TomaFisica_Bodega, datos_usuario[0].IntAnoAd, datos_usuario[0].IntPeriodoAd).then(function (response) {
                 ObtenerBodega(response.Datos, filaCampo);
-            });
-
-
-            // Enfocar botón Aceptar ventana modal
-            setTimeout(function () {
-                // Enfocar campo grid
+                DevExpress.ui.notify("Producto agregado exitosamente a la toma física.", 'success', 3000);
                 $('#txtTomaFisica_Detalle_Producto_cursor_' + filaCampo).focus();
-            }, 500);
+            }).catch(function (e) {
+                $("#gridTomaFisica").dxDataGrid({ disabled: false });
+            });
+        }).catch(function (e) {
+            $("#gridTomaFisica").dxDataGrid({ disabled: false });
         });
     }
 
@@ -603,57 +606,7 @@ app.controller('TomaFisicaController', function TomaFisicaController($scope, $ro
                                 options.value = data.component._changedValue;
                                 Detalle_Pendiente_Por_Actualizar_Toma_Fisica(options.row.rowIndex + 1);
                             },
-                            onKeyDown: function (data) {
-                                if (data.key == "Enter") {
-                                    // Obtener tabindex campo actual
-                                    let tabIndex = data.currentTarget.attributes.tabindex.value;
 
-                                    // Convertir valor index a entero
-                                    tabIndex = parseInt(tabIndex);
-
-                                    // Obtener index fila actual
-                                    let indexFila = options.row.rowIndex;
-
-                                    // Obtener botón Guardar
-                                    var btnGuardarTomaFisica = $("#txtTomaFisica_Detalle_Boton_" + (indexFila + 1));
-
-                                    // Validar si hubieron cambios en el grid para guardarlos
-                                    if (btnGuardarTomaFisica[0].accessKey == "si") {
-                                        detalle = options.data;
-                                        //detalle.StrObservaciones = $("#txtTomaFisica_Detalle_Observaciones_" + consecutivoProducto).dxTextBox("instance").option('value');
-
-                                        // Validar si es para agregar o actualizar
-                                        if (options.data.IdSeguridad == "" || options.data.IdSeguridad == undefined) {
-                                            GuardarTomaFisica(detalle, (indexFila + 1));
-                                        } else {
-                                            ActualizarDocumentoDetalle(detalle, (indexFila + 1));
-                                        }
-
-                                        // Enfocar campo siguiente fila
-                                        tabIndexProximaFila = tabIndex + 2;
-                                        //console.log("tabIndexProximaFila: ", tabIndexProximaFila);
-                                        $('input[tabindex=' + tabIndexProximaFila + ']').focus();
-                                    } else {
-                                        // Validar si es una registro nueva o existente
-                                        if (options.data.IdSeguridad == "" || options.data.IdSeguridad == undefined) {
-
-                                            // Enfocar primer campo de la misma fila
-                                            tabIndexPrimerCampo = tabIndex - 3;
-                                            //console.log("tabIndexPrimerCampo: ", tabIndexPrimerCampo);
-                                            setTimeout(function () {
-                                                $('input[tabindex=' + tabIndexPrimerCampo + ']').focus();
-                                            }, 200);
-                                        } else {
-                                            // Enfocar primer campo de la siguiente fila
-                                            tabIndexProximaFila = tabIndex + 2;
-                                            //console.log("tabIndexProximaFila: ", tabIndexProximaFila);
-                                            setTimeout(function () { 
-                                                $('input[tabindex=' + tabIndexProximaFila + ']').focus();
-                                            }, 200);
-                                        }
-                                    }
-                                }
-                            },
                         }).appendTo(container);
                     }
                 },
