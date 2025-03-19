@@ -192,6 +192,28 @@ namespace HGICtrlCrm
 
             return datos;
         }
+        #endregion
+
+        #region Servicios web
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Se obtiene el Nivel de Evento por Código
+        /// </summary>
+        /// <param name="codigo_nivel_evento">codigo_nivel_evento</param>
+        /// <returns>Nivel de Evento por Código</returns>
+        public List<TblNivelEvento> ConsultarLista(string codigo_nivel_evento)
+        {
+            short new_nivel_evento = 0;
+
+            short.TryParse(codigo_nivel_evento, out new_nivel_evento);
+
+
+               var datos = (from item in context.TblNivelEvento
+                         where (item.IntIdNivel == new_nivel_evento || codigo_nivel_evento.Equals("*"))
+                         select item).ToList();
+
+            return datos;
+        }
 
         #endregion
 

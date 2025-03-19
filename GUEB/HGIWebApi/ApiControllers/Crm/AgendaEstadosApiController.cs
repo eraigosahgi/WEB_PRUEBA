@@ -21,6 +21,8 @@ using WebApi.Jwt.Filters;
 using HGICtrlCrm;
 using System.Net.Http.Formatting;
 using System.Drawing;
+using HGICtrlCrm.Gestion_Comercial;
+using HGIData.HGIServiciosWeb;
 
 namespace HGIWebApi.ApiControllers
 {
@@ -31,6 +33,8 @@ namespace HGIWebApi.ApiControllers
         //VERIFICAR QUE EXISTA EL CODIGO DE PERMISO
         //En caso de no existir crearlo con el nombre del controlador
         private string CodigoOpcion = CodigosPermisos.CrmAreas;
+        private List<string> CodigoOpcionWS = new List<string>() { CodigosPermisosWS.Administrativo_AreaClasificacion };
+
 
 
         #region Insertar
@@ -90,7 +94,8 @@ namespace HGIWebApi.ApiControllers
                 tabla_real.StrIdArea = Objeto.StrIdArea;
 
                 var color = validarColor(Objeto.StrValor);
-                var rr = Color.FromArgb(color.R, color.G, color.B);
+                
+                var rr = System.Drawing.Color.FromArgb(color.R, color.G, color.B);
                 var d = rr.ToArgb();
 
                 tabla_real.StrValor = d;
@@ -206,7 +211,8 @@ namespace HGIWebApi.ApiControllers
                 tabla_real.StrIdArea = Objeto.StrIdArea;
 
                 var color = validarColor(Objeto.StrValor);
-                var rr = Color.FromArgb(color.R, color.G, color.B);
+
+                var rr = System.Drawing.Color.FromArgb(color.R, color.G, color.B);
                 var d = rr.ToArgb();
 
                 tabla_real.StrValor = d;
@@ -535,6 +541,67 @@ namespace HGIWebApi.ApiControllers
         }
         #endregion
 
+        #region Servicios web
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/AreasClasificacion/Obtener")]
+        public HttpResponseMessage Obtener(string codigo_clasificacion, string codigo_area)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(codigo_clasificacion))
+                    throw new Exception("El Código de la Clasificación es obligatorio.");
+                if (string.IsNullOrWhiteSpace(codigo_area))
+                    throw new Exception("El Código de la Área es obligatorio.");
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_AgendaEstados ctrl_AgendaEstados = new Ctrl_AgendaEstados(auth);
+                List<TblAgendaEstados> datos = ctrl_AgendaEstados.ConsultarLista(codigo_clasificacion, codigo_area);
+
+                AreaClasificacion area_clasificacion = new AreaClasificacion();
+                List<HGIData.HGIServiciosWeb.AreaClasificacion> resultado = (from item in datos select area_clasificacion.Convertir(item)).ToList();
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/AreasEstado/Obtener")]
+        public HttpResponseMessage ObtenerAreaEstado(string codigo_estado, string codigo_area)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(codigo_estado))
+                    throw new Exception("El Código de la Estado es obligatorio.");
+                if (string.IsNullOrWhiteSpace(codigo_area))
+                    throw new Exception("El Código de la Área es obligatorio.");
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_AgendaEstados ctrl_AgendaEstados = new Ctrl_AgendaEstados(auth);
+                List<TblAgendaEstados> datos = ctrl_AgendaEstados.ConsultarListaAreaEstado(codigo_estado, codigo_area);
+
+                AreaEstados area_estados = new AreaEstados();
+                List<HGIData.HGIServiciosWeb.AreaEstados> resultado = (from item in datos select area_estados.Convertir(item)).ToList();
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+        #endregion
     }
 
 }

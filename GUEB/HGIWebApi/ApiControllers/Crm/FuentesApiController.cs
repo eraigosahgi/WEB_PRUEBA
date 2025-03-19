@@ -19,21 +19,22 @@ using System.Web;
 using System.Web.Http;
 using WebApi.Jwt.Filters;
 using HGICtrlCrm;
+using HGIData.HGIServiciosWeb;
 
 namespace HGIWebApi.ApiControllers
 {
-	[Route("api/Fuentes/{action}")]
+    [Route("api/Fuentes/{action}")]
     public class FuentesApiController : ApiController
     {
 
-		//VERIFICAR QUE EXISTA EL CODIGO DE PERMISO
-		//En caso de no existir crearlo con el nombre del controlador
+        //VERIFICAR QUE EXISTA EL CODIGO DE PERMISO
+        //En caso de no existir crearlo con el nombre del controlador
         private string CodigoOpcion = CodigosPermisos.CrmFuentes;
-
+        private List<string> CodigoOpcionWS = new List<string>() { CodigosPermisosWS.Administrativo_Fuentes };
 
         #region Insertar
         [JwtAuthentication]
-        [HttpPost]        
+        [HttpPost]
         public HttpResponseMessage Insertar(TblFuentes Objeto)
         {
 
@@ -42,11 +43,11 @@ namespace HGIWebApi.ApiControllers
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
                 Ctrl_Fuentes _ctrl = new Ctrl_Fuentes(auth);
-                
+
 
                 //Guardamos registro
                 TblFuentes tabla = _ctrl.Insertar(Objeto);
-               
+
                 //Generamos respuesta de la petición
                 var resultado = new
                 {
@@ -69,7 +70,7 @@ namespace HGIWebApi.ApiControllers
 
         #region Actualizar
         [JwtAuthentication]
-        [HttpPut]        
+        [HttpPut]
         public HttpResponseMessage Actualizar(TblFuentes Objeto)
         {
             try
@@ -102,8 +103,8 @@ namespace HGIWebApi.ApiControllers
 
         #region Eliminar
         [JwtAuthentication]
-        [HttpDelete]        
-		//VERIFICAR EL TIPO DE VARIABLE DEL PARAMETRO
+        [HttpDelete]
+        //VERIFICAR EL TIPO DE VARIABLE DEL PARAMETRO
         public HttpResponseMessage Eliminar(string codigo_ctrl)
         {
             try
@@ -138,7 +139,7 @@ namespace HGIWebApi.ApiControllers
 
         #region Consultar
         [JwtAuthentication]
-        [HttpGet]        
+        [HttpGet]
         public HttpResponseMessage Consultar(bool valida_permiso = true)
         {
             try
@@ -149,15 +150,15 @@ namespace HGIWebApi.ApiControllers
 
                 List<TblFuentes> datos = _ctrl.Consultar();
 
-				object resultado;
+                object resultado;
 
-				resultado = new
-				{
-					auth.App_Opcion_Usuario.Ingresar,
-					auth.App_Opcion_Usuario.Editar,
-					auth.App_Opcion_Usuario.Eliminar,
-					Datos = Convertir(datos)
-				};
+                resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    Datos = Convertir(datos)
+                };
 
 
                 //Respuesta exitosa
@@ -171,8 +172,8 @@ namespace HGIWebApi.ApiControllers
 
 
         }
-       
-		[JwtAuthentication]
+
+        [JwtAuthentication]
         [HttpGet]
         public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = true)
         {
@@ -188,9 +189,9 @@ namespace HGIWebApi.ApiControllers
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
             }
         }
-     
-	 
-		[JwtAuthentication]
+
+
+        [JwtAuthentication]
         [HttpGet]
         public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, bool valida_permiso = true)
         {
@@ -206,8 +207,8 @@ namespace HGIWebApi.ApiControllers
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
             }
         }
-		#endregion
-		
+        #endregion
+
         //Convertir
         #region Convertir
 
@@ -222,8 +223,8 @@ namespace HGIWebApi.ApiControllers
             object resultado = result.Select(res => new
             {
                 res.IdFuente,
-res.Descripcion,
-res.IdSeguridad,                
+                res.Descripcion,
+                res.IdSeguridad,
             });
 
             return resultado;
@@ -240,17 +241,44 @@ res.IdSeguridad,
             object resultado = new
             {
                 res.IdFuente,
-res.Descripcion,
-res.IdSeguridad,               
+                res.Descripcion,
+                res.IdSeguridad,
             };
 
             return resultado;
         }
 
         #endregion
-		
-		
 
+        #region Servicios web
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/Fuentes/Obtener")]
+        public HttpResponseMessage Obtener(string codigo_fuente)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(codigo_fuente))
+                    throw new Exception("El Código de la Fuente es obligatorio.");
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_Fuentes ctrl_Fuentes = new Ctrl_Fuentes(auth);
+                List<TblFuentes> datos = ctrl_Fuentes.ConsultarLista(codigo_fuente);
+
+                Fuente font = new Fuente();
+                List<HGIData.HGIServiciosWeb.Fuente> resultado = (from item in datos select font.Convertir(item)).ToList();
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+        #endregion
     }
-
 }

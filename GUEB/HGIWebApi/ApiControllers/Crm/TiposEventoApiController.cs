@@ -19,6 +19,7 @@ using System.Web;
 using System.Web.Http;
 using WebApi.Jwt.Filters;
 using HGICtrlCrm;
+using HGIData.HGIServiciosWeb;
 
 
 namespace HGIWebApi.ApiControllers
@@ -30,6 +31,8 @@ namespace HGIWebApi.ApiControllers
         //VERIFICAR QUE EXISTA EL CODIGO DE PERMISO
         //En caso de no existir crearlo con el nombre del controlador
         private string CodigoOpcion = CodigosPermisos.CrmTiposCasos;
+        private List<string> CodigoOpcionWS = new List<string>() { CodigosPermisosWS.Administrativo_TipoEvento };
+
 
 
         #region Insertar
@@ -43,6 +46,7 @@ namespace HGIWebApi.ApiControllers
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
                 Ctrl_TiposEvento _ctrl = new Ctrl_TiposEvento(auth);
+
 
 
                 //Guardamos registro
@@ -338,7 +342,58 @@ namespace HGIWebApi.ApiControllers
 
         #endregion
 
+        #region Servicios web
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/TipoEvento/Obtener")]
+        public HttpResponseMessage Obtener(string codigo_tipo_evento, string visibilidad)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(codigo_tipo_evento))
+                    throw new Exception("El Código de Tipo de Evento es obligatorio.");
+                if (string.IsNullOrWhiteSpace(visibilidad))
+                    throw new Exception("El Código de la Visibilidad es obligatorio.");
 
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_TiposEvento ctrl_TiposEvento = new Ctrl_TiposEvento(auth);
+                List<TipoEvento> datos = ctrl_TiposEvento.ConsultarLista(codigo_tipo_evento, visibilidad);
+
+                return Request.CreateResponse(HttpStatusCode.OK, datos);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/TipoEvento/ObtenerActividades")]
+        public HttpResponseMessage ObtenerActividades(string codigo_tipo_evento)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(codigo_tipo_evento))
+                    throw new Exception("El Código del Tipo de Evento es obligatorio.");
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_ActividadTipoEvento ctrl_ActividadTipoEvento = new Ctrl_ActividadTipoEvento(auth);
+                List<ActividadesTipoEvento> datos = ctrl_ActividadTipoEvento.ConsultarLista(codigo_tipo_evento);
+
+                return Request.CreateResponse(HttpStatusCode.OK, datos);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+        #endregion
 
     }
 

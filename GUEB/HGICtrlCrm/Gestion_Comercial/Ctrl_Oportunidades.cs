@@ -577,6 +577,90 @@ namespace HGICtrlCrm
 
         /// <summary>
         /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene la oportunidad detallada por id de seguridad
+        /// </summary>
+        /// <param name="id_seguridad">id_seguridad</param>
+        /// <param name="cargar_agenda">cargar_agenda</param>
+        /// <returns>Oportunidad detallada por id de seguridad</returns>
+        public List<OportunidadesDetallada> ConsultaDetalladaIdSeguridad(Guid id_seguridad, bool cargar_agenda = true)
+        {
+            try
+            {
+                #region Controladores
+                Ctrl_Citas _agenda = new Ctrl_Citas(autenticacion);
+                Ctrl_Competidores _competidor = new Ctrl_Competidores(autenticacion);
+                Ctrl_Usuarios _usuario_oportunidad = new Ctrl_Usuarios(autenticacion);
+                Ctrl_Estados _estado = new Ctrl_Estados(autenticacion);
+                Ctrl_Cargos _cargo_tercero = new Ctrl_Cargos(autenticacion);
+                Ctrl_Vendedores _vendedor = new Ctrl_Vendedores(autenticacion);
+                Ctrl_Fuentes _fuente = new Ctrl_Fuentes(autenticacion);
+                Ctrl_Resultados _resultado = new Ctrl_Resultados(autenticacion);
+                Ctrl_Causas _causa = new Ctrl_Causas(autenticacion);
+                Ctrl_Parametro1Terceros _parametro1 = new Ctrl_Parametro1Terceros(autenticacion);
+                Ctrl_Parametro2Terceros _parametro2 = new Ctrl_Parametro2Terceros(autenticacion);
+                Ctrl_Terceros _tercero = new Ctrl_Terceros(autenticacion);
+                #endregion
+
+                List<OportunidadesDetallada> datos = (from item in context.TblOportunidades
+                                                      where (item.IdSeguridad.Equals(id_seguridad))
+                                                      && item.Empresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                                                      select item).AsEnumerable().Select(item => new OportunidadesDetallada
+{
+                                                          CodigoOportunidad = item.IdOportunidad,
+                                                          Fecha = (item.Fecha.HasValue) ? item.Fecha.Value : new DateTime(1900, 1, 1),
+                                                          FechaCierreEst = (item.CierreEst.HasValue) ? item.CierreEst.Value : new DateTime(1900, 1, 1),
+                                                          FechaCierre = (item.FechaCierre.HasValue) ? item.FechaCierre.Value : new DateTime(1900, 1, 1),
+                                                          Nombre = item.Nombre,
+                                                          Email = item.Email,
+                                                          Direccion = item.Direccion,
+                                                          Telefono = item.Telefono,
+                                                          Contacto = item.Contacto,
+                                                          Contacto2 = item.Contacto2,
+                                                          TelefonolContacto2 = item.TelContacto2,
+                                                          Satisfaccion = item.Satisfaccion,
+                                                          Interes = item.Interes,
+                                                          Presupuesto = item.Presupuesto,
+                                                          Empresa = (item.Empresa.HasValue) ? item.Empresa.Value : 0,
+                                                          ProveedorActualOportunidad = _competidor.ObtenerCompetidor((item.PrActual != null) ? item.PrActual : "0"),
+                                                          CompetidorActualOportunidad = _competidor.ObtenerCompetidor((item.PrCompetidor != null) ? item.PrCompetidor : "0"),
+                                                          UsuarioOportunidad = _usuario_oportunidad.ObtenerUsuarioPorCodigo(item.Usuario),
+                                                          Estado = _estado.ObtenerEstado(item.Estado != null ? item.Estado : string.Empty),
+                                                          CargoTercero = _cargo_tercero.ObtenerTerceroCargo((item.Cargo != null) ? item.Cargo : "0"),
+                                                          VendedorOportunidad = _vendedor.ObtenerVendedor((item.Vendedor != null) ? item.Vendedor : "0"),
+                                                          Fuente = _fuente.ObtenerFuente((item.Fuente != null) ? item.Fuente : "0"),
+                                                          ResultadoOportunidad = _resultado.ObtenerResultado((item.Resultado != null) ? item.Resultado : "0"),
+                                                          Causa = _causa.ObtenerCausa((item.Causa != null) ? item.Causa : "0"),
+                                                          Parametro1Oportunidad = _parametro1.ObtenerParametro1((item.Parametro1 != null) ? item.Parametro1 : "0"),
+                                                          Parametro2Oportunidad = _parametro2.ObtenerParametro2((item.Parametro2 != null) ? item.Parametro2 : "0"),
+                                                          Observaciones = item.Observaciones,
+                                                          Tercero = _tercero.ObtenerTercero((item.StrTercero != null) ? item.StrTercero : "0"),
+                                                          IdSeguridad = (item.IdSeguridad != null) ? item.IdSeguridad : Guid.Empty,
+                                                      }).ToList();
+
+                if (cargar_agenda)
+                {
+                    foreach (OportunidadesDetallada item in datos)
+                    {
+                        if (item.Agenda == null)
+                        {
+                            item.Agenda = new List<AgendaDetallada>();
+                        }
+
+                        item.Agenda.AddRange(_agenda.ObtenerDetallada("*", "*", "*", "*", "*", item.CodigoOportunidad));
+                    }
+                }
+
+                return datos;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
         /// Obtiene la lista de Oportunidades por Código
         /// </summary>
         /// <param name="codigo_oportunidad"></param>
@@ -661,7 +745,7 @@ namespace HGICtrlCrm
         }
 
         /// <summary>
-        /// ******* MÉTODO SERVICIOS WEB *******.
+        /// ******* MÉTODO SERVICIOS WEB *******
         /// Obtiene los terceros que contengan el filtro de búsqueda en los campos de código, email o telefono.
         /// </summary>
         /// <param name="filtro_busqueda">filtro_busqueda</param>
@@ -686,6 +770,59 @@ namespace HGICtrlCrm
                 throw new ApplicationException(excepcion.Message, excepcion.InnerException);
             }
         }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// obtiene la Oportunidades para listas desplegables por codigo, nombre, email, telefono, estado, usuario,
+        /// vendedor, fuente, resultado, parametro1 del tercero, codigo de la empresa
+        /// </summary>
+        /// <param name="codigo_oportunidad">codigo_oportunidad</param>
+        /// <param name="nombre_oportunidad">nombre_oportunidad</param>
+        /// <param name="email_oportunidad">email_oportunidad</param>
+        /// <param name="telefono_oportunidad">telefono_oportunidad</param>
+        /// <param name="codigo_estado">codigo_estado</param>
+        /// <param name="usuario">usuario</param>
+        /// <param name="codigo_vendedor"></param>
+        /// <param name="codigo_fuente">codigo_fuente</param>
+        /// <param name="codigo_resultado">codigo_fuente</param>
+        /// <param name="parametro1">parametro1</param>
+        /// <param name="parametro2">parametro2</param>
+        /// <param name="actividad_comercial">actividad_comercial</param>
+        /// <returns>La lista Oportunidades</returns>
+        public List<OportunidadesLista> ConsultarListaOportunidades(string codigo_oportunidad, string nombre_oportunidad, string email_oportunidad,
+            string telefono_oportunidad, string codigo_estado, string usuario, string codigo_vendedor, string codigo_fuente,
+            string codigo_resultado, string parametro1, string parametro2, string actividad_comercial)
+        {
+            try
+            {
+
+                List<OportunidadesLista> datos = (from item in context.TblOportunidades
+                                                  where (item.IdOportunidad.Equals(codigo_oportunidad) || codigo_oportunidad.Equals("*"))
+                                                  && (item.Nombre.Contains(nombre_oportunidad) || nombre_oportunidad.Equals("*"))
+                                                  && (item.Email.Contains(email_oportunidad) || email_oportunidad.Equals("*"))
+                                                  && (item.Telefono.Contains(telefono_oportunidad) || telefono_oportunidad.Equals("*"))
+                                                  && (item.Estado.Equals(codigo_estado) || codigo_estado.Equals("*"))
+                                                  && (item.Usuario.Contains(usuario) || usuario.Equals("*"))
+                                                  && (item.Vendedor.Equals(codigo_vendedor) || codigo_vendedor.Equals("*"))
+                                                  && (item.Fuente.Equals(codigo_fuente) || codigo_fuente.Equals("*"))
+                                                  && (item.Resultado.Equals(codigo_resultado) || codigo_resultado.Equals("*"))
+                                                  && (item.Parametro1.Equals(parametro1) || parametro1.Equals("*"))
+                                                  && (item.Parametro2.Equals(parametro2) || parametro2.Equals("*"))
+                                                  && (item.Empresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa)
+                                                  select new OportunidadesLista
+                                                  {
+                                                      CodigoOportunidad = item.IdOportunidad,
+                                                      Nombre = (string.IsNullOrEmpty(item.Nombre)) ? (item.Nombre) : item.IdOportunidad,
+                                                      IdSeguridad = (item.IdSeguridad != null) ? item.IdSeguridad : Guid.Empty
+                                                  }).ToList();
+                return datos;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
         #endregion
     }
 }

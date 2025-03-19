@@ -146,7 +146,7 @@ namespace HGICtrlGeneral.Terceros
             {
                 if (tipo != "*")
                 {
-                    int tipo_causa = Convert.ToInt32(tipo);                    
+                    int tipo_causa = Convert.ToInt32(tipo);
                     resultado = DataSourceLoader.Load(
                                 (context.TblCausas)
                                             .Where(x => x.IntTipo == tipo_causa || x.IntTipo == 0),
@@ -222,11 +222,11 @@ namespace HGICtrlGeneral.Terceros
 
         /// <summary>
         /// ******* MÉTODO SERVICIOS WEB *******
-        /// obtiene las causas por codigo y/o tipo
+        /// Obtiene las Causas por Código y/o tipo
         /// </summary>
         /// <param name="codigo_causa">codigo_causa</param>
-        /// <param name="tipo_causa"></param>
-        /// <returns>Objeto de tipo TblCausas</returns>
+        /// <param name="tipo_causa">tipo_causa</param>
+        /// <returns>Causas por Código y/o tipo</returns>
         public List<TblCausas> ConsultarCausa(string codigo_causa, string tipo_causa)
         {
             try
@@ -234,9 +234,9 @@ namespace HGICtrlGeneral.Terceros
                 List<string> tipos = new List<string> { tipo_causa.ToString() };
 
                 var causas = (from causa in context.TblCausas
-                             where (causa.StrIdCausa.Equals(codigo_causa) || codigo_causa.Equals("*"))
-                             && (tipos.Contains(causa.IntTipo.ToString()) || tipo_causa.Equals("*"))
-                             select causa).ToList();
+                              where (causa.StrIdCausa.Equals(codigo_causa) || codigo_causa.Equals("*"))
+                              && (tipos.Contains(causa.IntTipo.ToString()) || tipo_causa.Equals("*"))
+                              select causa).ToList();
                 return causas;
             }
             catch (Exception excepcion)

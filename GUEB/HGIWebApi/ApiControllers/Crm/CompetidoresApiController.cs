@@ -13,6 +13,7 @@ using System.Web;
 using System.Web.Http;
 using WebApi.Jwt.Filters;
 using HGICtrlCrm;
+using HGIData.HGIServiciosWeb;
 
 namespace HGIWebApi.ApiControllers
 {
@@ -21,6 +22,8 @@ namespace HGIWebApi.ApiControllers
     {
 
         private string CodigoOpcion = CodigosPermisos.CrmCompetidores;
+        private List<string> CodigoOpcionWS = new List<string>() { CodigosPermisosWS.Administrativo_Competidores };
+
 
 
         #region Insertar
@@ -241,8 +244,36 @@ namespace HGIWebApi.ApiControllers
 
         #endregion
 
+        #region Servicios web
 
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/Competidores/Obtener")]
+        public HttpResponseMessage Obtener(string codigo_competidor)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(codigo_competidor))
+                    throw new Exception("El Código del Competidor es obligatorio.");
 
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_Competidores ctrl_Competidores = new Ctrl_Competidores(auth);
+                List<TblCompetidores> datos = ctrl_Competidores.ConsultarLista(codigo_competidor);
+
+                Competidores antagonists = new Competidores();
+                List<HGIData.HGIServiciosWeb.Competidores> resultado = (from item in datos select antagonists.Convertir(item)).ToList();
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+        #endregion
     }
 
 }

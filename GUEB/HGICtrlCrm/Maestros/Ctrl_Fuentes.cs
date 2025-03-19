@@ -153,6 +153,27 @@ namespace HGICtrlCrm
         }
 
         /// <summary>
+        /// Obtiene datos por código
+        /// </summary>
+        /// <param name="codigo">cÃ³digo</param>
+        /// <returns>datos</returns>
+        public TblFuentes Consultar(string codigo)
+        {
+            if (codigo == null)
+                throw new ApplicationException("No se encontrÃ³ el cÃ³digo.");
+
+            var datos = (from item in context.TblFuentes
+                             //MODIFICAR LA PRIMARY KEY SEGUN LA TABLA
+                         where item.IdFuente == codigo
+                         select item).FirstOrDefault();
+
+            return datos;
+        }
+
+        #endregion
+
+        #region Servicios web
+        /// <summary>
         /// ******* MÉTODO SERVICIOS WEB *******
         /// Obtiene la fuente por Código
         /// </summary>
@@ -179,25 +200,27 @@ namespace HGICtrlCrm
         }
 
         /// <summary>
-        /// Obtiene datos por cÃ³digo
+        ///  ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene la fuente por Código
         /// </summary>
-        /// <param name="codigo">cÃ³digo</param>
-        /// <returns>datos</returns>
-        public TblFuentes Consultar(string codigo)
+        /// <param name="codigo_fuente">codigo_fuente</param>
+        /// <returns>Fuente por Código</returns>
+        public List<TblFuentes> ConsultarLista(string codigo_fuente)
         {
-            if (codigo == null)
-                throw new ApplicationException("No se encontrÃ³ el cÃ³digo.");
+            try
+            {
+                var datos = (from item in context.TblFuentes
+                                  where (item.IdFuente.Equals(codigo_fuente) || codigo_fuente.Equals("*"))
+                                  select item).ToList();
 
-            var datos = (from item in context.TblFuentes
-                             //MODIFICAR LA PRIMARY KEY SEGUN LA TABLA
-                         where item.IdFuente == codigo
-                         select item).FirstOrDefault();
-
-            return datos;
+                return datos;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
         }
-
         #endregion
-
     }
 }
 

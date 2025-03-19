@@ -20,6 +20,7 @@ using System.Web.Http;
 using WebApi.Jwt.Filters;
 using HGICtrlCrm;
 using System.Drawing;
+using HGIData.HGIServiciosWeb;
 
 namespace HGIWebApi.ApiControllers
 {
@@ -30,6 +31,8 @@ namespace HGIWebApi.ApiControllers
         //VERIFICAR QUE EXISTA EL CODIGO DE PERMISO
         //En caso de no existir crearlo con el nombre del controlador
         private string CodigoOpcion = CodigosPermisos.CrmEstados;
+        private List<string> CodigoOpcionWS = new List<string>() { CodigosPermisosWS.Administrativo_Estados };
+
 
 
         #region Insertar
@@ -55,7 +58,7 @@ namespace HGIWebApi.ApiControllers
                 tabla_real.IntIdEstado = Objeto.IntIdEstado;
 
                 var color = validarColor(Objeto.IntColor);
-                var rr = Color.FromArgb(color.R, color.G, color.B);
+                var rr = System.Drawing.Color.FromArgb(color.R, color.G, color.B); 
                 var d = rr.ToArgb();
 
                 tabla_real.IntColor = d;
@@ -106,7 +109,7 @@ namespace HGIWebApi.ApiControllers
                 tabla_real.IntIdEstado = Objeto.IntIdEstado;
 
                 var color = validarColor(Objeto.IntColor);
-                var rr = Color.FromArgb(color.R, color.G, color.B);
+                var rr = System.Drawing.Color.FromArgb(color.R, color.G, color.B);
                 var d = rr.ToArgb();
 
                 tabla_real.IntColor = d;
@@ -447,6 +450,37 @@ namespace HGIWebApi.ApiControllers
             public int G { get; set; }
             public int B { get; set; }
         }
+        #endregion
+
+        #region Servicios 
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/Estados/Obtener")]
+        public HttpResponseMessage Obtener(string codigo_estado)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(codigo_estado))
+                    throw new Exception("El Código del Estado es obligatorio.");
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_Estados ctrl_Estados = new Ctrl_Estados(auth);
+                List<TblEstado> datos = ctrl_Estados.ConsultarLista(codigo_estado);
+
+                Estado status = new Estado();
+                List<HGIData.HGIServiciosWeb.Estado> resultado = (from item in datos select status.Convertir(item)).ToList();
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
         #endregion
     }
 

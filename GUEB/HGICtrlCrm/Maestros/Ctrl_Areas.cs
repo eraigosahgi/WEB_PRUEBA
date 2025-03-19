@@ -252,7 +252,107 @@ namespace HGICtrlCrm
                 throw new ApplicationException(excepcion.Message, excepcion.InnerException);
             }
         }
-        #endregion
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene el Área por Código
+        /// </summary>
+        /// <param name="codigo_area">codigo_area</param>
+        /// <returns>Área por Código</returns>
+        public List<TblAreas> ConsultarLista(string codigo_area)
+        {
+            var datos = (from item in context.TblAreas
+                         where (item.StrIdArea.Equals(codigo_area) || codigo_area.Equals("*"))
+                         select item).ToList();
+
+            return datos;
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene las Áreas por Código
+        /// </summary>
+        /// <param name="codigo">codigo</param>
+        /// <returns>Áreas por Código</returns>
+        public List<Area> Obtener(string codigo)
+        {
+            try
+            {
+                List<Area> area = (from areas in context.TblAreas
+                                   where (areas.StrIdArea.Equals(codigo) || codigo.Equals("*"))
+                                   select new Area
+                                   {
+                                       CodigoArea = areas.StrIdArea,
+                                       Descripcion = areas.StrDescripcion,
+                                       CargarFestivos = (areas.BitCargarFestivos.HasValue) ? areas.BitCargarFestivos.Value : false,
+                                       DiasLaborales = (areas.IntDiasLaborales.HasValue) ? areas.IntDiasLaborales.Value : 0,
+                                       //FotoArea = areas.FotoArea,
+                                       HoraFinal = (areas.DatHoraFinal.HasValue) ? areas.DatHoraFinal.Value : new DateTime(1990, 1, 1, 00, 00, 00),
+                                       HoraInicio = (areas.DatHoraInicio.HasValue) ? areas.DatHoraInicio.Value : new DateTime(1990, 1, 1, 00, 00, 00),
+                                       MostrarFotosAgenda = (areas.BitMostrarFotosAgenda.HasValue) ? areas.BitMostrarFotosAgenda.Value : false,
+                                       RecordarCita = (areas.BitRecordarCitas.HasValue) ? areas.BitRecordarCitas.Value : false,
+                                       RecordarCitaAntes = (areas.IntRecordarCitasAntes.HasValue) ? areas.IntRecordarCitasAntes.Value : 0,
+                                   }).ToList();
+                return area;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene las Áreas detalladas por codigo
+        /// </summary>
+        /// <param name="codigo">codigo</param>
+        /// <returns>Áreas detalladas por codigo</returns>
+        public List<AreaDetallada> ConsultaDetallada(string codigo)
+        {
+            try
+            {
+                Ctrl_AgendaEstados info_data = new Ctrl_AgendaEstados(autenticacion);
+
+                List<AreaDetallada> datos = new List<AreaDetallada>();
+                List<AreaEstados> estados = new List<AreaEstados>();
+                List<AreaClasificacion> clasificaciones = new List<AreaClasificacion>();
+
+                // obtener la area  detallada
+                List<Area> areas = Obtener(codigo);
+                AreaEstados _estados = new AreaEstados();
+                AreaClasificacion _clasificacion = new AreaClasificacion();
+
+                foreach (Area item in areas)
+                {
+                    // obtener el estado del area
+                    List<TblAgendaEstados> estado = info_data.ObtenerPorArea(item.CodigoArea);
+                    if (estado != null && estado.Count() > 0)
+                    {
+                        estados = (from estado_ in estado select _estados.Convertir(estado_)).ToList();
+                    }
+
+                    //obtiene la clasificacion del area
+                    List<TblAgendaEstados> clasificacion = info_data.ConsultarLista(item.CodigoArea, item.CodigoArea);
+                    if (clasificacion != null && clasificacion.Count() > 0)
+                    {
+                        clasificaciones = (from clasificacion_ in clasificacion select _clasificacion.Convertir(clasificacion_)).ToList();
+                    }
+
+                    // crear la area detallada
+                    AreaDetallada area_detallada = new AreaDetallada(item, estados, clasificaciones);
+
+                    datos.Add(area_detallada);
+                }
+
+                return datos;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+        #endregion 
 
     }
 }

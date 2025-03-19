@@ -19,22 +19,24 @@ using System.Web;
 using System.Web.Http;
 using WebApi.Jwt.Filters;
 using HGICtrlCrm;
-
+using HGIData.HGIServiciosWeb;
 
 namespace HGIWebApi.ApiControllers.Crm
 {
-	[Route("api/Versiones/{action}")]
+    [Route("api/Versiones/{action}")]
     public class VersionesApiController : ApiController
     {
 
-		//VERIFICAR QUE EXISTA EL CODIGO DE PERMISO
-		//En caso de no existir crearlo con el nombre del controlador
+        //VERIFICAR QUE EXISTA EL CODIGO DE PERMISO
+        //En caso de no existir crearlo con el nombre del controlador
         private string CodigoOpcion = CodigosPermisos.CrmVersiones;
+        private List<string> CodigoOpcionWS = new List<string>() { CodigosPermisosWS.Administrativo_Versiones };
+
 
 
         #region Insertar
         [JwtAuthentication]
-        [HttpPost]        
+        [HttpPost]
         public HttpResponseMessage Insertar(TblVersiones Objeto)
         {
 
@@ -43,11 +45,11 @@ namespace HGIWebApi.ApiControllers.Crm
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
                 Ctrl_Versiones _ctrl = new Ctrl_Versiones(auth);
-                
+
 
                 //Guardamos registro
                 TblVersiones tabla = _ctrl.Insertar(Objeto);
-               
+
                 //Generamos respuesta de la petición
                 var resultado = new
                 {
@@ -70,7 +72,7 @@ namespace HGIWebApi.ApiControllers.Crm
 
         #region Actualizar
         [JwtAuthentication]
-        [HttpPut]        
+        [HttpPut]
         public HttpResponseMessage Actualizar(TblVersiones Objeto)
         {
             try
@@ -103,8 +105,8 @@ namespace HGIWebApi.ApiControllers.Crm
 
         #region Eliminar
         [JwtAuthentication]
-        [HttpDelete]        
-		//VERIFICAR EL TIPO DE VARIABLE DEL PARAMETRO
+        [HttpDelete]
+        //VERIFICAR EL TIPO DE VARIABLE DEL PARAMETRO
         public HttpResponseMessage Eliminar(string codigo_ctrl)
         {
             try
@@ -139,7 +141,7 @@ namespace HGIWebApi.ApiControllers.Crm
 
         #region Consultar
         [JwtAuthentication]
-        [HttpGet]        
+        [HttpGet]
         public HttpResponseMessage Consultar(bool valida_permiso = true)
         {
             try
@@ -150,15 +152,15 @@ namespace HGIWebApi.ApiControllers.Crm
 
                 List<TblVersiones> datos = _ctrl.Consultar();
 
-				object resultado;
+                object resultado;
 
-				resultado = new
-				{
-					auth.App_Opcion_Usuario.Ingresar,
-					auth.App_Opcion_Usuario.Editar,
-					auth.App_Opcion_Usuario.Eliminar,
-					Datos = Convertir(datos)
-				};
+                resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    Datos = Convertir(datos)
+                };
 
 
                 //Respuesta exitosa
@@ -172,8 +174,8 @@ namespace HGIWebApi.ApiControllers.Crm
 
 
         }
-       
-		[JwtAuthentication]
+
+        [JwtAuthentication]
         [HttpGet]
         public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = true)
         {
@@ -189,9 +191,9 @@ namespace HGIWebApi.ApiControllers.Crm
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
             }
         }
-     
-	 
-		[JwtAuthentication]
+
+
+        [JwtAuthentication]
         [HttpGet]
         public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, bool valida_permiso = true)
         {
@@ -207,8 +209,8 @@ namespace HGIWebApi.ApiControllers.Crm
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
             }
         }
-		#endregion
-		
+        #endregion
+
         //Convertir
         #region Convertir
 
@@ -223,11 +225,11 @@ namespace HGIWebApi.ApiControllers.Crm
             object resultado = result.Select(res => new
             {
                 res.StrIdVersion,
-res.StrDescripcion,
-res.IntEstado,
-res.IntVisibilidad,
-res.DatFecha,
-res.IdSeguridad,                
+                res.StrDescripcion,
+                res.IntEstado,
+                res.IntVisibilidad,
+                res.DatFecha,
+                res.IdSeguridad,
             });
 
             return resultado;
@@ -244,19 +246,47 @@ res.IdSeguridad,
             object resultado = new
             {
                 res.StrIdVersion,
-res.StrDescripcion,
-res.IntEstado,
-res.IntVisibilidad,
-res.DatFecha,
-res.IdSeguridad,               
+                res.StrDescripcion,
+                res.IntEstado,
+                res.IntVisibilidad,
+                res.DatFecha,
+                res.IdSeguridad,
             };
 
             return resultado;
         }
 
         #endregion
-		
-		
+
+        #region Servicios web
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/Versiones/Obtener")]
+        public HttpResponseMessage Obtener(string codigo_version)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(codigo_version))
+                    throw new Exception("El Código de la Versión es obligatorio.");
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_Versiones ctrl_Versiones = new Ctrl_Versiones(auth);
+                List<TblVersiones> datos = ctrl_Versiones.ConsultarLista(codigo_version);
+
+                Versiones version = new Versiones();
+                List<HGIData.HGIServiciosWeb.Versiones> resultado = (from item in datos select version.Convertir(item)).ToList();
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+        #endregion
 
     }
 

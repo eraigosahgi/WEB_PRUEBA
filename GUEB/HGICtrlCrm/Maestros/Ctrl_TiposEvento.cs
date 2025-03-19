@@ -2,6 +2,7 @@ using DevExtreme.AspNet.Data;
 using DevExtreme.AspNet.Data.ResponseModel;
 using DevExtreme.AspNet.Mvc;
 using HGIData.ControllerSql;
+using HGIData.HGIServiciosWeb;
 using HGIData.Modelo;
 using System;
 using System.Collections.Generic;
@@ -196,8 +197,47 @@ objeto_retorno.IdSeguridad = objeto.IdSeguridad;
             return datos;
         }
 
-		#endregion		
-	
-	}
+        #endregion
+
+        #region Servicios web
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene los tipos de Evento por Visibilidad.
+        /// </summary>
+        /// <param name="codigo_tipo_evento">codigo_tipo_evento</param>
+        /// <param name="visibilidad">visibilidad</param>
+        /// <returns>Tipos de Evento por Visibilidad</returns>
+        public List<TipoEvento> ConsultarLista(string codigo_tipo_evento, string visibilidad)
+        {
+
+            try
+            {
+
+                short tipo_visibilidad = -1;
+                short.TryParse(visibilidad, out tipo_visibilidad);
+
+                List<TipoEvento> datos = (from item in context.TblTiposEvento
+                                                  where (item.StrIdTipo.Equals(codigo_tipo_evento) || codigo_tipo_evento.Equals("*"))
+                                                  && (item.IntVisibilidad == tipo_visibilidad || visibilidad.Equals("*"))
+                                                  select new TipoEvento
+                                                  {
+                                                      CodigoTipoEvento = item.StrIdTipo,
+                                                      Descripcion = item.StrDescripcion,
+                                                      Estado = item.IntEstado,
+                                                      Visibilidad = item.IntVisibilidad
+                                                  }).ToList();
+
+                return datos;
+
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        #endregion
+    }
 }
 

@@ -20,6 +20,7 @@ using HGICtrlCrm;
 using HGICtrlGeneral.Terceros;
 using Newtonsoft.Json;
 using HGICtrlGeneral.Configuracion;
+using HGIData.HGIServiciosWeb;
 
 namespace HGIWebApi.ApiControllers
 {
@@ -28,14 +29,15 @@ namespace HGIWebApi.ApiControllers
 	{
 		// Código permiso
 		private string CodigoOpcion = CodigosPermisos.CrmCasos;
+        private List<string> CodigoOpcionWS = new List<string>() { CodigosPermisosWS.Administrativo_ReferenciasCasos };
 
-		#region Consultar
-		/// <summary>
-		/// Obtiene todos los casos
-		/// </summary>
-		/// <param name="valida_permiso">Opción para validar o no permisos.</param>
-		/// <returns>Lista de casos</returns>
-		[JwtAuthentication]
+        #region Consultar
+        /// <summary>
+        /// Obtiene todos los casos
+        /// </summary>
+        /// <param name="valida_permiso">Opción para validar o no permisos.</param>
+        /// <returns>Lista de casos</returns>
+        [JwtAuthentication]
 		[HttpGet]
 		public HttpResponseMessage Consultar(bool valida_permiso = true)
 		{
@@ -879,6 +881,41 @@ namespace HGIWebApi.ApiControllers
 
 			return resultado;
 		}
-		#endregion
-	}
+        #endregion
+
+        #region Servicios 
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/ReferenciasCasos/Obtener")]
+        public HttpResponseMessage Obtener(string codigo_referencia, string codigo_marca, string codigo_linea)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(codigo_referencia))
+                    throw new Exception("El Código de Referencia es obligatorio.");
+                if (string.IsNullOrWhiteSpace(codigo_marca))
+                    throw new Exception("El Código de la Marca es obligatorio.");
+                if (string.IsNullOrWhiteSpace(codigo_linea))
+                    throw new Exception("El Código de la Línea es obligatorio.");
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_Referencias ctrl_Referencias = new Ctrl_Referencias(auth);
+                List<TblReferencias> datos = ctrl_Referencias.ConsultarLista(codigo_referencia, codigo_marca, codigo_linea);
+
+                Referencia references = new Referencia();
+                List<HGIData.HGIServiciosWeb.Referencia> resultado = (from item in datos select references.Convertir(item)).ToList();
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+        #endregion
+    }
 }

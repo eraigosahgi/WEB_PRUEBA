@@ -33,7 +33,6 @@ namespace HGIWebApi.ApiControllers
         private List<string> CodigoOpcionWS = new List<string>() { CodigosPermisosWS.Administrativo_Oportunidades };
 
 
-
         #region Insertar
         [JwtAuthentication]
         [HttpPost]
@@ -654,6 +653,81 @@ namespace HGIWebApi.ApiControllers
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }
 
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/Oportunidades/ObtenerLista")]
+        public HttpResponseMessage ObtenerLista(string codigo_oportunidad, string nombre_oportunidad, string email_oportunidad,
+            string telefono_oportunidad, string codigo_estado, string usuario, string codigo_vendedor, string codigo_fuente,
+            string codigo_resultado, string parametro1, string parametro2, string actividad_comercial)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(codigo_oportunidad))
+                    throw new Exception("El Código de la Oportunidad es obligatorio.");
+                if (string.IsNullOrWhiteSpace(nombre_oportunidad))
+                    throw new Exception("El Nombre de la Oportunidad es obligatorio.");
+                if (string.IsNullOrWhiteSpace(email_oportunidad))
+                    throw new Exception("El Email de la Oportunidad es obligatorio.");
+                if (string.IsNullOrWhiteSpace(telefono_oportunidad))
+                    throw new Exception("El Teléfono de la Oportunidad es obligatorio.");
+                if (string.IsNullOrWhiteSpace(codigo_estado))
+                    throw new Exception("El Código del Estado es obligatorio.");
+                if (string.IsNullOrWhiteSpace(usuario))
+                    throw new Exception("El Usuario es obligatorio.");
+                if (string.IsNullOrWhiteSpace(codigo_vendedor))
+                    throw new Exception("El Código del Vendedor es obligatorio.");
+                if (string.IsNullOrWhiteSpace(codigo_fuente))
+                    throw new Exception("El Código Fuente es obligatorio.");
+                if (string.IsNullOrWhiteSpace(codigo_resultado))
+                    throw new Exception("El Código de la Forma de Pago es obligatorio.");
+                if (string.IsNullOrWhiteSpace(parametro1))
+                    throw new Exception("El Parametro1 es obligatorio.");
+                if (string.IsNullOrWhiteSpace(parametro2))
+                    throw new Exception("El Parametro2 es obligatorio.");
+                if (string.IsNullOrWhiteSpace(actividad_comercial))
+                    throw new Exception("La Actividad Comercial es obligatoria.");
+
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_Oportunidades ctrl_Oportunidades = new Ctrl_Oportunidades(auth);
+                List<OportunidadesLista> datos = ctrl_Oportunidades.ConsultarListaOportunidades(codigo_oportunidad, nombre_oportunidad, email_oportunidad, telefono_oportunidad, codigo_estado, usuario, codigo_vendedor, codigo_fuente, codigo_resultado, parametro1, parametro2, actividad_comercial);
+
+                return Request.CreateResponse(HttpStatusCode.OK, datos);
+
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/Oportunidades/ObtenerDetalladaIdSeguridad")]
+        public HttpResponseMessage ObtenerDetalladaIdSeguridad(Guid id_seguridad, bool cargar_agenda)
+        {
+            try
+            {
+                if (id_seguridad == Guid.Empty || id_seguridad == null)
+                    throw new Exception("El Id de Seguridad de la oportunidad es obligatoria.");
+
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_Oportunidades ctrl_Oportunidades = new Ctrl_Oportunidades(auth);
+                List<OportunidadesDetallada> datos = ctrl_Oportunidades.ConsultaDetalladaIdSeguridad(id_seguridad, cargar_agenda);
+
+                return Request.CreateResponse(HttpStatusCode.OK, datos);
+            }
             catch (Exception excepcion)
             {
                 Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);

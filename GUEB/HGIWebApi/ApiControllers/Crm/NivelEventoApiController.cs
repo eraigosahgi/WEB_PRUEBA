@@ -19,22 +19,24 @@ using System.Web;
 using System.Web.Http;
 using WebApi.Jwt.Filters;
 using HGICtrlCrm;
-
+using HGIData.HGIServiciosWeb;
 
 namespace HGIWebApi.ApiControllers.Crm
 {
-	[Route("api/NivelEvento/{action}")]
+    [Route("api/NivelEvento/{action}")]
     public class NivelEventoApiController : ApiController
     {
 
-		//VERIFICAR QUE EXISTA EL CODIGO DE PERMISO
-		//En caso de no existir crearlo con el nombre del controlador
+        //VERIFICAR QUE EXISTA EL CODIGO DE PERMISO
+        //En caso de no existir crearlo con el nombre del controlador
         private string CodigoOpcion = CodigosPermisos.CrmNiveles;
+        private List<string> CodigoOpcionWS = new List<string>() { CodigosPermisosWS.Administrativo_Niveles };
+
 
 
         #region Insertar
         [JwtAuthentication]
-        [HttpPost]        
+        [HttpPost]
         public HttpResponseMessage Insertar(TblNivelEvento Objeto)
         {
 
@@ -43,11 +45,11 @@ namespace HGIWebApi.ApiControllers.Crm
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
                 Ctrl_NivelEvento _ctrl = new Ctrl_NivelEvento(auth);
-                
+
 
                 //Guardamos registro
                 TblNivelEvento tabla = _ctrl.Insertar(Objeto);
-               
+
                 //Generamos respuesta de la petición
                 var resultado = new
                 {
@@ -70,7 +72,7 @@ namespace HGIWebApi.ApiControllers.Crm
 
         #region Actualizar
         [JwtAuthentication]
-        [HttpPut]        
+        [HttpPut]
         public HttpResponseMessage Actualizar(TblNivelEvento Objeto)
         {
             try
@@ -103,8 +105,8 @@ namespace HGIWebApi.ApiControllers.Crm
 
         #region Eliminar
         [JwtAuthentication]
-        [HttpDelete]        
-		//VERIFICAR EL TIPO DE VARIABLE DEL PARAMETRO
+        [HttpDelete]
+        //VERIFICAR EL TIPO DE VARIABLE DEL PARAMETRO
         public HttpResponseMessage Eliminar(int codigo_ctrl)
         {
             try
@@ -139,7 +141,7 @@ namespace HGIWebApi.ApiControllers.Crm
 
         #region Consultar
         [JwtAuthentication]
-        [HttpGet]        
+        [HttpGet]
         public HttpResponseMessage Consultar(bool valida_permiso = true)
         {
             try
@@ -150,15 +152,15 @@ namespace HGIWebApi.ApiControllers.Crm
 
                 List<TblNivelEvento> datos = _ctrl.Consultar();
 
-				object resultado;
+                object resultado;
 
-				resultado = new
-				{
-					auth.App_Opcion_Usuario.Ingresar,
-					auth.App_Opcion_Usuario.Editar,
-					auth.App_Opcion_Usuario.Eliminar,
-					Datos = Convertir(datos)
-				};
+                resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    Datos = Convertir(datos)
+                };
 
 
                 //Respuesta exitosa
@@ -172,8 +174,8 @@ namespace HGIWebApi.ApiControllers.Crm
 
 
         }
-       
-		[JwtAuthentication]
+
+        [JwtAuthentication]
         [HttpGet]
         public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = true)
         {
@@ -189,9 +191,9 @@ namespace HGIWebApi.ApiControllers.Crm
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
             }
         }
-     
-	 
-		[JwtAuthentication]
+
+
+        [JwtAuthentication]
         [HttpGet]
         public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, bool valida_permiso = true)
         {
@@ -288,10 +290,10 @@ namespace HGIWebApi.ApiControllers.Crm
             object resultado = result.Select(res => new
             {
                 res.IntIdNivel,
-res.StrDescripcion,
-res.IntEstado,
-res.IntVisibilidad,
-res.IdSeguridad,                
+                res.StrDescripcion,
+                res.IntEstado,
+                res.IntVisibilidad,
+                res.IdSeguridad,
             });
 
             return resultado;
@@ -304,22 +306,50 @@ res.IdSeguridad,
         /// <returns>Objeto de retorno de API</returns>
         private static object Convertir(TblNivelEvento res)
         {
-
             object resultado = new
             {
                 res.IntIdNivel,
-res.StrDescripcion,
-res.IntEstado,
-res.IntVisibilidad,
-res.IdSeguridad,               
+                res.StrDescripcion,
+                res.IntEstado,
+                res.IntVisibilidad,
+                res.IdSeguridad,
             };
 
             return resultado;
         }
-
         #endregion
-		
-		
+
+        #region Servicios web
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/Niveles/Obtener")]
+        public HttpResponseMessage Obtener(string codigo_nivel_evento)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(codigo_nivel_evento))
+                    throw new Exception("El Código del Nivel del Evento es obligatorio.");
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_NivelEvento ctrl_NivelEvento = new Ctrl_NivelEvento(auth);
+                List<TblNivelEvento> datos = ctrl_NivelEvento.ConsultarLista(codigo_nivel_evento);
+
+                NivelEvento font = new NivelEvento();
+                List<HGIData.HGIServiciosWeb.NivelEvento> resultado = (from item in datos select font.Convertir(item)).ToList();
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+        #endregion 
 
     }
 

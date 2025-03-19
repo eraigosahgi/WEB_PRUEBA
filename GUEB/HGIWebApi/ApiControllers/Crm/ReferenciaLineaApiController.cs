@@ -19,6 +19,7 @@ using System.Web;
 using System.Web.Http;
 using WebApi.Jwt.Filters;
 using HGICtrlCrm;
+using HGIData.HGIServiciosWeb.Objetos.CRM;
 
 namespace HGIWebApi.ApiControllers
 {
@@ -29,6 +30,7 @@ namespace HGIWebApi.ApiControllers
         //VERIFICAR QUE EXISTA EL CODIGO DE PERMISO
         //En caso de no existir crearlo con el nombre del controlador
         private string CodigoOpcion = CodigosPermisos.CrmReferenciaLinea;
+        private List<string> CodigoOpcionWS = new List<string>() { CodigosPermisosWS.Administrativo_LineasRef };
 
 
         #region Insertar
@@ -249,7 +251,36 @@ namespace HGIWebApi.ApiControllers
 
         #endregion
 
+        #region Servicios web
 
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/LineasReferencias/Obtener")]
+        public HttpResponseMessage Obtener(string codigo_linea_referencia)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(codigo_linea_referencia))
+                    throw new Exception("El Código de la linea de referencia es obligatorio.");
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_ReferenciaLinea ctrl_ReferenciaLinea = new Ctrl_ReferenciaLinea(auth);
+                List<TblReferenciaLinea> datos = ctrl_ReferenciaLinea.ConsultarLista(codigo_linea_referencia);
+
+                LineasReferencia lineas_referencia = new LineasReferencia();
+                List<HGIData.HGIServiciosWeb.Objetos.CRM.LineasReferencia> resultado = (from item in datos select lineas_referencia.Convertir(item)).ToList();
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+        #endregion
 
     }
 

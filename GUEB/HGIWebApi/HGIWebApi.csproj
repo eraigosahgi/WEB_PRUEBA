@@ -422,6 +422,8 @@
     <Compile Include="ApiControllers\Crm\GestionDocumentosApiController.cs" />
     <Compile Include="ApiControllers\Crm\Gestion_Comercial\GestionTercerosApiController.cs" />
     <Compile Include="ApiControllers\Crm\Gestion_Comercial\OportunidadesApiController.cs" />
+    <Compile Include="ApiControllers\Crm\Gestion_Comercial\OportunidadesEdadesApiController.cs" />
+    <Compile Include="ApiControllers\Crm\Gestion_Comercial\OportunidadesPresupuestoApiController.cs" />
     <Compile Include="ApiControllers\Crm\Gestion_Documental\ClasesDocApiController.cs" />
     <Compile Include="ApiControllers\Crm\Gestion_Documental\TiposDocApiController.cs" />
     <Compile Include="ApiControllers\Crm\NivelEventoApiController.cs" />
@@ -794,7 +796,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54065</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:65515/</IISUrl>
+          <IISUrl>http://localhost:61078/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

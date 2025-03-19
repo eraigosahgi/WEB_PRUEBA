@@ -20,6 +20,7 @@ using System.Web.Http;
 using WebApi.Jwt.Filters;
 using System.IO;
 using HGICtrlCrm;
+using HGIData.HGIServiciosWeb;
 
 namespace HGIWebApi.ApiControllers
 {
@@ -30,6 +31,8 @@ namespace HGIWebApi.ApiControllers
         //VERIFICAR QUE EXISTA EL CODIGO DE PERMISO
         //En caso de no existir crearlo con el nombre del controlador
         private string CodigoOpcion = CodigosPermisos.CrmAreas;
+        private List<string> CodigoOpcionWS = new List<string>() { CodigosPermisosWS.Administrativo_Areas };
+
 
 
         #region Insertar
@@ -43,6 +46,7 @@ namespace HGIWebApi.ApiControllers
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
                 Ctrl_Areas _ctrl = new Ctrl_Areas(auth);
+
 
 
                 //Guardamos registro
@@ -210,7 +214,7 @@ namespace HGIWebApi.ApiControllers
                 }
 
                 tabla = _ctrl.Eliminar(tabla);
-                
+
                 var resultado = new
                 {
                     auth.App_Opcion_Usuario.Ingresar,
@@ -442,8 +446,60 @@ namespace HGIWebApi.ApiControllers
 
         #endregion
 
+        #region Servicios web
 
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/Areas/Obtener")]
+        public HttpResponseMessage Obtener(string codigo_area, bool foto_area)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(codigo_area))
+                    throw new Exception("El Código de la Área es obligatorio.");
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_Areas ctrl_Areas = new Ctrl_Areas(auth);
+                List<TblAreas> datos = ctrl_Areas.ConsultarLista(codigo_area);
+
+                Area area_objeto = new Area();
+                List<HGIData.HGIServiciosWeb.Area> resultado = (from item in datos select area_objeto.Convertir(item)).ToList();
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/Areas/ObtenerDetallada")]
+        public HttpResponseMessage ObtenerDetallada(string codigo_area, bool foto_area)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(codigo_area))
+                    throw new Exception("El Código de la Área es obligatorio.");
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_Areas ctrl_Areas = new Ctrl_Areas(auth);
+                List<AreaDetallada> datos = ctrl_Areas.ConsultaDetallada(codigo_area);
+
+                return Request.CreateResponse(HttpStatusCode.OK, datos);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+        #endregion
 
     }
-
 }

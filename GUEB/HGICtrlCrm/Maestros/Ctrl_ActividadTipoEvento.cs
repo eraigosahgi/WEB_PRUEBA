@@ -2,6 +2,7 @@ using DevExtreme.AspNet.Data;
 using DevExtreme.AspNet.Data.ResponseModel;
 using DevExtreme.AspNet.Mvc;
 using HGIData.ControllerSql;
+using HGIData.HGIServiciosWeb;
 using HGIData.Modelo;
 using System;
 using System.Collections.Generic;
@@ -199,8 +200,41 @@ namespace HGICtrlCrm
             return datos;
         }
 
-		#endregion		
-	
-	}
+        #endregion
+
+        #region Servicios web
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene Actividades por Tipo de Evento
+        /// </summary>
+        /// <param name="tipo_evento">tipo_evento</param>
+
+        /// <returns>Actividades por tipo Evento</returns>
+        public List<ActividadesTipoEvento> ConsultarLista(string tipo_evento)
+        {
+            try
+            {
+                List<ActividadesTipoEvento> datos = (from actividad in context.TblActividadTipoEvento
+                                                           join evento in context.TblTiposEvento on actividad.StrTipoEvento equals evento.StrIdTipo
+                                                           join act in context.TblActividades on actividad.StrActividad equals act.StrIdActividad
+                                                           where (actividad.StrTipoEvento == tipo_evento || tipo_evento.Equals("*"))
+                                                           orderby actividad.IntOrden ascending
+                                                           select new ActividadesTipoEvento
+                                                           {
+                                                               TipoEvento = actividad.StrTipoEvento,
+                                                               DescripcionEvento = evento.StrDescripcion,
+                                                               Actividad = actividad.StrActividad,
+                                                               DescripcionActividad = act.StrDescripcion,
+                                                               Orden = actividad.IntOrden
+                                                           }).ToList();
+                return datos;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+        #endregion
+    }
 }
 

@@ -37,35 +37,35 @@ namespace HGIData.HGIServiciosWeb
                 if (objeto_bd == null)
                     throw new ArgumentException(string.Format(RecursoMensajes.ArgumentNullError, "objeto_bd", "TblOportunidades"));
 
-                //retorno.CodigoOportunidad = objeto_bd.IdOportunidad;
+                retorno.CodigoOportunidad = objeto_bd.IdOportunidad;
                 retorno.Cargo = objeto_bd.Cargo;
                 retorno.CodigoCausa = objeto_bd.Causa;
-                //retorno.FechaCierreEst = (objeto_bd.CierreEst.HasValue) ? objeto_bd.CierreEst.Value : new DateTime(1900, 1, 1);
-                //retorno.Contacto = objeto_bd.Contacto;
-                //retorno.Contacto2 = objeto_bd.Contacto2;
-                //retorno.Direccion = objeto_bd.Direccion;
-                //retorno.Email = objeto_bd.Email;
+                retorno.FechaCierreEst = (objeto_bd.CierreEst.HasValue) ? objeto_bd.CierreEst.Value : new DateTime(1900, 1, 1);
+                retorno.Contacto = objeto_bd.Contacto;
+                retorno.Contacto2 = objeto_bd.Contacto2;
+                retorno.Direccion = objeto_bd.Direccion;
+                retorno.Email = objeto_bd.Email;
                 retorno.CodigoEstado = (!string.IsNullOrWhiteSpace(objeto_bd.Estado)) ? objeto_bd.Estado : string.Empty;
-                //retorno.Fecha = (objeto_bd.Fecha.HasValue) ? objeto_bd.Fecha.Value : new DateTime(1900, 1, 1);
-                //retorno.FechaCierre = (objeto_bd.FechaCierre.HasValue) ? objeto_bd.FechaCierre.Value : new DateTime(1900, 1, 1);
+                retorno.Fecha = (objeto_bd.Fecha.HasValue) ? objeto_bd.Fecha.Value : new DateTime(1900, 1, 1);
+                retorno.FechaCierre = (objeto_bd.FechaCierre.HasValue) ? objeto_bd.FechaCierre.Value : new DateTime(1900, 1, 1);
                 retorno.CodigoFuente = objeto_bd.Fuente;
-                //retorno.Interes = objeto_bd.Interes;
-                //retorno.Nombre = objeto_bd.Nombre;
+                retorno.Interes = objeto_bd.Interes;
+                retorno.Nombre = objeto_bd.Nombre;
                 retorno.Parametro1 = objeto_bd.Parametro1;
                 retorno.Parametro2 = objeto_bd.Parametro2;
                 retorno.ProveedorActual = objeto_bd.PrActual;
                 retorno.ProveedorCompetidor = objeto_bd.PrCompetidor;
-                //retorno.Presupuesto = (objeto_bd.Presupuesto.HasValue) ? objeto_bd.Presupuesto.Value : 0;
+                retorno.Presupuesto = (objeto_bd.Presupuesto.HasValue) ? objeto_bd.Presupuesto.Value : 0;
                 retorno.Resultado = objeto_bd.Resultado;
-                //retorno.Satisfaccion = (objeto_bd.Satisfaccion.HasValue) ? objeto_bd.Satisfaccion.Value : 0;
-                //retorno.TelefonolContacto2 = objeto_bd.TelContacto2;
-                //retorno.Telefono = objeto_bd.Telefono;
+                retorno.Satisfaccion = (objeto_bd.Satisfaccion.HasValue) ? objeto_bd.Satisfaccion.Value : 0;
+                retorno.TelefonolContacto2 = objeto_bd.TelContacto2;
+                retorno.Telefono = objeto_bd.Telefono;
                 retorno.CodigoVendedor = objeto_bd.Vendedor;
                 retorno.Usuario = objeto_bd.Usuario;
-                //retorno.Empresa = (objeto_bd.Empresa.HasValue) ? objeto_bd.Empresa.Value : 0;
-                //retorno.Observaciones = objeto_bd.Observaciones;
+                retorno.Empresa = (objeto_bd.Empresa.HasValue) ? objeto_bd.Empresa.Value : 0;
+                retorno.Observaciones = objeto_bd.Observaciones;
                 retorno.CodigoTercero = objeto_bd.StrTercero;
-                //retorno.IdSeguridad = (objeto_bd.IdSeguridad != null) ? objeto_bd.IdSeguridad : Guid.Empty;
+                retorno.IdSeguridad = (objeto_bd.IdSeguridad != null) ? objeto_bd.IdSeguridad : Guid.Empty;
 
                 return retorno;
 

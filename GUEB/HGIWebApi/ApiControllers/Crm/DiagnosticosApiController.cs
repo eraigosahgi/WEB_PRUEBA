@@ -19,22 +19,24 @@ using System.Web;
 using System.Web.Http;
 using WebApi.Jwt.Filters;
 using HGICtrlCrm;
-
+using HGIData.HGIServiciosWeb;
 
 namespace HGIWebApi.ApiControllers
 {
-	[Route("api/Diagnosticos/{action}")]
+    [Route("api/Diagnosticos/{action}")]
     public class DiagnosticosApiController : ApiController
     {
 
-		//VERIFICAR QUE EXISTA EL CODIGO DE PERMISO
-		//En caso de no existir crearlo con el nombre del controlador
+        //VERIFICAR QUE EXISTA EL CODIGO DE PERMISO
+        //En caso de no existir crearlo con el nombre del controlador
         private string CodigoOpcion = CodigosPermisos.CrmDiagnosticos;
+
+        private List<string> CodigoOpcionWS = new List<string>() { CodigosPermisosWS.Administrativo_DiagnosticosCasos, CodigosPermisosWS.Nomina_Diagnosticos };
 
 
         #region Insertar
         [JwtAuthentication]
-        [HttpPost]        
+        [HttpPost]
         public HttpResponseMessage Insertar(TblDiagnosticos Objeto)
         {
 
@@ -43,11 +45,11 @@ namespace HGIWebApi.ApiControllers
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
                 Ctrl_Diagnosticos _ctrl = new Ctrl_Diagnosticos(auth);
-                
+
 
                 //Guardamos registro
                 TblDiagnosticos tabla = _ctrl.Insertar(Objeto);
-               
+
                 //Generamos respuesta de la petición
                 var resultado = new
                 {
@@ -70,7 +72,7 @@ namespace HGIWebApi.ApiControllers
 
         #region Actualizar
         [JwtAuthentication]
-        [HttpPut]        
+        [HttpPut]
         public HttpResponseMessage Actualizar(TblDiagnosticos Objeto)
         {
             try
@@ -103,8 +105,8 @@ namespace HGIWebApi.ApiControllers
 
         #region Eliminar
         [JwtAuthentication]
-        [HttpDelete]        
-		//VERIFICAR EL TIPO DE VARIABLE DEL PARAMETRO
+        [HttpDelete]
+        //VERIFICAR EL TIPO DE VARIABLE DEL PARAMETRO
         public HttpResponseMessage Eliminar(string codigo_ctrl)
         {
             try
@@ -139,7 +141,7 @@ namespace HGIWebApi.ApiControllers
 
         #region Consultar
         [JwtAuthentication]
-        [HttpGet]        
+        [HttpGet]
         public HttpResponseMessage Consultar(bool valida_permiso = true)
         {
             try
@@ -150,15 +152,15 @@ namespace HGIWebApi.ApiControllers
 
                 List<TblDiagnosticos> datos = _ctrl.Consultar();
 
-				object resultado;
+                object resultado;
 
-				resultado = new
-				{
-					auth.App_Opcion_Usuario.Ingresar,
-					auth.App_Opcion_Usuario.Editar,
-					auth.App_Opcion_Usuario.Eliminar,
-					Datos = Convertir(datos)
-				};
+                resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    Datos = Convertir(datos)
+                };
 
 
                 //Respuesta exitosa
@@ -172,8 +174,8 @@ namespace HGIWebApi.ApiControllers
 
 
         }
-       
-		[JwtAuthentication]
+
+        [JwtAuthentication]
         [HttpGet]
         public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = true)
         {
@@ -189,9 +191,9 @@ namespace HGIWebApi.ApiControllers
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
             }
         }
-     
-	 
-		[JwtAuthentication]
+
+
+        [JwtAuthentication]
         [HttpGet]
         public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, bool valida_permiso = true)
         {
@@ -207,8 +209,8 @@ namespace HGIWebApi.ApiControllers
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
             }
         }
-		#endregion
-		
+        #endregion
+
         //Convertir
         #region Convertir
 
@@ -223,10 +225,10 @@ namespace HGIWebApi.ApiControllers
             object resultado = result.Select(res => new
             {
                 res.StrIdDiagnostico,
-res.StrDescripcion,
-res.IntTipo,
-res.StrObservacion,
-res.IdSeguridad,                
+                res.StrDescripcion,
+                res.IntTipo,
+                res.StrObservacion,
+                res.IdSeguridad,
             });
 
             return resultado;
@@ -243,19 +245,44 @@ res.IdSeguridad,
             object resultado = new
             {
                 res.StrIdDiagnostico,
-res.StrDescripcion,
-res.IntTipo,
-res.StrObservacion,
-res.IdSeguridad,               
+                res.StrDescripcion,
+                res.IntTipo,
+                res.StrObservacion,
+                res.IdSeguridad,
             };
-
             return resultado;
+        }
+        #endregion
+
+        #region Servicios web
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/Diagnostico/Obtener")]
+        public HttpResponseMessage Obtener(string codigo_diagnostico)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                if (string.IsNullOrWhiteSpace(codigo_diagnostico))
+                    throw new Exception("Código diagnostico de búsqueda inválido.");
+
+                Ctrl_Diagnosticos ctrl_Oportunidades = new Ctrl_Diagnosticos(auth);
+                List<TblDiagnosticos> datos = ctrl_Oportunidades.ConsultaDetalladaIdSeguridad(codigo_diagnostico);
+
+                Diagnostico dxg = new Diagnostico();
+                List<HGIData.HGIServiciosWeb.Diagnostico> resultado = (from item in datos select dxg.Convertir(item)).ToList();
+
+                return Request.CreateResponse(HttpStatusCode.OK, datos);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
         }
 
         #endregion
-		
-		
-
     }
-
 }

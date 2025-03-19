@@ -80,7 +80,9 @@
     <Compile Include="..\Documentacion\GlobalAssemblyInfo.cs">
       <Link>Properties\GlobalAssemblyInfo.cs</Link>
     </Compile>
+    <Compile Include="Gestion_Comercial\Ctrl_OportunidadesPresupuesto.cs" />
     <Compile Include="Gestion_Comercial\Ctrl_Oportunidades.cs" />
+    <Compile Include="Gestion_Comercial\Ctrl_OportunidadesEdades.cs" />
     <Compile Include="Gestion_Documental\Ctrl_ClasesDoc.cs" />
     <Compile Include="Gestion_Documental\Ctrl_TiposDoc.cs" />
     <Compile Include="Maestros\Ctrl_Actividades.cs" />

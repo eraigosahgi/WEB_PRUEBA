@@ -16,13 +16,13 @@ using HGIData.HGIServiciosWeb;
 namespace HGICtrlCrm
 {
     public class Ctrl_AgendaEstados : BaseObject<TblAgendaEstados>
-	{
+    {
 
-		#region Constructores 
+        #region Constructores 
 
-		public Ctrl_AgendaEstados(ModeloAutenticacion autenticacion) : base(autenticacion) { }
+        public Ctrl_AgendaEstados(ModeloAutenticacion autenticacion) : base(autenticacion) { }
 
-		#endregion
+        #endregion
 
         #region Insertar
         /// <summary>
@@ -30,25 +30,25 @@ namespace HGICtrlCrm
         /// </summary>
         /// <param name="objeto">datos del objeto</param>
         /// <returns>objeto_retorno</returns>
-		public TblAgendaEstados Insertar(TblAgendaEstados objeto)
-		{
-			TblAgendaEstados objeto_retorno = null;
+        public TblAgendaEstados Insertar(TblAgendaEstados objeto)
+        {
+            TblAgendaEstados objeto_retorno = null;
 
-			try
-			{
-				if (objeto == null)
-					throw new ApplicationException("No se encontraron datos.");
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
 
-				objeto_retorno = this.Add(objeto);
-			}
-			catch (Exception e)
-			{
-				throw new ApplicationException(e.Message, e.InnerException);	
-			}
+                objeto_retorno = this.Add(objeto);
+            }
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
 
-			return objeto_retorno;
-		}
-		#endregion
+            return objeto_retorno;
+        }
+        #endregion
 
         #region Actualizar
         /// <summary>
@@ -56,14 +56,14 @@ namespace HGICtrlCrm
         /// </summary>
         /// <param name="objeto">datos del objeto</param>
         /// <returns>objeto_retorno</returns>
-		public TblAgendaEstados Actualizar(TblAgendaEstados objeto)
-		{
-			TblAgendaEstados objeto_retorno = null;
+        public TblAgendaEstados Actualizar(TblAgendaEstados objeto)
+        {
+            TblAgendaEstados objeto_retorno = null;
 
-			try
-			{
-				if (objeto == null)
-					throw new ApplicationException("No se encontraron datos.");
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
 
                 //Se crea lista de parametros
                 List<SqlParameter> sql_parametros = new List<SqlParameter>()
@@ -88,42 +88,42 @@ namespace HGICtrlCrm
                 var datos = context.Database.ExecuteSqlCommand(sql_script, sql_parametros.ToArray());
 
             }
-			catch (Exception e)
-			{
-				throw new ApplicationException(e.Message, e.InnerException);
-			}
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
 
-			return objeto_retorno;
-		}
-		#endregion
+            return objeto_retorno;
+        }
+        #endregion
 
         #region Eliminar
         /// <summary>
-		/// Elimina un registro en TblAgendaEstados
-		/// </summary>
-		/// <param name="objeto">datos del objeto</param>
-		/// <returns>objeto_retorno</returns>
-		public TblAgendaEstados Eliminar(Guid StrIdSeguridad)
-		{
-			TblAgendaEstados objeto_retorno = null;
+        /// Elimina un registro en TblAgendaEstados
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <returns>objeto_retorno</returns>
+        public TblAgendaEstados Eliminar(Guid StrIdSeguridad)
+        {
+            TblAgendaEstados objeto_retorno = null;
 
-			try
-			{
+            try
+            {
                 objeto_retorno = Consultar(StrIdSeguridad);
 
                 if (objeto_retorno == null)
-					throw new ApplicationException("No se encontraron datos.");
+                    throw new ApplicationException("No se encontraron datos.");
 
-				this.Delete(objeto_retorno);
+                this.Delete(objeto_retorno);
 
-			}
-			catch (Exception e)
-			{
-				throw new ApplicationException(e.Message, e.InnerException);
-			}
+            }
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
 
-			return objeto_retorno;
-		}
+            return objeto_retorno;
+        }
         #endregion
 
         #region Eliminar relacionados
@@ -159,12 +159,12 @@ namespace HGICtrlCrm
         /// </summary>
         /// <returns>datos</returns>
         public List<TblAgendaEstados> Consultar()
-		{
-			var datos = (from item in context.TblAgendaEstados
-						 select item).ToList();
+        {
+            var datos = (from item in context.TblAgendaEstados
+                         select item).ToList();
 
-			return datos;
-		}
+            return datos;
+        }
 
         /// <summary>
         /// Obtiene datos por código
@@ -285,7 +285,7 @@ namespace HGICtrlCrm
                 throw new ApplicationException("No se encontrÃ³ el cÃ³digo.");
 
             var datos = (from item in context.TblAgendaEstados
-						//MODIFICAR LA PRIMARY KEY SEGUN LA TABLA
+                             //MODIFICAR LA PRIMARY KEY SEGUN LA TABLA
                          where item.IdSeguridad == codigo
                          select item).FirstOrDefault();
 
@@ -294,6 +294,7 @@ namespace HGICtrlCrm
 
         #endregion
 
+        #region Servicios web
         /// <summary>
         /// ******* MÉTODO SERVICIOS WEB *******
         /// Obtiene la Area Estados por codigo
@@ -301,7 +302,7 @@ namespace HGICtrlCrm
         /// <param name="codigo">codigo</param>
         /// <param name="codigo_area">codigo_area</param>
         /// <returns>Area Estados por codigo</returns>
-        #region Servicios web
+
         public AreaEstados ObtenerEstadoPorArea(string codigo, string codigo_area)
         {
             try
@@ -366,7 +367,88 @@ namespace HGICtrlCrm
                 throw new ApplicationException(excepcion.Message, excepcion.InnerException);
             }
         }
-        
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene clasificaciones por código y por área
+        /// </summary>
+        /// <param name="codigo_clasificacion">codigo_clasificacion</param>
+        /// <param name="codigo_area">codigo_area</param>
+        /// <returns>clasificaciones por código y por área</returns>
+        public List<TblAgendaEstados> ConsultarLista(string codigo_clasificacion, string codigo_area)
+        {
+            try
+            {
+                short codigo = 0;
+                short.TryParse(codigo_clasificacion, out codigo);
+
+                var datos = (from clasificacion in context.TblAgendaEstados
+                             join areas in context.TblAreas on clasificacion.StrIdArea equals areas.StrIdArea
+                             where (clasificacion.StrIdArea.Equals(codigo_area) || codigo_area.Equals("*"))
+                             && (clasificacion.IntCodigo == codigo || codigo_clasificacion.Equals("*"))
+                             && clasificacion.IntTipo == 1
+                             select clasificacion).ToList();
+
+                return datos;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene el Estado por código y por área
+        /// </summary>
+        /// <param name="codigo_estado">codigo_estado</param>
+        /// <param name="codigo_area">"codigo_area</param>
+        /// <returns>Estado por código y por área</returns>
+        public List<TblAgendaEstados> ConsultarListaAreaEstado(string codigo_estado, string codigo_area)
+        {
+            try
+            {
+                short codigo = 0;
+                short.TryParse(codigo_estado, out codigo);
+
+                var datos = (from estado in context.TblAgendaEstados
+                             join areas in context.TblAreas on estado.StrIdArea equals areas.StrIdArea
+                             where (estado.StrIdArea.Equals(codigo_area) || codigo_area.Equals("*"))
+                             && (estado.IntCodigo == codigo || codigo_estado.Equals("*"))
+                             && estado.IntTipo == 2
+                             select estado).ToList();
+
+                return datos;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene los Estados del Área
+        /// </summary>
+        /// <param name="codigo_area">codigo_area</param>
+        /// <returns>Estados del Área</returns>
+        public List<TblAgendaEstados> ObtenerPorArea(string codigo_area)
+        {
+            try
+            {
+                var datos = (from estado in context.TblAgendaEstados
+                             join areas in context.TblAreas on estado.StrIdArea equals areas.StrIdArea
+                             where (estado.StrIdArea.Equals(codigo_area) || codigo_area.Equals("*"))
+                             && estado.IntTipo == 2
+                             select estado).ToList();
+                return datos;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
         #endregion
     }
 }

@@ -184,12 +184,34 @@ namespace HGICtrlCrm
             try
             {
                 Competidores datos = (from item in context.TblCompetidores
-                                            where (item.IdCompetidor.Equals(codigo) || codigo.Equals("*"))
-                                            select new Competidores
-                                            {
-                                                CodigoCompetidor = item.IdCompetidor,
-                                                Descripcion = item.StrDescripcion
-                                            }).FirstOrDefault();
+                                      where (item.IdCompetidor.Equals(codigo) || codigo.Equals("*"))
+                                      select new Competidores
+                                      {
+                                          CodigoCompetidor = item.IdCompetidor,
+                                          Descripcion = item.StrDescripcion
+                                      }).FirstOrDefault();
+
+                return datos;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene el Competidor por Código
+        /// </summary>
+        /// <param name="codigo_competidor">codigo_competidor</param>
+        /// <returns>Competidor por Código</returns>
+        public List<TblCompetidores> ConsultarLista(string codigo_competidor)
+        {
+            try
+            {
+                var datos = (from item in context.TblCompetidores
+                             where (item.IdCompetidor.Equals(codigo_competidor) || codigo_competidor.Equals("*"))
+                             select item).ToList();
 
                 return datos;
             }

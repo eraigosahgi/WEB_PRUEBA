@@ -12,13 +12,13 @@ using System.Linq;
 namespace HGICtrlCrm
 {
     public class Ctrl_ReferenciaMarca : BaseObject<TblReferenciaMarca>
-	{
+    {
 
-		#region Constructores 
+        #region Constructores 
 
-		public Ctrl_ReferenciaMarca(ModeloAutenticacion autenticacion) : base(autenticacion) { }
+        public Ctrl_ReferenciaMarca(ModeloAutenticacion autenticacion) : base(autenticacion) { }
 
-		#endregion
+        #endregion
 
         #region Insertar
         /// <summary>
@@ -26,25 +26,25 @@ namespace HGICtrlCrm
         /// </summary>
         /// <param name="objeto">datos del objeto</param>
         /// <returns>objeto_retorno</returns>
-		public TblReferenciaMarca Insertar(TblReferenciaMarca objeto)
-		{
-			TblReferenciaMarca objeto_retorno = null;
+        public TblReferenciaMarca Insertar(TblReferenciaMarca objeto)
+        {
+            TblReferenciaMarca objeto_retorno = null;
 
-			try
-			{
-				if (objeto == null)
-					throw new ApplicationException("No se encontraron datos.");
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
 
-				objeto_retorno = this.Add(objeto);
-			}
-			catch (Exception e)
-			{
-				throw new ApplicationException(e.Message, e.InnerException);	
-			}
+                objeto_retorno = this.Add(objeto);
+            }
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
 
-			return objeto_retorno;
-		}
-		#endregion
+            return objeto_retorno;
+        }
+        #endregion
 
         #region Actualizar
         /// <summary>
@@ -52,84 +52,84 @@ namespace HGICtrlCrm
         /// </summary>
         /// <param name="objeto">datos del objeto</param>
         /// <returns>objeto_retorno</returns>
-		public TblReferenciaMarca Actualizar(TblReferenciaMarca objeto)
-		{
-			TblReferenciaMarca objeto_retorno = null;
+        public TblReferenciaMarca Actualizar(TblReferenciaMarca objeto)
+        {
+            TblReferenciaMarca objeto_retorno = null;
 
-			try
-			{
-				if (objeto == null)
-					throw new ApplicationException("No se encontraron datos.");
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
 
-				objeto_retorno = Consultar(objeto.StrIdReferenciaMarca);
-				
-				if (objeto_retorno == null)
-					throw new ApplicationException("Registro No encontrado.");
-				
-				//QUITAR CAMPOS NO DESEADOS
-				objeto_retorno.StrIdReferenciaMarca = objeto.StrIdReferenciaMarca;
-objeto_retorno.StrDescripcion = objeto.StrDescripcion;
-objeto_retorno.IdSeguridad = objeto.IdSeguridad;
-				
-				objeto_retorno = this.Edit(objeto_retorno);
+                objeto_retorno = Consultar(objeto.StrIdReferenciaMarca);
 
-			}
-			catch (Exception e)
-			{
-				throw new ApplicationException(e.Message, e.InnerException);
-			}
+                if (objeto_retorno == null)
+                    throw new ApplicationException("Registro No encontrado.");
 
-			return objeto_retorno;
-		}
-		#endregion
+                //QUITAR CAMPOS NO DESEADOS
+                objeto_retorno.StrIdReferenciaMarca = objeto.StrIdReferenciaMarca;
+                objeto_retorno.StrDescripcion = objeto.StrDescripcion;
+                objeto_retorno.IdSeguridad = objeto.IdSeguridad;
+
+                objeto_retorno = this.Edit(objeto_retorno);
+
+            }
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
+
+            return objeto_retorno;
+        }
+        #endregion
 
         #region Eliminar
         /// <summary>
-		/// Elimina un registro en TblReferenciaMarca
-		/// </summary>
-		/// <param name="objeto">datos del objeto</param>
-		/// <returns>objeto_retorno</returns>
-		public TblReferenciaMarca Eliminar(TblReferenciaMarca objeto)
-		{
-			TblReferenciaMarca objeto_retorno = null;
+        /// Elimina un registro en TblReferenciaMarca
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <returns>objeto_retorno</returns>
+        public TblReferenciaMarca Eliminar(TblReferenciaMarca objeto)
+        {
+            TblReferenciaMarca objeto_retorno = null;
 
-			try
-			{
-				if (objeto == null)
-					throw new ApplicationException("No se encontraron datos.");
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
 
-				this.Delete(objeto);
-				objeto_retorno = objeto;
-			}
-			catch (Exception e)
-			{
-				throw new ApplicationException(e.Message, e.InnerException);
-			}
+                this.Delete(objeto);
+                objeto_retorno = objeto;
+            }
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
 
-			return objeto_retorno;
-		}
-		#endregion
+            return objeto_retorno;
+        }
+        #endregion
 
         #region Consultar
         /// <summary>
         /// Obtiene todos los datos
         /// </summary>
         /// <returns>datos</returns>
-		public List<TblReferenciaMarca> Consultar()
-		{
-			var datos = (from item in context.TblReferenciaMarca
-						 select item).ToList();
+        public List<TblReferenciaMarca> Consultar()
+        {
+            var datos = (from item in context.TblReferenciaMarca
+                         select item).ToList();
 
-			return datos;
-		}
-		
-		
-		/// <summary>
-		/// Consulta Generica por devexpress de filtros y paginacion
-		/// </summary>
-		/// <param name="loadOptions"></param>
-		/// <returns>resultado</returns>
-		public LoadResult Obtener(DataSourceLoadOptions loadOptions)
+            return datos;
+        }
+
+
+        /// <summary>
+        /// Consulta Generica por devexpress de filtros y paginacion
+        /// </summary>
+        /// <param name="loadOptions"></param>
+        /// <returns>resultado</returns>
+        public LoadResult Obtener(DataSourceLoadOptions loadOptions)
         {
             try
             {
@@ -150,8 +150,8 @@ objeto_retorno.IdSeguridad = objeto.IdSeguridad;
                 throw new ApplicationException(e.Message, e.InnerException);
             }
         }
-		
-		/// <summary>
+
+        /// <summary>
         /// Obtiene datos por cÃ³digo
         /// </summary>
         /// <param name="codigo">cÃ³digo</param>
@@ -162,15 +162,32 @@ objeto_retorno.IdSeguridad = objeto.IdSeguridad;
                 throw new ApplicationException("No se encontrÃ³ el cÃ³digo.");
 
             var datos = (from item in context.TblReferenciaMarca
-						//MODIFICAR LA PRIMARY KEY SEGUN LA TABLA
+                             //MODIFICAR LA PRIMARY KEY SEGUN LA TABLA
                          where item.StrIdReferenciaMarca == codigo
                          select item).FirstOrDefault();
 
             return datos;
         }
+        #endregion
 
-		#endregion		
-	
-	}
+        #region Servicios web
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        ///  Obtiene las marcas de referencia por código.
+        /// </summary>
+        /// <param name="codigo_marca_referencia">codigo_marca_referencia</param>
+        /// <returns>las marcas de referencia por código</returns>
+        public List<TblReferenciaMarca> ConsultarLista(string codigo_marca_referencia)
+        {
+            var datos = (from item in context.TblReferenciaMarca
+                         where (item.StrIdReferenciaMarca.Equals(codigo_marca_referencia) || codigo_marca_referencia.Equals("*"))
+                         && (item.StrDescripcion.Equals(codigo_marca_referencia) || codigo_marca_referencia.Equals("*"))
+                         select item).ToList();
+            return datos;
+        }
+
+        #endregion
+
+    }
 }
 

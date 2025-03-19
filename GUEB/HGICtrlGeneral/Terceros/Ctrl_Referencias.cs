@@ -270,9 +270,39 @@ namespace HGICtrlGeneral.Terceros
                 return false;
             }
         }
+        #endregion
+
+        #region Servicios web
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene las referencias por codigo, linea y/o marca
+        /// </summary>
+        /// <param name="codigo_referencia">codigo_referencia</param>
+        /// <param name="codigo_marca">codigo_marca</param>
+        /// <param name="codigo_linea">codigo_linea</param>
+        /// <returns>Referencias por codigo, linea y/o marca</returns>
+        public List<TblReferencias> ConsultarLista(string codigo_referencia, string codigo_marca, string codigo_linea)
+        {
+            try
+            {
+                var datos = (from item in context.TblReferencias
+                             where (item.StrIdReferencia.Equals(codigo_referencia) || codigo_referencia.Equals("*"))
+                             && (item.StrMarca.Equals(codigo_marca) || codigo_marca.Equals("*"))
+                             && (item.StrLinea.Equals(codigo_linea) || codigo_linea.Equals("*"))
+                             select item).ToList();
+
+                return datos;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        #endregion
 
     }
-    #endregion
 }
+
 
 

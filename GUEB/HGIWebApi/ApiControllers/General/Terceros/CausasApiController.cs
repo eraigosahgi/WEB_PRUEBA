@@ -1,6 +1,7 @@
 ﻿using DevExtreme.AspNet.Mvc;
 using HGICtrlGeneral.Terceros;
 using HGICtrlUtilidades;
+using HGIData.HGIServiciosWeb;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
 using HGIWebApi.Objects;
@@ -19,6 +20,8 @@ namespace HGIWebApi.ApiControllers
     public class CausasApiController : ApiController
     {
         private string CodigoOpcion = CodigosPermisos.Causas;
+        private List<string> CodigoOpcionWS = new List<string>() { CodigosPermisosWS.Administrativo_Causas };
+
 
         private void ActualizarPermisoAplicacion()
         {
@@ -277,6 +280,39 @@ namespace HGIWebApi.ApiControllers
 
             return resultado;
         }
+        #endregion
+
+        #region Servicios web
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/Causas/Obtener")]
+        public HttpResponseMessage Obtener(string codigo_causa, string tipo_causa)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(codigo_causa))
+                    throw new Exception("El Código de la Causa es obligatorio.");
+
+                if (string.IsNullOrWhiteSpace(tipo_causa))
+                    throw new Exception("El Tipo de la Causa es obligatorio.");
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_Causas ctrl_Causas = new Ctrl_Causas(auth);
+                List<TblCausas> datos = ctrl_Causas.ConsultarCausa(codigo_causa, tipo_causa);
+
+                Causa causas = new Causa();
+                List<HGIData.HGIServiciosWeb.Causa> resultado = (from item in datos select causas.Convertir(item)).ToList();
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
         #endregion
     }
 }
