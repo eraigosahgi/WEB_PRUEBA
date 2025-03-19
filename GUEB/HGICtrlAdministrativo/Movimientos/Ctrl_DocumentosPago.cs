@@ -239,30 +239,55 @@ namespace HGICtrlAdministrativo.Movimientos
 		}
 
 
-        /// <summary>
-        /// Obtiene la suma de los pagos
-        /// </summary>
-        /// <param name="codigo_transaccion">Transacción</param>
-        /// <param name="documento">Documento</param>
-        /// <returns></returns>
-        public decimal ConsultarTotalDetallePagoDocumentoPos(string codigo_transaccion, int documento)
-        {
+		/// <summary>
+		/// Obtiene la suma de los pagos
+		/// </summary>
+		/// <param name="codigo_transaccion">Transacción</param>
+		/// <param name="documento">Documento</param>
+		/// <returns></returns>
+		public decimal ConsultarTotalDetallePagoDocumentoPos(string codigo_transaccion, int documento)
+		{
 
-            var datos = (from doc in context.TblDocumentosPago
-                         join fp in context.TblFormasdePago on doc.IntForPago equals fp.IntIdFormaPago
-                         where doc.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
-                            && doc.IntTransaccion == codigo_transaccion
-                            && doc.IntDocumento == documento
-                            && fp.IntFpGrupo != 5 // Condición para excluir crédito si es necesario
-                         select doc.IntValor).DefaultIfEmpty(0).Sum();
+			var datos = (from doc in context.TblDocumentosPago
+						 join fp in context.TblFormasdePago on doc.IntForPago equals fp.IntIdFormaPago
+						 where doc.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+							&& doc.IntTransaccion == codigo_transaccion
+							&& doc.IntDocumento == documento
+							&& fp.IntFpGrupo != 5 // Condición para excluir crédito si es necesario
+						 select doc.IntValor).DefaultIfEmpty(0).Sum();
 
-            return datos;
+			return datos;
 
-        }
-        #endregion Consultar
+		}
 
-        #region Actualizar
-        public TblDocumentosPago Actualizar(TblDocumentosPago objeto)
+		/// <summary>
+		/// Obtiene los puntos redimidos de un tercero
+		/// </summary>
+		/// <param name="tercero">tercero a consultar</param>
+		/// <returns>Objeto con datos de los puntos redimidos</returns>
+		public object ConsultarPuntosRedim(string tercero)
+		{
+			var datos = (from pago in context.TblDocumentosPago
+						 join doc in context.TblDocumentos
+						 on new { pago.IntEmpresa, pago.IntTransaccion, pago.IntDocumento }
+						 equals new { doc.IntEmpresa, doc.IntTransaccion, doc.IntDocumento }
+						 where doc.StrTercero == tercero
+							   && pago.IntPuntos != 0
+						 orderby doc.DatFecha descending
+						 select new
+						 {
+							 Transaccion = pago.IntTransaccion,
+							 Documento = pago.IntDocumento,
+							 Fecha = doc.DatFecha,
+							 Puntos = pago.IntPuntos
+						 }).ToList();
+
+			return datos;
+		}
+		#endregion Consultar
+
+		#region Actualizar
+		public TblDocumentosPago Actualizar(TblDocumentosPago objeto)
 		{
 
 			TblDocumentosPago objeto_bd = null;

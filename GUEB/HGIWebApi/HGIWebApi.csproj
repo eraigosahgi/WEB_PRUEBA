@@ -374,6 +374,7 @@
     <Compile Include="ApiControllers\Administrativo\Productos\LineasApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Productos\LotesController.cs" />
     <Compile Include="ApiControllers\Administrativo\Productos\ProductosTerceroApiController.cs" />
+    <Compile Include="ApiControllers\General\Terceros\PuntosTerceroApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Productos\TallasApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Productos\TiposApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\PropiedadHorizontal\General\FacturaSerieApiController.cs" />
@@ -796,7 +797,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54065</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:61078/</IISUrl>
+          <IISUrl>http://localhost:65515/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>
