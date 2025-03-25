@@ -7900,9 +7900,17 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
         // Validar si captura cartera está activa para que cargue marcada de forma predeterminada
         if (datos.encabezado_cartera_predeterminada) {
-            $("#txtDocumento_Cartera").dxCheckBox({ value: datos.encabezado_cartera_predeterminada });
+            if (datos.IntCartera != null && datos.IntCartera != undefined) {
+                $("#txtDocumento_Cartera").dxCheckBox({ value: datos.IntCartera });
+            } else {
+                $("#txtDocumento_Cartera").dxCheckBox({ value: true });
+            }
         } else {
-            $("#txtDocumento_Cartera").dxCheckBox({ value: datos.IntCartera ? datos.IntCartera : false });
+            if (datos.IntCartera != null && datos.IntCartera != undefined) {
+                $("#txtDocumento_Cartera").dxCheckBox({ value: datos.IntCartera });
+            } else {
+                $("#txtDocumento_Cartera").dxCheckBox({ value: false });
+            }
         }
         //mostrar_documento_cartera(!datos.encabezado_captura_cartera);
         $("#txtDocumento_Cartera").dxCheckBox({ disabled: !datos.encabezado_captura_cartera });
