@@ -1147,10 +1147,10 @@ app.controller('ConDocumentosGestionController', function ConDocumentosGestionCo
 			                }
 			            },
 			            onFocusOut: function (data) {
-			                if ($('#txtConDocumento_Detalle_CuentaEQ_cursor_' + (options.row.rowIndex + 1)).val() != "" && $('#txtConDocumento_Detalle_CuentaEQ_cursor_' + (options.row.rowIndex + 1)).val() != undefined) {
-			                    condocumento_idControlidCuenta = (options.row.rowIndex + 1);
-			                    Obtener_F4_PlanContableEquivalente($('#txtConDocumento_Detalle_CuentaEQ_cursor_' + (options.row.rowIndex + 1)).val());
-			                }
+			                //if ($('#txtConDocumento_Detalle_CuentaEQ_cursor_' + (options.row.rowIndex + 1)).val() != "" && $('#txtConDocumento_Detalle_CuentaEQ_cursor_' + (options.row.rowIndex + 1)).val() != undefined) {
+			                //    condocumento_idControlidCuenta = (options.row.rowIndex + 1);
+			                //    Obtener_F4_PlanContableEquivalente($('#txtConDocumento_Detalle_CuentaEQ_cursor_' + (options.row.rowIndex + 1)).val());
+			                //}
 
 			            },
 			            onKeyDown: function (data) {
@@ -2790,7 +2790,7 @@ app.controller('F4PlanContableEquivalenteController', function F4PlanContableEqu
             showColumnLines: true,
             showBorders: true,
             focusedRowEnabled: true,
-            keyExpr: "IdCuenta",
+            keyExpr: "Codigo",
             filterRow: {
                 visible: true,
                 applyFilter: "auto"
@@ -2870,7 +2870,7 @@ app.controller('F4PlanContableEquivalenteController', function F4PlanContableEqu
             columns: [
 			{
 			    caption: "Codigo",
-			    dataField: "IdCuenta"
+			    dataField: "Codigo"
 			}, {
 			    caption: "Descripcion",
 			    dataField: "Descripcion"
@@ -2905,10 +2905,10 @@ app.controller('F4PlanContableEquivalenteController', function F4PlanContableEqu
         var total = Datos_F4_PlanContableEquivalente.length;
         var CuentaExiste = false;
         for (i = 0; i < total; i++) {
-            if (Datos_F4_PlanContableEquivalente[i].IdCuenta == Codigo) {
+            if (Datos_F4_PlanContableEquivalente[i].Codigo == Codigo) {
 
                 if (Datos_F4_PlanContableEquivalente[i].CuentaMovimiento) {
-                    $("#txtConDocumento_Detalle_CuentaEQ_" + condocumento_idControlidCuenta).dxTextBox({ value: Datos_F4_PlanContableEquivalente[i].IdCuenta });
+                    $("#txtConDocumento_Detalle_CuentaEQ_" + condocumento_idControlidCuenta).dxTextBox({ value: Datos_F4_PlanContableEquivalente[i].Codigo });
                     CuentaExiste = true;
                 } else {
                     DevExpress.ui.notify("Cuenta no existe o no es de nivel de detalle", 'error', 3000);
@@ -2940,7 +2940,7 @@ function AbrirModalConDocumentoDetallePlanContableEquivalente(control, tipo) {
             showColumnLines: true,
             showBorders: true,
             focusedRowEnabled: true,
-            keyExpr: "IdCuenta",
+            keyExpr: "Codigo",
             filterRow: {
                 visible: true,
                 applyFilter: "auto"
@@ -2954,7 +2954,7 @@ function AbrirModalConDocumentoDetallePlanContableEquivalente(control, tipo) {
             columns: [
 			{
 			    caption: "Codigo",
-			    dataField: "IdCuenta"
+			    dataField: "Codigo"
 			}, {
 			    caption: "Descripcion",
 			    dataField: "Descripcion"
