@@ -1,1 +1,80 @@
-﻿
+﻿<div class="demo-container" ng-app="app" ng-controller="ParametrizacionPuntosController" id="ParametrizacionPuntosController">
+
+	<form id="frmParametrizacionPunto">
+		<div class="card" id="PanelParametrizacionPuntos">
+			<div class="card-header text-right" style="padding: 10px 20px 10px 20px;">
+				<div id="BtnEditarPrmPuntos"></div>
+				<div id="BtnGuardarPrmPuntos"></div>
+				<hr style="margin: 5px 0px 5px 0px;" />
+			</div>
+
+			<div class="card-body">
+				<div class="row">
+
+					<div class="col-md-12">
+						<label class="font-weight-semibold">Redención Puntos</label>
+						<div class="dropdown-divider" style="margin: 0 0 12px;"></div>
+					</div>
+					<div class="col-md-4">
+						<div class="dx-field">
+							<div class="editor_personalizado" id="TxtPrmPuntos_FormaPago"></div>
+						</div>
+					</div>
+
+					<div class="col-md-4">
+						<div class="dx-field">
+							<div class="editor_personalizado" id="TxtPrmPuntos_Puntos"></div>
+						</div>
+					</div>
+
+					<div class="col-md-4">
+						<div class="dx-field">
+							<div class="editor_personalizado" id="TxtPrmPuntos_ValorPuntos"></div>
+						</div>
+					</div>
+				</div>
+				<div class="row" style="margin-top: 14px !important">
+					<div class="col-md-6">
+						<label class="font-weight-semibold">Puntos por Producto</label>
+						<div class="dropdown-divider" style="margin: 0 0 12px;"></div>
+						<div class="row">
+							<div class="col-md-10">
+								<div class="dx-field">
+									<div class="editor_personalizado" id="TxtPrmPuntos_Linea"></div>
+								</div>
+								<div class="dx-field">
+									<div class="editor_personalizado" id="TxtPrmPuntos_Grupo"></div>
+								</div>
+							</div>
+							<div class="col-md-2" style="justify-content:center; display: flex; align-items: flex-end; margin-bottom: 5px;">
+								<div id="BtnConsultarPrmPuntos"></div>
+							</div>
+						</div>
+						<div class="row">
+							<div class="col-md-12">
+								<div id="card-body">
+									<div id="gridPuntosProducto"></div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="col-md-6">
+						<label class="font-weight-semibold">Puntos por Forma de Pago</label>
+						<div class="dropdown-divider" style="margin: 0 0 12px;"></div>
+						<div class="row">
+							<div class="col-md-12">
+								<div id="card-body">
+									<div id="gridPuntosProducto"></div>
+								</div>
+							</div>
+						</div>
+					</div>
+
+
+				</div>
+			</div>
+		</div>
+
+
+	</form>
+</div>

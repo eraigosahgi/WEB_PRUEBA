@@ -152,6 +152,53 @@ namespace HGICtrlAdministrativo.Movimientos
 				throw new ApplicationException(excepcion.Message, excepcion.InnerException);
 			}
 		}
+
+		public TblDocumentosPago InsertarPagoPuntos(TblDocumentosPago registro_pago)
+		{
+			decimal valorPago;
+			short formaPago = 0;
+			decimal valorTotal = 0;
+			decimal puntos = 0;
+
+			try
+			{
+				TblPuntosXFPago puntoPago = context.TblPuntosXFPago.Where(x => x.IntTipo == 1).FirstOrDefault();
+				Ctrl_Empresas _empresa = new Ctrl_Empresas(autenticacion);
+
+				var parametros = _empresa.Consultar(autenticacion.App_Parametros.UsuarioCodigoEmpresa);
+
+				if (puntoPago != null)
+				{
+					formaPago = puntoPago.IntFormaPago;
+					valorTotal = Convert.ToDecimal(puntoPago.IntValorTotal);
+					puntos = puntoPago.IntPuntos;
+				}
+				else
+				{
+					throw new ApplicationException("No se han configurado los datos para la redención de puntos.");
+				}
+
+				if (puntos <= 0)
+					throw new ApplicationException("Validar la configuración para la redención de puntos.");
+
+				valorPago = (registro_pago.IntPuntos * valorTotal) / puntos;
+
+				registro_pago.IntEmpresa = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
+				registro_pago.StrTransref = "0";
+				registro_pago.IntForPago = formaPago;
+				registro_pago.StrBanco = parametros.TblBancosDef;
+				registro_pago.StrDocref = "0";
+				registro_pago.IntValor = valorPago;
+
+				registro_pago = this.Add(registro_pago);
+
+				return registro_pago;
+			}
+			catch (Exception ex)
+			{
+				throw new ApplicationException(ex.Message, ex.InnerException);
+			}
+		}
 		#endregion Insertar
 
 		#region Consultar

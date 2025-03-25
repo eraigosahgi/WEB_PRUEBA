@@ -625,14 +625,14 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 			return Lista;
 		}
 
-        public decimal GetTerceroProductoCampo(byte PTipo, string PTercero, string PProducto, string PVinculado)
-        {
-            try
-            {
-                string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
-                decimal ValorCampo = 0;
-                string Linea = "";
-                string Grupo = "";
+		public decimal GetTerceroProductoCampo(byte PTipo, string PTercero, string PProducto, string PVinculado)
+		{
+			try
+			{
+				string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
+				decimal ValorCampo = 0;
+				string Linea = "";
+				string Grupo = "";
 
 				TblProductos Producto = context.TblProductos.Where(t => t.StrIdProducto.Equals(PProducto)).FirstOrDefault();
 
@@ -642,44 +642,44 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 					Grupo = Producto.StrGrupo;
 				}
 
-                string strsql = string.Empty;
+				string strsql = string.Empty;
 
-                // Usando Environment.NewLine para saltos de línea
-                switch (PTipo)
-                {
-                    case 1:
-                        strsql += "select intprecio" + Environment.NewLine;
-                        break;
-                    case 2:
-                        strsql += "select intLista" + Environment.NewLine;
-                        break;
-                    case 3:
-                        strsql += "select intDescuento" + Environment.NewLine;
-                        break;
-                }
+				// Usando Environment.NewLine para saltos de línea
+				switch (PTipo)
+				{
+					case 1:
+						strsql += "select intprecio" + Environment.NewLine;
+						break;
+					case 2:
+						strsql += "select intLista" + Environment.NewLine;
+						break;
+					case 3:
+						strsql += "select intDescuento" + Environment.NewLine;
+						break;
+				}
 
-                strsql += "from TblProductosTercero" + Environment.NewLine;
-                strsql += "where StrTercero = '" + PTercero + "'" + Environment.NewLine;
-                strsql += "And (StrVinculado = '" + PVinculado + "'" + Environment.NewLine;
-                strsql += "Or StrVinculado = '*')" + Environment.NewLine;
-                strsql += "And (StrProducto = '" + PProducto + "'" + Environment.NewLine;
-                strsql += "Or StrProducto = '*')" + Environment.NewLine;
-                strsql += "And (StrGrupo = '" + Grupo + "'" + Environment.NewLine;
-                strsql += "Or StrGrupo = '*')" + Environment.NewLine;
-                strsql += "And (StrLinea = '" + Linea + "'" + Environment.NewLine;
-                strsql += "Or StrLinea = '*')" + Environment.NewLine;
-                strsql += "Order By StrProducto Desc" + Environment.NewLine;
-                strsql += ",StrGrupo Desc" + Environment.NewLine;
-                strsql += ",StrLinea Desc" + Environment.NewLine;
+				strsql += "from TblProductosTercero" + Environment.NewLine;
+				strsql += "where StrTercero = '" + PTercero + "'" + Environment.NewLine;
+				strsql += "And (StrVinculado = '" + PVinculado + "'" + Environment.NewLine;
+				strsql += "Or StrVinculado = '*')" + Environment.NewLine;
+				strsql += "And (StrProducto = '" + PProducto + "'" + Environment.NewLine;
+				strsql += "Or StrProducto = '*')" + Environment.NewLine;
+				strsql += "And (StrGrupo = '" + Grupo + "'" + Environment.NewLine;
+				strsql += "Or StrGrupo = '*')" + Environment.NewLine;
+				strsql += "And (StrLinea = '" + Linea + "'" + Environment.NewLine;
+				strsql += "Or StrLinea = '*')" + Environment.NewLine;
+				strsql += "Order By StrProducto Desc" + Environment.NewLine;
+				strsql += ",StrGrupo Desc" + Environment.NewLine;
+				strsql += ",StrLinea Desc" + Environment.NewLine;
 
-                try
-                {
-                    ValorCampo = Convert.ToDecimal(Cl_FuncionesBD.RetornaSql(strsql, conexion_sql, true));
-                }
-                catch (Exception exception)
-                {
-                    ValorCampo = 0;
-                }
+				try
+				{
+					ValorCampo = Convert.ToDecimal(Cl_FuncionesBD.RetornaSql(strsql, conexion_sql, true));
+				}
+				catch (Exception exception)
+				{
+					ValorCampo = 0;
+				}
 
 				return ValorCampo;
 			}
@@ -990,7 +990,7 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 						StrSql = "SELECT  Sum(COALESCE(IntSaldoI, 0)) as Saldo" + Environment.NewLine;
 						break;
 					}
-			}			
+			}
 
 			StrSql += "FROM QryCartera as TblCartera" + Environment.NewLine;
 			StrSql += "Inner Join TblDocumentos On TblCartera.intEmpresa = TblDocumentos.intEmpresa And TblCartera.IntTransaccion = TblDocumentos.IntTransaccion and TblCartera.intDocumento = TblDocumentos.intDocumento" + Environment.NewLine;
@@ -2772,6 +2772,17 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 			int i = 0;
 			try
 			{
+				ObjAutenticacion auth = new ObjAutenticacion();
+				auth.empresa_identificacion = autenticacion.Empresa_Identificacion;
+				auth.bd_servidor = autenticacion.BD_Servidor;
+				auth.bd_nombre = autenticacion.BD_Nombre;
+				auth.bd_usuario = autenticacion.BD_Usuario;
+				auth.bd_clave = autenticacion.BD_Clave;
+				auth.app_codigo = autenticacion.App_Codigo;
+				auth.app_edicion_codigo = autenticacion.App_Edicion_Codigo;
+				auth.app_usuario = autenticacion.App_Usuario;
+				auth.modo_control_serial = 0;
+
 				Cl_Version.EstablecerConfiguracionRegional();
 
 				int EmpresaActual = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
@@ -2799,13 +2810,16 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 				{
 					for (i = 0; i < Dt.Rows.Count; i++)
 					{
-						Strsql = "insert into Tblpuntos(IntEmpresa, IntAno, IntPeriodo, DatFecha, StrTercero, IntPuntosPeriodo)" + Environment.NewLine;
-						Strsql += "select " + EmpresaActual + Environment.NewLine;
+
+						Strsql = "DISABLE TRIGGER ALL ON TblPuntos;" + Environment.NewLine;
+						Strsql += "INSERT INTO Tblpuntos(IntEmpresa, IntAno, IntPeriodo, DatFecha, StrTercero, IntPuntosPeriodo)" + Environment.NewLine;
+						Strsql += "SELECT " + EmpresaActual + Environment.NewLine;
 						Strsql += "," + PIntAno + Environment.NewLine;
 						Strsql += "," + Pintperiodo + Environment.NewLine;
 						Strsql += ", '" + Dt.Rows[i]["datvencimientopuntos"] + "'" + Environment.NewLine;
 						Strsql += ", '" + Dt.Rows[i]["StrTercero"] + "'" + Environment.NewLine;
-						Strsql += ", " + Dt.Rows[i]["IntPuntos"] + Environment.NewLine;
+						Strsql += ", " + Dt.Rows[i]["IntPuntos"] + ";" + Environment.NewLine;
+						Strsql += "ENABLE TRIGGER ALL ON TblPuntos;" + Environment.NewLine;
 
 						cmd.EjecutarSqlRegistros(Strsql, ref Linea, ref CodErr, ref NumReg1);
 
@@ -2820,6 +2834,7 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 						Cl_Funciones.EjecutaInstruccion(Strsql2, 1, conexion_sql);
 					}
 				}
+				GestionVistas.QryPuntos(auth);
 			}
 			catch (Exception ex)
 			{
@@ -2840,7 +2855,6 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 			double PuntosRedim;
 			try
 			{
-
 				int EmpresaActual = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
 				string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
 				Cl_EjecutarSQL cmd = new Cl_EjecutarSQL(1, autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, autenticacion.App_Codigo, autenticacion.App_Usuario);
@@ -2952,7 +2966,7 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 					Strsql += "and StrTercero='" + PStrtercero + "'" + Environment.NewLine;
 				}
 
-				Cl_Funciones.EjecutaInstruccion(Strsql, 1);
+				Cl_Funciones.EjecutaInstruccion(Strsql, 1, conexion_sql);
 
 
 				TblCalendarioAdm calendario = context.TblCalendarioAdm.Where(x => x.IntAno == PIntAno && x.IntPeriodo == Pintperiodo).FirstOrDefault();
@@ -2986,17 +3000,6 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 
 			try
 			{
-				ObjAutenticacion auth = new ObjAutenticacion();
-				auth.empresa_identificacion = autenticacion.Empresa_Identificacion;
-				auth.bd_servidor = autenticacion.BD_Servidor;
-				auth.bd_nombre = autenticacion.BD_Nombre;
-				auth.bd_usuario = autenticacion.BD_Usuario;
-				auth.bd_clave = autenticacion.BD_Clave;
-				auth.app_codigo = autenticacion.App_Codigo;
-				auth.app_edicion_codigo = autenticacion.App_Edicion_Codigo;
-				auth.app_usuario = autenticacion.App_Usuario;
-				auth.modo_control_serial = 0;
-
 				int EmpresaActual = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
 				string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
 
@@ -3012,7 +3015,6 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 				}
 
 				Cl_Funciones.EjecutaInstruccion(Strsql, 1, conexion_sql);
-				GestionVistas.QrySaldosPuntos(auth);
 			}
 			catch (Exception ex)
 			{
@@ -3038,13 +3040,13 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 				Strsql = "delete from TblPuntos" + Environment.NewLine;
 				Strsql += "Where intano = " + PintAno + Environment.NewLine;
 				Strsql += "And intperiodo = " + PintPeriodo + Environment.NewLine;
-				Strsql += "And intEmpresa = " + PIntEmpresa + Environment.NewLine;
+				Strsql += "And intEmpresa = " + empresaActual + Environment.NewLine;
 
 				if (PStrtercero != "*")
 				{
 					Strsql += "and StrTercero='" + PStrtercero + "'" + Environment.NewLine;
 				}
-				Cl_Funciones.EjecutaInstruccion(Strsql, 0);
+				Cl_Funciones.EjecutaInstruccion(Strsql, 1, conexion_sql);
 
 				if (PintPeriodo != 1)
 				{
@@ -3085,7 +3087,7 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 					Strsql += "and StrTercero='" + PStrtercero + "'" + Environment.NewLine;
 				}
 
-				Cl_Funciones.EjecutaInstruccion(Strsql, 0);
+				Cl_Funciones.EjecutaInstruccion(Strsql, 1, conexion_sql);
 
 				// Actualiza el periodo actual
 				if (ActualizaPeridoActual)
@@ -3189,10 +3191,10 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 				switch (PTipo)
 				{
 					case 1:
-						Strsql += "where IntValorTotal <= " + PValorTotal + Environment.NewLine;
+						Strsql += "where IntValorTotal <= " + PValorTotal.ToString().Replace(",", ".") + Environment.NewLine;
 						break;
 					case 2:
-						Strsql += "where IntCantidad <= " + PCantidad + Environment.NewLine;
+						Strsql += "where IntCantidad <= " + PCantidad.ToString().Replace(",", ".") + Environment.NewLine;
 						break;
 				}
 
@@ -3225,23 +3227,26 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 		/// <summary>
 		/// Obtiene los puntos de un tercero según el tipo de consulta especificado.
 		/// </summary>
-		/// <param name="PStrTercero">Código del tercero del cual se desea obtener los puntos.</param>
-		/// <param name="PTipo">Tipo de consulta a realizar:
-		/// <list type="bullet">
-		/// <item><description>1: Obtiene el saldo final de puntos.</description></item>
-		/// <item><description>2: Obtiene la suma de puntos vencidos del año y período actual.</description></item>
-		/// <item><description>3: Genera y obtiene la suma de puntos redimidos del tercero.</description></item>
-		/// </list>
+		/// <param name="Ptercero">Código del tercero del cual se desea obtener los puntos.</param>
+		/// <param name="Ptipo_consulta">Tipo de consulta a realizar:
+		/// <item><description>1: puntosDisponibles.</description></item>
+		/// <item><description>2: puntosVencidos</description></item>
+		/// <item><description>3: puntosRedimidos.</description></item>
+		/// <item><description>4: puntosRedimidos.</description></item>
 		/// </param>
+		/// <param name="proceso_puntos">Indica si se debe ejecutar el proceso de generación de puntos antes de realizar la consulta.</param>
 		/// <returns>El número de puntos obtenidos según el tipo de consulta.</returns>
-		/// <exception cref="ApplicationException">Se lanza si ocurre un error durante la ejecución de la consulta.</exception>
-		public int ObtenerPuntos(string Ptercero, byte Ptipo_consulta)
+		public int ObtenerPuntos(string Ptercero, byte Ptipo_consulta, bool proceso_puntos = true)
 		{
 			string Strsql = string.Empty;
 			string condicion = string.Empty;
+
 			try
 			{
 				string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
+
+				if (proceso_puntos)
+					GeneraPuntos(autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, Ptercero, true);
 
 				switch (Ptipo_consulta)
 				{
@@ -3255,7 +3260,6 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 						Strsql = "SELECT SUM(IntPuntosvencidos) AS Puntosvencidos" + Environment.NewLine;
 						break;
 					case 3:
-						GeneraPuntos(autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, Ptercero, true);
 
 						Strsql = "SELECT SUM(IntPuntosRedimidos) AS PuntosRed" + Environment.NewLine;
 
@@ -3285,6 +3289,7 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 				throw new ApplicationException(ex.Message, ex.InnerException);
 			}
 		}
+
 		#endregion
 	}
 }

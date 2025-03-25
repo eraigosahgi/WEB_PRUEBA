@@ -2527,6 +2527,12 @@ namespace HGICtrlAdministrativo.Movimientos
 					#endregion
 				}
 
+				//Calculo puntos
+				if (transaccion.IntManejaPuntos == 1 || transaccion.IntManejaPuntos == 2)
+				{
+					documento.IntPuntos = CalcularPuntos(transaccion, documento, detalles);
+				}
+
 			}
 			catch (Exception e)
 			{
@@ -3115,6 +3121,119 @@ namespace HGICtrlAdministrativo.Movimientos
 				// Manejo de excepciones
 				throw new ApplicationException(ex.Message, ex.InnerException);
 			}
+		}
+		/// <summary>
+		/// Calcula los puntos asociados a un documento según los productos del detalle.
+		/// </summary>
+		/// <param name="Ptransaccion"> Objeto de tipo <c>TblTransacciones</c> que representa la transacción actual.</param>
+		/// <param name="Pdocumento"> Objeto de tipo <c>TblDocumentos</c> que representa el documento al cual se le calcularan los puntos.</param>
+		/// <param name="detalles">Lista de objetos <c>TblDetalleDocumentos</c> que contienen la información de los productos incluidos en el documento. </param>
+		/// <returns>
+		/// Retorna el total de puntos calculados como un <c>decimal</c>. El valor puede ser positivo (acumulación) o negativo (descuento), dependiendo del tipo de manejo configurado en la transacción.
+		/// </returns>
+		/// <remarks>
+		/// El cálculo de puntos se basa en una parametrización definida por producto y otros valores internos del sistema.
+		/// También se actualiza el campo <c>DatVencimientoPuntos</c> del documento en la base de datos, y se registra la actualización del periodo de puntos correspondiente al tercero.
+		/// </remarks>
+		public decimal CalcularPuntos(TblTransacciones Ptransaccion, TblDocumentos Pdocumento, List<TblDetalleDocumentos> detalles)
+		{
+			double cantidadPuntos = 0;
+			double valorXPuntos = 0;
+			double puntos;
+			double IntBase;
+			double valorTotal;
+			int tipoCalculo;
+			decimal acumuladoPuntos = 0;
+			DateTime fechaVence;
+			string StrSql;
+
+			string conexion_sql = HGICtrlUtilidades.ManejoDatos.Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
+
+			Cl_FuncionesBDErp _ctrl_erp = new Cl_FuncionesBDErp(autenticacion);
+
+			DataTable dtPuntos = new DataTable();
+
+			if (detalles.Count > 0)
+			{
+				for (int j = 0; j < detalles.Count; j++)
+				{
+					//Configuración de puntos por producto
+					dtPuntos = _ctrl_erp.GetPuntosXProducto(detalles[j].StrProducto, Ptransaccion.IntIdTransaccion);
+
+					if (dtPuntos.Rows.Count > 0)
+					{
+						cantidadPuntos = Convert.ToDouble(dtPuntos.Rows[0]["Puntos"]);
+						valorXPuntos = Convert.ToDouble(dtPuntos.Rows[0]["Valor"]);
+					}
+
+					valorTotal = Convert.ToDouble(detalles[j].IntValorTotal - detalles[j].IntValorDescuento + detalles[j].IntValorIva);
+
+					// Obtiene los puntos según la parametrización
+					try
+					{
+						puntos = _ctrl_erp.GetPuntosProductoCampo(1, valorTotal, Convert.ToDouble(detalles[j].IntCantidad), detalles[j].StrProducto);
+						if (puntos == 0)
+						{
+							puntos = _ctrl_erp.GetPuntosProductoCampo(2, valorTotal, Convert.ToDouble(detalles[j].IntCantidad), detalles[j].StrProducto);
+						}
+					}
+					catch (Exception ex)
+					{
+						throw new ApplicationException(ex.Message, ex.InnerException);
+					}
+
+					if (puntos > 0)
+					{
+						// Obtiene el valor base para el cálculo de los puntos
+						IntBase = valorXPuntos;
+						tipoCalculo = (IntBase == 0) ? 2 : 1;
+
+						switch (tipoCalculo)
+						{
+							case 1:
+								puntos = (valorTotal * puntos) / IntBase;
+								break;
+							default:
+								if (cantidadPuntos == 0)
+								{
+									puntos = 0;
+								}
+								else
+								{
+									puntos = (Convert.ToDouble(detalles[j].IntCantidad) * puntos) / cantidadPuntos;
+								}
+								break;
+						}
+
+						puntos = Math.Round(puntos, 0, MidpointRounding.AwayFromZero);
+						acumuladoPuntos += Convert.ToDecimal(puntos);
+					}
+				}
+
+				fechaVence = Convert.ToDateTime(Ptransaccion.DatVencePuntos);
+
+				StrSql = "UPDATE TblDocumentos " + Environment.NewLine;
+				StrSql += "SET DatVencimientoPuntos = '" + fechaVence.ToString("yyyy-MM-dd") + "'" + Environment.NewLine;
+				StrSql += "WHERE IntTransaccion = '" + Ptransaccion.IntIdTransaccion + "' " + Environment.NewLine;
+				StrSql += "And Intempresa = " + autenticacion.App_Parametros.UsuarioCodigoEmpresa + " " + Environment.NewLine;
+				StrSql += "And IntDocumento = " + Pdocumento.IntDocumento;
+
+				HGICtrlUtilidades.Funciones.Cl_Funciones.EjecutaInstruccion(StrSql, 1, conexion_sql);
+
+				_ctrl_erp.ActualizaPuntosPeriodo(autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, Pdocumento.StrTercero);
+
+				if (Ptransaccion.IntManejaPuntos == 1) // Suma puntos
+				{
+					return acumuladoPuntos;
+				}
+				else if (Ptransaccion.IntManejaPuntos == 2) // Resta puntos
+				{
+					return (acumuladoPuntos * -1);
+				}
+			}
+
+			return 0;
+
 		}
 
 		#endregion

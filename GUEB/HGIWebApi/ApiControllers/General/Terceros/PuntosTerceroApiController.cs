@@ -52,11 +52,11 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 
 				decimal puntosDisponibles = ctrl_erp.ObtenerPuntos(tercero, 1);
 
-				decimal puntosVencidos = ctrl_erp.ObtenerPuntos(tercero, 2);
+				decimal puntosVencidos = ctrl_erp.ObtenerPuntos(tercero, 2, false);
 
-				decimal puntosRedimidos = ctrl_erp.ObtenerPuntos(tercero, 3);
+				decimal puntosRedimidos = ctrl_erp.ObtenerPuntos(tercero, 3, false);
 
-				decimal puntosTotales = ctrl_erp.ObtenerPuntos(tercero, 4);
+				decimal puntosTotales = ctrl_erp.ObtenerPuntos(tercero, 4, false);
 
 				var result = new
 				{
@@ -66,6 +66,34 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 					PuntosRedimidos = puntosRedimidos,
 					PuntosTotales = puntosTotales
 				};
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, result);
+			}
+			catch (Exception e)
+			{
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/PuntosTercero/ObtenerPuntosDisponibles")]
+
+		public HttpResponseMessage ObtenerPuntosDisponibles(string tercero, bool valida_permiso = true)
+		{
+			try
+			{
+				//Metodo para actualizar el permiso según la aplicación
+				ActualizarPermisoAplicacion();
+
+				ModeloAutenticacion autenticacion = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+				Cl_FuncionesBDErp ctrl_erp = new Cl_FuncionesBDErp(autenticacion);
+
+				decimal puntosTotales = ctrl_erp.ObtenerPuntos(tercero, 1);
+
+				var result = puntosTotales;
 
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, result);

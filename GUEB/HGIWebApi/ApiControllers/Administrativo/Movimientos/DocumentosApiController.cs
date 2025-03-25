@@ -1350,6 +1350,64 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
 		}
+
+		/// <summary>
+		/// Agrega pagos al documento
+		/// </summary>
+		/// <param name="DocumentoPago"></param>
+		/// <returns></returns>
+		[JwtAuthentication]
+		[HttpPost]
+		[Route("api/DocumentosPago/InsertarPagoPuntos")]
+		public HttpResponseMessage InsertarPagoPuntos(TblDocumentosPago registro_pago, bool valida_permiso = true)
+		{
+			try
+			{
+				// Actualizar permiso de la aplicación
+				ActualizarPermisoAplicacion();
+
+				// Obtener datos de autenticación
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Insertar, User);
+
+				// Instanciar objeto del controlador
+				Ctrl_DocumentosPago _pagos = new Ctrl_DocumentosPago(auth);
+
+				// Instanciar objeto de TblDocumentosPago
+				TblDocumentosPago docPago = new TblDocumentosPago();
+
+				docPago = _pagos.InsertarPagoPuntos(registro_pago);
+
+				//Generamos respuesta de la petición
+				object resultado = new
+				{
+					IntEmpresa = docPago.IntEmpresa,
+					IntTransaccion = docPago.IntTransaccion,
+					IntDocumento = docPago.IntDocumento,
+					IntForPago = docPago.IntForPago.ToString(),
+					StrBanco = docPago.StrBanco.ToString(),
+					StrDocref = docPago.StrDocref,
+					IntValor = docPago.IntValor,
+					IdRegistro = docPago.IdRegistro,
+					IdSeguridad = docPago.IdSeguridad
+				};
+
+				// Respuesta correcta
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (Exception e)
+			{
+				if (e.InnerException != null)
+				{
+					if (e.InnerException.InnerException.Message.Contains("PRIMARY KEY"))
+					{
+						return Request.CreateResponse(HttpStatusCode.InternalServerError, "Ya existe un registro con la misma forma de pago y documento de referencia.");
+					}
+
+				}
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
 		#endregion Insertar
 
 		#region Actualizar
