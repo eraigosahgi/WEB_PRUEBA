@@ -1,51 +1,49 @@
 ﻿<div class="row">
 	<div class="col-md-12">
+
 		<div class="card" ng-app="app" ng-controller="DocumentosCausacionesConsultaController">
+
 			<div id="PnlConsultaDocumentosCausaciones">
-				<div class="card-header">
-					<div class="col-lg-12">
-						<div class="row">
-							<div class="col-md-3">
-								<!--<i class="icon-file-text"></i>-->
-								<label>Transacción:</label>
-								<div id="Causacion_Transaccion"></div>
-							</div>
+                <div class="card-header" style="padding: 0px 10px 0px 10px !important;">
 
-							<div class="col-md-2">
-								<!--<i class="icon-file-text"></i>-->
-								<label>Fecha inicial:</label>
-								<div id="Causacion_Consulta_FechaInicial"></div>
-							</div>
+                    <div class="col-lg-12">
 
-							<div class="col-md-2">
-								<!--<i class=" icon-calendar"></i>-->
-								<label>Fecha final:</label>
-								<div id="Causacion_Consulta_FechaFinal"></div>
-							</div>
+                        <div class="row" style="margin-top: 15px">
 
-							<div class="col-md-2">
-								<!--<i class="icon-files-empty"></i>-->
-								<label>Número del documento:</label>
-								<div id="Causacion_NumeroDocumento"></div>
-							</div>
+                            <div class="col-md-3">
+                                <div class="editor_personalizado" id="Causacion_Consulta_Transaccion"></div>
+                            </div>
 
-							<div class="col-md-3">
-								<label>Tercero:</label>
-								<div data-hgi-combo="Filtro_Causacion_Tercero"></div>
-							</div>
-						</div>
-					</div>
-				</div>
+                            <div class="col-md-2">
+                                <div class="editor_personalizado" id="Causacion_Consulta_FechaInicial"></div>
+                            </div>
+
+                            <div class="col-md-2">
+                                <div class="editor_personalizado" id="Causacion_Consulta_FechaFinal"></div>
+                            </div>
+
+                            <div class="col-md-2">
+                                <div class="editor_personalizado" id="Causacion_NumeroDocumento"></div>
+                            </div>
+
+                            <div class="col-md-3">
+                                <div class="editor_personalizado" id="Filtro_Causacion_Tercero"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
 
 				<div class="col-lg-12 text-right">
-					<div data-dx-button="ButtonOptionsConsultar" style="margin-right: 20px"></div>					
+					<div data-dx-button="ButtonOptionsConsultar" style="margin-right: 10px"></div>
+                    <div data-dx-button="ButtonOptionsLimpiarFiltro" style="margin-right: 10px"></div>		
+                    <br />			
 				</div>
 
-				<hr />
+                <hr style="margin-bottom: 0px !important; margin-top: 10px !important" />
 
-				<div class="card-body">
-					<div id="ListagridDocumentosCausaciones"></div>
-				</div>
+                <div class="card-body" style="padding-top: 10px !important">
+                    <div id="ListagridDocumentosCausaciones"></div>
+                </div>
 			</div>
 
 			<div id="PnlGestionDocumentosCausaciones" style="display:none">

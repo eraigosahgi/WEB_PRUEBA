@@ -96,14 +96,14 @@
         padding: 0;
     }
 
-        #gridDocumentos .dx-datagrid-rowsview table tr td.remover_padding div.dx-texteditor,
-        #gridDocumentos .dx-datagrid-rowsview table tr td.remover_padding div.dx-texteditor-container input {
-            border: none;
-            border-radius: 0;
-            background-color: transparent;
-            border-style: none !important;
-            text-align: right !important;
-        }
+    #gridDocumentos .dx-datagrid-rowsview table tr td.remover_padding div.dx-texteditor,
+    #gridDocumentos .dx-datagrid-rowsview table tr td.remover_padding div.dx-texteditor-container input {
+        border: none;
+        border-radius: 0;
+        background-color: transparent;
+        border-style: none !important;
+        text-align: right !important;
+    }
 
     #gridDocumentos .dx-datagrid-rowsview .dx-row-focused.dx-data-row > td:not(.dx-focused),
     #gridDocumentos .dx-datagrid-rowsview .dx-row-focused.dx-data-row > td:not(.dx-focused) .dx-texteditor-input {
@@ -197,7 +197,7 @@
             <div class="row">
                 <div class="col-md-4">
                     <div class="dx-field">
-                        <div id="Documento_Transaccion"></div>
+                        <div class="editor_personalizado" id="Documento_Transaccion"></div>
                     </div>
                 </div>
 
@@ -212,12 +212,8 @@
 
                 <div class="col-md-4">
                     <div class="dx-field" style="position: relative">
-                        <!--<div class="dx-field-label">Documento</div>
-                        <div class="dx-field-value">-->
-                        <input id="txtDocumento" type="number" class="form-control" style="font-weight: bold;font-size: 14Px;" />
+                        <input id="txtDocumento" type="number" class="form-control editor_personalizado" style="font-weight: bold;font-size: 14px;" />
                         <label style="position: absolute; top: -9px; left: 6px; background-color: white; padding-left: 2px; padding-right: 2px">Documento</label>
-                        <!--</div>-->
-
                     </div>
                 </div>
             </div>

@@ -394,7 +394,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
         [JwtAuthentication]
         [HttpGet]
         [Route("api/Clases/ObtenerLista")]
-        public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false)
+        public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false, bool causacion = false)
         {
             try
             {
@@ -405,7 +405,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 
                 Ctrl_ProductosClase _productoClase = new Ctrl_ProductosClase(auth);
 
-                var resultado = _productoClase.Obtener(loadOptions);
+                var resultado = _productoClase.Obtener(loadOptions, causacion);
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }
@@ -418,7 +418,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
         [JwtAuthentication]
         [HttpGet]
         [Route("api/Clases/ObtenerLista")]
-        public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions)
+        public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions, bool causacion = false)
         {
             try
             {
@@ -429,7 +429,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 
                 Ctrl_ProductosClase _productoClase = new Ctrl_ProductosClase(auth);
 
-                var resultado = _productoClase.Obtener(loadOptions);
+                var resultado = _productoClase.Obtener(loadOptions, causacion);
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }

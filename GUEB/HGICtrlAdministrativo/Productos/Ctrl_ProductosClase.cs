@@ -216,7 +216,7 @@ namespace HGICtrlAdministrativo.Productos
         /// Obtener lista Clases
         /// </summary>
         /// <returns></returns>
-        public LoadResult Obtener(DataSourceLoadOptions loadOptions)
+        public LoadResult Obtener(DataSourceLoadOptions loadOptions, bool causacion = false)
         {
             try
             {
@@ -224,7 +224,14 @@ namespace HGICtrlAdministrativo.Productos
                 context.Configuration.LazyLoadingEnabled = false;
                 try
                 {
-                    resultado = DataSourceLoader.Load(context.TblClases, loadOptions);
+                    if (causacion)
+                    {
+                        resultado = DataSourceLoader.Load(context.TblClases.Where(x => x.IntTipo == 1 || x.IntTipo == 0), loadOptions);
+                    }
+                    else
+                    {
+                        resultado = DataSourceLoader.Load(context.TblClases, loadOptions);
+                    }
 
                     return resultado;
                 }

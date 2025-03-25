@@ -20,6 +20,8 @@ var guardando_detalle_causacion_en_proceso = false;
 
 //Variables del formulario
 var UltimoDocumentoConsultado = "";
+var txt_hgi_Causacion_Transaccion = "";
+var txt_hgi_Causacion_Tercero = "";
 var txt_hgi_Causacion_idSeguridad = "";
 var txt_hgi_Causacion_fecha = new Date().toDateString();
 var txt_hgi_Causacion_DocRef = "0";
@@ -33,7 +35,11 @@ var txt_hgi_Causacion_fecha_vence = new Date().toDateString();
 //var txt_hgi_Documento_fecha4 = new Date().toDateString();
 var txt_hgi_documento_observaciones = "";
 var txt_hgi_documento_totales_manuales = 0;
-var txt_hgi_Causacion_Clase = "0";
+var txt_hgi_Causacion_Clase = "";
+var txt_hgi_Causacion_Sucursal = "";
+var txt_hgi_Causacion_Ccosto = "";
+var txt_hgi_Causacion_SubCcosto = "";
+
 var configuracion_transaccion_documento_causacion = {
     configuracion_transaccion_documento_causacion: 0,
     fecha_inicial_periodo: txt_hgi_Causacion_fecha,
@@ -130,6 +136,7 @@ var detalle_causacion_en_blanco = {
     }]
 }
 
+var txtDocumentoCausacion_Lista_Terceros = "";
 var txtDocumentoCausacion_Lista_Transacciones = "";
 var txtDocumentoCausacion_Numero_Documento = "";
 var fecha_inicio = new Date().toDateString();
@@ -139,6 +146,7 @@ var now = new Date().toDateString();
 //Controlador de consulta de DocumentosCausaciones
 app.controller('DocumentosCausacionesConsultaController', function DocumentosCausacionesConsultaController($scope, $rootScope, $location, SrvComboTabla, SrvDocumentosCausaciones, SrvTransacciones) {
 
+    txtDocumentoCausacion_Lista_Terceros = "";
     txtDocumentoCausacion_Lista_Transacciones = "";
     txtDocumentoCausacion_Numero_Documento = "";
     fecha_inicio = new Date().toDateString();
@@ -146,24 +154,22 @@ app.controller('DocumentosCausacionesConsultaController', function DocumentosCau
     now = new Date().toDateString();
 
     //Tercero
-    SrvComboTabla.ObtenerFiltro({
-        Titulo: "Tercero",
-        Nombre: 'Filtro_Causacion_Tercero',
-        //urlapi: '/api/Terceros/Consultar?valida_permiso=false',
-        urlapi2: '/api/Terceros/Consultar?valida_permiso=false',
-        urlapi3: '/api/Terceros/ConsultarPorCodigo?codigo_identificacion=',
-        ValidarVacio: true,
-        index: 4,
-        LargoCodigo: 4,
-        LargoTexto: 8,
-        Campo_Seguridad: "IdSeguridad",
-        EsFiltro: true
-    }).then(function (Datos) {
-        $scope.Filtro_Causacion_Tercero = Datos;
+    CargarListaLookup("/api/Terceros/Obtener?valida_permiso=false", "Filtro_Causacion_Tercero", "Tercero", "StrIdTercero", "StrNombre", 4);
+    $("#Filtro_Causacion_Tercero").dxLookup({
+        label: "Tercero",
+        tabIndex: 4,
+        dropDownOptions: {
+            hideOnOutsideClick: true,
+            showTitle: true,
+        },
+        onValueChanged: function (e) {
+            txtDocumentoCausacion_Lista_Terceros = e.value;
+        },
     });
 
     // Fecha inicial
     $("#Causacion_Consulta_FechaInicial").dxDateBox({
+        label: "Fecha Inicial",
         value: now,
         width: '100%',
         displayFormat: "yyyy-MM-dd",
@@ -175,6 +181,7 @@ app.controller('DocumentosCausacionesConsultaController', function DocumentosCau
 
     // Fecha final
     $("#Causacion_Consulta_FechaFinal").dxDateBox({
+        label: "Fecha Final",
         value: now,
         width: '100%',
         displayFormat: "yyyy-MM-dd",
@@ -197,7 +204,8 @@ app.controller('DocumentosCausacionesConsultaController', function DocumentosCau
         };
 
         // Transacción
-        $("#Causacion_Transaccion").dxDropDownBox({
+        $("#Causacion_Consulta_Transaccion").dxDropDownBox({
+            label: "Transacción",
             dropDownOptions: { width: 500 },
             valueExpr: "Codigo",
             placeholder: "Seleccionar transacción",
@@ -240,7 +248,7 @@ app.controller('DocumentosCausacionesConsultaController', function DocumentosCau
                 e.component.on("valueChanged", function (args) {
                     var value = args.value;
                     dataGrid.selectRows(value, false);
-                    $("#Causacion_Transaccion").dxDropDownBox({
+                    $("#Causacion_Consulta_Transaccion").dxDropDownBox({
                         buttons: [{
                             name: "btnaceptar",
                             location: "before",
@@ -249,8 +257,8 @@ app.controller('DocumentosCausacionesConsultaController', function DocumentosCau
                                 type: "default",
                                 visible: true,
                                 onClick: function () {
-                                    $("#Causacion_Transaccion").dxDropDownBox("instance").close();
-                                    $("#Causacion_Transaccion").dxDropDownBox({
+                                    $("#Causacion_Consulta_Transaccion").dxDropDownBox("instance").close();
+                                    $("#Causacion_Consulta_Transaccion").dxDropDownBox({
                                         buttons: [{
                                             options: {
                                                 visible: false,
@@ -274,6 +282,7 @@ app.controller('DocumentosCausacionesConsultaController', function DocumentosCau
 
     // Número de documento
     $("#Causacion_NumeroDocumento").dxNumberBox({
+        label: "Número Documento",
         onValueChanged: function (data) {
             txtDocumentoCausacion_Numero_Documento = data.value;
         }
@@ -285,18 +294,38 @@ app.controller('DocumentosCausacionesConsultaController', function DocumentosCau
         type: 'default',
         tabIndex: 5,
         onClick: function (e) {
-            $rootScope.ObtenerDocumentosCausaciones(txtDocumentoCausacion_Lista_Transacciones, fecha_inicio, fecha_fin, txtDocumentoCausacion_Numero_Documento, txt_hgi_Filtro_Causacion_Tercero);
+            $rootScope.ObtenerDocumentosCausaciones(txtDocumentoCausacion_Lista_Transacciones, fecha_inicio, fecha_fin, txtDocumentoCausacion_Numero_Documento, txtDocumentoCausacion_Lista_Terceros);
 
             var filtros = {
                 transacciones: (txtDocumentoCausacion_Lista_Transacciones == undefined || txtDocumentoCausacion_Lista_Transacciones == "") ? "" : txtDocumentoCausacion_Lista_Transacciones,
                 fecha_inicio: new Date(fecha_inicio).toDateString(),
                 fecha_fin: new Date(fecha_fin).toDateString(),
                 documento: (txtDocumentoCausacion_Numero_Documento == undefined || txtDocumentoCausacion_Numero_Documento == "") ? "" : txtDocumentoCausacion_Numero_Documento,
-                tercero: (txt_hgi_Filtro_Causacion_Tercero == undefined || txt_hgi_Filtro_Causacion_Tercero == "") ? "" : txt_hgi_Filtro_Causacion_Tercero
+                tercero: (txtDocumentoCausacion_Lista_Terceros == undefined || txtDocumentoCausacion_Lista_Terceros == "") ? "" : txtDocumentoCausacion_Lista_Terceros
             };
 
             var filtrojson = JSON.stringify(filtros);
             sessionStorage.setItem("Filtro_DocumentosCausaciones", filtrojson);
+        }
+    };
+
+    $scope.ButtonOptionsLimpiarFiltro = {
+        icon: "clearformat",
+        tabIndex: 6,
+        onClick: function (e) {
+            sessionStorage.removeItem("Filtro_DocumentosCausaciones");
+            $("#Causacion_Consulta_Transaccion").dxDropDownBox({ value: "" });
+            $("#Filtro_Causacion_Tercero").dxLookup({ value: "" });
+            txtDocumentoCausacion_Lista_Transacciones = "";
+            $("#Causacion_NumeroDocumento").dxNumberBox({ value: "" });
+            $("#Causacion_Consulta_FechaFinal").dxDateBox({ value: new Date().toDateString() });
+            $("#Causacion_Consulta_FechaInicial").dxDateBox({ value: new Date().toDateString() });
+
+        },
+        onInitialized: function (e) {
+            setTimeout(function () {
+                $('div[data-dx-button="ButtonOptionsLimpiarFiltro"]').prop('title', 'Limpiar Filtros');
+            }, 1000);
         }
     };
 
@@ -352,7 +381,7 @@ app.controller('DocumentosCausacionesConsultaController', function DocumentosCau
                         options: {
                             icon: "refresh", elementAttr: { title: "Actualizar" },
                             onClick: function () {
-                                $rootScope.ObtenerDocumentosCausaciones(txtDocumentoCausacion_Lista_Transacciones, fecha_inicio, fecha_fin, txtDocumentoCausacion_Numero_Documento, txt_hgi_Filtro_Causacion_Tercero);
+                                $rootScope.ObtenerDocumentosCausaciones(txtDocumentoCausacion_Lista_Transacciones, fecha_inicio, fecha_fin, txtDocumentoCausacion_Numero_Documento, txtDocumentoCausacion_Lista_Terceros);
                             }
                         }
                     },
@@ -374,10 +403,10 @@ app.controller('DocumentosCausacionesConsultaController', function DocumentosCau
 					            DocumentosCausacionesIrAGestion();
 
 					            // Enfocar campo Transacciones
-					            //var indexTransaccion = $("#txt_lista_Causacion_Transaccion").dxLookup("instance").option().tabIndex;
-					            //indexTransaccion = indexTransaccion - 1;
-					            //envia_foco_al_siguiente_campo(indexTransaccion);
-					            $("#txt_filtro_Causacion_Transaccion").focus();
+					            var indexTransaccion = $("#Causacion_Transaccion").dxLookup("instance").option().tabIndex;
+					            indexTransaccion = indexTransaccion - 1;
+					            envia_foco_al_siguiente_campo(indexTransaccion);
+
 					        }
 					    }
 					})
@@ -677,7 +706,7 @@ app.controller('DocumentosCausacionesConsultaController', function DocumentosCau
         setTimeout(function () {
 
             txtDocumentoCausacion_Lista_Transacciones = datos.transacciones;
-            $("#Causacion_Transaccion").dxDropDownBox({ value: datos.transacciones });
+            $("#Causacion_Consulta_Transaccion").dxDropDownBox({ value: datos.transacciones });
             $("#Causacion_Consulta_FechaInicial").dxDateBox({ value: new Date(datos.fecha_inicio).toDateString() });
             $("#Causacion_Consulta_FechaFinal").dxDateBox({ value: new Date(datos.fecha_fin).toDateString() });
             $("#Causacion_NumeroDocumento").dxNumberBox({ value: datos.documento });
@@ -704,7 +733,7 @@ app.controller('DocumentosCausacionesConsultaController', function DocumentosCau
                 //Se coloca esta validación ya que no siempre llega esta propiedad
             }
             DocumentosCausacionesIrAConsulta();
-            $rootScope.ObtenerDocumentosCausaciones(txtDocumentoCausacion_Lista_Transacciones, fecha_inicio, fecha_fin, txtDocumentoCausacion_Numero_Documento, txt_hgi_Filtro_Causacion_Tercero);
+            $rootScope.ObtenerDocumentosCausaciones(txtDocumentoCausacion_Lista_Transacciones, fecha_inicio, fecha_fin, txtDocumentoCausacion_Numero_Documento, txtDocumentoCausacion_Lista_Terceros);
         });
     }
 
@@ -746,29 +775,31 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
     });
 
     //Carga inicial General******************************************************************************************
-    // Transacción
-    SrvComboTabla.ObtenerFiltro({
-        Titulo: "Transacción",
-        Nombre: 'Causacion_Transaccion',
-        urlapi2: '/api/Transacciones/ConsultarCausaciones',
-        ValidarVacio: true,
-        index: 0,
-        LargoCodigo: 3,
-        LargoTexto: 9,
-        Nombre_Function: "TeclaEnterDocumentoCausacionTransacciones();",
-        Grupo_Validacion: "ValidarGestionCausacion"
-    }).then(function (Datos) {
-        $scope.Causacion_Transaccion = Datos;
-        setTimeout(function () {
+    CargarListaLookup("/api/Transacciones/ObtenerLista?tipo=3", "Causacion_Transaccion", "Transacciones", "IntIdTransaccion", "StrDescripcion", 999);
+    $("#Causacion_Transaccion").dxLookup({
+        label: "Transacciones",
+        tabIndex: 999,
+        dropDownOptions: {
+            hideOnOutsideClick: true,
+            showTitle: true,
+        },
+        onValueChanged: function (e) {
 
-            var id_doc_causacion_edit = sessionStorage.getItem("DocCausacionEdit");
-            if (id_doc_causacion_edit == undefined || id_doc_causacion_edit == '') {
-                DocumentosCausacionesIrAConsulta();
-                $("#txt_filtro_Causacion_Transaccion").focus();
-            } else {
-                //Se puede configurar el foco de algún control para la edición
-            }
-        }, 1000);
+            txt_hgi_Causacion_Transaccion = e.value;
+
+            $("#Causacion_Transaccion").dxLookup({
+                validationMessagePosition: 'right'
+            }).dxValidator({
+                validationGroup: ValidarGestionCausacion,
+                validationRules: [{
+                    type: "required",
+                    message: "Debe seleccionar la transacción"
+                }]
+            });
+
+            TeclaEnterDocumentoCausacionTransacciones();
+
+        },
     });
 
     $("#txtDocumentoCausacion").off("keydown");
@@ -788,40 +819,6 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
             //Consultamos el documento
             ConsultarCausacionPorDocumento(txt_hgi_Causacion);
         }
-
-        //
-        //if (data.key == "F9") {
-        //	if (txt_hgi_Causacion_Transaccion != "" && configuracion_transaccion_documento_causacion.encabezado_maneja_pedido) {
-        //		abrirModal('modal_Documento_Pedidos');
-        //		Actualiza_Maestro_Causacion_Transaccion_Pedido(Datos_hgi_Causacion_Transaccion);
-        //		Set_Causacion_Transaccion_Pedido(configuracion_transaccion_documento_causacion.encabezado_pedido_transaccion);
-        //		imagen_de_carga = false;
-        //		SrvTransacciones.ConsultarDocumentoConsecutivo(configuracion_transaccion_documento_causacion.encabezado_pedido_transaccion).then(function (ultimo_consecutivo) {
-        //			$("#Documento_Inicial_Pedido").dxNumberBox({
-        //				value: ultimo_consecutivo
-        //			});
-        //		});
-
-        //		$('#txt_filtro_Causacion_Transaccion_Pedido').focus();
-        //	}
-        //}
-
-        //if (data.key == "F8") {
-        //	if (txt_hgi_Causacion_Transaccion != "" && configuracion_transaccion_documento_causacion.encabezado_carga_documento_F8) {
-        //		abrirModal('modal_Documento_Carga');
-        //		Actualiza_Maestro_Causacion_Transaccion_Carga(Datos_hgi_Causacion_Transaccion);
-        //		Set_Causacion_Transaccion_Carga(txt_hgi_Causacion_Transaccion);
-        //		imagen_de_carga = false;
-        //		SrvTransacciones.ConsultarDocumentoConsecutivo(txt_hgi_Causacion_Transaccion).then(function (ultimo_consecutivo) {
-        //			$("#Documento_Carga").dxNumberBox({
-        //				value: ultimo_consecutivo
-        //			});
-        //			txt_hgi_Causacion = ultimo_consecutivo;
-        //		});
-
-        //		$('#txt_filtro_Causacion_Transaccion_Carga').focus();
-        //	}
-        //}
     });
 
     // Validar cambio en Documento
@@ -835,94 +832,158 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
     });
 
     // Tercero
-    SrvComboTabla.ObtenerFiltro({
-        Titulo: "Tercero",
-        Nombre: 'Causacion_Tercero',
-        urlapi2: '/api/Terceros/Consultar?valida_permiso=false',
-        urlapi3: '/api/Terceros/ConsultarPorCodigo?codigo_identificacion=',
-        ValidarVacio: true,
-        index: 1,
-        LargoCodigo: 4,
-        LargoTexto: 8,
-        Campo_Seguridad: "IdSeguridad",
-        Nombre_Function: "TeclaEnterDocumentoCausacionesTerceros();",
-        Grupo_Validacion: "ValidarGestionCausacion"
-    }).then(function (Datos) {
-        $scope.Causacion_Tercero = Datos;
+    CargarListaLookup("api/Terceros/Obtener?valida_permiso=false", "Causacion_Tercero", "Terceros", "StrIdTercero", "StrNombre", 1);
+    $("#Causacion_Tercero").dxLookup({
+        tabIndex: 0,
+        dropDownOptions: {
+            hideOnOutsideClick: true,
+            showTitle: true,
+        },
+        label: 'Tercero',
+        onValueChanged: function (e) {
+            // A function that is executed after slecct is changed.
+            txt_hgi_Causacion_Tercero = e.value;
+            var index = $("#Causacion_Tercero").dxLookup("instance").option().tabIndex;
+
+            $("#Causacion_Tercero").dxLookup({
+                validationMessagePosition: 'right'
+            }).dxValidator({
+                validationGroup: ValidarGestionCausacion,
+                validationRules: [{
+                    type: "required",
+                    message: "Debe seleccionar el tercero"
+                }]
+            });
+
+            // Enfocar siguiente campo			
+            envia_foco_al_siguiente_campo(index);
+        },
     });
 
     // Clase
-    SrvComboTabla.ObtenerFiltro({
-        Titulo: "Clase",
-        Nombre: 'Causacion_Clase',
-        urlapi2: '/api/Clases/ConsultarCausaciones?valida_permiso=false',
-        ValidarVacio: true,
-        index: 2,
-        LargoCodigo: 4,
-        LargoTexto: 8,
-        //Campo_Seguridad: "IdSeguridad",
-        //Nombre_Function: "TeclaEnterDocumentoClase();",
-        Grupo_Validacion: "ValidarGestionCausacion"
-    }).then(function (Datos) {
-        $scope.Causacion_Clase = Datos;
+    //CargarListaLookup("api/Clases/ConsultarCausaciones?valida_permiso=false", "Causacion_Clase", "Clases", "Codigo", "Descripcion", 2);
+    CargarListaLookup("api/Clases/ObtenerLista?valida_permiso=false&causacion=true", "Causacion_Clase", "Clases", "StrIdClase", "StrDescripcion", 2);
+    $("#Causacion_Clase").dxLookup({
+        tabIndex: 2,
+        dropDownOptions: {
+            hideOnOutsideClick: true,
+            showTitle: true,
+        },
+        label: 'Clase',
+        onValueChanged: function (e) {
+            // A function that is executed after slecct is changed.
+            txt_hgi_Causacion_Clase = e.value;
+            var index = $("#Causacion_Clase").dxLookup("instance").option().tabIndex;
+
+            $("#Causacion_Clase").dxLookup({
+                // ...
+                validationMessagePosition: 'right'
+            }).dxValidator({
+                validationGroup: ValidarGestionCausacion,
+                validationRules: [{
+                    type: "required",
+                    message: "Debe seleccionar la clase"
+                }]
+            });
+
+            // Enfocar siguiente campo			
+            envia_foco_al_siguiente_campo(index);
+        },
     });
 
     // Sucursal
-    SrvComboTabla.ObtenerFiltro({
-        Titulo: "Sucursal",
-        Nombre: 'Causacion_Sucursal',
-        urlapi2: '/api/Sucursales/Consultar?valida_permiso=false',
-        ValidarVacio: true,
-        index: 3,
-        LargoCodigo: 3,
-        LargoTexto: 9,
-        Nombre_Function: "TeclaEnterDocumentosCausacionesucursal();",
-        Grupo_Validacion: "ValidarGestionCausacion"
-    }).then(function (Datos) {
-        $scope.Causacion_Sucursal = Datos;
-        //setTimeout(function () {
-        //	Bloquear_Causacion_Sucursal();
-        //}, 1000);
+    CargarListaLookup("api/Sucursales/ObtenerLista?valida_permiso=false", "Causacion_Sucursal", "Sucursales", "StrIdSucursal", "StrDescripcion", 3);
+    $("#Causacion_Sucursal").dxLookup({
+        tabIndex: 3,
+        dropDownOptions: {
+            hideOnOutsideClick: true,
+            showTitle: true,
+        },
+        label: 'Sucursal',
+        onValueChanged: function (e) {
+            // A function that is executed after slecct is changed.
+            txt_hgi_Causacion_Sucursal = e.value;
+            var index = $("#Causacion_Sucursal").dxLookup("instance").option().tabIndex;
+
+            $("#Causacion_Sucursal").dxLookup({
+                // ...
+                validationMessagePosition: 'right'
+            }).dxValidator({
+                validationGroup: ValidarGestionCausacion,
+                validationRules: [{
+                    type: "required",
+                    message: "Debe seleccionar la sucursal"
+                }]
+            });
+
+            // Enfocar siguiente campo			
+            envia_foco_al_siguiente_campo(index);
+        },
     });
 
     // C.Costo
-    SrvComboTabla.ObtenerFiltro({
-        Titulo: "C. Costo",
-        Nombre: 'Causacion_Ccosto',
-        urlapi2: '/api/CentrosCostos/Consultar?valida_permiso=false',
-        ValidarVacio: true,
-        index: 4,
-        LargoCodigo: 3,
-        LargoTexto: 9,
-        Nombre_Function: "TeclaEnterDocumentoCcosto();",
-        Grupo_Validacion: "ValidarGestionCausacion"
-    }).then(function (Datos) {
-        $scope.Causacion_Ccosto = Datos;
-        //setTimeout(function () {
-        //	Bloquear_Causacion_Ccosto();
-        //}, 1000);
+    CargarListaLookup("api/CentrosCostos/ObtenerLista?valida_permiso=false", "Causacion_Ccosto", "Centros de costo", "StrIdCCosto", "StrDescripcion", 4);
+    $("#Causacion_Ccosto").dxLookup({
+        tabIndex: 4,
+        dropDownOptions: {
+            hideOnOutsideClick: true,
+            showTitle: true,
+        },
+        label: 'C. Costo',
+        onValueChanged: function (e) {
+            // A function that is executed after slecct is changed.
+            txt_hgi_Causacion_Ccosto = e.value;
+            var index = $("#Causacion_Ccosto").dxLookup("instance").option().tabIndex;
+
+            $("#Causacion_Ccosto").dxLookup({
+                // ...
+                validationMessagePosition: 'right'
+            }).dxValidator({
+                validationGroup: ValidarGestionCausacion,
+                validationRules: [{
+                    type: "required",
+                    message: "Debe seleccionar el centro de costo"
+                }]
+            });
+
+            // Enfocar siguiente campo			
+            envia_foco_al_siguiente_campo(index);
+
+        },
     });
 
     // Sub CCosto
-    SrvComboTabla.ObtenerFiltro({
-        Titulo: "Sub CCosto",
-        Nombre: 'Causacion_SubCcosto',
-        urlapi2: '/api/SubCentrosCostos/Consultar?valida_permiso=false',
-        ValidarVacio: true,
-        index: 5,
-        LargoCodigo: 3,
-        LargoTexto: 9,
-        Nombre_Function: "TeclaEnterDocumentosCausacionesubCcosto();",
-        Grupo_Validacion: "ValidarGestionCausacion"
-    }).then(function (Datos) {
-        $scope.Causacion_SubCcosto = Datos;
-        setTimeout(function () {
-            Bloquear_Causacion_SubCcosto();
-        }, 1000);
+    CargarListaLookup("api/SubCentrosCostos/ObtenerLista?valida_permiso=false", "Causacion_SubCcosto", "Subcentros de costo", "StrIdSubCCosto", "StrDescripcion", 5);
+    $("#Causacion_SubCcosto").dxLookup({
+        tabIndex: 5,
+        dropDownOptions: {
+            hideOnOutsideClick: true,
+            showTitle: true,
+        },
+        label: 'Sub CCosto',
+        onValueChanged: function (e) {
+            // A function that is executed after slecct is changed.
+            txt_hgi_Causacion_SubCcosto = e.value;
+            var index = $("#Causacion_SubCcosto").dxLookup("instance").option().tabIndex;
+
+            $("#Causacion_SubCcosto").dxLookup({
+                // ...
+                validationMessagePosition: 'right'
+            }).dxValidator({
+                validationGroup: ValidarGestionCausacion,
+                validationRules: [{
+                    type: "required",
+                    message: "Debe seleccionar el subcentro de costo"
+                }]
+            });
+            // Enfocar siguiente campo			
+            envia_foco_al_siguiente_campo(index);
+        },
     });
 
     //Fecha del documento
     $("#txtDocumentoCausacion_Fecha").dxDateBox({
+        label: "Fecha",
         value: txt_hgi_Causacion_fecha,
         dataType: "date",
         accessKey: "txtDocumentoCausacion_Fecha",
@@ -936,15 +997,11 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
                 $("#txtDocumentoCausacion_Fecha_Vence").dxDateBox({ min: txt_hgi_Causacion_fecha });
             }
         },
-        onKeyDown: function (data) {
-            if (data.event.key == "Enter") {
-                TeclaEnterDocumento("txtDocumentoCausacion_Fecha");
-            }
-        }
     });
 
     //Fecha vence	
     $("#txtDocumentoCausacion_Fecha_Vence").dxDateBox({
+        label: "Vence",
         value: txt_hgi_Causacion_fecha_vence,
         dataType: "date",
         displayFormat: "yyyy-MM-dd",
@@ -959,17 +1016,13 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
                 $("#txtDocumentoCausacion_Plazo").dxNumberBox({ value: dateDiff(txt_hgi_Causacion_fecha_vence, txt_hgi_Causacion_fecha) });
             }
         },
-        onKeyDown: function (data) {
-            if (data.event.key == "Enter") {
-                TeclaEnterDocumento("txtDocumentoCausacion_Fecha_Vence");
-            }
-        }
     }).dxValidator({
         validationGroup: ValidarGestionCausacion,
     });
 
     //Documento Referencia
     $("#txtDocumentoCausacion_Referencia").dxNumberBox({
+        label: "Doc. Ref.",
         value: 0,
         tabIndex: 8,
         accessKey: "txtDocumentoCausacion_Referencia",
@@ -979,11 +1032,6 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
         onValueChanged: function (data) {
             txt_hgi_Causacion_DocRef = data.value;
         },
-        onKeyDown: function (data) {
-            if (data.event.key == "Enter") {
-                TeclaEnterDocumento("txtDocumentoCausacion_Referencia");
-            }
-        }
     }).dxValidator({
         validationGroup: ValidarGestionCausacion,
         validationRules: [{
@@ -1107,19 +1155,6 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
 						.appendTo(container);
 			    },
 			},
-			//Id de Seguridad
-			{
-			    caption: "",
-			    dataField: "IdSeguridad",
-			    width: "1px;",
-			    visible: false,
-			    allowColumnResizing: false,
-			    cellTemplate: function (container, options) {
-			        $('<hidden style="color:white;">')
-						.append($('<hidden  id="txtIdSeguridad_' + consecutivoDocumentoCausacion + '">' + options.data.IdSeguridad + '</hidden>'))
-						.appendTo(container);
-			    },
-			},
 			//Cuenta 
 			{
 			    caption: "Cuenta",
@@ -1129,6 +1164,7 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
 			    allowSorting: false,
 			    disabled: !data.habilitar_documento,
 			    //visible: configuracion_transaccion_documento_causacion.pagos_maneja_cuenta,
+			    cssClass: "remover_padding centrarTextoVerticalmente",
 			    cellTemplate: function (container, options) {
 			        Documento_Causacion_Indice++;
 
@@ -1147,8 +1183,9 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
 			            //Nombre_Function: "TeclaEnterDocumentoCausacionCuenta();",
 			            Parametro: (options.row.rowIndex + 1)
 			        }).then(function (Datos) {
-			            $('<div>').append(Datos).appendTo(container);
 			            var index = (options.row.rowIndex + 1);
+
+			            $('<div class="icono_busqueda" id="div_busqueda_' + index + '">').append(Datos).appendTo(container);
 
 			            //Asignar Valor
 			            try {
@@ -1160,10 +1197,6 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
 
 			            }
 
-			            //setTimeout(function () {
-			            //	window["Set_DocumentosCausacion_Detalle_Cuenta_" + index]((configuracion_transaccion_documento_causacion.modo_contable_usuario == "0") ? options.data.StrCuentaPCGA : options.data.StrCuentaNIIF);
-			            //}
-			            //, 2000);
 			            $("#txt_filtro_DocumentosCausacion_Detalle_Cuenta_" + index).change(function (data) {
 			                options.value = $(this).val();
 
@@ -1187,15 +1220,19 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
 
 			            //Evento tecla enter o campo Valido del combo tabla
 			            $("#txt_filtro_DocumentosCausacion_Detalle_Cuenta_" + index).on("hgiComboTabla", function (event) {
-			                //console.log("event : ", event);
 			                var valor = $(this).val();
-			                //console.log("valor : ", valor);
-			                //var valor2 = options.value;
-			                //console.log("valor2 : ", valor2);
-			                //if (options.value != $(this).val()) {
 			                $scope.TeclaEnterDocumentoCausacionCuentaCtrl(index, valor, true);
-			                //}
 			            });
+
+			            var button = $('<div class="boton_consulta_causacion">').dxButton({
+			                icon: "search",
+			                onClick: function () {
+			                    abrirModalComboTabla('modal_Buscar_DocumentosCausacion_Detalle_Cuenta_1');
+			                    configurarModal_DocumentosCausacion_Detalle_Cuenta_1();
+			                }
+			            });
+
+			            //$('#div_busqueda_' + index).append(button);
 
 
 			        })
@@ -1210,6 +1247,7 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
 			    allowFiltering: false,
 			    allowSorting: false,
 			    disabled: !data.habilitar_documento,
+                cssClass: "remover_padding centrarTextoVerticalmente",
 			    cellTemplate: function (container, options) {
 			        Documento_Causacion_Indice++;
 			        SrvComboTabla.ObtenerFiltro({
@@ -1269,6 +1307,7 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
 			    //visible: configuracion_transaccion_documento_causacion.pagos_maneja_detalle,
 			    allowFiltering: false,
 			    allowSorting: false,
+                cssClass: "remover_padding centrarTextoVerticalmente",
 			    cellTemplate: function (container, options) {
 			        //if (configuracion_transaccion_documento_causacion.pagos_maneja_detalle) {
 			        Documento_Causacion_Indice++;
@@ -1325,6 +1364,7 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
 			    allowFiltering: false,
 			    allowSorting: false,
 			    disabled: !data.habilitar_documento,
+                cssClass: "remover_padding centrarTextoVerticalmente",
 			    cellTemplate: function (container, options) {
 			        Documento_Causacion_Indice++;
 			        SrvComboTabla.ObtenerFiltro({
@@ -1376,6 +1416,7 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
 			    allowFiltering: false,
 			    allowSorting: false,
 			    disabled: !data.habilitar_documento,
+                cssClass: "remover_padding centrarTextoVerticalmente",
 			    //visible: configuracion_transaccion_documento_causacion.pagos_maneja_tercero,
 			    cellTemplate: function (container, options) {
 			        //if (configuracion_transaccion_documento_causacion.pagos_maneja_tercero) {
@@ -1425,6 +1466,7 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
 			    width: "80px",
 			    allowFiltering: false,
 			    allowSorting: false,
+                cssClass: "remover_padding centrarTextoVerticalmente",
 			    cellTemplate: function (container, options) {
 			        Documento_Causacion_Indice++;
 			        $('<div id="txtdocumento_detalle_referencia_' + consecutivoDocumentoCausacion + '"></div>').dxTextBox({
@@ -1474,6 +1516,7 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
 			    allowFiltering: false,
 			    allowSorting: false,
 			    disabled: !data.habilitar_documento,
+                cssClass: "remover_padding centrarTextoVerticalmente",
 			    cellTemplate: function (container, options) {
 			        Documento_Causacion_Indice++;
 			        SrvComboTabla.ObtenerFiltro({
@@ -1527,6 +1570,7 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
 			    allowFiltering: false,
 			    allowSorting: false,
 			    disabled: !data.habilitar_documento,
+                cssClass: "remover_padding centrarTextoVerticalmente",
 			    cellTemplate: function (container, options) {
 			        Documento_Causacion_Indice++;
 			        SrvComboTabla.ObtenerFiltro({
@@ -1578,6 +1622,7 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
 			    allowFiltering: false,
 			    allowSorting: false,
 			    disabled: !data.habilitar_documento,
+                cssClass: "remover_padding centrarTextoVerticalmente",
 			    cellTemplate: function (container, options) {
 			        Documento_Causacion_Indice++;
 			        SrvComboTabla.ObtenerFiltro({
@@ -1629,6 +1674,7 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
 			    allowFiltering: false,
 			    allowSorting: false,
 			    disabled: !data.habilitar_documento,
+                cssClass: "remover_padding centrarTextoVerticalmente",
 			    cellTemplate: function (container, options) {
 			        Documento_Causacion_Indice++;
 			        $('<div id="txtdocumento_detalle_causacion_Valor_' + consecutivoDocumentoCausacion + '"></div>').dxNumberBox({
@@ -1708,6 +1754,7 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
 			    allowFiltering: false,
 			    allowSorting: false,
 			    disabled: !data.habilitar_documento,
+                cssClass: "remover_padding centrarTextoVerticalmente",
 			    cellTemplate: function (container, options) {
 			        Documento_Causacion_Indice++;
 			        $('<div id="txtdocumento_detalle_causacion_Base_' + consecutivoDocumentoCausacion + '"></div>').dxNumberBox({
@@ -1782,6 +1829,7 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
 			    allowFiltering: false,
 			    allowSorting: false,
 			    disabled: !data.habilitar_documento,
+                cssClass: "remover_padding centrarTextoVerticalmente",
 			    cellTemplate: function (container, options) {
 			        Documento_Causacion_Indice++;
 			        $('<div id="txtdocumento_detalle_causacion_Base2_' + consecutivoDocumentoCausacion + '"></div>').dxNumberBox({
@@ -1848,285 +1896,30 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
 
 
 			},
-			////Ret 
-			//{
-			//	caption: "Ret",
-			//	dataField: "IntTRet",
-			//	width: "80px",
-			//	allowFiltering: false,
-			//	allowSorting: false,
-			//	disabled: !data.habilitar_documento,
-			//	//visible: configuracion_transaccion_documento_causacion.pagos_maneja_cuenta,
-			//	cellTemplate: function (container, options) {
-			//		Documento_Causacion_Indice++;
-			//		SrvComboTabla.ObtenerFiltro({
-			//			Titulo: "Ret",
-			//			Nombre: 'DocumentosCausacion_Detalle_Ret_' + consecutivoDocumentoCausacion,
-			//			urlapi: '/api/TarifasRetencion/Consultar?valida_permiso=false',
-			//			ValidarVacio: true,
-			//			index: Documento_Causacion_Indice,
-			//			LargoCodigo: 12,
-			//			Ocultar_Lista: true,
-			//			Valor: options.data.IntTRet,
-			//			Contenedor: "gridDocumentos_DetalleCausacion"
-			//		}).then(function (Datos) {
-			//			$('<div>').append(Datos).appendTo(container);
-			//			var index = (options.row.rowIndex + 1);
-			//			//Asignar Valor
-			//			try {
-			//				$("#txt_filtro_DocumentosCausacion_Detalle_Ret_" + index).val(options.data.IntTRet);
-			//			} catch (e) {
-			//			}
-			//			$("#txt_filtro_DocumentosCausacion_Detalle_Ret_" + index).change(function (data) {
-			//				options.value = $(this).val();
-			//				options.data.IntTRet = options.value;
-			//				documento_detalle_causacion_pendiente_por_actualizar(index);
-			//			});
-			//		})
-			//	}
-			//},
-			////Iva 
-			//{
-			//	caption: "Iva",
-			//	dataField: "IntTIva",
-			//	width: "80px",
-			//	allowFiltering: false,
-			//	allowSorting: false,
-			//	disabled: !data.habilitar_documento,
-			//	visible: configuracion_transaccion_documento_causacion.pagos_maneja_cuenta,
-			//	cellTemplate: function (container, options) {
-			//		Documento_Causacion_Indice++;
-			//		SrvComboTabla.ObtenerFiltro({
-			//			Titulo: "Ret",
-			//			Nombre: 'DocumentosCausacion_Detalle_TIva_' + consecutivoDocumentoCausacion,
-			//			urlapi: '/api/TarifasIva/Consultar?valida_permiso=false',
-			//			ValidarVacio: true,
-			//			index: Documento_Causacion_Indice,
-			//			LargoCodigo: 12,
-			//			Ocultar_Lista: true,
-			//			Valor: options.data.IntTIva,
-			//			Contenedor: "gridDocumentos_DetalleCausacion"
-			//		}).then(function (Datos) {
-			//			$('<div>').append(Datos).appendTo(container);
-			//			var index = (options.row.rowIndex + 1);
-			//			//Asignar Valor
-			//			try {
-			//				$("#txt_filtro_DocumentosCausacion_Detalle_TIva_" + index).val(options.data.IntTIva);
-			//			} catch (e) {
-			//			}
-			//			$("#txt_filtro_DocumentosCausacion_Detalle_TIva_" + index).change(function (data) {
-			//				options.value = $(this).val();
-			//				options.data.IntTIva = options.value;
-			//				documento_detalle_causacion_pendiente_por_actualizar(index);
-			//			});
-			//		})
-			//	}
-			//},
-			////Vr Ret
-			//{
-			//	caption: "Vr Ret",
-			//	dataField: "IntVrRet",
-			//	//width: "160px",
-			//	allowFiltering: false,
-			//	allowSorting: false,
-			//	disabled: !data.habilitar_documento,
-			//	cellTemplate: function (container, options) {
-			//		Documento_Causacion_Indice++;
-			//		$('<div id="txtdocumento_detalle_causacion_VrRet_' + consecutivoDocumentoCausacion + '"></div>').dxNumberBox({
-			//			value: options.data.IntVrRet,
-			//			name: "txtdocumento_detalle_causacion_VrRet_" + consecutivoDocumentoCausacion,
-			//			disabled: !data.habilitar_documento,
-			//			inputAttr: {
-			//				id: "txtdocumento_detalle_causacion_VrRet_cursor_" + consecutivoDocumentoCausacion,
-			//				style: "width: 100%; text-align:right;",
-			//			},
-			//			tabIndex: Documento_Causacion_Indice,
-			//			format: {
-			//				type: "fixedPoint",
-			//				precision: ptro_gen_cantidad_decimales
-			//			},
-			//			onValueChanged: function (data) {
-			//				indice = options.row.rowIndex + 1;
-			//				detalle = options.data;
-			//				detalle.IntVrRet = data.value;
-			//				documento_detalle_causacion_pendiente_por_actualizar(options.row.rowIndex + 1);
-			//			},
-			//			onFocusOut: function (data) {
-			//				if (options.value != data.component._parsedValue) {
-			//					detalle = options.data;
-			//					detalle.IntVrRet = data.component._parsedValue;
-			//					options.value = data.component._parsedValue;
-			//					documento_detalle_causacion_pendiente_por_actualizar(options.row.rowIndex + 1);
-			//				}
-			//			},
-			//			//onFocusIn: function (data) {
-			//			//	//Valida si el tercero cambio
-			//			//	var tercero = $("#txt_filtro_DocumentosCausacion_Detalle_Tercero_" + (options.row.rowIndex + 1)).val();
-			//			//	if (options.data.Tercero != tercero) {
-			//			//		documento_detalle_causacion_pendiente_por_actualizar(options.row.rowIndex + 1);
-			//			//	}
-			//			//},
-			//			//onKeyDown: function (data) {
-			//			//	if (data.event.key == "Enter") {
-			//			//	}
-			//			//}
-			//		}).dxValidator({
-			//			validationGroup: "ValidarGestionDocumentoDetalleCausacion_" + consecutivoDocumentoCausacion,
-			//			validationRules: [{
-			//				type: "required",
-			//				message: "Debe indicar el valor"
-			//			}, {
-			//				type: "numeric",
-			//				message: "El campo debe ser numerico"
-			//			}]
-			//		}).appendTo(container);
-			//	},
-			//},
-			////VrIva
-			//{
-			//	caption: "Vr Iva",
-			//	dataField: "IntVrIva",
-			//	//width: "160px",
-			//	allowFiltering: false,
-			//	allowSorting: false,
-			//	disabled: !data.habilitar_documento,
-			//	cellTemplate: function (container, options) {
-			//		Documento_Causacion_Indice++;
-			//		$('<div id="txtdocumento_detalle_causacion_VrIva_' + consecutivoDocumentoCausacion + '"></div>').dxNumberBox({
-			//			value: options.data.IntVrIva,
-			//			name: "txtdocumento_detalle_causacion_VrIva_" + consecutivoDocumentoCausacion,
-			//			disabled: !data.habilitar_documento,
-			//			inputAttr: {
-			//				id: "txtdocumento_detalle_causacion_VrIva_cursor_" + consecutivoDocumentoCausacion,
-			//				style: "width: 100%; text-align:right;",
-			//			},
-			//			tabIndex: Documento_Causacion_Indice,
-			//			format: {
-			//				type: "fixedPoint",
-			//				precision: ptro_gen_cantidad_decimales
-			//			},
-			//			onValueChanged: function (data) {
-			//				indice = options.row.rowIndex + 1;
-			//				detalle = options.data;
-			//				detalle.IntVrIva = data.value;
-			//				documento_detalle_causacion_pendiente_por_actualizar(options.row.rowIndex + 1);
-			//			},
-			//			onFocusOut: function (data) {
-			//				if (options.value != data.component._parsedValue) {
-			//					detalle = options.data;
-			//					detalle.IntVrIva = data.component._parsedValue;
-			//					options.value = data.component._parsedValue;
-			//					documento_detalle_causacion_pendiente_por_actualizar(options.row.rowIndex + 1);
-			//				}
-			//			},
-			//			//onFocusIn: function (data) {
-			//			//	//Valida si el tercero cambio
-			//			//	var tercero = $("#txt_filtro_DocumentosCausacion_Detalle_Tercero_" + (options.row.rowIndex + 1)).val();
-			//			//	if (options.data.Tercero != tercero) {
-			//			//		documento_detalle_causacion_pendiente_por_actualizar(options.row.rowIndex + 1);
-			//			//	}
-			//			//},
-			//			//onKeyDown: function (data) {
-			//			//	if (data.event.key == "Enter") {
-			//			//	}
-			//			//}
-			//		}).dxValidator({
-			//			validationGroup: "ValidarGestionDocumentoDetalleCausacion_" + consecutivoDocumentoCausacion,
-			//			validationRules: [{
-			//				type: "required",
-			//				message: "Debe indicar el valor"
-			//			}, {
-			//				type: "numeric",
-			//				message: "El campo debe ser numerico"
-			//			}]
-			//		}).appendTo(container);
-			//	},
-			//},
-			////Vr RIva
-			//{
-			//	caption: "Vr RIva",
-			//	dataField: "IntVrRIva",
-			//	//width: "160px",
-			//	allowFiltering: false,
-			//	allowSorting: false,
-			//	disabled: !data.habilitar_documento,
-			//	cellTemplate: function (container, options) {
-			//		Documento_Causacion_Indice++;
-			//		$('<div id="txtdocumento_detalle_causacion_VrRIva_' + consecutivoDocumentoCausacion + '"></div>').dxNumberBox({
-			//			value: options.data.IntVrRIva,
-			//			name: "txtdocumento_detalle_causacion_VrRIva_" + consecutivoDocumentoCausacion,
-			//			disabled: !data.habilitar_documento,
-			//			inputAttr: {
-			//				id: "txtdocumento_detalle_causacion_VrRIva_cursor_" + consecutivoDocumentoCausacion,
-			//				style: "width: 100%; text-align:right;",
-			//			},
-			//			tabIndex: Documento_Causacion_Indice,
-			//			format: {
-			//				type: "fixedPoint",
-			//				precision: ptro_gen_cantidad_decimales
-			//			},
-			//			onValueChanged: function (data) {
-			//				indice = options.row.rowIndex + 1;
-			//				detalle = options.data;
-			//				detalle.IntVrRIva = data.value;
-			//				documento_detalle_causacion_pendiente_por_actualizar(options.row.rowIndex + 1);
-			//			},
-			//			onFocusOut: function (data) {
-			//				if (options.value != data.component._parsedValue) {
-			//					detalle = options.data;
-			//					detalle.IntVrRIva = data.component._parsedValue;
-			//					options.value = data.component._parsedValue;
-			//					documento_detalle_causacion_pendiente_por_actualizar(options.row.rowIndex + 1);
-			//				}
-			//			},
-			//			//onFocusIn: function (data) {
-			//			//	//Valida si el tercero cambio
-			//			//	var tercero = $("#txt_filtro_DocumentosCausacion_Detalle_Tercero_" + (options.row.rowIndex + 1)).val();
-			//			//	if (options.data.Tercero != tercero) {
-			//			//		documento_detalle_causacion_pendiente_por_actualizar(options.row.rowIndex + 1);
-			//			//	}
-			//			//},
-			//			//onKeyDown: function (data) {
-			//			//	if (data.event.key == "Enter") {
-			//			//	}
-			//			//}
-			//		}).dxValidator({
-			//			validationGroup: "ValidarGestionDocumentoDetalleCausacion_" + consecutivoDocumentoCausacion,
-			//			validationRules: [{
-			//				type: "required",
-			//				message: "Debe indicar el valor"
-			//			}, {
-			//				type: "numeric",
-			//				message: "El campo debe ser numerico"
-			//			}]
-			//		}).appendTo(container);
-			//	},
-			//},
 			//Botón Eliminar
 			{
 			    caption: "",
-			    width: "auto",
-			    cellTemplate: function (container, options) {
+			    width: 35,
+			    alignment: 'center',
+                cssClass: "remover_padding centrarTextoVerticalmente",
+                cellTemplate: function (container, options) {
 			        Eliminar = (options.data.IdSeguridad != undefined && options.data.IdSeguridad != "" && data.habilitar_documento) ? "visibility" : "hidden";
 			        $("<div>")
-					.append(
-							$('<a style="display: inline-block; visibility:' + Eliminar + '; margin-top:10px;" title="Eliminar Cuenta" class="dx-link dx-link-delete dx-icon-trash"></a>;').dxButton({
-							    onClick: function () {
-
-
-							        LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el documento registro?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', EliminarDetalleCausacion, options.data.IdSeguridad);
-							        //LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', EliminarConDetalle, options.data.IdSeguridad);
-							    }
-							}).removeClass("dx-button dx-button-normal dx-widget")
+					    .append($('<a style="scale: 1.2; text-decoration: none; visibility:' + Eliminar + ';" title="Eliminar Producto" class="dx-link dx-link-delete dx-icon-trash"></a>;').dxButton({
+					        onClick: function () {
+					            LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el documento registro?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', EliminarDetalleCausacion, options.data.IdSeguridad);
+					        }
+					    }).removeClass("dx-button dx-button-normal dx-widget")
 					)
-						.append($(""))
 						.appendTo(container);
 			    }
 			},
 			//Botón
 			{
-			    width: '100px',
+			    width: 65,
 			    disabled: !data.habilitar_documento,
+			    alignment: 'center',
+			    cssClass: "remover_padding centrarTextoVerticalmente",
 			    cellTemplate: function (container, options) {
 			        //Documento_Causacion_Indice++;
 			        $("<div id='txtdocumento_detalle_causacion_Boton_" + consecutivoDocumentoCausacion + "' style='display:none;'></div>").dxButton({
@@ -2248,41 +2041,16 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
 
     //Campos de totales y observaciones
     $("#txtDocumentoCausacion_Observaciones").dxTextArea({
+        label: "Observaciones",
+        height: "157px",
         value: "",
         onValueChanged: function (data) {
             txt_hgi_documento_observaciones = data.value;
         }
     }).dxTextArea("instance");
 
-    //$("#txtDocumentoCausacion_Totales_Manuales").dxRadioGroup({
-    //	items: datos_totales_manuales,
-    //	layout: "horizontal",
-    //	displayExpr: "Descripcion",
-    //	valueExpr: "Codigo",
-    //	disabled: !configuracion_transaccion_documento_causacion.encabezado_totales_manuales,
-    //	value: datos_totales_manuales[SeleccionarItem(datos_totales_manuales, txt_hgi_documento_totales_manuales)].Codigo,
-    //	onValueChanged: function (data) {
-    //		txt_hgi_documento_totales_manuales = data.value;
-    //		if (txt_hgi_documento_totales_manuales == 1) {
-    //			$("#txtDocumentoCausacion_RteFte").dxNumberBox({
-    //				readOnly: false,
-    //			});
-    //			$("#txtDocumentoCausacion_RetIva").dxNumberBox({
-    //				readOnly: false,
-    //			});
-    //		}
-    //	},
-    //	//onContentReady: function (data) {
-    //	//	txt_hgi_documento_totales_manuales = datos_totales_manuales[SeleccionarItem(datos_totales_manuales, datos.IntModoGral)].Codigo;
-    //	//$('#txtDocumentoCausacion_Totales_Manuales').keydown(function (data) {
-    //	//	if (data.keyCode == 13 || data.keyCode == 113) {
-    //	//		TeclaEnterParametrosGenerales("txtDocumentoCausacion_Totales_Manuales");
-    //	//	}
-    //	//});
-    //	//},
-    //});
-
     $("#txtDocumentoCausacion_RteFte").dxNumberBox({
+        label: "Rte Fte",
         readOnly: true,
         value: 0,
         format: {
@@ -2295,6 +2063,7 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
     });
 
     $("#txtDocumentoCausacion_RetIva").dxNumberBox({
+        label: "Rte Iva",
         readOnly: true,
         value: 0,
         format: {
@@ -2307,6 +2076,7 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
     });
 
     $("#txtDocumentoCausacion_RCree").dxNumberBox({
+        label: "R Cree",
         readOnly: true,
         value: 0,
         format: {
@@ -2319,6 +2089,7 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
     });
 
     $("#txtDocumentoCausacion_RetIca").dxNumberBox({
+        label: "Rte Ica",
         readOnly: true,
         value: 0,
         format: {
@@ -2331,6 +2102,7 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
     });
 
     $("#txtDocumentoCausacion_Neto").dxNumberBox({
+        label: "Neto",
         readOnly: true,
         value: 0,
         format: {
@@ -2343,6 +2115,7 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
     });
 
     $("#txtDocumentoCausacion_Valor").dxNumberBox({
+        label: "Valor",
         readOnly: true,
         value: 0,
         format: {
@@ -2355,6 +2128,7 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
     });
 
     $("#txt_documento_totales_Descuento").dxNumberBox({
+        label: "Descuento",
         readOnly: true,
         value: 0,
         format: {
@@ -2367,6 +2141,7 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
     });
 
     $("#txtDocumentoCausacion_SubTotal").dxNumberBox({
+        label: "Sub Total",
         readOnly: true,
         value: 0,
         format: {
@@ -2379,6 +2154,7 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
     });
 
     $("#txtDocumentoCausacion_Iva").dxNumberBox({
+        label: "Iva",
         readOnly: true,
         value: 0,
         format: {
@@ -2391,6 +2167,7 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
     });
 
     $("#txtDocumentoCausacion_IntOtrosCobros").dxNumberBox({
+        label: "Base",
         readOnly: true,
         value: 0,
         format: {
@@ -2403,6 +2180,7 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
     });
 
     $("#txtDocumentoCausacion_Total").dxNumberBox({
+        label: "Total",
         readOnly: true,
         value: 0,
         format: {
@@ -2461,7 +2239,7 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
                 //Se coloca esta validación ya que no siempre llega esta propiedad
             }
             DocumentosCausacionesIrAConsulta();
-            $rootScope.ObtenerDocumentosCausaciones(txtDocumentoCausacion_Lista_Transacciones, fecha_inicio, fecha_fin, txtDocumentoCausacion_Numero_Documento, txt_hgi_Filtro_Causacion_Tercero);
+            $rootScope.ObtenerDocumentosCausaciones(txtDocumentoCausacion_Lista_Transacciones, fecha_inicio, fecha_fin, txtDocumentoCausacion_Numero_Documento, txtDocumentoCausacion_Lista_Terceros);
         });
     }
 
@@ -2472,7 +2250,7 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
         type: "default",
         onClick: function (e) {
             DocumentosCausacionesIrAConsulta();
-            $rootScope.ObtenerDocumentosCausaciones(txtDocumentoCausacion_Lista_Transacciones, fecha_inicio, fecha_fin, txtDocumentoCausacion_Numero_Documento, txt_hgi_Filtro_Causacion_Tercero);
+            $rootScope.ObtenerDocumentosCausaciones(txtDocumentoCausacion_Lista_Transacciones, fecha_inicio, fecha_fin, txtDocumentoCausacion_Numero_Documento, txtDocumentoCausacion_Lista_Terceros);
         }
     });
 
@@ -2491,11 +2269,11 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
 
             DocumentosCausacionesIrAGestion();
 
+
             // Enfocar campo Transacciones
-            //var indexTransaccion = $("#Causacion_Transaccion").dxLookup("instance").option().tabIndex;
-            //indexTransaccion = indexTransaccion - 1;
-            //envia_foco_al_siguiente_campo(indexTransaccion);
-            $("#txt_filtro_Causacion_Transaccion").focus();
+            var indexTransaccion = $("#Causacion_Transaccion").dxLookup("instance").option().tabIndex;
+            indexTransaccion = indexTransaccion - 1;
+            envia_foco_al_siguiente_campo(indexTransaccion);
         }
     });
 
@@ -2538,35 +2316,8 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
                 });
             }
 
-            //Consultamos el documento
-            //ConsultarCausacion(txt_hgi_Causacion);
         }
     });
-
-    //$("#BtnAjuste").dxButton({
-    //	text: "AJUSTE",
-    //	icon: "fieldchooser",
-    //	visible: false,
-    //	onClick: function (e) {
-    //		var result = e.validationGroup.validate();
-    //		if (result.isValid) {
-    //			LoadSwalConfirm('error', 'Proceso', '¿Desea Realizar el Ajuste de Inventario ?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', AjusteDocumento, txt_hgi_Causacion_idSeguridad);
-    //		} else {
-    //			abrirModal("modal_CausacionValidacion");
-    //		}
-    //	}
-    //});
-
-    ////Ajuste Inventario Documento
-    //function AjusteDocumento(IdSeguridad) {
-    //	SrvDocumentosCausaciones.AjusteDocumento(IdSeguridad).then(function (data) {
-    //		DevExpress.ui.notify("Documento guardado con exito", 'success', 3000);
-    //		$("#txtDocumentoCausacion").val(data.IntDocumento);
-    //		txt_hgi_Causacion = data.IntDocumento;
-    //		txt_hgi_Causacion_idSeguridad = data.IdSeguridad;
-    //		ConsultarDetalleCausacion(data);
-    //	});
-    //}
 
     // Consultar Causación por documento
     ConsultarCausacionPorDocumento = function (Codigo) {
@@ -2616,27 +2367,9 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
 
         $("#BtnImprimirCausacion").dxButton({ visible: data.Permiso.Imprimir });
 
-
-        //if (configuracion_transaccion_documento_causacion.punto_venta == true) {
-        //	$("#BtnPago").dxButton({
-        //		visible: true,
-        //		disabled: !data.habilitar_documento
-        //	});
-        //}
-
-        //if (configuracion_transaccion_documento_causacion.permite_ajuste == true) {
-        //	$("#BtnAjuste").dxButton({
-        //		visible: true,
-        //		disabled: !data.habilitar_documento
-        //	});
-        //}
-
-
         txt_hgi_Causacion_idSeguridad = data.IdSeguridad;
         Bloquear_Causacion_Tercero();
-        $("#txt_filtro_Causacion_Tercero").attr("readOnly", "true");
         Set_Causacion_Tercero(data.StrTercero);
-
 
         $("#txtDocumentoCausacion_Referencia").dxNumberBox({ value: data.IntDocRef });
         if (configuracion_transaccion_documento_causacion.documento_referencia) {
@@ -2646,20 +2379,16 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
         $("#txtDocumentoCausacion_Fecha").dxDateBox({
             type: "date",
             displayFormat: "yyyy-MM-dd",
-            value: new Date(data.DatFecha).toDateString()
-			, disabled: !data.habilitar_documento
+            value: new Date(data.DatFecha).toDateString(),
+            disabled: !data.habilitar_documento
         });
-
-
 
         $("#txtDocumentoCausacion_Fecha_Vence").dxDateBox({
             type: "date",
             displayFormat: "yyyy-MM-dd",
-            value: data.DatVencimiento
-			, disabled: !data.habilitar_documento
+            value: data.DatVencimiento,
+            disabled: !data.habilitar_documento
         });
-
-
 
         $("#txtDocumentoCausacion_Referencia1").dxTextBox({
             value: (data.StrReferencia1 == null || data.StrReferencia1 == "") ? "" : data.StrReferencia1,
@@ -2667,46 +2396,43 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
 
         $("#txtDocumentoCausacion_Cartera").dxCheckBox({ value: data.IntCartera });
 
+        Mostrar_Causacion_Sucursal(configuracion_transaccion_documento_causacion.encabezado_maneja_sucursal);
+        Mostrar_Causacion_Ccosto(configuracion_transaccion_documento_causacion.encabezado_maneja_ccosto)
+        Mostrar_Causacion_SubCcosto(configuracion_transaccion_documento_causacion.encabezado_maneja_Subccosto)
 
-
-        try {
+        if (configuracion_transaccion_documento_causacion.encabezado_maneja_sucursal && data.habilitar_documento == true) {
+            Desbloquear_Causacion_Sucursal();
             Set_Causacion_Sucursal(data.StrSucursal);
-        } catch (e) {
-
+        } else {
+            Set_Causacion_Sucursal(configuracion_transaccion_documento_causacion.defecto_sucursales);
+            Bloquear_Causacion_Sucursal();
         }
 
-        try {
+        if (configuracion_transaccion_documento_causacion.encabezado_maneja_ccosto && data.habilitar_documento == true) {
+            Desbloquear_Causacion_Ccosto();
             Set_Causacion_Ccosto(data.StrCCosto);
-        } catch (e) {
-
+        } else {
+            Set_Causacion_Ccosto(configuracion_transaccion_documento_causacion.defecto_centro_costo);
+            Bloquear_Causacion_Ccosto();
         }
 
-        try {
+        if (configuracion_transaccion_documento_causacion.encabezado_maneja_Subccosto && data.habilitar_documento == true) {
+            Desbloquear_Causacion_SubCcosto();
             Set_Causacion_SubCcosto(data.StrSubCCosto);
-        } catch (e) {
-
+        } else {
+            Set_Causacion_SubCcosto(configuracion_transaccion_documento_causacion.defecto_sub_centro_costo);
+            Bloquear_Causacion_SubCcosto();
         }
 
-        try {
-
-            if (data.StrClase != "") {
-                Set_Causacion_Clase(data.StrClase);
-            }
-        } catch (e) {
-
+        if (!data.habilitar_documento) {
+            Bloquear_Causacion_Clase();
+        } else {
+            Desbloquear_Causacion_Clase();
+            Set_Causacion_Clase(data.StrClase);
         }
-
-        //Bloquear todos los combo tabla si el documento esta deshabilitado
-        //if (!data.habilitar_documento) {
-        //	Bloquear_Causacion_Clase();
-        //} else {
-        //	if (configuracion_transaccion_documento_causacion.encabezado_maneja_Clase) {
-        //		Desbloquear_Causacion_Clase();
-        //	}
-        //}
 
         //**********************Totales
-        $("#txtDocumentoCausacion_Observaciones").dxTextArea({ value: data.StrObservaciones });
+        $("#txtDocumentoCausacion_Observaciones").dxTextArea({ value: data.StrObservaciones, disabled: !data.habilitar_documento });
 
         //$("#txtDocumentoCausacion_Totales_Manuales").dxRadioGroup({ value: datos_totales_manuales[SeleccionarItem(datos_totales_manuales, data.IntTotalesManual)].Codigo });
 
@@ -2761,19 +2487,6 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
 		        style: "width: 100%; text-align:right;",
 		    },
 		});
-
-        //$("#txt_documento_totales_Descuento").dxNumberBox(
-        //{
-        //	readOnly: true,
-        //	value: data.IntDDescuento,
-        //	format: {
-        //		type: "fixedPoint",
-        //		precision: ptro_gen_valor_decimales
-        //	},
-        //	inputAttr: {
-        //		style: "width: 100%; text-align:right;",
-        //	},
-        //});
 
         $("#txtDocumentoCausacion_SubTotal").dxNumberBox(
 		{
@@ -2861,59 +2574,6 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
         }, 500);
 
     }
-
-    ////Cargar Detalle del Pedido
-    //$rootScope.CargarPedido = function () {
-    //	var transaccion_pedido = configuracion_transaccion_documento_causacion.encabezado_pedido_transaccion;
-    //	SrvDocumentosCausaciones.CargarPedido(transaccion_pedido, txt_hgi_Documento_Pedido, txt_hgi_Documento_Bodega, "119", txt_hgi_Causacion_Transaccion, txt_hgi_Causacion, txt_hgi_Causacion_Tercero).then(function (data) {
-    //		//Guardamos el documento para recalcularlo
-    //		GuardarEncabezadoCausacion();
-    //	});
-    //}
-
-    ////Cargar Encabezado del Pedido
-    //$rootScope.CargarEncabezadoPedido = function () {
-    //	var transaccion_pedido = txt_hgi_Causacion_Transaccion_Pedido;
-    //	var documento_pedido = $('#Documento_Inicial_Pedido').dxNumberBox("instance").option().value;
-    //	SrvDocumentosCausaciones.CargarEncabezadoPedido(transaccion_pedido, documento_pedido, txt_hgi_Documento_Bodega, "119", txt_hgi_Causacion_Transaccion, "0", "0").then(function (data) {
-    //		try {
-    //			if (data.mensaje_contable != "" && data.mensaje_contable != undefined) {
-    //				LoadSwalBasic('error', 'Proceso', data.mensaje_contable, 'btn btn-danger', 'Aceptar');
-    //			} else {
-    //				DevExpress.ui.notify("Pedido cargado con exito", 'success', 3000);
-    //			}
-    //		} catch (e) {
-    //			//Se coloca esta validación ya que no siempre llega esta propiedad
-    //		}
-
-    //		$("#txtDocumentoCausacion").val(data.IntDocumento);
-    //		txt_hgi_Causacion = data.IntDocumento;
-    //		ConsultarCausacion(data.IntDocumento);
-    //		//GuardarEncabezadoCausacion();
-    //	});
-    //}
-
-    ////Cargar Encabezado del Pedido
-    //$rootScope.CargarDocumentoF8 = function () {
-    //	var documento_carga = $('#Documento_Carga').dxNumberBox("instance").option().value;
-    //	//var transaccion_carga = $('#Causacion_Transaccion_Carga').dxNumberBox("instance").option().value;
-    //	SrvDocumentosCausaciones.CargarDocumentoF8(txt_hgi_Causacion_Transaccion, txt_hgi_Causacion + 1, txt_hgi_Causacion_Transaccion_Carga, documento_carga).then(function (data) {
-    //		try {
-    //			if (data.mensaje_contable != "" && data.mensaje_contable != undefined) {
-    //				LoadSwalBasic('error', 'Proceso', data.mensaje_contable, 'btn btn-danger', 'Aceptar');
-    //			} else {
-    //				DevExpress.ui.notify("Documento cargado con exito", 'success', 3000);
-    //			}
-    //		} catch (e) {
-    //			//Se coloca esta validación ya que no siempre llega esta propiedad
-    //		}
-
-    //		$("#txtDocumentoCausacion").val(data.IntDocumento);
-    //		txt_hgi_Causacion = data.IntDocumento;
-    //		ConsultarCausacion(data.IntDocumento);
-    //		//GuardarEncabezadoCausacion();
-    //	});
-    //}
 
     // Resetear campos formulario
     LimpiarCausacion = function () {
@@ -3230,18 +2890,6 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
         for (i = 0; i < fLen; i++) {
             if (causacion_detalle_pendiente[i].IdSeguridad == detalle.IdSeguridad) {
 
-                //$("#txtDocumentoCausacion_Detalle_Producto_" + index).dxTextBox({ value: causacion_detalle_pendiente[i].StrProducto });
-                //$("#txtDocumentoCausacion_Detalle_Producto_Gratis_" + index).dxCheckBox({ value: causacion_detalle_pendiente[i].IntGratis });
-                //$("#txtDocumentoCausacion_Detalle_Producto_Cubierto_" + index).dxCheckBox({ value: causacion_detalle_pendiente[i].IntBienCubierto });
-                //$("#txtDocumentoCausacion_Detalle_Cantidad_" + index).dxNumberBox({ value: causacion_detalle_pendiente[i].IntCantidad });
-                //$("#txtDocumentoCausacion_Detalle_ValorUnitario_" + index).dxNumberBox({ value: causacion_detalle_pendiente[i].IntValorUnitario });
-                //$("#txtDocumentoCausacion_Detalle_ValorUnitario_Sin_" + index).dxNumberBox({ value: causacion_detalle_pendiente[i].IntValorUnitarioSin });
-                //$("#txtDocumentoCausacion_Detalle_total_" + index).text(FormatoHgi.monto(causacion_detalle_pendiente[i].IntValorTotal, ptro_gen_valor_decimales));
-                //$("#txtDocumentoCausacion_Detalle_Porcentaje_Des_" + index).dxNumberBox({ value: causacion_detalle_pendiente[i].IntPorDescuento });
-                //$("#txtDocumentoCausacion_Detalle_VrDes_" + index).dxNumberBox({ value: causacion_detalle_pendiente[i].IntValorDescuento });
-                //$("#txtDocumentoCausacion_Detalle_VrIva_" + index).text(FormatoHgi.monto(causacion_detalle_pendiente[i].IntValorIva, ptro_gen_valor_decimales));
-                //$("#txtDocumentoCausacion_Detalle_VrImpuesto_" + index).text(FormatoHgi.monto(causacion_detalle_pendiente[i].IntVrImpuesto1, ptro_gen_valor_decimales));
-
                 Detalle_actualizado(index);
                 break;
             }
@@ -3250,7 +2898,6 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
 
     //Configura el documento habilitando y deshabilitando campos según la transacción
     function ConfiguraDocumentoTransaccion(datos) {
-
         //General
         if (datos.codigo_tercero) {
             Desbloquear_Causacion_Tercero();
@@ -3274,6 +2921,11 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
             disabled: !datos.fecha_vence,
             min: txt_hgi_Causacion_fecha,
         });
+
+
+        Mostrar_Causacion_Sucursal(configuracion_transaccion_documento_causacion.encabezado_maneja_sucursal);
+        Mostrar_Causacion_Ccosto(configuracion_transaccion_documento_causacion.encabezado_maneja_ccosto)
+        Mostrar_Causacion_SubCcosto(configuracion_transaccion_documento_causacion.encabezado_maneja_Subccosto)
 
         if (datos.encabezado_maneja_sucursal) {
             Desbloquear_Causacion_Sucursal();
@@ -3313,77 +2965,11 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
         }
     }
 
-    //Función para validar cual es el siguiente campo
-    function TeclaEnterDocumento(campo) {
-        //var intervalo_cambio = 100;
-        //switch (campo) {
-        //	case "txt_filtro_Causacion_Tercero":
-        //		setTimeout(function () {
-        //			$('#txt_filtro_Causacion_Clase').focus();
-        //		}, intervalo_cambio);
-        //		break;
-        //	case "txt_filtro_Causacion_Clase":
-        //		//Foco a documento sucursal
-        //		if (configuracion_transaccion_documento_causacion.encabezado_maneja_sucursal) {
-        //			setTimeout(function () { $('#txt_filtro_Causacion_Sucursal').focus(); }, intervalo_cambio);
-        //			break;
-        //		}
-        //		//Foco a Centro de Costo
-        //		if (configuracion_transaccion_documento_causacion.encabezado_maneja_ccosto) {
-        //			setTimeout(function () { $('#txt_filtro_Causacion_Ccosto').focus(); }, intervalo_cambio);
-        //			break;
-        //		}
-        //		//Foco a fecha vence
-        //		if (configuracion_transaccion_documento_causacion.encabezado_maneja_Subccosto) {
-        //			setTimeout(function () { $('#txt_filtro_Causacion_SubCcosto').focus(); }, intervalo_cambio);
-        //			break;
-        //		}
-
-        //		break;
-
-        //	case "txtDocumentoCausacion_Referencia":
-        //		//Foco a fecha documento
-        //		if (configuracion_transaccion_documento_causacion.fecha_doc) {
-        //			setTimeout(function () { $('input[accesskey="txtDocumentoCausacion_Fecha"]').focus(); }, intervalo_cambio);
-        //			break;
-        //		}
-        //		//Foco a fecha vence
-        //		if (configuracion_transaccion_documento_causacion.fecha_vence) {
-        //			setTimeout(function () { $('input[accesskey="txtDocumentoCausacion_Fecha_Vence"]').focus(); }, intervalo_cambio);
-        //			break;
-        //		}
-
-        //		break;
-        //	case "txtDocumentoCausacion_Fecha":
-        //		//Foco a fecha vence
-        //		if (configuracion_transaccion_documento_causacion.fecha_vence) {
-        //			setTimeout(function () { $('input[accesskey="txtDocumentoCausacion_Fecha_Vence"]').focus(); }, intervalo_cambio);
-        //			break;
-        //		}
-
-        //		break;
-
-        //	case "txt_filtro_Causacion_Sucursal":
-        //		TeclaEnterDocumentoUbicacion("txt_filtro_Causacion_Sucursal");
-        //		break;
-
-        //	case "txt_filtro_Causacion_Ccosto":
-        //		TeclaEnterDocumentoUbicacion("txt_filtro_Causacion_Ccosto");
-        //		break;
-
-        //	case "txt_filtro_Causacion_SubCcosto":
-        //		TeclaEnterDocumentoUbicacion("txt_filtro_Causacion_SubCcosto");
-        //		break;
-        //	default:
-        //		setTimeout(function () { $('#BtnGuardarCausacion').focus(); }, intervalo_cambio);
-        //}
-    }
-
     //Tecla Enter Transacciones
     $scope.TeclaEnterDocumentoCausacionTransaccionesCtrl = function (codigo_transaccion, documento) {
 
         if (Tecla_Enter_Transaccion) {
-            $("#txt_filtro_Causacion_Tercero").focus();
+            $("#Causacion_Tercero").focus();
             //Validamos que la transacción no este vacia para ir a buscar la configuración
             if (codigo_transaccion != undefined && codigo_transaccion != "") {
 
@@ -3396,17 +2982,11 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
                     // Limpiar datos del formulario
                     LimpiarCausacion();
 
-                    //Coloco el tab de General activo--se debe validar ya que aun tiene un pequeño detalle
-
-                    $('#txt_filtro_Causacion_Tercero').focus();
+                    $('#Causacion_Tercero').focus();
 
                     $("#lbl_causacion_ultimo_documento").text(datos.ultimo_consecutivo);
                     //Se valida si manesa control de consecutivo
                     documento_maneja_consecutivo = datos.maneja_consecutivo;
-                    //if (datos.maneja_consecutivo) {
-                    //$("#txtDocumentoCausacion").val(datos.ultimo_consecutivo + 1); //datos.ultimo_consecutivo
-                    //txt_hgi_Causacion = datos.ultimo_consecutivo + 1;
-                    //}
 
                     configuracion_transaccion_documento_causacion = datos;
 
@@ -3419,12 +2999,12 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
                     //Configura los indices de los campos
                     ConfigurarIndexDocumento();
 
-                    $('#txt_filtro_Causacion_Tercero').focus();
-                    setTimeout(function () { $('#txt_filtro_Causacion_Tercero').focus(); }, 1000);
+                    var indexTercero = $("#Causacion_Tercero").dxLookup("instance").option().tabIndex;
+                    indexTercero = indexTercero - 1;
+                    envia_foco_al_siguiente_campo(indexTercero);
                 });
             }
 
-            setTimeout(function () { $('#txt_filtro_Causacion_Tercero').focus(); }, 1000);
         } else {
             //Se coloca nuevamente esta variable en true para que se pueda consultar la transacción
             Tecla_Enter_Transaccion = true;
@@ -3484,41 +3064,6 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
         $("#txtDocumentoCausacion").focus();
     }
 
-    //Tecla Enter Terceros
-    $scope.TeclaEnterDocumentoCausacionesTercerosCtrl = function (data) {
-
-        if (data != "0" && txt_hgi_Causacion == "" || txt_hgi_Causacion == undefined) {
-            SrvTerceros.ObtenerIdentificacion(txt_hgi_Causacion_Tercero).then(function (datosv) {
-                txt_hgi_Causacion_Clase = datosv[0].StrClase;
-                Set_Causacion_Clase(datosv[0].StrClase);
-            });
-        }
-
-        TeclaEnterDocumento("txt_filtro_Causacion_Tercero");
-
-        //if (configuracion_transaccion_documento_causacion.encabezado_maneja_bodega) {
-        //	if ((txt_hgi_Documento_Bodega != "" && txt_hgi_Documento_Bodega != undefined) && (txt_hgi_Causacion_Tercero != "" && txt_hgi_Causacion_Tercero != undefined) && (txt_hgi_Causacion_Transaccion != "" && txt_hgi_Causacion_Transaccion != undefined)) {
-        //		SrvDocumentosCausaciones.ConsultarQrySaldoPedidos(txt_hgi_Documento_Bodega, txt_hgi_Causacion_Tercero, configuracion_transaccion_documento_causacion.encabezado_pedido_transaccion).then(function (data) {
-        //			Actualiza_Maestro_Documento_Pedido(data);
-        //		});
-        //	}
-        //}
-
-    }
-
-    //TeclaEnterDocumentosCausacionesucursal
-    $scope.TeclaEnterDocumentosCausacionesucursalCtrl = function (data) {
-        TeclaEnterDocumento("txt_filtro_Causacion_Sucursal");
-    }
-
-    $scope.TeclaEnterDocumentoCcostolCtrl = function (data) {
-        TeclaEnterDocumento("txt_filtro_Causacion_Ccosto");
-    }
-
-    $scope.TeclaEnterDocumentosCausacionesubCcostolCtrl = function (data) {
-        TeclaEnterDocumento("txt_filtro_Causacion_SubCcosto");
-    }
-
     function ConsultarCausacion(IdSeguridad) {
         SrvDocumentosCausaciones.ObtenerPorIdSeguridad(IdSeguridad).then(function (doc) {
 
@@ -3528,8 +3073,8 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
                     txt_hgi_Causacion_idSeguridad = documento.IdSeguridad;
                     txt_hgi_Causacion = documento.IntDocumento;
                     //Se debe Validar si se va a colocar dentro del tecla enter del tercero
-                    txt_hgi_Causacion_Tercero = documento.StrTercero
-                    txt_hgi_Causacion_Clase = documento.StrClase
+                    txt_hgi_Causacion_Tercero = documento.StrTercero;
+                    txt_hgi_Causacion_Clase = documento.StrClase;
 
                     //$rootScope.ConsultarProductos();
 
@@ -3577,15 +3122,11 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
                     LimpiarCausacion();
 
                     //Coloco el tab de General activo--se debe validar ya que aun tiene un pequeño detalle
-                    $('#txt_filtro_Causacion_Tercero').focus();
+                    $('#Causacion_Tercero').focus();
 
                     $("#lbl_causacion_ultimo_documento").text(datos.ultimo_consecutivo);
                     //Se valida si manesa control de consecutivo
                     documento_maneja_consecutivo = datos.maneja_consecutivo;
-                    //if (datos.maneja_consecutivo) {
-                    //$("#txtDocumentoCausacion").val(datos.ultimo_consecutivo + 1); //datos.ultimo_consecutivo
-                    //txt_hgi_Causacion = datos.ultimo_consecutivo + 1;
-                    //}
 
                     configuracion_transaccion_documento_causacion = datos;
 
@@ -3599,7 +3140,7 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
                 });
             }
 
-            setTimeout(function () { $('#txt_filtro_Causacion_Tercero').focus(); }, 1000);
+            setTimeout(function () { $('#Causacion_Tercero').focus(); }, 1000);
 
             //});
         });
@@ -3771,70 +3312,85 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
 
     //Cargar Lista de Pie de Pagina	
     //Cuenta
-    SrvComboTabla.ObtenerFiltro({
-        Titulo: "Cuenta",
-        Nombre: 'Documento_Causacion_Pie_Cuenta',
-        urlapi2: '/api/PlanContable/Consultar?cuenta_movimiento=true&valida_permiso=false',
-        urlapi3: '/api/PlanContable/ConsultarPorCodigo?ModoActual=true&codigo=',
-        ValidarVacio: true,
-        index: 4,
-        LargoCodigo: 4,
-        LargoTexto: 8,
-    }).then(function (Datos) {
-        $scope.Documento_Causacion_Pie_Cuenta = Datos;
-        setTimeout(function () {
-            Bloquear_Documento_Causacion_Pie_Cuenta();
-        }, 1000);
+    $("#Documento_Causacion_Pie_Cuenta").dxLookup({
+        dataSource: DevExpress.data.AspNet.createStore({
+            key: "StrIdCuenta",
+            loadUrl: sessionStorage.getItem("RutaServicios") + "api/PlanContable/ConsultarNew?valida_permiso=false",
+            onBeforeSend: function (method, ajaxOptions) {
+                ajaxOptions.headers = {
+                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                };
+            }
+        }),
+        valueExpr: "StrIdCuenta",
+        displayExpr: "StrDescripcion",
+        label: "Cuenta",
+        value: "",
+        placeholder: "",
+        tabIndex: -1,
+        readOnly: true
     });
 
     //Tercero
-    SrvComboTabla.ObtenerFiltro({
-        Titulo: "Tercero",
-        Nombre: 'Documento_Causacion_Pie_Tercero',
-        urlapi2: '/api/Terceros/Consultar?valida_permiso=false',
-        urlapi3: '/api/Terceros/ConsultarPorCodigo?codigo_identificacion=',
-        ValidarVacio: true,
-        index: 4,
-        LargoCodigo: 4,
-        LargoTexto: 8,
-    }).then(function (Datos) {
-        $scope.Documento_Causacion_Pie_Tercero = Datos;
-        setTimeout(function () {
-            Bloquear_Documento_Causacion_Pie_Tercero();
-        }, 1000);
+    $("#Documento_Causacion_Pie_Tercero").dxLookup({
+        dataSource: DevExpress.data.AspNet.createStore({
+            key: 'StrIdTercero',
+            loadUrl: sessionStorage.getItem("RutaServicios") + "api/Terceros/Obtener?valida_permiso=false",
+            onBeforeSend: function (method, ajaxOptions) {
+                ajaxOptions.headers = {
+                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                };
+            }
+        }),
+        valueExpr: "StrIdTercero",
+        displayExpr: "StrNombre",
+        label: "Tercero",
+        value: "",
+        placeholder:"",
+        tabIndex: -1,
+        readOnly: true
     });
 
-    // Centro de Cost
-    SrvComboTabla.ObtenerFiltro({
-        Titulo: "Centro de Costo",
-        Nombre: 'Documento_Causacion_Pie_CCosto',
-        urlapi: '/api/CentrosCostos/Consultar?valida_permiso=false',
-        ValidarVacio: true,
-        index: 8,
-        LargoCodigo: 4,
-        LargoTexto: 8,
-    }).then(function (Datos) {
-        $scope.Documento_Causacion_Pie_CCosto = Datos;
-        setTimeout(function () {
-            Bloquear_Documento_Causacion_Pie_CCosto();
-        }, 1000);
+    // Centro de Costo
+    $("#Documento_Causacion_Pie_CCosto").dxLookup({
+        dataSource: DevExpress.data.AspNet.createStore({
+            key: 'StrIdCCosto',
+            loadUrl: sessionStorage.getItem("RutaServicios") + "api/CentrosCostos/ObtenerLista?valida_permiso=false",
+            onBeforeSend: function (method, ajaxOptions) {
+                ajaxOptions.headers = {
+                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                };
+            }
+        }),
+        valueExpr: "StrIdCCosto",
+        displayExpr: "StrDescripcion",
+        label: "C. Costo",
+        value: "",
+        placeholder: "",
+        tabIndex: -1,
+        readOnly: true
     });
 
     // Sub Centro de Costo
-    SrvComboTabla.ObtenerFiltro({
-        Titulo: "Sub Centro de Costo",
-        Nombre: 'Documento_Causacion_Pie_SCCosto',
-        urlapi: '/api/SubCentrosCostos/Consultar?valida_permiso=false',
-        ValidarVacio: true,
-        index: 8,
-        LargoCodigo: 4,
-        LargoTexto: 8
-    }).then(function (Datos) {
-        $scope.Documento_Causacion_Pie_SCCosto = Datos;
-        setTimeout(function () {
-            Bloquear_Documento_Causacion_Pie_SCCosto();
-        }, 1000);
+    $("#Documento_Causacion_Pie_SCCosto").dxLookup({
+        dataSource: DevExpress.data.AspNet.createStore({
+            key: 'StrIdSubCCosto',
+            loadUrl: sessionStorage.getItem("RutaServicios") + "api/SubCentrosCostos/ObtenerLista?valida_permiso=false",
+            onBeforeSend: function (method, ajaxOptions) {
+                ajaxOptions.headers = {
+                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                };
+            }
+        }),
+        valueExpr: "StrIdSubCCosto",
+        displayExpr: "StrDescripcion",
+        label: "Sub CCosto",
+        value: "",
+        placeholder: "",
+        tabIndex: -1,
+        readOnly: true
     });
+
 
     function actualizar_descripcion_campos_encabezado(registro_actual) {
 
@@ -4257,31 +3813,112 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
         }
     }
 
-    $("#txt_filtro_Causacion_Transaccion").focus();
-
 });
+
+// Lista Transacciones
+function Set_Causacion_Transaccion(IntTransaccion) {
+    $('#Causacion_Transaccion').dxLookup({ value: IntTransaccion });
+}
+function Actualiza_TabIndex_Causacion_Transaccion(index) {
+    $("#Causacion_Transaccion").dxLookup({ tabIndex: index });
+}
+
+function Set_Causacion_Tercero(Tercero) {
+    $('#Causacion_Tercero').dxLookup({ value: Tercero });
+}
+function Actualiza_TabIndex_Causacion_Tercero(index) {
+    $("#Causacion_Tercero").dxLookup({ tabIndex: index });
+}
+function Desbloquear_Causacion_Tercero(index) {
+    $("#Causacion_Tercero").dxLookup({ disabled: false });
+}
+function Bloquear_Causacion_Tercero(index) {
+    $("#Causacion_Tercero").dxLookup({ disabled: true });
+}
+
+function Set_Causacion_Clase(Clase) {
+    $('#Causacion_Clase').dxLookup({ value: Clase });
+}
+function Actualiza_TabIndex_Causacion_Clase(index) {
+    $("#Causacion_Clase").dxLookup({ tabIndex: index });
+}
+function Desbloquear_Causacion_Clase(index) {
+    $("#Causacion_Clase").dxLookup({ disabled: false });
+}
+function Bloquear_Causacion_Clase(index) {
+    $("#Causacion_Clase").dxLookup({ disabled: true });
+}
+
+function Set_Causacion_Sucursal(Sucursal) {
+    $('#Causacion_Sucursal').dxLookup({ value: Sucursal });
+}
+function Actualiza_TabIndex_Causacion_Sucursal(index) {
+    $("#Causacion_Sucursal").dxLookup({ tabIndex: index });
+}
+function Desbloquear_Causacion_Sucursal(index) {
+    $("#Causacion_Sucursal").dxLookup({ disabled: false });
+}
+function Bloquear_Causacion_Sucursal(index) {
+    $("#Causacion_Sucursal").dxLookup({ disabled: true });
+}
+function Mostrar_Causacion_Sucursal(ver) {
+    $("#Causacion_Sucursal").dxLookup({ visible: ver });
+}
+
+function Set_Causacion_Ccosto(Ccosto) {
+    $('#Causacion_Ccosto').dxLookup({ value: Ccosto });
+}
+function Actualiza_TabIndex_Causacion_Ccosto(index) {
+    $("#Causacion_CCosto").dxLookup({ tabIndex: index });
+}
+function Desbloquear_Causacion_Ccosto(index) {
+    $("#Causacion_Ccosto").dxLookup({ disabled: false });
+}
+function Bloquear_Causacion_Ccosto(index) {
+    $("#Causacion_Ccosto").dxLookup({ disabled: true });
+}
+function Mostrar_Causacion_Ccosto(ver) {
+    $("#Causacion_Ccosto").dxLookup({ visible: ver });
+}
+
+function Set_Causacion_SubCcosto(SubCcosto) {
+    $('#Causacion_SubCcosto').dxLookup({ value: SubCcosto });
+}
+function Actualiza_TabIndex_Causacion_SubCcosto(index) {
+    $("#Causacion_SubCcosto").dxLookup({ tabIndex: index });
+}
+function Desbloquear_Causacion_SubCcosto(index) {
+    $("#Causacion_SubCcosto").dxLookup({ disabled: false });
+}
+function Bloquear_Causacion_SubCcosto(index) {
+    $("#Causacion_SubCcosto").dxLookup({ disabled: true });
+}
+function Mostrar_Causacion_SubCcosto(ver) {
+    $("#Causacion_SubCcosto").dxLookup({ visible: ver });
+}
+
+
+function Set_Documento_Causacion_Pie_Cuenta(Cuenta) {
+    $('#Documento_Causacion_Pie_Cuenta').dxLookup({ value: Cuenta });
+}
+
+function Set_Documento_Causacion_Pie_Tercero(Tercero) {
+    $('#Documento_Causacion_Pie_Tercero').dxLookup({ value: Tercero });
+}
+
+function Set_Documento_Causacion_Pie_CCosto(CCosto) {
+    $('#Documento_Causacion_Pie_CCosto').dxLookup({ value: CCosto });
+}
+
+function Set_Documento_Causacion_Pie_SCCosto(SubCcosto) {
+    $('#Documento_Causacion_Pie_SCCosto').dxLookup({ value: SubCcosto });
+}
+
+
 
 //Tecla Enter Transacciones
 function TeclaEnterDocumentoCausacionTransacciones() {
     angular.element('#DocumentosCausacionesGestionController').scope().TeclaEnterDocumentoCausacionTransaccionesCtrl(txt_hgi_Causacion_Transaccion, txt_hgi_Causacion);
-}
-
-//Tecla Enter Tercero
-function TeclaEnterDocumentoCausacionesTerceros() {
-    angular.element('#DocumentosCausacionesGestionController').scope().TeclaEnterDocumentoCausacionesTercerosCtrl(txt_hgi_Causacion_Tercero);
-}
-
-//TeclaEnterDocumentosCausacionesucursal
-function TeclaEnterDocumentosCausacionesucursal() {
-    angular.element('#DocumentosCausacionesGestionController').scope().TeclaEnterDocumentosCausacionesucursalCtrl(txt_hgi_Causacion_Sucursal);
-}
-
-function TeclaEnterDocumentoCcosto() {
-    angular.element('#DocumentosCausacionesGestionController').scope().TeclaEnterDocumentoCcostoCtrl(txt_hgi_Causacion_Ccosto);
-}
-
-function TeclaEnterDocumentosCausacionesubCcosto() {
-    angular.element('#DocumentosCausacionesGestionController').scope().TeclaEnterDocumentosCausacionesubCcostoCtrl(txt_hgi_Causacion_SubCcosto);
 }
 
 function TeclaEnterDocumentoCausacionCuenta(parametro, valor) {
