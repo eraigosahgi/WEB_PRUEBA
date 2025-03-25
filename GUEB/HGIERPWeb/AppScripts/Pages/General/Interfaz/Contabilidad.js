@@ -87,9 +87,9 @@ app.controller('ContabilidadController', function ContabilidadControllers($scope
             var result = e.validationGroup.validate();
             if (result.isValid) {
                 {
-                    if (txt_hgi_Contabilidad_Transaccion == "") {
+                    if (Datos_Contabilidad_Transaccion == "") {
 
-                        txt_hgi_Contabilidad_Transaccion = "*";
+                        Datos_Contabilidad_Transaccion = "*";
                     }
                     if (Datos_Contabilidad_Grupo == undefined) {
 
@@ -97,7 +97,7 @@ app.controller('ContabilidadController', function ContabilidadControllers($scope
 
                     }
 
-                    SrvContabilidad.Obtener(txt_hgi_Contabilidad_Transaccion, Datos_Contabilidad_Grupo).then(function (data) {
+                    SrvContabilidad.Obtener(Datos_Contabilidad_Transaccion, Datos_Contabilidad_Grupo).then(function (data) {
                         LoadSwalBasic('success', 'Notificación', 'Proceso finalizado.', 'btn btn-success', 'Aceptar');
 
                     });
