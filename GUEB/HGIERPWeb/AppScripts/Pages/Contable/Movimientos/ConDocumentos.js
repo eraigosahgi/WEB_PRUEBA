@@ -33,6 +33,7 @@ var condocumento_maneja_consecutivo = false;
 var txt_hgi_ConDocumento = "";
 var txt_hgi_ConDocumento_idSeguridad = "";
 var Datos_F4_PlanContable = [];
+var Datos_F4_PlanContableEquivalente = [];
 
 var ConDocumentosGeneral = [];
 AlmacenConDocumentosGeneral = new DevExpress.data.ArrayStore({
@@ -1067,9 +1068,12 @@ app.controller('ConDocumentosGestionController', function ConDocumentosGestionCo
 			                (configuracion_comprobante_condocumento.modo_contable_usuario == "0") ? detalle.StrCuentaPCGA = data.value : detalle.StrCuentaNIIF = data.value;
 			                ValidarConDocumentoCodigoCuenta(indice);
 			                if ($('#txtConDocumento_Detalle_CuentaContable_cursor_' + indice).val() != "") {
-			                    //ActualizarConDocumentoDetalle(detalle);
 			                    condocumento_detalle_pendiente_Por_Actualizar(options.row.rowIndex + 1);
 			                }
+			            },
+			            onFocusIn: function (data) {
+			                var index = options.row.rowIndex + 1;
+			                condocumento_idControlidCuenta = index;
 			            },
 			            onFocusOut: function (data) {
 			                ////	if ($('#txtConDocumento_Detalle_CuentaContable_cursor_' + (options.row.rowIndex + 1)).val() != "" && $('#txtConDocumento_Detalle_CuentaContable_cursor_' + (options.row.rowIndex + 1)).val() != undefined) {
@@ -1099,8 +1103,6 @@ app.controller('ConDocumentosGestionController', function ConDocumentosGestionCo
 			                    }
 			                }
 			            }]
-
-
 			        }).dxValidator({
 			            validationGroup: "ValidarGestionConDocumentoDetalle_" + consecutivoComprobante,
 			            validationRules: [
@@ -1393,21 +1395,14 @@ app.controller('ConDocumentosGestionController', function ConDocumentosGestionCo
 			                detalle.IntDebito = data.value;
 			                condocumento_detalle_pendiente_Por_Actualizar(options.row.rowIndex + 1);
 			            },
-			            onFocusOut: function (data) {
-			                if (options.value != data.component._parsedValue) {
-			                    detalle = options.data;
-			                    detalle.IntDebito = data.component._parsedValue;
-			                    options.value = data.component._parsedValue;
-			                    condocumento_detalle_pendiente_Por_Actualizar(options.row.rowIndex + 1);
-			                }
-			            },
-			            onKeyDown: function (data) {
-			                if (data.event.key == "Enter") {
-
-			                }
-			            }
-
-
+			            //onFocusOut: function (data) {
+			            //    if (options.value != data.component._parsedValue) {
+			            //        detalle = options.data;
+			            //        detalle.IntDebito = data.component._parsedValue;
+			            //        options.value = data.component._parsedValue;
+			            //        condocumento_detalle_pendiente_Por_Actualizar(options.row.rowIndex + 1);
+			            //    }
+			            //},
 			        }).dxValidator({
 			            validationGroup: "ValidarGestionConDocumentoDetalle_" + consecutivoComprobante,
 			            validationRules: [{
@@ -1437,7 +1432,6 @@ app.controller('ConDocumentosGestionController', function ConDocumentosGestionCo
 			                id: "txtConDocumento_Detalle_Credito_cursor_" + consecutivoComprobante,
 			                style: "width: 100%; text-align:right;",
 			            },
-
 			            tabIndex: ConDocumento_Indice,
 			            format: {
 			                type: "fixedPoint",
@@ -1449,14 +1443,14 @@ app.controller('ConDocumentosGestionController', function ConDocumentosGestionCo
 			                detalle.IntCredito = data.value;
 			                condocumento_detalle_pendiente_Por_Actualizar(options.row.rowIndex + 1);
 			            },
-			            onFocusOut: function (data) {
-			                if (options.value != data.component._parsedValue) {
-			                    detalle = options.data;
-			                    detalle.IntCredito = data.component._parsedValue;
-			                    options.value = data.component._parsedValue;
-			                    condocumento_detalle_pendiente_Por_Actualizar(options.row.rowIndex + 1);
-			                }
-			            },
+			            //onFocusOut: function (data) {
+			            //    if (options.value != data.component._parsedValue) {
+			            //        detalle = options.data;
+			            //        detalle.IntCredito = data.component._parsedValue;
+			            //        options.value = data.component._parsedValue;
+			            //        condocumento_detalle_pendiente_Por_Actualizar(options.row.rowIndex + 1);
+			            //    }
+			            //},
 			            onKeyDown: function (data) {
 			                if (data.event.key == "Enter") {
 
@@ -1497,13 +1491,9 @@ app.controller('ConDocumentosGestionController', function ConDocumentosGestionCo
 										, 200);
 			                            }
 			                        }
-
-
 			                    }
 			                }
 			            }
-
-
 			        }).dxValidator({
 			            validationGroup: "ValidarGestionConDocumentoDetalle_" + consecutivoComprobante,
 			            validationRules: [{
@@ -1560,7 +1550,6 @@ app.controller('ConDocumentosGestionController', function ConDocumentosGestionCo
 			                        detalle.IntBase = data.component._parsedValue;
 			                        GuardarConDocumentoDetalle(detalle);
 			                        //$("#txtConDocumento_Detalle_Boton_" + (options.row.rowIndex + 1)).hide();
-
 			                    } else {
 			                        var datos = $("#txtConDocumento_Detalle_Boton_" + (options.row.rowIndex + 1));
 			                        if (datos[0].accessKey == "si") {
@@ -1569,13 +1558,8 @@ app.controller('ConDocumentosGestionController', function ConDocumentosGestionCo
 			                            ActualizarConDocumentoDetalle(detalle, (options.row.rowIndex + 1));
 			                        }
 			                    }
-
-
-
 			                }
 			            }
-
-
 			        }).dxValidator({
 			            validationGroup: ValidarGestionConDocumentoDetalle,
 			            validationRules: [{
@@ -1584,8 +1568,6 @@ app.controller('ConDocumentosGestionController', function ConDocumentosGestionCo
 			            }]
 			        }).appendTo(container);
 			    },
-
-
 			},
 			//Botón Eliminar
 			{
@@ -1644,15 +1626,11 @@ app.controller('ConDocumentosGestionController', function ConDocumentosGestionCo
 			                } else {
 			                    DevExpress.ui.notify("Debe validar los campos que estan en color rojo para poder guardar", 'error', 3000);
 			                }
-
 			            },
 			            onContentReady: function (e) {
-
 			                setTimeout(function () {
 			                    $("#txtConDocumento_Detalle_Boton_" + (options.row.rowIndex + 1)).hide();
-			                }
-							, 200);
-
+			                }, 200);
 			            }
 			        }).appendTo(container);
 			    }
