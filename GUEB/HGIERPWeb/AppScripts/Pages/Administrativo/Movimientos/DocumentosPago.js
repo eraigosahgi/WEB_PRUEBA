@@ -1800,6 +1800,19 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 			                    //if (data.event.key == "Enter") {
 			                    //    irAlSiguienteCampoConDocumento("Detalle", $("#txtdocumento_detalle_pago_CuentaContable_cursor_" + (options.row.rowIndex + 1)).val(), (options.row.rowIndex + 1));
 			                    //}
+
+			                    if (data.event.key == "F5") {
+			                        data.event.preventDefault();
+			                        documento_detalle_activo = options.data;
+			                        var index = (options.row.rowIndex + 1);
+			                        if (documento_detalle_activo.Tr != null && documento_detalle_activo.Tr != '') {
+			                            SrvTransacciones.ConsultarDocumentoConsecutivo(documento_detalle_activo.Tr).then(function (datos) {
+			                                var nuevoValor = datos + 1;
+			                                data.component.option("value", nuevoValor);
+			                                options.data.Doc = nuevoValor;
+			                            });
+			                        }
+			                    }
 			                }
 			            }).dxValidator({
 			                validationGroup: "ValidarGestionDocumentoDetallePagos_" + consecutivoPago,
@@ -3489,7 +3502,7 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 
             }, function (response) {
                 if (response.indexOf("desea crearlo") > -1) {
-                    LoadSwalConfirm('error', 'Proceso', 'Documento no existe, desea crearlo?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', CrearDocumentoNuevo, detalle);
+                    LoadSwalConfirm('warning', 'Notificación', 'Documento no existe, desea crearlo?', 'btn btn-warning', 'Aceptar', 'btn btn-light', 'Cancelar', CrearDocumentoNuevo, detalle);
                 } else {
                     ErrorGeneral(response);
                 }
