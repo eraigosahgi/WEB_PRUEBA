@@ -3265,7 +3265,9 @@ namespace HGICtrlAdministrativo.Movimientos
 					}
 				}
 
-				objeto = Convertir(objeto);
+                objeto.DatVencimientoPuntos = (objeto.DatVencimientoPuntos == DateTime.MinValue) ? DateTime.Now : objeto.DatVencimientoPuntos;
+
+                objeto = Convertir(objeto);
 
 				//Si la transaccion maneja cartera, entonces el documento tiene que estar en 1
 				objeto.IntCartera = transaccion.IntDefaultCartera;
