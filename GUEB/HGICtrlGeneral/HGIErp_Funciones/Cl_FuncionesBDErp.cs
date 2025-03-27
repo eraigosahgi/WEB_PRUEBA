@@ -244,7 +244,11 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 		{
 			try
 			{
-				int EmpresaActual = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
+                PLote = (PLote != null) ? PLote : "0";
+                PTalla = (PTalla != null) ? PTalla : "0";
+                PColor = (PColor != null) ? PColor : "0";
+
+                int EmpresaActual = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
 				int AgnoActual = autenticacion.App_Parametros.UsuarioAnyo;
 				int PeriodoActual = autenticacion.App_Parametros.UsuarioPeriodo;
 

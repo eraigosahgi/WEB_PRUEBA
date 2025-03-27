@@ -127,18 +127,18 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 								else if (Saldo <= 0)
 								{
 									Respuesta = 2;
-									PMensaje = "La cantidad mas los pedidos supera el saldo existente" + Environment.NewLine;
-									PMensaje = PMensaje + "Producto " + PProducto + Environment.NewLine;
-									PMensaje = PMensaje + "Saldo    " + Saldo + Environment.NewLine;
-									PMensaje = PMensaje + "Pedido   " + Cantidad + Environment.NewLine;
+									PMensaje = "La cantidad mas los pedidos supera el saldo existente." + Environment.NewLine;
+									PMensaje = PMensaje + "Producto: " + PProducto + "," + Environment.NewLine;
+									PMensaje = PMensaje + "Saldo: " + Saldo + "," + Environment.NewLine;
+									PMensaje = PMensaje + "Pedido: " + Cantidad + Environment.NewLine;
 								}
 								else if (Cantidad > Saldo)
 								{
 									Respuesta = 2;
-									PMensaje = "La cantidad mas los pedidos supera el saldo existente" + Environment.NewLine;
-									PMensaje = PMensaje + "Producto " + PProducto + Environment.NewLine;
-									PMensaje = PMensaje + "Saldo    " + Saldo + Environment.NewLine;
-									PMensaje = PMensaje + "Pedido   " + Cantidad + Environment.NewLine;
+									PMensaje = "La cantidad mas los pedidos supera el saldo existente." + Environment.NewLine;
+									PMensaje = PMensaje + "Producto: " + PProducto + "," + Environment.NewLine;
+									PMensaje = PMensaje + "Saldo: " + Saldo + "," + Environment.NewLine;
+									PMensaje = PMensaje + "Pedido: " + Cantidad + Environment.NewLine;
 								}
 
 								break;

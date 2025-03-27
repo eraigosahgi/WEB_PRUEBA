@@ -5,6 +5,7 @@ using HGICtrlAdministrativo.Movimientos;
 using HGICtrlAdministrativo.Movimientos.Herramientas;
 using HGICtrlAdministrativo.Productos;
 using HGICtrlGeneral;
+using HGICtrlGeneral.Configuracion;
 using HGICtrlGeneral.HGIErp_Funciones;
 using HGICtrlGeneral.Usuarios;
 using HGICtrlUtilidades;
@@ -449,18 +450,20 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
         [JwtAuthentication]
         [HttpGet]
         [Route("api/Productos/ConsultarExistenciaAdmin")]
-        public HttpResponseMessage ConsultarExistenciaAdmin(string codigo_producto, string bodega = "0", string lote = "0", string talla = "0", string color = "0", short Pxlotes = 0)
+        public HttpResponseMessage ConsultarExistenciaAdmin(string codigo_producto, string transaccion, string bodega = "0", string lote = "0", string talla = "0", string color = "0", short Pxlotes = 0)
         {
             try
             {
                 //Metodo para actualizar el permiso según la aplicación
                 ActualizarPermisoAplicacion();
 
-                double inventario = 0;
+                decimal inventario = 0;
+                decimal saldo = 0;
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
 
                 Ctrl_Productos _productos = new Ctrl_Productos(auth);
+
                 TblProductos productos = new TblProductos();
 
                 productos = _productos.Consultar(codigo_producto);
@@ -471,24 +474,28 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
                     {
 
                         Ctrl_Inventarios ctrl_inventarios = new Ctrl_Inventarios(auth);
+                        Cl_FuncionesBDErp ctrl_erp = new Cl_FuncionesBDErp(auth);
 
                         try
                         {
                             inventario = ctrl_inventarios.ConsultarInventario(codigo_producto, bodega, lote, talla, color, Pxlotes);
+                            saldo = inventario - ctrl_erp.GetSaldoPedidoTotalXProducto(transaccion, codigo_producto);
                         }
                         catch (Exception)
                         {
                         }
                     }
-                    //else
-                    //{
-                    //    throw new ApplicationException("Producto no maneja kardex");
-                    //} 
                 }
+
+                object respuesta = new
+                {
+                    inventario,
+                    saldo
+                };
 
 
                 //Respuesta exitosa
-                return Request.CreateResponse(HttpStatusCode.OK, inventario);
+                return Request.CreateResponse(HttpStatusCode.OK, respuesta);
             }
             catch (Exception e)
             {

@@ -190,8 +190,19 @@
         });
     }
 
+    //Validar Valor Unitario
     this.ValidaVlrUnitario = function (transaccion, producto, bodega, tercero, fecha, valor_unitario) {
         return $http.get(sessionStorage.getItem("RutaServicios") + '/api/DocumentosDetalle/ValidaVlrUnitario?transaccion=' + transaccion + '&producto=' + producto + '&bodega=' + bodega + '&tercero=' + tercero + '&fecha=' + fecha + '&valor_unitario=' + valor_unitario).then(function (response) {
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
+
+    //Validar Cantidad
+    this.ValidarCantidad = function (transaccion, producto, bodega, lote, talla, color, cantidad) {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/DocumentosDetalle/ValidarCantidad?transaccion=' + transaccion + '&producto=' + producto + '&bodega=' + bodega + '&lote=' + lote + '&talla=' + talla + '&color=' + color + '&cantidad=' + cantidad).then(function (response) {
             return response.data;
         }, function (response) {
             ErrorGeneral(response.data);

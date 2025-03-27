@@ -2,6 +2,7 @@
 using HGICtrlAdministrativo.Movimientos;
 using HGICtrlAdministrativo.Productos;
 using HGICtrlGeneral.Configuracion;
+using HGICtrlGeneral.HGIErp_Funciones;
 using HGICtrlUtilidades;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
@@ -421,7 +422,6 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
             }
         }
 
-        // GET: api/TransaccionesApi
         [JwtAuthentication]
         [HttpGet]
         [Route("api/DocumentosDetalle/ValidaVlrUnitario")]
@@ -463,6 +463,41 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
             }
         }
 
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/DocumentosDetalle/ValidarCantidad")]
+        public HttpResponseMessage ValidarCantidad(string transaccion, string producto, string bodega, string lote, string talla, string color, decimal cantidad)
+        {
+            try
+            {
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+                Ctrl_Transacciones _trans = new Ctrl_Transacciones(auth);
+                Ctrl_Productos _prod = new Ctrl_Productos(auth);
+                Cl_FuncionesDocErp _doc = new Cl_FuncionesDocErp(auth);
+
+                ObjValidaCantidad resultado;
+                int Respuesta = 0;
+                string Pmensaje = "";
+
+                TblTransacciones TransaccionG = _trans.Consultar(transaccion);
+                TblProductos ProductoG = _prod.Consultar(producto);
+
+                resultado = _doc.ValidaCantidad(transaccion, TransaccionG.IntMensajeMAx, TransaccionG.IntMensajeMin, TransaccionG.IntTipoTransaccion, TransaccionG.IntControlExistencias, TransaccionG.IntManEnsamble, producto, ProductoG.StrUnidad, lote, talla, color, bodega, ref Respuesta, ref Pmensaje, ref cantidad, Convert.ToDouble(TransaccionG.IntCantidadMinima), "0");
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+
+        }
 
         #region Pedidos
         [JwtAuthentication]
@@ -641,7 +676,6 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
 
         //WMS
-
         [JwtAuthentication]
         [HttpGet]
         [Route("api/DocumentosDetalle/ConsultarDetalleDocumento")]

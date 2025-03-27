@@ -24,8 +24,8 @@
     }
 
     //Obtener 
-    this.ConsultarExistencia = function (codigo_producto, bodega) {
-        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Productos/ConsultarExistenciaAdmin?codigo_producto=' + codigo_producto + '&bodega=' + bodega).then(function (response) {
+    this.ConsultarExistencia = function (codigo_producto, transaccion, bodega) {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Productos/ConsultarExistenciaAdmin?codigo_producto=' + codigo_producto + '&transaccion=' + transaccion + '&bodega=' + bodega).then(function (response) {
             return response.data;
             imagen_de_carga = true;
         }, function (response) {
@@ -37,8 +37,8 @@
         });
     }
 
-    this.ConsultarExistenciaxlotes = function (codigo_producto, bodega, lote, talla, color) {
-        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Productos/ConsultarExistenciaAdmin?codigo_producto=' + codigo_producto + '&bodega=' + bodega + '&lote=' + lote + '&talla=' + talla + '&color=' + color + '&Pxlotes=1').then(function (response) {
+    this.ConsultarExistenciaxlotes = function (codigo_producto, transaccion,  bodega, lote, talla, color) {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Productos/ConsultarExistenciaAdmin?codigo_producto=' + codigo_producto + '&transaccion=' + transaccion + '&bodega=' + bodega + '&lote=' + lote + '&talla=' + talla + '&color=' + color + '&Pxlotes=1').then(function (response) {
             return response.data;
             imagen_de_carga = true;
         }, function (response) {

@@ -63,7 +63,7 @@ namespace HGICtrlAdministrativo.Informes
 
 
 
-        public double ConsultarInventario(string codigo_producto, string codigo_bodega, string codigo_lote, string codigo_talla, string codigo_color, short Pxlotes)
+        public decimal ConsultarInventario(string codigo_producto, string codigo_bodega, string codigo_lote, string codigo_talla, string codigo_color, short Pxlotes)
         {
             try
             {
@@ -72,7 +72,7 @@ namespace HGICtrlAdministrativo.Informes
 
                 decimal Saldo = ctrl_erp.GetInventarioSaldo(codigo_producto, codigo_lote, codigo_talla, codigo_color, codigo_bodega, "0", Pxlotes, Pxlotes, Pxlotes, true);
 
-                double respuesta = Convert.ToDouble(Saldo);
+                decimal respuesta = Convert.ToDecimal(Saldo);
 
                 return respuesta;
 

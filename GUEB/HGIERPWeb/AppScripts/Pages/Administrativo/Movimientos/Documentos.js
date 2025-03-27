@@ -921,6 +921,8 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
     function EliminarDocumento(IdSeguridad) {
         SrvDocumentos.Eliminar(IdSeguridad).then(function (data) {
             $("#lbldocumento_existencia").text("");
+            $("#lbldocumento_disponible").text("");
+
             try {
                 if (data != "" && data != undefined) {
                     LoadSwalBasic('error', 'Proceso', data, 'btn btn-danger', 'Aceptar');
@@ -1119,6 +1121,8 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
          */
         txt_hgi_Documento_idSeguridad = "";
         $("#lbldocumento_existencia").text("");
+        $("#lbldocumento_disponible").text("");
+
 
         // Resetar valores variables
         txt_hgi_Documento_fecha = new Date().toDateString();
@@ -3696,7 +3700,8 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			                        detalle.IntCantidad = data.component._parsedValue;
 			                        options.value = data.component._parsedValue;
 			                        Detalle_Pendiente_Por_Actualizar(options.row.rowIndex + 1);
-			                        $rootScope.validaExistencia(detalle.StrProducto, options.row.rowIndex + 1, false);
+			                        //$rootScope.validaExistencia(detalle.StrProducto, options.row.rowIndex + 1, false);
+			                        $rootScope.validaCantidad(detalle.StrProducto, detalle.StrLote, detalle.StrTalla, detalle.StrColor, detalle.IntCantidad, options.row.rowIndex + 1, false)
 			                    }
 			                },
 			                onFocusOut: function (data) {
@@ -4670,6 +4675,16 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			                                    }, 500);
 			                                    throw "Salir del forEach";
 			                                }
+
+			                                if (configuracion_transaccion_documento.control_existencias == 3 && v.message == "Saldo Inexistente") {
+			                                    permite_guardar = false;
+			                                    DevExpress.ui.notify(v.message, 'error', 3000);
+			                                    setTimeout(function () {
+			                                        $("#txtDocumento_Detalle_Cantidad_cursor_" + index).focus();
+			                                    }, 500);
+			                                    throw "Salir del forEach";
+			                                }
+
 			                                if ((configuracion_transaccion_documento.control_costo == 2 && v.message == " Precio por Debajo Del costo")) {//Bloqueo
 			                                    permite_guardar = false;
 			                                    DevExpress.ui.notify(v.message, 'error', 3000);
@@ -4711,7 +4726,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			                                    permite_guardar = false;
 			                                }
 			                            });
-			                        } catch (e) { }
+			                        } catch (e) { $("#wait").hide() }
 			                        if (permite_guardar) {
 			                            GuardaOActualiza(options);
 			                        }
@@ -5147,6 +5162,8 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
     //Eliminar Detalle
     function EliminarDetalle(IdSeguridad) {
         $("#lbldocumento_existencia").text("");
+        $("#lbldocumento_disponible").text("");
+
         SrvDocumentos.EliminarDetalle(IdSeguridad).then(function (data) {
             AlmacenDocumentos.push([{
                 type: "remove",
@@ -7299,6 +7316,8 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		 */
         txt_hgi_Documento_idSeguridad = "";
         $("#lbldocumento_existencia").text("");
+        $("#lbldocumento_disponible").text("");
+
 
         // Resetar valores variables
         txt_hgi_Documento_fecha = new Date().toDateString();
@@ -7694,6 +7713,10 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
         if (configuracion_transaccion_documento.existencia) {
             $("#lbldocumento_existencia").text("Existencia: ");
+
+            if (configuracion_transaccion_documento.control_existencias == 3) {
+                $("#lbldocumento_disponible").text("Disponible: ");
+            }
         }
     }
 
@@ -7823,14 +7846,27 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
             validationGroup: ValidarGestionDocumento,
         });
 
-
         $("#lbldocumento_existencia").text("");
+        $("#lbldocumento_disponible").text("");
+
         if (datos.existencia) {
             $("#lbldocumento_existencia").attr('style', 'display:block ; margin-bottom: 16px; padding-left: 7px');
             $("#lbldocumento_existencia").text("Existencia: ");
+
+            if (datos.control_existencias == 3) {
+                $("#lbldocumento_disponible").attr('style', 'display:block ; margin-bottom: 16px; padding-left: 7px; margin-left: 16px');
+                $("#lbldocumento_disponible").text("Disponible: ");
+            } else {
+                $("#lbldocumento_disponible").attr('style', 'display:none');
+                $("#lbldocumento_disponible").text("");
+            }
+
         } else {
             $("#lbldocumento_existencia").attr('style', 'display:none');
             $("#lbldocumento_existencia").text("");
+
+            $("#lbldocumento_disponible").attr('style', 'display:none');
+            $("#lbldocumento_disponible").text("");
         }
 
         //General
@@ -9629,7 +9665,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
         });
     }
 
-    $rootScope.ActualizarCantidadMaxima = function (index, cantidad) {
+    $rootScope.ActualizarCantidadMaxima = function (index, cantidad, mensaje) {
         if (configuracion_transaccion_documento.control_existencias > 0 && configuracion_transaccion_documento.det_valida_cantidad) { //Bloquea y Alerta
             if (cantidad != undefined) {
                 $('#txtDocumento_Detalle_Cantidad_' + index).dxNumberBox().dxValidator({
@@ -9655,6 +9691,11 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                     ]
                 });
 
+                if (mensaje == null || mensaje == "" || mensaje == undefined) {
+                    mensaje = "Saldo Inexistente"
+                }
+
+
                 if (configuracion_transaccion_documento.control_existencias == 1) {//Alerta
                     if ($("#txtDocumento_Detalle_Cantidad_" + index).dxNumberBox("instance").option().value > cantidad) {
                         DevExpress.ui.notify("Cantidad Inexistente", 'warning', 3000);
@@ -9665,6 +9706,25 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                         DevExpress.ui.notify("Cantidad Inexistente", 'error', 3000);
                     }
                 }
+
+                if (configuracion_transaccion_documento.control_existencias == 3) {//Bloqueo Saldo - Pedidos
+                    if ($("#txtDocumento_Detalle_Cantidad_" + index).dxNumberBox("instance").option().value > cantidad) {
+                        DevExpress.ui.notify(mensaje, 'error', 3000);
+                    }
+                }
+            }
+        }
+    }
+
+    $rootScope.validaCantidad = function (Producto, Lote, Talla, Color, Cantidad, index, focus) {
+        if (configuracion_transaccion_documento.det_valida_cantidad) {
+            if (Producto != "") {
+                imagen_de_carga = false;
+                SrvDocumentos.ValidarCantidad(txt_hgi_Documento_Transaccion, Producto, txt_hgi_Documento_Bodega, Lote, Talla, Color, Cantidad).then(function (data) {
+                    if (!focus) {
+                        $rootScope.ActualizarCantidadMaxima(index, data.Saldo, data.Mensaje);
+                    }
+                });
             }
         }
     }
@@ -9673,11 +9733,21 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
         if (configuracion_transaccion_documento.existencia || configuracion_transaccion_documento.det_valida_cantidad) {
             if (Producto != "") {
                 imagen_de_carga = false;
-                SrvProductos.ConsultarExistencia(Producto, txt_hgi_Documento_Bodega).then(function (data) {
-                    var existencia = (data == undefined) ? '' : data;
+                SrvProductos.ConsultarExistencia(Producto,txt_hgi_Documento_Transaccion, txt_hgi_Documento_Bodega).then(function (data) {
+
+                    var existencia = (data.inventario == undefined) ? '' : data.inventario;
+                    var disponible = (data.saldo == undefined) ? '' : data.saldo;
+
                     $("#lbldocumento_existencia").text("Existencia: " + existencia);
+
+                    if (configuracion_transaccion_documento.control_existencias == 3) {
+                        $("#lbldocumento_disponible").text("Disponible: " + disponible);
+                    } else {
+                        $("#lbldocumento_disponible").text("");
+                    }
+
                     if (!focus) {
-                        $rootScope.ActualizarCantidadMaxima(index, data);
+                        $rootScope.ActualizarCantidadMaxima(index, data.inventario);
                     }
                 });
             } else {
@@ -9714,11 +9784,20 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
         if (configuracion_transaccion_documento.existencia || configuracion_transaccion_documento.det_valida_cantidad) {
             if (Producto != "") {
                 imagen_de_carga = false;
-                SrvProductos.ConsultarExistenciaxlotes(Producto, txt_hgi_Documento_Bodega, lote, talla, color).then(function (data) {
-                    var existencia = (data == undefined) ? '' : data;
+                SrvProductos.ConsultarExistenciaxlotes(Producto, txt_hgi_Documento_Transaccion, txt_hgi_Documento_Bodega, lote, talla, color).then(function (data) {
+                    var existencia = (data.inventario == undefined) ? '' : data.inventario;
+                    var disponible = (data.saldo == undefined) ? '' : data.saldo;
+
                     $("#lbldocumento_existencia").text("Existencia: " + existencia);
+
+                    if (configuracion_transaccion_documento.control_existencias == 3) {
+                        $("#lbldocumento_disponible").text("Disponible: " + disponible);
+                    } else {
+                        $("#lbldocumento_disponible").text("");
+                    }
+
                     if (!focus) {
-                        $rootScope.ActualizarCantidadMaxima(index, data);
+                        $rootScope.ActualizarCantidadMaxima(index, data.inventario);
                     }
                 });
             } else {
@@ -9784,9 +9863,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
                 //transaccion, producto, bodega, tercero, fecha, valor_unitario
                 var fecha_doc = $("#txtDocumento_Fecha").dxDateBox("instance").option().value;
-                SrvDocumentos.ValidaVlrUnitario(txt_hgi_Documento_Transaccion, Producto, txt_hgi_Documento_Bodega, txt_hgi_Documento_Tercero, fecha_doc, Precio).then(function (data) {
-                    //$("#lbldocumento_existencia").text("Existencia: " + data);
-                    //$rootScope.ActualizarPrecioMinimo(index);					
+                SrvDocumentos.ValidaVlrUnitario(txt_hgi_Documento_Transaccion, Producto, txt_hgi_Documento_Bodega, txt_hgi_Documento_Tercero, fecha_doc, Precio).then(function (data) {				
                     return false;
                 });
             }
@@ -11303,7 +11380,7 @@ app.controller('F4LotesController', function F4LotesController($scope, $rootScop
                 var codigo_color = "0";
 
                 LoteExiste = true;
-                $rootScope.validaExistenciaLotes(codigo_producto, documento_idControlProducto, codigo_lote, codigo_talla, codigo_color, false);
+                //$rootScope.validaExistenciaLotes(codigo_producto, documento_idControlProducto, codigo_lote, codigo_talla, codigo_color, false);
 
                 if (configuracion_transaccion_documento.det_mostrar_talla && Valores_Defecto.IntInvTalla) {
                     $rootScope.ConsultarTallas(codigo_producto, codigo_lote);
@@ -11699,7 +11776,7 @@ app.controller('F4TallasController', function F4TallasController($scope, $rootSc
                 }
 
                 TallaExiste = true;
-                $rootScope.validaExistenciaLotes(codigo_producto, documento_idControlProducto, codigo_lote, codigo_talla, codigo_color, false);
+                //$rootScope.validaExistenciaLotes(codigo_producto, documento_idControlProducto, codigo_lote, codigo_talla, codigo_color, false);
 
                 if (configuracion_transaccion_documento.det_mostrar_color && Valores_Defecto.IntInvColor) {
                     if (configuracion_transaccion_documento.det_mostrar_lote && Valores_Defecto.IntInventarioLote) {
@@ -11969,7 +12046,7 @@ app.controller('F4ColoresController', function F4ColoresController($scope, $root
                 }
 
                 ColorExiste = true;
-                $rootScope.validaExistenciaLotes(codigo_producto, documento_idControlProducto, codigo_lote, codigo_talla, codigo_color, false);
+                //$rootScope.validaExistenciaLotes(codigo_producto, documento_idControlProducto, codigo_lote, codigo_talla, codigo_color, false);
 
                 break;
             }
@@ -12439,7 +12516,7 @@ app.controller('F5SaldosLotesController', function F5SaldosLotesController($scop
                 var codigo_color = "0";
 
                 LoteExiste = true;
-                $rootScope.validaExistenciaLotes(codigo_producto, documento_idControlProducto, codigo_lote, codigo_talla, codigo_color, false);
+                //$rootScope.validaExistenciaLotes(codigo_producto, documento_idControlProducto, codigo_lote, codigo_talla, codigo_color, false);
 
                 if (configuracion_transaccion_documento.det_mostrar_talla && Valores_Defecto.IntInvTalla) {
                     $rootScope.ConsultarTallas(codigo_producto, codigo_lote);
