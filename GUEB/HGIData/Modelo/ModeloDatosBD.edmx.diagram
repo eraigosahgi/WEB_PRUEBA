@@ -767,6 +767,10 @@
         <EntityTypeShape EntityType="ModelBD.QrySaldosInvCant" Width="1.5" PointX="5.375" PointY="5.75" />
         <EntityTypeShape EntityType="ModelBD.QryCartera" Width="1.5" PointX="7.375" PointY="0.75" />
         <EntityTypeShape EntityType="ModelBD.QryCarteraVencida" Width="1.5" PointX="0.75" PointY="7.75" />
+        <EntityTypeShape EntityType="ModelBD.TblReportesFiltros" Width="1.5" PointX="13" PointY="31.75" />
+        <EntityTypeShape EntityType="ModelBD.TblReportesFiltrosLista" Width="1.5" PointX="15.25" PointY="32" />
+        <AssociationConnector Association="ModelBD.FK_TblReportesFiltros_TblReportes" />
+        <AssociationConnector Association="ModelBD.FK_TblReportesFiltrosLista_TblReportesFiltros" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

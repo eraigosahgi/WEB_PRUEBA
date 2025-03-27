@@ -3027,6 +3027,8 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
           <Property Name="IntFacturaxIva" Type="smallint" Nullable="false" />
           <Property Name="IntDecimalesEnsamble" Type="smallint" Nullable="false" />
           <Property Name="IntReliquidaxBodega" Type="bit" Nullable="false" />
+          <Property Name="IntPagReporteI" Type="int" Nullable="false" />
+          <Property Name="IntPagReporteF" Type="int" Nullable="false" />
         </EntityType>
         <EntityType Name="TblEmpresasCamposFormato">
           <Key>
@@ -6800,6 +6802,31 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
           <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
           <Property Name="IntVisible" Type="bit" Nullable="false" />
         </EntityType>
+        <EntityType Name="TblReportesFiltros">
+          <Key>
+            <PropertyRef Name="StrIdReporte" />
+            <PropertyRef Name="StrCampoFiltro" />
+          </Key>
+          <Property Name="StrIdReporte" Type="nvarchar" MaxLength="3" Nullable="false" />
+          <Property Name="StrCampoFiltro" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="StrTipoFiltro" Type="bigint" Nullable="false" />
+          <Property Name="StrFiltroTabla" Type="nvarchar" MaxLength="100" />
+          <Property Name="StrFiltroCampoValor" Type="nvarchar" MaxLength="100" />
+          <Property Name="StrFiltroCampoDescripcion" Type="nvarchar" MaxLength="100" />
+          <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
+        </EntityType>
+        <EntityType Name="TblReportesFiltrosLista">
+          <Key>
+            <PropertyRef Name="StrIdReporte" />
+            <PropertyRef Name="StrCampoFiltro" />
+            <PropertyRef Name="StrValor" />
+          </Key>
+          <Property Name="StrIdReporte" Type="nvarchar" MaxLength="3" Nullable="false" />
+          <Property Name="StrCampoFiltro" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="StrValor" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="StrDescripcion" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
+        </EntityType>
         <EntityType Name="TblResponsabilidadesDIAN">
           <Key>
             <PropertyRef Name="StrIdCodigo" />
@@ -8053,6 +8080,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
           <Property Name="IntValidacionPrMin" Type="smallint" Nullable="false" />
           <Property Name="IntCambiaFPago" Type="smallint" Nullable="false" />
           <Property Name="IntImpuesto1Costo" Type="bit" Nullable="false" />
+          <Property Name="IntBusquedaPosTactil" Type="smallint" Nullable="false" />
         </EntityType>
         <EntityType Name="TblTransaccionesCaja">
           <Key>
@@ -8372,6 +8400,28 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
           <Property Name="IntUltAppAuth" Type="smallint" />
           <Property Name="DatExpiracionTokenWS" Type="datetime" />
           <Property Name="IntTipoLecturaTicket" Type="smallint" Nullable="false" />
+          <Property Name="IdTokenCo" Type="uniqueidentifier" />
+          <Property Name="IdTokenNo" Type="uniqueidentifier" />
+          <Property Name="IdTokenPos" Type="uniqueidentifier" />
+          <Property Name="IntEmpresaCrm" Type="smallint" Nullable="false" />
+          <Property Name="IntAnoCrm" Type="smallint" Nullable="false" />
+          <Property Name="IntPeriodoCrm" Type="smallint" Nullable="false" />
+          <Property Name="IntEstadoCrm" Type="smallint" Nullable="false" />
+          <Property Name="IdTokenCrm" Type="uniqueidentifier" />
+          <Property Name="IntEmpresaWms" Type="smallint" Nullable="false" />
+          <Property Name="IntAnoWms" Type="smallint" Nullable="false" />
+          <Property Name="IntPeriodoWms" Type="smallint" Nullable="false" />
+          <Property Name="IntEstadoWms" Type="smallint" Nullable="false" />
+          <Property Name="IdTokenWms" Type="uniqueidentifier" />
+          <Property Name="IntEmpresaPh" Type="smallint" Nullable="false" />
+          <Property Name="IntAnoPh" Type="smallint" Nullable="false" />
+          <Property Name="IntPeriodoPh" Type="smallint" Nullable="false" />
+          <Property Name="IntEstadoPh" Type="smallint" Nullable="false" />
+          <Property Name="IdTokenPh" Type="uniqueidentifier" />
+          <Property Name="IntEstadoAdmWeb" Type="smallint" Nullable="false" />
+          <Property Name="IntEstadoCoWeb" Type="smallint" Nullable="false" />
+          <Property Name="IntEstadoNoWeb" Type="smallint" Nullable="false" />
+          <Property Name="IntEstadoPosWeb" Type="smallint" Nullable="false" />
         </EntityType>
         <EntityType Name="TblUsuariosCaja">
           <Key>
@@ -12797,6 +12847,32 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosInvP' no tiene definida 
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_TblReportesFiltros_TblReportes">
+          <End Role="TblReportes" Type="Self.TblReportes" Multiplicity="1" />
+          <End Role="TblReportesFiltros" Type="Self.TblReportesFiltros" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TblReportes">
+              <PropertyRef Name="StrIdReporte" />
+            </Principal>
+            <Dependent Role="TblReportesFiltros">
+              <PropertyRef Name="StrIdReporte" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TblReportesFiltrosLista_TblReportesFiltros">
+          <End Role="TblReportesFiltros" Type="Self.TblReportesFiltros" Multiplicity="1" />
+          <End Role="TblReportesFiltrosLista" Type="Self.TblReportesFiltrosLista" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TblReportesFiltros">
+              <PropertyRef Name="StrIdReporte" />
+              <PropertyRef Name="StrCampoFiltro" />
+            </Principal>
+            <Dependent Role="TblReportesFiltrosLista">
+              <PropertyRef Name="StrIdReporte" />
+              <PropertyRef Name="StrCampoFiltro" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_TblResponsabilidadesTerceros_TblResponsabilidadesDIAN">
           <End Role="TblResponsabilidadesDIAN" Type="Self.TblResponsabilidadesDIAN" Multiplicity="1" />
           <End Role="TblResponsabilidadesTerceros" Type="Self.TblResponsabilidadesTerceros" Multiplicity="*" />
@@ -13780,6 +13856,8 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosInvP' no tiene definida 
           <EntitySet Name="TblReportes" EntityType="Self.TblReportes" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TblReportesAplicacion" EntityType="Self.TblReportesAplicacion" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TblReportesCampos" EntityType="Self.TblReportesCampos" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TblReportesFiltros" EntityType="Self.TblReportesFiltros" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TblReportesFiltrosLista" EntityType="Self.TblReportesFiltrosLista" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TblResponsabilidadesDIAN" EntityType="Self.TblResponsabilidadesDIAN" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TblResponsabilidadesTerceros" EntityType="Self.TblResponsabilidadesTerceros" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TblResultados" EntityType="Self.TblResultados" Schema="dbo" store:Type="Tables" />
@@ -15145,6 +15223,14 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosInvP' no tiene definida 
           <AssociationSet Name="FK_TblReportesAplicacion_TblReportes" Association="Self.FK_TblReportesAplicacion_TblReportes">
             <End Role="TblReportes" EntitySet="TblReportes" />
             <End Role="TblReportesAplicacion" EntitySet="TblReportesAplicacion" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TblReportesFiltros_TblReportes" Association="Self.FK_TblReportesFiltros_TblReportes">
+            <End Role="TblReportes" EntitySet="TblReportes" />
+            <End Role="TblReportesFiltros" EntitySet="TblReportesFiltros" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TblReportesFiltrosLista_TblReportesFiltros" Association="Self.FK_TblReportesFiltrosLista_TblReportesFiltros">
+            <End Role="TblReportesFiltros" EntitySet="TblReportesFiltros" />
+            <End Role="TblReportesFiltrosLista" EntitySet="TblReportesFiltrosLista" />
           </AssociationSet>
           <AssociationSet Name="FK_TblResponsabilidadesTerceros_TblResponsabilidadesDIAN" Association="Self.FK_TblResponsabilidadesTerceros_TblResponsabilidadesDIAN">
             <End Role="TblResponsabilidadesDIAN" EntitySet="TblResponsabilidadesDIAN" />
@@ -17079,6 +17165,16 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosInvP' no tiene definida 
           <EntitySet Name="QrySaldosInvCant" EntityType="ModelBD.QrySaldosInvCant" />
           <EntitySet Name="QryCartera" EntityType="ModelBD.QryCartera" />
           <EntitySet Name="QryCarteraVencida" EntityType="ModelBD.QryCarteraVencida" />
+          <EntitySet Name="TblReportesFiltros" EntityType="ModelBD.TblReportesFiltros" />
+          <EntitySet Name="TblReportesFiltrosLista" EntityType="ModelBD.TblReportesFiltrosLista" />
+          <AssociationSet Name="FK_TblReportesFiltros_TblReportes" Association="ModelBD.FK_TblReportesFiltros_TblReportes">
+            <End Role="TblReportes" EntitySet="TblReportes" />
+            <End Role="TblReportesFiltros" EntitySet="TblReportesFiltros" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TblReportesFiltrosLista_TblReportesFiltros" Association="ModelBD.FK_TblReportesFiltrosLista_TblReportesFiltros">
+            <End Role="TblReportesFiltros" EntitySet="TblReportesFiltros" />
+            <End Role="TblReportesFiltrosLista" EntitySet="TblReportesFiltrosLista" />
+          </AssociationSet>
         </EntityContainer>
         <ComplexType Name="Sp_EntradasProductos_Result">
           <Property Type="String" Name="Tr" Nullable="false" MaxLength="50" />
@@ -23707,6 +23803,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosInvP' no tiene definida 
           <Property Name="IntEdicion" Type="Int32" />
           <Property Name="IdProceso" Type="Int32" Nullable="false" />
           <NavigationProperty Name="TblReportesAplicacion" Relationship="ModelBD.FK_TblReportesAplicacion_TblReportes" FromRole="TblReportes" ToRole="TblReportesAplicacion" />
+          <NavigationProperty Name="TblReportesFiltros" Relationship="ModelBD.FK_TblReportesFiltros_TblReportes" FromRole="TblReportes" ToRole="TblReportesFiltros" />
         </EntityType>
         <EntityType Name="TblReportesAplicacion">
           <Key>
@@ -25086,6 +25183,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosInvP' no tiene definida 
           <NavigationProperty Name="TblTransaccionesRestriccion" Relationship="ModelBD.FK_TblTransaccionesRestriccion_TblTransacciones" FromRole="TblTransacciones" ToRole="TblTransaccionesRestriccion" />
           <NavigationProperty Name="TblTransaccionUsuario" Relationship="ModelBD.FK_TblTransaccionUsuario_TblTransacciones" FromRole="TblTransacciones" ToRole="TblTransaccionUsuario" />
           <Property Name="IntImpuesto1Costo" Type="Boolean" Nullable="false" />
+          <Property Name="IntBusquedaPosTactil" Type="Int16" Nullable="false" />
         </EntityType>
         <EntityType Name="TblTransaccionesCaja">
           <Key>
@@ -25428,6 +25526,28 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosInvP' no tiene definida 
           <NavigationProperty Name="TblUsuariosXPerfil" Relationship="ModelBD.FK_TblUsuariosXPerfil_TblUsuarios" FromRole="TblUsuarios" ToRole="TblUsuariosXPerfil" />
           <Property Name="DatExpiracionTokenWS" Type="DateTime" Precision="3" />
           <Property Name="IntTipoLecturaTicket" Type="Int16" Nullable="false" />
+          <Property Name="IdTokenCo" Type="Guid" />
+          <Property Name="IdTokenNo" Type="Guid" />
+          <Property Name="IdTokenPos" Type="Guid" />
+          <Property Name="IntEmpresaCrm" Type="Int16" Nullable="false" />
+          <Property Name="IntAnoCrm" Type="Int16" Nullable="false" />
+          <Property Name="IntPeriodoCrm" Type="Int16" Nullable="false" />
+          <Property Name="IntEstadoCrm" Type="Int16" Nullable="false" />
+          <Property Name="IdTokenCrm" Type="Guid" />
+          <Property Name="IntEmpresaWms" Type="Int16" Nullable="false" />
+          <Property Name="IntAnoWms" Type="Int16" Nullable="false" />
+          <Property Name="IntPeriodoWms" Type="Int16" Nullable="false" />
+          <Property Name="IntEstadoWms" Type="Int16" Nullable="false" />
+          <Property Name="IdTokenWms" Type="Guid" />
+          <Property Name="IntEmpresaPh" Type="Int16" Nullable="false" />
+          <Property Name="IntAnoPh" Type="Int16" Nullable="false" />
+          <Property Name="IntPeriodoPh" Type="Int16" Nullable="false" />
+          <Property Name="IntEstadoPh" Type="Int16" Nullable="false" />
+          <Property Name="IdTokenPh" Type="Guid" />
+          <Property Name="IntEstadoAdmWeb" Type="Int16" Nullable="false" />
+          <Property Name="IntEstadoCoWeb" Type="Int16" Nullable="false" />
+          <Property Name="IntEstadoNoWeb" Type="Int16" Nullable="false" />
+          <Property Name="IntEstadoPosWeb" Type="Int16" Nullable="false" />
         </EntityType>
         <EntityType Name="TblUsuariosCaja">
           <Key>
@@ -30973,6 +31093,8 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosInvP' no tiene definida 
           <NavigationProperty Name="TblVariablesDetalle" Relationship="ModelBD.FK_TblVariablesDetalle_TblEmpresas" FromRole="TblEmpresas" ToRole="TblVariablesDetalle" />
           <Property Name="IntDecimalesEnsamble" Type="Int16" Nullable="false" />
           <Property Name="IntReliquidaxBodega" Type="Boolean" Nullable="false" />
+          <Property Name="IntPagReporteI" Type="Int32" Nullable="false" />
+          <Property Name="IntPagReporteF" Type="Int32" Nullable="false" />
         </EntityType>
         <Association Name="FK_TblEmpresasCamposFormato_TblEmpresas">
           <End Type="ModelBD.TblEmpresas" Role="TblEmpresas" Multiplicity="1" />
@@ -31174,6 +31296,60 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosInvP' no tiene definida 
           <Property Name="IntEdadDoc" Type="Int32" />
           <Property Name="IntCupo" Type="Int64" />
         </EntityType>
+        <EntityType Name="TblReportesFiltros">
+          <Key>
+            <PropertyRef Name="StrIdReporte" />
+            <PropertyRef Name="StrCampoFiltro" />
+          </Key>
+          <Property Name="StrIdReporte" Type="String" Nullable="false" MaxLength="3" FixedLength="false" Unicode="true" />
+          <Property Name="StrCampoFiltro" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="StrTipoFiltro" Type="Int64" Nullable="false" />
+          <Property Name="StrFiltroTabla" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="StrFiltroCampoValor" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="StrFiltroCampoDescripcion" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
+          <NavigationProperty Name="TblReportes" Relationship="ModelBD.FK_TblReportesFiltros_TblReportes" FromRole="TblReportesFiltros" ToRole="TblReportes" />
+          <NavigationProperty Name="TblReportesFiltrosLista" Relationship="ModelBD.FK_TblReportesFiltrosLista_TblReportesFiltros" FromRole="TblReportesFiltros" ToRole="TblReportesFiltrosLista" />
+        </EntityType>
+        <EntityType Name="TblReportesFiltrosLista">
+          <Key>
+            <PropertyRef Name="StrIdReporte" />
+            <PropertyRef Name="StrCampoFiltro" />
+            <PropertyRef Name="StrValor" />
+          </Key>
+          <Property Name="StrIdReporte" Type="String" Nullable="false" MaxLength="3" FixedLength="false" Unicode="true" />
+          <Property Name="StrCampoFiltro" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="StrValor" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="StrDescripcion" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
+          <NavigationProperty Name="TblReportesFiltros" Relationship="ModelBD.FK_TblReportesFiltrosLista_TblReportesFiltros" FromRole="TblReportesFiltrosLista" ToRole="TblReportesFiltros" />
+        </EntityType>
+        <Association Name="FK_TblReportesFiltros_TblReportes">
+          <End Type="ModelBD.TblReportes" Role="TblReportes" Multiplicity="1" />
+          <End Type="ModelBD.TblReportesFiltros" Role="TblReportesFiltros" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TblReportes">
+              <PropertyRef Name="StrIdReporte" />
+            </Principal>
+            <Dependent Role="TblReportesFiltros">
+              <PropertyRef Name="StrIdReporte" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TblReportesFiltrosLista_TblReportesFiltros">
+          <End Type="ModelBD.TblReportesFiltros" Role="TblReportesFiltros" Multiplicity="1" />
+          <End Type="ModelBD.TblReportesFiltrosLista" Role="TblReportesFiltrosLista" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TblReportesFiltros">
+              <PropertyRef Name="StrIdReporte" />
+              <PropertyRef Name="StrCampoFiltro" />
+            </Principal>
+            <Dependent Role="TblReportesFiltrosLista">
+              <PropertyRef Name="StrIdReporte" />
+              <PropertyRef Name="StrCampoFiltro" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
       </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -38136,6 +38312,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosInvP' no tiene definida 
           <EntitySetMapping Name="TblTransacciones">
             <EntityTypeMapping TypeName="ModelBD.TblTransacciones">
               <MappingFragment StoreEntitySet="TblTransacciones">
+                <ScalarProperty Name="IntBusquedaPosTactil" ColumnName="IntBusquedaPosTactil" />
                 <ScalarProperty Name="IntImpuesto1Costo" ColumnName="IntImpuesto1Costo" />
                 <ScalarProperty Name="IntCambiaFPago" ColumnName="IntCambiaFPago" />
                 <ScalarProperty Name="IntValidacionPrMin" ColumnName="IntValidacionPrMin" />
@@ -38736,6 +38913,28 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosInvP' no tiene definida 
           <EntitySetMapping Name="TblUsuarios">
             <EntityTypeMapping TypeName="ModelBD.TblUsuarios">
               <MappingFragment StoreEntitySet="TblUsuarios">
+                <ScalarProperty Name="IntEstadoPosWeb" ColumnName="IntEstadoPosWeb" />
+                <ScalarProperty Name="IntEstadoNoWeb" ColumnName="IntEstadoNoWeb" />
+                <ScalarProperty Name="IntEstadoCoWeb" ColumnName="IntEstadoCoWeb" />
+                <ScalarProperty Name="IntEstadoAdmWeb" ColumnName="IntEstadoAdmWeb" />
+                <ScalarProperty Name="IdTokenPh" ColumnName="IdTokenPh" />
+                <ScalarProperty Name="IntEstadoPh" ColumnName="IntEstadoPh" />
+                <ScalarProperty Name="IntPeriodoPh" ColumnName="IntPeriodoPh" />
+                <ScalarProperty Name="IntAnoPh" ColumnName="IntAnoPh" />
+                <ScalarProperty Name="IntEmpresaPh" ColumnName="IntEmpresaPh" />
+                <ScalarProperty Name="IdTokenWms" ColumnName="IdTokenWms" />
+                <ScalarProperty Name="IntEstadoWms" ColumnName="IntEstadoWms" />
+                <ScalarProperty Name="IntPeriodoWms" ColumnName="IntPeriodoWms" />
+                <ScalarProperty Name="IntAnoWms" ColumnName="IntAnoWms" />
+                <ScalarProperty Name="IntEmpresaWms" ColumnName="IntEmpresaWms" />
+                <ScalarProperty Name="IdTokenCrm" ColumnName="IdTokenCrm" />
+                <ScalarProperty Name="IntEstadoCrm" ColumnName="IntEstadoCrm" />
+                <ScalarProperty Name="IntPeriodoCrm" ColumnName="IntPeriodoCrm" />
+                <ScalarProperty Name="IntAnoCrm" ColumnName="IntAnoCrm" />
+                <ScalarProperty Name="IntEmpresaCrm" ColumnName="IntEmpresaCrm" />
+                <ScalarProperty Name="IdTokenPos" ColumnName="IdTokenPos" />
+                <ScalarProperty Name="IdTokenNo" ColumnName="IdTokenNo" />
+                <ScalarProperty Name="IdTokenCo" ColumnName="IdTokenCo" />
                 <ScalarProperty Name="IntTipoLecturaTicket" ColumnName="IntTipoLecturaTicket" />
                 <ScalarProperty Name="DatExpiracionTokenWS" ColumnName="DatExpiracionTokenWS" />
                 <ScalarProperty Name="IntUltAppAuth" ColumnName="IntUltAppAuth" />
@@ -39560,6 +39759,8 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosInvP' no tiene definida 
           <EntitySetMapping Name="TblEmpresas">
             <EntityTypeMapping TypeName="ModelBD.TblEmpresas">
               <MappingFragment StoreEntitySet="TblEmpresas">
+                <ScalarProperty Name="IntPagReporteF" ColumnName="IntPagReporteF" />
+                <ScalarProperty Name="IntPagReporteI" ColumnName="IntPagReporteI" />
                 <ScalarProperty Name="IntReliquidaxBodega" ColumnName="IntReliquidaxBodega" />
                 <ScalarProperty Name="IntDecimalesEnsamble" ColumnName="IntDecimalesEnsamble" />
                 <ScalarProperty Name="IntFacturaxIva" ColumnName="IntFacturaxIva" />
@@ -40284,6 +40485,30 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosInvP' no tiene definida 
                 <ScalarProperty Name="IntPeriodo" ColumnName="IntPeriodo" />
                 <ScalarProperty Name="IntAno" ColumnName="IntAno" />
                 <ScalarProperty Name="IntEmpresa" ColumnName="IntEmpresa" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TblReportesFiltros">
+            <EntityTypeMapping TypeName="ModelBD.TblReportesFiltros">
+              <MappingFragment StoreEntitySet="TblReportesFiltros">
+                <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
+                <ScalarProperty Name="StrFiltroCampoDescripcion" ColumnName="StrFiltroCampoDescripcion" />
+                <ScalarProperty Name="StrFiltroCampoValor" ColumnName="StrFiltroCampoValor" />
+                <ScalarProperty Name="StrFiltroTabla" ColumnName="StrFiltroTabla" />
+                <ScalarProperty Name="StrTipoFiltro" ColumnName="StrTipoFiltro" />
+                <ScalarProperty Name="StrCampoFiltro" ColumnName="StrCampoFiltro" />
+                <ScalarProperty Name="StrIdReporte" ColumnName="StrIdReporte" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TblReportesFiltrosLista">
+            <EntityTypeMapping TypeName="ModelBD.TblReportesFiltrosLista">
+              <MappingFragment StoreEntitySet="TblReportesFiltrosLista">
+                <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
+                <ScalarProperty Name="StrDescripcion" ColumnName="StrDescripcion" />
+                <ScalarProperty Name="StrValor" ColumnName="StrValor" />
+                <ScalarProperty Name="StrCampoFiltro" ColumnName="StrCampoFiltro" />
+                <ScalarProperty Name="StrIdReporte" ColumnName="StrIdReporte" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

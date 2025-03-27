@@ -18,6 +18,7 @@ namespace HGIData.Modelo
         public TblReportes()
         {
             this.TblReportesAplicacion = new HashSet<TblReportesAplicacion>();
+            this.TblReportesFiltros = new HashSet<TblReportesFiltros>();
         }
     
         public string StrIdReporte { get; set; }
@@ -34,5 +35,7 @@ namespace HGIData.Modelo
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblReportesAplicacion> TblReportesAplicacion { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<TblReportesFiltros> TblReportesFiltros { get; set; }
     }
 }

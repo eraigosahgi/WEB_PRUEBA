@@ -97,6 +97,28 @@ namespace HGIData.Modelo
         public Nullable<short> IntUltAppAuth { get; set; }
         public Nullable<System.DateTime> DatExpiracionTokenWS { get; set; }
         public short IntTipoLecturaTicket { get; set; }
+        public Nullable<System.Guid> IdTokenCo { get; set; }
+        public Nullable<System.Guid> IdTokenNo { get; set; }
+        public Nullable<System.Guid> IdTokenPos { get; set; }
+        public short IntEmpresaCrm { get; set; }
+        public short IntAnoCrm { get; set; }
+        public short IntPeriodoCrm { get; set; }
+        public short IntEstadoCrm { get; set; }
+        public Nullable<System.Guid> IdTokenCrm { get; set; }
+        public short IntEmpresaWms { get; set; }
+        public short IntAnoWms { get; set; }
+        public short IntPeriodoWms { get; set; }
+        public short IntEstadoWms { get; set; }
+        public Nullable<System.Guid> IdTokenWms { get; set; }
+        public short IntEmpresaPh { get; set; }
+        public short IntAnoPh { get; set; }
+        public short IntPeriodoPh { get; set; }
+        public short IntEstadoPh { get; set; }
+        public Nullable<System.Guid> IdTokenPh { get; set; }
+        public short IntEstadoAdmWeb { get; set; }
+        public short IntEstadoCoWeb { get; set; }
+        public short IntEstadoNoWeb { get; set; }
+        public short IntEstadoPosWeb { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblCitas> TblCitas { get; set; }

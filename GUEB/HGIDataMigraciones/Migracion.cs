@@ -657,6 +657,14 @@ namespace HGIDataMigraciones
 				ALTER TABLE TblUsuarios ENABLE TRIGGER ALL;";
 				EjcutarMigracion(empresa_identificacion, sql, "20251103", conexion_sql, Version);
 			}
+
+			//Version 2025.1 Rev4 (20251104)
+			if (Version < 20251104)
+			{
+				string sql = Version20251100.GetScript_20251104(auth);
+				EjcutarMigracion(empresa_identificacion, sql, "20251104", conexion_sql, Version);
+			}
+
 		}
 
 		/// <summary>
@@ -701,7 +709,21 @@ namespace HGIDataMigraciones
 
 					Cl_Funciones.EjecutaInstruccion(script_usuarios, 1, conexion_sql);
 				}
-					
+
+				if (Version >= 20251104)
+				{
+					string script_usuarios = @"
+					/*Se Inahiblitan todos los trigger de la tabla*/
+					ALTER TABLE TblUsuarios DISABLE TRIGGER ALL;
+
+					UPDATE TblUsuarios SET IntEstadoAdmWeb = 0, IntEstadoCoWeb = 0, IntEstadoNoWeb = 0, IntEstadoPosWeb = 0
+						
+					/*Se habilitan todos los trigger de la tabla*/
+					ALTER TABLE TblUsuarios ENABLE TRIGGER ALL;";
+
+					Cl_Funciones.EjecutaInstruccion(script_usuarios, 1, conexion_sql);
+				}
+
 
 			}
 			catch (Exception e)

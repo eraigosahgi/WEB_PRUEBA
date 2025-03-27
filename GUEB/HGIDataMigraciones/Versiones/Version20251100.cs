@@ -393,5 +393,124 @@ namespace HGIDataMigraciones
 			return sql;
 		}
 
+
+		/// <summary>
+		/// Script versión 2025.1 Rev4
+		/// Código Versión: 20251104
+		/// </summary>
+		/// <returns></returns>
+		public static string GetScript_20251104(ObjAutenticacion auth)
+		{
+			string sql = @"
+				/**************************************** VERSIÓN 2025.1 Rev4 ****************************************/
+				
+
+				/********** Nuevos Campos TblUsuarios **********/
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'IntEstadoAdmWeb' AND TABLE_NAME = 'TblUsuarios')
+				BEGIN
+					ALTER TABLE TblUsuarios
+					ADD IntEstadoAdmWeb smallint NOT NULL DEFAULT(0);
+				END
+
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'IntEstadoCoWeb' AND TABLE_NAME = 'TblUsuarios')
+				BEGIN
+					ALTER TABLE TblUsuarios
+					ADD IntEstadoCoWeb smallint NOT NULL DEFAULT(0);
+				END
+
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'IntEstadoNoWeb' AND TABLE_NAME = 'TblUsuarios')
+				BEGIN
+					ALTER TABLE TblUsuarios
+					ADD IntEstadoNoWeb smallint NOT NULL DEFAULT(0);
+				END
+
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'IntEstadoPosWeb' AND TABLE_NAME = 'TblUsuarios')
+				BEGIN
+					ALTER TABLE TblUsuarios
+					ADD IntEstadoPosWeb smallint NOT NULL DEFAULT(0);
+				END
+
+
+				/********** CASO 806422 - Nuevos Campos **********/
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'IntPagReporteI' AND TABLE_NAME = 'TblEmpresas')
+				BEGIN
+					ALTER TABLE TblEmpresas
+					ADD IntPagReporteI int NOT NULL DEFAULT(20);
+				END
+
+
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'IntPagReporteF' AND TABLE_NAME = 'TblEmpresas')
+				BEGIN
+					ALTER TABLE TblEmpresas
+					ADD IntPagReporteF int NOT NULL DEFAULT(20000);
+				END
+
+
+				/********** CASO 806422 - Nuevas Tablas **********/
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.TABLES
+				WHERE TABLE_SCHEMA = 'dbo' AND TABLE_NAME = 'TblReportesFiltros')
+				BEGIN
+					CREATE TABLE TblReportesFiltros(
+						StrIdReporte nvarchar(3) NOT NULL,
+						StrCampoFiltro nvarchar(100) NOT NULL,
+						StrTipoFiltro bigint NOT NULL,
+						StrFiltroTabla nvarchar(100) NULL,
+						StrFiltroCampoValor nvarchar(100) NULL,
+						StrFiltroCampoDescripcion nvarchar(100) NULL,
+						IdSeguridad uniqueidentifier NOT NULL,
+					 CONSTRAINT PK_TblReportesFiltros PRIMARY KEY CLUSTERED 
+					(
+						StrIdReporte ASC,
+						StrCampoFiltro ASC
+					)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+					) ON [PRIMARY]
+
+					ALTER TABLE TblReportesFiltros ADD  CONSTRAINT DF_TblReportesFiltros_StrTipoFiltro  DEFAULT ((0)) FOR StrTipoFiltro
+					ALTER TABLE TblReportesFiltros ADD  CONSTRAINT DF_TblReportesFiltros_IdSeguridad  DEFAULT (newid()) FOR IdSeguridad
+					ALTER TABLE TblReportesFiltros  WITH CHECK ADD  CONSTRAINT FK_TblReportesFiltros_TblReportes FOREIGN KEY(StrIdReporte)
+
+					REFERENCES TblReportes (StrIdReporte)
+					ALTER TABLE TblReportesFiltros CHECK CONSTRAINT FK_TblReportesFiltros_TblReportes
+					EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'Si es cero, es porque el filtro viene de una tabla, si es uno, es porque es una tabla que se debe llenar, ejemplo, una lista para indicar que 1 es compras y 2 es ventas' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'TblReportesFiltros', @level2type=N'COLUMN',@level2name=N'StrTipoFiltro'
+				END
+
+
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.TABLES
+				WHERE TABLE_SCHEMA = 'dbo' AND TABLE_NAME = 'TblReportesFiltros')
+				BEGIN
+					CREATE TABLE TblReportesFiltrosLista(
+						StrIdReporte nvarchar(3) NOT NULL,
+						StrCampoFiltro nvarchar(100) NOT NULL,
+						StrValor nvarchar(100) NOT NULL,
+						StrDescripcion nvarchar(100) NOT NULL,
+						IdSeguridad uniqueidentifier NOT NULL,
+					 CONSTRAINT PK_TblReportesFiltrosLista PRIMARY KEY CLUSTERED 
+					(
+						StrIdReporte ASC,
+						StrCampoFiltro ASC,
+						StrValor ASC
+					)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+					) ON [PRIMARY]
+					ALTER TABLE TblReportesFiltrosLista ADD  CONSTRAINT DF_TblReportesFiltrosLista_IdSeguridad  DEFAULT (newid()) FOR [IdSeguridad]
+					ALTER TABLE TblReportesFiltrosLista  WITH CHECK ADD  CONSTRAINT FK_TblReportesFiltrosLista_TblReportesFiltros FOREIGN KEY(StrIdReporte, StrCampoFiltro)	REFERENCES TblReportesFiltros (StrIdReporte, StrCampoFiltro)
+					ALTER TABLE TblReportesFiltrosLista CHECK CONSTRAINT FK_TblReportesFiltrosLista_TblReportesFiltros
+				END";
+
+			return sql;
+		}
 	}
 }

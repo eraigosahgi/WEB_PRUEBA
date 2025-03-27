@@ -1340,6 +1340,12 @@
     <Compile Include="Modelo\TblReportesCampos.cs">
       <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
+    <Compile Include="Modelo\TblReportesFiltros.cs">
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Modelo\TblReportesFiltrosLista.cs">
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
+    </Compile>
     <Compile Include="Modelo\TblResponsabilidadesDIAN.cs">
       <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
