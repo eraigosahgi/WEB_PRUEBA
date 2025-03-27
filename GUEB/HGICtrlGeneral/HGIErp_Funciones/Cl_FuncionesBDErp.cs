@@ -2758,6 +2758,80 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 			}
 		}
 
+		public decimal GetSaldoPedidoTotalXProducto(string PstrTransaccion, string PProducto)
+		{
+			try
+			{
+				string Strsql;
+				int EmpresaActual = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
+				int AgnoActual = autenticacion.App_Parametros.UsuarioAnyo;
+				int PeriodoActual = autenticacion.App_Parametros.UsuarioPeriodo;
+
+				Strsql = "SELECT SUM(COALESCE(IntSaldoFinal, 0)) AS Saldo" + Environment.NewLine;
+				Strsql += "FROM QrySaldoPedidos " + Environment.NewLine;
+				Strsql += "WHERE intEmpresa = " + EmpresaActual + Environment.NewLine;
+				Strsql += "AND IntAno = " + AgnoActual + Environment.NewLine;
+				Strsql += "AND IntPeriodo = " + PeriodoActual + Environment.NewLine;
+				Strsql += "AND IntTransaccion = '" + PstrTransaccion + "'" + Environment.NewLine;
+				Strsql += "AND StrProducto = '" + PProducto + "'" + Environment.NewLine;
+				Strsql += "AND IntSaldoFinal > 0 " + Environment.NewLine;
+
+				string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
+
+				return Convert.ToDecimal(Cl_FuncionesBD.RetornaSql(Strsql, conexion_sql, true));
+			}
+			catch (Exception ex)
+			{
+				throw new ApplicationException(ex.Message, ex.InnerException);
+			}
+		}
+
+		public decimal GetInventarioMaximo(string PProducto, string PLote, string PBodega)
+		{
+			try
+			{
+				string Strsql;
+				Strsql = "SELECT COALESCE(IntMaximo, 0) AS IntMaximo" + Environment.NewLine;
+				Strsql += "FROM TblMaximoMinimo" + Environment.NewLine;
+				Strsql += "WHERE StrProducto = '" + PProducto + "'" + Environment.NewLine;
+
+				if (PBodega != "")
+					Strsql += "And intbodega = '" + PBodega + "'" + Environment.NewLine;
+
+				string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
+
+				return Convert.ToDecimal(Cl_FuncionesBD.RetornaSql(Strsql, conexion_sql, true));
+			}
+			catch (Exception ex)
+			{
+				throw new ApplicationException(ex.Message, ex.InnerException);
+			}
+		}
+
+
+		public decimal GetInventarioMinimo(string PProducto, string PLote, string PBodega)
+		{
+			try
+			{
+				string Strsql;
+				Strsql = "SELECT COALESCE(IntMinimo, 0) AS IntMinimo" + Environment.NewLine;
+				Strsql += "FROM TblMaximoMinimo" + Environment.NewLine;
+				Strsql += "WHERE StrProducto = '" + PProducto + "'" + Environment.NewLine;
+
+				if (PBodega != "")
+					Strsql += "And intbodega = '" + PBodega + "'" + Environment.NewLine;
+
+				string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
+
+				return Convert.ToDecimal(Cl_FuncionesBD.RetornaSql(Strsql, conexion_sql, true));
+			}
+			catch (Exception ex)
+			{
+				throw new ApplicationException(ex.Message, ex.InnerException);
+			}
+		}
+
+
 		#region Puntos
 		public void ActualizaPuntosPeriodo(int PIntAno, int Pintperiodo, string PStrtercero = "*")
 		{

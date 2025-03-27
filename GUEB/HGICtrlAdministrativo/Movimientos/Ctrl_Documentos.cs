@@ -4108,7 +4108,9 @@ namespace HGICtrlAdministrativo.Movimientos
 									int Respuesta = 0;
 									string Pmensaje = "";
 
-									Pmensaje = ctrl_func_doc.ValidaCantidad(PTransaccion, TransaccionG.IntMensajeMAx, TransaccionG.IntMensajeMin, TransaccionG.IntTipoTransaccion, TransaccionG.IntControlExistencias, TransaccionG.IntManEnsamble, StrProducto, dt.Rows[j]["Unidad"].ToString(), StrLoteInv, StrTallaInv, StrColorInv, StrBodegaInv, ref Respuesta, ref Pmensaje, ref PrIntCantidad, Convert.ToDouble(TransaccionG.IntCantidadMinima), "0");
+									ObjValidaCantidad datos_valida_cantidad = ctrl_func_doc.ValidaCantidad(PTransaccion, TransaccionG.IntMensajeMAx, TransaccionG.IntMensajeMin, TransaccionG.IntTipoTransaccion, TransaccionG.IntControlExistencias, TransaccionG.IntManEnsamble, StrProducto, dt.Rows[j]["Unidad"].ToString(), StrLoteInv, StrTallaInv, StrColorInv, StrBodegaInv, ref Respuesta, ref Pmensaje, ref PrIntCantidad, Convert.ToDouble(TransaccionG.IntCantidadMinima), "0");
+
+									Pmensaje = (datos_valida_cantidad != null) ? datos_valida_cantidad.Mensaje : string.Empty;
 
 									if (!Respuesta.Equals("0"))
 										throw new ApplicationException(Pmensaje);
