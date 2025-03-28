@@ -690,7 +690,139 @@ namespace HGIWebApi.ApiControllers.General.Formatos
 
 		}
 
-		#endregion
+        #endregion
 
-	}
+        #region Formatos Centralizados
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/FormatosNet/ConsultarFormatosCen")]
+        public HttpResponseMessage ConsultarReportesPlantillas()
+        {
+            try
+            {
+
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+
+                var edicion = auth.App_Edicion_Codigo;
+                string empresa_identificacion = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_empresa_identificacion");
+                string url_central = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_url");
+
+                List<TblFormatosNet> obj_retorno = new List<TblFormatosNet>();
+
+                Cl_ClienteRest<List<TblFormatosNet>> cliente_rest = new Cl_ClienteRest<List<TblFormatosNet>>(string.Format("{0}/api/FormatosNet/ConsultarFormatosCentralizado?empresa_identificacion={1}", url_central, empresa_identificacion), 1, "");
+                try
+                {
+                    obj_retorno = cliente_rest.GET();
+                }
+                catch (Exception ex)
+                {
+                }
+
+                Ctrl_FormatosNet Ctrl = new Ctrl_FormatosNet(auth);
+
+                List<TblFormatosNet> formatos = new List<TblFormatosNet>();
+
+                formatos.AddRange(obj_retorno);
+
+                var resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    Datos = formatos.Select(datos => new
+                    {
+                        datos.BitDetalleGrupo,
+                        datos.BitImprimeCartera,
+                        datos.BitSeparaDoc,
+                        datos.ByteFormato,
+                        datos.ByteFormato1,
+                        datos.ByteFormato2,
+                        datos.IntActualizaValores,
+                        datos.IntAgrupa,
+                        datos.IntAgrupaDetalle,
+                        datos.IntAnexoSoloTr,
+                        datos.IntDestino,
+                        datos.IntIdFormato,
+                        datos.IntImprimeImagenes,
+                        datos.IntNrCopias,
+                        datos.IntNroRegistros,
+                        datos.IntStickers,
+                        datos.IntTipo,
+                        datos.IntTipoCartera,
+                        datos.StrMarcaAgua,
+                        datos.StrNombre,
+                        datos.ByteFormatoWeb,
+                        datos.IdSeguridad,
+                        datos.IntTipoDiseno
+                    })
+                };
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+
+        /// <summary>
+        /// Método para obtener la lista de Formatos con paginación.
+        /// </summary>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/FormatosNet/ConsultarFormatosCentralizado")]
+        public HttpResponseMessage ConsultarFormatosCentralizado(DataSourceLoadOptions loadOptions, int skip, int take, string empresa_identificacion, bool valida_permiso = false)
+        {
+            try
+            {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+                Ctrl_FormatosNet _formatosNet = new Ctrl_FormatosNet(auth);
+                var resultado = _formatosNet.Obtener(loadOptions);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        /// <summary>
+		/// Método para obtener la lista de Formatos sin paginación.
+		/// </summary>
+		/// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/FormatosNet/ConsultarFormatosCentralizado")]
+        public HttpResponseMessage ConsultarFormatosCentralizado(DataSourceLoadOptions loadOptions, string empresa_identificacion, bool valida_permiso = false)
+        {
+            try
+            {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+                Ctrl_FormatosNet _formatosNet = new Ctrl_FormatosNet(auth);
+                var resultado = _formatosNet.Obtener(loadOptions);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+
+        #endregion
+    }
 }
