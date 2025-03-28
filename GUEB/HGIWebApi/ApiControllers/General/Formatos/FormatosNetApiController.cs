@@ -700,9 +700,6 @@ namespace HGIWebApi.ApiControllers.General.Formatos
         {
             try
             {
-
-                ActualizarPermisoAplicacion();
-
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
 
                 var edicion = auth.App_Edicion_Codigo;
@@ -781,10 +778,8 @@ namespace HGIWebApi.ApiControllers.General.Formatos
         {
             try
             {
-                //Metodo para actualizar el permiso según la aplicación
-                ActualizarPermisoAplicacion();
+                ModeloAutenticacion auth = ObtenerModeloFormatos();
 
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
                 Ctrl_FormatosNet _formatosNet = new Ctrl_FormatosNet(auth);
                 var resultado = _formatosNet.Obtener(loadOptions);
 
@@ -807,10 +802,8 @@ namespace HGIWebApi.ApiControllers.General.Formatos
         {
             try
             {
-                //Metodo para actualizar el permiso según la aplicación
-                ActualizarPermisoAplicacion();
+                ModeloAutenticacion auth = ObtenerModeloFormatos();
 
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
                 Ctrl_FormatosNet _formatosNet = new Ctrl_FormatosNet(auth);
                 var resultado = _formatosNet.Obtener(loadOptions);
 
@@ -820,6 +813,27 @@ namespace HGIWebApi.ApiControllers.General.Formatos
             {
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
             }
+        }
+
+        /// <summary>
+        /// Retorna el modelo de autenticacion para el manejo de los reportes
+        /// </summary>
+        /// <returns>ModeloAutenticacion</returns>
+        public ModeloAutenticacion ObtenerModeloFormatos()
+        {
+
+            string formato_empresa_identificacion = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_empresa_identificacion");
+            string formato_bd_servidor = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_bd_servidor");
+            string formato_bd_nombre = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_bd_nombre");
+            string formato_bd_usuario = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_bd_usuario");
+            string formato_bd_clave = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_bd_clave");
+
+            ModeloAutenticacion auth;
+            MotorBd motor = new MotorBd();
+            auth = new ModeloAutenticacion(formato_empresa_identificacion, formato_bd_servidor, formato_bd_nombre, formato_bd_usuario, formato_bd_clave, 1, 1, "1", motor);
+
+            return auth;
+
         }
 
 
