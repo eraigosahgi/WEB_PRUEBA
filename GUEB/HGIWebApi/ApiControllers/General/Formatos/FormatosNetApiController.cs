@@ -768,44 +768,20 @@ namespace HGIWebApi.ApiControllers.General.Formatos
         }
 
         /// <summary>
-        /// Método para obtener la lista de Formatos con paginación.
+        /// Método para obtener formatos electronicos en el centralizado
         /// </summary>
         /// <returns></returns>
         [AllowAnonymous]
         [HttpGet]
         [Route("api/FormatosNet/ConsultarFormatosCentralizado")]
-        public HttpResponseMessage ConsultarFormatosCentralizado(DataSourceLoadOptions loadOptions, int skip, int take, string empresa_identificacion, bool valida_permiso = false)
+        public HttpResponseMessage ConsultarFormatosCentralizado(string empresa_identificacion)
         {
             try
             {
                 ModeloAutenticacion auth = ObtenerModeloFormatos();
 
                 Ctrl_FormatosNet _formatosNet = new Ctrl_FormatosNet(auth);
-                var resultado = _formatosNet.Obtener(loadOptions);
-
-                return Request.CreateResponse(HttpStatusCode.OK, resultado);
-            }
-            catch (Exception ex)
-            {
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
-            }
-        }
-
-        /// <summary>
-		/// Método para obtener la lista de Formatos sin paginación.
-		/// </summary>
-		/// <returns></returns>
-        [AllowAnonymous]
-        [HttpGet]
-        [Route("api/FormatosNet/ConsultarFormatosCentralizado")]
-        public HttpResponseMessage ConsultarFormatosCentralizado(DataSourceLoadOptions loadOptions, string empresa_identificacion, bool valida_permiso = false)
-        {
-            try
-            {
-                ModeloAutenticacion auth = ObtenerModeloFormatos();
-
-                Ctrl_FormatosNet _formatosNet = new Ctrl_FormatosNet(auth);
-                var resultado = _formatosNet.Obtener(loadOptions);
+                List<TblFormatosNet> resultado = _formatosNet.Consultar();
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }
