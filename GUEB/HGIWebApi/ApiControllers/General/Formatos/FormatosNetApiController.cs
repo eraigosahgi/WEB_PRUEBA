@@ -771,7 +771,7 @@ namespace HGIWebApi.ApiControllers.General.Formatos
         /// Método para obtener la lista de Formatos con paginación.
         /// </summary>
         /// <returns></returns>
-        [JwtAuthentication]
+        [AllowAnonymous]
         [HttpGet]
         [Route("api/FormatosNet/ConsultarFormatosCentralizado")]
         public HttpResponseMessage ConsultarFormatosCentralizado(DataSourceLoadOptions loadOptions, int skip, int take, string empresa_identificacion, bool valida_permiso = false)
@@ -795,7 +795,7 @@ namespace HGIWebApi.ApiControllers.General.Formatos
 		/// Método para obtener la lista de Formatos sin paginación.
 		/// </summary>
 		/// <returns></returns>
-        [JwtAuthentication]
+        [AllowAnonymous]
         [HttpGet]
         [Route("api/FormatosNet/ConsultarFormatosCentralizado")]
         public HttpResponseMessage ConsultarFormatosCentralizado(DataSourceLoadOptions loadOptions, string empresa_identificacion, bool valida_permiso = false)
