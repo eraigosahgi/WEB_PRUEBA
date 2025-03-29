@@ -1265,6 +1265,17 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                     $("#" + reporteKey + "_FilterBuilder").dxFilterBuilder('instance').option('value', null);
                 } catch (e) { }
 
+
+                
+
+                datos.forEach(c => {
+                    if (c.lookup) {
+                        c.lookup = procesarLookup(c.lookup);
+                    }
+                });
+
+                
+
                 DevExpress.localization.locale('es');
 
                 $("#" + reporteKey + "_FilterBuilder").dxFilterBuilder({
@@ -1325,107 +1336,183 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
 
     }
 
-    //variablesDinamicas[reporteKey + '_CargarPlantillasReporte'] = function (nombre_plantilla) {
+    function procesarLookup(lookup) {
+        
+        // "['StrIdTercero','StrNombre']" 
+        if (lookup?.isDynamicLookup) {
+            var resultado = {
+            dataSource: {
+            store: DevExpress.data.AspNet.createStore({
+            key: lookup.key,
+            loadUrl: sessionStorage.getItem("RutaServicios") + lookup.loadUrl,
+            loadParams: {
+            loadParams: { select: `['${lookup.selectFields.join("','")}']`},
+        },
+            onBeforeSend: function (method, ajaxOptions) {
+                            ajaxOptions.headers = {
+                                "Authorization": "Bearer " + sessionStorage.getItem("Token")
+        };
+        },
+            // importante para paginación en server
+            paginate: true,
+            requireTotalCount: true
+        }),
+            paginate: true,  // ← necesario aquí
+            pageSize: 20,
+            sort: [{ selector: lookup.selectFields[1], desc: false }]
+        },
+            pageLoadMode: "scrollBottom", // ← Scroll infinito
+            valueExpr: lookup.valueExpr,
+            displayExpr: lookup.displayExpr,
+            searchEnabled: true,
+            minSearchLength: 2,
+            showDataBeforeSearch: false,
+                searchExpr: [lookup.selectFields[0],lookup.selectFields[1]],
+        };
+        return resultado;
+    }
 
-    //    SrvPlantillasReportes.ObtenerPlantillaReportes(variablesDinamicas['txt_hgi_' + reporteKey + '_Reporte']).then(function (result) {
-
-
-    //        var datos = result.Datos;
-
-    //        var custom_result = datos.map(item => {
-    //            if (item.IntTipo === 99) {
-    //                item.groupName = "1. SISTEMA";
-    //            } else if (item.IntTipo === 1) {
-    //                item.groupName = "2. COMPARTIDOS";
-    //            } else {
-    //                item.groupName = "3. MIS REPORTES";
-    //            }
-    //            return item;
-    //        });
-
-    //        $("#" + reporteKey + "_Lista_Plantillas").dxLookup({
-    //            placeholder: "Seleccione un reporte",
-    //            dataSource: new DevExpress.data.DataSource({
-    //                store: new DevExpress.data.ArrayStore({
-    //                    data: custom_result,
-    //                    key: 'Plantilla'
-    //                }),
-    //                group: {
-    //                    selector: 'groupName',
-    //                }
-    //            }),
-    //            dropDownOptions: {
-    //                hideOnOutsideClick: true,
-    //                showTitle: true,
-    //            },
-    //            grouped: true,
-    //            displayExpr: "Plantilla",
-    //            valueExpr: "Plantilla",
-    //            acceptCustomValue: false,
-    //            searchEnabled: true,
-    //            showClearButton: true,
-    //            inputAttr: {
-    //                id: "" + reporteKey + "_SlbListaPlantillas",
-    //            },
-    //            onValueChanged: function (data) {
-
-    //                var selectedItem = data.component.option('dataSource').store().byKey(data.value);
-
-    //                selectedItem.then(function (item) {
-    //                    if (data.value != undefined && data.value != "") {
-
-    //                        datos_item = data.component.option('selectedItem');
-
-    //                        variablesDinamicas['txt_hgi_' + reporteKey + '_Tipo_Reporte'] = datos_item.IntTipo;
-    //                        variablesDinamicas['txt_hgi_' + reporteKey + '_IdSeguridad'] = datos_item.IdSeguridad;
-
-    //                        if (item.IntTipo == 99 || item.IntTipo == 1) {
-    //                            if (item.IntTipo == 99 && sessionStorage.getItem("NitEmpresa") == '811021438') {
-    //                                $("#" + reporteKey + "_BtnEliminarPlantilla").dxButton({ visible: false });
-    //                                $("#" + reporteKey + "_BtnCopiarPlantilla").dxButton({ visible: false });
+    return lookup;
+}
 
 
-    //                                $('.plantilla_existe').show();
-    //                            } else {
-    //                                $('.plantilla_existe').hide();
-    //                            }
+//    function procesarLookup(lookup) {
+//        if (lookup?.isDynamicLookup) {
+//            var resultado= {
+//            dataSource: DevExpress.data.AspNet.createStore({
+//            remoteOperations: {  
+//            sorting: true,  
+//            paging: true  
+//        },  
+//            paging: {  
+//            pageSize: 12  
+//        },  
+//            pager: {  
+//            showPageSizeSelector: true,  
+//            allowedPageSizes: [8, 12, 20]  
+//        }, 
+//            key: lookup.key,
+//            loadUrl: sessionStorage.getItem("RutaServicios") + lookup.loadUrl,
+//            //    loadParams: {
+//            //select: lookup.selectFields  
+//            //},
+//            loadParams: { select: "['StrIdTercero','StrNombre']" },
+//            onBeforeSend: function (method, ajaxOptions) {
+//                        ajaxOptions.headers = {
+//                            "Authorization": "Bearer " + sessionStorage.getItem("Token")
+//        };
+//        }
+//        }),
+//            valueExpr: lookup.valueExpr,
+//            displayExpr: lookup.displayExpr
+//        };
+//        return  resultado;
+//    }
+//    return lookup; // si ya viene como objeto estático
+//}
 
-    //                        } else {
-    //                            $("#" + reporteKey + "_BtnEliminarPlantilla").dxButton({ visible: true });
-    //                            $("#" + reporteKey + "_BtnCopiarPlantilla").dxButton({ visible: true });
-    //                            $('.plantilla_existe').show();
-    //                        }
 
-    //                        variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla'] = data.value;
+//variablesDinamicas[reporteKey + '_CargarPlantillasReporte'] = function (nombre_plantilla) {
 
-    //                        try {
-    //                            variablesDinamicas[reporteKey + '_ActivarAutoguardado']();
-    //                        } catch (e) {
+//    SrvPlantillasReportes.ObtenerPlantillaReportes(variablesDinamicas['txt_hgi_' + reporteKey + '_Reporte']).then(function (result) {
 
-    //                        }
 
-    //                        $("#" + reporteKey + "_TituloReporte").dxTextBox({ value: variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla'] });
+//        var datos = result.Datos;
 
-    //                        datos_item = data.component.option('selectedItem');
+//        var custom_result = datos.map(item => {
+//            if (item.IntTipo === 99) {
+//                item.groupName = "1. SISTEMA";
+//            } else if (item.IntTipo === 1) {
+//                item.groupName = "2. COMPARTIDOS";
+//            } else {
+//                item.groupName = "3. MIS REPORTES";
+//            }
+//            return item;
+//        });
 
-    //                        if (datos_item != null) {
-    //                            variablesDinamicas[reporteKey + '_CargarPlantilla'](datos_item);
-    //                        }
+//        $("#" + reporteKey + "_Lista_Plantillas").dxLookup({
+//            placeholder: "Seleccione un reporte",
+//            dataSource: new DevExpress.data.DataSource({
+//                store: new DevExpress.data.ArrayStore({
+//                    data: custom_result,
+//                    key: 'Plantilla'
+//                }),
+//                group: {
+//                    selector: 'groupName',
+//                }
+//            }),
+//            dropDownOptions: {
+//                hideOnOutsideClick: true,
+//                showTitle: true,
+//            },
+//            grouped: true,
+//            displayExpr: "Plantilla",
+//            valueExpr: "Plantilla",
+//            acceptCustomValue: false,
+//            searchEnabled: true,
+//            showClearButton: true,
+//            inputAttr: {
+//                id: "" + reporteKey + "_SlbListaPlantillas",
+//            },
+//            onValueChanged: function (data) {
 
-    //                    } else {
-    //                        $('.plantilla_existe').hide();
-    //                    }
-    //                });
-    //            },
-    //        });
+//                var selectedItem = data.component.option('dataSource').store().byKey(data.value);
 
-    //        if (nombre_plantilla != undefined) {
-    //            $("#" + reporteKey + "_Lista_Plantillas").dxLookup({ value: nombre_plantilla });
-    //        }
+//                selectedItem.then(function (item) {
+//                    if (data.value != undefined && data.value != "") {
 
-    //        variablesDinamicas[reporteKey + '_ActivarAutoguardado']();
-    //    });
-    //}
+//                        datos_item = data.component.option('selectedItem');
+
+//                        variablesDinamicas['txt_hgi_' + reporteKey + '_Tipo_Reporte'] = datos_item.IntTipo;
+//                        variablesDinamicas['txt_hgi_' + reporteKey + '_IdSeguridad'] = datos_item.IdSeguridad;
+
+//                        if (item.IntTipo == 99 || item.IntTipo == 1) {
+//                            if (item.IntTipo == 99 && sessionStorage.getItem("NitEmpresa") == '811021438') {
+//                                $("#" + reporteKey + "_BtnEliminarPlantilla").dxButton({ visible: false });
+//                                $("#" + reporteKey + "_BtnCopiarPlantilla").dxButton({ visible: false });
+
+
+//                                $('.plantilla_existe').show();
+//                            } else {
+//                                $('.plantilla_existe').hide();
+//                            }
+
+//                        } else {
+//                            $("#" + reporteKey + "_BtnEliminarPlantilla").dxButton({ visible: true });
+//                            $("#" + reporteKey + "_BtnCopiarPlantilla").dxButton({ visible: true });
+//                            $('.plantilla_existe').show();
+//                        }
+
+//                        variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla'] = data.value;
+
+//                        try {
+//                            variablesDinamicas[reporteKey + '_ActivarAutoguardado']();
+//                        } catch (e) {
+
+//                        }
+
+//                        $("#" + reporteKey + "_TituloReporte").dxTextBox({ value: variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla'] });
+
+//                        datos_item = data.component.option('selectedItem');
+
+//                        if (datos_item != null) {
+//                            variablesDinamicas[reporteKey + '_CargarPlantilla'](datos_item);
+//                        }
+
+//                    } else {
+//                        $('.plantilla_existe').hide();
+//                    }
+//                });
+//            },
+//        });
+
+//        if (nombre_plantilla != undefined) {
+//            $("#" + reporteKey + "_Lista_Plantillas").dxLookup({ value: nombre_plantilla });
+//        }
+
+//        variablesDinamicas[reporteKey + '_ActivarAutoguardado']();
+//    });
+//}
 
     variablesDinamicas[reporteKey + '_ActivarAutoguardado'] = function () {
         if (variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla'] != undefined) {
@@ -1615,762 +1702,762 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
         }
     }
 
-    variablesDinamicas[reporteKey + '_CargarPlantilla'] = function (datos_item) {
+variablesDinamicas[reporteKey + '_CargarPlantilla'] = function (datos_item) {
+
+    try {
+        var datos = JSON.parse(datos_item.StrPlantillaFiltros);
+    } catch (e) {
+
+    }
+
+    $("#" + reporteKey + "_FilterBuilder").dxFilterBuilder('instance').option('value', datos);
+
+    $("#" + reporteKey + "_GridReportes").dxDataGrid({ dataSource: '' });
+
+    variablesDinamicas[reporteKey + '_LimpiarConsulta']();
+
+    gridDatos.clearSorting();
+    gridDatos.clearGrouping();
+    gridDatos.clearFilter();
+    gridDatos.clearSelection();
+
+}
+
+$("#" + reporteKey + "_BtnGenerar").dxButton({
+    stylingMode: "contained",
+    text: "Generar",
+    type: "success",
+    width: 120,
+    onClick: function (e) {
+
+
+        variablesDinamicas['txt_hgi_' + reporteKey + '_Cargando_Datos'] = true;
+        //// Obtener el objeto almacenado en sessionStorage
+        //var storedConfig = sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')
+
+        var ordenJson = '';
+        //if (storedConfig && storedConfig != "{}") {
+
+        //    var gridInstance = $("#" + reporteKey + "_GridReportes").dxDataGrid("instance");
+
+        //    var groupedColumns = gridInstance.getVisibleColumns()
+        //     .filter(col => col.groupIndex !== undefined)
+        //     .map(col => ({
+        //         field: col.dataField,
+        //         groupIndex: col.groupIndex
+        //     }));
+
+        //    // Convertir a JSON y codificar la URL
+        //    var ordenJson = encodeURIComponent(JSON.stringify(groupedColumns));
+        //}
+
 
         try {
-            var datos = JSON.parse(datos_item.StrPlantillaFiltros);
+            // 1. Leer desde sessionStorage
+            const raw = sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing');
+
+            // 2. Parsear JSON
+            const stored = JSON.parse(raw);
+
+            // 3. Obtener columnas (pueden tener groupIndex, sortOrder)
+            const columnas = stored.columns || [];
+
+            // 4. Filtrar y ordenar
+            const columnasOrdenadas = columnas
+              .filter(col => col.groupIndex !== undefined || col.sortOrder !== undefined)
+              .sort((a, b) => {
+                  // Ordenar primero por groupIndex
+                  if (a.groupIndex !== undefined && b.groupIndex !== undefined) {
+                      return a.groupIndex - b.groupIndex;
+                  }
+                  if (a.groupIndex !== undefined) return -1;
+                  if (b.groupIndex !== undefined) return 1;
+
+                  // Luego por sortIndex si existe
+                  if (a.sortIndex !== undefined && b.sortIndex !== undefined) {
+                      return a.sortIndex - b.sortIndex;
+                  }
+                  if (a.sortIndex !== undefined) return -1;
+                  if (b.sortIndex !== undefined) return 1;
+
+                  return 0;
+              })
+              .map(col => ({
+                  field: col.dataField,
+                  groupIndex: col.groupIndex,
+                  sortOrder: col.sortOrder,
+                  sortIndex: col.sortIndex
+              }));
+
+           
+            ordenJson = encodeURIComponent(JSON.stringify(columnasOrdenadas));
         } catch (e) {
 
         }
 
-        $("#" + reporteKey + "_FilterBuilder").dxFilterBuilder('instance').option('value', datos);
+        variablesDinamicas['txt_hgi_' + reporteKey + '_Documentos'] = [];
+        variablesDinamicas['txt_hgi_' + reporteKey + '_AlmacenDocumentos'] = new DevExpress.data.ArrayStore({
+            //key: "StrIdSeguridad",
+            data: variablesDinamicas['txt_hgi_' + reporteKey + '_Documentos']
+        });
 
-        $("#" + reporteKey + "_GridReportes").dxDataGrid({ dataSource: '' });
+        CantRegCargados = 1;
+
+        sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', '{}');
 
         variablesDinamicas[reporteKey + '_LimpiarConsulta']();
+        variablesDinamicas[reporteKey + '_ActivarAutoguardado']();
 
-        gridDatos.clearSorting();
-        gridDatos.clearGrouping();
-        gridDatos.clearFilter();
-        gridDatos.clearSelection();
-
+        variablesDinamicas[reporteKey + '_GenerarReporte'](ordenJson, 20);
     }
-
-    $("#" + reporteKey + "_BtnGenerar").dxButton({
-        stylingMode: "contained",
-        text: "Generar",
-        type: "success",
-        width: 120,
-        onClick: function (e) {
+});
 
 
-            variablesDinamicas['txt_hgi_' + reporteKey + '_Cargando_Datos'] = true;
-            //// Obtener el objeto almacenado en sessionStorage
-            //var storedConfig = sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')
 
-            var ordenJson = '';
-            //if (storedConfig && storedConfig != "{}") {
+//Metodo que consulta los datos del reporte en la api, la primera vez que seleccionan el boton de generar
+variablesDinamicas[reporteKey + '_GenerarReporte'] = function (ordenJson, cantidad) {
+    if (variablesDinamicas['txt_hgi_' + reporteKey + '_Reporte'] != undefined && variablesDinamicas['txt_hgi_' + reporteKey + '_Reporte'] != "") {
+        const parametros = $("#" + reporteKey + "_FilterBuilder").dxFilterBuilder('instance').option('value');
+        var tipo_fecha = variablesDinamicas['txt_hgi_Tipo_Fecha_Reporte_' + reporteKey];
 
-            //    var gridInstance = $("#" + reporteKey + "_GridReportes").dxDataGrid("instance");
-
-            //    var groupedColumns = gridInstance.getVisibleColumns()
-            //     .filter(col => col.groupIndex !== undefined)
-            //     .map(col => ({
-            //         field: col.dataField,
-            //         groupIndex: col.groupIndex
-            //     }));
-
-            //    // Convertir a JSON y codificar la URL
-            //    var ordenJson = encodeURIComponent(JSON.stringify(groupedColumns));
-            //}
-
-
-            try {
-                // 1. Leer desde sessionStorage
-                const raw = sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing');
-
-                // 2. Parsear JSON
-                const stored = JSON.parse(raw);
-
-                // 3. Obtener columnas (pueden tener groupIndex, sortOrder)
-                const columnas = stored.columns || [];
-
-                // 4. Filtrar y ordenar
-                const columnasOrdenadas = columnas
-                  .filter(col => col.groupIndex !== undefined || col.sortOrder !== undefined)
-                  .sort((a, b) => {
-                      // Ordenar primero por groupIndex
-                      if (a.groupIndex !== undefined && b.groupIndex !== undefined) {
-                          return a.groupIndex - b.groupIndex;
-                      }
-                      if (a.groupIndex !== undefined) return -1;
-                      if (b.groupIndex !== undefined) return 1;
-
-                      // Luego por sortIndex si existe
-                      if (a.sortIndex !== undefined && b.sortIndex !== undefined) {
-                          return a.sortIndex - b.sortIndex;
-                      }
-                      if (a.sortIndex !== undefined) return -1;
-                      if (b.sortIndex !== undefined) return 1;
-
-                      return 0;
-                  })
-                  .map(col => ({
-                      field: col.dataField,
-                      groupIndex: col.groupIndex,
-                      sortOrder: col.sortOrder,
-                      sortIndex: col.sortIndex
-                  }));
-
-                console.log("Orden de columnas:", columnasOrdenadas);
-                ordenJson = encodeURIComponent(JSON.stringify(columnasOrdenadas));
-            } catch (e) {
-
+        try {
+            if (datos_item.IntTipoFiltro == 1 && tipo_fecha == "Periodo") {
+                tipo_fecha = 'AñoPeriodo';
             }
 
-            variablesDinamicas['txt_hgi_' + reporteKey + '_Documentos'] = [];
-            variablesDinamicas['txt_hgi_' + reporteKey + '_AlmacenDocumentos'] = new DevExpress.data.ArrayStore({
-                //key: "StrIdSeguridad",
-                data: variablesDinamicas['txt_hgi_' + reporteKey + '_Documentos']
-            });
-
-            CantRegCargados = 1;
-
-            sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', '{}');
-
-            variablesDinamicas[reporteKey + '_LimpiarConsulta']();
-            variablesDinamicas[reporteKey + '_ActivarAutoguardado']();
-
-            variablesDinamicas[reporteKey + '_GenerarReporte'](ordenJson, 20);
-        }
-    });
-
-
-
-    //Metodo que consulta los datos del reporte en la api, la primera vez que seleccionan el boton de generar
-    variablesDinamicas[reporteKey + '_GenerarReporte'] = function (ordenJson, cantidad) {
-        if (variablesDinamicas['txt_hgi_' + reporteKey + '_Reporte'] != undefined && variablesDinamicas['txt_hgi_' + reporteKey + '_Reporte'] != "") {
-            const parametros = $("#" + reporteKey + "_FilterBuilder").dxFilterBuilder('instance').option('value');
-            var tipo_fecha = variablesDinamicas['txt_hgi_Tipo_Fecha_Reporte_' + reporteKey];
-
-            try {
-                if (datos_item.IntTipoFiltro == 1 && tipo_fecha == "Periodo") {
-                    tipo_fecha = 'AñoPeriodo';
-                }
-
-                if (datos_item.IntTipoFiltro == 2) {
-                    tipo_fecha = 'Ninguno';
-                }
-            } catch (e) {
-
+            if (datos_item.IntTipoFiltro == 2) {
+                tipo_fecha = 'Ninguno';
             }
+        } catch (e) {
 
-            generar_analytics('reporte', 'generar " + reporteKey + "');
-            $('#wait').show();
-
-            console.log("Primera vez: ", ordenJson);
-            // Construir la URL con los parámetros
-            var urlApi = sessionStorage.getItem("RutaServicios") + '/api/Reportes/ConsultarPag?' +
-                'parametros=' + parametros +
-                '&tipo_fecha=' + tipo_fecha +
-                '&fecha_desde=' + variablesDinamicas['txt_hgi_Fecha_Desde_Reporte_' + reporteKey] +
-                '&fecha_hasta=' + variablesDinamicas['txt_hgi_Fecha_Hasta_Reporte_' + reporteKey] +
-                '&reporte=' + variablesDinamicas['txt_hgi_' + reporteKey + '_Reporte'] +
-                '&visor_gerencial=false' +
-                '&orden=' + ordenJson + // 👈 Ahora enviamos el JSON de orden
-                '&desde=' + CantRegCargados +
-                '&cantidad=' + cantidad;
-
-            // Llamada a la API
-            $.ajax({
-                url: urlApi,
-                type: 'GET',
-                headers: {
-                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-                },
-                success: function (datos) {
-
-
-
-                    //variablesDinamicas[reporteKey + '_LimpiarConsulta']();
-                    //variablesDinamicas[reporteKey + '_ActivarAutoguardado']();
-
-                    if (variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla'] != "" && variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla'] != undefined) {
-                        //SrvPlantillasReportes.ConsultarCamposPlantilla(variablesDinamicas['txt_hgi_' + reporteKey + '_IdSeguridad'], variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla'], variablesDinamicas['txt_hgi_' + reporteKey + '_Tipo_Reporte']).then(function (filtros_columnas) {
-                        //$('#wait').hide();
-                        filtros_columnas = sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing');
-                        if (CantRegCargados == 1) {
-                            variablesDinamicas[reporteKey + '_ConsultaDatos'](datos.data, filtros_columnas);
-                        }
-                        //});
-
-                        var resultado = JSON.parse(datos.data);
-                        CantRegCargados += resultado.length;
-
-                        if (datos.data != "[]") {
-                            cargarDocumentos(JSON.parse(datos.data));
-                            variablesDinamicas[reporteKey + '_GenerarReportePag'](datos.sql, datos.orderby, CantRegCargados, 50000);
-                        } else {
-                            variablesDinamicas['txt_hgi_' + reporteKey + '_Cargando_Datos'] = false;
-                            $('#wait').hide();
-                            $("#" + reporteKey + "_loading-indicator").hide();
-                        }
-
-                    } else {
-                        variablesDinamicas['txt_hgi_' + reporteKey + '_Cargando_Datos'] = false;
-                        $('#wait').hide();
-                        $("#" + reporteKey + "_loading-indicator").hide();
-                        variablesDinamicas[reporteKey + '_ConsultaDatos'](datos.data, '');
-                    }
-
-                }, error: function (error) {
-                    variablesDinamicas['txt_hgi_' + reporteKey + '_Cargando_Datos'] = false;
-                    $('#wait').hide();
-                    $("#" + reporteKey + "_loading-indicator").hide();
-                    LoadSwalBasic("error", "Error en el proceso de consulta", error.responseText, 'btn-btn-danger', 'Aceptar');
-                }
-            });
-        } else {
-
-            LoadSwalBasic('error', 'Notificación', "Debe seleccionar un reporte ", 'btn btn-danger', 'Aceptar');
         }
-    }
 
-    //Metodo que se usa para consulta de manera paginada
-    variablesDinamicas[reporteKey + '_GenerarReportePag'] = function (sql, ordenJson, CantRegCargados, cantidad) {
+        generar_analytics('reporte', 'generar " + reporteKey + "');
+        $('#wait').show();
 
+       
         // Construir la URL con los parámetros
-        var urlApi = sessionStorage.getItem("RutaServicios") + '/api/Reportes/ConsultarSoloPag';
+        var urlApi = sessionStorage.getItem("RutaServicios") + '/api/Reportes/ConsultarPag?' +
+            'parametros=' + parametros +
+            '&tipo_fecha=' + tipo_fecha +
+            '&fecha_desde=' + variablesDinamicas['txt_hgi_Fecha_Desde_Reporte_' + reporteKey] +
+            '&fecha_hasta=' + variablesDinamicas['txt_hgi_Fecha_Hasta_Reporte_' + reporteKey] +
+            '&reporte=' + variablesDinamicas['txt_hgi_' + reporteKey + '_Reporte'] +
+            '&visor_gerencial=false' +
+            '&orden=' + ordenJson + // 👈 Ahora enviamos el JSON de orden
+            '&desde=' + CantRegCargados +
+            '&cantidad=' + cantidad;
 
-        console.log("Segunda vez: ", ordenJson);
-        var requestData = {
-            sql: sql,
-            orden: ordenJson,
-            desde: CantRegCargados,
-            cantidad: cantidad
-        };
-
-        // Llamada a la API usando POST
+        // Llamada a la API
         $.ajax({
             url: urlApi,
-            type: 'POST', // Cambiamos de GET a POST
-            contentType: "application/json",
-            data: JSON.stringify(requestData), // Enviamos el Base64 en el cuerpo
+            type: 'GET',
             headers: {
                 'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
             },
             success: function (datos) {
 
 
-                var resultado = JSON.parse(datos);
-                CantRegCargados += resultado.length;
 
-                if (datos != "[]") {
+                //variablesDinamicas[reporteKey + '_LimpiarConsulta']();
+                //variablesDinamicas[reporteKey + '_ActivarAutoguardado']();
 
-                    cargarDocumentos(JSON.parse(datos));
-                    variablesDinamicas[reporteKey + '_GenerarReportePag'](sql, ordenJson, CantRegCargados, cantidad);
+                if (variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla'] != "" && variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla'] != undefined) {
+                    //SrvPlantillasReportes.ConsultarCamposPlantilla(variablesDinamicas['txt_hgi_' + reporteKey + '_IdSeguridad'], variablesDinamicas['txt_hgi_' + reporteKey + '_Plantilla'], variablesDinamicas['txt_hgi_' + reporteKey + '_Tipo_Reporte']).then(function (filtros_columnas) {
+                    //$('#wait').hide();
+                    filtros_columnas = sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing');
+                    if (CantRegCargados == 1) {
+                        variablesDinamicas[reporteKey + '_ConsultaDatos'](datos.data, filtros_columnas);
+                    }
+                    //});
+
+                    var resultado = JSON.parse(datos.data);
+                    CantRegCargados += resultado.length;
+
+                    if (datos.data != "[]") {
+                        cargarDocumentos(JSON.parse(datos.data));
+                        variablesDinamicas[reporteKey + '_GenerarReportePag'](datos.sql, datos.orderby, CantRegCargados, 50000);
+                    } else {
+                        variablesDinamicas['txt_hgi_' + reporteKey + '_Cargando_Datos'] = false;
+                        $('#wait').hide();
+                        $("#" + reporteKey + "_loading-indicator").hide();
+                    }
+
                 } else {
                     variablesDinamicas['txt_hgi_' + reporteKey + '_Cargando_Datos'] = false;
-                    $("#" + reporteKey + "_loading-indicator").hide();
                     $('#wait').hide();
+                    $("#" + reporteKey + "_loading-indicator").hide();
+                    variablesDinamicas[reporteKey + '_ConsultaDatos'](datos.data, '');
                 }
-            },
-            error: function (error) {
+
+            }, error: function (error) {
                 variablesDinamicas['txt_hgi_' + reporteKey + '_Cargando_Datos'] = false;
                 $('#wait').hide();
                 $("#" + reporteKey + "_loading-indicator").hide();
                 LoadSwalBasic("error", "Error en el proceso de consulta", error.responseText, 'btn-btn-danger', 'Aceptar');
             }
         });
+    } else {
+
+        LoadSwalBasic('error', 'Notificación', "Debe seleccionar un reporte ", 'btn btn-danger', 'Aceptar');
+    }
+}
+
+//Metodo que se usa para consulta de manera paginada
+variablesDinamicas[reporteKey + '_GenerarReportePag'] = function (sql, ordenJson, CantRegCargados, cantidad) {
+
+    // Construir la URL con los parámetros
+    var urlApi = sessionStorage.getItem("RutaServicios") + '/api/Reportes/ConsultarSoloPag';
+
+    console.log("Segunda vez: ", ordenJson);
+    var requestData = {
+        sql: sql,
+        orden: ordenJson,
+        desde: CantRegCargados,
+        cantidad: cantidad
+    };
+
+    // Llamada a la API usando POST
+    $.ajax({
+        url: urlApi,
+        type: 'POST', // Cambiamos de GET a POST
+        contentType: "application/json",
+        data: JSON.stringify(requestData), // Enviamos el Base64 en el cuerpo
+        headers: {
+            'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+        },
+        success: function (datos) {
 
 
+            var resultado = JSON.parse(datos);
+            CantRegCargados += resultado.length;
+
+            if (datos != "[]") {
+
+                cargarDocumentos(JSON.parse(datos));
+                variablesDinamicas[reporteKey + '_GenerarReportePag'](sql, ordenJson, CantRegCargados, cantidad);
+            } else {
+                variablesDinamicas['txt_hgi_' + reporteKey + '_Cargando_Datos'] = false;
+                $("#" + reporteKey + "_loading-indicator").hide();
+                $('#wait').hide();
+            }
+        },
+        error: function (error) {
+            variablesDinamicas['txt_hgi_' + reporteKey + '_Cargando_Datos'] = false;
+            $('#wait').hide();
+            $("#" + reporteKey + "_loading-indicator").hide();
+            LoadSwalBasic("error", "Error en el proceso de consulta", error.responseText, 'btn-btn-danger', 'Aceptar');
+        }
+    });
+
+
+}
+
+
+
+
+
+
+
+
+
+let isSorted = false;
+
+function restoreExpandedRowKeys(grid, expandedRowKeys) {
+    $('#wait').show();
+    expandedRowKeys.forEach(function (key) {
+        grid.expandRow(key);
+    });
+}
+
+function groupCellTemplate(element, info) {
+    var conteo;
+
+    if (info.data.items) {
+        conteo = info.data.items.length
+    } else {
+        conteo = info.data.collapsedItems.length
     }
 
+    element.text(info.text + '  (' + conteo + ')');
+}
+
+function groupCellTemplatePaginado(element, info) {
+    element.text(info.text);
+}
 
 
+//Carga las empresas al array
+function cargarDocumentos(data) {
 
-
-
-
-
-
-    let isSorted = false;
-
-    function restoreExpandedRowKeys(grid, expandedRowKeys) {
-        $('#wait').show();
-        expandedRowKeys.forEach(function (key) {
-            grid.expandRow(key);
+    if (data != "") {
+        data.forEach(function (d) {
+            Documentos = d;
+            try {
+                variablesDinamicas['txt_hgi_' + reporteKey + '_AlmacenDocumentos'].push([{ type: "insert", data: Documentos }]);
+            } catch (e) {
+            }
         });
     }
+}
 
-    function groupCellTemplate(element, info) {
-        var conteo;
+variablesDinamicas[reporteKey + '_ConsultaDatos'] = function (datos, filtros_columnas) {
 
-        if (info.data.items) {
-            conteo = info.data.items.length
-        } else {
-            conteo = info.data.collapsedItems.length
-        }
 
-        element.text(info.text + '  (' + conteo + ')');
+    variablesDinamicas['expandedRowKeys_' + reporteKey] = [];
+
+    sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', filtros_columnas);
+
+    if (variablesDinamicas['txt_hgi_' + reporteKey + '_paginacionReporte'] == false) {
+        $("#" + reporteKey + "_GridReportes").addClass("GridReportes");
+    } else {
+        $("#" + reporteKey + "_GridReportes").removeClass("GridReportes");
     }
 
-    function groupCellTemplatePaginado(element, info) {
-        element.text(info.text);
-    }
+    gridDatos = $("#" + reporteKey + "_GridReportes").dxDataGrid({
 
+        calculateSortValue: function (row) {
+            
+            return row.HeadingSortValue;
+        },
+        //dataSource: JSON.parse(datos),
+        dataSource: {
+            store: variablesDinamicas['txt_hgi_' + reporteKey + '_AlmacenDocumentos'],
+            reshapeOnPush: true
+        },
+        filterRow: {
+            visible: true,
+            applyFilter: 'auto'
+        },
+        grouping: {
+            autoExpandAll: false,
+        },
+        groupPanel: {
+            allowColumnDragging: true,
+            visible: true
+        },
+        sorting: {
+            mode: "multiple",
+        },
+        onContentReady: function (e) {
 
-    //Carga las empresas al array
-    function cargarDocumentos(data) {
+            if (variablesDinamicas['txt_hgi_' + reporteKey + '_Cargando_Datos']) {
+                $("#" + reporteKey + "_loading-indicator").show();
+            } else {
+                $("#" + reporteKey + "_loading-indicator").hide();
+            }
 
-        if (data != "") {
-            data.forEach(function (d) {
-                Documentos = d;
+            var columns_storage;
+            if (sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')) {
                 try {
-                    variablesDinamicas['txt_hgi_' + reporteKey + '_AlmacenDocumentos'].push([{ type: "insert", data: Documentos }]);
+                    if (!isSorted) {
+                        setTimeout(function () {
+                            columns_storage = JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')).columns;
+                            const result = columns_storage ? columns_storage.find(obj => obj.hasOwnProperty('sortOrder') && !obj.hasOwnProperty('groupIndex')) : null;
+                            const result_group = columns_storage ? columns_storage.find(obj => obj.hasOwnProperty('groupIndex')) : null;
+                            if (result) {
+                                if (result_group) {
+                                    $('#wait').show();
+                                    $("#" + reporteKey + "_GridReportes").dxDataGrid({
+                                        stateStoring: {
+                                            savingTimeout: 10,
+                                            enabled: true,
+                                            type: "custom",
+                                            customLoad: function () {
+                                                try {
+                                                    if (sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing') == "" || sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing') == undefined) {
+                                                        return '';
+                                                    } else {
+                                                        return JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing'));
+                                                    }
+                                                } catch (e) {
+                                                }
+                                            },
+                                            customSave: function (state) {
+                                                sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', JSON.stringify(state));
+                                                var storedState = JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')) || {};
+                                                storedState.expandedRowKeys = variablesDinamicas['expandedRowKeys_' + reporteKey];
+                                                sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', JSON.stringify(storedState));
+                                            }
+                                        },
+                                        sortByGroupSummaryInfo: [{
+                                            summaryItem: result.dataField,
+                                            sortOrder: result.sortOrder
+                                        }]
+                                    });
+                                    isSorted = true;
+                                } else {
+                                    e.component.columnOption(result.dataField, "sortOrder", result.sortOrder);
+                                }
+                            }
+                        }, 20)
+                    }
                 } catch (e) {
+                }
+                try {
+                    variablesDinamicas['expandedRowKeys_' + reporteKey] = JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')).expandedRowKeys ? JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')).expandedRowKeys : [];
+                } catch (e) {
+                }
+                setTimeout(function () {
+                    restoreExpandedRowKeys(e.component, variablesDinamicas['expandedRowKeys_' + reporteKey]);
+                    $('#wait').hide();
+                }, 2000)
+            }
+        },
+        onOptionChanged: function (e) {
+
+            if (e.fullName.includes('.sortOrder')) {
+                $('#wait').show();
+                setTimeout(function () {
+
+                    let regex = /\[(\d+)\]/;
+                    let match = regex.exec(e.fullName);
+                    let i = match[1];
+                    let columns = $("#" + reporteKey + "_GridReportes").dxDataGrid('instance').option('columns');
+                    let columna = columns[i];
+                    let columns_storage = JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')).columns;
+
+                    const result = columns_storage.find(obj => obj.hasOwnProperty('groupIndex'));
+
+
+                    if (result) {
+                        $("#" + reporteKey + "_GridReportes").dxDataGrid({
+                            stateStoring: {
+                                savingTimeout: 10,
+                                enabled: true,
+                                type: "custom",
+                                customLoad: function () {
+                                    try {
+
+                                        if (sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing') == "" || sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing') == undefined) {
+                                            return '';
+                                        } else {
+                                            return JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing'));
+                                        }
+
+                                    } catch (e) {
+
+                                    }
+                                },
+                                customSave: function (state) {
+                                    sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', JSON.stringify(state));
+                                    var storedState = JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')) || {};
+                                    storedState.expandedRowKeys = variablesDinamicas['expandedRowKeys_' + reporteKey];
+                                    sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', JSON.stringify(storedState));
+                                }
+                            },
+                            sortByGroupSummaryInfo: [{
+                                summaryItem: columna.name,
+                                sortOrder: e.value
+                            }]
+                        });
+                    } else {
+                        e.component.columnOption(columna.name, "sortOrder", e.value);
+                    }
+                }, 20)
+            }
+        },
+        columnResizingMode: "widget",
+        columnAutoWidth: true,
+        rowAlternationEnabled: false,
+        showRowLines: true,
+        showColumnLines: true,
+        showBorders: true,
+        hoverStateEnabled: true,
+        headerFilter: {
+            visible: true
+        },
+        onRowExpanded: function (e) {
+            try {
+                var key = e.key
+                var expandstorage = (JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')).expandedRowKeys) ? (JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')).expandedRowKeys) : [];
+                var expandVar = variablesDinamicas['expandedRowKeys_' + reporteKey];
+
+                const inExpand = expandstorage.some(subarray =>
+                    JSON.stringify(subarray) === JSON.stringify(key)
+                );
+
+                const inStorage = expandVar.some(subarray =>
+                    JSON.stringify(subarray) === JSON.stringify(key)
+                );
+
+                if (!inExpand && !inStorage) {
+                    variablesDinamicas['expandedRowKeys_' + reporteKey].push(e.key);
+                    var storedState = JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')) || {};
+                    storedState.expandedRowKeys = variablesDinamicas['expandedRowKeys_' + reporteKey];
+                    sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', JSON.stringify(storedState));
+                }
+            } catch (e) {
+                $('#wait').hide();
+            }
+        },
+        onRowCollapsed: function (e) {
+            var index = variablesDinamicas['expandedRowKeys_' + reporteKey].findIndex(function (item) {
+                return JSON.stringify(item) === JSON.stringify(e.key);
+            });
+
+            if (index > -1) {
+                variablesDinamicas['expandedRowKeys_' + reporteKey].splice(index, 1);
+            }
+
+            var storedState = JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')) || {};
+            storedState.expandedRowKeys = variablesDinamicas['expandedRowKeys_' + reporteKey];
+            sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', JSON.stringify(storedState));
+        },
+        onRowPrepared: function (e) {
+            if (e.rowType === "group" && e.isExpanded == true) {
+
+                var key = e.key
+                var expandstorage = (JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')).expandedRowKeys) ? (JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')).expandedRowKeys) : [];
+                var expandVar = variablesDinamicas['expandedRowKeys_' + reporteKey];
+
+                const inExpand = expandstorage.some(subarray =>
+                    JSON.stringify(subarray) === JSON.stringify(key)
+                );
+
+                const inStorage = expandVar.some(subarray =>
+                    JSON.stringify(subarray) === JSON.stringify(key)
+                );
+
+                if (!inExpand && !inStorage) {
+                    variablesDinamicas['expandedRowKeys_' + reporteKey].push(e.key);
+                    var storedState = JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')) || {};
+                    storedState.expandedRowKeys = variablesDinamicas['expandedRowKeys_' + reporteKey];
+                    sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', JSON.stringify(storedState));
+                }
+            }
+
+            if (e.rowType === "data" || e.rowType === "group") {
+                var clase = e.loadIndex % 2 === 0 ? "par" : "impar";
+                e.rowElement.addClass(clase);
+            }
+        },
+        allowColumnResizing: true,
+        allowColumnReordering: true,
+        scrolling: {
+            scrollByContent: true,
+            scrollByThumb: true,
+            showScrollbar: "always",
+            preloadEnabled: false,
+            renderAsync: false,
+            useNative: false,
+            mode: (variablesDinamicas['txt_hgi_' + reporteKey + '_paginacionReporte'] == false) ? 'virtual' : 'standard',
+        },
+        columnChooser: {
+            enabled: true,
+            mode: "select",
+            title: "Selector de columnas"
+        },
+        "export": {
+            enabled: true,
+            fileName: "Reporte",
+            id: reporteKey + "_BtnExportar",
+            allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel" }
+        },
+        //searchPanel: {
+        //    visible: true,
+        //},
+        paging: {
+            pageSize: (variablesDinamicas['txt_hgi_' + reporteKey + '_paginacionReporte'] == false) ? 20000000 : 20,
+        },
+        pager: {
+            showPageSizeSelector: (variablesDinamicas['txt_hgi_' + reporteKey + '_paginacionReporte'] == false) ? false : true,
+            allowedPageSizes: [20, 50, 100, 1000],
+            showInfo: (variablesDinamicas['txt_hgi_' + reporteKey + '_paginacionReporte'] == false) ? false : true
+        },
+        onToolbarPreparing: function (e) {
+            e.toolbarOptions.items.unshift(
+                {
+                    location: "after",
+                    template: function () {
+                        var $container = $("<div>").addClass("dx-toolbar-item");
+
+                        // Crear la imagen GIF de carga
+                        var $loadingGif = $("<img>")
+                            .attr("src", "../../assets/img/LoadingERP.gif") // Asegúrate de que la ruta es accesible
+                            .attr("id", reporteKey + "_loading-indicator")
+                            .attr("title", "Buscando mas registros...")
+                            .css({
+                                width: "24px",
+                                height: "24px",
+                                display: "none", // Se ocultará inicialmente
+                                marginRight: "10px"
+                            });
+
+                        // Añadir el GIF al contenedor
+                        $container.append($loadingGif);
+                        return $container;
+                    }
+                },
+            {
+                location: "after",
+                widget: "dxButton",
+                options: {
+                    icon: 'exportpdf',
+                    text: 'Exportar a PDF',
+                    visible: false,
+                    onClick() {
+                        const doc = new jsPDF();
+                        DevExpress.pdfExporter.exportDataGrid({
+                            jsPDFDocument: doc,
+                            component: gridDatos,
+                        }).then(() => {
+                            doc.save('Customers.pdf');
+                        });
+                    },
+                }
+            },
+            {
+                location: "after",
+                locateInMenu: "auto",
+                widget: "dxCheckBox",
+                options: {
+                    text: 'Paginación',
+                    visible: true,
+                    value: variablesDinamicas['txt_hgi_' + reporteKey + '_paginacionReporte'],
+                    onValueChanged: function (data) {
+                        variablesDinamicas['txt_hgi_' + reporteKey + '_paginacionReporte'] = data.value;
+                    },
+                }
+            },
+            {
+                location: "after",
+                locateInMenu: "auto",
+                widget: "dxCheckBox",
+                options: {
+                    text: 'Contraer',
+                    visible: true,
+                    value: false,
+                    onValueChanged: function (data) {
+                        $('#wait').show();
+
+                        if (data.value) {
+
+                            gridDatos.collapseAll();
+
+                            variablesDinamicas['expandedRowKeys_' + reporteKey] = [];
+                            var storedState = JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')) || {};
+                            storedState.expandedRowKeys = variablesDinamicas['expandedRowKeys_' + reporteKey];
+                            sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', JSON.stringify(storedState));
+                        } else {
+                            gridDatos.expandAll();
+                        }
+
+                        setTimeout(function () {
+                            $('#wait').hide();
+                        }, 2000)
+                    },
+                }
+            },
+            {
+                location: "after",
+                widget: "dxTextBox",
+                locateInMenu: "auto",
+                options: {
+                    mode: 'search',
+                    placeholder: 'Buscar...',
+                    onValueChanged: function (e) {
+                        gridDatos.searchByText(e.value);
+                    }
+                }
+            }
+            )
+        },
+        customizeColumns: function (columns) {
+            columns.forEach(function (column) {
+                //if (column.dataField == "Tercero" || column.dataField == "StrTercero") {
+                //    column.width = 350
+                //} else {
+                //    if (column.dataType == "datetime") {
+                //        column.width = 150
+                //    } else {
+                //        column.width = 120
+                //    }
+                //}
+                if (variablesDinamicas['txt_hgi_' + reporteKey + '_paginacionReporte'] == false) {
+                    column.groupCellTemplate = groupCellTemplate;
+
+                } else {
+                    column.groupCellTemplate = groupCellTemplatePaginado;
                 }
             });
         }
-    }
+        //columns: cargar_columnas
+        //*************************************
+    }).dxDataGrid('instance');
 
-    variablesDinamicas[reporteKey + '_ConsultaDatos'] = function (datos, filtros_columnas) {
 
+}
 
-        variablesDinamicas['expandedRowKeys_' + reporteKey] = [];
-
-        sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', filtros_columnas);
-
-        if (variablesDinamicas['txt_hgi_' + reporteKey + '_paginacionReporte'] == false) {
-            $("#" + reporteKey + "_GridReportes").addClass("GridReportes");
-        } else {
-            $("#" + reporteKey + "_GridReportes").removeClass("GridReportes");
+variablesDinamicas[reporteKey + '_SendStorageRequest'] = function (IdSeguridad, plantilla_usuario, tipo, dataType, method, data) {
+    var deferred = new $.Deferred;
+    var storageRequestSettings = {
+        url: sessionStorage.getItem("RutaServicios") + '/api/PlantillaReportes/Storage?IdSeguridad=' + IdSeguridad + '&plantilla_usuario=' + plantilla_usuario + '&tipo=' + tipo,
+        headers: {
+            'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+        },
+        method: method,
+        data: data ? data : null,
+        dataType: dataType,
+        success: function (data) {
+            deferred.resolve(data);
+        },
+        fail: function (error) {
+            deferred.reject();
         }
-
-        gridDatos = $("#" + reporteKey + "_GridReportes").dxDataGrid({
-
-            calculateSortValue: function (row) {
-                console.log('sorting property being checked');      ///<----- never gets printed  
-                return row.HeadingSortValue;
-            },
-            //dataSource: JSON.parse(datos),
-            dataSource: {
-                store: variablesDinamicas['txt_hgi_' + reporteKey + '_AlmacenDocumentos'],
-                reshapeOnPush: true
-            },
-            filterRow: {
-                visible: true,
-                applyFilter: 'auto'
-            },
-            grouping: {
-                autoExpandAll: false,
-            },
-            groupPanel: {
-                allowColumnDragging: true,
-                visible: true
-            },
-            sorting: {
-                mode: "multiple",
-            },
-            onContentReady: function (e) {
-
-                if (variablesDinamicas['txt_hgi_' + reporteKey + '_Cargando_Datos']) {
-                    $("#" + reporteKey + "_loading-indicator").show();
-                } else {
-                    $("#" + reporteKey + "_loading-indicator").hide();
-                }
-
-                var columns_storage;
-                if (sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')) {
-                    try {
-                        if (!isSorted) {
-                            setTimeout(function () {
-                                columns_storage = JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')).columns;
-                                const result = columns_storage ? columns_storage.find(obj => obj.hasOwnProperty('sortOrder') && !obj.hasOwnProperty('groupIndex')) : null;
-                                const result_group = columns_storage ? columns_storage.find(obj => obj.hasOwnProperty('groupIndex')) : null;
-                                if (result) {
-                                    if (result_group) {
-                                        $('#wait').show();
-                                        $("#" + reporteKey + "_GridReportes").dxDataGrid({
-                                            stateStoring: {
-                                                savingTimeout: 10,
-                                                enabled: true,
-                                                type: "custom",
-                                                customLoad: function () {
-                                                    try {
-                                                        if (sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing') == "" || sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing') == undefined) {
-                                                            return '';
-                                                        } else {
-                                                            return JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing'));
-                                                        }
-                                                    } catch (e) {
-                                                    }
-                                                },
-                                                customSave: function (state) {
-                                                    sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', JSON.stringify(state));
-                                                    var storedState = JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')) || {};
-                                                    storedState.expandedRowKeys = variablesDinamicas['expandedRowKeys_' + reporteKey];
-                                                    sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', JSON.stringify(storedState));
-                                                }
-                                            },
-                                            sortByGroupSummaryInfo: [{
-                                                summaryItem: result.dataField,
-                                                sortOrder: result.sortOrder
-                                            }]
-                                        });
-                                        isSorted = true;
-                                    } else {
-                                        e.component.columnOption(result.dataField, "sortOrder", result.sortOrder);
-                                    }
-                                }
-                            }, 20)
-                        }
-                    } catch (e) {
-                    }
-                    try {
-                        variablesDinamicas['expandedRowKeys_' + reporteKey] = JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')).expandedRowKeys ? JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')).expandedRowKeys : [];
-                    } catch (e) {
-                    }
-                    setTimeout(function () {
-                        restoreExpandedRowKeys(e.component, variablesDinamicas['expandedRowKeys_' + reporteKey]);
-                        $('#wait').hide();
-                    }, 2000)
-                }
-            },
-            onOptionChanged: function (e) {
-
-                if (e.fullName.includes('.sortOrder')) {
-                    $('#wait').show();
-                    setTimeout(function () {
-
-                        let regex = /\[(\d+)\]/;
-                        let match = regex.exec(e.fullName);
-                        let i = match[1];
-                        let columns = $("#" + reporteKey + "_GridReportes").dxDataGrid('instance').option('columns');
-                        let columna = columns[i];
-                        let columns_storage = JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')).columns;
-
-                        const result = columns_storage.find(obj => obj.hasOwnProperty('groupIndex'));
+    };
+    $.ajax(storageRequestSettings);
+    return deferred.promise();
+}
 
 
-                        if (result) {
-                            $("#" + reporteKey + "_GridReportes").dxDataGrid({
-                                stateStoring: {
-                                    savingTimeout: 10,
-                                    enabled: true,
-                                    type: "custom",
-                                    customLoad: function () {
-                                        try {
+//******************************Estado del Filtro
+variablesDinamicas[reporteKey + '_ConsultarCamposPlantilla'] = function (reporte, plantilla_usuario, dataType, method, data) {
 
-                                            if (sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing') == "" || sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing') == undefined) {
-                                                return '';
-                                            } else {
-                                                return JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing'));
-                                            }
-
-                                        } catch (e) {
-
-                                        }
-                                    },
-                                    customSave: function (state) {
-                                        sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', JSON.stringify(state));
-                                        var storedState = JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')) || {};
-                                        storedState.expandedRowKeys = variablesDinamicas['expandedRowKeys_' + reporteKey];
-                                        sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', JSON.stringify(storedState));
-                                    }
-                                },
-                                sortByGroupSummaryInfo: [{
-                                    summaryItem: columna.name,
-                                    sortOrder: e.value
-                                }]
-                            });
-                        } else {
-                            e.component.columnOption(columna.name, "sortOrder", e.value);
-                        }
-                    }, 20)
-                }
-            },
-            columnResizingMode: "widget",
-            columnAutoWidth: true,
-            rowAlternationEnabled: false,
-            showRowLines: true,
-            showColumnLines: true,
-            showBorders: true,
-            hoverStateEnabled: true,
-            headerFilter: {
-                visible: true
-            },
-            onRowExpanded: function (e) {
-                try {
-                    var key = e.key
-                    var expandstorage = (JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')).expandedRowKeys) ? (JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')).expandedRowKeys) : [];
-                    var expandVar = variablesDinamicas['expandedRowKeys_' + reporteKey];
-
-                    const inExpand = expandstorage.some(subarray =>
-                        JSON.stringify(subarray) === JSON.stringify(key)
-                    );
-
-                    const inStorage = expandVar.some(subarray =>
-                        JSON.stringify(subarray) === JSON.stringify(key)
-                    );
-
-                    if (!inExpand && !inStorage) {
-                        variablesDinamicas['expandedRowKeys_' + reporteKey].push(e.key);
-                        var storedState = JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')) || {};
-                        storedState.expandedRowKeys = variablesDinamicas['expandedRowKeys_' + reporteKey];
-                        sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', JSON.stringify(storedState));
-                    }
-                } catch (e) {
-                    $('#wait').hide();
-                }
-            },
-            onRowCollapsed: function (e) {
-                var index = variablesDinamicas['expandedRowKeys_' + reporteKey].findIndex(function (item) {
-                    return JSON.stringify(item) === JSON.stringify(e.key);
-                });
-
-                if (index > -1) {
-                    variablesDinamicas['expandedRowKeys_' + reporteKey].splice(index, 1);
-                }
-
-                var storedState = JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')) || {};
-                storedState.expandedRowKeys = variablesDinamicas['expandedRowKeys_' + reporteKey];
-                sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', JSON.stringify(storedState));
-            },
-            onRowPrepared: function (e) {
-                if (e.rowType === "group" && e.isExpanded == true) {
-
-                    var key = e.key
-                    var expandstorage = (JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')).expandedRowKeys) ? (JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')).expandedRowKeys) : [];
-                    var expandVar = variablesDinamicas['expandedRowKeys_' + reporteKey];
-
-                    const inExpand = expandstorage.some(subarray =>
-                        JSON.stringify(subarray) === JSON.stringify(key)
-                    );
-
-                    const inStorage = expandVar.some(subarray =>
-                        JSON.stringify(subarray) === JSON.stringify(key)
-                    );
-
-                    if (!inExpand && !inStorage) {
-                        variablesDinamicas['expandedRowKeys_' + reporteKey].push(e.key);
-                        var storedState = JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')) || {};
-                        storedState.expandedRowKeys = variablesDinamicas['expandedRowKeys_' + reporteKey];
-                        sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', JSON.stringify(storedState));
-                    }
-                }
-
-                if (e.rowType === "data" || e.rowType === "group") {
-                    var clase = e.loadIndex % 2 === 0 ? "par" : "impar";
-                    e.rowElement.addClass(clase);
-                }
-            },
-            allowColumnResizing: true,
-            allowColumnReordering: true,
-            scrolling: {
-                scrollByContent: true,
-                scrollByThumb: true,
-                showScrollbar: "always",
-                preloadEnabled: false,
-                renderAsync: false,
-                useNative: false,
-                mode: (variablesDinamicas['txt_hgi_' + reporteKey + '_paginacionReporte'] == false) ? 'virtual' : 'standard',
-            },
-            columnChooser: {
-                enabled: true,
-                mode: "select",
-                title: "Selector de columnas"
-            },
-            "export": {
-                enabled: true,
-                fileName: "Reporte",
-                id: reporteKey + "_BtnExportar",
-                allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel" }
-            },
-            //searchPanel: {
-            //    visible: true,
-            //},
-            paging: {
-                pageSize: (variablesDinamicas['txt_hgi_' + reporteKey + '_paginacionReporte'] == false) ? 20000000 : 20,
-            },
-            pager: {
-                showPageSizeSelector: (variablesDinamicas['txt_hgi_' + reporteKey + '_paginacionReporte'] == false) ? false : true,
-                allowedPageSizes: [20, 50, 100, 1000],
-                showInfo: (variablesDinamicas['txt_hgi_' + reporteKey + '_paginacionReporte'] == false) ? false : true
-            },
-            onToolbarPreparing: function (e) {
-                e.toolbarOptions.items.unshift(
-                    {
-                        location: "after",
-                        template: function () {
-                            var $container = $("<div>").addClass("dx-toolbar-item");
-
-                            // Crear la imagen GIF de carga
-                            var $loadingGif = $("<img>")
-                                .attr("src", "../../assets/img/LoadingERP.gif") // Asegúrate de que la ruta es accesible
-                                .attr("id", reporteKey + "_loading-indicator")
-                                .attr("title", "Buscando mas registros...")
-                                .css({
-                                    width: "24px",
-                                    height: "24px",
-                                    display: "none", // Se ocultará inicialmente
-                                    marginRight: "10px"
-                                });
-
-                            // Añadir el GIF al contenedor
-                            $container.append($loadingGif);
-                            return $container;
-                        }
-                    },
-                {
-                    location: "after",
-                    widget: "dxButton",
-                    options: {
-                        icon: 'exportpdf',
-                        text: 'Exportar a PDF',
-                        visible: false,
-                        onClick() {
-                            const doc = new jsPDF();
-                            DevExpress.pdfExporter.exportDataGrid({
-                                jsPDFDocument: doc,
-                                component: gridDatos,
-                            }).then(() => {
-                                doc.save('Customers.pdf');
-                            });
-                        },
-                    }
-                },
-                {
-                    location: "after",
-                    locateInMenu: "auto",
-                    widget: "dxCheckBox",
-                    options: {
-                        text: 'Paginación',
-                        visible: true,
-                        value: variablesDinamicas['txt_hgi_' + reporteKey + '_paginacionReporte'],
-                        onValueChanged: function (data) {
-                            variablesDinamicas['txt_hgi_' + reporteKey + '_paginacionReporte'] = data.value;
-                        },
-                    }
-                },
-                {
-                    location: "after",
-                    locateInMenu: "auto",
-                    widget: "dxCheckBox",
-                    options: {
-                        text: 'Contraer',
-                        visible: true,
-                        value: false,
-                        onValueChanged: function (data) {
-                            $('#wait').show();
-
-                            if (data.value) {
-
-                                gridDatos.collapseAll();
-
-                                variablesDinamicas['expandedRowKeys_' + reporteKey] = [];
-                                var storedState = JSON.parse(sessionStorage.getItem(reporteKey + '-dx-widget-gallery-data-grid-storing')) || {};
-                                storedState.expandedRowKeys = variablesDinamicas['expandedRowKeys_' + reporteKey];
-                                sessionStorage.setItem(reporteKey + '-dx-widget-gallery-data-grid-storing', JSON.stringify(storedState));
-                            } else {
-                                gridDatos.expandAll();
-                            }
-
-                            setTimeout(function () {
-                                $('#wait').hide();
-                            }, 2000)
-                        },
-                    }
-                },
-                {
-                    location: "after",
-                    widget: "dxTextBox",
-                    locateInMenu: "auto",
-                    options: {
-                        mode: 'search',
-                        placeholder: 'Buscar...',
-                        onValueChanged: function (e) {
-                            gridDatos.searchByText(e.value);
-                        }
-                    }
-                }
-                )
-            },
-            customizeColumns: function (columns) {
-                columns.forEach(function (column) {
-                    //if (column.dataField == "Tercero" || column.dataField == "StrTercero") {
-                    //    column.width = 350
-                    //} else {
-                    //    if (column.dataType == "datetime") {
-                    //        column.width = 150
-                    //    } else {
-                    //        column.width = 120
-                    //    }
-                    //}
-                    if (variablesDinamicas['txt_hgi_' + reporteKey + '_paginacionReporte'] == false) {
-                        column.groupCellTemplate = groupCellTemplate;
-
-                    } else {
-                        column.groupCellTemplate = groupCellTemplatePaginado;
-                    }
-                });
-            }
-            //columns: cargar_columnas
-            //*************************************
-        }).dxDataGrid('instance');
-
-
-    }
-
-    variablesDinamicas[reporteKey + '_SendStorageRequest'] = function (IdSeguridad, plantilla_usuario, tipo, dataType, method, data) {
-        var deferred = new $.Deferred;
-        var storageRequestSettings = {
-            url: sessionStorage.getItem("RutaServicios") + '/api/PlantillaReportes/Storage?IdSeguridad=' + IdSeguridad + '&plantilla_usuario=' + plantilla_usuario + '&tipo=' + tipo,
-            headers: {
+    var storageRequestSettings = {
+        url: sessionStorage.getItem("RutaServicios") + '/api/PlantillaReportes/Storage?reporte=' + reporte + '&plantilla_usuario=' + plantilla_usuario,
+        headers:
+            {
                 'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
             },
-            method: method,
-            data: data ? data : null,
-            dataType: dataType,
-            success: function (data) {
-                deferred.resolve(data);
-            },
-            fail: function (error) {
-                deferred.reject();
-            }
-        };
-        $.ajax(storageRequestSettings);
-        return deferred.promise();
-    }
-
-
-    //******************************Estado del Filtro
-    variablesDinamicas[reporteKey + '_ConsultarCamposPlantilla'] = function (reporte, plantilla_usuario, dataType, method, data) {
-
-        var storageRequestSettings = {
-            url: sessionStorage.getItem("RutaServicios") + '/api/PlantillaReportes/Storage?reporte=' + reporte + '&plantilla_usuario=' + plantilla_usuario,
-            headers:
-                {
-                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-                },
-            method: method,
-            dataType: dataType,
-            success: function (data) {
-                return data;
-            },
-            fail: function (error) {
-                return error;
-            }
-        };
-
-        $.ajax(storageRequestSettings);
-    }
-
-
-    variablesDinamicas[reporteKey + '_ActualizarCamposPlantilla'] = function (reporte, plantilla_usuario, dataType, method, datos) {
-
-        var deferred = new $.Deferred;
-        var storageRequestSettings = {
-            url: sessionStorage.getItem("RutaServicios") + '/api/PlantillaReportes/Storage?reporte=' + reporte + '&plantilla_usuario=' + plantilla_usuario,
-            headers:
-                {
-                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-                },
-            method: method,
-            dataType: dataType,
-            success: function (data) {
-                deferred.resolve(data);
-            },
-            fail: function (error) {
-                deferred.reject();
-            }
-        };
-        if (datos) {
-            storageRequestSettings.data = JSON.stringify(datos);
+        method: method,
+        dataType: dataType,
+        success: function (data) {
+            return data;
+        },
+        fail: function (error) {
+            return error;
         }
-        $.ajax(storageRequestSettings);
-        return deferred.promise();
+    };
+
+    $.ajax(storageRequestSettings);
+}
+
+
+variablesDinamicas[reporteKey + '_ActualizarCamposPlantilla'] = function (reporte, plantilla_usuario, dataType, method, datos) {
+
+    var deferred = new $.Deferred;
+    var storageRequestSettings = {
+        url: sessionStorage.getItem("RutaServicios") + '/api/PlantillaReportes/Storage?reporte=' + reporte + '&plantilla_usuario=' + plantilla_usuario,
+        headers:
+            {
+                'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+            },
+        method: method,
+        dataType: dataType,
+        success: function (data) {
+            deferred.resolve(data);
+        },
+        fail: function (error) {
+            deferred.reject();
+        }
+    };
+    if (datos) {
+        storageRequestSettings.data = JSON.stringify(datos);
     }
+    $.ajax(storageRequestSettings);
+    return deferred.promise();
+}
 
 });
 

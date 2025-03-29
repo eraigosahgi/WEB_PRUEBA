@@ -848,7 +848,7 @@ namespace HGIWebApi.ApiControllers.Reportes
 
         }
 
-
+        //Centralizado
         [AllowAnonymous]
         [HttpGet]
         [Route("api/Reportes/ConsultarStrReporte")]
@@ -1160,7 +1160,7 @@ namespace HGIWebApi.ApiControllers.Reportes
 
                 nit_cliente = auth.Empresa_Identificacion;
 
-                sql = ConvertFromBase64(sql);                           
+                sql = ConvertFromBase64(sql);
 
                 sql += (string.Format(@"  {2} 
                                 OFFSET ({0} - 1) ROWS 
@@ -1831,18 +1831,18 @@ namespace HGIWebApi.ApiControllers.Reportes
                             switch (operador_logio)
                             {
                                 case "contains":
-                                    return script.Replace(string.Format("= @{0}", parametro), string.Format("{0} '%{1}%' ", "like", valor));
+                                    return script.Replace(string.Format("= @{0})", parametro), string.Format("{0} '%{1}%') ", "like", valor));
                                 case "notcontains":
-                                    return script.Replace(string.Format("= @{0}", parametro), string.Format("{0} '%{1}%' ", " not like", valor));
+                                    return script.Replace(string.Format("= @{0})", parametro), string.Format("{0} '%{1}%') ", " not like", valor));
                                 case "startswith":
-                                    return script.Replace(string.Format("= @{0}", parametro), string.Format("{0} '{1}%' ", " like", valor));
+                                    return script.Replace(string.Format("= @{0})", parametro), string.Format("{0} '{1}%') ", " like", valor));
                                 case "endswith":
-                                    return script.Replace(string.Format("= @{0}", parametro), string.Format("{0} '%{1}' ", " like", valor));
+                                    return script.Replace(string.Format("= @{0})", parametro), string.Format("{0} '%{1}') ", " like", valor));
                                 default:
-                                    return script.Replace(string.Format("= @{0}", parametro), string.Format("{0} '{1}' ", operador_logio, valor));
+                                    return script.Replace(string.Format("= @{0})", parametro), string.Format("{0} '{1}') ", operador_logio, valor));
                             }
                         case "datetime":
-                            return script.Replace(string.Format("@{0}", parametro), string.Format("'{0}' ", Convert.ToDateTime(valor)));
+                            return script.Replace(string.Format("@{0})", parametro), string.Format("'{0}') ", Convert.ToDateTime(valor)));
                         case "number":
                             switch (operador_logio)
                             {
@@ -1855,18 +1855,18 @@ namespace HGIWebApi.ApiControllers.Reportes
 
                                     if (string.IsNullOrEmpty(valor))
                                     {
-                                        return script.Replace(string.Format("= @{0}", parametro), string.Format(" {0} '' ", operador_logio));
+                                        return script.Replace(string.Format("= @{0})", parametro), string.Format(" {0} '') ", operador_logio));
                                     }
-                                    return script.Replace(string.Format("= @{0}", parametro), string.Format(" {0} {1} ", operador_logio, valor));
+                                    return script.Replace(string.Format("= @{0})", parametro), string.Format(" {0} {1}) ", operador_logio, valor));
                                 case "between":
 
-                                    return script.Replace(string.Format("= @{0}", parametro), string.Format(" {0} {1} and {2}", operador_logio, valor, valor2));
+                                    return script.Replace(string.Format("= @{0})", parametro), string.Format(" {0} {1} and {2})", operador_logio, valor, valor2));
 
                                 default:
-                                    return script.Replace(string.Format("@{0}", parametro), string.Format("{0} ", valor));
+                                    return script.Replace(string.Format("@{0})", parametro), string.Format("{0}) ", valor));
                             }
                         case "boolean":
-                            return script.Replace(string.Format("@{0}", parametro), string.Format("{0} ", valor));
+                            return script.Replace(string.Format("@{0})", parametro), string.Format("{0}) ", valor));
                         default:
                             break;
                     }
@@ -1929,10 +1929,20 @@ namespace HGIWebApi.ApiControllers.Reportes
                         if (item.Name.ToLower() != "empresa" && item.Name.ToLower() != "fechadesde" && item.Name.ToLower() != "fechahasta" && item.Name.ToLower() != "aniodesde" && item.Name.ToLower() != "aniohasta" && item.Name.ToLower() != "periodo")
                         {
                             Campo campo = new Campo();
-                            campo.dataField = item.Name;// string.Format("{0}.{1}", ((DevExpress.DataAccess.Sql.ColumnExpression)item.Expression).Table.ActualName, ((DevExpress.DataAccess.Sql.ColumnExpression)item.Expression).ColumnName);
+                            campo.dataField = item.Name;
                             campo.caption = item.Name;
-                            campo.dataType = ObtenerTipoDato((item.Type).Name); //(item.Type).Name.ToLower();
-                                                                                //campo.filterOperations = tipo_condicion;
+                            campo.dataType = ObtenerTipoDato((item.Type).Name); 
+                            if (item.Name.ToUpper().Contains("TERCERO")) {
+                                campo.lookup = new
+                                {
+                                    isDynamicLookup = true,
+                                    loadUrl = "/api/Terceros/Obtener?valida_permiso=false",
+                                    key = "StrIdTercero",
+                                    valueExpr = "StrIdTercero",
+                                    displayExpr = "StrNombre",
+                                    selectFields = new[] { "StrIdTercero", "StrNombre" }
+                                };
+                            }                                       
                             campos.Add(campo);
                         }
 
@@ -2006,6 +2016,7 @@ namespace HGIWebApi.ApiControllers.Reportes
             public string summaryType { get; set; }
             //public string groupName { get; set; }
             //public string groupInterval { get; set; }
+            public dynamic lookup { get; set; }
             public bool visible { get; set; }
 
         }

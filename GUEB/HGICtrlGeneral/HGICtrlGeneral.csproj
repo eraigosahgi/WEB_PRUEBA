@@ -163,6 +163,8 @@
     <Compile Include="Reportes\Ctrl_Reportes.cs" />
     <Compile Include="Reportes\Ctrl_ReportesAplicacion.cs" />
     <Compile Include="Reportes\Ctrl_ReportesCampos.cs" />
+    <Compile Include="Reportes\Ctrl_ReportesFiltros.cs" />
+    <Compile Include="Reportes\Ctrl_ReportesFiltrosLista.cs" />
     <Compile Include="Terceros\Ctrl_ActividadesEconomicas.cs" />
     <Compile Include="Terceros\Ctrl_Cargos.cs" />
     <Compile Include="Terceros\Ctrl_Causas.cs" />
