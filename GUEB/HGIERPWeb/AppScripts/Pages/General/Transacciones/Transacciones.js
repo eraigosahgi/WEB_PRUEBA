@@ -292,7 +292,6 @@ var NuevoImpuesto = {
     "IdSeguridad": "1"
 }
 
-
 app.controller('TransaccionesConsultaController', function TransaccionesConsultaController($scope, $rootScope, $location, SrvComboTabla, SrvTransacciones, SrvDatosFijos, SrvFormatosNet) {
 
     $rootScope.obtenerTransacciones = function () {
@@ -836,6 +835,8 @@ app.controller('TransaccionesConsultaController', function TransaccionesConsulta
             $('#txtIntIdTransaccion').focus();
         });
     }
+
+
 });
 
 var transaccion_impuestos = [];
@@ -1073,12 +1074,16 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                             var tipo_docelec = $("#TxtTransaccion_TipoDocElectronico").dxLookup("instance").option("value")
                             if (tipo_docelec > 0) {
                                 $("#TxtTransaccion_Formato_lista").dxLookup({ tabIndex: -1 });
-                                $("#TxtTransaccion_Formato").dxNumberBox({ tabIndex: 1015307 });
+                                //$("#TxtTransaccion_Formato").dxNumberBox({ tabIndex: 1015307 });
+                                $("#TxtTransaccion_Formato_centralizado").dxLookup({ tabIndex: 1015307 });
+
                                 envia_foco_al_siguiente_campo(1015306);
 
                             } else {
                                 $("#TxtTransaccion_Formato_lista").dxLookup({ tabIndex: 1015307 });
-                                $("#TxtTransaccion_Formato").dxNumberBox({ tabIndex: -1 });
+                                //$("#TxtTransaccion_Formato").dxNumberBox({ tabIndex: -1 });
+                                $("#TxtTransaccion_Formato_centralizado").dxLookup({ tabIndex: -1 });
+
                                 envia_foco_al_siguiente_campo(1015306);
                             }
                         }
@@ -1435,12 +1440,14 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                             var tipo_docelec = $("#TxtTransaccion_TipoDocElectronico").dxLookup("instance").option("value")
                             if (tipo_docelec > 0) {
                                 $("#TxtTransaccion_Formato_lista").dxLookup({ tabIndex: -1 });
-                                $("#TxtTransaccion_Formato").dxNumberBox({ tabIndex: 1015308 });
+                                //$("#TxtTransaccion_Formato").dxNumberBox({ tabIndex: 1015308 });
+                                $("#TxtTransaccion_Formato_centralizado").dxLookup({ tabIndex: 1015308 });
                                 envia_foco_al_siguiente_campo(1015307);
 
                             } else {
                                 $("#TxtTransaccion_Formato_lista").dxLookup({ tabIndex: 1015308 });
-                                $("#TxtTransaccion_Formato").dxNumberBox({ tabIndex: -1 });
+                                //$("#TxtTransaccion_Formato").dxNumberBox({ tabIndex: -1 });
+                                $("#TxtTransaccion_Formato_centralizado").dxLookup({ tabIndex: -1 });
                                 envia_foco_al_siguiente_campo(1015307);
                             }
                         }
@@ -2104,7 +2111,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
      * Formato para edición Happgi Plus y Happgi Lite
      * Happgi Plus
      **/
-    // Formato
+    // Formato no electronico
     CargarListaLookupC("/api/FormatosNet/ConsultarTodoNew?valida_permiso=false", "TxtTransaccion_Formato_lista", "", "IntIdFormato", "StrNombre");
     $("#TxtTransaccion_Formato_lista").dxLookup({
         label: "Formato",
@@ -2124,13 +2131,47 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         },
     });
 
-    // ?
-    $("#TxtTransaccion_Formato").dxNumberBox({
-        label: "Formato",
-        //tabIndex: 4,
-        onValueChanged: function (data) {
-            Datos_Transaccion_Formato = data.value;
-        }
+    //Formato electronico
+    //$("#TxtTransaccion_Formato").dxNumberBox({
+    //    label: "Formato",
+    //    //tabIndex: 4,
+    //    onValueChanged: function (data) {
+    //        Datos_Transaccion_Formato = data.value;
+    //    }
+    //});
+
+    //Formato electronico centralizado   
+    CargarListaLookupC("", "TxtTransaccion_Formato_centralizado", "", "IntIdFormato", "StrNombre");
+    $.ajax({
+        type: "GET",
+        url: sessionStorage.getItem("RutaServicios") + '/api/FormatosNet/ConsultarFormatosCen',
+        headers:
+       {
+           'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+       },
+        success: function (datos) {
+            $("#TxtTransaccion_Formato_centralizado").dxLookup({
+                label: "Formato Electrónico",
+                dataSource: datos,
+                placeholder: "",
+                dropDownOptions: {
+                    hideOnOutsideClick: true,
+                    showTitle: true,
+                },
+                displayExpr: "StrNombre",
+                valueExpr: "IntIdFormato",
+                searchEnabled: true,
+                onValueChanged: function (data) {
+                    Datos_Transaccion_Formato = data.value;
+                },
+                onClosed: function (e) {
+                    var index = $("#TxtTransaccion_Formato_centralizado").dxLookup("instance").option().tabIndex;
+                    envia_foco_al_siguiente_campo(index);
+                },
+            });
+        },
+    }).fail(function (response) {
+        DevExpress.ui.notify(response, 'error', 9000);
     });
 
     /**
@@ -6031,9 +6072,8 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             } catch (e) {
 
             }
-
-            $("#TxtTransaccion_Formato").dxNumberBox({ value: data.IntFormatoFactura, disabled: solo_ver });
-
+            
+            $("#TxtTransaccion_Formato_centralizado").dxLookup({ value: (data.IntFormatoFactura == 0) ? "0" : data.IntFormatoFactura, disabled: solo_ver });
             $("#TxtTransaccion_Formato_lista").dxLookup({ value: (data.IntFormatoFactura == 0) ? "0" : data.IntFormatoFactura, disabled: solo_ver });
             $("#TxtTransaccion_PuntoVenta").dxCheckBox({ value: data.IntPuntoVenta, disabled: solo_ver });
             //$("#TxtTransaccion_ValidacionF3").dxSelectBox({ value: Lista_Datos_Validacion_F3[SeleccionarItem(Lista_Datos_Validacion_F3, data.IntPagoF3)].Codigo });
@@ -6415,7 +6455,8 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 
             //Campos General
             $("#TxtTransaccion_Formato_lista").dxLookup({ value: "", disabled: false });
-            $("#TxtTransaccion_Formato").dxNumberBox({ value: "", disabled: false });
+            $("#TxtTransaccion_Formato_centralizado").dxLookup({ value: "", disabled: false });
+            //$("#TxtTransaccion_Formato").dxNumberBox({ value: "", disabled: false });
 
             $("#TxtTransaccion_PuntoVenta").dxCheckBox({ value: 0, disabled: false });
             //$("#TxtTransaccion_ValidacionF3").dxSelectBox({ value: "0" });
@@ -7285,17 +7326,14 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 
             $("#PnlFormatos").hide();
 
-            $("#TxtTransaccion_Formato").dxNumberBox({
-                visible: true,
-            });
+            //$("#TxtTransaccion_Formato").dxNumberBox({ visible: true });
+            $("#TxtTransaccion_Formato_centralizado").dxLookup({ visible: true });
             $("#PnlFormatosTXT").show();
         }
         else {
             $("#PnlFormatosTXT").show();
-            $("#TxtTransaccion_Formato").dxNumberBox({
-                visible: false,
-            });
-
+            //$("#TxtTransaccion_Formato").dxNumberBox({ visible: false });
+            $("#TxtTransaccion_Formato_centralizado").dxLookup({ visible: false });
             $("#PnlFormatosTXT").hide();
             $("#PnlFormatos").show();
 

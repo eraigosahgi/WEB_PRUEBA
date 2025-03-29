@@ -696,7 +696,7 @@ namespace HGIWebApi.ApiControllers.General.Formatos
         [JwtAuthentication]
         [HttpGet]
         [Route("api/FormatosNet/ConsultarFormatosCen")]
-        public HttpResponseMessage ConsultarReportesPlantillas()
+        public HttpResponseMessage ConsultarFormatosCen()
         {
             try
             {
@@ -717,44 +717,12 @@ namespace HGIWebApi.ApiControllers.General.Formatos
                 {
                 }
 
-                Ctrl_FormatosNet Ctrl = new Ctrl_FormatosNet(auth);
-
-                List<TblFormatosNet> formatos = new List<TblFormatosNet>();
-
-                formatos.AddRange(obj_retorno);
-
-                var resultado = new
+                var resultado = obj_retorno.Select(datos => new
                 {
-                    auth.App_Opcion_Usuario.Ingresar,
-                    auth.App_Opcion_Usuario.Editar,
-                    auth.App_Opcion_Usuario.Eliminar,
-                    Datos = formatos.Select(datos => new
-                    {
-                        datos.BitDetalleGrupo,
-                        datos.BitImprimeCartera,
-                        datos.BitSeparaDoc,
-                        datos.ByteFormato,
-                        datos.ByteFormato1,
-                        datos.ByteFormato2,
-                        datos.IntActualizaValores,
-                        datos.IntAgrupa,
-                        datos.IntAgrupaDetalle,
-                        datos.IntAnexoSoloTr,
-                        datos.IntDestino,
-                        datos.IntIdFormato,
-                        datos.IntImprimeImagenes,
-                        datos.IntNrCopias,
-                        datos.IntNroRegistros,
-                        datos.IntStickers,
-                        datos.IntTipo,
-                        datos.IntTipoCartera,
-                        datos.StrMarcaAgua,
-                        datos.StrNombre,
-                        datos.ByteFormatoWeb,
-                        datos.IdSeguridad,
-                        datos.IntTipoDiseno
-                    })
-                };
+                    datos.IntIdFormato,
+                    datos.StrNombre,
+                    datos.IdSeguridad,
+                });
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
 
