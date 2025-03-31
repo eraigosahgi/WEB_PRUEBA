@@ -1,7 +1,11 @@
-﻿using HGIData.ControllerSql;
+﻿using DevExtreme.AspNet.Data;
+using DevExtreme.AspNet.Data.ResponseModel;
+using DevExtreme.AspNet.Mvc;
+using HGIData.ControllerSql;
 using HGIData.Modelo;
 using System;
 using System.Collections.Generic;
+using System.Data.SqlClient;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -66,15 +70,42 @@ namespace HGICtrlGeneral.Utilitarios
 
 			return data;
 		}
-		#endregion
 
-		#region Insertar
-		/// <summary>
-		/// Crear
-		/// </summary>
-		/// <param name="objeto">datos del objeto</param>
-		/// <returns>objeto</returns>
-		public TblPuntosXProductos Insertar(TblPuntosXProductos objeto)
+        /// <summary>
+        /// Consulta Generica por devexpress de filtros y paginacion
+        /// </summary>
+        /// <param name="loadOptions"></param>
+        /// <returns>resultado</returns>
+        public LoadResult Obtener(DataSourceLoadOptions loadOptions)
+        {
+            try
+            {
+                LoadResult resultado = new LoadResult();
+                context.Configuration.LazyLoadingEnabled = false;
+                try
+                {
+                    resultado = DataSourceLoader.Load(context.TblPuntosXProductos, loadOptions);
+                    return resultado;
+                }
+                catch (Exception e)
+                {
+                    throw new ApplicationException(e.Message, e.InnerException);
+                }
+            }
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
+        }
+        #endregion
+
+        #region Insertar
+        /// <summary>
+        /// Crear
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <returns>objeto</returns>
+        public TblPuntosXProductos Insertar(TblPuntosXProductos objeto)
 		{
 			TblPuntosXProductos objeto_retorno = null;
 
@@ -126,15 +157,61 @@ namespace HGICtrlGeneral.Utilitarios
 				throw new ApplicationException(e.Message, e.InnerException);
 			}
 		}
-		#endregion
 
-		#region Eliminar
-		/// <summary>
-		/// Eliminar
-		/// </summary>
-		/// <param name="objeto">datos del objeto</param>
-		/// <returns>objeto</returns>
-		public TblPuntosXProductos Eliminar(TblPuntosXProductos objeto)
+
+        /// <summary>
+        /// Actualiza un registro existente en TblProductosTercero
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <returns>objeto_retorno</returns>
+        public TblPuntosXProductos ActualizarAll(TblPuntosXProductos objeto)
+        {
+            TblPuntosXProductos objeto_retorno = null;
+
+            try
+            {
+
+                //Se crea lista de parametros
+                List<SqlParameter> sql_parametros = new List<SqlParameter>()
+                {
+                    new SqlParameter("@IdSeguridad", objeto.IdSeguridad),
+                    new SqlParameter("@StrTransaccion", objeto.StrTransaccion),
+                    new SqlParameter("@StrLinea", objeto.StrLinea),
+                    new SqlParameter("@StrGrupo", objeto.StrGrupo),
+                    new SqlParameter("@StrProducto", objeto.StrProducto),
+                    new SqlParameter("@IntValorTotal", objeto.IntValorTotal),
+                    new SqlParameter("@IntCantidad", objeto.IntCantidad),
+                    new SqlParameter("@IntPuntos", objeto.IntPuntos)
+                };
+
+                string sql_script = string.Format(" UPDATE TblPuntosXProductos set ")
+                + "StrTransaccion = @StrTransaccion, "
+                + "StrLinea = @StrLinea, "
+                + "StrGrupo = @StrGrupo, "
+                + "StrProducto = @StrProducto, "
+                + "IntValorTotal = @IntValorTotal, "
+                + "IntCantidad = @IntCantidad, "
+                + "IntPuntos = @IntPuntos "
+                + "WHERE IdSeguridad = @IdSeguridad";
+
+                var datos = context.Database.ExecuteSqlCommand(sql_script, sql_parametros.ToArray());
+            }
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
+
+            return objeto_retorno;
+        }
+        #endregion
+
+        #region Eliminar
+        /// <summary>
+        /// Eliminar
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <returns>objeto</returns>
+        public TblPuntosXProductos Eliminar(TblPuntosXProductos objeto)
 		{
 			TblPuntosXProductos objeto_retorno = null;
 

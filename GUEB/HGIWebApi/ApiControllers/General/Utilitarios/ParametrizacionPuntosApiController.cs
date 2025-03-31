@@ -11,6 +11,9 @@ using System.Net.Http;
 using System.Web.Http;
 using WebApi.Jwt.Filters;
 using HGICtrlGeneral;
+using DevExtreme.AspNet.Mvc;
+using System.Net.Http.Formatting;
+using Newtonsoft.Json;
 
 namespace HGIWebApi.ApiControllers.General.Utilitarios
 {
@@ -105,10 +108,51 @@ namespace HGIWebApi.ApiControllers.General.Utilitarios
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
 		}
-		#endregion
 
-		#region Insertar
-		[JwtAuthentication]
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/PrmPuntosFormaPago/ConsultarPuntosFPago")]
+        public HttpResponseMessage ConsultarPuntosFPago(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = true)
+        {
+            try
+            {
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+                Ctrl_ParametrizacionPuntos _objeto = new Ctrl_ParametrizacionPuntos(auth);
+                var resultado = _objeto.Obtener(loadOptions);
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [Route("api/PrmPuntosFormaPago/ConsultarPuntosFPago")]
+        [HttpGet]
+        public HttpResponseMessage ConsultarPuntosFPago(DataSourceLoadOptions loadOptions, bool valida_permiso = true)
+        {
+            try
+            {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+                Ctrl_ParametrizacionPuntos _objeto = new Ctrl_ParametrizacionPuntos(auth);
+                var resultado = _objeto.Obtener(loadOptions);
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+        #endregion
+
+        #region Insertar
+        [JwtAuthentication]
 		[HttpPost]
 		[Route("api/PrmPuntosFormaPago/Insertar")]
 		public HttpResponseMessage Insertar(TblPuntosXFPago TblPuntosXFPago)
@@ -152,10 +196,42 @@ namespace HGIWebApi.ApiControllers.General.Utilitarios
 
 		}
 
-		#endregion
+        [JwtAuthentication]
+        [HttpPost]
+        [Route("api/PrmPuntosFormaPago/InsertarPuntosFPago")]
+        public HttpResponseMessage InsertarPuntosFPago(FormDataCollection form)
+        {
+            try
+            {
+                ActualizarPermisoAplicacion();
 
-		#region Actualizar
-		[JwtAuthentication]
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
+
+                Ctrl_ParametrizacionPuntos _ctrl = new Ctrl_ParametrizacionPuntos(auth);
+
+                var values = form.Get("values");
+
+                var newRegistro = new TblPuntosXFPago();
+
+                JsonConvert.PopulateObject(values, newRegistro);
+
+                //Guardamos registro
+                _ctrl.Insertar(newRegistro);
+
+                //Respuesta correcta
+                return Request.CreateResponse(HttpStatusCode.OK);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
+
+        #endregion
+
+        #region Actualizar
+        [JwtAuthentication]
 		[HttpPut]
 		[Route("api/PrmPuntosFormaPago/Actualizar")]
 		public HttpResponseMessage Actualizar(TblPuntosXFPago TblPuntosXFPago)
@@ -195,16 +271,54 @@ namespace HGIWebApi.ApiControllers.General.Utilitarios
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
 		}
-		#endregion
 
-		#region Eliminar
+        [JwtAuthentication]
+        [HttpPut]
+        [Route("api/PrmPuntosFormaPago/ActualizarPuntosFPago")]
+        public HttpResponseMessage ActualizarPuntosFPago(FormDataCollection form)
+        {
+            try
+            {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
 
-		/// <summary>
-		/// Método para eliminar registro de toma física por ID de seguridad
-		/// </summary>
-		/// <param name="IdSeguridad">ID de seguridad del registro a eliminar.</param>
-		/// <returns>Objeto con los datos del registro eliminado.</returns>
-		[JwtAuthentication]
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+
+                Guid key = Guid.Parse(form.Get("key"));
+                var values = form.Get("values");
+
+                Ctrl_ParametrizacionPuntos _ctrl = new Ctrl_ParametrizacionPuntos(auth);
+
+                var registro = _ctrl.ConsultarIdSeguridad(key);
+
+                if (registro == null)
+                {
+                    throw new ApplicationException("No se encontro registro" + key);
+                }
+
+                JsonConvert.PopulateObject(values, registro);
+
+                _ctrl.ActualizarAll(registro);
+
+                return Request.CreateResponse(HttpStatusCode.OK);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+        #endregion
+
+        #region Eliminar
+
+        /// <summary>
+        /// Método para eliminar registro de toma física por ID de seguridad
+        /// </summary>
+        /// <param name="IdSeguridad">ID de seguridad del registro a eliminar.</param>
+        /// <returns>Objeto con los datos del registro eliminado.</returns>
+        [JwtAuthentication]
 		[HttpDelete]
 		[Route("api/Parametrizacion/Eliminacion_Individual")]
 		public HttpResponseMessage Eliminacion_Individual(Guid IdSeguridad)
@@ -286,16 +400,40 @@ namespace HGIWebApi.ApiControllers.General.Utilitarios
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
 		}
-		#endregion
 
-		#endregion
+        [JwtAuthentication]
+        [HttpDelete]
+        [Route("api/PrmPuntosFormaPago/EliminarPuntosFPago")]
+        public HttpResponseMessage EliminarPuntosFPago(FormDataCollection form)
+        {
+            try
+            {
+                ActualizarPermisoAplicacion();
 
-		#region TblPuntosXProducto
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
 
-		#region Consultar
+                Ctrl_ParametrizacionPuntos _ctrl = new Ctrl_ParametrizacionPuntos(auth);
 
-		// GET: api/ParametrizacionPuntos
-		[JwtAuthentication]
+                var key = Guid.Parse(form.Get("key"));
+
+                _ctrl.Eliminacion_Individual(key);
+
+                return Request.CreateResponse(HttpStatusCode.OK);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
+        #endregion
+
+        #endregion
+
+        #region TblPuntosXProducto
+
+        #region Consultar
+        [JwtAuthentication]
 		[HttpGet]
 		[Route("api/PrmPuntosPorProducto/Consultar")]
 		public HttpResponseMessage ConsultarPrmProducto(string codigo_linea, string codigo_grupo, bool valida_permiso = true)
@@ -341,10 +479,51 @@ namespace HGIWebApi.ApiControllers.General.Utilitarios
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
 		}
-		#endregion
 
-		#region Insertar
-		[JwtAuthentication]
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/PrmPuntosPorProducto/ConsultarPuntosProducto")]
+        public HttpResponseMessage ConsultarPuntosProducto(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = true)
+        {
+            try
+            {
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+                Ctrl_PrmPuntosProducto _objeto = new Ctrl_PrmPuntosProducto(auth);
+                var resultado = _objeto.Obtener(loadOptions);
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [Route("api/PrmPuntosPorProducto/ConsultarPuntosProducto")]
+        [HttpGet]
+        public HttpResponseMessage ConsultarPuntosProducto(DataSourceLoadOptions loadOptions, bool valida_permiso = true)
+        {
+            try
+            {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+                Ctrl_PrmPuntosProducto _objeto = new Ctrl_PrmPuntosProducto(auth);
+                var resultado = _objeto.Obtener(loadOptions);
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+        #endregion
+
+        #region Insertar
+        [JwtAuthentication]
 		[HttpPost]
 		[Route("api/PrmPuntosPorProducto/Insertar")]
 		public HttpResponseMessage InsertarPrmProducto(TblPuntosXProductos TblPuntosXProductos)
@@ -391,10 +570,41 @@ namespace HGIWebApi.ApiControllers.General.Utilitarios
 
 		}
 
-		#endregion
+        [JwtAuthentication]
+        [HttpPost]
+        [Route("api/PrmPuntosPorProducto/InsertarPuntosProducto")]
+        public HttpResponseMessage InsertarPuntosProducto(FormDataCollection form)
+        {
+            try
+            {
+                ActualizarPermisoAplicacion();
 
-		#region Actualizar
-		[JwtAuthentication]
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
+
+                Ctrl_PrmPuntosProducto _ctrl = new Ctrl_PrmPuntosProducto(auth);
+
+                var values = form.Get("values");
+
+                var newRegistro = new TblPuntosXProductos();
+
+                JsonConvert.PopulateObject(values, newRegistro);
+
+                //Guardamos registro
+                _ctrl.Insertar(newRegistro);
+
+                //Respuesta correcta
+                return Request.CreateResponse(HttpStatusCode.OK);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
+        #endregion
+
+        #region Actualizar
+        [JwtAuthentication]
 		[HttpPut]
 		[Route("api/PrmPuntosPorProducto/Actualizar")]
 		public HttpResponseMessage ActualizarPrmProducto(TblPuntosXProductos TblPuntosXProductos)
@@ -436,16 +646,53 @@ namespace HGIWebApi.ApiControllers.General.Utilitarios
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
 		}
-		#endregion
 
-		#region Eliminar
+        [JwtAuthentication]
+        [HttpPut]
+        [Route("api/PrmPuntosPorProducto/ActualizarPuntosProducto")]
+        public HttpResponseMessage ActualizarPuntosProducto(FormDataCollection form)
+        {
+            try
+            {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
 
-		/// <summary>
-		/// Método para eliminar registro de toma física por ID de seguridad
-		/// </summary>
-		/// <param name="IdSeguridad">ID de seguridad del registro a eliminar.</param>
-		/// <returns>Objeto con los datos del registro eliminado.</returns>
-		[JwtAuthentication]
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+
+                Guid key = Guid.Parse(form.Get("key"));
+                var values = form.Get("values");
+
+                Ctrl_PrmPuntosProducto _ctrl = new Ctrl_PrmPuntosProducto(auth);
+
+                var registro = _ctrl.ConsultarIdSeguridad(key);
+
+                if (registro == null)
+                {
+                    throw new ApplicationException("No se encontro registro" + key);
+                }
+
+                JsonConvert.PopulateObject(values, registro);
+
+                _ctrl.ActualizarAll(registro);
+
+                return Request.CreateResponse(HttpStatusCode.OK);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+        #endregion
+
+        #region Eliminar
+        /// <summary>
+        /// Método para eliminar registro de toma física por ID de seguridad
+        /// </summary>
+        /// <param name="IdSeguridad">ID de seguridad del registro a eliminar.</param>
+        /// <returns>Objeto con los datos del registro eliminado.</returns>
+        [JwtAuthentication]
 		[HttpDelete]
 		[Route("api/PrmPuntosPorProducto/Eliminacion_Individual")]
 		public HttpResponseMessage Eliminacion_IndividualPrmProducto(Guid IdSeguridad)
@@ -495,7 +742,7 @@ namespace HGIWebApi.ApiControllers.General.Utilitarios
 		/// <param name="intIdPago">Código del registro a eliminar.</param>
 		/// <returns></returns>
 		[JwtAuthentication]
-		[HttpPut]
+		[HttpDelete]
 		[Route("api/PrmPuntosPorProducto/EliminarCodigos")]
 		public HttpResponseMessage EliminarCodigosPrmProducto(List<Guid> lista_codigos)
 		{
@@ -530,12 +777,38 @@ namespace HGIWebApi.ApiControllers.General.Utilitarios
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
 		}
-		#endregion
 
-		#endregion
+        [JwtAuthentication]
+        [HttpDelete]
+        [Route("api/PrmPuntosPorProducto/EliminarPuntosProducto")]
+        public HttpResponseMessage EliminarPuntosProducto(FormDataCollection form)
+        {
+            try
+            {
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
+
+                Ctrl_PrmPuntosProducto _ctrl = new Ctrl_PrmPuntosProducto(auth);
+
+                var key = Guid.Parse(form.Get("key"));
+
+                _ctrl.Eliminacion_Individual(key);
+
+                return Request.CreateResponse(HttpStatusCode.OK);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
+        #endregion
+
+        #endregion
 
 
-	}
+    }
 }
 
 

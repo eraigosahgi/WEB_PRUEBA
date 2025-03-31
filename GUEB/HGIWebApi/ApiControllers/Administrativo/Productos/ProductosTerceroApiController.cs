@@ -220,8 +220,9 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
 		}
+
 		[JwtAuthentication]
-		[HttpPost]
+		[HttpGet]
 		public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = true)
 		{
 			try
