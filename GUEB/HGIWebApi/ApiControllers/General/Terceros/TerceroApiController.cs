@@ -996,6 +996,7 @@ namespace HGIWebApi.ApiControllers
                         tercero.StrRepresentante,
                         tercero.StrProvTecnologico,
                         tercero.StrOtrosDatos,
+                        tercero.StrCategoriaPuntos,
                         tercero.IdSeguridad,
                     }
                 };
@@ -1149,6 +1150,7 @@ namespace HGIWebApi.ApiControllers
                         tercero.StrRepresentante,
                         tercero.StrProvTecnologico,
                         tercero.StrOtrosDatos,
+                        tercero.StrCategoriaPuntos,
                         tercero.IdSeguridad,
                     }
                 };
@@ -1454,6 +1456,7 @@ namespace HGIWebApi.ApiControllers
                         d.StrRepresentante,
                         d.StrProvTecnologico,
                         d.StrOtrosDatos,
+                        d.StrCategoriaPuntos,
                         d.IdSeguridad,
 
                     })

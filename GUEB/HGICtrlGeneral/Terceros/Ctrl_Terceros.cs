@@ -466,6 +466,8 @@ namespace HGICtrlGeneral.Terceros
                     objeto_retorno.StrParametro3 = objeto.StrParametro3;
                     objeto_retorno.StrParametro4 = objeto.StrParametro4;
                     objeto_retorno.StrParametro5 = objeto.StrParametro5;
+                    objeto_retorno.StrCategoriaPuntos = objeto.StrCategoriaPuntos;
+
                 }
 
                 #endregion
@@ -533,6 +535,7 @@ namespace HGICtrlGeneral.Terceros
                 objeto.DatFechaUNegocio = (DateTime)Cl_Fecha.GetFecha();
                 objeto.DatFechaAct = (DateTime)Cl_Fecha.GetFecha();
                 objeto.StrCategoriaPuntos = "0";
+
             }
             catch (Exception e)
             {

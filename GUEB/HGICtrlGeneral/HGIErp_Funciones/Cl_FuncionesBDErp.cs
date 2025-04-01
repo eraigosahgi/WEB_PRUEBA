@@ -3335,12 +3335,11 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 						condicion += "AND IntPeriodo =" + autenticacion.App_Parametros.UsuarioPeriodo + Environment.NewLine;
 						break;
 					case 2:
-						Strsql = "SELECT SUM(IntPuntosvencidos) AS Puntosvencidos" + Environment.NewLine;
+						Strsql = "SELECT COALESCE(Sum(IntPuntosvencidos),0) AS Puntosvencidos" + Environment.NewLine;
 						break;
 					case 3:
 
-						Strsql = "SELECT SUM(IntPuntosRedimidos) AS PuntosRed" + Environment.NewLine;
-
+						Strsql = "SELECT COALESCE(Sum(IntPuntosRedimidos),0) AS PuntosRed" + Environment.NewLine;
 						condicion = "HAVING (SUM(IntPuntosRedimidos) <> 0)" + Environment.NewLine;
 						break;
 					case 4:
@@ -3360,7 +3359,10 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 					Strsql += "WHERE IntEmpresa =" + autenticacion.App_Parametros.UsuarioCodigoEmpresa + Environment.NewLine;
 					Strsql += "AND StrTercero ='" + Ptercero + "'" + Environment.NewLine;
 				}
-				return Convert.ToInt32(Cl_FuncionesBD.RetornaSql(Strsql + condicion, conexion_sql, true));
+
+                var resp = Cl_FuncionesBD.RetornaSql(Strsql + condicion, conexion_sql, true);
+
+                return Convert.ToInt32(resp);
 			}
 			catch (Exception ex)
 			{

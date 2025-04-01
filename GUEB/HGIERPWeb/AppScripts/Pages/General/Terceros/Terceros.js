@@ -96,7 +96,8 @@ Datos_Tercero_RegimenVentas,
 Datos_Tercero_LineaNegocio = "",
 Datos_Tercero_IdSeguridad = "",
 txt_hgi_Tercero_FechaIng = new Date().toDateString(),
-txt_hgi_txtTercero_FechaRe = null;
+txt_hgi_txtTercero_FechaRe = null,
+Datos_Tercero_StrCategoriaPuntos = "0";
 
 
 var now = new Date().toDateString();
@@ -366,7 +367,7 @@ app.controller('ConsultaTercerosController', function ConsultaTercerosController
 
 var txt_hgi_Tercero_FechaIng = new Date().toDateString();
 
-app.controller('GestionTercerosController', function GestionTercerosController($scope, $rootScope, $location, SrvTerceros, SrvContactos, SrvComboTabla, SrvListaGenerica, SrvDatosFijos, SrvSectores, SrvTiposTerceros, SrvSucursales, SrvBarrios, SrvVendedores, SrvEntidadesFinancieras, SrvCiudades, SrvCausas, SrvTerParametro1, SrvParametrosGenerales) {
+app.controller('GestionTercerosController', function GestionTercerosController($scope, $rootScope, $location, SrvTerceros, SrvContactos, SrvComboTabla, SrvListaGenerica, SrvDatosFijos, SrvSectores, SrvTiposTerceros, SrvSucursales, SrvBarrios, SrvVendedores, SrvEntidadesFinancieras, SrvCiudades, SrvCausas, SrvTerParametro1, SrvParametrosGenerales, SrvDocumentos) {
 
     var Valores_Defecto = JSON.parse(sessionStorage.getItem("Valores_Defecto"));
 
@@ -2254,6 +2255,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                 StrParametro4: Datos_Tercero_StrParametro4,
                 StrParametro5: Datos_Tercero_StrParametro5,
                 StrOtrosDatos: Datos_Tercero_Observaciones,
+                StrCategoriaPuntos: Datos_Tercero_StrCategoriaPuntos
                 //IdSeguridad: Datos_Tercero_IdSeguridad
 
             });
@@ -2342,7 +2344,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                         StrParametro4: data.StrParametro4,
                         StrParametro5: data.StrParametro5,
                         StrOtrosDatos: data.StrOtrosDatos,
-
+                        StrCategoriaPuntos: data.StrCategoriaPuntos
                     }];
 
                     CodigoTerceroGlobal = data.IdSeguridad;
@@ -2442,6 +2444,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                 StrParametro4: Datos_Tercero_StrParametro4,
                 StrParametro5: Datos_Tercero_StrParametro5,
                 StrOtrosDatos: Datos_Tercero_Observaciones,
+                StrCategoriaPuntos: Datos_Tercero_StrCategoriaPuntos
                 //IdSeguridad: Datos_Tercero_IdSeguridad
 
             });
@@ -2528,6 +2531,8 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                     StrParametro4: data.StrParametro4,
                     StrParametro5: data.StrParametro5,
                     StrOtrosDatos: data.StrOtrosDatos,
+                    StrCategoriaPuntos: data.StrCategoriaPuntos,
+
                 };
 
                 //Si solo cambio datos de la unidad, entonces solo hacemos update
@@ -2583,6 +2588,9 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 
         $("#tabs_tercero_Otros").hide();
         $("#tabs_tercero_Otros").removeClass("active");
+
+        $("#tabs_tercero_Puntos").hide();
+        $("#tabs_tercero_Puntos").removeClass("active");
 
         //SubTabs
         LimpiarProductos("");
@@ -3186,9 +3194,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                     }
                 ]
             });
-
         }
-
 
         function dropDownBoxEditorTemplate(cellElement, cellInfo) {
             const selectedRowKeys = cellInfo.value !== null && cellInfo.value !== undefined ? [cellInfo.value] : []
@@ -4021,6 +4027,273 @@ app.controller('GestionTercerosController', function GestionTercerosController($
             });
         }
 
+        //Consultar Puntos
+        function consultarInfoPuntos(parametro_filtro, solo_ver) {
+
+            CargarListaLookup("api/CategoriaPuntos/ConsultarNew", "txtTercero_StrCategoriaPuntos", "", "StrIdCategoriaPuntos", "StrDescripcion", -1);
+            $("#txtTercero_StrCategoriaPuntos").dxLookup({
+                value: data.StrCategoriaPuntos,
+                label: "Categoría",
+                placeholder: '',
+                disabled: solo_ver,
+                dropDownOptions: {
+                    hideOnOutsideClick: true,
+                    showTitle: true,
+                },
+                onValueChanged: function (e) {
+                    Datos_Tercero_StrCategoriaPuntos = e.value;
+                },
+            });
+
+            $("#BtnTercero_ImprimirPuntos").dxButton({
+                tabIndex: -1,
+                icon: 'print',
+                text: "Imprimir",
+                type: "default",
+                onClick: function (e) {
+                    $.ajax({
+                        url: sessionStorage.getItem("RutaServicios") + '/api/ObtenerAutenticacion', type: 'GET',
+                        headers:
+                        {
+                            'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                        },
+                        success: function (datos) {
+                            OpenNewWindowPost(sessionStorage.getItem("RutaServicios") + "/Views/ReportViewer.aspx", {
+                                auth: JSON.stringify(datos),
+                                IdSeguridad: data.IdSeguridad,
+                                Tercero: data.Tercero,
+                            });
+                        }
+                    });
+                }
+            });
+
+            SrvTerceros.ObtenerDatosPuntos(parametro_filtro, false).then(function (response) {
+
+                $("#txtTercero_TotalPuntos").dxNumberBox({
+                    label: "Total Puntos",
+                    value: response.PuntosTotales,
+                    readOnly: true,
+                    format: {
+                        type: "fixedPoint",
+                        precision: ptro_gen_cantidad_decimales,
+                    },
+                })
+
+                $("#txtTercero_TotalPuntosRedi").dxNumberBox({
+                    label: "Total Puntos Redimidos",
+                    value: response.PuntosRedimidos,
+                    readOnly: true,
+                    format: {
+                        type: "fixedPoint",
+                        precision: ptro_gen_cantidad_decimales,
+                    },
+                })
+
+                $("#txtTercero_PuntosDisponibles").dxNumberBox({
+                    label: "Puntos Disponibles",
+                    value: response.puntosDisponibles,
+                    readOnly: true,
+                    format: {
+                        type: "fixedPoint",
+                        precision: ptro_gen_cantidad_decimales,
+                    },
+                })
+
+                $("#txtTercero_PuntosVencidos").dxNumberBox({
+                    label: "Puntos Vencidos",
+                    value: response.PuntosVencidos,
+                    readOnly: true,
+                    format: {
+                        type: "fixedPoint",
+                        precision: ptro_gen_cantidad_decimales,
+                    },
+                })
+            });
+
+            SrvDocumentos.ObtenerPuntosAcum(parametro_filtro, false).then(function (response) {
+                //Grid vinculados
+                $("#gridTercerosPuntosAcumulados").dxDataGrid({
+                    dataSource: response.Datos,
+                    sorting: {
+                        mode: 'multiple',
+                    },
+                    scrolling: {
+                        mode: 'Standard',
+                        showScrollbar: 'onHover'
+                    },
+                    paging: {
+                        pageSize: 5
+                    },
+                    pager: {
+                        showInfo: true
+                    },
+                    remoteOperations: true,
+                    allowColumnResizing: true,
+                    rowAlternationEnabled: true,
+                    showRowLines: true,
+                    showColumnLines: true,
+                    showBorders: true,
+                    focusedRowEnabled: true,
+                    keyExpr: ["IdSeguridad"],
+                    filterRow: {
+                        visible: true,
+                    },
+                    headerFilter: {
+                        visible: true
+                    },
+                    onToolbarPreparing: function (e) {
+                        var dataGrid = e.component;
+
+                        e.toolbarOptions.items.unshift({
+                            location: "after",
+                            widget: "dxButton",
+                            options: {
+                                icon: "refresh", elementAttr: { title: "Actualizar" },
+                                onClick: function () {
+                                    SrvDocumentos.ObtenerPuntosAcum(parametro_filtro, false)
+                                }
+                            }
+                        })
+                    },
+                    columns: [
+                        {
+                            caption: 'Transacción',
+                            dataField: 'IntTransaccion',
+                            lookup: {
+                                dataSource: DevExpress.data.AspNet.createStore({
+                                    key: 'IntIdTransaccion',
+                                    loadUrl: sessionStorage.getItem("RutaServicios") + 'api/Transacciones/ObtenerLista',
+
+                                    onBeforeSend(method, ajaxOptions) {
+
+                                        ajaxOptions.headers = {
+                                            'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                        };
+                                    },
+                                }),
+                                valueExpr: 'IntIdTransaccion',
+                                displayExpr: function (item) {
+                                    return item.IntIdTransaccion + ' - ' + item.StrDescripcion;
+                                },
+                                searchExpr: ['IntIdTransaccion', 'StrDescripcion']
+                            },
+                        },
+                        {
+                            caption: 'Documento',
+                            dataField: 'IntDocumento',
+                        },
+                        {
+                            caption: 'Fecha',
+                            dataField: 'DatFecha',
+                            dataType: "date",
+                            format: "yyyy-MM-dd",
+                        },
+                        {
+                            caption: 'Puntos',
+                            dataField: 'IntPuntos',
+                            dataType: "number",
+                            format: {
+                                type: "fixedPoint",
+                                precision: ptro_gen_cantidad_decimales
+                            },
+                        },
+                    ]
+                });
+            });
+
+            SrvDocumentos.ObtenerPuntosRedim(parametro_filtro, false).then(function (response) {
+                //Grid vinculados
+                $("#gridTercerosPuntosRedimidos").dxDataGrid({
+                    dataSource: response,
+                    sorting: {
+                        mode: 'multiple',
+                    },
+                    scrolling: {
+                        mode: 'Standard',
+                        showScrollbar: 'onHover'
+                    },
+                    remoteOperations: true,
+                    allowColumnResizing: true,
+                    rowAlternationEnabled: true,
+                    showRowLines: true,
+                    showColumnLines: true,
+                    showBorders: true,
+                    focusedRowEnabled: true,
+                    paging: {
+                        pageSize: 5
+                    },
+                    pager: {
+                        showInfo: true
+                    },
+                    keyExpr: ["IdSeguridad"],
+                    filterRow: {
+                        visible: true,
+                    },
+                    headerFilter: {
+                        visible: true
+                    },
+                    onToolbarPreparing: function (e) {
+                        var dataGrid = e.component;
+
+                        e.toolbarOptions.items.unshift({
+                            location: "after",
+                            widget: "dxButton",
+                            options: {
+                                icon: "refresh", elementAttr: { title: "Actualizar" },
+                                onClick: function () {
+                                    SrvDocumentos.ObtenerPuntosRedim(parametro_filtro, false)
+                                }
+                            }
+                        })
+                    },
+                    columns: [
+                        {
+                            caption: 'Transacción',
+                            dataField: 'Transaccion',
+                            lookup: {
+                                dataSource: DevExpress.data.AspNet.createStore({
+                                    key: 'IntIdTransaccion',
+                                    loadUrl: sessionStorage.getItem("RutaServicios") + 'api/Transacciones/ObtenerLista',
+
+                                    onBeforeSend(method, ajaxOptions) {
+
+                                        ajaxOptions.headers = {
+                                            'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                        };
+                                    },
+                                }),
+                                valueExpr: 'IntIdTransaccion',
+                                displayExpr: function (item) {
+                                    return item.IntIdTransaccion + ' - ' + item.StrDescripcion;
+                                },
+                                searchExpr: ['IntIdTransaccion', 'StrDescripcion']
+                            },
+                        },
+                        {
+                            caption: 'Documento',
+                            dataField: 'Documento',
+                        },
+                        {
+                            caption: 'Fecha',
+                            dataField: 'Fecha',
+                            dataType: "date",
+                            format: "yyyy-MM-dd",
+                        },
+                        {
+                            caption: 'Puntos',
+                            dataField: 'Puntos',
+                            dataType: "number",
+                            format: {
+                                type: "fixedPoint",
+                                precision: ptro_gen_cantidad_decimales
+                            },
+                        },
+                    ]
+                });
+            });
+        }
+
         CodigoTerceroGlobal = data.IdSeguridad;
 
         Proceso = "Editar";
@@ -4030,23 +4303,27 @@ app.controller('GestionTercerosController', function GestionTercerosController($
         LimpiarProductos(data.StrIdTercero);
         LimpiarPagos(data.StrIdTercero);
 
-        $rootScope.dependencias();
+        if ($rootScope.Edicion > 1) {
+            $rootScope.dependencias();
 
-        //Consultar Contactos
-        ConsultarContactos(data.StrIdTercero, false, solo_ver);
+            //Consultar Contactos
+            ConsultarContactos(data.StrIdTercero, false, solo_ver);
 
-        //Consultar vinculados
-        consultarPrecios(data.StrIdTercero, solo_ver);
+            //Consultar vinculados
+            consultarPrecios(data.StrIdTercero, solo_ver);
 
-        //Consultar cargos de contactos
-        ConsultarContactosCargo("", "", solo_ver);
+            //Consultar cargos de contactos
+            ConsultarContactosCargo("", "", solo_ver);
 
-        //Consultar referencias de contactos
-        ConsultarContactosReferencia("", "", solo_ver);
+            //Consultar referencias de contactos
+            ConsultarContactosReferencia("", "", solo_ver);
 
-        //Consultar vinculados
-        consultarVinculados(data.StrIdTercero, solo_ver);
-        //Aqui debe mostrar el tab de movimiento
+            //Consultar vinculados
+            consultarVinculados(data.StrIdTercero, solo_ver);
+
+            //Consultar puntos
+            consultarInfoPuntos(data.StrIdTercero, solo_ver);
+        }
 
         $("#tabs_tercero_General").addClass("active");
         $("#tabs_tercero_General").click();
@@ -4069,6 +4346,8 @@ app.controller('GestionTercerosController', function GestionTercerosController($
         $("#tabs_tercero_Otros").show();
         $("#tabs_tercero_Otros").removeClass("active");
 
+        $("#tabs_tercero_Puntos").show();
+        $("#tabs_tercero_Puntos").removeClass("active");
         //SubTabs
 
         $("#tabs_tercero_content_Productos").removeClass("active");
@@ -4233,6 +4512,8 @@ app.controller('GestionTercerosController', function GestionTercerosController($
             $("#txtTercero_StrParametro3").dxLookup({ value: "0", disabled: false });
             $("#txtTercero_StrParametro4").dxLookup({ value: "0", disabled: false });
             $("#txtTercero_StrParametro5").dxLookup({ value: "0", disabled: false });
+
+            $("#txtTercero_StrCategoriaPuntos").dxLookup({ value: "0", disabled: false });
         }
 
         $("#txtTercero_RetenedorIca").dxCheckBox({ value: 0, disabled: false });
@@ -4557,7 +4838,11 @@ app.controller('GestionTercerosController', function GestionTercerosController($
             selection: {
                 mode: 'single',
             },
+
             keyExpr: "IdSeguridad",
+            showRowLines: true,
+            showColumnLines: true,
+            showBorders: true,
             onSelectionChanged(selectedItems) {
                 const data = selectedItems.selectedRowsData[0];
                 if (data) {
@@ -4804,6 +5089,9 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                 store: AlmacenProductos,
                 reshapeOnPush: true
             },
+            showRowLines: true,
+            showColumnLines: true,
+            showBorders: true,
             //onToolbarPreparing: function (e) {
             //	var dataGrid = e.component;
 
@@ -4992,6 +5280,9 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                 store: AlmacenPagos,
                 reshapeOnPush: true
             },
+            showRowLines: true,
+            showColumnLines: true,
+            showBorders: true,
             //onToolbarPreparing: function (e) {
             //	var dataGrid = e.component;
 

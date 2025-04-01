@@ -34,7 +34,6 @@
         });
     }
 
-
     //Obtener documento
     this.ObtenerPorDocumento = function (codigo_transaccion, codigo_documento) {
         return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Documentos/ConsultarPorDocumento?codigo_transaccion=' + codigo_transaccion + '&codigo_documento=' + codigo_documento).then(function (response) {
@@ -52,7 +51,6 @@
             return $q.reject(response.data);
         });
     }
-
 
     //Obtener documento
     this.ObtenerDocTrxSinPermiso = function (codigo_transaccion, codigo_documento) {
@@ -73,7 +71,6 @@
             return $q.reject(response.data);
         });
     }
-
 
     //RecalcularValores
     this.RecalcularValores = function (id_seguridad) {
@@ -115,8 +112,6 @@
         });
     }
 
-
-
     //Editar  Documento
     this.Editar = function (datos) {
         return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Documentos/Actualizar/', data: datos, method: 'Put' }).then(function (response) {
@@ -137,18 +132,24 @@
         });
     }
 
-    //Enviar Documento a Plataforma FE
-    //Se hace desde el serviciode documentos electronicos
-    /*
-	this.Enviar_FE = function (id_seguridad, codigo_transaccion) {
-		return $http.get(sessionStorage.getItem("RutaServicios") + 'api/Documentos/Enviar_FE?doc_idSeguridad=' + id_seguridad + '&id_transaccion=' + codigo_transaccion).then(function (response) {
-			return response.data;
-		}, function (response) {
-			ErrorGeneral(response.data);
-			return $q.reject(response.data);
-		});
-	}*/
+    //**********************************************************************************************************************************************************
+    this.ObtenerPuntosAcum = function (tercero, valida_permiso) {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Documentos/ObtenerPuntosAcum?tercero=' + tercero + '&valida_permiso=' + valida_permiso).then(function (response) {
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
 
+    this.ObtenerPuntosRedim = function (tercero, valida_permiso) {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Documentos/ObtenerPuntosRedim?tercero=' + tercero + '&valida_permiso=' + valida_permiso).then(function (response) {
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
     //**********************************************************************************************************************************************************
     //Guardar Detalle del Documento
     this.GuardarDetalle = function (datos) {
@@ -329,8 +330,7 @@
             return $q.reject(response.data);
         });
     }
-
-    
+ 
     //Obtener Detalle Documento 
     this.ObtenerDetalleDocumento = function ( codigo_transaccion, codigo_documento) {
         return $http.get(sessionStorage.getItem("RutaServicios") + '/api/DocumentosDetalle/ConsultarDetalleDocumento?codigo_transaccion=' + codigo_transaccion + '&codigo_documento=' + codigo_documento + '&valida_permiso=false').then(function (response) {
@@ -340,8 +340,5 @@
             return $q.reject(response.data);
         });
     }
-     
-
-
-
+    
 });

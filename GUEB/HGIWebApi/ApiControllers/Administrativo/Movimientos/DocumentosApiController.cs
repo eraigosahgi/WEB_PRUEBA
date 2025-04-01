@@ -2534,7 +2534,8 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 						doc.IntTransaccion,
 						doc.IntDocumento,
 						doc.DatFecha,
-						doc.IntPuntos
+						doc.IntPuntos,
+                        doc.IdSeguridad
 					})
 				};
 				//Respuesta

@@ -326,8 +326,10 @@ namespace HGICtrlAdministrativo.Movimientos
 							 Transaccion = pago.IntTransaccion,
 							 Documento = pago.IntDocumento,
 							 Fecha = doc.DatFecha,
-							 Puntos = pago.IntPuntos
-						 }).ToList();
+							 Puntos = pago.IntPuntos,
+                             IdSeguridad = doc.IdSeguridad
+
+                         }).ToList();
 
 			return datos;
 		}

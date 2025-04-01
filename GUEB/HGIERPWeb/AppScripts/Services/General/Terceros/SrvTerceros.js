@@ -55,6 +55,16 @@
         });
     }
 
+    //Obtener puntos tercero   
+    this.ObtenerDatosPuntos = function (tercero, valida_permiso) {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/PuntosTercero/ObtenerDatosPuntos?tercero=' + tercero + '&valida_permiso=' + valida_permiso).then(function (response) {
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
+
     // Servicios de los Grids en el tab Movimiento
 
     //Obtener Movimientos

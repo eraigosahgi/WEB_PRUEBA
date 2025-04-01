@@ -36,6 +36,8 @@
                             <li class="nav-item" ng-show="Edicion>1"><a href="!#tabs_tercero_content_Precios" id="tabs_tercero_Precios" class="nav-link border-right-0" data-toggle="tab"><i class="icon-coins mr-2"></i> Precios</a></li>
                             <li class="nav-item" ng-show="Edicion>=1"><a href="!#tabs_tercero_content_Mvto" id="tabs_tercero_Mvto" class="nav-link border-right-0" data-toggle="tab"><i class="icon-list3 mr-2"></i> Movimiento</a></li>
                             <li class="nav-item" ng-show="Edicion>1"><a href="!#tabs_tercero_content_Otros" id="tabs_tercero_Otros" class="nav-link border-right-0" data-toggle="tab"><i class="icon-users mr-2"></i> Otros</a></li>
+                            <li class="nav-item" ng-show="Edicion>1"><a href="!#tabs_tercero_content_Puntos" id="tabs_tercero_Puntos" class="nav-link border-right-0" data-toggle="tab"><i class="icon-flickr3 mr-2"></i> Puntos</a></li>
+
                         </ul>
 
                         <div class="tab-content">
@@ -493,12 +495,10 @@
                                         <!--SubTab Productos-->
                                         <div class="tab-pane p-0 active" id="tabs_tercero_content_Productos">
 
-                                            <center><p>Productos</p></center>
-
                                             <div class="col-md-12">
                                                 <div id="Panel_TercerosProductos">
 
-                                                    <div class="card-body" style="margin-top:-20px; ">
+                                                    <div style="margin-top:-20px; ">
 
                                                         <div id="gridTercerosProductos"></div>
                                                     </div>
@@ -509,12 +509,10 @@
                                         <!--SubTab Pago-->
                                         <div class="tab-pane p-0" id="tabs_tercero_content_Pagos">
 
-                                            <center><p>Pagos</p></center>
-
                                             <div class="col-md-12">
                                                 <div id="Panel_TercerosPagos">
 
-                                                    <div class="card-body" style="margin-top:-20px; ">
+                                                    <div style="margin-top:-20px; ">
 
                                                         <div id="gridTercerosPagos"></div>
                                                     </div>
@@ -533,6 +531,73 @@
                                     <div class="col-md-12">
                                         <div id="card-body">
                                             <div id="gridTercerosVinculados"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!--Puntos-->
+                            <div class="tab-pane p-0" id="tabs_tercero_content_Puntos">
+
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="dx-field">
+                                            <div class="editor_personalizado" id="txtTercero_StrCategoriaPuntos"></div>
+                                        </div>                                    
+                                    </div>
+
+                                    <div class="col-md-4">
+                                        <div class="dx-field">
+                                            <div class="editor_personalizado" id="txtTercero_TotalPuntos"></div>
+                                        </div>                                    
+                                    </div>
+
+
+                                    <div class="col-md-4">
+                                        <div class="dx-field">
+                                            <div class="editor_personalizado" id="txtTercero_TotalPuntosRedi"></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="dx-field">
+                                            <div class="editor_personalizado" id="txtTercero_PuntosDisponibles"></div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4">
+                                        <div class="dx-field">
+                                            <div class="editor_personalizado" id="txtTercero_PuntosVencidos"></div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4">
+                                        <div class="dx-field" style="text-align: right">
+                                            <div id="BtnTercero_ImprimirPuntos"></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row mb-4">
+                                    <div class="col-md-12">
+                                        <label class="font-weight-semibold">Puntos Acumulados</label>
+                                        <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
+
+                                        <div id="card-body">
+                                            <div id="gridTercerosPuntosAcumulados"></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row mb-2">
+                                    <div class="col-md-12">
+                                        <label class="font-weight-semibold">Puntos Redimidos</label>
+                                        <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
+
+                                        <div id="card-body">
+                                            <div id="gridTercerosPuntosRedimidos"></div>
                                         </div>
                                     </div>
                                 </div>

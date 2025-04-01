@@ -2,7 +2,7 @@
 using DevExtreme.AspNet.Data.ResponseModel;
 using DevExtreme.AspNet.Mvc;
 using HGICtrlGeneral;
- bn  using HGICtrlGeneral.Terceros;
+using HGICtrlGeneral.Terceros;
 using HGICtrlGeneral.Usuarios;
 using HGICtrlUtilidades;
 using HGIData.ControllerSql;

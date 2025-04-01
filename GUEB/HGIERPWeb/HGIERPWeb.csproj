@@ -336,6 +336,7 @@
     <Content Include="AppScripts\Pages\General\Reportes\ReportesGestion.js" />
     <Content Include="AppScripts\Pages\General\Terceros\ActividadesEconomicas.js" />
     <Content Include="AppScripts\Pages\General\Terceros\Cargos.js" />
+    <Content Include="AppScripts\Pages\General\Terceros\CategoriaPuntos.js" />
     <Content Include="AppScripts\Pages\General\Terceros\Parentesco.js" />
     <Content Include="AppScripts\Pages\General\Terceros\Terceros.js" />
     <Content Include="AppScripts\Pages\General\Terceros\TerParametro1.js" />
@@ -515,6 +516,7 @@
     <Content Include="AppScripts\Services\General\SrvListaGenerica.js" />
     <Content Include="AppScripts\Services\General\SrvMenu.js" />
     <Content Include="AppScripts\Services\General\SrvProcesosGeneralesERP.js" />
+    <Content Include="AppScripts\Services\General\Terceros\SrvCategoriaPuntos.js" />
     <Content Include="AppScripts\Services\General\Terceros\SrvContactosReferencia.js" />
     <Content Include="AppScripts\Services\General\Terceros\SrvActividadesEconomicas.js" />
     <Content Include="AppScripts\Services\General\Terceros\SrvCargos.js" />
@@ -3738,6 +3740,8 @@
     <Content Include="Views\Pages\General\Terceros\ActividadesEconomicasGestion.html" />
     <Content Include="Views\Pages\General\Terceros\CargosConsulta.html" />
     <Content Include="Views\Pages\General\Terceros\CargosGestion.html" />
+    <Content Include="Views\Pages\General\Terceros\CategoriaPuntosConsulta.html" />
+    <Content Include="Views\Pages\General\Terceros\CategoriaPuntosGestion.html" />
     <Content Include="Views\Pages\General\Terceros\ParentescoConsulta.html" />
     <Content Include="Views\Pages\General\Terceros\ParentescoGestion.html" />
     <Content Include="Views\Pages\General\Terceros\TercerosConsulta.html" />
