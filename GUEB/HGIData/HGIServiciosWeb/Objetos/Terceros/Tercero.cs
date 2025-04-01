@@ -111,6 +111,7 @@ namespace HGIData.HGIServiciosWeb
                     throw new ArgumentException(string.Format(RecursoMensajes.ArgumentNullError, "Terceros", "TblTerceros"));
 
                 Tercero retorno = new Tercero();
+                TerceroVinculado tercero_vinculado = new TerceroVinculado();
 
                 retorno.NumeroIdentificacion = objeto_bd.StrIdTercero.FormatString();
                 retorno.Nombre = objeto_bd.StrNombre.FormatString();
@@ -207,11 +208,11 @@ namespace HGIData.HGIServiciosWeb
                         && (_filtro.StrVendedor.Equals(codigo_vendedor_vinculado) || _filtro.StrVendedor.Equals("0") || codigo_vendedor_vinculado.Equals("*") || codigo_vendedor_vinculado.Equals("0"))
                         && (_filtro.StrZona.Equals(codigo_ciudad_vinculado) || codigo_ciudad_vinculado.Equals("*") || codigo_ciudad_vinculado.Equals("0"))).ToList();
 
-                        retorno.Vinculados = (from vinculado in vinculados_filtro select TerceroVinculado.Convertir(vinculado)).ToList();
+                        retorno.Vinculados = (from vinculado in vinculados_filtro select tercero_vinculado.Convertir(vinculado)).ToList();
                     }
                     else
                         // carga todos los vinculados del tercero sin filtro
-                        retorno.Vinculados = (from vinculado in objeto_bd.TblVinculados select TerceroVinculado.Convertir(vinculado)).ToList();
+                        retorno.Vinculados = (from vinculado in objeto_bd.TblVinculados select tercero_vinculado.Convertir(vinculado)).ToList();
                 }
 
                 // convierte los precios del tercero

@@ -210,7 +210,6 @@ objeto_retorno.IdSeguridad = objeto.IdSeguridad;
         /// <returns>Tipos de Evento por Visibilidad</returns>
         public List<TipoEvento> ConsultarLista(string codigo_tipo_evento, string visibilidad)
         {
-
             try
             {
 
@@ -229,6 +228,35 @@ objeto_retorno.IdSeguridad = objeto.IdSeguridad;
                                                   }).ToList();
 
                 return datos;
+
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene el Tipo de Evento por con Código
+        /// </summary>
+        /// <param name="evento">evento</param>
+        /// <returns>Tipo de Evento</returns>
+        public TipoEvento Obtener(string evento)
+        {
+            try
+            {
+                TipoEvento _reporte = (from _evento in context.TblTiposEvento
+                                       where _evento.StrIdTipo.Equals(evento)
+                                       select new TipoEvento
+                                       {
+                                           CodigoTipoEvento = _evento.StrIdTipo,
+                                           Descripcion = _evento.StrDescripcion,
+                                           Estado = _evento.IntEstado,
+                                           Visibilidad = _evento.IntVisibilidad
+                                       }).FirstOrDefault();
+
+                return _reporte;
 
             }
             catch (Exception excepcion)

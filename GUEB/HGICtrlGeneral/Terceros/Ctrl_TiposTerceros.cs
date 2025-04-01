@@ -187,7 +187,7 @@ namespace HGICtrlGeneral.Terceros
         }
 
         #region Servicios web
-        
+
         /// <summary>
         /// ******* MÉTODO SERVICIOS WEB *******
         /// Obtiene los tipos de Terceros que tiene permisos el usuario configuradas bien sea por perfil o por usuarios
@@ -225,6 +225,45 @@ namespace HGICtrlGeneral.Terceros
 
             return tipoterceros.GroupBy(_x => _x.Codigo).Select(g => g.First()).ToList(); /// Revisar CUIDADO LE MODIFIQUE 
         }
+
+        public List<TblTiposTercero> ConsultarTipo(string codigo_tipo)
+        {
+            try
+            {
+                var resultado = (from item in context.TblTiposTercero
+                                 where (item.IntIdTipoTercero.Equals(codigo_tipo) || codigo_tipo.Equals("*"))
+                                 select item);
+
+                return resultado.ToList();
+            }
+            catch (Exception exception)
+            {
+                throw new ApplicationException(exception.Message, exception.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene Tipo tercero
+        /// </summary>
+        /// <param name="codigo_tipo">codigo_tipo</param>
+        /// <returns>Tipo tercero</returns>
+        public List<TblTiposTercero> ConsultarLista(string codigo_tipo)
+        {
+            try
+            {
+                var resultado = (from item in context.TblTiposTercero
+                                 where (item.IntIdTipoTercero.Equals(codigo_tipo) || codigo_tipo.Equals("*"))
+                                 select item).ToList();
+
+                return resultado;
+            }
+            catch (Exception exception)
+            {
+                throw new ApplicationException(exception.Message, exception.InnerException);
+            }
+        }
+
         #endregion
 
     }

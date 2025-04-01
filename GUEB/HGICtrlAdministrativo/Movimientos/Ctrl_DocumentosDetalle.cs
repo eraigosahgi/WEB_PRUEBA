@@ -1155,7 +1155,7 @@ namespace HGICtrlAdministrativo.Movimientos
                     foreach (var item in query)
                     {
                         TblDetalleDocumentos objeto = new TblDetalleDocumentos();
-                       
+
                         objeto.IntEmpresa = item.IntEmpresa;
                         objeto.IntTransaccion = PStrTransaccion;
                         objeto.IntDocumento = Convert.ToInt32(PIntDocumento);
@@ -1174,7 +1174,7 @@ namespace HGICtrlAdministrativo.Movimientos
                         objeto.DatFecha2 = item.FechaHora;
 
                         Insertar(objeto);
-                    } 
+                    }
                 }
             }
             catch (Exception ex)
@@ -1183,8 +1183,39 @@ namespace HGICtrlAdministrativo.Movimientos
             }
         }
 
+        #region Servicios web
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene los documentos por Código Empresa, Código Transacción y Documento
+        /// </summary>
+        /// <param name="codigo_empresa">codigo_empresa</param>
+        /// <param name="codigo_transaccion">codigo_transaccion</param>
+        /// <param name="documento">documento</param>
+        /// <returns>Obtiene los documentos</returns>
+        public List<TblDetalleDocumentos> ObtenerDocumento(int codigo_empresa, string codigo_transaccion, int documento)
+        {
+            try
+            {
+                // TblTransacciones.IntCausacion
+                short tipoTransaccion = 1;
+
+                var _informe = from doc in context.TblDetalleDocumentos
+                               where doc.IntEmpresa.Equals((short)codigo_empresa)
+                               && doc.IntTransaccion.Equals(codigo_transaccion)
+                               && doc.IntDocumento == documento
+                               && doc.TblDocumentos.TblTransacciones.IntCausacion == tipoTransaccion
+                               orderby doc.IntTransaccion
+                               select doc;
+
+                return _informe.ToList();
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        #endregion
     }
-
-
-
 }

@@ -2,6 +2,7 @@ using DevExtreme.AspNet.Data;
 using DevExtreme.AspNet.Data.ResponseModel;
 using DevExtreme.AspNet.Mvc;
 using HGIData.ControllerSql;
+using HGIData.HGIServiciosWeb;
 using HGIData.Modelo;
 using System;
 using System.Collections.Generic;
@@ -199,6 +200,34 @@ namespace HGICtrlCrm
                 throw new ApplicationException(excepcion.Message, excepcion.InnerException);
             }
         }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene el Diagnóstico por Código
+        /// </summary>
+        /// <param name="codigo"></param>
+        /// <returns>Diagnóstico por Código</returns>
+        public Diagnostico ObtenerCodigo(string codigo)
+        {
+            try
+            {
+                Diagnostico datos = (from item in context.TblDiagnosticos
+                                           where (item.StrIdDiagnostico.Equals(codigo))
+                                           select new Diagnostico
+                                           {
+                                               CodigoDiagnostico = item.StrIdDiagnostico,
+                                               Descripcion = item.StrDescripcion
+
+                                           }).FirstOrDefault();
+
+                return datos;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
         #endregion
 
     }

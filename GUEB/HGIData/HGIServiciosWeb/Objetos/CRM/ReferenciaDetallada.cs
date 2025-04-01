@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace HGIData.HGIServiciosWeb
 {
-    public class ReferenciaDetallada
+    public class ReferenciaDetallada : ReferenciaBase
     {
         public MarcaReferencia MarcaReferencia { get; set; }
         public LineasReferencia LineaReferencia { get; set; }

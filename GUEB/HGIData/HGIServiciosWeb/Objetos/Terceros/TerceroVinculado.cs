@@ -44,7 +44,7 @@ namespace HGIData.HGIServiciosWeb
         /// </summary>
         /// <param name="objeto_bd">objeto_bd</param>
         /// <returns>Objeto de servicios</returns>
-        public static TerceroVinculado Convertir(TblVinculados objeto_bd)
+        public TerceroVinculado Convertir(TblVinculados objeto_bd)
         {
             try
             {

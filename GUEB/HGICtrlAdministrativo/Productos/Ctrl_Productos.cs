@@ -25,6 +25,9 @@ using DevExtreme.AspNet.Data.ResponseModel;
 using DevExtreme.AspNet.Mvc;
 using DevExtreme.AspNet.Data;
 using HGICtrlGeneral.Localizacion;
+using HGIData.HGIServiciosWeb.Objetos.Productos;
+using HGIData.HGIServiciosWeb;
+using HGIFe;
 
 namespace HGICtrlAdministrativo.Productos
 {
@@ -2774,6 +2777,288 @@ namespace HGICtrlAdministrativo.Productos
         //	//	select item).ToList();
 
         //	return datos;
+        //}
+
+        #endregion
+
+        #region Servicios web
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        ///  Obtiene el valor del Producto según la lista de precio.
+        /// </summary>
+        /// <param name="producto">producto</param>
+        /// <param name="tipo_tercero">tipo_tercero</param>
+        /// <returns>Producto según la lista de precio.</returns>
+        public decimal ConsultarPrecioProducto(TblProductos producto, string tipo_tercero)
+        {
+            try
+            {
+                Ctrl_TiposTercero ctrl_tipo_tercero = new Ctrl_TiposTercero(autenticacion);
+
+                TblTiposTercero tbl_tipo = ctrl_tipo_tercero.ConsultarLista(tipo_tercero).FirstOrDefault();
+
+                if (tbl_tipo.IntPrecio == 0)
+                    tbl_tipo.IntPrecio = 1;
+
+                decimal valor = 0;
+
+                string col_precio = string.Format("IntPrecio{0}", tbl_tipo.IntPrecio);
+
+                PropertyDescriptorCollection cols = TypeDescriptor.GetProperties((producto));
+
+                PropertyDescriptor campo = cols.Find(col_precio, true);
+
+                valor = Convert.ToDecimal(campo.GetValue(producto));
+
+                return valor;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        //[DataObjectMethod(DataObjectMethodType.Insert)]
+        //public ValoresProducto ProcesoPrecioVenta(TblProductos producto, string codigo_tercero, string codigo_bodega, string lote_producto, string talla_producto, string color_producto, string unidad_medida, TblTransacciones tran_doc = null, string codigo_transaccion = "", double porcentaje_encabezado = 0, double porcentaje_detalle = 0, string codigo_vinvulado = "0", double valor_unitario = 0, int cantidad = 1, bool producto_gratis = false, decimal factor = 0)
+        //{
+        //    try
+        //    {
+        //        ValoresProducto valores_producto = new ValoresProducto();
+
+        //        decimal valor_iva = 0;
+        //        decimal porcentaje_iva = 0;
+        //        double valor_descuento = 0;
+
+        //        LibreriaGlobalHGInet.Formato.ConfiguracionRegional.Predeterminar();
+
+        //        //// establecer conexión
+        //        //Cl_Conexion.Establecer(this.IdAplicativo, this.Conexion.EmpresaNit, this.CodigoEmpresa, Fecha.GetFecha().Year, Fecha.GetFecha().Month, this.Usuario, this.Conexion.EmpresaServidor, this.Conexion.EmpresaBaseDatos, this.Conexion.UsuarioBaseDatos, this.Conexion.ClaveBaseDatos, this.Conexion.ModoAutenticacion.ToString());
+
+        //        if (tran_doc == null)
+        //        {
+
+        //            Ctrl_Transacciones ctrl_Transacciones = new Ctrl_Transacciones(autenticacion);
+        //            int empresaIdentificacionInt;
+        //            int.TryParse(autenticacion.Codigo_Cia, out empresaIdentificacionInt);
+        //            TblTransacciones transa = ctrl_Transacciones.ConsultarTransaccion(empresaIdentificacionInt, codigo_transaccion);
+        //            Transaccion datos = Transaccion.Convertir(transa);
+
+        //            //// obtiene la información de la transacción
+        //            //ObjVariablesGlobales obj_var_globales = null;
+        //            //DataTable Transacciones = Cl_FuncionesBD.GetTabla("TblTransacciones", codigo_transaccion, 0, ref obj_var_globales);
+
+        //            // convierte el DataTable al objeto
+        //            //tran_doc = ConexionDatosHGInet.Convertir.DataTableToList2<TblTransacciones>(Transacciones).FirstOrDefault();
+        //        }
+
+        //        if (tran_doc.IntGratis == 1 && producto_gratis)
+        //            producto_gratis = true;
+        //        else
+        //            producto_gratis = false;
+
+
+        //        double precio_unitario = 0;
+        //        //Si llega diferente de 0 el valor_unitario es por que la transaccion permite cambiarlo y con ese se debe calcular los demas valores
+        //        if (valor_unitario == 0)
+        //        {
+        //            if (string.IsNullOrEmpty(unidad_medida))
+        //                unidad_medida = producto.StrUnidad;
+
+        //            //Obtiene el precio unitario base del producto segun parametrizacion del producto, tercero y transaccion.
+        //            ObjVariablesGlobales obj_var_globales = null;
+        //            precio_unitario = Cl_FuncionesDoc.ProductoVrUnitario(codigo_bodega, codigo_tercero, codigo_vinvulado, producto.StrIdProducto, unidad_medida, lote_producto, "", "", cantidad, Fecha.GetFecha(), Convert.ToByte(tran_doc.IntCapturaTotal), Convert.ToByte(tran_doc.IntPrecioUnitario), Convert.ToBoolean(tran_doc.IntIvaIncluido), tran_doc.IntIdTransaccion, ref obj_var_globales);
+        //        }
+        //        else
+        //        {
+        //            precio_unitario = valor_unitario;
+        //        }
+        //        double porcentaje_descuento = 0;
+
+        //        if (!producto_gratis)
+        //        {
+        //            //Obtiene el porcentaje de descuento del producto según la parametrización
+        //            porcentaje_descuento = Cl_FuncionesBD.GetPorcentajeDescuentoAplicar(codigo_tercero, codigo_vinvulado, producto.StrIdProducto, tran_doc.IntIdTransaccion, porcentaje_encabezado, porcentaje_detalle);
+
+        //            if (porcentaje_descuento == 0)
+        //            {
+        //                porcentaje_descuento = porcentaje_detalle;
+        //                valor_descuento = Cl_FuncionesDoc.GetVrDescuento(precio_unitario, cantidad, codigo_tercero, codigo_vinvulado, producto.StrIdProducto, tran_doc.IntIdTransaccion, porcentaje_encabezado, porcentaje_detalle);
+        //            }
+        //        }
+
+        //        Ctrl_TarifasImpto1 tarifa_imp_bd = new Ctrl_TarifasImpto1(autenticacion);
+
+        //        //Valida si hay que calcular IVA al documento
+        //        ObjVariablesGlobales obj_variables_globales = null;
+        //        bool calcula_Iva = Cl_FuncionesBD.GetTerceroIva(codigo_tercero, tran_doc.IntIdTransaccion, ref obj_variables_globales);
+
+        //        if (calcula_Iva)
+        //        {
+        //            if (tran_doc.IntIvaIncluido == 1)
+        //            {
+        //                valores_producto.PrecioFinal = precio_unitario;
+
+        //                //porcentaje iva 
+        //                porcentaje_iva = producto.TblIvas.intValor.Value;
+
+        //                decimal porcentaje_imp1 = 0, porcentaje_imp2 = 0;
+
+        //                if (producto.IntAIU == 5)
+        //                {
+        //                    if (tran_doc.IntManImpuesto2 == 1)
+        //                    {
+        //                        valores_producto.ValorImpuesto2 = cantidad * producto.IntImpConsumo;
+        //                        precio_unitario = precio_unitario - Convert.ToDouble(valores_producto.ValorImpuesto2);
+        //                    }
+        //                }
+        //                else
+        //                {
+        //                    //Aplica los valores de impuesto 1 y 2sobre el precio unitario base, según transacción e item de documento.
+        //                    if (tran_doc.IntManImpuesto1 == 1)
+        //                    {
+        //                        if (producto.IntImpConsumo > 0)
+        //                        {
+        //                            valores_producto.ValorImpuesto1 = cantidad * producto.IntImpConsumo;
+        //                            precio_unitario = precio_unitario - Convert.ToDouble(valores_producto.ValorImpuesto1);
+        //                        }
+        //                        else
+        //                        {
+        //                            TblImpuesto1 tarifaImpuesto1 = tarifa_imp_bd.ConsultarCodigo(producto.IntImpuesto1).FirstOrDefault();
+        //                            porcentaje_imp1 = tarifaImpuesto1.intValor;
+        //                        }
+        //                    }
+
+        //                    if (tran_doc.IntManImpuesto2 == 1)
+        //                    {
+        //                        TblImpuesto1 tarifaImpuesto2 = tarifa_imp_bd.ConsultarCodigo(producto.IntImpuesto2).FirstOrDefault();
+        //                        porcentaje_imp2 = tarifaImpuesto2.intValor;
+        //                    }
+        //                }
+
+        //                double base_impuesto = 0;
+
+        //                if (valores_producto.ValorImpuesto1 > 0)
+        //                    base_impuesto = (cantidad * precio_unitario * Convert.ToDouble(factor)) / (1 + (Convert.ToDouble(porcentaje_imp1) + Convert.ToDouble(porcentaje_imp2)));
+        //                else
+        //                    base_impuesto = (cantidad * precio_unitario * Convert.ToDouble(factor)) / (1 + (Convert.ToDouble(porcentaje_imp1) + Convert.ToDouble(porcentaje_imp2) + Convert.ToDouble(porcentaje_iva)));
+
+
+        //                //Calcula el valor del descuento
+        //                if (porcentaje_descuento > 0)
+        //                {
+        //                    valor_descuento = base_impuesto * porcentaje_descuento;
+        //                }
+        //                else
+        //                {
+        //                    porcentaje_descuento = porcentaje_detalle;
+        //                }
+
+        //                //halla el valor del iva
+        //                valor_iva = Convert.ToDecimal(base_impuesto - valor_descuento) * porcentaje_iva;
+        //                precio_unitario = precio_unitario - Convert.ToDouble(valor_iva);
+
+        //                if (tran_doc.IntManImpuesto1 == 1 && porcentaje_imp1 > 0)
+        //                {
+        //                    valores_producto.ValorImpuesto1 = Convert.ToDecimal(base_impuesto - valor_descuento) * porcentaje_imp1;
+        //                    precio_unitario = precio_unitario - Convert.ToDouble(valores_producto.ValorImpuesto1);
+        //                }
+
+        //                if (tran_doc.IntManImpuesto2 == 1 && porcentaje_imp2 > 0)
+        //                {
+        //                    valores_producto.ValorImpuesto2 = Convert.ToDecimal(base_impuesto - valor_descuento) * porcentaje_imp2;
+        //                    precio_unitario = precio_unitario - Convert.ToDouble(valores_producto.ValorImpuesto2);
+        //                }
+
+        //                valores_producto.PrecioBase = base_impuesto;
+        //            }
+        //            else
+        //            {
+        //                //Calcula el valor del descuento
+        //                if (porcentaje_descuento > 0)
+        //                {
+        //                    valor_descuento = precio_unitario * porcentaje_descuento;
+        //                }
+        //                else
+        //                {
+        //                    porcentaje_descuento = porcentaje_detalle;
+        //                }
+
+        //                if (producto.IntAIU == 5)
+        //                {
+        //                    valores_producto.ValorImpuesto2 = cantidad * producto.IntImpConsumo;
+        //                }
+        //                else
+        //                {
+        //                    //Aplica los valores de impuesto 1 y 2sobre el precio unitario base, según transacción e item de documento.
+        //                    if (tran_doc.IntManImpuesto1 == 1)
+        //                    {
+        //                        TblImpuesto1 tarifaImpuesto1 = tarifa_imp_bd.ConsultarCodigo(producto.IntImpuesto1).FirstOrDefault();
+
+        //                        if (producto.IntImpConsumo > 0)
+        //                            valores_producto.ValorImpuesto1 = cantidad * producto.IntImpConsumo;
+        //                        else
+        //                            valores_producto.ValorImpuesto1 = Convert.ToDecimal(precio_unitario - valor_descuento) * tarifaImpuesto1.intValor;
+        //                    }
+
+        //                    if (tran_doc.IntManImpuesto2 == 1)
+        //                    {
+        //                        TblImpuesto1 tarifaImpuesto2 = tarifa_imp_bd.ConsultarCodigo(producto.IntImpuesto2).FirstOrDefault();
+        //                        valores_producto.ValorImpuesto2 = Convert.ToDecimal(precio_unitario - valor_descuento) * tarifaImpuesto2.intValor;
+        //                    }
+        //                }
+
+        //                valores_producto.PrecioBase = precio_unitario;
+
+        //                //porcentaje iva
+        //                porcentaje_iva = producto.TblIvas.intValor.Value;
+
+
+        //                //Calcula el valor del iva
+        //                valor_iva = Convert.ToDecimal((precio_unitario - valor_descuento) * Convert.ToDouble(porcentaje_iva));
+
+        //                //calcula el precio de venta del producto
+        //                precio_unitario = precio_unitario - valor_descuento;
+        //                //multiplica el iva al valor unitario
+        //                precio_unitario = precio_unitario + (precio_unitario * Convert.ToDouble(porcentaje_iva));
+
+        //                valores_producto.PrecioFinal = precio_unitario;
+        //            }
+        //        }
+        //        else
+        //        {
+        //            valores_producto.PrecioBase = precio_unitario;
+
+        //            //Calcula el valor del descuento
+        //            if (porcentaje_descuento > 0)
+        //            {
+        //                valor_descuento = precio_unitario * porcentaje_descuento;
+        //            }
+        //            else
+        //            {
+        //                porcentaje_descuento = porcentaje_detalle;
+        //            }
+        //            //calcula el precio de venta del producto
+        //            precio_unitario = precio_unitario - valor_descuento;
+
+        //            valores_producto.PrecioFinal = precio_unitario;
+        //        }
+
+        //        if (producto_gratis)
+        //        {
+        //            valor_descuento = 0;
+        //            porcentaje_descuento = 0;
+        //        }
+
+        //        valores_producto.PorcentajeDescuento = porcentaje_descuento;
+        //        valores_producto.ValorDescuento = valor_descuento;
+        //        valores_producto.ValorIva = valor_iva;
+
+        //        return valores_producto;
+        //    }
+        //    catch (Exception excepcion)
+        //    {
+        //        throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+        //    }
         //}
 
         #endregion

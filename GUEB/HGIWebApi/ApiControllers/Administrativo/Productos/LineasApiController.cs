@@ -1,6 +1,7 @@
 ﻿using DevExtreme.AspNet.Mvc;
 using HGICtrlAdministrativo.Productos;
 using HGICtrlUtilidades;
+using HGIData.HGIServiciosWeb;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
 using HGIWebApi.Properties;
@@ -19,6 +20,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
     {
         //Se debe ubicar el permiso real
         private string CodigoOpcion = CodigosPermisos.Lineas;
+        private List<string> CodigoOpcionWS = new List<string>() { CodigosPermisosWS.Administrativo_Lineas };
 
         /// <summary>
 		/// actualiza el permiso según la aplicación actual del Token
@@ -326,6 +328,37 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
             }
         }
+        #endregion
+
+        #region Servicios web
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/LineasProductos/Obtener")]
+        public HttpResponseMessage Obtener(string codigo)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(codigo))
+                    throw new Exception("El Código es obligatorio.");
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_ProductosLinea ctrl_ProductosLinea = new Ctrl_ProductosLinea(auth);
+                List<TblLineas> datos = ctrl_ProductosLinea.ObtenerTodo(codigo);
+
+                Linea lines = new Linea();
+                List<HGIData.HGIServiciosWeb.Linea> resultado = (from item in datos select lines.Convertir(item)).ToList();
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
         #endregion
 
     }

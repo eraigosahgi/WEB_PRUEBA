@@ -1,6 +1,7 @@
 ﻿using DevExtreme.AspNet.Mvc;
 using HGICtrlAdministrativo.Productos;
 using HGICtrlUtilidades;
+using HGIData.HGIServiciosWeb;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
 using HGIWebApi.Properties;
@@ -19,6 +20,8 @@ namespace HGIWebApi.ApiControllers.Administrativo.Grupos
     {
         //Se debe ubicar el permiso real
         private string CodigoOpcion = CodigosPermisos.Grupos;
+        private List<string> CodigoOpcionWS = new List<string>() { CodigosPermisosWS.Administrativo_Grupos };
+
 
         /// <summary>
         /// actualiza el permiso según la aplicación actual del Token
@@ -117,7 +120,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Grupos
                         TblGrupos.IdSeguridad,
                         TblGrupos.StrIdGrupo,
                         TblGrupos.StrDescripcion
-                 
+
                     }
                 };
 
@@ -163,7 +166,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Grupos
                         TblGrupos.IdSeguridad,
                         TblGrupos.StrIdGrupo,
                         TblGrupos.StrDescripcion
-                  
+
                     }
                 };
 
@@ -219,7 +222,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Grupos
                             productoGrupos.IdSeguridad,
                             productoGrupos.StrIdGrupo,
                             productoGrupos.StrDescripcion
-                            
+
                         })
                     };
                 }
@@ -230,7 +233,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Grupos
                     {
                         Codigo = d.StrIdGrupo,
                         Descripcion = d.StrDescripcion
-                        
+
                     });
 
                 }
@@ -277,7 +280,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Grupos
                         productoGrupos.IdSeguridad,
                         productoGrupos.StrIdGrupo,
                         productoGrupos.StrDescripcion,
-                        
+
                     }
                 };
 
@@ -292,59 +295,90 @@ namespace HGIWebApi.ApiControllers.Administrativo.Grupos
         }
 
 
-		/// <summary>
-		/// Metodos para obtener listas
-		/// </summary>
-		/// <returns></returns>
-		[JwtAuthentication]
-		[HttpGet]
-		[Route("api/Grupos/Obtener")]
-		public HttpResponseMessage Obtener(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = true, bool todos = false)
-		{
-			try
-			{
+        /// <summary>
+        /// Metodos para obtener listas
+        /// </summary>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Grupos/Obtener")]
+        public HttpResponseMessage Obtener(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = true, bool todos = false)
+        {
+            try
+            {
                 //Metodo para actualizar el permiso según la aplicación
                 ActualizarPermisoAplicacion();
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
-				Ctrl_ProductosGrupos _productoGrupos = new Ctrl_ProductosGrupos(auth);
+                Ctrl_ProductosGrupos _productoGrupos = new Ctrl_ProductosGrupos(auth);
 
-				var resultado = _productoGrupos.Obtener(loadOptions, todos);
+                var resultado = _productoGrupos.Obtener(loadOptions, todos);
 
-				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (Exception ex)
-			{
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
-			}
-		}
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
 
-		[JwtAuthentication]
-		[HttpGet]
-		[Route("api/Grupos/Obtener")]
-		public HttpResponseMessage Obtener(DataSourceLoadOptions loadOptions, bool valida_permiso = true, bool todos = false)
-		{
-			try
-			{
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Grupos/Obtener")]
+        public HttpResponseMessage Obtener(DataSourceLoadOptions loadOptions, bool valida_permiso = true, bool todos = false)
+        {
+            try
+            {
                 //Metodo para actualizar el permiso según la aplicación
                 ActualizarPermisoAplicacion();
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
-				Ctrl_ProductosGrupos _productoGrupos = new Ctrl_ProductosGrupos(auth);
+                Ctrl_ProductosGrupos _productoGrupos = new Ctrl_ProductosGrupos(auth);
 
-				var resultado = _productoGrupos.Obtener(loadOptions, todos);
+                var resultado = _productoGrupos.Obtener(loadOptions, todos);
 
-				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (Exception ex)
-			{
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
-			}
-		}
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
 
-		#endregion
+        #endregion
 
-	}
+        #region Servicios web
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/GruposProductos/Obtener")]
+        public HttpResponseMessage Obtener(string codigo)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(codigo))
+                    throw new Exception("El Código es obligatorio.");
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_ProductosGrupos ctrl_ProductosGrupos = new Ctrl_ProductosGrupos(auth);
+                List<TblGrupos> datos = ctrl_ProductosGrupos.ObtenerTodo(codigo);
+
+                Grupo group_product = new Grupo();
+                List<HGIData.HGIServiciosWeb.Grupo> resultado = (from item in datos select group_product.Convertir(item)).ToList();
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+        #endregion
+
+    }
 }

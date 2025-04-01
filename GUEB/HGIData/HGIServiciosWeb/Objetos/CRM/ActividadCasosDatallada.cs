@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace HGIData.HGIServiciosWeb
 {
-   public class ActividadCasosDatallada
+   public class ActividadCasosDatallada : ActividadCasosBase
     {
         public Actividad Actividad { get; set; }
         public Usuario Atendio { get; set; }

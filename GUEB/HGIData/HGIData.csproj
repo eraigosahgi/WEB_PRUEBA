@@ -247,6 +247,7 @@
     <Compile Include="HGIServiciosWeb\Objetos\Productos\SaldoDetallado.cs" />
     <Compile Include="HGIServiciosWeb\Objetos\Productos\Talla.cs" />
     <Compile Include="HGIServiciosWeb\Objetos\Productos\Tipo.cs" />
+    <Compile Include="HGIServiciosWeb\Objetos\Productos\ValoresProducto.cs" />
     <Compile Include="HGIServiciosWeb\Objetos\SeguimientoGps\SeguimientoGps.cs" />
     <Compile Include="HGIServiciosWeb\Objetos\SeguimientoGps\SeguimientoGpsConsulta.cs" />
     <Compile Include="HGIServiciosWeb\Objetos\SeguimientoGps\SeguimientoGpsDetallado.cs" />

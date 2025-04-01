@@ -19,22 +19,22 @@ using System.Web;
 using System.Web.Http;
 using WebApi.Jwt.Filters;
 using HGICtrlCrm;
-
+using HGIData.HGIServiciosWeb;
 
 namespace HGIWebApi.ApiControllers.Crm
 {
-	[Route("api/Resultados/{action}")]
+    [Route("api/Resultados/{action}")]
     public class ResultadosApiController : ApiController
     {
 
-		//VERIFICAR QUE EXISTA EL CODIGO DE PERMISO
-		//En caso de no existir crearlo con el nombre del controlador
+        //VERIFICAR QUE EXISTA EL CODIGO DE PERMISO
+        //En caso de no existir crearlo con el nombre del controlador
         private string CodigoOpcion = CodigosPermisos.CrmResultados;
-
+        private List<string> CodigoOpcionWS = new List<string>() { CodigosPermisosWS.Administrativo_Resultados };
 
         #region Insertar
         [JwtAuthentication]
-        [HttpPost]        
+        [HttpPost]
         public HttpResponseMessage Insertar(TblResultados Objeto)
         {
 
@@ -43,11 +43,11 @@ namespace HGIWebApi.ApiControllers.Crm
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
                 Ctrl_Resultados _ctrl = new Ctrl_Resultados(auth);
-                
+
 
                 //Guardamos registro
                 TblResultados tabla = _ctrl.Insertar(Objeto);
-               
+
                 //Generamos respuesta de la petición
                 var resultado = new
                 {
@@ -70,7 +70,7 @@ namespace HGIWebApi.ApiControllers.Crm
 
         #region Actualizar
         [JwtAuthentication]
-        [HttpPut]        
+        [HttpPut]
         public HttpResponseMessage Actualizar(TblResultados Objeto)
         {
             try
@@ -103,8 +103,8 @@ namespace HGIWebApi.ApiControllers.Crm
 
         #region Eliminar
         [JwtAuthentication]
-        [HttpDelete]        
-		//VERIFICAR EL TIPO DE VARIABLE DEL PARAMETRO
+        [HttpDelete]
+        //VERIFICAR EL TIPO DE VARIABLE DEL PARAMETRO
         public HttpResponseMessage Eliminar(string codigo_ctrl)
         {
             try
@@ -139,7 +139,7 @@ namespace HGIWebApi.ApiControllers.Crm
 
         #region Consultar
         [JwtAuthentication]
-        [HttpGet]        
+        [HttpGet]
         public HttpResponseMessage Consultar(bool valida_permiso = true)
         {
             try
@@ -150,15 +150,15 @@ namespace HGIWebApi.ApiControllers.Crm
 
                 List<TblResultados> datos = _ctrl.Consultar();
 
-				object resultado;
+                object resultado;
 
-				resultado = new
-				{
-					auth.App_Opcion_Usuario.Ingresar,
-					auth.App_Opcion_Usuario.Editar,
-					auth.App_Opcion_Usuario.Eliminar,
-					Datos = Convertir(datos)
-				};
+                resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    Datos = Convertir(datos)
+                };
 
 
                 //Respuesta exitosa
@@ -172,8 +172,8 @@ namespace HGIWebApi.ApiControllers.Crm
 
 
         }
-       
-		[JwtAuthentication]
+
+        [JwtAuthentication]
         [HttpGet]
         public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = true)
         {
@@ -189,9 +189,9 @@ namespace HGIWebApi.ApiControllers.Crm
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
             }
         }
-     
-	 
-		[JwtAuthentication]
+
+
+        [JwtAuthentication]
         [HttpGet]
         public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, bool valida_permiso = true)
         {
@@ -207,8 +207,8 @@ namespace HGIWebApi.ApiControllers.Crm
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
             }
         }
-		#endregion
-		
+        #endregion
+
         //Convertir
         #region Convertir
 
@@ -223,9 +223,9 @@ namespace HGIWebApi.ApiControllers.Crm
             object resultado = result.Select(res => new
             {
                 res.IdResultado,
-res.StrDescripcion,
-res.IntTipo,
-res.IdSeguridad,                
+                res.StrDescripcion,
+                res.IntTipo,
+                res.IdSeguridad,
             });
 
             return resultado;
@@ -242,18 +242,45 @@ res.IdSeguridad,
             object resultado = new
             {
                 res.IdResultado,
-res.StrDescripcion,
-res.IntTipo,
-res.IdSeguridad,               
+                res.StrDescripcion,
+                res.IntTipo,
+                res.IdSeguridad,
             };
 
             return resultado;
         }
 
         #endregion
-		
-		
+
+        #region Servicios 
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/Resultados/Obtener")]
+        public HttpResponseMessage Obtener(string codigo_resultado)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(codigo_resultado))
+                    throw new Exception("El Código de la Referencia es obligatorio.");
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_Resultados ctrl_Resultados = new Ctrl_Resultados(auth);
+                List<TblResultados> datos = ctrl_Resultados.ConsultarLista(codigo_resultado);
+
+                Resultado result = new Resultado();
+                List<HGIData.HGIServiciosWeb.Resultado> resultado = (from item in datos select result.Convertir(item)).ToList();
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+        #endregion
 
     }
-
 }

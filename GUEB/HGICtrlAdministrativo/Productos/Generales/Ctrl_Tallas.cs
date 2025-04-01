@@ -4,6 +4,7 @@ using DevExtreme.AspNet.Mvc;
 using HGICtrlUtilidades;
 using HGICtrlUtilidades.Funciones;
 using HGIData.ControllerSql;
+using HGIData.HGIServiciosWeb;
 using HGIData.Modelo;
 using System;
 using System.Collections.Generic;
@@ -175,6 +176,10 @@ namespace HGICtrlAdministrativo
             return datos;
         }
 
+        #endregion
+
+        #region Servicios web
+
         /// <summary>
         /// ******* MÉTODO SERVICIOS WEB *******
         /// Obtiene la lista de talla o uno especifico por código
@@ -191,6 +196,31 @@ namespace HGICtrlAdministrativo
                          select item).ToList();
 
             return datos;
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene las Tallas del Producto
+        /// </summary>
+        /// <param name="codigo">codigo</param>
+        /// <returns>Tallas del Producto</returns>
+        public List<Talla> ConsultarTallas(string codigo)
+        {
+            try
+            {
+                var lista = from talla in context.TblTallas
+                            where (talla.StrIdTalla.Equals(codigo) || codigo.Equals("*"))
+                            select talla;
+
+                var tallas = lista.ToList().Select(sizes => Talla.Convertir(sizes)).ToList();
+
+                return tallas;
+            }
+
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
         }
 
         #endregion

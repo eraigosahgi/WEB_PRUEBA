@@ -2,6 +2,7 @@ using DevExtreme.AspNet.Data;
 using DevExtreme.AspNet.Data.ResponseModel;
 using DevExtreme.AspNet.Mvc;
 using HGIData.ControllerSql;
+ using HGIData.HGIServiciosWeb;
 using HGIData.Modelo;
 using System;
 using System.Collections.Generic;
@@ -189,6 +190,28 @@ namespace HGICtrlCrm
             var datos = (from item in context.TblVersiones
                          where (item.StrIdVersion.Equals(codigo_version) || codigo_version.Equals("*"))
                          select item).ToList();
+
+            return datos;
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene las Versiones por el Código
+        /// </summary>
+        /// <param name="codigo_version">codigo_version</param>
+        /// <returns>Versiones por el Código</returns>
+        public Versiones Obtener(string codigo_version)
+        {
+            Versiones datos = (from item in context.TblVersiones
+                                  where item.StrIdVersion.Equals(codigo_version) || codigo_version.Equals("*")
+                                  select new Versiones
+                                  {
+                                      CodigoVersion = item.StrIdVersion,
+                                      Descripcion = item.StrDescripcion,
+                                      Estado = item.IntEstado,
+                                      Visibilidad = item.IntVisibilidad
+                                  }).FirstOrDefault();
+
             return datos;
         }
 

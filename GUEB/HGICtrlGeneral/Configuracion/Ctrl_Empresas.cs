@@ -1100,7 +1100,37 @@ namespace HGICtrlGeneral
 			return objeto_retorno;
 		}
 
-		#endregion
+        #endregion
 
-	}
+        #region Servicios web
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene las Empresas por Código
+        /// </summary>
+        /// <param name="codigo_empresa">codigo_empresa</param>
+        /// <returns>Obtiene las Empresas por Código</returns>
+        public List<TblEmpresas> ConsultarLista(string codigo_empresa)
+        {
+            try
+            {
+                short new_enterprise = 0;
+                short.TryParse(codigo_empresa, out new_enterprise);
+
+
+                var datos = (from item in context.TblEmpresas
+                             where (item.IntIdEmpresa == new_enterprise || codigo_empresa.Equals("*"))
+                             select item).ToList();
+
+                return datos;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        #endregion
+
+    }
 }

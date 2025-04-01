@@ -157,6 +157,7 @@
     <Compile Include="Enumerables\DatosFijos\Transacciones.cs" />
     <Compile Include="Enumerables\DatosFijos\ValorBaseConceptoNom.cs" />
     <Compile Include="Enumerables\Ecommerce\EstadosCompra.cs" />
+    <Compile Include="Enumerables\Ecommerce\GestionEcommerce.cs" />
     <Compile Include="Enumerables\Ecommerce\TiposEntrega.cs" />
     <Compile Include="Enumerables\Generales\Accion.cs" />
     <Compile Include="Enumerables\Generales\Crud.cs" />
@@ -182,6 +183,7 @@
     <Compile Include="Funciones\Cl_Enumeracion.cs" />
     <Compile Include="Funciones\Cl_Fecha.cs" />
     <Compile Include="Funciones\Cl_FuncionesBD.cs" />
+    <Compile Include="Funciones\Cl_Imagen.cs" />
     <Compile Include="Funciones\Cl_InfoConfiguracionServer.cs" />
     <Compile Include="Funciones\Cl_Listas.cs" />
     <Compile Include="Funciones\Cl_Mail.cs" />

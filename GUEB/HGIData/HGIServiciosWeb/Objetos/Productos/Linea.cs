@@ -17,31 +17,31 @@ namespace HGIData.HGIServiciosWeb
         public short VendedorDetalle { get; set; }
 
         /// <summary>
-		/// Convierte un objeto de base de datos a objeto de servicios
-		/// </summary>
-		/// <param name="objeto_bd" type="TblLineas">objeto de base de datos</param>
-		/// <returns type="Linea">objeto de servicios</returns>
-		//public Linea Convertir(TblLineas objeto_bd)
-  //      {
-  //          try
-  //          {
-  //              if (objeto_bd == null)
-  //                  throw new ArgumentException(string.Format(RecursoMensajes.ArgumentNullError, "TblLineas", "Línea"));
+        /// Convierte un objeto de base de datos a objeto de servicios
+        /// </summary>
+        /// <param name="objeto_bd" type="TblLineas">objeto de base de datos</param>
+        /// <returns type="Linea">objeto de servicios</returns>
+        public Linea Convertir(TblLineas objeto_bd)
+        {
+            try
+            {
+                if (objeto_bd == null)
+                    throw new ArgumentException(string.Format(RecursoMensajes.ArgumentNullError, "TblLineas", "Línea"));
 
-  //              Linea retorno = new Linea(
-  //                  objeto_bd.StrIdLinea.FormatString(),
-  //                  objeto_bd.StrDescripcion.FormatString());
+                Linea retorno = new Linea();
+                objeto_bd.StrIdLinea.FormatString();
+                objeto_bd.StrDescripcion.FormatString();
 
-  //              retorno.Porcentaje = objeto_bd.IntPorcentaje;
-  //              retorno.VendedorDetalle = (objeto_bd.IntVendedorDetalle.HasValue) ? (objeto_bd.IntVendedorDetalle.Value) : (short)0;
+                retorno.Porcentaje = objeto_bd.IntPorcentaje;
+                retorno.VendedorDetalle = (objeto_bd.IntVendedorDetalle.HasValue) ? (objeto_bd.IntVendedorDetalle.Value) : (short)0;
 
-  //              return retorno;
-  //          }
-  //          catch (Exception excepcion)
-  //          {
-  //              throw new ApplicationException(excepcion.Message, excepcion.InnerException);
-  //          }
-  //      }
+                return retorno;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
 
         /// <summary>
         /// Convierte un objeto de servicios a objeto de base de datos

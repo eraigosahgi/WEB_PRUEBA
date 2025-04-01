@@ -352,6 +352,40 @@ namespace HGICtrlCrm
                 throw new ApplicationException(excepcion.Message, excepcion.InnerException);
             }
         }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene las Áreas por Código
+        /// </summary>
+        /// <param name="codigo">codigo</param>
+        /// <returns>Áreas por Código</returns>
+        public Area ObtenerPorCodigo(string codigo)
+        {
+            try
+            {
+                Area area = (from areas in context.TblAreas
+                                   where (areas.StrIdArea.Equals(codigo) || codigo.Equals("*"))
+                                   select new Area
+                                   {
+                                       CodigoArea = areas.StrIdArea,
+                                       Descripcion = areas.StrDescripcion,
+                                       CargarFestivos = (areas.BitCargarFestivos.HasValue) ? areas.BitCargarFestivos.Value : false,
+                                       DiasLaborales = (areas.IntDiasLaborales.HasValue) ? areas.IntDiasLaborales.Value : 0,
+                                       //FotoArea = areas.FotoArea,
+                                       HoraFinal = (areas.DatHoraFinal.HasValue) ? areas.DatHoraFinal.Value : new DateTime(1990, 1, 1, 00, 00, 00),
+                                       HoraInicio = (areas.DatHoraInicio.HasValue) ? areas.DatHoraInicio.Value : new DateTime(1990, 1, 1, 00, 00, 00),
+                                       MostrarFotosAgenda = (areas.BitMostrarFotosAgenda.HasValue) ? areas.BitMostrarFotosAgenda.Value : false,
+                                       RecordarCita = (areas.BitRecordarCitas.HasValue) ? areas.BitRecordarCitas.Value : false,
+                                       RecordarCitaAntes = (areas.IntRecordarCitasAntes.HasValue) ? areas.IntRecordarCitasAntes.Value : 0,
+                                   }).FirstOrDefault();
+                return area;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
         #endregion 
 
     }

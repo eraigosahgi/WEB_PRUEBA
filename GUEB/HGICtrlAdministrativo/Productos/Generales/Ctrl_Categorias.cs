@@ -47,60 +47,6 @@ namespace HGICtrlAdministrativo.Productos
 
             return datos;
         }
-        /// <summary>
-        /// ******* MÉTODO SERVICIOS WEB *******
-        /// Obtiene la lista de la categoría del producto o uno especifico por código
-        /// </summary>
-        /// <param name="codigo">codigo</param>
-        /// <returns>Lista de TblCategoriasProd</returns>
-        public List<TblCategoriasProd> ConsultarCodigo(string codigo)
-        {
-            if (string.IsNullOrEmpty(codigo))
-                throw new ApplicationException("No se encontró el código.");
-
-            var datos = (from item in context.TblCategoriasProd
-                         where (item.StrIdCategoria.Equals(codigo) || codigo.Equals("*"))
-                         select item).ToList();
-
-            return datos;
-        }
-
-        /// <summary>
-        /// ******* MÉTODO SERVICIOS WEB *******
-        /// Obtiene la lista de la categoría del estado, menu o uno especifico por código
-        /// </summary>
-        /// <param name="codigo">estado, menu</param>
-        /// <returns>Lista de TblCategoriasProd</returns>
-        public List<TblCategoriasProd> ConsultarPorEstadoMenu(string estado, string menu)
-        {
-            if (string.IsNullOrEmpty(estado))
-                throw new ApplicationException("No se encontró el código.");
-
-            bool _estado = false;
-            bool.TryParse(estado, out _estado);
-
-            if (estado.Equals("1"))
-                _estado = true;
-            else if (estado.Equals("0"))
-                _estado = false;
-
-            // estado = IntEstado (0:inactivo - 1:activo)				
-            bool _menu = false;
-            bool.TryParse(estado, out _menu);
-
-            if (menu.Equals("1"))
-                _menu = true;
-            else if (menu.Equals("0"))
-                _menu = false;
-
-            var datos = (from item in context.TblCategoriasProd
-                         where (item.IntEstado == _estado || estado.Equals("*"))
-                         && (item.IntMenu == _menu || menu.Equals("*"))
-                         orderby item.StrIdCategoria ascending
-                         select item).ToList();
-
-            return datos;
-        }
 
         /// <summary>
         /// Obtiene la categoría por id de seguridad.
@@ -271,6 +217,86 @@ namespace HGICtrlAdministrativo.Productos
             return objeto_retorno;
         }
 
+        #region Servicios web
 
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene la lista de la categoría del producto o uno especifico por código
+        /// </summary>
+        /// <param name="codigo">codigo</param>
+        /// <returns>Lista de TblCategoriasProd</returns>
+        public List<TblCategoriasProd> ConsultarCodigo(string codigo)
+        {
+            if (string.IsNullOrEmpty(codigo))
+                throw new ApplicationException("No se encontró el código.");
+
+            var datos = (from item in context.TblCategoriasProd
+                         where (item.StrIdCategoria.Equals(codigo) || codigo.Equals("*"))
+                         select item).ToList();
+
+            return datos;
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene la lista de la categoría del estado, menu o uno especifico por código
+        /// </summary>
+        /// <param name="codigo">estado, menu</param>
+        /// <returns>Lista de TblCategoriasProd</returns>
+        public List<TblCategoriasProd> ConsultarPorEstadoMenu(string estado, string menu)
+        {
+            if (string.IsNullOrEmpty(estado))
+                throw new ApplicationException("No se encontró el código.");
+
+            bool _estado = false;
+            bool.TryParse(estado, out _estado);
+
+            if (estado.Equals("1"))
+                _estado = true;
+            else if (estado.Equals("0"))
+                _estado = false;
+
+            // estado = IntEstado (0:inactivo - 1:activo)				
+            bool _menu = false;
+            bool.TryParse(estado, out _menu);
+
+            if (menu.Equals("1"))
+                _menu = true;
+            else if (menu.Equals("0"))
+                _menu = false;
+
+            var datos = (from item in context.TblCategoriasProd
+                         where (item.IntEstado == _estado || estado.Equals("*"))
+                         && (item.IntMenu == _menu || menu.Equals("*"))
+                         orderby item.StrIdCategoria ascending
+                         select item).ToList();
+
+            return datos;
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene las dependencias de una categoría
+        /// </summary>
+        /// <param name="codigo_categoria">codigo_categoria</param>
+        /// <returns>Dependencias de una categoría</returns>
+        public List<TblCategoriasProd> ObtenerDependencias(string codigo_categoria)
+        {
+            try
+            {
+                var lista_dependencias = (from categorias in context.TblCategoriasProd
+                                         where categorias.StrIdCategoriaPadre.Equals(codigo_categoria)
+                                         select categorias).ToList();
+
+                return lista_dependencias;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+
+        #endregion
     }
 }

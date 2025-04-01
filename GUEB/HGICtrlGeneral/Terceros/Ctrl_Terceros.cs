@@ -16,7 +16,7 @@ using HGIData.HGIServiciosWeb;
 using HGICtrlUtilidades.Recursos;
 using HGICtrlGeneral.Usuarios;
 using HGICtrlAdministrativo;
-
+using HGICtrlUtilidades.Funciones;
 
 namespace HGICtrlGeneral.Terceros
 {
@@ -28,7 +28,6 @@ namespace HGICtrlGeneral.Terceros
         public Ctrl_Terceros(ModeloAutenticacion autenticacion) : base(autenticacion) { }
 
         #endregion
-
 
         public LoadResult Obtener(DataSourceLoadOptions loadOptions)
         {
@@ -139,7 +138,6 @@ namespace HGICtrlGeneral.Terceros
 
             return datos.StrOtrosDatos;
         }
-
 
         #region Consulta Control Generico
         /// <summary>
@@ -303,8 +301,6 @@ namespace HGICtrlGeneral.Terceros
             return objeto_retorno;
         }
 
-
-
         /// <summary>
         /// Eliminar
         /// </summary>
@@ -329,8 +325,6 @@ namespace HGICtrlGeneral.Terceros
 
             return objeto_retorno;
         }
-
-
 
         /// <summary>
         /// Actualizar
@@ -649,6 +643,175 @@ namespace HGICtrlGeneral.Terceros
             }
         }
 
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene el Tercero por código
+        /// </summary>
+        /// <param name="codigo_tercero">codigo_tercero</param>
+        /// <returns>Tercero por código</returns>
+        public List<TblTerceros> ConsultarPorCodigo(string codigo_tercero)
+        {
+            try
+            {
+                var resultado = (from item in context.TblTerceros
+                                 where (item.StrIdTercero.Equals(codigo_tercero) || codigo_tercero.Equals("*"))
+                                 select item);
+
+                return resultado.ToList();
+            }
+            catch (Exception exception)
+            {
+                throw new ApplicationException(exception.Message, exception.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Busca Terceros donde contenga el texto en Nombre, Mail, Identificación, Teléfono
+        /// </summary>
+        /// <param name="texto">texto</param>
+        /// <returns>Busca Terceros</returns>
+        public List<TblTerceros> Busqueda(string texto)
+        {
+            try
+            {
+                List<TblTerceros> terceros = (from tercero in context.TblTerceros
+                                              where (tercero.StrNombre.Contains(texto) || texto.Equals("*"))
+                                              || (tercero.StrMail.Contains(texto) || texto.Equals("*"))
+                                              || (tercero.StrIdTercero.Contains(texto) || texto.Equals("*"))
+                                              || (tercero.StrTelefono.Contains(texto) || texto.Equals("*"))
+                                              select tercero).ToList();
+
+                return terceros;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene los terceros por fecha de actualización,
+        /// si el campo DatFechaAct es igual a null, la consulta
+        /// se ejecuta por el campo DatFechaIngreso
+        /// </summary>
+        /// <param name="numero_identificacion">numero_identificacion</param>
+        /// <param name="codigo_auxiliar">codigo_auxiliar</param>
+        /// <param name="codigo_estado">codigo_estado</param>
+        /// <param name="tipo_tercero">tipo_tercero</param>
+        /// <param name="codigo_ciudad">codigo_ciudad</param>
+        /// <param name="codigo_vendedor">codigo_vendedor</param>
+        /// <param name="fecha_inicial">fecha_inicial</param>
+        /// <param name="fecha_final">fecha_final</param>
+        /// <returns>Lista de Tercero por Fecha</returns>
+        public List<Tercero> ObtenerPorFecha(string numero_identificacion, string codigo_auxiliar, string codigo_estado, string tipo_tercero, string codigo_ciudad, string codigo_vendedor, DateTime fecha_inicial, DateTime fecha_final)
+        {
+            try
+            {
+                List<Tercero> lista_retorno = new List<Tercero>();
+                Ctrl_Vendedores ctrl_Vendedores = new Ctrl_Vendedores(autenticacion);
+
+
+                short new_codigo_estado = 0;
+                short.TryParse(codigo_estado, out new_codigo_estado);
+
+                var _tercero = from tercero in context.TblTerceros
+                               where (tercero.StrIdTercero.Equals(numero_identificacion) || numero_identificacion.Equals("*"))
+                                && (tercero.IntIdentificacion.Equals(codigo_auxiliar) || codigo_auxiliar.Equals("*"))
+                                &&  (tercero.IntTEstado == new_codigo_estado || codigo_estado.Equals("*"))
+                                && (tercero.IntTipoTercero.Equals(tipo_tercero) || tipo_tercero.Equals("*"))
+                                && (tercero.StrCiudad.Equals(codigo_ciudad) || codigo_ciudad.Equals("*"))
+                                && (tercero.StrVendedor.Equals(codigo_vendedor) || codigo_vendedor.Equals("*") || tercero.TblVinculados.Where(_v => _v.StrVendedor.Equals(codigo_vendedor)).Any())
+                                && ((tercero.DatFechaAct != null) ? tercero.DatFechaAct >= fecha_inicial && tercero.DatFechaAct <= fecha_final : tercero.DatFechaIngreso >= fecha_inicial && tercero.DatFechaIngreso <= fecha_final)
+                               select tercero;
+
+                Vendedor obj_vendedor = new Vendedor();
+                Tercero terceros = new Tercero();
+
+                foreach (var item in _tercero)
+                {
+                    obj_vendedor = ctrl_Vendedores.ObtenerVendedor(item.StrVendedor);
+                    lista_retorno.Add(terceros.Convertir(item, true, "*", codigo_vendedor, "*", obj_vendedor));
+                }
+
+                return lista_retorno;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene el tercero por id de Seguridad
+        /// </summary>
+        /// <param name="id_seguridad">id_seguridad</param>
+        /// <param name="tercero_completo">tercero_completo</param>
+        /// <returns>Tercero por id de Seguridad</returns>
+        public Tercero ObtenerDetalladoIdSeguridad(Guid id_seguridad, bool tercero_completo = false)
+        {
+            try
+            {
+                var datos_tercero = (from tercero in context.TblTerceros
+                                     where tercero.IdSeguridad.Equals(id_seguridad)
+                                     select tercero).FirstOrDefault();
+
+                Tercero datos_retorno = new Tercero();
+
+                if (datos_tercero != null)
+                    datos_retorno = datos_retorno.Convertir(datos_tercero, tercero_completo);
+
+                return datos_retorno;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene los terceros para listas desplegables por filtros
+        /// </summary>
+        /// <param name="numero_identificacion"></param>
+        /// <param name="codigo_auxiliar"></param>
+        /// <param name="codigo_estado"></param>
+        /// <param name="tipo_tercero"></param>
+        /// <param name="codigo_ciudad"></param>
+        /// <param name="codigo_vendedor"></param>
+        /// <returns>Terceros para listas desplegables por filtros</returns>
+        public List<TerceroLista> ObtenerLista(string numero_identificacion, string codigo_auxiliar, string codigo_estado, string tipo_tercero, string codigo_ciudad, string codigo_vendedor)
+        {
+            try
+            {
+                short id_estado = -1;
+                short.TryParse(codigo_estado, out id_estado);
+
+                char separador = ',';
+                List<string> terceros = Cl_Coleccion.ConvertirLista(numero_identificacion, separador);
+
+                List<TerceroLista> _tercero = (from tercero in context.TblTerceros
+                                               where
+                                               (terceros.Contains(tercero.StrIdTercero) || numero_identificacion.Equals("*"))
+                                               && (tercero.IntIdentificacion.Equals(codigo_auxiliar) || codigo_auxiliar.Equals("*"))
+                                               && (tercero.IntTEstado == id_estado || codigo_estado.Equals("*"))
+                                               && (tercero.IntTipoTercero.Equals(tipo_tercero) || tipo_tercero.Equals("*"))
+                                               && (tercero.StrCiudad.Equals(codigo_ciudad) || codigo_ciudad.Equals("*"))
+                                               && (tercero.StrVendedor.Equals(codigo_vendedor) || codigo_vendedor.Equals("*") || tercero.TblVinculados.Where(_v => _v.StrVendedor.Equals(codigo_vendedor)).Any())
+                                               select new TerceroLista { NumeroIdentificacion = tercero.StrIdTercero, Nombre = tercero.StrNombre, Vendedor = tercero.StrVendedor }).ToList();
+
+                return _tercero;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
         #endregion
+
     }
 }

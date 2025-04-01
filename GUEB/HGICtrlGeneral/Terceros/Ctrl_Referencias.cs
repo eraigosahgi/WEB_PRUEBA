@@ -4,6 +4,8 @@ using DevExtreme.AspNet.Mvc;
 using HGICtrlUtilidades;
 using HGICtrlUtilidades.Funciones;
 using HGIData.ControllerSql;
+using HGIData.HGIServiciosWeb;
+using HGIData.HGIServiciosWeb.Objetos.CRM;
 using HGIData.Modelo;
 using System;
 using System.Collections.Generic;
@@ -292,6 +294,76 @@ namespace HGICtrlGeneral.Terceros
                              select item).ToList();
 
                 return datos;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene Referencia detallada
+        /// </summary>
+        /// <param name="codigo_referencia">codigo_referencia</param>
+        /// <param name="codigo_marca">codigo_marca</param>
+        /// <param name="codigo_linea">codigo_linea</param>
+        /// <returns>Referencia detallada</returns>
+        public List<ReferenciaDetallada> ConsultaDetallada(string codigo_referencia, string codigo_marca, string codigo_linea)
+        {
+            try
+            {
+                Ctrl_Terceros _proveedor = new Ctrl_Terceros(autenticacion);
+                LineasReferencia _lineas_referencia = new LineasReferencia();
+                MarcaReferencia _marca_referencia = new MarcaReferencia();
+
+                List<ReferenciaDetallada> _reporte = (from _referencias in context.TblReferencias
+                                                      where (_referencias.StrIdReferencia.Equals(codigo_referencia) || codigo_referencia.Equals("*"))
+                                                      && (_referencias.StrMarca.Equals(codigo_marca) || codigo_marca.Equals("*"))
+                                                      && (_referencias.StrLinea.Equals(codigo_linea) || codigo_linea.Equals("*"))
+                                                      select _referencias).AsEnumerable().Select(_referencias => new ReferenciaDetallada
+                                                      {
+                                                          Capacidad = _referencias.StrCapacidad,
+                                                          Chasis = _referencias.StrChasis,
+                                                          CodigoReferencia = _referencias.StrIdReferencia,
+                                                          Control = (_referencias.IntControl.HasValue) ? _referencias.IntControl.Value : 0,
+                                                          ControlActual = (_referencias.IntControlActual.HasValue) ? _referencias.IntControl.Value : 0,
+                                                          Descripcion = _referencias.StrDescripcion,
+                                                          Fecha = _referencias.DatFecha,
+                                                          Fecha1 = _referencias.DatFecha1,
+                                                          Fecha2 = _referencias.DatFecha2,
+                                                          Fecha3 = _referencias.DatFecha3,
+                                                          Fecha4 = _referencias.DatFecha4,
+                                                          Mastil = _referencias.StrMastil,
+                                                          Modelo = _referencias.StrModelo,
+                                                          Motor = _referencias.StrMotor,
+                                                          Serie = _referencias.StrSerie,
+                                                          TipoCombustible = _referencias.StrTipoCombustible,
+                                                          Tercero = _proveedor.ObtenerTercero(_referencias.StrProveedor),
+                                                          LineaReferencia = _lineas_referencia.Convertir(context.TblReferenciaLinea.Where(x => x.StrIdReferenciaLinea.Equals(_referencias.StrLinea)).FirstOrDefault()),
+                                                          MarcaReferencia = _marca_referencia.Convertir(context.TblReferenciaMarca.Where(x => x.StrIdReferenciaMarca.Equals(_referencias.StrMarca)).FirstOrDefault()),
+                                                      }).ToList();
+                return _reporte;
+
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene Referencia detallada
+        /// </summary>
+        /// <param name="codigo_referencia"></param>
+        /// <returns></returns>
+        public Referencia ObtenerReferencia(string codigo_referencia)
+        {
+            Referencia reference = new Referencia();
+            try
+            {
+                return reference.Convertir(ConsultarLista(codigo_referencia, "*", "*").FirstOrDefault());
             }
             catch (Exception excepcion)
             {

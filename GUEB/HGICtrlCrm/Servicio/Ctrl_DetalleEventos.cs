@@ -305,6 +305,35 @@ namespace HGICtrlCrm
 
         #endregion
 
+        #region Servicios web
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene los Estados por Código del estado
+        /// </summary>
+        /// <param name="codigo_actividad">codigo_actividad</param>
+        /// <returns>Estados por Código</returns>
+        public List<TblDetalleEventos> ObtenerPorActividad(string codigo_actividad)
+        {
+            int new_codigo_actividad = 0;
+            int.TryParse(codigo_actividad, out new_codigo_actividad);
+
+            try
+            {
+                var datos = (from item in context.TblDetalleEventos
+                             where (item.IntId == new_codigo_actividad || codigo_actividad.Equals("*"))
+                             select item).ToList();
+
+                return datos;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        #endregion
+
     }
 }
 

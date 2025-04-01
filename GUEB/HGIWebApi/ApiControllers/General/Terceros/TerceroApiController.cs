@@ -5,6 +5,8 @@ using HGICtrlGeneral.HGIErp_Funciones;
 using HGICtrlGeneral.Terceros;
 using HGICtrlGeneral.Usuarios;
 using HGICtrlUtilidades;
+using HGIData.HGIServiciosWeb;
+using HGIData.HGIServiciosWeb.Objetos.Terceros;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
 using HGIWebApi.Properties;
@@ -28,6 +30,8 @@ namespace HGIWebApi.ApiControllers
     {
 
         private string CodigoOpcion = CodigosPermisos.Terceros;
+        private List<string> CodigoOpcionWS = new List<string>() { CodigosPermisosWS.Administrativo_Terceros, CodigosPermisosWS.Contable_Terceros };
+
         /// <summary>
         /// actualiza el permiso según la aplicación actual del Token
         /// </summary>
@@ -1521,6 +1525,330 @@ namespace HGIWebApi.ApiControllers
 
         }
 
+        #region Servicio web
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/Terceros/Obtener")]
+        public HttpResponseMessage Obtener(string numero_identificacion, string codigo_auxiliar, string codigo_estado, string tipo_tercero, string codigo_ciudad, string codigo_vendedor)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(numero_identificacion))
+                    throw new Exception("El Número de Identificación es obligatorio.");
+
+                if (string.IsNullOrWhiteSpace(codigo_auxiliar))
+                    throw new Exception("El Código Auxiliar es obligatorio.");
+
+                if (string.IsNullOrWhiteSpace(codigo_estado))
+                    throw new Exception("El Código de Estado es obligatorio.");
+
+                if (string.IsNullOrWhiteSpace(tipo_tercero))
+                    throw new Exception("El Tipo de Tercero es obligatorio.");
+
+                if (string.IsNullOrWhiteSpace(codigo_ciudad))
+                    throw new Exception("El Código de Ciudad es obligatorio.");
+
+                if (string.IsNullOrWhiteSpace(codigo_vendedor))
+                    throw new Exception("El Código de Vendedor es obligatorio.");
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_Terceros ctrl_Terceros = new Ctrl_Terceros(auth);
+                List<TblTerceros> datos = ctrl_Terceros.ObtenerCodigoTercero(numero_identificacion, codigo_auxiliar, codigo_estado, tipo_tercero, codigo_ciudad, codigo_vendedor);
+
+                Tercero terceros = new Tercero();
+                Ctrl_Vendedores ctrl_Vendedores = new Ctrl_Vendedores(auth);
+
+                List<HGIData.HGIServiciosWeb.Tercero> resultado = (from item in datos select terceros.Convertir(item, true, "*", codigo_vendedor, "*", ctrl_Vendedores.ObtenerVendedor(codigo_vendedor))).ToList();
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/Terceros/Busqueda")]
+        public HttpResponseMessage Busqueda(string filtro_busqueda)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(filtro_busqueda))
+                    throw new Exception("El Filtro de Busqueda es obligatorio.");
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_Terceros ctrl_Terceros = new Ctrl_Terceros(auth);
+                List<TblTerceros> datos = ctrl_Terceros.Busqueda(filtro_busqueda);
+
+                TerceroCompleto terceros = new TerceroCompleto();
+                Ctrl_Vendedores ctrl_Vendedores = new Ctrl_Vendedores(auth);
+
+                List<HGIData.HGIServiciosWeb.Objetos.Terceros.TerceroCompleto> resultado = (from tercero in datos select terceros.ConvertirCompleto(tercero, true)).ToList();
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/Terceros/BusquedaCompleto")]
+        public HttpResponseMessage BusquedaCompleto(string filtro_busqueda)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(filtro_busqueda))
+                    throw new Exception("El Filtro de Busqueda es obligatorio.");
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_Terceros ctrl_Terceros = new Ctrl_Terceros(auth);
+                List<TblTerceros> datos = ctrl_Terceros.ConsultarPorCodigo(filtro_busqueda);
+
+                TerceroCompleto terceros = new TerceroCompleto();
+
+                List<TerceroCompleto> resultado = null;
+
+                if (datos != null)
+                {
+                    resultado = (from tercero in datos select terceros.ConvertirCompleto(tercero, true)).ToList();
+                }
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/Terceros/ObtenerConVinculados")]
+        public HttpResponseMessage ObtenerConVinculados(string numero_identificacion, string codigo_auxiliar, string codigo_estado, string tipo_tercero, string codigo_ciudad, string codigo_vendedor, string codigo_vinculado, string codigo_ciudad_vinculado, string codigo_vendedor_vinculado)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(numero_identificacion))
+                    throw new Exception("El Número de Identificación es obligatorio.");
+
+                if (string.IsNullOrWhiteSpace(codigo_auxiliar))
+                    throw new Exception("El Código Auxiliar es obligatorio.");
+
+                if (string.IsNullOrWhiteSpace(codigo_estado))
+                    throw new Exception("El Código de Estado es obligatorio.");
+
+                if (string.IsNullOrWhiteSpace(tipo_tercero))
+                    throw new Exception("El Tipo de Tercero es obligatorio.");
+
+                if (string.IsNullOrWhiteSpace(codigo_ciudad))
+                    throw new Exception("El Código de Ciudad es obligatorio.");
+
+                if (string.IsNullOrWhiteSpace(codigo_vendedor))
+                    throw new Exception("El Código de Vendedor es obligatorio.");
+
+                if (string.IsNullOrWhiteSpace(codigo_vinculado))
+                    throw new Exception("El Código de Vinculado es obligatorio.");
+
+                if (string.IsNullOrWhiteSpace(codigo_ciudad_vinculado))
+                    throw new Exception("El Código de Ciudad del Vinculado es obligatorio.");
+
+                if (string.IsNullOrWhiteSpace(codigo_vendedor_vinculado))
+                    throw new Exception("El Código de Vendedor del Vinculado es obligatorio.");
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_Terceros ctrl_Terceros = new Ctrl_Terceros(auth);
+                List<TblTerceros> datos = ctrl_Terceros.ObtenerCodigoTercero(numero_identificacion, codigo_auxiliar, codigo_estado, tipo_tercero, codigo_ciudad, codigo_vendedor);
+
+                Tercero tercero = new Tercero();
+                Ctrl_Vendedores ctrl_Vendedores = new Ctrl_Vendedores(auth);
+
+                List<HGIData.HGIServiciosWeb.Tercero> resultado = (from item in datos select tercero.Convertir(item, true, codigo_vinculado, codigo_vendedor_vinculado, codigo_ciudad_vinculado, ctrl_Vendedores.ObtenerVendedor(codigo_vendedor_vinculado))).ToList();
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/Terceros/ObtenerVinculados")]
+        public HttpResponseMessage ObtenerVinculados(string numero_identificacion, string codigo_auxiliar, string codigo_estado, string tipo_tercero, string codigo_ciudad, string codigo_vendedor, string codigo_vinculado, string codigo_ciudad_vinculado, string codigo_vendedor_vinculado)
+        {
+            try
+            {
+
+                if (string.IsNullOrWhiteSpace(numero_identificacion))
+                    throw new Exception("El Número de Identificación es obligatorio.");
+
+                if (string.IsNullOrWhiteSpace(codigo_auxiliar))
+                    throw new Exception("El Código Auxiliar es obligatorio.");
+
+                if (string.IsNullOrWhiteSpace(codigo_estado))
+                    throw new Exception("El Código de Estado es obligatorio.");
+
+                if (string.IsNullOrWhiteSpace(tipo_tercero))
+                    throw new Exception("El Tipo de Tercero es obligatorio.");
+
+                if (string.IsNullOrWhiteSpace(codigo_ciudad))
+                    throw new Exception("El Código de Ciudad es obligatorio.");
+
+                if (string.IsNullOrWhiteSpace(codigo_vendedor))
+                    throw new Exception("El Código de Vendedor es obligatorio.");
+
+                if (string.IsNullOrWhiteSpace(codigo_vinculado))
+                    throw new Exception("El Código de Vinculado es obligatorio.");
+
+                if (string.IsNullOrWhiteSpace(codigo_ciudad_vinculado))
+                    throw new Exception("El Código de Ciudad del Vinculado es obligatorio.");
+
+                if (string.IsNullOrWhiteSpace(codigo_vendedor_vinculado))
+                    throw new Exception("El Código de Vendedor del Vinculado es obligatorio.");
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_Vinculados ctrl_Vinculados = new Ctrl_Vinculados(auth);
+                List<TblVinculados> datos = ctrl_Vinculados.ObtenerVinculado(numero_identificacion, codigo_auxiliar, codigo_estado, tipo_tercero, codigo_ciudad, codigo_vendedor, codigo_vinculado, codigo_ciudad_vinculado, codigo_vendedor_vinculado);
+
+                TerceroVinculado tercero_vinculado = new TerceroVinculado();
+
+                List<HGIData.HGIServiciosWeb.TerceroVinculado> resultado = (from item in datos select tercero_vinculado.Convertir(item)).ToList();
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/Terceros/ObtenerPorFecha")]
+        public HttpResponseMessage ObtenerPorFecha(string numero_identificacion, string codigo_auxiliar, string codigo_estado, string tipo_tercero, string codigo_ciudad, string codigo_vendedor, DateTime fecha_inicial, DateTime fecha_final)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(numero_identificacion))
+                    throw new Exception("El Número de Identificación es obligatorio.");
+
+                if (string.IsNullOrWhiteSpace(codigo_auxiliar))
+                    throw new Exception("El Código Auxiliar es obligatorio.");
+
+                if (string.IsNullOrWhiteSpace(codigo_estado))
+                    throw new Exception("El Código de Estado es obligatorio.");
+
+                if (string.IsNullOrWhiteSpace(tipo_tercero))
+                    throw new Exception("El Tipo de Tercero es obligatorio.");
+
+                if (string.IsNullOrWhiteSpace(codigo_ciudad))
+                    throw new Exception("El Código de Ciudad es obligatorio.");
+
+                if (string.IsNullOrWhiteSpace(codigo_vendedor))
+                    throw new Exception("El Código de Vendedor es obligatorio.");
+
+                if (fecha_inicial == null)
+                    throw new Exception("La Fecha Inicial es obligatoria.");
+
+                if (fecha_final == null)
+                    throw new Exception("La Fecha Final es obligatoria.");
+
+                if (fecha_inicial > fecha_final)
+                    throw new ApplicationException("La fecha inicial debe ser menor o igual a la final");
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_Terceros ctrl_Terceros = new Ctrl_Terceros(auth);
+                List<Tercero> datos = ctrl_Terceros.ObtenerPorFecha(numero_identificacion, codigo_auxiliar, codigo_estado, tipo_tercero, codigo_ciudad, codigo_vendedor, fecha_inicial, fecha_final);
+
+                return Request.CreateResponse(HttpStatusCode.OK, datos);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/Terceros/ObtenerDetalladoIdSeguridad")]
+        public HttpResponseMessage ObtenerDetalladoIdSeguridad(Guid id_seguridad, bool tercero_completo)
+        {
+            try
+            {
+                if (id_seguridad == Guid.Empty || id_seguridad == null)
+                    throw new Exception("Id de seguridad del tercero es Obligatorio.");
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_Terceros ctrl_Terceros = new Ctrl_Terceros(auth);
+                Tercero datos = ctrl_Terceros.ObtenerDetalladoIdSeguridad(id_seguridad, tercero_completo);
+
+                return Request.CreateResponse(HttpStatusCode.OK, datos);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/Terceros/ObtenerLista")]
+        public HttpResponseMessage ObtenerLista(string numero_identificacion, string codigo_auxiliar, string codigo_estado, string tipo_tercero, string codigo_ciudad, string codigo_vendedor)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(numero_identificacion))
+                    throw new Exception("El Número de Identificación es obligatorio.");
+
+                if (string.IsNullOrWhiteSpace(codigo_auxiliar))
+                    throw new Exception("El Código Auxiliar es obligatorio.");
+
+                if (string.IsNullOrWhiteSpace(codigo_estado))
+                    throw new Exception("El Código de Estado es obligatorio.");
+
+                if (string.IsNullOrWhiteSpace(tipo_tercero))
+                    throw new Exception("El Tipo de Tercero es obligatorio.");
+
+                if (string.IsNullOrWhiteSpace(codigo_ciudad))
+                    throw new Exception("El Código de Ciudad es obligatorio.");
+
+                if (string.IsNullOrWhiteSpace(codigo_vendedor))
+                    throw new Exception("El Código de Vendedor es obligatorio.");
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_Terceros ctrl_Terceros = new Ctrl_Terceros(auth);
+                List<TerceroLista> datos = ctrl_Terceros.ObtenerLista(numero_identificacion, codigo_auxiliar, codigo_estado, tipo_tercero, codigo_ciudad, codigo_vendedor);
+
+                return Request.CreateResponse(HttpStatusCode.OK, datos);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+        #endregion
 
     }
 }

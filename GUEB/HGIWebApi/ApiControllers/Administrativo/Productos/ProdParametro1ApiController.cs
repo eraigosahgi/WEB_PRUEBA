@@ -1,6 +1,7 @@
 ﻿using DevExtreme.AspNet.Mvc;
 using HGICtrlAdministrativo.Productos;
 using HGICtrlUtilidades;
+using HGIData.HGIServiciosWeb;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
 using HGIWebApi.Properties;
@@ -15,10 +16,11 @@ using WebApi.Jwt.Filters;
 
 namespace HGIWebApi.ApiControllers.Administrativo.Productos
 {
-	public class ProdParametro1ApiController : ApiController
-	{
-		//Se debe ubicar el permiso real
-		private string CodigoOpcion = CodigosPermisos.ProdParametro1;
+    public class ProdParametro1ApiController : ApiController
+    {
+        //Se debe ubicar el permiso real
+        private string CodigoOpcion = CodigosPermisos.ProdParametro1;
+        private List<string> CodigoOpcionWS = new List<string>() { CodigosPermisosWS.Administrativo_Parametro1Productos };
 
         /// <summary>
         /// actualiza el permiso según la aplicación actual del Token
@@ -42,126 +44,126 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 
         #region Insertar
         [JwtAuthentication]
-		[HttpPost]
-		[Route("api/ProdParametro1/Insertar")]
-		public HttpResponseMessage Insertar(TblProdParametro1 TblProdParametro1)
-		{
+        [HttpPost]
+        [Route("api/ProdParametro1/Insertar")]
+        public HttpResponseMessage Insertar(TblProdParametro1 TblProdParametro1)
+        {
 
-			try
-			{
+            try
+            {
                 //Metodo para actualizar el permiso según la aplicación
                 ActualizarPermisoAplicacion();
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
-				Ctrl_ProdParametro1 _prodparametro1 = new Ctrl_ProdParametro1(auth);
+                Ctrl_ProdParametro1 _prodparametro1 = new Ctrl_ProdParametro1(auth);
 
                 TblProdParametro1.StrIdPParametro1 = TblProdParametro1.StrIdPParametro1.Trim();
 
                 //Guardamos registro
                 TblProdParametro1 prodparametro1 = _prodparametro1.Insertar(TblProdParametro1);
 
-				//Generamos respuesta de la petición
-				var resultado = new
-				{
-					auth.App_Opcion_Usuario.Ingresar,
-					auth.App_Opcion_Usuario.Editar,
-					auth.App_Opcion_Usuario.Eliminar,
-					Datos = new
-					{
-						prodparametro1.IdSeguridad,
-						prodparametro1.StrIdPParametro1,
-						prodparametro1.StrDescripcion,
-					}
-				};
-				//Respuesta correcta
-				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (Exception e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-			}
+                //Generamos respuesta de la petición
+                var resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    Datos = new
+                    {
+                        prodparametro1.IdSeguridad,
+                        prodparametro1.StrIdPParametro1,
+                        prodparametro1.StrDescripcion,
+                    }
+                };
+                //Respuesta correcta
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
 
-		}
-		#endregion
+        }
+        #endregion
 
-		#region Actualizar
-		[JwtAuthentication]
-		[HttpPut]
-		[Route("api/ProdParametro1/Actualizar")]
-		public HttpResponseMessage Actualizar(TblProdParametro1 TblProdParametro1)
-		{
-			try
-			{
+        #region Actualizar
+        [JwtAuthentication]
+        [HttpPut]
+        [Route("api/ProdParametro1/Actualizar")]
+        public HttpResponseMessage Actualizar(TblProdParametro1 TblProdParametro1)
+        {
+            try
+            {
                 //Metodo para actualizar el permiso según la aplicación
                 ActualizarPermisoAplicacion();
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
 
-				Ctrl_ProdParametro1 _prodparametro1 = new Ctrl_ProdParametro1(auth);
+                Ctrl_ProdParametro1 _prodparametro1 = new Ctrl_ProdParametro1(auth);
 
-				TblProdParametro1 prodparametro1 = _prodparametro1.Actualizar(TblProdParametro1);
+                TblProdParametro1 prodparametro1 = _prodparametro1.Actualizar(TblProdParametro1);
 
-				var resultado = new
-				{
-					auth.App_Opcion_Usuario.Ingresar,
-					auth.App_Opcion_Usuario.Editar,
-					auth.App_Opcion_Usuario.Eliminar,
-					Datos = new
-					{
-						prodparametro1.IdSeguridad,
-						prodparametro1.StrIdPParametro1,
-						prodparametro1.StrDescripcion,
+                var resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    Datos = new
+                    {
+                        prodparametro1.IdSeguridad,
+                        prodparametro1.StrIdPParametro1,
+                        prodparametro1.StrDescripcion,
                     }
-				};
+                };
 
-				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (Exception e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-			}
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
 
-		}
-		#endregion
+        }
+        #endregion
 
-		#region Eliminar
-		[JwtAuthentication]
-		[HttpDelete]
-		[Route("api/ProdParametro1/Eliminar")]
-		public HttpResponseMessage Eliminar(string codigo_producto)
-		{
-			try
-			{
+        #region Eliminar
+        [JwtAuthentication]
+        [HttpDelete]
+        [Route("api/ProdParametro1/Eliminar")]
+        public HttpResponseMessage Eliminar(string codigo_producto)
+        {
+            try
+            {
                 //Metodo para actualizar el permiso según la aplicación
                 ActualizarPermisoAplicacion();
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
 
-				Ctrl_ProdParametro1 _prodparametro1 = new Ctrl_ProdParametro1(auth);
+                Ctrl_ProdParametro1 _prodparametro1 = new Ctrl_ProdParametro1(auth);
 
-				TblProdParametro1 prodparametro1 = _prodparametro1.Consultar(codigo_producto);
+                TblProdParametro1 prodparametro1 = _prodparametro1.Consultar(codigo_producto);
 
-				prodparametro1 = _prodparametro1.Eliminar(prodparametro1);
+                prodparametro1 = _prodparametro1.Eliminar(prodparametro1);
 
-				var resultado = new
-				{
-					auth.App_Opcion_Usuario.Ingresar,
-					auth.App_Opcion_Usuario.Editar,
-					auth.App_Opcion_Usuario.Eliminar,
-					Datos = new
-					{
-						prodparametro1.IdSeguridad,
-						prodparametro1.StrIdPParametro1,
-					}
-				};
+                var resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    Datos = new
+                    {
+                        prodparametro1.IdSeguridad,
+                        prodparametro1.StrIdPParametro1,
+                    }
+                };
 
-				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (Exception e)
-			{
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception e)
+            {
                 if (e.InnerException != null)
                 {
                     if (e.InnerException.InnerException.Message.Contains("The DELETE statement conflicted with the REFERENCE"))
@@ -171,142 +173,142 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
                 }
                 //Aqui debemos colocar el objeto con el que se va a responder
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-			}
+            }
 
-		}
-		#endregion
+        }
+        #endregion
 
-		#region Consultar
-		// GET: api/ProdParametro1Api
-		[JwtAuthentication]
-		[HttpGet]
-		[Route("api/ProdParametro1/Consultar")]
-		public HttpResponseMessage Consultar(bool valida_permiso = true)
-		{
-			try
-			{
+        #region Consultar
+        // GET: api/ProdParametro1Api
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/ProdParametro1/Consultar")]
+        public HttpResponseMessage Consultar(bool valida_permiso = true)
+        {
+            try
+            {
                 //Metodo para actualizar el permiso según la aplicación
                 ActualizarPermisoAplicacion();
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
-				Ctrl_ProdParametro1 _prodparametro1 = new Ctrl_ProdParametro1(auth);
+                Ctrl_ProdParametro1 _prodparametro1 = new Ctrl_ProdParametro1(auth);
 
-				List<TblProdParametro1> ProdParametro1 = _prodparametro1.Consultar();
+                List<TblProdParametro1> ProdParametro1 = _prodparametro1.Consultar();
 
-				object resultado;
-				//Resultado de validación con permisos
-				if (valida_permiso)
-				{
-					resultado = new
-					{
-						auth.App_Opcion_Usuario.Ingresar,
-						auth.App_Opcion_Usuario.Editar,
-						auth.App_Opcion_Usuario.Eliminar,
-						Datos = ProdParametro1.Select(prodparametro1 => new
-						{
-							prodparametro1.IdSeguridad,
-							prodparametro1.StrIdPParametro1,
-							prodparametro1.StrDescripcion,
-						})
-					};
-				}
-				else
-				{
-					//Resultado de validación sin permisos
-					resultado = ProdParametro1.Select(d => new
-					{
-						Codigo = d.StrIdPParametro1,
-						Descripcion = d.StrDescripcion
-					}).OrderBy(x => x.Descripcion);
+                object resultado;
+                //Resultado de validación con permisos
+                if (valida_permiso)
+                {
+                    resultado = new
+                    {
+                        auth.App_Opcion_Usuario.Ingresar,
+                        auth.App_Opcion_Usuario.Editar,
+                        auth.App_Opcion_Usuario.Eliminar,
+                        Datos = ProdParametro1.Select(prodparametro1 => new
+                        {
+                            prodparametro1.IdSeguridad,
+                            prodparametro1.StrIdPParametro1,
+                            prodparametro1.StrDescripcion,
+                        })
+                    };
+                }
+                else
+                {
+                    //Resultado de validación sin permisos
+                    resultado = ProdParametro1.Select(d => new
+                    {
+                        Codigo = d.StrIdPParametro1,
+                        Descripcion = d.StrDescripcion
+                    }).OrderBy(x => x.Descripcion);
 
-				}
+                }
 
-				//Respuesta exitosa
-				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (Exception e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-			}
-
-
-		}
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
 
 
-		// GET: api/ProdParametro1Api
-		[JwtAuthentication]
-		[HttpGet]
-		[Route("api/ProdParametro1/ConsultarPorCodigo")]
-		public HttpResponseMessage ConsultarPorCodigo(string codigo_producto)
-		{
-			try
-			{
+        }
+
+
+        // GET: api/ProdParametro1Api
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/ProdParametro1/ConsultarPorCodigo")]
+        public HttpResponseMessage ConsultarPorCodigo(string codigo_producto)
+        {
+            try
+            {
                 //Metodo para actualizar el permiso según la aplicación
                 ActualizarPermisoAplicacion();
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
-				Ctrl_ProdParametro1 _prodparametro1 = new Ctrl_ProdParametro1(auth);
+                Ctrl_ProdParametro1 _prodparametro1 = new Ctrl_ProdParametro1(auth);
 
-				TblProdParametro1 prodparametro1 = _prodparametro1.Consultar(codigo_producto);
+                TblProdParametro1 prodparametro1 = _prodparametro1.Consultar(codigo_producto);
 
-				var resultado = new
-				{
-					auth.App_Opcion_Usuario.Ingresar,
-					auth.App_Opcion_Usuario.Editar,
-					auth.App_Opcion_Usuario.Eliminar,
-					Datos = new
-					{
-						prodparametro1.IdSeguridad,
-						prodparametro1.StrIdPParametro1,
-					}
-				};
+                var resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    Datos = new
+                    {
+                        prodparametro1.IdSeguridad,
+                        prodparametro1.StrIdPParametro1,
+                    }
+                };
 
-				//Respuesta exitosa
-				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (Exception e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-			}
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
 
-			//select datos).OrderByDescending(x => x.DatFechaDocumento).Skip(Desde).Take(Hasta).ToList();			
-		}
+            //select datos).OrderByDescending(x => x.DatFechaDocumento).Skip(Desde).Take(Hasta).ToList();			
+        }
 
-		[JwtAuthentication]
-		[HttpGet]
-		[Route("api/ProdParametro1/ConsultarPorProductos")]
-		public HttpResponseMessage ConsultarPorProductos(string lista_productos)
-		{
-			try
-			{
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/ProdParametro1/ConsultarPorProductos")]
+        public HttpResponseMessage ConsultarPorProductos(string lista_productos)
+        {
+            try
+            {
                 //Metodo para actualizar el permiso según la aplicación
                 ActualizarPermisoAplicacion();
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Consultar, User);
 
-				Ctrl_ProdParametro1 ctrl_prm1 = new Ctrl_ProdParametro1(auth);
-				List<TblProdParametro1> datos = ctrl_prm1.ConsultarPorProductos(lista_productos);
+                Ctrl_ProdParametro1 ctrl_prm1 = new Ctrl_ProdParametro1(auth);
+                List<TblProdParametro1> datos = ctrl_prm1.ConsultarPorProductos(lista_productos);
 
-				var resultado = datos.Select(d => new
-				{
-					d.IdSeguridad,
-					Codigo = d.StrIdPParametro1,
-					Descripcion = d.StrDescripcion
-				}).OrderBy(x => x.Descripcion);
+                var resultado = datos.Select(d => new
+                {
+                    d.IdSeguridad,
+                    Codigo = d.StrIdPParametro1,
+                    Descripcion = d.StrDescripcion
+                }).OrderBy(x => x.Descripcion);
 
-				//Respuesta exitosa
-				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (Exception e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-			}
-		}
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
 
         [JwtAuthentication]
         [HttpGet]
@@ -330,5 +332,35 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
         }
         #endregion
 
+        #region Servicio web
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/Productos/ObtenerParametro1")]
+        public HttpResponseMessage ObtenerParametro1(string codigo)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(codigo))
+                    throw new Exception("El Código es obligatorio.");
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_ProdParametro1 ctrl_ProdParametro1 = new Ctrl_ProdParametro1(auth);
+                List<TblProdParametro1> datos = ctrl_ProdParametro1.ObtenerTodo(codigo);
+
+                Parametro1Producto parametro1_producto = new Parametro1Producto();
+                List<HGIData.HGIServiciosWeb.Parametro1Producto> resultado = (from item in datos select parametro1_producto.Convertir(item)).ToList();
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+        #endregion
     }
 }

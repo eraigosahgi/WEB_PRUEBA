@@ -91,6 +91,7 @@
     <Reference Include="System.ComponentModel.DataAnnotations" />
     <Reference Include="System.Configuration" />
     <Reference Include="System.Core" />
+    <Reference Include="System.Drawing" />
     <Reference Include="System.IO.Compression" />
     <Reference Include="System.IO.Compression.FileSystem" />
     <Reference Include="System.Web" />
@@ -106,6 +107,7 @@
       <Link>Properties\GlobalAssemblyInfo.cs</Link>
     </Compile>
     <Compile Include="Ecommerce\Ctrl_DireccionesComprador.cs" />
+    <Compile Include="Ecommerce\Ctrl_Ecommerce.cs" />
     <Compile Include="Ecommerce\Ctrl_EcommerceComprador.cs" />
     <Compile Include="Ecommerce\Ctrl_EcommerceDoc.cs" />
     <Compile Include="Ecommerce\Ctrl_EcommerceEntrega.cs" />
@@ -137,6 +139,7 @@
     <Compile Include="Productos\Ctrl_ProdParametro2.cs" />
     <Compile Include="Productos\Ctrl_ProdParametro5.cs" />
     <Compile Include="Productos\Ctrl_ProdParametro6.cs" />
+    <Compile Include="Productos\Ctrl_ProductoImagen.cs" />
     <Compile Include="Productos\Ctrl_Productos.cs" />
     <Compile Include="Productos\Ctrl_ProductosCategoria.cs" />
     <Compile Include="Productos\Ctrl_ProductosClase.cs" />

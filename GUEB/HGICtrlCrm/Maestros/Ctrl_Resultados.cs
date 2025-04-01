@@ -13,13 +13,13 @@ using System.Linq;
 namespace HGICtrlCrm
 {
     public class Ctrl_Resultados : BaseObject<TblResultados>
-	{
+    {
 
-		#region Constructores 
+        #region Constructores 
 
-		public Ctrl_Resultados(ModeloAutenticacion autenticacion) : base(autenticacion) { }
+        public Ctrl_Resultados(ModeloAutenticacion autenticacion) : base(autenticacion) { }
 
-		#endregion
+        #endregion
 
         #region Insertar
         /// <summary>
@@ -27,25 +27,25 @@ namespace HGICtrlCrm
         /// </summary>
         /// <param name="objeto">datos del objeto</param>
         /// <returns>objeto_retorno</returns>
-		public TblResultados Insertar(TblResultados objeto)
-		{
-			TblResultados objeto_retorno = null;
+        public TblResultados Insertar(TblResultados objeto)
+        {
+            TblResultados objeto_retorno = null;
 
-			try
-			{
-				if (objeto == null)
-					throw new ApplicationException("No se encontraron datos.");
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
 
-				objeto_retorno = this.Add(objeto);
-			}
-			catch (Exception e)
-			{
-				throw new ApplicationException(e.Message, e.InnerException);	
-			}
+                objeto_retorno = this.Add(objeto);
+            }
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
 
-			return objeto_retorno;
-		}
-		#endregion
+            return objeto_retorno;
+        }
+        #endregion
 
         #region Actualizar
         /// <summary>
@@ -53,85 +53,85 @@ namespace HGICtrlCrm
         /// </summary>
         /// <param name="objeto">datos del objeto</param>
         /// <returns>objeto_retorno</returns>
-		public TblResultados Actualizar(TblResultados objeto)
-		{
-			TblResultados objeto_retorno = null;
+        public TblResultados Actualizar(TblResultados objeto)
+        {
+            TblResultados objeto_retorno = null;
 
-			try
-			{
-				if (objeto == null)
-					throw new ApplicationException("No se encontraron datos.");
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
 
-				objeto_retorno = Consultar(objeto.IdResultado);
-				
-				if (objeto_retorno == null)
-					throw new ApplicationException("Registro No encontrado.");
-				
-				//QUITAR CAMPOS NO DESEADOS
-				objeto_retorno.IdResultado = objeto.IdResultado;
-objeto_retorno.StrDescripcion = objeto.StrDescripcion;
-objeto_retorno.IntTipo = objeto.IntTipo;
-objeto_retorno.IdSeguridad = objeto.IdSeguridad;
-				
-				objeto_retorno = this.Edit(objeto_retorno);
+                objeto_retorno = Consultar(objeto.IdResultado);
 
-			}
-			catch (Exception e)
-			{
-				throw new ApplicationException(e.Message, e.InnerException);
-			}
+                if (objeto_retorno == null)
+                    throw new ApplicationException("Registro No encontrado.");
 
-			return objeto_retorno;
-		}
-		#endregion
+                //QUITAR CAMPOS NO DESEADOS
+                objeto_retorno.IdResultado = objeto.IdResultado;
+                objeto_retorno.StrDescripcion = objeto.StrDescripcion;
+                objeto_retorno.IntTipo = objeto.IntTipo;
+                objeto_retorno.IdSeguridad = objeto.IdSeguridad;
+
+                objeto_retorno = this.Edit(objeto_retorno);
+
+            }
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
+
+            return objeto_retorno;
+        }
+        #endregion
 
         #region Eliminar
         /// <summary>
-		/// Elimina un registro en TblResultados
-		/// </summary>
-		/// <param name="objeto">datos del objeto</param>
-		/// <returns>objeto_retorno</returns>
-		public TblResultados Eliminar(TblResultados objeto)
-		{
-			TblResultados objeto_retorno = null;
+        /// Elimina un registro en TblResultados
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <returns>objeto_retorno</returns>
+        public TblResultados Eliminar(TblResultados objeto)
+        {
+            TblResultados objeto_retorno = null;
 
-			try
-			{
-				if (objeto == null)
-					throw new ApplicationException("No se encontraron datos.");
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
 
-				this.Delete(objeto);
-				objeto_retorno = objeto;
-			}
-			catch (Exception e)
-			{
-				throw new ApplicationException(e.Message, e.InnerException);
-			}
+                this.Delete(objeto);
+                objeto_retorno = objeto;
+            }
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
 
-			return objeto_retorno;
-		}
-		#endregion
+            return objeto_retorno;
+        }
+        #endregion
 
         #region Consultar
         /// <summary>
         /// Obtiene todos los datos
         /// </summary>
         /// <returns>datos</returns>
-		public List<TblResultados> Consultar()
-		{
-			var datos = (from item in context.TblResultados
-						 select item).ToList();
+        public List<TblResultados> Consultar()
+        {
+            var datos = (from item in context.TblResultados
+                         select item).ToList();
 
-			return datos;
-		}
-		
-		
-		/// <summary>
-		/// Consulta Generica por devexpress de filtros y paginacion
-		/// </summary>
-		/// <param name="loadOptions"></param>
-		/// <returns>resultado</returns>
-		public LoadResult Obtener(DataSourceLoadOptions loadOptions)
+            return datos;
+        }
+
+
+        /// <summary>
+        /// Consulta Generica por devexpress de filtros y paginacion
+        /// </summary>
+        /// <param name="loadOptions"></param>
+        /// <returns>resultado</returns>
+        public LoadResult Obtener(DataSourceLoadOptions loadOptions)
         {
             try
             {
@@ -152,6 +152,28 @@ objeto_retorno.IdSeguridad = objeto.IdSeguridad;
                 throw new ApplicationException(e.Message, e.InnerException);
             }
         }
+
+        /// <summary>
+        /// Obtiene datos por cÃ³digo
+        /// </summary>
+        /// <param name="codigo">cÃ³digo</param>
+        /// <returns>datos</returns>
+        public TblResultados Consultar(string codigo)
+        {
+            if (codigo == null)
+                throw new ApplicationException("No se encontrÃ³ el cÃ³digo.");
+
+            var datos = (from item in context.TblResultados
+                             //MODIFICAR LA PRIMARY KEY SEGUN LA TABLA 
+                         where item.IdResultado == codigo
+                         select item).FirstOrDefault();
+
+            return datos;
+        }
+
+        #endregion
+
+        #region Servicios web
 
         /// <summary>
         /// ******* MÉTODO SERVICIOS WEB *******
@@ -180,25 +202,29 @@ objeto_retorno.IdSeguridad = objeto.IdSeguridad;
         }
 
         /// <summary>
-        /// Obtiene datos por cÃ³digo
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene los datos del resultados por código
         /// </summary>
-        /// <param name="codigo">cÃ³digo</param>
-        /// <returns>datos</returns>
-        public TblResultados Consultar(string codigo)
+        /// <param name="codigo_resultado">codigo_resultado</param>
+        /// <returns>Resultados por código</returns>
+        public List<TblResultados> ConsultarLista(string codigo_resultado)
         {
-            if (codigo == null)
-                throw new ApplicationException("No se encontrÃ³ el cÃ³digo.");
+            try
+            {
+                var datos = (from item in context.TblResultados
+                             where (item.IdResultado.Equals(codigo_resultado) || codigo_resultado.Equals("*"))
+                             select item).ToList();
 
-            var datos = (from item in context.TblResultados
-						//MODIFICAR LA PRIMARY KEY SEGUN LA TABLA
-                         where item.IdResultado == codigo
-                         select item).FirstOrDefault();
-
-            return datos;
+                return datos;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
         }
 
-		#endregion		
-	
-	}
+        #endregion
+
+    }
 }
 

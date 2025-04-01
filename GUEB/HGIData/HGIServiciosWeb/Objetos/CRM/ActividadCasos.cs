@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace HGIData.HGIServiciosWeb
 {
-    public class ActividadCasos /*: ActividadCasosBase*/
+    public class ActividadCasos : ActividadCasosBase
     {
        
             public string Actividad { get; set; }
@@ -35,18 +35,18 @@ namespace HGIData.HGIServiciosWeb
 
                 retorno.Actividad = objeto_bd.StrActividad;
                 retorno.Atendio = objeto_bd.StrAtendio;
-                //retorno.Detalle = objeto_bd.StrDetalle;
+                retorno.Detalle = objeto_bd.StrDetalle;
                 retorno.EstadoEvento = (!string.IsNullOrWhiteSpace(objeto_bd.IntEstadoEvento)) ? objeto_bd.IntEstadoEvento : string.Empty;
-                //retorno.Evento = objeto_bd.IntEvento;
-                //retorno.Fecha = objeto_bd.DatFecha;
-                //retorno.FechaFinal = (objeto_bd.DatFechaF.HasValue) ? objeto_bd.DatFechaF.Value : Convert.ToDateTime(null);
-                //retorno.Id = objeto_bd.IntId;
+                retorno.Evento = objeto_bd.IntEvento;
+                retorno.Fecha = objeto_bd.DatFecha;
+                retorno.FechaFinal = (objeto_bd.DatFechaF.HasValue) ? objeto_bd.DatFechaF.Value : Convert.ToDateTime(null);
+                retorno.Id = objeto_bd.IntId;
                 retorno.Nivel = (objeto_bd.IntNivel.HasValue) ? objeto_bd.IntNivel.Value : (short)0;
                 retorno.TipoEvento = objeto_bd.StrTipoEvento;
-                //retorno.Empresa = objeto_bd.IntEmpresa;
+                retorno.Empresa = objeto_bd.IntEmpresa;
                 retorno.Documento = objeto_bd.IntDocumento;
                 retorno.Transaccion = objeto_bd.IntTransaccion;
-                //retorno.IdSeguridad = (objeto_bd.IdSeguridad != null) ? objeto_bd.IdSeguridad : Guid.Empty;
+                retorno.IdSeguridad = (objeto_bd.IdSeguridad != null) ? objeto_bd.IdSeguridad : Guid.Empty;
 
                 return retorno;
 
@@ -70,19 +70,19 @@ namespace HGIData.HGIServiciosWeb
 
                 retorno.StrActividad = objeto_ws.Actividad;
                 retorno.StrAtendio = objeto_ws.Atendio;
-                //retorno.StrDetalle = objeto_ws.Detalle;
+                retorno.StrDetalle = objeto_ws.Detalle;
                 retorno.IntEstadoEvento = objeto_ws.EstadoEvento;
-                //retorno.IntEvento = objeto_ws.Evento;
-                //retorno.DatFecha = objeto_ws.Fecha;
-                //retorno.DatFechaF = objeto_ws.FechaFinal;
-                //retorno.IntId = objeto_ws.Id;
+                retorno.IntEvento = objeto_ws.Evento;
+                retorno.DatFecha = objeto_ws.Fecha;
+                retorno.DatFechaF = objeto_ws.FechaFinal;
+                retorno.IntId = objeto_ws.Id;
                 retorno.IntNivel = objeto_ws.Nivel;
                 retorno.StrTipoEvento = objeto_ws.TipoEvento;
-                //retorno.IntEmpresa = objeto_ws.Empresa;
+                retorno.IntEmpresa = objeto_ws.Empresa;
                 retorno.IntDocumento = objeto_ws.Documento;
                 retorno.IntTransaccion = objeto_ws.Transaccion;
-                //retorno.IdCita = objeto_ws.IdCita;
-                //retorno.IdSeguridad = objeto_ws.IdSeguridad;
+                retorno.IdCita = objeto_ws.IdCita;
+                retorno.IdSeguridad = objeto_ws.IdSeguridad;
 
                 return retorno;
             }

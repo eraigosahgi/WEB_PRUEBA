@@ -4353,8 +4353,41 @@ namespace HGICtrlAdministrativo.Movimientos
 			}
 		}
 
-		#endregion
+        #endregion
 
+        #region Servicios web
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene los documentos
+        /// </summary>
+        /// <param name="codigo_empresa">codigo_empresa</param>
+        /// <param name="codigo_transaccion">codigo_transaccion</param>
+        /// <param name="documento">documento</param>
+        /// <returns>Documentos</returns>
+        public TblDocumentos ObtenerDocumento(int codigo_empresa, string codigo_transaccion, int documento)
+        {
+            try
+            {
+                short empresaShort = (short)codigo_empresa;
+                // TblTransacciones.IntCausacion
+                short tipoTransaccion = 1;
 
-	}
+                var _informe = from doc in context.TblDocumentos
+                               where doc.IntEmpresa == empresaShort
+                               && (doc.IntTransaccion.Equals(codigo_transaccion) || codigo_transaccion.Equals("*"))
+                               && doc.IntDocumento == documento
+                               && doc.TblTransacciones.IntCausacion == tipoTransaccion
+                               orderby doc.IntTransaccion
+                               select doc;
+
+                return _informe.FirstOrDefault();
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+        #endregion
+
+    }
 }

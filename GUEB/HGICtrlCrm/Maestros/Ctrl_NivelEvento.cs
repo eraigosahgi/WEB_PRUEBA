@@ -2,6 +2,7 @@ using DevExtreme.AspNet.Data;
 using DevExtreme.AspNet.Data.ResponseModel;
 using DevExtreme.AspNet.Mvc;
 using HGIData.ControllerSql;
+using HGIData.HGIServiciosWeb;
 using HGIData.Modelo;
 using System;
 using System.Collections.Generic;
@@ -213,6 +214,27 @@ namespace HGICtrlCrm
                          select item).ToList();
 
             return datos;
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene el nivel de evento por el código
+        /// </summary>
+        /// <param name="codigo_nivel"></param>
+        /// <returns>Nivel de Evento</returns>
+        public NivelEvento ObtenerNivel(System.Nullable<short> codigo_nivel)
+        {
+            NivelEvento _nivel = (from nivel in context.TblNivelEvento
+                                  where (nivel.IntIdNivel == codigo_nivel)
+                                  select new NivelEvento
+                                  {
+                                      CodigoNivel = nivel.IntIdNivel,
+                                      Descripcion = nivel.StrDescripcion,
+                                      Estado = nivel.IntEstado,
+                                      Visibilidad = nivel.IntVisibilidad
+                                  }).FirstOrDefault();
+
+            return _nivel;
         }
 
         #endregion

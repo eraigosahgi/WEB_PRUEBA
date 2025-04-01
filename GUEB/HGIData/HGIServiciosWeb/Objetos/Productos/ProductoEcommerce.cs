@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace HGIData.HGIServiciosWeb
 {
-    public class ProductoEcommerce
+    public class ProductoEcommerce : Producto
     {
         public decimal Peso { get; set; }
         public string DescripcionCorta { get; set; }

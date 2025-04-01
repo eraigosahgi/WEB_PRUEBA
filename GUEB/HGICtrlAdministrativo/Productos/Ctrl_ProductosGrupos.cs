@@ -46,7 +46,7 @@ namespace HGICtrlAdministrativo.Productos
                 objeto.StrProducto2 = "0";
                 objeto.IntDescuento = 0;
                 objeto.IntDescuentoMax = 0;
-                objeto.IntPrioridad = 0; 
+                objeto.IntPrioridad = 0;
                 objeto_retorno = this.Add(objeto);
             }
             catch (Exception e)
@@ -154,15 +154,15 @@ namespace HGICtrlAdministrativo.Productos
             return datos;
         }
 
-		public LoadResult Obtener(DataSourceLoadOptions loadOptions, bool todos = false)
-		{
-			try
-			{
-				LoadResult resultado = new LoadResult();
-				context.Configuration.LazyLoadingEnabled = false;
-				try
-				{
-					resultado = DataSourceLoader.Load(context.TblGrupos, loadOptions);
+        public LoadResult Obtener(DataSourceLoadOptions loadOptions, bool todos = false)
+        {
+            try
+            {
+                LoadResult resultado = new LoadResult();
+                context.Configuration.LazyLoadingEnabled = false;
+                try
+                {
+                    resultado = DataSourceLoader.Load(context.TblGrupos, loadOptions);
 
                     if (todos)
                     {
@@ -193,18 +193,43 @@ namespace HGICtrlAdministrativo.Productos
                     }
 
                     return resultado;
-				}
-				catch (Exception ex)
-				{
-					throw new ApplicationException(ex.Message);
-				}
-			}
-			catch (Exception excepcion)
-			{
-				throw new ApplicationException(excepcion.Message, excepcion.InnerException);
-			}
-		}
-		#endregion Consular
+                }
+                catch (Exception ex)
+                {
+                    throw new ApplicationException(ex.Message);
+                }
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+        #endregion Consular
 
-	}
+        #region Servicios web
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene la lista del maestro de grupos / productos
+        /// </summary>
+        /// <param name="codigo">codigo</param>
+        /// <returns>Lista del maestro de grupos / productos</returns>
+        public List<TblGrupos> ObtenerTodo(string codigo)
+        {
+            try
+            {
+                var datos = (from item in context.TblGrupos
+                             where (item.StrIdGrupo.Equals(codigo) || codigo.Equals("*"))
+                             select item).ToList();
+
+                return datos;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        #endregion
+    }
 }

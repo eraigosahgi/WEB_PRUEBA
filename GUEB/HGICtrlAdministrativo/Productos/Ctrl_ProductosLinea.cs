@@ -201,7 +201,33 @@ namespace HGICtrlAdministrativo.Productos
 				throw new ApplicationException(excepcion.Message, excepcion.InnerException);
 			}
 		}
-		#endregion Consular
+        #endregion Consular
 
-	}
+        #region Servicios web
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene la información del Maestro de Lineas
+        /// </summary>
+        /// <param name="codigo">codigo</param>
+        /// <returns>Maestro de Lineas</returns>
+        public List<TblLineas> ObtenerTodo(string codigo)
+        {
+            try
+            {
+                var datos = (from item in context.TblLineas
+                             where (item.StrIdLinea.Equals(codigo) || codigo.Equals("*"))
+                             select item).ToList();
+
+                return datos;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        #endregion
+
+    }
 }

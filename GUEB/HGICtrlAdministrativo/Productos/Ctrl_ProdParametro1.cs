@@ -182,5 +182,31 @@ namespace HGICtrlAdministrativo.Productos
             }
         }
 
+        #region Servicio web
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene los datos del Maestro de Parametro 1 de los Productos.
+        /// </summary>
+        /// <param name="codigo">codigo</param>
+        /// <returns>Maestro de Parametro 1 de los Productos</returns>
+        public List<TblProdParametro1> ObtenerTodo(string codigo)
+        {
+            try
+            {
+                var datos = (from item in context.TblProdParametro1
+                             where (item.StrIdPParametro1.Equals(codigo) || codigo.Equals("*"))
+                             select item).ToList();
+
+                return datos;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        #endregion
+
     }
 }

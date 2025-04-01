@@ -1,6 +1,7 @@
 using DevExtreme.AspNet.Data;
 using DevExtreme.AspNet.Data.ResponseModel;
 using DevExtreme.AspNet.Mvc;
+using HGICtrlGeneral.Terceros;
 using HGICtrlUtilidades;
 using HGICtrlUtilidades.Funciones;
 using HGICtrlUtilidades.Recursos;
@@ -197,7 +198,6 @@ namespace HGICtrlAdministrativo
             return datos;
         }
 
-
         /// <summary>
         /// Obtiene datos por código
         /// </summary>
@@ -303,6 +303,59 @@ namespace HGICtrlAdministrativo
             }
         }
 
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene los Vinculados del Tercero.
+        /// </summary>
+        /// <param name="numero_identificacion">numero_identificacion</param>
+        /// <param name="codigo_auxiliar">codigo_auxiliar</param>
+        /// <param name="codigo_estado">codigo_estado</param>
+        /// <param name="tipo_tercero">tipo_tercero</param>
+        /// <param name="codigo_ciudad">codigo_ciudad</param>
+        /// <param name="codigo_vendedor">codigo_vendedor</param>
+        /// <param name="codigo_vinculado">codigo_vinculado</param>
+        /// <param name="codigo_ciudad_vinculado">codigo_ciudad_vinculado</param>
+        /// <param name="codigo_vendedor_vinculado">codigo_vendedor_vinculado</param>
+        /// <returns>Terceros Vinculados</returns>
+
+        public List<TblVinculados> ObtenerVinculado(string numero_identificacion, string codigo_auxiliar, string codigo_estado, string tipo_tercero, string codigo_ciudad, string codigo_vendedor, string codigo_vinculado, string codigo_ciudad_vinculado, string codigo_vendedor_vinculado)
+        {
+            try
+            {
+                short id_estado = -1;
+                short.TryParse(codigo_estado, out id_estado);
+
+                if (!codigo_vendedor.Equals("*"))
+                {
+                    Ctrl_Vendedores ctrl_Vendedores = new Ctrl_Vendedores(autenticacion);
+
+                    TblVendedores vendedor = ctrl_Vendedores.Consultar(codigo_vendedor);
+
+                    if (vendedor != null)
+                    {
+                        if (vendedor.StrVendDato1.Equals("*"))
+                            codigo_vendedor_vinculado = "*";
+                    }
+                }
+                var _vinculado = (from vinculado in context.TblVinculados
+                                 join tercero in context.TblTerceros on vinculado.StrTercero equals tercero.StrIdTercero
+                                 where (tercero.StrIdTercero.Equals(numero_identificacion) || numero_identificacion.Equals("*"))
+                                 && (tercero.IntIdentificacion.Equals(codigo_auxiliar) || codigo_auxiliar.Equals("*"))
+                                 && (tercero.IntTEstado == id_estado || codigo_estado.Equals("*"))
+                                 && (tercero.IntTipoTercero.Equals(tipo_tercero) || tipo_tercero.Equals("*"))
+                                 && (tercero.StrCiudad.Equals(codigo_ciudad) || codigo_ciudad.Equals("*"))
+                                 && (vinculado.IntIdVinculado.Equals(codigo_vinculado) || codigo_vinculado.Equals("*") || tercero.TblVinculados.Where(_v => _v.StrVendedor.Equals(codigo_vendedor)).Any())
+                                 && (vinculado.StrVendedor.Equals(codigo_vendedor_vinculado) || codigo_vendedor_vinculado.Equals("*"))
+                                 && (vinculado.StrZona.Equals(codigo_ciudad_vinculado) || codigo_ciudad_vinculado.Equals("*"))
+                                 select vinculado).ToList();
+
+                return _vinculado;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
 
     }
 }

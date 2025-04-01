@@ -14,28 +14,28 @@ namespace HGIData.HGIServiciosWeb
         public string Descripcion { get; set; }
 
         /// <summary>
-		/// Convierte un objeto de base de datos a objeto de servicios
-		/// </summary>
-		/// <param name="objeto_bd" type="TblProdParametro1">objeto de base de datos</param>
-		/// <returns type="Parametro1Producto">objeto de servicios</returns>
-		//public Parametro1Producto Convertir(TblProdParametro1 objeto_bd)
-  //      {
-  //          try
-  //          {
-  //              if (objeto_bd == null)
-  //                  throw new ArgumentException(string.Format(RecursoMensajes.ArgumentNullError, "TblProdParametro1", "Parametro1Producto"));
+        /// Convierte un objeto de base de datos a objeto de servicios
+        /// </summary>
+        /// <param name="objeto_bd" type="TblProdParametro1">objeto de base de datos</param>
+        /// <returns type="Parametro1Producto">objeto de servicios</returns>
+        public Parametro1Producto Convertir(TblProdParametro1 objeto_bd)
+        {
+            try
+            {
+                if (objeto_bd == null)
+                    throw new ArgumentException(string.Format(RecursoMensajes.ArgumentNullError, "TblProdParametro1", "Parametro1Producto"));
 
-  //              Parametro1Producto retorno = new Parametro1Producto(
-  //                  objeto_bd.StrIdPParametro1,
-  //                  objeto_bd.StrDescripcion);
+                Parametro1Producto retorno = new Parametro1Producto();
+                retorno.Codigo = objeto_bd.StrIdPParametro1;
+                retorno.Descripcion = objeto_bd.StrDescripcion;
 
-  //              return retorno;
-  //          }
-  //          catch (Exception excepcion)
-  //          {
-  //              throw new ApplicationException(excepcion.Message, excepcion.InnerException);
-  //          }
-  //      }
+                return retorno;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
 
         /// <summary>
         /// Convierte un objeto de servicios a objeto de base de datos

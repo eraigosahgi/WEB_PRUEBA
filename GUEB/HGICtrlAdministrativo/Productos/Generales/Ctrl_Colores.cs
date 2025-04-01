@@ -12,6 +12,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Drawing;
+using HGIData.HGIServiciosWeb;
 
 
 //MODIFICAR EL NAMESPACE DEPENDIENTO DEL PROYECTO
@@ -177,6 +178,10 @@ namespace HGICtrlAdministrativo
             return datos;
         }
 
+        #endregion
+
+        #region Servicios web
+
         /// <summary>
         /// ******* MÉTODO SERVICIOS WEB *******
         /// Obtiene la lista de colores o uno especifico por código
@@ -195,7 +200,30 @@ namespace HGICtrlAdministrativo
             return datos;
         }
 
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene lo Colores del Producto
+        /// </summary>
+        /// <param name="codigo">codigo</param>
+        /// <returns>Colores del Producto</returns>
+        public List<HGIData.HGIServiciosWeb.Color> ConsultarColor(string codigo)
+        {
+            try
+            {       
+                var lista = from color in context.TblColores
+                            where (color.StrIdColor.Equals(codigo) || codigo.Equals("*"))
+                            select color;
+
+                var colores = lista.ToList().Select(colors => HGIData.HGIServiciosWeb.Color.Convertir(colors)).ToList();
+            
+                return colores;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
         #endregion
     }
 }
-
