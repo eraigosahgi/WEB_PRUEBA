@@ -490,7 +490,7 @@ namespace HGIDataMigraciones
 
 				IF not exists
 				(SELECT * FROM INFORMATION_SCHEMA.TABLES
-				WHERE TABLE_SCHEMA = 'dbo' AND TABLE_NAME = 'TblReportesFiltros')
+				WHERE TABLE_SCHEMA = 'dbo' AND TABLE_NAME = 'TblReportesFiltrosLista')
 				BEGIN
 					CREATE TABLE TblReportesFiltrosLista(
 						StrIdReporte nvarchar(3) NOT NULL,
