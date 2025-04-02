@@ -727,14 +727,15 @@ namespace HGIWebApi.ApiControllers
 			}
 		}
 
-		/// <summary>
-		/// Método para obtener lista de Pagos con paginación.
-		/// </summary>
-		/// <returns></returns>
-		[JwtAuthentication]
+        //Se cambia nombre por autorización de Jeferson, por lo de las listas y lo del nombre consultar new
+        /// <summary>
+        /// Método para obtener lista de Pagos con paginación.
+        /// </summary>
+        /// <returns></returns>
+        [JwtAuthentication]
 		[HttpGet]
 		[Route("api/Transacciones/ConsultarPagosNew")]
-		public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false)
+		public HttpResponseMessage ConsultarPagosNew(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false)
 		{
 			try
 			{
@@ -761,7 +762,7 @@ namespace HGIWebApi.ApiControllers
 		[JwtAuthentication]
 		[HttpGet]
 		[Route("api/Transacciones/ConsultarPagosNew")]
-		public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, bool valida_permiso = false)
+		public HttpResponseMessage ConsultarPagosNew(DataSourceLoadOptions loadOptions, bool valida_permiso = false)
 		{
 			try
 			{
@@ -781,8 +782,96 @@ namespace HGIWebApi.ApiControllers
 			}
 		}
 
+        /// <summary>
+        /// Consulta lista de transacciones.
+        /// </summary>
+        /// <param name="loadOptions"></param>
+        /// <param name="skip"></param>
+        /// <param name="take"></param>
+        /// <param name="valida_permiso"></param>
+        /// <param name="tipo_pos">Para consultar solo transacciones disponibles para POS (Punto de venta)</param>
+        /// <returns>Objeto con lista de transacciones.</returns>
+        /// 
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Transacciones/ConsultarNew")]
+        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false)
+        {
+            try
+            {
+                // Actualizar permisos según aplicación
+                ActualizarPermisoAplicacion();
 
-		[JwtAuthentication]
+                // Obtiener datos de autencicación
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+                // Instanciar objeto de Ctrl_Transacciones
+                HGICtrlGeneral.Configuracion.Ctrl_Transacciones _transaccion = new HGICtrlGeneral.Configuracion.Ctrl_Transacciones(auth);
+
+                // Instanciar variable
+                LoadResult resultado = new LoadResult();
+
+                // Consultar transacciones
+                resultado = _transaccion.Obtener(loadOptions);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Transacciones/ConsultarNew")]
+        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, bool valida_permiso = false)
+        {
+            try
+            {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+                HGICtrlGeneral.Configuracion.Ctrl_Transacciones _transaccion = new HGICtrlGeneral.Configuracion.Ctrl_Transacciones(auth);
+
+                var resultado = _transaccion.Obtener(loadOptions);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Transacciones/ConsultarNew")]
+        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, int tipo, bool valida_pv = false)
+        {
+            try
+            {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+
+                HGICtrlGeneral.Configuracion.Ctrl_Transacciones _transaccion = new HGICtrlGeneral.Configuracion.Ctrl_Transacciones(auth);
+
+                var resultado = _transaccion.Obtener(loadOptions, tipo, valida_pv);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        [JwtAuthentication]
 		[HttpGet]
 		[Route("api/Transacciones/ConsultarCausaciones")]
 		public HttpResponseMessage ConsultarCausaciones()
