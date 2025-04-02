@@ -1080,4 +1080,10 @@
   <data name="PosParametrizacionPuntos" xml:space="preserve">
     <value>2640616</value>
   </data>
+  <data name="CategoriasPuntos" xml:space="preserve">
+    <value>2310128</value>
+  </data>
+  <data name="PosCategoriasPuntos" xml:space="preserve">
+    <value>2640128</value>
+  </data>
 </root>

@@ -268,6 +268,15 @@ namespace HGIWebApi.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 2310128.
+        /// </summary>
+        internal static string CategoriasPuntos {
+            get {
+                return ResourceManager.GetString("CategoriasPuntos", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 2310707.
         /// </summary>
         internal static string Causas {
@@ -1965,6 +1974,15 @@ namespace HGIWebApi.Properties {
         internal static string PosCartera {
             get {
                 return ResourceManager.GetString("PosCartera", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 2640128.
+        /// </summary>
+        internal static string PosCategoriasPuntos {
+            get {
+                return ResourceManager.GetString("PosCategoriasPuntos", resourceCulture);
             }
         }
         

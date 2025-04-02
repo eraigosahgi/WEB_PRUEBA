@@ -691,6 +691,9 @@ app.controller("indexController", function ($http, $scope, $routeParams, $compil
 			case "Parentesco":
 				PageInfo = { templateUrl: "../Pages/General/Terceros/ParentescoConsulta.html", tituloPagina: "Parentesco", rutaPagina: "Parentesco" };
 				break;
+		    case "CategoriasPuntos":
+		        PageInfo = { templateUrl: "../Pages/General/Terceros/CategoriaPuntosConsulta.html", tituloPagina: "Caterogias Puntos", rutaPagina: "Categorias Puntos" };
+		        break;
 				/*INFORMES ADMINISTRATIVO*/
 			case "InformesCartera":
 				PageInfo = { templateUrl: "../Pages/General/Informes/InformesCartera.html", tituloPagina: "Informes de Cartera", rutaPagina: "Informes" };

@@ -26,8 +26,22 @@ namespace HGIWebApi.ApiControllers
     public class CategoriaPuntosApiController : ApiController
     {
 
-        private string CodigoOpcion = CodigosPermisos.Terceros;
+        private string CodigoOpcion = CodigosPermisos.CategoriasPuntos;
 
+        private void ActualizarPermisoAplicacion()
+        {
+            int aplicacion = ValidacionesToken.ObtenerAplicacion(User);
+
+            switch (aplicacion)
+            {
+                case 26:
+                    CodigoOpcion = CodigosPermisos.PosCategoriasPuntos;//Permiso POS
+                    break;
+                default:
+                    CodigoOpcion = CodigosPermisos.CategoriasPuntos; //Permiso administrativo
+                    break;
+            }
+        }
 
         #region Insertar
         [JwtAuthentication]

@@ -7,7 +7,7 @@ var EditarCategoriaPuntos = false;
 var EliminarCategoriaPuntos = false;
 var CodigoCategoriaPuntosGlobal;
 //MODIFICAR CODIGO DE PERMISO SEGUN EL CASO
-var codpermiso_CategoriaPuntos = "1";
+var codpermiso_CategoriaPuntos = "2310128";
 
 CategoriaPuntos_Storage = [];
 AlmacenCategoriaPuntos = new DevExpress.data.ArrayStore({
@@ -220,6 +220,7 @@ app.controller('GestionCategoriaPuntosController', function GestionCategoriaPunt
 
     // Código
     $('#txtCategoriaPuntos_StrIdCategoriaPuntos').dxTextBox({
+        label: "Código",
         tabIndex: codpermiso_CategoriaPuntos + '0',
         accessKey: 'CategoriaPuntos_StrIdCategoriaPuntos',
         onValueChanged: function (data) {
@@ -251,6 +252,7 @@ app.controller('GestionCategoriaPuntosController', function GestionCategoriaPunt
     });
 
     $('#txtCategoriaPuntos_StrDescripcion').dxTextBox({
+        label: "Descripción",
         tabIndex: codpermiso_CategoriaPuntos + '1',
         accessKey: 'CategoriaPuntos_StrDescripcion',
         onValueChanged: function (data) {
