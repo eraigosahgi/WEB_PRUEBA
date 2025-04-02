@@ -1397,6 +1397,12 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
         };
 
         return resultado;
+    }else if (lookup.dataSource){
+        return {
+            dataSource: lookup.dataSource,
+            valueExpr: lookup.valueExpr,
+            displayExpr: lookup.displayExpr
+        };
     }
 }
 

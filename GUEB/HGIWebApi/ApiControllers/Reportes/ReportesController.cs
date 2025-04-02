@@ -1913,6 +1913,27 @@ namespace HGIWebApi.ApiControllers.Reportes
                     return Request.CreateResponse(HttpStatusCode.InternalServerError, "Este reporte aún no tiene origen de datos configurados");
                 }
 
+                //Consultar la configuracion de los filtros
+                string configuracion_filtros = string.Empty;
+                Cl_ClienteRest<string> cliente_rest_filtros = new Cl_ClienteRest<string>(string.Format("{0}/api/ReportesFiltros/ConsultarFiltros?reporte={1}", reporte_url, reporte), 1, "");
+                try
+                {
+                    configuracion_filtros = cliente_rest_filtros.GET();
+                }
+                catch (Exception ex)
+                {
+                    var cod = cliente_rest.CodHttp;
+                    throw new ApplicationException(ex.Message, ex.InnerException);
+                }
+
+                List<TblReportesFiltros> Conf_Filtros = new List<TblReportesFiltros>();
+
+                if (!string.IsNullOrEmpty(configuracion_filtros))
+                {
+                    Conf_Filtros = JsonConvert.DeserializeObject<List<TblReportesFiltros>>(configuracion_filtros);
+                }
+
+
                 MsSqlConnectionParameters connectionParameters = new MsSqlConnectionParameters(auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, MsSqlAuthorizationType.SqlServer);
 
                 DevExpress.DataAccess.Sql.SqlDataSource ds = new DevExpress.DataAccess.Sql.SqlDataSource(connectionParameters);
@@ -1931,18 +1952,38 @@ namespace HGIWebApi.ApiControllers.Reportes
                             Campo campo = new Campo();
                             campo.dataField = item.Name;
                             campo.caption = item.Name;
-                            campo.dataType = ObtenerTipoDato((item.Type).Name); 
-                            if (item.Name.ToUpper().Contains("TERCERO")) {
-                                campo.lookup = new
+                            campo.dataType = ObtenerTipoDato((item.Type).Name);
+
+                            TblReportesFiltros filtro = Conf_Filtros.Where(x => x.StrCampoFiltro.Equals(item.Name)).FirstOrDefault();
+                            if (filtro != null)
+                            {
+                                if (filtro.StrTipoFiltro == 1)
                                 {
-                                    isDynamicLookup = true,
-                                    loadUrl = "/api/Terceros/Obtener?valida_permiso=false",
-                                    key = "StrIdTercero",
-                                    valueExpr = "StrIdTercero",
-                                    displayExpr = "StrNombre",
-                                    selectFields = new[] { "StrIdTercero", "StrNombre" }
-                                };
-                            }                                       
+                                    campo.lookup = new
+                                    {
+                                        isDynamicLookup = true,
+                                        loadUrl = string.Format("/api/{0}/ConsultarNew?valida_permiso=false", filtro.StrFiltroTabla.Replace("Tbl", "")),
+                                        key = filtro.StrFiltroCampoValor,
+                                        valueExpr = filtro.StrFiltroCampoValor,
+                                        displayExpr = filtro.StrFiltroCampoDescripcion,
+                                        selectFields = new[] { filtro.StrFiltroCampoValor, filtro.StrFiltroCampoDescripcion }
+                                    };
+                                }
+                                if (filtro.StrTipoFiltro == 0)
+                                {
+                                    campo.lookup = new
+                                    {
+                                        dataSource = filtro.TblReportesFiltrosLista.Select(L=> new
+                                        {
+                                            L.StrValor,
+                                            L.StrDescripcion
+                                        }),                                        
+                                        valueExpr = "StrValor",
+                                        displayExpr = "StrDescripcion"
+                                    };
+                                }
+                            }
+                          
                             campos.Add(campo);
                         }
 
