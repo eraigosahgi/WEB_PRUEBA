@@ -167,7 +167,7 @@
             name: "TxtPrmPuntos_Puntos",
             accessKey: "TxtPrmPuntos_Puntos",
             showSpinButtons: true,
-            min: 0,
+            min: 1,
             tabIndex: 40616102,
             disabled: true,
             value: Datos_IntPuntos,
