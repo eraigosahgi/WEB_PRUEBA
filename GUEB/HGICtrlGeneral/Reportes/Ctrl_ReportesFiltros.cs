@@ -1,4 +1,7 @@
-﻿using DevExtreme.AspNet.Data;
+﻿using DevExpress.DataAccess.Sql;
+using DevExpress.DataAccess.ConnectionParameters;
+using System.Xml.Linq;
+using DevExtreme.AspNet.Data;
 using DevExtreme.AspNet.Data.ResponseModel;
 using DevExtreme.AspNet.Mvc;
 using HGICtrlUtilidades;
@@ -312,6 +315,43 @@ namespace HGICtrlAdministrativo
                 .AsQueryable(); // Para que DataSourceLoader pueda aplicar filtros
 
             return DataSourceLoader.Load(query, loadOptions);
+        }
+      
+        public List<CampoMetadataDto> ObtenerParametros(string script_sql, ModeloAutenticacion auth)
+        {
+
+
+            MsSqlConnectionParameters connectionParameters = new MsSqlConnectionParameters(auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, MsSqlAuthorizationType.SqlServer);
+
+            DevExpress.DataAccess.Sql.SqlDataSource ds = new DevExpress.DataAccess.Sql.SqlDataSource(connectionParameters);
+
+            List<CampoMetadataDto> lista = new List<CampoMetadataDto>();
+
+
+            ///***************************************************************               
+            if (!string.IsNullOrEmpty(script_sql))
+            {
+                ds.LoadFromXml(XElement.Parse(script_sql));
+                SelectQuery query = ds.Queries[0] as SelectQuery;
+
+                var lista_parametros = query.Parameters;
+
+                foreach (DevExpress.DataAccess.Sql.QueryParameter item in lista_parametros)
+                {
+
+                    if (item.Name != "" && item.Name != "Empresa" && item.Name != "FechaDesde" && item.Name != "FechaHasta")
+                    {
+                        CampoMetadataDto campo = new CampoMetadataDto();
+                        campo.NombreColumna = item.Name;
+                        lista.Add(campo);
+                    }
+                }
+
+                return lista;
+            }
+
+            return lista;
+
         }
 
         #endregion

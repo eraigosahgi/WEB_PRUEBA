@@ -638,7 +638,7 @@ app.controller('GestionReportesController', function GestionReportesController($
 
         $("#tabs_reportes_Parametros").hide();
         $("#tabs_reportes_Parametros").removeClass("active");
-        
+
 
         $("#tabs_reportes_Reportes").hide();
         $("#tabs_reportes_Reportes").removeClass("active");
@@ -1476,10 +1476,35 @@ app.controller('GestionReportesController', function GestionReportesController($
                 })
             },
             columns: [
-                {
-                    dataField: "StrCampoFiltro",
-                    caption: "Nombre",
-                },
+                 {
+                     dataField: "StrCampoFiltro",
+                     caption: "Parametro",                    
+                     lookup: {
+                         dataSource: function (options) {
+                             console.log(options.data);
+                             try {
+                                 return {
+                                     store: DevExpress.data.AspNet.createStore({
+                                         key: 'NombreColumna',
+                                         loadUrl: sessionStorage.getItem("RutaServicios") + 'api/ReportesFiltros/ObtenerParametros?Reporte=' + $('#txtIdReporte').dxTextBox("instance").option().value,
+                                         loadParams: { select: "['NombreColumna']" },
+                                         onBeforeSend: function (method, ajaxOptions) {
+                                             ajaxOptions.headers = {
+                                                 'Authorization': 'Bearer ' + sessionStorage.getItem("Token")
+                                             };
+                                         },
+                                     }),
+                                 };
+                             } catch (e) {
+
+                             }
+                         },
+                         valueExpr: 'NombreColumna',
+                         displayExpr: 'NombreColumna',
+                         searchExpr: ['NombreColumna']
+
+                     },
+                 },
                  {
                      dataField: "StrTipoFiltro",
                      caption: "Tipo Filtro",
@@ -1490,6 +1515,7 @@ app.controller('GestionReportesController', function GestionReportesController($
                          searchExpr: ['ID', 'Descripcion'],
                      }
                  },
+
                    {
                        dataField: "StrFiltroTabla",
                        caption: "Tabla",
@@ -1564,31 +1590,41 @@ app.controller('GestionReportesController', function GestionReportesController($
                 {
                     dataField: "StrFiltroCampoDescripcion",
                     caption: "Campo Descripción",
-                    //lookup: {
-                    //    dataSource: function (options) {
-                    //        try {
-                    //            if (options.data.StrFiltroTabla) {
-                    //                return {
-                    //                    store: DevExpress.data.AspNet.createStore({
-                    //                        key: 'NombreColumna',
-                    //                        loadUrl: sessionStorage.getItem("RutaServicios") + 'api/metadata/campos?tabla=' + options.data.StrFiltroTabla,
-                    //                        loadParams: { select: "['NombreColumna']" },
-                    //                        onBeforeSend: function (method, ajaxOptions) {
-                    //                            ajaxOptions.headers = {
-                    //                                'Authorization': 'Bearer ' + sessionStorage.getItem("Token")
-                    //                            };
-                    //                        }
-                    //                    }),
-                    //                };
-                    //            }
-                    //        } catch (e) {
-                    //            return null;
-                    //        }
-                    //    },
-                    //    valueExpr: 'NombreColumna',
-                    //    displayExpr: 'NombreColumna',
-                    //    searchExpr: ['NombreColumna']
-                    //},
+                    lookup: {
+                        dataSource: function (options) {
+                            try {
+                                if (options.data.StrFiltroTabla) {
+                                    return {
+                                        store: DevExpress.data.AspNet.createStore({
+                                            key: 'NombreColumna',
+                                            loadUrl: sessionStorage.getItem("RutaServicios") + 'api/metadata/campos?tabla=' + options.data.StrFiltroTabla,
+                                            loadParams: { select: "['NombreColumna']" },
+                                            onBeforeSend: function (method, ajaxOptions) {
+                                                ajaxOptions.headers = {
+                                                    'Authorization': 'Bearer ' + sessionStorage.getItem("Token")
+                                                };
+                                            }
+                                        }),
+                                    };
+                                }
+                            } catch (e) {
+                                return DevExpress.data.AspNet.createStore({
+                                    key: 'NombreColumna',
+                                    loadUrl: sessionStorage.getItem("RutaServicios") + 'api/metadata/campos',
+                                    loadParams: { select: "['NombreColumna']" },
+                                    onBeforeSend: function (method, ajaxOptions) {
+                                        ajaxOptions.headers = {
+                                            'Authorization': 'Bearer ' + sessionStorage.getItem("Token")
+                                        };
+                                    },
+                                    paginate: true // opcional, pero útil para lookup
+                                });
+                            }
+                        },
+                        valueExpr: 'NombreColumna',
+                        displayExpr: 'NombreColumna',
+                        searchExpr: ['NombreColumna']
+                    },
                 }
             ],
             masterDetail: {

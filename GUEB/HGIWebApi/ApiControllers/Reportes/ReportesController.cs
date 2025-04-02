@@ -1973,17 +1973,17 @@ namespace HGIWebApi.ApiControllers.Reportes
                                 {
                                     campo.lookup = new
                                     {
-                                        dataSource = filtro.TblReportesFiltrosLista.Select(L=> new
+                                        dataSource = filtro.TblReportesFiltrosLista.Select(L => new
                                         {
                                             L.StrValor,
                                             L.StrDescripcion
-                                        }),                                        
+                                        }),
                                         valueExpr = "StrValor",
                                         displayExpr = "StrDescripcion"
                                     };
                                 }
                             }
-                          
+
                             campos.Add(campo);
                         }
 
@@ -3693,6 +3693,11 @@ namespace HGIWebApi.ApiControllers.Reportes
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
             }
         }
+
+
+        
+
+
         #endregion
 
 

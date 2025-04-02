@@ -382,6 +382,32 @@ namespace HGIWebApi.ApiControllers
 
         [JwtAuthentication]
         [HttpGet]
+        
+        public HttpResponseMessage ObtenerParametros(string Reporte)
+        {
+            try
+            {
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+
+                Ctrl_Reportes _ctrlr = new Ctrl_Reportes(auth);
+
+                var report = _ctrlr.Consultar(Reporte);
+
+                Ctrl_ReportesFiltros _ctrl = new Ctrl_ReportesFiltros(auth);
+              
+                var resultado = _ctrl.ObtenerParametros(report.StrReporte,auth);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpGet]
         public HttpResponseMessage ConsultarXIdSeguridad(Guid IdSeguridad)
         {
             try
