@@ -1609,7 +1609,7 @@ namespace HGIDataMigraciones
 				script += GestionPermisoBD(23, "23101263", "Parametro 5 Tercero", "ATerParametro5", "Ppal", 3, "Maestro Parametro5 de Terceros", "231012", 1, 1, "icon-equalizer", "TerParametro5");
 
 				script += GestionPermisoBD(23, "2310127", "Actividades Eco", "AActividadEco", "Ppal", -1, "Maestro de Actividades Económicas", "231012", 1, 1, "icon-store", "ActividadesEconomicas");
-				//script += GestionPermisoBD(23, "2310128", "Categoria Puntos", "ACategoriasPuntos", "Ppal", 3, "Maestro de Categoria Puntos", "231012", 1, 1);
+				script += GestionPermisoBD(23, "2310128", "Categoria Puntos", "ACategoriasPuntos", "Ppal", 3, "Maestro de Categoria Puntos", "231012", 1, 1, "icon-flickr3", "CategoriasPuntos");
 				script += GestionPermisoBD(23, "2310129", "Parentesco", "AParentesco", "Ppal", 3, "Maestro de Parentesco", "231012", 1, 1, "icon-tree7", "Parentesco");
 
 				// GRUPO DE LOCALIZACION
@@ -1894,7 +1894,7 @@ namespace HGIDataMigraciones
 				//script += GestionPermisoBD(23, "2310637", "Admon turno", "UAdmonTurno", "Ppal", 3, "Administracion de turno", "231063", 1, 0);
 				//script += GestionPermisoBD(23, "2310638", "Mvto Caja", "UMovCaja", "Ppal", 3, "Movimientos de caja", "231063", 1, 0);
 				//script += GestionPermisoBD(23, "2310639", "Rango Intereses", "URangoIntereses", "Ppal", 3, "Control Rango Intereses", "231063", 1, 0);
-				script += GestionPermisoBD(23, "2310640", "Parametrización Puntos", "UPuntos", "Ppal", 3, "Parametrización de Puntos", "231063", 1, 0, "icon-flickr3", "ParametrizacionPuntos");
+				script += GestionPermisoBD(23, "2310640", "Parametrización Puntos", "UPuntos", "Ppal", 3, "Parametrización de Puntos", "231063", 1, 0, "icon-flickr2", "ParametrizacionPuntos");
 				//script += GestionPermisoBD(23, "231064", "Intercambio de Datos", "UGIntercambioDatos", "Ppal", 3, "Intercambio De Datos", "23106", 0, 0);
 				//script += GestionPermisoBD(23, "2310641", "Documentos Edi", "UIEdi", "Ppal", 3, "Documentos Edi", "231064", 1, 0);
 				//script += GestionPermisoBD(23, "2310642", "Documentos Wap", "UIWap", "Ppal", 3, "Documentos Wap", "231064", 1, 0);
@@ -2516,6 +2516,7 @@ namespace HGIDataMigraciones
 				script += GestionPermisoBD(26, "2640123", "Vendedores", "AVendedores", "Ppal", 1, "Maestro de Vendedores", "264012", 1, 1, "icon-user-tie", "Vendedores");
 				script += GestionPermisoBD(26, "2640124", "Parametro 1 Tercero", "ATerParametro1", "Ppal", 3, "Maestro Parametro1 de Terceros", "264012", 1, 1, "icon-equalizer", "TerParametro1");
 				script += GestionPermisoBD(26, "2640127", "Actividades Eco", "AActividadEco", "Ppal", 1, "Maestro de Actividades Económicas", "264012", 1, 1, "icon-store", "ActividadesEconomicas");
+				script += GestionPermisoBD(26, "2640128", "Categoria Puntos", "ACategoriasPuntos", "Ppal", 3, "Maestro de Categoria Puntos", "264012", 1, 1, "icon-flickr2", "CategoriasPuntos");
 
 				//GRUPO DE LOCALIZACION
 				script += GestionPermisoBD(26, "264013", "Localización", "AGrupo3", "Ppal", 1, "", "26401", 0, 1, "icon-primitive-dot");
@@ -2626,7 +2627,7 @@ namespace HGIDataMigraciones
 				script += GestionPermisoBD(26, "264061411", "Quita Espacios", "UQuitaEspacios", "Ppal", 1, "Quita Espacios", "2640614", 1, 0, "icon-primitive-dot");
 				script += GestionPermisoBD(26, "264061412", "Crea Lotes", "UCreaLotes", "Ppal", 1, "Crea Lotes", "2640614", 1, 0, "icon-primitive-dot");
 				//script += GestionPermisoBD(26, "2640615", "Asignar Precios", "UAsingnarPreciosVenta", "Ppal", 2, "Asignar Precios de Venta", "264061", 1, 0);
-				script += GestionPermisoBD(26, "2640616", "Parametrización Puntos", "UPuntos", "Ppal", 3, "Parametrización de Puntos", "264061", 1, 0, "icon-flickr3", "ParametrizacionPuntos");
+				script += GestionPermisoBD(26, "2640616", "Parametrización Puntos", "UPuntos", "Ppal", 3, "Parametrización de Puntos", "264061", 1, 0, "icon-flickr2", "ParametrizacionPuntos");
 
 
 				//script += GestionPermisoBD(26, "2640617", "Ofertas", "UOfertas", "Ppal", 3, "parametrizacion de Ofertas", "264061", 1, 0);
@@ -2707,7 +2708,7 @@ namespace HGIDataMigraciones
 				// script += ConstruirInsert(27, "2710107", "Parametro 4 Tercero", "ATerParametro4", "Ppal", 1, "Maestro Parametro4 de Terceros", "271010", 1, 1)
 				// script += ConstruirInsert(27, "2710108", "Parametro 5 Tercero", "ATerParametro5", "Ppal", 1, "Maestro Parametro5 de Terceros", "271010", 1, 1)
 				script += GestionPermisoBD(27, "2710109", "Actividades Eco", "AActividadEco", "Ppal", 3, "Maestro de Actividades Económicas", "271010", 1, 1, "icon-store", "ActividadesEconomicas");
-				script += GestionPermisoBD(27, "27101010", "Categoria Puntos", "ACategoriasPuntos", "Ppal", 3, "Maestro de Categoria Puntos", "271010", 1, 1);
+				//script += GestionPermisoBD(27, "27101010", "Categoria Puntos", "ACategoriasPuntos", "Ppal", 3, "Maestro de Categoria Puntos", "271010", 1, 1);
 				script += GestionPermisoBD(27, "27101011", "Parentesco", "AParentesco", "Ppal", 3, "Maestro de Parentesco", "271010", 1, 1, "icon-tree7", "Parentesco");
 
 
