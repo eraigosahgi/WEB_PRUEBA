@@ -13,97 +13,79 @@ using HGICtrlGeneral.HGIErp_Funciones;
 
 namespace HGIWebApi.ApiControllers.Administrativo.Productos
 {
-	public class PuntosTerceroApiController : ApiController
-	{
-		private string CodigoOpcion = CodigosPermisos.PosTerceros;
+    public class PuntosTerceroApiController : ApiController
+    {
+        private string CodigoOpcion = CodigosPermisos.PosTerceros;
 
-		private void ActualizarPermisoAplicacion()
-		{
-			int aplicacion = ValidacionesToken.ObtenerAplicacion(User);
+        private void ActualizarPermisoAplicacion()
+        {
+            int aplicacion = ValidacionesToken.ObtenerAplicacion(User);
 
-			switch (aplicacion)
-			{
+            switch (aplicacion)
+            {
 
-				case 26:
-					CodigoOpcion = CodigosPermisos.PosParametrizacionPuntos;//Permiso POS
-					break;
-				default:
-					CodigoOpcion = CodigosPermisos.AdminParametrizacionPuntos; //Permiso administrativo
-					break;
-			}
-		}
+                case 26:
+                    CodigoOpcion = CodigosPermisos.PosParametrizacionPuntos;//Permiso POS
+                    break;
+                default:
+                    CodigoOpcion = CodigosPermisos.AdminParametrizacionPuntos; //Permiso administrativo
+                    break;
+            }
+        }
 
-		[JwtAuthentication]
-		[HttpGet]
-		[Route("api/PuntosTercero/ObtenerDatosPuntos")]
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/PuntosTercero/ObtenerDatosPuntos")]
 
-		public HttpResponseMessage ObtenerDatosPuntos(string tercero, bool valida_permiso = true)
-		{
-			try
-			{
-				//Metodo para actualizar el permiso según la aplicación
-				ActualizarPermisoAplicacion();
+        public HttpResponseMessage ObtenerDatosPuntos(string tercero, bool solo_dispo = false, bool valida_permiso = true)
+        {
+            try
+            {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
 
-				ModeloAutenticacion autenticacion = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+                ModeloAutenticacion autenticacion = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
-				Cl_FuncionesBDErp ctrl_erp = new Cl_FuncionesBDErp(autenticacion);
+                Cl_FuncionesBDErp ctrl_erp = new Cl_FuncionesBDErp(autenticacion);
 
-				//Puntos
 
-				decimal puntosDisponibles = ctrl_erp.ObtenerPuntos(tercero, 1);
+                if (solo_dispo)
+                {
+                    //Puntos
+                    var result = ctrl_erp.ObtenerPuntos(tercero, 1);
 
-				decimal puntosVencidos = ctrl_erp.ObtenerPuntos(tercero, 2, false);
+                    //Respuesta exitosa
+                    return Request.CreateResponse(HttpStatusCode.OK, result);
+                }
+                else
+                {
+                    //Puntos
+                    decimal puntosDisponibles = ctrl_erp.ObtenerPuntos(tercero, 1);
 
-				decimal puntosRedimidos = ctrl_erp.ObtenerPuntos(tercero, 3, false);
+                    decimal puntosVencidos = ctrl_erp.ObtenerPuntos(tercero, 2, false);
 
-				decimal puntosTotales = ctrl_erp.ObtenerPuntos(tercero, 4, false);
+                    decimal puntosRedimidos = ctrl_erp.ObtenerPuntos(tercero, 3, false);
 
-				var result = new
-				{
+                    decimal puntosTotales = ctrl_erp.ObtenerPuntos(tercero, 4, false);
 
-					puntosDisponibles = puntosDisponibles,
-					PuntosVencidos = puntosVencidos,
-					PuntosRedimidos = puntosRedimidos,
-					PuntosTotales = puntosTotales
-				};
+                    var result = new
+                    {
+                        puntosDisponibles = puntosDisponibles,
+                        PuntosVencidos = puntosVencidos,
+                        PuntosRedimidos = puntosRedimidos,
+                        PuntosTotales = puntosTotales
+                    };
 
-				//Respuesta exitosa
-				return Request.CreateResponse(HttpStatusCode.OK, result);
-			}
-			catch (Exception e)
-			{
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-			}
-		}
+                    //Respuesta exitosa
+                    return Request.CreateResponse(HttpStatusCode.OK, result);
+                }
+            }
+            catch (Exception e)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
 
-		[JwtAuthentication]
-		[HttpGet]
-		[Route("api/PuntosTercero/ObtenerPuntosDisponibles")]
-
-		public HttpResponseMessage ObtenerPuntosDisponibles(string tercero, bool valida_permiso = true)
-		{
-			try
-			{
-				//Metodo para actualizar el permiso según la aplicación
-				ActualizarPermisoAplicacion();
-
-				ModeloAutenticacion autenticacion = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
-
-				Cl_FuncionesBDErp ctrl_erp = new Cl_FuncionesBDErp(autenticacion);
-
-				decimal puntosTotales = ctrl_erp.ObtenerPuntos(tercero, 1);
-
-				var result = puntosTotales;
-
-				//Respuesta exitosa
-				return Request.CreateResponse(HttpStatusCode.OK, result);
-			}
-			catch (Exception e)
-			{
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-			}
-		}
-
-	}
+    }
 }
 

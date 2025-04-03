@@ -736,7 +736,8 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				documento.StrClase,
 				documento.IntOtrosCobros,
 				documento.StrParametroDoc,
-				detalles = documento.TblDetalleDocumentos.Select(det => new
+                documento.IntPuntos,
+                detalles = documento.TblDetalleDocumentos.Select(det => new
 				{
 					det.IntTransaccion,
 					det.IntDocumento,
@@ -1377,22 +1378,10 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
 				docPago = _pagos.InsertarPagoPuntos(registro_pago);
 
-				//Generamos respuesta de la petición
-				object resultado = new
-				{
-					IntEmpresa = docPago.IntEmpresa,
-					IntTransaccion = docPago.IntTransaccion,
-					IntDocumento = docPago.IntDocumento,
-					IntForPago = docPago.IntForPago.ToString(),
-					StrBanco = docPago.StrBanco.ToString(),
-					StrDocref = docPago.StrDocref,
-					IntValor = docPago.IntValor,
-					IdRegistro = docPago.IdRegistro,
-					IdSeguridad = docPago.IdSeguridad
-				};
+                var resultado = ConvertirDocumentoPago(registro_pago.IntTransaccion, registro_pago.IntDocumento, auth);
 
-				// Respuesta correcta
-				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+                // Respuesta correcta
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
 			}
 			catch (Exception e)
 			{
@@ -2093,7 +2082,8 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				documento.IntTotalesManual,
 				documento.StrDVendedor,
 				documento.IntOtrosCobros,
-				detalles = documento.TblDetalleDocumentosGastos.Select(det => new
+                documento.IntPuntos,
+                detalles = documento.TblDetalleDocumentosGastos.Select(det => new
 				{
 					det.IntTransaccion,
 					det.IntDocumento,

@@ -96,14 +96,14 @@
         padding: 0;
     }
 
-    #gridDocumentos .dx-datagrid-rowsview table tr td.remover_padding div.dx-texteditor,
-    #gridDocumentos .dx-datagrid-rowsview table tr td.remover_padding div.dx-texteditor-container input {
-        border: none;
-        border-radius: 0;
-        background-color: transparent;
-        border-style: none !important;
-        text-align: right !important;
-    }
+        #gridDocumentos .dx-datagrid-rowsview table tr td.remover_padding div.dx-texteditor,
+        #gridDocumentos .dx-datagrid-rowsview table tr td.remover_padding div.dx-texteditor-container input {
+            border: none;
+            border-radius: 0;
+            background-color: transparent;
+            border-style: none !important;
+            text-align: right !important;
+        }
 
     #gridDocumentos .dx-datagrid-rowsview .dx-row-focused.dx-data-row > td:not(.dx-focused),
     #gridDocumentos .dx-datagrid-rowsview .dx-row-focused.dx-data-row > td:not(.dx-focused) .dx-texteditor-input {
@@ -114,6 +114,7 @@
     #gridMovimiento_Pagos .dx-datagrid .dx-row > td {
         padding: 0px !important;
     }
+
     #gridMovimiento_Pagos .dx-datagrid-headers .dx-datagrid-table .dx-row > td {
         padding: 5px !important;
     }
@@ -375,7 +376,12 @@
             </div>
             <!--/ Grid documentos -->
 
-            <hr />
+            <div style="width: 100%; display: flex; margin-top: 15px">
+                <label id="lbldocumento_existencia" style="display:none; padding-left: 7px;">Existencia:</label>
+                <label id="lbldocumento_disponible" style="display:none; padding-left: 7px; margin-left: 16px">Disponible:</label>
+            </div>
+
+            <hr style="margin-top: 0px" />
 
             <!-- Lista de precio -->
             <div class="row">
@@ -388,30 +394,42 @@
             <div class="row">
                 <div class="col-md-12">
                     <div class="row">
-                        <div class="col-md-4">
+                        <div class="col-md-3">
                             <div class="dx-field">
                                 <div>
-                                    <div style="width: 100%; display: flex;">
-                                        <label id="lbldocumento_existencia" style="display:none; margin-bottom: 16px; padding-left: 7px;">Existencia:</label>
-                                        <label id="lbldocumento_disponible" style="display:none; margin-bottom: 16px; padding-left: 7px; margin-left: 16px">Disponible:</label>
-                                    </div>
-
                                     <div id="txtDocumento_Observaciones" class="mb-3"></div>
-                                    <div style="width: 100%; display: flex; justify-content: space-between;">
-                                        <div class="editor_personalizado" id="txtDocumento_PorIntereses" style="width: 48%;"></div>
-                                        <div class="editor_personalizado" id="txtDocumento_IntIntereses" style="width: 48%;"></div>
-                                    </div>
                                 </div>
                             </div>
                         </div>
 
-                        <div class="col-md-4">
+                        <div class="col-md-3">
+                            <div>
+                                <div class="dx-field">
+                                    <div class="editor_personalizado" id="txtDocumento_Puntos"></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="dx-field">
+                                    <div class="editor_personalizado" id="txtDocumento_PorIntereses"></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="dx-field">
+                                    <div class="editor_personalizado" id="txtDocumento_IntIntereses"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-3">
                             <div>
                                 <div class="dropdown-divider mb-2" style="margin-top:-1%"></div>
                                 <div>
                                     <div class="editor_personalizado" id="txtDocumento_Totales_Manuales"></div>
                                 </div>
                             </div>
+
                             <div>
                                 <div class="dx-field">
                                     <div class="editor_personalizado" id="txtDocumento_RteFte"></div>
@@ -447,7 +465,7 @@
                             </div>
                         </div>
 
-                        <div class="col-md-4 ">
+                        <div class="col-md-3">
                             <div>
                                 <div class="dx-field">
                                     <div class="editor_personalizado" id="txtDocumento_Valor"></div>
@@ -550,28 +568,60 @@
         </div>
     </div>
 
+    <!--// Ventana modal Pago documentos -->
     <div id="modal_Documento_Pagos" class="modal fade" style="display: none;">
 
         <div class="modal-dialog">
             <div class="modal-content">
                 <div id="EncabezadoModal" class="modal-header">
-                    <h5 style="margin-bottom: 10px;">PAGO DOCUMENTO</h5>
+                    <h5 style="margin: 0 auto; font-weight: bold; text-align: center;">PAGO DOCUMENTO</h5>
                     <!--<button type="button" id="cerrrarModal" class="close" onclick="cerrarModal('modal_Documento_Pagos');">x</button>-->
-
                 </div>
 
-                <div class="card-body">
+                <div class="col-md-12"><hr></div>
+
+                <div class="card-body" style="padding-top: 0;">
                     <div class="row">
-                        <div class="col-md-1" style="margin-top: 5px; FONT-SIZE: medium;">
-                            <label>TOTAL</label>
+                        <div class="col-md-12">
+                            <div id="gridMovimiento_Pagos" style="max-height:350px"></div>
                         </div>
-                        <div class="col-md-4">
-                            <div id="txtdocumento_banco_pago_Total_doc" style="font-size: medium;"></div>
+
+                        <div class="col-md-12"><hr></div>
+
+                        <div class="col-md-6">
+                            <div style="font-size: 1.5rem;text-align: center; margin-bottom:10px"><strong>Total a pagar</strong></div>
+                            <div id="txtdocumento_banco_pago_Total_doc" style="background-color: #ededed; height: 50px;font-size: 1.5rem; text-align: right"></div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="dx-field" style="margin-bottom: 12px !important;margin-top: 4px !important;">
+                                <div class="dx-field-label" style="font-size: 1.2rem;text-align: right; font-weight: bold;">Recibido</div>
+                                <div class="dx-field-value">
+                                    <div class="editor_personalizado" style="font-weight: bold;" id="TotalBanco"></div>
+                                </div>
+                            </div>
+
+                            <div class="dx-field">
+                                <div class="dx-field-label" style="font-size: 1.2rem;text-align: right; font-weight: bold;">Cambio</div>
+                                <div class="dx-field-value">
+                                    <div class="editor_personalizado" style="font-weight: bold;" id="CambioPos"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-6" style="z-index: 9999; margin-top: 20px; text-align: left">
+                            <div id="Btn_Documento_Pos_Redimir"></div>
+                        </div>
+                        <div class="col-6" style="z-index: 9999; margin-top: 20px; text-align: right">
+                            <div id="Btn_Documento_Pos_Aceptar"></div>
+                            <div id="Btn_Documento_Pos_Cancelar"></div>
                         </div>
                     </div>
                 </div>
 
-                <div>
+                <!--<div>
                     <hr style="margin-top: -10px;" />
                     <div class="card-body" style="margin-top: -50px;">
                         <div class="row">
@@ -580,8 +630,6 @@
                                     <center><p style="font-size: large;">Detalle de Pagos</p></center>
                                     <div id="gridMovimiento_Pagos" style="max-height:350px"></div>
                                     <div class="col-md-12 text-right" style="margin-top: 20px;margin-left: -10px !important">
-                                        <!--<div id="CambioPos" class="col-md-12 text-right" style="margin-top: 20px;margin-left: -10px !important"></div>-->
-                                        <!--<label id="TotalBanco" class="text-semibold text-right" style="font-size: medium;"></label>-->
                                         <div class="card-body" style="margin-top: -30px;">
                                             <div class="row">
                                                 <div class="col-md-2 offset-5" style="margin-top: 5px; FONT-SIZE: medium;">
@@ -601,6 +649,7 @@
                                     </div>
                                     <div class="col-md-12 text-right">
                                         <div style="margin-bottom:-10px; z-index:9999 ">
+                                            <div id="Btn_Documento_Pos_Redimir"></div>
                                             <div id="Btn_Documento_Pos_Aceptar"></div>
                                             <div id="Btn_Documento_Pos_Cancelar"></div>
                                         </div>
@@ -609,12 +658,13 @@
                             </div>
                         </div>
                     </div>
+                </div>-->
 
-                </div>
             </div>
         </div>
     </div>
 
+    <!-- Ventana modal Cargar documento -->
     <div id="modal_Documento_Carga" class="modal fade" style="display: none;">
 
         <div class="modal-dialog">
@@ -697,6 +747,36 @@
             </div>
         </div>
         <!-- // Ventana modal Impresión en Lote -->
+    </div>
+
+    <!-- Ventana modal redimir puntos -->
+    <div id="modal_redimir_puntos" class="modal fade" style="display: none;">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div id="EncabezadoModal" class="modal-header">
+                    <h5 style="margin: 0 auto; font-weight: bold; text-align: center;">REDIMIR PUNTOS</h5>
+                </div>
+                <div>
+                    <hr />
+                    <div class="card-body" style="padding-top: 0;">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <div class="editor_personalizado" id="interno_redimir_disponible"></div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="editor_personalizado" id="interno_redimir_puntos"></div>
+                            </div>
+                            <div class="col-md-12 text-right">
+                                <div style="margin-bottom:-10px; z-index:9999;">
+                                    <div id="Btn_Redimir_Aceptar"></div>
+                                    <div id="Btn_Redimir_Cancelar"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 </div>
 

@@ -150,6 +150,16 @@
             return $q.reject(response.data);
         });
     }
+
+    //Inserta Pago Puntos
+    this.InsertarPagoPuntos = function (datos) {
+        return $http({ url: sessionStorage.getItem("RutaServicios") + 'api/DocumentosPago/InsertarPagoPuntos', data: datos, method: 'Post' }).then(function (response) {
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
     //**********************************************************************************************************************************************************
     //Guardar Detalle del Documento
     this.GuardarDetalle = function (datos) {
@@ -341,4 +351,5 @@
         });
     }
     
+
 });

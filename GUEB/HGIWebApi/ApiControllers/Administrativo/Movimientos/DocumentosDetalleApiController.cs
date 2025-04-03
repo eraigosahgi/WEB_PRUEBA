@@ -613,6 +613,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                 documento.IntTotalesManual,
                 documento.StrDVendedor,
                 documento.StrClase,
+                documento.IntPuntos,
                 detalles = documento.TblDetalleDocumentos.Select(det => new
                 {
                     det.IntTransaccion,

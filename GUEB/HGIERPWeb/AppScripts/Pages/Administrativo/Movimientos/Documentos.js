@@ -62,6 +62,8 @@ var txt_hgi_documento_observaciones = "";
 var txt_hgi_Documento_PorIntereses = 0;
 var txt_hgi_documento_totales_manuales = 0;
 var txt_hgi_Documento_Vendedor = "0";
+var txt_hgi_Documento_Puntos = 0;
+var txt_hgi_Documento_Puntos_Redimir = 0;
 var configuracion_transaccion_documento = {
     configuracion_transaccion_documento: 0,
     fecha_inicial_periodo: txt_hgi_Documento_fecha,
@@ -1357,6 +1359,17 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		        style: "width: 100%; text-align:right;",
 		    },
 		});
+
+        $("#txtDocumento_Puntos").dxNumberBox({
+            value: 0,
+            format: {
+                type: "fixedPoint",
+                precision: ptro_gen_cantidad_decimales
+            },
+            inputAttr: {
+                style: "width: 100%; text-align:right;",
+            },
+        });
         //**********************Totales
         $("#gridDocumentos").dxDataGrid({ disabled: false });
 
@@ -5396,6 +5409,21 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
         },
     });
 
+    $("#txtDocumento_Puntos").dxNumberBox({
+        label: "Puntos",
+        value: 0,
+        format: {
+            type: "fixedPoint",
+            precision: ptro_gen_cantidad_decimales
+        },
+        inputAttr: {
+            style: "width: 100%; text-align:right;",
+        },
+        onValueChanged: function (data) {
+            txt_hgi_Documento_Puntos = data.value;
+        },
+    });
+
     //Botón guardar
     $("#BtnGuardarDocumento").dxButton({
         icon: "save",
@@ -5993,6 +6021,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
         $("#txtDocumento_Observaciones").dxTextArea({ value: data.StrObservaciones });
         $("#txtDocumento_PorIntereses").dxNumberBox({ value: data.intPorIntereses });
         $("#txtDocumento_IntIntereses").dxNumberBox({ value: data.IntIntereses });
+        $("#txtDocumento_Puntos").dxNumberBox({ value: data.IntPuntos });
 
         $("#txtDocumento_Totales_Manuales").dxRadioGroup({ value: datos_totales_manuales[SeleccionarItem(datos_totales_manuales, data.IntTotalesManual)].Codigo });
 
@@ -6343,6 +6372,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
         $("#txtDocumento_Observaciones").dxTextArea({ value: data.StrObservaciones });
         $("#txtDocumento_PorIntereses").dxNumberBox({ value: data.intPorIntereses });
         $("#txtDocumento_IntIntereses").dxNumberBox({ value: data.IntIntereses });
+        $("#txtDocumento_Puntos").dxNumberBox({ value: data.IntPuntos });
 
         $("#txtDocumento_Totales_Manuales").dxRadioGroup({ value: datos_totales_manuales[SeleccionarItem(datos_totales_manuales, data.IntTotalesManual)].Codigo });
 
@@ -6488,6 +6518,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		        style: "width: 100%; text-align:right;",
 		    },
 		});
+
         //**********************Totales
         $("#BtnGuardarDocumento").dxButton({
             disabled: !data.habilitar_documento
@@ -6670,6 +6701,17 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
             if (configuracion_transaccion_documento.formas_pago) {
                 setTimeout(function (e) { Desbloquear_Documento_FormasPagoDIAN(); }, 1000);
             }
+
+            if (configuracion_transaccion_documento.transaccion_maneja_puntos != 0) {
+                if (configuracion_transaccion_documento.transaccion_maneja_puntos == 1 || configuracion_transaccion_documento.transaccion_maneja_puntos == 2) {
+                    $("#txtDocumento_Puntos").dxNumberBox({ visible: true, disabled: true });
+                } else {
+                    $("#txtDocumento_Puntos").dxNumberBox({ visible: true, disabled: false });
+                }
+            } else {
+                $("#txtDocumento_Puntos").dxNumberBox({ visible: false });
+            }
+
         }
 
         // Mostrar botón Descargar pedido
@@ -7400,6 +7442,8 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
         $("#txtDocumento_Observaciones").dxTextArea({ value: "" });
         $("#txtDocumento_PorIntereses").dxNumberBox({ value: 0 });
         $("#txtDocumento_IntIntereses").dxNumberBox({ value: 0 });
+        $("#txtDocumento_Puntos").dxNumberBox({ value: 0 });
+
 
         $("#txtDocumento_Totales_Manuales").dxRadioGroup({ value: datos_totales_manuales[SeleccionarItem(datos_totales_manuales, 0)].Codigo });
         $("#txtDocumento_RteFte").dxNumberBox(
@@ -7544,6 +7588,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		        style: "width: 100%; text-align:right;",
 		    },
 		});
+
         //**********************Totales
         $("#gridDocumentos").dxDataGrid({ disabled: false });
     }
@@ -7592,7 +7637,8 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
             IntTotalesManual: txt_hgi_documento_totales_manuales,
             IntRetFte: (txt_hgi_documento_totales_manuales == 1) ? $("#txtDocumento_RteFte").dxNumberBox("instance").option().value : 0,
             IntRetIva: (txt_hgi_documento_totales_manuales == 1) ? $("#txtDocumento_RetIva").dxNumberBox("instance").option().value : 0,
-            StrClase: txt_hgi_Documento_CboDocumentoClase
+            StrClase: txt_hgi_Documento_CboDocumentoClase,
+            IntPuntos: txt_hgi_Documento_Puntos
         });
 
         if (txt_hgi_Documento_idSeguridad == "" || txt_hgi_Documento_idSeguridad == undefined) {
@@ -7605,9 +7651,11 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                 txt_hgi_Documento_idSeguridad = data.IdSeguridad;
                 txt_hgi_documento_observaciones = data.StrObservaciones;
                 txt_hgi_Documento_PorIntereses = data.intPorIntereses;
+                txt_hgi_Documento_Puntos = data.IntPuntos
                 $("#txtDocumento_Observaciones").dxTextArea({ value: data.StrObservaciones });
                 $("#txtDocumento_PorIntereses").dxNumberBox({ value: data.intPorIntereses });
                 $("#txtDocumento_IntIntereses").dxNumberBox({ value: data.IntIntereses });
+                $("#txtDocumento_Puntos").dxNumberBox({ value: data.IntPuntos });
                 ConsultarDetalleProductos(data);
                 LlenarEncabezado_Documento(data);
                 ValidaTopeUVT(data.IntSubtotal);
@@ -7897,6 +7945,17 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
             $("#txtDocumento_IntIntereses").dxNumberBox({ visible: true, disabled: false });
         }
 
+        //Puntos
+        if (datos.transaccion_maneja_puntos != 0) {
+            if (datos.transaccion_maneja_puntos == 1 || datos.transaccion_maneja_puntos == 2) {
+                $("#txtDocumento_Puntos").dxNumberBox({ visible: true, disabled: true });
+            } else {
+                $("#txtDocumento_Puntos").dxNumberBox({ visible: true, disabled: false });
+            }
+        } else {
+            $("#txtDocumento_Puntos").dxNumberBox({ visible: false });
+        }
+
         $("#txtDocumento_Totales_Manuales").dxRadioGroup(
 		{
 		    disabled: !datos.encabezado_totales_manuales
@@ -8174,6 +8233,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
             ActivarTabGeneral();
         }
+
     }
 
     //Función para validar cual es el siguiente campo
@@ -8828,6 +8888,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                 $('#txtDocumento').val("");
                 txt_hgi_Documento = "";
                 SrvTransacciones.ConsultarConfiguracion(codigo_transaccion).then(function (datos) {
+
                     if (datos.mensaje_control_rangos != "" && datos.mensaje_control_rangos != undefined) {
                         LoadSwalBasic('error', 'Notificación', datos.mensaje_control_rangos, 'btn btn-danger', 'Aceptar');
                     }
@@ -9733,7 +9794,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
         if (configuracion_transaccion_documento.existencia || configuracion_transaccion_documento.det_valida_cantidad) {
             if (Producto != "") {
                 imagen_de_carga = false;
-                SrvProductos.ConsultarExistencia(Producto,txt_hgi_Documento_Transaccion, txt_hgi_Documento_Bodega).then(function (data) {
+                SrvProductos.ConsultarExistencia(Producto, txt_hgi_Documento_Transaccion, txt_hgi_Documento_Bodega).then(function (data) {
 
                     var existencia = (data.inventario == undefined) ? '' : data.inventario;
                     var disponible = (data.saldo == undefined) ? '' : data.saldo;
@@ -9809,7 +9870,6 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
     }
 
-
     var sendRequest = function (options, n) {
         //var d = $.Deferred();
 
@@ -9863,7 +9923,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
                 //transaccion, producto, bodega, tercero, fecha, valor_unitario
                 var fecha_doc = $("#txtDocumento_Fecha").dxDateBox("instance").option().value;
-                SrvDocumentos.ValidaVlrUnitario(txt_hgi_Documento_Transaccion, Producto, txt_hgi_Documento_Bodega, txt_hgi_Documento_Tercero, fecha_doc, Precio).then(function (data) {				
+                SrvDocumentos.ValidaVlrUnitario(txt_hgi_Documento_Transaccion, Producto, txt_hgi_Documento_Bodega, txt_hgi_Documento_Tercero, fecha_doc, Precio).then(function (data) {
                     return false;
                 });
             }
@@ -10000,8 +10060,6 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
         tabIndex: 2002,
         validationGroup: ValidarGestionDocumentoPedido,
         onClick: function (e) {
-
-
             //Proceso de Pedido
             try {
                 var result = e.validationGroup.validate();
@@ -10015,10 +10073,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
             } catch (e) {
 
             }
-
-
         },
-
     });
 
     $("#Btn_Documento_Pedido_Cancelar").dxButton({
@@ -10038,8 +10093,6 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
         tabIndex: 2002,
         validationGroup: ValidarGestionDocumentoPedido,
         onClick: function (e) {
-
-
             //Proceso Cargar documento F8
             try {
 
@@ -10047,16 +10100,11 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                     var documento = $('#Documento_Carga').dxNumberBox("instance").option().value;
                     LoadSwalConfirm('warning', 'Cargar Documento', '¿Desea cargar el documento ' + documento + '?', 'btn btn-success', 'Aceptar', 'btn btn-danger', 'Cancelar', $rootScope.CargarDocumentoF8);
                     cerrarModal('modal_Documento_Carga');
-
-
                 }
             } catch (e) {
 
             }
-
-
         },
-
     });
 
     $("#Btn_Documento_Carga_Cancelar").dxButton({
@@ -10067,7 +10115,6 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
         onClick: function (e) {
             cerrarModal('modal_Documento_Carga');
         },
-
     });
 
     CargarListaLookup("/api/Transacciones/ObtenerLista?tipo=1", "Documento_Transaccion_Carga", "Transacción", "IntIdTransaccion", "StrDescripcion", 2000);
@@ -10132,7 +10179,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		        precision: ptro_gen_valor_decimales
 		    },
 		    inputAttr: {
-		        style: "width: 50%; text-align:right;",
+		        style: "width: 100%; text-align:right; font-weight: bold;",
 		    },
 		});
 
@@ -10146,9 +10193,21 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		        precision: ptro_gen_valor_decimales
 		    },
 		    inputAttr: {
-		        style: "width: 100%; text-align:center;",
+		        style: "width: 100%; text-align:right;",
 		    },
 		});
+
+        //Botón Redimir
+        $("#Btn_Documento_Pos_Redimir").dxButton({
+            icon: "redo",
+            text: "Redimir Puntos",
+            type: "default",
+            visible: (configuracion_transaccion_documento.transaccion_maneja_puntos != 0) ? true : false,
+            onClick: function (e) {
+                cerrarModal('modal_Documento_Pagos');
+                ConsultarDispoRedimir();
+            },
+        });
 
         //Botón Aceptar
         $("#Btn_Documento_Pos_Aceptar").dxButton({
@@ -10742,7 +10801,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 					        precision: ptro_gen_valor_decimales
 					    },
 					    inputAttr: {
-					        style: "width: 100%; text-align:center;",
+					        style: "width: 100%; text-align:right;",
 					    },
 					});
 		        }
@@ -10757,6 +10816,81 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
         //});
     }
 
+    function ConsultarDispoRedimir() {
+        abrirModal("modal_redimir_puntos");
+
+        //Puntos Disponibles a redimir
+        $("#interno_redimir_disponible").dxNumberBox(
+        {
+            label: "Disponibles",
+            readOnly: true,
+            value: 0,
+            format: {
+                type: "fixedPoint",
+                precision: ptro_gen_cantidad_decimales
+            },
+            inputAttr: {
+                style: "width: 100%; text-align:right;",
+            },
+        });
+
+        SrvTerceros.ObtenerDatosPuntos(txt_hgi_Documento_Tercero, true, false).then(function (response) {
+            $("#interno_redimir_disponible").dxNumberBox({ value: response });
+        });
+
+
+        //Puntos a redimir
+        $("#interno_redimir_puntos").dxNumberBox(
+        {
+            label: "Puntos",
+            value: 0,
+            format: {
+                type: "fixedPoint",
+                precision: ptro_gen_cantidad_decimales
+            },
+            inputAttr: {
+                style: "width: 100%; text-align:right;",
+            },
+            onValueChanged: function (e) {
+                txt_hgi_Documento_Puntos_Redimir = e.value;
+            }
+        });
+
+        //Botón Aceptar Redimir
+        $("#Btn_Redimir_Aceptar").dxButton({
+            icon: "check",
+            text: "Aceptar",
+            type: "success",
+            onClick: function (e) {
+                var data = {                    
+                    IntTransaccion: txt_hgi_Documento_Transaccion,
+                    IntDocumento: txt_hgi_Documento,
+                    IntPuntos: txt_hgi_Documento_Puntos_Redimir
+                }
+                SrvDocumentos.InsertarPagoPuntos(data).then(function (data) {
+                    //SrvDocumentos.ObtenerPorDocumentoPagoPos(txt_hgi_Documento_Transaccion, txt_hgi_Documento).then(function (data) {
+                        ConsultarDocumentosPagoPos(data);
+                        cerrarModal('modal_redimir_puntos');
+                        abrirModal("modal_Documento_Pagos");
+                    //});
+                }).catch(function (error) {
+                    cerrarModal('modal_redimir_puntos');
+                    abrirModal("modal_Documento_Pagos");
+                })
+            },
+        });
+
+        //Botón Cancelar Redimir
+        $("#Btn_Redimir_Cancelar").dxButton({
+            icon: "close",
+            text: "Cancelar",
+            type: "danger",
+            onClick: function (e) {
+                cerrarModal('modal_redimir_puntos');
+                abrirModal("modal_Documento_Pagos");
+            },
+        });
+    }
 
     //Carga nuevo Detalle Banco de Pago en Blanco
     function CrearNuevoDocumentoPago(data) {
@@ -10879,7 +11013,6 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
         }
 
     }
-
 });
 
 

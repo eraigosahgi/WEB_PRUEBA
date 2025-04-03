@@ -1641,8 +1641,9 @@ namespace HGIWebApi.ApiControllers
 					mensaje_control_rangos = mensaje_rangos,
 					temporal_usuario = temporal,
 					empresa_maneja_temporales = (datos_empresa.IntTempxUsuario) ? true : false,
-					tipo_envio_dian_pos = transaccion.IntOpcionEnvioDianPos
-				};
+					tipo_envio_dian_pos = transaccion.IntOpcionEnvioDianPos,
+                    transaccion_maneja_puntos = transaccion.IntManejaPuntos
+                };
 
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);

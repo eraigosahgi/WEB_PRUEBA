@@ -4068,7 +4068,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                 }
             });
 
-            SrvTerceros.ObtenerDatosPuntos(parametro_filtro, false).then(function (response) {
+            SrvTerceros.ObtenerDatosPuntos(parametro_filtro, false, false).then(function (response) {
 
                 $("#txtTercero_TotalPuntos").dxNumberBox({
                     label: "Total Puntos",

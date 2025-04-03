@@ -716,7 +716,8 @@ namespace HGICtrlAdministrativo.Movimientos
 				documento.StrClase,
 				documento.IntOtrosCobros,
 				documento.StrParametroDoc,
-				detalles = documento.TblDetalleDocumentos.Select(det => new
+                documento.IntPuntos,
+                detalles = documento.TblDetalleDocumentos.Select(det => new
 				{
 					det.IntTransaccion,
 					det.IntDocumento,
@@ -833,8 +834,9 @@ namespace HGICtrlAdministrativo.Movimientos
 					objeto_bd.StrDVendedor = objeto.StrDVendedor;
 					objeto_bd.StrParametroDoc = (objeto.StrParametroDoc == null) ? "0" : objeto.StrParametroDoc;
 					objeto_bd.StrClase = (objeto.StrClase == "") ? "0" : objeto.StrClase;
+                    objeto_bd.IntPuntos = objeto.IntPuntos;
 
-					RecalcularValores(objeto_bd);
+                    RecalcularValores(objeto_bd);
 
 					//objeto_bd = this.Edit(objeto_bd);
 

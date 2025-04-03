@@ -56,8 +56,8 @@
     }
 
     //Obtener puntos tercero   
-    this.ObtenerDatosPuntos = function (tercero, valida_permiso) {
-        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/PuntosTercero/ObtenerDatosPuntos?tercero=' + tercero + '&valida_permiso=' + valida_permiso).then(function (response) {
+    this.ObtenerDatosPuntos = function (tercero, solo_dispo, valida_permiso) {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/PuntosTercero/ObtenerDatosPuntos?tercero=' + tercero + '&solo_dispo=' + solo_dispo + '&valida_permiso=' + valida_permiso).then(function (response) {
             return response.data;
         }, function (response) {
             ErrorGeneral(response.data);
