@@ -9315,6 +9315,25 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosInvP' no tiene definida 
           <Property Name="IntValorFinal" Type="numeric" Precision="38" Scale="5" />
           <Property Name="IntValorTotalFinal" Type="numeric" Precision="38" Scale="6" />
         </EntityType>
+        <!--Errores durante la generación:
+advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosPuntos' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
+        <EntityType Name="QrySaldosPuntos">
+          <Key>
+            <PropertyRef Name="IntEmpresa" />
+            <PropertyRef Name="IntAno" />
+            <PropertyRef Name="IntPeriodo" />
+            <PropertyRef Name="StrTercero" />
+          </Key>
+          <Property Name="IntEmpresa" Type="smallint" Nullable="false" />
+          <Property Name="IntAno" Type="smallint" Nullable="false" />
+          <Property Name="IntPeriodo" Type="smallint" Nullable="false" />
+          <Property Name="StrTercero" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="IntsaldoInicial" Type="int" />
+          <Property Name="IntPuntosPeriodo" Type="int" />
+          <Property Name="IntPuntosRedimidos" Type="int" />
+          <Property Name="IntPuntosvencidos" Type="int" />
+          <Property Name="saldoFinal" Type="int" />
+        </EntityType>
         <Association Name="FK_TblActividadEco_TblTarifasCree">
           <End Role="TblTarifasCree" Type="Self.TblTarifasCree" Multiplicity="0..1" />
           <End Role="TblActividadEco" Type="Self.TblActividadEco" Multiplicity="*" />
@@ -14164,6 +14183,19 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosInvP' no tiene definida 
     [QrySaldosInvP].[IntValorTotalFinal] AS [IntValorTotalFinal]
     FROM [dbo].[QrySaldosInvP] AS [QrySaldosInvP]</DefiningQuery>
           </EntitySet>
+          <EntitySet Name="QrySaldosPuntos" EntityType="Self.QrySaldosPuntos" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [QrySaldosPuntos].[IntEmpresa] AS [IntEmpresa], 
+    [QrySaldosPuntos].[IntAno] AS [IntAno], 
+    [QrySaldosPuntos].[IntPeriodo] AS [IntPeriodo], 
+    [QrySaldosPuntos].[StrTercero] AS [StrTercero], 
+    [QrySaldosPuntos].[IntsaldoInicial] AS [IntsaldoInicial], 
+    [QrySaldosPuntos].[IntPuntosPeriodo] AS [IntPuntosPeriodo], 
+    [QrySaldosPuntos].[IntPuntosRedimidos] AS [IntPuntosRedimidos], 
+    [QrySaldosPuntos].[IntPuntosvencidos] AS [IntPuntosvencidos], 
+    [QrySaldosPuntos].[saldoFinal] AS [saldoFinal]
+    FROM [dbo].[QrySaldosPuntos] AS [QrySaldosPuntos]</DefiningQuery>
+          </EntitySet>
           <AssociationSet Name="FK_TblActividadEco_TblTarifasCree" Association="Self.FK_TblActividadEco_TblTarifasCree">
             <End Role="TblTarifasCree" EntitySet="TblTarifasCree" />
             <End Role="TblActividadEco" EntitySet="TblActividadEco" />
@@ -17175,6 +17207,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosInvP' no tiene definida 
             <End Role="TblReportesFiltros" EntitySet="TblReportesFiltros" />
             <End Role="TblReportesFiltrosLista" EntitySet="TblReportesFiltrosLista" />
           </AssociationSet>
+          <EntitySet Name="QrySaldosPuntos" EntityType="ModelBD.QrySaldosPuntos" />
         </EntityContainer>
         <ComplexType Name="Sp_EntradasProductos_Result">
           <Property Type="String" Name="Tr" Nullable="false" MaxLength="50" />
@@ -31350,6 +31383,23 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosInvP' no tiene definida 
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <EntityType Name="QrySaldosPuntos">
+          <Key>
+            <PropertyRef Name="IntEmpresa" />
+            <PropertyRef Name="IntAno" />
+            <PropertyRef Name="IntPeriodo" />
+            <PropertyRef Name="StrTercero" />
+          </Key>
+          <Property Name="IntEmpresa" Type="Int16" Nullable="false" />
+          <Property Name="IntAno" Type="Int16" Nullable="false" />
+          <Property Name="IntPeriodo" Type="Int16" Nullable="false" />
+          <Property Name="StrTercero" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntsaldoInicial" Type="Int32" />
+          <Property Name="IntPuntosPeriodo" Type="Int32" />
+          <Property Name="IntPuntosRedimidos" Type="Int32" />
+          <Property Name="IntPuntosvencidos" Type="Int32" />
+          <Property Name="saldoFinal" Type="Int32" />
+        </EntityType>
       </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -40509,6 +40559,21 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosInvP' no tiene definida 
                 <ScalarProperty Name="StrValor" ColumnName="StrValor" />
                 <ScalarProperty Name="StrCampoFiltro" ColumnName="StrCampoFiltro" />
                 <ScalarProperty Name="StrIdReporte" ColumnName="StrIdReporte" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="QrySaldosPuntos">
+            <EntityTypeMapping TypeName="ModelBD.QrySaldosPuntos">
+              <MappingFragment StoreEntitySet="QrySaldosPuntos">
+                <ScalarProperty Name="saldoFinal" ColumnName="saldoFinal" />
+                <ScalarProperty Name="IntPuntosvencidos" ColumnName="IntPuntosvencidos" />
+                <ScalarProperty Name="IntPuntosRedimidos" ColumnName="IntPuntosRedimidos" />
+                <ScalarProperty Name="IntPuntosPeriodo" ColumnName="IntPuntosPeriodo" />
+                <ScalarProperty Name="IntsaldoInicial" ColumnName="IntsaldoInicial" />
+                <ScalarProperty Name="StrTercero" ColumnName="StrTercero" />
+                <ScalarProperty Name="IntPeriodo" ColumnName="IntPeriodo" />
+                <ScalarProperty Name="IntAno" ColumnName="IntAno" />
+                <ScalarProperty Name="IntEmpresa" ColumnName="IntEmpresa" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

@@ -771,6 +771,7 @@
         <EntityTypeShape EntityType="ModelBD.TblReportesFiltrosLista" Width="1.5" PointX="15.25" PointY="32" />
         <AssociationConnector Association="ModelBD.FK_TblReportesFiltros_TblReportes" />
         <AssociationConnector Association="ModelBD.FK_TblReportesFiltrosLista_TblReportesFiltros" />
+        <EntityTypeShape EntityType="ModelBD.QrySaldosPuntos" Width="1.5" PointX="7.375" PointY="6.75" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

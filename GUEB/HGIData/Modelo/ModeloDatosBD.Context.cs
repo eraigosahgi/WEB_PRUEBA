@@ -480,6 +480,7 @@ namespace HGIData.Modelo
         public virtual DbSet<QryCarteraVencida> QryCarteraVencida { get; set; }
         public virtual DbSet<TblReportesFiltros> TblReportesFiltros { get; set; }
         public virtual DbSet<TblReportesFiltrosLista> TblReportesFiltrosLista { get; set; }
+        public virtual DbSet<QrySaldosPuntos> QrySaldosPuntos { get; set; }
     
         public virtual ObjectResult<Sp_EntradasProductos_Result> Sp_EntradasProductos(string strProducto, Nullable<int> intEmpresa)
         {

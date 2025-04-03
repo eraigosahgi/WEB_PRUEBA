@@ -354,6 +354,9 @@
     <Compile Include="Modelo\QrySaldosInvP.cs">
       <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
+    <Compile Include="Modelo\QrySaldosPuntos.cs">
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
+    </Compile>
     <Compile Include="Modelo\Sp_Cartera_Result.cs">
       <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
