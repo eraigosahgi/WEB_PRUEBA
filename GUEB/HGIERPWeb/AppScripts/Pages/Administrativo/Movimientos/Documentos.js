@@ -10151,6 +10151,12 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
         }]
     });
 
+    function ConsultarPuntosDoc() {
+        SrvDocumentos.ObtenerPuntosDoc(txt_hgi_Documento_Transaccion, txt_hgi_Documento).then(function (resp) {
+            $("#txtDocumento_Puntos").dxNumberBox({ value: resp })
+        })
+    }
+
     //Pago en Documento Tipo Pos
     function ConsultarDocumentosPagoPos(data) {
 
@@ -10217,10 +10223,14 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
             onClick: function (e) {
 
                 if (valor_cambio < 0) {
+                    if (configuracion_transaccion_documento.transaccion_maneja_puntos != 0) {
+                        ConsultarPuntosDoc()
+                    }
                     ErrorGeneral('El documento no ha sido cancelado en su totalidad');
                 } else {
                     //$("#BtnImprimirDocumento").click();
                     ConsultarDocumento(txt_hgi_Documento);
+
                 }
                 cerrarModal('modal_Documento_Pagos');
             },
@@ -10233,6 +10243,10 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
             text: "Cancelar",
             type: "danger",
             onClick: function (e) {
+
+                if (configuracion_transaccion_documento.transaccion_maneja_puntos != 0) {
+                    ConsultarPuntosDoc()
+                }
 
                 if (valor_cambio < 0) {
                     ErrorGeneral('El documento no ha sido cancelado en su totalidad');

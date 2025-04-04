@@ -151,6 +151,15 @@
         });
     }
 
+    this.ObtenerPuntosDoc = function (transaccion, documento) {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Documentos/ObtenerPuntosDoc?transaccion=' + transaccion + '&documento=' + documento).then(function (response) {
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
+
     //Inserta Pago Puntos
     this.InsertarPagoPuntos = function (datos) {
         return $http({ url: sessionStorage.getItem("RutaServicios") + 'api/DocumentosPago/InsertarPagoPuntos', data: datos, method: 'Post' }).then(function (response) {
@@ -340,9 +349,9 @@
             return $q.reject(response.data);
         });
     }
- 
+
     //Obtener Detalle Documento 
-    this.ObtenerDetalleDocumento = function ( codigo_transaccion, codigo_documento) {
+    this.ObtenerDetalleDocumento = function (codigo_transaccion, codigo_documento) {
         return $http.get(sessionStorage.getItem("RutaServicios") + '/api/DocumentosDetalle/ConsultarDetalleDocumento?codigo_transaccion=' + codigo_transaccion + '&codigo_documento=' + codigo_documento + '&valida_permiso=false').then(function (response) {
             return response.data;
         }, function (response) {
@@ -350,6 +359,6 @@
             return $q.reject(response.data);
         });
     }
-    
+
 
 });

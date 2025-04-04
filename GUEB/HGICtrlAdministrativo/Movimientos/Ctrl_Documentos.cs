@@ -19,7 +19,7 @@ using FworkHgi;
 using System.Data;
 using System.Data.SqlClient;
 using HGICtrlGeneral.HGIErp_Funciones;
-
+using HGICtrlUtilidades.ManejoDatos;
 
 namespace HGICtrlAdministrativo.Movimientos
 {
@@ -1570,11 +1570,27 @@ namespace HGICtrlAdministrativo.Movimientos
 			return datos;
 		}
 
-		#endregion
+        /// <summary>
+        /// Obtiene los puntos del documento
+        /// </summary>
+        /// <param name="tercero">tercero a consultar</param>
+        /// <returns>Objeto con datos de los puntos redimidos</returns>
+        public decimal ConsultarPuntosDoc(string transaccion, int documento)
+        {
+            var datos = (from doc in context.TblDocumentos
+                         where doc.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                         && doc.IntTransaccion == transaccion
+                         && doc.IntDocumento == documento
+                         select doc.IntPuntos).FirstOrDefault();
 
-		#region FE
+            return datos;
+        }
 
-		public TblFacturaE Enviar_FE(List<Guid> list_id_documento, string idtransaccion)
+        #endregion
+
+        #region FE
+
+        public TblFacturaE Enviar_FE(List<Guid> list_id_documento, string idtransaccion)
 		{
 			TblFacturaE objeto_retorno = null;
 
@@ -3152,8 +3168,9 @@ namespace HGICtrlAdministrativo.Movimientos
 			string conexion_sql = HGICtrlUtilidades.ManejoDatos.Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
 
 			Cl_FuncionesBDErp _ctrl_erp = new Cl_FuncionesBDErp(autenticacion);
+            Ctrl_DocumentosPago _ctrl_pago = new Ctrl_DocumentosPago(autenticacion);
 
-			DataTable dtPuntos = new DataTable();
+            DataTable dtPuntos = new DataTable();
 
 			if (detalles.Count > 0)
 			{
@@ -3222,7 +3239,25 @@ namespace HGICtrlAdministrativo.Movimientos
 
 				HGICtrlUtilidades.Funciones.Cl_Funciones.EjecutaInstruccion(StrSql, 1, conexion_sql);
 
-				_ctrl_erp.ActualizaPuntosPeriodo(autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, Pdocumento.StrTercero);
+                // Obtiene los acumulados por forma de pago
+                StrSql = "SELECT * FROM TblDocumentosPago" + Environment.NewLine;
+                StrSql += "WHERE IntEmpresa = '" + autenticacion.App_Parametros.UsuarioCodigoEmpresa + "'" + Environment.NewLine;
+                StrSql += "AND IntTransaccion = '" + Ptransaccion.IntIdTransaccion + "' " + Environment.NewLine;
+                StrSql += "AND IntDocumento = " + Pdocumento.IntDocumento + Environment.NewLine;
+                StrSql += "AND IntForPago IN (SELECT IntFormaPago FROM TblPuntosXFPago WHERE IntTipo = 0)";
+
+                DataTable dt = new DataTable();
+                var CMD = new HGICtrlUtilidades.ManejoDatos.Cl_EjecutarSQL(1, autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, autenticacion.App_Codigo, autenticacion.App_Usuario);
+                dt = CMD.SelectSqlDataSet(StrSql, "TB1").Tables["TB1"];
+
+                Converter converter = new Converter();
+                List<TblDocumentosPago> lista_pago = converter.ConvertDataTableToList<TblDocumentosPago>(dt);
+
+                decimal acumulado_pagos = _ctrl_pago.CalcularPuntosFpagoList(lista_pago, Ptransaccion.IntIdTransaccion, Pdocumento.IntDocumento);
+
+                acumuladoPuntos += acumulado_pagos;
+
+                _ctrl_erp.ActualizaPuntosPeriodo(autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, Pdocumento.StrTercero);
 
 				if (Ptransaccion.IntManejaPuntos == 1) // Suma puntos
 				{

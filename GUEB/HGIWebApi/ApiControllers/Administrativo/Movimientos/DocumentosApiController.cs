@@ -1238,39 +1238,42 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				//Guardamos registro
 				TblDocumentosPago documento = _documento.Insertar(DocumentoPago);
 
-				//Ctrl_Documentos doc = new Ctrl_Documentos(auth);
-				//TblDocumentos objeto_doc = doc.ConsultarPorCodigo(DocumentoPago.IntTransaccion, DocumentoPago.IntDocumento);
+                //Recalcula Puntos al insertar detalle en pago
+                _documento.CalcularPuntosFpago(DocumentoPago);
 
-				//List<TblDocumentosPago> documentos_pago = _documento.ConsultarPagosPos(DocumentoPago.IntTransaccion, DocumentoPago.IntDocumento);
+                //Ctrl_Documentos doc = new Ctrl_Documentos(auth);
+                //TblDocumentos objeto_doc = doc.ConsultarPorCodigo(DocumentoPago.IntTransaccion, DocumentoPago.IntDocumento);
 
-				//decimal Pagado = documentos_pago.Sum(x => x.IntValor);
+                //List<TblDocumentosPago> documentos_pago = _documento.ConsultarPagosPos(DocumentoPago.IntTransaccion, DocumentoPago.IntDocumento);
 
-				//decimal Cambio = (objeto_doc.IntTotal - Pagado) * -1;
+                //decimal Pagado = documentos_pago.Sum(x => x.IntValor);
 
-				//if (Cambio > 0)
-				//{
-				//	objeto_doc.IntPago = Pagado;
-				//	objeto_doc.IntCambio = Cambio;
-				//	doc.Actualizar(objeto_doc);
-				//}
+                //decimal Cambio = (objeto_doc.IntTotal - Pagado) * -1;
 
-				////Generamos respuesta de la petición
-				//var resultado = new
-				//{
-				//	documento.IntTransaccion,
-				//	documento.IntDocumento,
-				//	documento.IdSeguridad,
-				//	documento.StrObservaciones,
-				//	documento.IntForPago,
-				//	documento.IntValor,
-				//	documento.StrDocref,
-				//	documento.StrBanco,
-				//	Cambio,
-				//	Pagado
-				//};
+                //if (Cambio > 0)
+                //{
+                //	objeto_doc.IntPago = Pagado;
+                //	objeto_doc.IntCambio = Cambio;
+                //	doc.Actualizar(objeto_doc);
+                //}
 
-				//Generamos respuesta de la petición
-				var resultado = ConvertirDocumentoPago(DocumentoPago.IntTransaccion, DocumentoPago.IntDocumento, auth);
+                ////Generamos respuesta de la petición
+                //var resultado = new
+                //{
+                //	documento.IntTransaccion,
+                //	documento.IntDocumento,
+                //	documento.IdSeguridad,
+                //	documento.StrObservaciones,
+                //	documento.IntForPago,
+                //	documento.IntValor,
+                //	documento.StrDocref,
+                //	documento.StrBanco,
+                //	Cambio,
+                //	Pagado
+                //};
+
+                //Generamos respuesta de la petición
+                var resultado = ConvertirDocumentoPago(DocumentoPago.IntTransaccion, DocumentoPago.IntDocumento, auth);
 
 				//Respuesta correcta
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
@@ -1334,8 +1337,8 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				// Guardar registro
 				_pagos.Insertar(newRegistro);
 
-				// Respuesta correcta
-				return Request.CreateResponse(HttpStatusCode.OK);
+                // Respuesta correcta
+                return Request.CreateResponse(HttpStatusCode.OK);
 			}
 			catch (Exception e)
 			{
@@ -1542,22 +1545,11 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				//Eliminamos registro
 				_documento.Eliminar(DocumentoPago);
 
-				//Ctrl_Documentos doc = new Ctrl_Documentos(auth);
-				//TblDocumentos objeto_doc = doc.ConsultarPorCodigo(DocumentoPago.IntTransaccion, DocumentoPago.IntDocumento);
+                //Recalcula los puntos al eliminar un detalle del pago
+                _documento.CalcularPuntosFpago(DocumentoPago, true);
 
-				//decimal Pagado = _documento.ConsultarPagosPos(DocumentoPago.IntTransaccion, DocumentoPago.IntDocumento).Sum(x => x.IntValor);
-
-				//decimal Cambio = (objeto_doc.IntTotal - Pagado) * -1;
-
-				//if (Cambio > 0)
-				//{
-				//	objeto_doc.IntPago = Pagado;
-				//	objeto_doc.IntCambio = Cambio;
-				//	doc.Actualizar(objeto_doc);
-				//}
-
-				//Generamos respuesta de la petición
-				var resultado = ConvertirDocumentoPago(DocumentoPago.IntTransaccion, DocumentoPago.IntDocumento, auth);
+                //Generamos respuesta de la petición
+                var resultado = ConvertirDocumentoPago(DocumentoPago.IntTransaccion, DocumentoPago.IntDocumento, auth);
 
 				//Respuesta correcta
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
@@ -2563,7 +2555,32 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
 		}
-		#endregion
 
-	}
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Documentos/ObtenerPuntosDoc")]
+        public HttpResponseMessage ObtenerPuntosDoc(string transaccion, int documento,  bool valida_permiso = true)
+        {
+            try
+            {
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+                Ctrl_Documentos _documento = new Ctrl_Documentos(auth);
+
+                decimal resultado = _documento.ConsultarPuntosDoc(transaccion, documento);
+
+                //Respuesta
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
+        #endregion
+
+    }
 }
