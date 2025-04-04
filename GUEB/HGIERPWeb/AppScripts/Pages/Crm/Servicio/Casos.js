@@ -806,6 +806,7 @@ app.controller('AgregarCasosController', function AgregarCasosController($scope,
                         dataSource: DevExpress.data.AspNet.createStore({
                             key: 'StrIdTipo',
                             loadUrl: `${sessionStorage.getItem("RutaServicios")}api/TiposEvento/ObtenerLista?valida_permiso=false`,
+                            loadParams: { select: "[ 'StrIdTipo','StrDescripcion']" },
                             onBeforeSend(method, ajaxOptions) {
                                 ajaxOptions.headers = {
                                     'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
@@ -824,6 +825,7 @@ app.controller('AgregarCasosController', function AgregarCasosController($scope,
                         dataSource: DevExpress.data.AspNet.createStore({
                             key: 'StrIdReferencia',
                             loadUrl: `${sessionStorage.getItem("RutaServicios")}api/Referencias/ObtenerLista?valida_permiso=false`,
+                            loadParams: { select: "[ 'StrIdReferencia','StrDescripcion']" },
                             onBeforeSend(method, ajaxOptions) {
                                 ajaxOptions.headers = {
                                     'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
@@ -842,6 +844,7 @@ app.controller('AgregarCasosController', function AgregarCasosController($scope,
                         dataSource: DevExpress.data.AspNet.createStore({
                             key: 'IntIdEstado',
                             loadUrl: `${sessionStorage.getItem("RutaServicios")}api/Estados/ObtenerLista?valida_permiso=false`,
+                            loadParams: { select: "[ 'IntIdEstado','StrDescripcion']" },
                             onBeforeSend(method, ajaxOptions) {
                                 ajaxOptions.headers = {
                                     'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
@@ -3469,6 +3472,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
                         dataSource: DevExpress.data.AspNet.createStore({
                             key: 'StrIdTipo',
                             loadUrl: `${sessionStorage.getItem("RutaServicios")}api/TiposEvento/ObtenerLista?valida_permiso=false`,
+                            loadParams: { select: "[ 'StrIdTipo','StrDescripcion']" },
                             onBeforeSend(method, ajaxOptions) {
                                 ajaxOptions.headers = {
                                     'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
@@ -3486,6 +3490,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
                         dataSource: DevExpress.data.AspNet.createStore({
                             key: 'IntIdNivel',
                             loadUrl: `${sessionStorage.getItem("RutaServicios")}api/NivelEvento/ObtenerLista?valida_permiso=false`,
+                            loadParams: { select: "[ 'IntIdNivel','StrDescripcion']" },
                             onBeforeSend(method, ajaxOptions) {
                                 ajaxOptions.headers = {
                                     'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
@@ -3503,6 +3508,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
                         dataSource: DevExpress.data.AspNet.createStore({
                             key: 'IntIdEstado',
                             loadUrl: `${sessionStorage.getItem("RutaServicios")}api/Estados/ObtenerLista?valida_permiso=false`,
+                            loadParams: { select: "[ 'IntIdEstado','StrDescripcion']" },
                             onBeforeSend(method, ajaxOptions) {
                                 ajaxOptions.headers = {
                                     'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
@@ -3520,6 +3526,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
                         dataSource: DevExpress.data.AspNet.createStore({
                             key: 'StrIdActividad',
                             loadUrl: `${sessionStorage.getItem("RutaServicios")}api/Actividades/ConsultarNew?valida_permiso=false`,
+                            loadParams: { select: "[ 'StrIdActividad','StrDescripcion']" },
                             onBeforeSend(method, ajaxOptions) {
                                 ajaxOptions.headers = {
                                     'Authorization': 'Bearer ' + sessionStorage.getItem('Token')

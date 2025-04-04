@@ -3058,7 +3058,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                             dataSource: DevExpress.data.AspNet.createStore({
                                 key: 'StrIdLinea',
                                 loadUrl: sessionStorage.getItem("RutaServicios") + 'api/Lineas/ConsultarNew?valida_permiso=false&todos=true',
-
+                                loadParams: { select: "[ 'StrIdLinea','StrDescripcion']" },
                                 onBeforeSend(method, ajaxOptions) {
 
                                     ajaxOptions.headers = {
@@ -3086,7 +3086,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                             dataSource: DevExpress.data.AspNet.createStore({
                                 key: 'StrIdGrupo',
                                 loadUrl: sessionStorage.getItem("RutaServicios") + 'api/Grupos/Obtener?valida_permiso=false&todos=true',
-
+                                loadParams: { select: "[ 'StrIdGrupo','StrDescripcion']" },
                                 onBeforeSend(method, ajaxOptions) {
 
                                     ajaxOptions.headers = {
@@ -3114,7 +3114,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                             dataSource: DevExpress.data.AspNet.createStore({
                                 key: 'StrIdProducto',
                                 loadUrl: sessionStorage.getItem("RutaServicios") + 'api/Productos/Obtener?valida_permiso=false&todos=true',
-
+                                loadParams: { select: "[ 'StrIdProducto','StrDescripcion']" },
                                 onBeforeSend(method, ajaxOptions) {
 
                                     ajaxOptions.headers = {
@@ -4164,7 +4164,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                                 dataSource: DevExpress.data.AspNet.createStore({
                                     key: 'IntIdTransaccion',
                                     loadUrl: sessionStorage.getItem("RutaServicios") + 'api/Transacciones/ObtenerLista',
-
+                                    loadParams: { select: "[ 'IntIdTransaccion','StrDescripcion']" },
                                     onBeforeSend(method, ajaxOptions) {
 
                                         ajaxOptions.headers = {
@@ -4255,7 +4255,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                                 dataSource: DevExpress.data.AspNet.createStore({
                                     key: 'IntIdTransaccion',
                                     loadUrl: sessionStorage.getItem("RutaServicios") + 'api/Transacciones/ObtenerLista',
-
+                                    loadParams: { select: "[ 'IntIdTransaccion','StrDescripcion']" },
                                     onBeforeSend(method, ajaxOptions) {
 
                                         ajaxOptions.headers = {

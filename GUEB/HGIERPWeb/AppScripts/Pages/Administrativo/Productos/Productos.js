@@ -2192,6 +2192,7 @@ app.controller('GestionProductosController', function GestionProductosController
                             dataSource: DevExpress.data.AspNet.createStore({
                                 key: 'StrIdUnidad',
                                 loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Unidades/ObtenerLista',
+                                loadParams: { select: "[ 'StrIdUnidad','StrDescripcion']" },
                                 onBeforeSend(method, ajaxOptions) {
                                     ajaxOptions.headers = {
                                         'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
@@ -2472,6 +2473,7 @@ app.controller('GestionProductosController', function GestionProductosController
 	                        dataSource: DevExpress.data.AspNet.createStore({
 	                            key: 'StrIdTalla',
 	                            loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Tallas/ConsultarNew?valida_permiso=false',
+	                            loadParams: { select: "[ 'StrIdTalla','StrDescripcion']" },
 	                            onBeforeSend(method, ajaxOptions) {
 	                                ajaxOptions.headers = {
 	                                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
@@ -2491,6 +2493,7 @@ app.controller('GestionProductosController', function GestionProductosController
 	                        dataSource: DevExpress.data.AspNet.createStore({
 	                            key: 'StrIdColor',
 	                            loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Colores/ConsultarNew?valida_permiso=false',
+                                loadParams: { select: "[ 'StrIdColor','StrDescripcion']" },
 	                            onBeforeSend(method, ajaxOptions) {
 	                                ajaxOptions.headers = {
 	                                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
