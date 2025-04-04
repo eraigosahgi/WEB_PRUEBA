@@ -244,11 +244,11 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 		{
 			try
 			{
-                PLote = (PLote != null) ? PLote : "0";
-                PTalla = (PTalla != null) ? PTalla : "0";
-                PColor = (PColor != null) ? PColor : "0";
+				PLote = (PLote != null) ? PLote : "0";
+				PTalla = (PTalla != null) ? PTalla : "0";
+				PColor = (PColor != null) ? PColor : "0";
 
-                int EmpresaActual = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
+				int EmpresaActual = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
 				int AgnoActual = autenticacion.App_Parametros.UsuarioAnyo;
 				int PeriodoActual = autenticacion.App_Parametros.UsuarioPeriodo;
 
@@ -2836,6 +2836,41 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 		}
 
 
+		public string GetSqlTercero(string tercero, string PSql1 = "")
+		{
+			try
+			{
+				string Strsql = "";
+				string StrCondicion;
+
+				StrCondicion = "Where TblTerceros.StrIdTercero <> '0'" + Environment.NewLine;
+				StrCondicion += "And StrIdTercero = '" + tercero + "'";
+
+				Strsql = "SELECT StrIdTercero as Tercero" + Environment.NewLine;
+				Strsql += ",StrNombre as Nombre" + Environment.NewLine;
+				Strsql += ",isnull(StrDireccion,'') as Direccion" + Environment.NewLine;
+				Strsql += ",isnull(StrTelefono,'') as Telefono" + Environment.NewLine;
+				Strsql += ",isnull(StrMail,'') as Mail" + Environment.NewLine;
+				Strsql += ",isnull(StrTarjetapuntos,'') as Tarjetapunto" + Environment.NewLine;
+				Strsql += ",StrCategoriaPuntos as CategoriaPuntos" + Environment.NewLine;
+				Strsql += ",TblCategoriaPuntos.StrDescripcion as CategoriaPuntosDes " + Environment.NewLine;
+				Strsql += ",TblCiudades.StrDescripcion as Ciudad" + Environment.NewLine;
+				Strsql += "FROM TblTerceros" + Environment.NewLine;
+				Strsql += "Inner join TblCiudades on TblTerceros.StrCiudad = tblCiudades.StrIdCiudad" + Environment.NewLine;
+				Strsql += "INNER JOIN TblCategoriaPuntos ON TblTerceros.StrCategoriaPuntos = TblCategoriaPuntos.StrIdCategoriaPuntos" + Environment.NewLine;
+				Strsql += StrCondicion + Environment.NewLine;
+				Strsql += PSql1 + Environment.NewLine;
+
+				return Strsql;
+			}
+			catch (Exception ex)
+			{
+				throw new ApplicationException(ex.Message, ex.InnerException);
+			}
+		}
+
+
+
 		#region Puntos
 		public void ActualizaPuntosPeriodo(int PIntAno, int Pintperiodo, string PStrtercero = "*")
 		{
@@ -3360,9 +3395,9 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 					Strsql += "AND StrTercero ='" + Ptercero + "'" + Environment.NewLine;
 				}
 
-                var resp = Cl_FuncionesBD.RetornaSql(Strsql + condicion, conexion_sql, true);
+				var resp = Cl_FuncionesBD.RetornaSql(Strsql + condicion, conexion_sql, true);
 
-                return Convert.ToInt32(resp);
+				return Convert.ToInt32(resp);
 			}
 			catch (Exception ex)
 			{

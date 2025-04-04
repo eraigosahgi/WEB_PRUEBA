@@ -187,23 +187,38 @@ namespace HGIWebApi.Views
 								}
 								break;
 							}
-                        //Colilla Movimiento de caja - POS
-                        case "2640212":
-                        case "2640213":
+						//Colilla Movimiento de caja - POS
+						case "2640212":
+						case "2640213":
 
-                            {
-                                Ctrl_IMovimientoCaja IPOS = new Ctrl_IMovimientoCaja(auth, tblempresa);
-                                try
-                                {
-                                    Inf = IPOS.GenerarInforme(Inf, auth, condicion_grupo_reporte);
-                                }
-                                catch (Exception ex)
-                                {
-                                    throw new ApplicationException(string.Format("Error dentro del proceso de generación de informes. {0}", ex.Message));
-                                }
-                                break;
-                            }
-                    }
+							{
+								Ctrl_IMovimientoCaja IPOS = new Ctrl_IMovimientoCaja(auth, tblempresa);
+								try
+								{
+									Inf = IPOS.GenerarInforme(Inf, auth, condicion_grupo_reporte);
+								}
+								catch (Exception ex)
+								{
+									throw new ApplicationException(string.Format("Error dentro del proceso de generación de informes. {0}", ex.Message));
+								}
+								break;
+							}
+						//Informe Puntos Tercero
+						case "2310122":
+						case "2640122":
+							{
+								Ctrl_ITerceros ITerceros = new Ctrl_ITerceros();
+								try
+								{
+									Inf = ITerceros.ImprimirPuntosTercero(Inf, auth, condicion_grupo_reporte);
+								}
+								catch (Exception ex)
+								{
+									throw new ApplicationException(string.Format("Error dentro del proceso de generación de informes. {0}", ex.Message));
+								}
+								break;
+							}
+					}
 
 					ASPxWebDocumentViewerWeb.OpenReport(Inf);
 

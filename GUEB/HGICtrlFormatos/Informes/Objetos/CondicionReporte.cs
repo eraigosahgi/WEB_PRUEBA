@@ -41,6 +41,7 @@ namespace HGICtrlFormatos.Informes
 		public int AnchoCombo7 { get; set; }
 		public int AnchoCombo8 { get; set; }
 		public int AnchoCombo9 { get; set; }
+
 		//*************** Propiedadades CboColumnas ***************
 
 		public int Texto1 { get; set; }
@@ -58,6 +59,9 @@ namespace HGICtrlFormatos.Informes
         //*************** Propiedadades POS ***************
          public decimal Subtotal { get; set; }
 
-    }
+		//*************** Propiedadades Puntos Tercero ***************
+		public string IdentificacionTercero { get; set; }
+
+	}
 
 }

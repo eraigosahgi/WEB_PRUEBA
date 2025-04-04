@@ -4051,20 +4051,28 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                 text: "Imprimir",
                 type: "default",
                 onClick: function (e) {
-                    $.ajax({
-                        url: sessionStorage.getItem("RutaServicios") + '/api/ObtenerAutenticacion', type: 'GET',
-                        headers:
-                        {
-                            'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-                        },
-                        success: function (datos) {
-                            OpenNewWindowPost(sessionStorage.getItem("RutaServicios") + "/Views/ReportViewer.aspx", {
-                                auth: JSON.stringify(datos),
-                                IdSeguridad: data.IdSeguridad,
-                                Tercero: data.Tercero,
-                            });
-                        }
-                    });
+
+                	var reporte = {
+                		InformePadre: "2310122",
+                		Informe: "2310122",
+
+                		IdentificacionTercero: Datos_Tercero_Codigo
+                	}
+
+                	$.ajax({
+                		url: sessionStorage.getItem("RutaServicios") + '/api/ObtenerAutenticacion', type: 'GET',
+                		headers:
+						{
+							'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+						},
+                		success: function (datos) {
+                			OpenNewWindowPost(sessionStorage.getItem("RutaServicios") + "/Views/Informes.aspx", {
+                				auth: JSON.stringify(datos),
+                				grupo_reporte: JSON.stringify(reporte)
+                			});
+                		}
+                	});
+
                 }
             });
 

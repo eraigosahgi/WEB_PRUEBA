@@ -1898,6 +1898,39 @@ namespace HGICtrlFormatos.Informes
 		}
 
 
+		public void ImprimeDato(string SQL1, ref XtraReport Reporte, int PDestino, ModeloAutenticacion auth)
+		{
+			Cl_EjecutarSQL Cmd = new Cl_EjecutarSQL(1, auth.BD_Servidor, auth.BD_Nombre, 1, auth.BD_Usuario, auth.BD_Clave, auth.App_Codigo, auth.App_Usuario);
+			try
+			{
+				Cmd.SelectSqlDataSetVariasTablas(SQL1, "Datos");
+				Reporte.DataSource = Cmd.ds.Tables["Datos"];
+				Reporte.DataMember = "Datos";
+
+				if (Cmd.ds.Tables["Datos"].Rows.Count > 0)
+				{
+					try
+					{
+						Reporte.Watermark.Text = Cmd.ds.Tables[0].Rows[0]["MarcaAgua"].ToString(); ;
+					}
+					catch (Exception ex)
+					{
+					}
+
+					Reporte.CreateDocument();
+
+					DesplegarFormato(ref Reporte, PDestino, true, "0", false, "0", auth);
+				}
+				else
+					throw new ApplicationException("El Documento no tiene datos");
+			}
+			catch (Exception ex)
+			{
+				throw new ApplicationException(ex.Message, ex.InnerException);
+			}
+		}
+
+
 		public void DesplegarFormato(ref XtraReport Reporte, int destino, bool Mostrardialogo, string Ndoc, bool ImpLote, string PTransaccion, ModeloAutenticacion auth)
 		{
 			// Public Sub DesplegarFormato(ByRef Reporte As InformeDocumentosHgi, ByVal destino As Integer, ByVal Mostrardialogo As Boolean, ByVal Ndoc As String, ByVal ImpLote As Boolean)
