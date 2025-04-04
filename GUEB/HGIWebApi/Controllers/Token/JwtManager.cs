@@ -143,6 +143,7 @@ namespace WebApi.Jwt
 					//obtenemos los usuarios conectados					
 					var numero_usuarios_conectados = ctrl_usuario.NumUsuariosConectados(usuario_codigo);
 					short periodo_actual_modulo = 0, anyo_actual_modulo = 0, empresa_actual_modulo = 0;
+					Guid id_token = Guid.NewGuid();
 
 					int total_usuarios_conectados = numero_usuarios_conectados.Count();
 
@@ -158,11 +159,13 @@ namespace WebApi.Jwt
 						//creamos un nuevo guid en el campo idToken, para validar en los permisos si ingreso el mismo usuario en otra sesión.
 						if (!cambio_modulo)
 						{
-							datos_usuarios.IdToken = Guid.NewGuid();
-							datos_usuarios.IntEstadoAd = 0;
-							datos_usuarios.IntEstadoCo = 0;
-							datos_usuarios.IntEstadoNo = 0;
-							datos_usuarios.IntEstadoPo = 0;
+							datos_usuarios.IntEstadoAdmWeb = 0;
+							datos_usuarios.IntEstadoCoWeb = 0;
+							datos_usuarios.IntEstadoNoWeb = 0;
+							datos_usuarios.IntEstadoPosWeb = 0;
+							datos_usuarios.IntEstadoCrm = 0;
+							datos_usuarios.IntEstadoWms = 0;
+							datos_usuarios.IntEstadoPh = 0;
 						}
 
 
@@ -182,29 +185,37 @@ namespace WebApi.Jwt
 						switch (Modulo)
 						{
 							case 23:
-							case 27:
-							case 28:
+								//Administración Web
+								datos_usuarios.IdToken = id_token;
 								periodo_actual_modulo = datos_usuarios.IntPeriodoAd;
 								anyo_actual_modulo = datos_usuarios.IntAnoAd;
 								empresa_actual_modulo = datos_usuarios.IntEmpresaAd;
-								datos_usuarios.IntEstadoAd = 1;
+								datos_usuarios.IntEstadoAdmWeb = 1;
 								datos_usuarios.DatUaAd = Cl_Fecha.GetFecha();
 								break;
+
 							case 24:
+								//Contabilidad Web
+								datos_usuarios.IdTokenCo = id_token;
 								periodo_actual_modulo = datos_usuarios.IntPeriodoCo;
 								anyo_actual_modulo = datos_usuarios.IntAnoCo;
 								empresa_actual_modulo = datos_usuarios.IntEmpresaCo;
-								datos_usuarios.IntEstadoCo = 1;
+								datos_usuarios.IntEstadoCoWeb = 1;
 								datos_usuarios.DatUaCo = Cl_Fecha.GetFecha();
 								break;
+
 							case 25:
+								//Contabilidad Nómina
+								datos_usuarios.IdTokenNo = id_token;
 								periodo_actual_modulo = datos_usuarios.IntPeriodoNo;
 								anyo_actual_modulo = datos_usuarios.IntAnoNo;
 								empresa_actual_modulo = datos_usuarios.IntEmpresaNo;
-								datos_usuarios.IntEstadoNo = 1;
+								datos_usuarios.IntEstadoNoWeb = 1;
 								datos_usuarios.DatUaNo = Cl_Fecha.GetFecha();
 								break;
+
 							case 26:
+								//Pos Web
 								if (datos_usuarios.IntPeriodoPo == 0 || datos_usuarios.IntAnoPo == 0 || datos_usuarios.IntEmpresaPo == 0)
 								{
 									DateTime fechaActual = DateTime.Now;
@@ -248,7 +259,7 @@ namespace WebApi.Jwt
 									empresa_actual_modulo = datos_usuarios.IntEmpresaPo;
 									datos_usuarios.IntAnoPo = anyo_actual_modulo;
 									datos_usuarios.IntPeriodoPo = periodo_actual_modulo;
-									datos_usuarios.IntEstadoPo = 1;
+									datos_usuarios.IntEstadoPosWeb = 1;
 									datos_usuarios.DatUaPo = Cl_Fecha.GetFecha();
 								}
 								else
@@ -256,11 +267,32 @@ namespace WebApi.Jwt
 									periodo_actual_modulo = datos_usuarios.IntPeriodoPo;
 									anyo_actual_modulo = datos_usuarios.IntAnoPo;
 									empresa_actual_modulo = datos_usuarios.IntEmpresaPo;
-									datos_usuarios.IntEstadoPo = 1;
+									datos_usuarios.IntEstadoPosWeb = 1;
 									datos_usuarios.DatUaPo = Cl_Fecha.GetFecha();
 								}
 
+								datos_usuarios.IdTokenPos = id_token;
 
+								break;
+
+							case 27:
+								//CRM Web
+								datos_usuarios.IdTokenCrm = id_token;
+								periodo_actual_modulo = datos_usuarios.IntPeriodoCrm;
+								anyo_actual_modulo = datos_usuarios.IntAnoCrm;
+								empresa_actual_modulo = datos_usuarios.IntEmpresaCrm;
+								datos_usuarios.IntEstadoCrm = 1;
+								datos_usuarios.DatUaAd = Cl_Fecha.GetFecha();
+								break;
+
+							case 28:
+								//WMS Web
+								datos_usuarios.IdTokenWms = id_token;
+								periodo_actual_modulo = datos_usuarios.IntPeriodoWms;
+								anyo_actual_modulo = datos_usuarios.IntAnoWms;
+								empresa_actual_modulo = datos_usuarios.IntEmpresaWms;
+								datos_usuarios.IntEstadoWms = 1;
+								datos_usuarios.DatUaAd = Cl_Fecha.GetFecha();
 								break;
 
 							default:
@@ -411,10 +443,10 @@ namespace WebApi.Jwt
 							new Claim("UsuarioCodigoEmpresa",empresa_actual_modulo.ToString()),
 							new Claim("UsuarioAnyo",anyo_actual_modulo.ToString()),
 							new Claim("UsuarioPeriodo",periodo_actual_modulo.ToString()),
-							new Claim("UsuarioEstado",datos_usuarios.IntEstadoAd.ToString()),
-							new Claim("UsuarioEstacion",(datos_usuarios.StrEstacionAd==null)?string.Empty:datos_usuarios.StrEstacionAd.ToString()),
+							new Claim("UsuarioEstado", datos_usuarios.IntEstadoAd.ToString()),
+							new Claim("UsuarioEstacion",(datos_usuarios.StrEstacionAd == null) ? string.Empty:datos_usuarios.StrEstacionAd.ToString()),
 							new Claim("UsuarioFechaUa",(datos_usuarios.DatUaAd==null)? Cl_Fecha.GetFecha().ToString():datos_usuarios.DatUaAd.ToString()),
-							new Claim("UsuarioToken",datos_usuarios.IdToken.ToString()),
+							new Claim("UsuarioToken", id_token.ToString()),
 							new Claim("UsuarioModulo",Modulo.ToString()),
 							new Claim("NumeroAccesosApp",licencia_autenticacion.NumeroAccesos.ToString()),
 							new Claim("NumeroEmpresasApp",licencia_autenticacion.NumeroEmpresas.ToString()),

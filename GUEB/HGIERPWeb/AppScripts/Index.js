@@ -62,6 +62,9 @@ app.controller("indexController", function ($http, $scope, $routeParams, $compil
 	//#001689 -> HGI
 	var URLactual = window.location;
 	let happgi = URLactual.href.includes("happgi");
+	var newPageTitle = "";
+	document.title = newPageTitle;
+
 	if (happgi) {
 		$rootScope.AplicativoW = 1;
 		newPageTitle = 'Happgi';
@@ -1570,6 +1573,7 @@ app.controller("indexController", function ($http, $scope, $routeParams, $compil
 				$('#LblAplicacionActual').text(lista_modulos[0].AplicacionDescripcion);
 				CargarLogoApp(lista_modulos[0].EdicionAplicativo);
 				CargarManualApp(lista_modulos[0].AplicacionCodigo);
+				document.title = lista_modulos[0].AplicacionDescripcion + " / " + newPageTitle;
 			}
 			else {
 				for (var i = 0; i < lista_modulos.length; i++) {
@@ -1578,6 +1582,8 @@ app.controller("indexController", function ($http, $scope, $routeParams, $compil
 						$('#LblAplicacionActual').text(lista_modulos[i].AplicacionDescripcion);
 						CargarLogoApp(lista_modulos[i].EdicionAplicativo);
 						CargarManualApp(lista_modulos[i].AplicacionCodigo);
+						document.title = lista_modulos[i].AplicacionDescripcion + " / " + newPageTitle;
+						break;
 					}
 				}
 			}

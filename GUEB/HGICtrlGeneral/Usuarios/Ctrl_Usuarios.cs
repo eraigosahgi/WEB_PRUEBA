@@ -24,1216 +24,1238 @@ using static HGIDataMigraciones.Migracion;
 
 namespace HGICtrlGeneral.Usuarios
 {
-    public class Ctrl_Usuarios : BaseObject<TblUsuarios>
-    {
-        #region Constructores 
-        public Ctrl_Usuarios(ModeloAutenticacion autenticacion) : base(autenticacion) { }
-
-        #endregion
-
-        #region Consultar
-
-        /// <summary>
-        /// Obtiene la lista de usuarios registrados
-        /// </summary>
-        /// <returns></returns>
-        public List<TblUsuarios> Consultar()
-        {
-            try
-            {
-                var lista_usuarios = (from item in context.TblUsuarios
-                                      select item).ToList();
-
-                return lista_usuarios;
-            }
-            catch (Exception exception)
-            {
-                throw new ApplicationException(exception.Message, exception.InnerException);
-            }
-        }
-
-        /// <summary>
-        /// Obtiene la lista de usuarios registrados
-        /// </summary>
-        /// <returns></returns>
-        public List<TblUsuarios> ConsultarUsuariosArea(string area)
-        {
-            try
-            {
-                var lista_usuarios = (from item in context.TblUsuarios
-                                      where item.StrArea.Equals(area)
-                                      && item.IntEstadoUsuario == 1
-                                      select item).ToList();
-
-                return lista_usuarios;
-            }
-            catch (Exception exception)
-            {
-                throw new ApplicationException(exception.Message, exception.InnerException);
-            }
-        }
-
-        /// <summary>
-        /// Obtiene la lista de Usuarios registrados.
-        /// </summary>
-        /// <returns></returns>
-        public LoadResult Obtener(DataSourceLoadOptions loadOptions)
-        {
-            try
-            {
-                LoadResult resultado = new LoadResult();
-                context.Configuration.LazyLoadingEnabled = false;
-                try
-                {
-                    resultado = DataSourceLoader.Load(context.TblUsuarios, loadOptions);
-
-                    return resultado;
-                }
-                catch (Exception ex)
-                {
-                    throw new ApplicationException(ex.Message);
-                }
-            }
-            catch (Exception excepcion)
-            {
-                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
-            }
-        }
-
-        /// <summary>
-        /// Obtiene los usuarios activos
-        /// </summary>
-        /// <param name="loadOptions"></param>
-        /// <returns></returns>
-        public LoadResult ObtenerActivos(DataSourceLoadOptions loadOptions, string area)
-        {
-            try
-            {
-                LoadResult resultado = new LoadResult();
-                context.Configuration.LazyLoadingEnabled = false;
-                try
-                {
-                    if (string.IsNullOrEmpty(area))
-                    {
-                        resultado = DataSourceLoader.Load(context.TblUsuarios.Where(x => x.IntEstadoUsuario != 0), loadOptions);
-                    }
-                    else
-                    {
-                        var user = this.Consultar(autenticacion.App_Usuario);
-                        if (user.OtrosUsuarios == 1)
-                        {
-                            resultado = DataSourceLoader.Load(context.TblUsuarios.Where(x => x.IntEstadoUsuario != 0 && x.StrArea.Equals(area)), loadOptions);
-                        }
-                        else
-                        {
-                            resultado = DataSourceLoader.Load(context.TblUsuarios.Where(x => x.IntEstadoUsuario != 0 && x.StrArea.Equals(area) && x.StrIdUsuario.Equals(autenticacion.App_Usuario)), loadOptions);
-                        }
-                    }
-
-                    return resultado;
-                }
-                catch (Exception ex)
-                {
-                    throw new ApplicationException(ex.Message);
-                }
-            }
-            catch (Exception excepcion)
-            {
-                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
-            }
-        }
-
-
-        #region Servicios web
-        /// <summary>
-        ///  ******* MÉTODO SERVICIOS WEB *******
-        /// Obtiene Usuario Por Código
-        /// </summary>
-        /// <param name="nombre_usuario">nombre_usuario</param>
-        /// <returns>Usuario Por Codigo</returns>
-        public Usuario ObtenerUsuarioPorCodigo(string nombre_usuario)
-        {
-            try
-            {
-                Usuario _usuario = new Usuario();
-
-                if (!string.IsNullOrWhiteSpace(nombre_usuario))
-                {
-                    _usuario = (from usuario in context.TblUsuarios
-                                    //left join
-                                join usu_perfil in context.TblUsuariosXPerfil on usuario.StrIdUsuario equals usu_perfil.Usuario into usu
-                                from usuario_perfil in usu.DefaultIfEmpty()
-                                    //left join
-                                join per in context.TblPerfiles on usuario_perfil.Perfil equals per.IdPerfil into perfi
-                                from perfil in perfi.DefaultIfEmpty()
-                                where (usuario.StrIdUsuario.Equals(nombre_usuario) || usuario.StrIdUsuario.Equals("*"))
-                                select new Usuario
-                                {
-                                    UsuarioNombre = usuario.StrIdUsuario,
-                                    Nombre = usuario.StrNombre,
-                                    CodigoArea = usuario.StrArea,
-                                    CodigoVendedor = usuario.StrVendedor,
-                                    Correo = usuario.StrMail,
-                                    Clave = usuario.StrClave,
-                                    Estado = usuario.IntEstadoUsuario,
-                                    CodigoPerfil = perfil.IdPerfil,
-                                    TiempoSeguimientoGps = usuario.IntTiempo,
-                                    UsuarioExterno = usuario.IntUsuarioExterno,
-                                    MuestraUsuarios = usuario.OtrosUsuarios,
-                                    TerceroSmart = usuario.StrTerceroSmart,
-                                    IdToken = (usuario.IdToken.HasValue) ? usuario.IdToken.Value : Guid.Empty,
-                                    FechaToken = (usuario.DatFechaToken.HasValue) ? usuario.DatFechaToken.Value : new DateTime(1900, 1, 1),
-                                    ClicsConsulta = usuario.IntClick
-                                }).FirstOrDefault();
-                }
-
-                return _usuario;
-
-            }
-            catch (Exception excepcion)
-            {
-                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
-            }
-        }
-
-        /// <summary>
-        /// ******* MÉTODO SERVICIOS WEB *******
-        /// Obtiene Usuario por el codigo del Vendedor
-        /// </summary>
-        /// <param name="codigo_vendedor">codigo_vendedor</param>
-        /// <returns>Usuario</returns>
-        public TblUsuarios ObtenerUsuarioPorVendedor(string codigo_vendedor)
-        {
-            try
-            {
-                var _usuario = from usuario in context.TblUsuarios
-                               where usuario.StrVendedor.Equals(codigo_vendedor)
-                               select usuario;
-                return _usuario.FirstOrDefault();
-            }
-            catch (Exception excepcion)
-            {
-                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
-            }
-        }
-        #endregion
-
-        /// <summary>
-        /// Obtiene la información del usuario por código
-        /// </summary>
-        /// <param name="StrIdUsuario"></param>
-        /// <returns></returns>
-        public TblUsuarios Consultar(string StrIdUsuario)
-        {
-            try
-            {
-                if (string.IsNullOrEmpty(StrIdUsuario))
-                    throw new ApplicationException("No se encontró el código.");
-
-                var lista_usuarios = (from item in context.TblUsuarios
-                                      where item.StrIdUsuario.Equals(StrIdUsuario)
-                                      select item).FirstOrDefault();
-
-                return lista_usuarios;
-            }
-            catch (Exception exception)
-            {
-                throw new ApplicationException(exception.Message, exception.InnerException);
-            }
-        }
-
-        /// <summary>
-        /// Obtiene la información del usuario por código
-        /// </summary>
-        /// <param name="StrIdUsuario"></param>
-        /// <returns></returns>
-        public TblUsuarios ConsultarUsuarioArea(string StrIdUsuario, string Area)
-        {
-            try
-            {
-                if (string.IsNullOrEmpty(StrIdUsuario))
-                    throw new ApplicationException("No se encontró el código.");
-
-                var lista_usuarios = (from item in context.TblUsuarios
-                                      where item.StrIdUsuario.Equals(StrIdUsuario)
-                                      && item.StrArea.Equals(Area)
-                                      select item).FirstOrDefault();
-
-                return lista_usuarios;
-            }
-            catch (Exception exception)
-            {
-                throw new ApplicationException(exception.Message, exception.InnerException);
-            }
-        }
-
-
-        public TblUsuarios Consultar(Guid IdSeguridad)
-        {
-            try
-            {
-                if (IdSeguridad == null)
-                    throw new ApplicationException("No se encontró el código.");
-
-                var datos_usuario = (from item in context.TblUsuarios
-                                     where item.IdSeguridad == IdSeguridad
-                                     select item).FirstOrDefault();
-
-                return datos_usuario;
-            }
-            catch (Exception exception)
-            {
-                throw new ApplicationException(exception.Message, exception.InnerException);
-            }
-        }
-
-        /// <summary>
-        /// Obtiene los usuarios de un periodo y año especifico, según el modulo autenticado
-        /// </summary>
-        /// <param name="anyo"></param>
-        /// <param name="periodo"></param>
-        /// <returns></returns>
-        public List<TblUsuarios> ConsultarPorCalendario(short anyo, short periodo)
-        {
-            try
-            {
-                //23: Admin - 24: Contable - 25: Nómina
-                List<TblUsuarios> lista_usuarios = (from item in context.TblUsuarios
-                                                    where (this.autenticacion.App_Codigo == 23) ? item.IntAnoAd == anyo && item.IntPeriodoAd == periodo
-                                                    : (this.autenticacion.App_Codigo == 24) ? item.IntAnoCo == anyo && item.IntPeriodoCo == periodo
-                                                    : (this.autenticacion.App_Codigo == 25) ? item.IntAnoNo == anyo && item.IntPeriodoNo == periodo
-                                                    : item.StrIdUsuario != null
-                                                    select item).ToList();
-                return lista_usuarios;
-            }
-            catch (Exception exception)
-            {
-                throw new ApplicationException(exception.Message, exception.InnerException);
-            }
-        }
-
-
-        /// <summary>
-        /// Obtiene la información del usuario por código.
-        /// </summary>
-        /// <param name="StrIdUsuario"></param>
-        /// <returns></returns>
-        public TblUsuarios Consultar(string StrIdUsuario, string StrClave)
-        {
-            try
-            {
-                StrClave = Cl_Seguridad.Encripta(StrClave);
-
-                context.Configuration.LazyLoadingEnabled = false;
-
-                var lista_usuarios = (from item in context.TblUsuarios
-                                      where item.StrIdUsuario.Equals(StrIdUsuario)
-                                      && item.StrClave.Equals(StrClave)
-                                      select item).FirstOrDefault();
-
-                //Proceso para ejecución de script según necesidades adicionales al proceso de actualización
-                try
-                {
-                    string raiz = Cl_Directorio.ObtenerDirectorioRaiz();
-                    string archivo_ayuda = string.Empty;
-                    string sql_script = string.Empty;
-
-                    archivo_ayuda = string.Format(@"{0}\Diccionarios\Script_General2.txt", raiz);
-                    StreamReader reader2 = new StreamReader(archivo_ayuda, Encoding.Default);
-                    sql_script = reader2.ReadToEnd();
-                    try
-                    {
-                        context.Database.ExecuteSqlCommand(sql_script);
-                        reader2.Close();
-                    }
-                    catch (Exception ex)
-                    {
-                        reader2.Close();
-                    }
-
-
-                    if (autenticacion.App_Codigo == CodigosAplicativo.HappgiNomina.GetHashCode())
-                    {
-                        archivo_ayuda = string.Format(@"{0}\Diccionarios\Script_General.txt", raiz);
-                        StreamReader reader = new StreamReader(archivo_ayuda, Encoding.Default);
-                        sql_script = reader.ReadToEnd();
-                        try
-                        {
-                            context.Database.ExecuteSqlCommand(sql_script);
-                            reader.Close();
-                        }
-                        catch (Exception)
-                        {
-                            reader.Close();
-                        }
-                    }
-
-
-                }
-                catch (Exception)
-                {
-
-                }
-
-                return lista_usuarios;
-            }
-            catch (Exception exception)
-            {
-                throw new ApplicationException(exception.Message, exception.InnerException);
-            }
-        }
-
-
-
-        /// <summary>
-        /// Retorna la cantidad de usuarios conectados
-        /// </summary>
-        /// <param name="StrIdUsuario">Usuario</param>
-        /// <returns>Numero de usuarios conectados</returns>
-        public int ConsultarNumConectados(string StrIdUsuario)
-        {
-            try
-            {
-
-
-                var lista_usuarios = (from item in context.TblUsuarios
-                                      where !item.StrIdUsuario.Equals(StrIdUsuario)
-                                      select item.IntEstadoAd + item.IntEstadoCo + item.IntEstadoNo + item.IntEstadoPo).Sum();
-
-                return lista_usuarios;
-            }
-            catch (Exception exception)
-            {
-                throw new ApplicationException(exception.Message, exception.InnerException);
-            }
-        }
-
-
-
-        public List<TblUsuarios> NumUsuariosConectados(string StrIdUsuario)
-        {
-            try
-            {
-                var lista_usuarios = (from item in context.TblUsuarios
-                                      where !item.StrIdUsuario.Equals(StrIdUsuario)
-                                      && (item.IntEstadoAd == 1 || item.IntEstadoCo == 1 || item.IntEstadoNo == 1 || item.IntEstadoPo == 1)
-                                      select item).ToList();
-
-                return lista_usuarios;
-            }
-            catch (Exception exception)
-            {
-                throw new ApplicationException(exception.Message, exception.InnerException);
-            }
-        }
-
-        #region UsuariosConectados
-        public List<TblUsuarios> UsuariosConectadosAd(string StrIdUsuario)
-        {
-            try
-            {
-                var lista_usuarios = (from item in context.TblUsuarios
-                                      where !item.StrIdUsuario.Equals(StrIdUsuario)
-                                      && (item.IntEstadoAd == 1)
-                                      select item).ToList();
-
-                return lista_usuarios;
-            }
-            catch (Exception exception)
-            {
-                throw new ApplicationException(exception.Message, exception.InnerException);
-            }
-        }
-
-        public List<TblUsuarios> UsuariosConectadosCo(string StrIdUsuario)
-        {
-            try
-            {
-                var lista_usuarios = (from item in context.TblUsuarios
-                                      where !item.StrIdUsuario.Equals(StrIdUsuario)
-                                      && (item.IntEstadoCo == 1)
-                                      select item).ToList();
-
-                return lista_usuarios;
-            }
-            catch (Exception exception)
-            {
-                throw new ApplicationException(exception.Message, exception.InnerException);
-            }
-        }
-
-        public List<TblUsuarios> UsuariosConectadosNo(string StrIdUsuario)
-        {
-            try
-            {
-                var lista_usuarios = (from item in context.TblUsuarios
-                                      where !item.StrIdUsuario.Equals(StrIdUsuario)
-                                      && (item.IntEstadoNo == 1)
-                                      select item).ToList();
-
-                return lista_usuarios;
-            }
-            catch (Exception exception)
-            {
-                throw new ApplicationException(exception.Message, exception.InnerException);
-            }
-        }
-
-        public List<TblUsuarios> UsuariosConectadosPo(string StrIdUsuario)
-        {
-            try
-            {
-                var lista_usuarios = (from item in context.TblUsuarios
-                                      where !item.StrIdUsuario.Equals(StrIdUsuario)
-                                      && (item.IntEstadoPo == 1)
-                                      select item).ToList();
-
-                return lista_usuarios;
-            }
-            catch (Exception exception)
-            {
-                throw new ApplicationException(exception.Message, exception.InnerException);
-            }
-        }
-
-        #endregion
-
-        /// <summary>
-        /// Obtiene el modo contable segun la empresa contable en la que este el usuario
-        /// </summary>
-        /// <param name="usuario"></param>
-        /// <returns>entero que indica: 0-PCGA ó 1-NIIF</returns>
-        public int modo_contable(TblUsuarios usuario)
-        {
-
-            if (usuario == null)
-                throw new ApplicationException("El usuario no ha sido encontrado.");
-
-            int respuesta_modo = 0;
-
-            Ctrl_Empresas controlador_empresa = new Ctrl_Empresas(autenticacion);
-            TblEmpresas datos_empresa = controlador_empresa.Consultar(usuario.IntEmpresaCo);
-
-            if (datos_empresa != null)
-            {
-                if (datos_empresa.IntModoGral == 2)
-                {
-                    respuesta_modo = usuario.IntModoCo;
-                }
-                else
-                {
-                    respuesta_modo = datos_empresa.IntModoGral;
-                }
-            }
-
-            return respuesta_modo;
-        }
-
-        #endregion
-
-        #region Solicitudes
-
-        /// <summary>
-        /// Proceso para enviar correos de bienvenida al crear el cliente
-        /// </summary>
-        /// <param name="empresa_identificacion"></param>
-        /// <param name="usuario_codigo"></param>
-        /// <param name="url_plataforma"></param>
-        /// <param name="destinatario_defecto"></param>
-        /// <returns></returns>
-        public TblUsuarios CorreoBienvenida(string empresa_identificacion, string usuario_codigo, string url_plataforma, string destinatario_defecto, string ClaveAdmin)
-        {
-            try
-            {
-
-                TblUsuarios datos_usuario = Consultar(usuario_codigo);
-
-                if (datos_usuario == null)
-                    throw new ApplicationException("El usuario no ha sido encontrado.");
-
-                if (datos_usuario.IntEstadoUsuario == 0)
-                    throw new ApplicationException("El usuario se encuentra inactivo.");
-
-
-                datos_usuario.IdSeguridad = Guid.NewGuid();
-                datos_usuario.DatFechaSeguridad = Cl_Fecha.GetFecha();
-
-                TblUsuarios datos_nuevos = Actualizar(datos_usuario);
-
-                Ctrl_Empresas controlador_empresa = new Ctrl_Empresas(autenticacion);
-                TblEmpresas datos_empresa = controlador_empresa.Consultar(datos_usuario.IntEmpresaAd);
-
-                //Si el usuario no tiene correo, entonces se busca el de la ultima empresa logeada, o la empresa en la que se registro el usuario
-                if (string.IsNullOrEmpty(datos_usuario.StrMail))
-                {
-
-                    if (datos_empresa == null)
-                    {
-                        //Si no consigue ninguna empresa(muy improbable)
-                        throw new ApplicationException("Verifique los datos e intente nuevamente.");
-                    }
-                    else
-                    {
-                        if (string.IsNullOrEmpty(datos_empresa.StrMail))
-                        {
-                            //Si la empresa tampoco tiene Email.(muy improbable)
-                            throw new ApplicationException("No existen correos para poder recuperar esta contraseña.");
-                        }
-                        else
-                        {
-                            //Se asigna el correo de la empresa al correo del usuario pero para continuar con el proceso ya que este correo no queda guardado en el usuario.
-                            datos_usuario.StrMail = datos_empresa.StrMail;
-                        }
-                    }
-
-                }
-
-                string ruta_plantilla_html = string.Format("{0}{1}", Cl_Directorio.ObtenerDirectorioRaiz(), "AppEmails\\plantilla_bienvenida.html");
-
-
-                url_plataforma = string.Format("{0}", url_plataforma);
-                if (!string.IsNullOrWhiteSpace(ruta_plantilla_html))
-                {
-                    FileInfo file = new FileInfo(ruta_plantilla_html);
-                    string contenido_html = file.OpenText().ReadToEnd();
-                    if (file != null)
-                    {
-                        contenido_html = contenido_html.Replace("{UsuarioNombre}", datos_empresa.StrEmpresa);
-                        contenido_html = contenido_html.Replace("{IdentificacionEmpresa}", datos_empresa.StrNit);
-                        contenido_html = contenido_html.Replace("{ClaveAdmin}", ClaveAdmin);
-                        contenido_html = contenido_html.Replace("{UrlBienvenida}", string.Format("{0}/Views/Pages/Login/Autenticacion.html", url_plataforma));
-
-                        string asunto_envio = "Correo de Bienvenida";
-
-                        List<HGICtrlUtilidades.DestinatarioEmail> lista_destinatario = new List<HGICtrlUtilidades.DestinatarioEmail>();
-                        HGICtrlUtilidades.DestinatarioEmail destinatario = new HGICtrlUtilidades.DestinatarioEmail();
-                        destinatario.Email = datos_nuevos.StrMail;
-                        destinatario.Nombre = datos_nuevos.StrNombre;
-                        destinatario.Tipo = TipoDestinatario.Para;
-                        lista_destinatario.Add(destinatario);
-                        Ctrl_Mail ctrl_mail = new Ctrl_Mail(autenticacion);
-
-                        List<Adjunto> Listadjunto = new List<Adjunto>();
-                        Adjunto Padjunto = new Adjunto();
-
-                        try
-                        {
-                            string RutaFisicaPlataforma = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaFisicaPlataforma");
-                            Padjunto.ContenidoB64 = Convert.ToBase64String(Cl_Funciones.ConvertirArchvoByte(string.Format(@"{0}\manuales\Guia_de_Habilitación_Facturador_Electrónico_validación_previa_HGIdocs.pdf", RutaFisicaPlataforma)));
-                            Padjunto.Nombre = "Guia_de_Habilitación_Facturador_Electrónico_validación_previa_HGIdocs.pdf";
-                            Listadjunto.Add(Padjunto);
-
-                            Padjunto = new Adjunto();
-                            Padjunto.ContenidoB64 = Convert.ToBase64String(Cl_Funciones.ConvertirArchvoByte(string.Format(@"{0}\manuales\MANUAL_INGRESO_HAPPGI.pdf", RutaFisicaPlataforma)));
-                            Padjunto.Nombre = "MANUAL_INGRESO_HAPPGI.pdf";
-                            Listadjunto.Add(Padjunto);
-
-                            Padjunto = new Adjunto();
-                            Padjunto.ContenidoB64 = Convert.ToBase64String(Cl_Funciones.ConvertirArchvoByte(string.Format(@"{0}\manuales\Guia_de_Habilitación_Nomina_Electrónica_validación_previa_HGIdocs.pdf", RutaFisicaPlataforma)));
-                            Padjunto.Nombre = "Guia_de_Habilitación_Nomina_Electrónica_validación_previa_HGIdocs.pdf";
-                            Listadjunto.Add(Padjunto);
-                        }
-                        catch (Exception ex)
-                        {
-                            Utilitario.Almacenar(ex.Message, empresa_identificacion);
-                        }
-
-                        ctrl_mail.Enviar(datos_usuario.IntEmpresaAd, empresa_identificacion, asunto_envio, contenido_html, string.Empty, lista_destinatario, Listadjunto, true, destinatario_defecto);
-                    }
-                }
-                else
-                    throw new ApplicationException("No se encontró una plantilla para el envio del mail.");
-
-                return datos_usuario;
-            }
-            catch (Exception e)
-            {
-                throw e;
-            }
-        }
-
-        /// <summary>
-        /// Realiza el proceso de solicitud de base de datos, creando un id de seguridad, una fecha y enviando un mail con el link de acceso.
-        /// </summary>
-        /// <param name="empresa_identificacion">identificación de la empresa, para anexar a la url y validar licencia en la página de solicitud.</param>
-        /// <param name="usuario_codigo">código del usuario a restablecer contraseña</param>
-        /// <param name="url_plataforma"></param>
-        /// <param name="destinatario_defecto"></param>
-        /// <param name="app_origen">aplicación en ejecución (Happgi 1 - ERP Web 0)</param>
-        /// <returns></returns>
-        public TblUsuarios SolicitarCambioClave(string empresa_identificacion, string usuario_codigo, string url_plataforma, string destinatario_defecto, int app_origen = 1)
-        {
-            try
-            {
-                TblUsuarios datos_usuario = Consultar(usuario_codigo);
-
-                if (datos_usuario == null)
-                    throw new ApplicationException("El usuario no ha sido encontrado.");
-
-                if (datos_usuario.IntEstadoUsuario == 0)
-                    throw new ApplicationException("El usuario se encuentra inactivo.");
-
-                datos_usuario.IdSeguridad = Guid.NewGuid();
-                datos_usuario.DatFechaSeguridad = Cl_Fecha.GetFecha();
-
-                TblUsuarios datos_nuevos = Actualizar(datos_usuario);
-
-                //Si el usuario no tiene correo, entonces se busca el de la ultima empresa logeada, o la empresa en la que se registro el usuario
-                if (string.IsNullOrEmpty(datos_usuario.StrMail))
-                {
-                    Ctrl_Empresas controlador_empresa = new Ctrl_Empresas(autenticacion);
-                    TblEmpresas datos_empresa = controlador_empresa.Consultar(datos_usuario.IntEmpresaAd);
-                    if (datos_empresa == null)
-                    {
-                        //Si no consigue ninguna empresa(muy improbable)
-                        throw new ApplicationException("Verifique los datos e intente nuevamente.");
-                    }
-                    else
-                    {
-                        if (string.IsNullOrEmpty(datos_empresa.StrMail))
-                        {
-                            //Si la empresa tampoco tiene Email.(muy improbable)
-                            throw new ApplicationException("No existen correos para poder recuperar esta contraseña.");
-                        }
-                        else
-                        {
-                            //Se asigna el correo de la empresa al correo del usuario pero para continuar con el proceso ya que este correo no queda guardado en el usuario.
-                            datos_usuario.StrMail = datos_empresa.StrMail;
-                        }
-                    }
-                }
-
-                string ruta_plantilla_html = string.Empty;
-                CodigosAplicativo codigo_app = CodigosAplicativo.Happgi;
-
-                if (app_origen == 0)
-                {
-                    ruta_plantilla_html = string.Format("{0}{1}", Cl_Directorio.ObtenerDirectorioRaiz(), "AppEmails\\plantilla_restablecer_clave_erp_web.html");
-                    codigo_app = CodigosAplicativo.ErpWebAdmin;
-                }
-                else if (app_origen == 1)
-                {
-                    ruta_plantilla_html = string.Format("{0}{1}", Cl_Directorio.ObtenerDirectorioRaiz(), "AppEmails\\plantilla_restablecer_clave.html");
-                    codigo_app = CodigosAplicativo.Happgi;
-                }
-
-                url_plataforma = string.Format("{0}", url_plataforma);
-
-                if (!string.IsNullOrWhiteSpace(ruta_plantilla_html))
-                {
-                    FileInfo file = new FileInfo(ruta_plantilla_html);
-
-                    string contenido_html = file.OpenText().ReadToEnd();
-
-                    if (file != null)
-                    {
-                        contenido_html = contenido_html.Replace("{UsuarioNombre}", datos_nuevos.StrNombre);
-                        contenido_html = contenido_html.Replace("{AplicativoDescripcion}", Cl_Version.ObtenerNombreAplicacion(codigo_app.GetHashCode()));
-                        contenido_html = contenido_html.Replace("{UrlRestablecimientoClave}", string.Format("{0}?Nit={1}&Id={2}", url_plataforma, empresa_identificacion, datos_nuevos.IdSeguridad));
-
-                        string asunto_envio = "Restablecimiento de Contraseña";
-
-                        List<HGICtrlUtilidades.DestinatarioEmail> lista_destinatario = new List<HGICtrlUtilidades.DestinatarioEmail>();
-                        HGICtrlUtilidades.DestinatarioEmail destinatario = new HGICtrlUtilidades.DestinatarioEmail();
-                        destinatario.Email = datos_nuevos.StrMail;
-                        destinatario.Nombre = datos_nuevos.StrNombre;
-                        destinatario.Tipo = TipoDestinatario.Para;
-
-                        lista_destinatario.Add(destinatario);
-
-                        Ctrl_Mail ctrl_mail = new Ctrl_Mail(autenticacion);
-                        ctrl_mail.Enviar(datos_usuario.IntEmpresaAd, empresa_identificacion, asunto_envio, contenido_html, string.Empty, lista_destinatario, null, true, destinatario_defecto, codigo_app);
-                    }
-                }
-                else
-                    throw new ApplicationException("No se encontró una plantilla para el envio del mail.");
-
-                return datos_usuario;
-            }
-            catch (ExcepcionHgi excepcion)
-            {
-                throw excepcion;
-            }
-            catch (Exception e)
-            {
-                //ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EN_SERVIDOR, "Error en la solicitud.");
-                throw new ApplicationException(e.Message, e.InnerException);
-            }
-        }
-
-
-
-
-
-        /// <summary>
-        /// Realiza el proceso de cambio de contraseña del usuario
-        /// </summary>
-        /// <param name="id_seguridad">id de seguridad generado para el cambio</param>
-        /// <param name="usuario_clave">clave nueva del usuario.</param>
-        /// <returns></returns>
-        public bool RestablecerClave(Guid id_seguridad, string usuario_clave)
-        {
-            try
-            {
-                TblUsuarios datos_usuario = Consultar(id_seguridad);
-
-                if (datos_usuario == null)
-                    throw new ApplicationException("El usuario no ha sido encontrado.");
-
-                if (datos_usuario.StrIdUsuario == usuario_clave)
-                {
-                    throw new ApplicationException("El usuario y la clave deben ser diferentes.");
-                }
-
-                bool token_vigente = ValidarIdCambioClave(id_seguridad);
-
-                datos_usuario.StrClave = Cl_Seguridad.Encripta(usuario_clave);
-                datos_usuario.IdSeguridad = Guid.NewGuid();
-                datos_usuario.DatFechaSeguridad = Cl_Fecha.GetFecha();
-
-                if (token_vigente)
-                    Actualizar(datos_usuario);
-
-                return true;
-            }
-            catch (Exception exception)
-            {
-                throw new ApplicationException(exception.Message, exception.InnerException);
-            }
-        }
-
-
-        /// <summary>
-        /// Valida la vigencia del id de seguridad del usuario.
-        /// </summary>
-        /// <param name="id_seguridad"></param>
-        /// <returns></returns>
-        public bool ValidarIdCambioClave(Guid id_seguridad)
-        {
-            try
-            {
-                TblUsuarios datos_usuario = Consultar(id_seguridad);
-
-                if (datos_usuario == null)
-                    throw new ApplicationException("El ID de seguridad no ha sido encontrado.");
-
-                if (!(datos_usuario.DatFechaSeguridad.Value.AddHours(24.0) >= Cl_Fecha.GetFecha()))
-                    throw new ApplicationException("El ID de seguridad ha expirado; por favor realice el proceso de recuperación de contraseña nuevamente.");
-
-                return true;
-            }
-            catch (Exception exception)
-            {
-                throw new ApplicationException(exception.Message, exception.InnerException);
-            }
-        }
-
-
-        #endregion
-
-        #region Editar
-
-        public TblUsuarios Actualizar(TblUsuarios objeto)
-        {
-            TblUsuarios objeto_retorno = null;
-
-            try
-            {
-                if (objeto == null)
-                    throw new ApplicationException("No se encontraron datos.");
-
-                objeto_retorno = this.Edit(objeto);
-
-            }
-            catch (Exception e)
-            {
-                throw e;
-            }
-
-            return objeto_retorno;
-        }
-
-
-        /// <summary>
-        /// Actualiza los datos del usuario
-        /// </summary>
-        /// <param name="objeto"></param>
-        /// <returns></returns>
-        public TblUsuarios ActualizarGeneral(TblUsuarios objeto)
-        {
-            TblUsuarios objeto_retorno = null;
-
-            try
-            {
-                if (objeto == null)
-                    throw new ApplicationException("No se encontraron datos.");
-
-                //Validamos si tiene Id de seguridad
-                if (objeto.IdSeguridad != null)
-                {
-                    //Si tiene guid de seguridad, entonces consultamos por guid				
-                    objeto_retorno = Consultar(objeto.IdSeguridad);
-                }
-                else
-                {
-                    //De no tener guid de seguridad, entonces consultamos por StrIdUsuario
-                    objeto_retorno = Consultar(objeto.StrIdUsuario);
-                    if (objeto_retorno != null)
-                    {
-                        objeto_retorno.IdSeguridad = Guid.NewGuid();
-                    }
-                }
-
-                //validamos que exista
-                if (objeto_retorno == null)
-                    throw new ApplicationException("Usuario No existe.");
-
-
-                //Luego asignamos los datos que deseamos actualizar
-                objeto_retorno.StrMail = objeto.StrMail;
-                objeto_retorno.StrVendedor = objeto.StrVendedor;
-                objeto_retorno.StrNombre = objeto.StrNombre;
-                objeto_retorno.StrArea = objeto.StrArea;
-                objeto_retorno.ColorUsuario = objeto.ColorUsuario;
-                objeto_retorno.IntEstadoUsuario = objeto.IntEstadoUsuario;
-                objeto_retorno.OtrosUsuarios = objeto.OtrosUsuarios;
-
-                //Si la clave cifrada es distinta a la clave actual, entonces tomamos la clave actual y la ciframos.
-                if (objeto_retorno.StrClave != objeto.StrClave)
-                {
-                    objeto_retorno.StrClave = Cl_Seguridad.Encripta(objeto.StrClave);
-                }
-
-                objeto_retorno = this.Edit(objeto_retorno);
-
-
-            }
-            catch (Exception e)
-            {
-                string mensaje_adicional = string.Empty;
-
-                if (objeto != null)
-                    mensaje_adicional = string.Format("Código '{0}'", objeto.StrIdUsuario);
-
-                throw new ApplicationException(string.Format("{0} {1}", mensaje_adicional, e.Message), e.InnerException);
-            }
-
-            return objeto_retorno;
-        }
-
-
-
-
-        /// <summary>
-        /// Actualiza la información de periodo del usuario.
-        /// </summary>
-        /// <param name="codigo_usuario">código del usuario</param>
-        /// <param name="anyo">año</param>
-        /// <param name="periodo">periodo (mes)</param>
-        /// <param name="empresa_codigo">código de la empresa</param>
-        /// <param name="modo">modo 0:PCGA - 1:NIIF</param>
-        /// <param name="valor_letras"></param>
-        /// <returns></returns>
-        public TblUsuarios ActualizarPeriodo(string codigo_usuario, short anyo, short periodo, short empresa_codigo, short modo, string valor_letras, out string mensaje, string codigo_app = "")
-        {
-            TblUsuarios datos_usuario = null;
-            TblUsuarios objeto_retorno = null;
-            mensaje = string.Empty;
-            try
-            {
-                datos_usuario = Consultar(codigo_usuario);
-                switch (codigo_app)
-                {
-                    case "24":
-                        datos_usuario.IntPeriodoCo = periodo;
-                        datos_usuario.IntAnoCo = anyo;
-                        datos_usuario.IntEmpresaCo = empresa_codigo;
-                        break;
-                    case "25":
-                        datos_usuario.IntPeriodoNo = periodo;
-                        datos_usuario.IntAnoNo = anyo;
-                        datos_usuario.IntEmpresaNo = empresa_codigo;
-                        break;
-                    case "26":
-                        datos_usuario.IntPeriodoPo = periodo;
-                        datos_usuario.IntAnoPo = anyo;
-                        datos_usuario.IntEmpresaPo = empresa_codigo;
-                        break;
-                    default:
-                        if (datos_usuario.IntPeriodoAd < periodo && datos_usuario.IntProcesos == 1)
-                        {
-
-                            //Proceso 
-                            Ctrl_Procesos proceso_admin = new Ctrl_Procesos(autenticacion);
-                            try
-                            {
-                                proceso_admin.ProcesarInvetario(1);
-                            }
-                            catch (Exception ex)
-                            {
-                                List<MensajeResultado> lista_inconsistencias = new List<MensajeResultado>();
-
-                                MensajeResultado mensaje_resultado = new MensajeResultado();
-                                string datos = string.Empty;
-
-                                string[] resultado = ex.Message.Split('|');
-
-                                foreach (var item in resultado)
-                                {
-                                    if (!item.Equals("Inconsistencia: "))
-                                    {
-                                        mensaje_resultado = new MensajeResultado();
-                                        mensaje_resultado.Mensaje = item.Replace("\r\n", "<br>");
-                                        lista_inconsistencias.Add(mensaje_resultado);
-                                    }
-                                }
-                                mensaje = JsonConvert.SerializeObject(lista_inconsistencias);
-                            }
-
-                            try
-                            {
-                                proceso_admin.ProcesarCartera();
-                            }
-                            catch (Exception ex)
-                            {
-                                List<MensajeResultado> lista_inconsistencias = new List<MensajeResultado>();
-
-                                MensajeResultado mensaje_resultado = new MensajeResultado();
-                                string datos = string.Empty;
-
-                                string[] resultado = ex.Message.Split('|');
-
-                                foreach (var item in resultado)
-                                {
-                                    if (!item.Equals("Inconsistencia: "))
-                                    {
-                                        mensaje_resultado = new MensajeResultado();
-                                        mensaje_resultado.Mensaje = item.Replace("\r\n", "<br>");
-                                        lista_inconsistencias.Add(mensaje_resultado);
-                                    }
-                                }
-                                mensaje = JsonConvert.SerializeObject(lista_inconsistencias);
-                            }
-
-                            try
-                            {
-                                proceso_admin.ProcesarPedidos();
-                            }
-                            catch (Exception ex)
-                            {
-                                List<MensajeResultado> lista_inconsistencias = new List<MensajeResultado>();
-
-                                MensajeResultado mensaje_resultado = new MensajeResultado();
-                                string datos = string.Empty;
-
-                                string[] resultado = ex.Message.Split('|');
-
-                                foreach (var item in resultado)
-                                {
-                                    if (!item.Equals("Inconsistencia: "))
-                                    {
-                                        mensaje_resultado = new MensajeResultado();
-                                        mensaje_resultado.Mensaje = item.Replace("\r\n", "<br>");
-                                        lista_inconsistencias.Add(mensaje_resultado);
-                                    }
-                                }
-                                mensaje = JsonConvert.SerializeObject(lista_inconsistencias);
-                            }
-
-                        }
-                        datos_usuario.IntPeriodoAd = periodo;
-                        datos_usuario.IntAnoAd = anyo;
-                        datos_usuario.IntEmpresaAd = empresa_codigo;
-                        break;
-                }
-
-                datos_usuario.IntModoCo = modo;
-                datos_usuario.StrMoneda = (string.IsNullOrEmpty(valor_letras) || valor_letras.Equals("undefined") || valor_letras.Equals("null")) ? string.Empty : valor_letras;
-
-                objeto_retorno = Actualizar(datos_usuario);
-            }
-            catch (Exception e)
-            {
-                string mensaje_adicional = string.Empty;
-
-                if (datos_usuario != null)
-                    mensaje_adicional = string.Format("Código '{0}'", datos_usuario.StrIdUsuario);
-
-                throw new ApplicationException(string.Format("{0} {1}", mensaje_adicional, e.Message), e.InnerException);
-            }
-            return objeto_retorno;
-        }
-
-        //Lista de resultado para el mensaje de invetarios
-        public class MensajeResultado
-        {
-            public string Mensaje { get; set; }
-
-        }
-
-
-        public bool CerrarSession(string StrIdUsuario)
-        {
-            TblUsuarios datos_usuarios = Consultar(StrIdUsuario);
-
-            datos_usuarios.IntEstadoAd = 0;
-            datos_usuarios.IntEstadoCo = 0;
-            datos_usuarios.IntEstadoNo = 0;
-            datos_usuarios.IntEstadoPo = 0;
-
-            Edit(datos_usuarios);
-
-            return true;
-        }
-
-
-        #endregion
-
-        #region Insertar
-        /// <summary>
-        /// Crear
-        /// </summary>
-        /// <param name="objeto">datos del objeto</param>
-        /// <returns>objeto</returns>
-        public TblUsuarios Insertar(TblUsuarios objeto)
-        {
-            TblUsuarios objeto_retorno = null;
-
-            try
-            {
-                if (objeto == null)
-                    throw new ApplicationException("No se encontraron datos.");
-
-                objeto.StrClave = Cl_Seguridad.Encripta(objeto.StrClave);
-
-                objeto = Completar(objeto);
-
-                objeto_retorno = this.Add(objeto);
-
-                try
-                {
-                    ObjAutenticacion auth = new ObjAutenticacion();
-                    auth.empresa_identificacion = autenticacion.Empresa_Identificacion;
-                    auth.bd_servidor = autenticacion.BD_Servidor;
-                    auth.bd_nombre = autenticacion.BD_Nombre;
-                    auth.bd_usuario = autenticacion.BD_Usuario;
-                    auth.bd_clave = autenticacion.BD_Clave;
-                    auth.app_codigo = autenticacion.App_Codigo;
-                    auth.app_edicion_codigo = autenticacion.App_Edicion_Codigo;
-                    auth.app_usuario = autenticacion.App_Usuario;
-                    auth.modo_control_serial = 0;
-
-                    ProcesosGenerales.PermisosXUsuarioMasivo(auth);
-                }
-                catch (Exception)
-                {
-                }
-
-
-
-            }
-            catch (Exception e)
-            {
-                throw e;
-            }
-
-            return objeto_retorno;
-        }
-        #endregion
-
-        #region Eliminar
-        /// <summary>
-        /// Eliminar
-        /// </summary>
-        /// <param name="objeto">datos del objeto</param>
-        /// <returns>objeto</returns>
-        public TblUsuarios Eliminar(Guid IdSeguridad)
-        {
-            TblUsuarios objeto_retorno = null;
-
-            try
-            {
-                if (IdSeguridad == null)
-                    throw new ApplicationException("No se encontraron datos.");
-
-                objeto_retorno = Consultar(IdSeguridad);
-
-                if (objeto_retorno == null)
-                    throw new ApplicationException("No se encontraron datos.");
-
-                this.Delete(objeto_retorno);
-
-            }
-            catch (Exception e)
-            {
-                string mensaje_adicional = string.Empty;
-
-                //if (IdSeguridad != null)
-                //    mensaje_adicional = string.Format("Código '{0}'", objeto_retorno);
-
-                if (e.InnerException.InnerException.Message.Contains("TblUsuariosTemporales"))
-                {
-                    mensaje_adicional = "Asegurese de que este usuario no tenga temporales asociados";
-                }
-                else
-                {
-                    mensaje_adicional = string.Format("Código '{0}'", objeto_retorno);
-                }
-
-                throw new ApplicationException(string.Format("{0} {1}", mensaje_adicional, e.Message), e.InnerException);
-            }
-
-            return objeto_retorno;
-        }
-        #endregion
-
-
-        #region Completar
-
-        private TblUsuarios Completar(TblUsuarios objeto)
-        {
-            try
-            {
-                objeto.IdSeguridad = Guid.NewGuid();
-
-                objeto.StrArea = (string.IsNullOrEmpty(objeto.StrArea)) ? "0" : objeto.StrArea;
-                objeto.StrVendedor = (string.IsNullOrEmpty(objeto.StrVendedor)) ? "0" : objeto.StrVendedor;
-                objeto.DatUaAd = Cl_Fecha.GetFecha();
-                objeto.IntEstadoAd = 0;
-                objeto.StrEstacionAd = "0";
-                objeto.IdToken = Guid.NewGuid();
-
-                TblUsuarios usuario = new TblUsuarios();
-                usuario = Consultar(autenticacion.App_Usuario);
-
-                objeto.IntEmpresaCo = usuario.IntEmpresaCo;
-                objeto.IntEmpresaNo = usuario.IntEmpresaNo;
-                objeto.IntEmpresaPo = usuario.IntEmpresaPo;
-                objeto.IntEmpresaAd = usuario.IntEmpresaAd;
-
-                objeto.IntPeriodoCo = usuario.IntPeriodoCo;
-                objeto.IntPeriodoNo = usuario.IntPeriodoNo;
-                objeto.IntPeriodoPo = usuario.IntPeriodoPo;
-                objeto.IntPeriodoAd = usuario.IntPeriodoAd;
-
-                objeto.IntAnoCo = usuario.IntAnoCo;
-                objeto.IntAnoNo = usuario.IntAnoNo;
-                objeto.IntAnoPo = usuario.IntAnoPo;
-                objeto.IntAnoAd = usuario.IntAnoAd;
-
-                objeto.DatUaCo = Cl_Fecha.GetFecha();
-                objeto.DatUaNo = Cl_Fecha.GetFecha();
-                objeto.DatUaPo = Cl_Fecha.GetFecha();
-
-                return objeto;
-            }
-            catch (Exception)
-            {
-                throw;
-            }
-        }
-
-        #endregion
-
-    }
+	public class Ctrl_Usuarios : BaseObject<TblUsuarios>
+	{
+		#region Constructores 
+		public Ctrl_Usuarios(ModeloAutenticacion autenticacion) : base(autenticacion) { }
+
+		#endregion
+
+		#region Consultar
+
+		/// <summary>
+		/// Obtiene la lista de usuarios registrados
+		/// </summary>
+		/// <returns></returns>
+		public List<TblUsuarios> Consultar()
+		{
+			try
+			{
+				var lista_usuarios = (from item in context.TblUsuarios
+									  select item).ToList();
+
+				return lista_usuarios;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
+		/// <summary>
+		/// Obtiene la lista de usuarios registrados
+		/// </summary>
+		/// <returns></returns>
+		public List<TblUsuarios> ConsultarUsuariosArea(string area)
+		{
+			try
+			{
+				var lista_usuarios = (from item in context.TblUsuarios
+									  where item.StrArea.Equals(area)
+									  && item.IntEstadoUsuario == 1
+									  select item).ToList();
+
+				return lista_usuarios;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
+		/// <summary>
+		/// Obtiene la lista de Usuarios registrados.
+		/// </summary>
+		/// <returns></returns>
+		public LoadResult Obtener(DataSourceLoadOptions loadOptions)
+		{
+			try
+			{
+				LoadResult resultado = new LoadResult();
+				context.Configuration.LazyLoadingEnabled = false;
+				try
+				{
+					resultado = DataSourceLoader.Load(context.TblUsuarios, loadOptions);
+
+					return resultado;
+				}
+				catch (Exception ex)
+				{
+					throw new ApplicationException(ex.Message);
+				}
+			}
+			catch (Exception excepcion)
+			{
+				throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+			}
+		}
+
+		/// <summary>
+		/// Obtiene los usuarios activos
+		/// </summary>
+		/// <param name="loadOptions"></param>
+		/// <returns></returns>
+		public LoadResult ObtenerActivos(DataSourceLoadOptions loadOptions, string area)
+		{
+			try
+			{
+				LoadResult resultado = new LoadResult();
+				context.Configuration.LazyLoadingEnabled = false;
+				try
+				{
+					if (string.IsNullOrEmpty(area))
+					{
+						resultado = DataSourceLoader.Load(context.TblUsuarios.Where(x => x.IntEstadoUsuario != 0), loadOptions);
+					}
+					else
+					{
+						var user = this.Consultar(autenticacion.App_Usuario);
+						if (user.OtrosUsuarios == 1)
+						{
+							resultado = DataSourceLoader.Load(context.TblUsuarios.Where(x => x.IntEstadoUsuario != 0 && x.StrArea.Equals(area)), loadOptions);
+						}
+						else
+						{
+							resultado = DataSourceLoader.Load(context.TblUsuarios.Where(x => x.IntEstadoUsuario != 0 && x.StrArea.Equals(area) && x.StrIdUsuario.Equals(autenticacion.App_Usuario)), loadOptions);
+						}
+					}
+
+					return resultado;
+				}
+				catch (Exception ex)
+				{
+					throw new ApplicationException(ex.Message);
+				}
+			}
+			catch (Exception excepcion)
+			{
+				throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+			}
+		}
+
+
+		#region Servicios web
+		/// <summary>
+		///  ******* MÉTODO SERVICIOS WEB *******
+		/// Obtiene Usuario Por Código
+		/// </summary>
+		/// <param name="nombre_usuario">nombre_usuario</param>
+		/// <returns>Usuario Por Codigo</returns>
+		public Usuario ObtenerUsuarioPorCodigo(string nombre_usuario)
+		{
+			try
+			{
+				Usuario _usuario = new Usuario();
+
+				if (!string.IsNullOrWhiteSpace(nombre_usuario))
+				{
+					_usuario = (from usuario in context.TblUsuarios
+									//left join
+								join usu_perfil in context.TblUsuariosXPerfil on usuario.StrIdUsuario equals usu_perfil.Usuario into usu
+								from usuario_perfil in usu.DefaultIfEmpty()
+									//left join
+								join per in context.TblPerfiles on usuario_perfil.Perfil equals per.IdPerfil into perfi
+								from perfil in perfi.DefaultIfEmpty()
+								where (usuario.StrIdUsuario.Equals(nombre_usuario) || usuario.StrIdUsuario.Equals("*"))
+								select new Usuario
+								{
+									UsuarioNombre = usuario.StrIdUsuario,
+									Nombre = usuario.StrNombre,
+									CodigoArea = usuario.StrArea,
+									CodigoVendedor = usuario.StrVendedor,
+									Correo = usuario.StrMail,
+									Clave = usuario.StrClave,
+									Estado = usuario.IntEstadoUsuario,
+									CodigoPerfil = perfil.IdPerfil,
+									TiempoSeguimientoGps = usuario.IntTiempo,
+									UsuarioExterno = usuario.IntUsuarioExterno,
+									MuestraUsuarios = usuario.OtrosUsuarios,
+									TerceroSmart = usuario.StrTerceroSmart,
+									IdToken = (usuario.IdToken.HasValue) ? usuario.IdToken.Value : Guid.Empty,
+									FechaToken = (usuario.DatFechaToken.HasValue) ? usuario.DatFechaToken.Value : new DateTime(1900, 1, 1),
+									ClicsConsulta = usuario.IntClick
+								}).FirstOrDefault();
+				}
+
+				return _usuario;
+
+			}
+			catch (Exception excepcion)
+			{
+				throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+			}
+		}
+
+		/// <summary>
+		/// ******* MÉTODO SERVICIOS WEB *******
+		/// Obtiene Usuario por el codigo del Vendedor
+		/// </summary>
+		/// <param name="codigo_vendedor">codigo_vendedor</param>
+		/// <returns>Usuario</returns>
+		public TblUsuarios ObtenerUsuarioPorVendedor(string codigo_vendedor)
+		{
+			try
+			{
+				var _usuario = from usuario in context.TblUsuarios
+							   where usuario.StrVendedor.Equals(codigo_vendedor)
+							   select usuario;
+				return _usuario.FirstOrDefault();
+			}
+			catch (Exception excepcion)
+			{
+				throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+			}
+		}
+		#endregion
+
+		/// <summary>
+		/// Obtiene la información del usuario por código
+		/// </summary>
+		/// <param name="StrIdUsuario"></param>
+		/// <returns></returns>
+		public TblUsuarios Consultar(string StrIdUsuario)
+		{
+			try
+			{
+				if (string.IsNullOrEmpty(StrIdUsuario))
+					throw new ApplicationException("No se encontró el código.");
+
+				var lista_usuarios = (from item in context.TblUsuarios
+									  where item.StrIdUsuario.Equals(StrIdUsuario)
+									  select item).FirstOrDefault();
+
+				return lista_usuarios;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
+		/// <summary>
+		/// Obtiene la información del usuario por código
+		/// </summary>
+		/// <param name="StrIdUsuario"></param>
+		/// <returns></returns>
+		public TblUsuarios ConsultarUsuarioArea(string StrIdUsuario, string Area)
+		{
+			try
+			{
+				if (string.IsNullOrEmpty(StrIdUsuario))
+					throw new ApplicationException("No se encontró el código.");
+
+				var lista_usuarios = (from item in context.TblUsuarios
+									  where item.StrIdUsuario.Equals(StrIdUsuario)
+									  && item.StrArea.Equals(Area)
+									  select item).FirstOrDefault();
+
+				return lista_usuarios;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
+
+		public TblUsuarios Consultar(Guid IdSeguridad)
+		{
+			try
+			{
+				if (IdSeguridad == null)
+					throw new ApplicationException("No se encontró el código.");
+
+				var datos_usuario = (from item in context.TblUsuarios
+									 where item.IdSeguridad == IdSeguridad
+									 select item).FirstOrDefault();
+
+				return datos_usuario;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
+		/// <summary>
+		/// Obtiene los usuarios de un periodo y año especifico, según el modulo autenticado
+		/// </summary>
+		/// <param name="anyo"></param>
+		/// <param name="periodo"></param>
+		/// <returns></returns>
+		public List<TblUsuarios> ConsultarPorCalendario(short anyo, short periodo)
+		{
+			try
+			{
+				//23: Admin - 24: Contable - 25: Nómina
+				List<TblUsuarios> lista_usuarios = (from item in context.TblUsuarios
+													where (this.autenticacion.App_Codigo == 23) ? item.IntAnoAd == anyo && item.IntPeriodoAd == periodo
+													: (this.autenticacion.App_Codigo == 24) ? item.IntAnoCo == anyo && item.IntPeriodoCo == periodo
+													: (this.autenticacion.App_Codigo == 25) ? item.IntAnoNo == anyo && item.IntPeriodoNo == periodo
+													: item.StrIdUsuario != null
+													select item).ToList();
+				return lista_usuarios;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
+
+		/// <summary>
+		/// Obtiene la información del usuario por código.
+		/// </summary>
+		/// <param name="StrIdUsuario"></param>
+		/// <returns></returns>
+		public TblUsuarios Consultar(string StrIdUsuario, string StrClave)
+		{
+			try
+			{
+				StrClave = Cl_Seguridad.Encripta(StrClave);
+
+				context.Configuration.LazyLoadingEnabled = false;
+
+				var lista_usuarios = (from item in context.TblUsuarios
+									  where item.StrIdUsuario.Equals(StrIdUsuario)
+									  && item.StrClave.Equals(StrClave)
+									  select item).FirstOrDefault();
+
+				//Proceso para ejecución de script según necesidades adicionales al proceso de actualización
+				try
+				{
+					string raiz = Cl_Directorio.ObtenerDirectorioRaiz();
+					string archivo_ayuda = string.Empty;
+					string sql_script = string.Empty;
+
+					archivo_ayuda = string.Format(@"{0}\Diccionarios\Script_General2.txt", raiz);
+					StreamReader reader2 = new StreamReader(archivo_ayuda, Encoding.Default);
+					sql_script = reader2.ReadToEnd();
+					try
+					{
+						context.Database.ExecuteSqlCommand(sql_script);
+						reader2.Close();
+					}
+					catch (Exception ex)
+					{
+						reader2.Close();
+					}
+
+
+					if (autenticacion.App_Codigo == CodigosAplicativo.HappgiNomina.GetHashCode())
+					{
+						archivo_ayuda = string.Format(@"{0}\Diccionarios\Script_General.txt", raiz);
+						StreamReader reader = new StreamReader(archivo_ayuda, Encoding.Default);
+						sql_script = reader.ReadToEnd();
+						try
+						{
+							context.Database.ExecuteSqlCommand(sql_script);
+							reader.Close();
+						}
+						catch (Exception)
+						{
+							reader.Close();
+						}
+					}
+
+
+				}
+				catch (Exception)
+				{
+
+				}
+
+				return lista_usuarios;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
+
+
+		/// <summary>
+		/// Retorna la cantidad de usuarios conectados
+		/// </summary>
+		/// <param name="StrIdUsuario">Usuario</param>
+		/// <returns>Numero de usuarios conectados</returns>
+		public int ConsultarNumConectados(string StrIdUsuario)
+		{
+			try
+			{
+
+
+				var lista_usuarios = (from item in context.TblUsuarios
+									  where !item.StrIdUsuario.Equals(StrIdUsuario)
+									  select item.IntEstadoAdmWeb + item.IntEstadoCoWeb + item.IntEstadoNoWeb + item.IntEstadoPosWeb + item.IntEstadoCrm + item.IntEstadoWms).Sum();
+
+				return lista_usuarios;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
+
+
+		public List<TblUsuarios> NumUsuariosConectados(string StrIdUsuario)
+		{
+			try
+			{
+				var lista_usuarios = (from item in context.TblUsuarios
+									  where !item.StrIdUsuario.Equals(StrIdUsuario)
+									  && (item.IntEstadoAd == 1 || item.IntEstadoCo == 1 || item.IntEstadoNo == 1 || item.IntEstadoPo == 1 || item.IntEstadoCrm == 1 || item.IntEstadoWms == 1)
+									  select item).ToList();
+
+				return lista_usuarios;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
+		#region UsuariosConectados
+		public List<TblUsuarios> UsuariosConectadosAd(string StrIdUsuario)
+		{
+			try
+			{
+				var lista_usuarios = (from item in context.TblUsuarios
+									  where !item.StrIdUsuario.Equals(StrIdUsuario)
+									  && (item.IntEstadoAdmWeb == 1)
+									  select item).ToList();
+
+				return lista_usuarios;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
+		public List<TblUsuarios> UsuariosConectadosCo(string StrIdUsuario)
+		{
+			try
+			{
+				var lista_usuarios = (from item in context.TblUsuarios
+									  where !item.StrIdUsuario.Equals(StrIdUsuario)
+									  && (item.IntEstadoCo == 1)
+									  select item).ToList();
+
+				return lista_usuarios;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
+		public List<TblUsuarios> UsuariosConectadosNo(string StrIdUsuario)
+		{
+			try
+			{
+				var lista_usuarios = (from item in context.TblUsuarios
+									  where !item.StrIdUsuario.Equals(StrIdUsuario)
+									  && (item.IntEstadoNo == 1)
+									  select item).ToList();
+
+				return lista_usuarios;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
+		public List<TblUsuarios> UsuariosConectadosPo(string StrIdUsuario)
+		{
+			try
+			{
+				var lista_usuarios = (from item in context.TblUsuarios
+									  where !item.StrIdUsuario.Equals(StrIdUsuario)
+									  && (item.IntEstadoPo == 1)
+									  select item).ToList();
+
+				return lista_usuarios;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
+		#endregion
+
+		/// <summary>
+		/// Obtiene el modo contable segun la empresa contable en la que este el usuario
+		/// </summary>
+		/// <param name="usuario"></param>
+		/// <returns>entero que indica: 0-PCGA ó 1-NIIF</returns>
+		public int modo_contable(TblUsuarios usuario)
+		{
+
+			if (usuario == null)
+				throw new ApplicationException("El usuario no ha sido encontrado.");
+
+			int respuesta_modo = 0;
+
+			Ctrl_Empresas controlador_empresa = new Ctrl_Empresas(autenticacion);
+			TblEmpresas datos_empresa = controlador_empresa.Consultar(usuario.IntEmpresaCo);
+
+			if (datos_empresa != null)
+			{
+				if (datos_empresa.IntModoGral == 2)
+				{
+					respuesta_modo = usuario.IntModoCo;
+				}
+				else
+				{
+					respuesta_modo = datos_empresa.IntModoGral;
+				}
+			}
+
+			return respuesta_modo;
+		}
+
+		#endregion
+
+		#region Solicitudes
+
+		/// <summary>
+		/// Proceso para enviar correos de bienvenida al crear el cliente
+		/// </summary>
+		/// <param name="empresa_identificacion"></param>
+		/// <param name="usuario_codigo"></param>
+		/// <param name="url_plataforma"></param>
+		/// <param name="destinatario_defecto"></param>
+		/// <returns></returns>
+		public TblUsuarios CorreoBienvenida(string empresa_identificacion, string usuario_codigo, string url_plataforma, string destinatario_defecto, string ClaveAdmin)
+		{
+			try
+			{
+
+				TblUsuarios datos_usuario = Consultar(usuario_codigo);
+
+				if (datos_usuario == null)
+					throw new ApplicationException("El usuario no ha sido encontrado.");
+
+				if (datos_usuario.IntEstadoUsuario == 0)
+					throw new ApplicationException("El usuario se encuentra inactivo.");
+
+
+				datos_usuario.IdSeguridad = Guid.NewGuid();
+				datos_usuario.DatFechaSeguridad = Cl_Fecha.GetFecha();
+
+				TblUsuarios datos_nuevos = Actualizar(datos_usuario);
+
+				Ctrl_Empresas controlador_empresa = new Ctrl_Empresas(autenticacion);
+				TblEmpresas datos_empresa = controlador_empresa.Consultar(datos_usuario.IntEmpresaAd);
+
+				//Si el usuario no tiene correo, entonces se busca el de la ultima empresa logeada, o la empresa en la que se registro el usuario
+				if (string.IsNullOrEmpty(datos_usuario.StrMail))
+				{
+
+					if (datos_empresa == null)
+					{
+						//Si no consigue ninguna empresa(muy improbable)
+						throw new ApplicationException("Verifique los datos e intente nuevamente.");
+					}
+					else
+					{
+						if (string.IsNullOrEmpty(datos_empresa.StrMail))
+						{
+							//Si la empresa tampoco tiene Email.(muy improbable)
+							throw new ApplicationException("No existen correos para poder recuperar esta contraseña.");
+						}
+						else
+						{
+							//Se asigna el correo de la empresa al correo del usuario pero para continuar con el proceso ya que este correo no queda guardado en el usuario.
+							datos_usuario.StrMail = datos_empresa.StrMail;
+						}
+					}
+
+				}
+
+				string ruta_plantilla_html = string.Format("{0}{1}", Cl_Directorio.ObtenerDirectorioRaiz(), "AppEmails\\plantilla_bienvenida.html");
+
+
+				url_plataforma = string.Format("{0}", url_plataforma);
+				if (!string.IsNullOrWhiteSpace(ruta_plantilla_html))
+				{
+					FileInfo file = new FileInfo(ruta_plantilla_html);
+					string contenido_html = file.OpenText().ReadToEnd();
+					if (file != null)
+					{
+						contenido_html = contenido_html.Replace("{UsuarioNombre}", datos_empresa.StrEmpresa);
+						contenido_html = contenido_html.Replace("{IdentificacionEmpresa}", datos_empresa.StrNit);
+						contenido_html = contenido_html.Replace("{ClaveAdmin}", ClaveAdmin);
+						contenido_html = contenido_html.Replace("{UrlBienvenida}", string.Format("{0}/Views/Pages/Login/Autenticacion.html", url_plataforma));
+
+						string asunto_envio = "Correo de Bienvenida";
+
+						List<HGICtrlUtilidades.DestinatarioEmail> lista_destinatario = new List<HGICtrlUtilidades.DestinatarioEmail>();
+						HGICtrlUtilidades.DestinatarioEmail destinatario = new HGICtrlUtilidades.DestinatarioEmail();
+						destinatario.Email = datos_nuevos.StrMail;
+						destinatario.Nombre = datos_nuevos.StrNombre;
+						destinatario.Tipo = TipoDestinatario.Para;
+						lista_destinatario.Add(destinatario);
+						Ctrl_Mail ctrl_mail = new Ctrl_Mail(autenticacion);
+
+						List<Adjunto> Listadjunto = new List<Adjunto>();
+						Adjunto Padjunto = new Adjunto();
+
+						try
+						{
+							string RutaFisicaPlataforma = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaFisicaPlataforma");
+							Padjunto.ContenidoB64 = Convert.ToBase64String(Cl_Funciones.ConvertirArchvoByte(string.Format(@"{0}\manuales\Guia_de_Habilitación_Facturador_Electrónico_validación_previa_HGIdocs.pdf", RutaFisicaPlataforma)));
+							Padjunto.Nombre = "Guia_de_Habilitación_Facturador_Electrónico_validación_previa_HGIdocs.pdf";
+							Listadjunto.Add(Padjunto);
+
+							Padjunto = new Adjunto();
+							Padjunto.ContenidoB64 = Convert.ToBase64String(Cl_Funciones.ConvertirArchvoByte(string.Format(@"{0}\manuales\MANUAL_INGRESO_HAPPGI.pdf", RutaFisicaPlataforma)));
+							Padjunto.Nombre = "MANUAL_INGRESO_HAPPGI.pdf";
+							Listadjunto.Add(Padjunto);
+
+							Padjunto = new Adjunto();
+							Padjunto.ContenidoB64 = Convert.ToBase64String(Cl_Funciones.ConvertirArchvoByte(string.Format(@"{0}\manuales\Guia_de_Habilitación_Nomina_Electrónica_validación_previa_HGIdocs.pdf", RutaFisicaPlataforma)));
+							Padjunto.Nombre = "Guia_de_Habilitación_Nomina_Electrónica_validación_previa_HGIdocs.pdf";
+							Listadjunto.Add(Padjunto);
+						}
+						catch (Exception ex)
+						{
+							Utilitario.Almacenar(ex.Message, empresa_identificacion);
+						}
+
+						ctrl_mail.Enviar(datos_usuario.IntEmpresaAd, empresa_identificacion, asunto_envio, contenido_html, string.Empty, lista_destinatario, Listadjunto, true, destinatario_defecto);
+					}
+				}
+				else
+					throw new ApplicationException("No se encontró una plantilla para el envio del mail.");
+
+				return datos_usuario;
+			}
+			catch (Exception e)
+			{
+				throw e;
+			}
+		}
+
+		/// <summary>
+		/// Realiza el proceso de solicitud de base de datos, creando un id de seguridad, una fecha y enviando un mail con el link de acceso.
+		/// </summary>
+		/// <param name="empresa_identificacion">identificación de la empresa, para anexar a la url y validar licencia en la página de solicitud.</param>
+		/// <param name="usuario_codigo">código del usuario a restablecer contraseña</param>
+		/// <param name="url_plataforma"></param>
+		/// <param name="destinatario_defecto"></param>
+		/// <param name="app_origen">aplicación en ejecución (Happgi 1 - ERP Web 0)</param>
+		/// <returns></returns>
+		public TblUsuarios SolicitarCambioClave(string empresa_identificacion, string usuario_codigo, string url_plataforma, string destinatario_defecto, int app_origen = 1)
+		{
+			try
+			{
+				TblUsuarios datos_usuario = Consultar(usuario_codigo);
+
+				if (datos_usuario == null)
+					throw new ApplicationException("El usuario no ha sido encontrado.");
+
+				if (datos_usuario.IntEstadoUsuario == 0)
+					throw new ApplicationException("El usuario se encuentra inactivo.");
+
+				datos_usuario.IdSeguridad = Guid.NewGuid();
+				datos_usuario.DatFechaSeguridad = Cl_Fecha.GetFecha();
+
+				TblUsuarios datos_nuevos = Actualizar(datos_usuario);
+
+				//Si el usuario no tiene correo, entonces se busca el de la ultima empresa logeada, o la empresa en la que se registro el usuario
+				if (string.IsNullOrEmpty(datos_usuario.StrMail))
+				{
+					Ctrl_Empresas controlador_empresa = new Ctrl_Empresas(autenticacion);
+					TblEmpresas datos_empresa = controlador_empresa.Consultar(datos_usuario.IntEmpresaAd);
+					if (datos_empresa == null)
+					{
+						//Si no consigue ninguna empresa(muy improbable)
+						throw new ApplicationException("Verifique los datos e intente nuevamente.");
+					}
+					else
+					{
+						if (string.IsNullOrEmpty(datos_empresa.StrMail))
+						{
+							//Si la empresa tampoco tiene Email.(muy improbable)
+							throw new ApplicationException("No existen correos para poder recuperar esta contraseña.");
+						}
+						else
+						{
+							//Se asigna el correo de la empresa al correo del usuario pero para continuar con el proceso ya que este correo no queda guardado en el usuario.
+							datos_usuario.StrMail = datos_empresa.StrMail;
+						}
+					}
+				}
+
+				string ruta_plantilla_html = string.Empty;
+				CodigosAplicativo codigo_app = CodigosAplicativo.Happgi;
+
+				if (app_origen == 0)
+				{
+					ruta_plantilla_html = string.Format("{0}{1}", Cl_Directorio.ObtenerDirectorioRaiz(), "AppEmails\\plantilla_restablecer_clave_erp_web.html");
+					codigo_app = CodigosAplicativo.ErpWebAdmin;
+				}
+				else if (app_origen == 1)
+				{
+					ruta_plantilla_html = string.Format("{0}{1}", Cl_Directorio.ObtenerDirectorioRaiz(), "AppEmails\\plantilla_restablecer_clave.html");
+					codigo_app = CodigosAplicativo.Happgi;
+				}
+
+				url_plataforma = string.Format("{0}", url_plataforma);
+
+				if (!string.IsNullOrWhiteSpace(ruta_plantilla_html))
+				{
+					FileInfo file = new FileInfo(ruta_plantilla_html);
+
+					string contenido_html = file.OpenText().ReadToEnd();
+
+					if (file != null)
+					{
+						contenido_html = contenido_html.Replace("{UsuarioNombre}", datos_nuevos.StrNombre);
+						contenido_html = contenido_html.Replace("{AplicativoDescripcion}", Cl_Version.ObtenerNombreAplicacion(codigo_app.GetHashCode()));
+						contenido_html = contenido_html.Replace("{UrlRestablecimientoClave}", string.Format("{0}?Nit={1}&Id={2}", url_plataforma, empresa_identificacion, datos_nuevos.IdSeguridad));
+
+						string asunto_envio = "Restablecimiento de Contraseña";
+
+						List<HGICtrlUtilidades.DestinatarioEmail> lista_destinatario = new List<HGICtrlUtilidades.DestinatarioEmail>();
+						HGICtrlUtilidades.DestinatarioEmail destinatario = new HGICtrlUtilidades.DestinatarioEmail();
+						destinatario.Email = datos_nuevos.StrMail;
+						destinatario.Nombre = datos_nuevos.StrNombre;
+						destinatario.Tipo = TipoDestinatario.Para;
+
+						lista_destinatario.Add(destinatario);
+
+						Ctrl_Mail ctrl_mail = new Ctrl_Mail(autenticacion);
+						ctrl_mail.Enviar(datos_usuario.IntEmpresaAd, empresa_identificacion, asunto_envio, contenido_html, string.Empty, lista_destinatario, null, true, destinatario_defecto, codigo_app);
+					}
+				}
+				else
+					throw new ApplicationException("No se encontró una plantilla para el envio del mail.");
+
+				return datos_usuario;
+			}
+			catch (ExcepcionHgi excepcion)
+			{
+				throw excepcion;
+			}
+			catch (Exception e)
+			{
+				//ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EN_SERVIDOR, "Error en la solicitud.");
+				throw new ApplicationException(e.Message, e.InnerException);
+			}
+		}
+
+
+
+
+
+		/// <summary>
+		/// Realiza el proceso de cambio de contraseña del usuario
+		/// </summary>
+		/// <param name="id_seguridad">id de seguridad generado para el cambio</param>
+		/// <param name="usuario_clave">clave nueva del usuario.</param>
+		/// <returns></returns>
+		public bool RestablecerClave(Guid id_seguridad, string usuario_clave)
+		{
+			try
+			{
+				TblUsuarios datos_usuario = Consultar(id_seguridad);
+
+				if (datos_usuario == null)
+					throw new ApplicationException("El usuario no ha sido encontrado.");
+
+				if (datos_usuario.StrIdUsuario == usuario_clave)
+				{
+					throw new ApplicationException("El usuario y la clave deben ser diferentes.");
+				}
+
+				bool token_vigente = ValidarIdCambioClave(id_seguridad);
+
+				datos_usuario.StrClave = Cl_Seguridad.Encripta(usuario_clave);
+				datos_usuario.IdSeguridad = Guid.NewGuid();
+				datos_usuario.DatFechaSeguridad = Cl_Fecha.GetFecha();
+
+				if (token_vigente)
+					Actualizar(datos_usuario);
+
+				return true;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
+
+		/// <summary>
+		/// Valida la vigencia del id de seguridad del usuario.
+		/// </summary>
+		/// <param name="id_seguridad"></param>
+		/// <returns></returns>
+		public bool ValidarIdCambioClave(Guid id_seguridad)
+		{
+			try
+			{
+				TblUsuarios datos_usuario = Consultar(id_seguridad);
+
+				if (datos_usuario == null)
+					throw new ApplicationException("El ID de seguridad no ha sido encontrado.");
+
+				if (!(datos_usuario.DatFechaSeguridad.Value.AddHours(24.0) >= Cl_Fecha.GetFecha()))
+					throw new ApplicationException("El ID de seguridad ha expirado; por favor realice el proceso de recuperación de contraseña nuevamente.");
+
+				return true;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
+
+		#endregion
+
+		#region Editar
+
+		public TblUsuarios Actualizar(TblUsuarios objeto)
+		{
+			TblUsuarios objeto_retorno = null;
+
+			try
+			{
+				if (objeto == null)
+					throw new ApplicationException("No se encontraron datos.");
+
+				objeto_retorno = this.Edit(objeto);
+
+			}
+			catch (Exception e)
+			{
+				throw e;
+			}
+
+			return objeto_retorno;
+		}
+
+
+		/// <summary>
+		/// Actualiza los datos del usuario
+		/// </summary>
+		/// <param name="objeto"></param>
+		/// <returns></returns>
+		public TblUsuarios ActualizarGeneral(TblUsuarios objeto)
+		{
+			TblUsuarios objeto_retorno = null;
+
+			try
+			{
+				if (objeto == null)
+					throw new ApplicationException("No se encontraron datos.");
+
+				//Validamos si tiene Id de seguridad
+				if (objeto.IdSeguridad != null)
+				{
+					//Si tiene guid de seguridad, entonces consultamos por guid				
+					objeto_retorno = Consultar(objeto.IdSeguridad);
+				}
+				else
+				{
+					//De no tener guid de seguridad, entonces consultamos por StrIdUsuario
+					objeto_retorno = Consultar(objeto.StrIdUsuario);
+					if (objeto_retorno != null)
+					{
+						objeto_retorno.IdSeguridad = Guid.NewGuid();
+					}
+				}
+
+				//validamos que exista
+				if (objeto_retorno == null)
+					throw new ApplicationException("Usuario No existe.");
+
+
+				//Luego asignamos los datos que deseamos actualizar
+				objeto_retorno.StrMail = objeto.StrMail;
+				objeto_retorno.StrVendedor = objeto.StrVendedor;
+				objeto_retorno.StrNombre = objeto.StrNombre;
+				objeto_retorno.StrArea = objeto.StrArea;
+				objeto_retorno.ColorUsuario = objeto.ColorUsuario;
+				objeto_retorno.IntEstadoUsuario = objeto.IntEstadoUsuario;
+				objeto_retorno.OtrosUsuarios = objeto.OtrosUsuarios;
+
+				//Si la clave cifrada es distinta a la clave actual, entonces tomamos la clave actual y la ciframos.
+				if (objeto_retorno.StrClave != objeto.StrClave)
+				{
+					objeto_retorno.StrClave = Cl_Seguridad.Encripta(objeto.StrClave);
+				}
+
+				objeto_retorno = this.Edit(objeto_retorno);
+
+
+			}
+			catch (Exception e)
+			{
+				string mensaje_adicional = string.Empty;
+
+				if (objeto != null)
+					mensaje_adicional = string.Format("Código '{0}'", objeto.StrIdUsuario);
+
+				throw new ApplicationException(string.Format("{0} {1}", mensaje_adicional, e.Message), e.InnerException);
+			}
+
+			return objeto_retorno;
+		}
+
+
+
+
+		/// <summary>
+		/// Actualiza la información de periodo del usuario.
+		/// </summary>
+		/// <param name="codigo_usuario">código del usuario</param>
+		/// <param name="anyo">año</param>
+		/// <param name="periodo">periodo (mes)</param>
+		/// <param name="empresa_codigo">código de la empresa</param>
+		/// <param name="modo">modo 0:PCGA - 1:NIIF</param>
+		/// <param name="valor_letras"></param>
+		/// <returns></returns>
+		public TblUsuarios ActualizarPeriodo(string codigo_usuario, short anyo, short periodo, short empresa_codigo, short modo, string valor_letras, out string mensaje, string codigo_app = "")
+		{
+			TblUsuarios datos_usuario = null;
+			TblUsuarios objeto_retorno = null;
+			mensaje = string.Empty;
+			try
+			{
+				datos_usuario = Consultar(codigo_usuario);
+				switch (codigo_app)
+				{
+					case "24":
+						datos_usuario.IntPeriodoCo = periodo;
+						datos_usuario.IntAnoCo = anyo;
+						datos_usuario.IntEmpresaCo = empresa_codigo;
+						break;
+					case "25":
+						datos_usuario.IntPeriodoNo = periodo;
+						datos_usuario.IntAnoNo = anyo;
+						datos_usuario.IntEmpresaNo = empresa_codigo;
+						break;
+					case "26":
+						datos_usuario.IntPeriodoPo = periodo;
+						datos_usuario.IntAnoPo = anyo;
+						datos_usuario.IntEmpresaPo = empresa_codigo;
+						break;
+
+					default:
+						if (datos_usuario.IntPeriodoAd < periodo && datos_usuario.IntProcesos == 1)
+						{
+
+							//Proceso 
+							Ctrl_Procesos proceso_admin = new Ctrl_Procesos(autenticacion);
+							try
+							{
+								proceso_admin.ProcesarInvetario(1);
+							}
+							catch (Exception ex)
+							{
+								List<MensajeResultado> lista_inconsistencias = new List<MensajeResultado>();
+
+								MensajeResultado mensaje_resultado = new MensajeResultado();
+								string datos = string.Empty;
+
+								string[] resultado = ex.Message.Split('|');
+
+								foreach (var item in resultado)
+								{
+									if (!item.Equals("Inconsistencia: "))
+									{
+										mensaje_resultado = new MensajeResultado();
+										mensaje_resultado.Mensaje = item.Replace("\r\n", "<br>");
+										lista_inconsistencias.Add(mensaje_resultado);
+									}
+								}
+								mensaje = JsonConvert.SerializeObject(lista_inconsistencias);
+							}
+
+							try
+							{
+								proceso_admin.ProcesarCartera();
+							}
+							catch (Exception ex)
+							{
+								List<MensajeResultado> lista_inconsistencias = new List<MensajeResultado>();
+
+								MensajeResultado mensaje_resultado = new MensajeResultado();
+								string datos = string.Empty;
+
+								string[] resultado = ex.Message.Split('|');
+
+								foreach (var item in resultado)
+								{
+									if (!item.Equals("Inconsistencia: "))
+									{
+										mensaje_resultado = new MensajeResultado();
+										mensaje_resultado.Mensaje = item.Replace("\r\n", "<br>");
+										lista_inconsistencias.Add(mensaje_resultado);
+									}
+								}
+								mensaje = JsonConvert.SerializeObject(lista_inconsistencias);
+							}
+
+							try
+							{
+								proceso_admin.ProcesarPedidos();
+							}
+							catch (Exception ex)
+							{
+								List<MensajeResultado> lista_inconsistencias = new List<MensajeResultado>();
+
+								MensajeResultado mensaje_resultado = new MensajeResultado();
+								string datos = string.Empty;
+
+								string[] resultado = ex.Message.Split('|');
+
+								foreach (var item in resultado)
+								{
+									if (!item.Equals("Inconsistencia: "))
+									{
+										mensaje_resultado = new MensajeResultado();
+										mensaje_resultado.Mensaje = item.Replace("\r\n", "<br>");
+										lista_inconsistencias.Add(mensaje_resultado);
+									}
+								}
+								mensaje = JsonConvert.SerializeObject(lista_inconsistencias);
+							}
+						}
+
+						switch (codigo_app)
+						{
+							case "27":
+								datos_usuario.IntPeriodoCrm = periodo;
+								datos_usuario.IntAnoCrm = anyo;
+								datos_usuario.IntEmpresaCrm = empresa_codigo;
+								break;
+								
+							case "28":
+								datos_usuario.IntPeriodoWms = periodo;
+								datos_usuario.IntAnoWms = anyo;
+								datos_usuario.IntEmpresaWms = empresa_codigo;
+								break;
+
+							default:
+								datos_usuario.IntPeriodoAd = periodo;
+								datos_usuario.IntAnoAd = anyo;
+								datos_usuario.IntEmpresaAd = empresa_codigo;
+								break;
+						}
+
+						break;
+				}
+
+				datos_usuario.IntModoCo = modo;
+				datos_usuario.StrMoneda = (string.IsNullOrEmpty(valor_letras) || valor_letras.Equals("undefined") || valor_letras.Equals("null")) ? string.Empty : valor_letras;
+
+				objeto_retorno = Actualizar(datos_usuario);
+			}
+			catch (Exception e)
+			{
+				string mensaje_adicional = string.Empty;
+
+				if (datos_usuario != null)
+					mensaje_adicional = string.Format("Código '{0}'", datos_usuario.StrIdUsuario);
+
+				throw new ApplicationException(string.Format("{0} {1}", mensaje_adicional, e.Message), e.InnerException);
+			}
+			return objeto_retorno;
+		}
+
+		//Lista de resultado para el mensaje de invetarios
+		public class MensajeResultado
+		{
+			public string Mensaje { get; set; }
+
+		}
+
+
+		public bool CerrarSession(string StrIdUsuario)
+		{
+			TblUsuarios datos_usuarios = Consultar(StrIdUsuario);
+
+			datos_usuarios.IntEstadoAdmWeb = 0;
+			datos_usuarios.IntEstadoCoWeb = 0;
+			datos_usuarios.IntEstadoNoWeb = 0;
+			datos_usuarios.IntEstadoPosWeb = 0;
+			datos_usuarios.IntEstadoCrm = 0;
+			datos_usuarios.IntEstadoWms = 0;
+
+			Edit(datos_usuarios);
+
+			return true;
+		}
+
+
+		#endregion
+
+		#region Insertar
+		/// <summary>
+		/// Crear
+		/// </summary>
+		/// <param name="objeto">datos del objeto</param>
+		/// <returns>objeto</returns>
+		public TblUsuarios Insertar(TblUsuarios objeto)
+		{
+			TblUsuarios objeto_retorno = null;
+
+			try
+			{
+				if (objeto == null)
+					throw new ApplicationException("No se encontraron datos.");
+
+				objeto.StrClave = Cl_Seguridad.Encripta(objeto.StrClave);
+
+				objeto = Completar(objeto);
+
+				objeto_retorno = this.Add(objeto);
+
+				try
+				{
+					ObjAutenticacion auth = new ObjAutenticacion();
+					auth.empresa_identificacion = autenticacion.Empresa_Identificacion;
+					auth.bd_servidor = autenticacion.BD_Servidor;
+					auth.bd_nombre = autenticacion.BD_Nombre;
+					auth.bd_usuario = autenticacion.BD_Usuario;
+					auth.bd_clave = autenticacion.BD_Clave;
+					auth.app_codigo = autenticacion.App_Codigo;
+					auth.app_edicion_codigo = autenticacion.App_Edicion_Codigo;
+					auth.app_usuario = autenticacion.App_Usuario;
+					auth.modo_control_serial = 0;
+
+					ProcesosGenerales.PermisosXUsuarioMasivo(auth);
+				}
+				catch (Exception)
+				{
+				}
+
+
+
+			}
+			catch (Exception e)
+			{
+				throw e;
+			}
+
+			return objeto_retorno;
+		}
+		#endregion
+
+		#region Eliminar
+		/// <summary>
+		/// Eliminar
+		/// </summary>
+		/// <param name="objeto">datos del objeto</param>
+		/// <returns>objeto</returns>
+		public TblUsuarios Eliminar(Guid IdSeguridad)
+		{
+			TblUsuarios objeto_retorno = null;
+
+			try
+			{
+				if (IdSeguridad == null)
+					throw new ApplicationException("No se encontraron datos.");
+
+				objeto_retorno = Consultar(IdSeguridad);
+
+				if (objeto_retorno == null)
+					throw new ApplicationException("No se encontraron datos.");
+
+				this.Delete(objeto_retorno);
+
+			}
+			catch (Exception e)
+			{
+				string mensaje_adicional = string.Empty;
+
+				//if (IdSeguridad != null)
+				//    mensaje_adicional = string.Format("Código '{0}'", objeto_retorno);
+
+				if (e.InnerException.InnerException.Message.Contains("TblUsuariosTemporales"))
+				{
+					mensaje_adicional = "Asegurese de que este usuario no tenga temporales asociados";
+				}
+				else
+				{
+					mensaje_adicional = string.Format("Código '{0}'", objeto_retorno);
+				}
+
+				throw new ApplicationException(string.Format("{0} {1}", mensaje_adicional, e.Message), e.InnerException);
+			}
+
+			return objeto_retorno;
+		}
+		#endregion
+
+
+		#region Completar
+
+		private TblUsuarios Completar(TblUsuarios objeto)
+		{
+			try
+			{
+				objeto.IdSeguridad = Guid.NewGuid();
+
+				objeto.StrArea = (string.IsNullOrEmpty(objeto.StrArea)) ? "0" : objeto.StrArea;
+				objeto.StrVendedor = (string.IsNullOrEmpty(objeto.StrVendedor)) ? "0" : objeto.StrVendedor;
+				objeto.DatUaAd = Cl_Fecha.GetFecha();
+				objeto.IntEstadoAd = 0;
+				objeto.IntEstadoAdmWeb = 0;
+				objeto.StrEstacionAd = "0";
+				objeto.IdToken = Guid.NewGuid();
+
+				TblUsuarios usuario = new TblUsuarios();
+				usuario = Consultar(autenticacion.App_Usuario);
+
+				objeto.IntEmpresaCo = usuario.IntEmpresaCo;
+				objeto.IntEmpresaNo = usuario.IntEmpresaNo;
+				objeto.IntEmpresaPo = usuario.IntEmpresaPo;
+				objeto.IntEmpresaAd = usuario.IntEmpresaAd;
+
+				objeto.IntPeriodoCo = usuario.IntPeriodoCo;
+				objeto.IntPeriodoNo = usuario.IntPeriodoNo;
+				objeto.IntPeriodoPo = usuario.IntPeriodoPo;
+				objeto.IntPeriodoAd = usuario.IntPeriodoAd;
+
+				objeto.IntAnoCo = usuario.IntAnoCo;
+				objeto.IntAnoNo = usuario.IntAnoNo;
+				objeto.IntAnoPo = usuario.IntAnoPo;
+				objeto.IntAnoAd = usuario.IntAnoAd;
+
+				objeto.DatUaCo = Cl_Fecha.GetFecha();
+				objeto.DatUaNo = Cl_Fecha.GetFecha();
+				objeto.DatUaPo = Cl_Fecha.GetFecha();
+
+				return objeto;
+			}
+			catch (Exception)
+			{
+				throw;
+			}
+		}
+
+		#endregion
+
+	}
 }

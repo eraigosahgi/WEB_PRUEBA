@@ -73,12 +73,45 @@ namespace HGIWebApi.Controllers.Autenticacion
 					if (opcion_usuario == null)
 						throw new ApplicationException(string.Format("El usuario no tiene permisos para la ejecución"));
 
-					if ((usuario.IdToken.ToString() != datos_token.UsuarioToken))
+
+					string id_token =string.Empty;
+
+					switch (datos_token.CodigoAplicativo)
+					{
+						case 23:
+							id_token = usuario.IdToken.ToString();
+							break;
+						case 24:
+							id_token = usuario.IdTokenCo.ToString();
+							break;
+						case 25:
+							id_token = usuario.IdTokenNo.ToString();
+							break;
+						case 26:
+							id_token = usuario.IdTokenPos.ToString();
+							break;
+						case 27:
+							id_token = usuario.IdTokenCrm.ToString();
+							break;
+						case 28:
+							id_token = usuario.IdTokenWms.ToString();
+							break;
+						default:
+							id_token = usuario.IdToken.ToString();
+							break;
+					}
+
+					if ((id_token != datos_token.UsuarioToken))
 					{
 						throw new Exception("Se ha iniciado sesión desde otra ubicación.");
 					}
 
-					if (usuario.IntEstadoAd == 0 && usuario.IntEstadoCo == 0 && usuario.IntEstadoNo == 0 && usuario.IntEstadoPo == 0)
+					if (usuario.IntEstadoAdmWeb == 0 
+						&& usuario.IntEstadoCoWeb == 0 
+						&& usuario.IntEstadoNoWeb == 0 
+						&& usuario.IntEstadoPosWeb == 0
+						&& usuario.IntEstadoCrm == 0
+						&& usuario.IntEstadoWms == 0)
 					{
 						throw new Exception("Otro usuario lo ha desconectado");
 					}
