@@ -1537,6 +1537,22 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                             }
                         }
                     }
+
+                    if (data.key === "Escape" || data.key == 'F1') {
+
+                        data.preventDefault();
+
+                        const tdElement = $(this);
+                        const trElement = tdElement.closest("tr");
+                        const rowIndex = trElement.index();
+
+                        const rowData = $("#PuntoDeVenta_GridProductos").dxDataGrid("instance").getVisibleRows()[rowIndex].data;
+                        console.log(rowData)
+
+                        if (!rowData.IdSeguridad || rowData.IdSeguridad === "") {
+                            limpiarFila_PuntoDeVenta(rowIndex);
+                        }
+                    }
                 });
             },
             allowColumnResizing: true,
@@ -3377,6 +3393,38 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
         setTimeout(function () {
             $('#PuntoDeVenta_GridProductos input[accesskey="codigo_producto"]:last').focus();
+        }, 500);
+    }
+
+    function limpiarFila_PuntoDeVenta(rowIndex) {
+
+        var gridDetalle = $("#PuntoDeVenta_GridProductos").dxDataGrid("instance");
+        var fila = gridDetalle.getVisibleRows()[rowIndex].data;
+
+        // Lista de campos a limpiar
+        fila.StrProducto = "";
+        fila.StrDescripcion = "";
+        fila.IntGratis = 0;
+        fila.IntBienCubierto = 0;
+        fila.IntCantidad = configuracion_transaccion_documento.det_cantidad_minima;
+        fila.IntValorUnitario = 0;
+        fila.IntValorUnitarioSin = 0;
+        fila.IntValorTotal = 0;
+        fila.IntValorIva = 0;
+        fila.IdSeguridad = "";
+        fila.IntValorDescuento = 0;
+        fila.IntVrImpuesto1 = 0;
+        fila.IntVrImpuesto2 = 0;
+        fila.IntPorDescuento = 0;
+        fila.CantidadMaxima = 0;
+        fila.StrSucursal = "0";
+        fila.StrCCosto = "0";
+        fila.StrSubCCosto = "0";
+
+        gridDetalle.refresh();
+
+        setTimeout(function () {
+            $('input[accesskey="codigo_producto"]:last').focus();
         }, 500);
     }
 
@@ -12868,16 +12916,6 @@ function salirPantallaCompleta() {
 document.addEventListener('keyup', e => {
     // Obtener tecla presionada
     const teclaPresionada = e.key;
-
-    //if (teclaPresionada === 'Enter') {
-    //    toggleFullScreenMode();
-    //}
-
-    // Si presionaron la tecla Escape, salir del modo Pantalla completa en el POS
-    if (teclaPresionada == 'Escape') {
-        //salirPantallaCompleta();
-        toggleFullScreenMode();
-    }
 
     // Si presionaron la tecla Escape, salir del modo Pantalla completa en el POS
     if (teclaPresionada == 'F11') {

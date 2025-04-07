@@ -2665,7 +2665,23 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                             }
                         }
                     }
+
+                    if (data.key === "Escape" || data.key === "F1" ) {
+
+                        data.preventDefault();
+
+                        const tdElement = $(this);
+                        const trElement = tdElement.closest("tr");
+                        const rowIndex = trElement.index();
+
+                        const rowData = $("#gridDocumentos").dxDataGrid("instance").getVisibleRows()[rowIndex].data;
+
+                        if (!rowData.IdSeguridad || rowData.IdSeguridad === "") {
+                            limpiarFila(rowIndex);
+                        }
+                    }
                 });
+
             },
             allowColumnResizing: true,
             columns: [
@@ -4777,6 +4793,38 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
         //Crear Nueva linea en blanco
         CrearNuevoDetalle(detalle_en_blanco.detalles);
+    }
+
+    function limpiarFila(rowIndex) {
+
+        var gridDetalle = $("#gridDocumentos").dxDataGrid("instance");
+        var fila = gridDetalle.getVisibleRows()[rowIndex].data;
+
+        // Lista de campos a limpiar
+        fila.StrProducto = "";
+        fila.StrDescripcion = "";
+        fila.IntGratis = 0;
+        fila.IntBienCubierto = 0;
+        fila.IntCantidad = configuracion_transaccion_documento.det_cantidad_minima;
+        fila.IntValorUnitario = 0;
+        fila.IntValorUnitarioSin = 0;
+        fila.IntValorTotal = 0;
+        fila.IntValorIva = 0;
+        fila.IdSeguridad = "";
+        fila.IntValorDescuento = 0;
+        fila.IntVrImpuesto1 = 0;
+        fila.IntVrImpuesto2 = 0;
+        fila.IntPorDescuento = 0;
+        fila.CantidadMaxima = 0;
+        fila.StrSucursal = "0";
+        fila.StrCCosto = "0";
+        fila.StrSubCCosto = "0";
+
+        gridDetalle.refresh();
+
+        setTimeout(function () {
+            $('input[accesskey="codigo_producto"]:last').focus();
+        }, 500);
     }
 
     //Consultar Cuotas documento
@@ -10876,16 +10924,16 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
             text: "Aceptar",
             type: "success",
             onClick: function (e) {
-                var data = {                    
+                var data = {
                     IntTransaccion: txt_hgi_Documento_Transaccion,
                     IntDocumento: txt_hgi_Documento,
                     IntPuntos: txt_hgi_Documento_Puntos_Redimir
                 }
                 SrvDocumentos.InsertarPagoPuntos(data).then(function (data) {
                     //SrvDocumentos.ObtenerPorDocumentoPagoPos(txt_hgi_Documento_Transaccion, txt_hgi_Documento).then(function (data) {
-                        ConsultarDocumentosPagoPos(data);
-                        cerrarModal('modal_redimir_puntos');
-                        abrirModal("modal_Documento_Pagos");
+                    ConsultarDocumentosPagoPos(data);
+                    cerrarModal('modal_redimir_puntos');
+                    abrirModal("modal_Documento_Pagos");
                     //});
                 }).catch(function (error) {
                     cerrarModal('modal_redimir_puntos');
