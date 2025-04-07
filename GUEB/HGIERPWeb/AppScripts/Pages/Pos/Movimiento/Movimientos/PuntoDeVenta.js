@@ -71,8 +71,10 @@ var txt_hgi_PuntodeVenta_fecha2 = new Date().toDateString();
 var txt_hgi_PuntodeVenta_fecha3 = new Date().toDateString();
 var txt_hgi_PuntodeVenta_fecha4 = new Date().toDateString();
 var txt_hgi_PuntodeVenta_observaciones = "";
+var txt_hgi_PuntodeVenta_puntos = 0;
 var txt_hgi_PuntodeVenta_totales_manuales = 0;
 var txt_hgi_PuntoDeVenta_Vendedor = "0";
+var txt_hgi_PuntoDeVenta_Puntos_Redimir = 0;
 
 var configuracion_transaccion_puntoventa = {
     configuracion_transaccion_puntoventa: 0,
@@ -3638,11 +3640,28 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
     /// TOTALES
     //Campos de totales y observaciones
     $("#PuntoDeVenta_Observaciones").dxTextArea({
+        label: "Observaciones",
         value: "",
         onValueChanged: function (data) {
             txt_hgi_PuntodeVenta_observaciones = data.value;
         }
     }).dxTextArea("instance");
+
+    $("#PuntoDeVenta_Puntos").dxNumberBox({
+        disabled: true,
+        label: "Puntos",
+        value: 0,
+        format: {
+            type: "fixedPoint",
+            precision: ptro_gen_cantidad_decimales
+        },
+        inputAttr: {
+            style: "width: 100%; text-align:right;",
+        },
+        onValueChanged: function (data) {
+            txt_hgi_PuntodeVenta_puntos = data.value;
+        },
+    });
 
     $("#PuntoDeVenta_Totales_Manuales").dxRadioGroup({
         items: datos_totales_manuales,
@@ -3657,6 +3676,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
     });
 
     $("#PuntoDeVenta_Valor").dxNumberBox({
+        label: "Valor",
         readOnly: true,
         value: 0,
         format: {
@@ -3669,6 +3689,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
     });
 
     $("#PuntoDeVenta_totales_Descuento").dxNumberBox({
+        label: "Descuento",
         readOnly: true,
         value: 0,
         format: {
@@ -3681,6 +3702,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
     });
 
     $("#PuntoDeVenta_SubTotal").dxNumberBox({
+        label: "Subtotal",
         readOnly: true,
         value: 0,
         format: {
@@ -3693,6 +3715,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
     });
 
     $("#PuntoDeVenta_Iva").dxNumberBox({
+        label: "IVA",
         readOnly: true,
         value: 0,
         format: {
@@ -3705,6 +3728,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
     });
 
     $("#PuntoDeVenta_ImpCon").dxNumberBox({
+        label: "Impuesto consumo",
         readOnly: true,
         value: 0,
         format: {
@@ -4905,6 +4929,17 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
         $("#PuntoDeVenta_Observaciones").dxTextArea({ value: data.StrObservaciones });
 
+        $("#PuntoDeVenta_Puntos").dxNumberBox({
+            value: data.IntPuntos,
+            format: {
+                type: "fixedPoint",
+                precision: ptro_gen_cantidad_decimales
+            },
+            inputAttr: {
+                style: "width: 100%; text-align:right;",
+            },
+        });
+
         $("#PuntoDeVenta_Totales_Manuales").dxRadioGroup({ value: datos_totales_manuales[SeleccionarItem(datos_totales_manuales, data.IntTotalesManual)].Codigo });
 
         $("#PuntoDeVenta_Valor").dxNumberBox(
@@ -5177,6 +5212,17 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
         //**********************Totales
         $("#PuntoDeVenta_Observaciones").dxTextArea({ value: data.StrObservaciones });
+
+        $("#PuntoDeVenta_Puntos").dxNumberBox({
+            value: data.IntPuntos,
+            format: {
+                type: "fixedPoint",
+                precision: ptro_gen_cantidad_decimales
+            },
+            inputAttr: {
+                style: "width: 100%; text-align:right;",
+            },
+        });
 
         $("#PuntoDeVenta_Totales_Manuales").dxRadioGroup({ value: datos_totales_manuales[SeleccionarItem(datos_totales_manuales, data.IntTotalesManual)].Codigo });
 
@@ -5661,6 +5707,18 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
         //**********************Totales
         $("#PuntoDeVenta_Observaciones").dxTextArea({ value: "" });
+
+        $("#PuntoDeVenta_Puntos").dxNumberBox({
+            value: 0,
+            format: {
+                type: "fixedPoint",
+                precision: ptro_gen_cantidad_decimales
+            },
+            inputAttr: {
+                style: "width: 100%; text-align:right;",
+            },
+        });
+
         $("#PuntoDeVenta_Totales_Manuales").dxRadioGroup({ value: datos_totales_manuales[SeleccionarItem(datos_totales_manuales, 0)].Codigo });
 
         $("#PuntoDeVenta_Valor").dxNumberBox(
@@ -5786,7 +5844,8 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             IntTotalesManual: txt_hgi_PuntodeVenta_totales_manuales,
             StrClase: txt_hgi_PuntoDeVenta_CboDocumentoClase,
             IntTurno: puntoDeVenta_turnoCaja,
-            IntCaja: Datos_PuntoDeVenta_StrIdCaja
+            IntCaja: Datos_PuntoDeVenta_StrIdCaja,
+            IntPuntos: txt_hgi_PuntodeVenta_puntos
         });
 
         if (txt_hgi_PuntodeVenta_idSeguridad == "" || txt_hgi_PuntodeVenta_idSeguridad == undefined) {
@@ -6088,6 +6147,18 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 		{
 		    value: datos.observaciones
 		});
+
+        //Puntos
+        if (datos.transaccion_maneja_puntos != 0) {
+            if (datos.transaccion_maneja_puntos == 1 || datos.transaccion_maneja_puntos == 2) {
+                $("#PuntoDeVenta_Puntos").dxNumberBox({ visible: true, disabled: true });
+            } else {
+                $("#PuntoDeVenta_Puntos").dxNumberBox({ visible: true, disabled: false });
+            }
+        } else {
+            $("#PuntoDeVenta_Puntos").dxNumberBox({ visible: false });
+        }
+
 
         $("#PuntoDeVenta_Totales_Manuales").dxRadioGroup(
 		{
@@ -8244,13 +8315,16 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
         var recibido = 0;
         var cambio = 0;
+        var recibido_str = 0;
         var total = $("#PuntoDeVenta_ModalPagoDocumento_PagoTotal").dxNumberBox("instance").option().value;
 
         rows.forEach(function (row) {
             if (configuracion_transaccion_puntoventa.banco_en_pos) {
                 if (row.values[1] != null && row.values[3] != null && row.values[5] != null) {
-                    recibido += (row.data.IntValor);
+                    recibido_str = row.data.IntValor;
+                    recibido += (Number(recibido_str));
                     cambio = total - recibido;
+
                     //Recibido
                     $(".PuntoDeVenta_ModalPagoDocumento_RecibidoPos").dxNumberBox(
                     {
@@ -8283,7 +8357,8 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 }
             } else {
                 if (row.values[1] != null && row.values[2] != null && row.values[4] != null) {
-                    recibido += (row.data.IntValor);
+                    recibido_str = row.data.IntValor;
+                    recibido += (Number(recibido_str));
                     cambio = total - recibido;
                     //Recibido
                     $(".PuntoDeVenta_ModalPagoDocumento_RecibidoPos").dxNumberBox(
@@ -8881,6 +8956,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                     },
                 },
                 {
+                    width: 60,
                     caption: "Gestión",
                     allowEditing: false,
                     allowSelection: false,
@@ -8979,7 +9055,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             DocumentosPagosPos_Storage = data.pago;
             valor_cambio = data.Cambio;
         }
-
+        
         // Recibido
         $(".PuntoDeVenta_ModalPagoDocumento_RecibidoPos").dxNumberBox(
         {
@@ -9032,6 +9108,9 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             valor_cambio = $("#PuntoDeVenta_ModalPagoDocumento_CambioPos").dxNumberBox("instance").option().value;
             // Validar si la factura fue pagada totalmente
             if (valor_cambio < 0) {
+                if (configuracion_transaccion_puntoventa.transaccion_maneja_puntos != 0) {
+                    ConsultarPuntosPuntoVenta()
+                }
                 ErrorGeneral('El documento no ha sido cancelado en su totalidad');
             } else {
                 var ObjActualizarCaja = ({
@@ -9177,6 +9256,17 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             PuntoDeVenta_ConsultarDocumento(IntDocumento, true);
         }
 
+        //Botón Redimir
+        $("#PuntoDeVenta_ModalPagoDocumento_BtnRedimir").dxButton({
+            icon: "redo",
+            text: "Redimir Puntos",
+            type: "default",
+            visible: (configuracion_transaccion_puntoventa.transaccion_maneja_puntos != 0) ? true : false,
+            onClick: function (e) {
+                cerrarModal('PuntoDeVenta_ModalPagoDocumento');
+                PuntoDeVenta_ConsultarDispoRedimir();
+            },
+        });
 
         //Botón Aceptar
         $("#PuntoDeVenta_ModalPagoDocumento_BtnAceptar").dxButton({
@@ -9195,6 +9285,11 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             type: "danger",
             onClick: function (e) {
                 valor_cambio = $("#PuntoDeVenta_ModalPagoDocumento_CambioPos").dxNumberBox("instance").option().value;
+
+                if (configuracion_transaccion_puntoventa.transaccion_maneja_puntos != 0) {
+                    ConsultarPuntosPuntoVenta()
+                }
+
                 // Validar si la factura fue pagada totalmente
                 if (valor_cambio < 0) {
                     ErrorGeneral('El documento no ha sido cancelado en su totalidad');
@@ -9202,6 +9297,89 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 $("#PuntoDeVenta_ModalPagoDocumento_gridMovimientos").dxDataGrid("instance").cancelEditData();
                 // Cerrar ventana de Pagos
                 cerrarModal('PuntoDeVenta_ModalPagoDocumento');
+            },
+        });
+    }
+    //****
+
+    function ConsultarPuntosPuntoVenta() {
+        SrvDocumentos.ObtenerPuntosDoc(txt_hgi_PuntoDeVenta_Transaccion, txt_hgi_PuntoDeVenta_Documento).then(function (resp) {
+            $("#PuntoDeVenta_Puntos").dxNumberBox({ value: resp })
+        })
+    }
+
+    function PuntoDeVenta_ConsultarDispoRedimir() {
+        abrirModal("PuntoDeVenta_modal_redimir_puntos");
+
+        //Puntos Disponibles a redimir
+        $("#interno_redimir_disponible_puntoventa").dxNumberBox(
+        {
+            label: "Disponibles",
+            readOnly: true,
+            value: 0,
+            format: {
+                type: "fixedPoint",
+                precision: ptro_gen_cantidad_decimales
+            },
+            inputAttr: {
+                style: "width: 100%; text-align:right;",
+            },
+        });
+
+        SrvTerceros.ObtenerDatosPuntos(txt_hgi_PuntoDeVenta_Tercero, true, false).then(function (response) {
+            $("#interno_redimir_disponible_puntoventa").dxNumberBox({ value: response });
+        });
+
+
+        //Puntos a redimir
+        $("#interno_redimir_puntos_puntoventa").dxNumberBox(
+        {
+            label: "Puntos",
+            value: 0,
+            format: {
+                type: "fixedPoint",
+                precision: ptro_gen_cantidad_decimales
+            },
+            inputAttr: {
+                style: "width: 100%; text-align:right;",
+            },
+            onValueChanged: function (e) {
+                txt_hgi_PuntoDeVenta_Puntos_Redimir = e.value;
+            }
+        });
+
+        //Botón Aceptar Redimir
+        $("#Btn_Redimir_Aceptar_puntoventa").dxButton({
+            icon: "check",
+            text: "Aceptar",
+            type: "success",
+            onClick: function (e) {
+                var data = {
+                    IntTransaccion: txt_hgi_PuntoDeVenta_Transaccion,
+                    IntDocumento: txt_hgi_PuntoDeVenta_Documento,
+                    IntPuntos: txt_hgi_PuntoDeVenta_Puntos_Redimir
+                }
+                SrvDocumentos.InsertarPagoPuntos(data).then(function (data) {
+                    ConsultarPagosDocumentoPOS(txt_hgi_PuntoDeVenta_Transaccion, txt_hgi_PuntoDeVenta_Documento);
+                    ConsultarDocumentosPagoPos(data);
+                    cerrarModal('PuntoDeVenta_modal_redimir_puntos');
+                    abrirModal("PuntoDeVenta_ModalPagoDocumento");
+
+                }).catch(function (error) {
+                    cerrarModal('PuntoDeVenta_modal_redimir_puntos');
+                    abrirModal("PuntoDeVenta_ModalPagoDocumento");
+                })
+            },
+        });
+
+        //Botón Cancelar Redimir
+        $("#Btn_Redimir_Cancelar_puntoventa").dxButton({
+            icon: "close",
+            text: "Cancelar",
+            type: "danger",
+            onClick: function (e) {
+                cerrarModal('PuntoDeVenta_modal_redimir_puntos');
+                abrirModal("PuntoDeVenta_ModalPagoDocumento");
             },
         });
     }

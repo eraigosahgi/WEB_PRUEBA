@@ -1337,6 +1337,9 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				// Guardar registro
 				_pagos.Insertar(newRegistro);
 
+                //Recalcula Puntos al insertar detalle en pago
+                _pagos.CalcularPuntosFpago(newRegistro);
+
                 // Respuesta correcta
                 return Request.CreateResponse(HttpStatusCode.OK);
 			}
