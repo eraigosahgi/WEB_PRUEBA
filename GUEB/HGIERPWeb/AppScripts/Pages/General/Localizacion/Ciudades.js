@@ -128,34 +128,34 @@ app.controller('ConsultaCiudadesController', function ConsultaCiudadesController
 			        Editar = (Editar == true || Editar == "inline-block") ? "inline-block" : "none";
 			        Eliminar = (Eliminar == true || Eliminar == "inline-block") ? "inline-block" : "none";
 
-			            $("<div style='display: flex; justify-content: space-around; flex-wrap: nowrap;'>")
-                        .append(
-                                $("<a style='scale: 1.2; text-decoration: none; margin-right:10px; display:inline-block' title='Ver' class='dx-link dx-link-edit dx-icon-info dx-ver-gestion'></a>&nbsp;&nbsp; ").dxButton({
-                                    elementAttr: { title: "Ver" },
-                                    onClick: function () {
-                                        CiudadesIrAGestion();
-                                        $rootScope.editarCiudad(options.data, true);
-                                    }
-                                }).removeClass("dx-button dx-button-normal dx-widget")
-                        )
-						.append(
-                                $("<a style='scale: 1.2; text-decoration: none; margin-right:10px; display:" + Editar + " ' title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
-                                    elementAttr: { title: "Editar" },
-							        onClick: function () {
-							            CiudadesIrAGestion();
-							            $rootScope.editarCiudad(options.data);
-							        }
-							    }).removeClass("dx-button dx-button-normal dx-widget")
-					    )
-					    .append(
-                                $("<a style='scale: 1.2; text-decoration: none; display:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash dx-eliminar-gestion'></a>&nbsp;&nbsp;").dxButton({
-							            elementAttr: { title: "Eliminar" },
-							            onClick: function () {
-							                //Eliminar
-							                LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ' + options.data.StrIdCiudad + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarCiudad, options.data.StrIdCiudad);
-							            }
-							        }).removeClass("dx-button dx-button-normal dx-widget")
-					    ).append($("")).appendTo(container);
+			        $("<div style='display: flex; justify-content: space-around; flex-wrap: nowrap;'>")
+                    .append(
+                            $("<a style='scale: 1.2; text-decoration: none; margin-right:10px; display:inline-block' title='Ver' class='dx-link dx-link-edit dx-icon-info dx-ver-gestion'></a>&nbsp;&nbsp; ").dxButton({
+                                elementAttr: { title: "Ver" },
+                                onClick: function () {
+                                    CiudadesIrAGestion();
+                                    $rootScope.editarCiudad(options.data, true);
+                                }
+                            }).removeClass("dx-button dx-button-normal dx-widget")
+                    )
+                    .append(
+                            $("<a style='scale: 1.2; text-decoration: none; margin-right:10px; display:" + Editar + " ' title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+                                elementAttr: { title: "Editar" },
+                                onClick: function () {
+                                    CiudadesIrAGestion();
+                                    $rootScope.editarCiudad(options.data);
+                                }
+                            }).removeClass("dx-button dx-button-normal dx-widget")
+                    )
+                    .append(
+                            $("<a style='scale: 1.2; text-decoration: none; display:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash dx-eliminar-gestion'></a>&nbsp;&nbsp;").dxButton({
+                                elementAttr: { title: "Eliminar" },
+                                onClick: function () {
+                                    //Eliminar
+                                    LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ' + options.data.StrIdCiudad + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarCiudad, options.data.StrIdCiudad);
+                                }
+                            }).removeClass("dx-button dx-button-normal dx-widget")
+                    ).append($("")).appendTo(container);
 			    }
 			},
 			{
@@ -234,24 +234,20 @@ app.controller('GestionCiudadesController', function GestionCiudadesController($
             Datos_Ciudad_StrIdCiudad = data.value;
 
             // Validar campo vacío
-            if (Datos_Ciudad_StrIdCiudad == '' || Datos_Ciudad_StrIdCiudad == null) {
-                $('#txtCiudad_Id').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCiudades,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Ingrese el campo código'
-                    },
-                    ]
-                });
-            }
+            $('#txtCiudad_Id').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionCiudades,
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Ingrese el campo código'
+                }, {
+                    type: "stringLength",
+                    max: 50,
+                    min: 1,
+                    message: "El código de la Ciudad no puede ser mayor a 50 caracteres"
+                }]
+            });
         },
-        //onFocusOut: function (data) {
-        //	if (Proceso == "Nuevo") {
-        //		MaestroExiste(AlmacenCiudades, "StrIdCiudad", "StrDescripcion", data.component._changedValue);
-        //	}
-        //}
     }).dxValidator({
         validationGroup: ValidarGestionCiudades,
         validationRules: [{
@@ -273,19 +269,20 @@ app.controller('GestionCiudadesController', function GestionCiudadesController($
         onValueChanged: function (data) {
             Datos_Ciudad_StrDescripcion = data.value;
 
-            // Validar campo vacío
-            if (Datos_Ciudad_StrDescripcion == '' || Datos_Ciudad_StrDescripcion == null) {
-                $('#txtCiudad_Descripcion').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCiudades,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe indicar la descripción.'
-                    },
-                    ]
-                });
-            }
+            $('#txtCiudad_Descripcion').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionCiudades,
+                //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Debe indicar la descripción.'
+                }, {
+                    type: "stringLength",
+                    max: 50,
+                    min: 0,
+                    message: "La descripción no puede ser mayor a 50 caracteres."
+                }]
+            });
         }
     }).dxValidator({
         validationGroup: ValidarGestionCiudades,
@@ -296,7 +293,7 @@ app.controller('GestionCiudadesController', function GestionCiudadesController($
             type: "stringLength",
             max: 50,
             min: 0,
-            message: "El código no puede ser mayor a 50 caracteres."
+            message: "La descripción no puede ser mayor a 50 caracteres."
         }]
     });
 
@@ -312,11 +309,27 @@ app.controller('GestionCiudadesController', function GestionCiudadesController($
         },
         onValueChanged: function (data) {
             Datos_Ciudad_StrZona = data.value;
+
+            $('#txtCiudad_Zonas').dxLookup({}).dxValidator({
+                validationGroup: ValidarGestionCiudades,
+                //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Debe indicar la zona.'
+                }]
+            });
         },
         onClosed: function (data) {
             var index = $("#txtCiudad_Zonas").dxLookup("instance").option().tabIndex;
             envia_foco_al_siguiente_campo(Number(index));
         },
+    }).dxValidator({
+        validationGroup: ValidarGestionCiudades,
+        validationRules: [{
+            type: "required",
+            message: "Debe indicar la zona."
+        }]
     });
 
 
@@ -333,12 +346,29 @@ app.controller('GestionCiudadesController', function GestionCiudadesController($
         },
         onValueChanged: function (data) {
             Datos_Ciudad_CiudadDane = data.value;
+
+            $('#txtCiudad_Dane_Ciudad').dxLookup({}).dxValidator({
+                validationGroup: ValidarGestionCiudades,
+                //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Debe indicar la ciudad Dane.'
+                }]
+            });
+
             CargarInfoDane(data.value)
         },
         onClosed: function (data) {
             var index = $("#txtCiudad_Dane_Ciudad").dxLookup("instance").option().tabIndex;
             envia_foco_al_siguiente_campo(Number(index));
         },
+    }).dxValidator({
+        validationGroup: ValidarGestionCiudades,
+        validationRules: [{
+            type: "required",
+            message: "Debe indicar la ciudad Dane."
+        }]
     });
 
     // Código Dane
@@ -407,32 +437,56 @@ app.controller('GestionCiudadesController', function GestionCiudadesController($
         onClick: function (e) {
 
             // Validar campo vacío
-            if (Datos_Ciudad_StrIdCiudad == '' || Datos_Ciudad_StrIdCiudad == null) {
-                $('#txtCiudad_Id').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCiudades,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Ingrese el campo código'
-                    },
-                    ]
-                });
-            }
+            $('#txtCiudad_Id').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionCiudades,
+                //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Ingrese el campo código'
+                }, {
+                    type: "stringLength",
+                    max: 50,
+                    min: 0,
+                    message: "El código no puede ser mayor a 50 caracteres."
+                }]
+            });
 
             // Validar campo vacío
-            if (Datos_Ciudad_StrDescripcion == '' || Datos_Ciudad_StrDescripcion == null) {
-                $('#txtCiudad_Descripcion').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCiudades,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Debe indicar la descripción.'
-                    },
-                    ]
-                });
-            }
+            $('#txtCiudad_Descripcion').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionCiudades,
+                //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Debe indicar la descripción.'
+                }, {
+                    type: "stringLength",
+                    max: 50,
+                    min: 0,
+                    message: "La descripción no puede ser mayor a 50 caracteres."
+                }]
+            });
+
+            $('#txtCiudad_Zonas').dxLookup({}).dxValidator({
+                validationGroup: ValidarGestionCiudades,
+                //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Debe indicar la zona.'
+                }]
+            });
+
+            $('#txtCiudad_Dane_Ciudad').dxLookup({}).dxValidator({
+                validationGroup: ValidarGestionCiudades,
+                //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Debe indicar la ciudad Dane.'
+                }]
+            });
 
             var result = e.validationGroup.validate();
             if (result.isValid) {
@@ -592,9 +646,9 @@ app.controller('GestionCiudadesController', function GestionCiudadesController($
     limpiarCiudad = function () {
         $("#txtCiudad_Id").dxTextBox({ value: "", disabled: false }).dxValidator({ validationRules: [] });
         $("#txtCiudad_Descripcion").dxTextBox({ value: "", disabled: false }).dxValidator({ validationRules: [] });
-        $("#txtCiudad_Zonas").dxLookup({ value: "", disabled: false });
+        $("#txtCiudad_Zonas").dxLookup({ value: "0", disabled: false }).dxValidator({ validationRules: [] });
 
-        $("#txtCiudad_Dane_Ciudad").dxLookup({ value: null, disabled: false });
+        $("#txtCiudad_Dane_Ciudad").dxLookup({ value: null, disabled: false }).dxValidator({ validationRules: [] });
         $("#txtCiudad_Dane_Codigo").dxTextBox({ value: "", disabled: true });
         $("#txtCiudad_Dane_Departamento").dxLookup({ value: null, disabled: true });
 
