@@ -2808,9 +2808,10 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
             showRowLines: true,
             showColumnLines: true,
             showBorders: true,
-            scrolling: {
-                mode: "virtual"
-            },
+            //scrolling: {
+            //    mode: "virtual"
+            //},
+            paging: { enabled: false },
             disabled: !data.habilitar_documento,
             onFocusedCellChanging: function (e) {
                 var registro_anterior = e.prevRowIndex + 1;
@@ -3585,9 +3586,14 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
                 txt_hgi_ConDocumento_idSeguridad = data.IdSeguridad;
 
                 setTimeout(function () {
-                    $('#txtDocPago_Banco_FormaPago_cursor_' + (index + 1)).focus();
+                    $('input[accesskey="codigo_FormaPago"]:last').focus();
                     guardando_banco_pago_en_proceso = false;
-                }, 2000);
+                }, 3000);
+
+                //setTimeout(function () {
+                //    $('#txtDocPago_Banco_FormaPago_cursor_' + (index + 1)).focus();
+                //    guardando_banco_pago_en_proceso = false;
+                //}, 2000);
 
             }, function (response) {
                 guardando_banco_pago_en_proceso = false;
