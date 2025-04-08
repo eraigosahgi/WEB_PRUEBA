@@ -28,6 +28,8 @@ using HGICtrlUtilidades.ManejoDatos;
 using HGICtrlUtilidades.Funciones;
 using HGInetFeAPI;
 using System.Threading;
+using System.Data;
+using HGICtrlGeneral.HGIErp_Funciones;
 
 namespace HGICtrlAdministrativo.Movimientos
 {
@@ -73,6 +75,7 @@ namespace HGICtrlAdministrativo.Movimientos
 
 			Ctrl_Terceros _obligado = new Ctrl_Terceros(autenticacion);
 			TblTerceros obligado = _obligado.Consultar(empresa.StrNit);
+
 			if (obligado == null)
 				throw new ApplicationException(string.Format("No se encontraron datos del Obligado a facturar con identificación {0}", empresa.StrNit));
 
@@ -80,13 +83,9 @@ namespace HGICtrlAdministrativo.Movimientos
 			{
 				try
 				{
-
-
 					//se valida si hay que resetear por que ya se sincronizo segun la CantidadEnvioDoc 
 					if (instanciar == true)
 					{
-
-
 						//Proceso para validar que tipo de documento se va a enviar
 						if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.Factura.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.ContingenciaFactura.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.FacturaExportacion.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.DocumentoSoporte.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.POSelectronico.GetHashCode())
 						{
@@ -331,7 +330,6 @@ namespace HGICtrlAdministrativo.Movimientos
 
 			TipoDocumentoElectronico tipo_doc = Cl_Enumeracion.GetEnumObjectByValue<TipoDocumentoElectronico>(transaccion.IntTipoDocumentoElectronico);
 
-
 			string identificacion_integrador = Cl_InfoConfiguracionServer.ObtenerAppSettings("IdentificacionIntegradorFE");
 
 			if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.Factura.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.ContingenciaFactura.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.FacturaExportacion.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.DocumentoSoporte.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.POSelectronico.GetHashCode())
@@ -350,7 +348,6 @@ namespace HGICtrlAdministrativo.Movimientos
 				{
 					documento_obj.FormaPago = 1;
 					documento_obj.TerminoPago = Convert.ToInt16(documento.StrFormaDePagoDian);
-
 				}
 				else
 				{
@@ -358,28 +355,24 @@ namespace HGICtrlAdministrativo.Movimientos
 					documento_obj.TerminoPago = Convert.ToInt16(documento.StrFormaDePagoDian);
 				}
 
-
 				documento_obj.DocumentoFormato = new HGInetFeAPI.ServicioFactura.Formato();
 				documento_obj.DocumentoFormato.Codigo = transaccion.IntFormatoFactura;
 				documento_obj.DocumentoFormato.CamposPredeterminados = new List<HGInetFeAPI.ServicioFactura.FormatoCampo>();
 				HGInetFeAPI.ServicioFactura.FormatoCampo campo = new HGInetFeAPI.ServicioFactura.FormatoCampo();
+
 				if (empresa.Logo != null)
 				{
-
 					campo.Valor = Convert.ToBase64String(empresa.Logo);
 					campo.Ubicacion = "campo1";
 					documento_obj.DocumentoFormato.CamposPredeterminados.Add(campo);
-
 				}
 
 				campo = new HGInetFeAPI.ServicioFactura.FormatoCampo();
 				campo.Valor = string.Format("No. RESOLUCIÓN:{0}", transaccion.StrResolucion);
-
 				campo.Ubicacion = "campo2";
 				documento_obj.DocumentoFormato.CamposPredeterminados.Add(campo);
 				monto_escrito = new HGInetFeAPI.ServicioFactura.FormatoCampo();
 				Anexo = new HGInetFeAPI.ServicioFactura.Anexo();
-
 
 				// Campos agregados en Parámetros Generales pestaña Formatos de la tabla TblEmpresasCamposFormato
 				if (empresaFormato != null && !string.IsNullOrEmpty(empresaFormato.StrCampo1))
@@ -397,7 +390,6 @@ namespace HGICtrlAdministrativo.Movimientos
 					campo.Ubicacion = "campo6";
 					documento_obj.DocumentoFormato.CamposPredeterminados.Add(campo);
 				}
-
 
 				if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.FacturaExportacion.GetHashCode())
 					documento_obj.Trm = new HGInetFeAPI.ServicioFactura.TasaCambio();
@@ -457,6 +449,7 @@ namespace HGICtrlAdministrativo.Movimientos
 				documento_obj.DocumentoFormato = new HGInetFeAPI.ServicioNotaCredito.Formato();
 				documento_obj.DocumentoFormato.Codigo = transaccion.IntFormatoFactura;
 				documento_obj.DocumentoFormato.CamposPredeterminados = new List<HGInetFeAPI.ServicioNotaCredito.FormatoCampo>();
+
 				if (empresa.Logo != null)
 				{
 					HGInetFeAPI.ServicioNotaCredito.FormatoCampo campo1_v = new HGInetFeAPI.ServicioNotaCredito.FormatoCampo();
@@ -467,7 +460,6 @@ namespace HGICtrlAdministrativo.Movimientos
 
 				if (empresaFormato != null && !string.IsNullOrEmpty(empresaFormato.StrCampo1))
 				{
-
 					HGInetFeAPI.ServicioNotaCredito.FormatoCampo campo1_v = new HGInetFeAPI.ServicioNotaCredito.FormatoCampo();
 					campo1_v = new HGInetFeAPI.ServicioNotaCredito.FormatoCampo();
 					campo1_v.Valor = empresaFormato.StrCampo1;
@@ -477,7 +469,6 @@ namespace HGICtrlAdministrativo.Movimientos
 
 				if (empresaFormato != null && !string.IsNullOrEmpty(empresaFormato.StrCampo2))
 				{
-
 					HGInetFeAPI.ServicioNotaCredito.FormatoCampo campo1_v = new HGInetFeAPI.ServicioNotaCredito.FormatoCampo();
 					campo1_v = new HGInetFeAPI.ServicioNotaCredito.FormatoCampo();
 					campo1_v.Valor = empresaFormato.StrCampo2;
@@ -495,10 +486,12 @@ namespace HGICtrlAdministrativo.Movimientos
 
 				//Consultar documento Auxiliar para obtener CUFE y Fecha de generacion
 				TblDocumentos doc_factura = ConsultarPorCodigo(documento.IntTranAux, Convert.ToInt32(documento.IntDocRef));
+
 				if (doc_factura == null)
 				{
 					throw new ApplicationException(string.Format("No se encontro documento Referencia -  Transaccion: {0} , Documento {1}", documento.IntTranAux, documento.IntDocRef));
 				}
+
 				documento_obj.CufeFactura = doc_factura.StrFacturaECufe;
 				documento_obj.DocumentoRef = documento.IntDocRef.ToString();
 				documento_obj.FechaFactura = doc_factura.DatFecha;
@@ -506,6 +499,7 @@ namespace HGICtrlAdministrativo.Movimientos
 				documento_obj.DocumentoFormato = new HGInetFeAPI.ServicioNotaDebito.Formato();
 				documento_obj.DocumentoFormato.Codigo = transaccion.IntFormatoFactura;
 				documento_obj.DocumentoFormato.CamposPredeterminados = new List<HGInetFeAPI.ServicioNotaDebito.FormatoCampo>();
+
 				if (empresa.Logo != null)
 				{
 					HGInetFeAPI.ServicioNotaDebito.FormatoCampo campo1_v = new HGInetFeAPI.ServicioNotaDebito.FormatoCampo();
@@ -513,7 +507,6 @@ namespace HGICtrlAdministrativo.Movimientos
 					campo1_v.Ubicacion = "campo1";
 					documento_obj.DocumentoFormato.CamposPredeterminados.Add(campo1_v);
 				}
-
 
 				if (empresaFormato != null && !string.IsNullOrEmpty(empresaFormato.StrCampo1))
 				{
@@ -536,16 +529,11 @@ namespace HGICtrlAdministrativo.Movimientos
 				monto_escrito = new HGInetFeAPI.ServicioNotaDebito.FormatoCampo();
 				Anexo = new HGInetFeAPI.ServicioNotaDebito.Anexo();
 			}
-
-
 			//Factura documento_obj = new Factura();
 			//documento_obj.DocumentoFormato = new HGInetFeAPI.ServicioFactura.Formato();
 
-
-
 			try
 			{
-
 				//Validacion si es contingencia
 				if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.ContingenciaFactura.GetHashCode())
 				{
@@ -592,18 +580,13 @@ namespace HGICtrlAdministrativo.Movimientos
 				else if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.DocumentoSoporte.GetHashCode())
 				{
 					tipo_doc = TipoDocumentoElectronico.Factura;
-
 					documento_obj.TipoOperacion = 3;
-
 				}
 				else if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaDocumetoSoporte.GetHashCode())
 				{
 					tipo_doc = TipoDocumentoElectronico.NotaCredito;
-
 					documento_obj.TipoOperacion = 3;
-
 				}
-
 
 				documento_obj.CodigoRegistro = documento.IdSeguridad.ToString();
 				documento_obj.Documento = documento.IntDocumento;
@@ -612,7 +595,6 @@ namespace HGICtrlAdministrativo.Movimientos
 				documento_obj.Cufe = string.Empty;
 				documento_obj.Nota = documento.StrObservaciones;
 				documento_obj.Moneda = documento.TblMonedas.StrCodigoMonedaIso;
-
 
 				//Consulta la Version que fue generado el documento
 				Ctrl_Registro _registro = new Ctrl_Registro(autenticacion);
@@ -699,7 +681,6 @@ namespace HGICtrlAdministrativo.Movimientos
 				throw new ApplicationException(string.Format("{0} {1}", mensaje_adicional, e.Message), e.InnerException);
 			}
 
-
 			//Llenado del Obligado
 			documento_obj.DatosObligado = ConvertirFETerceros(Obligado, tipo_doc);
 
@@ -746,7 +727,6 @@ namespace HGICtrlAdministrativo.Movimientos
 				documento_obj.DatosPos.DatosPuntoVenta.Cajero = documento.StrUsuarioGra;
 				documento_obj.DatosPos.DatosPuntoVenta.CodigoVenta = documento.IntDocumento.ToString();
 
-
 				Ctrl_Cajas ctrl_cajas = new Ctrl_Cajas(autenticacion);
 				TblCajas datos_caja = ctrl_cajas.Consultar(documento.IntCaja);
 
@@ -768,15 +748,12 @@ namespace HGICtrlAdministrativo.Movimientos
 
 			documento_obj.DocumentoDetalles = lista_detalle;
 
-
-
 			return documento_obj;
 		}
 
 
 		private dynamic ConvertirFeDetalle(TblDocumentos documento, int CalculoIva, TblTransacciones transaccion, TipoDocumentoElectronico tipo_doc, TblEmpresas empresa)
 		{
-
 			//Proceso para validar que tipo de documento se va a convertir
 			var lista_detalle = (dynamic)null;
 			var detalle_obj = (dynamic)null;
@@ -793,8 +770,6 @@ namespace HGICtrlAdministrativo.Movimientos
 			{
 				lista_detalle = new List<HGInetFeAPI.ServicioNotaDebito.DocumentoDetalle>();
 			}
-
-
 
 			//List<DocumentoDetalle> lista_detalle = new List<DocumentoDetalle>();
 			int id = 1;
@@ -904,6 +879,7 @@ namespace HGICtrlAdministrativo.Movimientos
 					{
 						detalle_obj.ValorImpuestoConsumo2 = 0;
 					}
+
 					//**************************************************************************************************************
 
 					detalle_obj.IvaValor = decimal.Round(item.IntValorIva, 6, MidpointRounding.AwayFromZero);
@@ -958,10 +934,7 @@ namespace HGICtrlAdministrativo.Movimientos
 					//Falta agregar -'se valida si la transaccion tiene marcado que maneja mandatario
 					//Falta agregar campos adicionales happgi no tiene esto
 
-
 					lista_detalle.Add(detalle_obj);
-
-
 				}
 			}
 			catch (Exception e)
@@ -975,12 +948,7 @@ namespace HGICtrlAdministrativo.Movimientos
 			}
 
 			//*************Falta agregar -'Se hace validacion si se maneja el Val1 para el calculo de AIU
-
-
-
-
 			return lista_detalle;
-
 		}
 
 
@@ -1002,7 +970,6 @@ namespace HGICtrlAdministrativo.Movimientos
 			{
 				Tercero_obj = new HGInetFeAPI.ServicioNotaDebito.Tercero();
 			}
-
 
 			//HGInetFeAPI.ServicioFactura.Tercero Tercero_obj = new HGInetFeAPI.ServicioFactura.Tercero();
 
@@ -1339,327 +1306,737 @@ namespace HGICtrlAdministrativo.Movimientos
 			//**** Faltaria proceso para validar segun las opciones que tenga en la transaccion para saber cual lista llenar
 		}
 
-        public void Adquiriente(int Tipo, DateTime DatFechaI, DateTime DatFechaF, int ProcesadoERP, string StrUrlProvFacturaE)
-        {
-            string StrSql;
-            string NitempresaFE = "";
-            string SerialFacturaFE = "";
-            int LotePeticion = 0;
-            string SerialesActualizar = "";
-            dynamic ListaFacturaConsulta = null;
+		public void Adquiriente(int Tipo, DateTime DatFechaI, DateTime DatFechaF, int ProcesadoERP, string StrUrlProvFacturaE)
+		{
+			string StrSql;
+			string NitempresaFE = "";
+			string SerialFacturaFE = "";
+			int LotePeticion = 0;
+			string SerialesActualizar = "";
+			dynamic ListaFacturaConsulta = null;
 
-            try
-            {
-                TblEmpresas empresa_info = context.TblEmpresas.Where(x => x.IntIdEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa).FirstOrDefault();
-                NitempresaFE = empresa_info.StrNit;
-                SerialFacturaFE = empresa_info.StrSerialFacturaE;
+			try
+			{
+				TblEmpresas empresa_info = context.TblEmpresas.Where(x => x.IntIdEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa).FirstOrDefault();
+				NitempresaFE = empresa_info.StrNit;
+				SerialFacturaFE = empresa_info.StrSerialFacturaE;
 
-                switch (Tipo)
-                {
-                    case 1:
-                        {
-                            // Factura
-                            ListaFacturaConsulta = Ctl_Factura.ObtenerFacturaPorAdquiriente(StrUrlProvFacturaE, SerialFacturaFE, NitempresaFE, DatFechaI, DatFechaF, ProcesadoERP);
-                            foreach (HGInetFeAPI.ServicioFactura.FacturaConsulta item in ListaFacturaConsulta)
-                            {
-                                if (item.Error == null & item.Aceptacion != 2)
-                                {
-                                    StrSql = "SELECT '" + item.CodigoRegistro + "'" + Environment.NewLine;
-                                    StrSql += ",'0'" + Environment.NewLine;
-                                    StrSql += ",0" + Environment.NewLine;
-                                    StrSql += "," + item.Documento + Environment.NewLine;
-                                    StrSql += ",'" + item.IdentificacionFacturador + "'" + Environment.NewLine;
-                                    StrSql += ",'" + item.DatosFactura.Fecha + "'" + Environment.NewLine;
-                                    StrSql += "," + autenticacion.App_Parametros.UsuarioCodigoEmpresa + Environment.NewLine;
-                                    StrSql += "," + item.IdProceso + Environment.NewLine;
-                                    StrSql += ",'" + item.DescripcionProceso + "'" + Environment.NewLine;
-                                    // StrSql += ",'" & item.MotivoRechazo & "'" & vbCrLf
-                                    StrSql += ",'" + item.UrlAcuse + "'" + Environment.NewLine;
-                                    StrSql += ",'" + item.UrlXmlUbl + "'" + Environment.NewLine;
-                                    StrSql += "," + Tipo + Environment.NewLine;
-                                    StrSql += ",0" + Environment.NewLine;
-                                    // se valida si se grabo el registro
-                                    if (GrabarDocAdquiriente(StrSql))
-                                    {
-                                        // se suma una al lote de peticion para enviara a ctualziar
-                                        LotePeticion += 1;
-                                        if (SerialesActualizar == "")
-                                            SerialesActualizar = item.CodigoRegistro;
-                                        else
-                                            SerialesActualizar += "," + item.CodigoRegistro;
-
-
-                                        // se valida si e lote de peticion es 100
-                                        if (LotePeticion == 100)
-                                        {
-                                            ActualizarEstadoDocumentos(StrUrlProvFacturaE, SerialFacturaFE, NitempresaFE, SerialesActualizar);
-                                            // se reinician las variables de lotepoeticion y seriales
-                                            LotePeticion = 0;
-                                            SerialesActualizar = "";
-                                        }
-                                        else if (item == ListaFacturaConsulta[ListaFacturaConsulta.Count - 1])
-                                            ActualizarEstadoDocumentos(StrUrlProvFacturaE, SerialFacturaFE, NitempresaFE, SerialesActualizar);
-                                    }
-                                    else
-                                        ActualizaDocAdquiriente(item.CodigoRegistro, "0", "0", "", 0);
-                                }
-                            }
-
-                            break;
-                        }
-
-                    case 2:
-                        {
-                            // Nota Débito
-                            List<NotaDebitoConsulta> ListaNDConsulta = Ctl_NotaDebito.ObtenerNotaDebitoPorAdquiriente(Cl_VariablesGlobales.StrUrlProvFacturaE, SerialFacturaFE, NitempresaFE, DatFechaI, DatFechaF);
-                            foreach (HGInetFeAPI.ServicioNotaDebito.NotaDebitoConsulta item in ListaNDConsulta)
-                            {
-                                if (item.Error == null & item.Aceptacion != 2)
-                                {
-                                    StrSql = "SELECT '" + item.CodigoRegistro + "'" + Environment.NewLine;
-                                    StrSql += ",'0'" + Environment.NewLine;
-                                    StrSql += ",0" + Environment.NewLine;
-                                    StrSql += "," + item.Documento + Environment.NewLine;
-                                    StrSql += ",'" + item.IdentificacionFacturador + "'" + Environment.NewLine;
-                                    StrSql += ",'" + item.FechaUltimoProceso + "'" + Environment.NewLine;
-                                    StrSql += "," + autenticacion.App_Parametros.UsuarioCodigoEmpresa + Environment.NewLine;
-                                    StrSql += "," + item.IdProceso + Environment.NewLine;
-                                    StrSql += ",'" + item.DescripcionProceso + "'" + Environment.NewLine;
-                                    // StrSql += ",'" & item.MotivoRechazo & "'" & vbCrLf
-                                    StrSql += ",'" + item.UrlAcuse + "'" + Environment.NewLine;
-                                    StrSql += ",'" + item.UrlXmlUbl + "'" + Environment.NewLine;
-                                    StrSql += "," + Tipo + Environment.NewLine;
-                                    StrSql += ",0" + Environment.NewLine;
-
-                                    // se valida si se grabo el registro
-                                    if (GrabarDocAdquiriente(StrSql))
-                                    {
-                                        // se suma una al lote de peticion para enviara a ctualziar
-                                        LotePeticion += 1;
-                                        if (SerialesActualizar == "")
-                                            SerialesActualizar = item.CodigoRegistro;
-                                        else
-                                            SerialesActualizar += "," + item.CodigoRegistro;
+				switch (Tipo)
+				{
+					case 1:
+						{
+							// Factura
+							ListaFacturaConsulta = Ctl_Factura.ObtenerFacturaPorAdquiriente(StrUrlProvFacturaE, SerialFacturaFE, NitempresaFE, DatFechaI, DatFechaF, ProcesadoERP);
+							foreach (HGInetFeAPI.ServicioFactura.FacturaConsulta item in ListaFacturaConsulta)
+							{
+								if (item.Error == null & item.Aceptacion != 2)
+								{
+									StrSql = "SELECT '" + item.CodigoRegistro + "'" + Environment.NewLine;
+									StrSql += ",'0'" + Environment.NewLine;
+									StrSql += ",0" + Environment.NewLine;
+									StrSql += "," + item.Documento + Environment.NewLine;
+									StrSql += ",'" + item.IdentificacionFacturador + "'" + Environment.NewLine;
+									StrSql += ",'" + item.DatosFactura.Fecha + "'" + Environment.NewLine;
+									StrSql += "," + autenticacion.App_Parametros.UsuarioCodigoEmpresa + Environment.NewLine;
+									StrSql += "," + item.IdProceso + Environment.NewLine;
+									StrSql += ",'" + item.DescripcionProceso + "'" + Environment.NewLine;
+									// StrSql += ",'" & item.MotivoRechazo & "'"+ Environment.NewLine;
+									StrSql += ",'" + item.UrlAcuse + "'" + Environment.NewLine;
+									StrSql += ",'" + item.UrlXmlUbl + "'" + Environment.NewLine;
+									StrSql += "," + Tipo + Environment.NewLine;
+									StrSql += ",0" + Environment.NewLine;
+									// se valida si se grabo el registro
+									if (GrabarDocAdquiriente(StrSql))
+									{
+										// se suma una al lote de peticion para enviara a ctualziar
+										LotePeticion += 1;
+										if (SerialesActualizar == "")
+											SerialesActualizar = item.CodigoRegistro;
+										else
+											SerialesActualizar += "," + item.CodigoRegistro;
 
 
-                                        // se valida si e lote de peticion es 100
-                                        if (LotePeticion == 100)
-                                        {
-                                            ActualizarEstadoDocumentos(StrUrlProvFacturaE, SerialFacturaFE, NitempresaFE, SerialesActualizar);
-                                            // se reinician las variables de lotepoeticion y seriales
-                                            LotePeticion = 0;
-                                            SerialesActualizar = "";
-                                        }
-                                        else if (item == ListaNDConsulta[ListaNDConsulta.Count - 1])
-                                            ActualizarEstadoDocumentos(StrUrlProvFacturaE, SerialFacturaFE, NitempresaFE, SerialesActualizar);
-                                    }
-                                    else
-                                        ActualizaDocAdquiriente(item.CodigoRegistro, "0", "0", "", 0);
-                                }
-                            }
+										// se valida si e lote de peticion es 100
+										if (LotePeticion == 100)
+										{
+											ActualizarEstadoDocumentos(StrUrlProvFacturaE, SerialFacturaFE, NitempresaFE, SerialesActualizar);
+											// se reinician las variables de lotepoeticion y seriales
+											LotePeticion = 0;
+											SerialesActualizar = "";
+										}
+										else if (item == ListaFacturaConsulta[ListaFacturaConsulta.Count - 1])
+											ActualizarEstadoDocumentos(StrUrlProvFacturaE, SerialFacturaFE, NitempresaFE, SerialesActualizar);
+									}
+									else
+										ActualizaDocAdquiriente(item.CodigoRegistro, "0", "0", "", 0);
+								}
+							}
 
-                            break;
-                        }
+							break;
+						}
 
-                    case 3:
-                        {
-                            // Nota Crédito
-                            List<NotaCreditoConsulta> ListaNCConsulta = Ctl_NotaCredito.ObtenerNotaCreditoPorAdquiriente(Cl_VariablesGlobales.StrUrlProvFacturaE, SerialFacturaFE, NitempresaFE, DatFechaI, DatFechaF);
-                            foreach (HGInetFeAPI.ServicioNotaCredito.NotaCreditoConsulta item in ListaNCConsulta)
-                            {
-                                if (item.Error == null & item.Aceptacion != 2)
-                                {
-                                    StrSql = "SELECT '" + item.CodigoRegistro + "'" + Environment.NewLine;
-                                    StrSql += ",'0'" + Environment.NewLine;
-                                    StrSql += ",0" + Environment.NewLine;
-                                    StrSql += "," + item.Documento + Environment.NewLine;
-                                    StrSql += ",'" + item.IdentificacionFacturador + "'" + Environment.NewLine;
-                                    StrSql += ",'" + item.FechaUltimoProceso + "'" + Environment.NewLine;
-                                    StrSql += "," + autenticacion.App_Parametros.UsuarioCodigoEmpresa + Environment.NewLine;
-                                    StrSql += "," + item.IdProceso + Environment.NewLine;
-                                    StrSql += ",'" + item.DescripcionProceso + "'" + Environment.NewLine;
-                                    // StrSql += ",'" & item.MotivoRechazo & "'" & vbCrLf
-                                    StrSql += ",'" + item.UrlAcuse + "'" + Environment.NewLine;
-                                    StrSql += ",'" + item.UrlXmlUbl + "'" + Environment.NewLine;
-                                    StrSql += "," + Tipo + Environment.NewLine;
-                                    StrSql += ",0" + Environment.NewLine;
+					case 2:
+						{
+							// Nota Débito
+							List<NotaDebitoConsulta> ListaNDConsulta = Ctl_NotaDebito.ObtenerNotaDebitoPorAdquiriente(Cl_VariablesGlobales.StrUrlProvFacturaE, SerialFacturaFE, NitempresaFE, DatFechaI, DatFechaF);
+							foreach (HGInetFeAPI.ServicioNotaDebito.NotaDebitoConsulta item in ListaNDConsulta)
+							{
+								if (item.Error == null & item.Aceptacion != 2)
+								{
+									StrSql = "SELECT '" + item.CodigoRegistro + "'" + Environment.NewLine;
+									StrSql += ",'0'" + Environment.NewLine;
+									StrSql += ",0" + Environment.NewLine;
+									StrSql += "," + item.Documento + Environment.NewLine;
+									StrSql += ",'" + item.IdentificacionFacturador + "'" + Environment.NewLine;
+									StrSql += ",'" + item.FechaUltimoProceso + "'" + Environment.NewLine;
+									StrSql += "," + autenticacion.App_Parametros.UsuarioCodigoEmpresa + Environment.NewLine;
+									StrSql += "," + item.IdProceso + Environment.NewLine;
+									StrSql += ",'" + item.DescripcionProceso + "'" + Environment.NewLine;
+									// StrSql += ",'" & item.MotivoRechazo & "'"+ Environment.NewLine;
+									StrSql += ",'" + item.UrlAcuse + "'" + Environment.NewLine;
+									StrSql += ",'" + item.UrlXmlUbl + "'" + Environment.NewLine;
+									StrSql += "," + Tipo + Environment.NewLine;
+									StrSql += ",0" + Environment.NewLine;
 
-                                    // se valida si se grabo el registro
-                                    if (GrabarDocAdquiriente(StrSql))
-                                    {
-                                        // se suma una al lote de peticion para enviara a ctualziar
-                                        LotePeticion += 1;
-                                        if (SerialesActualizar == "")
-                                            SerialesActualizar = item.CodigoRegistro;
-                                        else
-                                            SerialesActualizar += "," + item.CodigoRegistro;
-
-
-                                        // se valida si e lote de peticion es 100
-                                        if (LotePeticion == 100)
-                                        {
-                                            ActualizarEstadoDocumentos(StrUrlProvFacturaE, SerialFacturaFE, NitempresaFE, SerialesActualizar);
-                                            // se reinician las variables de lotepoeticion y seriales
-                                            LotePeticion = 0;
-                                            SerialesActualizar = "";
-                                        }
-                                        else if (item == ListaNCConsulta[ListaNCConsulta.Count - 1])
-                                            ActualizarEstadoDocumentos(StrUrlProvFacturaE, SerialFacturaFE, NitempresaFE, SerialesActualizar);
-                                    }
-                                    else
-                                        ActualizaDocAdquiriente(item.CodigoRegistro, "0", "0", "", 0);
-                                }
-                            }
-
-                            break;
-                        }
-                }
-            }
-            catch (Exception ex)
-            {
-                throw new ApplicationException(ex.Message, ex.InnerException);
-            }
-        }
-
-        public static void ActualizarEstadoDocumentos(string RutaFacturaE, string SerialFacturaFE, string NitempresaFE, string IdDocumentos)
-        {
-            try
-            {
-                Thread TrdActualiza;
-                Cl_Version.EstablecerConfiguracionRegional();
-
-                TrdActualiza = new Thread(() => Ctl_Factura.ActualizarEstadoProcesoERP(RutaFacturaE, SerialFacturaFE, NitempresaFE, IdDocumentos));
-                TrdActualiza.IsBackground = true;
-                TrdActualiza.Start();
-            }
-            catch (Exception ex)
-            {
-                throw new ApplicationException(ex.Message, ex.InnerException);
-            }
-        }
-
-        public bool ActualizaDocAdquiriente(string IdRegistro, string Transaccion, string Documento, string Mensaje = "", byte IntEstado = 1)
-        {
-            try
-            {
-                string StrSql;
-                string Strmensaje;
-                string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
-
-                StrSql = "Update TblDocumentosAdquiriente" + Environment.NewLine;
-                StrSql += "Set IntTransaccion='" + Transaccion + "'" + Environment.NewLine;
-                StrSql += ",IntDocumento=" + Documento + Environment.NewLine;
-                if (Mensaje == "")
-                    StrSql += ",IntEstado=" + IntEstado + Environment.NewLine;
-                else
-                    // Se valida si el documento esta rechazado en plataforma y ponerlo como procesado
-                    if (Mensaje.Contains("se encuentra rechazado"))
-                    StrSql += ",IntEstado=  " + IntEstado + Environment.NewLine;
-                StrSql += ",StrMotivoRechazo='" + Mensaje + "'" + Environment.NewLine;
-                StrSql += "Where StrIdRegistro='" + IdRegistro + "'" + Environment.NewLine;
-                if (IntEstado == 0)
-                {
-                    StrSql += "And IntTransaccion = '0'" + Environment.NewLine;
-                    StrSql += "And IntDocumento = 0" + Environment.NewLine;
-                }
-
-                Strmensaje = Cl_Funciones.EjecutaInstruccion(StrSql, 1, conexion_sql);
-
-                if (Strmensaje == "OK")
-                    return true;
-                else
-                    return false;
-            }
-            catch (Exception ex)
-            {
-                throw new ApplicationException(ex.Message, ex.InnerException);
-            }
-        }
-
-        public bool GrabarDocAdquiriente(object PStrsql)
-        {
-            try
-            {
-                string StrSql;
-                string Strmensaje;
-                string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
-
-                StrSql = "INSERT INTO TblDocumentosAdquiriente(StrIdRegistro,IntTransaccion,IntDocumento,IntDocAdquiriente,StrTercero,DatFecha,IntEmpresa,IntProcesoDian,StrProcesoDes,StrRutaAcuse,StrRutaXML,IntTipo,IntEstado)" + Environment.NewLine;
-
-                StrSql += PStrsql;
-                Strmensaje = Cl_Funciones.EjecutaInstruccion(StrSql, 1, conexion_sql);
-
-                if (Strmensaje == "OK")
-                    return true;
-                else
-                    return false;
-            }
-            catch (Exception ex)
-            {
-                throw new ApplicationException(ex.Message, ex.InnerException);
-            }
-        }
-
-        public string SqlConsultaDocAdquiriente(int Tipo, DateTime DatFechaI, DateTime DatFechaF, int StrEstado)
-        {
-            string StrSql = string.Empty;
-
-            int EmpresaActual = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
-
-            StrSql = "Select ";
-            StrSql += " IntGestion as Eliminar" + Environment.NewLine;
-            StrSql += ",StrIdRegistro as IdDocumento" + Environment.NewLine;
-            StrSql += ",IntTransaccion as Transaccion" + Environment.NewLine;
-            StrSql += ",IntDocumento as Documento" + Environment.NewLine;
-            StrSql += ",IntDocAdquiriente as DocAdquiriente" + Environment.NewLine;
-            StrSql += ",StrTercero as Tercero" + Environment.NewLine;
-            StrSql += ", T.StrNombre NombreTercero " + Environment.NewLine;
-            StrSql += ",DatFecha As Fecha" + Environment.NewLine;
-            StrSql += ",IntEmpresa As Empresa" + Environment.NewLine;
-            StrSql += ",IntProcesoDian ProcesoCod " + Environment.NewLine;
-            StrSql += ",IntEstadoEvento As EstadoEvento" + Environment.NewLine;
-            StrSql += ",StrMotivoRechazo As Mensaje" + Environment.NewLine;
-            StrSql += ",StrRutaAcuse As RutaAcuse" + Environment.NewLine;
-            StrSql += ",StrRutaXML As RutaXML" + Environment.NewLine;
-            StrSql += ",IntTipo As Tipo" + Environment.NewLine;
-            StrSql += ",IntEstado As Estado" + Environment.NewLine;
-            StrSql += "From TblDocumentosAdquiriente" + Environment.NewLine;
-            StrSql += "LEFT join tblterceros t  On TblDocumentosAdquiriente.StrTercero = T.Stridtercero" + Environment.NewLine;
-
-            switch (StrEstado)
-            {
-                case 0:
-                    {
-                        StrSql += "Where IntTipo= " + Tipo + Environment.NewLine;
-                        StrSql += "And DatFecha >= '" + DatFechaI + "'" + Environment.NewLine;
-                        StrSql += "And DatFecha <= '" + DatFechaF + "'" + Environment.NewLine;
-                        StrSql += "AND  IntEmpresa = " + EmpresaActual + Environment.NewLine;
-                        break;
-                    }
-
-                case 1:
-                    {
-                        StrSql += "Where IntTipo= " + Tipo + Environment.NewLine;
-                        StrSql += "And IntEstado = 0" + Environment.NewLine;
-                        StrSql += "AND  IntEmpresa = " + EmpresaActual + Environment.NewLine;
-                        break;
-                    }
-
-                case 2:
-                    {
-                        StrSql += "Where IntEstado > 0" + Environment.NewLine;
-                        StrSql += "And DatFecha >= '" + DatFechaI + "'";
-                        StrSql += "And DatFecha <= '" + DatFechaF + "'";
-                        StrSql += "AND  IntEmpresa = " + EmpresaActual + Environment.NewLine;
-                        break;
-                    }
-            }
-
-            StrSql += "Order By  DatFecha ASC" + Environment.NewLine;
-
-            return StrSql;
-        }
+									// se valida si se grabo el registro
+									if (GrabarDocAdquiriente(StrSql))
+									{
+										// se suma una al lote de peticion para enviara a ctualziar
+										LotePeticion += 1;
+										if (SerialesActualizar == "")
+											SerialesActualizar = item.CodigoRegistro;
+										else
+											SerialesActualizar += "," + item.CodigoRegistro;
 
 
-    }
+										// se valida si e lote de peticion es 100
+										if (LotePeticion == 100)
+										{
+											ActualizarEstadoDocumentos(StrUrlProvFacturaE, SerialFacturaFE, NitempresaFE, SerialesActualizar);
+											// se reinician las variables de lotepoeticion y seriales
+											LotePeticion = 0;
+											SerialesActualizar = "";
+										}
+										else if (item == ListaNDConsulta[ListaNDConsulta.Count - 1])
+											ActualizarEstadoDocumentos(StrUrlProvFacturaE, SerialFacturaFE, NitempresaFE, SerialesActualizar);
+									}
+									else
+										ActualizaDocAdquiriente(item.CodigoRegistro, "0", "0", "", 0);
+								}
+							}
+
+							break;
+						}
+
+					case 3:
+						{
+							// Nota Crédito
+							List<NotaCreditoConsulta> ListaNCConsulta = Ctl_NotaCredito.ObtenerNotaCreditoPorAdquiriente(Cl_VariablesGlobales.StrUrlProvFacturaE, SerialFacturaFE, NitempresaFE, DatFechaI, DatFechaF);
+							foreach (HGInetFeAPI.ServicioNotaCredito.NotaCreditoConsulta item in ListaNCConsulta)
+							{
+								if (item.Error == null & item.Aceptacion != 2)
+								{
+									StrSql = "SELECT '" + item.CodigoRegistro + "'" + Environment.NewLine;
+									StrSql += ",'0'" + Environment.NewLine;
+									StrSql += ",0" + Environment.NewLine;
+									StrSql += "," + item.Documento + Environment.NewLine;
+									StrSql += ",'" + item.IdentificacionFacturador + "'" + Environment.NewLine;
+									StrSql += ",'" + item.FechaUltimoProceso + "'" + Environment.NewLine;
+									StrSql += "," + autenticacion.App_Parametros.UsuarioCodigoEmpresa + Environment.NewLine;
+									StrSql += "," + item.IdProceso + Environment.NewLine;
+									StrSql += ",'" + item.DescripcionProceso + "'" + Environment.NewLine;
+									// StrSql += ",'" & item.MotivoRechazo & "'"+ Environment.NewLine;
+									StrSql += ",'" + item.UrlAcuse + "'" + Environment.NewLine;
+									StrSql += ",'" + item.UrlXmlUbl + "'" + Environment.NewLine;
+									StrSql += "," + Tipo + Environment.NewLine;
+									StrSql += ",0" + Environment.NewLine;
+
+									// se valida si se grabo el registro
+									if (GrabarDocAdquiriente(StrSql))
+									{
+										// se suma una al lote de peticion para enviara a ctualziar
+										LotePeticion += 1;
+										if (SerialesActualizar == "")
+											SerialesActualizar = item.CodigoRegistro;
+										else
+											SerialesActualizar += "," + item.CodigoRegistro;
+
+
+										// se valida si e lote de peticion es 100
+										if (LotePeticion == 100)
+										{
+											ActualizarEstadoDocumentos(StrUrlProvFacturaE, SerialFacturaFE, NitempresaFE, SerialesActualizar);
+											// se reinician las variables de lotepoeticion y seriales
+											LotePeticion = 0;
+											SerialesActualizar = "";
+										}
+										else if (item == ListaNCConsulta[ListaNCConsulta.Count - 1])
+											ActualizarEstadoDocumentos(StrUrlProvFacturaE, SerialFacturaFE, NitempresaFE, SerialesActualizar);
+									}
+									else
+										ActualizaDocAdquiriente(item.CodigoRegistro, "0", "0", "", 0);
+								}
+							}
+
+							break;
+						}
+				}
+			}
+			catch (Exception ex)
+			{
+				throw new ApplicationException(ex.Message, ex.InnerException);
+			}
+		}
+
+		public static void ActualizarEstadoDocumentos(string RutaFacturaE, string SerialFacturaFE, string NitempresaFE, string IdDocumentos)
+		{
+			try
+			{
+				Thread TrdActualiza;
+				Cl_Version.EstablecerConfiguracionRegional();
+
+				TrdActualiza = new Thread(() => Ctl_Factura.ActualizarEstadoProcesoERP(RutaFacturaE, SerialFacturaFE, NitempresaFE, IdDocumentos));
+				TrdActualiza.IsBackground = true;
+				TrdActualiza.Start();
+			}
+			catch (Exception ex)
+			{
+				throw new ApplicationException(ex.Message, ex.InnerException);
+			}
+		}
+
+		public bool ActualizaDocAdquiriente(string IdRegistro, string Transaccion, string Documento, string Mensaje = "", byte IntEstado = 1)
+		{
+			try
+			{
+				string StrSql;
+				string Strmensaje;
+				string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
+
+				StrSql = "Update TblDocumentosAdquiriente" + Environment.NewLine;
+				StrSql += "Set IntTransaccion='" + Transaccion + "'" + Environment.NewLine;
+				StrSql += ",IntDocumento=" + Documento + Environment.NewLine;
+				if (Mensaje == "")
+					StrSql += ",IntEstado=" + IntEstado + Environment.NewLine;
+				else
+					// Se valida si el documento esta rechazado en plataforma y ponerlo como procesado
+					if (Mensaje.Contains("se encuentra rechazado"))
+					StrSql += ",IntEstado=  " + IntEstado + Environment.NewLine;
+				StrSql += ",StrMotivoRechazo='" + Mensaje + "'" + Environment.NewLine;
+				StrSql += "Where StrIdRegistro='" + IdRegistro + "'" + Environment.NewLine;
+				if (IntEstado == 0)
+				{
+					StrSql += "And IntTransaccion = '0'" + Environment.NewLine;
+					StrSql += "And IntDocumento = 0" + Environment.NewLine;
+				}
+
+				Strmensaje = Cl_Funciones.EjecutaInstruccion(StrSql, 1, conexion_sql);
+
+				if (Strmensaje == "OK")
+					return true;
+				else
+					return false;
+			}
+			catch (Exception ex)
+			{
+				throw new ApplicationException(ex.Message, ex.InnerException);
+			}
+		}
+
+		public bool GrabarDocAdquiriente(object PStrsql)
+		{
+			try
+			{
+				string StrSql;
+				string Strmensaje;
+				string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
+
+				StrSql = "INSERT INTO TblDocumentosAdquiriente(StrIdRegistro,IntTransaccion,IntDocumento,IntDocAdquiriente,StrTercero,DatFecha,IntEmpresa,IntProcesoDian,StrProcesoDes,StrRutaAcuse,StrRutaXML,IntTipo,IntEstado)" + Environment.NewLine;
+
+				StrSql += PStrsql;
+				Strmensaje = Cl_Funciones.EjecutaInstruccion(StrSql, 1, conexion_sql);
+
+				if (Strmensaje == "OK")
+					return true;
+				else
+					return false;
+			}
+			catch (Exception ex)
+			{
+				throw new ApplicationException(ex.Message, ex.InnerException);
+			}
+		}
+
+		public string SqlConsultaDocAdquiriente(int Tipo, DateTime DatFechaI, DateTime DatFechaF, int StrEstado)
+		{
+			string StrSql = string.Empty;
+
+			int EmpresaActual = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
+
+			StrSql = "Select ";
+			StrSql += " IntGestion as Eliminar" + Environment.NewLine;
+			StrSql += ",StrIdRegistro as IdDocumento" + Environment.NewLine;
+			StrSql += ",IntTransaccion as Transaccion" + Environment.NewLine;
+			StrSql += ",IntDocumento as Documento" + Environment.NewLine;
+			StrSql += ",IntDocAdquiriente as DocAdquiriente" + Environment.NewLine;
+			StrSql += ",StrTercero as Tercero" + Environment.NewLine;
+			StrSql += ", T.StrNombre NombreTercero " + Environment.NewLine;
+			StrSql += ",DatFecha As Fecha" + Environment.NewLine;
+			StrSql += ",IntEmpresa As Empresa" + Environment.NewLine;
+			StrSql += ",IntProcesoDian ProcesoCod " + Environment.NewLine;
+			StrSql += ",IntEstadoEvento As EstadoEvento" + Environment.NewLine;
+			StrSql += ",StrMotivoRechazo As Mensaje" + Environment.NewLine;
+			StrSql += ",StrRutaAcuse As RutaAcuse" + Environment.NewLine;
+			StrSql += ",StrRutaXML As RutaXML" + Environment.NewLine;
+			StrSql += ",IntTipo As Tipo" + Environment.NewLine;
+			StrSql += ",IntEstado As Estado" + Environment.NewLine;
+			StrSql += "From TblDocumentosAdquiriente" + Environment.NewLine;
+			StrSql += "LEFT join tblterceros t  On TblDocumentosAdquiriente.StrTercero = T.Stridtercero" + Environment.NewLine;
+
+			switch (StrEstado)
+			{
+				case 0:
+					{
+						StrSql += "Where IntTipo= " + Tipo + Environment.NewLine;
+						StrSql += "And DatFecha >= '" + DatFechaI + "'" + Environment.NewLine;
+						StrSql += "And DatFecha <= '" + DatFechaF + "'" + Environment.NewLine;
+						StrSql += "AND  IntEmpresa = " + EmpresaActual + Environment.NewLine;
+						break;
+					}
+
+				case 1:
+					{
+						StrSql += "Where IntTipo= " + Tipo + Environment.NewLine;
+						StrSql += "And IntEstado = 0" + Environment.NewLine;
+						StrSql += "AND  IntEmpresa = " + EmpresaActual + Environment.NewLine;
+						break;
+					}
+
+				case 2:
+					{
+						StrSql += "Where IntEstado > 0" + Environment.NewLine;
+						StrSql += "And DatFecha >= '" + DatFechaI + "'";
+						StrSql += "And DatFecha <= '" + DatFechaF + "'";
+						StrSql += "AND  IntEmpresa = " + EmpresaActual + Environment.NewLine;
+						break;
+					}
+			}
+
+			StrSql += "Order By  DatFecha ASC" + Environment.NewLine;
+
+			return StrSql;
+		}
+
+		private void CalculoCufe(List<Guid> id_documentos, TblTransacciones PTransaccionG, int VersionDian, string PinSoftware, string Ident_Obligado, bool BolCrearLog, Guid id_documento)
+		{
+			string StrSql = string.Empty;
+			List<HGInetFeAPI.ServicioDocumento.DocumentoCufe> ListaRespuesta = new List<HGInetFeAPI.ServicioDocumento.DocumentoCufe>();
+			decimal total;
+			int doc = 0;
+			string ambiente_Dian;
+			Cl_FuncionesBDErp ctrl_funcionesbd = new Cl_FuncionesBDErp(autenticacion);
+
+			try
+			{
+				DataTable DtFacturaE = new DataTable();
+
+				string lista_guids = string.Join("'", id_documentos.ToList());
+
+				StrSql = "Select TblFacturaE.IntEmpresa as Empresa" + Environment.NewLine;
+				StrSql += ",TblFacturaE.IntEnviar as Enviar" + Environment.NewLine;
+				StrSql += ",TblFacturaE.IntTransaccion as Transaccion" + Environment.NewLine;
+				StrSql += ",TblFacturaE.IntDocumento as Documento" + Environment.NewLine;
+				StrSql += ",TblDocumentos.DatFecha as Fecha_Doc" + Environment.NewLine;
+				StrSql += ",TblTerceros.StrIdTercero as IdentificacionAdquiriente" + Environment.NewLine;
+				StrSql += ",TblTerceros.strNombre as NombreAdquiriente" + Environment.NewLine;
+				StrSql += ",TblDocumentos.IntNeto as Valor" + Environment.NewLine;
+				StrSql += ",TblFacturaE.Strmensaje as Mensaje" + Environment.NewLine;
+				StrSql += ",TblFacturaE.IdSeguridad as IdSeguridad" + Environment.NewLine;
+				StrSql += ",TblFacturaE.StrRutaPDF as RutaPDF" + Environment.NewLine;
+				StrSql += "From TblFacturaE" + Environment.NewLine;
+				StrSql += "INNER JOIN TblDocumentos ON TblDocumentos.IntEmpresa = TblFacturaE.IntEmpresa AND TblDocumentos.IntTransaccion = TblFacturaE.IntTransaccion AND TblDocumentos.IntDocumento = TblFacturaE.IntDocumento" + Environment.NewLine;
+				StrSql += "INNER JOIN TblTerceros ON TblDocumentos.StrTercero = TblTerceros.StrIdTercero" + Environment.NewLine;
+				StrSql += "WHERE TblFacturaE.IntEmpresa = " + autenticacion.App_Parametros.UsuarioCodigoEmpresa + Environment.NewLine;
+				StrSql += "And TblFacturaE.IdSeguridad IN (" + lista_guids + ")" + Environment.NewLine;
+				StrSql += "And (TblFacturaE.IntProceso <= 2 or TblFacturaE.IntProceso = 92 or TblFacturaE.IntProceso = 93 or TblFacturaE.IntProceso = 94)" + Environment.NewLine;
+				StrSql += "And TblFacturaE.IntEstado = 0" + Environment.NewLine;
+				StrSql += "Order By TblFacturaE.IntDocumento Desc";
+
+				Cl_EjecutarSQL Cmd = new Cl_EjecutarSQL(1, this.autenticacion.BD_Servidor, this.autenticacion.BD_Nombre, 1, this.autenticacion.BD_Usuario, this.autenticacion.BD_Clave, this.autenticacion.App_Codigo, this.autenticacion.App_Usuario);
+				DtFacturaE = Cmd.SelectSqlDataSet(StrSql, "TB1").Tables[0];
+
+				//Proceso para Obtener ruta de la plataforma segun el ambiente configurado en la transaccion
+				AmbientesUrl aenum_ambiente = Cl_Enumeracion.GetEnumObjectByValue<AmbientesUrl>(PTransaccionG.IntEstadoFacturaE);
+
+				// obtiene el parámetro de configuración para consultar la URL de Plataforma
+				string ruta_plataforma_servicios = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPlataformaServicios");
+
+				Cl_Configuraciones clase_configuraciones = new Cl_Configuraciones();
+				string StrUrlProvFacturaE = clase_configuraciones.ObtenerUrl(ruta_plataforma_servicios, aenum_ambiente, 1);
+
+				Ctrl_Empresas _empresa = new Ctrl_Empresas(autenticacion);
+				TblEmpresas datos_empresa = _empresa.Consultar(this.autenticacion.App_Parametros.UsuarioCodigoEmpresa);
+
+				for (var i = 0; i <= DtFacturaE.Rows.Count - 1; i++)
+				{
+					doc = 0;
+
+					// obtiene la información del Documento
+					TblDocumentos PDocumentoG = ConsultarPorCodigo(id_documento);
+
+					doc = PDocumentoG.IntDocumento;
+
+					//obtiene la información del Tercero
+					Ctrl_Terceros _obligado = new Ctrl_Terceros(autenticacion);
+					TblTerceros TerceroG = _obligado.Consultar(PDocumentoG.StrTercero);
+
+					string TipoId = Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetValueFromAmbiente<TipoIdentificacion>(TerceroG.StrTipoId));
+
+					// Se valida si es del sector salud y tiene Anticipos para que no lo sume al total
+					bool Sector_salud = false;
+
+					//Proceso para la Extension de Salud
+					if (PTransaccionG.IntExtensionDIAN == 1)
+					{
+						List<TblExtensionesDian> datos_extension = context.TblExtensionesDian.Where(x => x.IntTransaccion == DtFacturaE.Rows[i]["Transaccion"].ToString() && x.IntDocumento == Convert.ToInt32(DtFacturaE.Rows[i]["Documento"])).ToList();
+
+						if ((datos_extension.Count > 0))
+							Sector_salud = true;
+					}
+
+					// se hace la validacion si dentro del los parametros existe alguno que sea anticipo
+					if (PTransaccionG.IntAplicaValParametro1 == 1 && PTransaccionG.IntSumValaTotal == 1 && PTransaccionG.IntValParametro1 == 1 && Sector_salud == false)
+						total = decimal.Round((PDocumentoG.IntTotal + (PDocumentoG.IntValorPar1 * -1)), 2, MidpointRounding.AwayFromZero) + 0.00M;
+
+					else if (PTransaccionG.IntAplicaValParametro2 == 1 && PTransaccionG.IntSumValaTotal == 1 && PTransaccionG.IntValParametro2 == 1 && Sector_salud == false)
+						total = decimal.Round((PDocumentoG.IntTotal + (PDocumentoG.IntValorPar2 * -1)), 2, MidpointRounding.AwayFromZero) + 0.00M;
+
+					else if (PTransaccionG.IntAplicaValParametro3 == 1 && PTransaccionG.IntSumValaTotal == 1 & PTransaccionG.IntValParametro3 == 1 && Sector_salud == false)
+						total = decimal.Round((PDocumentoG.IntTotal + (PDocumentoG.IntValorPar3 * -1)), 2, MidpointRounding.AwayFromZero) + 0.00M;
+
+					else if (PTransaccionG.IntAplicaValParametro4 == 1 && PTransaccionG.IntSumValaTotal == 1 && PTransaccionG.IntValParametro4 == 1 && Sector_salud == false)
+						total = decimal.Round((PDocumentoG.IntTotal + (PDocumentoG.IntValorPar4 * -1)), 2, MidpointRounding.AwayFromZero) + 0.00M;
+					else
+						total = decimal.Round(PDocumentoG.IntTotal, 2, MidpointRounding.AwayFromZero) + 0.00M;
+
+
+					decimal subtotal = decimal.Round(PDocumentoG.IntSubtotal, 2, MidpointRounding.AwayFromZero) + 0.00M, iva = 0;
+					if (PTransaccionG.IntIva == 1)
+					{
+						iva = ctrl_funcionesbd.GetDocumentoIvaCalc(PTransaccionG.IntIdTransaccion, PDocumentoG.IntDocumento, "0");
+						iva = decimal.Round(iva, 2, MidpointRounding.AwayFromZero) + 0.00M;
+					}
+					else
+						iva = decimal.Round(PDocumentoG.IntIva, 2, MidpointRounding.AwayFromZero) + 0.00M;
+
+					decimal imp1 = decimal.Round(PDocumentoG.IntVrImpuesto1, 2, MidpointRounding.AwayFromZero) + 0.00M;
+					// Se debe informar es ICA "Impuesto de Industria, Comercio y Aviso" 
+					decimal ica = decimal.Round(0, 2) + 0.00M; // Decimal.Round(PDocumentoG.IntRetIca, 2)
+					string CufeFactura = "";
+
+					// se hace validacion si es nota  debito o credito para que consulte el cufe de la factura
+					if (PTransaccionG.IntTipoDocumentoElectronico == 2 | PTransaccionG.IntTipoDocumentoElectronico == 3)
+						CufeFactura = PDocumentoG.StrFacturaECufe;
+
+					if (CufeFactura == "")
+						CufeFactura = "0";
+					if (PTransaccionG.StrClaveTecnicaDIAN == "")
+						PTransaccionG.StrClaveTecnicaDIAN = "0";
+
+					// Se hace validacion si se maneja el Val1 para el calculo de AIU
+					if (PTransaccionG.IntValParametro1 == 1 & PTransaccionG.IntAplicaValParametro1 == 99 & PTransaccionG.IntSumValaTotal == 1)
+						subtotal += decimal.Round(PDocumentoG.IntValorPar1, 2, MidpointRounding.AwayFromZero);
+
+					// Valida a que ambiente de la DIAN en V2 se envia el documento y lo determina plataforma FE
+					if (StrUrlProvFacturaE.Contains("app"))
+						ambiente_Dian = "1";
+					else
+						ambiente_Dian = "2";
+
+					// Enviar los documentos creados
+					if (PTransaccionG.IntTipoDocumentoElectronico == 1 | PTransaccionG.IntTipoDocumentoElectronico == 4 | PTransaccionG.IntTipoDocumentoElectronico == 5)
+					{
+						// Tipo Factura
+						DateTime hora = PDocumentoG.DatFechaGra.Value;
+						DateTime fecha_doc = new DateTime(PDocumentoG.DatFecha.Year, PDocumentoG.DatFecha.Month, PDocumentoG.DatFecha.Day, hora.Hour, hora.Minute, hora.Second);
+
+						// Se agrega validacion si tiene en el detalle impuesto de bolsa y no me afecte el CUFE por que este impuesto no hace parte en Impuesto al consumo
+						CalculoImpconsumoCUFE(ref imp1, PDocumentoG.IntTransaccion, PDocumentoG.IntDocumento);
+
+						string fecha = fecha_doc.ToString(Cl_Fecha.formato_fecha_hginet);
+						string hora_ = fecha_doc.AddHours(5).ToString(Cl_Fecha.formato_hora_zona);
+						string fec_hor = string.Format("{0}{1}", fecha, hora_);
+
+						HGInetFeAPI.ServicioDocumento.DocumentoCufe documento_cufe = new HGInetFeAPI.ServicioDocumento.DocumentoCufe();
+						documento_cufe.Documento = PDocumentoG.IntDocumento;
+						documento_cufe.Prefijo = PTransaccionG.StrPrefijo;
+						if ((PTransaccionG.IntTipoDocumentoElectronico != 4))
+							documento_cufe.ClaveTecnica = PTransaccionG.StrClaveTecnicaDIAN;
+						else
+							documento_cufe.ClaveTecnica = PinSoftware;
+
+						documento_cufe.Fecha = fecha_doc;
+						documento_cufe.DocumentoTipo = 1;
+						documento_cufe.IdVersionDian = VersionDian;
+						documento_cufe.IdentificacionAdquiriente = PDocumentoG.StrTercero.Trim();
+						documento_cufe.IdentificacionObligado = Ident_Obligado;
+						documento_cufe.DataKey = getSHA512Hash(datos_empresa.StrSerialFacturaE + datos_empresa.StrNit);
+						documento_cufe.ValorSubtotal = subtotal;
+						documento_cufe.ValorIva = iva;
+						documento_cufe.ValorIca = ica;
+						documento_cufe.ValorImpuestoConsumo = imp1;
+						documento_cufe.Total = total;
+
+						ListaRespuesta.Add(documento_cufe);
+					}
+					else if (PTransaccionG.IntTipoDocumentoElectronico == 3 | PTransaccionG.IntTipoDocumentoElectronico == 9 | PTransaccionG.IntTipoDocumentoElectronico == 10 | PTransaccionG.IntTipoDocumentoElectronico == 11)
+					{
+						// Tipo Nota Crédito
+
+						// Falta agregar pin_sw por la clave tecnica
+						DateTime hora = PDocumentoG.DatFechaGra.Value;
+						DateTime fecha_doc = new DateTime(PDocumentoG.DatFecha.Year, PDocumentoG.DatFecha.Month, PDocumentoG.DatFecha.Day, hora.Hour, hora.Minute, hora.Second);
+
+						// Se agrega validacion si tiene en el detalle impuesto de bolsa y no me afecte el CUFE por que este impuesto no hace parte en Impuesto al consumo
+						CalculoImpconsumoCUFE(ref imp1, PDocumentoG.IntTransaccion, PDocumentoG.IntDocumento);
+
+						string fecha = fecha_doc.ToString(Cl_Fecha.formato_fecha_hginet);
+						string hora_ = fecha_doc.AddHours(5).ToString(Cl_Fecha.formato_hora_zona);
+						string fec_hor = string.Format("{0}{1}", fecha, hora_);
+
+						HGInetFeAPI.ServicioDocumento.DocumentoCufe documento_cufe = new HGInetFeAPI.ServicioDocumento.DocumentoCufe();
+						documento_cufe.Documento = PDocumentoG.IntDocumento;
+						documento_cufe.Prefijo = PTransaccionG.StrPrefijo;
+						documento_cufe.ClaveTecnica = PinSoftware;
+						documento_cufe.Fecha = fecha_doc;
+						documento_cufe.DocumentoTipo = 3; // PTransaccionG.IntTipoDocumentoElectronico
+						documento_cufe.IdVersionDian = VersionDian;
+						documento_cufe.IdentificacionAdquiriente = PDocumentoG.StrTercero;
+						documento_cufe.IdentificacionObligado = Ident_Obligado;
+						documento_cufe.DataKey = getSHA512Hash(datos_empresa.StrSerialFacturaE + datos_empresa.StrNit);
+						documento_cufe.ValorSubtotal = subtotal;
+						documento_cufe.ValorIva = iva;
+						documento_cufe.ValorIca = ica;
+						documento_cufe.ValorImpuestoConsumo = imp1;
+						documento_cufe.Total = total;
+
+						ListaRespuesta.Add(documento_cufe);
+					}
+					else if (PTransaccionG.IntTipoDocumentoElectronico == 2)
+					{
+						// Tipo Nota Débito
+						// Falta agregar pin_sw por la clave tecnica
+						DateTime hora = PDocumentoG.DatFechaGra.Value;
+						DateTime fecha_doc = new DateTime(PDocumentoG.DatFecha.Year, PDocumentoG.DatFecha.Month, PDocumentoG.DatFecha.Day, hora.Hour, hora.Minute, hora.Second);
+
+						// Se agrega validacion si tiene en el detalle impuesto de bolsa y no me afecte el CUFE por que este impuesto no hace parte en Impuesto al consumo
+						CalculoImpconsumoCUFE(ref imp1, PDocumentoG.IntTransaccion, PDocumentoG.IntDocumento);
+
+						string fecha = fecha_doc.ToString(Cl_Fecha.formato_fecha_hginet);
+						string hora_ = fecha_doc.AddHours(5).ToString(Cl_Fecha.formato_fecha_hginet);
+						string fec_hor = string.Format("{0}{1}", fecha, hora_);
+
+						HGInetFeAPI.ServicioDocumento.DocumentoCufe documento_cufe = new HGInetFeAPI.ServicioDocumento.DocumentoCufe();
+						documento_cufe.Documento = PDocumentoG.IntDocumento;
+						documento_cufe.Prefijo = PTransaccionG.StrPrefijo;
+						documento_cufe.ClaveTecnica = PinSoftware;
+						documento_cufe.Fecha = fecha_doc;
+						documento_cufe.DocumentoTipo = PTransaccionG.IntTipoDocumentoElectronico;
+						documento_cufe.IdVersionDian = VersionDian;
+						documento_cufe.IdentificacionAdquiriente = PDocumentoG.StrTercero;
+						documento_cufe.IdentificacionObligado = Ident_Obligado;
+						documento_cufe.DataKey = getSHA512Hash(datos_empresa.StrSerialFacturaE + datos_empresa.StrNit);
+						documento_cufe.ValorSubtotal = subtotal;
+						documento_cufe.ValorIva = iva;
+						documento_cufe.ValorIca = ica;
+						documento_cufe.ValorImpuestoConsumo = imp1;
+						documento_cufe.Total = total;
+
+						ListaRespuesta.Add(documento_cufe);
+					}
+				}
+
+				try
+				{
+					if (BolCrearLog)
+						Cl_RegistroLog.EscribirLog(new Exception(string.Format("Se Envia a plataforma para calculo de cufe Ruta: {0}", Cl_VariablesGlobales.StrUrlProvFacturaE)), MensajeCategoria.Conexion, MensajeTipo.Exito, MensajeAccion.consulta);
+				
+					ListaRespuesta = HGInetFeAPI.Ctl_Documentos.CalcularCufe(StrUrlProvFacturaE, datos_empresa.StrSerialFacturaE, datos_empresa.StrNit, ListaRespuesta);
+				}
+				catch (Exception ex)
+				{
+					// Codigo unico del mensaje de error
+					switch (System.Runtime.InteropServices.Marshal.GetHRForException(ex))
+					{
+						case -2146233083:
+							{
+								throw new ApplicationException("No fue posible la generacion del CUFE, por favor intentar luego.");
+							}
+						default:
+							{
+								throw ex;
+							}
+					}
+				}
+
+				foreach (HGInetFeAPI.ServicioDocumento.DocumentoCufe item in ListaRespuesta)
+				{
+					if (item.Error != null && !string.IsNullOrWhiteSpace(item.Cufe))
+					{
+						ctrl_funcionesbd.ActualizaDocumentoCampoString(PTransaccionG.IntIdTransaccion, item.Documento, "StrFacturaECufe", item.Cufe);
+						ctrl_funcionesbd.ActualizaFacturaECampo(PTransaccionG.IntIdTransaccion, item.Documento, "StrCodigoQR", item.QR);
+					}
+					else
+					{
+						if (BolCrearLog)
+							Cl_RegistroLog.EscribirLog(new Exception(string.Format("Se presentó inconsistencia generando el CUFE del documento: {0},{1}", item.Documento, item.Error.Mensaje)), MensajeCategoria.Conexion, MensajeTipo.Exito, MensajeAccion.consulta);
+
+						throw new Exception(string.Format("Se presentó inconsistencia generando el CUFE del documento: {0},{1}", item.Documento, item.Error.Mensaje));
+					}
+				}
+				if (BolCrearLog)
+					Cl_RegistroLog.EscribirLog(new Exception("Se actualizan Qr y Cufe en TblDocumentos"), MensajeCategoria.Conexion, MensajeTipo.Exito, MensajeAccion.consulta);
+			}
+			catch (Exception ex)
+			{
+				Cl_RegistroLog.EscribirLog(ex, MensajeCategoria.Conexion, MensajeTipo.Error, MensajeAccion.consulta, string.Format("Generando CUFE Transaccion: {0}, Documento: {1}", PTransaccionG.IntIdTransaccion, doc));
+				throw ex;
+			}
+		}
+
+
+		public void CalculoImpconsumoCUFE(ref decimal imp1, string transaccion, int documento)
+		{
+			try
+			{
+				string StrSql = string.Empty;
+				int EmpresaActual = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
+				string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
+
+				// Se agrega validacion si tiene en el detalle impuesto de bolsa y no me afecte el CUFE por que este impuesto no hace parte en Impuesto al consumo
+				StrSql = "SELECT  sum(d.IntVrImpuesto1) AS Imp_Bolsa" + Environment.NewLine;
+				StrSql += "FROM   TblDetalleDocumentos d" + Environment.NewLine;
+				StrSql += "inner join tblproductos p  on p.StrIdProducto = d.StrProducto" + Environment.NewLine;
+				StrSql += "Where d.IntEmpresa = " + EmpresaActual + Environment.NewLine;
+				StrSql += "And (d.IntTransaccion = '" + transaccion + "')" + Environment.NewLine;
+				StrSql += " AND (d.IntDocumento = " + documento + ")" + Environment.NewLine;
+				StrSql += " AND (p.IntAIU = " + 4 + ")" + Environment.NewLine;
+				StrSql += " And (p.IntImpConsumo > " + 0 + ")" + Environment.NewLine;
+				StrSql += " And (p.IntImpuesto1 = " + 0 + ")" + Environment.NewLine;
+				// strsql += "Group by d.StrProducto" & vbCrLf
+
+				decimal Bolsa = 0;
+
+				try
+				{
+					Bolsa = decimal.Round(Convert.ToDecimal(Cl_FuncionesBD.RetornaSql(StrSql, conexion_sql, true)), 2);
+				}
+				catch (Exception ex)
+				{
+					Bolsa = 0;
+				}
+
+				if (Bolsa > 0)
+					imp1 = imp1 - Bolsa;
+
+				StrSql = "SELECT  sum(d.IntVrImpuesto1) AS Imp_Bolsa" + Environment.NewLine;
+				StrSql += "FROM   TblDetalleDocumentos d" + Environment.NewLine;
+				StrSql += "inner join tblproductos p  on p.StrIdProducto = d.StrProducto" + Environment.NewLine;
+				StrSql += "Where d.IntEmpresa = " + EmpresaActual + Environment.NewLine;
+				StrSql += "And (d.IntTransaccion = '" + transaccion + "')" + Environment.NewLine;
+				StrSql += " AND (d.IntDocumento = " + documento + ")" + Environment.NewLine;
+				StrSql += " AND (p.IntAIU <> " + 4 + ")" + Environment.NewLine;
+				StrSql += " And (p.IntImpConsumo > " + 0 + ")" + Environment.NewLine;
+				StrSql += " And (p.IntImpuesto1 = " + 0 + ")" + Environment.NewLine;
+				// strsql += "Group by d.StrProducto" & vbCrLf
+
+				decimal Imp_consumo_nominal = 0;
+				try
+				{
+					Imp_consumo_nominal = decimal.Round(Convert.ToDecimal(Cl_FuncionesBD.RetornaSql(StrSql, conexion_sql, true)), 2);
+				}
+				catch (Exception ex)
+				{
+					Imp_consumo_nominal = 0;
+				}
+
+				if (Imp_consumo_nominal > 0)
+					imp1 = imp1 - Imp_consumo_nominal;
+
+				StrSql = "SELECT  sum(d.IntVrImpuesto2) AS Imp_Consumo2" + Environment.NewLine;
+				StrSql += "FROM   TblDetalleDocumentos d" + Environment.NewLine;
+				StrSql += "inner join tblproductos p  on p.StrIdProducto = d.StrProducto" + Environment.NewLine;
+				StrSql += "Where d.IntEmpresa = " + EmpresaActual + Environment.NewLine;
+				StrSql += "And (d.IntTransaccion = '" + transaccion + "')" + Environment.NewLine;
+				StrSql += " AND (d.IntDocumento = " + documento + ")" + Environment.NewLine;
+				StrSql += " AND (p.IntAIU <> " + 5 + ")" + Environment.NewLine;
+				// StrSql += " And (p.IntImpConsumo > " & 0 & ")" & vbCrLf
+				StrSql += " And (p.IntImpuesto2 > " + 0 + ")" + Environment.NewLine;
+				// strsql += "Group by d.StrProducto" & vbCrLf
+
+				decimal Imp_consumo2 = 0;
+				try
+				{
+					Imp_consumo2 = decimal.Round(Convert.ToDecimal(Cl_FuncionesBD.RetornaSql(StrSql, conexion_sql, true)), 2);
+				}
+				catch (Exception ex)
+				{
+					Imp_consumo2 = 0;
+				}
+
+				if (Imp_consumo2 > 0)
+					imp1 = imp1 - Imp_consumo2;
+
+
+				StrSql = "SELECT  sum(d.IntVrImpuesto2) AS Imp_Consumo2" + Environment.NewLine;
+				StrSql += "FROM   TblDetalleDocumentos d" + Environment.NewLine;
+				StrSql += "inner join tblproductos p  on p.StrIdProducto = d.StrProducto" + Environment.NewLine;
+				StrSql += "Where d.IntEmpresa = " + EmpresaActual + Environment.NewLine;
+				StrSql += "And (d.IntTransaccion = '" + transaccion + "')" + Environment.NewLine;
+				StrSql += " AND (d.IntDocumento = " + documento + ")" + Environment.NewLine;
+				StrSql += " AND (p.IntAIU = " + 5 + ")" + Environment.NewLine;
+				StrSql += " And (p.IntImpConsumo > " + 0 + ")" + Environment.NewLine;
+				StrSql += " And (p.IntImpuesto2 = " + 0 + ")" + Environment.NewLine;
+				// strsql += "Group by d.StrProducto" & vbCrLf
+
+				decimal Imp_consumo2_nominal = 0;
+				try
+				{
+					Imp_consumo2_nominal = decimal.Round(Convert.ToDecimal(Cl_FuncionesBD.RetornaSql(StrSql, conexion_sql, true)), 2);
+				}
+				catch (Exception ex)
+				{
+					Imp_consumo2_nominal = 0;
+				}
+
+				if (Imp_consumo2_nominal > 0)
+					imp1 = imp1 - Imp_consumo2_nominal;
+			}
+			catch (Exception ex)
+			{
+				throw new ApplicationException(ex.Message, ex.InnerException);
+			}
+		}
+
+		/// <summary>
+		/// Encripta el serial de la empresa en SHA512
+		/// </summary>
+		/// <param name="strSerial">Serial de la empresa mas el nit de la compañia</param>
+		/// <returns></returns>
+		public static string getSHA512Hash(string strSerial)
+		{
+			System.Security.Cryptography.SHA512CryptoServiceProvider sha512Obj = new System.Security.Cryptography.SHA512CryptoServiceProvider();
+			byte[] bytesToHash = System.Text.Encoding.ASCII.GetBytes(strSerial);
+
+			bytesToHash = sha512Obj.ComputeHash(bytesToHash);
+
+			string strResult = "";
+
+			foreach (byte b in bytesToHash)
+				strResult += b.ToString("x2");
+
+			return strResult;
+		}
+
+	}
 }
