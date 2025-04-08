@@ -638,6 +638,7 @@ namespace HGIWebApi.ApiControllers
                     {
                         Codigo = tercero.StrIdTercero,
                         Descripcion = tercero.StrNombre,
+                        Dato1 = tercero.StrDato1,
                         IdSeguridad = tercero.IdSeguridad
                     };
 

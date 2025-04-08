@@ -154,6 +154,7 @@ namespace HGICtrlGeneral.Terceros
                          {
                              Codigo = item.StrIdTercero,
                              Descripcion = item.StrNombre,
+                             Dato1 = item.StrDato1,
                              IdSeguridad = item.IdSeguridad
                          });
 

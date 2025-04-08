@@ -682,6 +682,9 @@ function CargarListaLookup(url, Nombre, titulo, codigo, descripcion, index) {
 
     // Asignar valor title label campo
     //$('#.dx-field-label').attr('title', 'value');
+    var Valores_Defecto = JSON.parse(sessionStorage.getItem("Valores_Defecto"));
+    var ver_dato1 = Valores_Defecto.BitTerceroConsultaDato1;
+    var dato1 = "StrDato1";
 
     if (!url) {
         var listaLookup = $('#' + Nombre).dxLookup({
@@ -689,7 +692,7 @@ function CargarListaLookup(url, Nombre, titulo, codigo, descripcion, index) {
             closeOnOutsideClick: true,
             //*****************************************************************		
             searchMode: "contains",
-            searchExpr: [codigo, descripcion],
+            searchExpr: (ver_dato1 && codigo == "StrIdTercero") ? [codigo, descripcion, dato1] : [codigo, descripcion],
             //value: (cellInfo.value == undefined) ? valor : cellInfo.value,
             valueExpr: codigo,
             displayExpr: descripcion,
@@ -772,11 +775,27 @@ function CargarListaLookup(url, Nombre, titulo, codigo, descripcion, index) {
             dropDownOptions: {
                 title: titulo,
                 hideOnOutsideClick: true,
+                minWidth: 400,
+                maxWidth: 600,
+
             },
             itemTemplate: function (datos) {
-                try {
-                    return datos[codigo] + ' - ' + datos[descripcion];
-                } catch (e) { }
+                //try {
+                //    return datos[codigo] + ' - ' + datos[descripcion];
+                //} catch (e) { }
+                if (ver_dato1 && codigo == "StrIdTercero") {
+                    try {
+                        if (datos[dato1] == null || datos[dato1] == "") {
+                            return datos[codigo] + ' - ' + datos[descripcion];
+                        } else {
+                            return datos[codigo] + ' - ' + datos[descripcion] + ' - ' + datos[dato1];
+                        }
+                    } catch (e) { }
+                } else {
+                    try {
+                        return datos[codigo] + ' - ' + datos[descripcion];
+                    } catch (e) { }
+                }
             },
         });
     } else {
@@ -790,8 +809,7 @@ function CargarListaLookup(url, Nombre, titulo, codigo, descripcion, index) {
                 //key: 'IdSeguridad',
                 key: codigo,
                 loadUrl: sessionStorage.getItem("RutaServicios") + url,
-                loadParams: { select: "[ '" + codigo + "','" + descripcion + "']" },
-                //loadParams: { select: "[ 'IdSeguridad','" + codigo + "','" + descripcion + "']" },
+                loadParams: (ver_dato1 && codigo == "StrIdTercero") ? { select: "[ '" + codigo + "','" + descripcion + "','" + dato1 + "']" } : { select: "[ '" + codigo + "','" + descripcion + "']" },
                 onBeforeSend: function (method, ajaxOptions) {
                     ajaxOptions.data.sort = '[{"selector":' + "'" + descripcion + "'" + ',"desc":false}]'
                     ajaxOptions.headers = {
@@ -857,7 +875,7 @@ function CargarListaLookup(url, Nombre, titulo, codigo, descripcion, index) {
             closeOnOutsideClick: true,
             //*****************************************************************		
             searchMode: "contains",
-            searchExpr: [codigo, descripcion],
+            searchExpr: (ver_dato1 && codigo == "StrIdTercero") ? [codigo, descripcion, dato1] : [codigo, descripcion],
             //value: (cellInfo.value == undefined) ? valor : cellInfo.value,
             valueExpr: codigo,
             displayExpr: descripcion,
@@ -889,11 +907,27 @@ function CargarListaLookup(url, Nombre, titulo, codigo, descripcion, index) {
             dropDownOptions: {
                 title: titulo,
                 hideOnOutsideClick: true,
+                minWidth: 400,
+                maxWidth: 600,
+
             },
             itemTemplate: function (datos) {
-                try {
-                    return datos[codigo] + ' - ' + datos[descripcion];
-                } catch (e) { }
+                //try {
+                //    return datos[codigo] + ' - ' + datos[descripcion];
+                //} catch (e) { }
+                if (ver_dato1 && codigo == "StrIdTercero") {
+                    try {
+                        if (datos[dato1] == null || datos[dato1] == "") {
+                            return datos[codigo] + ' - ' + datos[descripcion];
+                        } else {
+                            return datos[codigo] + ' - ' + datos[descripcion] + ' - ' + datos[dato1];
+                        }
+                    } catch (e) { }
+                } else {
+                    try {
+                        return datos[codigo] + ' - ' + datos[descripcion];
+                    } catch (e) { }
+                }
             },
         });
     }
@@ -906,6 +940,9 @@ function CargarListaLookupC(url, Nombre, titulo, codigo, descripcion, index) {
 
     // Asignar valor title label campo
     //$('#.dx-field-label').attr('title', 'value');
+    var Valores_Defecto = JSON.parse(sessionStorage.getItem("Valores_Defecto"));
+    var ver_dato1 = Valores_Defecto.BitTerceroConsultaDato1;
+    var dato1 = "StrDato1";
 
     if (!url) {
         var listaLookup = $('#' + Nombre).dxLookup({
@@ -913,7 +950,7 @@ function CargarListaLookupC(url, Nombre, titulo, codigo, descripcion, index) {
             closeOnOutsideClick: true,
             //*****************************************************************		
             searchMode: "contains",
-            searchExpr: [codigo, descripcion],
+            searchExpr: (ver_dato1 && codigo == "StrIdTercero") ? [codigo, descripcion, dato1] : [codigo, descripcion],
             //value: (cellInfo.value == undefined) ? valor : cellInfo.value,
             valueExpr: codigo,
             displayExpr: descripcion,
@@ -994,11 +1031,27 @@ function CargarListaLookupC(url, Nombre, titulo, codigo, descripcion, index) {
             dropDownOptions: {
                 title: titulo,
                 hideOnOutsideClick: true,
+                minWidth: 400,
+                maxWidth: 600,
             },
             itemTemplate: function (datos) {
-                try {
-                    return datos[codigo] + ' - ' + datos[descripcion];
-                } catch (e) { }
+                //try {
+                //    return datos[codigo] + ' - ' + datos[descripcion];
+                //} catch (e) { }
+
+                if (ver_dato1 && codigo == "StrIdTercero") {
+                    try {
+                        if (datos[dato1] == null || datos[dato1] == "") {
+                            return datos[codigo] + ' - ' + datos[descripcion];
+                        } else {
+                            return datos[codigo] + ' - ' + datos[descripcion] + ' - ' + datos[dato1];
+                        }
+                    } catch (e) { }
+                } else {
+                    try {
+                        return datos[codigo] + ' - ' + datos[descripcion];
+                    } catch (e) { }
+                }
             },
         });
     } else {
@@ -1012,8 +1065,7 @@ function CargarListaLookupC(url, Nombre, titulo, codigo, descripcion, index) {
                 //key: 'IdSeguridad',
                 key: codigo,
                 loadUrl: sessionStorage.getItem("RutaServicios") + url,
-                loadParams: { select: "[ '" + codigo + "','" + descripcion + "']" },
-                //loadParams: { select: "[ 'IdSeguridad','" + codigo + "','" + descripcion + "']" },
+                loadParams: (ver_dato1 && codigo == "StrIdTercero") ? { select: "[ '" + codigo + "','" + descripcion + "','" + dato1 + "']" } : { select: "[ '" + codigo + "','" + descripcion + "']" },
                 onBeforeSend: function (method, ajaxOptions) {
                     ajaxOptions.data.sort = '[{"selector":' + "'" + codigo + "'" + ',"desc":false}]'
                     ajaxOptions.headers = {
@@ -1076,7 +1128,7 @@ function CargarListaLookupC(url, Nombre, titulo, codigo, descripcion, index) {
             closeOnOutsideClick: true,
             //*****************************************************************		
             searchMode: "contains",
-            searchExpr: [codigo, descripcion],
+            searchExpr: (ver_dato1 && codigo == "StrIdTercero") ? [codigo, descripcion, dato1] : [codigo, descripcion],
             //value: (cellInfo.value == undefined) ? valor : cellInfo.value,
             valueExpr: codigo,
             displayExpr: descripcion,
@@ -1115,11 +1167,27 @@ function CargarListaLookupC(url, Nombre, titulo, codigo, descripcion, index) {
             dropDownOptions: {
                 title: titulo,
                 hideOnOutsideClick: true,
+                minWidth: 400,
+                maxWidth: 600,
             },
             itemTemplate: function (datos) {
-                try {
-                    return datos[codigo] + ' - ' + datos[descripcion];
-                } catch (e) { }
+                //try {
+                //    return datos[codigo] + ' - ' + datos[descripcion];
+                //} catch (e) { }
+
+                if (ver_dato1 && codigo == "StrIdTercero") {
+                    try {
+                        if (datos[dato1] == null || datos[dato1] == "") {
+                            return datos[codigo] + ' - ' + datos[descripcion];
+                        } else {
+                            return datos[codigo] + ' - ' + datos[descripcion] + ' - ' + datos[dato1];
+                        }
+                    } catch (e) { }
+                } else {
+                    try {
+                        return datos[codigo] + ' - ' + datos[descripcion];
+                    } catch (e) { }
+                }
             },
         });
     }

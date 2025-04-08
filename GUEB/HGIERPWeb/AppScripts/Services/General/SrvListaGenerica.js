@@ -479,6 +479,10 @@ function Set_hgi_datos_Lista(Valor, Datos_hgi, txt_hgi, nombre_hgi, txt_IdSeguri
 
 function CargarListaLookupGen(url, Nombre, titulo, codigo, descripcion, index, Nombre_Function, Requerido, opcionTodos) {
 
+    var Valores_Defecto = JSON.parse(sessionStorage.getItem("Valores_Defecto"));
+    var ver_dato1 = Valores_Defecto.BitTerceroConsultaDato1;
+    var dato1 = "StrDato1";
+
     if (opcionTodos != null || opcionTodos != undefined) {
         opcionTodos = opcionTodos.toLowerCase();
     } else {
@@ -491,8 +495,7 @@ function CargarListaLookupGen(url, Nombre, titulo, codigo, descripcion, index, N
 		dataSource: DevExpress.data.AspNet.createStore({
 			key: codigo,
 			loadUrl: sessionStorage.getItem("RutaServicios") + url,
-			//loadParams: { select: "[ 'IdSeguridad','" + codigo + "','" + descripcion + "']" },
-			loadParams: { select: "[ '" + codigo + "','" + descripcion + "']" },
+			loadParams: (ver_dato1 && codigo == "StrIdTercero") ? { select: "[ '" + codigo + "','" + descripcion + "','" + dato1 + "']" } : { select: "[ '" + codigo + "','" + descripcion + "']" },
 			onBeforeSend: function (method, ajaxOptions) {
 				ajaxOptions.data.sort = '[{"selector":' + "'" + descripcion + "'" + ',"desc":false}]'
 				ajaxOptions.headers = {
@@ -501,7 +504,7 @@ function CargarListaLookupGen(url, Nombre, titulo, codigo, descripcion, index, N
 			}
 		}),		
 		//*****************************************************************		
-		searchExpr: [codigo, descripcion],
+		searchExpr: (ver_dato1 && codigo == "StrIdTercero") ? [codigo, descripcion, dato1] : [codigo, descripcion],
 		valueExpr: codigo,
 		displayExpr: descripcion,
 		showPopupTitle: false,
@@ -514,6 +517,8 @@ function CargarListaLookupGen(url, Nombre, titulo, codigo, descripcion, index, N
 		dropDownOptions: {
 			hideOnOutsideClick: true,
 			showTitle: true,
+			minWidth: 400,
+			maxWidth: 600,
 		},
 		onOpened: function (e) {
 			var abriendo = true;
@@ -583,14 +588,19 @@ function CargarListaLookupGen(url, Nombre, titulo, codigo, descripcion, index, N
 			} catch (e) { }
 		},
 		itemTemplate: function (datos) {
-			try {
-				if (codigo == descripcion) {
-					return datos[descripcion];
-				} else {
-					return datos[codigo] + ' - ' + datos[descripcion];
-				}
-
-			} catch (e) { }
+                if (ver_dato1 && codigo == "StrIdTercero") {
+                    try {
+                        if (datos[dato1] == null || datos[dato1] == "") {
+                            return datos[codigo] + ' - ' + datos[descripcion];
+                        } else {
+                            return datos[codigo] + ' - ' + datos[descripcion] + ' - ' + datos[dato1];
+                        }
+                    } catch (e) { }
+                } else {
+                    try {
+                        return datos[codigo] + ' - ' + datos[descripcion];
+                    } catch (e) { }
+                }
 		},
 
 	});

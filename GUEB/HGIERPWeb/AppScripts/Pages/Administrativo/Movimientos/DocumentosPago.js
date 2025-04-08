@@ -4481,6 +4481,10 @@ app.controller('F4TercerosController', function F4TercerosController($scope, $ro
     $rootScope.ConsultarTerceros = function () {
         imagen_de_carga = false;
         SrvTerceros.ObtenerSinPermiso().then(function (data) {
+
+            var Valores_Defecto = JSON.parse(sessionStorage.getItem("Valores_Defecto"));
+            var ver_dato1 = Valores_Defecto.BitTerceroConsultaDato1;
+
             imagen_de_carga = true;
             Datos_F4_Tercero = data;
 
@@ -4512,24 +4516,47 @@ app.controller('F4TercerosController', function F4TercerosController($scope, $ro
                     setTimeout(function () {
                         $('#gridF4Terceros :input:first').attr('id', 'txtFiltroCodigoTercero_');
                         $('#gridF4Terceros :input:eq(1)').attr('id', 'txtFiltroDescrTercero_');
+                        $('#gridF4Terceros :input:eq(2)').attr('id', 'txtFiltroTerceroDato1_');
+
                         $('#txtFiltroCodigoTercero_').focus();
 
                         $('#gridF4Terceros :input:first').attr('tabindex', '1000000');
                         $('#gridF4Terceros :input:eq(1)').attr('tabindex', '1000001');
+                        $('#gridF4Terceros :input:eq(2)').attr('tabindex', '1000002');
 
                         $('#txtFiltroCodigoTercero_').keydown(function (event) {
                             if (event.keyCode == 39) {
-                                $('#txtFiltroDescrTercero_').focus();
+                                setTimeout(function () {
+                                    $('#txtFiltroDescrTercero_').focus();
+                                }, 100);
                             }
+
                             if (event.keyCode == 40) {
                                 $('#gridF4Terceros').dxDataGrid({ focusedRowIndex: 0 });
                                 $('#gridF4Terceros tr:eq(2)').focus();
                             }
                         });
+
                         $('#txtFiltroDescrTercero_').keydown(function (event) {
                             if (event.keyCode == 37) {
                                 $('#txtFiltroCodigoTercero_').focus();
-                            } if (event.keyCode == 40) {
+                            }
+
+                            if (event.keyCode == 39) {
+                                $('#txtFiltroTerceroDato1_').focus();
+                            }
+
+                            if (event.keyCode == 40) {
+                                $('#gridF4Terceros').dxDataGrid({ focusedRowIndex: 0 });
+                                $('#gridF4Terceros tr:eq(2)').focus();
+                            }
+                        });
+
+                        $('#txtFiltroTerceroDato1_').keydown(function (event) {
+                            if (event.keyCode == 37) {
+                                $('#txtFiltroDescrTercero_').focus();
+                            }
+                            if (event.keyCode == 40) {
                                 $('#gridF4Terceros').dxDataGrid({ focusedRowIndex: 0 });
                                 $('#gridF4Terceros tr:eq(2)').focus();
                             }
@@ -4555,6 +4582,11 @@ app.controller('F4TercerosController', function F4TercerosController($scope, $ro
                 {
                     caption: "Descripción",
                     dataField: "Descripcion"
+                },
+                {
+                    caption: "Dato1",
+                    dataField: "Dato1",
+                    visible: ver_dato1
                 }]
             });
 
@@ -5281,7 +5313,11 @@ function AbrirModalPagosNaturalezas(control, tipo, banco) {
 
 function AbrirModalPagosTerceros(control, tipo) {
 
+    var Valores_Defecto = JSON.parse(sessionStorage.getItem("Valores_Defecto"));
+    var ver_dato1 = Valores_Defecto.BitTerceroConsultaDato1;
+
     index_pago = control;
+
     if (event.keyCode == "115" || tipo == "Boton") {
 
         abrirModal("modal_F4_Tercero");
@@ -5311,35 +5347,61 @@ function AbrirModalPagosTerceros(control, tipo) {
             {
                 caption: "Descripción",
                 dataField: "Descripcion"
+            },
+            {
+                caption: "Dato1",
+                dataField: "Dato1",
+                visible: ver_dato1
             }]
         });
 
-        var txtconId = $('#txtFiltroCodigo_F4Tercero');
-        if (txtconId.length == 0) {
-            $('#gridF4Terceros :input:first').attr('id', 'txtFiltroCodigo_F4Tercero');
-        }
+        //var txtconId = $('#txtFiltroCodigo_F4Tercero');
+        //if (txtconId.length == 0) {
+        //    $('#gridF4Terceros :input:first').attr('id', 'txtFiltroCodigo_F4Tercero');
+        //}
 
         ////*********Se agrega procedimiento para crear funciones de teclas en el grid
         $('#gridF4Terceros :input:first').attr('id', 'txtFiltroCodigoTercero_');
         $('#gridF4Terceros :input:eq(1)').attr('id', 'txtFiltroDescrTercero_');
+        $('#gridF4Terceros :input:eq(2)').attr('id', 'txtFiltroTerceroDato1_');
+
         $('#txtFiltroCodigoTercero_').focus();
 
         $('#gridF4Terceros :input:first').attr('tabindex', '1000000');
         $('#gridF4Terceros :input:eq(1)').attr('tabindex', '1000001');
+        $('#gridF4Terceros :input:eq(2)').attr('tabindex', '1000002');
 
         $('#txtFiltroCodigoTercero_').keydown(function (event) {
             if (event.keyCode == 39) {
-                $('#txtFiltroDescrTercero_').focus();
-            }
+                setTimeout(function () {
+                    $('#txtFiltroDescrTercero_').focus();
+                }, 100);            }
+
             if (event.keyCode == 40) {
                 $('#gridF4Terceros').dxDataGrid({ focusedRowIndex: 0 });
                 $('#gridF4Terceros tr:eq(2)').focus();
             }
         });
+
         $('#txtFiltroDescrTercero_').keydown(function (event) {
             if (event.keyCode == 37) {
                 $('#txtFiltroCodigoTercero_').focus();
-            } if (event.keyCode == 40) {
+            }
+            if (event.keyCode == 39) {
+                $('#txtFiltroTerceroDato1_').focus();
+            }
+
+            if (event.keyCode == 40) {
+                $('#gridF4Terceros').dxDataGrid({ focusedRowIndex: 0 });
+                $('#gridF4Terceros tr:eq(2)').focus();
+            }
+        });
+
+        $('#txtFiltroTerceroDato1_').keydown(function (event) {
+            if (event.keyCode == 37) {
+                $('#txtFiltroDescrTercero_').focus();
+            }
+            if (event.keyCode == 40) {
                 $('#gridF4Terceros').dxDataGrid({ focusedRowIndex: 0 });
                 $('#gridF4Terceros tr:eq(2)').focus();
             }
@@ -5352,6 +5414,11 @@ function AbrirModalPagosTerceros(control, tipo) {
         $('#txtFiltroDescrTercero_').focus(function () {
             $('#gridF4Terceros').dxDataGrid({ focusedRowIndex: -1 });
             foco_campo_actual_ = 'descripcion';
+        });
+
+        $('#txtFiltroTerceroDato1_').focus(function () {
+            $('#gridF4Terceros').dxDataGrid({ focusedRowIndex: -1 });
+            foco_campo_actual_ = 'dato1';
         });
 
         try {
