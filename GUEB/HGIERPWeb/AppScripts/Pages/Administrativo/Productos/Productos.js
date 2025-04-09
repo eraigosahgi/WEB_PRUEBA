@@ -39,6 +39,14 @@ var Datos_Producto_StrIdProducto,
 	Datos_Producto_IntPrecioVenta,
 	Datos_Producto_IntPorcentajeDscto1,
     Datos_Producto_StrParam1,
+    Datos_Producto_StrParam2,
+    Datos_Producto_StrParam3,
+    Datos_Producto_StrParam4,
+    Datos_Producto_StrParam5,
+    Datos_Producto_StrParam6,
+    Datos_Producto_StrParam7,
+    Datos_Producto_StrParam8,
+    Datos_Producto_StrParam9,
     Datos_Producto_StrPParametro1,
     Datos_Producto_StrPParametro2,
     Datos_Producto_StrPParametro3,
@@ -562,7 +570,35 @@ app.controller('GestionProductosController', function GestionProductosController
                 $("#txtMaestroProductos_ManejaLote").dxCheckBox({ tabIndex: 23101190 });
                 $("#txtMaestroProductos_ImpPlastico").dxCheckBox({ tabIndex: 23101191 });
                 $("#txtMaestroProductos_Excluido").dxCheckBox({ tabIndex: 23101192 });
+
                 $("#BtnGuardarProducto").dxButton({ tabIndex: 23101193 });
+
+                $("#txtProductos_StrPParametro1").dxLookup({ tabIndex: 23101194 });
+                $("#txtProductos_StrPParametro2").dxLookup({ tabIndex: 23101195 });
+                $("#txtProductos_StrPParametro3").dxLookup({ tabIndex: 23101196 });
+                $("#txtProductos_StrPParametro4").dxLookup({ tabIndex: 23101197 });
+                $("#txtProductos_StrPParametro5").dxLookup({ tabIndex: 23101198 });
+                $("#txtProductos_StrPParametro6").dxLookup({ tabIndex: 23101199 });
+                $("#txtMaestroProductos_ProductoPrincipal").dxLookup({ tabIndex: 23101200 });
+                $("#txtProductos_StrConceptoPago").dxLookup({ tabIndex: 23101201 });
+
+                $("#txtProductos_StrParam1").dxTextBox({ tabIndex: 23101202 });
+                $("#txtProductos_StrParam2").dxTextBox({ tabIndex: 23101203 });
+                $("#txtProductos_StrParam3").dxTextBox({ tabIndex: 23101204 });
+                $("#txtProductos_StrParam4").dxTextBox({ tabIndex: 23101205 });
+                $("#txtProductos_StrParam5").dxTextBox({ tabIndex: 23101206 });
+                $("#txtProductos_StrParam6").dxTextBox({ tabIndex: 23101207 });
+                $("#txtProductos_StrParam7").dxTextBox({ tabIndex: 23101208 });
+                $("#txtProductos_StrParam8").dxTextBox({ tabIndex: 23101209 });
+                $("#txtProductos_StrParam9").dxTextBox({ tabIndex: 23101210 });
+
+
+                $('#txtProductos_StrParam9').keydown(function (data) {
+                    if (data.keyCode == 13 || data.keyCode == 113) {
+                        $("#BtnGuardarProducto").focus();
+                    }
+                });
+
                 break;
         }
 
@@ -2877,6 +2913,15 @@ app.controller('GestionProductosController', function GestionProductosController
             //$("#txtMaestroProductos_ListaChequeo").dxCheckBox({ value: data.IntListaChequeo });
             //$("#txtMaestroProductos_Descuento").dxNumberBox({ value: data.IntDescuento });
             $("#txtProductos_StrParam1").dxTextBox({ value: data.StrParam1, disabled: solo_ver });
+            $("#txtProductos_StrParam2").dxTextBox({ value: data.StrParam2, disabled: solo_ver });
+            $("#txtProductos_StrParam3").dxTextBox({ value: data.StrParam3, disabled: solo_ver });
+            $("#txtProductos_StrParam4").dxTextBox({ value: data.StrParam4, disabled: solo_ver });
+            $("#txtProductos_StrParam5").dxTextBox({ value: data.StrParam5, disabled: solo_ver });
+            $("#txtProductos_StrParam6").dxTextBox({ value: data.StrParam6, disabled: solo_ver });
+            $("#txtProductos_StrParam7").dxTextBox({ value: data.StrParam7, disabled: solo_ver });
+            $("#txtProductos_StrParam8").dxTextBox({ value: data.StrParam8, disabled: solo_ver });
+            $("#txtProductos_StrParam9").dxTextBox({ value: data.StrParam9, disabled: solo_ver });
+
             $("#txtProductos_StrPParametro1").dxLookup({ value: data.StrPParametro1, disabled: solo_ver });
             $("#txtProductos_StrPParametro2").dxLookup({ value: data.StrPParametro2, disabled: solo_ver });
             $("#txtProductos_StrPParametro3").dxLookup({ value: data.StrPParametro3, disabled: solo_ver });
@@ -3046,6 +3091,14 @@ app.controller('GestionProductosController', function GestionProductosController
             //$("#txtMaestroProductos_ListaChequeo").dxCheckBox({ value: "" });
             //$("#txtMaestroProductos_Descuento").dxNumberBox({ value: "" });
             $("#txtProductos_StrParam1").dxTextBox({ value: null });
+            $("#txtProductos_StrParam2").dxTextBox({ value: null });
+            $("#txtProductos_StrParam3").dxTextBox({ value: null });
+            $("#txtProductos_StrParam4").dxTextBox({ value: null });
+            $("#txtProductos_StrParam5").dxTextBox({ value: null });
+            $("#txtProductos_StrParam6").dxTextBox({ value: null });
+            $("#txtProductos_StrParam7").dxTextBox({ value: null });
+            $("#txtProductos_StrParam8").dxTextBox({ value: null });
+            $("#txtProductos_StrParam9").dxTextBox({ value: null });
             $("#txtProductos_StrPParametro1").dxLookup({ value: null });
             $("#txtProductos_StrPParametro2").dxLookup({ value: null });
             $("#txtProductos_StrPParametro3").dxLookup({ value: null });
@@ -3153,6 +3206,14 @@ app.controller('GestionProductosController', function GestionProductosController
 			    IntListaChequeo: data.IntListaChequeo,
 			    IntDescuento: data.IntDescuento,
 			    StrParam1: data.StrParam1,
+			    StrParam2: data.StrParam2,
+			    StrParam3: data.StrParam3,
+			    StrParam4: data.StrParam4,
+			    StrParam5: data.StrParam5,
+			    StrParam6: data.StrParam6,
+			    StrParam7: data.StrParam7,
+			    StrParam8: data.StrParam8,
+			    StrParam9: data.StrParam9,
 			    StrPParametro1: data.StrPParametro1,
 			    StrPParametro2: data.StrPParametro2,
 			    StrPParametro3: data.StrPParametro3,
@@ -3224,6 +3285,14 @@ app.controller('GestionProductosController', function GestionProductosController
             //IntListaChequeo: ($("#txtMaestroProductos_ListaChequeo").dxCheckBox("instance").option().value) ? 1 : 0,
             //IntDescuento: $("#txtMaestroProductos_Descuento").dxNumberBox("instance").option().value,
             StrParam1: Datos_Producto_StrParam1,
+            StrParam2: Datos_Producto_StrParam2,
+            StrParam3: Datos_Producto_StrParam3,
+            StrParam4: Datos_Producto_StrParam4,
+            StrParam5: Datos_Producto_StrParam5,
+            StrParam6: Datos_Producto_StrParam6,
+            StrParam7: Datos_Producto_StrParam7,
+            StrParam8: Datos_Producto_StrParam8,
+            StrParam9: Datos_Producto_StrParam9,
             StrPParametro1: Datos_Producto_StrPParametro1,
             StrPParametro2: Datos_Producto_StrPParametro2,
             StrPParametro3: Datos_Producto_StrPParametro3,
@@ -3525,7 +3594,7 @@ app.controller('GestionProductosController', function GestionProductosController
     });
 
     //Producto Principal
-    var listaLookupProdPpal = CargarListaLookup("/api/Productos/Obtener?valida_permiso=false", "txtMaestroProductos_ProductoPrincipal", "Productos", "StrIdProducto", "StrDescripcion", 1);
+    var listaLookupProdPpal = CargarListaLookup("/api/Productos/Obtener?valida_permiso=false", "txtMaestroProductos_ProductoPrincipal", "Productos", "StrIdProducto", "StrDescripcion", 23101200);
     $('#txtMaestroProductos_ProductoPrincipal').dxLookup({
         label: "Producto principal",
         //tabIndex: '1011547',
@@ -3540,11 +3609,11 @@ app.controller('GestionProductosController', function GestionProductosController
 
             //Se obtiene el index actual
             var index = $("#txtMaestroProductos_ProductoPrincipal").dxLookup("instance").option().tabIndex;
-            envia_foco_al_siguiente_campo(23101181);
+            envia_foco_al_siguiente_campo(Number(index));
         },
     });
 
-    var listaLookupConceptoPago = CargarListaLookup("/api/ConceptosPago/ConsultarNew?valida_permiso=false", "txtProductos_StrConceptoPago", "Concepto pago", "StrIdConceptoPago", "StrDescripcion", 1);
+    var listaLookupConceptoPago = CargarListaLookup("/api/ConceptosPago/ConsultarNew?valida_permiso=false", "txtProductos_StrConceptoPago", "Concepto pago", "StrIdConceptoPago", "StrDescripcion", 23101201);
     $('#txtProductos_StrConceptoPago').dxLookup({
         label: "Conceptos",
         //tabIndex: '1011548',
@@ -3559,7 +3628,7 @@ app.controller('GestionProductosController', function GestionProductosController
 
             //Se obtiene el index actual
             var index = $("#txtProductos_StrConceptoPago").dxLookup("instance").option().tabIndex;
-            envia_foco_al_siguiente_campo(23101181);
+            envia_foco_al_siguiente_campo(Number(index));
         },
     });
 
@@ -3569,7 +3638,16 @@ app.controller('GestionProductosController', function GestionProductosController
     //Función para consultar la data de parámetros generales y asignarla a los labels de cada campo (debido a que estos labels son variables y dependen de esta data)
     SrvParametrosGenerales.Obtener().then(function (data) {
 
-        valorIdlabelP = (data.Datos.StrParam1Producto == "" || data.Datos.StrParam1Producto == null) ? "Dato 1" : data.Datos.StrParam1Producto;
+        valorIdlabelD1 = (data.Datos.StrParam1Producto == "" || data.Datos.StrParam1Producto == null) ? "Dato 1" : data.Datos.StrParam1Producto;
+        valorIdlabelD2 = (data.Datos.StrParam2Producto == "" || data.Datos.StrParam2Producto == null) ? "Dato 2" : data.Datos.StrParam2Producto;
+        valorIdlabelD3 = (data.Datos.StrParam3Producto == "" || data.Datos.StrParam3Producto == null) ? "Dato 3" : data.Datos.StrParam3Producto;
+        valorIdlabelD4 = (data.Datos.StrParam4Producto == "" || data.Datos.StrParam4Producto == null) ? "Dato 4" : data.Datos.StrParam4Producto;
+        valorIdlabelD5 = (data.Datos.StrParam5Producto == "" || data.Datos.StrParam5Producto == null) ? "Dato 5" : data.Datos.StrParam5Producto;
+        valorIdlabelD6 = (data.Datos.StrParam6Producto == "" || data.Datos.StrParam6Producto == null) ? "Dato 6" : data.Datos.StrParam6Producto;
+        valorIdlabelD7 = (data.Datos.StrParam7Producto == "" || data.Datos.StrParam7Producto == null) ? "Dato 7" : data.Datos.StrParam7Producto;
+        valorIdlabelD8 = (data.Datos.StrParam8Producto == "" || data.Datos.StrParam8Producto == null) ? "Dato 8" : data.Datos.StrParam8Producto;
+        valorIdlabelD9 = (data.Datos.StrParam9Producto == "" || data.Datos.StrParam9Producto == null) ? "Dato 9" : data.Datos.StrParam9Producto;
+
         valorIdLabelP1 = (data.Datos.StrProductoParametro1 == "" || data.Datos.StrProductoParametro1 == null) ? "Parámetro 1" : data.Datos.StrProductoParametro1;
         valorIdLabelP2 = (data.Datos.StrProductoParametro2 == "" || data.Datos.StrProductoParametro2 == null) ? "Parámetro 2" : data.Datos.StrProductoParametro2;
         valorIdLabelP3 = (data.Datos.StrProductoParametro3 == "" || data.Datos.StrProductoParametro3 == null) ? "Parámetro 3" : data.Datos.StrProductoParametro3;
@@ -3577,7 +3655,7 @@ app.controller('GestionProductosController', function GestionProductosController
         valorIdLabelP5 = (data.Datos.StrProductoParametro5 == "" || data.Datos.StrProductoParametro5 == null) ? "Parámetro 5" : data.Datos.StrProductoParametro5;
         valorIdLabelP6 = (data.Datos.StrProductoParametro6 == "" || data.Datos.StrProductoParametro6 == null) ? "Parámetro 6" : data.Datos.StrProductoParametro6;
 
-        var listaLookupPParametro1 = CargarListaLookup("/api/ProdParametro1/ObtenerLista?valida_permiso=false", "txtProductos_StrPParametro1", "Productos Parametro 1", "StrIdPParametro1", "StrDescripcion", 1);
+        var listaLookupPParametro1 = CargarListaLookup("/api/ProdParametro1/ObtenerLista?valida_permiso=false", "txtProductos_StrPParametro1", "Productos Parametro 1", "StrIdPParametro1", "StrDescripcion", 23101194);
         $('#txtProductos_StrPParametro1').dxLookup({
             //tabIndex: '1011541',
             label: valorIdLabelP1,
@@ -3596,7 +3674,7 @@ app.controller('GestionProductosController', function GestionProductosController
             },
         });
 
-        var listaLookupPParametro2 = CargarListaLookup("/api/ProdParametro2/ObtenerLista?valida_permiso=false", "txtProductos_StrPParametro2", "Productos Parametro 2", "StrIdPParametro", "StrDescripcion", 1);
+        var listaLookupPParametro2 = CargarListaLookup("/api/ProdParametro2/ObtenerLista?valida_permiso=false", "txtProductos_StrPParametro2", "Productos Parametro 2", "StrIdPParametro", "StrDescripcion", 23101195);
         $('#txtProductos_StrPParametro2').dxLookup({
             label: valorIdLabelP2,
             //tabIndex: '1011542',
@@ -3615,7 +3693,7 @@ app.controller('GestionProductosController', function GestionProductosController
             },
         });
 
-        var listaLookupPParametro3 = CargarListaLookup("/api/ProdParametro3/ObtenerLista?valida_permiso=false", "txtProductos_StrPParametro3", "Productos Parametro 3", "StrIdPParametro", "StrDescripcion", 1);
+        var listaLookupPParametro3 = CargarListaLookup("/api/ProdParametro3/ObtenerLista?valida_permiso=false", "txtProductos_StrPParametro3", "Productos Parametro 3", "StrIdPParametro", "StrDescripcion", 23101196);
         $('#txtProductos_StrPParametro3').dxLookup({
             //tabIndex: '1011543',
             label: valorIdLabelP3,
@@ -3634,7 +3712,7 @@ app.controller('GestionProductosController', function GestionProductosController
             },
         });
 
-        var listaLookupPParametro4 = CargarListaLookup("/api/ProdParametro4/ObtenerLista?valida_permiso=false", "txtProductos_StrPParametro4", "Productos Parametro 4", "StrIdPParametro", "StrDescripcion", 1);
+        var listaLookupPParametro4 = CargarListaLookup("/api/ProdParametro4/ObtenerLista?valida_permiso=false", "txtProductos_StrPParametro4", "Productos Parametro 4", "StrIdPParametro", "StrDescripcion", 23101197);
         $('#txtProductos_StrPParametro4').dxLookup({
             label: valorIdLabelP4,
             //tabIndex: '1011544',
@@ -3653,7 +3731,7 @@ app.controller('GestionProductosController', function GestionProductosController
             },
         });
 
-        var listaLookupPParametro5 = CargarListaLookup("/api/ProdParametro5/ObtenerLista?valida_permiso=false", "txtProductos_StrPParametro5", "Productos Parametro 5", "StrIdPParametro", "StrDescripcion", 1);
+        var listaLookupPParametro5 = CargarListaLookup("/api/ProdParametro5/ObtenerLista?valida_permiso=false", "txtProductos_StrPParametro5", "Productos Parametro 5", "StrIdPParametro", "StrDescripcion", 23101198);
         $('#txtProductos_StrPParametro5').dxLookup({
             label: valorIdLabelP5,
             //tabIndex: '1011545',
@@ -3672,7 +3750,7 @@ app.controller('GestionProductosController', function GestionProductosController
             },
         });
 
-        var listaLookupPParametro6 = CargarListaLookup("/api/ProdParametro6/ObtenerLista?valida_permiso=false", "txtProductos_StrPParametro6", "Productos Parametro 6", "StrIdPParametro", "StrDescripcion", 1);
+        var listaLookupPParametro6 = CargarListaLookup("/api/ProdParametro6/ObtenerLista?valida_permiso=false", "txtProductos_StrPParametro6", "Productos Parametro 6", "StrIdPParametro", "StrDescripcion", 23101199);
         $('#txtProductos_StrPParametro6').dxLookup({
             label: valorIdLabelP6,
             //tabIndex: '1011546',
@@ -3692,10 +3770,65 @@ app.controller('GestionProductosController', function GestionProductosController
         });
 
         $("#txtProductos_StrParam1").dxTextBox({
-            //tabIndex: '1011549',
-            label: valorIdlabelP,
+            label: valorIdlabelD1,
             onValueChanged: function (data) {
                 Datos_Producto_StrParam1 = data.value;
+            }
+        })
+
+        $("#txtProductos_StrParam2").dxTextBox({
+            label: valorIdlabelD2,
+            onValueChanged: function (data) {
+                Datos_Producto_StrParam2 = data.value;
+            }
+        })
+
+        $("#txtProductos_StrParam3").dxTextBox({
+            label: valorIdlabelD3,
+            onValueChanged: function (data) {
+                Datos_Producto_StrParam3 = data.value;
+            }
+        })
+
+        $("#txtProductos_StrParam4").dxTextBox({
+            label: valorIdlabelD4,
+            onValueChanged: function (data) {
+                Datos_Producto_StrParam4 = data.value;
+            }
+        })
+
+        $("#txtProductos_StrParam5").dxTextBox({
+            label: valorIdlabelD5,
+            onValueChanged: function (data) {
+                Datos_Producto_StrParam5 = data.value;
+            }
+        })
+
+        $("#txtProductos_StrParam6").dxTextBox({
+            label: valorIdlabelD6,
+            onValueChanged: function (data) {
+                Datos_Producto_StrParam6 = data.value;
+            }
+        })
+
+        $("#txtProductos_StrParam7").dxTextBox({
+            label: valorIdlabelD7,
+            onValueChanged: function (data) {
+                Datos_Producto_StrParam7 = data.value;
+            }
+        })
+
+        $("#txtProductos_StrParam8").dxTextBox({
+            label: valorIdlabelD8,
+            onValueChanged: function (data) {
+                Datos_Producto_StrParam8 = data.value;
+            }
+        })
+
+        $("#txtProductos_StrParam9").dxTextBox({
+            label: valorIdlabelD9,
+            onValueChanged: function (data) {
+                Datos_Producto_StrParam9 = data.value;
             }
         })
     });

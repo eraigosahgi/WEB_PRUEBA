@@ -2250,6 +2250,14 @@ namespace HGICtrlAdministrativo.Productos
                     objeto.StrClase = "0";
                     objeto.StrTipo = "0";
                     objeto.StrParam1 = "0";
+                    objeto.StrParam2 = "0";
+                    objeto.StrParam3 = "0";
+                    objeto.StrParam4 = "0";
+                    objeto.StrParam5 = "0";
+                    objeto.StrParam6 = "0";
+                    objeto.StrParam7 = "0";
+                    objeto.StrParam8 = "0";
+                    objeto.StrParam9 = "0";
                     objeto.StrPParametro1 = "0";
                     objeto.StrPParametro2 = "0";
                     objeto.StrPParametro3 = "0";
@@ -2640,15 +2648,6 @@ namespace HGICtrlAdministrativo.Productos
                     objeto_retorno.IntActualizaPrecio = objeto.IntActualizaPrecio;
                     objeto_retorno.IntListaChequeo = objeto.IntListaChequeo;
                     objeto_retorno.IntDescuento = objeto.IntDescuento;
-                    objeto_retorno.StrParam1 = objeto.StrParam1;
-                    objeto_retorno.StrPParametro1 = objeto.StrPParametro1;
-                    objeto_retorno.StrPParametro2 = objeto.StrPParametro2;
-                    objeto_retorno.StrPParametro3 = objeto.StrPParametro3;
-                    objeto_retorno.StrPParametro4 = objeto.StrPParametro4;
-                    objeto_retorno.StrPParametro5 = objeto.StrPParametro5;
-                    objeto_retorno.StrPParametro6 = objeto.StrPParametro6;
-                    objeto_retorno.StrConceptoPago = objeto.StrConceptoPago;
-
                 }
 
                 if (autenticacion.App_Edicion_Codigo > 1)
@@ -2661,12 +2660,26 @@ namespace HGICtrlAdministrativo.Productos
                     objeto_retorno.IntPorDesc7 = objeto.IntPorDesc7;
                     objeto_retorno.IntPorDesc8 = objeto.IntPorDesc8;
                     objeto_retorno.IntManLote = objeto.IntManLote;
+
+                    objeto_retorno.StrParam1 = objeto.StrParam1;
+                    objeto_retorno.StrParam2 = objeto.StrParam2;
+                    objeto_retorno.StrParam3 = objeto.StrParam3;
+                    objeto_retorno.StrParam4 = objeto.StrParam4;
+                    objeto_retorno.StrParam5 = objeto.StrParam5;
+                    objeto_retorno.StrParam6 = objeto.StrParam6;
+                    objeto_retorno.StrParam7 = objeto.StrParam7;
+                    objeto_retorno.StrParam8 = objeto.StrParam8;
+                    objeto_retorno.StrParam9 = objeto.StrParam9;
+
+                    objeto_retorno.StrPParametro1 = objeto.StrPParametro1;
+                    objeto_retorno.StrPParametro2 = objeto.StrPParametro2;
+                    objeto_retorno.StrPParametro3 = objeto.StrPParametro3;
+                    objeto_retorno.StrPParametro4 = objeto.StrPParametro4;
+                    objeto_retorno.StrPParametro5 = objeto.StrPParametro5;
+                    objeto_retorno.StrPParametro6 = objeto.StrPParametro6;
+                    objeto_retorno.StrConceptoPago = objeto.StrConceptoPago;
                 }
-
-
                 #endregion
-
-
 
                 #region Creacion Informacion Adicional
 
