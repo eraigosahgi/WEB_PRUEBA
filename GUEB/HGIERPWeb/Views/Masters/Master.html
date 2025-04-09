@@ -869,12 +869,12 @@
 					<div id="tooltip_titulo_periodo"></div>
 				</li>
 
-				<li class="nav-item dropdown">
-					<a class="navbar-nav-link dropdown-toggle" data-toggle="dropdown">
-						<span class="icon-office" style="margin-right:1%"></span>
-						<span id="LblEmpresaAutenticada"></span>
-					</a>
-					<div class="dropdown-menu dropdown-menu-right">
+				<li ng-class="(Edicion>1) ? 'nav-item dropdown' : 'nav-item'">
+                    <a ng-class="(Edicion>1) ? 'navbar-nav-link dropdown-toggle' : 'navbar-nav-link'" data-toggle="dropdown">
+                        <span class="icon-office"></span>
+                        <span id="LblEmpresaAutenticada"></span>
+                    </a>
+					<div class="dropdown-menu dropdown-menu-right" ng-show="Edicion>1">
 						<a class="dropdown-item" data-ng-repeat="item in ListadoEmpresas" data-ng-click="CambiarEmpresa(item)">
 							<span>
 								<span class='font-weight-semibold' style='margin-right:2%'>{{item.StrTipoId}}:</span><span class='font-weight-normal'>{{item.StrNit}}</span><br /><span class='opacity-75'>{{item.StrEmpresa}}</span>

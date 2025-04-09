@@ -1556,7 +1556,10 @@ app.controller("indexController", function ($http, $scope, $routeParams, $compil
 
 				for (var i = 0; i < lista_empresas.length; i++) {
 					if (datos_usuario[0].IntEmpresaAd == lista_empresas[i].IntIdEmpresa)
-						$('#LblEmpresaAutenticada').text(lista_empresas[i].StrEmpresa);
+                    {
+                    	$('#LblEmpresaAutenticadaHappgi').text(lista_empresas[i].StrEmpresa);
+					    $('#LblEmpresaAutenticada').text(lista_empresas[i].StrEmpresa);
+                    }
 				}
 			}
 		}
@@ -1574,6 +1577,7 @@ app.controller("indexController", function ($http, $scope, $routeParams, $compil
 				CargarLogoApp(lista_modulos[0].EdicionAplicativo);
 				CargarManualApp(lista_modulos[0].AplicacionCodigo);
 				document.title = lista_modulos[0].AplicacionDescripcion + " / " + newPageTitle;
+                $rootScope.Edicion = lista_modulos[0].EdicionAplicativo;
 			}
 			else {
 				for (var i = 0; i < lista_modulos.length; i++) {
@@ -1583,6 +1587,7 @@ app.controller("indexController", function ($http, $scope, $routeParams, $compil
 						CargarLogoApp(lista_modulos[i].EdicionAplicativo);
 						CargarManualApp(lista_modulos[i].AplicacionCodigo);
 						document.title = lista_modulos[i].AplicacionDescripcion + " / " + newPageTitle;
+                        $rootScope.Edicion = lista_modulos[i].EdicionAplicativo;
 						break;
 					}
 				}
