@@ -1037,7 +1037,10 @@ namespace HGICtrlGeneral.Usuarios
 
 						if (Permiso_Usuario.Ingresar)
 							retorno.Ingresar = true;
-					}
+
+                        if (Permiso_Usuario.Servicios)
+                            retorno.Servicios = true;
+                    }
 
 					Lista_retorno.Add(retorno);
 				}
