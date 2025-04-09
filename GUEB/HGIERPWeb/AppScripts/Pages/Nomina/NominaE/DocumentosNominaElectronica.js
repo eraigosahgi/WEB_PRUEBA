@@ -381,7 +381,8 @@ app.controller('DocumentosNominaElectronicaConsultaController', function Documen
                 columns: [
 				    {
 				        dataField: "IdSeguridad",
-				        visible: false
+				        visible: false,
+                        showInColumnChooser: false,
 				    },
 					{
 					    caption: "Empleado",
@@ -426,6 +427,17 @@ app.controller('DocumentosNominaElectronicaConsultaController', function Documen
 				        format: "currency",
 				        alignment: "right",
 				    },
+                    {
+                    	caption: "Ruta PDF",
+                    	dataField: "RutaPDF",
+                    	dataType: "string"
+                    },
+                    {
+                        caption: "Ruta XML",
+                        dataField: "RutaXML",
+                        dataType: "string"
+                    },
+
 				    {
 				        caption: "Variación de nómina",
 				        dataField: "VariacionNomina",

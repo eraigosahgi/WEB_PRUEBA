@@ -305,6 +305,8 @@ namespace HGIWebApi.ApiControllers.Nomina.NominaE
                         r.Nombre = registro["Nombre"].ToString();
                         r.Contrato = Convert.ToInt32(registro["Contrato"].ToString());
                         r.Documento = registro["Documento"].ToString();
+                        r.RutaPDF = registro["RutaPDF"].ToString();
+                        r.RutaXML = registro["RutaXML"].ToString();
 
                         try
                         {
@@ -398,6 +400,8 @@ namespace HGIWebApi.ApiControllers.Nomina.NominaE
             public decimal Deducciones { get; set; }
             public decimal NetoPagado { get; set; }
             public string Mensaje { get; set; }
+            public string RutaPDF { get; set; }
+            public string RutaXML { get; set; }
             public bool VariacionNomina { get; set; }
         }
 
