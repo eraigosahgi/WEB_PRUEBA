@@ -457,8 +457,13 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
             showRowLines: true,
             showColumnLines: true,
             showBorders: true,
-            scrolling: {
-                mode: "virtual"
+            paging: {
+                pageSize: 20
+            },
+            pager: {
+                showPageSizeSelector: true,
+                allowedPageSizes: [15, 20, 25],
+                showInfo: true
             },
             columnChooser: {
                 enabled: true,
@@ -791,8 +796,13 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
             showRowLines: true,
             showColumnLines: true,
             showBorders: true,
-            scrolling: {
-                mode: "virtual"
+            paging: {
+                pageSize: 20
+            },
+            pager: {
+                showPageSizeSelector: true,
+                allowedPageSizes: [15, 20, 25],
+                showInfo: true
             },
             columnChooser: {
                 enabled: true,
