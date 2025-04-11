@@ -100,12 +100,12 @@ app.controller('ConsultaProductosController', function ConsultaProductosControll
             $("#gridProductos").dxDataGrid({
                 dataSource: DevExpress.data.AspNet.createStore({
                     key: 'IdSeguridad',
-                    loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Productos/Obtener'
-							, onBeforeSend: function (method, ajaxOptions) {
-							    ajaxOptions.headers = {
-							        'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-							    };
-							}
+                    loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Productos/Obtener', 
+                    onBeforeSend: function (method, ajaxOptions) {
+						ajaxOptions.headers = {
+							'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+						};
+					}
                 }),
                 "export": {
                     enabled: true,

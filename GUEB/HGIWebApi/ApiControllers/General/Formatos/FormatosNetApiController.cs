@@ -1,6 +1,7 @@
 ﻿using DevExtreme.AspNet.Mvc;
 using HGICtrlFormatos;
 using HGICtrlGeneral;
+using HGICtrlGeneral.Usuarios;
 using HGICtrlUtilidades;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
@@ -43,9 +44,33 @@ namespace HGIWebApi.ApiControllers.General.Formatos
 			}
 		}
 
-		#region Consultar
-		// GET: api/FormatosNetApi
-		[JwtAuthentication]
+        #region Consultar
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/FormatosNet/ObtenerPermisos")]
+        public HttpResponseMessage ObtenerPermisos()
+        {
+            try
+            {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+
+                Ctrl_Permisos ctrl = new Ctrl_Permisos(auth);
+
+                var resultado = ctrl.ConsultarPorUsuario(auth.App_Usuario, CodigoOpcion, auth.Periodo_de_gracia);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        // GET: api/FormatosNetApi
+        [JwtAuthentication]
 		[HttpGet]
 		[Route("api/FormatosNet/ConsultarTodo")]
 		public HttpResponseMessage ConsultarTodo(bool valida_permiso = true)

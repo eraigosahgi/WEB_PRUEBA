@@ -46,10 +46,17 @@ app.controller('ConsultaFormatosController', function ConsultaFormatosController
     //		});
     //	}
     //});
+    var Permisos_Usuario;
 
-    Maestro_Formatos_Obtener();
+    SrvFormatosNet.ObtenerPermisos().then(function (permisos) {
+        Permisos_Usuario = permisos[0];
 
-    function Maestro_Formatos_Obtener() {
+        if (Permisos_Usuario.Activado) {
+            Maestro_Formatos_Obtener(Permisos_Usuario);
+        }
+    })
+
+    function Maestro_Formatos_Obtener(Permisos_Usuario) {
         $("#gridFormatos").dxDataGrid({});
         Formatos_Storage = [];
         AlmacenFormatos = new DevExpress.data.ArrayStore({
@@ -59,35 +66,36 @@ app.controller('ConsultaFormatosController', function ConsultaFormatosController
                 $("#gridFormatos").dxDataGrid("instance").refresh();
             },
         });
-        SrvFormatosNet.ConsultarTodo().then(function (response) {
-            $rootScope.consultarFormatos(response);
-        });
+
+        $rootScope.consultarFormatos(Permisos_Usuario);
     }
 
     $scope.CodigoFormato;
 
     //Consultar Formatos
-    $rootScope.consultarFormatos = function (data) {
+    $rootScope.consultarFormatos = function (Permisos_Usuario) {
 
-        Agregar = data.Ingresar;
-        Editar = data.Editar;
-        Eliminar = data.Eliminar;
+        Agregar = Permisos_Usuario.Ingresar;
+        Editar = Permisos_Usuario.Editar;
+        Eliminar = Permisos_Usuario.Eliminar;
 
-        data = data.Datos;
-        Formatos = data;
-        $rootScope.cargarFormatos(Formatos);
         $("#gridFormatos").dxDataGrid({
-            dataSource: {
-                store: AlmacenFormatos,
-                reshapeOnPush: true,
-                pushAggregationTimeout: 100,
-            },
+            dataSource: DevExpress.data.AspNet.createStore({
+                key: 'IdSeguridad',
+                loadUrl: sessionStorage.getItem("RutaServicios") + '/api/FormatosNet/ConsultarTodoNew',
+                onBeforeSend: function (method, ajaxOptions) {
+					ajaxOptions.headers = {
+						'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+					};
+				}
+            }),
             "export": {
                 enabled: true,
                 fileName: "Formatos",
                 id: "BtnExportar",
                 allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel" }
             },
+            remoteOperations: true,
             rowAlternationEnabled: true,
             showRowLines: true,
             showColumnLines: true,
@@ -127,7 +135,7 @@ app.controller('ConsultaFormatosController', function ConsultaFormatosController
                     options: {
                         icon: "refresh", elementAttr: { title: "Actualizar" },
                         onClick: function () {
-                            Maestro_Formatos_Obtener();
+                            $("#gridFormatos").dxDataGrid("instance").refresh();
                         }
                     }
                 },
@@ -158,8 +166,6 @@ app.controller('ConsultaFormatosController', function ConsultaFormatosController
 			    width: 100,
 			    showInColumnChooser: false,
 			    cellTemplate: function (container, options) {
-
-			        //Agregar = options.data.Permiso.Ingresar;
 
 			        Editar = (Editar == true || Editar == "inline-block") ? "inline-block" : "none";
 			        Eliminar = (Eliminar == true || Eliminar == "inline-block") ? "inline-block" : "none";

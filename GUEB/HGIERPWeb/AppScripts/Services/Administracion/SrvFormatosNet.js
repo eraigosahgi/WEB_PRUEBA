@@ -4,10 +4,19 @@
 })
 .service('SrvFormatosNet', function ($http, $location, $q) {
 
+    //Metodos para obtener permisos del usuario autenticado
+    this.ObtenerPermisos = function () {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/FormatosNet/ObtenerPermisos').then(function (response) {
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
 
 	//Consultar todo, valida permiso
 	this.ConsultarTodo = function () {
-		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/FormatosNet/ConsultarTodo').then(function (response) {
+	    return $http.get(sessionStorage.getItem("RutaServicios") + '/api/FormatosNet/ConsultarTodo').then(function (response) {
 			return response.data;
 		}, function (response) {
 			ErrorGeneral(response.data);
