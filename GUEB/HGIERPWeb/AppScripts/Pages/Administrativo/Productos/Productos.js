@@ -427,7 +427,8 @@ app.controller('ConsultaProductosController', function ConsultaProductosControll
 //Controlador de gestión del Producto
 app.controller('GestionProductosController', function GestionProductosController($scope, $rootScope, $location, SrvProductos, SrvComboTabla, SrvListaGenerica, SrvLineas, SrvGrupos, SrvClases, SrvTipos, SrvUnidades, SrvMonedas, SrvTerceros, SrvProductosTercero, SrvParametrosGenerales) {
 
-
+    var Valores_Defecto = JSON.parse(sessionStorage.getItem("Valores_Defecto"));
+    var ver_dato1 = Valores_Defecto.BitTerceroConsultaDato1;
 
     var ValidarGestionProductos = "ValidarGestionProductos";
     $("#summary_productos").dxValidationSummary({ validationGroup: ValidarGestionProductos });
@@ -2744,6 +2745,29 @@ app.controller('GestionProductosController', function GestionProductosController
                 {
                     caption: "Tercero",
                     dataField: "StrTercero",
+                    lookup: {
+                        dataSource: DevExpress.data.AspNet.createStore({
+                            key: 'StrIdTercero',
+                            loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Terceros/ConsultarNew',
+                            loadParams: { select: "['StrIdTercero','StrNombre', 'StrDato1']" },
+                            onBeforeSend(method, ajaxOptions) {
+
+                                ajaxOptions.headers = {
+                                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                };
+                            },
+                        }),
+                        valueExpr: 'StrIdTercero',
+                        displayExpr: function (item) {
+                            if (ver_dato1 && item.StrDato1 != null && item.StrDato1 != "") {
+                                return item.StrIdTercero + ' - ' + item.StrNombre + ' - ' + item.StrDato1;
+
+                            } else {
+                                return item.StrIdTercero + ' - ' + item.StrNombre;
+                            }
+                        },
+                        searchExpr: ['StrIdTercero','StrNombre','StrDato1']
+                    },
                     validationRules: [{
                         type: 'required',
                         message: 'Este campo es requerido',
@@ -2778,6 +2802,23 @@ app.controller('GestionProductosController', function GestionProductosController
                 {
                     caption: 'Moneda',
                     dataField: 'StrMoneda',
+                    lookup: {
+                        dataSource: DevExpress.data.AspNet.createStore({
+                            key: 'StrIdMoneda',
+                            loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Monedas/ObtenerLista',
+                            loadParams: { select: "['StrIdMoneda','StrDescripcion']" },
+                            onBeforeSend(method, ajaxOptions) {
+                                ajaxOptions.headers = {
+                                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                };
+                            },
+                        }),
+                        valueExpr: 'StrIdMoneda',
+                        displayExpr: function (item) {
+                            return item.StrIdMoneda + ' - ' + item.StrDescripcion;
+                        },
+                        searchExpr: ['StrIdMoneda', 'StrDescripcion']
+                    },
                     validationRules: [{
                         type: 'required',
                         message: 'Este campo es requerido',
@@ -3019,8 +3060,6 @@ app.controller('GestionProductosController', function GestionProductosController
 
     //Limpia la pantalla para crear nuevo registro
     limpiarProducto = function () {
-
-        var Valores_Defecto = JSON.parse(sessionStorage.getItem("Valores_Defecto"));
 
         $("#txtIdProducto").dxTextBox({ disabled: false });
         $("#txtIdProducto").dxTextBox({ value: "" }).dxValidator({ validationRules: [] });
