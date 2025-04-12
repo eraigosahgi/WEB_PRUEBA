@@ -757,7 +757,6 @@ namespace HGIWebApi.ApiControllers.General.Formatos
                 //Aqui debemos colocar el objeto con el que se va a responder
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
             }
-
         }
 
         /// <summary>
@@ -784,11 +783,32 @@ namespace HGIWebApi.ApiControllers.General.Formatos
             }
         }
 
-        /// <summary>
-        /// Retorna el modelo de autenticacion para el manejo de los reportes
-        /// </summary>
-        /// <returns>ModeloAutenticacion</returns>
-        public ModeloAutenticacion ObtenerModeloFormatos()
+
+		[AllowAnonymous]
+		[HttpGet]
+		[Route("api/FormatosNet/ConsultarFormatosCentralizadoCodigo")]
+		public HttpResponseMessage ConsultarFormatosCentralizadoCodigo(int codigo_formato)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ObtenerModeloFormatos();
+
+				Ctrl_FormatosNet _formatosNet = new Ctrl_FormatosNet(auth);
+				TblFormatosNet resultado = _formatosNet.Consultar(codigo_formato);
+
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (Exception ex)
+			{
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+			}
+		}
+
+		/// <summary>
+		/// Retorna el modelo de autenticacion para el manejo de los reportes
+		/// </summary>
+		/// <returns>ModeloAutenticacion</returns>
+		public ModeloAutenticacion ObtenerModeloFormatos()
         {
 
             string formato_empresa_identificacion = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_empresa_identificacion");

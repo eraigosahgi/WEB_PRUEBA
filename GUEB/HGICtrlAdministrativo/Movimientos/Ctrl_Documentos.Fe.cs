@@ -30,6 +30,7 @@ using HGInetFeAPI;
 using System.Threading;
 using System.Data;
 using HGICtrlGeneral.HGIErp_Funciones;
+using DevExpress.XtraReports.UI;
 
 namespace HGICtrlAdministrativo.Movimientos
 {
@@ -78,6 +79,8 @@ namespace HGICtrlAdministrativo.Movimientos
 
 			if (obligado == null)
 				throw new ApplicationException(string.Format("No se encontraron datos del Obligado a facturar con identificación {0}", empresa.StrNit));
+
+			CalculoCufe(id_documentos, transaccion, obligado.IntIdentificacion);
 
 			foreach (Guid item in id_documentos)
 			{
@@ -592,7 +595,7 @@ namespace HGICtrlAdministrativo.Movimientos
 				documento_obj.Documento = documento.IntDocumento;
 				documento_obj.NumeroResolucion = transaccion.StrNumResolucion;
 				documento_obj.Prefijo = transaccion.StrPrefijo;
-				documento_obj.Cufe = string.Empty;
+				documento_obj.Cufe = documento.StrFacturaECufe;
 				documento_obj.Nota = documento.StrObservaciones;
 				documento_obj.Moneda = documento.TblMonedas.StrCodigoMonedaIso;
 
@@ -669,7 +672,6 @@ namespace HGICtrlAdministrativo.Movimientos
 
 					}
 				}
-
 			}
 			catch (Exception e)
 			{
@@ -747,6 +749,8 @@ namespace HGICtrlAdministrativo.Movimientos
 			lista_detalle = ConvertirFeDetalle(documento, CalculoIva, transaccion, tipo_doc, empresa);
 
 			documento_obj.DocumentoDetalles = lista_detalle;
+
+			GenerarPDFDocumento(ref documento_obj, documento, tipo_doc, transaccion);
 
 			return documento_obj;
 		}
@@ -1306,6 +1310,133 @@ namespace HGICtrlAdministrativo.Movimientos
 			//**** Faltaria proceso para validar segun las opciones que tenga en la transaccion para saber cual lista llenar
 		}
 
+		/// <summary>
+		/// Genera el PDF de los documentos electrónicos.
+		/// </summary>
+		/// <param name="documento_obj"></param>
+		/// <param name="documento"></param>
+		/// <param name="tipo_doc"></param>
+		/// <param name="transaccion"></param>
+		private void GenerarPDFDocumento(ref dynamic documento_obj, TblDocumentos documento, TipoDocumentoElectronico tipo_doc, TblTransacciones transaccion)
+		{
+			try
+			{
+				XtraReport report = new XtraReport();
+
+				int cod_formato = -1;
+
+				if (transaccion != null)
+					cod_formato = (transaccion.IntFormatoFactura != 0) ? transaccion.IntFormatoFactura : -1;
+				else
+					throw new ApplicationException("No se encontraron datos para la transacción.");
+
+				if (cod_formato == -1)
+					throw new ApplicationException(string.Format("No se encontró un formato configurado para la transacción {0}.", transaccion.IntIdTransaccion));
+
+				TblFormatosNet datos_formato = null;
+
+				//Obtener diseño de formato.
+				if (transaccion.IntTipoDocumentoElectronico > 0)
+				{
+					var edicion = autenticacion.App_Edicion_Codigo;
+					string empresa_identificacion = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_empresa_identificacion");
+					string url_central = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_url");
+
+					Cl_ClienteRest<TblFormatosNet> cliente_rest = new Cl_ClienteRest<TblFormatosNet>(string.Format("{0}/api/FormatosNet/ConsultarFormatosCentralizadoCodigo?codigo_formato={1}", url_central, cod_formato), 1, "");
+					try
+					{
+						datos_formato = cliente_rest.GET();
+					}
+					catch (Exception ex)
+					{
+					}
+				}
+				else
+				{
+					datos_formato = context.TblFormatosNet.Where(x => x.IntIdFormato == cod_formato).FirstOrDefault();
+				}
+
+				if (datos_formato != null)
+				{
+					if (datos_formato.ByteFormatoWeb == null)
+						throw new ApplicationException(string.Format("No se encontró un diseño para el formato {0}.", cod_formato));
+
+					MemoryStream formato = new MemoryStream(datos_formato.ByteFormatoWeb);
+
+					//asigna el diseño y datos al reporte.
+					report.LoadLayoutFromXml(formato);
+				}
+				else
+					throw new ApplicationException("No se encontró el formato solicitado.");
+
+
+				DataSet ds = new DataSet();
+
+				Cl_FuncionesBDErp ctrl_erp = new Cl_FuncionesBDErp(autenticacion);
+
+				//Obtiene los datos en BD
+				DataTable data_documentos = ctrl_erp.GetSqlDocumentos(documento.IntTransaccion, documento.IntDocumento, cod_formato);
+				DataTable data_detalles = ctrl_erp.GetSqlDetalleDocumento(documento.IntTransaccion, documento.IntDocumento, "", cod_formato, false);
+
+				//Copia los datatable para insertar en el dataset
+				DataTable copy_documentos = data_documentos.Copy();
+				DataTable copy_detalles = data_detalles.Copy();
+
+				//inserta los DT en el DataSet
+				ds.Tables.Add(copy_documentos);
+				ds.Tables.Add(copy_detalles);
+
+				if (datos_formato.BitImprimeCartera)
+				{
+					DataTable data_anexo = ctrl_erp.GetSqlAnexoDoc(datos_formato, documento.IntTransaccion, documento.IntDocumento);
+					DataTable copy_anexo = data_anexo.Copy();
+					ds.Tables.Add(copy_anexo);
+				}
+
+				report.DataSource = ds;
+				string base64_formato = string.Empty;
+				using (MemoryStream ms = new MemoryStream())
+				{
+					report.ExportToPdf(ms);
+
+					byte[] pdfBytes = ms.ToArray();
+					base64_formato = Convert.ToBase64String(pdfBytes);
+				}
+
+				if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.Factura.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.ContingenciaFactura.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.FacturaExportacion.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.DocumentoSoporte.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.POSelectronico.GetHashCode())
+				{
+					if (transaccion.IntTipoDocumentoElectronico != 7)
+					{
+						var formato = new HGInetFeAPI.ServicioFactura.Formato();
+						formato.Codigo = -1;
+						formato.ArchivoPdf = base64_formato;
+						documento_obj.DocumentoFormato = formato;
+					}
+				}
+
+				else if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaCredito.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaDocumetoSoporte.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaCreditoNoReferenciada.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaPOSelectronico.GetHashCode())
+				{
+					var formato = new HGInetFeAPI.ServicioNotaCredito.Formato();
+					formato.Codigo = -1;
+					formato.ArchivoPdf = base64_formato;
+					documento_obj.DocumentoFormato = formato;
+				}
+
+				else if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaDebito.GetHashCode())
+				{
+					var formato = new HGInetFeAPI.ServicioNotaDebito.Formato();
+					formato.Codigo = -1;
+					formato.ArchivoPdf = base64_formato;
+					documento_obj.DocumentoFormato = formato;
+				}
+
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
 		public void Adquiriente(int Tipo, DateTime DatFechaI, DateTime DatFechaF, int ProcesadoERP, string StrUrlProvFacturaE)
 		{
 			string StrSql;
@@ -1627,20 +1758,23 @@ namespace HGICtrlAdministrativo.Movimientos
 			return StrSql;
 		}
 
-		private void CalculoCufe(List<Guid> id_documentos, TblTransacciones PTransaccionG, int VersionDian, string PinSoftware, string Ident_Obligado, bool BolCrearLog, Guid id_documento)
+		private void CalculoCufe(List<Guid> id_documentos, TblTransacciones PTransaccionG, string Ident_Obligado, bool BolCrearLog = false)
 		{
 			string StrSql = string.Empty;
 			List<HGInetFeAPI.ServicioDocumento.DocumentoCufe> ListaRespuesta = new List<HGInetFeAPI.ServicioDocumento.DocumentoCufe>();
 			decimal total;
 			int doc = 0;
 			string ambiente_Dian;
+			int VersionDian = 0;
+			string PinSoftware = string.Empty;
+
 			Cl_FuncionesBDErp ctrl_funcionesbd = new Cl_FuncionesBDErp(autenticacion);
 
 			try
 			{
 				DataTable DtFacturaE = new DataTable();
 
-				string lista_guids = string.Join("'", id_documentos.ToList());
+				string lista_guids = string.Join(",", id_documentos.Select(id => $"'{id}'"));
 
 				StrSql = "Select TblFacturaE.IntEmpresa as Empresa" + Environment.NewLine;
 				StrSql += ",TblFacturaE.IntEnviar as Enviar" + Environment.NewLine;
@@ -1677,12 +1811,17 @@ namespace HGICtrlAdministrativo.Movimientos
 				Ctrl_Empresas _empresa = new Ctrl_Empresas(autenticacion);
 				TblEmpresas datos_empresa = _empresa.Consultar(this.autenticacion.App_Parametros.UsuarioCodigoEmpresa);
 
+				HGInetFeAPI.ServicioEmpresas.Empresa datos_empresa_fe = new HGInetFeAPI.ServicioEmpresas.Empresa();
+				datos_empresa_fe = Ctl_Empresas.Obtener(StrUrlProvFacturaE, datos_empresa.StrSerialFacturaE, datos_empresa.StrNit);
+				VersionDian = datos_empresa_fe.VersionDian;
+				PinSoftware = datos_empresa_fe.PinSoftware;
+
 				for (var i = 0; i <= DtFacturaE.Rows.Count - 1; i++)
 				{
 					doc = 0;
 
 					// obtiene la información del Documento
-					TblDocumentos PDocumentoG = ConsultarPorCodigo(id_documento);
+					TblDocumentos PDocumentoG = ConsultarPorCodigo(new Guid(DtFacturaE.Rows[i]["IdSeguridad"].ToString()));
 
 					doc = PDocumentoG.IntDocumento;
 
@@ -1860,7 +1999,7 @@ namespace HGICtrlAdministrativo.Movimientos
 				{
 					if (BolCrearLog)
 						Cl_RegistroLog.EscribirLog(new Exception(string.Format("Se Envia a plataforma para calculo de cufe Ruta: {0}", Cl_VariablesGlobales.StrUrlProvFacturaE)), MensajeCategoria.Conexion, MensajeTipo.Exito, MensajeAccion.consulta);
-				
+
 					ListaRespuesta = HGInetFeAPI.Ctl_Documentos.CalcularCufe(StrUrlProvFacturaE, datos_empresa.StrSerialFacturaE, datos_empresa.StrNit, ListaRespuesta);
 				}
 				catch (Exception ex)
@@ -1881,7 +2020,7 @@ namespace HGICtrlAdministrativo.Movimientos
 
 				foreach (HGInetFeAPI.ServicioDocumento.DocumentoCufe item in ListaRespuesta)
 				{
-					if (item.Error != null && !string.IsNullOrWhiteSpace(item.Cufe))
+					if (item.Error == null && !string.IsNullOrWhiteSpace(item.Cufe))
 					{
 						ctrl_funcionesbd.ActualizaDocumentoCampoString(PTransaccionG.IntIdTransaccion, item.Documento, "StrFacturaECufe", item.Cufe);
 						ctrl_funcionesbd.ActualizaFacturaECampo(PTransaccionG.IntIdTransaccion, item.Documento, "StrCodigoQR", item.QR);
