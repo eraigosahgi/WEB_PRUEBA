@@ -1,5 +1,5 @@
 ﻿// Inicializar variables globables
-let Datos_DispersionFondo_IntGeneral = 0, Datos_DispersionFondo_IntVacaciones = 0, Datos_DispersionFondo_IntRetirados = 0, txt_hgi_DispersionFondo_Banco,
+let Datos_DispersionFondo_IntGeneral = 1, Datos_DispersionFondo_IntVacaciones = 0, Datos_DispersionFondo_IntRetirados = 0, txt_hgi_DispersionFondo_Banco,
     Datos_DispersionFondo_MatricularCuentas = false, Datos_DispersionFondo_EditarArchivo = false, Datos_DispersionFondo_FechaAplica = new Date(),
     Datos_DispersionFondo_FechaElaboracion = new Date();
 	dispersionFondo_lista_Entidades = [],
@@ -133,7 +133,7 @@ app.controller('DispersionFondosController', function DispersionFondosController
 	// General
 	$("#dispersionFondo_General").dxCheckBox({
 		tabIndex: 7,
-		//value: false,
+		value: Datos_DispersionFondo_IntGeneral,
 		text: 'General',
 		onValueChanged: function (data) {
 			Datos_DispersionFondo_IntGeneral = (data.value) ? 1 : 0;
@@ -146,18 +146,18 @@ app.controller('DispersionFondosController', function DispersionFondosController
 		value: false,
 		text: 'Vacaciones',
 		onValueChanged: function (data) {
-			Datos_DispersionFondo_IntVacaciones = (data.value) ? 1 : 0;
+		    Datos_DispersionFondo_IntVacaciones = (data.value) ? 1 : 0;
 		}
 	});
 
 	// Retirados
 	$("#dispersionFondo_Retirados").dxCheckBox({
-		tabIndex: 9,
-		//value: false,
-		text: 'Retirados',
-		onValueChanged: function (data) {
-			Datos_DispersionFondo_IntRetirados = (data.value) ? 1 : 0;
-		}
+	    tabIndex: 9,
+	    value: false,
+	    text: 'Retirados',
+	    onValueChanged: function (data) {
+	        Datos_DispersionFondo_IntRetirados = (data.value) ? 1 : 0;
+	    }
 	});
 
 	//Botón Eliminar items
@@ -171,6 +171,14 @@ app.controller('DispersionFondosController', function DispersionFondosController
 		}
 	});
 
+	function validarGrupoChecks() {
+	    const general = $("#dispersionFondo_General").dxCheckBox("instance").option("value");
+	    const vacaciones = $("#dispersionFondo_Vacaciones").dxCheckBox("instance").option("value");
+	    const retirados = $("#dispersionFondo_Retirados").dxCheckBox("instance").option("value");
+
+	    return general || vacaciones || retirados;
+	}
+
 	// Botón Consultar
 	$("#BtnConsultarDispersionFondos").dxButton({
 		icon: "search",
@@ -180,21 +188,51 @@ app.controller('DispersionFondosController', function DispersionFondosController
 		type: 'default',
 		validationGroup: ValidarDispersionFondos,
 		onClick: function (e) {
-			// Obtener index campo Banco
-			var indexBanco = $("#txt_lista_DispersionFondo_Banco").dxLookup("instance").option().tabIndex;
+		    const checkValido = validarGrupoChecks();
+		    const result = e.validationGroup.validate();
+		    // Obtener index campo Banco
+		    var indexBanco = $("#txt_lista_DispersionFondo_Banco").dxLookup("instance").option().tabIndex;
 
-			var result = e.validationGroup.validate();
-			if (result.isValid) {
-				// Obtener dispersión de fondos
-				ObtenerDispersionFondos();
-			} else {
-				// Enfocar campo Banco
-				indexBanco = indexBanco - 1;
-				envia_foco_al_siguiente_campo(indexBanco);
+		    if (!checkValido) {
+		        // Agrega clase de error solo al icono del checkbox
+		        $("#dispersionFondo_General").addClass("errorGrupalChecks");
+		        $("#dispersionFondo_Vacaciones").addClass("errorGrupalChecks");
+		        $("#dispersionFondo_Retirados").addClass("errorGrupalChecks");
 
-				//Mostrar mensaje requerido
-				DevExpress.ui.notify("Los campos resaltados son obligatorios.", 'error', 3000);
-			}
+		        // Obtener instancia del summary
+		        const summary = $("#summary_DispersionFondos").dxValidationSummary("instance");
+
+		        // Obtener errores actuales
+		        const erroresActuales = summary.option("items") || [];
+
+		        // Verificar que no se haya agregado ya el mensaje personalizado (evita duplicados)
+		        const yaExiste = erroresActuales.some(e => e.text === "Debe seleccionar al menos una opción (General, Vacaciones o Retirados).");
+
+		        if (!yaExiste) {
+		            erroresActuales.push({
+		                text: "Debe seleccionar al menos una opción (General, Vacaciones o Retirados)."
+		            });
+		        }
+
+		        // Actualizar el summary con todos los errores
+		        summary.option("items", erroresActuales);
+
+		    } else {
+		        // Elimina clase de error si ya es válido
+		        $(".dx-checkbox").removeClass("errorGrupalChecks");		    
+
+		        if (result.isValid) {
+		            // Obtener dispersión de fondos
+		            ObtenerDispersionFondos();
+		        } else {
+		            // Enfocar campo Banco
+		            indexBanco = indexBanco - 1;
+		            envia_foco_al_siguiente_campo(indexBanco);
+
+		            //Mostrar mensaje requerido
+		            DevExpress.ui.notify("Los campos resaltados son obligatorios.", 'error', 3000);
+		        }
+		    }
 		}
 	});
 
@@ -317,7 +355,7 @@ app.controller('DispersionFondosController', function DispersionFondosController
 	}
 	
 	// Consultar Dispersión de Fondos
-	$rootScope.consultarDispersionFondos = function (response) {        
+	$rootScope.consultarDispersionFondos = function (response) {
 			
 		AlmacenDispersionFondo = new DevExpress.data.ArrayStore({
 			key: "IntId",
@@ -396,8 +434,6 @@ app.controller('DispersionFondosController', function DispersionFondosController
 				mode: "multiple" },
 			onSelectionChanged: function (selectedItems) {
 				lista_registros_dispersion = selectedItems.selectedRowKeys;
-				console.log(lista_registros_dispersion);
-
 				if(lista_registros_dispersion.length > 0){
 					$("#BtnEliminarDispersionFondos").dxButton({
 						visible: true,
@@ -482,7 +518,6 @@ app.controller('DispersionFondosController', function DispersionFondosController
 			{
 				dataField: "IntTipoCuenta",
 				caption: "Tipo de cuenta",
-				dataType: "string",
 				placeholder: "Seleccione el tipo de cuenta",
 				validationRules: [{ type: "required", message: 'Tipo de cuenta requerido.', }],
 				lookup: {
@@ -598,7 +633,6 @@ app.controller('DispersionFondosController', function DispersionFondosController
 					'IntOrigen': 2,
 					"StrArchivo": e.data.StrArchivo,
 				}
-				console.log('objDatosPagoInsertar: ', objPagoNuevo);
 
 				// Invocar servicio para agregar pago Dispersión de Fondos
 				SrvDispersionFondos.Insertar(objPagoNuevo).then(function (respuesta) {
@@ -625,7 +659,6 @@ app.controller('DispersionFondosController', function DispersionFondosController
 					//$("#dispersionFondo_GridConsignacionElectronica").dxDataGrid("instance").refresh();
 					//$("#dispersionFondo_GridConsignacionElectronica").dxDataGrid("instance").focus();				
 
-					console.log('pagoDispersionFondoAgregado: ', pagoDispersionFondoAgregado);
 				});
 			},
 			// Actualizar registro
@@ -649,14 +682,12 @@ app.controller('DispersionFondosController', function DispersionFondosController
 					"StrTransaccion": (e.newData.StrTransaccion == undefined) ? e.oldData.StrTransaccion : e.newData.StrTransaccion,
 					"StrArchivo": (e.newData.StrArchivo == undefined) ? e.oldData.StrArchivo : e.newData.StrArchivo,
 				}
-				console.log('objDatosPagoActualizar: ', objDatosPago);
 			
 				// Obtener ID pago
 				let intIdPago = e.key;
 	
 				// Invocar servicio para actualizar pago Dispersión de Fondos
 				SrvDispersionFondos.Actualizar(intIdPago, objDatosPago).then(function (respuesta) {
-					console.log('respuesta: ', respuesta);
 			
 					// 
 					var pagoDispersionFondoActualizado = {
@@ -677,7 +708,6 @@ app.controller('DispersionFondosController', function DispersionFondosController
 
 					//enfocorRegistroGrid(respuesta.IntId);
 
-					console.log('pagoDispersionFondoActualizado: ', pagoDispersionFondoActualizado);
 				});
 			},
 			// Eliminar registro
@@ -823,7 +853,6 @@ app.controller('DispersionFondosController', function DispersionFondosController
 	function eliminarItems(){
 
 		SrvDispersionFondos.EliminarCodigos(lista_registros_dispersion).then(function (response) {
-			console.log(response);
 			for (var i = 0; i < response.length; i++) {
 				AlmacenDispersionFondo.push([{
 					type: "remove",

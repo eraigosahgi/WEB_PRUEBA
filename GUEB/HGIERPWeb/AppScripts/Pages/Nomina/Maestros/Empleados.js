@@ -1062,9 +1062,10 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
     });
 
     // Tipo de cuenta
-    CargarListaLookup("api/DatosFijos/ConsultarTipoEmpleados", "txtEmpleado_TipoCuenta", "", "Codigo", "Descripcion", 21);
+    CargarListaLookup("", "txtEmpleado_TipoCuenta", "", "Codigo", "Descripcion", 21);
     $("#txtEmpleado_TipoCuenta").dxLookup({
         label: "Tipo de cuenta",
+        dataSource: lista_tipos_cuenta,
         placeholder: '',
         dropDownOptions: {
             hideOnOutsideClick: true,
@@ -1578,13 +1579,14 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
     }
 
     $rootScope.editarEmpleado = function (data, solo_ver) {
+
         //Se agrega este proceso para validar si el usuario le dio ver o editar
         if (solo_ver == undefined) {
             solo_ver = false;
         }
 
         CodigoEmpleadoGlobal = data.IdSeguridad;
-
+        
         Proceso = "Editar";
 
         // Mostrar grid Contratos(tab Laboral)
@@ -1637,7 +1639,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
         $("#txtEmpleado_RiesgoAFP").dxCheckBox({ value: data.IntRiesgoAFP, disabled: solo_ver });
         $("#txtEmpleado_FormaPago").dxLookup({ value: (data.InTFormaPago == 0) ? "0" : data.InTFormaPago, disabled: solo_ver });
         $("#txtEmpleado_Cuenta").dxTextBox({ value: data.StrCuentaBancaria, disabled: solo_ver });
-        $("#txtEmpleado_TipoCuenta").dxLookup({ value: data.IntTipoCuenta, disabled: solo_ver });
+        $("#txtEmpleado_TipoCuenta").dxLookup({ value: lista_tipos_cuenta[SeleccionarItem(lista_tipos_cuenta, data.IntTipoCuenta)].Codigo, disabled: solo_ver });
         $("#txtEmpleado_EntidadFinanciera").dxLookup({ value: data.StrEntidadF, disabled: solo_ver });
 
         setTimeout(function () {
@@ -2129,6 +2131,12 @@ function enfocarRegistro(registro) {
         $("#gridEmpleados").dxDataGrid({ focusedRowKey: registro });
     }, 500);
 }
+
+var lista_tipos_cuenta = [
+    { Codigo: 1, Descripcion: 'Corriente', },
+    { Codigo: 2, Descripcion: 'Ahorros', },
+    { Codigo: 3, Descripcion: 'Virtual', },
+];
 
 // Datos campo Sexo.
 var sexo_empleado = [

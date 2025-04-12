@@ -70,13 +70,13 @@ namespace HGICtrlUtilidades.Enumerables.DatosFijos
     {
 
         [Description("Corriente")]
-        Corriente = 0,
+        Corriente = 1,
 
         [Description("Ahorros")]
-        Ahorros = 1,
+        Ahorros = 2,
 
         [Description("Virtual")]
-        Virtual = 2,
+        Virtual = 3,
 
     }
     #endregion

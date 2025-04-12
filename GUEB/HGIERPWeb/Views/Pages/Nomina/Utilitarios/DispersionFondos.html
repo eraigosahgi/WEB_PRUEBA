@@ -3,6 +3,12 @@
     td.centrarTextoVerticalmente {
         vertical-align: middle !important;
     }
+
+    .errorGrupalChecks .dx-checkbox-icon {
+        border: 1px solid rgba(217, 83, 79, 0.4) !important;
+        border-radius: 2px;
+    }
+
 </style>
 <div class="card" ng-app="app" ng-controller="DispersionFondosController" id="DispersionFondosController">
     <form id="frmDispersionFondos">
@@ -52,7 +58,7 @@
 
                 <div class="col-md-4">
                     <div class="row">
-                        <div class="col-md-6">
+                        <div id="grupoCheckDispersion" class="col-md-6">
                             <div class="dx-field">
                                 <div id="dispersionFondo_General"></div>
                             </div>
