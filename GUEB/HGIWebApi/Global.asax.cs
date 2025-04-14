@@ -11,6 +11,8 @@ using System.Web.Http;
 using System.Web.Routing;
 using System.Web.Security;
 using System.Web.SessionState;
+using System.Globalization;
+using System.Threading;
 
 namespace HGIWebApi
 {
@@ -74,7 +76,11 @@ namespace HGIWebApi
 		/// </summary>
 		protected void Application_BeginRequest(object sender, EventArgs e)
 		{
-			var context = HttpContext.Current;
+            CultureInfo culture = new CultureInfo("es-ES");
+            Thread.CurrentThread.CurrentCulture = culture;
+            Thread.CurrentThread.CurrentUICulture = culture;
+
+            var context = HttpContext.Current;
 			var response = context.Response;
 
 			// enable CORS
