@@ -177,6 +177,11 @@ namespace HGIWebApi.ApiControllers.General.Interfaz
                     return Request.CreateResponse(HttpStatusCode.InternalServerError, "El archivo que intenta importar no coincide con la Tabla seleccionada o con el Modo Contable actual. Verifique que sea el correcto e intente nuevamente.");
                 }
 
+                if (e.Message.Contains("External table"))
+                {
+                    return Request.CreateResponse(HttpStatusCode.InternalServerError, "La tabla externa no tiene el formato esperado.");
+                }
+
                 //Aqui debemos colocar el objeto con el que se va a responder
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
             }
