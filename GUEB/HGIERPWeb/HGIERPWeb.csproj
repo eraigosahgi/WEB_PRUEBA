@@ -614,6 +614,7 @@
     <Content Include="assets\img\LogoAppBlancoPlus.png" />
     <Content Include="assets\img\MensajeInicioEcommerce.png" />
     <Content Include="assets\img\MODAL_HAPPGI_NuevoCanalAtencionSoporte.PNG" />
+    <Content Include="assets\img\preview.png" />
     <Content Include="assets\img\producto-sin-imagen.png" />
     <Content Include="assets\js\angular-route.js" />
     <Content Include="assets\js\app.js" />
