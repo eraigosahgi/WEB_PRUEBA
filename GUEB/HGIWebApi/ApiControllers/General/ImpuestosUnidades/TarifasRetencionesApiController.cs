@@ -161,6 +161,62 @@ namespace HGIWebApi.ApiControllers
             }
         }
 
+        /// <summary>
+        /// Método para obtener lista de Retención en la Fuente (RTE FTE) con paginación.
+        /// </summary>
+        /// <param name="loadOptions"></param>
+        /// <param name="skip"></param>
+        /// <param name="take"></param>
+        /// <param name="valida_permiso"></param>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/TarifasRetencion/ConsultarNew")]
+        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+                HGICtrlGeneral.ImpuestosUnidades.Ctrl_TarifasRetenciones _objeto = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_TarifasRetenciones(auth);
+
+                var resultado = _objeto.Obtener(loadOptions);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Método para obtener lista de Retención en la Fuente (RTE FTE) sin paginación.
+        /// </summary>
+        /// <param name="loadOptions"></param>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/TarifasRetencion/ConsultarNew")]
+        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, bool valida_permiso = false)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+                HGICtrlGeneral.ImpuestosUnidades.Ctrl_TarifasRetenciones _objeto = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_TarifasRetenciones(auth);
+
+                var resultado = _objeto.Obtener(loadOptions);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+
         // GET: api/UnidadesApi
         [JwtAuthentication]
 		[HttpGet]

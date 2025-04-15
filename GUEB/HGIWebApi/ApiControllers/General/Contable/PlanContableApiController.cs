@@ -901,7 +901,8 @@ namespace HGIWebApi.ApiControllers.General.Contable
                 Ctrl_PlanContable_NIIF ctrl_PlanContable_NIIF = new Ctrl_PlanContable_NIIF(auth);
                 List<TblPlanContableNIIF> datos = ctrl_PlanContable_NIIF.ConsultarCodigo(codigo);
 
-                List<HGIData.HGIServiciosWeb.PlanContable> resultado = (from item in datos select HGIData.HGIServiciosWeb.PlanContable.Convertir(item)).ToList();
+                HGIData.HGIServiciosWeb.PlanContable plan_contable = new HGIData.HGIServiciosWeb.PlanContable();
+                List<HGIData.HGIServiciosWeb.PlanContable> resultado = (from item in datos select plan_contable.Convertir(item)).ToList();
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }
@@ -927,7 +928,8 @@ namespace HGIWebApi.ApiControllers.General.Contable
                 Ctrl_PlanContable_PCGA ctrl_PlanContable_PCGA = new Ctrl_PlanContable_PCGA(auth);
                 List<TblPlanContablePCGA> datos = ctrl_PlanContable_PCGA.ConsultarCodigo(codigo);
 
-                List<HGIData.HGIServiciosWeb.PlanContable> resultado = (from item in datos select HGIData.HGIServiciosWeb.PlanContable.Convertir(item)).ToList();
+                HGIData.HGIServiciosWeb.PlanContable plan_contable = new HGIData.HGIServiciosWeb.PlanContable();
+                List<HGIData.HGIServiciosWeb.PlanContable> resultado = (from item in datos select plan_contable.Convertir(item)).ToList();
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }

@@ -267,6 +267,7 @@ namespace HGICtrlAdministrativo
         }
         #endregion
 
+        #region Servicios web
         /// <summary>
         /// ******* MÉTODO SERVICIOS WEB *******
         /// Convierte un objeto de base de datos a objeto de servicios
@@ -338,16 +339,16 @@ namespace HGICtrlAdministrativo
                     }
                 }
                 var _vinculado = (from vinculado in context.TblVinculados
-                                 join tercero in context.TblTerceros on vinculado.StrTercero equals tercero.StrIdTercero
-                                 where (tercero.StrIdTercero.Equals(numero_identificacion) || numero_identificacion.Equals("*"))
-                                 && (tercero.IntIdentificacion.Equals(codigo_auxiliar) || codigo_auxiliar.Equals("*"))
-                                 && (tercero.IntTEstado == id_estado || codigo_estado.Equals("*"))
-                                 && (tercero.IntTipoTercero.Equals(tipo_tercero) || tipo_tercero.Equals("*"))
-                                 && (tercero.StrCiudad.Equals(codigo_ciudad) || codigo_ciudad.Equals("*"))
-                                 && (vinculado.IntIdVinculado.Equals(codigo_vinculado) || codigo_vinculado.Equals("*") || tercero.TblVinculados.Where(_v => _v.StrVendedor.Equals(codigo_vendedor)).Any())
-                                 && (vinculado.StrVendedor.Equals(codigo_vendedor_vinculado) || codigo_vendedor_vinculado.Equals("*"))
-                                 && (vinculado.StrZona.Equals(codigo_ciudad_vinculado) || codigo_ciudad_vinculado.Equals("*"))
-                                 select vinculado).ToList();
+                                  join tercero in context.TblTerceros on vinculado.StrTercero equals tercero.StrIdTercero
+                                  where (tercero.StrIdTercero.Equals(numero_identificacion) || numero_identificacion.Equals("*"))
+                                  && (tercero.IntIdentificacion.Equals(codigo_auxiliar) || codigo_auxiliar.Equals("*"))
+                                  && (tercero.IntTEstado == id_estado || codigo_estado.Equals("*"))
+                                  && (tercero.IntTipoTercero.Equals(tipo_tercero) || tipo_tercero.Equals("*"))
+                                  && (tercero.StrCiudad.Equals(codigo_ciudad) || codigo_ciudad.Equals("*"))
+                                  && (vinculado.IntIdVinculado.Equals(codigo_vinculado) || codigo_vinculado.Equals("*") || tercero.TblVinculados.Where(_v => _v.StrVendedor.Equals(codigo_vendedor)).Any())
+                                  && (vinculado.StrVendedor.Equals(codigo_vendedor_vinculado) || codigo_vendedor_vinculado.Equals("*"))
+                                  && (vinculado.StrZona.Equals(codigo_ciudad_vinculado) || codigo_ciudad_vinculado.Equals("*"))
+                                  select vinculado).ToList();
 
                 return _vinculado;
             }
@@ -357,6 +358,25 @@ namespace HGICtrlAdministrativo
             }
         }
 
+        /// <summary>
+        ///  Validar la existencia del Vinculado
+        /// </summary>
+        /// <param name="codigo">codigo</param>
+        /// <returns>Existencia del Vinculado</returns>
+        public bool ValidarExistenciaVinculado(string codigo)
+        {
+            if (string.IsNullOrEmpty(codigo))
+                throw new ApplicationException("No se encontró el código.");
+
+            var vinculado = Consultar(codigo);
+
+            if (vinculado != null)
+                return true;
+            else
+                throw new ApplicationException("El vinculado no existe.");
+        }
+
+        #endregion
     }
 }
 

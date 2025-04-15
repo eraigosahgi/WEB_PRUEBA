@@ -44,32 +44,7 @@ namespace HGICtrlGeneral.Contable
 
 			return datos;
 		}
-
-        /// <summary>
-        /// ******* MÉTODO SERVICIOS WEB *******
-        /// Obtiene la lista de plan contable NIIF o uno especifico por código
-        /// </summary>
-        /// <param name="codigo">codigo</param>
-        /// <returns>Lista de TblPlanContableNIIF</returns>
-        public List<TblPlanContableNIIF> ConsultarCodigo(string codigo)
-        {
-            try
-            {
-                if (string.IsNullOrEmpty(codigo))
-                    throw new ApplicationException("No se encontró el código.");
-
-                var datos = (from item in context.TblPlanContableNIIF
-                             where (item.StrIdCuenta.Equals(codigo) || codigo.Equals("*"))
-                             select item).ToList();
-
-                return datos;
-            }
-            catch (Exception excepcion)
-            {
-                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
-            }
-        }
-
+        
         /// <summary>
         /// Obtiene la cuenta contable por id de seguridad
         /// <returns>objeto</returns>
@@ -156,6 +131,48 @@ namespace HGICtrlGeneral.Contable
 			return objeto_retorno;
         }
 
+        #region Servicios web
+        public TblPlanContableNIIF ObtenerCuentaNIIF(string codigo)
+        {
+            try
+            {
+                TblPlanContableNIIF cuenta = (from niif in context.TblPlanContableNIIF
+                                              where (niif.StrIdCuenta.Equals(codigo) || codigo.Equals("*"))
+                                              && niif.IntEstado == 1
+                                              select niif).FirstOrDefault();
 
+                return cuenta;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene la lista de plan contable NIIF o uno especifico por código
+        /// </summary>
+        /// <param name="codigo">codigo</param>
+        /// <returns>Lista de TblPlanContableNIIF</returns>
+        public List<TblPlanContableNIIF> ConsultarCodigo(string codigo)
+        {
+            try
+            {
+                if (string.IsNullOrEmpty(codigo))
+                    throw new ApplicationException("No se encontró el código.");
+
+                var datos = (from item in context.TblPlanContableNIIF
+                             where (item.StrIdCuenta.Equals(codigo) || codigo.Equals("*"))
+                             select item).ToList();
+
+                return datos;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+        #endregion
     }
 }

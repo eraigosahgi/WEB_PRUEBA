@@ -155,6 +155,60 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
             }
         }
 
+        /// <summary>
+        /// Método para obtener la lista de Sucursales con paginación.
+        /// </summary>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Sucursales/ConsultarNew")]
+        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false)
+        {
+            try
+            {
+                // Validar permisos
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+                // Instanciar objeto sucursal
+                Ctrl_Sucursales _sucursal = new Ctrl_Sucursales(auth);
+
+                // Obtener sucursales
+                var resultado = _sucursal.Obtener(loadOptions);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Método para obtener la lista de Sucursales sin paginación.
+        /// </summary>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Sucursales/ConsultarNew")]
+        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, bool valida_permiso = false)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+                Ctrl_Sucursales _sucursal = new Ctrl_Sucursales(auth);
+
+                var resultado = _sucursal.Obtener(loadOptions);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+
         // GET: api/SucursalesApi
         [JwtAuthentication]
 		[HttpGet]

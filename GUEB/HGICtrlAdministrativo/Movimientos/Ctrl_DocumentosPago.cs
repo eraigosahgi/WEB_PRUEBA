@@ -3,12 +3,19 @@ using DevExtreme.AspNet.Data.ResponseModel;
 using DevExtreme.AspNet.Mvc;
 using HGICtrlGeneral;
 using HGICtrlGeneral.Configuracion;
+using HGICtrlGeneral.ImpuestosUnidades;
+using HGICtrlGeneral.Terceros;
 using HGICtrlUtilidades;
 using HGICtrlUtilidades.Enumerables.PagosElectronicos;
+using HGICtrlUtilidades.Funciones;
+using HGICtrlUtilidades.Recursos;
 using HGIData.ControllerSql;
+using HGIData.HGIServiciosWeb;
 using HGIData.Modelo;
+using HGInetControladores;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -309,9 +316,9 @@ namespace HGICtrlAdministrativo.Movimientos
 
                     puntos = Math.Round(puntos, 0, MidpointRounding.AwayFromZero);
 
-                    acumuladoPuntos += Convert.ToDecimal(puntos);  
+                    acumuladoPuntos += Convert.ToDecimal(puntos);
                 }
-                
+
 
 
                 if (Transaccion.IntManejaPuntos == 2)
@@ -410,7 +417,6 @@ namespace HGICtrlAdministrativo.Movimientos
             }
 
         }
-
 
         /// <summary>
         /// Obtiene la suma de los pagos
@@ -628,5 +634,680 @@ namespace HGICtrlAdministrativo.Movimientos
             return objeto_retorno;
         }
         #endregion Eliminar
+
+        #region Servicios web
+
+        #region Actualizar 
+        public TblDocPagos Actualizar(DocumentoPagos documento)
+        {
+            try
+            {
+                DocumentoPagos doc_pagos = new DocumentoPagos();
+                Ctrl_DocumentoDetallePago doc_detalle_pago = new Ctrl_DocumentoDetallePago(autenticacion);
+
+                // valida que el objeto no contenga error
+                if (documento.Error != null)
+                    return doc_pagos.Convertir(documento);
+
+                // valida los datos del documento de pago
+                documento = Validar(documento, Crud.Actualizar);
+
+                // convertir el objeto a base de datos
+                TblDocPagos documento_pago = doc_pagos.Convertir(documento);
+
+                if (string.IsNullOrWhiteSpace(documento_pago.StrVendedor))
+                {
+                    Ctrl_Empresas ctrl_Empresas = new Ctrl_Empresas(autenticacion);
+                    TblEmpresas datos_empresa = ctrl_Empresas.ConsultarEmpresa();
+
+                    if (datos_empresa != null)
+                        documento_pago.StrVendedor = datos_empresa.StrVendedorDocEcommerce;
+                    else
+                        documento_pago.StrVendedor = "0";
+                }
+                var existente = context.TblDocPagos
+                          .AsNoTracking()
+                          .FirstOrDefault(d =>
+                              d.IntEmpresa == documento_pago.IntEmpresa &&
+                              d.IntTipoRecibo == documento_pago.IntTipoRecibo &&
+                              d.IntRecibo == documento_pago.IntRecibo);
+
+                if (existente == null)
+                {
+                    context.TblDocPagos.Add(documento_pago);
+                }
+                else
+                {
+                    context.TblDocPagos.Attach(documento_pago);
+                    var entry = context.Entry(documento_pago);
+
+                    entry.CurrentValues.SetValues(documento_pago);
+                    entry.Property(p => p.IntEmpresa).IsModified = false;
+                    entry.Property(p => p.IntTipoRecibo).IsModified = false;
+                    entry.Property(p => p.IntRecibo).IsModified = false;
+                }
+
+                context.SaveChanges();
+
+                //this.Editar<TblDocPagos>(documento_pago, new string[] { "IntEmpresa", "IntTipoRecibo", "IntRecibo" });
+
+
+                return documento_pago;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+        #endregion
+
+        #region Obtener
+        public TblDocPagos Obtener(int codigo_empresa, string codigo_transaccion, int documento)
+        {
+            try
+            {
+                var datos = from doc_pago in context.TblDocPagos
+                            where doc_pago.IntEmpresa.Equals(codigo_empresa)
+                            && doc_pago.IntTipoRecibo.Equals(codigo_transaccion)
+                            && doc_pago.IntRecibo == documento
+                            orderby doc_pago.IntTipoRecibo
+                            select doc_pago;
+
+                return datos.FirstOrDefault();
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        public List<TblDocumentosPago> Obtener(string codigo_transaccion, string numero_documento)
+        {
+            try
+            {
+                int numero_doc = -1;
+                int.TryParse(numero_documento, out numero_doc);
+
+                var lista_documentos = (from documento in context.TblDocumentosPago
+                                        where (documento.IntTransaccion.Equals(codigo_transaccion) || codigo_transaccion.Equals("*"))
+                                        && (documento.IntDocumento == numero_doc || numero_documento.Equals("*"))
+                                        && (documento.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa)
+                                        select documento).ToList();
+
+                return lista_documentos;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        public TblDocPagos ObtenerIdSeguridad(Guid id_seguridad)
+        {
+            try
+            {
+                short tipoTransaccion = 2;
+
+                TblDocPagos info_documento = (from documento in context.TblDocPagos
+                                              join transaccion in context.TblTransacciones on documento.IntTipoRecibo equals transaccion.IntIdTransaccion
+                                              where (documento.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa)
+                                              && (documento.IdSeguridad.Equals(id_seguridad))
+                                              && (transaccion.IntCausacion == tipoTransaccion)
+                                              orderby documento.IntTipoRecibo, documento.IntRecibido
+                                              select documento).FirstOrDefault();
+
+                return info_documento;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        public int ObtenerConsecutivo(int codigo_empresa, string codigo_transaccion)
+        {
+            try
+            {
+                var _informe = from documento in context.TblDocPagos
+                               where documento.IntEmpresa.Equals(codigo_empresa)
+                               && documento.IntTipoRecibo.Equals(codigo_transaccion)
+                               orderby documento.IntRecibo descending
+                               select documento;
+
+                if (_informe.FirstOrDefault() == null)
+                    return 1;
+                else
+                    return Convert.ToInt32(_informe.FirstOrDefault().IntRecibo) + 1;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        public List<TblDocPagos> ObtenerDocumentosPago(short empresa, string codigo_transaccion, int numero_documento)
+        {
+            try
+            {
+                var _informe = (from doc_pago in context.TblDocPagos
+                                where (doc_pago.IntEmpresa == empresa)
+                                && doc_pago.IntTipoRecibo.Equals(codigo_transaccion)
+                                && doc_pago.IntRecibo == numero_documento
+                                select doc_pago).ToList();
+
+                return _informe;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        #endregion
+
+        #region Agregar
+        public List<DocumentoDetallePago> Agregar(List<DocumentoDetallePago> forma_pago)
+        {
+            try
+            {
+                foreach (var item in forma_pago)
+                {
+                    try
+                    {
+                        TblDocumentosPago tmp_detalle_doc = AgregarItem(item);
+                    }
+                    catch (Exception excepcion)
+                    {
+                        Error error = new Error(Error.CodigoError.ERROR_AGREGAR, excepcion);
+                        item.Error = error;
+                        throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+                    }
+                }
+
+                return forma_pago;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        public TblDocPagos Agregar(DocumentoPagos documento, TblTransacciones transaccion = null)
+        {
+            try
+            {
+                Validaciones(documento);
+
+                // agrega el encabezado del documento de pago
+                DocumentoPagos documento_pagos = new DocumentoPagos();
+                TblDocPagos pago = documento_pagos.Convertir(documento);
+
+                if (string.IsNullOrWhiteSpace(pago.StrVendedor))
+                {
+                    Ctrl_Empresas clase_empresa = new Ctrl_Empresas(autenticacion);
+
+                    TblEmpresas datos_empresa = clase_empresa.ConsultarEmpresa();
+
+                    if (datos_empresa != null)
+                        pago.StrVendedor = datos_empresa.StrVendedorDocEcommerce;
+                    else
+                        pago.StrVendedor = "0";
+                }
+
+                // valida que el objeto no contenga error
+                if (documento.Error != null)
+                    return pago;
+
+                // valida si la transacción es nula la obtiene
+                if (transaccion == null)
+                {
+                    Ctrl_Transacciones ctrl_Transacciones = new Ctrl_Transacciones(autenticacion);
+                    transaccion = ctrl_Transacciones.Consultar(pago.IntTipoRecibo);
+                }
+
+                //// agrega encabezado pago
+                //Respuesta respuesta_encabezado = Cl_FuncionesGenerales.GrabarPago(ref pago, ref transaccion, true, true, null, null, ref obj_variables_globales);
+
+                //ValidarRespuestas clase_validaciones = new ValidarRespuestas();
+                //bool carga_excepcion = clase_validaciones.ValidarRespuesta(respuesta_encabezado.IdRespuesta);
+
+                // si se genera error en el proceso lanza la excepción
+                //if (carga_excepcion && !string.IsNullOrWhiteSpace(respuesta_encabezado.Mensaje))
+                //    throw new ApplicationException(respuesta_encabezado.Mensaje, respuesta_encabezado.Excepcion);
+
+                TblDocPagos tmp_documento = ObtenerIdSeguridad(documento.IdSeguridad);
+
+                return tmp_documento;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(string.Format("Encabezado Documento - {0}", excepcion.Message), excepcion.InnerException);
+            }
+        }
+
+        public TblDocumentosPago AgregarItem(DocumentoDetallePago forma_pago)
+        {
+            DocumentoDetallePago doc_detalle_pago = new DocumentoDetallePago();
+            Ctrl_DocumentoDetallePago ctrl_DocumentoDetallePago = new Ctrl_DocumentoDetallePago(autenticacion);
+            try
+            {   // valida que el objeto no contenga error
+                if (forma_pago.Error != null)
+                    return doc_detalle_pago.Convertir(forma_pago);
+
+                //valida los datos del detalle documento
+                forma_pago = ctrl_DocumentoDetallePago.Validar(forma_pago, Crud.Insertar);
+
+                // convertir el objeto a base de datos
+                TblDocumentosPago registro = doc_detalle_pago.Convertir(forma_pago);
+
+                //Ctrl_Compania ctrl_Compania = new Ctrl_Compania(autenticacion);
+                //TblParametrosCia datos_compañia = ctrl_Compania.Consultar();
+
+                // inserta  la forma de pago del documento en la base de datos
+                Insertar(registro);
+                //context.TblDocumentosPago.Insertar(registro);
+                //context.SubmitChanges();
+
+
+                //Actualiza el valor de pago en el documento.
+                List<TblDocumentosPago> pagos_doc = Obtener(forma_pago.CodigoTransaccion, forma_pago.NumeroDocumento.ToString());
+                decimal vlr_pago_doc = 0;
+                foreach (var item in pagos_doc)
+                {
+                    vlr_pago_doc += item.IntValor;
+                }
+
+                Ctrl_Documentos _documento = new Ctrl_Documentos(autenticacion);
+                TblDocumentos documento = _documento.ObtenerDocumento(forma_pago.CodigoEmpresa, forma_pago.CodigoTransaccion, forma_pago.NumeroDocumento);
+
+                if (documento == null)
+                    throw new ApplicationException(string.Format(RecursoMensajes.ObjectNotExistError, "el documento", forma_pago.NumeroDocumento));
+
+                documento.IntPago = vlr_pago_doc;
+
+                //context.SubmitChanges();
+
+                return registro;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        public List<DocumentoPagos> AgregarDocumento(List<DocumentoPagos> documentos_pagos)
+        {
+            DocumentoPagos _pago = new DocumentoPagos();
+            List<DocumentoPagos> docs_retorno = new List<DocumentoPagos>();
+            try
+            {
+                // establece la configuración regional
+                // LibreriaGlobalHGInet.Formato.ConfiguracionRegional.Predeterminar();
+
+                TblTransacciones transaccion = new TblTransacciones { IntIdTransaccion = "" };
+                // ObjVariablesGlobales obj_variables_globales = null;
+                foreach (var item in documentos_pagos)
+                {
+                    bool agrego_documento = false;
+
+                    try
+                    {
+                        _pago = item;
+
+                        TblDocPagos tmp_pago = null;
+
+                        //// genera el id de seguridad si no lo envían
+                        //if (item.IdSeguridad == null || item.IdSeguridad == Guid.Empty)
+                        //    item.IdSeguridad = Guid.NewGuid();
+                        //else
+                        //{
+                        //    tmp_pago = Obtener<TblDocPagos>("IdSeguridad", item.IdSeguridad);
+
+                        //    if (tmp_pago != null)
+                        //        tmp_pago.GenericDetach<TblDocPagos>();
+                        //}
+
+                        //valida si el documento existe y lo agrega 
+                        if (tmp_pago == null)
+                        {
+                            if (item.Documento <= 0)
+                                item.Documento = ObtenerConsecutivo(item.Empresa, item.Transaccion);
+
+                            // agrega el encabezado del documento
+                            tmp_pago = Agregar(item);
+                        }
+                        else
+                        {
+                            //Valida si el objeto enviado es igual al que se tiene en la BD
+                            if (!tmp_pago.IntTipoRecibo.Equals(item.Transaccion))
+                                throw new ApplicationException("El documento no coincide con la transacción enviada");
+                            else if (tmp_pago.IntEmpresa != item.Empresa)
+                                throw new ApplicationException("El documento no coincide con la empresa enviada");
+
+                            //Se actualiza la demas informacion segun objeto enviado
+                            tmp_pago = Actualizar(item);
+
+                            //Elimino detalle que tengo en BD, para ingresar informacion del objeto enviado
+                            Ctrl_DetallePago ctrl_DetallePago = new Ctrl_DetallePago(autenticacion);
+                            ctrl_DetallePago.EliminarDetalle(tmp_pago.IntEmpresa, tmp_pago.IntTipoRecibo, tmp_pago.IntRecibo, "*");
+
+                            //Elimino Forma de pago que tengo en BD, para ingresar informacion del objeto enviado
+                            Ctrl_FormasPago _detalle_banco = new Ctrl_FormasPago(autenticacion);
+                            _detalle_banco.EliminarFormaPago(tmp_pago.IntEmpresa, tmp_pago.IntTipoRecibo, tmp_pago.IntRecibo, "*");
+                        }
+
+                        // obtiene la transacción
+                        if (!transaccion.IntIdTransaccion.Equals(item.Transaccion))
+                        {
+                            Ctrl_Transacciones ctrl_Transacciones = new Ctrl_Transacciones(autenticacion);
+                            transaccion = ctrl_Transacciones.Consultar(item.Transaccion);
+                        }
+
+                        agrego_documento = true;
+
+                        // agrega los detalles del documento de pago
+                        if (item.PagoDetalle != null && item.PagoDetalle.Any())
+                        {
+                            Ctrl_DetallePago _detalle_documento = new Ctrl_DetallePago(autenticacion);
+
+                            // actualiza los detalles si se genera consecutivo automático
+                            item.PagoDetalle = _detalle_documento.ActualizarNumeroDetalles(tmp_pago.IntRecibo, item.PagoDetalle);
+
+                            // agrega los detalles del documento de pago
+                            item.PagoDetalle = _detalle_documento.Agregar(item.PagoDetalle);
+                        }
+
+                        // agrega los detalles del documento de movimiento bancario
+                        if (item.PagoForma != null && item.PagoForma.Any())
+                        {
+                            Ctrl_FormasPago _detalle_banco = new Ctrl_FormasPago(autenticacion);
+
+                            // actualiza los movimientos bancarios si se genera consecutivo automático
+                            item.PagoForma = _detalle_banco.ActualizarNumeroMovimientos(tmp_pago.IntRecibo, item.PagoForma);
+
+                            // agrega los movimientos bancarios del documento de pago
+                            item.PagoForma = _detalle_banco.Agregar(item.PagoForma);
+                        }
+
+                        // genera los procesos adicionales del ERP para el pago
+
+                        TblDocPagos doc_procesado = new TblDocPagos();
+
+                        //Totaliza y realiza los procesos auxiliares del documento, envia email.
+                        doc_procesado = ProcesarPago(tmp_pago, transaccion);
+
+                        //Añade el documento procesado a la lista de retorno
+
+                        DocumentoPagos doc_retorno = _pago.Convertir(doc_procesado);
+
+                        doc_retorno.PagoDetalle = item.PagoDetalle;
+                        doc_retorno.PagoForma = item.PagoForma;
+
+                        docs_retorno.Add(doc_retorno);
+
+                    }
+                    catch (Exception excepcion)
+                    {
+                        context = null;
+                        Error error = new Error(Error.CodigoError.ERROR_AGREGAR, excepcion);
+                        item.Error = error;
+
+                        // proceso para eliminar la informacion del documento si presenta error después de agregar encabezado
+                        try
+                        {
+                            if (agrego_documento)
+                                RollBackDocumentoPago(_pago);
+                        }
+                        catch (Exception excepcion_roll)
+                        {
+                            error.Mensaje = string.Format("{0}  Error al realizar RollBack del Pago: {1}", error.Mensaje, excepcion_roll.Message);
+                            throw;
+                        }
+
+                        // agrega el error en los detalles del documento de pago
+                        if (item.PagoDetalle != null && item.PagoDetalle.Any())
+                        {
+                            foreach (var itemDetalle in item.PagoDetalle)
+                            {
+                                itemDetalle.Error = error;
+                            }
+                        }
+
+                        // agrega el error en los detalles del documento de movimiento bancario
+                        if (item.PagoForma != null && item.PagoForma.Any())
+                        {
+                            foreach (var itemMovBanco in item.PagoForma)
+                            {
+                                itemMovBanco.Error = error;
+                            }
+                        }
+                    }
+                }
+
+                if (docs_retorno.Count() > 0)
+                    return docs_retorno;
+                else
+                    return documentos_pagos;
+
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        #endregion
+
+        public DocumentoPagos Validar(DocumentoPagos documento, Crud operacion)
+        {
+            // valida objeto recibido
+            if (documento == null)
+                throw new ArgumentException(string.Format(RecursoMensajes.ArgumentNullError, "documento", "DocumentoPagos"));
+
+            // validar el número del documento de pago
+            if (documento.Documento < 0)
+                throw new ApplicationException(string.Format("El número consecutivo del comprobante {0} debe ser mayor a cero; el documento no se creó.", documento.Documento));
+
+            // valida periodo (año y mes)
+            if (documento.Fecha.Month != documento.Periodo || documento.Fecha.Year != documento.Ano)
+                throw new ArgumentException(string.Format("La fecha no corresponde con el periodo indicado."));
+
+            // valida la empresa del documento con respecto a la empresa de autenticación
+            if (documento.Empresa != this.autenticacion.App_Parametros.UsuarioCodigoEmpresa)
+                throw new ArgumentException(string.Format("La empresa del documento no corresponde con la empresa de autenticación."));
+
+            // valida que el período del documento esté abierto (0)
+            Ctrl_Calendario ctrl_Calendario = new Ctrl_Calendario(autenticacion);
+            if (ctrl_Calendario.PeriodoGuardado(this.autenticacion.App_Parametros.UsuarioCodigoEmpresa, documento.Ano, documento.Periodo, (short)ConexionDatosHGInet.HGInet.Version.ObtenerIdAplicacion("HGInet Administrativo")))
+                throw new ApplicationException(string.Format("El periodo {0} de {1} se encuentra guardado; el documento no se creó.", documento.Periodo, documento.Ano));
+
+            // obtener la transacción del documento
+            Ctrl_Transacciones ctrl_Transacciones = new Ctrl_Transacciones(autenticacion);
+            // TblTransacciones.IntCausacion
+            short tipoTransaccion = 2;
+
+            // valida la transacción de tipo pago
+            TblTransacciones transaccion = ctrl_Transacciones.Validar(this.autenticacion.App_Parametros.UsuarioCodigoEmpresa, documento.Transaccion, tipoTransaccion);
+
+            // valida la existencia y estado del tercero
+            Ctrl_Terceros ctrl_Terceros = new Ctrl_Terceros(autenticacion);
+            ctrl_Terceros.ValidarExistenciaTercero(documento.Tercero);
+            //ctrl_Terceros.ValidarExistencia<TblTerceros>(new string[] { "StrIdTercero", "IntTEstado" }, new object[] { documento.Tercero, Convert.ToInt16(1) }, true);
+
+            // obtener el tercero del documento           
+            TblTerceros tercero = ctrl_Terceros.Consultar(documento.Tercero);
+
+            // valida la existencia del vinculado asociado al tercero
+            Ctrl_Vinculados ctrl_Vinculados = new Ctrl_Vinculados(autenticacion);
+            ctrl_Vinculados.ValidarExistenciaVinculado(documento.Vinculado);
+
+            // validar cantidad máxima de caracteres en observaciones
+            if (documento.Observaciones != null && documento.Observaciones.Length > 500)
+                throw new ApplicationException(string.Format("La cantidad máxima de caracteres para el campo {0} es {1}.", "Observaciones", 500));
+
+
+            // obtiene el documento de pago
+            TblDocPagos doc_pagos = this.Obtener(documento.Empresa, documento.Transaccion, documento.Documento);
+
+            // operación: 1-Crear  2-Modificar
+            if (operacion == Crud.Insertar)
+            {
+                if (documento.Documento == 0)
+                {
+                    // obtiene el próximo consecutivo si el número de pago es cero
+                    documento.Documento = ObtenerConsecutivo(documento.Empresa, documento.Transaccion);
+                }
+                else
+                {
+                    // valida si la transacción controla consecutivo y el número del documento es 0
+                    if (transaccion.IntManConsecutivo == 1)
+                    {   // obtiene el próximo consecutivo
+                        documento.Documento = ObtenerConsecutivo(documento.Empresa, documento.Transaccion);
+                    }
+                    else if (transaccion.IntManConsecutivo == 0)
+                    {
+                        // valida la existencia del recibo (documento)
+                        if (doc_pagos != null)
+                            throw new ArgumentException(string.Format(RecursoMensajes.ObjectExistError, "el documento", documento.Documento));
+                    }
+                }
+
+            }
+            else if (operacion == Crud.Actualizar && doc_pagos == null)
+                throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "el documento", documento.Documento));
+
+            // almacena la fecha del documento sin hora
+            documento.Fecha = documento.Fecha.Date;
+            documento.FechaPago = documento.FechaPago.Date;
+            documento.Beneficiario = string.Format("{0} Nit. {1}", tercero.StrNombre, tercero.IntIdentificacion);
+            documento.FechaGraba = Cl_Fecha.GetFecha();
+
+            return documento;
+        }
+
+        public TblDocPagos ProcesarPago(TblDocPagos pago, TblTransacciones transaccion = null)
+        {
+            try
+            {
+                // valida si la transacción es nula la obtiene
+                if (transaccion == null)
+                {
+                    Ctrl_Transacciones ctrl_Transacciones = new Ctrl_Transacciones(autenticacion);
+                    transaccion = ctrl_Transacciones.Consultar(pago.IntTipoRecibo);
+                }
+
+                //// procesa pago
+                //Respuesta respuesta_proceso = Cl_FuncionesGenerales.GrabarPago(ref pago, ref transaccion, false, true, null, null, ref obj_variables_globales);
+
+                //// si se genera error en el proceso lanza la excepción
+                //if (respuesta_proceso.Codigo != CodigoRespuesta.OK)
+                //    throw new ApplicationException(respuesta_proceso.Mensaje, respuesta_proceso.Excepcion);
+
+                return pago;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        public void RollBackDocumentoPago(DocumentoPagos documento)
+        {
+            try
+            {
+                Ctrl_DetallePago _detalles = new Ctrl_DetallePago(autenticacion);
+                Ctrl_FormasPago _formas_pago = new Ctrl_FormasPago(autenticacion);
+
+                //Obtiene las formas de pago del documento de pago
+                List<TblForPagos> _formas_datos = _formas_pago.ObtenerFormasPago(documento.Empresa, documento.Transaccion, documento.Documento);
+                //Obtiene los detalles del documento de pago
+                List<TblDetallePagos> _detalles_datos = _detalles.ObtenerDetallesPago(documento.Empresa, documento.Transaccion, documento.Documento);
+                //Obtiene el encabezado del documento de pago
+                List<TblDocPagos> _encabezado_datos = ObtenerDocumentosPago(documento.Empresa, documento.Transaccion, documento.Documento);
+
+                foreach (var item_forma_pago in _formas_datos)
+                {
+                    //Elimina las formas de pago del documento de pago
+                    _formas_pago.EliminarFormaPago(item_forma_pago.IntEmpresa, item_forma_pago.IntTipoRecibo, item_forma_pago.IntRecibo, "*");
+                }
+
+                foreach (var item_detalle in _detalles_datos)
+                {
+                    //Elimina los detalles del documento
+                    _detalles.EliminarDetalle(item_detalle.IntEmpresa, item_detalle.IntTipoRecibo, item_detalle.IntRecibo, "*", false);
+                }
+
+                foreach (var item_encabezado in _encabezado_datos)
+                {
+                    //Elimina el encabezado del documento de pago
+                    Eliminar(item_encabezado.IntEmpresa, item_encabezado.IntTipoRecibo, item_encabezado.IntRecibo);
+                }
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        public DocumentoPagos Validaciones(DocumentoPagos documento)
+        {
+            try
+            {
+                if (!string.IsNullOrWhiteSpace(documento.Observaciones))
+                    if (documento.Observaciones.Length > 500)
+                        throw new ApplicationException(string.Format("La cantidad máxima de caracteres para el campo {0} es {1}.", "Observaciones", 500));
+
+                if (!string.IsNullOrWhiteSpace(documento.Beneficiario))
+                    if (documento.Beneficiario.Length > 180)
+                        throw new ApplicationException(string.Format("La cantidad máxima de caracteres para el campo {0} es {1}.", "Beneficiario", 180));
+
+                return documento;
+            }
+            catch (Exception exception)
+            {
+                throw new ApplicationException(exception.Message, exception.InnerException);
+            }
+        }
+
+        public TblDocPagos Eliminar(short empresa, string codigo_transaccion, int numero_documento)
+        {
+            try
+            {
+                TblDocPagos obj = new TblDocPagos();
+
+                var _pago = (from documento in context.TblDocPagos
+                             join transaccion in context.TblTransacciones on documento.IntTipoRecibo equals transaccion.IntIdTransaccion
+                             where (documento.IntRecibo == numero_documento)
+                             && (documento.IntTipoRecibo.Equals(codigo_transaccion) || codigo_transaccion.Equals("*"))
+                             && (documento.IntEmpresa == empresa)
+                             select documento).Distinct();
+
+                if (_pago.Any())
+                {
+                    foreach (var item in _pago)
+                    {
+                        try
+                        {
+                            context.TblDocPagos.Remove(item);
+                            context.SaveChanges();
+                        }
+                        catch (Exception excepcion)
+                        {
+                            Error error = new Error(Error.CodigoError.ERROR_AGREGAR, excepcion);
+                            throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+                        }
+                    }
+                }
+
+                return obj;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        #endregion
+
     }
 }

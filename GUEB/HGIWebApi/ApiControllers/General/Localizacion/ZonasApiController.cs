@@ -104,7 +104,7 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
         [JwtAuthentication]
         [HttpGet]
         [Route("api/Zonas/ConsultarNew")]
-        public HttpResponseMessage Consultar(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false)
+        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false)
         {
             try
             {
@@ -130,7 +130,7 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
         [JwtAuthentication]
         [HttpGet]
         [Route("api/Zonas/ConsultarNew")]
-        public HttpResponseMessage Consultar(DataSourceLoadOptions loadOptions)
+        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions)
         {
             try
             {

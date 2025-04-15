@@ -222,7 +222,7 @@ namespace HGICtrlCrm
         /// </summary>
         /// <param name="codigo_nivel"></param>
         /// <returns>Nivel de Evento</returns>
-        public NivelEvento ObtenerNivel(System.Nullable<short> codigo_nivel)
+        public NivelEvento ObtenerNivel(short? codigo_nivel)
         {
             NivelEvento _nivel = (from nivel in context.TblNivelEvento
                                   where (nivel.IntIdNivel == codigo_nivel)

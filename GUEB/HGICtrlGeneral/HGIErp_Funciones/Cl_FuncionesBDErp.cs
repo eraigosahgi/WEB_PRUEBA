@@ -1387,7 +1387,7 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 			}
 			catch (Exception exception)
 			{
-				throw new ApplicationException(exception.Message, exception.InnerException);
+                return 0;
 			}
 		}
 
@@ -1552,7 +1552,7 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 			}
 			catch (Exception exception)
 			{
-				throw new ApplicationException(exception.Message, exception.InnerException);
+                return 0;
 			}
 		}
 

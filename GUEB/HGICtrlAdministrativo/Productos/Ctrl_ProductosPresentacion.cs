@@ -229,6 +229,57 @@ namespace HGICtrlAdministrativo
 
         #endregion
 
+        #region Servicios web
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene el Maestro de Presentaciones por Código o Convensión de caracteres (*)
+        /// </summary>
+        /// <param name="codigo_producto">codigo_producto</param>
+        /// <param name="producto_movil">producto_movil</param>
+        /// <param name="producto_ecommerce">producto_ecommerce</param>
+        /// <param name="estado">estado</param>
+        /// <param name="kardex">kardex</param>
+        /// <returns>Lista de Presentaciones</returns>
+        public List<TblPresentacion> ObtenerPresentaciones(string codigo_producto, string producto_movil, string producto_ecommerce, string estado, string kardex)
+        {
+            try
+            {
+
+                // Estado = IntVigente (0:inactivo - 1:activo)
+                short id_estado = -1;
+                short.TryParse(estado, out id_estado);
+
+                // Ecommerce = IntHabilitarProd (0:inactivo - 1:activo)
+                short ecommerce = -1;
+                short.TryParse(producto_ecommerce, out ecommerce);
+
+                // Kardex = IntKardex (0:inactivo - 1:activo)
+                short id_kardex = -1;
+                short.TryParse(kardex, out id_kardex);
+
+                // movil = IntMovil (0:inactivo - 1:activo)
+                short movil = -1;
+                short.TryParse(producto_movil, out movil);
+
+                var datos_presentaciones = (from presentacion in context.TblPresentacion
+                                      join producto in context.TblProductos on presentacion.StrProducto equals producto.StrIdProducto
+                                      where (producto.StrIdProducto.Equals(codigo_producto) || codigo_producto.Equals("*"))
+                                      && (producto.IntVigente == id_estado || estado.Equals("*"))
+                                      && (producto.IntHabilitarProd == ecommerce || producto_ecommerce.Equals("*"))
+                                      && (producto.IntKardex == id_kardex || kardex.Equals("*"))
+                                      && (producto.IntMovil == movil || producto_movil.Equals("*"))
+                                      select presentacion).ToList();
+
+                return datos_presentaciones;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        #endregion
 
     }
 }

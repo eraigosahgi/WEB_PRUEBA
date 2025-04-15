@@ -79,7 +79,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
         [JwtAuthentication]
         [HttpGet]
         [Route("api/ProdParametro5/ObtenerLista")]
-        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = true)
+        public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = true)
         {
             try
             {
@@ -97,6 +97,42 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
         [JwtAuthentication]
         [HttpGet]
         [Route("api/ProdParametro5/ObtenerLista")]
+        public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions, bool valida_permiso = true)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+                HGICtrlAdministrativo.Productos.Ctrl_ProdParametro5 _objeto = new HGICtrlAdministrativo.Productos.Ctrl_ProdParametro5(auth);
+                var resultado = _objeto.Obtener(loadOptions);
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/ProdParametro5/ConsultarNew")]
+        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = true)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+                HGICtrlAdministrativo.Productos.Ctrl_ProdParametro5 _objeto = new HGICtrlAdministrativo.Productos.Ctrl_ProdParametro5(auth);
+                var resultado = _objeto.Obtener(loadOptions);
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/ProdParametro5/ConsultarNew")]
         public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, bool valida_permiso = true)
         {
             try
@@ -111,6 +147,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
             }
         }
+
         #endregion
 
         #region Insertar

@@ -231,5 +231,18 @@ namespace HGICtrlGeneral.Localizacion
             }
         }
 
+        public bool ValidarExistenciaSucursales(string sucursales)
+        {
+            if (string.IsNullOrEmpty(sucursales))
+                throw new ApplicationException("No se encontró el código del tercero.");
+
+            var sucursales_validado = Consultar(sucursales);
+
+            if (sucursales_validado != null)
+                return true;
+            else
+                throw new ApplicationException("El tercero no existe o no está activo.");
+        }
+
     }
 }

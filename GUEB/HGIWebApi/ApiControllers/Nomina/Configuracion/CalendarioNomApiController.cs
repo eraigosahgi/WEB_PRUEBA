@@ -299,8 +299,47 @@ namespace HGIWebApi.ApiControllers.Nomina.Configuracion
 			}
 		}
 
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/CalendarioNom/ConsultarNew")]
+        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
-		[JwtAuthentication]
+                Ctrl_CalendarioNom ctrl_calendario = new Ctrl_CalendarioNom(auth);
+                var resultado = ctrl_calendario.Obtener(loadOptions);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/CalendarioNom/ConsultarNew")]
+        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, bool valida_permiso = false)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+                Ctrl_CalendarioNom ctrl_calendario = new Ctrl_CalendarioNom(auth);
+                var resultado = ctrl_calendario.Obtener(loadOptions);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        [JwtAuthentication]
 		[HttpGet]
 		[Route("api/CalendarioNom/ObtenerPeriodos")]
 		public HttpResponseMessage ObtenerPeriodos(DataSourceLoadOptions loadOptions, int skip, int take, int anyo, bool valida_permiso = false)

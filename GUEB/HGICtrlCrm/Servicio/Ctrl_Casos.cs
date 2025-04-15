@@ -726,16 +726,95 @@ namespace HGICtrlCrm.Servicio
                                                            EstadoEvento = ctrl_Estados.ObtenerEstado(item.IntEstadoEvento),
                                                            Evento = item.IntEvento,
                                                            Fecha = item.DatFecha,
-                                                           FechaFinal = item.DatFechaF.Value,
+                                                           FechaFinal = item.DatFechaF.HasValue ? item.DatFechaF.Value : (DateTime?)null,
                                                            Id = item.IntId,
                                                            Nivel = ctrl_NivelEvento.ObtenerNivel(item.IntNivel),
                                                            TipoEvento = ctrl_TiposEvento.Obtener(item.StrTipoEvento),
                                                            TransaccionDocumento = item.IntTransaccion,
-                                                           //DocumentoCaso = (item.IntDocumento != null) ? item.IntDocumento : 0,
+                                                           DocumentoCaso = (item.IntDocumento != null) ? item.IntDocumento : 0,
                                                            IdCita = (item.IdCita != null) ? item.IdCita.Value : 0,
                                                            CodigoAgendaDetallada = (item.IdCita != null) ? ctrl_Citas.ObtenerDetallaporCodigo(item.IdCita.Value) : ctrl_Citas.ObtenerDetallaporCodigo(0)
                                                        }).ToList();
                 return datos;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene un Caso por Id de Seguridad
+        /// </summary>
+        /// <param name="id_seguridad">id_seguridad</param>
+        /// <returns>Caso por Id de Seguridad</returns>
+        public CasosDetallada ObtenerDetalladoIdSeguridad(Guid id_seguridad)
+        {
+            try
+            {
+                Ctrl_Usuarios ctrl_Usuarios = new Ctrl_Usuarios(autenticacion);
+                Ctrl_TiposEvento ctrl_TiposEvento = new Ctrl_TiposEvento(autenticacion);
+                Ctrl_Terceros ctrl_Terceros = new Ctrl_Terceros(autenticacion);
+                Ctrl_Referencias ctrl_Referencias = new Ctrl_Referencias(autenticacion);
+                Ctrl_Causas ctrl_Causas = new Ctrl_Causas(autenticacion);
+                Ctrl_NivelEvento ctrl_NivelEvento = new Ctrl_NivelEvento(autenticacion);
+                Ctrl_Estados ctrl_Estados = new Ctrl_Estados(autenticacion);
+                Ctrl_Versiones ctrl_Versiones = new Ctrl_Versiones(autenticacion);
+                Ctrl_Areas ctrl_Areas = new Ctrl_Areas(autenticacion);
+                Ctrl_Casos ctrl_Casos = new Ctrl_Casos(autenticacion);
+                Ctrl_Diagnosticos ctrl_Diagnosticos = new Ctrl_Diagnosticos(autenticacion);
+                Ctrl_Oportunidades ctrl_Oportunidades = new Ctrl_Oportunidades(autenticacion);
+
+                CasosDetallada caso = (from casos in context.TblEventos
+                                       where casos.IdSeguridad.Equals(id_seguridad)
+                                       select casos).AsEnumerable().Select(casos => new CasosDetallada
+                                       {
+                                           Codigo = casos.IntIdEvento,
+                                           Accion = (casos.IntAccion.HasValue) ? casos.IntAccion.Value : (short)0,
+                                           Actualizado = casos.IntActualizado,
+                                           Descripcion = casos.StrDescripcion,
+                                           Empresa = (Convert.ToBoolean(casos.IntEmpresa)) ? casos.IntEmpresa : (short)0,
+                                           Fecha = casos.DatFecha.Value,
+                                           FechaProyectada2 = casos.DatFecha2,
+                                           FechaCerro = casos.DatFechaCerro,
+                                           FechaDiagnostico = casos.DatFechaDiagnostico,
+                                           FechaProyectada = casos.DatFechaProy,
+                                           FechaSolucion = casos.DatFechaSol,
+                                           FechaUltimaActividad = casos.DatFechaUltAct,
+                                           Prioridad = (casos.IntPrioridad.HasValue) ? casos.IntPrioridad.Value : (short)0,
+                                           RequiereAccion = (casos.IntReqAccion.HasValue) ? casos.IntReqAccion.Value : (short)0,
+                                           Satisfaccion = (casos.IntSatisfaccion.HasValue) ? casos.IntSatisfaccion.Value : (short)0,
+                                           Solucion = casos.StrSolucion,
+                                           Solicito = casos.StrSolicito,
+                                           Tiempo = casos.StrTiempo,
+                                           Valor = casos.IntValor,
+                                           CodigoTipoEvento = ctrl_TiposEvento.Obtener(casos.StrTipoEvento),
+                                           CodigoTipoEventoInicial = ctrl_TiposEvento.Obtener(casos.StrTipoEventoI),
+                                           UsuarioAtendio = ctrl_Usuarios.ObtenerUsuarioPorCodigo(casos.StrAtendio),
+                                           UsuarioRecibio = ctrl_Usuarios.ObtenerUsuarioPorCodigo(casos.StrRecibio),
+                                           UsuarioCerro = ctrl_Usuarios.ObtenerUsuarioPorCodigo(casos.StrUsuarioCerro),
+                                           CodigoTercero = ctrl_Terceros.ObtenerTercero(casos.StrTercero),
+                                           CodigoReferencia = ctrl_Referencias.ObtenerReferencia(casos.StrReferencia),
+                                           CodigoCausa = ctrl_Causas.ObtenerCausa(casos.StrCausa),
+                                           CodigoNivel = ctrl_NivelEvento.ObtenerNivel(casos.IntNivel),
+                                           CodigoEstado = ctrl_Estados.ObtenerEstado(casos.IntEstado),
+                                           CodigoVersion = ctrl_Versiones.Obtener(casos.StrVersion),
+                                           CodigoArea = ctrl_Areas.ObtenerPorCodigo(casos.StrArea),
+                                           CodigoDiagnostico = ctrl_Diagnosticos.ObtenerCodigo(casos.StrDiagnostico),
+                                           CodigoOportunidad = ctrl_Oportunidades.ObtenerOportunidades(casos.Oportunidad),
+                                           IdSeguridad = (casos.IdSeguridad != null) ? casos.IdSeguridad : Guid.Empty,
+                                       }).FirstOrDefault();
+
+                if (caso.ListaCasosDetalla == null)
+                    {
+                        caso.ListaCasosDetalla = new List<ActividadCasosDatallada>();
+                    }
+
+                    caso.ListaCasosDetalla.AddRange(ctrl_Casos.ObtenerDetalla(caso.Codigo.ToString(), caso.CodigoNivel.CodigoNivel.ToString(), "*", "*"));
+
+                return caso;
             }
             catch (Exception excepcion)
             {

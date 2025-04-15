@@ -171,6 +171,61 @@ namespace HGIWebApi.ApiControllers
             }
         }
 
+        /// <summary>
+        /// Método para obtener la lista de los Vendedores con paginación.
+        /// </summary>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Vendedores/ConsultarNew")]
+        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false)
+        {
+            try
+            {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+                HGICtrlGeneral.Terceros.Ctrl_Vendedores _vendedor = new HGICtrlGeneral.Terceros.Ctrl_Vendedores(auth);
+
+                var resultado = _vendedor.Obtener(loadOptions);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        /// <summary>
+		/// Método para obtener la lista de los Vendedores sin paginación.
+		/// </summary>
+		/// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Vendedores/ConsultarNew")]
+        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, bool valida_permiso = false)
+        {
+            try
+            {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+                HGICtrlGeneral.Terceros.Ctrl_Vendedores _vendedor = new HGICtrlGeneral.Terceros.Ctrl_Vendedores(auth);
+
+                var resultado = _vendedor.Obtener(loadOptions);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
 
 
         /// <summary>

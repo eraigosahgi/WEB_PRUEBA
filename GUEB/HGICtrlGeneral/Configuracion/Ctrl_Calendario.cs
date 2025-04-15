@@ -1,6 +1,7 @@
 ﻿using DevExtreme.AspNet.Data;
 using DevExtreme.AspNet.Data.ResponseModel;
 using DevExtreme.AspNet.Mvc;
+using HGICtrlGeneral.Administracion;
 using HGICtrlGeneral.Usuarios;
 using HGICtrlUtilidades;
 using HGIData.ControllerSql;
@@ -297,7 +298,41 @@ namespace HGICtrlGeneral.Configuracion
 			}
 		}
 
-		#endregion
+        #endregion
 
-	}
+        #region Servicios web
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene si el Periodo está Guardado (bloqueado) o no
+        /// </summary>
+        /// <param name="codigo_empresa">codigo_empresa</param>
+        /// <param name="anyo">anyo</param>
+        /// <param name="periodo">periodo</param>
+        /// <param name="codigo_aplicativo">codigo_aplicativo</param>
+        /// <returns>Guardado (true)</returns>
+        public bool PeriodoGuardado(int codigo_empresa, short anyo, short periodo, short codigo_aplicativo)
+        {
+            try
+            {
+                Ctrl_CalendarioEstado ctrl_CalendarioEstado = new Ctrl_CalendarioEstado(autenticacion);
+                TblCalendarioEstado _calendario = ctrl_CalendarioEstado.Obtener(codigo_empresa, anyo, periodo, codigo_aplicativo);
+
+                if (_calendario != null)
+                {
+                    if (_calendario.IntCerrado.Value == 1)
+                        return true;
+                }
+
+                return false;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        #endregion
+
+
+    }
 }

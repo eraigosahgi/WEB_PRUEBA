@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace HGIData.HGIServiciosWeb
 {
-    public class AplicacionesDetallada
+    public class AplicacionesDetallada : AplicativosBase
     {
         public Tercero Tercero { get; set; }
         public string TipoIdentificacion { get; set; }

@@ -10,40 +10,145 @@ using System.Threading.Tasks;
 
 namespace HGICtrlGeneral.Contable
 {
-	public class Ctrl_PlanContable_PCGA : BaseObject<TblPlanContablePCGA>
-	{
-		#region Constructores 
+    public class Ctrl_PlanContable_PCGA : BaseObject<TblPlanContablePCGA>
+    {
+        #region Constructores 
 
-		public Ctrl_PlanContable_PCGA(ModeloAutenticacion autenticacion) : base(autenticacion) { }
+        public Ctrl_PlanContable_PCGA(ModeloAutenticacion autenticacion) : base(autenticacion) { }
 
-		#endregion
+        #endregion
 
-		/// <summary>
-		/// Obtiene todos los datos
-		/// <returns>objetos</returns>
-		public List<TblPlanContablePCGA> Consultar()
-		{
-			context.Configuration.LazyLoadingEnabled = false;
-			var datos = (from item in context.TblPlanContablePCGA.AsNoTracking()
-						 where item.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
-						 select item).ToList();
+        /// <summary>
+        /// Obtiene todos los datos
+        /// <returns>objetos</returns>
+        public List<TblPlanContablePCGA> Consultar()
+        {
+            context.Configuration.LazyLoadingEnabled = false;
+            var datos = (from item in context.TblPlanContablePCGA.AsNoTracking()
+                         where item.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                         select item).ToList();
 
-			return datos;
-		}
+            return datos;
+        }
 
-		/// <summary>
-		/// Obtiene la cuenta contable por código
-		/// <returns>objeto</returns>
-		public TblPlanContablePCGA Consultar(string codigo)
-		{
-			context.Configuration.LazyLoadingEnabled = false;
-			var datos = (from item in context.TblPlanContablePCGA.AsNoTracking()
-						 where item.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
-						 && item.StrIdCuenta.Equals(codigo)
-						 select item).FirstOrDefault();
+        /// <summary>
+        /// Obtiene la cuenta contable por código
+        /// <returns>objeto</returns>
+        public TblPlanContablePCGA Consultar(string codigo)
+        {
+            context.Configuration.LazyLoadingEnabled = false;
+            var datos = (from item in context.TblPlanContablePCGA.AsNoTracking()
+                         where item.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                         && item.StrIdCuenta.Equals(codigo)
+                         select item).FirstOrDefault();
 
-			return datos;
-		}
+            return datos;
+        }
+        
+        /// <summary>
+        /// Obtiene la cuenta contable por id de seguridad
+        /// <returns>objeto</returns>
+        public TblPlanContablePCGA Consultar(Guid id_seguridad)
+        {
+            context.Configuration.LazyLoadingEnabled = false;
+            var datos = (from item in context.TblPlanContablePCGA.AsNoTracking()
+                         where item.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                         && item.IdSeguridad.Equals(id_seguridad)
+                         select item).FirstOrDefault();
+
+            return datos;
+        }
+
+
+        /// <summary>
+        /// Crear
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <returns>objeto</returns>
+        public TblPlanContablePCGA Insertar(TblPlanContablePCGA objeto)
+        {
+            TblPlanContablePCGA objeto_retorno = null;
+
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
+
+                objeto_retorno = this.Add(objeto);
+            }
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
+
+            return objeto_retorno;
+        }
+
+        /// <summary>
+        /// Eliminar
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <returns>objeto</returns>
+        public TblPlanContablePCGA Eliminar(TblPlanContablePCGA objeto)
+        {
+            TblPlanContablePCGA objeto_retorno = null;
+
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
+
+                this.Delete(objeto);
+            }
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
+
+            return objeto_retorno;
+        }
+
+        /// <summary>
+        /// Actualizar
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <returns>objeto</returns>
+        public TblPlanContablePCGA Actualizar(TblPlanContablePCGA objeto)
+        {
+            TblPlanContablePCGA objeto_retorno = null;
+
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
+
+                objeto_retorno = this.Edit(objeto);
+            }
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
+
+            return objeto_retorno;
+        }
+
+        #region Servicios web
+        public TblPlanContablePCGA ObtenerCuentaPCGA(string codigo)
+        {
+            try
+            {
+                TblPlanContablePCGA cuenta = (from pcga in context.TblPlanContablePCGA
+                                              where (pcga.StrIdCuenta.Equals(codigo) || codigo.Equals("*"))
+                                              && pcga.IntEstado == 1
+                                              select pcga).FirstOrDefault();
+
+                return cuenta;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
 
         /// <summary>
         /// ******* MÉTODO SERVICIOS WEB *******
@@ -70,92 +175,33 @@ namespace HGICtrlGeneral.Contable
             }
         }
 
-        /// <summary>
-        /// Obtiene la cuenta contable por id de seguridad
-        /// <returns>objeto</returns>
-        public TblPlanContablePCGA Consultar(Guid id_seguridad)
-		{
-			context.Configuration.LazyLoadingEnabled = false;
-			var datos = (from item in context.TblPlanContablePCGA.AsNoTracking()
-						 where item.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
-						 && item.IdSeguridad.Equals(id_seguridad)
-						 select item).FirstOrDefault();
+        public bool ValidarNivelDetalle(string numero_cuenta)
+        {
+            try
+            {
+                if (numero_cuenta.Equals("0") || numero_cuenta.Equals("="))
+                    return true;
+                else if (string.IsNullOrWhiteSpace(numero_cuenta))
+                    return false;
+                else if (numero_cuenta.Length == 1)
+                    return false;
 
-			return datos;
-		}
+                var cuenta = from pcga in this.context.TblPlanContablePCGA // cambie la query por la tabla revisar
+                             where pcga.StrIdCuenta.Equals(numero_cuenta)
+                             select pcga;
 
-
-		/// <summary>
-		/// Crear
-		/// </summary>
-		/// <param name="objeto">datos del objeto</param>
-		/// <returns>objeto</returns>
-		public TblPlanContablePCGA Insertar(TblPlanContablePCGA objeto)
-		{
-			TblPlanContablePCGA objeto_retorno = null;
-
-			try
-			{
-				if (objeto == null)
-					throw new ApplicationException("No se encontraron datos.");
-					
-				objeto_retorno = this.Add(objeto);
-			}
-			catch (Exception e)
-			{
-                throw new ApplicationException(e.Message, e.InnerException);
+                if (cuenta.Any())
+                    return false;
+                else
+                    return true;
             }
-
-            return objeto_retorno;
-		}
-
-		/// <summary>
-		/// Eliminar
-		/// </summary>
-		/// <param name="objeto">datos del objeto</param>
-		/// <returns>objeto</returns>
-		public TblPlanContablePCGA Eliminar(TblPlanContablePCGA objeto)
-		{
-			TblPlanContablePCGA objeto_retorno = null;
-
-			try
-			{
-				if (objeto == null)
-					throw new ApplicationException("No se encontraron datos.");
-
-				this.Delete(objeto);
-			}
-			catch (Exception e)
-			{
-                throw new ApplicationException(e.Message, e.InnerException);
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
             }
+        }
 
-            return objeto_retorno;
-		}
 
-		/// <summary>
-		/// Actualizar
-		/// </summary>
-		/// <param name="objeto">datos del objeto</param>
-		/// <returns>objeto</returns>
-		public TblPlanContablePCGA Actualizar(TblPlanContablePCGA objeto)
-		{
-			TblPlanContablePCGA objeto_retorno = null;
-
-			try
-			{
-				if (objeto == null)
-					throw new ApplicationException("No se encontraron datos.");
-
-				objeto_retorno = this.Edit(objeto);
-			}
-			catch (Exception e)
-			{
-                throw new ApplicationException(e.Message, e.InnerException);
-            }
-
-            return objeto_retorno;
-		}
-
-	}
+        #endregion
+    }
 }

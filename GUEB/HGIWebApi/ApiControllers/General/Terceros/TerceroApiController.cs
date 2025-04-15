@@ -1904,6 +1904,94 @@ namespace HGIWebApi.ApiControllers
             }
         }
 
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/Terceros/ObtenerResumen")]
+        public HttpResponseMessage ObtenerResumen(string numero_identificacion)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(numero_identificacion))
+                    throw new Exception("El Número de Identificación es obligatorio.");
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_Terceros ctrl_Terceros = new Ctrl_Terceros(auth);
+                TerceroValores datos = ctrl_Terceros.ObtenerResumen(numero_identificacion);
+
+                return Request.CreateResponse(HttpStatusCode.OK, datos);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/TercerosMovil/Obtener")]
+        public HttpResponseMessage ConsultarLista(string numero_identificacion, string codigo_auxiliar, string codigo_estado, string tipo_tercero, string codigo_ciudad, string codigo_vendedor, int numero_registros, int numero_pagina, DateTime fecha_actualizacion, bool tercero_vinculado = true)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(numero_identificacion))
+                    throw new Exception("El Número de Identificación del Tercero es obligatorio.");
+
+                if (string.IsNullOrWhiteSpace(codigo_auxiliar))
+                    throw new Exception("El Código Auxiliar es obligatorio.");
+
+                if (string.IsNullOrWhiteSpace(codigo_estado))
+                    throw new Exception("El Código del Estado es obligatorio.");
+
+                if (string.IsNullOrWhiteSpace(tipo_tercero))
+                    throw new Exception("El Tipo de Tercero es obligatorio.");
+
+                if (string.IsNullOrWhiteSpace(codigo_ciudad))
+                    throw new Exception("El Código de la Ciudad es obligatorio.");
+
+                if (string.IsNullOrWhiteSpace(codigo_vendedor))
+                    throw new Exception("El Código del Vendedor es obligatorio.");
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_Terceros ctrl_Terceros = new Ctrl_Terceros(auth);
+                List<Tercero> datos = ctrl_Terceros.ConsultarLista(auth.App_Usuario, numero_identificacion, codigo_auxiliar, codigo_estado, tipo_tercero, codigo_ciudad, codigo_vendedor, numero_registros, numero_pagina, fecha_actualizacion, tercero_vinculado);
+
+                return Request.CreateResponse(HttpStatusCode.OK, datos);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/TercerosMovil/ObtenerActualizados")]
+        public HttpResponseMessage ObtenerActualizados(int numero_registros, int numero_pagina, DateTime fecha_actualizacion)
+        {
+            try
+            {
+                if (numero_registros <= 0)
+                    throw new Exception("El Número de Registros debe ser mayor que cero.");
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_Terceros ctrl_Terceros = new Ctrl_Terceros(auth);
+                List<Tercero> datos = ctrl_Terceros.ObtenerActualizados(numero_registros, numero_pagina, fecha_actualizacion);
+
+                return Request.CreateResponse(HttpStatusCode.OK, datos);
+
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
         #endregion
 
     }

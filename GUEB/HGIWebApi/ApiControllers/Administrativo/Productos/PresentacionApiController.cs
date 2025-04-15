@@ -19,6 +19,7 @@ using System.Web;
 using System.Web.Http;
 using WebApi.Jwt.Filters;
 using System.Net.Http.Formatting;
+using HGIData.HGIServiciosWeb;
 
 namespace HGIWebApi.ApiControllers
 {
@@ -27,6 +28,7 @@ namespace HGIWebApi.ApiControllers
     {
 
         private string CodigoOpcion = CodigosPermisos.Productos;
+        private List<string> CodigoOpcionWS = new List<string>() { CodigosPermisosWS.Administrativo_Productos };
 
         /// <summary>
         /// actualiza el permiso según la aplicación actual del Token
@@ -355,8 +357,44 @@ namespace HGIWebApi.ApiControllers
 
         #endregion
 
+        #region Servicios web
 
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/Presentaciones/ObtenerPrecioUnidades")]
+        public HttpResponseMessage ObtenerPrecioUnidades(string codigo_producto, string movil, string ecommerce, string estado, string kardex)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(codigo_producto))
+                    throw new Exception("El Código de Producto es obligatorio.");
+                if (string.IsNullOrWhiteSpace(movil))
+                    throw new Exception("El filtro Movil es obligatorio.");
+                if (string.IsNullOrWhiteSpace(ecommerce))
+                    throw new Exception("El filtro Ecommerce es obligatorio.");
+                if (string.IsNullOrWhiteSpace(estado))
+                    throw new Exception("El Código de Estado es obligatorio.");
+                if (string.IsNullOrWhiteSpace(kardex))
+                    throw new Exception("El filtro Kardex es obligatorio.");
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_ProductosPresentacion ctrl_ProductosPresentacion = new Ctrl_ProductosPresentacion(auth);
+                List<TblPresentacion> presentaciones = ctrl_ProductosPresentacion.ObtenerPresentaciones(codigo_producto, movil, ecommerce, estado, kardex);
+
+                Presentacion presentation = new Presentacion();
+                List<Presentacion> resultado = (from presentacion in presentaciones select presentation.Convertir(presentacion)).ToList();
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+        #endregion
 
     }
-
 }

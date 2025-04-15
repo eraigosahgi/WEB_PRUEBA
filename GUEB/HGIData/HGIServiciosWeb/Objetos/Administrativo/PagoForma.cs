@@ -17,6 +17,7 @@ namespace HGIData.HGIServiciosWeb
         public int Registro { get; set; }
         public short FormaPago { get; set; }
         public string Banco { get; set; }
+        public string Caja { get; set; }
         public string DocumentoReferencia { get; set; }
         public decimal Valor { get; set; }
         public int Naturaleza { get; set; }

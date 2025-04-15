@@ -100,6 +100,8 @@ namespace HGIWebApi.ApiControllers
 
 		}
 
+        #region ObtenerLista
+
         [JwtAuthentication]
         [HttpGet]
         [Route("api/TarifasIva/ObtenerLista")]
@@ -123,7 +125,6 @@ namespace HGIWebApi.ApiControllers
             }
         }
 
-        #region ObtenerLista
         [JwtAuthentication]
         [HttpGet]
         [Route("api/TarifasIva/ObtenerLista")]
@@ -146,6 +147,53 @@ namespace HGIWebApi.ApiControllers
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
             }
         }
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/TarifasIva/ConsultarNew")]
+        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false)
+        {
+            try
+            {
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+                HGICtrlGeneral.ImpuestosUnidades.Ctrl_TarifasIva _objeto = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_TarifasIva(auth);
+
+                var resultado = _objeto.Obtener(loadOptions);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/TarifasIva/ConsultarNew")]
+        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, bool valida_permiso = false)
+        {
+            try
+            {
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+                HGICtrlGeneral.ImpuestosUnidades.Ctrl_TarifasIva _objeto = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_TarifasIva(auth);
+
+                var resultado = _objeto.Obtener(loadOptions);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
         #endregion
 
         #region Consultar
@@ -359,6 +407,7 @@ namespace HGIWebApi.ApiControllers
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
             }
         }
-        #endregion    
+        #endregion
+
     }
 }

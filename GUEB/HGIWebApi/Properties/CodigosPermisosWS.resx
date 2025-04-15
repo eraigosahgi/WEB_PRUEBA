@@ -539,6 +539,10 @@
     <value>11-3-3-2-1-1</value>
     <comment>Opción de permiso en HGInet para la gestión de vacaciones</comment>
   </data>
+  <data name="PagosE" xml:space="preserve">
+    <value>12-1-301</value>
+    <comment>Opción de permiso en HGInet para la gestión de los pagos electronicos</comment>
+  </data>
   <data name="ServicioAplicaciones" xml:space="preserve">
     <value>11-1-1-2-5</value>
     <comment>Opción de permiso en HGInet para obtener las licencias de los aplicativos</comment>

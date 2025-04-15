@@ -21,6 +21,7 @@ using WebApi.Jwt.Filters;
 using System.Net.Http.Formatting;
 using HGICtrlCrm;
 using HGICtrlNomina.Maestros;
+using HGIData.HGIServiciosWeb;
 
 namespace HGIWebApi.ApiControllers
 {
@@ -29,6 +30,7 @@ namespace HGIWebApi.ApiControllers
     {
 
         private string CodigoOpcion = CodigosPermisos.CrmCitas;
+        private List<string> CodigoOpcionWS = new List<string>() { CodigosPermisosWS.Administrativo_Agenda };
 
         #region Insertar
         [JwtAuthentication]
@@ -586,7 +588,261 @@ namespace HGIWebApi.ApiControllers
 
         #endregion
 
+        #region Servicios web
 
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/Agenda/Obtener")]
+        public HttpResponseMessage Obtener(string codigo_area, string usuario, string codigo_tercero,
+            string codigo_estado, string codigo_actividad, string codigo_oportunidad)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(codigo_area))
+                    throw new Exception("El Código de Área es obligatorio.");
+                if (string.IsNullOrWhiteSpace(usuario))
+                    throw new Exception("El Usuario es obligatorio.");
+                if (string.IsNullOrWhiteSpace(codigo_tercero))
+                    throw new Exception("El Código de Tercero es obligatorio.");
+                if (string.IsNullOrWhiteSpace(codigo_estado))
+                    throw new Exception("El Código de Estado es obligatorio.");
+                if (string.IsNullOrWhiteSpace(codigo_actividad))
+                    throw new Exception("El Código de Actividad es obligatorio.");
+                if (string.IsNullOrWhiteSpace(codigo_oportunidad))
+                    throw new Exception("El Código de Oportunidad es obligatorio.");
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_Citas ctrl_Citas = new Ctrl_Citas(auth);
+                List<TblCitas> datos = ctrl_Citas.ObtenerTodo(codigo_area, usuario, codigo_tercero, codigo_estado, codigo_actividad, codigo_oportunidad);
+
+                Agenda quotes = new Agenda();
+                List<HGIData.HGIServiciosWeb.Agenda> resultado = (from item in datos select quotes.Convertir(item)).ToList();
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/Agenda/ObtenerPorFechas")]
+        public HttpResponseMessage ObtenerPorFechas(string codigo_area, string usuario, string codigo_tercero, string codigo_estado, string codigo_actividad,
+            string codigo_oportunidad, DateTime fechaInicial, DateTime fechaFinal, int opcion_fecha)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(codigo_area))
+                    throw new Exception("El Código de Área es obligatorio.");
+
+                if (string.IsNullOrWhiteSpace(usuario))
+                    throw new Exception("El Usuario es obligatorio.");
+
+                if (string.IsNullOrWhiteSpace(codigo_tercero))
+                    throw new Exception("El Código de Tercero es obligatorio.");
+
+                if (string.IsNullOrWhiteSpace(codigo_estado))
+                    throw new Exception("El Código de Estado es obligatorio.");
+
+                if (string.IsNullOrWhiteSpace(codigo_actividad))
+                    throw new Exception("El Código de Actividad es obligatorio.");
+
+                if (string.IsNullOrWhiteSpace(codigo_oportunidad))
+                    throw new Exception("El Código de Oportunidad es obligatorio.");
+
+                if (fechaInicial > fechaFinal)
+                    throw new Exception("La fecha inicial debe ser menor que la fecha final.");
+
+                if (fechaInicial == null)
+                    throw new Exception("La Fecha de Inicio es oblitaroria.");
+
+                if (fechaFinal == null)
+                    throw new Exception("La Fecha de Fin es obligatoria.");
+
+                List<TblCitas> agendas = null;
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+                Ctrl_Citas ctrl_Citas = new Ctrl_Citas(auth);
+
+                switch (opcion_fecha)
+                {
+                    case 1:
+                        agendas = ctrl_Citas.ObtenerFechaProgramacion(codigo_area, usuario, codigo_tercero, codigo_estado, codigo_actividad,
+                     codigo_oportunidad, fechaInicial, fechaFinal);
+                        break;
+                    case 2:
+                        agendas = ctrl_Citas.ObtenerFechaCreacion(codigo_area, usuario, codigo_tercero, codigo_estado, codigo_actividad,
+                     codigo_oportunidad, fechaInicial, fechaFinal);
+                        break;
+                }
+
+                Agenda quotes = new Agenda();
+                List<HGIData.HGIServiciosWeb.Agenda> resultado = (from item in agendas select quotes.Convertir(item)).ToList();
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/Agenda/ObtenerDetalladaPorFechas")]
+        public HttpResponseMessage ObtenerDetalladaPorFechas(string codigo_area, string usuario, string codigo_tercero, string codigo_estado, string codigo_actividad,
+            string codigo_oportunidad, DateTime fechaInicial, DateTime fechaFinal, int opcion_fecha)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(codigo_area))
+                    throw new Exception("El Código de Área es obligatorio.");
+
+                if (string.IsNullOrWhiteSpace(usuario))
+                    throw new Exception("El Usuario es obligatorio.");
+
+                if (string.IsNullOrWhiteSpace(codigo_tercero))
+                    throw new Exception("El Código de Tercero es obligatorio.");
+
+                if (string.IsNullOrWhiteSpace(codigo_estado))
+                    throw new Exception("El Código de Estado es obligatorio.");
+
+                if (string.IsNullOrWhiteSpace(codigo_actividad))
+                    throw new Exception("El Código de Actividad es obligatorio.");
+
+                if (string.IsNullOrWhiteSpace(codigo_oportunidad))
+                    throw new Exception("El Código de Oportunidad es obligatorio.");
+
+                if (fechaInicial > fechaFinal)
+                    throw new Exception("La fecha inicial debe ser menor que la fecha final.");
+
+                if (fechaInicial == null)
+                    throw new Exception("La Fecha de Inicio es oblitaroria.");
+
+                if (fechaFinal == null)
+                    throw new Exception("La Fecha de Fin es obligatoria.");
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_Citas ctrl_Citas = new Ctrl_Citas(auth);
+                List<TblCitas> agendas = null;
+                List<AgendaDetallada> Resultado = new List<AgendaDetallada>();
+
+                switch (opcion_fecha)
+                {
+                    case 1:
+                        Resultado = ctrl_Citas.ObtenerDetalladaFechaProgramacion(codigo_area, usuario, codigo_tercero, codigo_estado, codigo_actividad,
+                     codigo_oportunidad, fechaInicial, fechaFinal);
+                        break;
+                    case 2:
+                        agendas = ctrl_Citas.ObtenerFechaCreacion(codigo_area, usuario, codigo_tercero, codigo_estado, codigo_actividad,
+                     codigo_oportunidad, fechaInicial, fechaFinal);
+                        break;
+                }
+
+                //Agenda quotes = new Agenda();
+                //List<HGIData.HGIServiciosWeb.Agenda> resultado = (from item in agendas select quotes.Convertir(item)).ToList();
+
+                return Request.CreateResponse(HttpStatusCode.OK, Resultado);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/Agenda/ObtenerDetallada")]
+        public HttpResponseMessage ObtenerDetallada(string codigo_area, string usuario, string codigo_tercero, string codigo_estado, string codigo_actividad, string codigo_oportunidad)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(codigo_area))
+                    throw new Exception("El Código de Área es obligatorio.");
+
+                if (string.IsNullOrWhiteSpace(usuario))
+                    throw new Exception("El Usuario es obligatorio.");
+
+                if (string.IsNullOrWhiteSpace(codigo_tercero))
+                    throw new Exception("El Código de Tercero es obligatorio.");
+
+                if (string.IsNullOrWhiteSpace(codigo_estado))
+                    throw new Exception("El Código de Estado es obligatorio.");
+
+                if (string.IsNullOrWhiteSpace(codigo_actividad))
+                    throw new Exception("El Código de Actividad es obligatorio.");
+
+                if (string.IsNullOrWhiteSpace(codigo_oportunidad))
+                    throw new Exception("El Código de Oportunidad es obligatorio.");
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_Citas ctrl_Citas = new Ctrl_Citas(auth);
+                List<AgendaDetallada> agenda = ctrl_Citas.ObtenerDetallada(codigo_area, usuario, codigo_tercero, codigo_estado, codigo_actividad, codigo_oportunidad);
+                return Request.CreateResponse(HttpStatusCode.OK, agenda);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/Agenda/ObtenerDetalladaPorCodigo")]
+        public HttpResponseMessage ObtenerDetalladaPorCodigo(string codigo_agenda)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(codigo_agenda))
+                    throw new Exception("El Código de la Agenda es obligatorio.");
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_Citas ctrl_Citas = new Ctrl_Citas(auth);
+                List<AgendaDetallada> Resultado = ctrl_Citas.ConstultaDetallaPorCodigo(codigo_agenda);
+
+                return Request.CreateResponse(HttpStatusCode.OK, Resultado);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/Agenda/ObtenerDetalladaIdSeguridad")]
+        public HttpResponseMessage ObtenerDetalladaIdSeguridad(Guid id_seguridad)
+        {
+            try
+            {
+                if (id_seguridad == Guid.Empty || id_seguridad == null)
+                    throw new Exception("El Id de Seguridad de la Agenda es obligatorio.");
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_Citas ctrl_Citas = new Ctrl_Citas(auth);
+                AgendaDetallada agenda_detallada = ctrl_Citas.ObtenerDetalladaIdSeguridad(id_seguridad);
+
+                return Request.CreateResponse(HttpStatusCode.OK, agenda_detallada);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+        #endregion
 
     }
 

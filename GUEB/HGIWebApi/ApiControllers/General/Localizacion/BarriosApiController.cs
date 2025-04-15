@@ -96,7 +96,7 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
         /// <returns></returns>
         [JwtAuthentication]
         [HttpGet]
-        [Route("api/Barrios/ConsultarNew")]
+        [Route("api/Barrios/ObtenerLista")]
         public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false)
         {
             try
@@ -120,7 +120,7 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
         /// <returns></returns>
         [JwtAuthentication]
         [HttpGet]
-        [Route("api/Barrios/ConsultarNew")]
+        [Route("api/Barrios/ObtenerLista")]
         public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions)
         {
             try
@@ -137,6 +137,55 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
             }
         }
+
+        /// <summary>
+        /// Método para obtener la lista de Barrios con paginación.
+        /// </summary>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Barrios/ConsultarNew")]
+        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false)
+        {
+            try
+            {
+                ActualizarPermisoAplicacion();
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+                Ctrl_Barrios _barrio = new Ctrl_Barrios(auth);
+                var resultado = _barrio.Obtener(loadOptions);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Método para obtener la lista de Barrios sin paginación.
+        /// </summary>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Barrios/ConsultarNew")]
+        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, bool valida_permiso = false)
+        {
+            try
+            {
+                ActualizarPermisoAplicacion();
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+                Ctrl_Barrios _barrio = new Ctrl_Barrios(auth);
+                var resultado = _barrio.Obtener(loadOptions);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
         #endregion
 
         #region ConsultarCodigo

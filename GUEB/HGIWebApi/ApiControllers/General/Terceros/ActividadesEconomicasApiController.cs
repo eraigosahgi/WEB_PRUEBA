@@ -103,13 +103,14 @@ namespace HGIWebApi.ApiControllers
 
 		}
 
+
         /// <summary>
         /// Método para obtener la lista de las Actividades Económicas con paginación.
         /// </summary>
         /// <returns></returns>
         [JwtAuthentication]
         [HttpGet]
-        [Route("api/ActividadesEconomicas/ConsultarNew")]
+        [Route("api/ActividadesEconomicas/ObtenerLista")]
         public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false)
         {
             try
@@ -137,7 +138,7 @@ namespace HGIWebApi.ApiControllers
         /// <returns></returns>
         [JwtAuthentication]
         [HttpGet]
-        [Route("api/ActividadesEconomicas/ConsultarNew")]
+        [Route("api/ActividadesEconomicas/ObtenerLista")]
         public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions)
         {
             try
@@ -146,6 +147,63 @@ namespace HGIWebApi.ApiControllers
                 ActualizarPermisoAplicacion();
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+
+                Ctrl_ActividadesEconomicas _actividadEco = new Ctrl_ActividadesEconomicas(auth);
+
+                var resultado = _actividadEco.Obtener(loadOptions);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+
+        /// <summary>
+        /// Método para obtener la lista de las Actividades Económicas con paginación.
+        /// </summary>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/ActividadesEconomicas/ConsultarNew")]
+        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false)
+        {
+            try
+            {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+                Ctrl_ActividadesEconomicas _actividadEco = new Ctrl_ActividadesEconomicas(auth);
+
+                var resultado = _actividadEco.Obtener(loadOptions);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Método para obtener la lista de las Actividades Económicas sin paginación.
+        /// </summary>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/ActividadesEconomicas/ConsultarNew")]
+        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, bool valida_permiso = false)
+        {
+            try
+            {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
                 Ctrl_ActividadesEconomicas _actividadEco = new Ctrl_ActividadesEconomicas(auth);
 

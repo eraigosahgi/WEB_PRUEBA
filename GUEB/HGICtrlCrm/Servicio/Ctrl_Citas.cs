@@ -542,6 +542,8 @@ namespace HGICtrlCrm
                                                    UsuarioCreacion = ctrl_Usuarios.ObtenerUsuarioPorCodigo(_agendas.StrUsuarioCreo),
                                                    IdSeguridad = (_agendas.IdSeguridad != null) ? _agendas.IdSeguridad : Guid.Empty
                                                }).ToList();
+
+        
                 return datos;
             }
             catch (Exception excepcion)
@@ -558,7 +560,6 @@ namespace HGICtrlCrm
         /// <returns></returns>
         public AgendaDetallada ObtenerDetallaporCodigo(int codigo_agenda)
         {
-
             Ctrl_Areas ctrl_Areas = new Ctrl_Areas(autenticacion);
             Ctrl_Terceros ctrl_Terceros = new Ctrl_Terceros(autenticacion);
             Ctrl_Usuarios ctrl_Usuarios = new Ctrl_Usuarios(autenticacion);
@@ -594,6 +595,315 @@ namespace HGICtrlCrm
             return datos;
         }
 
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene las Citas Detalladas por Código
+        /// </summary>
+        /// <param name="codigo_agenda">codigo_agenda</param>
+        /// <returns>Citas Detalladas por Código</returns>
+        public List<AgendaDetallada> ConstultaDetallaPorCodigo(string codigo_agenda)
+        {
+            try
+            {
+                Ctrl_Areas ctrl_Areas = new Ctrl_Areas(autenticacion);
+                Ctrl_Terceros ctrl_Terceros = new Ctrl_Terceros(autenticacion);
+                Ctrl_Usuarios ctrl_Usuarios = new Ctrl_Usuarios(autenticacion);
+                Ctrl_Oportunidades ctrl_Oportunidades = new Ctrl_Oportunidades(autenticacion);
+                Ctrl_Actividades ctrl_Actividades = new Ctrl_Actividades(autenticacion);
+                Ctrl_AgendaEstados ctrl_AgendaEstados = new Ctrl_AgendaEstados(autenticacion);
+
+                if (string.IsNullOrWhiteSpace(codigo_agenda))
+                    codigo_agenda = "*";
+
+                int new_codigo_agenda = 0;
+                int.TryParse(codigo_agenda, out new_codigo_agenda);
+                List<AgendaDetallada> reporte_detallado = (from item in context.TblCitas
+                                                  where (item.IdCita == new_codigo_agenda || codigo_agenda.Equals("*"))
+                                                  select item).AsEnumerable().Select(item => new AgendaDetallada
+                                                  {
+                                                      CodigoAgenda = item.IdCita,
+                                                      Agendar = item.BitAgendar.Value,
+                                                      TodoDia = (item.BitTodoDia.HasValue) ? item.BitTodoDia.Value : false,
+                                                      Recordar = (item.BitRecordar.HasValue) ? item.BitRecordar.Value : false,
+                                                      Observaciones = item.StrObservaciones,
+                                                      FechaCreacion = item.DatFechaCreo,
+                                                      FechaInicio = item.DatInicio.Value,
+                                                      FechaFinal = item.DatFinal.Value,
+                                                      Usuario = ctrl_Usuarios.ObtenerUsuarioPorCodigo(item.StrUsuario),
+                                                      Tercero = ctrl_Terceros.ObtenerTercero(item.StrTercero),
+                                                      Area = ctrl_Areas.ObtenerAreaCita(item.IdCita),
+                                                      Actividad = ctrl_Actividades.ObtenerPorCodigo(item.StrActividad),
+                                                      Oportunidad = ctrl_Oportunidades.ObtenerOportunidades(item.Oportunidad),
+                                                      Estado = ctrl_AgendaEstados.ObtenerEstadoPorArea(item.IntEstado.ToString(), item.TblUsuarios.StrArea),
+                                                      Clasificacion = ctrl_AgendaEstados.ObtenerClasificacionPorArea(item.IntClasificacion.ToString(), item.TblUsuarios.StrArea),
+                                                      UsuarioCreacion = ctrl_Usuarios.ObtenerUsuarioPorCodigo(item.StrUsuarioCreo),
+                                                      IdEvento = (item.IntEvento != null) ? item.IntEvento.Value : 0,
+                                                      IdSeguridad = (item.IdSeguridad != null) ? item.IdSeguridad : Guid.Empty
+                                                  }).ToList();
+
+                return reporte_detallado;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene las citas de agenda por area, usuario, tercero, estado, actividad
+        /// </summary>
+        /// <param name="codigo_area">codigo_area</param>
+        /// <param name="usuario">usuario</param>
+        /// <param name="codigo_tercero">codigo_tercero</param>
+        /// <param name="codigo_estado">codigo_estado</param>
+        /// <param name="codigo_actividad">codigo_actividad</param>
+        /// <param name="codigo_oportunidad">codigo_oportunidad</param>
+        /// <returns>Citas de Agenda</returns>
+        public List<TblCitas> ObtenerTodo(string codigo_area, string usuario, string codigo_tercero, string codigo_estado, string codigo_actividad, string codigo_oportunidad)
+        {
+            try
+            {
+                short new_codigo_estado = 0;
+                short.TryParse(codigo_estado, out new_codigo_estado);
+                var citas = (from cita in context.TblCitas
+                             join areas in context.TblUsuarios on cita.StrUsuario equals areas.StrIdUsuario
+                             where (areas.StrArea.Equals(codigo_area) || codigo_area.Equals("*"))
+                                  && (cita.StrUsuario.Equals(usuario) || usuario.Equals("*"))
+                                  && (cita.StrTercero.Equals(codigo_tercero) || codigo_tercero.Equals("*"))
+                                  && (cita.IntEstado == new_codigo_estado)
+                                  && (cita.StrActividad.Equals(codigo_actividad) || codigo_actividad.Equals("*"))
+                                  && (cita.Oportunidad.Equals(codigo_oportunidad) || codigo_oportunidad.Equals("*"))
+                             select cita).ToList();
+                return citas;
+
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene las Citas de Agenda por Fecha de programación
+        /// </summary>     
+        /// <param name="codigo_area">codigo_area</param>
+        /// <param name="usuario">usuario</param>
+        /// <param name="codigo_tercero">codigo_tercero</param>
+        /// <param name="codigo_estado">codigo_estado</param>
+        /// <param name="codigo_actividad">codigo_actividad</param>
+        /// <param name="codigo_oportunidad">codigo_oportunidad</param>
+        /// <param name="fechaInicial">fechaInicial</param>
+        /// <param name="fechaFinal">fechaFinal</param>
+        /// <returns>Citas de Agenda por Fecha</returns>
+        public List<TblCitas> ObtenerFechaProgramacion(string codigo_area, string usuario, string codigo_tercero, string codigo_estado, string codigo_actividad,
+            string codigo_oportunidad, DateTime fechaInicial, DateTime fechaFinal)
+        {
+            try
+            {
+                var separador = ',';
+                List<string> area = Cl_Coleccion.ConvertirLista(codigo_area, separador);
+                List<string> usuarios = Cl_Coleccion.ConvertirLista(usuario, separador);
+                List<string> tercero = Cl_Coleccion.ConvertirLista(codigo_tercero, separador);
+                List<string> oportunidad = Cl_Coleccion.ConvertirLista(codigo_oportunidad, separador);
+
+                fechaInicial = fechaInicial.Date;
+                fechaFinal = new DateTime(fechaFinal.Year, fechaFinal.Month, fechaFinal.Day, 23, 59, 59, 999);
+
+                short new_state = 0;
+                short.TryParse(codigo_estado, out new_state);
+
+                var citas = (from cita in context.TblCitas
+                             join areas in context.TblUsuarios on cita.StrUsuario equals areas.StrIdUsuario
+                             where (area.Contains(areas.StrArea) || codigo_area.Equals("*"))
+                                   && (usuarios.Contains(cita.StrUsuario) || usuario.Equals("*"))
+                                   && (tercero.Contains(cita.StrTercero) || codigo_tercero.Equals("*"))
+                                   && (cita.IntEstado == new_state)
+                                   && (cita.StrActividad.Equals(codigo_actividad) || codigo_actividad.Equals("*"))
+                                   && (oportunidad.Contains(cita.Oportunidad) || codigo_oportunidad.Equals("*"))
+                                   && (cita.DatFinal <= fechaFinal && cita.DatFinal >= fechaInicial)
+                             select cita).OrderBy(x => x.DatInicio).ToList();
+
+                return citas;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene las Citas de Agenda por Fecha de Creación
+        /// </summary>
+        /// <param name="codigo_area">codigo_area</param>
+        /// <param name="usuario">usuario</param>
+        /// <param name="codigo_tercero">codigo_tercero</param>
+        /// <param name="codigo_estado">codigo_estado</param>
+        /// <param name="codigo_actividad">codigo_actividad</param>
+        /// <param name="codigo_oportunidad">codigo_oportunidad</param>
+        /// <param name="fechaInicial">fechaInicial</param>
+        /// <param name="fechaFinal">fechaFinal</param>
+        /// <returns>Citas de Agenda por Fecha de Creación</returns>
+        public List<TblCitas> ObtenerFechaCreacion(string codigo_area, string usuario, string codigo_tercero, string codigo_estado, string codigo_actividad,
+            string codigo_oportunidad, DateTime fechaInicial, DateTime fechaFinal)
+        {
+            try
+            {
+                var separador = ',';
+                List<string> area = Cl_Coleccion.ConvertirLista(codigo_area, separador);
+                List<string> usuarios = Cl_Coleccion.ConvertirLista(usuario, separador);
+                List<string> tercero = Cl_Coleccion.ConvertirLista(codigo_tercero, separador);
+                List<string> oportunidad = Cl_Coleccion.ConvertirLista(codigo_oportunidad, separador);
+
+                short new_state = 0;
+                short.TryParse(codigo_estado, out new_state);
+
+                var citas = (from cita in context.TblCitas
+                             join areas in context.TblUsuarios on cita.StrUsuario equals areas.StrIdUsuario
+                             where (area.Contains(areas.StrArea) || codigo_area.Equals("*"))
+                                   && (usuarios.Contains(cita.StrUsuario) || usuario.Equals("*"))
+                                   && (tercero.Contains(cita.StrTercero) || codigo_tercero.Equals("*"))
+                                   && (cita.IntEstado == new_state)
+                                   && (cita.StrActividad.Equals(codigo_actividad) || codigo_actividad.Equals("*"))
+                                   && (oportunidad.Contains(cita.Oportunidad) || codigo_oportunidad.Equals("*"))
+                                   && (cita.DatFechaCreo >= fechaInicial && cita.DatFechaCreo <= fechaFinal)
+                             select cita).ToList();
+
+                return citas;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene las Citas Detalladas por Código
+        /// </summary>
+        /// <param name="codigo_area">codigo_area</param>
+        /// <param name="usuario">usuario</param>
+        /// <param name="codigo_tercero">codigo_tercero</param>
+        /// <param name="codigo_estado">codigo_estado</param>
+        /// <param name="codigo_actividad">codigo_actividad</param>
+        /// <param name="codigo_oportunidad">codigo_oportunidad</param>
+        /// <param name="fechaInicial">fechaInicial</param>
+        /// <param name="fechaFinal">fechaFinal</param>
+        /// <returns>Citas Detalladas por Código</returns>
+        public List<AgendaDetallada> ObtenerDetalladaFechaProgramacion(string codigo_area, string usuario, string codigo_tercero, string codigo_estado, string codigo_actividad,
+            string codigo_oportunidad, DateTime fechaInicial, DateTime fechaFinal)
+        {
+            try
+            {
+                var separador = ',';
+                List<string> area = Cl_Coleccion.ConvertirLista(codigo_area, separador);
+                List<string> usuarios = Cl_Coleccion.ConvertirLista(usuario, separador);
+                List<string> tercero = Cl_Coleccion.ConvertirLista(codigo_tercero, separador);
+                List<string> oportunidad = Cl_Coleccion.ConvertirLista(codigo_oportunidad, separador);
+
+                Ctrl_Areas ctrl_Areas = new Ctrl_Areas(autenticacion);
+                Ctrl_Terceros ctrl_Terceros = new Ctrl_Terceros(autenticacion);
+                Ctrl_Usuarios ctrl_Usuarios = new Ctrl_Usuarios(autenticacion);
+                Ctrl_Oportunidades ctrl_Oportunidades = new Ctrl_Oportunidades(autenticacion);
+                Ctrl_Actividades ctrl_Actividades = new Ctrl_Actividades(autenticacion);
+                Ctrl_AgendaEstados ctrl_AgendaEstados = new Ctrl_AgendaEstados(autenticacion);
+
+                fechaInicial = fechaInicial.Date;
+                fechaFinal = new DateTime(fechaFinal.Year, fechaFinal.Month, fechaFinal.Day, 23, 59, 59, 999);
+
+                short new_state = 0;
+                short.TryParse(codigo_estado, out new_state);
+
+                List<AgendaDetallada> _reporte = (from cita in context.TblCitas
+                                                  join areas in context.TblUsuarios on cita.StrUsuario equals areas.StrIdUsuario
+                                                  where (area.Contains(areas.StrArea) || codigo_area.Equals("*"))
+                                                   && (usuarios.Contains(cita.StrUsuario) || usuario.Equals("*"))
+                                                   && (tercero.Contains(cita.StrTercero) || codigo_tercero.Equals("*"))
+                                                   && (cita.IntEstado == new_state)
+                                                   && (cita.StrActividad.Equals(codigo_actividad) || codigo_actividad.Equals("*"))
+                                                   && (oportunidad.Contains(cita.Oportunidad) || codigo_oportunidad.Equals("*"))
+                                                   && (cita.DatFinal <= fechaFinal && cita.DatFinal >= fechaInicial)
+                                                  select cita).AsEnumerable().Select(cita => new AgendaDetallada
+                                                  {
+                                                      CodigoAgenda = cita.IdCita,
+                                                      Agendar = cita.BitAgendar.Value,
+                                                      TodoDia = (cita.BitTodoDia.HasValue) ? cita.BitTodoDia.Value : false,
+                                                      Recordar = (cita.BitRecordar.HasValue) ? cita.BitRecordar.Value : false,
+                                                      Observaciones = cita.StrObservaciones,
+                                                      FechaCreacion = cita.DatFechaCreo,
+                                                      FechaInicio = cita.DatInicio.Value,
+                                                      FechaFinal = cita.DatFinal.Value,
+                                                      Usuario = ctrl_Usuarios.ObtenerUsuarioPorCodigo(cita.StrUsuario),
+                                                      Tercero = ctrl_Terceros.ObtenerTercero(cita.StrTercero),
+                                                      Area = ctrl_Areas.ObtenerAreaCita(cita.IdCita),
+                                                      Actividad = ctrl_Actividades.ObtenerPorCodigo(cita.StrActividad),
+                                                      Oportunidad = ctrl_Oportunidades.ObtenerOportunidades(cita.Oportunidad),
+                                                      Estado = ctrl_AgendaEstados.ObtenerEstadoPorArea(cita.IntEstado.ToString(), cita.TblUsuarios.StrArea),
+                                                      Clasificacion = ctrl_AgendaEstados.ObtenerClasificacionPorArea(cita.IntClasificacion.ToString(), cita.TblUsuarios.StrArea),
+                                                      UsuarioCreacion = ctrl_Usuarios.ObtenerUsuarioPorCodigo(cita.StrUsuarioCreo),
+                                                      IdEvento = (cita.IntEvento == null) ? 0 : cita.IntEvento.Value,
+                                                      IdSeguridad = (cita.IdSeguridad != null) ? cita.IdSeguridad : Guid.Empty
+                                                  }).OrderBy(x => x.FechaInicio).ToList();
+
+                return _reporte;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene la Agenda Detallada por Id de Seguridad
+        /// </summary>
+        /// <param name="id_seguridad">id_seguridad</param>
+        /// <returns>Agenda Detallada por Id de Seguridad</returns>
+        public AgendaDetallada ObtenerDetalladaIdSeguridad(Guid id_seguridad)
+        {
+            try
+            {
+                Ctrl_Areas ctrl_Areas = new Ctrl_Areas(autenticacion);
+                Ctrl_Terceros ctrl_Terceros = new Ctrl_Terceros(autenticacion);
+                Ctrl_Usuarios ctrl_Usuarios = new Ctrl_Usuarios(autenticacion);
+                Ctrl_Oportunidades ctrl_Oportunidades = new Ctrl_Oportunidades(autenticacion);
+                Ctrl_Actividades ctrl_Actividades = new Ctrl_Actividades(autenticacion);
+                Ctrl_AgendaEstados ctrl_AgendaEstados = new Ctrl_AgendaEstados(autenticacion);
+
+                AgendaDetallada datos_cita = (from agenda in context.TblCitas
+                                              where agenda.IdSeguridad.Equals(id_seguridad)
+                                              select agenda).AsEnumerable().Select(agenda => new AgendaDetallada
+                                              {
+                                                  CodigoAgenda = agenda.IdCita,
+                                                  Agendar = agenda.BitAgendar.Value,
+                                                  TodoDia = (agenda.BitTodoDia.HasValue) ? agenda.BitTodoDia.Value : false,
+                                                  Recordar = (agenda.BitRecordar.HasValue) ? agenda.BitRecordar.Value : false,
+                                                  Observaciones = agenda.StrObservaciones,
+                                                  FechaCreacion = agenda.DatFechaCreo,
+                                                  FechaInicio = agenda.DatInicio.Value,
+                                                  FechaFinal = agenda.DatFinal.Value,
+                                                  Usuario = ctrl_Usuarios.ObtenerUsuarioPorCodigo(agenda.StrUsuario),
+                                                  Tercero = ctrl_Terceros.ObtenerTercero(agenda.StrTercero),
+                                                  Area = ctrl_Areas.ObtenerAreaCita(agenda.IdCita),
+                                                  Actividad = ctrl_Actividades.ObtenerPorCodigo(agenda.StrActividad),
+                                                  Oportunidad = ctrl_Oportunidades.ObtenerOportunidades(agenda.Oportunidad),
+                                                  Estado = ctrl_AgendaEstados.ObtenerEstadoPorArea(agenda.IntEstado.ToString(), agenda.TblUsuarios.StrArea),
+                                                  Clasificacion = ctrl_AgendaEstados.ObtenerClasificacionPorArea(agenda.IntClasificacion.ToString(), agenda.TblUsuarios.StrArea),
+                                                  UsuarioCreacion = ctrl_Usuarios.ObtenerUsuarioPorCodigo(agenda.StrUsuarioCreo),
+                                                  IdEvento = (agenda.IntEvento != null) ? agenda.IntEvento.Value : 0,
+                                                  IdSeguridad = (agenda.IdSeguridad != null) ? agenda.IdSeguridad : Guid.Empty
+                                              }).FirstOrDefault();
+
+                return datos_cita;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+        
         #endregion
 
     }

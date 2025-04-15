@@ -214,5 +214,18 @@ namespace HGICtrlGeneral.Localizacion
             }
         }
 
+        public bool ValidarExistenciaSubcentrosCostos(string subcentro_costo)
+        {
+            if (string.IsNullOrEmpty(subcentro_costo))
+                throw new ApplicationException("No se encontró el código del tercero.");
+
+            var subcentrocosto_validado = Consultar(subcentro_costo);
+
+            if (subcentrocosto_validado != null)
+                return true;
+            else
+                throw new ApplicationException("El tercero no existe o no está activo.");
+        }
+
     }
 }

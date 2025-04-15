@@ -74,32 +74,13 @@ namespace HGICtrlGeneral.ImpuestosUnidades
             if (string.IsNullOrEmpty(codigo))
                 throw new ApplicationException("No se encontró el código.");
 
-
-
             var datos = (from item in context.TblBancos
-                         where item.StrIdBanco.Equals(codigo)
+                         where (item.StrIdBanco.Equals(codigo) || codigo.Equals("*"))
                          select item).FirstOrDefault();
 
             return datos;
         }
 
-        /// <summary>
-        /// ******* MÉTODO SERVICIOS WEB *******
-        /// Obtiene la lista de bancos o uno especifico por código
-        /// </summary>
-        /// <param name="codigo">código del banco</param>
-        /// <returns>Lista de tipo TblBancos</returns>
-        public List<TblBancos> ConsultarCodigo(string codigo)
-        {
-            if (string.IsNullOrEmpty(codigo))
-                throw new ApplicationException("No se encontró el código.");
-
-            var datos = (from item in context.TblBancos
-                         where (item.StrIdBanco.Equals(codigo) || codigo.Equals("*"))
-                         select item).ToList();
-
-            return datos;
-        }
 
         public List<Resultado_Saldos> ConsultarSaldos(string id_banco)
         {
@@ -118,7 +99,7 @@ namespace HGICtrlGeneral.ImpuestosUnidades
                 saldo.SaldoI = item.SaldoI.Value;
                 lista.Add(saldo);
             }
-               
+
             return lista;
         }
 
@@ -285,5 +266,45 @@ namespace HGICtrlGeneral.ImpuestosUnidades
 
         #endregion
 
+        #region Servicios web
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene la lista de bancos o uno especifico por código
+        /// </summary>
+        /// <param name="codigo">código del banco</param>
+        /// <returns>Lista de tipo TblBancos</returns>
+        public List<TblBancos> ConsultarCodigo(string codigo)
+        {
+            if (string.IsNullOrEmpty(codigo))
+                throw new ApplicationException("No se encontró el código.");
+
+            var datos = (from item in context.TblBancos
+                         where (item.StrIdBanco.Equals(codigo) || codigo.Equals("*"))
+                         select item).ToList();
+
+            return datos;
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Valida la existencia de la Forma de Pago
+        /// </summary>
+        /// <param name="codigo">codigo</param>
+        /// <returns>Existencia de la Forma de Pago</returns>
+        public bool ValidarExistenciaBanco(string codigo)
+        {
+            if (string.IsNullOrEmpty(codigo))
+                throw new ApplicationException("No se encontró el código.");
+
+            var existencia_banco = Consultar(codigo);
+
+            if (existencia_banco != null)
+                return true;
+            else
+                throw new ApplicationException("El Banco no existe.");
+        }
+
+        #endregion
     }
 }

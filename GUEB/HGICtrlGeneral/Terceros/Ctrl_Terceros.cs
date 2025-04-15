@@ -17,6 +17,8 @@ using HGICtrlUtilidades.Recursos;
 using HGICtrlGeneral.Usuarios;
 using HGICtrlAdministrativo;
 using HGICtrlUtilidades.Funciones;
+using HGICtrlGeneral.HGIErp_Funciones;
+using HGIDataMigraciones;
 
 namespace HGICtrlGeneral.Terceros
 {
@@ -548,6 +550,7 @@ namespace HGICtrlGeneral.Terceros
         }
 
         #region Servicios web
+
         /// <summary>
         /// ******* MÉTODO SERVICIOS WEB *******
         /// Obtiene el Parametro2 por codigo
@@ -572,7 +575,8 @@ namespace HGICtrlGeneral.Terceros
             catch (Exception excepcion)
             {
                 throw new ApplicationException(excepcion.Message, excepcion.InnerException);
-            }        }
+            }
+        }
 
         /// <summary>
         /// ******* MÉTODO SERVICIOS WEB *******
@@ -653,7 +657,7 @@ namespace HGICtrlGeneral.Terceros
         /// Obtiene el Tercero por código
         /// </summary>
         /// <param name="codigo_tercero">codigo_tercero</param>
-        /// <returns>Tercero por código</returns>
+        /// <returns>Lista Tercero por código</returns>
         public List<TblTerceros> ConsultarPorCodigo(string codigo_tercero)
         {
             try
@@ -669,7 +673,7 @@ namespace HGICtrlGeneral.Terceros
                 throw new ApplicationException(exception.Message, exception.InnerException);
             }
         }
-
+        
         /// <summary>
         /// ******* MÉTODO SERVICIOS WEB *******
         /// Busca Terceros donde contenga el texto en Nombre, Mail, Identificación, Teléfono
@@ -724,7 +728,7 @@ namespace HGICtrlGeneral.Terceros
                 var _tercero = from tercero in context.TblTerceros
                                where (tercero.StrIdTercero.Equals(numero_identificacion) || numero_identificacion.Equals("*"))
                                 && (tercero.IntIdentificacion.Equals(codigo_auxiliar) || codigo_auxiliar.Equals("*"))
-                                &&  (tercero.IntTEstado == new_codigo_estado || codigo_estado.Equals("*"))
+                                && (tercero.IntTEstado == new_codigo_estado || codigo_estado.Equals("*"))
                                 && (tercero.IntTipoTercero.Equals(tipo_tercero) || tipo_tercero.Equals("*"))
                                 && (tercero.StrCiudad.Equals(codigo_ciudad) || codigo_ciudad.Equals("*"))
                                 && (tercero.StrVendedor.Equals(codigo_vendedor) || codigo_vendedor.Equals("*") || tercero.TblVinculados.Where(_v => _v.StrVendedor.Equals(codigo_vendedor)).Any())
@@ -813,6 +817,731 @@ namespace HGICtrlGeneral.Terceros
             {
                 throw new ApplicationException(excepcion.Message, excepcion.InnerException);
             }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene los Valores de un Tercero
+        /// </summary>
+        /// <param name="numero_identificacion">numero_identificacion</param>
+        /// <returns>Valores de un Tercero</returns>
+        public TerceroValores ObtenerResumen(string numero_identificacion)
+        {
+            double totalCartera = 0;
+
+
+            try
+            {
+                if (numero_identificacion.Equals("*"))
+                    throw new Exception("No es posible obtener el resumen de todos los terceros.");
+
+                TerceroValores resumen = new TerceroValores();
+
+                // obtiene tercero
+                Tercero tercero = ObtenerTercero(numero_identificacion);
+
+                if (tercero != null)
+                {
+                    DateTime fecha_actual = Cl_Fecha.GetFecha();
+
+                    resumen.NumeroIdentificacion = tercero.NumeroIdentificacion;
+                    resumen.CantidadCasos = ObtenerCantidad(numero_identificacion);
+
+                    Producto _producto = new Producto();
+                    Cl_FuncionesBDErp cl_funBDErp = new Cl_FuncionesBDErp(autenticacion);
+
+                    resumen.FechaIngreso = tercero.FechaIngreso;
+                    resumen.DiasAntiguedad = (int)Math.Floor((fecha_actual - resumen.FechaIngreso).TotalDays);
+                    resumen.ValorTotalDevoluciones = ObtenerTotalDevoluciones(numero_identificacion);
+                    resumen.ValorTotalCompras = ObtenerTotalCompras(numero_identificacion);
+                    resumen.FrecuenciaCompra = ObtenerFrecuencia(numero_identificacion);
+
+
+                    List<DateTime> ultima_fecha = ObtenerUltimaFecha(numero_identificacion);
+                    if (ultima_fecha.Count > 0)
+                    {
+                        resumen.FechaUltimaCompra = ultima_fecha.FirstOrDefault();
+                    }
+                    else
+                    {
+                        resumen.FechaUltimaCompra = null;
+                    }
+
+
+                    if (resumen.FechaUltimaCompra.HasValue)
+                    {
+                        resumen.DiasUltimaCompra = (int)Math.Floor((fecha_actual - resumen.FechaUltimaCompra.Value).TotalDays);
+                    }
+                    else
+                    {
+                        resumen.DiasUltimaCompra = 0;
+                    }
+                    resumen.ValorCompraMaxima = ObtenerMontoMaximoComprado(numero_identificacion);
+                    resumen.NumeroFacturas = ObtenerCantidadFacturas(numero_identificacion);
+                    resumen.NumeroProductos = (from producto in ObtenerPorTercero(numero_identificacion) select _producto.Convertir(producto)).ToList().Count;
+                    resumen.PromedioPorcentajeDescuento = ObtenerPromedioDescuento(numero_identificacion);
+                    resumen.ValorCompraNeta = ObtenerVentasNetas(numero_identificacion);
+                    resumen.NumeroCompras = cantidadVentas(numero_identificacion);
+                    resumen.CupoAsignado = tercero.Cupo;
+
+                    resumen.ValorTotalCartera = Convert.ToDecimal(cl_funBDErp.GetCarteraSaldo("*", 0, "0", numero_identificacion, "0", 1, 1));
+                    resumen.CupoDisponible = resumen.CupoAsignado - Convert.ToDouble(resumen.ValorTotalCartera);
+                    resumen.DiaMayor = Convert.ToInt32(cl_funBDErp.GetCarteraEdad(1, numero_identificacion));
+
+                    // obtiene los pagos realizados por el tercero
+                    List<TblDocPagos> pagos_tercero = HistorialPagos("*", "*", numero_identificacion, new DateTime(2000, 1, 1), Cl_Fecha.GetFecha(), 1);
+
+                    if (pagos_tercero.Any())
+                        resumen.ValorTotalPagos = pagos_tercero.Sum(_pago => (_pago.IntPago.HasValue) ? _pago.IntPago.Value : 0);
+
+                    List<QrySaldosPuntos> saldo_puntos = ObtenerPuntos(numero_identificacion);
+                    foreach (var item in saldo_puntos)
+                    {
+                        //inicial + periodo - redimidos - vencidos
+                        resumen.PuntosDisponibles += Convert.ToInt32(item.saldoFinal);
+                        resumen.PuntosRedimidos += Convert.ToInt32(item.IntPuntosRedimidos);
+                        resumen.PuntosVencidos += Convert.ToInt32(item.IntPuntosvencidos);
+                    }
+                }
+
+                return resumen;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion);
+            }
+        }
+
+
+
+        //******* MÉTODO SERVICIOS WEB*******
+        // Estos metodos son usados por ObtenerResumen
+        // Api/Terceros/ObtenerResumen
+
+        #region Métodos de ObtenerResumen
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene la cantidad total de Casos por Tercero
+        /// </summary>
+        /// <param name="numero_identificacion">numero_identificacion</param>
+        /// <returns>Total de Casos por Tercero</returns>
+        public int ObtenerCantidad(string numero_identificacion)
+        {
+            try
+            {
+                int casos = (from eventos in context.TblEventos
+                             where eventos.StrTercero.Equals(numero_identificacion)
+                             select eventos.IntIdEvento).Count();
+
+                return casos;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene el total en dinero de las devuluciones que a realizado el tercero para saber si es devolucion, 
+        /// la transaccion debe ser factura y el tipo de transaccion debe entrada
+        /// </summary>
+        /// <param name="numero_identificacion">numero_identificacion</param>
+        /// <returns>Total en dinero de las devulucione</returns>
+        public decimal ObtenerTotalDevoluciones(string numero_identificacion)
+        {
+            try
+            {
+                decimal total_devoluciones = 0;
+                var totales = (from transacciones in context.TblTransacciones
+                               join documento in context.TblDocumentos on transacciones.IntIdTransaccion equals documento.IntTransaccion
+                               where transacciones.IntFactura == 1 && transacciones.IntUtilidad == -1 && transacciones.IntTipoTransaccion == 1
+                               && documento.StrTercero.Equals(numero_identificacion) && transacciones.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                               select documento).GroupBy(x => x.IntEmpresa + x.IntTransaccion + x.IntDocumento).ToList();
+
+                if (totales.Count() > 0)
+                {
+                    TblDocumentos tabla_documentos = new TblDocumentos();
+                    total_devoluciones = totales.Sum(total => tabla_documentos.IntTotal);
+                }
+                return total_devoluciones;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene el total de compras realizadas por el tercero
+        /// </summary>
+        /// <param name="numero_identificacion">numero_identificacion</param>
+        /// <returns>Compras realizadas por el tercero</returns>
+        public decimal ObtenerTotalCompras(string numero_identificacion)
+        {
+            try
+            {
+                decimal total_compra = 0;
+
+                var total_compras = (from transaccion in context.TblTransacciones
+                                     join documento in context.TblDocumentos on transaccion.IntIdTransaccion equals documento.IntTransaccion
+                                     where transaccion.IntFactura == 1 && transaccion.IntUtilidad == 1
+                                     && documento.StrTercero.Equals(numero_identificacion) && transaccion.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                                     select documento).GroupBy(x => x.IntEmpresa + x.IntTransaccion + x.IntDocumento).ToList();
+
+                if (total_compras.Count() > 0)
+                {
+                    TblDocumentos tabla_documentos = new TblDocumentos();
+                    total_compra = total_compras.Sum(total => tabla_documentos.IntTotal);
+                }
+
+                return total_compra;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene la frecuencia de compras por tercero en dias
+        /// </summary>
+        /// <param name="numero_identificacion">numero_identificacion</param>
+        /// <returns>Frecuencia de compras por tercero en dias</returns>
+        public int ObtenerFrecuencia(string numero_identificacion)
+        {
+            try
+            {
+                int promedioDias = 0;
+                double numero_dias = 0;
+                int numero_opcion_lista = 0;
+
+                List<DateTime> listaFechas = (from transaccion in context.TblTransacciones
+                                              join documentos in context.TblDocumentos on transaccion.IntIdTransaccion equals documentos.IntTransaccion
+                                              where transaccion.IntFactura == 1 && documentos.StrTercero.Equals(numero_identificacion)
+                                              && transaccion.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                                              && documentos.DatFecha != null
+                                              select documentos.DatFecha).AsEnumerable().Select(fecha => fecha.Date).Distinct().OrderByDescending(fecha => fecha).ToList();
+
+                if (listaFechas.Count > 0)
+                {
+                    for (int i = 0; i <= (listaFechas.Count() - 1); i++)
+                    {
+                        if (numero_opcion_lista == (listaFechas.Count() - 1))
+                        {
+                            break;
+                        }
+                        else
+                        {
+                            DateTime fecha1 = listaFechas.ElementAt(i);
+                            DateTime fecha2 = listaFechas.ElementAt(i + 1);
+                            TimeSpan direfencia_tiempo = fecha1 - fecha2;
+                            numero_dias += direfencia_tiempo.TotalDays;// Diferecia en dias.
+                        }
+                        numero_opcion_lista++;
+                    }
+                    promedioDias = (Convert.ToInt32(numero_dias / listaFechas.Count()));
+                }
+                return promedioDias;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene la ultima fecha en que compro el Tercero 
+        /// </summary>
+        /// <param name="numero_identificacion">numero_identificacion</param>
+        /// <returns>Ultima Fecha en que compro el Tercero </returns>
+        public List<DateTime> ObtenerUltimaFecha(string numero_identificacion)
+        {
+            try
+            {
+                List<DateTime> listaFechas = (from transaccion in context.TblTransacciones
+                                              join documento in context.TblDocumentos on transaccion.IntIdTransaccion equals documento.IntTransaccion
+                                              where transaccion.IntFactura == 1 && documento.StrTercero.Equals(numero_identificacion)
+                                              && transaccion.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                                              && documento.DatFecha != null
+                                              select documento.DatFecha).OrderByDescending(fecha => fecha).ToList();
+
+                return listaFechas;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene el monto maximo comprado por el Tercero 
+        /// </summary>
+        /// <param name="numero_identificacion">numero_identificacion</param>
+        /// <returns>Monto maximo comprado</returns>
+        public decimal ObtenerMontoMaximoComprado(string numero_identificacion)
+        {
+            try
+            {
+                decimal monto_maximo = 0;
+                var monto_maximo_comprado = (from transaccion in context.TblTransacciones
+                                             join documento in context.TblDocumentos on transaccion.IntIdTransaccion equals documento.IntTransaccion
+                                             where transaccion.IntFactura == 1 && documento.StrTercero.Equals(numero_identificacion)
+                                             && transaccion.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                                             orderby documento.IntTotal descending
+                                             select documento.IntTotal).ToList();
+
+
+                if (monto_maximo_comprado.Count() > 0)
+                {
+                    monto_maximo = monto_maximo_comprado.FirstOrDefault();
+                }
+                return monto_maximo;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene la cantidad de facturas del Tercero
+        /// </summary>
+        /// <param name="numero_identificacion">numero_identificacion</param>
+        /// <returns>Cantidad de facturas del Tercero</returns>
+        public int ObtenerCantidadFacturas(string numero_identificacion)
+        {
+            try
+            {
+                var facturas = (from transaccion in context.TblTransacciones
+                                join documento in context.TblDocumentos on transaccion.IntIdTransaccion equals documento.IntTransaccion
+                                where transaccion.IntFactura == 1 && transaccion.IntUtilidad == 1
+                                && documento.StrTercero.Equals(numero_identificacion) && transaccion.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                                select documento).GroupBy(x => x.IntEmpresa + x.IntTransaccion + x.IntDocumento).ToList();
+
+                return facturas.Count();
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene el Promedio de Descuento en Porcentaje
+        /// </summary>
+        /// <param name="numero_identificacion">numero_identificacion</param>
+        /// <returns>Promedio de Descuento en Porcentaje</returns>
+        public decimal ObtenerPromedioDescuento(string numero_identificacion)
+        {
+            try
+            {
+                decimal promedio = 0;
+                decimal total_descuento = 0;
+                decimal porcentaje = 0;
+
+                List<TblDocumentos> documentos = (from tercero in context.TblTerceros
+                                                  join documento in context.TblDocumentos on tercero.StrIdTercero equals documento.StrTercero
+                                                  join transaccion in context.TblTransacciones on documento.IntTransaccion equals transaccion.IntIdTransaccion
+                                                  where tercero.StrIdTercero.Equals(numero_identificacion) && documento.IntDDescuento > 0
+                                                    && transaccion.IntFactura == 1 && transaccion.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                                                  select documento).ToList();
+
+                for (int i = 0; i < documentos.Count; i++)
+                {
+                    if (documentos[i].IntDDescuento > 0 && documentos[i].IntValor > 0)
+                        porcentaje = (documentos[i].IntDDescuento / documentos[i].IntValor) * 100;
+                    total_descuento += porcentaje;
+                }
+
+                if (total_descuento != 0)
+                {
+                    promedio = total_descuento / documentos.Count;
+                }
+
+                return promedio;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene las ventas menos la devoluciones
+        /// </summary>
+        /// <param name="numero_identificacion">numero_identificacion</param>
+        /// <returns>Ventas menos la devoluciones</returns>
+        public decimal ObtenerVentasNetas(string numero_identificacion)
+        {
+            try
+            {
+                decimal total_compras = 0;
+                decimal total_devoluciones = 0;
+                decimal ventas_netas = 0;
+
+                var devoluciones = (from transaccion in context.TblTransacciones
+                                    join documento in context.TblDocumentos on transaccion.IntIdTransaccion equals
+                                        documento.IntTransaccion
+                                    join tercero in context.TblTerceros on documento.StrTercero equals tercero.StrIdTercero
+                                    where tercero.StrIdTercero.Equals(numero_identificacion) && transaccion.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                                          && transaccion.IntFactura == 1 && transaccion.IntTipoTransaccion == 1
+                                          && transaccion.IntUtilidad == -1
+                                    select documento).GroupBy(x => x.IntEmpresa + x.IntTransaccion + x.IntDocumento).ToList();
+
+                if (devoluciones.Count > 0)
+                {
+                    TblDocumentos tabla_documentos = new TblDocumentos();
+                    total_devoluciones = devoluciones.Sum(x => tabla_documentos.IntTotal);
+                }
+
+                var ventas = (from transaccion in context.TblTransacciones
+                              join documento in context.TblDocumentos on transaccion.IntIdTransaccion equals documento.IntTransaccion
+                              where documento.StrTercero.Equals(numero_identificacion) && transaccion.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                              && transaccion.IntFactura == 1 && transaccion.IntUtilidad == 1
+                              select documento).GroupBy(x => x.IntEmpresa + x.IntTransaccion + x.IntDocumento).ToList();
+
+                if (ventas.Count > 0)
+                {
+                    TblDocumentos tabla_documentos = new TblDocumentos();
+                    total_compras = ventas.Sum(x => tabla_documentos.IntTotal);
+                }
+
+                ventas_netas = total_compras - total_devoluciones;
+                return ventas_netas;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene la cantidad de compras que ha realizado el tercero
+        /// </summary>
+        /// <param name="numero_identificacion">numero_identificacion</param>
+        /// <returns>Cantidad de compras que ha realizado el tercero</returns>
+        public int cantidadVentas(string numero_identificacion)
+        {
+            try
+            {
+                var numero_venta = (from transaccion in context.TblTransacciones
+                                    join documento in context.TblDocumentos on transaccion.IntIdTransaccion equals documento.IntTransaccion
+                                    where transaccion.IntFactura == 1 && documento.StrTercero.Equals(numero_identificacion)
+                                    && transaccion.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                                    select documento).GroupBy(x => x.IntEmpresa + x.IntTransaccion + x.IntDocumento).ToList();
+
+                return numero_venta.Count;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene los Productos adquiridos por Tercero
+        /// </summary>
+        /// <param name="numero_identificacion">numero_identificacion</param>
+        /// <returns></returns>
+        public List<TblProductos> ObtenerPorTercero(string numero_identificacion)
+        {
+            var datos = (from producto in context.TblProductos
+                         join detalledoc in context.TblDetalleDocumentos on producto.StrIdProducto equals detalledoc.StrProducto
+                         join documento in context.TblDocumentos on new { detalledoc.IntEmpresa, detalledoc.IntDocumento, detalledoc.IntTransaccion }
+                         equals new { documento.IntEmpresa, documento.IntDocumento, documento.IntTransaccion }
+                         join transaccion in context.TblTransacciones on documento.IntTransaccion equals transaccion.IntIdTransaccion
+                         where documento.StrTercero.Equals(numero_identificacion) && transaccion.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                         && transaccion.IntFactura == 1
+                         select producto).GroupBy(x => x.StrIdProducto).Select(g => g.FirstOrDefault()).ToList();
+
+            return datos;
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene el historial de pagos
+        /// </summary>
+        /// <param name="codigo_transaccion">codigo_transaccion</param>
+        /// <param name="numero_documento">numero_documento</param>
+        /// <param name="tercero">tercero"</param>
+        /// <param name="fecha_inicial">fecha_inicial</param>
+        /// <param name="fecha_final">fecha inicial</param>
+        /// <param name="tipo_pago">1: CXC - 2: CxP</param>
+        /// <returns>Historial de Pagos</returns>
+        public List<TblDocPagos> HistorialPagos(string codigo_transaccion, string numero_documento, string tercero, DateTime fecha_inicial, DateTime fecha_final, int tipo_pago)
+        {
+            try
+            {
+                int id_documento = -1;
+                int.TryParse(numero_documento, out id_documento);
+
+                DateTime fechaFinalAjustada = fecha_final.Date.AddDays(1);
+
+                var doc_pago = (from pagos in context.TblDocPagos
+                                join detalle_pago in context.TblDetallePagos on new { pagos.IntTipoRecibo, pagos.IntRecibo } equals new { detalle_pago.IntTipoRecibo, detalle_pago.IntRecibo }
+                                join transaccion in context.TblTransacciones on detalle_pago.IntTipoRecibo equals transaccion.IntIdTransaccion
+                                where (pagos.IntRecibo == id_documento || numero_documento.Equals("*"))
+                                && (pagos.IntTipoRecibo.Equals(codigo_transaccion) || codigo_transaccion.Equals("*"))
+                                && (detalle_pago.StrTercero.Equals(tercero) || tercero.Equals("*"))
+                                && (pagos.DatFechaPago >= fecha_inicial.Date && pagos.DatFechaPago <= fechaFinalAjustada)
+                                && (transaccion.IntTipoPago == tipo_pago)
+                                orderby pagos.IntRecibo
+                                select pagos);
+
+                return doc_pago.Distinct().ToList();
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene los puntos del tercero
+        /// </summary>
+        /// <param name="numero_identificacion">numero_identificacion</param>
+        /// <returns>Puntos del tercero</returns>
+        public List<QrySaldosPuntos> ObtenerPuntos(string numero_identificacion)
+        {
+            try
+            {
+                var saldo_puntos = (from puntos in context.QrySaldosPuntos
+                                    where puntos.StrTercero.Equals(numero_identificacion)
+                                    select puntos).ToList();
+
+                return saldo_puntos;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion);
+            }
+        }
+
+        #endregion
+
+        /// <summary>
+        /// /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene los Terceros para Móvil.     
+        /// </summary>
+        /// <param name="codigo_usuario">codigo_usuario</param>
+        /// <param name="numero_identificacion">numero_identificacion</param>
+        /// <param name="codigo_auxiliar">codigo_auxiliar</param>
+        /// <param name="codigo_estado">codigo_estado</param>
+        /// <param name="tipo_tercero">tipo_tercero</param>
+        /// <param name="codigo_ciudad">codigo_ciudad</param>
+        /// <param name="codigo_vendedor">codigo_vendedor</param>
+        /// <param name="numero_registros">numero_registros</param>
+        /// <param name="numero_pagina">numero_pagina</param>
+        /// <param name="fecha_actualizacion">fecha_actualizacion</param>
+        /// <param name="tercero_vinculado">tercero_vinculado</param>
+        /// <returns>Terceros para Móvil</returns>
+        public List<Tercero> ConsultarLista(string codigo_usuario, string numero_identificacion, string codigo_auxiliar, string codigo_estado, string tipo_tercero, string codigo_ciudad, string codigo_vendedor, int numero_registros, int numero_pagina, DateTime fecha_actualizacion, bool tercero_vinculado = true)
+        {
+            try
+            {
+                List<TblTerceros> terceros_movil = new List<TblTerceros>();
+
+                if (!codigo_vendedor.Equals("*"))
+                {
+                    // obtiene los tipos de terceros asociados a un usuario o a su perfil
+                    Ctrl_TiposTercero ctrl_TiposTerceros = new Ctrl_TiposTercero(autenticacion);
+                    List<string> listaTipo = ctrl_TiposTerceros.ObtenerPorUsuario(codigo_usuario, Convert.ToString(autenticacion.App_Parametros.UsuarioCodigoEmpresa)).Select(x => x.Codigo).ToList();
+
+                    // filtra los terceros de acuerdo con los tipos de terceros asociados al usuario y asignados al vendedor
+                    if (listaTipo.Any())
+                    {
+                        string lista_tipos = Cl_Coleccion.ConvertirListToString(listaTipo, ",");
+
+                        List<TblTerceros> temporales = ObtenerInfo(numero_identificacion, codigo_auxiliar, codigo_estado, lista_tipos, codigo_ciudad, codigo_vendedor, numero_registros, numero_pagina, fecha_actualizacion, tercero_vinculado);
+
+                        if (temporales.Any())
+                            terceros_movil.AddRange(temporales);
+
+                        return TercerosRetorno(terceros_movil, codigo_vendedor);
+                    }
+                }
+                else
+                    terceros_movil = ObtenerInfo(numero_identificacion, codigo_auxiliar, codigo_estado, tipo_tercero, codigo_ciudad, codigo_vendedor, numero_registros, numero_pagina, fecha_actualizacion, tercero_vinculado);
+
+
+                return TercerosRetorno(terceros_movil, codigo_vendedor);
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        ///  ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene la Información de Terceros incluyendo paginación
+        /// </summary>
+        /// <param name="numero_identificacion">numero_identificacion</param>
+        /// <param name="codigo_auxiliar">codigo_auxiliar</param>
+        /// <param name="codigo_estado">codigo_estado</param>
+        /// <param name="tipo_tercero">tipo_tercero</param>
+        /// <param name="codigo_ciudad">codigo_ciudad</param>
+        /// <param name="codigo_vendedor">codigo_vendedor</param>
+        /// <param name="numero_registros">numero_registros</param>
+        /// <param name="numero_pagina">numero_pagina</param>
+        /// <param name="fecha_actualizacion">fecha_actualizacion</param>
+        /// <param name="tercero_vinculado">tercero_vinculado</param>
+        /// <returns>Información de Terceros</returns>
+        public List<TblTerceros> ObtenerInfo(string numero_identificacion, string codigo_auxiliar, string codigo_estado, string tipo_tercero, string codigo_ciudad, string codigo_vendedor, int numero_registros, int numero_pagina, DateTime fecha_actualizacion, bool tercero_vinculado = true)
+        {
+            try
+            {
+                if (numero_pagina <= 0)
+                    numero_pagina = 1;
+
+                // si es negativo no retorna datos
+                if (numero_registros < 0)
+                    numero_registros = 0;
+
+                //Calcula la cantidad de registros a omitir al inicio, según el # de la página.					
+                int cantidad_omitidos = numero_pagina * numero_registros - numero_registros;
+
+                char separador = ',';
+                List<string> terceros = Cl_Coleccion.ConvertirLista(numero_identificacion, separador);
+                List<string> tipos_tercero = Cl_Coleccion.ConvertirLista(tipo_tercero, separador);
+
+                short id_estado = 0;
+                short.TryParse(codigo_estado, out id_estado);
+
+                List<TblTerceros> terceros_movil = (from tercero in context.TblTerceros
+                                                    where
+                                                    ((terceros.Contains(tercero.StrIdTercero) || numero_identificacion.Equals("*"))
+                                                    && (tercero.IntIdentificacion.Equals(codigo_auxiliar) || codigo_auxiliar.Equals("*"))
+                                                    && (tercero.IntTEstado == id_estado)
+                                                    && (tipos_tercero.Contains(tercero.IntTipoTercero) || tipo_tercero.Equals("*"))
+                                                    && (tercero.StrCiudad.Equals(codigo_ciudad) || codigo_ciudad.Equals("*"))
+                                                    && (tercero.DatFechaAct >= fecha_actualizacion.Date || !tercero.DatFechaAct.HasValue)
+                                                    && (tercero.StrVendedor.Equals(codigo_vendedor) || codigo_vendedor.Equals("*") || ((tercero_vinculado) ? tercero.TblVinculados.Where(_v => _v.StrVendedor.Equals(codigo_vendedor)).Any() : false)))
+                                                    || (tercero.DatFechaActEstado >= fecha_actualizacion.Date)
+                                                    select tercero).OrderBy(t => t.StrIdTercero).Skip(cantidad_omitidos).Take(numero_registros).ToList();
+
+                return terceros_movil;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Retorna la lista de terceros que contengan vinculados
+        /// </summary>
+        /// <param name="lista_terceros">lista_terceros</param>
+        /// <param name="codigo_vendedor">codigo_vendedor</param>
+        /// <returns>Lista de terceros</returns>
+        public List<Tercero> TercerosRetorno(List<TblTerceros> lista_terceros, string codigo_vendedor)
+        {
+            try
+            {
+                Ctrl_Vendedores ctrl_Vendedores = new Ctrl_Vendedores(autenticacion);
+                Vendedor datos_vendedor = new Vendedor();
+
+                if (!codigo_vendedor.Equals("*"))
+                    datos_vendedor = ctrl_Vendedores.ObtenerVendedor(codigo_vendedor);
+
+                List<Tercero> terceros_retorno = new List<Tercero>();
+
+                foreach (TblTerceros item in lista_terceros)
+                {
+                    if (codigo_vendedor.Equals("*"))
+                        datos_vendedor = ctrl_Vendedores.ObtenerVendedor(item.StrVendedor);
+                    Tercero new_terceros = new Tercero();
+                    Tercero datos_tercero = new_terceros.Convertir(item, true, "*", codigo_vendedor, "*", datos_vendedor);
+
+                    if (datos_tercero.Vinculados != null && datos_tercero.Vinculados.Count > 0)
+                        terceros_retorno.Add(datos_tercero);
+                }
+
+                return terceros_retorno;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene los Terceros actualizados apartir de una fecha especifica
+        /// </summary>
+        /// <param name="numero_registros">numero_registros</param>
+        /// <param name="numero_pagina">numero_pagina</param>
+        /// <param name="fecha_actualizacion">fecha_actualizacion</param>
+        /// <returns>Terceros actualizados apartir de una Fecha especifica</returns>
+        public List<Tercero> ObtenerActualizados(int numero_registros, int numero_pagina, DateTime fecha_actualizacion)
+        {
+            try
+            {
+                if (numero_pagina <= 0)
+                    numero_pagina = 1;
+
+                // si es negativo no retorna datos
+                if (numero_registros < 0)
+                    numero_registros = 0;
+
+                //Calcula la cantidad de registros a omitir al inicio, según el # de la página.					
+                int cantidad_omitidos = numero_pagina * numero_registros - numero_registros;
+
+
+                List<TblTerceros> lista_terceros = (from tercero in context.TblTerceros
+                                                    where (tercero.DatFechaActEstado >= fecha_actualizacion.Date)
+                                                    || (tercero.DatFechaAct >= fecha_actualizacion.Date)
+                                                    select tercero).OrderBy(t => t.DatFechaAct).Skip(cantidad_omitidos).Take(numero_registros).ToList();
+
+                Ctrl_Vendedores ctrl_Vendedores = new Ctrl_Vendedores(autenticacion);
+                List<Tercero> terceros_retorno = new List<Tercero>();
+
+                foreach (TblTerceros item in lista_terceros)
+                {
+                    Tercero new_tercero = new Tercero();
+                    Tercero tercero_tmp = new_tercero.Convertir(item, true, "*", "*", "*", ctrl_Vendedores.ObtenerVendedor(item.StrVendedor));
+
+                    if (tercero_tmp.Vinculados != null && tercero_tmp.Vinculados.Count > 0)
+                        terceros_retorno.Add(tercero_tmp);
+
+                }
+                
+                return terceros_retorno;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// Valida la Existencia del Tercero
+        /// </summary>
+        /// <param name="terceroCodigo">terceroCodigo</param>
+        /// <returns>Existencia del Tercero</returns>
+        public bool ValidarExistenciaTercero(string terceroCodigo)
+        {
+            if (string.IsNullOrEmpty(terceroCodigo))
+                throw new ApplicationException("No se encontró el código del tercero.");
+
+            var tercero_validado = Consultar(terceroCodigo);
+
+            if (tercero_validado != null && tercero_validado.IntTEstado == 1)
+                return true; 
+            else
+                throw new ApplicationException("El tercero no existe o no está activo.");
         }
 
         #endregion

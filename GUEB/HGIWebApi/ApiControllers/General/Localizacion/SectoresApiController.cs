@@ -93,7 +93,7 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
         /// <returns></returns>
         [JwtAuthentication]
         [HttpGet]
-        [Route("api/Sectores/ConsultarNew")]
+        [Route("api/Sectores/ObtenerLista")]
         public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false)
         {
             try
@@ -117,7 +117,7 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
         /// <returns></returns>
         [JwtAuthentication]
         [HttpGet]
-        [Route("api/Sectores/ConsultarNew")]
+        [Route("api/Sectores/ObtenerLista")]
         public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions)
         {
             try
@@ -134,6 +134,55 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
             }
         }
+
+        /// <summary>
+        /// Método para obtener la lista de Sectores con paginación.
+        /// </summary>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Sectores/ConsultarNew")]
+        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false)
+        {
+            try
+            {
+                ActualizarPermisoAplicacion();
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+                Ctrl_Sectores _Sector = new Ctrl_Sectores(auth);
+                var resultado = _Sector.Obtener(loadOptions);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Método para obtener la lista de Sectores sin paginación.
+        /// </summary>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Sectores/ConsultarNew")]
+        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, bool valida_permiso = false)
+        {
+            try
+            {
+                ActualizarPermisoAplicacion();
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+                Ctrl_Sectores _Sector = new Ctrl_Sectores(auth);
+                var resultado = _Sector.Obtener(loadOptions);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
         #endregion
 
         #region ConsultarCodigo

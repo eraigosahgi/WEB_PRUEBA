@@ -214,6 +214,19 @@ namespace HGICtrlGeneral.Localizacion
                 throw new ApplicationException(excepcion.Message, excepcion.InnerException);
             }
         }
+        
+        public bool ValidarExistenciaCentroCosto(string centro_costo)
+        {
+            if (string.IsNullOrEmpty(centro_costo))
+                throw new ApplicationException("No se encontró el código del tercero.");
+
+            var centrocosto_validado = Consultar(centro_costo);
+
+            if (centrocosto_validado != null)
+                return true;
+            else
+                throw new ApplicationException("El tercero no existe o no está activo.");
+        }
 
     }
 }

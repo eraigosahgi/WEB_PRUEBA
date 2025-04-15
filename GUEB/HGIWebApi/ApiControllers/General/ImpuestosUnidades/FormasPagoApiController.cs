@@ -182,7 +182,7 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
 		[JwtAuthentication]
         [HttpGet]
         [Route("api/FormasPago/ConsultarNew")]
-        public HttpResponseMessage Consultar(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false)
+        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false)
         {
             try
             {
@@ -207,13 +207,13 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
         [JwtAuthentication]
         [HttpGet]
         [Route("api/FormasPago/ConsultarNew")]
-        public HttpResponseMessage Consultar(DataSourceLoadOptions loadOptions)
+        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, bool valida_permiso = false)
         {
             try
             {
                 ActualizarPermisoAplicacion();
 
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
                 HGICtrlGeneral.ImpuestosUnidades.Ctrl_FormasPago _formaPago = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_FormasPago(auth);
                 var resultado = _formaPago.Obtener(loadOptions);
 

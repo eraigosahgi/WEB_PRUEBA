@@ -1061,9 +1061,9 @@ namespace HGIWebApi.ApiControllers
         [JwtAuthentication]
         [HttpGet]
         [Route("Api/Casos/ObtenerDetallados")]
-        public HttpResponseMessage ObtenerDetallados(string numero_caso, string codigo_tercero, string codigo_aplicativo, 
-            string codigo_area, string codigo_tipo, string codigo_nivel, string codigo_estado, string codigo_causa, 
-            string codigo_diagnostico, string prioridad, int requiere_accion, string usuario_solicito, string usuario_recibio, 
+        public HttpResponseMessage ObtenerDetallados(string numero_caso, string codigo_tercero, string codigo_aplicativo,
+            string codigo_area, string codigo_tipo, string codigo_nivel, string codigo_estado, string codigo_causa,
+            string codigo_diagnostico, string prioridad, int requiere_accion, string usuario_solicito, string usuario_recibio,
             string usuario_atendio)
         {
             try
@@ -1102,8 +1102,8 @@ namespace HGIWebApi.ApiControllers
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
 
                 Ctrl_Casos ctrl_Casos = new Ctrl_Casos(auth);
-                List<CasosDetallada> datos = ctrl_Casos.ObtenerDetallado(codigo_tercero, codigo_aplicativo, codigo_area, codigo_tipo, codigo_nivel, 
-                    codigo_estado, codigo_causa, codigo_diagnostico, prioridad, requiere_accion, usuario_solicito, usuario_recibio, 
+                List<CasosDetallada> datos = ctrl_Casos.ObtenerDetallado(codigo_tercero, codigo_aplicativo, codigo_area, codigo_tipo, codigo_nivel,
+                    codigo_estado, codigo_causa, codigo_diagnostico, prioridad, requiere_accion, usuario_solicito, usuario_recibio,
                     usuario_atendio, numero_caso);
 
                 return Request.CreateResponse(HttpStatusCode.OK, datos);
@@ -1216,6 +1216,63 @@ namespace HGIWebApi.ApiControllers
                 List<HGIData.HGIServiciosWeb.ActividadCasos> resultado = (from item in datos select actividades_casos.Convertir(item)).ToList();
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/Casos/ObtenerActividadesDetalladas")]
+        public HttpResponseMessage ObtenerActividadesDetalladas(string numero_caso, string nivel, string tipo, string actividad)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(numero_caso))
+                    throw new Exception("El Número del Caso es obligatorio.");
+
+                if (string.IsNullOrWhiteSpace(nivel))
+                    throw new Exception("El Código del Nivel es obligatorio.");
+
+                if (string.IsNullOrWhiteSpace(tipo))
+                    throw new Exception("El Código del Tipo es obligatorio.");
+
+                if (string.IsNullOrWhiteSpace(actividad))
+                    throw new Exception("El Código del Actividad es obligatorio.");
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_Casos ctrl_Casos = new Ctrl_Casos(auth);
+                List<ActividadCasosDatallada> datos = ctrl_Casos.ObtenerDetalla(numero_caso, nivel, tipo, actividad);
+
+                return Request.CreateResponse(HttpStatusCode.OK, datos);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/Casos/ObtenerDetalladoIdSeguridad")]
+        public HttpResponseMessage ObtenerDetalladoIdSeguridad(Guid id_seguridad)
+        {
+            try
+            {
+                if (id_seguridad == Guid.Empty || id_seguridad == null)
+                    throw new Exception("El Id de Seguridad del Caso es obligatorio.");
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_Casos ctrl_Casos = new Ctrl_Casos(auth);
+                CasosDetallada datos = ctrl_Casos.ObtenerDetalladoIdSeguridad(id_seguridad);
+
+                return Request.CreateResponse(HttpStatusCode.OK, datos);
             }
             catch (Exception excepcion)
             {

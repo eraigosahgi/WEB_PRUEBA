@@ -16,6 +16,7 @@ using Newtonsoft.Json.Linq;
 using Newtonsoft.Json;
 using HGICtrlGeneral.Usuarios;
 using HGICtrlUtilidades.Objetos;
+using HGICtrlUtilidades.Recursos;
 
 namespace HGICtrlGeneral.Configuracion
 {
@@ -320,116 +321,6 @@ namespace HGICtrlGeneral.Configuracion
                 return "";
             }
         }
-
-
-        /// <summary>
-        /// ******* MÉTODO SERVICIOS WEB *******
-        /// Obtiene las transacciones por empresa
-        /// </summary>
-        /// <param name="codigo_empresa">código de la empresa</param>
-        /// <param name="codigo_transaccion">código de la transacción</param>
-        /// <returns></returns>
-        public List<TblTransacciones> Consultar(string codigo_empresa, string codigo_transaccion)
-        {
-            try
-            {
-                short id_empresa = -1;
-                short.TryParse(codigo_empresa, out id_empresa);
-
-                var datos = (from item in context.TblTransacciones
-                             where (item.IntEmpresa == id_empresa || codigo_empresa.Equals("*"))
-                                && (item.IntIdTransaccion.Equals(codigo_transaccion) || codigo_transaccion.Equals("*"))
-                             select item).ToList();
-
-                return datos;
-            }
-            catch (Exception exception)
-            {
-                throw new ApplicationException(exception.Message, exception.InnerException);
-            }
-        }
-
-        /// <summary>
-        /// ******* MÉTODO SERVICIOS WEB *******
-        /// Obtiene los datos de una transacción
-        /// </summary>
-        /// <param name="codigo_empresa">codigo_empresa</param>
-        /// <param name="codigo_transaccion">codigo_transaccion</param>
-        /// <returns>Datos de una transacción</returns>
-        public TblTransacciones ConsultarTransaccion(int codigo_empresa, string codigo_transaccion)
-        {
-            try
-            {
-                short empresaShort = (short)codigo_empresa;
-
-                var _transaccion = (from transaccion in context.TblTransacciones
-                                    where transaccion.IntEmpresa == empresaShort
-                                    && (transaccion.IntIdTransaccion.Equals(codigo_transaccion) || codigo_transaccion.Equals("*"))
-                                    select transaccion).FirstOrDefault();
-
-                return _transaccion;
-            }
-            catch (Exception excepcion)
-            {
-                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
-            }
-        }
-
-        /// <summary>
-        /// ******* MÉTODO SERVICIOS WEB *******
-        /// Obtiene las transacciones Código y Descripcioón
-        /// </summary>
-        /// <param name="codigo_empresa">código de la empresa</param>
-        /// <param name="codigo_transaccion">código de la transacción</param>
-        /// <returns>Objeto de  tipo TransaccionLista</returns>
-        public List<HGIData.HGIServiciosWeb.Objetos.Configuracion.TransaccionLista> ConsultarLista(string codigo_transaccion, string tipo_transaccion = "*", string codigo_usuario = "*")
-        {
-            try
-            {
-                List<string> transacciones = Cl_Coleccion.ConvertirLista(codigo_transaccion, ',');
-
-                short tipo_trx = 0;
-                short.TryParse(tipo_transaccion, out tipo_trx);
-
-                List<HGIData.HGIServiciosWeb.Objetos.Configuracion.TransaccionLista> lista_transacciones = (from item in context.TblTransacciones
-                                                                                                            where (transacciones.Contains(item.IntIdTransaccion) || codigo_transaccion.Equals("*"))
-                                                                                                            && (item.IntCausacion == tipo_trx || tipo_transaccion.Equals("*"))
-                                                                                                            && item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
-                                                                                                            select new HGIData.HGIServiciosWeb.Objetos.Configuracion.TransaccionLista
-                                                                                                            {
-                                                                                                                CodigoTransaccion = item.IntIdTransaccion,
-                                                                                                                DescripcionTransaccion = item.StrDescripcion
-                                                                                                            }).ToList();
-
-                if (lista_transacciones.Any())
-                {
-                    if (!codigo_usuario.Equals("*"))
-                    {
-                        Ctrl_OpcionesExtrasPorUsuario ctrl_opc_extra = new Ctrl_OpcionesExtrasPorUsuario(autenticacion);
-
-                        // obtiene las transacciones asociadas a un usuario o a su perfil                        
-                        List<PermisoUsuario> transacciones_usuario = ctrl_opc_extra.ConsultarPermisosExtra(codigo_usuario, "1");
-
-                        // filtra las transacciones asociadas al usuario y asignados al vendedor
-                        if (transacciones_usuario.Any())
-                        {
-                            List<string> codigos_transacciones = transacciones_usuario.Select(_x => _x.Opcion).ToList();
-
-                            List<HGIData.HGIServiciosWeb.Objetos.Configuracion.TransaccionLista> transacciones_filtradas = lista_transacciones.Where(x => codigos_transacciones.Contains(x.CodigoTransaccion)).ToList();
-
-                            return transacciones_filtradas;
-                        }
-                    }
-                }
-
-                return lista_transacciones;
-            }
-            catch (Exception excepcion)
-            {
-                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
-            }
-        }
-
         #endregion
 
         #region Constructores 
@@ -1259,6 +1150,154 @@ namespace HGICtrlGeneral.Configuracion
             }
         }
 
+
+        #endregion
+
+        #region Servicios web
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene las transacciones Código y Descripcioón
+        /// </summary>
+        /// <param name="codigo_empresa">código de la empresa</param>
+        /// <param name="codigo_transaccion">código de la transacción</param>
+        /// <returns>Objeto de  tipo TransaccionLista</returns>
+        public List<HGIData.HGIServiciosWeb.Objetos.Configuracion.TransaccionLista> ConsultarLista(string codigo_transaccion, string tipo_transaccion = "*", string codigo_usuario = "*")
+        {
+            try
+            {
+                List<string> transacciones = Cl_Coleccion.ConvertirLista(codigo_transaccion, ',');
+
+                short tipo_trx = 0;
+                short.TryParse(tipo_transaccion, out tipo_trx);
+
+                List<HGIData.HGIServiciosWeb.Objetos.Configuracion.TransaccionLista> lista_transacciones = (from item in context.TblTransacciones
+                                                                                                            where (transacciones.Contains(item.IntIdTransaccion) || codigo_transaccion.Equals("*"))
+                                                                                                            && (item.IntCausacion == tipo_trx || tipo_transaccion.Equals("*"))
+                                                                                                            && item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                                                                                                            select new HGIData.HGIServiciosWeb.Objetos.Configuracion.TransaccionLista
+                                                                                                            {
+                                                                                                                CodigoTransaccion = item.IntIdTransaccion,
+                                                                                                                DescripcionTransaccion = item.StrDescripcion
+                                                                                                            }).ToList();
+
+                if (lista_transacciones.Any())
+                {
+                    if (!codigo_usuario.Equals("*"))
+                    {
+                        Ctrl_OpcionesExtrasPorUsuario ctrl_opc_extra = new Ctrl_OpcionesExtrasPorUsuario(autenticacion);
+
+                        // obtiene las transacciones asociadas a un usuario o a su perfil                        
+                        List<PermisoUsuario> transacciones_usuario = ctrl_opc_extra.ConsultarPermisosExtra(codigo_usuario, "1");
+
+                        // filtra las transacciones asociadas al usuario y asignados al vendedor
+                        if (transacciones_usuario.Any())
+                        {
+                            List<string> codigos_transacciones = transacciones_usuario.Select(_x => _x.Opcion).ToList();
+
+                            List<HGIData.HGIServiciosWeb.Objetos.Configuracion.TransaccionLista> transacciones_filtradas = lista_transacciones.Where(x => codigos_transacciones.Contains(x.CodigoTransaccion)).ToList();
+
+                            return transacciones_filtradas;
+                        }
+                    }
+                }
+
+                return lista_transacciones;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene los datos de una transacción
+        /// </summary>
+        /// <param name="codigo_empresa">codigo_empresa</param>
+        /// <param name="codigo_transaccion">codigo_transaccion</param>
+        /// <returns>Datos de una transacción</returns>
+        public TblTransacciones ConsultarTransaccion(int codigo_empresa, string codigo_transaccion)
+        {
+            try
+            {
+                short empresaShort = (short)codigo_empresa;
+
+                var _transaccion = (from transaccion in context.TblTransacciones
+                                    where transaccion.IntEmpresa == empresaShort
+                                    && (transaccion.IntIdTransaccion.Equals(codigo_transaccion) || codigo_transaccion.Equals("*"))
+                                    select transaccion).FirstOrDefault();
+
+                return _transaccion;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene las transacciones por empresa
+        /// </summary>
+        /// <param name="codigo_empresa">código de la empresa</param>
+        /// <param name="codigo_transaccion">código de la transacción</param>
+        /// <returns></returns>
+        public List<TblTransacciones> Consultar(string codigo_empresa, string codigo_transaccion)
+        {
+            try
+            {
+                short id_empresa = -1;
+                short.TryParse(codigo_empresa, out id_empresa);
+
+                var datos = (from item in context.TblTransacciones
+                             where (item.IntEmpresa == id_empresa || codigo_empresa.Equals("*"))
+                                && (item.IntIdTransaccion.Equals(codigo_transaccion) || codigo_transaccion.Equals("*"))
+                             select item).ToList();
+
+                return datos;
+            }
+            catch (Exception exception)
+            {
+                throw new ApplicationException(exception.Message, exception.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Realiza Validaciones para una Transacción (Existencia y Estado)  genera excepciones
+        /// </summary>
+        /// <param name="codigo_empresa">codigo_empresa</param>
+        /// <param name="codigo_transaccion">codigo_transaccion</param>
+        /// <param name="tipo_documento">tipo_documento</param>
+        /// <returns>Resultado de la Validación de la Transacción</returns>
+        public TblTransacciones Validar(int codigo_empresa, string codigo_transaccion, short tipo_documento)
+        {
+            try
+            {
+                var _transaccion = (from transaccion in context.TblTransacciones
+                                    where transaccion.IntEmpresa == codigo_empresa
+                                    && transaccion.IntIdTransaccion.Equals(codigo_transaccion)
+                                    select transaccion).FirstOrDefault();
+
+                if (_transaccion == null)
+                    throw new ArgumentException(string.Format(RecursoMensajes.ObjectNotExistError, "la transacción", codigo_transaccion));
+                else if (_transaccion.IntEstado != 1)
+                    throw new ArgumentException(string.Format("La transacción {0} no se encuentra activa.", codigo_transaccion));
+                else if (_transaccion.IntCausacion != 1 && tipo_documento == 1)
+                    throw new ArgumentException(string.Format("La transacción {0} no corresponde al tipo documento.", codigo_transaccion));
+                else if (_transaccion.IntCausacion != 2 && tipo_documento == 2)
+                    throw new ArgumentException(string.Format("La transacción {0} no corresponde al tipo documento pagos.", codigo_transaccion));
+                else if (_transaccion.IntCausacion != 3 && tipo_documento == 3)
+                    throw new ArgumentException(string.Format("La transacción {0} no corresponde al tipo causación.", codigo_transaccion));
+
+                return _transaccion;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
 
         #endregion
     }

@@ -1180,11 +1180,11 @@ namespace HGIWebApi.ApiControllers.Configuracion
         [JwtAuthentication]
         [HttpGet]
         [Route("api/Empresas/ConsultarNew")]
-        public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions)
+        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, bool valida_permiso = false)
         {
             try
             {
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
                 Ctrl_Empresas _objeto = new Ctrl_Empresas(auth);
                 var resultado = _objeto.Obtener(loadOptions);
 

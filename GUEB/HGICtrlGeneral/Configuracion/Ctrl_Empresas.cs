@@ -3,6 +3,7 @@ using DevExtreme.AspNet.Data.ResponseModel;
 using DevExtreme.AspNet.Mvc;
 using HGICtrlUtilidades;
 using HGIData.ControllerSql;
+using HGIData.HGIServiciosWeb;
 using HGIData.Modelo;
 using System;
 using System.Collections.Generic;
@@ -1129,6 +1130,50 @@ namespace HGICtrlGeneral
                 throw new ApplicationException(excepcion.Message, excepcion.InnerException);
             }
         }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene los parametros de la Empresas, es para la validación del PSE en Crl_PagosE.
+        /// </summary>
+        /// <returns>Parametros de la Empresa</returns>
+        public TblEmpresas ConsultarEmpresa()
+        {
+            try
+            {
+                var datos_empresas = (from item in context.TblEmpresas                                    
+                                      select item).FirstOrDefault();
+
+                return datos_empresas;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        public General ObtenerParametrosGeneral()
+        {
+            try
+            {
+                General parametros_general = null;
+
+                TblEmpresas empresa = ConsultarEmpresa();
+
+                if (empresa != null)
+                {
+                    parametros_general = new General();
+                    parametros_general.IntPermiteDatoCero = empresa.IntPermiteDatoCero;
+                    parametros_general.IntModoGral = empresa.IntModoGral;
+                }
+
+                return parametros_general;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
 
         #endregion
 

@@ -126,7 +126,7 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
 		/// <returns></returns>
         [JwtAuthentication]
         [HttpGet]
-        [Route("api/EntidadesFinancieras/ConsultarNew")]
+        [Route("api/EntidadesFinancieras/ObtenerLista")]
         public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions)
         {
             try
@@ -142,6 +142,55 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
             }
         }
+
+
+        /// <summary>
+        /// Método para obtener la lista de las Entidades Financieras con paginación.
+        /// </summary>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/EntidadesFinancieras/ConsultarNew")]
+        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+                HGICtrlGeneral.ImpuestosUnidades.Ctrl_EntidadesFinancieras _objeto = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_EntidadesFinancieras(auth);
+                var resultado = _objeto.Obtener(loadOptions);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        /// <summary>
+		/// Método para obtener la lista de las Entidades Financieras sin paginación.
+		/// </summary>
+		/// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/EntidadesFinancieras/ConsultarNew")]
+        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, bool valida_permiso = false)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+                HGICtrlGeneral.ImpuestosUnidades.Ctrl_EntidadesFinancieras _objeto = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_EntidadesFinancieras(auth);
+                var resultado = _objeto.Obtener(loadOptions);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+
         #endregion
 
         #region Insertar

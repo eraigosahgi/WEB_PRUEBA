@@ -158,6 +158,7 @@
     <Compile Include="Enumerables\DatosFijos\ValorBaseConceptoNom.cs" />
     <Compile Include="Enumerables\Ecommerce\EstadosCompra.cs" />
     <Compile Include="Enumerables\Ecommerce\GestionEcommerce.cs" />
+    <Compile Include="Enumerables\Ecommerce\TipoPagoRecibo.cs" />
     <Compile Include="Enumerables\Ecommerce\TiposEntrega.cs" />
     <Compile Include="Enumerables\Generales\Accion.cs" />
     <Compile Include="Enumerables\Generales\Crud.cs" />

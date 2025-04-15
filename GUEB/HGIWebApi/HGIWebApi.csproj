@@ -374,6 +374,7 @@
     <Compile Include="ApiControllers\Administrativo\Productos\LineasApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Productos\LotesController.cs" />
     <Compile Include="ApiControllers\Administrativo\Productos\ProductosTerceroApiController.cs" />
+    <Compile Include="ApiControllers\Ecommerce\PagosEApiController.cs" />
     <Compile Include="ApiControllers\General\Terceros\CategoriaPuntosApiController.cs" />
     <Compile Include="ApiControllers\General\Terceros\PuntosTerceroApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Productos\TallasApiController.cs" />
@@ -540,6 +541,7 @@
     <Compile Include="ApiControllers\Reportes\ReportesController.cs" />
     <Compile Include="ApiControllers\Reportes\ReportesFiltrosController.cs" />
     <Compile Include="ApiControllers\Reportes\ReportesFiltrosListaController.cs" />
+    <Compile Include="ApiControllers\Utilidades\AplicativosApiController.cs" />
     <Compile Include="Properties\CodigosPermisosWS.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -754,6 +756,7 @@
     <EmbeddedResource Include="Properties\CodigosPermisosWS.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>CodigosPermisosWS.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\RecursosHGIServiciosWeb.resx">
       <Generator>PublicResXFileCodeGenerator</Generator>
@@ -801,7 +804,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54065</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:60660/</IISUrl>
+          <IISUrl>http://localhost:61078/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

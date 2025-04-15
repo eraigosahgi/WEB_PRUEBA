@@ -691,7 +691,7 @@ namespace HGICtrlCrm
             try
             {
                 Oportunidades chance = new Oportunidades();
-                return chance.Convertir(ConsultarOportunidades(codigo_oportunidad, "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*").FirstOrDefault());
+                return chance.Convertir(ConsultarOportunidades("*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*").FirstOrDefault());
             }
             catch (Exception excepcion)
             {

@@ -35,7 +35,7 @@ namespace HGIData.HGIServiciosWeb
         /// </summary>
         /// <param name="objeto_bd" type="TblConActivos">objeto de base de datos</param>
         /// <returns type="objeto_bd">objeto de servicios</returns>
-        public static PlanContable Convertir(TblPlanContableNIIF objeto_bd)
+        public PlanContable Convertir(TblPlanContableNIIF objeto_bd)
         {
             try
             {
@@ -116,7 +116,7 @@ namespace HGIData.HGIServiciosWeb
         /// </summary>
         /// <param name="objeto_bd" type="TblPlanContablePCGA">objeto de base de datos</param>
         /// <returns type="objeto_bd">objeto de servicios</returns>
-        public static PlanContable Convertir(TblPlanContablePCGA objeto_bd)
+        public PlanContable Convertir(TblPlanContablePCGA objeto_bd)
         {
             try
             {
