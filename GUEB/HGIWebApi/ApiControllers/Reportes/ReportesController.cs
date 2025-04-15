@@ -2179,7 +2179,7 @@ namespace HGIWebApi.ApiControllers.Reportes
 
                 List<TblPlantillasReportes> obj_retorno = new List<TblPlantillasReportes>();
 
-                Cl_ClienteRest<List<TblPlantillasReportes>> cliente_rest = new Cl_ClienteRest<List<TblPlantillasReportes>>(string.Format("{0}/api/PlantillaReportes/ConsultarReportesPlantillasCentralizado?subgrupo={1}&aplicacion={2}&empresa_identificacion={3}&modocontable={4}", reporte_url, reporte, auth.App_Codigo, empresa_identificacion, auth.App_Parametros.UsuarioModoContable), 1, "");
+                Cl_ClienteRest<List<TblPlantillasReportes>> cliente_rest = new Cl_ClienteRest<List<TblPlantillasReportes>>(string.Format("{0}/api/PlantillaReportes/ConsultarReportesPlantillasCentralizado?subgrupo={1}&aplicacion={2}&empresa_identificacion={3}&modocontable={4}&edicion={5}", reporte_url, reporte, auth.App_Codigo, empresa_identificacion, auth.App_Parametros.UsuarioModoContable, edicion), 1, "");
                 try
                 {
                     obj_retorno = cliente_rest.GET();
@@ -2235,19 +2235,17 @@ namespace HGIWebApi.ApiControllers.Reportes
         [AllowAnonymous]
         [HttpGet]
         [Route("api/PlantillaReportes/ConsultarReportesPlantillasCentralizado")]
-        public HttpResponseMessage ConsultarReportesPlantillasCentralizado(string subgrupo, int aplicacion, string empresa_identificacion, int modocontable)
+        public HttpResponseMessage ConsultarReportesPlantillasCentralizado(string subgrupo, int aplicacion, string empresa_identificacion, int modocontable, int edicion)
         {
             try
             {
                 ModeloAutenticacion auth = ObtenerModeloReportes();
 
-                var edicion = auth.App_Edicion_Codigo;
-
                 Ctrl_ReportesAplicacion Ctrl = new Ctrl_ReportesAplicacion(auth);
 
                 Ctrl_PlantillasReportes Ctrl_r = new Ctrl_PlantillasReportes(auth);
 
-                var reportesapp = Ctrl.ObtenerXSubGrupo(subgrupo);
+                var reportesapp = Ctrl.ObtenerXSubGrupo(subgrupo, edicion);
 
                 var reportes = Ctrl_r.ConsultarCentralizado(subgrupo, aplicacion, empresa_identificacion, reportesapp, modocontable);
 
@@ -2290,7 +2288,7 @@ namespace HGIWebApi.ApiControllers.Reportes
 
                 List<TblPlantillasReportes> obj_retorno = new List<TblPlantillasReportes>();
 
-                Cl_ClienteRest<List<TblPlantillasReportes>> cliente_rest = new Cl_ClienteRest<List<TblPlantillasReportes>>(string.Format("{0}/api/PlantillaReportes/ConsultarReportesPVisorCentralizado?subgrupo={1}&aplicacion={2}&empresa_identificacion={3}&modocontable={4}", reporte_url, reporte, auth.App_Codigo, empresa_identificacion, auth.App_Parametros.UsuarioModoContable), 1, "");
+                Cl_ClienteRest<List<TblPlantillasReportes>> cliente_rest = new Cl_ClienteRest<List<TblPlantillasReportes>>(string.Format("{0}/api/PlantillaReportes/ConsultarReportesPVisorCentralizado?subgrupo={1}&aplicacion={2}&empresa_identificacion={3}&modocontable={4}&edicion={5}", reporte_url, reporte, auth.App_Codigo, empresa_identificacion, auth.App_Parametros.UsuarioModoContable, edicion), 1, "");
                 try
                 {
                     obj_retorno = cliente_rest.GET();
@@ -2347,19 +2345,17 @@ namespace HGIWebApi.ApiControllers.Reportes
         [AllowAnonymous]
         [HttpGet]
         [Route("api/PlantillaReportes/ConsultarReportesPVisorCentralizado")]
-        public HttpResponseMessage ConsultarReportesPVisorCentralizado(string subgrupo, int aplicacion, string empresa_identificacion, int modocontable)
+        public HttpResponseMessage ConsultarReportesPVisorCentralizado(string subgrupo, int aplicacion, string empresa_identificacion, int modocontable, int edicion)
         {
             try
             {
                 ModeloAutenticacion auth = ObtenerModeloReportes();
 
-                var edicion = auth.App_Edicion_Codigo;
-
                 Ctrl_ReportesAplicacion Ctrl = new Ctrl_ReportesAplicacion(auth);
 
                 Ctrl_PlantillasReportes Ctrl_r = new Ctrl_PlantillasReportes(auth);
 
-                var reportesapp = Ctrl.ObtenerXSubGrupo(subgrupo);
+                var reportesapp = Ctrl.ObtenerXSubGrupo(subgrupo, edicion);
 
                 var reportes = Ctrl_r.ConsultarCentralizado(subgrupo, aplicacion, empresa_identificacion, reportesapp, modocontable);
 

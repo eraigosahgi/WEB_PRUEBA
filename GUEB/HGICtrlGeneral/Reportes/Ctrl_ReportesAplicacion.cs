@@ -253,11 +253,12 @@ namespace HGICtrlAdministrativo
         /// </summary>
         /// <param name="subgrupo">subgrupo</param>
         /// <returns>List<Guid></returns>
-        public List<Guid> ObtenerXSubGrupo(string subgrupo)
+        public List<Guid> ObtenerXSubGrupo(string subgrupo, int edicion)
         {
             List<Guid> datos = (from item in context.TblReportesAplicacion
-                                                 where item.StrSubGrupo.Equals(subgrupo)
-                                                 select item.IdSeguridadPlantilla).ToList();
+                                where item.StrSubGrupo.Equals(subgrupo)
+                                && item.IntEdicion <= edicion
+                                select item.IdSeguridadPlantilla).ToList();
             return datos;
         }
 
