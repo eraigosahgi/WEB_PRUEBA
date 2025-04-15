@@ -386,6 +386,7 @@ namespace HGIDataMigraciones
 				script += GestionPermisoBD(1, "1063121", "Elimina Documentos Temporales", "UEliminaDocumentosTmp", "Ppal", 1, "Elimina Documentos Temporales", "10631", 1, 0);
 				script += GestionPermisoBD(1, "1063122", "Crea Cuota Generica", "UCreaCuotas", "Ppal", 1, "Crea Cuota Generica", "10631", 1, 0);
 				script += GestionPermisoBD(1, "1063123", "Eliminar Registros Balanza", "UEliminarRegistros", "Ppal", 1, "Eliminar Registros Balanza", "10631", 1, 0);
+				script += GestionPermisoBD(1, "1063124", "Actualiza Banco en doc con Forma de Pago", "UActualizaFpagoB", "Ppal", 1, "Actualiza Banco en doc con Forma de Pago", "10631", 1, 0);
 
 				script += GestionPermisoBD(1, "10632", "Cambio Movimiento", "UCambioMvto", "Ppal", 1, "Cambio de Datos en tablas de movimiento", "1063", 1, 0);
 				script += GestionPermisoBD(1, "10633", "Transporte Datos", "UTransporteDatos", "Ppal", 2, "Transporte de Datos", "1063", 1, 0);

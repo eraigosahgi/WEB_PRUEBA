@@ -53,6 +53,7 @@ namespace HGIData.Modelo
         public int IntVigente { get; set; }
         public System.Guid IdSeguridad { get; set; }
         public string StrImpuesto2 { get; set; }
+        public string StrFPagoDian { get; set; }
     
         public virtual TblTransacciones TblTransacciones { get; set; }
     }

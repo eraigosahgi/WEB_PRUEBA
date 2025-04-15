@@ -72,6 +72,7 @@ namespace HGIData.Modelo
         public bool IntRegistroTransporte { get; set; }
         public decimal IntValorImpPlastico { get; set; }
         public decimal IntVrImpuesto2 { get; set; }
+        public decimal IntPeso { get; set; }
     
         public virtual TblBodegas TblBodegas { get; set; }
         public virtual TblCCosto TblCCosto { get; set; }

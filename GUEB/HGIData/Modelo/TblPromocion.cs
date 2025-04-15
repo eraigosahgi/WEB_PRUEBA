@@ -30,5 +30,7 @@ namespace HGIData.Modelo
         public string StrTipo { get; set; }
         public string StrPParametro1 { get; set; }
         public string StrBodega { get; set; }
+        public decimal IntCantidad { get; set; }
+        public decimal IntValor { get; set; }
     }
 }

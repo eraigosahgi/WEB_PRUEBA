@@ -386,6 +386,13 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
           <Property Name="IntCoef" Type="numeric" Precision="17" Scale="8" Nullable="false" />
           <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
         </EntityType>
+        <!--Errores durante la generación:
+advertencia 6013: La tabla o vista 'QA_Hgi.dbo.TblAuditoriaEliminacion' no tiene definida una clave principal y no es posible inferir ninguna clave principal válida. Esta tabla o vista se ha excluido. Para usar la entidad, necesitará revisar el esquema, agregar las claves correctas y quitar sus comentarios.
+        <EntityType Name="TblAuditoriaEliminacion">
+          <Property Name="StrUsuario" Type="varchar" MaxLength="50" />
+          <Property Name="DatFechaInicio" Type="date" />
+          <Property Name="DatFechaFinal" Type="date" />
+        </EntityType>-->
         <EntityType Name="TblBalanzaRegistros">
           <Key>
             <PropertyRef Name="IntRegistro" />
@@ -1499,6 +1506,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
           <Property Name="IntRegistroTransporte" Type="bit" Nullable="false" />
           <Property Name="IntValorImpPlastico" Type="numeric" Precision="17" Scale="5" Nullable="false" />
           <Property Name="IntVrImpuesto2" Type="numeric" Precision="17" Scale="5" Nullable="false" />
+          <Property Name="IntPeso" Type="numeric" Precision="17" Scale="5" Nullable="false" />
         </EntityType>
         <EntityType Name="TblDetalleDocumentosGastos">
           <Key>
@@ -5299,6 +5307,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
           <Property Name="IntVigente" Type="int" Nullable="false" />
           <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
           <Property Name="StrImpuesto2" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="StrFPagoDian" Type="varchar" MaxLength="50" />
         </EntityType>
         <EntityType Name="TblParametrosContabilidadNom">
           <Key>
@@ -6036,6 +6045,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
           <Property Name="IntPrecio7" Type="numeric" Precision="17" Scale="5" Nullable="false" />
           <Property Name="IntPrecio8" Type="numeric" Precision="17" Scale="5" Nullable="false" />
           <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
+          <Property Name="IntPesoMenudeo" Type="numeric" Precision="17" Scale="5" Nullable="false" />
         </EntityType>
         <EntityType Name="TblPrestaciones">
           <Key>
@@ -6372,6 +6382,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
           <Property Name="IntImpPlastico" Type="smallint" Nullable="false" />
           <Property Name="IntProductoExcluido" Type="smallint" Nullable="false" />
           <Property Name="IntImpuesto2" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="IntImpSaludable" Type="numeric" Precision="17" Scale="5" Nullable="false" />
         </EntityType>
         <EntityType Name="TblProductosEquivalentes">
           <Key>
@@ -6483,6 +6494,8 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
           <Property Name="StrTipo" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="StrPParametro1" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="StrBodega" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="IntCantidad" Type="numeric" Precision="17" Scale="5" Nullable="false" />
+          <Property Name="IntValor" Type="numeric" Precision="17" Scale="5" Nullable="false" />
         </EntityType>
         <EntityType Name="TblProvTecnologico">
           <Key>
@@ -8081,6 +8094,8 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
           <Property Name="IntCambiaFPago" Type="smallint" Nullable="false" />
           <Property Name="IntImpuesto1Costo" Type="bit" Nullable="false" />
           <Property Name="IntBusquedaPosTactil" Type="smallint" Nullable="false" />
+          <Property Name="IntPeso" Type="smallint" Nullable="false" />
+          <Property Name="IntPromocionxCantidad" Type="smallint" Nullable="false" />
         </EntityType>
         <EntityType Name="TblTransaccionesCaja">
           <Key>
@@ -18877,6 +18892,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosPuntos' no tiene definid
           <NavigationProperty Name="TblSubCCosto" Relationship="ModelBD.FK_TblDetalleDocumentos_TblSubCCosto" FromRole="TblDetalleDocumentos" ToRole="TblSubCCosto" />
           <NavigationProperty Name="TblSucursales" Relationship="ModelBD.FK_TblDetalleDocumentos_TblSucursales" FromRole="TblDetalleDocumentos" ToRole="TblSucursales" />
           <NavigationProperty Name="TblDetalleListaChequeo" Relationship="ModelBD.FK_TblDetalleListaChequeo_TblDetalleDocumentos" FromRole="TblDetalleDocumentos" ToRole="TblDetalleListaChequeo" />
+          <Property Name="IntPeso" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
         </EntityType>
         <EntityType Name="TblDetalleDocumentosGastos">
           <Key>
@@ -22273,6 +22289,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosPuntos' no tiene definid
           <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
           <Property Name="StrImpuesto2" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
           <NavigationProperty Name="TblTransacciones" Relationship="ModelBD.FK_TblParametrosContabilidadAdm_TblTransacciones" FromRole="TblParametrosContabilidadAdm" ToRole="TblTransacciones" />
+          <Property Name="StrFPagoDian" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
         </EntityType>
         <EntityType Name="TblParametrosContabilidadNom">
           <Key>
@@ -23025,6 +23042,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosPuntos' no tiene definid
           <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
           <NavigationProperty Name="TblDetalleDocumentos" Relationship="ModelBD.FK_TblDetalleDocumentos_TblPresentacion" FromRole="TblPresentacion" ToRole="TblDetalleDocumentos" />
           <NavigationProperty Name="TblProductos" Relationship="ModelBD.FK_TblPresentacion_TblProductos" FromRole="TblPresentacion" ToRole="TblProductos" />
+          <Property Name="IntPesoMenudeo" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
         </EntityType>
         <EntityType Name="TblPrestaciones">
           <Key>
@@ -23404,6 +23422,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosPuntos' no tiene definid
           <NavigationProperty Name="TblProductosXCategoria" Relationship="ModelBD.FK_TblProductosXCategoria_TblProductos" FromRole="TblProductos" ToRole="TblProductosXCategoria" />
           <NavigationProperty Name="TblRangosPrecio" Relationship="ModelBD.FK_TblRangosPrecio_TblProductos" FromRole="TblProductos" ToRole="TblRangosPrecio" />
           <NavigationProperty Name="TblSaldoPedidos" Relationship="ModelBD.FK_TblSaldoPedidos_TblProductos" FromRole="TblProductos" ToRole="TblSaldoPedidos" />
+          <Property Name="IntImpSaludable" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
         </EntityType>
         <EntityType Name="TblProductosEquivalentes">
           <Key>
@@ -23523,6 +23542,8 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosPuntos' no tiene definid
           <Property Name="StrTipo" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="StrPParametro1" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="StrBodega" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntCantidad" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
+          <Property Name="IntValor" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
         </EntityType>
         <EntityType Name="TblProvTecnologico">
           <Key>
@@ -25217,6 +25238,8 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosPuntos' no tiene definid
           <NavigationProperty Name="TblTransaccionUsuario" Relationship="ModelBD.FK_TblTransaccionUsuario_TblTransacciones" FromRole="TblTransacciones" ToRole="TblTransaccionUsuario" />
           <Property Name="IntImpuesto1Costo" Type="Boolean" Nullable="false" />
           <Property Name="IntBusquedaPosTactil" Type="Int16" Nullable="false" />
+          <Property Name="IntPeso" Type="Int16" Nullable="false" />
+          <Property Name="IntPromocionxCantidad" Type="Int16" Nullable="false" />
         </EntityType>
         <EntityType Name="TblTransaccionesCaja">
           <Key>
@@ -32898,6 +32921,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosPuntos' no tiene definid
           <EntitySetMapping Name="TblDetalleDocumentos">
             <EntityTypeMapping TypeName="ModelBD.TblDetalleDocumentos">
               <MappingFragment StoreEntitySet="TblDetalleDocumentos">
+                <ScalarProperty Name="IntPeso" ColumnName="IntPeso" />
                 <ScalarProperty Name="IntVrImpuesto2" ColumnName="IntVrImpuesto2" />
                 <ScalarProperty Name="IntValorImpPlastico" ColumnName="IntValorImpPlastico" />
                 <ScalarProperty Name="IntRegistroTransporte" ColumnName="IntRegistroTransporte" />
@@ -35974,6 +35998,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosPuntos' no tiene definid
           <EntitySetMapping Name="TblParametrosContabilidadAdm">
             <EntityTypeMapping TypeName="ModelBD.TblParametrosContabilidadAdm">
               <MappingFragment StoreEntitySet="TblParametrosContabilidadAdm">
+                <ScalarProperty Name="StrFPagoDian" ColumnName="StrFPagoDian" />
                 <ScalarProperty Name="StrImpuesto2" ColumnName="StrImpuesto2" />
                 <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
                 <ScalarProperty Name="IntVigente" ColumnName="IntVigente" />
@@ -36720,6 +36745,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosPuntos' no tiene definid
           <EntitySetMapping Name="TblPresentacion">
             <EntityTypeMapping TypeName="ModelBD.TblPresentacion">
               <MappingFragment StoreEntitySet="TblPresentacion">
+                <ScalarProperty Name="IntPesoMenudeo" ColumnName="IntPesoMenudeo" />
                 <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
                 <ScalarProperty Name="IntPrecio8" ColumnName="IntPrecio8" />
                 <ScalarProperty Name="IntPrecio7" ColumnName="IntPrecio7" />
@@ -36948,6 +36974,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosPuntos' no tiene definid
           <EntitySetMapping Name="TblProductos">
             <EntityTypeMapping TypeName="ModelBD.TblProductos">
               <MappingFragment StoreEntitySet="TblProductos">
+                <ScalarProperty Name="IntImpSaludable" ColumnName="IntImpSaludable" />
                 <ScalarProperty Name="IntImpuesto2" ColumnName="IntImpuesto2" />
                 <ScalarProperty Name="IntProductoExcluido" ColumnName="IntProductoExcluido" />
                 <ScalarProperty Name="IntImpPlastico" ColumnName="IntImpPlastico" />
@@ -37135,6 +37162,8 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosPuntos' no tiene definid
           <EntitySetMapping Name="TblPromocion">
             <EntityTypeMapping TypeName="ModelBD.TblPromocion">
               <MappingFragment StoreEntitySet="TblPromocion">
+                <ScalarProperty Name="IntValor" ColumnName="IntValor" />
+                <ScalarProperty Name="IntCantidad" ColumnName="IntCantidad" />
                 <ScalarProperty Name="StrBodega" ColumnName="StrBodega" />
                 <ScalarProperty Name="StrPParametro1" ColumnName="StrPParametro1" />
                 <ScalarProperty Name="StrTipo" ColumnName="StrTipo" />
@@ -38362,6 +38391,8 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosPuntos' no tiene definid
           <EntitySetMapping Name="TblTransacciones">
             <EntityTypeMapping TypeName="ModelBD.TblTransacciones">
               <MappingFragment StoreEntitySet="TblTransacciones">
+                <ScalarProperty Name="IntPromocionxCantidad" ColumnName="IntPromocionxCantidad" />
+                <ScalarProperty Name="IntPeso" ColumnName="IntPeso" />
                 <ScalarProperty Name="IntBusquedaPosTactil" ColumnName="IntBusquedaPosTactil" />
                 <ScalarProperty Name="IntImpuesto1Costo" ColumnName="IntImpuesto1Costo" />
                 <ScalarProperty Name="IntCambiaFPago" ColumnName="IntCambiaFPago" />

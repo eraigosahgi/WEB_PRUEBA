@@ -665,6 +665,31 @@ namespace HGIDataMigraciones
 				EjcutarMigracion(empresa_identificacion, sql, "20251104", conexion_sql, Version);
 			}
 
+			//Version 2025.2(20252100)
+			if (Version < 20252100)
+			{
+				string sql = Version20252100.GetScript_20252100(auth);
+				EjcutarMigracion(empresa_identificacion, sql, "20252100", conexion_sql, Version);
+
+				//Insertar todas las opciones por perfil (activa las del perfil administrador)
+				ProcesosGenerales.PermisosXPerfilMasivo(auth);
+
+				//Insertar todas las opciones por usuario
+				ProcesosGenerales.PermisosXUsuarioMasivo(auth);
+
+				sql = @"/*Se Inahiblitan todos los trigger de la tabla*/
+				ALTER TABLE TblProductos DISABLE TRIGGER ALL;
+				
+				UPDATE TblProductos
+				SET IntImpSaludable = IntImpConsumo, IntImpConsumo = 0, IntAIU = 0
+				WHERE IntAIU = 5
+
+				/*Se habilitan todos los trigger de la tabla*/
+				ALTER TABLE TblProductos ENABLE TRIGGER ALL;";
+				EjcutarMigracion(empresa_identificacion, sql, "20252100", conexion_sql, Version);
+
+			}
+
 		}
 
 		/// <summary>
@@ -696,27 +721,15 @@ namespace HGIDataMigraciones
 
 				int Version = Convert.ToInt32(version);
 
-				if (Version >= 20251103)
+				//Script para sacar a los usuarios del sistema luego de una actualización.
+				if (Version >= 20251105)
 				{
 					string script_usuarios = @"
 					/*Se Inahiblitan todos los trigger de la tabla*/
 					ALTER TABLE TblUsuarios DISABLE TRIGGER ALL;
 
-					UPDATE TblUsuarios SET IntEstadoAd = 0, IntEstadoCo = 0, IntEstadoNo = 0, IntEstadoPo = 0, IntEstadoCrm = 0, IntEstadoWms = 0, IntEstadoPh = 0
-						
-					/*Se habilitan todos los trigger de la tabla*/
-					ALTER TABLE TblUsuarios ENABLE TRIGGER ALL;";
-
-					Cl_Funciones.EjecutaInstruccion(script_usuarios, 1, conexion_sql);
-				}
-
-				if (Version >= 20251104)
-				{
-					string script_usuarios = @"
-					/*Se Inahiblitan todos los trigger de la tabla*/
-					ALTER TABLE TblUsuarios DISABLE TRIGGER ALL;
-
-					UPDATE TblUsuarios SET IntEstadoAdmWeb = 0, IntEstadoCoWeb = 0, IntEstadoNoWeb = 0, IntEstadoPosWeb = 0
+					UPDATE TblUsuarios SET IntEstadoAd = 0, IntEstadoAdmWeb = 0, IntEstadoCo = 0, IntEstadoCoWeb = 0, IntEstadoNo = 0, IntEstadoNoWeb = 0, IntEstadoPo = 0, IntEstadoPosWeb = 0, IntEstadoCrm = 0, IntEstadoWms = 0, IntEstadoPh = 0,
+					DatUaAd = GETDATE(), DatUaCo = GETDATE(), DatUaNo = GETDATE(), DatUaPo = GETDATE();
 						
 					/*Se habilitan todos los trigger de la tabla*/
 					ALTER TABLE TblUsuarios ENABLE TRIGGER ALL;";
