@@ -332,7 +332,6 @@ namespace HGIData.Modelo
         public virtual DbSet<TblProductosXCategoria> TblProductosXCategoria { get; set; }
         public virtual DbSet<TblProfesiones> TblProfesiones { get; set; }
         public virtual DbSet<TblProgramacionPagos> TblProgramacionPagos { get; set; }
-        public virtual DbSet<TblPromocion> TblPromocion { get; set; }
         public virtual DbSet<TblProvTecnologico> TblProvTecnologico { get; set; }
         public virtual DbSet<TblPuesto> TblPuesto { get; set; }
         public virtual DbSet<TblPuntos> TblPuntos { get; set; }
@@ -481,6 +480,7 @@ namespace HGIData.Modelo
         public virtual DbSet<TblReportesFiltros> TblReportesFiltros { get; set; }
         public virtual DbSet<TblReportesFiltrosLista> TblReportesFiltrosLista { get; set; }
         public virtual DbSet<QrySaldosPuntos> QrySaldosPuntos { get; set; }
+        public virtual DbSet<TblPromocion> TblPromocion { get; set; }
     
         public virtual ObjectResult<Sp_EntradasProductos_Result> Sp_EntradasProductos(string strProducto, Nullable<int> intEmpresa)
         {

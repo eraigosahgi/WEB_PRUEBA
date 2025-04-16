@@ -310,7 +310,6 @@
         <EntityTypeShape EntityType="ModelBD.TblProductosXCategoria" Width="1.5" PointX="10.5" PointY="278.75" />
         <EntityTypeShape EntityType="ModelBD.TblProfesiones" Width="1.5" PointX="8.25" PointY="161.875" />
         <EntityTypeShape EntityType="ModelBD.TblProgramacionPagos" Width="1.5" PointX="44.75" PointY="72.125" />
-        <EntityTypeShape EntityType="ModelBD.TblPromocion" Width="1.5" PointX="44.75" PointY="77.125" />
         <EntityTypeShape EntityType="ModelBD.TblProvTecnologico" Width="1.5" PointX="45.75" PointY="43.125" />
         <EntityTypeShape EntityType="ModelBD.TblPuesto" Width="1.5" PointX="22.5" PointY="121" />
         <EntityTypeShape EntityType="ModelBD.TblPuntos" Width="1.5" PointX="45.75" PointY="46.125" />
@@ -772,6 +771,7 @@
         <AssociationConnector Association="ModelBD.FK_TblReportesFiltros_TblReportes" />
         <AssociationConnector Association="ModelBD.FK_TblReportesFiltrosLista_TblReportesFiltros" />
         <EntityTypeShape EntityType="ModelBD.QrySaldosPuntos" Width="1.5" PointX="7.375" PointY="6.75" />
+        <EntityTypeShape EntityType="ModelBD.TblPromocion" Width="1.5" PointX="57.25" PointY="33.75" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

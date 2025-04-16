@@ -97,6 +97,25 @@ namespace HGIDataMigraciones
 					ADD IntCantidad numeric(17, 5) NOT NULL DEFAULT(0);
 				END
 
+				BEGIN TRY  
+					ALTER TABLE TblPromocion 
+					DROP CONSTRAINT PK_TblPromocion;
+				END TRY  
+				BEGIN CATCH  
+				END CATCH	
+
+				IF exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'DatFechaF' AND TABLE_NAME = 'TblPromocion')
+				BEGIN TRY 
+					DROP STATISTICS TblReportesCampos.DatFechaF	
+				END TRY  
+				BEGIN CATCH  
+				END CATCH
+
+				ALTER TABLE TblPromocion
+				ADD CONSTRAINT PK_TblPromocion PRIMARY KEY (DatFechaI, DatFechaF, StrLinea, StrGrupo, StrProducto, StrClase, StrTipo, StrPParametro1, IntCantidad);
+
 				IF not exists
 				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
 				WHERE COLUMN_NAME = 'IntValor' AND TABLE_NAME = 'TblPromocion')
