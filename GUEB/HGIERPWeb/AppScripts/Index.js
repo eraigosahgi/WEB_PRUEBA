@@ -17,7 +17,7 @@ window.addEventListener('message', function (event) {
 
 	SessionStorageToken(receivedData);
 	window.location.assign("../../Views/Masters/Master.html");
-}, false);
+}, false);newWindow
 
 
 DevExpress.config({ decimalSeparator: '.' });
@@ -1350,13 +1350,9 @@ app.controller("indexController", function ($http, $scope, $routeParams, $compil
 		if (datos_app.Notificacion)
 
 			SrvUsuarios.CambioModulo(datos_app.AplicacionCodigo).then(function (response) {
-				console.log(response);
-
-
-
 
 				// Abre una nueva pestaña
-				const newWindow = window.open('../Masters/Master', '_blank');
+				const newWindow = window.open('../Masters/Master.html', '_blank');
 
 				newWindow.onload = function () {
 					// Envía los datos a la nueva pestaña usando postMessage
