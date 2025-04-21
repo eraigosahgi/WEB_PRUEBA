@@ -134,7 +134,7 @@ namespace HGIDataMigraciones
 			//Versión 2023.2 Rev6(2023216)
 			if (Version < 2023216)
 			{
-				EjcutarMigracion(empresa_identificacion, string.Empty, "2023216", conexion_sql, Version);
+				EjcutarMigracion(empresa_identificacion, string.Empty, "2023216", conexion_sql, Version, false);
 			}
 
 			//Versión 2023.2 Rev7(2023217)
@@ -150,13 +150,13 @@ namespace HGIDataMigraciones
 			//Versión 2023.2 Rev8(2023218)
 			if (Version < 2023218)
 			{
-				EjcutarMigracion(empresa_identificacion, string.Empty, "2023218", conexion_sql, Version);
+				EjcutarMigracion(empresa_identificacion, string.Empty, "2023218", conexion_sql, Version, false);
 			}
 
 			//Versión 2023.2 Rev9(2023219)
 			if (Version < 2023219)
 			{
-				EjcutarMigracion(empresa_identificacion, string.Empty, "2023219", conexion_sql, Version);
+				EjcutarMigracion(empresa_identificacion, string.Empty, "2023219", conexion_sql, Version, false);
 			}
 
 			//Versión 2023.2 Rev10(20232110)
@@ -172,7 +172,7 @@ namespace HGIDataMigraciones
 			//Versión 2023.2 RTM(20232200)
 			if (Version < 20232200)
 			{
-				EjcutarMigracion(empresa_identificacion, string.Empty, "20232200", conexion_sql, Version);
+				EjcutarMigracion(empresa_identificacion, string.Empty, "20232200", conexion_sql, Version, false);
 			}
 
 			//Versión 2023.3 (2023310)
@@ -198,19 +198,19 @@ namespace HGIDataMigraciones
 			//Versión 2023.3 Rev2 (20233102)
 			if (Version < 20233102)
 			{
-				EjcutarMigracion(empresa_identificacion, string.Empty, "20233102", conexion_sql, Version);
+				EjcutarMigracion(empresa_identificacion, string.Empty, "20233102", conexion_sql, Version, false);
 			}
 
 			//Versión 2023.3 Rev3 (20233103)
 			if (Version < 20233103)
 			{
-				EjcutarMigracion(empresa_identificacion, string.Empty, "20233103", conexion_sql, Version);
+				EjcutarMigracion(empresa_identificacion, string.Empty, "20233103", conexion_sql, Version, false);
 			}
 
 			//Versión 2023.3 RTM (20233200)
 			if (Version < 20233200)
 			{
-				EjcutarMigracion(empresa_identificacion, string.Empty, "20233200", conexion_sql, Version);
+				EjcutarMigracion(empresa_identificacion, string.Empty, "20233200", conexion_sql, Version, false);
 			}
 
 			//Versión 2023.4 (20234100)
@@ -227,13 +227,13 @@ namespace HGIDataMigraciones
 			//Versión 2023.4 Rev1 (20234101)
 			if (Version < 20234101)
 			{
-				EjcutarMigracion(empresa_identificacion, string.Empty, "20234101", conexion_sql, Version);
+				EjcutarMigracion(empresa_identificacion, string.Empty, "20234101", conexion_sql, Version, false);
 			}
 
 			//Versión 2023.4 Rev2 (20234102)
 			if (Version < 20234102)
 			{
-				EjcutarMigracion(empresa_identificacion, string.Empty, "20234102", conexion_sql, Version);
+				EjcutarMigracion(empresa_identificacion, string.Empty, "20234102", conexion_sql, Version, false);
 			}
 
 			//Versión 2023.4 Rev3 (20234103)
@@ -260,7 +260,7 @@ namespace HGIDataMigraciones
 			//Versión 2023.4 Rev5 (20234105)
 			if (Version < 20234105)
 			{
-				EjcutarMigracion(empresa_identificacion, string.Empty, "20234105", conexion_sql, Version);
+				EjcutarMigracion(empresa_identificacion, string.Empty, "20234105", conexion_sql, Version, false);
 			}
 
 			//Versión 2023.4 Rev6 (20234106)
@@ -276,7 +276,7 @@ namespace HGIDataMigraciones
 			//Versión 2023.4 Rev7 (20234107)
 			if (Version < 20234107)
 			{
-				EjcutarMigracion(empresa_identificacion, string.Empty, "20234107", conexion_sql, Version);
+				EjcutarMigracion(empresa_identificacion, string.Empty, "20234107", conexion_sql, Version, false);
 			}
 
 			//Versión 2023.4 Rev8 (20234108)
@@ -313,7 +313,7 @@ namespace HGIDataMigraciones
 			//Versión 2023.4 Rev11 (20234111)
 			if (Version < 20234111)
 			{
-				EjcutarMigracion(empresa_identificacion, string.Empty, "20234111", conexion_sql, Version);
+				EjcutarMigracion(empresa_identificacion, string.Empty, "20234111", conexion_sql, Version, false);
 			}
 
 			//Version 2024.1 (20241100)
@@ -336,7 +336,7 @@ namespace HGIDataMigraciones
 			//Version 2024.1 Rev1 (20241101)
 			if (Version < 20241101)
 			{
-				EjcutarMigracion(empresa_identificacion, string.Empty, "20241101", conexion_sql, Version);
+				EjcutarMigracion(empresa_identificacion, string.Empty, "20241101", conexion_sql, Version, false);
 			}
 
 			//Version 2024.1 Rev2 (20241102)
@@ -371,13 +371,13 @@ namespace HGIDataMigraciones
 			//Version 2024.1 Rev6 (20241106)
 			if (Version < 20241106)
 			{
-				EjcutarMigracion(empresa_identificacion, string.Empty, "20241106", conexion_sql, Version);
+				EjcutarMigracion(empresa_identificacion, string.Empty, "20241106", conexion_sql, Version, false);
 			}
 
 			//Version 2024.1 Rev7 (20241107)
 			if (Version < 20241107)
 			{
-				EjcutarMigracion(empresa_identificacion, string.Empty, "20241107", conexion_sql, Version);
+				EjcutarMigracion(empresa_identificacion, string.Empty, "20241107", conexion_sql, Version, false);
 			}
 
 			//Version 2024.2 (20242100)
@@ -404,25 +404,25 @@ namespace HGIDataMigraciones
 			//Version 2024.2 Rev1 (20242101)
 			if (Version < 20242101)
 			{
-				EjcutarMigracion(empresa_identificacion, string.Empty, "20242101", conexion_sql, Version);
+				EjcutarMigracion(empresa_identificacion, string.Empty, "20242101", conexion_sql, Version, false);
 			}
 
 			//Version 2024.2 Rev2 (20242102)
 			if (Version < 20242102)
 			{
-				EjcutarMigracion(empresa_identificacion, string.Empty, "20242102", conexion_sql, Version);
+				EjcutarMigracion(empresa_identificacion, string.Empty, "20242102", conexion_sql, Version, false);
 			}
 
 			//Version 2024.2 Rev3 (20242103)
 			if (Version < 20242103)
 			{
-				EjcutarMigracion(empresa_identificacion, string.Empty, "20242103", conexion_sql, Version);
+				EjcutarMigracion(empresa_identificacion, string.Empty, "20242103", conexion_sql, Version, false);
 			}
 
 			//Version 2024.2 Rev4 (20242104)
 			if (Version < 20242104)
 			{
-				EjcutarMigracion(empresa_identificacion, string.Empty, "20242104", conexion_sql, Version);
+				EjcutarMigracion(empresa_identificacion, string.Empty, "20242104", conexion_sql, Version, false);
 			}
 
 			//Version 2024.2 Rev5(20242105)
@@ -449,13 +449,13 @@ namespace HGIDataMigraciones
 			//Version 2024.2 Rev6 (20242106)
 			if (Version < 20242106)
 			{
-				EjcutarMigracion(empresa_identificacion, string.Empty, "20242106", conexion_sql, Version);
+				EjcutarMigracion(empresa_identificacion, string.Empty, "20242106", conexion_sql, Version, false);
 			}
 
 			//Version 2024.2 Rev7 (20242107)
 			if (Version < 20242107)
 			{
-				EjcutarMigracion(empresa_identificacion, string.Empty, "20242107", conexion_sql, Version);
+				EjcutarMigracion(empresa_identificacion, string.Empty, "20242107", conexion_sql, Version, false);
 			}
 
 			//Version 2024.2 Rev8 (20242108)
@@ -468,7 +468,7 @@ namespace HGIDataMigraciones
 			//Version 2024.2 RTM (20242200)
 			if (Version < 20242200)
 			{
-				EjcutarMigracion(empresa_identificacion, string.Empty, "20242200", conexion_sql, Version);
+				EjcutarMigracion(empresa_identificacion, string.Empty, "20242200", conexion_sql, Version, false);
 			}
 
 			//Version 2024.3 (20243100)
@@ -499,7 +499,7 @@ namespace HGIDataMigraciones
 			//Version 2024.3 Rev2 (20243102)
 			if (Version < 20243102)
 			{
-				EjcutarMigracion(empresa_identificacion, string.Empty, "20243102", conexion_sql, Version);
+				EjcutarMigracion(empresa_identificacion, string.Empty, "20243102", conexion_sql, Version, false);
 			}
 
 			//Version 2024.3 Rev3 (20243103)
@@ -509,7 +509,7 @@ namespace HGIDataMigraciones
 				EjcutarMigracion(empresa_identificacion, sql, "20243103", conexion_sql, Version);
 
 				GestionProcedimientosA.Sp_Inventario(auth);
-				
+
 				//Insertar todas las opciones por perfil (activa las del perfil administrador)
 				ProcesosGenerales.PermisosXPerfilMasivo(auth);
 				//Insertar todas las opciones por usuario
@@ -519,7 +519,7 @@ namespace HGIDataMigraciones
 			//Version 2024.3 Rev4 (20243104) 
 			if (Version < 20243104)
 			{
-				EjcutarMigracion(empresa_identificacion, string.Empty, "20243104", conexion_sql, Version);
+				EjcutarMigracion(empresa_identificacion, string.Empty, "20243104", conexion_sql, Version, false);
 			}
 
 			//Version 2024.3 Rev5 (20243105)
@@ -589,7 +589,7 @@ namespace HGIDataMigraciones
 			//Version 2024.4 Rev4 (20244104)
 			if (Version < 20244104)
 			{
-				EjcutarMigracion(empresa_identificacion, string.Empty, "20244104", conexion_sql, Version);
+				EjcutarMigracion(empresa_identificacion, string.Empty, "20244104", conexion_sql, Version, false);
 			}
 
 
@@ -637,7 +637,7 @@ namespace HGIDataMigraciones
 				//Insertar todas las opciones por usuario
 				ProcesosGenerales.PermisosXUsuarioMasivo(auth);
 			}
-			
+
 			//Version 2025.1 Rev3 (20251103)
 			if (Version < 20251103)
 			{
@@ -695,9 +695,14 @@ namespace HGIDataMigraciones
 		/// <summary>
 		/// Ejecuta los script de migraciones segun la version
 		/// </summary>
-		/// <param name="sql">SQL</param>
-		/// <returns>true o false</returns>
-		public static bool EjcutarMigracion(string empresa_identificacion, string sql, string version, string conexion_sql, int version_actual)
+		/// <param name="empresa_identificacion">Identificación de la empresa a Actualizar</param>
+		/// <param name="sql">script de versión</param>
+		/// <param name="version">Versión a actualizar</param>
+		/// <param name="conexion_sql">Cadena de conexión para ejecución de script</param>
+		/// <param name="version_actual">Versión inicial de la base de datos (actual antes de ejecutar actualizaciones)</param>
+		/// <param name="resetea_accesos">Indica si se debe sacar a los usuarios del programa; False: Cambio de Modelo - True: Solo Cambio de versión</param>
+		/// <returns></returns>
+		public static bool EjcutarMigracion(string empresa_identificacion, string sql, string version, string conexion_sql, int version_actual, bool resetea_accesos = true)
 		{
 			try
 			{
@@ -722,7 +727,7 @@ namespace HGIDataMigraciones
 				int Version = Convert.ToInt32(version);
 
 				//Script para sacar a los usuarios del sistema luego de una actualización.
-				if (Version >= 20251105)
+				if (Version >= 20251105 && resetea_accesos)
 				{
 					string script_usuarios = @"
 					/*Se Inahiblitan todos los trigger de la tabla*/
