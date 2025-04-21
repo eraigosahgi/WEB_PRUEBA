@@ -214,12 +214,15 @@ namespace HGIWebApi.ApiControllers
                     _ctrl.CalcularDiferenciasExtracto(banco, origen);
                 }
 
+                var datos = _ctrl.SqlConciliacion(banco, orden, diferencias);
+
                 //Generamos respuesta de la petición
                 var resultado = new
                 {
                     auth.App_Opcion_Usuario.Ingresar,
                     auth.App_Opcion_Usuario.Editar,
                     auth.App_Opcion_Usuario.Eliminar,
+                    datos
                 };
                 //Respuesta correcta
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);

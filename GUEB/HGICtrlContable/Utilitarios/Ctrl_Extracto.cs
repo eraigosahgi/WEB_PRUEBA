@@ -8,6 +8,7 @@ using HGIData.ControllerSql;
 using HGIData.Modelo;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Data.SqlClient;
 using System.Globalization;
 using System.IO;
@@ -1029,6 +1030,7 @@ namespace HGICtrlAdministrativo
             decimal Valor;
             DateTime Fecha;
             string DocumentoExt;
+            string Descripcion;
             bool Encontro;
 
             Ctrl_TmpExtracto _ctrl_tmpextracto = new Ctrl_TmpExtracto(autenticacion);
@@ -1054,6 +1056,8 @@ namespace HGICtrlAdministrativo
                     Valor = tblExtracto.IntValor;
                     Fecha = tblExtracto.DatFecha.Value;
                     DocumentoExt = "";
+                    Descripcion = tblExtracto.StrDetalle;
+
                     Encontro = false;
 
                     if (Encontro == false)
@@ -1076,6 +1080,7 @@ namespace HGICtrlAdministrativo
                             objeto_tmpextracto.DatFecha = Fecha;
                             objeto_tmpextracto.IntRecibo = 0;
                             objeto_tmpextracto.IntTipoRecibo = "0";
+                            objeto_tmpextracto.StrDescripcion = Descripcion;
 
                             _ctrl_tmpextracto.Insertar(objeto_tmpextracto);
                         }
@@ -1101,6 +1106,7 @@ namespace HGICtrlAdministrativo
                             objeto_tmpextracto.DatFecha = Fecha;
                             objeto_tmpextracto.IntRecibo = 0;
                             objeto_tmpextracto.IntTipoRecibo = "0";
+                            objeto_tmpextracto.StrDescripcion = Descripcion;
 
                             _ctrl_tmpextracto.Insertar(objeto_tmpextracto);
                         }
@@ -1108,12 +1114,12 @@ namespace HGICtrlAdministrativo
 
                     if (Encontro == false)
                     {
-
                         objeto_tmpextracto.StrBanco = banco;
                         objeto_tmpextracto.StrDocumentoE = Documento;
                         objeto_tmpextracto.IntExtracto = Valor;
                         objeto_tmpextracto.DatFecha = Fecha;
                         objeto_tmpextracto.IntRecibo = 0;
+                        objeto_tmpextracto.StrDescripcion = Descripcion;
                         objeto_tmpextracto.IntTipoRecibo = "0";
 
                         _ctrl_tmpextracto.Insertar(objeto_tmpextracto);
@@ -1256,6 +1262,54 @@ namespace HGICtrlAdministrativo
             {
                 throw new ApplicationException(ex.Message);
             }
+        }
+
+        public object SqlConciliacion(string banco, string orden, bool diferencias)
+        {
+            string strSql = "";
+            short anyo = autenticacion.App_Parametros.UsuarioAnyo;
+            short periodo = autenticacion.App_Parametros.UsuarioPeriodo;
+            string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
+
+            strSql = "SELECT IntTipoRecibo" + Environment.NewLine;
+            strSql += ", IntRecibo" + Environment.NewLine;
+            strSql += ", StrBanco" + Environment.NewLine;
+            strSql += ", StrDocumentoM" + Environment.NewLine;
+            strSql += ", StrDocumentoE" + Environment.NewLine;
+            strSql += ", IntExtracto" + Environment.NewLine;
+            strSql += ", IntValor" + Environment.NewLine;
+            strSql += ", IntDiferencia" + Environment.NewLine;
+            strSql += ", StrDetalle" + Environment.NewLine;
+            strSql += ", DatFecha" + Environment.NewLine;
+            strSql += ", StrDescripcion" + Environment.NewLine;
+            strSql += "FROM TmpExtracto" + Environment.NewLine;
+            strSql += "WHERE StrBanco = '" + banco + "'" + Environment.NewLine;
+
+            if (diferencias)
+            {
+                strSql += "AND IntDiferencia <> 0" + Environment.NewLine;
+            }
+
+            switch (orden)
+            {
+                case "Vr Extracto":
+                    strSql += "ORDER BY IntExtracto";
+                    break;
+
+                case "Vr Mvto":
+                    strSql += "ORDER BY IntValor";
+                    break;
+
+                case "Fecha":
+                    strSql += "ORDER BY DatFecha";
+                    break;
+            }
+
+            DataTable dt = new DataTable();
+            var CMD = new Cl_EjecutarSQL(1, autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, autenticacion.App_Codigo, autenticacion.App_Usuario);
+            dt = CMD.SelectSqlDataSet(strSql, "TB1").Tables["TB1"];
+
+            return dt;
         }
         #endregion
 
