@@ -53,16 +53,36 @@ namespace HGIDataMigraciones
 				/*Se Inahiblitan todos los trigger de la tabla*/
 				ALTER TABLE TblMMConceptos DISABLE TRIGGER ALL;			
 				
-				UPDATE TblMMConceptos
-				SET StrDescripcion = StrIdConcepto + ' - ' + StrDescripcion
-				WHERE StrIdConcepto IN (
-				'1519', '1520', '1521', '1522', '1523', '1524', '1525', '1526',
-				'2216', '2217',
-				'4019', '4020', '4021',
-				'5089', '5090', '5091', '5092', '5093', '5094', '5095', '5096', '5097', '5098', '5099',
-				'8339', '8423', '8424', '8425',
-				'9070', '9072')
-				AND StrDescripcion NOT LIKE StrIdConcepto + '-%';
+				UPDATE TblMMConceptos SET StrDescripcion = '1519 - Valor patrimonial a 31 de diciembre de Activos Biológicos Plantas.' WHERE StrIdConcepto = '1519';
+				UPDATE TblMMConceptos SET StrDescripcion = '1520 - Valor patrimonial a 31 de diciembre de Activos Biológicos Animales' WHERE StrIdConcepto = '1520';
+				UPDATE TblMMConceptos SET StrDescripcion = '1521 - Valor patrimonial de la casa o apartamento de habitación (Inciso 2 Art. 295-3 ET)' WHERE StrIdConcepto = '1521';
+				UPDATE TblMMConceptos SET StrDescripcion = '1522 - Valor patrimonial de lotes rurales y fincas' WHERE StrIdConcepto = '1522';
+				UPDATE TblMMConceptos SET StrDescripcion = '1523 - Valor patrimonial de lotes urbanos.' WHERE StrIdConcepto = '1523';
+				UPDATE TblMMConceptos SET StrDescripcion = '1524 - Valor patrimonial de otros bienes inmuebles. (No relacionados en los conceptos 1512, 1513 y 1519.' WHERE StrIdConcepto = '1524';
+				UPDATE TblMMConceptos SET StrDescripcion = '1525 - Valor patrimonial de otros bienes muebles' WHERE StrIdConcepto = '1525';
+				UPDATE TblMMConceptos SET StrDescripcion = '1526 - Valor patrimonial de otros activos. (No relacionados en los artículos 29 y 30 de la presente resolución y en los conceptos de este artículo)' WHERE StrIdConcepto = '1526';
+				UPDATE TblMMConceptos SET StrDescripcion = '2216 - El valor de saldo de los pasivos de entidades financieras donde no sea posible identificar al acreedor nacional. Se debe reportar con el NIT de la entidad informante' WHERE StrIdConcepto = '2216';
+				UPDATE TblMMConceptos SET StrDescripcion = '2217 - El valor de saldo de los pasivos de entidades financieras donde no sea posible identificar al acreedor del exterior. Se debe reportar con el NIT de la entidad informante.' WHERE StrIdConcepto = '2217';
+				UPDATE TblMMConceptos SET StrDescripcion = '4019 - Ingresos brutos constitutivos de ganancia ocasional' WHERE StrIdConcepto = '4019';
+				UPDATE TblMMConceptos SET StrDescripcion = '4020 - Ingresos brutos por venta de acciones de sociedades o compañías que no cotizan en bolsa que constituyan renta. (Incluye las acciones recibidas por cesión y donación).' WHERE StrIdConcepto = '4020';
+				UPDATE TblMMConceptos SET StrDescripcion = '4021 - Ingresos brutos por venta de acciones de sociedades o compañías que no cotizan en bolsa que se constituyan ganancia ocasional. (Incluye las acciones recibidas por cesión y donación).' WHERE StrIdConcepto = '4021';
+				UPDATE TblMMConceptos SET StrDescripcion = '5089 - Valor compra de acciones de sociedades que no cotizan en bolsa.' WHERE StrIdConcepto = '5089';
+				UPDATE TblMMConceptos SET StrDescripcion = '5090 - Valor donación de acciones de sociedades que no cotizan en bolsa.' WHERE StrIdConcepto = '5090';
+				UPDATE TblMMConceptos SET StrDescripcion = '5091 - Valor cesión de acciones de sociedades que no cotizan en bolsa.' WHERE StrIdConcepto = '5091';
+				UPDATE TblMMConceptos SET StrDescripcion = '5092 - Valor del pago que constituye ingreso en especie para el beneficiario (Art. 29-1 E.T.)' WHERE StrIdConcepto = '5092';
+				UPDATE TblMMConceptos SET StrDescripcion = '5093 - Donaciones de bebidas ultraprocesadas y azucaradas a los bancos de alimentos por los responsables del impuesto a estos bienes. E.T. art. 513-1, par 5, adicionado por el art. 54 L. 2277/2022.' WHERE StrIdConcepto = '5093';
+				UPDATE TblMMConceptos SET StrDescripcion = '5094 - Donaciones de productos comestibles ultraprocesados industrialmente y/o con alto contenido de azúcares añadidos, sodio o grasas saturadas a los bancos de alimentos por los responsables del impuesto a estos bienes. E.T. art. 513-6, par. 4, adicionado por el art. 54 L. 2277/2022.' WHERE StrIdConcepto = '5094';
+				UPDATE TblMMConceptos SET StrDescripcion = '5095 - Pago por concepto de regalías pagadas a la Nación u otros entes territoriales por la explotación de hidrocarburos por entes diferentes a los organismos descentralizados. E.T., art. 115, par. 1' WHERE StrIdConcepto = '5095';
+				UPDATE TblMMConceptos SET StrDescripcion = '5096 - Pago por concepto de regalías pagadas a la Nación u otros entes territoriales por la explotación de gas por entes diferentes a los organismos descentralizados. E.T., art. 115, par. 1' WHERE StrIdConcepto = '5096';
+				UPDATE TblMMConceptos SET StrDescripcion = '5097 - Pago por concepto de regalías pagadas a la Nación u otros entes territoriales por la explotación de carbón por entes diferentes a los organismos descentralizados. E.T., art. 115, par. 1' WHERE StrIdConcepto = '5097';
+				UPDATE TblMMConceptos SET StrDescripcion = '5098 - Pago por concepto de regalías pagadas a la Nación u otros entes territoriales por la explotación de otros minerales y piedras preciosas por entes diferentes a los organismos descentralizados. E.T., art. 115, par. 1' WHERE StrIdConcepto = '5098';
+				UPDATE TblMMConceptos SET StrDescripcion = '5099 - Pago por concepto de regalías pagadas a la Nación u otros entes territoriales por la explotación de sal y materiales de construcción por entes diferentes a los organismos descentralizados. E.T., art. 115, par. 1' WHERE StrIdConcepto = '5099';
+				UPDATE TblMMConceptos SET StrDescripcion = '8339 - Descuento por el gravamen a los movimientos financieros. Artículo 912 del ET' WHERE StrIdConcepto = '8339';
+				UPDATE TblMMConceptos SET StrDescripcion = '8423 - Deducción por pérdida en la enajenación de bonos para la seguridad, art. 4.1 345/1996 derogado por art. 96 L. 2277/2022.' WHERE StrIdConcepto = '8423';
+				UPDATE TblMMConceptos SET StrDescripcion = '8424 - Deducción por pérdida en la enajenación de bonos de solidaridad para la paz. art. 5. L. 487/1998 derogado por art. 96. L. 2277/2022,' WHERE StrIdConcepto = '8424';
+				UPDATE TblMMConceptos SET StrDescripcion = '8425 - Deducción del 120% de salarios y prestaciones sociales por contratación de adulto mayor sin pensión. L. 2040/2020, art. 2.' WHERE StrIdConcepto = '8425';
+				UPDATE TblMMConceptos SET StrDescripcion = '9070 - Exclusión de IVA en comercialización de animales vivos, excepto los animales domésticos de compañía. E.T., art. 476, num. 25., modificado Ley 2277/2022, art. 76' WHERE StrIdConcepto = '9070';
+				UPDATE TblMMConceptos SET StrDescripcion = '9072 - Exclusión de IVA en el servicio de faenamiento. E.T. art. 476, num. 25 A' WHERE StrIdConcepto = '9072';
 
 				/*Se Deshabilitan todos los trigger de la tabla*/
 				ALTER TABLE TblMMConceptos ENABLE TRIGGER ALL;
