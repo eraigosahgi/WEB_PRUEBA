@@ -17,7 +17,7 @@ window.addEventListener('message', function (event) {
 
 	SessionStorageToken(receivedData);
 	window.location.assign("../../Views/Masters/Master.html");
-}, false);newWindow
+}, false);
 
 
 DevExpress.config({ decimalSeparator: '.' });
