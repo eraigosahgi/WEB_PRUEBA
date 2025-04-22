@@ -110,7 +110,8 @@ var configuracion_transaccion_documento = {
     defecto_transaccion: "",
     defecto_forma_de_pago: "",
     defecto_concepto_doc_adicional: "",
-    mensaje_control_rangos: ""
+    mensaje_control_rangos: "",
+    ObservacionTercero: ""
 };
 var documento_maneja_consecutivo = false;
 var txt_hgi_Documento_Referencia1 = "";
@@ -1556,8 +1557,17 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                     if (obs_tercero != null && obs_tercero != "") {
                         $('#Documento_Tercero').dxLookup({ hint: obs_tercero });
                         $("#Documento_Tercero").css("color", "red");
+
+                        if (configuracion_transaccion_documento.ObservacionTercero == 1) {
+                            $("#txtDocumento_Observaciones").dxTextArea({ value: obs_tercero });
+                        }
+
                     } else {
                         $("#Documento_Tercero").css("color", "black");
+
+                        if (configuracion_transaccion_documento.ObservacionTercero == 1) {
+                            $("#txtDocumento_Observaciones").dxTextArea({ value: "" });
+                        }
                     }
                 });
 
@@ -8936,7 +8946,6 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                 $('#txtDocumento').val("");
                 txt_hgi_Documento = "";
                 SrvTransacciones.ConsultarConfiguracion(codigo_transaccion).then(function (datos) {
-
                     if (datos.mensaje_control_rangos != "" && datos.mensaje_control_rangos != undefined) {
                         LoadSwalBasic('error', 'Notificación', datos.mensaje_control_rangos, 'btn btn-danger', 'Aceptar');
                     }
