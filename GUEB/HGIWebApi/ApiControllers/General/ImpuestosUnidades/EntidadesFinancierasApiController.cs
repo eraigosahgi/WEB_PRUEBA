@@ -103,7 +103,7 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
         /// <returns></returns>
         [JwtAuthentication]
         [HttpGet]
-        [Route("api/EntidadesFinancieras/ConsultarNew")]
+        [Route("api/EntidadesFinancieras/ObtenerLista")]
         public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false)
         {
             try

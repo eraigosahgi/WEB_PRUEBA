@@ -65,7 +65,7 @@ app.controller('DispersionFondosAdController', function DispersionFondosAdContro
 	});
 
 	//Entidad Financiera
-	CargarListaLookupGen("/api/EntidadesFinancieras/ConsultarNew/?valida_permiso=false", "DispersionFondoAd_Entidad", "Entidades Financieras", "StrIdEntidad", "StrDescripcion", 2, "", "", "Todos");
+	CargarListaLookupGen("/api/EntidadesFinancieras/ConsultarNew?valida_permiso=false", "DispersionFondoAd_Entidad", "Entidades Financieras", "StrIdEntidad", "StrDescripcion", 2, "", "", "Todos");
 	$("#txt_lista_DispersionFondoAd_Entidad").dxLookup({
 	    label: "Entidad",
 		showClearButton: true,
@@ -81,7 +81,7 @@ app.controller('DispersionFondosAdController', function DispersionFondosAdContro
 	});
 
 	//Sucursal
-	CargarListaLookupGen("/api/Sucursales/ObtenerLista/?valida_permiso=false", "DispersionFondoAd_Sucursal", "Sucursales", "StrIdSucursal", "StrDescripcion", 4, "", "", "Todos");
+	CargarListaLookupGen("/api/Sucursales/ObtenerLista?valida_permiso=false", "DispersionFondoAd_Sucursal", "Sucursales", "StrIdSucursal", "StrDescripcion", 4, "", "", "Todos");
 	$("#txt_lista_DispersionFondoAd_Sucursal").dxLookup({
 	    label: "Sucursal",
 		showClearButton: true,
@@ -89,7 +89,7 @@ app.controller('DispersionFondosAdController', function DispersionFondosAdContro
 	});
 
 	//Centro de costo
-	CargarListaLookupGen("/api/CentrosCostos/ObtenerLista/?valida_permiso=false", "DispersionFondoAd_cCosto", "Centros de costo", "StrIdCCosto", "StrDescripcion", 5, "", "", "Todos");
+	CargarListaLookupGen("/api/CentrosCostos/ObtenerLista?valida_permiso=false", "DispersionFondoAd_cCosto", "Centros de costo", "StrIdCCosto", "StrDescripcion", 5, "", "", "Todos");
 	$("#txt_lista_DispersionFondoAd_cCosto").dxLookup({
 	    label: "Centro de costo",
 		showClearButton: true,
@@ -97,7 +97,7 @@ app.controller('DispersionFondosAdController', function DispersionFondosAdContro
 	});
 
 	//Subcentro de costo
-	CargarListaLookupGen("/api/SubCentrosCostos/ObtenerLista/?valida_permiso=false", "DispersionFondoAd_subcCosto", "Subcentros de costo", "StrIdSubCCosto", "StrDescripcion", 6, "", "", "Todos");
+	CargarListaLookupGen("/api/SubCentrosCostos/ObtenerLista?valida_permiso=false", "DispersionFondoAd_subcCosto", "Subcentros de costo", "StrIdSubCCosto", "StrDescripcion", 6, "", "", "Todos");
 	$("#txt_lista_DispersionFondoAd_subcCosto").dxLookup({
 	    label: "Subcentro de costo",
 		showClearButton: true,

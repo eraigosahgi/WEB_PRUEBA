@@ -53,11 +53,11 @@ app.controller('DispersionFondosController', function DispersionFondosController
 	});
 
 	// Entidad Financiera
-	CargarListaLookupGen("/api/EntidadesFinancieras/ConsultarNew/?valida_permiso=false", "DispersionFondo_Entidad", "Entidades Financieras", "StrIdEntidad", "StrDescripcion", 2, "", "", "TODOS");
+	CargarListaLookupGen("/api/EntidadesFinancieras/ConsultarNew?valida_permiso=false", "DispersionFondo_Entidad", "Entidades Financieras", "StrIdEntidad", "StrDescripcion", 2, "", "", "Todos");
 	$("#txt_lista_DispersionFondo_Entidad").dxLookup({
         label: "Entidad",
 		showClearButton: true,
-		clearButtonText: 'Limpiar',
+		clearButtonText: 'Todos',
 		//onValueChanged: function (e) {
 		//    // A function that is executed after slecct is changed.
 		//    //txt_hgi_DispersionFondo_Banco = e.value;
@@ -65,15 +65,11 @@ app.controller('DispersionFondosController', function DispersionFondosController
 	});
 
 	// Empleado
-	CargarListaLookupGen("/api/Empleados/ConsultarNew/?valida_permiso=false", "DispersionFondo_Empleado", "Empleados", "StrIdEmpleado", "StrNombre", 3, "", "", "TODOS");
+	CargarListaLookupGen("/api/Empleados/ConsultarNew?valida_permiso=false", "DispersionFondo_Empleado", "Empleados", "StrIdEmpleado", "StrNombre", 3, "", "", "Todos");
 	$("#txt_lista_DispersionFondo_Empleado").dxLookup({
 	    label: "Empleado",
 		showClearButton: true,
-		clearButtonText: 'Limpiar',
-		//onValueChanged: function (e) {
-		//    // A function that is executed after slecct is changed.
-		//    //txt_hgi_DispersionFondo_Banco = e.value;
-		//},
+		clearButtonText: 'Todos',
 	});
 
 	//$('#txt_file_archivo_general').dxFileUploader({
@@ -95,39 +91,27 @@ app.controller('DispersionFondosController', function DispersionFondosController
 	//});
 
 	// Sucursal
-	CargarListaLookupGen("/api/Sucursales/ObtenerLista/?valida_permiso=false", "DispersionFondo_Sucursal", "Sucursales", "StrIdSucursal", "StrDescripcion", 4, "", "", "TODOS");
+	CargarListaLookupGen("/api/Sucursales/ObtenerLista?valida_permiso=false", "DispersionFondo_Sucursal", "Sucursales", "StrIdSucursal", "StrDescripcion", 4, "", "", "Todos");
 	$("#txt_lista_DispersionFondo_Sucursal").dxLookup({
 	    label: "Sucursal",
 		showClearButton: true,
-		clearButtonText: 'Limpiar',
-		//onValueChanged: function (e) {
-		//    // A function that is executed after slecct is changed.
-		//    //txt_hgi_DispersionFondo_Banco = e.value;
-		//},
+		clearButtonText: 'Todos',
 	});
 
 	// Centro de costo
-	CargarListaLookupGen("/api/CentrosCostos/ObtenerLista/?valida_permiso=false", "DispersionFondo_cCosto", "Centros de costo", "StrIdCCosto", "StrDescripcion", 5, "", "", "TODOS");
+	CargarListaLookupGen("/api/CentrosCostos/ObtenerLista?valida_permiso=false", "DispersionFondo_cCosto", "Centros de costo", "StrIdCCosto", "StrDescripcion", 5, "", "", "Todos");
 	$("#txt_lista_DispersionFondo_cCosto").dxLookup({
 	    label: "Centro de costo",
 		showClearButton: true,
-		clearButtonText: 'Limpiar',
-		//onValueChanged: function (e) {
-		//    // A function that is executed after slecct is changed.
-		//    //txt_hgi_DispersionFondo_Banco = e.value;
-		//},
+		clearButtonText: 'Todos',
 	});
 
 	// Subcentro de costo
-	CargarListaLookupGen("/api/SubCentrosCostos/ObtenerLista/?valida_permiso=false", "DispersionFondo_subcCosto", "Subcentros de costo", "StrIdSubCCosto", "StrDescripcion", 6, "", "", "TODOS");
+	CargarListaLookupGen("/api/SubCentrosCostos/ObtenerLista?valida_permiso=false", "DispersionFondo_subcCosto", "Subcentros de costo", "StrIdSubCCosto", "StrDescripcion", 6, "", "", "Todos");
 	$("#txt_lista_DispersionFondo_subcCosto").dxLookup({
 	    label: "Subcentro de costo",
 		showClearButton: true,
-		clearButtonText: 'Limpiar',
-		//onValueChanged: function (e) {
-		//    // A function that is executed after slecct is changed.
-		//    //txt_hgi_DispersionFondo_Banco = e.value;
-		//},
+		clearButtonText: 'Todos',
 	});
 
 	// General
