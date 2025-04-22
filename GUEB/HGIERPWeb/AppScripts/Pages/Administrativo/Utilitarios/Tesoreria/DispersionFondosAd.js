@@ -1,18 +1,19 @@
-﻿// Inicializar variables globables
-let txt_hgi_DispersionFondoAd_Banco,
-	txt_hgi_DispersionFondoAd_Transaccion,
-    Datos_DispersionFondoAd_MatricularCuentas = false,
-	Datos_DispersionFondoAd_EditarArchivo = false,
-	Datos_DispersionFondoAd_FechaAplica = new Date(),
-    Datos_DispersionFondoAd_FechaElaboracion = new Date(),
-	Datos_DispersionFondoAd_FechaInicial = new Date().toISOString(),
-    Datos_DispersionFondoAd_FechaFinal = new Date().toISOString(),
-	Datos_DispersionFondoAd_DocInicial = 0,
-    Datos_DispersionFondoAd_DocFinal = 0,
-    lista_registros_dispersionAd = [];
-
+﻿
 //Controlador Dispersión de Fondos
 app.controller('DispersionFondosAdController', function DispersionFondosAdController($scope, $rootScope, $location, SrvDispersionFondos, SrvComboTabla, SrvListaGenerica) {
+
+	// Inicializar variables globables
+	let txt_hgi_DispersionFondoAd_Banco,
+		txt_hgi_DispersionFondoAd_Transaccion,
+		Datos_DispersionFondoAd_MatricularCuentas = 0,
+		Datos_DispersionFondoAd_EditarArchivo = 0,
+		Datos_DispersionFondoAd_FechaAplica = new Date(),
+		Datos_DispersionFondoAd_FechaElaboracion = new Date(),
+		Datos_DispersionFondoAd_FechaInicial = new Date().toISOString(),
+		Datos_DispersionFondoAd_FechaFinal = new Date().toISOString(),
+		Datos_DispersionFondoAd_DocInicial = 0,
+		Datos_DispersionFondoAd_DocFinal = 0,
+		lista_registros_dispersionAd = [];
 
 	var ValidarDispersionFondosAd = "ValidarDispersionFondosAd";
 	$("#summary_DispersionFondosAd").dxValidationSummary({
@@ -27,8 +28,8 @@ app.controller('DispersionFondosAdController', function DispersionFondosAdContro
 
 	//Banco
 	CargarListaLookupGen("/api/Bancos/ConsultarNew/?valida_permiso=false", "DispersionFondoAd_Banco", "Bancos", "StrIdBanco", "StrDescripcion", 1, "", "DispersionFondoAd_Banco", "");
-    $("#txt_lista_DispersionFondoAd_Banco").dxLookup({
-        label: "Banco",
+	$("#txt_lista_DispersionFondoAd_Banco").dxLookup({
+		label: "Banco",
 		tabIndex: 1,
 		showClearButton: true,
 		clearButtonText: 'Limpiar',
@@ -48,13 +49,13 @@ app.controller('DispersionFondosAdController', function DispersionFondosAdContro
 				$rootScope.consultarDispersionFondosAd(response);
 			});
 
-		    $("#txt_lista_DispersionFondoAd_Banco").dxLookup({}).dxValidator({
-		        validationGroup: ValidarDispersionFondosAd,
-		        validationRules: [{
-			        type: "required",
-			        message: "El banco es requerido."
-		        }]
-	        });
+			$("#txt_lista_DispersionFondoAd_Banco").dxLookup({}).dxValidator({
+				validationGroup: ValidarDispersionFondosAd,
+				validationRules: [{
+					type: "required",
+					message: "El banco es requerido."
+				}]
+			});
 		},
 	}).dxValidator({
 		validationGroup: ValidarDispersionFondosAd,
@@ -67,7 +68,7 @@ app.controller('DispersionFondosAdController', function DispersionFondosAdContro
 	//Entidad Financiera
 	CargarListaLookupGen("/api/EntidadesFinancieras/ConsultarNew?valida_permiso=false", "DispersionFondoAd_Entidad", "Entidades Financieras", "StrIdEntidad", "StrDescripcion", 2, "", "", "Todos");
 	$("#txt_lista_DispersionFondoAd_Entidad").dxLookup({
-	    label: "Entidad",
+		label: "Entidad",
 		showClearButton: true,
 		clearButtonText: 'Todos',
 	});
@@ -75,7 +76,7 @@ app.controller('DispersionFondosAdController', function DispersionFondosAdContro
 	//Tercero
 	CargarListaLookupGen("/api/Terceros/Obtener?valida_permiso=false", "DispersionFondoAd_Tercero", "Terceros", "StrIdTercero", "StrNombre", 3, "", "", "Todos");
 	$("#txt_lista_DispersionFondoAd_Tercero").dxLookup({
-	    label: "Tercero",
+		label: "Tercero",
 		showClearButton: true,
 		clearButtonText: 'Todos',
 	});
@@ -83,7 +84,7 @@ app.controller('DispersionFondosAdController', function DispersionFondosAdContro
 	//Sucursal
 	CargarListaLookupGen("/api/Sucursales/ObtenerLista?valida_permiso=false", "DispersionFondoAd_Sucursal", "Sucursales", "StrIdSucursal", "StrDescripcion", 4, "", "", "Todos");
 	$("#txt_lista_DispersionFondoAd_Sucursal").dxLookup({
-	    label: "Sucursal",
+		label: "Sucursal",
 		showClearButton: true,
 		clearButtonText: 'Todos',
 	});
@@ -91,7 +92,7 @@ app.controller('DispersionFondosAdController', function DispersionFondosAdContro
 	//Centro de costo
 	CargarListaLookupGen("/api/CentrosCostos/ObtenerLista?valida_permiso=false", "DispersionFondoAd_cCosto", "Centros de costo", "StrIdCCosto", "StrDescripcion", 5, "", "", "Todos");
 	$("#txt_lista_DispersionFondoAd_cCosto").dxLookup({
-	    label: "Centro de costo",
+		label: "Centro de costo",
 		showClearButton: true,
 		clearButtonText: 'Todos',
 	});
@@ -99,15 +100,15 @@ app.controller('DispersionFondosAdController', function DispersionFondosAdContro
 	//Subcentro de costo
 	CargarListaLookupGen("/api/SubCentrosCostos/ObtenerLista?valida_permiso=false", "DispersionFondoAd_subcCosto", "Subcentros de costo", "StrIdSubCCosto", "StrDescripcion", 6, "", "", "Todos");
 	$("#txt_lista_DispersionFondoAd_subcCosto").dxLookup({
-	    label: "Subcentro de costo",
+		label: "Subcentro de costo",
 		showClearButton: true,
 		clearButtonText: 'Todos',
 	});
 
 	//Transacción
 	CargarListaLookupGen("/api/Transacciones/ObtenerLista", "DispersionFondoAd_Transaccion", "Transacciones", "IntIdTransaccion", "StrDescripcion", 7, "", "DispersionFondoAd_Transaccion");
-    $("#txt_lista_DispersionFondoAd_Transaccion").dxLookup({
-        label: "Transacción",
+	$("#txt_lista_DispersionFondoAd_Transaccion").dxLookup({
+		label: "Transacción",
 		tabIndex: 7,
 		showClearButton: true,
 		clearButtonText: 'Limpiar',
@@ -141,14 +142,14 @@ app.controller('DispersionFondosAdController', function DispersionFondosAdContro
 	//Parámetro 1
 	CargarListaLookupGen("api/DocParametro1/ConsultarNew?valida_permiso=false", "DispersionFondoAd_Parametro1", "Doc Parámetro 1", "StrIdCodigo", "StrDescripcion", 8, "", "", "Todos");
 	$("#txt_lista_DispersionFondoAd_Parametro1").dxLookup({
-	    label: "Parámetro 1",
+		label: "Parámetro 1",
 		showClearButton: true,
 		clearButtonText: 'Todos',		
 	});
 
 	//Fecha Inicial
 	$("#txt_lista_DispersionFondoAd_FechaInicial").dxDateBox({
-	    label: "Fecha Inicial",
+		label: "Fecha Inicial",
 		tabIndex: 9,
 		type: "date",
 		displayFormat: "yyyy-MM-dd",
@@ -176,7 +177,7 @@ app.controller('DispersionFondosAdController', function DispersionFondosAdContro
 
 	//Fecha Final
 	$("#txt_lista_DispersionFondoAd_FechaFinal").dxDateBox({
-	    label: "Fecha Final",
+		label: "Fecha Final",
 		tabIndex: 10,
 		type: "date",
 		displayFormat: "yyyy-MM-dd",
@@ -204,8 +205,8 @@ app.controller('DispersionFondosAdController', function DispersionFondosAdContro
 
 	//Doc Inicial
 	$("#txt_lista_DispersionFondoAd_DocInicial").dxNumberBox({
-	    label: "Doc Inicial",
-        min: 0,
+		label: "Doc Inicial",
+		min: 0,
 		onValueChanged: function (data) {
 			Datos_DispersionFondoAd_DocInicial = data.value;
 		}
@@ -213,15 +214,15 @@ app.controller('DispersionFondosAdController', function DispersionFondosAdContro
 
 	//Doc Final
 	$("#txt_lista_DispersionFondoAd_DocFinal").dxNumberBox({
-	    label: "Doc Final",
-        mi: 0,
+		label: "Doc Final",
+		mi: 0,
 		onValueChanged: function (data) {
 			Datos_DispersionFondoAd_DocFinal = data.value;
 		}
 	});
 
 	$('#txt_file_DispersionFondoAd_ArchivoGeneral').dxFileUploader({
-        label: "Archivo",
+		label: "Archivo",
 		multiple: false,
 		selectButtonText: 'Seleccionar archivo',
 		labelText: 'o arrástrelo aquí',
@@ -281,7 +282,7 @@ app.controller('DispersionFondosAdController', function DispersionFondosAdContro
 
 	//Elaboración
 	$("#dispersionFondoAd_FechaElaboracion").dxDateBox({
-        label: "Elaboración",
+		label: "Elaboración",
 		tabIndex: 12,
 		type: "date",
 		displayFormat: "yyyy-MM-dd",
@@ -293,7 +294,7 @@ app.controller('DispersionFondosAdController', function DispersionFondosAdContro
 
 	//Aplica
 	$("#dispersionFondoAd_FechaAplica").dxDateBox({
-        label: "Aplica",
+		label: "Aplica",
 		tabIndex: 13,
 		type: "date",
 		displayFormat: "yyyy-MM-dd",
@@ -329,16 +330,15 @@ app.controller('DispersionFondosAdController', function DispersionFondosAdContro
 		icon: 'save',
 		text: "Generar plano",
 		type: "default",
-		validationGroup: ValidarDispersionFondosAd,
 		onClick: function (e) {
-		    var result = e.validationGroup.validate();
-		    if (result.isValid) {
-		        // Ejecutar función para generar el archivo plano
-		        generarArchivoPlanoDispersionFondoAd();
-		    } else {
-		        //Mostrar mensaje requerido
-		        DevExpress.ui.notify("Los campos resaltados son obligatorios.", 'error', 3000);
-		    }
+
+			AlmacenDispersionFondoAd.load().done(function(data) {
+				if (data && data.length > 0) {
+					generarArchivoPlanoDispersionFondoAd();
+				} else {
+					DevExpress.ui.notify("No se encontró información para generar el Archivo Plano.", 'error', 3000);
+				}
+			});
 		}
 	});
 
@@ -476,7 +476,6 @@ app.controller('DispersionFondosAdController', function DispersionFondosAdContro
 				mode: "multiple" },
 			onSelectionChanged: function (selectedItems) {
 				lista_registros_dispersionAd = selectedItems.selectedRowKeys;
-				console.log(lista_registros_dispersionAd);
 
 				if(lista_registros_dispersionAd.length > 0){
 					$("#BtnEliminarDispersionFondosAd").dxButton({
@@ -682,7 +681,6 @@ app.controller('DispersionFondosAdController', function DispersionFondosAdContro
 					'IntOrigen': 1,
 					"StrArchivo": e.data.StrArchivo,
 				}
-				console.log('objDatosPagoInsertar: ', objPagoNuevo);
 
 				// Invocar servicio para agregar pago Dispersión de Fondos
 				SrvDispersionFondos.Insertar(objPagoNuevo).then(function (respuesta) {
@@ -726,14 +724,12 @@ app.controller('DispersionFondosAdController', function DispersionFondosAdContro
 					"StrTransaccion": (e.newData.StrTransaccion == undefined) ? e.oldData.StrTransaccion : e.newData.StrTransaccion,
 					"StrArchivo": (e.newData.StrArchivo == undefined) ? e.oldData.StrArchivo : e.newData.StrArchivo,
 				}
-				console.log('objDatosPagoActualizar: ', objDatosPago);
 
 				// Obtener ID pago
 				let intIdPago = e.key;
 
 				// Invocar servicio para actualizar pago Dispersión de Fondos
 				SrvDispersionFondos.Actualizar(intIdPago, objDatosPago).then(function (respuesta) {
-					console.log('respuesta: ', respuesta);
 
 					var pagoDispersionFondoActualizado = {
 						IntId: respuesta.IntId,
@@ -750,8 +746,6 @@ app.controller('DispersionFondosAdController', function DispersionFondosAdContro
 						StrTransaccion: respuesta.StrTransaccion,
 						StrUsuario: respuesta.StrUsuario,
 					}
-
-					console.log('pagoDispersionFondoActualizado: ', pagoDispersionFondoActualizado);
 				});
 			},
 			// Eliminar registro
@@ -886,7 +880,6 @@ app.controller('DispersionFondosAdController', function DispersionFondosAdContro
 	function eliminarItemsAd(){
 
 		SrvDispersionFondos.EliminarCodigos(lista_registros_dispersionAd).then(function (response) {
-			
 			for (var i = 0; i < response.length; i++) {
 				AlmacenDispersionFondoAd.push([{
 					type: "remove",
@@ -894,8 +887,9 @@ app.controller('DispersionFondosAdController', function DispersionFondosAdContro
 				}]);
 			}
 
-			$("#dispersionFondoAd_GridConsignacionElectronica").dxDataGrid("instance").refresh();
-
+			setTimeout(function () {
+				$("#dispersionFondoAd_GridConsignacionElectronica").dxDataGrid("instance").refresh();
+			}, 100);
 		});
 
 	}

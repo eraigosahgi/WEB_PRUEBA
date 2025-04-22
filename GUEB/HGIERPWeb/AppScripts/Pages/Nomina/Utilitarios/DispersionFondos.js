@@ -1,12 +1,13 @@
-﻿// Inicializar variables globables
-let Datos_DispersionFondo_IntGeneral = 1, Datos_DispersionFondo_IntVacaciones = 0, Datos_DispersionFondo_IntRetirados = 0, txt_hgi_DispersionFondo_Banco,
-    Datos_DispersionFondo_MatricularCuentas = false, Datos_DispersionFondo_EditarArchivo = false, Datos_DispersionFondo_FechaAplica = new Date(),
-    Datos_DispersionFondo_FechaElaboracion = new Date();
-	dispersionFondo_lista_Entidades = [],
-	lista_registros_dispersion = [];
-
+﻿
 // Controlador Dispersión de Fondos
 app.controller('DispersionFondosController', function DispersionFondosController($scope, $rootScope, $location, SrvDispersionFondos, SrvComboTabla, SrvListaGenerica) {
+
+	// Inicializar variables globables
+	let Datos_DispersionFondo_IntGeneral = 1, Datos_DispersionFondo_IntVacaciones = 0, Datos_DispersionFondo_IntRetirados = 0, txt_hgi_DispersionFondo_Banco,
+		Datos_DispersionFondo_MatricularCuentas = 0, Datos_DispersionFondo_EditarArchivo = 0, Datos_DispersionFondo_FechaAplica = new Date(),
+		Datos_DispersionFondo_FechaElaboracion = new Date();
+	dispersionFondo_lista_Entidades = [],
+	lista_registros_dispersion = [];
 
 	var ValidarDispersionFondos = "ValidarDispersionFondos";
 	$("#summary_DispersionFondos").dxValidationSummary({
@@ -21,8 +22,8 @@ app.controller('DispersionFondosController', function DispersionFondosController
 
 	// Banco
 	CargarListaLookupGen("/api/Bancos/ConsultarNew/?valida_permiso=false", "DispersionFondo_Banco", "Bancos", "StrIdBanco", "StrDescripcion", 1, "", "DispersionFondo_Banco", "");
-    $("#txt_lista_DispersionFondo_Banco").dxLookup({
-        label: "Banco",
+	$("#txt_lista_DispersionFondo_Banco").dxLookup({
+		label: "Banco",
 		tabIndex: 1,
 		showClearButton: true,
 		clearButtonText: 'Limpiar',
@@ -55,7 +56,7 @@ app.controller('DispersionFondosController', function DispersionFondosController
 	// Entidad Financiera
 	CargarListaLookupGen("/api/EntidadesFinancieras/ConsultarNew?valida_permiso=false", "DispersionFondo_Entidad", "Entidades Financieras", "StrIdEntidad", "StrDescripcion", 2, "", "", "Todos");
 	$("#txt_lista_DispersionFondo_Entidad").dxLookup({
-        label: "Entidad",
+		label: "Entidad",
 		showClearButton: true,
 		clearButtonText: 'Todos',
 		//onValueChanged: function (e) {
@@ -67,7 +68,7 @@ app.controller('DispersionFondosController', function DispersionFondosController
 	// Empleado
 	CargarListaLookupGen("/api/Empleados/ConsultarNew?valida_permiso=false", "DispersionFondo_Empleado", "Empleados", "StrIdEmpleado", "StrNombre", 3, "", "", "Todos");
 	$("#txt_lista_DispersionFondo_Empleado").dxLookup({
-	    label: "Empleado",
+		label: "Empleado",
 		showClearButton: true,
 		clearButtonText: 'Todos',
 	});
@@ -93,7 +94,7 @@ app.controller('DispersionFondosController', function DispersionFondosController
 	// Sucursal
 	CargarListaLookupGen("/api/Sucursales/ObtenerLista?valida_permiso=false", "DispersionFondo_Sucursal", "Sucursales", "StrIdSucursal", "StrDescripcion", 4, "", "", "Todos");
 	$("#txt_lista_DispersionFondo_Sucursal").dxLookup({
-	    label: "Sucursal",
+		label: "Sucursal",
 		showClearButton: true,
 		clearButtonText: 'Todos',
 	});
@@ -101,7 +102,7 @@ app.controller('DispersionFondosController', function DispersionFondosController
 	// Centro de costo
 	CargarListaLookupGen("/api/CentrosCostos/ObtenerLista?valida_permiso=false", "DispersionFondo_cCosto", "Centros de costo", "StrIdCCosto", "StrDescripcion", 5, "", "", "Todos");
 	$("#txt_lista_DispersionFondo_cCosto").dxLookup({
-	    label: "Centro de costo",
+		label: "Centro de costo",
 		showClearButton: true,
 		clearButtonText: 'Todos',
 	});
@@ -109,7 +110,7 @@ app.controller('DispersionFondosController', function DispersionFondosController
 	// Subcentro de costo
 	CargarListaLookupGen("/api/SubCentrosCostos/ObtenerLista?valida_permiso=false", "DispersionFondo_subcCosto", "Subcentros de costo", "StrIdSubCCosto", "StrDescripcion", 6, "", "", "Todos");
 	$("#txt_lista_DispersionFondo_subcCosto").dxLookup({
-	    label: "Subcentro de costo",
+		label: "Subcentro de costo",
 		showClearButton: true,
 		clearButtonText: 'Todos',
 	});
@@ -130,18 +131,18 @@ app.controller('DispersionFondosController', function DispersionFondosController
 		value: false,
 		text: 'Vacaciones',
 		onValueChanged: function (data) {
-		    Datos_DispersionFondo_IntVacaciones = (data.value) ? 1 : 0;
+			Datos_DispersionFondo_IntVacaciones = (data.value) ? 1 : 0;
 		}
 	});
 
 	// Retirados
 	$("#dispersionFondo_Retirados").dxCheckBox({
-	    tabIndex: 9,
-	    value: false,
-	    text: 'Retirados',
-	    onValueChanged: function (data) {
-	        Datos_DispersionFondo_IntRetirados = (data.value) ? 1 : 0;
-	    }
+		tabIndex: 9,
+		value: false,
+		text: 'Retirados',
+		onValueChanged: function (data) {
+			Datos_DispersionFondo_IntRetirados = (data.value) ? 1 : 0;
+		}
 	});
 
 	//Botón Eliminar items
@@ -156,11 +157,11 @@ app.controller('DispersionFondosController', function DispersionFondosController
 	});
 
 	function validarGrupoChecks() {
-	    const general = $("#dispersionFondo_General").dxCheckBox("instance").option("value");
-	    const vacaciones = $("#dispersionFondo_Vacaciones").dxCheckBox("instance").option("value");
-	    const retirados = $("#dispersionFondo_Retirados").dxCheckBox("instance").option("value");
+		const general = $("#dispersionFondo_General").dxCheckBox("instance").option("value");
+		const vacaciones = $("#dispersionFondo_Vacaciones").dxCheckBox("instance").option("value");
+		const retirados = $("#dispersionFondo_Retirados").dxCheckBox("instance").option("value");
 
-	    return general || vacaciones || retirados;
+		return general || vacaciones || retirados;
 	}
 
 	// Botón Consultar
@@ -172,57 +173,57 @@ app.controller('DispersionFondosController', function DispersionFondosController
 		type: 'default',
 		validationGroup: ValidarDispersionFondos,
 		onClick: function (e) {
-		    const checkValido = validarGrupoChecks();
-		    const result = e.validationGroup.validate();
-		    // Obtener index campo Banco
-		    var indexBanco = $("#txt_lista_DispersionFondo_Banco").dxLookup("instance").option().tabIndex;
+			const checkValido = validarGrupoChecks();
+			const result = e.validationGroup.validate();
+			// Obtener index campo Banco
+			var indexBanco = $("#txt_lista_DispersionFondo_Banco").dxLookup("instance").option().tabIndex;
 
-		    if (!checkValido) {
-		        // Agrega clase de error solo al icono del checkbox
-		        $("#dispersionFondo_General").addClass("errorGrupalChecks");
-		        $("#dispersionFondo_Vacaciones").addClass("errorGrupalChecks");
-		        $("#dispersionFondo_Retirados").addClass("errorGrupalChecks");
+			if (!checkValido) {
+				// Agrega clase de error solo al icono del checkbox
+				$("#dispersionFondo_General").addClass("errorGrupalChecks");
+				$("#dispersionFondo_Vacaciones").addClass("errorGrupalChecks");
+				$("#dispersionFondo_Retirados").addClass("errorGrupalChecks");
 
-		        // Obtener instancia del summary
-		        const summary = $("#summary_DispersionFondos").dxValidationSummary("instance");
+				// Obtener instancia del summary
+				const summary = $("#summary_DispersionFondos").dxValidationSummary("instance");
 
-		        // Obtener errores actuales
-		        const erroresActuales = summary.option("items") || [];
+				// Obtener errores actuales
+				const erroresActuales = summary.option("items") || [];
 
-		        // Verificar que no se haya agregado ya el mensaje personalizado (evita duplicados)
-		        const yaExiste = erroresActuales.some(e => e.text === "Debe seleccionar al menos una opción (General, Vacaciones o Retirados).");
+				// Verificar que no se haya agregado ya el mensaje personalizado (evita duplicados)
+				const yaExiste = erroresActuales.some(e => e.text === "Debe seleccionar al menos una opción (General, Vacaciones o Retirados).");
 
-		        if (!yaExiste) {
-		            erroresActuales.push({
-		                text: "Debe seleccionar al menos una opción (General, Vacaciones o Retirados)."
-		            });
-		        }
+				if (!yaExiste) {
+					erroresActuales.push({
+						text: "Debe seleccionar al menos una opción (General, Vacaciones o Retirados)."
+					});
+				}
 
-		        // Actualizar el summary con todos los errores
-		        summary.option("items", erroresActuales);
+				// Actualizar el summary con todos los errores
+				summary.option("items", erroresActuales);
 
-		    } else {
-		        // Elimina clase de error si ya es válido
-		        $(".dx-checkbox").removeClass("errorGrupalChecks");		    
+			} else {
+				// Elimina clase de error si ya es válido
+				$(".dx-checkbox").removeClass("errorGrupalChecks");		    
 
-		        if (result.isValid) {
-		            // Obtener dispersión de fondos
-		            ObtenerDispersionFondos();
-		        } else {
-		            // Enfocar campo Banco
-		            indexBanco = indexBanco - 1;
-		            envia_foco_al_siguiente_campo(indexBanco);
+				if (result.isValid) {
+					// Obtener dispersión de fondos
+					ObtenerDispersionFondos();
+				} else {
+					// Enfocar campo Banco
+					indexBanco = indexBanco - 1;
+					envia_foco_al_siguiente_campo(indexBanco);
 
-		            //Mostrar mensaje requerido
-		            DevExpress.ui.notify("Los campos resaltados son obligatorios.", 'error', 3000);
-		        }
-		    }
+					//Mostrar mensaje requerido
+					DevExpress.ui.notify("Los campos resaltados son obligatorios.", 'error', 3000);
+				}
+			}
 		}
 	});
 
 	// Elaboración
 	$("#dispersionFondo_FechaElaboracion").dxDateBox({
-	    label: "Elaboración",
+		label: "Elaboración",
 		tabIndex: 12,
 		type: "date",
 		displayFormat: "yyyy-MM-dd",
@@ -234,7 +235,7 @@ app.controller('DispersionFondosController', function DispersionFondosController
 
 	// Aplica
 	$("#dispersionFondo_FechaAplica").dxDateBox({
-	    label: "Aplica",
+		label: "Aplica",
 		tabIndex: 13,
 		type: "date",
 		displayFormat: "yyyy-MM-dd",
@@ -270,16 +271,15 @@ app.controller('DispersionFondosController', function DispersionFondosController
 		icon: 'save',
 		text: "Generar plano",
 		type: "default",
-		validationGroup: ValidarDispersionFondos,
 		onClick: function (e) {
-		    var result = e.validationGroup.validate();
-		    if (result.isValid) {
-		        // Ejecutar función para generar el archivo plano
-		        generarArchivoPlanoDispersionFondo();
-		    } else {
-		        //Mostrar mensaje requerido
-		        DevExpress.ui.notify("Los campos resaltados son obligatorios.", 'error', 3000);
-		    }
+
+			AlmacenDispersionFondo.load().done(function(data) {
+				if (data && data.length > 0) {
+					generarArchivoPlanoDispersionFondo();
+				} else {
+					DevExpress.ui.notify("No se encontró información para generar el Archivo Plano.", 'error', 3000);
+				}
+			});
 		}
 	});
 	
@@ -844,7 +844,9 @@ app.controller('DispersionFondosController', function DispersionFondosController
 				}]);
 			}
 
-			$("#dispersionFondo_GridConsignacionElectronica").dxDataGrid("instance").refresh();
+			setTimeout(function () {
+				$("#dispersionFondo_GridConsignacionElectronica").dxDataGrid("instance").refresh();
+			}, 100);			
 
 		});
 
