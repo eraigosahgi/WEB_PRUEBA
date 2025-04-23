@@ -582,6 +582,12 @@ namespace HGICtrlGeneral.Configuracion
                     //pagos
                     objeto_retorno.IntBloqueaPagoNoTercero = objeto.IntBloqueaPagoNoTercero;
 
+                    //Campos Formatos
+                    objeto_retorno.StrNombreComercialAdd = objeto.StrNombreComercialAdd;
+                    objeto_retorno.StrDireccionAdd = objeto.StrDireccionAdd;
+                    objeto_retorno.StrTelefonoAdd = objeto.StrTelefonoAdd;
+                    objeto_retorno.StrCorreoAdd = objeto.StrCorreoAdd;
+                    objeto_retorno.StrCiudadAdd = objeto.StrCiudadAdd;
 
                 }
 

@@ -408,7 +408,13 @@ namespace HGIWebApi.ApiControllers
 							transaccion.IntBaseReteIvaXTercero,
 							transaccion.IntBaseReteCreeAIU,
 
-						})
+                            //CAMPOS FORMATO
+                            transaccion.StrNombreComercialAdd,
+                            transaccion.StrDireccionAdd,
+                            transaccion.StrTelefonoAdd,
+                            transaccion.StrCorreoAdd,
+                            transaccion.StrCiudadAdd,
+                        })
 					};
 				}
 				else
@@ -1314,7 +1320,14 @@ namespace HGIWebApi.ApiControllers
 						transaccion.IntBaseReteIvaXTercero,
 						transaccion.IntBaseReteCreeAIU,
 
-					}
+                        //CAMPOS FORMATO
+                        transaccion.StrNombreComercialAdd,
+                        transaccion.StrDireccionAdd,
+                        transaccion.StrTelefonoAdd,
+                        transaccion.StrCorreoAdd,
+                        transaccion.StrCiudadAdd,
+
+                    }
 				};
 
 				//Respuesta exitosa
@@ -2046,7 +2059,14 @@ namespace HGIWebApi.ApiControllers
 							transaccion.IntBaseReteIvaXTercero,
 							transaccion.IntBaseReteCreeAIU,
 
-						}
+                            //CAMPOS FORMATO
+                            transaccion.StrNombreComercialAdd,
+                            transaccion.StrDireccionAdd,
+                            transaccion.StrTelefonoAdd,
+                            transaccion.StrCorreoAdd,
+                            transaccion.StrCiudadAdd,
+
+                        }
 					};
 				}
 
@@ -2386,7 +2406,14 @@ namespace HGIWebApi.ApiControllers
 							transaccion.IntBaseReteIvaXTercero,
 							transaccion.IntBaseReteCreeAIU,
 
-						}
+                            //CAMPOS FORMATO
+                            transaccion.StrNombreComercialAdd,
+                            transaccion.StrDireccionAdd,
+                            transaccion.StrTelefonoAdd,
+                            transaccion.StrCorreoAdd,
+                            transaccion.StrCiudadAdd,
+
+                        }
 					};
 				}
 
@@ -2725,7 +2752,13 @@ namespace HGIWebApi.ApiControllers
 							transaccion.IntBaseReteIvaXTercero,
 							transaccion.IntBaseReteCreeAIU,
 
-						}
+                            //CAMPOS FORMATO
+                            transaccion.StrNombreComercialAdd,
+                            transaccion.StrDireccionAdd,
+                            transaccion.StrTelefonoAdd,
+                            transaccion.StrCorreoAdd,
+                            transaccion.StrCiudadAdd,
+                        }
 					};
 				}
 

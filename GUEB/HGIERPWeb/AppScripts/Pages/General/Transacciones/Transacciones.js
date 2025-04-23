@@ -262,8 +262,14 @@ Datos_Transaccion_CCostoDef = "",
 Datos_Transaccion_SubCCostoDef = "",
 Datos_Transaccion_TransaccionDef = "",
 Datos_Transaccion_FPagoDef = "",
-Datos_Transaccion_CboCptoDocAdicional = "";
+Datos_Transaccion_CboCptoDocAdicional = "",
 
+//Campos Formatos
+Datos_Tercero_StrNombreComercialAdd = "",
+Datos_Tercero_StrDireccionAdd = "",
+Datos_Tercero_StrTelefonoAdd = "",
+Datos_Transaccion_StrCorreoAdd = "",
+Datos_Tercero_StrCiudadAdd = "";
 
 var tzoffset = (new Date()).getTimezoneOffset() * 60000;
 var fecha_actual = (new Date(Date.now() - tzoffset)).toISOString().slice(0, -1);
@@ -1425,6 +1431,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 
                 }, 500);
                 break;
+            case 2:
             case 3:
                 setTimeout(function () {
 
@@ -1464,8 +1471,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                     $("#TxtTransaccion_ValidaDocRef").dxCheckBox({ tabIndex: 1015316 });
                     $("#TxtTransaccion_IntControlFechaLote").dxCheckBox({ tabIndex: 1015317 });
 
-
-
                     if (Valores_Defecto.IntTempxUsuario) {
                         $("#TxtTransaccion_IntControlCreaEncabezadoDoc").dxCheckBox({ tabIndex: 1015318 });
 
@@ -1489,7 +1494,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                             }
                         });
                     }
-
 
                     ////Documentos
                     $("#TxtTransaccion_Sucursal").dxCheckBox({ tabIndex: 1015319 });
@@ -1858,8 +1862,24 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                     $("#TxtTransaccion_FPagoDef").dxLookup({ tabIndex: 1015471 });
                     $("#TxtTransaccion_CboCptoDocAdicional").dxLookup({ tabIndex: 1015472 });
 
+                    $("#TxtTransaccion_CboCptoDocAdicional").dxLookup({
+                        onClosed: function (e) {
+                            setTimeout(function (e) {
+                                CambiarTab("CamposFormatos", $rootScope.Edicion);
+                                envia_foco_al_siguiente_campo(1015472);
+                            }, 400);
+                        }
+                    });
+
+                    //Campos Formatos
+                    $("#TxtTransaccion_CamposFormatos_StrNombreComercialAdd").dxTextBox({ tabIndex: 1015473 });
+                    $("#TxtTransaccion_CamposFormatos_StrDireccionAdd").dxTextBox({ tabIndex: 1015474 });
+                    $("#TxtTransaccion_CamposFormatos_StrTelefonoAdd").dxTextBox({ tabIndex: 1015475 });
+                    $("#TxtTransaccion_CamposFormatos_StrCorreoAdd").dxTextBox({ tabIndex: 1015476 });
+                    $("#TxtTransaccion_CamposFormatos_StrCiudadAdd").dxTextBox({ tabIndex: 1015477 });
+
                     //Botón de guardar registro
-                    $("#BtnGuardarTransaccion").dxButton({ tabIndex: 1015473 });
+                    $("#BtnGuardarTransaccion").dxButton({ tabIndex: 1015478 });
 
                 }, 1000);
                 break;
@@ -2230,7 +2250,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     // Tipo Documento Electrónico
     CargarListaLookupC("/api/DatosFijos/ConsultarTipoDocumentoElectronicoNew/", "TxtTransaccion_TipoDocElectronico", "", "Codigo", "Descripcion");
     $("#TxtTransaccion_TipoDocElectronico").dxLookup({
-        label: "Tipo de documento electrónico",
+        label: "Tipo Documento Electrónico",
         dropDownOptions: {
             hideOnOutsideClick: true,
             showTitle: true,
@@ -5308,6 +5328,47 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         }
     });
 
+    //** CAMPOS FORMATOS **//
+    $("#TxtTransaccion_CamposFormatos_StrNombreComercialAdd").dxTextBox({
+        label: "Nombre Comercial",
+        min: 0,
+        onValueChanged: function (data) {
+            Datos_Tercero_StrNombreComercialAdd = data.value;
+        }
+    });
+
+    $("#TxtTransaccion_CamposFormatos_StrDireccionAdd").dxTextBox({
+        label: "Dirección",
+        min: 0,
+        onValueChanged: function (data) {
+            Datos_Tercero_StrDireccionAdd = data.value;
+        }
+    });
+
+    $("#TxtTransaccion_CamposFormatos_StrTelefonoAdd").dxTextBox({
+        label: "Teléfono",
+        min: 0,
+        onValueChanged: function (data) {
+            Datos_Tercero_StrTelefonoAdd = data.value;
+        }
+    });
+
+    $("#TxtTransaccion_CamposFormatos_StrCorreoAdd").dxTextBox({
+        label: "Correo electrónico",
+        onValueChanged: function (data) {
+            Datos_Transaccion_StrCorreoAdd = data.value;
+        }
+    });
+
+    $("#TxtTransaccion_CamposFormatos_StrCiudadAdd").dxTextBox({
+        label: "Ciudad",
+        min: 0,
+        onValueChanged: function (data) {
+            Datos_Tercero_StrCiudadAdd = data.value;
+        }
+    });
+
+
     //Tecla Enter Transacciones
     $scope.TeclaEnterTransaccionDocAdicionalCtrl = function () {
 
@@ -5659,6 +5720,13 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                 StrFormaDePagoDef: Datos_Transaccion_FPagoDef,
                 StrConceptoDocAdicionalDef: Datos_Transaccion_CboCptoDocAdicional,
 
+                //Campos Formatos
+                StrNombreComercialAdd: Datos_Tercero_StrNombreComercialAdd,
+                StrDireccionAdd: Datos_Tercero_StrDireccionAdd,
+                StrTelefonoAdd: Datos_Tercero_StrTelefonoAdd,
+                StrCorreoAdd: Datos_Transaccion_StrCorreoAdd,
+                StrCiudadAdd: Datos_Tercero_StrCiudadAdd,
+
             });
 
             var existe_trx = MaestroExiste(AlmacenTransacciones, "IntIdTransaccion", "StrDescripcion", Datos_Codigo);
@@ -5938,6 +6006,13 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                 StrTransaccionDef: Datos_Transaccion_TransaccionDef,
                 StrFormaDePagoDef: Datos_Transaccion_FPagoDef,
                 StrConceptoDocAdicionalDef: Datos_Transaccion_CboCptoDocAdicional,
+
+                //Campos Formatos
+                StrNombreComercialAdd: Datos_Tercero_StrNombreComercialAdd,
+                StrDireccionAdd: Datos_Tercero_StrDireccionAdd,
+                StrTelefonoAdd: Datos_Tercero_StrTelefonoAdd,
+                StrCorreoAdd: Datos_Transaccion_StrCorreoAdd,
+                StrCiudadAdd: Datos_Tercero_StrCiudadAdd,
             });
 
             SrvTransacciones.Editar(ObjTransacciones).then(function (data) {
@@ -6315,6 +6390,13 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 
             //Defecto
             $("#TxtTransaccion_TerceroAuxDef").dxLookup({ value: (data.StrTerceroAuxDef == 0) ? "0" : data.StrTerceroAuxDef, disabled: solo_ver });
+
+            //Campos Formatos
+            $("#TxtTransaccion_CamposFormatos_StrNombreComercialAdd").dxTextBox({ value: data.StrNombreComercialAdd, disabled: solo_ver });
+            $("#TxtTransaccion_CamposFormatos_StrDireccionAdd").dxTextBox({ value: data.StrDireccionAdd, disabled: solo_ver });
+            $("#TxtTransaccion_CamposFormatos_StrTelefonoAdd").dxTextBox({ value: data.StrTelefonoAdd, disabled: solo_ver });
+            $("#TxtTransaccion_CamposFormatos_StrCorreoAdd").dxTextBox({ value: data.StrCorreoAdd, disabled: solo_ver });
+            $("#TxtTransaccion_CamposFormatos_StrCiudadAdd").dxTextBox({ value: data.StrCiudadAdd, disabled: solo_ver });
         }
 
         $("#TxtTransaccion_Doc_Formato_Factura").dxNumberBox({ value: data.IntFormatoFactura, disabled: solo_ver });
@@ -6649,6 +6731,13 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             $("#TxtTransaccion_SubCCostoDef").dxLookup({ value: "0", disabled: false });
             $("#TxtTransaccion_TransaccionDef").dxLookup({ value: "0", disabled: false });
             $("#TxtTransaccion_FPagoDef").dxLookup({ value: 0, disabled: false });
+
+            //Campos Formatos
+            $("#TxtTransaccion_CamposFormatos_StrNombreComercialAdd").dxTextBox({ value: "", disabled: false });
+            $("#TxtTransaccion_CamposFormatos_StrDireccionAdd").dxTextBox({ value: "", disabled: false });
+            $("#TxtTransaccion_CamposFormatos_StrTelefonoAdd").dxTextBox({ value: "", disabled: false });
+            $("#TxtTransaccion_CamposFormatos_StrCorreoAdd").dxTextBox({ value: "", disabled: false });
+            $("#TxtTransaccion_CamposFormatos_StrCiudadAdd").dxTextBox({ value: "", disabled: false });
         }
 
         CargarGridImpuestos("", false);
@@ -7720,6 +7809,9 @@ function CambiarTab(Tab, $rootScope) {
 
     $("#tabs_documento_Pagos").removeClass("active");
     $("#tabs_transaccion_content_Pagos").removeClass("active");
+
+    $("#tabs_documento_CamposFormatos").removeClass("active");
+    $("#tabs_transaccion_content_CamposFormatos").removeClass("active");
 
     $("#tabs_documento_" + Tab).addClass("active");
     $("#tabs_transaccion_content_" + Tab).addClass("active");

@@ -20,7 +20,7 @@
 
 						<ul class="nav nav-tabs ">
 							<li class="nav-item"><a href="!#tabs_transaccion_content_General" id="tabs_documento_General" class="nav-link border-left-0 active" data-toggle="tab"><i class="icon-compose mr-2"></i> General</a></li>
-							<li class="nav-item"><a href="!#tabs_transaccion_content_Documentos" id="tabs_documento_Documentos" class="nav-link border-right-0" data-toggle="tab"><i class="icon-files-empty mr-2"></i> Documentos</a></li>
+							<li class="nav-item"><a href="!#tabs_transaccion_content_Documentos" id="tabs_documento_Documentos" class="nav-link border-right-0" data-toggle="tab"><i class="fas fa-file-invoice-dollar mr-2"></i> Documentos</a></li>
 							<li class="nav-item"><a href="!#tabs_transaccion_content_Cartera" id="tabs_documento_Cartera" class="nav-link border-right-0" data-toggle="tab"><i class="icon-files-empty mr-2"></i> Cartera</a></li>
 							<li class="nav-item" ng-show="Edicion>=1"><a href="!#tabs_transaccion_content_Inventarios" id="tabs_documento_Inventarios" class="nav-link border-right-0" data-toggle="tab"><i class="icon-file-text mr-2"></i> Inventarios</a></li>
 							<li class="nav-item" ng-show="Edicion>=1"><a href="!#tabs_transaccion_content_Pedidos" id="tabs_documento_Pedidos" class="nav-link border-right-0" data-toggle="tab"><i class="icon-list3 mr-2"></i> Pedidos</a></li>
@@ -29,6 +29,7 @@
 							<li class="nav-item" ng-show="Edicion>=1"><a href="!#tabs_transaccion_content_Pagos" id="tabs_documento_Pagos" class="nav-link border-right-0" data-toggle="tab"><i class="icon-cash mr-2"></i> Pagos</a></li>
 							<li class="nav-item"><a href="!#tabs_transaccion_content_Impuestos" id="tabs_documento_Impuestos" class="nav-link border-right-0" data-toggle="tab"><i class="icon-coin-dollar mr-2"></i> Impuestos</a></li>
 							<li class="nav-item"><a href="!#tabs_transaccion_content_Defecto" id="tabs_documento_Defecto" class="nav-link border-right-0" data-toggle="tab"><i class="icon-coins mr-2"></i> Defecto</a></li>
+                            <li class="nav-item" ng-show="Edicion>1"><a href="!#tabs_transaccion_content_CamposFormatos" id="tabs_documento_CamposFormatos" class="nav-link border-right-0" data-toggle="tab"><i class="icon-file-spreadsheet mr-2"></i> Campos Formatos</a></li>
 							<!--<li class="nav-item"><a href="!#tabs_transaccion_content_Opciones" id="tabs_documento_Opciones" class="nav-link border-right-0" data-toggle="tab"><i class="icon-cogs mr-2"></i> Opciones</a></li>-->
 						</ul>
 
@@ -1333,6 +1334,34 @@
 									</div>
 								</div>
 							</div>
+
+
+                            <!-- Pestaña Formatos POS -->
+                            <div class="tab-pane p-0" id="tabs_transaccion_content_CamposFormatos">
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="dx-field">
+                                            <div class="editor_personalizado" id="TxtTransaccion_CamposFormatos_StrNombreComercialAdd"></div>
+                                        </div>
+
+                                        <div class="dx-field">
+                                            <div class="editor_personalizado" id="TxtTransaccion_CamposFormatos_StrDireccionAdd"></div>
+                                        </div>
+
+                                        <div class="dx-field">
+                                            <div class="editor_personalizado" id="TxtTransaccion_CamposFormatos_StrTelefonoAdd"></div>
+                                        </div>
+
+                                        <div class="dx-field">
+                                            <div class="editor_personalizado" id="TxtTransaccion_CamposFormatos_StrCorreoAdd"></div>
+                                        </div>
+
+                                        <div class="dx-field">
+                                            <div class="editor_personalizado" id="TxtTransaccion_CamposFormatos_StrCiudadAdd"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
 
 						</div>
 					</div>
