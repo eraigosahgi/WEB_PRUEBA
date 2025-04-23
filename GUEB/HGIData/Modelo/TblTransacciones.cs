@@ -389,6 +389,12 @@ namespace HGIData.Modelo
         public short IntBusquedaPosTactil { get; set; }
         public short IntPeso { get; set; }
         public short IntPromocionxCantidad { get; set; }
+        public string StrNombreComercialAdd { get; set; }
+        public string StrDireccionAdd { get; set; }
+        public string StrTelefonoAdd { get; set; }
+        public string StrCorreoAdd { get; set; }
+        public string StrCiudadAdd { get; set; }
+        public int IntFormatoPlataformaFE { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblDocPagos> TblDocPagos { get; set; }

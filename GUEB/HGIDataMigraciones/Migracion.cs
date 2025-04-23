@@ -685,9 +685,18 @@ namespace HGIDataMigraciones
 				WHERE IntAIU = 5
 
 				/*Se habilitan todos los trigger de la tabla*/
-				ALTER TABLE TblProductos ENABLE TRIGGER ALL;";
-				EjcutarMigracion(empresa_identificacion, sql, "20252100", conexion_sql, Version);
+				ALTER TABLE TblProductos ENABLE TRIGGER ALL;
 
+				/*Se Inahiblitan todos los trigger de la tabla*/
+				ALTER TABLE TblTransacciones DISABLE TRIGGER ALL;
+
+				UPDATE TblTransacciones
+				SET IntFormatoPlataformaFE = IntFormatoFactura
+
+				/*Se habilitan todos los trigger de la tabla*/
+				ALTER TABLE TblTransacciones ENABLE TRIGGER ALL;";
+
+				EjcutarMigracion(empresa_identificacion, sql, "20252100", conexion_sql, Version);
 			}
 
 		}

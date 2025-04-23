@@ -153,7 +153,7 @@ namespace HGIDataMigraciones
 				END
 
 
-				/*Se Inahiblitan todos los trigger de la tabla*/
+				/*Se Deshabilitan todos los trigger de la tabla*/
 				ALTER TABLE TblEmpleados DISABLE TRIGGER ALL;
 
 				UPDATE TblEmpleados
@@ -164,8 +164,66 @@ namespace HGIDataMigraciones
 					ELSE IntTipoCuenta
 				END;
 
-				/*Se Deshabilitan todos los trigger de la tabla*/
+				/*Se Inahiblitan todos los trigger de la tabla*/
 				ALTER TABLE TblEmpleados ENABLE TRIGGER ALL;
+
+
+				/********** Nuevos Campos TblTransacciones - TblRegistro **********/
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'IntFormatoPlataformaFE' AND TABLE_NAME = 'TblTransacciones')
+				BEGIN
+					ALTER TABLE TblTransacciones
+					ADD IntFormatoPlataformaFE int NOT NULL Default(0);
+				END
+
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'StrNombreComercialAdd' AND TABLE_NAME = 'TblTransacciones')
+				BEGIN
+					ALTER TABLE TblTransacciones
+					ADD StrNombreComercialAdd varchar(150) NULL;
+				END
+
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'StrDireccionAdd' AND TABLE_NAME = 'TblTransacciones')
+				BEGIN
+					ALTER TABLE TblTransacciones
+					ADD StrDireccionAdd varchar(80) NULL;
+				END
+
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'StrTelefonoAdd' AND TABLE_NAME = 'TblTransacciones')
+				BEGIN
+					ALTER TABLE TblTransacciones
+					ADD StrTelefonoAdd varchar(50) NULL;
+				END
+
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'StrCorreoAdd' AND TABLE_NAME = 'TblTransacciones')
+				BEGIN
+					ALTER TABLE TblTransacciones
+					ADD StrCorreoAdd varchar(200) NULL;
+				END
+
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'StrCiudadAdd' AND TABLE_NAME = 'TblTransacciones')
+				BEGIN
+					ALTER TABLE TblTransacciones
+					ADD StrCiudadAdd varchar(200) NULL;
+				END
+
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'IntClienteTramitado' AND TABLE_NAME = 'TblRegistro')
+				BEGIN
+					ALTER TABLE TblRegistro
+					ADD IntClienteTramitado bit NOT NULL Default(0);
+				END
 
 
 				/*Se Inahiblitan todos los trigger de la tabla*/

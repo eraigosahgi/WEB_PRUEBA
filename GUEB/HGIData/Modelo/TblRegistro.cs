@@ -23,5 +23,6 @@ namespace HGIData.Modelo
         public System.Guid IdSeguridad { get; set; }
         public string StrSerial { get; set; }
         public string StrFechaC { get; set; }
+        public bool IntClienteTramitado { get; set; }
     }
 }

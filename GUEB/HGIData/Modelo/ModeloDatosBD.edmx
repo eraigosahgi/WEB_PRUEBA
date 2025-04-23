@@ -6767,6 +6767,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
           <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
           <Property Name="StrSerial" Type="varchar" MaxLength="50" />
           <Property Name="StrFechaC" Type="varchar" MaxLength="50" />
+          <Property Name="IntClienteTramitado" Type="bit" Nullable="false" />
         </EntityType>
         <EntityType Name="TblReportes">
           <Key>
@@ -8090,6 +8091,12 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
           <Property Name="IntBusquedaPosTactil" Type="smallint" Nullable="false" />
           <Property Name="IntPeso" Type="smallint" Nullable="false" />
           <Property Name="IntPromocionxCantidad" Type="smallint" Nullable="false" />
+          <Property Name="StrNombreComercialAdd" Type="varchar" MaxLength="150" />
+          <Property Name="StrDireccionAdd" Type="varchar" MaxLength="80" />
+          <Property Name="StrTelefonoAdd" Type="varchar" MaxLength="50" />
+          <Property Name="StrCorreoAdd" Type="varchar" MaxLength="200" />
+          <Property Name="StrCiudadAdd" Type="varchar" MaxLength="200" />
+          <Property Name="IntFormatoPlataformaFE" Type="int" Nullable="false" />
         </EntityType>
         <EntityType Name="TblTransaccionesCaja">
           <Key>
@@ -23804,6 +23811,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosPuntos' no tiene definid
           <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
           <Property Name="StrSerial" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="StrFechaC" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntClienteTramitado" Type="Boolean" Nullable="false" />
         </EntityType>
         <EntityType Name="TblReportes">
           <Key>
@@ -25204,6 +25212,12 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosPuntos' no tiene definid
           <Property Name="IntBusquedaPosTactil" Type="Int16" Nullable="false" />
           <Property Name="IntPeso" Type="Int16" Nullable="false" />
           <Property Name="IntPromocionxCantidad" Type="Int16" Nullable="false" />
+          <Property Name="StrNombreComercialAdd" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+          <Property Name="StrDireccionAdd" Type="String" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Name="StrTelefonoAdd" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrCorreoAdd" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="StrCiudadAdd" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="IntFormatoPlataformaFE" Type="Int32" Nullable="false" />
         </EntityType>
         <EntityType Name="TblTransaccionesCaja">
           <Key>
@@ -37419,6 +37433,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosPuntos' no tiene definid
           <EntitySetMapping Name="TblRegistro">
             <EntityTypeMapping TypeName="ModelBD.TblRegistro">
               <MappingFragment StoreEntitySet="TblRegistro">
+                <ScalarProperty Name="IntClienteTramitado" ColumnName="IntClienteTramitado" />
                 <ScalarProperty Name="StrFechaC" ColumnName="StrFechaC" />
                 <ScalarProperty Name="StrSerial" ColumnName="StrSerial" />
                 <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
@@ -38362,6 +38377,12 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosPuntos' no tiene definid
           <EntitySetMapping Name="TblTransacciones">
             <EntityTypeMapping TypeName="ModelBD.TblTransacciones">
               <MappingFragment StoreEntitySet="TblTransacciones">
+                <ScalarProperty Name="IntFormatoPlataformaFE" ColumnName="IntFormatoPlataformaFE" />
+                <ScalarProperty Name="StrCiudadAdd" ColumnName="StrCiudadAdd" />
+                <ScalarProperty Name="StrCorreoAdd" ColumnName="StrCorreoAdd" />
+                <ScalarProperty Name="StrTelefonoAdd" ColumnName="StrTelefonoAdd" />
+                <ScalarProperty Name="StrDireccionAdd" ColumnName="StrDireccionAdd" />
+                <ScalarProperty Name="StrNombreComercialAdd" ColumnName="StrNombreComercialAdd" />
                 <ScalarProperty Name="IntPromocionxCantidad" ColumnName="IntPromocionxCantidad" />
                 <ScalarProperty Name="IntPeso" ColumnName="IntPeso" />
                 <ScalarProperty Name="IntBusquedaPosTactil" ColumnName="IntBusquedaPosTactil" />
