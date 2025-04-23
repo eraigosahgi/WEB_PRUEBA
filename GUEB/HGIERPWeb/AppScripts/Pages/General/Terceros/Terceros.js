@@ -90,6 +90,10 @@ Datos_Tercero_Direccion2 = "",
 Datos_Tercero_Tipo = "",
 Datos_Tercero_Descuento = 0,
 Datos_Tercero_DocumentoAuxiliar = 0,
+Datos_Tercero_Cupo = 0,
+Datos_Tercero_Plazo = 0,
+Datos_Tercero_DiasGracia = 0,
+Datos_Tercero_BloqueaCupo = 0,
 Datos_Tercero_CodigoPostalDIAN,
 Datos_Tercero_CausaRetiro,
 Datos_Tercero_RegimenVentas,
@@ -451,62 +455,69 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                 $("#txtTercero_Barrio").dxLookup({ tabIndex: codpermiso_Terceros + 21 });
                 $("#txtTercero_Vendedor").dxLookup({ tabIndex: codpermiso_Terceros + 22 });
                 $("#txtTercero_LineaNegocio").dxTextBox({ tabIndex: codpermiso_Terceros + 23 });
+
+                //Condiciones comerciales
                 $("#txtTercero_Descuento").dxNumberBox({ tabIndex: codpermiso_Terceros + 24 });
                 $("#txtTercero_DocumentoAuxiliar").dxNumberBox({ tabIndex: codpermiso_Terceros + 25 });
-                $("#txtTercero_CodigoPostalDIAN").dxLookup({ tabIndex: codpermiso_Terceros + 26 });
-                $("#txtTercero_Direccion2").dxTextBox({ tabIndex: codpermiso_Terceros + 27 });
-                $("#txtTercero_Estado").dxLookup({ tabIndex: codpermiso_Terceros + 28 });
-                $("#txtTercero_CausaRetiro").dxLookup({ tabIndex: codpermiso_Terceros + 29 });
-                $("#txtTercero_FechaRetiro").dxDateBox({ tabIndex: codpermiso_Terceros + 30 });
+                $("#txtTercero_Cupo").dxNumberBox({ tabIndex: codpermiso_Terceros + 26 });
+                $("#txtTercero_BloqueaCupo").dxCheckBox({ tabIndex: codpermiso_Terceros + 27 });
+                $("#txtTercero_Plazo").dxNumberBox({ tabIndex: codpermiso_Terceros + 28 });
+                $("#txtTercero_DiasGracia").dxNumberBox({ tabIndex: codpermiso_Terceros + 29 });
+
+                $("#txtTercero_CodigoPostalDIAN").dxLookup({ tabIndex: codpermiso_Terceros + 30 });
+                $("#txtTercero_Direccion2").dxTextBox({ tabIndex: codpermiso_Terceros + 31 });
+                $("#txtTercero_Estado").dxLookup({ tabIndex: codpermiso_Terceros + 32 });
+                $("#txtTercero_CausaRetiro").dxLookup({ tabIndex: codpermiso_Terceros + 33 });
+                $("#txtTercero_FechaRetiro").dxDateBox({ tabIndex: codpermiso_Terceros + 34 });
                 //$("#txtTercero_Marcado").dxCheckBox({ tabIndex: 34 });
                 //$("#txtTercero_ActualizaNombre").dxCheckBox({ tabIndex: 35 });
                 //$("#txtTercero_SMS").dxCheckBox({ tabIndex: 36 });
                 //$("#txtTercero_EmailHabeasData").dxCheckBox({ tabIndex: 37 });
                 //$("#txtTercero_TelefonoHabeasData").dxCheckBox({ tabIndex: 38 });
                 //$("#txtTercero_DireccionHabeasData").dxCheckBox({ tabIndex: 39 });
-                $("#txtTercero_Regimen_Ventas").dxLookup({ tabIndex: codpermiso_Terceros + 31 });
+                $("#txtTercero_Regimen_Ventas").dxLookup({ tabIndex: codpermiso_Terceros + 35 });
                 //$("#txtTercero_Regimen_Fiscal").dxSelectBox({ tabIndex: 41 });
-                $("#txtTercero_Resp05").dxCheckBox({ tabIndex: codpermiso_Terceros + 32 });
-                $("#txtTercero_Resp07").dxCheckBox({ tabIndex: codpermiso_Terceros + 33 });
-                $("#txtTercero_Resp09").dxCheckBox({ tabIndex: codpermiso_Terceros + 34 });
-                $("#txtTercero_Resp13").dxCheckBox({ tabIndex: codpermiso_Terceros + 35 });
-                $("#txtTercero_Resp15").dxCheckBox({ tabIndex: codpermiso_Terceros + 36 });
-                $("#txtTercero_Resp35").dxCheckBox({ tabIndex: codpermiso_Terceros + 37 });
-                $("#txtTercero_RetenedorIca").dxCheckBox({ tabIndex: codpermiso_Terceros + 38 });
-                $("#txtTercero_NoManejaBaseReteIva").dxCheckBox({ tabIndex: codpermiso_Terceros + 39 });
-                $("#txtTercero_NoManejaBaseReteFte").dxCheckBox({ tabIndex: codpermiso_Terceros + 40 });
-                $("#txtTercero_ContratoEstabilidadJuridica").dxCheckBox({ tabIndex: codpermiso_Terceros + 41 });
-                $("#txtTercero_Actividad_Economica").dxLookup({ tabIndex: codpermiso_Terceros + 42 });
-                $("#TxtTerceros_Observaciones").dxTextArea({ tabIndex: codpermiso_Terceros + 43 });
-                $("#txtTercero_Cuenta").dxTextBox({ tabIndex: codpermiso_Terceros + 44 });
-                $("#txtTipo").dxLookup({ tabIndex: codpermiso_Terceros + 45 });
-                $("#txtTercero_Entidad").dxLookup({ tabIndex: codpermiso_Terceros + 46 });
-                $("#txtTercero_CiudadBanco").dxLookup({ tabIndex: codpermiso_Terceros + 47 });
-                $("#txtTercero_CodigoBanco").dxTextBox({ tabIndex: codpermiso_Terceros + 48 });
-                $("#TxtTerceros_StrDato0").dxTextBox({ tabIndex: codpermiso_Terceros + 49 });
-                $("#TxtTerceros_StrDato1").dxTextBox({ tabIndex: codpermiso_Terceros + 50 });
-                $("#TxtTerceros_StrDato2").dxTextBox({ tabIndex: codpermiso_Terceros + 51 });
-                $("#TxtTerceros_StrDato3").dxTextBox({ tabIndex: codpermiso_Terceros + 52 });
-                $("#TxtTerceros_StrDato4").dxTextBox({ tabIndex: codpermiso_Terceros + 53 });
-                $("#TxtTerceros_StrDato5").dxTextBox({ tabIndex: codpermiso_Terceros + 54 });
-                $("#TxtTerceros_StrDato6").dxTextBox({ tabIndex: codpermiso_Terceros + 55 });
-                $("#TxtTerceros_StrDato7").dxTextBox({ tabIndex: codpermiso_Terceros + 56 });
-                $("#TxtTerceros_StrContactoTecnico1").dxTextBox({ tabIndex: codpermiso_Terceros + 57 });
-                $("#TxtTerceros_StrContactoTecnico2").dxTextBox({ tabIndex: codpermiso_Terceros + 58 });
-                $("#TxtTerceros_StrRepLegal").dxTextBox({ tabIndex: codpermiso_Terceros + 59 });
-                $("#TxtTerceros_StrContactoComercal").dxTextBox({ tabIndex: codpermiso_Terceros + 60 });
-                $("#TxtTerceros_StrContactoCartera").dxTextBox({ tabIndex: codpermiso_Terceros + 61 });
-                $("#TxtTerceros_StrEan").dxTextBox({ tabIndex: codpermiso_Terceros + 62 });
-                $("#TxtTerceros_IntDato1").dxNumberBox({ tabIndex: codpermiso_Terceros + 63 });
-                $("#TxtTerceros_IntDato2").dxNumberBox({ tabIndex: codpermiso_Terceros + 64 });
-                $("#txtTercero_StrRepresentante").dxLookup({ tabIndex: codpermiso_Terceros + 65 });
-                $("#txtTercero_StrProvTecnologico").dxLookup({ tabIndex: codpermiso_Terceros + 66 });
-                $("#txtTercero_StrParametro1").dxLookup({ tabIndex: codpermiso_Terceros + 67 });
-                $("#txtTercero_StrParametro2").dxLookup({ tabIndex: codpermiso_Terceros + 68 });
-                $("#txtTercero_StrParametro3").dxLookup({ tabIndex: codpermiso_Terceros + 69 });
-                $("#txtTercero_StrParametro4").dxLookup({ tabIndex: codpermiso_Terceros + 70 });
-                $("#txtTercero_StrParametro5").dxLookup({ tabIndex: codpermiso_Terceros + 71 });
-                $("#BtnGuardarTercero").dxButton({ tabIndex: codpermiso_Terceros + 72 });
+                $("#txtTercero_Resp05").dxCheckBox({ tabIndex: codpermiso_Terceros + 36 });
+                $("#txtTercero_Resp07").dxCheckBox({ tabIndex: codpermiso_Terceros + 37 });
+                $("#txtTercero_Resp09").dxCheckBox({ tabIndex: codpermiso_Terceros + 38 });
+                $("#txtTercero_Resp13").dxCheckBox({ tabIndex: codpermiso_Terceros + 39 });
+                $("#txtTercero_Resp15").dxCheckBox({ tabIndex: codpermiso_Terceros + 40 });
+                $("#txtTercero_Resp35").dxCheckBox({ tabIndex: codpermiso_Terceros + 41 });
+                $("#txtTercero_RetenedorIca").dxCheckBox({ tabIndex: codpermiso_Terceros + 42 });
+                $("#txtTercero_NoManejaBaseReteIva").dxCheckBox({ tabIndex: codpermiso_Terceros + 43 });
+                $("#txtTercero_NoManejaBaseReteFte").dxCheckBox({ tabIndex: codpermiso_Terceros + 44 });
+                $("#txtTercero_ContratoEstabilidadJuridica").dxCheckBox({ tabIndex: codpermiso_Terceros + 45 });
+                $("#txtTercero_Actividad_Economica").dxLookup({ tabIndex: codpermiso_Terceros + 46 });
+                $("#TxtTerceros_Observaciones").dxTextArea({ tabIndex: codpermiso_Terceros + 47 });
+                $("#txtTercero_Cuenta").dxTextBox({ tabIndex: codpermiso_Terceros + 48 });
+                $("#txtTipo").dxLookup({ tabIndex: codpermiso_Terceros + 49 });
+                $("#txtTercero_Entidad").dxLookup({ tabIndex: codpermiso_Terceros + 50 });
+                $("#txtTercero_CiudadBanco").dxLookup({ tabIndex: codpermiso_Terceros + 51 });
+                $("#txtTercero_CodigoBanco").dxTextBox({ tabIndex: codpermiso_Terceros + 52 });
+                $("#TxtTerceros_StrDato0").dxTextBox({ tabIndex: codpermiso_Terceros + 53 });
+                $("#TxtTerceros_StrDato1").dxTextBox({ tabIndex: codpermiso_Terceros + 54 });
+                $("#TxtTerceros_StrDato2").dxTextBox({ tabIndex: codpermiso_Terceros + 55 });
+                $("#TxtTerceros_StrDato3").dxTextBox({ tabIndex: codpermiso_Terceros + 56 });
+                $("#TxtTerceros_StrDato4").dxTextBox({ tabIndex: codpermiso_Terceros + 57 });
+                $("#TxtTerceros_StrDato5").dxTextBox({ tabIndex: codpermiso_Terceros + 58 });
+                $("#TxtTerceros_StrDato6").dxTextBox({ tabIndex: codpermiso_Terceros + 59 });
+                $("#TxtTerceros_StrDato7").dxTextBox({ tabIndex: codpermiso_Terceros + 60 });
+                $("#TxtTerceros_StrContactoTecnico1").dxTextBox({ tabIndex: codpermiso_Terceros + 61 });
+                $("#TxtTerceros_StrContactoTecnico2").dxTextBox({ tabIndex: codpermiso_Terceros + 62 });
+                $("#TxtTerceros_StrRepLegal").dxTextBox({ tabIndex: codpermiso_Terceros + 63 });
+                $("#TxtTerceros_StrContactoComercal").dxTextBox({ tabIndex: codpermiso_Terceros + 64 });
+                $("#TxtTerceros_StrContactoCartera").dxTextBox({ tabIndex: codpermiso_Terceros + 65 });
+                $("#TxtTerceros_StrEan").dxTextBox({ tabIndex: codpermiso_Terceros + 66 });
+                $("#TxtTerceros_IntDato1").dxNumberBox({ tabIndex: codpermiso_Terceros + 67 });
+                $("#TxtTerceros_IntDato2").dxNumberBox({ tabIndex: codpermiso_Terceros + 68 });
+                $("#txtTercero_StrRepresentante").dxLookup({ tabIndex: codpermiso_Terceros + 69 });
+                $("#txtTercero_StrProvTecnologico").dxLookup({ tabIndex: codpermiso_Terceros + 70 });
+                $("#txtTercero_StrParametro1").dxLookup({ tabIndex: codpermiso_Terceros + 71 });
+                $("#txtTercero_StrParametro2").dxLookup({ tabIndex: codpermiso_Terceros + 72 });
+                $("#txtTercero_StrParametro3").dxLookup({ tabIndex: codpermiso_Terceros + 73 });
+                $("#txtTercero_StrParametro4").dxLookup({ tabIndex: codpermiso_Terceros + 74 });
+                $("#txtTercero_StrParametro5").dxLookup({ tabIndex: codpermiso_Terceros + 75 });
+                $("#BtnGuardarTercero").dxButton({ tabIndex: codpermiso_Terceros + 76 });
             default:
         }
 
@@ -1279,7 +1290,8 @@ app.controller('GestionTercerosController', function GestionTercerosController($
         }]
     });
 
-    //Campo Descuento Edición Plus
+    //***** CONDICIONES COMERCIALES *****//
+    //Campo Descuento 
     $("#txtTercero_Descuento").dxNumberBox({
         label: "Descuento",
         hint: "Porcentaje de descuento (porcentual) permanente que se le van a realizar a las transacciones relacionadas con el Tercero.",
@@ -1304,7 +1316,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
         }]
     });
 
-    //Campo Documento Auxiliar Edición Plus
+    //Campo Documento Auxiliar
     $("#txtTercero_DocumentoAuxiliar").dxNumberBox({
         label: "Porcentaje documento auxiliar",
         tabIndex: codpermiso_Terceros + 100,
@@ -1327,6 +1339,51 @@ app.controller('GestionTercerosController', function GestionTercerosController($
             message: "El documento auxiliar no puede tener más de 9 digitos."
         }]
     });
+
+    $("#txtTercero_Cupo").dxNumberBox({
+        label: "Cupo",
+        tabIndex: codpermiso_Terceros + 100,
+        value: 0,
+        min: 0,
+        format: {
+            type: "fixedPoint",
+            precision: ptro_gen_cantidad_decimales,
+        },
+        onValueChanged: function (data) {
+            Datos_Tercero_Cupo = data.value;
+        }
+    });
+
+    $("#txtTercero_BloqueaCupo").dxCheckBox({
+        tabIndex: codpermiso_Terceros + 100,
+        value: false,
+        text: 'No Bloquea x Cupo',
+        onValueChanged: function (data) {
+            Datos_Tercero_BloqueaCupo = (data.value) ? 1 : 0;
+        }
+    });
+
+    $("#txtTercero_Plazo").dxNumberBox({
+        label: "Plazo",
+        tabIndex: codpermiso_Terceros + 100,
+        value: 0,
+        min: 0,
+        onValueChanged: function (data) {
+            Datos_Tercero_Plazo = data.value;
+        }
+    });
+
+    $("#txtTercero_DiasGracia").dxNumberBox({
+        label: "Dias de gracia",
+        tabIndex: codpermiso_Terceros + 100,
+        value: 0,
+        min: 0,
+        onValueChanged: function (data) {
+            Datos_Tercero_DiasGracia = data.value;
+        }
+    });
+
+    //***** FIN CONDICIONES COMERCIALES *****//
 
     //Campo Causa retiro Edición  1 Happgi Plus
     CargarListaLookup("/api/Causas/ConsultarNew?valida_permiso=false", "txtTercero_CausaRetiro", "Causas", "StrIdCausa", "StrDescripcion", codpermiso_Terceros + 32);
@@ -2225,6 +2282,10 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                 StrCodigoBanco: Datos_Tercero_CodigoBanco,
                 IntDescuento: Datos_Tercero_Descuento,
                 IntPorGenDocAux: Datos_Tercero_DocumentoAuxiliar,
+                IntCupo: Datos_Tercero_Cupo,
+                IntNoBloqueaxCupo: Datos_Tercero_BloqueaCupo,
+                IntPlazo: Datos_Tercero_Plazo,
+                IntDiasGracia: Datos_Tercero_DiasGracia,
                 StrDireccion2: Datos_Tercero_Direccion2,
                 DatFechaRetiro: txt_hgi_txtTercero_FechaRe,
                 IntRetenedorIca: Datos_Tercero_RetenedorIca,
@@ -2414,6 +2475,10 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                 StrCodigoBanco: Datos_Tercero_CodigoBanco,
                 IntDescuento: Datos_Tercero_Descuento,
                 IntPorGenDocAux: Datos_Tercero_DocumentoAuxiliar,
+                IntCupo: Datos_Tercero_Cupo,
+                IntNoBloqueaxCupo: Datos_Tercero_BloqueaCupo,
+                IntPlazo: Datos_Tercero_Plazo,
+                IntDiasGracia: Datos_Tercero_DiasGracia,
                 StrDireccion2: Datos_Tercero_Direccion2,
                 DatFechaRetiro: txt_hgi_txtTercero_FechaRe,
                 IntRetenedorIca: Datos_Tercero_RetenedorIca,
@@ -4374,8 +4439,6 @@ app.controller('GestionTercerosController', function GestionTercerosController($
             $("#txtTipo").dxLookup({ value: data.IntTipoCuenta, disabled: solo_ver });
             $("#txtTercero_CodigoBanco").dxTextBox({ value: data.StrCodigoBanco, disabled: solo_ver });
             $("#txtTercero_Cuenta").dxTextBox({ value: data.StrCuenta, disabled: solo_ver });
-            $("#txtTercero_Descuento").dxNumberBox({ value: data.IntDescuento, disabled: solo_ver });
-            $("#txtTercero_DocumentoAuxiliar").dxNumberBox({ value: data.IntPorGenDocAux, disabled: solo_ver });
             $("#txtTercero_Direccion2").dxTextBox({ value: data.StrDireccion2, disabled: solo_ver });
             $("#txtTercero_FechaRetiro").dxDateBox({ value: data.DatFechaRetiro, disabled: solo_ver });
             $("#txtTercero_NoManejaBaseReteIva").dxCheckBox({ value: data.IntNoManejaBasesReteIva, disabled: solo_ver });
@@ -4386,6 +4449,14 @@ app.controller('GestionTercerosController', function GestionTercerosController($
         }
 
         if ($rootScope.Edicion > 1) {
+            //Condiciones Comerciales
+            $("#txtTercero_Descuento").dxNumberBox({ value: data.IntDescuento, disabled: solo_ver });
+            $("#txtTercero_DocumentoAuxiliar").dxNumberBox({ value: data.IntPorGenDocAux, disabled: solo_ver });
+            $("#txtTercero_Cupo").dxNumberBox({ value: data.IntCupo, disabled: solo_ver });
+            $("#txtTercero_BloqueaCupo").dxCheckBox({ value: data.IntNoBloqueaxCupo, disabled: solo_ver });
+            $("#txtTercero_Plazo").dxNumberBox({ value: data.IntPlazo, disabled: solo_ver });
+            $("#txtTercero_DiasGracia").dxNumberBox({ value: data.IntDiasGracia, disabled: solo_ver });
+
             $("#TxtTerceros_StrDato0").dxTextBox({ value: data.StrDato0, disabled: solo_ver });
             $("#TxtTerceros_StrDato1").dxTextBox({ value: data.StrDato1, disabled: solo_ver });
             $("#TxtTerceros_StrDato2").dxTextBox({ value: data.StrDato2, disabled: solo_ver });
@@ -4484,8 +4555,6 @@ app.controller('GestionTercerosController', function GestionTercerosController($
             $("#txtTipo").dxLookup({ value: 1, disabled: false });
             $("#txtTercero_CodigoBanco").dxTextBox({ value: "", disabled: false });
             $("#txtTercero_Cuenta").dxTextBox({ value: "", disabled: false });
-            $("#txtTercero_Descuento").dxNumberBox({ value: "0", disabled: false });
-            $("#txtTercero_DocumentoAuxiliar").dxNumberBox({ value: "0", disabled: false });
             $("#txtTercero_Direccion2").dxTextBox({ value: "", disabled: false });
             $("#txtTercero_FechaRetiro").dxDateBox({ value: "", disabled: false });
 
@@ -4496,6 +4565,14 @@ app.controller('GestionTercerosController', function GestionTercerosController($
         }
 
         if ($rootScope.Edicion > 1) {
+            //Condiciones Comerciales
+            $("#txtTercero_Descuento").dxNumberBox({ value: 0, disabled: false });
+            $("#txtTercero_DocumentoAuxiliar").dxNumberBox({ value: 0, disabled: false });
+            $("#txtTercero_Cupo").dxNumberBox({ value: 0, disabled: false });
+            $("#txtTercero_BloqueaCupo").dxCheckBox({ value: 0, disabled: false });
+            $("#txtTercero_Plazo").dxNumberBox({ value: 0, disabled: false });
+            $("#txtTercero_DiasGracia").dxNumberBox({ value: 0, disabled: false });
+
             $("#TxtTerceros_StrDato0").dxTextBox({ value: "", disabled: false });
             $("#TxtTerceros_StrDato1").dxTextBox({ value: "", disabled: false });
             $("#TxtTerceros_StrDato2").dxTextBox({ value: "", disabled: false });

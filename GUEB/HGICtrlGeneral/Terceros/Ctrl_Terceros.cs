@@ -419,10 +419,6 @@ namespace HGICtrlGeneral.Terceros
 
                     //objeto_retorno.IntActualizaNombre = objeto.IntActualizaNombre;
 
-                    //Condiciones Comerciales
-                    objeto_retorno.IntDescuento = objeto.IntDescuento;
-                    objeto_retorno.IntPorGenDocAux = objeto.IntPorGenDocAux;
-
                     //Información Tributaria
 
                     //objeto_retorno.IntRegimenFiscal = objeto.IntRegimenFiscal;
@@ -445,6 +441,13 @@ namespace HGICtrlGeneral.Terceros
 
                 if (autenticacion.App_Edicion_Codigo > 1)
                 {
+                    //Condiciones Comerciales
+                    objeto_retorno.IntDescuento = objeto.IntDescuento;
+                    objeto_retorno.IntPorGenDocAux = objeto.IntPorGenDocAux;
+                    objeto_retorno.IntCupo = objeto.IntCupo;
+                    objeto_retorno.IntNoBloqueaxCupo = objeto.IntNoBloqueaxCupo;
+                    objeto_retorno.IntPlazo = objeto.IntPlazo;
+                    objeto_retorno.IntDiasGracia = objeto.IntDiasGracia;
 
                     objeto_retorno.StrDato0 = objeto.StrDato0;
                     objeto_retorno.StrDato1 = objeto.StrDato1;
@@ -520,6 +523,11 @@ namespace HGICtrlGeneral.Terceros
                     objeto.StrParametro5 = "0";
                     objeto.StrProvTecnologico = "0";
                     objeto.StrRepresentante = "0";
+
+                    //Condiciones Comerciales
+                    objeto.IntCupo = 0;
+                    objeto.IntPlazo = 0;
+                    objeto.IntDiasGracia = 0;
                 }
 
                 //Se debe actualizar sin importar la edición
@@ -531,10 +539,8 @@ namespace HGICtrlGeneral.Terceros
                 objeto.IntMarcado = 0;
                 objeto.IntActualizaNombre = 0;
                 objeto.IntFacturaSerie = 0;
-                objeto.IntPlazo = 0;
-                objeto.IntDiasGracia = 0;
                 objeto.IntDvC = 0;
-                objeto.IntCupo = 0;
+
                 objeto.DatFechaUNegocio = (DateTime)Cl_Fecha.GetFecha();
                 objeto.DatFechaAct = (DateTime)Cl_Fecha.GetFecha();
                 objeto.StrCategoriaPuntos = "0";
