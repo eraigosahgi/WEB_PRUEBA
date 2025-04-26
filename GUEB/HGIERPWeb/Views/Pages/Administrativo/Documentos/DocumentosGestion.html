@@ -160,6 +160,10 @@
             justify-content: center;
         }
     }
+
+    #Documento_ModalCrearTerceros .modal-dialog {
+        min-width: 800px;
+    }
 </style>
 
 <div class="card" ng-app="app" ng-controller="DocumentosGestionController" id="DocumentosGestionController">
@@ -772,6 +776,135 @@
                                     <div id="Btn_Redimir_Cancelar"></div>
                                 </div>
                             </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ventana modal crear Terceros-->
+    <div id="Documento_ModalCrearTerceros" class="modal fade" style="display: none;">
+
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div id="EncabezadoModal" class="modal-header">
+                    <h5>Maestro de terceros</h5>
+                </div>
+
+                <div class="col-md-12"><hr style="margin-bottom: 0px; margin-top: 0px;"></div>
+
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="dx-field">
+                                <div class="editor_personalizado" id="Documento_CrearTercero_Identificacion"></div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="dx-field">
+                                <div class="editor_personalizado" id="Documento_CrearTercero_DV"></div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="dx-field">
+                                <div class="editor_personalizado" id="Documento_CrearTercero_Nombre"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row" style="margin-bottom: 10px;">
+                        <div class="col-12" style="text-align: right">
+                            <div id="BtnTercero_ConsultaDatosDian_Documento"></div>
+                        </div>
+                    </div>
+
+                    <hr style="margin-top: 0px;" />
+                    <div class="row">
+                        <div class="col-6">
+                            <div class="dx-field">
+                                <div class="editor_personalizado" id="Documento_CrearTercero_TipoIden"></div>
+                            </div>
+                        </div>
+
+                        <div class="col-6">
+                            <div class="dx-field">
+                                <div class="editor_personalizado" id="Documento_CrearTercero_TipoPersona"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-6">
+                            <div class="dx-field">
+                                <div class="editor_personalizado" id="Documento_CrearTercero_PrimerApellido"></div>
+                            </div>
+                        </div>
+
+                        <div class="col-6">
+                            <div class="dx-field">
+                                <div class="editor_personalizado" id="Documento_CrearTercero_SegundoApellido"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-6">
+                            <div class="dx-field">
+                                <div class="editor_personalizado" id="Documento_CrearTercero_PrimerNombre"></div>
+                            </div>
+                        </div>
+
+                        <div class="col-6">
+                            <div class="dx-field">
+                                <div class="editor_personalizado" id="Documento_CrearTercero_SegundoNombre"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-6">
+                            <div class="dx-field">
+                                <div class="editor_personalizado" id="Documento_CrearTercero_NombreComercial"></div>
+                            </div>
+                        </div>
+
+                        <div class="col-6">
+                            <div class="dx-field">
+                                <div class="editor_personalizado" id="Documento_CrearTercero_Telefono"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-6">
+                            <div class="dx-field">
+                                <div class="editor_personalizado" id="Documento_CrearTercero_Direccion"></div>
+                            </div>
+                        </div>
+
+                        <div class="col-6">
+                            <div class="dx-field">
+                                <div class="editor_personalizado" id="Documento_CrearTercero_EmailFE"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-6">
+                            <div class="dx-field">
+                                <div class="editor_personalizado" id="Documento_CrearTercero_RegimenV"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!--<div id="summary_Terceros_PV"></div>-->
+
+                    <div class="row">
+                        <div class="col-md-12 text-center" style="z-index: 9999; margin-top: 20px;">
+                            <div id="Documento_ModalCrearTerceros_BtnAceptar"></div>
+                            <div id="Documento_ModalCrearTerceros_BtnCancelar"></div>
                         </div>
                     </div>
                 </div>

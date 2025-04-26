@@ -3529,7 +3529,6 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 				text: 'Bancos en Forma de Pago',
 				value: datos.IntMostrarBanco,
 				//tabIndex: 11,
-				tabIndex: 10532801,
 				disabled: true,
 				onValueChanged: function (data) {
 					if (data.value == true)
@@ -4999,7 +4998,6 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			$("#TxtParametrosGenerales_Pos_IntCreaMaestroPV").dxCheckBox({
 				text: 'Crea Maestro desde Doc',
 				value: datos.IntCreaMaestroPV,
-				tabIndex: 1053253,
 				disabled: true,
 				onValueChanged: function (data) {
 					if (data.value == true)
@@ -6948,10 +6946,8 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 						break;
 					} else {
 						$("#TxtPrm_AdminGeneral_IntDecimalesPorcentaje").dxNumberBox({ tabIndex: 10532236 });
-						CambiarTabAdmin("Documentos", $rootScope.Edicion);
-						setTimeout(function () { $('#TxtParametrosGenerales_StrIvaGeneral').focus(); }, intervalo_cambio);
+						setTimeout(function () { $('#TxtParametrosGenerales_Pos_IntCreaMaestroPV').focus(); }, intervalo_cambio);
 						break;
-
 					}
 
 				case "TxtParametrosGenerales_StrIvaGeneral":
@@ -7269,30 +7265,37 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 						break;
 					}
 
-
 					//Campos pestaña POS/admin
-				case "TxtPrm_AdminPos_Banco":
-					//CambiarTab("Defecto");
-					//setTimeout(function () { $('#txt_filtro_PG_TipoTercero').focus(); }, intervalo_cambio);
+			    case "TxtPrm_AdminPos_Banco":
 					if ($rootScope.Edicion > 1) {
-						$("#TxtPrm_AdminGeneral_IntFormatoTerceroPuntos").dxLookup({ tabIndex: 10532210 });
-						setTimeout(function () { $('#TxtPrm_AdminGeneral_IntFormatoTerceroPuntos').focus(); }, intervalo_cambio);
+					    $("#TxtPrm_AdminGeneral_IntFormatoTerceroPuntos").dxLookup({ tabIndex: 10532802 });
+					    setTimeout(function () { $('#TxtPrm_AdminGeneral_IntFormatoTerceroPuntos').focus(); }, intervalo_cambio);
+					} else {		    
+					    $("#TxtPrm_AdminGeneral_IntFormatoTerceroPuntos").dxLookup({ tabIndex: -1 });
+					    $("#TxtParametrosGenerales_Pos_IntCreaMaestroPV").dxCheckBox({ tabIndex: 10532210 });
+					    setTimeout(function () { $('#TxtParametrosGenerales_Pos_IntCreaMaestroPV').focus(); }, intervalo_cambio);
 					}
-					else {
-						$("#TxtPrm_AdminPos_Banco").dxCheckBox({ tabIndex: 10532210 });
-						CambiarTabAdmin("Inventarios", $rootScope.Edicion);
-						setTimeout(function () { $('input[accesskey="TxtParametrosGenerales_KardexPorDefecto"]').focus(); }, intervalo_cambio);
-						break;
-					}
-
-				case "TxtPrm_AdminGeneral_IntFormatoTerceroPuntos":
-					//CambiarTab("Defecto");
-					//setTimeout(function () { $('#txt_filtro_PG_TipoTercero').focus(); }, intervalo_cambio);
-
-					$("#TxtPrm_AdminGeneral_IntFormatoTerceroPuntos").dxLookup({ tabIndex: 10532211 });
-					CambiarTabAdmin("Inventarios", $rootScope.Edicion);
-					setTimeout(function () { $('input[accesskey="TxtParametrosGenerales_KardexPorDefecto"]').focus(); }, intervalo_cambio);
 					break;
+
+			    case "TxtPrm_AdminGeneral_IntFormatoTerceroPuntos":
+			        $("#TxtParametrosGenerales_Pos_IntCreaMaestroPV").dxCheckBox({ tabIndex: 10532803 });
+			        setTimeout(function () { $('#TxtParametrosGenerales_Pos_IntCreaMaestroPV').focus(); }, intervalo_cambio);
+			        break;
+
+			    case "TxtParametrosGenerales_Pos_IntCreaMaestroPV":
+			        if ($rootScope.Edicion >= 1) {
+			            $("#TxtParametrosGenerales_Pos_IntCreaMaestroPV").dxCheckBox({ tabIndex: 10532210 });
+			            CambiarTabAdmin("Inventarios", $rootScope.Edicion);
+			            setTimeout(function () { $('input[accesskey="TxtParametrosGenerales_KardexPorDefecto"]').focus(); }, intervalo_cambio);
+			            break;
+			        } else {
+			            $("#TxtParametrosGenerales_Pos_IntCreaMaestroPV").dxCheckBox({ tabIndex: 10532236 });
+			            CambiarTabAdmin("Documentos", $rootScope.Edicion);
+			            setTimeout(function () { $('#TxtParametrosGenerales_StrIvaGeneral').focus(); }, intervalo_cambio);
+			            break;
+			        }
+
+
 
 					//Campos Pestaña Contable
 				case "TxtPrm_Contable_IntInterfazLinea":
@@ -7402,10 +7405,8 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 					break;
 
 				case "TxtParametrosGenerales_Pos_Formato":
-					$("#TxtParametrosGenerales_Pos_IntCreaMaestroPV").dxCheckBox({ tabIndex: 10532172 });
-					$("#TxtParametrosGenerales_Pos_IntTempxUsuario").dxCheckBox({ tabIndex: 10532173 });
-					//setTimeout(function () { $('#TxtParametrosGenerales_Pos_IntMostrarBanco').focus(); }, intervalo_cambio);
-					setTimeout(function () { $('#TxtParametrosGenerales_Pos_IntCreaMaestroPV').focus(); }, intervalo_cambio);
+					$("#TxtParametrosGenerales_Pos_IntTempxUsuario").dxCheckBox({ tabIndex: 10532172 });
+					setTimeout(function () { $('#TxtParametrosGenerales_Pos_IntTempxUsuario').focus(); }, intervalo_cambio);
 					break;
 
 				case "txtPG_TarifaIva":
@@ -7413,7 +7414,6 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 						CambiarTab("Mensajes");
 						break;
 					} else {
-						//setTimeout(function () { $('#txtPG_FormasDePagoDef').focus(); }, intervalo_cambio);
 						envia_foco_al_siguiente_campo(105328023)
 						break;
 					}

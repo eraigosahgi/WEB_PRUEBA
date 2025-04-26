@@ -227,6 +227,53 @@ namespace HGICtrlGeneral.Terceros
         }
 
         /// <summary>
+        /// Obtiene datos de la dian
+        /// </summary>
+        /// <param name="tipo_id"></param>
+        /// <param name="identificacion"></param>
+        /// <returns></returns>
+        public HGInetFeAPI.ServicioEmpresas.Empresa ConsultarDatosDian(string IdentificacionAdquiriente, string TipoIdentificacionAdquiriente)
+        {
+            HGInetFeAPI.ServicioEmpresas.Empresa respuesta_Fe = null;
+            Cl_Configuraciones clase_configuraciones = new Cl_Configuraciones();
+
+            //Proceso para Obtener ruta de la plataforma segun el ambiente
+            AmbientesUrl ambiente_prod = Cl_Enumeracion.GetEnumObjectByValue<AmbientesUrl>(1);
+            AmbientesUrl ambiente_hab = Cl_Enumeracion.GetEnumObjectByValue<AmbientesUrl>(2);
+
+            // obtiene el parámetro de configuración para consultar la URL de Plataforma
+            string ruta_plataforma_servicios = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPlataformaServicios");
+
+            // obtiene numero segun el tipo de identificacion del adquiriente
+            int TipoIdentificacion = Convert.ToInt32(Cl_Enumeracion.GetValueFromAmbiente<TipoIdentificacion>(TipoIdentificacionAdquiriente));
+
+            //Obtengo el serial de FE de la empresa
+            Ctrl_Empresas _empresa = new Ctrl_Empresas(autenticacion);
+            TblEmpresas empresa = _empresa.Consultar(this.autenticacion.App_Parametros.UsuarioCodigoEmpresa);
+
+            if (empresa == null || string.IsNullOrEmpty(empresa.StrSerialFacturaE))
+                throw new ApplicationException("No se encontro Serial de FE configurado en la Empresa");
+
+            try
+            {
+                respuesta_Fe = HGInetFeAPI.Ctl_Empresas.ConsultarAdquiriente(clase_configuraciones.ObtenerUrl(ruta_plataforma_servicios, ambiente_prod, 1), empresa.StrSerialFacturaE, empresa.StrNit, IdentificacionAdquiriente, TipoIdentificacion);
+            }
+            catch (Exception ex)
+            {
+                if (ex.Message.Contains("DataKey"))
+                {
+                    respuesta_Fe = HGInetFeAPI.Ctl_Empresas.ConsultarAdquiriente(clase_configuraciones.ObtenerUrl(ruta_plataforma_servicios, ambiente_hab, 1), empresa.StrSerialFacturaE, empresa.StrNit, IdentificacionAdquiriente, TipoIdentificacion);
+                }
+                else
+                {
+                    throw new ApplicationException(ex.Message, ex.InnerException);
+                }
+            }
+
+            return respuesta_Fe;
+        }
+
+        /// <summary>
         /// Crear
         /// </summary>
         /// <param name="objeto">datos del objeto</param>
@@ -679,7 +726,7 @@ namespace HGICtrlGeneral.Terceros
                 throw new ApplicationException(exception.Message, exception.InnerException);
             }
         }
-        
+
         /// <summary>
         /// ******* MÉTODO SERVICIOS WEB *******
         /// Busca Terceros donde contenga el texto en Nombre, Mail, Identificación, Teléfono
@@ -1523,7 +1570,7 @@ namespace HGICtrlGeneral.Terceros
                         terceros_retorno.Add(tercero_tmp);
 
                 }
-                
+
                 return terceros_retorno;
             }
             catch (Exception excepcion)
@@ -1545,7 +1592,7 @@ namespace HGICtrlGeneral.Terceros
             var tercero_validado = Consultar(terceroCodigo);
 
             if (tercero_validado != null && tercero_validado.IntTEstado == 1)
-                return true; 
+                return true;
             else
                 throw new ApplicationException("El tercero no existe o no está activo.");
         }

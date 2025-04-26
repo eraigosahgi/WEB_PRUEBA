@@ -65,6 +65,16 @@
         });
     }
 
+    //Obtener datos Dian
+    this.ObtenerDatosDian = function (IdentificacionAdquiriente, TipoIdentificacionAdquiriente) {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Terceros/ObtenerDatosDian?IdentificacionAdquiriente=' + IdentificacionAdquiriente + '&TipoIdentificacionAdquiriente=' + TipoIdentificacionAdquiriente).then(function (response) {
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
+
     // Servicios de los Grids en el tab Movimiento
 
     //Obtener Movimientos

@@ -952,6 +952,39 @@ namespace HGIWebApi.ApiControllers
             }
         }
 
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Terceros/ObtenerDatosDian")]
+        public HttpResponseMessage ObtenerDatosDian(string IdentificacionAdquiriente, string TipoIdentificacionAdquiriente, bool valida_permiso = false)
+        {
+            try
+            {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+                Ctrl_Terceros _objeto = new Ctrl_Terceros(auth);
+
+                HGInetFeAPI.ServicioEmpresas.Empresa DatosDian = _objeto.ConsultarDatosDian(IdentificacionAdquiriente, TipoIdentificacionAdquiriente);
+
+                var resultado = new
+                {
+                    DatosDian.EmailAdmin,
+                    DatosDian.RazonSocial
+                };
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
         #endregion
 
         #region Actualizar

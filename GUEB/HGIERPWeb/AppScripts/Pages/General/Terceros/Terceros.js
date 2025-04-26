@@ -534,7 +534,10 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 
             if (Datos_Tercero_Codigo != "" && Datos_Tercero_Codigo != undefined && Datos_Tercero_Codigo.length <= 50) {
                 CalcularDV();
+                $("#BtnTercero_ConsultaDatosDian").dxButton({ disabled: false })
+
             } else {
+                $("#BtnTercero_ConsultaDatosDian").dxButton({ disabled: true })
                 // Validar campo vacío
                 $('#txtTercero_Id').dxTextBox({}).dxValidator({
                     validationGroup: GrupoValidarTerceroGestion,
@@ -2201,6 +2204,49 @@ app.controller('GestionTercerosController', function GestionTercerosController($
             TercerosIrAConsulta();
         }
     });
+
+    $("#BtnTercero_ConsultaDatosDian").dxButton({
+        icon: "search",
+        text: "Consulta Dian",
+        type: "normal",
+        onClick: function (e) {
+
+            const idValidator = $("#txtTercero_Id").dxValidator("instance");
+            const tipoDocValidator = $("#txtTercero_Tipo_Id").dxValidator("instance");
+
+            const idResult = idValidator.validate();
+            const tipoDocResult = tipoDocValidator.validate();
+
+            if (idResult.isValid && tipoDocResult.isValid) {
+                SrvTerceros.ObtenerDatosDian(Datos_Tercero_Codigo, Datos_Tercero_TipoIden).then(function (response) {
+                    descomponerNombre(response.RazonSocial)
+                    $("#txtTercero_Email").dxTextBox({ value: response.EmailAdmin });
+                    $("#txtTercero_EmailFE").dxTextBox({ value: response.EmailAdmin });
+                });
+            }
+        }
+    });
+
+    function descomponerNombre(razonSocial) {
+        const partes = razonSocial.trim().split(" ");
+
+        if (partes.length > 0 && partes.length < 5) {
+            const primerApellido = partes[0] || "";
+            const segundoApellido = partes[1] || "";
+            const primerNombre = partes[2] || "";
+            const segundoNombre = partes[3] || "";
+
+            $("#txtTercero_PApellido").dxTextBox({ value: primerApellido });
+            $("#txtTercero_SApellido").dxTextBox({ value: segundoApellido });
+            $("#txtTercero_PNombre").dxTextBox({ value: primerNombre });
+            $("#txtTercero_SNombre").dxTextBox({ value: segundoNombre });
+        } else {
+            $("#txtTercero_PApellido").dxTextBox({ value: razonSocial });
+            $("#txtTercero_SApellido").dxTextBox({ value: "" });
+            $("#txtTercero_PNombre").dxTextBox({ value: "" });
+            $("#txtTercero_SNombre").dxTextBox({ value: "" });
+        }
+    }
 
     function Concatenar() {
 
@@ -4523,9 +4569,9 @@ app.controller('GestionTercerosController', function GestionTercerosController($
             $("#txtTercero_Tipo_Id").dxLookup("instance").focus();
         }, 500);
 
-        $("#BtnGuardarTercero").dxButton({
-            visible: !solo_ver,//Se agrega este proceso para validar si el usuario le dio ver o editar
-        });
+        //Se agrega este proceso para validar si el usuario le dio ver o editar
+        $("#BtnGuardarTercero").dxButton({ visible: !solo_ver });
+        $("#BtnTercero_ConsultaDatosDian").dxButton({ visible: !solo_ver });
 
         //Validar Digito verificador
         if (data.IntDv === null || data.IntDv === "" || data.IntDv === undefined) {
@@ -4542,7 +4588,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 
         //Valores por defecto de los campos en Parámetros Generales.
         var Valores_Defecto = JSON.parse(sessionStorage.getItem("Valores_Defecto"));
-
+       
         if ($rootScope.Edicion >= 1) {
 
             $("#txtTercero_Sector").dxLookup({ value: Valores_Defecto.TblSectoresDef, disabled: false });
@@ -4615,14 +4661,14 @@ app.controller('GestionTercerosController', function GestionTercerosController($
         $("#txtTercero_Telefono").dxTextBox({ value: Valores_Defecto.StrTerTelefonoDef, disabled: false });
         $("#txtTercero_Celular").dxNumberBox({ value: "", disabled: false });
         $("#txtTercero_FechaIng").dxDateBox({ value: now, disabled: false });
-        $("#txtTercero_Tipo_Persona").dxLookup({ value: "1", disabled: false });
+        $("#txtTercero_Tipo_Persona").dxLookup({ value: (Valores_Defecto.IntTipoPersonaDef).toString(), disabled: false });
         $("#txtTercero_Fax").dxTextBox({ value: "", disabled: false });
         $("#txtTercero_Web").dxTextBox({ value: "", disabled: false });
         $("#txtTercero_Ciudad").dxLookup({ value: Valores_Defecto.TblCiudadesDef, disabled: false });
         $("#txtTercero_Email").dxTextBox({ value: "", disabled: false });
         $("#txtTercero_Actividad_Economica").dxLookup({ value: "01", disabled: false });
         $("#txtTercero_CodigoPostalDIAN").dxLookup({ value: Valores_Defecto.StrTerCodPostalDef, disabled: false });
-        $("#txtTercero_Regimen_Ventas").dxLookup({ value: 0, disabled: false });
+        $("#txtTercero_Regimen_Ventas").dxLookup({ value: Valores_Defecto.IntRegimenDef, disabled: false });
         $("#txtTercero_Resp05").dxCheckBox({ value: "", disabled: false });
         $("#txtTercero_Resp07").dxCheckBox({ value: "", disabled: false });
         $("#txtTercero_Resp09").dxCheckBox({ value: "", disabled: false });
@@ -4830,9 +4876,10 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 
         Proceso = "Nuevo";
         $('.validation-summary-errors').remove();
-        $("#BtnGuardarTercero").dxButton({
-            visible: true,//Se agrega este proceso para validar si el usuario le dio ver o editar
-        });
+
+        //Se agrega este proceso para validar si el usuario le dio ver o editar
+        $("#BtnGuardarTercero").dxButton({ visible: true });
+        $("#BtnTercero_ConsultaDatosDian").dxButton({ visible: true, disabled: true })
     }
 
 

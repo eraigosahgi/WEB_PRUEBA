@@ -21,7 +21,7 @@ var AppSrvListaGenerica = angular.module('AppSrvListaGenerica', ['dx'])
 	this.ObtenerFiltro = function (data) {
 		var Titulo, Nombre, Icono, Tecla, urlapi, urlapi2, urlapi3, Campo_Codigo, Campo_Descripcion, Campo_Seguridad, ValidarVacio, index, LargoCodigo, LargoTexto, Nombre_Function, Ocultar_Lista, Grupo_Validacion, TextoLibre, Valor, Contenedor, Parametro, Accesskey;
 
-
+        
 		Titulo = (data.Titulo == undefined || data.Titulo == "") ? data.Nombre : data.Titulo;
 		Nombre = data.Nombre;
 		Icono = data.Icono;
@@ -513,7 +513,7 @@ function CargarListaLookupGen(url, Nombre, titulo, codigo, descripcion, index, N
 		useNativeScrolling: true,
 		cancelButtonText: "Cancelar",
 		showClearButton: true,
-		clearButtonText: (opcionTodos != undefined) ? opcionTodos : 'Limpiar',
+		clearButtonText: (opcionTodos != undefined && opcionTodos != "") ? opcionTodos : 'Limpiar',
 		dropDownOptions: {
 			hideOnOutsideClick: true,
 			showTitle: true,
