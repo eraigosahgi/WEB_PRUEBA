@@ -121,6 +121,7 @@
     <Compile Include="Enumerables\DatosFijos\PlantillaCorreo.cs" />
     <Compile Include="Enumerables\DatosFijos\TipoAnexoFormato.cs" />
     <Compile Include="Enumerables\DatosFijos\TipoContratoEmpleado.cs" />
+    <Compile Include="Enumerables\DatosFijos\TipoDocElectronicoFormato.cs" />
     <Compile Include="Enumerables\DatosFijos\TipoEmpleados.cs" />
     <Compile Include="Enumerables\DatosFijos\EstadoFacturaE.cs" />
     <Compile Include="Enumerables\DatosFijos\Factura.cs" />

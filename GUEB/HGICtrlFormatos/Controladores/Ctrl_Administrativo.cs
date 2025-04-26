@@ -62,19 +62,20 @@ namespace HGICtrlFormatos
 					Cl_ClienteRest<List<TblFormatosNet>> cliente_rest = new Cl_ClienteRest<List<TblFormatosNet>>(string.Format("{0}/api/FormatosNet/ConsultarFormatosCentralizadoCodigo?empresa_identificacion={1}", url_central, empresa_identificacion), 1, "");
 					try
 					{
-						datos_formato = cliente_rest.GET().FirstOrDefault();	
+						datos_formato = cliente_rest.GET().FirstOrDefault();
 					}
 					catch (Exception ex)
 					{
 					}
 
 				}
-				else {
+				else
+				{
 					//Obtener diseño de formato.
 					Ctrl_FormatosNet ctrl_formatos = new Ctrl_FormatosNet(autenticacion);
 					datos_formato = ctrl_formatos.Consultar(cod_formato);
 				}
-				
+
 
 				if (datos_formato != null)
 				{
@@ -97,7 +98,7 @@ namespace HGICtrlFormatos
 						Cl_FuncionesBDErp ctrl_erp = new Cl_FuncionesBDErp(autenticacion);
 
 						//Obtiene los datos en BD
-						DataTable data_documentos = ctrl_erp.GetSqlDocumentos(codigo_transaccion, numero_documento, cod_formato);
+						DataTable data_documentos = ctrl_erp.GetSqlDocumentos(codigo_transaccion, numero_documento, cod_formato, false, tbl_transaccion.IntTipoDocumentoElectronico);
 						DataTable data_detalles = ctrl_erp.GetSqlDetalleDocumento(codigo_transaccion, numero_documento, "", cod_formato, false);
 
 						//Copia los datatable para insertar en el dataset

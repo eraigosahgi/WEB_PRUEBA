@@ -228,6 +228,16 @@ namespace HGIData.Objetos
 		public DateTime DocAuxFecha { get; set; }
 		public string ConceptosNotasDIAN { get; set; }
 		public string ConceptosNotasDIANDes { get; set; }
+		public short CodigoTipoDocumentoElectronico { get; set; }
+		public string DesTipoDocumentoElectronico { get; set; }
+		public string NombreComercialAdicional { get; set; }
+		public string DireccionAdicional { get; set; }
+		public string TelefonoAdicional { get; set; }
+		public string CorreoAdicional { get; set; }
+		public string CiudadAdicional { get; set; }
+
+
+
 		public List<DocumentoDetalle> Detalles { get; set; }
 	}
 }

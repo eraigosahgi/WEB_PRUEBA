@@ -1387,7 +1387,7 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 			}
 			catch (Exception exception)
 			{
-                return 0;
+				return 0;
 			}
 		}
 
@@ -1552,7 +1552,7 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 			}
 			catch (Exception exception)
 			{
-                return 0;
+				return 0;
 			}
 		}
 
@@ -1937,7 +1937,7 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 			}
 		}
 
-		public DataTable GetSqlDocumentos(string PTransaccion, long PDocumento, int PFormato1, bool PBolDesdeImprimir = false)
+		public DataTable GetSqlDocumentos(string PTransaccion, long PDocumento, int PFormato1, bool PBolDesdeImprimir = false, int tipo_documento_fe = 0)
 		{
 			string Strsql;
 			string StrMarcaAgua;
@@ -2057,6 +2057,13 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 			Strsql += ",TblTransacciones.StrDescripcion as TransaccionDes" + Environment.NewLine;
 			Strsql += ",TblTransacciones.StrResolucion as TransaccionResDian" + Environment.NewLine;
 			Strsql += ",TblTransacciones.StrPrefijo as TransaccionPrefijo" + Environment.NewLine;
+
+			Strsql += ",TblTransacciones.IntTipoDocumentoElectronico as CodigoTipoDocumentoElectronico" + Environment.NewLine;
+
+			string descripcion_tipo_doc_fe = Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<TipoDocElectronicoFormato>(tipo_documento_fe));
+
+			Strsql += ",'" + descripcion_tipo_doc_fe + "' as DesTipoDocumentoElectronico" + Environment.NewLine;
+
 			Strsql += ",TblTerceros.StrNombre as TerceroNombre" + Environment.NewLine;
 			Strsql += ",TblTerceros.StrNombreComercial as TerceroNombreComercial" + Environment.NewLine;
 			Strsql += ",TblTerceros.StrDireccion as TerceroDireccion" + Environment.NewLine;

@@ -80,7 +80,25 @@ namespace HGICtrlAdministrativo.Movimientos
 			if (obligado == null)
 				throw new ApplicationException(string.Format("No se encontraron datos del Obligado a facturar con identificación {0}", empresa.StrNit));
 
-			CalculoCufe(id_documentos, transaccion, obligado.IntIdentificacion);
+			/*Valida si el PDF será generado desde ERP Web o Desde FE para calcular el CUFE*/
+			int habilita_formatos_web = Convert.ToInt32(Cl_InfoConfiguracionServer.ObtenerAppSettings("HabilitaFormatosWeb"));
+			bool genera_pdf = false;
+
+			switch (habilita_formatos_web)
+			{
+				case 1:
+					genera_pdf = true;
+					break;
+				case 2:
+					TblRegistro registro_db = context.TblRegistro.FirstOrDefault();
+
+					if (registro_db.IntClienteTramitado)
+						genera_pdf = true;
+					break;
+			}
+
+			if (genera_pdf)
+				CalculoCufe(id_documentos, transaccion, obligado.IntIdentificacion);
 
 			foreach (Guid item in id_documentos)
 			{
@@ -128,7 +146,7 @@ namespace HGICtrlAdministrativo.Movimientos
 
 					var documento_Fe = (dynamic)null;
 
-					documento_Fe = ConvertirFe(item, empresa, transaccion, obligado);
+					documento_Fe = ConvertirFe(item, empresa, transaccion, obligado, false, genera_pdf);
 					Lista_documentos.Add(documento_Fe);
 					LotePeticion += 1;
 
@@ -290,7 +308,7 @@ namespace HGICtrlAdministrativo.Movimientos
 		}
 
 
-		public dynamic ConvertirFe(Guid id_documento, TblEmpresas empresa, TblTransacciones transaccion, TblTerceros obligado, bool vista_previa = false)
+		public dynamic ConvertirFe(Guid id_documento, TblEmpresas empresa, TblTransacciones transaccion, TblTerceros obligado, bool vista_previa = false, bool genera_pdf = false)
 		{
 
 			//Obtener los campos de la tabla TblEmpresasCamposFormato
@@ -315,7 +333,7 @@ namespace HGICtrlAdministrativo.Movimientos
 				throw new ApplicationException("Documento ya sincronizado");
 
 			var documento_Fe = (dynamic)null;
-			documento_Fe = ConvertirFeEncabezado(documento, transaccion, obligado, empresa, empresaFormato);
+			documento_Fe = ConvertirFeEncabezado(documento, transaccion, obligado, empresa, empresaFormato, genera_pdf);
 
 			return documento_Fe;
 		}
@@ -323,7 +341,7 @@ namespace HGICtrlAdministrativo.Movimientos
 
 
 
-		private dynamic ConvertirFeEncabezado(TblDocumentos documento, TblTransacciones transaccion, TblTerceros Obligado, TblEmpresas empresa, TblEmpresasCamposFormato empresaFormato)
+		private dynamic ConvertirFeEncabezado(TblDocumentos documento, TblTransacciones transaccion, TblTerceros Obligado, TblEmpresas empresa, TblEmpresasCamposFormato empresaFormato, bool genera_pdf = false)
 		{
 
 			//Proceso para validar que tipo de documento se va a convertir
@@ -359,7 +377,10 @@ namespace HGICtrlAdministrativo.Movimientos
 				}
 
 				documento_obj.DocumentoFormato = new HGInetFeAPI.ServicioFactura.Formato();
-				documento_obj.DocumentoFormato.Codigo = transaccion.IntFormatoFactura;
+
+				if (!genera_pdf)
+					documento_obj.DocumentoFormato.Codigo = transaccion.IntFormatoPlataformaFE;
+
 				documento_obj.DocumentoFormato.CamposPredeterminados = new List<HGInetFeAPI.ServicioFactura.FormatoCampo>();
 				HGInetFeAPI.ServicioFactura.FormatoCampo campo = new HGInetFeAPI.ServicioFactura.FormatoCampo();
 
@@ -450,7 +471,10 @@ namespace HGICtrlAdministrativo.Movimientos
 				documento_obj.FechaFactura = doc_factura.DatFecha;
 				documento_obj.Concepto = documento.IntConceptoNotasDian.ToString();
 				documento_obj.DocumentoFormato = new HGInetFeAPI.ServicioNotaCredito.Formato();
-				documento_obj.DocumentoFormato.Codigo = transaccion.IntFormatoFactura;
+
+				if (!genera_pdf)
+					documento_obj.DocumentoFormato.Codigo = transaccion.IntFormatoPlataformaFE;
+
 				documento_obj.DocumentoFormato.CamposPredeterminados = new List<HGInetFeAPI.ServicioNotaCredito.FormatoCampo>();
 
 				if (empresa.Logo != null)
@@ -500,7 +524,10 @@ namespace HGICtrlAdministrativo.Movimientos
 				documento_obj.FechaFactura = doc_factura.DatFecha;
 				documento_obj.Concepto = documento.IntConceptoNotasDian.ToString();
 				documento_obj.DocumentoFormato = new HGInetFeAPI.ServicioNotaDebito.Formato();
-				documento_obj.DocumentoFormato.Codigo = transaccion.IntFormatoFactura;
+
+				if (!genera_pdf)
+					documento_obj.DocumentoFormato.Codigo = transaccion.IntFormatoPlataformaFE;
+
 				documento_obj.DocumentoFormato.CamposPredeterminados = new List<HGInetFeAPI.ServicioNotaDebito.FormatoCampo>();
 
 				if (empresa.Logo != null)
@@ -595,7 +622,12 @@ namespace HGICtrlAdministrativo.Movimientos
 				documento_obj.Documento = documento.IntDocumento;
 				documento_obj.NumeroResolucion = transaccion.StrNumResolucion;
 				documento_obj.Prefijo = transaccion.StrPrefijo;
-				documento_obj.Cufe = documento.StrFacturaECufe;
+
+				if (genera_pdf)
+					documento_obj.Cufe = documento.StrFacturaECufe;
+				else
+					documento_obj.Cufe = string.Empty;
+
 				documento_obj.Nota = documento.StrObservaciones;
 				documento_obj.Moneda = documento.TblMonedas.StrCodigoMonedaIso;
 
@@ -750,7 +782,8 @@ namespace HGICtrlAdministrativo.Movimientos
 
 			documento_obj.DocumentoDetalles = lista_detalle;
 
-			GenerarPDFDocumento(ref documento_obj, documento, tipo_doc, transaccion);
+			if (genera_pdf)
+				GenerarPDFDocumento(ref documento_obj, documento, tipo_doc, transaccion);
 
 			return documento_obj;
 		}
@@ -1375,7 +1408,7 @@ namespace HGICtrlAdministrativo.Movimientos
 				Cl_FuncionesBDErp ctrl_erp = new Cl_FuncionesBDErp(autenticacion);
 
 				//Obtiene los datos en BD
-				DataTable data_documentos = ctrl_erp.GetSqlDocumentos(documento.IntTransaccion, documento.IntDocumento, cod_formato);
+				DataTable data_documentos = ctrl_erp.GetSqlDocumentos(documento.IntTransaccion, documento.IntDocumento, cod_formato, false, transaccion.IntTipoDocumentoElectronico);
 				DataTable data_detalles = ctrl_erp.GetSqlDetalleDocumento(documento.IntTransaccion, documento.IntDocumento, "", cod_formato, false);
 
 				//Copia los datatable para insertar en el dataset
