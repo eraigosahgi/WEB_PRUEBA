@@ -2064,6 +2064,12 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 
 			Strsql += ",'" + descripcion_tipo_doc_fe + "' as DesTipoDocumentoElectronico" + Environment.NewLine;
 
+			Strsql += ",TblTransacciones.StrNombreComercialAdd as NombreComercialAdicional" + Environment.NewLine;
+			Strsql += ",TblTransacciones.StrDireccionAdd as DireccionAdicional" + Environment.NewLine;
+			Strsql += ",TblTransacciones.StrTelefonoAdd as TelefonoAdicional" + Environment.NewLine;
+			Strsql += ",TblTransacciones.StrCorreoAdd as CorreoAdicional" + Environment.NewLine;
+			Strsql += ",TblTransacciones.StrCiudadAdd as CiudadAdicional" + Environment.NewLine;
+
 			Strsql += ",TblTerceros.StrNombre as TerceroNombre" + Environment.NewLine;
 			Strsql += ",TblTerceros.StrNombreComercial as TerceroNombreComercial" + Environment.NewLine;
 			Strsql += ",TblTerceros.StrDireccion as TerceroDireccion" + Environment.NewLine;
