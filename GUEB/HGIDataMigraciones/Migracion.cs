@@ -687,6 +687,18 @@ namespace HGIDataMigraciones
 				/*Se habilitan todos los trigger de la tabla*/
 				ALTER TABLE TblProductos ENABLE TRIGGER ALL;
 
+
+				/*Se Inahiblitan todos los trigger de la tabla*/
+				ALTER TABLE TblParametrosContabilidadAdm DISABLE TRIGGER ALL;
+
+				UPDATE TblParametrosContabilidadAdm
+				SET StrFPagoDian = '*'
+				WHERE StrFPagoDian IS NULL
+
+				/*Se Deshabilitan todos los trigger de la tabla*/
+				ALTER TABLE TblParametrosContabilidadAdm ENABLE TRIGGER ALL;
+
+
 				/*Se Inahiblitan todos los trigger de la tabla*/
 				ALTER TABLE TblTransacciones DISABLE TRIGGER ALL;
 
