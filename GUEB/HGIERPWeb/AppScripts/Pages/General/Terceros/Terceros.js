@@ -2793,7 +2793,6 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                 headerFilter: {
                     visible: true
                 },
-
                 // Insertar
                 onRowInserting: function (e) {
                     $("#gridContactos").dxDataGrid({ focusedRowKey: "" });
@@ -2816,7 +2815,11 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                     }
 
                     if (e.parentType === 'dataRow' && e.dataField === "StrMail") {
-                        $('#gridContactos').dxDataGrid('instance').columnOption('StrMail', 'validationRules', [{ type: 'required', message: 'Email es requerido.' }]);
+                        $('#gridContactos').dxDataGrid('instance').columnOption('StrMail', 'validationRules', [{ type: 'required', message: 'Email es requerido.' }, { type: "email", message: "El Email no tiene el formato correcto" }]);
+                    }
+
+                    if (e.parentType === 'dataRow' && e.dataField === "StrCiudad") {
+                        $('#gridContactos').dxDataGrid('instance').columnOption('StrCiudad', 'validationRules', [{ type: 'required', message: 'Ciudad es requerido.' }]);
                     }
 
                     //if (e.parentType === 'dataRow' && e.dataField === "IntPerfil") {
@@ -2868,7 +2871,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                         validationRules: [
                             {
                                 type: 'required',
-                                message: 'Este campo es requerido',
+                                message: 'Contacto es requerido',
                             },
                             {
                                 type: "stringLength",
@@ -2930,6 +2933,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                             dataSource: DevExpress.data.AspNet.createStore({
                                 key: 'IntIdProfesion',
                                 loadUrl: `${sessionStorage.getItem("RutaServicios")}api/Profesiones/ConsultarNew`,
+                                loadParams: { select: "[ 'IntIdProfesion','Strnombre']" },
                                 onBeforeSend(method, ajaxOptions) {
                                     ajaxOptions.headers = {
                                         'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
@@ -2937,7 +2941,9 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                                 },
                             }),
                             valueExpr: 'IntIdProfesion',
-                            displayExpr: 'Strnombre',
+                            displayExpr: function (item) {
+                                return item.IntIdProfesion + ' - ' + item.Strnombre;
+                            },
                             searchExpr: ['IntIdProfesion', 'Strnombre']
                         },
                         validationRules: [
@@ -2960,6 +2966,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                             dataSource: DevExpress.data.AspNet.createStore({
                                 key: 'StrIdParentesco',
                                 loadUrl: `${sessionStorage.getItem("RutaServicios")}api/Parentesco/ConsultarNew`,
+                                loadParams: { select: "[ 'StrIdParentesco','StrDescripcion']" },
                                 onBeforeSend(method, ajaxOptions) {
                                     ajaxOptions.headers = {
                                         'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
@@ -2967,7 +2974,9 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                                 },
                             }),
                             valueExpr: 'StrIdParentesco',
-                            displayExpr: 'StrDescripcion',
+                            displayExpr: function (item) {
+                                return item.StrIdParentesco + ' - ' + item.StrDescripcion;
+                            },
                             searchExpr: ['StrIdParentesco', 'StrDescripcion']
                         },
                         validationRules: [
@@ -2995,8 +3004,29 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                         caption: 'Ciudad',
                         dataField: 'StrCiudad',
                         dataType: 'string',
-                        width: "5%",
+                        width: "10%",
+                        lookup: {
+                            dataSource: DevExpress.data.AspNet.createStore({
+                                key: 'StrIdCiudad',
+                                loadUrl: `${sessionStorage.getItem("RutaServicios")}api/Ciudades/ConsultarNew`,
+                                loadParams: { select: "[ 'StrIdCiudad','StrDescripcion']" },
+                                onBeforeSend(method, ajaxOptions) {
+                                    ajaxOptions.headers = {
+                                        'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                    };
+                                },
+                            }),
+                            valueExpr: 'StrIdCiudad',
+                            displayExpr: function (item) {
+                                return item.StrIdCiudad + ' - ' + item.StrDescripcion;
+                            },
+                            searchExpr: ['StrIdCiudad', 'StrDescripcion']
+                        },
                         validationRules: [
+                            {
+                                type: 'required',
+                                message: 'Ciudad es requerido',
+                            },
                             {
                                 type: "stringLength",
                                 max: 50,
@@ -3029,24 +3059,31 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                         ],
                     },
                     {
-                        caption: 'Mail',
-                        dataField: 'StrMail',
-                        dataType: 'string',
-                        width: "15%",
-                        validationRules: [
-                            {
-                                type: "stringLength",
-                                max: 200,
-                                message: "Emial no puede ser mayor a 200 caracteres."
-                            }
-                        ],
-                    },
-                    {
                         caption: 'Perfil',
                         dataField: 'IntPerfil',
                         dataType: 'number',
                         width: "5%",
-                    }
+                    },
+                    {
+                        caption: 'Mail',
+                        dataField: 'StrMail',
+                        width: "15%",
+                        validationRules: [
+                            {
+                                type: 'required',
+                                message: 'Campo email es requerido',
+                            },
+                            {
+                                type: "stringLength",
+                                max: 200,
+                                message: "Email no puede ser mayor a 200 caracteres."
+                            },
+                            {
+                                type: "email",
+                                message: "El Email no tiene el formato correcto"
+                            }
+                        ],
+                    },
                 ]
             });
 
@@ -4163,26 +4200,26 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                 type: "default",
                 onClick: function (e) {
 
-                	var reporte = {
-                		InformePadre: "2310122",
-                		Informe: "2310122",
+                    var reporte = {
+                        InformePadre: "2310122",
+                        Informe: "2310122",
 
-                		IdentificacionTercero: Datos_Tercero_Codigo
-                	}
+                        IdentificacionTercero: Datos_Tercero_Codigo
+                    }
 
-                	$.ajax({
-                		url: sessionStorage.getItem("RutaServicios") + '/api/ObtenerAutenticacion', type: 'GET',
-                		headers:
+                    $.ajax({
+                        url: sessionStorage.getItem("RutaServicios") + '/api/ObtenerAutenticacion', type: 'GET',
+                        headers:
 						{
-							'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+						    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
 						},
-                		success: function (datos) {
-                			OpenNewWindowPost(sessionStorage.getItem("RutaServicios") + "/Views/Informes.aspx", {
-                				auth: JSON.stringify(datos),
-                				grupo_reporte: JSON.stringify(reporte)
-                			});
-                		}
-                	});
+                        success: function (datos) {
+                            OpenNewWindowPost(sessionStorage.getItem("RutaServicios") + "/Views/Informes.aspx", {
+                                auth: JSON.stringify(datos),
+                                grupo_reporte: JSON.stringify(reporte)
+                            });
+                        }
+                    });
 
                 }
             });
@@ -4588,7 +4625,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 
         //Valores por defecto de los campos en Parámetros Generales.
         var Valores_Defecto = JSON.parse(sessionStorage.getItem("Valores_Defecto"));
-       
+
         if ($rootScope.Edicion >= 1) {
 
             $("#txtTercero_Sector").dxLookup({ value: Valores_Defecto.TblSectoresDef, disabled: false });
