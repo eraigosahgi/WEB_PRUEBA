@@ -151,8 +151,6 @@ namespace HGICtrlAdministrativo.Movimientos
                 producto = _producto.Consultar(objeto.StrProducto);
 
                 objeto.StrUnidad = producto.StrUnidad;
-                objeto.DatFecha1 = (objeto.DatFecha1.HasValue) ? objeto.DatFecha1.Value : DateTime.Now;
-                objeto.DatFecha2 = (objeto.DatFecha2.HasValue) ? objeto.DatFecha2.Value : DateTime.Now;
 
                 objeto.StrTalla = !string.IsNullOrWhiteSpace(detalle.StrTalla) ? detalle.StrTalla : "0";
                 objeto.StrLote = !string.IsNullOrWhiteSpace(detalle.StrLote) ? detalle.StrLote : "0";
@@ -433,8 +431,8 @@ namespace HGICtrlAdministrativo.Movimientos
                     new SqlParameter("@IntVUSaldoI", objeto_bd.IntVUSaldoI),
                     new SqlParameter("@IntSaldoF", objeto_bd.IntSaldoF),
                     new SqlParameter("@IntVUSaldoF", objeto_bd.IntVUSaldoF),
-                    new SqlParameter("@DatFecha1", objeto_bd.DatFecha1),
-                    new SqlParameter("@DatFecha2", objeto_bd.DatFecha2),
+                    new SqlParameter("@DatFecha1", objeto_bd.DatFecha1 ?? (object)DBNull.Value ),
+                    new SqlParameter("@DatFecha2", objeto_bd.DatFecha2 ?? (object)DBNull.Value ),
                     new SqlParameter("@StrSucursal", objeto_bd.StrSucursal),
                     new SqlParameter("@StrCCosto", objeto_bd.StrCCosto),
                     new SqlParameter("@StrSubCCosto", objeto_bd.StrSubCCosto),

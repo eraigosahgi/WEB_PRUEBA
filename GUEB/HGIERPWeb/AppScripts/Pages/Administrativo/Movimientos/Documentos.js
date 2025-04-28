@@ -5246,6 +5246,38 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                                                 }
                                             }
                                         }
+                                    } else if (endPosition == 0 && startPosition == 0) {
+                                        enter_ultimo = 0;
+
+                                        if (configuracion_transaccion_documento.det_mostrar_intfecha2) {
+                                            setTimeout(function () { $('#txtDocumento_Detalle_Fecha2_cursor_' + indice).focus(); }, 200);
+                                        } else if (configuracion_transaccion_documento.det_mostrar_sucursal) {
+                                            setTimeout(function () { $('#txt_filtro_Documento_Detalle_Sucursal_' + indice).focus(); }, 200);
+                                        } else if (configuracion_transaccion_documento.det_mostrar_ccosto) {
+                                            setTimeout(function () { $('#txt_filtro_Documento_Detalle_Ccosto_' + indice).focus(); }, 200);
+                                        } else if (configuracion_transaccion_documento.det_mostrar_subccosto) {
+                                            setTimeout(function () { $('#txt_filtro_Documento_Detalle_SubCcosto_' + indice).focus(); }, 200);
+                                        } else if (configuracion_transaccion_documento.det_mostrar_costo && configuracion_transaccion_documento.det_capturar_costo) {
+                                            setTimeout(function () { $('#txtDocumento_Detalle_VrCosto_cursor_' + indice).focus(); }, 200);
+                                        } else {
+                                            if ((!configuracion_transaccion_documento.det_mostrar_intfecha2) && (!configuracion_transaccion_documento.det_mostrar_sucursal) && (!configuracion_transaccion_documento.det_mostrar_ccosto) && (!configuracion_transaccion_documento.det_mostrar_subccosto) && (!configuracion_transaccion_documento.det_mostrar_costo || !configuracion_transaccion_documento.det_capturar_costo)) {
+                                                const nextIndex = options.row.rowIndex + 2;
+
+                                                if (options.data.IdSeguridad == "" || options.data.IdSeguridad == undefined) {
+                                                    //GuardarDocumentoDetalle(detalle, options.row.rowIndex + 1);
+                                                    $('#txtDocumento_Detalle_Boton_' + (options.row.rowIndex + 1)).focus();
+                                                    //$("#txtDocumento_Detalle_Boton_" + (options.row.rowIndex + 1)).hide();
+                                                } else {
+                                                    var datos = $("#txtDocumento_Detalle_Boton_" + (options.row.rowIndex + 1));
+                                                    if (datos[0].accessKey == "si") {
+                                                        $('#txtDocumento_Detalle_Boton_' + (options.row.rowIndex + 1)).focus();
+                                                        //ActualizarDocumentoDetalle(detalle, (options.row.rowIndex + 1));
+                                                    } else {
+                                                        setTimeout(function () { $('#txtDocumento_Detalle_Producto_cursor_' + nextIndex).focus(); }, 200);
+                                                    }
+                                                }
+                                            }
+                                        }
                                     } else {
                                         enter_ultimo = 0;
                                     }
@@ -5334,6 +5366,36 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                                                         } else {
                                                             setTimeout(function () { $('#txtDocumento_Detalle_Producto_cursor_' + nextIndex).focus(); }, 200);
                                                         }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    } else if (endPosition == 0 && startPosition == 0) {
+                                        enter_ultimo = 0;
+
+                                        if (configuracion_transaccion_documento.det_mostrar_sucursal) {
+                                            setTimeout(function () { $('#txt_filtro_Documento_Detalle_Sucursal_' + indice).focus(); }, 200);
+                                        } else if (configuracion_transaccion_documento.det_mostrar_ccosto) {
+                                            setTimeout(function () { $('#txt_filtro_Documento_Detalle_Ccosto_' + indice).focus(); }, 200);
+                                        } else if (configuracion_transaccion_documento.det_mostrar_subccosto) {
+                                            setTimeout(function () { $('#txt_filtro_Documento_Detalle_SubCcosto_' + indice).focus(); }, 200);
+                                        } else if (configuracion_transaccion_documento.det_mostrar_costo && configuracion_transaccion_documento.det_capturar_costo) {
+                                            setTimeout(function () { $('#txtDocumento_Detalle_VrCosto_cursor_' + indice).focus(); }, 200);
+                                        } else {
+                                            if ((!configuracion_transaccion_documento.det_mostrar_sucursal) && (!configuracion_transaccion_documento.det_mostrar_ccosto) && (!configuracion_transaccion_documento.det_mostrar_subccosto) && (!configuracion_transaccion_documento.det_mostrar_costo || !configuracion_transaccion_documento.det_capturar_costo)) {
+                                                const nextIndex = options.row.rowIndex + 2;
+
+                                                if (options.data.IdSeguridad == "" || options.data.IdSeguridad == undefined) {
+                                                    //GuardarDocumentoDetalle(detalle, options.row.rowIndex + 1);
+                                                    $('#txtDocumento_Detalle_Boton_' + (options.row.rowIndex + 1)).focus();
+                                                    //$("#txtDocumento_Detalle_Boton_" + (options.row.rowIndex + 1)).hide();
+                                                } else {
+                                                    var datos = $("#txtDocumento_Detalle_Boton_" + (options.row.rowIndex + 1));
+                                                    if (datos[0].accessKey == "si") {
+                                                        $('#txtDocumento_Detalle_Boton_' + (options.row.rowIndex + 1)).focus();
+                                                        //ActualizarDocumentoDetalle(detalle, (options.row.rowIndex + 1));
+                                                    } else {
+                                                        setTimeout(function () { $('#txtDocumento_Detalle_Producto_cursor_' + nextIndex).focus(); }, 200);
                                                     }
                                                 }
                                             }
