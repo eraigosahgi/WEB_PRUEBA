@@ -253,12 +253,7 @@ namespace HGICtrlNomina.Maestros
             }
             catch (Exception e)
             {
-                string mensaje_adicional = string.Empty;
-
-                if (objeto != null)
-                    mensaje_adicional = string.Format("Codigo '{0}'", objeto.StrIdEmpleado);
-
-				throw new ApplicationException(string.Format("{0} {1}", mensaje_adicional, e.Message), e.InnerException);
+				throw new ApplicationException(e.Message, e.InnerException);
 			}
 
             return objeto_retorno;

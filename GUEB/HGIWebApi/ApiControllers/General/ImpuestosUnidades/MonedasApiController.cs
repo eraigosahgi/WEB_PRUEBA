@@ -368,13 +368,6 @@ namespace HGIWebApi.ApiControllers
 			}
 			catch (Exception e)
 			{
-                if (e.InnerException != null)
-                {
-                    if (e.InnerException.InnerException.Message.Contains("The DELETE statement conflicted with the REFERENCE"))
-                    {
-                        return Request.CreateResponse(HttpStatusCode.InternalServerError, "No se puede eliminar la moneda porque ya se encuentra asociada");
-                    }
-                }
                 //Aqui debemos colocar el objeto con el que se va a responder
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}

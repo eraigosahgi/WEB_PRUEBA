@@ -211,13 +211,6 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
             }
             catch (Exception e)
             {
-                if (e.InnerException != null)
-                {
-                    if (e.InnerException.InnerException.Message.Contains("The DELETE statement conflicted with the REFERENCE") || e.InnerException.InnerException.Message.Contains("Instrucción DELETE en conflicto con la restricción REFERENCE"))
-                    {
-                        return Request.CreateResponse(HttpStatusCode.InternalServerError, "No se puede eliminar el producto porque ya tiene movimientos asociados");
-                    }
-                }
                 //Aqui debemos colocar el objeto con el que se va a responder
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
             }

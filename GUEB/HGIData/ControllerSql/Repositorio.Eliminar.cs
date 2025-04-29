@@ -72,9 +72,27 @@ namespace HGIData.ControllerSql
 
                 if (exec.InnerException != null)
                 {
-                    if (exec.InnerException.InnerException.Message.Contains("The DELETE statement conflicted with the REFERENCE") || exec.InnerException.InnerException.Message.Contains("Instrucción DELETE en conflicto con la restricción REFERENCE"))
+                    string innerMessage = exec.InnerException.InnerException.Message;
+
+                    var match = System.Text.RegularExpressions.Regex.Match(
+                        innerMessage,
+                        @"table \""dbo\.(?<Table>[^\""]+)\""",
+                        System.Text.RegularExpressions.RegexOptions.IgnoreCase
+                    );
+
+                    if (match.Success)
                     {
-                        throw new ApplicationException("No se puede eliminar el registro porque ya se encuentra asociado.");
+                        string table = match.Groups["Table"].Value;
+
+                        string detalle = $"No se puede eliminar el registro porque existe una relación con la tabla '{table}'.";
+                        throw new ApplicationException(detalle, exec.InnerException);
+                    }
+                    else
+                    {
+                        if (exec.InnerException.InnerException.Message.Contains("The DELETE statement conflicted with the REFERENCE") || exec.InnerException.InnerException.Message.Contains("Instrucción DELETE en conflicto con la restricción REFERENCE"))
+                        {
+                            throw new ApplicationException("No se puede eliminar el registro porque ya se encuentra asociado.");
+                        }
                     }
                 }
 

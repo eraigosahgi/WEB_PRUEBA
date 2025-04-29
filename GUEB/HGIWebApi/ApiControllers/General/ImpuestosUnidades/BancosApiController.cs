@@ -424,13 +424,6 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
 			}
 			catch (Exception e)
 			{
-                if (e.InnerException != null)
-                {
-                    if (e.InnerException.InnerException.Message.Contains("The DELETE statement conflicted with the REFERENCE"))
-                    {
-                        return Request.CreateResponse(HttpStatusCode.InternalServerError, "No se puede eliminar el banco porque ya se encuentra asociado");
-                    }
-                }
                 //Aqui debemos colocar el objeto con el que se va a responder
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
