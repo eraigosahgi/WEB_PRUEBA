@@ -174,7 +174,7 @@ app.controller('GestionLiquidarPeriodoController', function GestionLiquidarPerio
     }).dxLookup('instance');
 
 
-    CargarListaLookupC("/api/Empleados/ConsultarNew?valida_permiso=false", "txtMaestroLiquidarPeriodo_Sucursal", "Empleados", "StrIdEmpleado", "StrNombre", 1);
+    CargarListaLookupC("/api/Sucursales/ConsultarNew?valida_permiso=false", "txtMaestroLiquidarPeriodo_Sucursal", "Sucursales", "StrIdSucursal", "StrDescripcion", 1);
     $("#txtMaestroLiquidarPeriodo_Sucursal").dxLookup({
         value: '*',
         label: "Sucursal",
@@ -200,7 +200,7 @@ app.controller('GestionLiquidarPeriodoController', function GestionLiquidarPerio
         },
     }).dxLookup('instance');
 
-    CargarListaLookupC("/api/Empleados/ConsultarNew?valida_permiso=false", "txtMaestroLiquidarPeriodo_Ccosto", "Empleados", "StrIdEmpleado", "StrNombre", 1);
+    CargarListaLookupC("/api/CentrosCostos/ConsultarNew?valida_permiso=false", "txtMaestroLiquidarPeriodo_Ccosto", "Centros de Costo", "StrIdCCosto", "StrDescripcion", 1);
     $("#txtMaestroLiquidarPeriodo_Ccosto").dxLookup({
         value: '*',
         label: "Centro de Costo",
@@ -227,7 +227,7 @@ app.controller('GestionLiquidarPeriodoController', function GestionLiquidarPerio
     }).dxLookup('instance');
 
 
-    CargarListaLookupC("/api/Empleados/ConsultarNew?valida_permiso=false", "txtMaestroLiquidarPeriodo_Subccosto", "Empleados", "StrIdEmpleado", "StrNombre", 1);
+    CargarListaLookupC("/api/SubCentrosCostos/ConsultarNew?valida_permiso=false", "txtMaestroLiquidarPeriodo_Subccosto", "Subcentros de Costo", "StrIdSubCCosto", "StrDescripcion", 1);
     $("#txtMaestroLiquidarPeriodo_Subccosto").dxLookup({
         value: '*',
         label: "Subcentro de Costo",
