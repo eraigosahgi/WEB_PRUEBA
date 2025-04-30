@@ -1479,7 +1479,10 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
         }
         AlmacenDocumentosPagos = new DevExpress.data.ArrayStore({
             key: "IdSeguridad",
-            data: documento_detalle_pago
+            data: documento_detalle_pago,
+            onPush: function (changes) {
+                $("#gridDocumentos_DetallePago").dxDataGrid("instance").refresh();
+            },
         });
 
         consecutivoPago = 0;
@@ -2788,7 +2791,10 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 
         AlmacenDocumentosbancoPagos = new DevExpress.data.ArrayStore({
             key: "IdSeguridad",
-            data: DocumentosBancoPago_Storage
+            data: DocumentosBancoPago_Storage,
+            onPush: function (changes) {
+                $("#gridMovimiento_Bancario").dxDataGrid("instance").refresh();
+            },
         });
 
         consecutivoBancoPago = 0;

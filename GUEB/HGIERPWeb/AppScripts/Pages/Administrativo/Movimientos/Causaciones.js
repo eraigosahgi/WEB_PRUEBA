@@ -1059,7 +1059,10 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
         }
         AlmacenDocumentosDetalleCausaciones = new DevExpress.data.ArrayStore({
             key: "IdSeguridad",
-            data: documento_detalle_pago
+            data: documento_detalle_pago,
+            onPush: function (changes) {
+                $("#gridDocumentos_DetalleCausacion").dxDataGrid("instance").refresh();
+            },
         });
 
         consecutivoDocumentoCausacion = 0;

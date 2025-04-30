@@ -3556,14 +3556,17 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
         AlmacenDocumentos = new DevExpress.data.ArrayStore({
             key: "IdSeguridad",
-            data: documento_productos
+            data: documento_productos,
+            onPush: function (changes) {
+                $("#gridDocumentos").dxDataGrid("instance").refresh();
+            },
         });
 
         consecutivoProducto = 0;
         $("#gridDocumentos").dxDataGrid({
             dataSource: {
                 store: AlmacenDocumentos,
-                reshapeOnPush: true
+                reshapeOnPush: true,
             },
             rowAlternationEnabled: true,
             showRowLines: true,
@@ -5841,6 +5844,23 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
         //Crear Nueva linea en blanco
         CrearNuevoDetalle(detalle_en_blanco.detalles);
+    }
+
+    function focusEnProducto() {
+        const selector = 'input[accesskey="codigo_producto"]';
+        let intentos = 0;
+        const maxIntentos = 10;
+
+        const intentarFocus = setInterval(() => {
+            const input = document.querySelector(selector);
+            if (input) {
+                input.focus();
+                clearInterval(intentarFocus);
+            } else if (++intentos >= maxIntentos) {
+                clearInterval(intentarFocus);
+                console.warn("No se encontró el campo para enfocar");
+            }
+        }, 100);
     }
 
     function limpiarFila(rowIndex) {
