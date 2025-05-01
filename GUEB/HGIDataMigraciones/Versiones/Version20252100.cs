@@ -153,21 +153,6 @@ namespace HGIDataMigraciones
 				END
 
 
-				/*Se Deshabilitan todos los trigger de la tabla*/
-				ALTER TABLE TblEmpleados DISABLE TRIGGER ALL;
-
-				UPDATE TblEmpleados
-				SET IntTipoCuenta = CASE 
-					WHEN IntTipoCuenta = 2 THEN 3
-					WHEN IntTipoCuenta = 1 THEN 2
-					WHEN IntTipoCuenta = 0 THEN 1
-					ELSE IntTipoCuenta
-				END;
-
-				/*Se Inahiblitan todos los trigger de la tabla*/
-				ALTER TABLE TblEmpleados ENABLE TRIGGER ALL;
-
-
 				/********** Nuevos Campos TblTransacciones - TblRegistro **********/
 				IF not exists
 				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS

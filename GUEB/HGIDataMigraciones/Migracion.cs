@@ -19,7 +19,7 @@ namespace HGIDataMigraciones
 		public static void ValidarCambios(string empresa_identificacion, string bd_servidor, string bd_nombre, string bd_usuario, string bd_clave, int app_codigo, int app_edicion_codigo, string app_usuario, int modo_control_serial = 0)
 		{
 			string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(bd_servidor, bd_nombre, 1, bd_usuario, bd_clave, 1, app_usuario);
-			string codigo_version = Cl_FuncionesBD.GetCampoTablaString("TblRegistro", "IntVersionBd", string.Empty, conexion_sql);
+			string codigo_version = Cl_FuncionesBD.GetCampoTablaString("TblRegistro", "IntVersionBd", string.Empty, conexion_sql);			
 
 			if (string.IsNullOrWhiteSpace(codigo_version))
 				throw new ApplicationException("No se pudo obtener la versión de la base de datos, por favor valide los datos de conexión.");
@@ -711,6 +711,29 @@ namespace HGIDataMigraciones
 				EjcutarMigracion(empresa_identificacion, sql, "20252100", conexion_sql, Version);
 			}
 
+			string fecha_c = Cl_FuncionesBD.GetCampoTablaString("TblRegistro", "StrFechaC", string.Empty, conexion_sql);
+			DateTime dat_fecha;
+			bool fecha_valida = DateTime.TryParse(fecha_c, out dat_fecha);
+
+			if (Version == 20252100 && !fecha_valida)
+			{
+				string sql = @"/*Se Deshabilitan todos los trigger de la tabla*/
+				ALTER TABLE TblEmpleados DISABLE TRIGGER ALL;
+
+				UPDATE TblEmpleados
+				SET IntTipoCuenta = '2'
+				WHERE (StrEntidadF <> '0')
+
+				UPDATE TblEmpleados
+				SET IntTipoCuenta = '3'
+				WHERE LEFT(StrCuentaBancaria, 1) = '3' AND LEN(StrCuentaBancaria) = 10;
+
+				/*Se Inahiblitan todos los trigger de la tabla*/
+				ALTER TABLE TblEmpleados ENABLE TRIGGER ALL;";
+
+				EjcutarMigracion(empresa_identificacion, sql, "20252100", conexion_sql, Version, false);
+			}
+
 		}
 
 		/// <summary>
@@ -736,14 +759,13 @@ namespace HGIDataMigraciones
 					/*Se Inahiblitan todos los trigger de la tabla*/
 					ALTER TABLE TblRegistro DISABLE TRIGGER ALL;
 
-					UPDATE TblRegistro SET IntEstado =" + estado_bd + ", IntVersionBd ='" + version + "', StrNit ='" + empresa_identificacion + @"'
+					UPDATE TblRegistro SET IntEstado =" + estado_bd + ", IntVersionBd ='" + version + "', StrNit ='" + empresa_identificacion + "', StrFechaC ='" + DateTime.Now.ToString(Cl_Fecha.formato_fecha_hora) + @"'
 						
 					/*Se habilitan todos los trigger de la tabla*/
 					ALTER TABLE TblRegistro ENABLE TRIGGER ALL";
 
 				sql = sql + update_version;
 				Cl_Funciones.EjecutaInstruccion(sql, 1, conexion_sql);
-
 
 				int Version = Convert.ToInt32(version);
 
@@ -762,7 +784,6 @@ namespace HGIDataMigraciones
 
 					Cl_Funciones.EjecutaInstruccion(script_usuarios, 1, conexion_sql);
 				}
-
 
 			}
 			catch (Exception e)
