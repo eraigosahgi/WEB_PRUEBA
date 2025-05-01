@@ -807,7 +807,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 		}
 
 		/// <summary>
-		/// Método para obtener la lista de Zonas con paginación.
+		/// Método para obtener la lista de productos con paginación.
 		/// </summary>
 		/// <returns></returns>
 		[JwtAuthentication]
