@@ -3716,17 +3716,17 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 
 								try
 								{
-									sql = "ALTER TABLE TblProductos DISABLE TRIGGER ALL" + Environment.NewLine;
+									sql = "ALTER TABLE " + tabla_afectar + " DISABLE TRIGGER ALL" + Environment.NewLine;
 									sql += "Insert into " + tabla_afectar + Environment.NewLine;
 									sql += "(" + campos.Substring(0, campos.Length - 1) + ")" + Environment.NewLine;
 									sql += "values(" + valores.Substring(0, valores.Length - 3) + ")" + Environment.NewLine;
-									sql += "ALTER TABLE TblProductos ENABLE TRIGGER ALL; ";
+									sql += "ALTER TABLE " + tabla_afectar + " ENABLE TRIGGER ALL; ";
 
-									sql2 = "ALTER TABLE TblProductos DISABLE TRIGGER ALL" + Environment.NewLine;
+									sql2 = "ALTER TABLE " + tabla_afectar + " DISABLE TRIGGER ALL" + Environment.NewLine;
 									sql2 += "Update " + tabla_afectar + " set" + Environment.NewLine;
 									sql2 += CamposUpd.Substring(0, CamposUpd.Length - 3) + Environment.NewLine;
 									sql2 += "Where " + NCampoClave[0] + "='" + Campoclave[0] + "'" + Environment.NewLine;
-									sql += "ALTER TABLE TblProductos ENABLE TRIGGER ALL; ";
+									sql += "ALTER TABLE " + tabla_afectar + " ENABLE TRIGGER ALL; ";
 
 									for (j = 1; j < NCampoClave.Length; j++)
 									{
