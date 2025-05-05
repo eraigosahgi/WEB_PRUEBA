@@ -147,82 +147,92 @@ app_registro.controller("ControllerAutenticacion", function ($scope, $http, $loc
 
         SrvLicenciamiento.ValidacionLicencia(empresa_identificacion).then(function (response) {
 
-            try {
+            //Se hace validación para que los nit 811021438 y 8790 no puedan acceder desde erp.hgi.com.co
+            let nit_reservado = URLactual.href.includes("https://erp.hgi.com.co");
+            if (nit_reservado && (empresa_identificacion == '811021438' || '8790')) {
+                swal.fire({
+                    title: 'Notificación', text: "Este nit solo puede ingresar desde la dirección https://mierp.hgi.com.co", type: 'error', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
+                });
 
-                if (response != null) {
-                    if (response.Notificacion != null) {
-                        if (response.Notificacion.Codigo != 0) {
-                            throw new Error(response.Notificacion.Mensaje);
+            } else {
+
+                try {
+
+                    if (response != null) {
+                        if (response.Notificacion != null) {
+                            if (response.Notificacion.Codigo != 0) {
+                                throw new Error(response.Notificacion.Mensaje);
+                            }
                         }
-                    }
 
-                    if (response.IP == null || response.IP == "")
-                        throw new Error("No se encontró registrada una dirección IP en la licencia.");
-                    else {
+                        if (response.IP == null || response.IP == "")
+                            throw new Error("No se encontró registrada una dirección IP en la licencia.");
+                        else {
 
-                        sessionStorage.setItem("RutaServicios", response.IP);
-                        sessionStorage.setItem("NitEmpresa", empresa_identificacion);
+                            sessionStorage.setItem("RutaServicios", response.IP);
+                            sessionStorage.setItem("NitEmpresa", empresa_identificacion);
 
-                        SrvAutenticacion.Authentication(empresa_identificacion, usuario_codigo, usuario_clave, response).then(function (response) {
-                            try {
-                                if (response != null) {
+                            SrvAutenticacion.Authentication(empresa_identificacion, usuario_codigo, usuario_clave, response).then(function (response) {
+                                try {
+                                    if (response != null) {
 
-                                    if (response.Notificacion != null) {
-                                        var datos;
+                                        if (response.Notificacion != null) {
+                                            var datos;
 
-                                        try {
-                                            datos = JSON.parse(response.Notificacion.Mensaje);
-                                            UsuariosConectados(datos.Usuarios);
-                                            //console.log(datos.respuesta_token.JwtToken);
-                                            sessionStorage.setItem("Token", datos.respuesta_token.JwtToken);
-                                            abrirModal("modal_No_hay_Conexiones_Disponibles");
-                                        } catch (e) {
-                                            datos = response.Notificacion;
-                                            throw new Error(datos.Mensaje);
+                                            try {
+                                                datos = JSON.parse(response.Notificacion.Mensaje);
+                                                UsuariosConectados(datos.Usuarios);
+                                                //console.log(datos.respuesta_token.JwtToken);
+                                                sessionStorage.setItem("Token", datos.respuesta_token.JwtToken);
+                                                abrirModal("modal_No_hay_Conexiones_Disponibles");
+                                            } catch (e) {
+                                                datos = response.Notificacion;
+                                                throw new Error(datos.Mensaje);
+                                            }
+
+                                        } else {
+                                            if (response.JwtToken != null && response.JwtToken != "") {
+                                                SessionStorageToken(response);
+                                                if (happgi) {
+                                                    RegistrarIngreso(empresa_identificacion, usuario_codigo);
+                                                }
+                                                window.location.assign("../../Masters/Master.html");
+
+                                            } else
+                                                throw new Error("Autenticación inválida.");
                                         }
 
-                                    } else {
-                                        if (response.JwtToken != null && response.JwtToken != "") {
-                                            SessionStorageToken(response);
-                                            if (happgi) {
-                                                RegistrarIngreso(empresa_identificacion, usuario_codigo);
-                                            }
-                                            window.location.assign("../../Masters/Master.html");
-
-                                        } else
-                                            throw new Error("Autenticación inválida.");
                                     }
-
+                                } catch (e) {
+                                    $('#wait').hide();
+                                    if (e.message == "Es necesario cambiar la contraseña.") {
+                                        LoadSwalConfirm3('warning', 'Notificación', 'Para garantizar la seguridad de tu cuenta, es necesario realizar el cambio de contraseña.', 'btn btn-warning', 'Aceptar', CambioClave, empresa_identificacion, usuario_codigo);
+                                    } else {
+                                        swal.fire({
+                                            title: 'Notificación', text: e.message, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',//cancelButtonClass: 'btn btn-light'
+                                        });
+                                    }
                                 }
-                            } catch (e) {
+
+                            }, function errorCallback(response) {
                                 $('#wait').hide();
-                                if (e.message == "Es necesario cambiar la contraseña.") {
-                                    LoadSwalConfirm3('warning', 'Notificación', 'Para garantizar la seguridad de tu cuenta, es necesario realizar el cambio de contraseña.', 'btn btn-warning', 'Aceptar', CambioClave, empresa_identificacion, usuario_codigo);
-                                } else {
-                                    swal.fire({
-                                        title: 'Notificación', text: e.message, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',//cancelButtonClass: 'btn btn-light'
-                                    });
-                                }
-                            }
-
-                        }, function errorCallback(response) {
-                            $('#wait').hide();
-                            swal.fire({
-                                title: 'Notificación', text: response, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
+                                swal.fire({
+                                    title: 'Notificación', text: response, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
+                                });
                             });
-                        });
+                        }
                     }
+                    else
+                        throw new Error("No se encontró la licencia de uso del producto.");
+
+                } catch (e) {
+                    $('#wait').hide();
+                    swal.fire({
+                        title: 'Notificación', text: e.message, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',//cancelButtonClass: 'btn btn-light'
+                    });
                 }
-                else
-                    throw new Error("No se encontró la licencia de uso del producto.");
 
-            } catch (e) {
-                $('#wait').hide();
-                swal.fire({
-                    title: 'Notificación', text: e.message, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',//cancelButtonClass: 'btn btn-light'
-                });
             }
-
 
         }, function errorCallback(response) {
             $('#wait').hide();
