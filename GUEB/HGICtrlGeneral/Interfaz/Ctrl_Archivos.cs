@@ -52,11 +52,30 @@ namespace HGICtrlGeneral.Interfaz
 
                 string ruta_sin_archivo = string.Format("{0}\\{1}", url_archivos, auth.Empresa_Identificacion);
 
-                string ruta = string.Format("{0}\\{1}\\{2}_{3}.xls", url_archivos, auth.Empresa_Identificacion, tabla, auth.App_Usuario);
+                string tipoMime = string.Empty;
 
+                string ruta = string.Empty;
+
+                if (File.StartsWith("data:"))
+                {
+                    int startIndex = "data:".Length;
+                    int endIndex = File.IndexOf(";base64,", startIndex);
+                    if (endIndex > startIndex)
+                    {
+                        tipoMime = File.Substring(startIndex, endIndex - startIndex);
+                    }
+                }
+
+                if (tipoMime.Contains("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"))
+                {
+                    ruta = string.Format("{0}\\{1}\\{2}_{3}.xlsx", url_archivos, auth.Empresa_Identificacion, tabla, auth.App_Usuario);
+                }
+                else
+                {
+                    ruta = string.Format("{0}\\{1}\\{2}_{3}.xls", url_archivos, auth.Empresa_Identificacion, tabla, auth.App_Usuario);
+                }
 
                 //Validamos que 
-
                 if (!string.IsNullOrEmpty(File))
                 {
                     var archivo_base64 = File.Split(',')[1];

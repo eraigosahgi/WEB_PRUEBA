@@ -1,5 +1,6 @@
 ﻿using FworkHgi;
 using HGICtrlGeneral.Administrativo;
+using HGICtrlGeneral.HGIErp_Funciones;
 using HGICtrlUtilidades;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
@@ -44,7 +45,7 @@ namespace HGIWebApi.ApiControllers.General.Interfaz
                 default:
                     CodigoOpcion = CodigosPermisos.AdminArchivos; //Permiso administrativo
                     break;
-                
+
             }
         }
         #endregion
@@ -109,9 +110,9 @@ namespace HGIWebApi.ApiControllers.General.Interfaz
 
                 var archivos = _archivos.GuardarArchivo(obj_generar.tabla_afectar, obj_generar.ruta_archivo, Guid.NewGuid());
 
-				//Eliminar Archivo txt
-				var localFilePath = _archivos.ArchivoLog();
-				
+                //Eliminar Archivo txt
+                var localFilePath = _archivos.ArchivoLog();
+
                 proceso_admin.ImportarMaestros(obj_generar.Actualiza, obj_generar.tabla_afectar, archivos, ref Mensaje);
 
 
@@ -200,6 +201,30 @@ namespace HGIWebApi.ApiControllers.General.Interfaz
         #region DescargarArchivo
         [JwtAuthentication]
         [HttpGet]
+        [Route("api/Archivos/Exportar")]
+        public HttpResponseMessage Exportar(string tabla_afectar)
+        {
+            try
+            {
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+
+                Cl_FuncionesBDErp _ctrl = new Cl_FuncionesBDErp(auth);
+
+                var resp = _ctrl.ExportarArchivosHappgi(tabla_afectar);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resp);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpGet]
         [Route("api/Archivos/getfile")]
         public HttpResponseMessage getfile()
         {
@@ -239,12 +264,6 @@ namespace HGIWebApi.ApiControllers.General.Interfaz
 
 
         }
-
-
-
-
-
-
 
         #endregion
 

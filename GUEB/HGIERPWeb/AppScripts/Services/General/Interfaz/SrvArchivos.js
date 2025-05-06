@@ -28,6 +28,15 @@ app.service('SrvArchivos', function ($http, $location, $q) {
         });
     }
 
+    this.Exportar = function (tabla_afectar) {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Archivos/Exportar?tabla_afectar=' + tabla_afectar).then(function (response) {
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
+
 
     this.getfile = function () {
         return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Archivos/getfile').then(function (response) {
