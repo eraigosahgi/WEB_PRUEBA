@@ -19,7 +19,7 @@ namespace HGIDataMigraciones
 		public static void ValidarCambios(string empresa_identificacion, string bd_servidor, string bd_nombre, string bd_usuario, string bd_clave, int app_codigo, int app_edicion_codigo, string app_usuario, int modo_control_serial = 0)
 		{
 			string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(bd_servidor, bd_nombre, 1, bd_usuario, bd_clave, 1, app_usuario);
-			string codigo_version = Cl_FuncionesBD.GetCampoTablaString("TblRegistro", "IntVersionBd", string.Empty, conexion_sql);			
+			string codigo_version = Cl_FuncionesBD.GetCampoTablaString("TblRegistro", "IntVersionBd", string.Empty, conexion_sql);
 
 			if (string.IsNullOrWhiteSpace(codigo_version))
 				throw new ApplicationException("No se pudo obtener la versión de la base de datos, por favor valide los datos de conexión.");
@@ -732,6 +732,12 @@ namespace HGIDataMigraciones
 				ALTER TABLE TblEmpleados ENABLE TRIGGER ALL;";
 
 				EjcutarMigracion(empresa_identificacion, sql, "20252100", conexion_sql, Version, false);
+			}
+
+			//Version 2025.2 Rev1(20252101)
+			if (Version < 20252101)
+			{
+				EjcutarMigracion(empresa_identificacion, string.Empty, "20252101", conexion_sql, Version, false);
 			}
 
 		}
