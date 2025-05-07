@@ -737,7 +737,8 @@ namespace HGIDataMigraciones
 			//Version 2025.2 Rev1(20252101)
 			if (Version < 20252101)
 			{
-				EjcutarMigracion(empresa_identificacion, string.Empty, "20252101", conexion_sql, Version, false);
+				string sql = Version20252100.GetScript_20252101(auth);
+				EjcutarMigracion(empresa_identificacion, sql, "20252101", conexion_sql, Version, false);
 			}
 
 		}

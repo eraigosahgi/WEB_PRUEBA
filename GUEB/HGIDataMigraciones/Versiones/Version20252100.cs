@@ -18,7 +18,7 @@ namespace HGIDataMigraciones
 		public static string GetScript_20252100(ObjAutenticacion auth)
 		{
 			string sql = @"
-				/**************************************** VERSIÓN 2025.1 Rev5 ****************************************/
+				/**************************************** VERSIÓN 2025.2 Rev5 ****************************************/
 
 				/********** CASO 791944 - Nuevo Campo TblDetalleDocumentos **********/
 				IF not exists
@@ -220,6 +220,33 @@ namespace HGIDataMigraciones
 				
 				+ @"/*Se Deshabilitan todos los trigger de la tabla*/
 				ALTER TABLE TblOpciones ENABLE TRIGGER ALL;";
+
+			return sql;
+		}
+
+
+		/// <summary>
+		/// Script versión 2025.2 Rev1
+		/// Código Versión: 20252101
+		/// </summary>
+		/// <returns></returns>
+		public static string GetScript_20252101(ObjAutenticacion auth)
+		{
+			string sql = @"
+				/**************************************** VERSIÓN 2025.2 Rev1 ****************************************/
+				/********** Ajuste Permisos **********/
+				ALTER TABLE TblOpcXPerfil DISABLE TRIGGER ALL;
+				DELETE FROM TblOpcXPerfil WHERE Opcion = '0' and Aplicacion > 0;
+				ALTER TABLE TblOpcXPerfil ENABLE TRIGGER ALL;
+
+				ALTER TABLE TblOpcXUsuario DISABLE TRIGGER ALL;
+				DELETE FROM TblOpcXUsuario WHERE Opcion = '0' and Aplicacion > 0;
+				ALTER TABLE TblOpcXUsuario ENABLE TRIGGER ALL;
+
+				ALTER TABLE TblOpciones DISABLE TRIGGER ALL;
+				DELETE FROM TblOpciones WHERE IdOpcion = '0' and Aplicacion > 0;
+				ALTER TABLE TblOpciones ENABLE TRIGGER ALL;";
+
 
 			return sql;
 		}
