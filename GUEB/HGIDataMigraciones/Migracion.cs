@@ -668,7 +668,10 @@ namespace HGIDataMigraciones
 			//Version 2025.2(20252100)
 			if (Version < 20252100)
 			{
-				string sql = Version20252100.GetScript_20252100(auth);
+				string sql = Version20252100.GetScript_20252101(auth);
+				EjcutarMigracion(empresa_identificacion, sql, "20252100", conexion_sql, Version);
+
+				sql = Version20252100.GetScript_20252100(auth);
 				EjcutarMigracion(empresa_identificacion, sql, "20252100", conexion_sql, Version);
 
 				//Insertar todas las opciones por perfil (activa las del perfil administrador)
