@@ -1676,8 +1676,7 @@ namespace HGIDataMigraciones
 				script += GestionPermisoBD(23, "231023", "Facturación Electrónica", "FacturaE", "Ppal", -1, "", "23", 0, 1, "icon-primitive-dot");
 				script += GestionPermisoBD(23, "2310231", "FacturaE", "FGFacturaE", "Ppal", -1, "FacturaE", "231023", 0, 1, "icon-primitive-dot");
 				script += GestionPermisoBD(23, "23102311", "Facturador", "MFacturaE", "Ppal", -1, "Facturación Electrónica", "2310231", 1, 1, "icon-file-upload", "FacturaE");
-				script += GestionPermisoBD(23, "23102312", "Gestión Adquiriente", "MAdquiriente", "Ppal", 1, "Adquiriente", "2310231", 1, 1, "icon-file-download", "AdquirienteFE");
-				script += GestionPermisoBD(23, "23102313", "Recepción Adquiriente", "MAdquirienteRecepcion", "Ppal", 1, "Adquiriente Recepción", "2310231", 1, 1, "icon-file-check", "AdquirienteFERecepcion");
+				script += GestionPermisoBD(23, "23102312", "Adquiriente", "MAdquiriente", "Ppal", 1, "Adquiriente", "2310231", 1, 1, "icon-file-download", "AdquirienteFE");
 				//script += GestionPermisoBD(23, "231024", "Contabilidad", "Contabilidad", "Ppal", -1, "", "23102", 0, 1);
 				//script += GestionPermisoBD(23, "2310244", "Comprobantes", "MComprobantes", "Ppal", 1, "Movimiento de Documentos", "231024", 1, 1);
 
