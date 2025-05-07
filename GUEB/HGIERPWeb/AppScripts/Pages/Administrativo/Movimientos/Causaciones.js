@@ -3319,6 +3319,7 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
         dataSource: DevExpress.data.AspNet.createStore({
             key: "StrIdCuenta",
             loadUrl: sessionStorage.getItem("RutaServicios") + "api/PlanContable/ConsultarNew?valida_permiso=false",
+            loadParams: { select: "[ 'StrIdCuenta','StrDescripcion']" },
             onBeforeSend: function (method, ajaxOptions) {
                 ajaxOptions.headers = {
                     'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
@@ -3339,6 +3340,7 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
         dataSource: DevExpress.data.AspNet.createStore({
             key: 'StrIdTercero',
             loadUrl: sessionStorage.getItem("RutaServicios") + "api/Terceros/Obtener?valida_permiso=false",
+            loadParams: { select: "[ 'StrIdTercero','StrNombre']" },
             onBeforeSend: function (method, ajaxOptions) {
                 ajaxOptions.headers = {
                     'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
@@ -3359,6 +3361,7 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
         dataSource: DevExpress.data.AspNet.createStore({
             key: 'StrIdCCosto',
             loadUrl: sessionStorage.getItem("RutaServicios") + "api/CentrosCostos/ObtenerLista?valida_permiso=false",
+            loadParams: { select: "[ 'StrIdCCosto','StrDescripcion']" },
             onBeforeSend: function (method, ajaxOptions) {
                 ajaxOptions.headers = {
                     'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
@@ -3379,6 +3382,7 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
         dataSource: DevExpress.data.AspNet.createStore({
             key: 'StrIdSubCCosto',
             loadUrl: sessionStorage.getItem("RutaServicios") + "api/SubCentrosCostos/ObtenerLista?valida_permiso=false",
+            loadParams: { select: "[ 'StrIdSubCCosto','StrDescripcion']" },
             onBeforeSend: function (method, ajaxOptions) {
                 ajaxOptions.headers = {
                     'Authorization': 'Bearer ' + sessionStorage.getItem('Token')

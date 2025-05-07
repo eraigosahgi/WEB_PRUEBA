@@ -27,6 +27,7 @@ var detalle_comprobante_en_blanco = {
         "IntId": 0
     }]
 };
+var txt_hgi_ConDocumento_Gestion_Comprobante = "";
 var txt_hgi_ConDocumento_fecha = new Date().toDateString();
 var configuracion_comprobante_condocumento = { modo_contable_empresa: "0", modo_contable_usuario: "0", configuracion_comprobante_condocumento: 0, fecha_inicial_periodo: txt_hgi_ConDocumento_fecha };
 var condocumento_maneja_consecutivo = false;
@@ -34,6 +35,7 @@ var txt_hgi_ConDocumento = "";
 var txt_hgi_ConDocumento_idSeguridad = "";
 var Datos_F4_PlanContable = [];
 var Datos_F4_PlanContableEquivalente = [];
+var txt_hgi_Duplicar_ConDocumento_Gestion_Comprobante;
 
 var ConDocumentosGeneral = [];
 AlmacenConDocumentosGeneral = new DevExpress.data.ArrayStore({
@@ -52,6 +54,7 @@ app.controller('ConDocumentosConsultaController', function ConDocumentosConsulta
     var now = new Date().toDateString();
 
     $("#ConDocumento_Consulta_FechaInicial").dxDateBox({
+        label: "Fecha Inicial",
         value: now,
         width: '100%',
         displayFormat: "yyyy-MM-dd",
@@ -62,6 +65,7 @@ app.controller('ConDocumentosConsultaController', function ConDocumentosConsulta
     });
 
     $("#ConDocumento_Consulta_FechaFinal").dxDateBox({
+        label: "Fecha Final",
         value: now,
         width: '100%',
         displayFormat: "yyyy-MM-dd",
@@ -72,6 +76,7 @@ app.controller('ConDocumentosConsultaController', function ConDocumentosConsulta
     });
 
     $("#filtros_ConDocumento_NumeroConDocumento").dxNumberBox({
+        label: "Documento",
         onValueChanged: function (data) {
             txtConDocumento_Numero_ConDocumento = data.value;
         }
@@ -95,24 +100,24 @@ app.controller('ConDocumentosConsultaController', function ConDocumentosConsulta
         }
     };
 
-    //$scope.ButtonOptionsLimpiarFiltroConDocumento = {
-    //	icon: "clearformat",
-    //	tabIndex: 6,
-    //	onClick: function (e) {
-    //		sessionStorage.removeItem("Filtro_ConDocumentos");
-    //		$("#filtros_ConDocumento_Comprobante").dxDropDownBox({ value: "" });
-    //		txtConDocumento_Lista_Comprobantes = "";
-    //		$("#filtros_ConDocumento_NumeroConDocumento").dxNumberBox({ value: "" });
-    //		$("#ConDocumento_Consulta_FechaInicial").dxDateBox({ value: new Date().toDateString() });
-    //		$("#ConDocumento_Consulta_FechaFinal").dxDateBox({ value: new Date().toDateString() });
+    $scope.ButtonOptionsLimpiarFiltroConDocumento = {
+        icon: "clearformat",
+        tabIndex: 6,
+        onClick: function (e) {
+            sessionStorage.removeItem("Filtro_ConDocumentos");
+            $("#filtros_ConDocumento_Comprobante").dxDropDownBox({ value: "" });
+            txtConDocumento_Lista_Comprobantes = "";
+            $("#filtros_ConDocumento_NumeroConDocumento").dxNumberBox({ value: "" });
+            $("#ConDocumento_Consulta_FechaInicial").dxDateBox({ value: new Date().toDateString() });
+            $("#ConDocumento_Consulta_FechaFinal").dxDateBox({ value: new Date().toDateString() });
 
-    //	},
-    //	onInitialized: function (e) {
-    //		setTimeout(function () {
-    //			$('div[data-dx-button="ButtonOptionsLimpiarFiltro"]').prop('title', 'Limpiar Filtros');
-    //		}, 1000);
-    //	}
-    //};
+        },
+        onInitialized: function (e) {
+            setTimeout(function () {
+                $('div[data-dx-button="ButtonOptionsLimpiarFiltro"]').prop('title', 'Limpiar Filtros');
+            }, 1000);
+        }
+    };
 
 
     //Carga de Comprobantes
@@ -128,6 +133,7 @@ app.controller('ConDocumentosConsultaController', function ConDocumentosConsulta
         };
 
         $("#filtros_ConDocumento_Comprobante").dxDropDownBox({
+            label: "Comprobantes",
             dropDownOptions: { width: 500 },
             valueExpr: "Codigo",
             placeholder: "Seleccione un Item",
@@ -280,8 +286,8 @@ app.controller('ConDocumentosConsultaController', function ConDocumentosConsulta
 					        icon: "add", elementAttr: { title: "Nuevo" },
 					        onClick: function () {
 					            ConDocumentosIrAGestion();
-					            $("#txt_lista_ConDocumento_Gestion_Comprobante").dxLookup("instance").focus();
-					            Set_ConDocumento_Gestion_Comprobante("");
+					            $("#ConDocumento_Gestion_Comprobante").dxLookup("instance").focus();
+					            $("#ConDocumento_Gestion_Comprobante").dxLookup({ value: "" })
 					            LimpiarConDocumento();
 					        }
 					    }
@@ -352,11 +358,11 @@ app.controller('ConDocumentosConsultaController', function ConDocumentosConsulta
                                 elementAttr: { title: "Ver" },
                                 onClick: function () {
                                     LimpiarConDocumento();
-                                    Set_ConDocumento_Gestion_Comprobante("");
+                                    $("#ConDocumento_Gestion_Comprobante").dxLookup({ value: "" })
                                     ConDocumentosIrAGestion();
 
                                     EditandoDocumentoContable = true;
-                                    Set_ConDocumento_Gestion_Comprobante(options.data.StrComprobante);
+                                    $("#ConDocumento_Gestion_Comprobante").dxLookup({ value: options.data.StrComprobante })
 
                                     $("#txtConDocumentoGestion").focus();
                                     $("#txtConDocumentoGestion").val(options.data.IntDocumento);
@@ -365,34 +371,6 @@ app.controller('ConDocumentosConsultaController', function ConDocumentosConsulta
                                 }
                             }).removeClass("dx-button dx-button-normal dx-widget")
                         )
-						//	.append(
-						//		$("<a style=' display: inline-block;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
-						//		    elementAttr: { title: "Editar" },
-						//		    onClick: function () {
-						//		        LimpiarConDocumento();
-						//		        Set_ConDocumento_Gestion_Comprobante("");
-						//		        ConDocumentosIrAGestion();
-
-						//		        EditandoDocumentoContable = true;
-						//		        Set_ConDocumento_Gestion_Comprobante(options.data.StrComprobante);
-
-						//		        $("#txtConDocumentoGestion").focus();
-						//		        $("#txtConDocumentoGestion").val(options.data.IntDocumento);
-						//		        //txt_hgi_ConDocumento = options.data.IntDocumento;
-						//		        //ConsultarConDocumento(options.data.IntDocumento);
-
-						//		    }
-						//		}).removeClass("dx-button dx-button-normal dx-widget")
-						//)
-						//.append(
-						//		$("<a style=' display: inline-block; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
-						//		    elementAttr: { title: "Eliminar" },
-						//		    onClick: function () {
-
-						//		        LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el Comprobante: ' + options.data.Comprobante + ' Número: ' + options.data.IntDocumento + " ?", 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', EliminarConDocumento, options.data.IdSeguridad);
-						//		    }
-						//		}).removeClass("dx-button dx-button-normal dx-widget")
-						//)
                             .append(
 								$(linkPDF).dxButton({
 								    elementAttr: { title: "Imprimir" },
@@ -572,24 +550,56 @@ app.controller('ConDocumentosGestionController', function ConDocumentosGestionCo
         }
     };
 
-    // Lista Comprobantes
-    SrvListaGenerica.ObtenerFiltro({
-        Titulo: "Comprobante",
-        Nombre: 'Duplicar_ConDocumento_Gestion_Comprobante',
-        urlapi: '/api/Comprobantes/ConsultarNew?valida_permiso=false',
-        ValidarVacio: true,
-        index: 90000,
-        LargoCodigo: 3,
-        LargoTexto: 9,
-        Campo_Codigo: "StrIdComprobante",
-        Campo_Descripcion: "StrDescripcion",
-        //Grupo_Validacion: "ValidarGestionDuplicarConDocumento"
-    }).then(function (Datos) {
-        $scope.Duplicar_ConDocumento_Gestion_Comprobante = Datos;
+    //Comprobantes Duplicar
+    CargarListaLookup("/api/Comprobantes/ConsultarNew?valida_permiso=false", "Duplicar_ConDocumento_Gestion_Comprobante", "Comprobantes", "StrIdComprobante", "StrDescripcion", 999);
+    $("#Duplicar_ConDocumento_Gestion_Comprobante").dxLookup({
+        label: "Comprobante",
+        tabIndex: 999,
+        dropDownOptions: {
+            hideOnOutsideClick: true,
+            showTitle: true,
+        },
+        onValueChanged: function (e) {
+            txt_hgi_Duplicar_ConDocumento_Gestion_Comprobante = e.value;
+        },
     });
+
+    //SrvListaGenerica.ObtenerFiltro({
+    //    Titulo: "Comprobante",
+    //    Nombre: 'Duplicar_ConDocumento_Gestion_Comprobante',
+    //    urlapi: '/api/Comprobantes/ConsultarNew?valida_permiso=false',
+    //    ValidarVacio: true,
+    //    index: 90000,
+    //    LargoCodigo: 3,
+    //    LargoTexto: 9,
+    //    Campo_Codigo: "StrIdComprobante",
+    //    Campo_Descripcion: "StrDescripcion",
+    //    //Grupo_Validacion: "ValidarGestionDuplicarConDocumento"
+    //}).then(function (Datos) {
+    //    $scope.Duplicar_ConDocumento_Gestion_Comprobante = Datos;
+    //});
 
     $("#Duplicar_ConDocumento_Gestion_Documento").keydown(function (data) {
 
+    });
+
+    $("#txtConDocumentoDescripcionCuenta").dxLookup({
+        dataSource: DevExpress.data.AspNet.createStore({
+            key: "StrIdCuenta",
+            loadUrl: sessionStorage.getItem("RutaServicios") + "api/PlanContable/ConsultarNew?valida_permiso=false",
+            loadParams: { select: "[ 'StrIdCuenta','StrDescripcion']" },
+            onBeforeSend: function (method, ajaxOptions) {
+                ajaxOptions.headers = {
+                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                };
+            }
+        }),
+        valueExpr: "StrIdCuenta",
+        displayExpr: "StrDescripcion",
+        label: "Cuenta",
+        value: "",
+        placeholder: "",
+        readOnly: true
     });
 
     $("#BtnGuardarConDocumento_Duplicar_Comprobante").dxButton({
@@ -647,7 +657,7 @@ app.controller('ConDocumentosGestionController', function ConDocumentosGestionCo
         if (txt_hgi_ConDocumento_Gestion_Comprobante) {
             if ($("#txtConDocumentoGestion").val()) {
                 if (txt_hgi_ConDocumento_idSeguridad) {
-                    Set_Duplicar_ConDocumento_Gestion_Comprobante(txt_hgi_ConDocumento_Gestion_Comprobante);
+                    $("#Duplicar_ConDocumento_Gestion_Comprobante").dxLookup({ value: txt_hgi_ConDocumento_Gestion_Comprobante })
                     $("#Duplicar_ConDocumento_Gestion_Documento").val($("#txtConDocumentoGestion").val());
                     abrirModal('modal_ConDocumento_Duplicar_Comprobante');
                     $("#txt_filtro_Duplicar_ConDocumento_Gestion_Comprobante").focus();
@@ -751,6 +761,7 @@ app.controller('ConDocumentosGestionController', function ConDocumentosGestionCo
     $('#lblRutaPagina').text("Documentos Contables");
 
     $("#txtConDocumentoDescripcionCredito").dxNumberBox({
+        label: "Crédito",
         readOnly: true,
         value: 0,
         inputAttr: {
@@ -759,6 +770,7 @@ app.controller('ConDocumentosGestionController', function ConDocumentosGestionCo
     });
 
     $("#txtConDocumentoDescripcionDebito").dxNumberBox({
+        label: "Débito",
         readOnly: true,
         value: 0,
         inputAttr: {
@@ -767,35 +779,43 @@ app.controller('ConDocumentosGestionController', function ConDocumentosGestionCo
     });
 
     $("#txtConDocumentoDescripcionDiferencia").dxNumberBox({
+        label: "Diferencia",
         readOnly: true,
         value: 0,
         inputAttr: {
             style: "text-align:right;",
-        }
+        },
+        inputAttr: {
+            style: "background-color: white; color:black; text-align:right;"
+        },
     });
 
-    // Comprobante
-    SrvListaGenerica.ObtenerFiltro({
-        Titulo: "Comprobante",
-        Nombre: 'ConDocumento_Gestion_Comprobante',
-        urlapi: '/api/Comprobantes/ConsultarNew?valida_permiso=false',
-        ValidarVacio: true,
-        index: 0,
-        LargoCodigo: 3,
-        LargoTexto: 9,
-        Campo_Codigo: "StrIdComprobante",
-        Campo_Descripcion: "StrDescripcion",
-        Nombre_Function: "TeclaEnterConDocumentoComprobantes();",
-        Grupo_Validacion: "ValidarGestionConDocumento"
-    }).then(function (Datos) {
-        $scope.ConDocumento_Gestion_Comprobante = Datos;
-        //setTimeout(function () {
-        //	if ($routeParams.IdSeguridad == undefined || $routeParams.IdSeguridad == '') {
-        //		$("#txt_filtro_ConDocumento_Gestion_Comprobante").focus();
-        //	} else {
-        //		//Se puede configurar el foco de algún control para la edición
-        //	}
-        //}, 1000);
+    // Comprobante encabezado
+    CargarListaLookup("/api/Comprobantes/ConsultarNew?valida_permiso=false", "ConDocumento_Gestion_Comprobante", "Comprobantes", "StrIdComprobante", "StrDescripcion", 999);
+    $("#ConDocumento_Gestion_Comprobante").dxLookup({
+        label: "Comprobante",
+        tabIndex: 999,
+        dropDownOptions: {
+            hideOnOutsideClick: true,
+            showTitle: true,
+        },
+        onValueChanged: function (e) {
+
+            txt_hgi_ConDocumento_Gestion_Comprobante = e.value;
+
+            $("#ConDocumento_Gestion_Comprobante").dxLookup({
+                validationMessagePosition: 'right'
+            }).dxValidator({
+                validationGroup: ValidarGestionConDocumento,
+                validationRules: [{
+                    type: "required",
+                    message: "Debe seleccionar el comprobante"
+                }]
+            });
+
+            TeclaEnterConDocumentoComprobantes();
+
+        },
     });
 
     $("#txtConDocumentoGestion").keydown(function (data) {
@@ -820,8 +840,8 @@ app.controller('ConDocumentosGestionController', function ConDocumentosGestionCo
     var now = new Date().toDateString();
 
     $("#Fecha_ConDocumento_Gestion_Comprobante").dxDateBox({
+        label: "Fecha",
         value: now,
-        width: '30%',
         displayFormat: "yyyy-MM-dd",
         tabIndex: 2,
         inputAttr: {
@@ -894,6 +914,22 @@ app.controller('ConDocumentosGestionController', function ConDocumentosGestionCo
         }
     });
 
+    $("#BtnNuevoConDocumento").dxButton({
+        icon: "add",
+        text: "Nuevo",
+        onClick: function (e) {
+
+            $("#ConDocumento_Gestion_Comprobante").dxLookup({ value: "" });
+            LimpiarConDocumento();
+            ConDocumentosIrAGestion();
+
+            // Enfocar campo Comprobante
+            var indexCombrobante = $("#ConDocumento_Gestion_Comprobante").dxLookup("instance").option().tabIndex;
+            indexCombrobante = indexCombrobante - 1;
+            envia_foco_al_siguiente_campo(indexCombrobante);
+        }
+    });
+
     $("#BtnImprimirConDocumento").dxButton({
         icon: "print",
         text: "Imprimir",
@@ -915,7 +951,6 @@ app.controller('ConDocumentosGestionController', function ConDocumentosGestionCo
                     }
                 }
             });
-
         }
     });
 
@@ -958,7 +993,6 @@ app.controller('ConDocumentosGestionController', function ConDocumentosGestionCo
                 condocumento_idControlidCuenta = e.newRowIndex + 1;
 
                 if (registro_anterior != registro_actual) {
-
                     actualizar_descripcion_campos_encabezado(registro_actual);
                     if (registro_anterior > 0) {
 
@@ -1686,8 +1720,8 @@ app.controller('ConDocumentosGestionController', function ConDocumentosGestionCo
         //Detalle condocumento
         ConsultarConDocumentosDetalle("");
 
-        $("#txtConDocumentoDescripcionCuenta").dxSelectBox({ value: "" });
-        $("#txtConDocumentoDescripcionTercero").dxSelectBox({ value: "" });
+        $("#txtConDocumentoDescripcionCuenta").dxLookup({ label: "Cuenta", value: "", readOnly: true, placeholder: "" });
+        $("#txtConDocumentoDescripcionTercero").dxSelectBox({ label: "Tercero", value: "", readOnly: true, placeholder: "" });
 
         $("#txtConDocumentoDescripcionCredito").dxNumberBox({
             format: {
@@ -1967,7 +2001,14 @@ app.controller('ConDocumentosGestionController', function ConDocumentosGestionCo
             $("#txtConDocumentoDescripcionDiferencia").dxNumberBox({
                 readOnly: true,
                 inputAttr: {
-                    style: "background-color: red; color:white; text-align:right;"
+                    style: "background-color: white; color:red; text-align:right; border: 1px solid red"
+                }
+            });
+        } else {
+            $("#txtConDocumentoDescripcionDiferencia").dxNumberBox({
+                readOnly: true,
+                inputAttr: {
+                    style: "background-color: white; color:black; text-align:right; border: none"
                 }
             });
         }
@@ -2053,7 +2094,6 @@ app.controller('ConDocumentosGestionController', function ConDocumentosGestionCo
 
 app.controller('F4PlanContableController', function F4PlanContableController($scope, $rootScope, $location, SrvPlanContable) {
 
-    //$rootScope.ConsultarCuentas = function () {
     SrvPlanContable.ObtenerCuentasDetalle().then(function (data) {
         Datos_F4_PlanContable = data.Datos;
         $("#gridF4PlanContable").dxDataGrid({
@@ -2149,31 +2189,11 @@ app.controller('F4PlanContableController', function F4PlanContableController($sc
 			    caption: "Descripcion",
 			    dataField: "Descripcion"
 			}
-			//, {
-			//	caption: "Precio",
-			//	dataField: "Precio"
-			//}
             ]
         });
 
-        $("#txtConDocumentoDescripcionCuenta").dxSelectBox({
-            dataSource: new DevExpress.data.ArrayStore({
-                data: Datos_F4_PlanContable,
-                key: "IdCuenta"
-            }),
-            displayExpr: "Descripcion",
-            valueExpr: "IdCuenta",
-            value: 0,
-            readOnly: true,
-            placeholder: ""
-        });
 
     });
-    //}
-
-
-    ////Se debe Validar si se va a colocar dentro del tecla enter del tercero
-    //$rootScope.ConsultarCuentas();
 
 
     //Proceso que gestiona el comprobante seleccionado
@@ -2230,7 +2250,7 @@ app.controller('F4PlanContableController', function F4PlanContableController($sc
                     CuentaExiste = true;
 
                     //Asignar codigo a la lista inferior de cuenta
-                    $("#txtConDocumentoDescripcionCuenta").dxSelectBox({ value: Codigo });
+                    $("#txtConDocumentoDescripcionCuenta").dxLookup({ value: Codigo });
                 } else {
                     DevExpress.ui.notify("Cuenta no existe o no es de nivel de detalle", 'error', 3000);
                 }
@@ -2240,7 +2260,7 @@ app.controller('F4PlanContableController', function F4PlanContableController($sc
 
         if (CuentaExiste == false) {
 
-            $("#txtConDocumentoDescripcionCuenta").dxSelectBox({ value: "" });
+            $("#txtConDocumentoDescripcionCuenta").dxLookup({ value: "" });
 
             $('#txtConDocumento_Detalle_CuentaContable_cursor_' + condocumento_idControlidCuenta).focus();
             DevExpress.ui.notify("Cuenta no existe o no es de nivel de detalle", 'error', 3000);
@@ -2343,7 +2363,7 @@ function AbrirModalConDocumentoDetallePlanContable(control, tipo) {
 function ValidarConDocumentoCodigoCuenta(indice) {
     documento_idControlProducto = indice;
     var Cuenta = $('#txtConDocumento_Detalle_CuentaContable_cursor_' + indice).val();
-    $("#txtConDocumentoDescripcionCuenta").dxSelectBox({ value: "" });
+    $("#txtConDocumentoDescripcionCuenta").dxLookup({ value: "" });
     if (Cuenta != undefined && Cuenta != "") {
         Obtener_F4_PlanContable(Cuenta);
     }
@@ -2464,6 +2484,7 @@ app.controller('F4ConDocumentoTerceroController', function F4ConDocumentoTercero
 
 
         $("#txtConDocumentoDescripcionTercero").dxSelectBox({
+            label: "Tercero",
             dataSource: new DevExpress.data.ArrayStore({
                 data: Datos_F4_ConDocumentosTercero,
                 key: "Codigo"
@@ -2734,9 +2755,9 @@ function actualizar_descripcion_campos_encabezado(registro_actual) {
 
     var cuenta = $("#txtConDocumento_Detalle_CuentaContable_cursor_" + registro_actual).val();
     if (cuenta != undefined) {
-        $("#txtConDocumentoDescripcionCuenta").dxSelectBox({ value: cuenta });
+        $("#txtConDocumentoDescripcionCuenta").dxLookup({ value: cuenta });
     } else {
-        $("#txtConDocumentoDescripcionCuenta").dxSelectBox({ value: "" });
+        $("#txtConDocumentoDescripcionCuenta").dxLookup({ value: "" });
     }
 
     var tercero = $("#txtConDocumento_Detalle_Tercero_cursor_" + registro_actual).val();
@@ -2853,23 +2874,7 @@ app.controller('F4PlanContableEquivalenteController', function F4PlanContableEqu
 			    caption: "Descripcion",
 			    dataField: "Descripcion"
 			}
-			//, {
-			//	caption: "Precio",
-			//	dataField: "Precio"
-			//}
             ]
-        });
-
-        $("#txtConDocumentoDescripcionCuenta").dxSelectBox({
-            dataSource: new DevExpress.data.ArrayStore({
-                data: Datos_F4_PlanContableEquivalente,
-                key: "IdCuenta"
-            }),
-            displayExpr: "Descripcion",
-            valueExpr: "IdCuenta",
-            value: 0,
-            readOnly: true,
-            placeholder: ""
         });
 
     });
