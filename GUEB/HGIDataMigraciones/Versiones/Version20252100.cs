@@ -217,7 +217,7 @@ namespace HGIDataMigraciones
 				+ GestionPermisos.PermisosAdministrativo(auth)
 				+ GestionPermisos.PermisosHappgiAdministrativo(auth)
 				+ GestionPermisos.PermisosHappgiPos(auth)
-				
+
 				+ @"/*Se Deshabilitan todos los trigger de la tabla*/
 				ALTER TABLE TblOpciones ENABLE TRIGGER ALL;";
 
@@ -246,7 +246,6 @@ namespace HGIDataMigraciones
 				ALTER TABLE TblOpciones DISABLE TRIGGER ALL;
 				DELETE FROM TblOpciones WHERE IdOpcion = '0' and Aplicacion > 0;
 				ALTER TABLE TblOpciones ENABLE TRIGGER ALL;";
-
 
 			return sql;
 		}

@@ -742,7 +742,61 @@ namespace HGIDataMigraciones
 			{
 				string sql = Version20252100.GetScript_20252101(auth);
 				EjcutarMigracion(empresa_identificacion, sql, "20252101", conexion_sql, Version, false);
+
+				if (auth.app_codigo >= 23 && auth.app_codigo < 30)
+				{
+					sql = @"/*Se Inahiblitan todos los trigger de la tabla*/
+					ALTER TABLE TblProductos DISABLE TRIGGER ALL;
+				
+					UPDATE TblProductos
+					SET IntImpSaludable = IntImpConsumo, IntImpConsumo = 0, IntAIU = 0
+					WHERE IntAIU = 5
+
+					/*Se habilitan todos los trigger de la tabla*/
+					ALTER TABLE TblProductos ENABLE TRIGGER ALL;
+
+
+					/*Se Inahiblitan todos los trigger de la tabla*/
+					ALTER TABLE TblParametrosContabilidadAdm DISABLE TRIGGER ALL;
+
+					UPDATE TblParametrosContabilidadAdm
+					SET StrFPagoDian = '*'
+					WHERE StrFPagoDian IS NULL
+
+					/*Se Deshabilitan todos los trigger de la tabla*/
+					ALTER TABLE TblParametrosContabilidadAdm ENABLE TRIGGER ALL;
+
+
+					/*Se Inahiblitan todos los trigger de la tabla*/
+					ALTER TABLE TblTransacciones DISABLE TRIGGER ALL;
+
+					UPDATE TblTransacciones
+					SET IntFormatoPlataformaFE = IntFormatoFactura
+
+					/*Se habilitan todos los trigger de la tabla*/
+					ALTER TABLE TblTransacciones ENABLE TRIGGER ALL;
+
+					/*Se Inahiblitan todos los trigger de la tabla*/
+					ALTER TABLE TblOpciones DISABLE TRIGGER ALL;"
+
+					+ GestionPermisos.PermisosAdministrativo(auth)
+					+ GestionPermisos.PermisosHappgiAdministrativo(auth)
+					+ GestionPermisos.PermisosHappgiPos(auth)
+
+					+ @"/*Se Deshabilitan todos los trigger de la tabla*/
+					ALTER TABLE TblOpciones ENABLE TRIGGER ALL;";
+
+					EjcutarMigracion(empresa_identificacion, sql, "20252101", conexion_sql, Version, false);
+
+					//Insertar todas las opciones por perfil (activa las del perfil administrador)
+					ProcesosGenerales.PermisosXPerfilMasivo(auth);
+
+					//Insertar todas las opciones por usuario
+					ProcesosGenerales.PermisosXUsuarioMasivo(auth);
+				}
 			}
+
+
 
 		}
 
