@@ -815,6 +815,7 @@ namespace HGIDataMigraciones
 			try
 			{
 				int estado_bd = 3;
+				int Version = Convert.ToInt32(version);
 
 				if (version_actual <= 2023117)
 					estado_bd = 1;
@@ -823,15 +824,16 @@ namespace HGIDataMigraciones
 					/*Se Inahiblitan todos los trigger de la tabla*/
 					ALTER TABLE TblRegistro DISABLE TRIGGER ALL;
 
-					UPDATE TblRegistro SET IntEstado =" + estado_bd + ", IntVersionBd ='" + version + "', StrNit ='" + empresa_identificacion + "', StrFechaC ='" + DateTime.Now.ToString(Cl_Fecha.formato_fecha_hora) + @"'
-						
-					/*Se habilitan todos los trigger de la tabla*/
+					UPDATE TblRegistro SET IntEstado =" + estado_bd + ", IntVersionBd ='" + version + "', StrNit ='" + empresa_identificacion + @"'";
+
+				if (Version > 20233100)
+					update_version += @", StrFechaC ='" + DateTime.Now.ToString(Cl_Fecha.formato_fecha_hora) + @"' ";
+
+				update_version += @"/*Se habilitan todos los trigger de la tabla*/
 					ALTER TABLE TblRegistro ENABLE TRIGGER ALL";
 
 				sql = sql + update_version;
-				Cl_Funciones.EjecutaInstruccion(sql, 1, conexion_sql);
-
-				int Version = Convert.ToInt32(version);
+				Cl_Funciones.EjecutaInstruccion(sql, 1, conexion_sql);			
 
 				//Script para sacar a los usuarios del sistema luego de una actualización.
 				if (Version >= 20251105 && resetea_accesos)
