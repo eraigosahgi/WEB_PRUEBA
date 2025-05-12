@@ -7206,17 +7206,27 @@ Public Class Cl_FuncionesBD
 		End Try
 
 	End Function
-	Public Shared Function GetBodegaCampoInteger(ByVal PBodega As String, ByVal Pcampo As String, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing) As Integer
-		Dim Strsql As String
-		Strsql = "select " & Pcampo & " from tblBodegas where IntidBodega = '" & PBodega & "'"
-		Try
-			Return Cl_VariablesGlobales.RetornaSql(Strsql, True, obj_variables_globales)
-		Catch ex As Exception
-			Return 0
-		End Try
+    Public Shared Function GetBodegaCampoInteger(ByVal PBodega As String, ByVal Pcampo As String, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing) As Integer
+        Dim Strsql As String
+        Strsql = "select " & Pcampo & " from tblBodegas where IntidBodega = '" & PBodega & "'"
+        Try
+            Return Cl_VariablesGlobales.RetornaSql(Strsql, True, obj_variables_globales)
+        Catch ex As Exception
+            Return 0
+        End Try
 
-	End Function
-	Public Shared Function GetAnimalCampoFecha(ByVal PCodigo As String, ByVal Pcampo As String, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing) As Date
+    End Function
+    Public Shared Function GetBodegaCampoString(ByVal PBodega As String, ByVal Pcampo As String, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing) As String
+        Dim Strsql As String
+        Strsql = "select isnull(" & Pcampo & ",'') from tblBodegas where IntidBodega = '" & PBodega & "'"
+        Try
+            Return Cl_VariablesGlobales.RetornaSql(Strsql, True, obj_variables_globales)
+        Catch ex As Exception
+            Return 0
+        End Try
+
+    End Function
+    Public Shared Function GetAnimalCampoFecha(ByVal PCodigo As String, ByVal Pcampo As String, Optional ByRef obj_variables_globales As ObjVariablesGlobales = Nothing) As Date
 		Dim Strsql As String
 		Strsql = "select " & Pcampo & " from tblAnimales where idAnimal = '" & PCodigo & "'"
 		Try
