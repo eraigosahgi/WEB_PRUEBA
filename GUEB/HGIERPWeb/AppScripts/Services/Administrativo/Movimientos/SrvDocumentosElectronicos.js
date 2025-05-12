@@ -78,6 +78,15 @@
 		});
 	}
 
+	this.ConsultaGestionDocAdquiriente = function (tipo_documento, fecha_inicio, fecha_fin, estado) {
+	    return $http.get(sessionStorage.getItem("RutaServicios") + 'api/DocumentosElectronicos/ConsultaGestionDocAdquiriente?tipo_documento=' + tipo_documento + '&fecha_inicio=' + fecha_inicio + '&fecha_fin=' + fecha_fin + '&estado=' + estado).then(function (response) {
+	        return response.data;
+	    }, function (response) {
+	        ErrorGeneral(response.data);
+	        return $q.reject(response.data);
+	    });
+	}
+
 	this.MarcarDocsProcesadosAdquiriente = function (datos, tipo_documento, fecha_inicio, fecha_fin) {
 		return $http({ url: sessionStorage.getItem("RutaServicios") + 'api/DocumentosElectronicos/MarcarDocsProcesadosAdquiriente?tipo_documento=' + tipo_documento + '&fecha_inicio=' + fecha_inicio + '&fecha_fin=' + fecha_fin, data: datos, method: 'Put' }).then(function (response) {
 			return response.data;
@@ -94,6 +103,15 @@
 			ErrorGeneral(response.data);
 			return $q.reject(response.data);
 		});
+	}
+
+	this.EliminarConsultadosAdquiriente = function (datos, tipo_documento, fecha_inicio, fecha_fin, estado) {
+	    return $http({ url: sessionStorage.getItem("RutaServicios") + 'api/DocumentosElectronicos/EliminarConsultadosAdquiriente?tipo_documento=' + tipo_documento + '&fecha_inicio=' + fecha_inicio + '&fecha_fin=' + fecha_fin + '&estado=' + estado, data: datos, method: 'Post' }).then(function (response) {
+	        return response.data;
+	    }, function (response) {
+	        ErrorGeneral(response.data);
+	        return $q.reject(response.data);
+	    });
 	}
 
 

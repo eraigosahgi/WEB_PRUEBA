@@ -763,15 +763,6 @@ namespace HGICtrlAdministrativo.Movimientos
         {
             try
             {
-                //HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
-                //FworkHgi.ObjVariablesGlobales obj_variables_globales = new FworkHgi.ObjVariablesGlobales();
-                //obj_variables_globales = proceso_admin.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
-
-                //FworkHgi.Cl_VariablesGlobales.StrUrlProvFacturaE = url_fe;
-                //FworkHgi.Cl_Versiones.EstablecerConfiguracionRegional();
-
-                //HGIFe.Ctrl_FacturaE.Adquiriente(tipo_documento, fecha_inicio, fecha_fin, estado, ref obj_variables_globales);
-
                 Cl_Version.EstablecerConfiguracionRegional();
                 Ctrl_Documentos _ctrl_docfe = new Ctrl_Documentos(autenticacion);
                 _ctrl_docfe.Adquiriente(tipo_documento, fecha_inicio, fecha_fin, estado, url_fe);
@@ -792,12 +783,6 @@ namespace HGICtrlAdministrativo.Movimientos
         {
             try
             {
-                //HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
-                //ObjVariablesGlobales obj_variables_globales = new ObjVariablesGlobales();
-                //obj_variables_globales = proceso_admin.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
-
-                //string sql_select = HGIFe.Ctrl_Autorizar.SqlConsultaDocAdquiriente(tipo_documento, fecha_inicio, fecha_fin.AddDays(1), estado, ref obj_variables_globales);
-
                 Ctrl_Documentos _ctrl_docfe = new Ctrl_Documentos(autenticacion);
                 string sql_select = _ctrl_docfe.SqlConsultaDocAdquiriente(tipo_documento, fecha_inicio, fecha_fin.AddDays(1), estado);
 
@@ -807,6 +792,50 @@ namespace HGICtrlAdministrativo.Movimientos
                 dt = CMD.SelectSqlDataSet(sql_select, "TB1").Tables[0];
 
                 return dt;
+            }
+            catch (Exception exception)
+            {
+                throw new ApplicationException(exception.Message, exception.InnerException);
+            }
+        }
+
+        public DataTable ConsultaGestionDocAdquiriente(int tipo_documento, DateTime fecha_inicio, DateTime fecha_fin, int estado)
+        {
+            try
+            {
+                Ctrl_Documentos _ctrl_docfe = new Ctrl_Documentos(autenticacion);
+                string sql_select = _ctrl_docfe.SqlConsultaGestionDocAdquiriente(tipo_documento, fecha_inicio, fecha_fin.AddDays(1), estado);
+
+                DataTable dt = new DataTable();
+                var CMD = new HGICtrlUtilidades.ManejoDatos.Cl_EjecutarSQL(1, autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, autenticacion.App_Codigo, autenticacion.App_Usuario);
+
+                dt = CMD.SelectSqlDataSet(sql_select, "TB1").Tables[0];
+
+                return dt;
+            }
+            catch (Exception exception)
+            {
+                throw new ApplicationException(exception.Message, exception.InnerException);
+            }
+        }
+
+        public void EliminarConsultadosAdquiriente(DataTable Datos)
+        {
+            try
+            {
+                string Strsql = "";
+                string conexion_sql = HGICtrlUtilidades.ManejoDatos.Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
+
+                foreach (DataRow row in Datos.Rows)
+                {
+                    string strIdDocumento = row["IdDocumento"].ToString();
+
+                    Strsql = "delete from TblDocumentosAdquiriente" + Environment.NewLine;
+                    Strsql += " where IntEmpresa = " + autenticacion.App_Parametros.UsuarioCodigoEmpresa + Environment.NewLine;
+                    Strsql += "AND StrIdRegistro = '" + strIdDocumento + "';";
+
+                    HGICtrlUtilidades.Funciones.Cl_Funciones.EjecutaInstruccion(Strsql, 1, conexion_sql);
+                }
             }
             catch (Exception exception)
             {

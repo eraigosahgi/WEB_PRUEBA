@@ -630,6 +630,60 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
         }
 
         [JwtAuthentication]
+        [HttpGet]
+        [Route("api/DocumentosElectronicos/ConsultaGestionDocAdquiriente")]
+        public HttpResponseMessage ConsultaGestionDocAdquiriente(int tipo_documento, DateTime fecha_inicio, DateTime fecha_fin, int estado)
+        {
+            try
+            {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcionAdquiriente, true, Crud.Consultar, User);
+
+                //Consulta
+                Ctrl_DocumentosElectronicos ctrl_documento = new Ctrl_DocumentosElectronicos(auth);
+                DataTable dt = ctrl_documento.ConsultaGestionDocAdquiriente(tipo_documento, fecha_inicio, fecha_fin, estado);
+
+                //Respuesta correcta
+                return Request.CreateResponse(HttpStatusCode.OK, dt);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpPost]
+        [Route("api/DocumentosElectronicos/EliminarConsultadosAdquiriente")]
+        public HttpResponseMessage EliminarConsultadosAdquiriente(DataTable datos, int tipo_documento, DateTime fecha_inicio, DateTime fecha_fin, int estado)
+        {
+            try
+            {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcionAdquiriente, true, Crud.Eliminar, User);
+
+                Ctrl_DocumentosElectronicos ctrl_documento = new Ctrl_DocumentosElectronicos(auth);
+
+                ctrl_documento.EliminarConsultadosAdquiriente(datos);
+
+                DataTable dt = ctrl_documento.ConsultaDocAdquiriente(tipo_documento, fecha_inicio, fecha_fin, estado);
+
+                //Respuesta correcta
+                return Request.CreateResponse(HttpStatusCode.OK, dt);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
+
+        [JwtAuthentication]
         [HttpPut]
         [Route("api/DocumentosElectronicos/MarcarDocsProcesadosAdquiriente")]
         public HttpResponseMessage MarcarDocsProcesadosAdquiriente(DataTable datos, int tipo_documento, DateTime fecha_inicio, DateTime fecha_fin)
