@@ -38,7 +38,7 @@ namespace HGICtrlAdministrativo.Movimientos
 	public partial class Ctrl_Documentos : BaseObject<TblDocumentos>
 	{
 
-		public bool Fe_Enviar(List<Guid> id_documentos, TblTransacciones transaccion)
+		public bool Fe_Enviar(List<Guid> id_documentos, TblTransacciones transaccion, int formato_FE = 0)
 		{
 			int LotePeticion = 0;
 			int CantidadEnvioDoc = 100;
@@ -147,7 +147,7 @@ namespace HGICtrlAdministrativo.Movimientos
 
 					var documento_Fe = (dynamic)null;
 
-					documento_Fe = ConvertirFe(item, empresa, transaccion, obligado, false, genera_pdf);
+					documento_Fe = ConvertirFe(item, empresa, transaccion, obligado, false, genera_pdf, formato_FE);
 					Lista_documentos.Add(documento_Fe);
 					LotePeticion += 1;
 
@@ -309,7 +309,7 @@ namespace HGICtrlAdministrativo.Movimientos
 		}
 
 
-		public dynamic ConvertirFe(Guid id_documento, TblEmpresas empresa, TblTransacciones transaccion, TblTerceros obligado, bool vista_previa = false, bool genera_pdf = false)
+		public dynamic ConvertirFe(Guid id_documento, TblEmpresas empresa, TblTransacciones transaccion, TblTerceros obligado, bool vista_previa = false, bool genera_pdf = false, int formato_FE = 0)
 		{
 
 			//Obtener los campos de la tabla TblEmpresasCamposFormato
@@ -334,7 +334,7 @@ namespace HGICtrlAdministrativo.Movimientos
 				throw new ApplicationException("Documento ya sincronizado");
 
 			var documento_Fe = (dynamic)null;
-			documento_Fe = ConvertirFeEncabezado(documento, transaccion, obligado, empresa, empresaFormato, genera_pdf);
+			documento_Fe = ConvertirFeEncabezado(documento, transaccion, obligado, empresa, empresaFormato, genera_pdf, formato_FE);
 
 			return documento_Fe;
 		}
@@ -342,13 +342,14 @@ namespace HGICtrlAdministrativo.Movimientos
 
 
 
-		private dynamic ConvertirFeEncabezado(TblDocumentos documento, TblTransacciones transaccion, TblTerceros Obligado, TblEmpresas empresa, TblEmpresasCamposFormato empresaFormato, bool genera_pdf = false)
+		private dynamic ConvertirFeEncabezado(TblDocumentos documento, TblTransacciones transaccion, TblTerceros Obligado, TblEmpresas empresa, TblEmpresasCamposFormato empresaFormato, bool genera_pdf = false, int formato_FE = 0)
 		{
 
 			//Proceso para validar que tipo de documento se va a convertir
 			var documento_obj = (dynamic)null;
 			var monto_escrito = (dynamic)null;
 			var Anexo = (dynamic)null;
+			string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
 
 			TipoDocumentoElectronico tipo_doc = Cl_Enumeracion.GetEnumObjectByValue<TipoDocumentoElectronico>(transaccion.IntTipoDocumentoElectronico);
 
@@ -449,7 +450,7 @@ namespace HGICtrlAdministrativo.Movimientos
 				if (transaccion.IntTipoDocumentoElectronico != TipoDocumentoElectronico.NotaCreditoNoReferenciada.GetHashCode())
 				{
 					documento_obj.DocumentoRef = doc_factura.IntDocRef;
-					documento_obj.CufeFactura = doc_factura.StrFacturaECufe;
+					documento_obj.CufeFactura = Cl_FuncionesBD.GetDocumentoCampoString(doc_factura.IntTransaccion, doc_factura.IntDocumento, "StrFacturaECufe", autenticacion.App_Parametros.UsuarioCodigoEmpresa, conexion_sql);
 
 					if (doc_factura.TblTransacciones == null)
 					{
@@ -520,7 +521,7 @@ namespace HGICtrlAdministrativo.Movimientos
 					throw new ApplicationException(string.Format("No se encontro documento Referencia -  Transaccion: {0} , Documento {1}", documento.IntTranAux, documento.IntDocRef));
 				}
 
-				documento_obj.CufeFactura = doc_factura.StrFacturaECufe;
+				documento_obj.CufeFactura = Cl_FuncionesBD.GetDocumentoCampoString(documento.IntTransaccion, documento.IntDocumento, "StrFacturaECufe", autenticacion.App_Parametros.UsuarioCodigoEmpresa, conexion_sql);
 				documento_obj.DocumentoRef = documento.IntDocRef.ToString();
 				documento_obj.FechaFactura = doc_factura.DatFecha;
 				documento_obj.Concepto = documento.IntConceptoNotasDian.ToString();
@@ -625,7 +626,7 @@ namespace HGICtrlAdministrativo.Movimientos
 				documento_obj.Prefijo = transaccion.StrPrefijo;
 
 				if (genera_pdf)
-					documento_obj.Cufe = documento.StrFacturaECufe;
+					documento_obj.Cufe = Cl_FuncionesBD.GetDocumentoCampoString(documento.IntTransaccion, documento.IntDocumento, "StrFacturaECufe", autenticacion.App_Parametros.UsuarioCodigoEmpresa, conexion_sql);
 				else
 					documento_obj.Cufe = string.Empty;
 
@@ -784,7 +785,7 @@ namespace HGICtrlAdministrativo.Movimientos
 			documento_obj.DocumentoDetalles = lista_detalle;
 
 			if (genera_pdf)
-				GenerarPDFDocumento(ref documento_obj, documento, tipo_doc, transaccion);
+				GenerarPDFDocumento(ref documento_obj, documento, tipo_doc, transaccion, formato_FE);
 
 			return documento_obj;
 		}
@@ -1351,7 +1352,7 @@ namespace HGICtrlAdministrativo.Movimientos
 		/// <param name="documento"></param>
 		/// <param name="tipo_doc"></param>
 		/// <param name="transaccion"></param>
-		private void GenerarPDFDocumento(ref dynamic documento_obj, TblDocumentos documento, TipoDocumentoElectronico tipo_doc, TblTransacciones transaccion)
+		private void GenerarPDFDocumento(ref dynamic documento_obj, TblDocumentos documento, TipoDocumentoElectronico tipo_doc, TblTransacciones transaccion, int formato_FE = 0)
 		{
 			try
 			{
@@ -1359,7 +1360,9 @@ namespace HGICtrlAdministrativo.Movimientos
 
 				int cod_formato = -1;
 
-				if (transaccion != null)
+				if (formato_FE != 0)
+					cod_formato = formato_FE;
+				else if (transaccion != null)
 					cod_formato = (transaccion.IntFormatoFactura != 0) ? transaccion.IntFormatoFactura : -1;
 				else
 					throw new ApplicationException("No se encontraron datos para la transacción.");
@@ -2154,7 +2157,10 @@ namespace HGICtrlAdministrativo.Movimientos
 				try
 				{
 					if (BolCrearLog)
-						Cl_RegistroLog.EscribirLog(new Exception(string.Format("Se Envia a plataforma para calculo de cufe Ruta: {0}", Cl_VariablesGlobales.StrUrlProvFacturaE)), MensajeCategoria.Conexion, MensajeTipo.Exito, MensajeAccion.consulta);
+					{
+						string mensaje_log = string.Format("Se Envia a plataforma para calculo de cufe Ruta: {0}", Cl_VariablesGlobales.StrUrlProvFacturaE);
+						Utilitario.Almacenar(mensaje_log, autenticacion.Empresa_Identificacion, "ENVIO_DIAN");
+					}
 
 					ListaRespuesta = HGInetFeAPI.Ctl_Documentos.CalcularCufe(StrUrlProvFacturaE, datos_empresa.StrSerialFacturaE, datos_empresa.StrNit, ListaRespuesta);
 				}
@@ -2184,18 +2190,26 @@ namespace HGICtrlAdministrativo.Movimientos
 					else
 					{
 						if (BolCrearLog)
-							Cl_RegistroLog.EscribirLog(new Exception(string.Format("Se presentó inconsistencia generando el CUFE del documento: {0},{1}", item.Documento, item.Error.Mensaje)), MensajeCategoria.Conexion, MensajeTipo.Exito, MensajeAccion.consulta);
+						{
+							string mensaje_log = string.Format("Se presentó inconsistencia generando el CUFE del documento: {0},{1}", item.Documento, item.Error.Mensaje);
+							Utilitario.Almacenar(mensaje_log, autenticacion.Empresa_Identificacion, "ENVIO_DIAN");
+						}
 
 						throw new Exception(string.Format("Se presentó inconsistencia generando el CUFE del documento: {0},{1}", item.Documento, item.Error.Mensaje));
 					}
 				}
 				if (BolCrearLog)
-					Cl_RegistroLog.EscribirLog(new Exception("Se actualizan Qr y Cufe en TblDocumentos"), MensajeCategoria.Conexion, MensajeTipo.Exito, MensajeAccion.consulta);
+				{
+					string mensaje_log = "Se actualizan Qr y Cufe en TblDocumentos";
+					Utilitario.Almacenar(mensaje_log, autenticacion.Empresa_Identificacion, "ENVIO_DIAN");
+				}
 			}
-			catch (Exception ex)
+			catch (Exception exception)
 			{
-				Cl_RegistroLog.EscribirLog(ex, MensajeCategoria.Conexion, MensajeTipo.Error, MensajeAccion.consulta, string.Format("Generando CUFE Transaccion: {0}, Documento: {1}", PTransaccionG.IntIdTransaccion, doc));
-				throw ex;
+				string mensaje_log = string.Format("{0} {1}", exception.Message, ((exception.InnerException != null) ? exception.InnerException.Message : string.Empty));
+				Utilitario.Almacenar(mensaje_log, autenticacion.Empresa_Identificacion, "ENVIO_DIAN");
+
+				throw new ApplicationException(exception.Message, exception.InnerException);
 			}
 		}
 

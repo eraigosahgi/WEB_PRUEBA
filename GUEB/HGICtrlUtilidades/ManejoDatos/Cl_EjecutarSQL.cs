@@ -202,8 +202,8 @@ namespace HGICtrlUtilidades.ManejoDatos
             }
             catch (Exception ex)
             {
-                objconexionSQL.Close();
-                throw new ApplicationException(ex.Message, ex);
+				CerrarConexionSQL();
+				throw new ApplicationException(ex.Message, ex);
             }
             return "OK";
         }

@@ -33,6 +33,7 @@ namespace HGICtrlUtilidades.Funciones
 			}
 			catch (Exception ex)
 			{
+				Cmd.CerrarConexionSQL();
 				throw new ApplicationException(ex.Message, ex);
 			}
 		}
