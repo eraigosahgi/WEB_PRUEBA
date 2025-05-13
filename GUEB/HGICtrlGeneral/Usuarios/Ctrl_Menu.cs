@@ -39,8 +39,9 @@ namespace HGICtrlGeneral.Usuarios
                 //Esto solo se muestra si es happgi
                 if (authentication.App_Edicion_Codigo <= 1)
                 {
+					string reporte_empresa_identificacion = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_empresa_identificacion");
 
-                    if ((authentication.Empresa_Identificacion.Equals("8890") || authentication.Empresa_Identificacion.Equals("900802574")) && authentication.App_Codigo == 23)
+					if ((authentication.Empresa_Identificacion.Equals(reporte_empresa_identificacion) || authentication.Empresa_Identificacion.Equals("900802574")) && authentication.App_Codigo == 23)
                     {
                         HGICtrlUtilidades.Objetos.PermisoUsuario item_registro = new HGICtrlUtilidades.Objetos.PermisoUsuario();
                         item_registro.Aplicacion = "23";
@@ -60,9 +61,9 @@ namespace HGICtrlGeneral.Usuarios
                         item_registro.StrUrl = "Registro";
                         DatosMenu.Add(item_registro);
 
-                        //Si el nit es 8890, es el usuario para crear reportes y documentacion, 
-                        //por lo que ahora se usara tambien para crear los clientes de happgi
-                        if (authentication.Empresa_Identificacion.Equals("8890"))
+						//Si el nit es el empleado para el centralizado de reportes, es el usuario para crear reportes y documentacion, 
+						//por lo que ahora se usara tambien para crear los clientes de happgi												
+						if (authentication.Empresa_Identificacion.Equals(reporte_empresa_identificacion))
                         {
                             item_registro = new HGICtrlUtilidades.Objetos.PermisoUsuario();
                             item_registro.Aplicacion = "23";
