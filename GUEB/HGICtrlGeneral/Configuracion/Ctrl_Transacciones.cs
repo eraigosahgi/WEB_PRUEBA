@@ -401,6 +401,7 @@ namespace HGICtrlGeneral.Configuracion
                     //objeto_retorno.IntActualizaConsecutivo = objeto.IntPuntoVenta; //SE LE ASIGNA PUNTO DE VENTA PARA QUE PONGA CONSECUTIVO AL IMPRIMIR SI ES PUNTO DE VENTA
                     objeto_retorno.IntPrecioUnitario = objeto.IntPrecioUnitario;
                     objeto_retorno.IntFormatoFactura = objeto.IntFormatoFactura;
+                    objeto_retorno.IntFormatoPlataformaFE = objeto.IntFormatoPlataformaFE;
                     objeto_retorno.IntCausacion = objeto.IntCausacion;
                     objeto_retorno.IntContFecha = objeto.IntContFecha;
                     objeto_retorno.IntBloqueoFecha = objeto.IntBloqueoFecha;
@@ -593,16 +594,13 @@ namespace HGICtrlGeneral.Configuracion
 
                 #region General
                 objeto_retorno.IntManConsecutivo = objeto.IntManConsecutivo;
-
                 objeto_retorno.IntFormatoFactura = objeto.IntFormatoFactura;
-
                 objeto_retorno.IntIdTransaccion = objeto.IntIdTransaccion;
                 objeto_retorno.StrDescripcion = objeto.StrDescripcion;
                 objeto_retorno.IntCuadre = objeto.IntCuadre;
                 objeto_retorno.IntOperacionDoc = objeto.IntOperacionDoc;
                 objeto_retorno.IntTipoDocumentoElectronico = objeto.IntTipoDocumentoElectronico;
                 objeto_retorno.IntEstado = objeto.IntEstado;
-
                 objeto_retorno.IntVisible = objeto.IntVisible;
                 objeto_retorno.IntControlUVT = objeto.IntControlUVT;
 
