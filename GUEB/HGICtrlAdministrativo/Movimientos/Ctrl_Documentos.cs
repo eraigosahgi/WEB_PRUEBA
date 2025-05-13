@@ -1841,6 +1841,10 @@ namespace HGICtrlAdministrativo.Movimientos
                 {
                     this.Delete(objeto);
 
+                    Ctrl_Transacciones _transaccion = new Ctrl_Transacciones(autenticacion);
+
+                    TblTransacciones transaccion = _transaccion.Consultar(objeto.IntTransaccion);
+
                     //Interfaz Contable
                     try
                     {
@@ -1852,7 +1856,7 @@ namespace HGICtrlAdministrativo.Movimientos
                         {
                             Ctrl_ConDocumentos ctrlcondocumentos = new Ctrl_ConDocumentos(autenticacion);
                             //Consultamos el documento contable
-                            TblConDocumentos condocumentos = ctrlcondocumentos.ConsultarPorCodigo(objeto.IntTransaccion, objeto.IntDocumento);
+                            TblConDocumentos condocumentos = ctrlcondocumentos.ConsultarPorCodigo(transaccion.StrComprobante, objeto.IntDocumento);
                             //Si el documento existe
                             if (condocumentos != null)
                             {
@@ -1873,10 +1877,6 @@ namespace HGICtrlAdministrativo.Movimientos
                     {
                         Cl_RegistroLog.Guardar(string.Format("{0}-{1}", objeto.IntTransaccion, objeto.IntDocumento), "Eliminando documento contable", e.Message, e.InnerException.Message);
                     }
-
-                    Ctrl_Transacciones _transaccion = new Ctrl_Transacciones(autenticacion);
-
-                    TblTransacciones transaccion = _transaccion.Consultar(objeto.IntTransaccion);
 
                     //Valida si el documento genera documento Auxiliar
                     if (transaccion.IntGenDocumento == 1)
