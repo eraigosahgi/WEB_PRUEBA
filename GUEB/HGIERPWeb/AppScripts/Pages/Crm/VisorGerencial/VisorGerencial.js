@@ -1010,6 +1010,14 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
                     } catch (e) {
 
                     }
+
+                    datos.forEach(c => {
+                        if (c.lookup) {
+                            c.lookup = procesarLookup(c.lookup);
+                        }
+                    });
+
+
                     DevExpress.localization.locale('es');
 
                     $("#filterBuilder").dxFilterBuilder({
@@ -1053,7 +1061,7 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
                 {
                     'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
                 },
-                success: function (datos) {                    
+                success: function (datos) {
                     try {
                         //Se agregan los campos a la lista para seleccionar el campo por el que desean sumar en la agrupacion					
                         $('#dataPivotVisorGerencial').dxPivotGrid({
@@ -1071,6 +1079,73 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
             //CargarPlantillasReporte();
         }
     }
+
+
+    function procesarLookup(lookup) {
+        if (lookup?.isDynamicLookup) {
+            const resultado = {
+            dataSource: {
+            store: DevExpress.data.AspNet.createStore({
+            key: lookup.key,
+            loadUrl: sessionStorage.getItem("RutaServicios") + lookup.loadUrl,
+            loadParams: {
+            select: `['${lookup.selectFields.join("','")}']`
+        },
+            onBeforeSend: function (method, ajaxOptions) {
+                            ajaxOptions.headers = {
+                                "Authorization": "Bearer " + sessionStorage.getItem("Token")
+        };
+        },
+            paginate: true,
+            requireTotalCount: true
+        }),
+            paginate: true,
+            pageSize: 20,
+            sort: [{ selector: lookup.selectFields[1], desc: false }]
+        },
+            pageLoadMode: "scrollBottom", // scroll infinito
+            valueExpr: lookup.valueExpr,
+            displayExpr: lookup.displayExpr,
+            searchEnabled: true,
+            minSearchLength: 2,
+            showDataBeforeSearch: false,
+            searchExpr: [lookup.selectFields[0], lookup.selectFields[1]],
+
+            // Templates con cierre de contexto (closure)
+            fieldTemplate: (function (lookup) {
+                    return function (selectedItem) {
+                        try {
+                            if (!selectedItem) return "";
+                            return `${selectedItem[lookup.selectFields[0]]} - ${selectedItem[lookup.selectFields[1]]}`;
+        } catch (e) {
+                            return "";
+        }
+        };
+        })(lookup),
+
+            itemTemplate: (function (lookup) {
+                    return function (itemData) {
+                        try {
+                            if (!itemData) return "";
+                            return `${itemData[lookup.selectFields[0]]} - ${itemData[lookup.selectFields[1]]}`;
+        } catch (e) {
+                            return "";
+        }
+        };
+        })(lookup)
+        };
+
+        return resultado;
+    }else if (lookup.dataSource){
+        return {
+            dataSource: lookup.dataSource,
+            valueExpr: lookup.valueExpr,
+            displayExpr: lookup.displayExpr
+        };
+    }
+}
+
+
 
     function CargarPlantillasReporte(plantilla) {
         SrvPlantillasReportes.ObtenerPlantillaVisor('100').then(function (result) {
