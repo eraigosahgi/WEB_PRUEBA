@@ -241,7 +241,7 @@ namespace HGIWebApi.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 2330114.
+        ///   Looks up a localized string similar to 2310124.
         /// </summary>
         internal static string Cargos {
             get {
