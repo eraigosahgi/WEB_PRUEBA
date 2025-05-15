@@ -796,7 +796,7 @@
 							<!-- Happgi plus > Pestaña Pedidos -->
 							<div class="tab-pane p-0" id="tabs_transaccion_content_Pedidos">
 								<div class="row">
-									<div class="col-md-2">
+									<!--<div class="col-md-2">
 										<div class="row">
 											<div class="mb-3" id="TxtTransaccion_ManejaPedido"></div>
 										</div>
@@ -808,7 +808,43 @@
 									<div class="col-md-4">
 										<div class="editor_personalizado" id="TxtTransaccion_Transaccion"></div>
 										<div class="editor_personalizado" id="TxtTransaccion_Pedido"></div>
-									</div>
+									</div>-->
+
+                                    <div class="col-md-6">
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="row">
+                                                    <div class="mb-3" id="TxtTransaccion_ManejaPedido"></div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="mb-3" id="TxtTransaccion_GestionPedidos"></div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-6">
+                                                <div class="editor_personalizado" id="TxtTransaccion_Transaccion"></div>
+                                                <div class="editor_personalizado" id="TxtTransaccion_Pedido"></div>
+                                            </div>
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="col-12" ng-show="Edicion>1">
+                                                <label class="font-weight-semibold">Puntos</label>
+                                                <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
+                                                <div class="row">
+                                                    <div class="col-md-6">
+                                                        <div class="dx-field">
+                                                            <div class="editor_personalizado" id="TxtTransaccion_ManejaPuntos"></div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-6">
+                                                        <div class="editor_personalizado" id="TxtTransaccion_DatVencePuntos"></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
 
 									<div class="col-md-6">
 
@@ -841,38 +877,27 @@
 											</div>
 										</div>
 
+                                        <div class="row" style="margin-top: 10px; margin-bottom: 10px">
+                                            <div class="col-md-6">
+                                                <div class="dx-field">
+                                                    <div class="editor_personalizado" id="TxtTransaccion_TransaccionPedidos"></div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-6">
+                                                <div class="dx-field">
+                                                    <div class="editor_personalizado" id="TxtTransaccion_Porcentaje"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+
 									</div>
 								</div>
 
-								<div class="row">
-									<div class="col-md-6" ng-show="Edicion>1">
-										<label class="font-weight-semibold">Puntos</label>
-										<div class="dropdown-divider" style="margin: 0 0 12px;"></div>
-										<div class="row">
-											<div class="col-md-6">
-												<div class="dx-field">
-													<div class="editor_personalizado" id="TxtTransaccion_ManejaPuntos"></div>
-												</div>
-											</div>
+								<!--<div class="row">
 
-											<div class="col-md-6">
-												<div class="editor_personalizado" id="TxtTransaccion_DatVencePuntos"></div>
-											</div>
-										</div>
-									</div>
+								</div>-->
 
-									<div class="col-md-3">
-										<div class="dx-field">
-											<div class="editor_personalizado" id="TxtTransaccion_TransaccionPedidos"></div>
-										</div>
-									</div>
-
-									<div class="col-md-3">
-										<div class="dx-field">
-											<div class="editor_personalizado" id="TxtTransaccion_Porcentaje"></div>
-										</div>
-									</div>
-								</div>
 							</div>
 
 							<!-- Pestaña DIAN -->
