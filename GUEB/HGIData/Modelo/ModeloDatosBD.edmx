@@ -8603,6 +8603,8 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
           <Property Name="StrFrecuencia" Type="varchar" MaxLength="50" />
           <Property Name="StrFuente" Type="varchar" MaxLength="50" />
           <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
+          <Property Name="IntTipo" Type="smallint" Nullable="false" />
+          <Property Name="IntEstado" Type="smallint" Nullable="false" />
         </EntityType>
         <EntityType Name="TblVariablesDetalle">
           <Key>
@@ -25754,6 +25756,8 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosPuntos' no tiene definid
           <Property Name="StrFuente" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
           <NavigationProperty Name="TblVariablesDetalle" Relationship="ModelBD.FK_TblVariablesDetalle_TblVariables" FromRole="TblVariables" ToRole="TblVariablesDetalle" />
+          <Property Name="IntTipo" Type="Int16" Nullable="false" />
+          <Property Name="IntEstado" Type="Int16" Nullable="false" />
         </EntityType>
         <EntityType Name="TblVariablesDetalle">
           <Key>
@@ -39224,6 +39228,8 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosPuntos' no tiene definid
           <EntitySetMapping Name="TblVariables">
             <EntityTypeMapping TypeName="ModelBD.TblVariables">
               <MappingFragment StoreEntitySet="TblVariables">
+                <ScalarProperty Name="IntEstado" ColumnName="IntEstado" />
+                <ScalarProperty Name="IntTipo" ColumnName="IntTipo" />
                 <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
                 <ScalarProperty Name="StrFuente" ColumnName="StrFuente" />
                 <ScalarProperty Name="StrFrecuencia" ColumnName="StrFrecuencia" />

@@ -234,6 +234,7 @@ namespace HGIDataMigraciones
 		{
 			string sql = @"
 				/**************************************** VERSIÓN 2025.2 Rev1 ****************************************/
+
 				/********** Ajuste Permisos **********/
 				ALTER TABLE TblOpcXPerfil DISABLE TRIGGER ALL;
 				DELETE FROM TblOpcXPerfil WHERE Opcion = '0' and Aplicacion > 0;
@@ -245,7 +246,38 @@ namespace HGIDataMigraciones
 
 				ALTER TABLE TblOpciones DISABLE TRIGGER ALL;
 				DELETE FROM TblOpciones WHERE IdOpcion = '0' and Aplicacion > 0;
-				ALTER TABLE TblOpciones ENABLE TRIGGER ALL;";
+				ALTER TABLE TblOpciones ENABLE TRIGGER ALL;
+
+
+				/********** CASO 811909 - Nuevos Campos TblVariables **********/
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'IntTipo' AND TABLE_NAME = 'TblVariables')
+				BEGIN
+					ALTER TABLE TblVariables
+					ADD IntTipo smallint NOT NULL DEFAULT(0);
+				END
+
+
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'IntEstado' AND TABLE_NAME = 'TblVariables')
+				BEGIN
+					ALTER TABLE TblVariables
+					ADD IntEstado smallint NOT NULL DEFAULT(1);
+				END
+
+
+				/********** CASO 806485 - Actualización Datos **********/
+				/*Se Inahiblitan todos los trigger de la tabla*/
+				ALTER TABLE TblParametrosContabilidadAdm DISABLE TRIGGER ALL;	
+
+				UPDATE TblParametrosContabilidadAdm
+				Set IntValor = 'AutRetencion'
+				WHERE IntValor = 'ReteCree'
+
+				/*Se Deshabilitan todos los trigger de la tabla*/
+				ALTER TABLE TblParametrosContabilidadAdm ENABLE TRIGGER ALL;";
 
 			return sql;
 		}
