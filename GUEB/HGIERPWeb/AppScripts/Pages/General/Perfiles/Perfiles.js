@@ -126,18 +126,30 @@ app.controller('ConsultaPerfilesController', function ConsultaPerfilesController
                 columns: [
                     {
                         caption: "Gestión",
-                        width: "auto",
+                        width: 100,
                         showInColumnChooser: false,
                         cellTemplate: function (container, options) {
 
+                            Editar = (Editar == true || Editar == "inline-block") ? "inline-block" : "none";
+                            Eliminar = (Eliminar == true || Eliminar == "inline-block") ? "inline-block" : "none";
 
-
-                            Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
-                            Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
-
-                            $("<div>")
-                                .append(
-                                    $("<a style='display: inline-block; text-decoration: none;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+                            $("<div style='display: flex; justify-content: space-around; flex-wrap: nowrap;'>")
+                            .append(
+                                $("<a style='scale: 1.2; text-decoration: none; margin-right:10px; display:inline-block' title='Ver' class='dx-link dx-link-edit dx-icon-info dx-ver-gestion'></a>&nbsp;&nbsp; ").dxButton({
+                                    elementAttr: { title: "Ver" },
+                                    onClick: function () {
+                                        PerfilesIrAGestion();
+                                        var data =
+                                        {
+                                            IdPerfil: options.data.IdPerfil,
+                                            Descripcion: options.data.Descripcion,
+                                        };
+                                        $rootScope.editarPerfil(data, true);
+                                    }
+                                }).removeClass("dx-button dx-button-normal dx-widget")
+                            )
+                            .append(
+                                    $("<a style='scale: 1.2; text-decoration: none; margin-right:10px; display:" + Editar + " ' title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
                                         elementAttr: { title: "Editar" },
                                         onClick: function () {
                                             PerfilesIrAGestion();
@@ -151,7 +163,7 @@ app.controller('ConsultaPerfilesController', function ConsultaPerfilesController
                                     }).removeClass("dx-button dx-button-normal dx-widget")
                             )
                             .append(
-                                    $("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
+                                    $("<a style='scale: 1.2; text-decoration: none; display:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash dx-eliminar-gestion'></a>&nbsp;&nbsp;").dxButton({
                                         elementAttr: { title: "Eliminar" },
                                         onClick: function () {
                                             LoadSwalConfirm('error', 'Eliminar', '¿Desea eliminar el registro ' + options.data.IdPerfil + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarPerfil, options.data.IdPerfil);
@@ -217,6 +229,7 @@ app.controller('ConsultaPerfilesController', function ConsultaPerfilesController
             DevExpress.ui.notify("Registro eliminado con éxito", 'success', 3000);
         });
     }
+
     //Boton actualizar
     $("#BtnActualizarPerfil").dxButton({
         icon: "refresh", elementAttr: { title: "Actualizar" },
@@ -224,6 +237,7 @@ app.controller('ConsultaPerfilesController', function ConsultaPerfilesController
             ObtenerPerfiles();
         }
     });
+
     //Carga los Datos al array
     $rootScope.cargarPerfiles = function (data) {
         if (data != "") {
@@ -233,7 +247,6 @@ app.controller('ConsultaPerfilesController', function ConsultaPerfilesController
             });
         }
     }
-
 });
 
 //Controlador de gestión del Perfil
@@ -249,6 +262,7 @@ app.controller('GestionPerfilesController', function GestionPerfilesController($
 	});
 
     $("#txtIdPerfiles").dxTextBox({
+        label: "Código",
         tabIndex: 1,
         accessKey: "IdPerfil",
         onValueChanged: function (data) {
@@ -274,12 +288,12 @@ app.controller('GestionPerfilesController', function GestionPerfilesController($
                 });
             }
         },
-        onFocusOut: function (data) {
-		    console.log(Proceso);
-		    if (Proceso == "Nuevo") {
-		        MaestroExiste(AlmacenPerfiles, "IdPerfil", "Descripcion", data.component._changedValue);
-		    }
-		}
+        //onFocusOut: function (data) {
+        //    console.log(Proceso);
+        //    if (Proceso == "Nuevo") {
+        //        MaestroExiste(AlmacenPerfiles, "IdPerfil", "Descripcion", data.component._changedValue);
+        //    }
+        //}
     }).dxValidator({
         validationGroup: ValidarGestionPerfiles,
         validationRules: [{
@@ -295,6 +309,7 @@ app.controller('GestionPerfilesController', function GestionPerfilesController($
 
 
     $("#txtDescripcion").dxTextBox({
+        label: "Descripción",
         tabIndex: 2,
         name: "controlDescripcion",
         onValueChanged: function (data) {
@@ -302,12 +317,17 @@ app.controller('GestionPerfilesController', function GestionPerfilesController($
         }
     }).dxValidator({
         validationGroup: ValidarGestionPerfiles,
-        validationRules: [{
-            type: "stringLength",
-            max: 50,
-            min: 0,
-            message: "La descripción no puede ser mayor a 50 caracteres"
-        }]
+        validationRules: [
+            {
+                type: "required",
+                message: "Descripción requerido(a)"
+            },
+            {
+                type: "stringLength",
+                max: 50,
+                min: 0,
+                message: "La descripción no puede ser mayor a 50 caracteres"
+            }]
     });
 
 
@@ -321,24 +341,37 @@ app.controller('GestionPerfilesController', function GestionPerfilesController($
         validationGroup: ValidarGestionPerfiles,
         onClick: function (e) {
             // Validar campo vacío
-            if (Datos_Perfiles_IdPerfil == '' || Datos_Perfiles_IdPerfil == null) {
-                $('#txtIdPerfiles').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionPerfiles,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
+            $('#txtIdPerfiles').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionPerfiles,
+                //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                validationRules: [
+                {
+                    type: 'required',
+                    message: 'Debe Indicar el código del perfil'
+                },
+                {
+                    type: "stringLength",
+                    max: 50,
+                    min: 1,
+                    message: "El código del perfil no puede ser mayor a 50 caracteres."
+                }
+                ]
+            });
+
+            $("#txtDescripcion").dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionPerfiles,
+                validationRules: [
                     {
-                        type: 'required',
-                        message: 'Debe Indicar el código del perfil'
+                        type: "required",
+                        message: "Descripción requerido(a)"
                     },
                     {
                         type: "stringLength",
                         max: 50,
-                        min: 1,
-                        message: "El código del perfil no puede ser mayor a 50 caracteres."
-                    }
-                    ]
-                });
-            }
+                        min: 0,
+                        message: "La descripción no puede ser mayor a 50 caracteres"
+                    }]
+            });
 
             var result = e.validationGroup.validate();
             if (result.isValid) {
@@ -366,34 +399,25 @@ app.controller('GestionPerfilesController', function GestionPerfilesController($
             var ObjPerfil = ({
                 IdPerfil: Datos_Perfiles_IdPerfil,
                 Descripcion: Datos_Perfiles_Descripcion,
-
-
             });
 
-            SrvPerfiles.Guardar(ObjPerfil).then(function (data) {
+            var existe_perfil = MaestroExiste(AlmacenPerfiles, "IdPerfil", "Descripcion", Datos_Perfiles_IdPerfil);
 
-
-                var NuevoPerfil = [
-								{
-								    IdPerfil: Datos_Perfiles_IdPerfil,
-								    Descripcion: Datos_Perfiles_Descripcion,
-
-								}];
-                CodigoPerfilGlobal = data.Datos.IdPerfil;
-                $rootScope.cargarPerfiles(NuevoPerfil);
-                FocoRegistro(data.Datos.IdPerfil);
-                //$("#gridPerfiles").dxDataGrid("instance").refresh();
-                //$("#gridPerfiles").dxDataGrid("instance").focus();
-
-                //Cierro la vista modal
-                //cerrarModal('modal_Perfiles');
-                //$("#PnlGridPerfiles").show();
-                //$("#PnlGestionPerfiles").hide();
-                PerfilesIrAConsulta()
-                DevExpress.ui.notify("Registro almacenado correctamente.", 'success', 3000);
-            }, function (response) {
-                $('#txtIdPerfiles').focus();
-            });
+            if (!existe_perfil) {
+                SrvPerfiles.Guardar(ObjPerfil).then(function (data) {
+                    var NuevoPerfil = [{
+                        IdPerfil: Datos_Perfiles_IdPerfil,
+                        Descripcion: Datos_Perfiles_Descripcion,
+                    }];
+                    CodigoPerfilGlobal = data.Datos.IdPerfil;
+                    $rootScope.cargarPerfiles(NuevoPerfil);
+                    FocoRegistro(data.Datos.IdPerfil);
+                    PerfilesIrAConsulta()
+                    DevExpress.ui.notify("Registro almacenado correctamente.", 'success', 3000);
+                }, function (response) {
+                    $('#txtIdPerfiles').focus();
+                });
+            }
         }
         //Editar
         if (Proceso == "Editar") {
@@ -406,16 +430,10 @@ app.controller('GestionPerfilesController', function GestionPerfilesController($
 
             SrvPerfiles.Editar(ObjPerfil, CodigoPerfilGlobal).then(function (data) {
 
-                var PerfilActualizado =
-
-
-								{
-								    IdPerfil: Datos_Perfiles_IdPerfil,
-								    Descripcion: Datos_Perfiles_Descripcion,
-
-								}
-
-
+                var PerfilActualizado = {
+                    IdPerfil: Datos_Perfiles_IdPerfil,
+                    Descripcion: Datos_Perfiles_Descripcion,
+                }
 
                 //Si solo cambio datos del Perfil, entonces solo hacemos update
                 AlmacenPerfiles.push([{
@@ -426,10 +444,7 @@ app.controller('GestionPerfilesController', function GestionPerfilesController($
 
                 limpiarPerfil();
                 FocoRegistro(data.Datos.IdPerfil);
-                //$("#gridPerfiles").dxDataGrid("instance").refresh();
-                //$("#gridPerfiles").dxDataGrid("instance").focus();
-                //Cierro la vista modal				
-                //cerrarModal('modal_Perfiles');
+
                 $("#PnlGridPerfiles").show();
                 $("#PnlGestionPerfiles").hide();
                 DevExpress.ui.notify("Registro actualizado correctamente.", 'success', 3000);
@@ -437,9 +452,7 @@ app.controller('GestionPerfilesController', function GestionPerfilesController($
                 $('#txtIdPerfiles').focus();
             });
         }
-
     }
-
 
     function FocoRegistro(registro) {
         setTimeout(function () {
@@ -458,14 +471,24 @@ app.controller('GestionPerfilesController', function GestionPerfilesController($
     }
 
     //Editar
-    $rootScope.editarPerfil = function (data) {
+    $rootScope.editarPerfil = function (data, solo_ver) {
+        //Se agrega este proceso para validar si el usuario le dio ver o editar
+        if (solo_ver == undefined) {
+            solo_ver = false;
+        }
+
         CodigoPerfilGlobal = data.Perfil;
-        $("#txtIdPerfiles").dxTextBox({ value: data.IdPerfil });
-        $("#txtDescripcion").dxTextBox({ value: data.Descripcion })
+        $("#txtIdPerfiles").dxTextBox({ value: data.IdPerfil, disabled: true }).dxValidator({ validationRules: [] });
+        $("#txtDescripcion").dxTextBox({ value: data.Descripcion, disabled: solo_ver }).dxValidator({ validationRules: [] });
 
         Proceso = "Editar";
         //Deshabilitamos el control de cogido
         $("#txtIdPerfiles").dxTextBox({ disabled: true });
+
+        $("#BtnGuardarPerfiles").dxButton({
+            visible: !solo_ver//Se agrega este proceso para validar si el usuario le dio ver o editar
+        });
+
         setTimeout(function () {
             //Enviamos el foco a la descripción del registro
             $('input[name="controlDescripcion"]').focus();
@@ -475,12 +498,14 @@ app.controller('GestionPerfilesController', function GestionPerfilesController($
     //Limpia la pantalla para crear nuevo registro
     limpiarPerfil = function () {
         $("#txtIdPerfiles").dxTextBox({ disabled: false });
-        $("#txtIdPerfiles").dxTextBox({ value: "" });
-        $("#txtDescripcion").dxTextBox({ value: "" });
-
+        $("#txtIdPerfiles").dxTextBox({ value: "" }).dxValidator({ validationRules: [] });
+        $("#txtDescripcion").dxTextBox({ value: "" }).dxValidator({ validationRules: [] });
 
         Proceso = "Nuevo";
         $('.validation-summary-errors').remove();
+        $("#BtnGuardarPerfiles").dxButton({
+            visible: true//Se agrega este proceso para validar si el usuario le dio ver o editar
+        });
     }
 
 
@@ -503,9 +528,6 @@ app.controller('GestionPerfilesController', function GestionPerfilesController($
         }
 
     });
-
-
-
 });
 
 //Gestionar consulta y edición

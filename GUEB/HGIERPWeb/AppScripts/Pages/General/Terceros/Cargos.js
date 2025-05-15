@@ -120,17 +120,26 @@ app.controller('ConsultaCargosController', function ConsultaCargosController($sc
             columns: [
 			    {
 			        caption: "Gestión",
-			        width: 51,
+			        width: 100,
 			        showInColumnChooser: false,
 			        allowExporting: false,
 			        cellTemplate: function (container, options) {
 
-			            Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
-			            Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
+                        Editar = (Editar == true || Editar == "inline-block") ? "inline-block" : "none";
+                        Eliminar = (Eliminar == true || Eliminar == "inline-block") ? "inline-block" : "none";
 
-			            $("<div>")
-						    .append(
-							    $("<a style='display: inline-block; text-decoration: none;  margin-right:10px; text-decoration: none; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+			            $("<div style='display: flex; justify-content: space-around; flex-wrap: nowrap;'>")
+                        .append(
+                                $("<a style='scale: 1.2; text-decoration: none; margin-right:10px; display:inline-block' title='Ver' class='dx-link dx-link-edit dx-icon-info dx-ver-gestion'></a>&nbsp;&nbsp; ").dxButton({
+                                    elementAttr: { title: "Ver" },
+                                    onClick: function () {
+                                        CargosIrAGestion();
+                                        $rootScope.editarCargos(options.data, true);
+                                    }
+                                }).removeClass("dx-button dx-button-normal dx-widget")
+                        )
+                        .append(
+                                $("<a style='scale: 1.2; text-decoration: none; margin-right:10px; display:" + Editar + " ' title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
 							        elementAttr: { title: "Editar" },
 							        onClick: function () {
 							            CargosIrAGestion();
@@ -139,8 +148,7 @@ app.controller('ConsultaCargosController', function ConsultaCargosController($sc
 							    }).removeClass("dx-button dx-button-normal dx-widget")
 					    )
 					    .append(
-							    $("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
-							        elementAttr: { title: "Eliminar" },
+                                $("<a style='scale: 1.2; text-decoration: none; display:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash dx-eliminar-gestion'></a>&nbsp;&nbsp;").dxButton({
 							        elementAttr: { title: "Eliminar" },
 							        onClick: function () {
 							            //Eliminar
@@ -223,6 +231,7 @@ app.controller('GestionCargosController', function GestionCargosController($scop
 
     // Código
     $('#txtCargos_StrIdCargo').dxTextBox({
+        label: "Código",
         tabIndex: codpermiso_Cargos + '0',
         accessKey: 'Cargos_StrIdCargo',
         onValueChanged: function (data) {
@@ -249,12 +258,6 @@ app.controller('GestionCargosController', function GestionCargosController($scop
                 });
             }
         },
-        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-        onFocusOut: function (data) {
-            if (Proceso == 'Nuevo') {
-                MaestroExiste_v2(AlmacenCargos, 'StrIdCargo', data.component._changedValue, 'Cargos');
-            }
-        }
     }).dxValidator({
         validationGroup: ValidarGestionCargos,
         validationRules: [
@@ -272,6 +275,7 @@ app.controller('GestionCargosController', function GestionCargosController($scop
     });
 
     $('#txtCargos_StrNombre').dxTextBox({
+        label: "Descripción",
         tabIndex: codpermiso_Cargos + '1',
         accessKey: 'Cargos_StrNombre',
         onValueChanged: function (data) {
@@ -315,19 +319,21 @@ app.controller('GestionCargosController', function GestionCargosController($scop
     });
 
     $('#txtCargos_TxtFunciones').dxTextArea({
+        height: 80,
+        label: "Funciones",
         tabIndex: codpermiso_Cargos + '2',
         accessKey: 'Cargos_TxtFunciones',
         onValueChanged: function (data) {
-            // Obtener valor campo
             Datos_Cargos_TxtFunciones = data.value;
         },
     });
 
     $('#txtCargos_TxtPerfil').dxTextArea({
+        height: 80,
+        label: "Perfil",
         tabIndex: codpermiso_Cargos + '3',
         accessKey: 'Cargos_TxtPerfil',
         onValueChanged: function (data) {
-            // Obtener valor campo
             Datos_Cargos_TxtPerfil = data.value;
         },
     });
@@ -398,27 +404,29 @@ app.controller('GestionCargosController', function GestionCargosController($scop
                 TxtFunciones: Datos_Cargos_TxtFunciones,
                 TxtPerfil: Datos_Cargos_TxtPerfil,
             });
+            
+            var existe_cargo = MaestroExiste_v2(AlmacenCargos, 'StrIdCargo', Datos_Cargos_StrIdCargo, 'Cargos');
 
-            SrvCargos.Guardar(ObjCargos).then(function (data) {
-                data = data.Datos;
-                var NuevaCargos = [{
-                    StrIdCargo: data.StrIdCargo,
-                    StrNombre: data.StrNombre,
-                    TxtFunciones: data.TxtFunciones,
-                    TxtPerfil: data.TxtPerfil,
-                }];
+            if (!existe_cargo) {
+                SrvCargos.Guardar(ObjCargos).then(function (data) {
+                    data = data.Datos;
+                    var NuevaCargos = [{
+                        StrIdCargo: data.StrIdCargo,
+                        StrNombre: data.StrNombre,
+                        TxtFunciones: data.TxtFunciones,
+                        TxtPerfil: data.TxtPerfil,
+                    }];
 
-                CodigoCargosGlobal = data.StrIdCargo;
-                $rootScope.cargarCargos(NuevaCargos);
-                FocoRegistro(data.StrIdCargo);
-                //$("#gridCargos").dxDataGrid("instance").refresh();
-                //$("#gridCargos").dxDataGrid("instance").focus();
+                    CodigoCargosGlobal = data.StrIdCargo;
+                    $rootScope.cargarCargos(NuevaCargos);
+                    FocoRegistro(data.StrIdCargo);
 
-                CargosIrAConsulta();
-                LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
-            }, function (response) {
-			    $('#Cargos_StrIdCargo').focus();
-			});
+                    CargosIrAConsulta();
+                    LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+                }, function (response) {
+                    $('#Cargos_StrIdCargo').focus();
+                });
+            }
         }
 
         //Editar
@@ -480,18 +488,27 @@ app.controller('GestionCargosController', function GestionCargosController($scop
     }
 
     //Editar
-    $rootScope.editarCargos = function (data) {
+    $rootScope.editarCargos = function (data, solo_ver) {
+        //Se agrega este proceso para validar si el usuario le dio ver o editar
+        if (solo_ver == undefined) {
+            solo_ver = false;
+        }
+
         CodigoCargosGlobal = data.StrIdCargo;
         //MODIFICAR EL SEGUNDO PARAMETRO SEGUN SEA EL CASO (BLOQUEO)
         Set_Cargos_StrIdCargo(data.StrIdCargo, true);
-        Set_Cargos_StrNombre(data.StrNombre, false);
-        Set_Cargos_TxtFunciones(data.TxtFunciones, false);
-        Set_Cargos_TxtPerfil(data.TxtPerfil, false);
+        Set_Cargos_StrNombre(data.StrNombre, solo_ver);
+        Set_Cargos_TxtFunciones(data.TxtFunciones, solo_ver);
+        Set_Cargos_TxtPerfil(data.TxtPerfil, solo_ver);
 
         Proceso = "Editar";
 
         $('input[accesskey="Cargos_StrNombre"]').attr('id', 'Cargos_StrNombre');
         $('#Cargos_StrNombre').focus();
+
+        $("#BtnGuardarCargos").dxButton({
+            visible: !solo_ver //Se agrega este proceso para validar si el usuario le dio ver o editar
+        });
     }
 
     // Función para limpiar el formulario de Cargos
@@ -503,6 +520,9 @@ app.controller('GestionCargosController', function GestionCargosController($scop
 
         Proceso = "Nuevo";
         $('.validation-summary-errors').remove();
+        $("#BtnGuardarCargos").dxButton({
+            visible: true //Se agrega este proceso para validar si el usuario le dio ver o editar
+        });
     }
 
     $("#BtnCancelarCargos").dxButton({
