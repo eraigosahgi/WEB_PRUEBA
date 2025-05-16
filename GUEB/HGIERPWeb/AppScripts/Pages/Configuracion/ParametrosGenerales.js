@@ -813,6 +813,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 
 	// Teléfono
 	$("#PG_TelefonoDef").dxTextBox({
+        label: "Teléfono",
 		tabIndex: 105328004,
 		name: "controlPG_TelefonoDef",
 		onValueChanged: function (data) {
@@ -822,6 +823,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 
 	// Dirección
 	$("#PG_DireccionDef").dxTextBox({
+        label: "Dirección",
 		tabIndex: 105328006,
 		name: "controlPG_DireccionDef",
 		onValueChanged: function (data) {
@@ -973,6 +975,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 
 	//Email Factura Electronica def
 	$("#txtPG_EmailFE").dxTextBox({
+        label: "Email Factura Electrónica",
 		tabIndex: 105328010,
 		name: "controlPG_EmailFEDef",
 		onValueChanged: function (data) {
@@ -1057,6 +1060,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			});
 
 			$("#TxtPrm_General_StrFormatoIValor").dxTextBox({
+                label: "Valor",
 				name: "TxtPrm_General_StrFormatoIValor",
 				accessKey: "TxtPrm_General_StrFormatoIValor",
 				mask: 'nX',
@@ -1084,6 +1088,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			});
 
 			$("#TxtPrm_General_StrFormatoICantidad").dxTextBox({
+                label: "Cantidad",
 				name: "TxtPrm_General_StrFormatoICantidad",
 				accessKey: "TxtPrm_General_StrFormatoICantidad",
 				mask: 'nX',
@@ -1111,6 +1116,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			});
 
 			$("#TxtPrm_General_StrFormatoIPrecio").dxTextBox({
+			    label: "Precio",
 				name: "TxtPrm_General_StrFormatoIPrecio",
 				accessKey: "TxtPrm_General_StrFormatoIPrecio",
 				mask: 'nX',
@@ -1139,6 +1145,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			//Campos Pestaña Parametros
 			//Columna Terceros
 			$("#TxtParametrosGenerales_Params_StrTerceroDato0").dxTextBox({
+                label: "Dato 0",
 				name: "TxtParametrosGenerales_Params_StrTerceroDato0",
 				accessKey: "TxtParametrosGenerales_Params_StrTerceroDato0",
 				mode: "text",
@@ -1157,6 +1164,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			});
 
 			$("#TxtParametrosGenerales_Params_StrTerceroDato1").dxTextBox({
+			    label: "Dato 1",
 				name: "TxtParametrosGenerales_Params_StrTerceroDato1",
 				accessKey: "TxtParametrosGenerales_Params_StrTerceroDato1",
 				mode: "text",
@@ -1175,6 +1183,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			});
 
 			$("#TxtParametrosGenerales_Params_StrTerceroDato2").dxTextBox({
+			    label: "Dato 2",
 				name: "TxtParametrosGenerales_Params_StrTerceroDato2",
 				accessKey: "TxtParametrosGenerales_Params_StrTerceroDato2",
 				mode: "text",
@@ -1193,6 +1202,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			});
 
 			$("#TxtParametrosGenerales_Params_StrTerceroDato3").dxTextBox({
+			    label: "Dato 3",
 				name: "TxtParametrosGenerales_Params_StrTerceroDato3",
 				accessKey: "TxtParametrosGenerales_Params_StrTerceroDato3",
 				mode: "text",
@@ -1211,6 +1221,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			});
 
 			$("#TxtParametrosGenerales_Params_StrTerceroDato4").dxTextBox({
+			    label: "Dato 4",
 				name: "TxtParametrosGenerales_Params_StrTerceroDato4",
 				accessKey: "TxtParametrosGenerales_Params_StrTerceroDato4",
 				mode: "text",
@@ -1229,6 +1240,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			});
 
 			$("#TxtParametrosGenerales_Params_StrTerceroDato5").dxTextBox({
+			    label: "Dato 5",
 				name: "TxtParametrosGenerales_Params_StrTerceroDato5",
 				accessKey: "TxtParametrosGenerales_Params_StrTerceroDato5",
 				mode: "text",
@@ -1247,6 +1259,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			});
 
 			$("#TxtParametrosGenerales_Params_StrTerceroDato6").dxTextBox({
+			    label: "Dato 6",
 				name: "TxtParametrosGenerales_Params_StrTerceroDato6",
 				accessKey: "TxtParametrosGenerales_Params_StrTerceroDato6",
 				mode: "text",
@@ -1265,6 +1278,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			});
 
 			$("#TxtParametrosGenerales_Params_StrTerceroDato7").dxTextBox({
+			    label: "Dato 7",
 				name: "TxtParametrosGenerales_Params_StrTerceroDato7",
 				accessKey: "TxtParametrosGenerales_Params_StrTerceroDato7",
 				mode: "text",
@@ -1435,6 +1449,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			});
 
 			$("#TxtParametrosGenerales_Params_StrTerceroDatoN1").dxTextBox({
+			    label: "Dato N1",
 				name: "TxtParametrosGenerales_Params_StrTerceroDatoN1",
 				accessKey: "TxtParametrosGenerales_Params_StrTerceroDatoN1",
 				mode: "text",
@@ -1453,6 +1468,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			});
 
 			$("#TxtParametrosGenerales_Params_StrTerceroDatoN2").dxTextBox({
+			    label: "Dato N2",
 				name: "TxtParametrosGenerales_Params_StrTerceroDatoN2",
 				accessKey: "TxtParametrosGenerales_Params_StrTerceroDatoN2",
 				mode: "text",
@@ -1509,6 +1525,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			});
 
 			$("#TxtParametrosGenerales_Params_StrNombreContactoTecnico1").dxTextBox({
+                label: "Dato 8",
 				name: "TxtParametrosGenerales_Params_StrNombreContactoTecnico1",
 				accessKey: "TxtParametrosGenerales_Params_StrNombreContactoTecnico1",
 				mode: "text",
@@ -1527,6 +1544,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			});
 
 			$("#TxtParametrosGenerales_Params_StrNombreContactoTecnico2").dxTextBox({
+			    label: "Dato 9",
 				name: "TxtParametrosGenerales_Params_StrNombreContactoTecnico2",
 				accessKey: "TxtParametrosGenerales_Params_StrNombreContactoTecnico2",
 				mode: "text",
@@ -1545,6 +1563,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			});
 
 			$("#TxtParametrosGenerales_Params_StrNombreContactoTecnico3").dxTextBox({
+			    label: "Dato 10",
 				name: "TxtParametrosGenerales_Params_StrNombreContactoTecnico3",
 				accessKey: "TxtParametrosGenerales_Params_StrNombreContactoTecnico3",
 				mode: "text",
@@ -1563,6 +1582,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			});
 
 			$("#TxtParametrosGenerales_Params_StrNombreContactoTecnico4").dxTextBox({
+			    label: "Dato 11",
 				name: "TxtParametrosGenerales_Params_StrNombreContactoTecnico4",
 				accessKey: "TxtParametrosGenerales_Params_StrNombreContactoTecnico4",
 				mode: "text",
@@ -1581,6 +1601,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			});
 
 			$("#TxtParametrosGenerales_Params_StrNombreContactoTecnico5").dxTextBox({
+			    label: "Dato 12",
 				name: "TxtParametrosGenerales_Params_StrNombreContactoTecnico5",
 				accessKey: "TxtParametrosGenerales_Params_StrNombreContactoTecnico5",
 				mode: "text",
@@ -1599,6 +1620,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			});
 
 			$("#TxtParametrosGenerales_Params_StrTerceroParametro1").dxTextBox({
+			    label: "Parámetro 1",
 				name: "TxtParametrosGenerales_Params_StrTerceroParametro1",
 				accessKey: "TxtParametrosGenerales_Params_StrTerceroParametro1",
 				mode: "text",
@@ -1617,6 +1639,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			});
 
 			$("#TxtParametrosGenerales_Params_StrTerceroParametro2").dxTextBox({
+			    label: "Parámetro 2",
 				name: "TxtParametrosGenerales_Params_StrTerceroParametro2",
 				accessKey: "TxtParametrosGenerales_Params_StrTerceroParametro2",
 				mode: "text",
@@ -1635,6 +1658,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			});
 
 			$("#TxtParametrosGenerales_Params_StrTerceroParametro3").dxTextBox({
+			    label: "Parámetro 3",
 				name: "TxtParametrosGenerales_Params_StrTerceroParametro3",
 				accessKey: "TxtParametrosGenerales_Params_StrTerceroParametro3",
 				mode: "text",
@@ -1653,6 +1677,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			});
 
 			$("#TxtParametrosGenerales_Params_StrTerceroParametro4").dxTextBox({
+			    label: "Parámetro 4",
 				name: "TxtParametrosGenerales_Params_StrTerceroParametro4",
 				accessKey: "TxtParametrosGenerales_Params_StrTerceroParametro4",
 				mode: "text",
@@ -1671,6 +1696,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			});
 
 			$("#TxtParametrosGenerales_Params_StrTerceroParametro5").dxTextBox({
+			    label: "Parámetro 5",
 				tabIndex: 10532130,
 				name: "TxtParametrosGenerales_Params_StrTerceroParametro5",
 				accessKey: "TxtParametrosGenerales_Params_StrTerceroParametro5",
@@ -1735,6 +1761,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 
 			//Columna Productos
 			$("#TxtParametrosGenerales_Params_StrParam1Producto").dxTextBox({
+                label: "Dato 1",
 				name: "TxtParametrosGenerales_Params_StrParam1Producto",
 				accessKey: "TxtParametrosGenerales_Params_StrParam1Producto",
 				mode: "text",
@@ -1753,6 +1780,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			});
 
 			$("#TxtParametrosGenerales_Params_StrParam2Producto").dxTextBox({
+			    label: "Dato 2",
 				name: "TxtParametrosGenerales_Params_StrParam2Producto",
 				accessKey: "TxtParametrosGenerales_Params_StrParam2Producto",
 				mode: "text",
@@ -1771,6 +1799,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			});
 
 			$("#TxtParametrosGenerales_Params_StrParam3Producto").dxTextBox({
+			    label: "Dato 3",
 				name: "TxtParametrosGenerales_Params_StrParam3Producto",
 				accessKey: "TxtParametrosGenerales_Params_StrParam3Producto",
 				mode: "text",
@@ -1789,6 +1818,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			});
 
 			$("#TxtParametrosGenerales_Params_StrParam4Producto").dxTextBox({
+			    label: "Dato 4",
 				name: "TxtParametrosGenerales_Params_StrParam4Producto",
 				accessKey: "TxtParametrosGenerales_Params_StrParam4Producto",
 				mode: "text",
@@ -1807,6 +1837,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			});
 
 			$("#TxtParametrosGenerales_Params_StrParam5Producto").dxTextBox({
+			    label: "Dato 5",
 				name: "TxtParametrosGenerales_Params_StrParam5Producto",
 				accessKey: "TxtParametrosGenerales_Params_StrParam5Producto",
 				mode: "text",
@@ -1825,6 +1856,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			});
 
 			$("#TxtParametrosGenerales_Params_StrParam6Producto").dxTextBox({
+			    label: "Dato 6",
 				name: "TxtParametrosGenerales_Params_StrParam6Producto",
 				accessKey: "TxtParametrosGenerales_Params_StrParam6Producto",
 				mode: "text",
@@ -1843,6 +1875,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			});
 
 			$("#TxtParametrosGenerales_Params_StrParam7Producto").dxTextBox({
+			    label: "Dato 7",
 				name: "TxtParametrosGenerales_Params_StrParam7Producto",
 				accessKey: "TxtParametrosGenerales_Params_StrParam7Producto",
 				mode: "text",
@@ -1861,6 +1894,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			});
 
 			$("#TxtParametrosGenerales_Params_StrParam8Producto").dxTextBox({
+			    label: "Dato 8",
 				name: "TxtParametrosGenerales_Params_StrParam8Producto",
 				accessKey: "TxtParametrosGenerales_Params_StrParam8Producto",
 				mode: "text",
@@ -1879,6 +1913,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			});
 
 			$("#TxtParametrosGenerales_Params_StrParam9Producto").dxTextBox({
+			    label: "Dato 9",
 				name: "TxtParametrosGenerales_Params_StrParam9Producto",
 				accessKey: "TxtParametrosGenerales_Params_StrParam9Producto",
 				mode: "text",
@@ -2077,6 +2112,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			});
 
 			$("#TxtParametrosGenerales_Params_StrProductoParametro1").dxTextBox({
+			    label: "Parámetro 1",
 				name: "TxtParametrosGenerales_Params_StrProductoParametro1",
 				accessKey: "TxtParametrosGenerales_Params_StrProductoParametro1",
 				mode: "text",
@@ -2095,6 +2131,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			});
 
 			$("#TxtParametrosGenerales_Params_StrProductoParametro2").dxTextBox({
+			    label: "Parámetro 2",
 				name: "TxtParametrosGenerales_Params_StrProductoParametro2",
 				accessKey: "TxtParametrosGenerales_Params_StrProductoParametro2",
 				mode: "text",
@@ -2113,6 +2150,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			});
 
 			$("#TxtParametrosGenerales_Params_StrProductoParametro3").dxTextBox({
+			    label: "Parámetro 3",
 				name: "TxtParametrosGenerales_Params_StrProductoParametro3",
 				accessKey: "TxtParametrosGenerales_Params_StrProductoParametro3",
 				mode: "text",
@@ -2131,6 +2169,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			});
 
 			$("#TxtParametrosGenerales_Params_StrProductoParametro4").dxTextBox({
+			    label: "Parámetro 4",
 				name: "TxtParametrosGenerales_Params_StrProductoParametro4",
 				accessKey: "TxtParametrosGenerales_Params_StrProductoParametro4",
 				mode: "text",
@@ -2149,6 +2188,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			});
 
 			$("#TxtParametrosGenerales_Params_StrProductoParametro5").dxTextBox({
+			    label: "Parámetro 5",
 				name: "TxtParametrosGenerales_Params_StrProductoParametro5",
 				accessKey: "TxtParametrosGenerales_Params_StrProductoParametro5",
 				mode: "text",
@@ -2167,6 +2207,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			});
 
 			$("#TxtParametrosGenerales_Params_StrProductoParametro6").dxTextBox({
+			    label: "Parámetro 6",
 				name: "TxtParametrosGenerales_Params_StrProductoParametro6",
 				accessKey: "TxtParametrosGenerales_Params_StrProductoParametro6",
 				mode: "text",
@@ -2208,6 +2249,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			});
 
 			$("#TxtParametrosGenerales_Params_IntLabel1Doc").dxSelectBox({
+                label: "Campo 1",
 				name: "TxtParametrosGenerales_Params_IntLabel1Doc",
 				accessKey: "TxtParametrosGenerales_Params_IntLabel1Doc",
 				dataSource: new DevExpress.data.ArrayStore({
@@ -2232,6 +2274,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			});
 
 			$("#TxtParametrosGenerales_Params_IntLabel2Doc").dxSelectBox({
+			    label: "Campo 2",
 				name: "TxtParametrosGenerales_Params_IntLabel2Doc",
 				accessKey: "TxtParametrosGenerales_Params_IntLabel2Doc",
 				dataSource: new DevExpress.data.ArrayStore({
@@ -2256,6 +2299,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			});
 
 			$("#TxtParametrosGenerales_Params_IntLabel3Doc").dxSelectBox({
+			    label: "Campo 3",
 				name: "TxtParametrosGenerales_Params_IntLabel3Doc",
 				accessKey: "TxtParametrosGenerales_Params_IntLabel3Doc",
 				dataSource: new DevExpress.data.ArrayStore({
@@ -2280,6 +2324,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			});
 
 			$("#TxtParametrosGenerales_Params_StrDocParametro1").dxTextBox({
+			    label: "ParamDoc 1",
 				name: "TxtParametrosGenerales_Params_StrDocParametro1",
 				accessKey: "TxtParametrosGenerales_Params_StrDocParametro1",
 				tabIndex: 10532161,
@@ -2337,6 +2382,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			});
 
 			$("#TxtParametrosGenerales_Params_StrF4Dato1").dxSelectBox({
+                label: "Campo 1",
 				name: "TxtParametrosGenerales_Params_StrF4Dato1",
 				accessKey: "TxtParametrosGenerales_Params_StrF4Dato1",
 				dataSource: new DevExpress.data.ArrayStore({
@@ -2361,6 +2407,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			});
 
 			$("#TxtParametrosGenerales_Params_StrF4Dato2").dxSelectBox({
+                label: "Campo 2",
 				name: "TxtParametrosGenerales_Params_StrF4Dato2",
 				accessKey: "TxtParametrosGenerales_Params_StrF4Dato2",
 				tabIndex: 10532164,
@@ -2416,6 +2463,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			});
 
 			$("#TxtParametrosGenerales_Params_StrF8Dato1").dxSelectBox({
+                label: "Campo 1",
 				name: "TxtParametrosGenerales_Params_StrF8Dato1",
 				accessKey: "TxtParametrosGenerales_Params_StrF8Dato1",
 				dataSource: new DevExpress.data.ArrayStore({
@@ -2440,6 +2488,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			});
 
 			$("#TxtParametrosGenerales_Params_StrF8Dato2").dxSelectBox({
+                label: "Campo 2",
 				name: "TxtParametrosGenerales_Params_StrF8Dato2",
 				accessKey: "TxtParametrosGenerales_Params_StrF8Dato2",
 				tabIndex: 10532167,
@@ -2537,6 +2586,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			//$("#tabs_parametros_Admin").show();
 
 			$("#TxtPrm_AdminGeneral_StrFormatoValor").dxTextBox({
+                label: "Valor",
 				name: "TxtPrm_AdminGeneral_StrFormatoValor",
 				accessKey: "TxtPrm_AdminGeneral_StrFormatoValor",
 				mask: 'nX',
@@ -2563,6 +2613,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			});
 
 			$("#TxtPrm_AdminGeneral_StrFormatoValorD").dxTextBox({
+			    label: "Valor D",
 				name: "TxtPrm_AdminGeneral_StrFormatoValorD",
 				accessKey: "TxtPrm_AdminGeneral_StrFormatoValorD",
 				mask: 'nX',
@@ -2589,6 +2640,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			});
 
 			$("#TxtPrm_AdminGeneral_StrFormatoPrecio").dxTextBox({
+			    label: "Precio",
 				name: "TxtPrm_AdminGeneral_StrFormatoPrecio",
 				accessKey: "TxtPrm_AdminGeneral_StrFormatoPrecio",
 				mask: 'nX',
@@ -2615,6 +2667,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			});
 
 			$("#TxtPrm_AdminGeneral_StrFormatoCantidad").dxTextBox({
+                label: "Cantidad",
 				name: "TxtPrm_AdminGeneral_StrFormatoCantidad",
 				accessKey: "TxtPrm_AdminGeneral_StrFormatoCantidad",
 				mask: 'nX',
@@ -2641,6 +2694,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			});
 
 			$("#TxtPrm_AdminGeneral_StrFormatoPorcentaje").dxTextBox({
+			    label: "Porcentaje",
 				name: "TxtPrm_AdminGeneral_StrFormatoPorcentaje",
 				accessKey: "TxtPrm_AdminGeneral_StrFormatoPorcentaje",
 				mask: 'pX',
@@ -2667,6 +2721,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			});
 
 			$("#TxtPrm_AdminGeneral_IntDecimalesAdm").dxNumberBox({
+                label: "Valor",
 				name: "TxtPrm_AdminGeneral_IntDecimalesAdm",
 				accessKey: "TxtPrm_AdminGeneral_IntDecimalesAdm",
 				showSpinButtons: true,
@@ -2688,6 +2743,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			});
 
 			$("#TxtPrm_AdminGeneral_IntDecimalesAdmD").dxNumberBox({
+                label: "Valor D",
 				name: "TxtPrm_AdminGeneral_IntDecimalesAdmD",
 				accessKey: "TxtPrm_AdminGeneral_IntDecimalesAdmD",
 				showSpinButtons: true,
@@ -2709,6 +2765,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			});
 
 			$("#TxtPrm_AdminGeneral_IntDecimalesPrecio").dxNumberBox({
+                label: "Precio",
 				name: "TxtPrm_AdminGeneral_IntDecimalesPrecio",
 				accessKey: "TxtPrm_AdminGeneral_IntDecimalesPrecio",
 				showSpinButtons: true,
@@ -2730,6 +2787,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			});
 
 			$("#TxtPrm_AdminGeneral_IntDecimalesCan").dxNumberBox({
+                label: "Cantidad",
 				name: "TxtPrm_AdminGeneral_IntDecimalesCan",
 				accessKey: "TxtPrm_AdminGeneral_IntDecimalesCan",
 				showSpinButtons: true,
@@ -2751,6 +2809,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			});
 
 			$("#TxtPrm_AdminGeneral_IntDecimalesPorcentaje").dxNumberBox({
+                label: "Porcentaje",
 				name: "TxtPrm_AdminGeneral_IntDecimalesPorcentaje",
 				accessKey: "TxtPrm_AdminGeneral_IntDecimalesPorcentaje",
 				tabIndex: 10532210,
@@ -3200,6 +3259,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			});
 
 			$("#TxtParametrosGenerales_DiasBloqueo").dxNumberBox({
+                label: "Dias",
 				name: "TxtParametrosGenerales_DiasBloqueo",
 				accessKey: "TxtParametrosGenerales_DiasBloqueo",
 				tabIndex: 0000,
@@ -3336,6 +3396,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			});
 
 			$("#TxtParametrosGenerales_Redondear").dxSelectBox({
+                label: "Redondear",
 				name: "TxtParametrosGenerales_Redondear",
 				accessKey: "TxtParametrosGenerales_Redondear",
 				tabIndex: 10532231,
@@ -3362,6 +3423,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			Datos_StrIvaGeneral = datos.StrIvaGeneral;
 			CargarListaLookup("/api/TarifasIva/ObtenerLista?true&valida_permiso=false", "TxtParametrosGenerales_StrIvaGeneral", "", "IntIdIva", "StrDescripcion", 10532237);
 			$("#TxtParametrosGenerales_StrIvaGeneral").dxLookup({
+                label: "Iva General",
 				dropDownOptions: {
 					hideOnOutsideClick: true,
 					showTitle: true,
@@ -3405,6 +3467,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			});
 
 			$("#TxtParametrosGenerales_StrDescSerie").dxTextBox({
+                label: "Serie",
 				name: "TxtParametrosGenerales_StrDescSerie",
 				accessKey: "TxtParametrosGenerales_StrDescSerie",
 				mode: "text",
@@ -3425,6 +3488,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			});
 
 			$("#TxtParametrosGenerales_StrDescSerie1").dxTextBox({
+			    label: "Serie 1",
 				name: "TxtParametrosGenerales_StrDescSerie1",
 				accessKey: "TxtParametrosGenerales_StrDescSerie1",
 				mode: "text",
@@ -3445,6 +3509,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			});
 
 			$("#TxtParametrosGenerales_StrDescSerie2").dxTextBox({
+			    label: "Serie 2",
 				name: "TxtParametrosGenerales_StrDescSerie2",
 				accessKey: "TxtParametrosGenerales_StrDescSerie2",
 				mode: "text",
@@ -3465,6 +3530,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			});
 
 			$("#TxtParametrosGenerales_StrDescSerie3").dxTextBox({
+			    label: "Serie 3",
 				name: "TxtParametrosGenerales_StrDescSerie3",
 				accessKey: "TxtParametrosGenerales_StrDescSerie3",
 				mode: "text",
@@ -3550,6 +3616,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			Datos_IntFormatoTerceroPuntos = datos.IntFormatoTerceroPuntos;
 			CargarListaLookup("/api/FormatosNet/ConsultarNew?codigo=*&tipo=8&valida_permiso=false", "TxtPrm_AdminGeneral_IntFormatoTerceroPuntos", "", "IntIdFormato", "StrNombre", 10532211);
 			$("#TxtPrm_AdminGeneral_IntFormatoTerceroPuntos").dxLookup({
+                label: "Puntos",
 				dropDownOptions: {
 					hideOnOutsideClick: true,
 					showTitle: true,
@@ -3571,6 +3638,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 
 			//-- Subtab Formato el tab Administrativo
 			$("#TxtPrm_AdminCRM_Parametro1").dxTextBox({
+                label: "Parámetro 1",
 				name: "TxtPrm_AdminCRM_Parametro1",
 				accessKey: "TxtPrm_AdminCRM_Parametro1",
 				mode: "text",
@@ -3591,6 +3659,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			});
 
 			$("#TxtPrm_AdminCRM_Parametro2").dxTextBox({
+			    label: "Parámetro 2",
 				name: "TxtPrm_AdminCRM_Parametro2",
 				accessKey: "TxtPrm_AdminCRM_Parametro2",
 				mode: "text",
@@ -3852,6 +3921,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			});
 
 			$("#TxtPrm_AdminCRM_Parametro3").dxTextBox({
+                label: "Parámetro 3",
 				name: "TxtPrm_AdminCRM_Parametro3",
 				accessKey: "TxtPrm_AdminCRM_Parametro3",
 				mode: "text",
@@ -3872,6 +3942,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			});
 
 			$("#TxtPrm_AdminCRM_Parametro4").dxTextBox({
+                label: "Parámetro 4",
 				name: "TxtPrm_AdminCRM_Parametro4",
 				accessKey: "TxtPrm_AdminCRM_Parametro4",
 				mode: "text",
@@ -3892,6 +3963,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			});
 
 			$("#TxtPrm_AdminCrm_ColorEstado").dxSelectBox({
+                label: "Color Grid",
 				name: "TxtPrm_AdminCrm_ColorEstado",
 				accessKey: "TxtPrm_AdminCrm_ColorEstado",
 				tabIndex: 0000,
@@ -4010,6 +4082,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			Datos_TblIvasDef = datos.TblIvasDef;
 			CargarListaLookup("/api/TarifasIva/ObtenerLista?true&valida_permiso=false", "txtPG_TarifaIva", "", "IntIdIva", "StrDescripcion", 105328023);
 			$("#txtPG_TarifaIva").dxLookup({
+			    label: "Tarifa IVA",
 				dropDownOptions: {
 					hideOnOutsideClick: true,
 					showTitle: true,
@@ -4031,6 +4104,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			Datos_TblFormasDePAgoDef = datos.TblFormasDePAgoDef;
 			CargarListaLookup("/api/FormasPago/ConsultarNew", "txtPG_FormasDePagoDef", "", "IntIdFormaPago", "StrDescripcion", 105328024);
 			$("#txtPG_FormasDePagoDef").dxLookup({
+                label: "Forma Pago",
 				dropDownOptions: {
 					hideOnOutsideClick: true,
 					showTitle: true,
@@ -4052,6 +4126,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			Datos_TblActividadDef = datos.TblActividadDef;
 			CargarListaLookup("/api/Actividades/ConsultarNew?valida_permiso=false", "txtCRM_TblActividadDef", "", "StrIdActividad", "StrDescripcion");
 			$("#txtCRM_TblActividadDef").dxLookup({
+                label: "Actividad",
 				tabIndex: 10532891,
 				dropDownOptions: {
 					hideOnOutsideClick: true,
@@ -4074,6 +4149,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			Datos_TblCausasDef = datos.TblCausasDef;
 			CargarListaLookup("/api/Causas/ConsultarNew?valida_permiso=false", "txtCRM_TblCausasDef", "", "StrIdCausa", "StrDescripcion");
 			$("#txtCRM_TblCausasDef").dxLookup({
+			    label: "Causa",
 				tabIndex: 10532892,
 				dropDownOptions: {
 					hideOnOutsideClick: true,
@@ -4093,6 +4169,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			Datos_TblDiagnosticosDef = datos.TblDiagnosticosDef;
 			CargarListaLookup("/api/Diagnosticos/ConsultarNew?valida_permiso=false", "txtCRM_TblDiagnosticosDef", "", "StrIdDiagnostico", "StrDescripcion");
 			$("#txtCRM_TblDiagnosticosDef").dxLookup({
+			    label: "Diagnóstico",
 				tabIndex: 10532893,
 				dropDownOptions: {
 					hideOnOutsideClick: true,
@@ -4112,6 +4189,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			Datos_TblTiposEventoDef = datos.TblTiposEventoDef;
 			CargarListaLookup("/api/TiposEvento/ConsultarNew?valida_permiso=false", "txtCRM_TblTiposEventoDef", "", "StrIdTipo", "StrDescripcion");
 			$("#txtCRM_TblTiposEventoDef").dxLookup({
+			    label: "Tipo Evento",
 				tabIndex: 10532894,
 				dropDownOptions: {
 					hideOnOutsideClick: true,
@@ -4131,6 +4209,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			Datos_TblNivelEventoDef = datos.TblNivelEventoDef;
 			CargarListaLookup("/api/NivelEvento/ConsultarNew?valida_permiso=false", "txtCRM_TblNivelEventoDef", "", "IntIdNivel", "StrDescripcion");
 			$("#txtCRM_TblNivelEventoDef").dxLookup({
+			    label: "Nivel",
 				tabIndex: 10532895,
 				dropDownOptions: {
 					hideOnOutsideClick: true,
@@ -4150,6 +4229,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			Datos_TblEstadosDef = datos.TblEstadosDef;
 			CargarListaLookup("/api/Estados/ConsultarNew?valida_permiso=false", "txtCRM_TblEstadosDef", "", "IntIdEstado", "StrDescripcion");
 			$("#txtCRM_TblEstadosDef").dxLookup({
+			    label: "Estado",
 				tabIndex: 10532896,
 				dropDownOptions: {
 					hideOnOutsideClick: true,
@@ -4169,6 +4249,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			Datos_TblReferenciasDef = datos.TblReferenciasDef;
 			CargarListaLookup("/api/Referencias/ObtenerLista?valida_permiso=false", "txtCRM_TblReferenciasDef", "", "StrIdReferencia", "StrDescripcion");
 			$("#txtCRM_TblReferenciasDef").dxLookup({
+			    label: "Referencia",
 				tabIndex: 10532897,
 				dropDownOptions: {
 					hideOnOutsideClick: true,
@@ -4188,6 +4269,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			Datos_TblEstadosCierre = datos.TblEstadosCierre;
 			CargarListaLookup("/api/Estados/ConsultarNew?valida_permiso=false", "txtCRM_TblEstadosCierre", "", "IntIdEstado", "StrDescripcion");
 			$("#txtCRM_TblEstadosCierre").dxLookup({
+			    label: "Estado Caso",
 				tabIndex: 10532898,
 				dropDownOptions: {
 					hideOnOutsideClick: true,
@@ -4385,6 +4467,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			});
 
 			$("#TxtPrm_Contable_IntDecimalesCon").dxNumberBox({
+                label: "Decimales",
 				name: "TxtPrm_Contable_IntDecimalesCon",
 				accessKey: "TxtPrm_Contable_IntDecimalesCon",
 				showSpinButtons: true,
@@ -4406,6 +4489,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			});
 
 			$("#TxtPrm_Contable_StrFormatoValorContable").dxTextBox({
+                label: "Formato",
 				name: "TxtPrm_Contable_StrFormatoValorContable",
 				accessKey: "TxtPrm_Contable_StrFormatoValorContable",
 				mask: 'nX',
@@ -4435,6 +4519,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			Datos_IntFormatoDocumentoCon = datos.IntFormatoDocumentoCon;
 			CargarListaLookup("/api/FormatosNet/ConsultarNew?codigo=*&tipo=4&valida_permiso=false", "TxtPrm_Contable_IntFormatoDocumentoCon", "Formato de impresion", "IntIdFormato", "StrNombre", 1053236);
 			$("#TxtPrm_Contable_IntFormatoDocumentoCon").dxLookup({
+                label: "Formato de impresión",
 				dropDownOptions: {
 					hideOnOutsideClick: true,
 					showTitle: false,
@@ -4701,6 +4786,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			});
 
 			$("#TxtPrm_Nomina_IntPeriodosNom").dxNumberBox({
+                label: "Periodos",
 				name: "TxtPrm_Nomina_IntPeriodosNom",
 				accessKey: "TxtPrm_Nomina_IntPeriodosNom",
 				showSpinButtons: true,
@@ -4721,6 +4807,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			});
 
 			$("#TxtPrm_Nomina_StrFormatoCantidadN").dxTextBox({
+                label: "Cantidad",
 				name: "TxtPrm_Nomina_StrFormatoCantidadN",
 				accessKey: "TxtPrm_Nomina_StrFormatoCantidadN",
 				mask: 'nX',
@@ -4747,6 +4834,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			});
 
 			$("#TxtPrm_Nomina_StrFormatoValorN").dxTextBox({
+                label: "Valor",
 				name: "TxtPrm_Nomina_StrFormatoValorN",
 				accessKey: "TxtPrm_Nomina_StrFormatoValorN",
 				mask: 'nX',
@@ -4774,6 +4862,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			});
 
 			$("#TxtPrm_Nomina_IntDecimalesNom").dxNumberBox({
+                label: "Decimales",
 				name: "TxtPrm_Nomina_IntDecimalesNom",
 				accessKey: "TxtPrm_Nomina_IntDecimalesNom",
 				showSpinButtons: true,
@@ -4809,6 +4898,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			Datos_StrConceptoApoyoSostenimiento = datos.StrConceptoApoyoSostenimiento;
 			CargarListaLookup("/api/ConceptosNom/ConsultarNew?valida_permiso=false", "TxtPrm_Nomina_StrConceptoApoyoSostenimiento", "Apoyo Sostenimiento", "StrIdConcepto", "StrDescripcion", 10532422);
 			$("#TxtPrm_Nomina_StrConceptoApoyoSostenimiento").dxLookup({
+			    label: "Apoyo Sostenimiento",
 				dropDownOptions: {
 					hideOnOutsideClick: true,
 					showTitle: false,
@@ -5061,6 +5151,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			//});
 
 			$("#TxtParametrosGenerales_Pos_Parametro1").dxTextBox({
+                label: "Parámetro 1",
 				name: "TxtParametrosGenerales_Pos_Parametro1",
 				accessKey: "TxtParametrosGenerales_Pos_Parametro1",
 				tabIndex: 1053255,
@@ -5080,6 +5171,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			});
 
 			$("#TxtParametrosGenerales_Pos_Parametro2").dxTextBox({
+                label: "Parámetro 2",
 				name: "TxtParametrosGenerales_Pos_Parametro2",
 				accessKey: "TxtParametrosGenerales_Pos_Parametro2",
 				tabIndex: 10532801,
@@ -5101,6 +5193,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			Datos_IntFormatoRetiroPos = datos.IntFormatoRetiroPos
 			CargarListaLookup("api/FormatosNet/ConsultarTipoNew?tipo=12", "TxtParametrosGenerales_Pos_Formato", "", "IntIdFormato", "StrNombre", 0);
 			$("#TxtParametrosGenerales_Pos_Formato").dxLookup({
+                label: "Fomato",
 				tabIndex: sessionStorage.getItem("AplicacionCodigo") == 26 && $rootScope.Edicion == 1 ? 10532171 : 10532423,
 				dropDownOptions: {
 					hideOnOutsideClick: true,
