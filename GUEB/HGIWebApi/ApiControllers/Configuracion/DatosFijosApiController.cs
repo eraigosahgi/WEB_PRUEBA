@@ -490,11 +490,7 @@ namespace HGIWebApi.ApiControllers.Configuracion
                 ObjAuth datos_token = new ObjAuth();
                 datos_token = clase.ObtenerClaims(identity);
 
-                string tipo_ambiente = string.Empty;
-
-                if (datos_token.IdentificacionEmpresa.Equals("811021438"))
-                    tipo_ambiente = "*";
-                else tipo_ambiente = "publico";
+                string tipo_ambiente = "publico";
 
                 foreach (var value in Enum.GetValues(typeof(FacturacionElectronica)))
                 {

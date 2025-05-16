@@ -31,7 +31,7 @@ app.controller('DocumentosNominaElectronicaConsultaController', function Documen
     }
 
     // Ambiente
-    CargarListaLookup("/api/DatosFijos/ConsultarFacturacionElectronicaNew", "Documentos_Electronicos_Ambiente", "", "Codigo", "Descripcion", 0);
+    CargarListaLookupC("/api/DatosFijos/ConsultarFacturacionElectronicaNew", "Documentos_Electronicos_Ambiente", "", "Codigo", "Descripcion", 0);
     $("#Documentos_Electronicos_Ambiente").dxLookup({
         label: "Ambiente",
         tabIndex: 0,
