@@ -2408,7 +2408,7 @@ namespace HGIWebApi.ApiControllers.Reportes
 				{
 					string reporte_empresa_identificacion = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_empresa_identificacion");
 
-					if (reporte_empresa_identificacion != "8890" || !auth.Empresa_Identificacion.Equals(reporte_empresa_identificacion))
+					if (!auth.Empresa_Identificacion.Equals("8890") && !auth.Empresa_Identificacion.Equals(reporte_empresa_identificacion) && !auth.Empresa_Identificacion.Equals("811021438"))
 					{
 						throw new ApplicationException("No tiene permisos para modificar un reporte del sistema");
 					}
