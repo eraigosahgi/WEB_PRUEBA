@@ -3646,6 +3646,7 @@ namespace HGICtrlGeneral.HGIErp_Funciones
                                                         }
 
                                                     case "Str Id Producto":
+                                                    case "StrIdProducto":
                                                         {
                                                             dt.Rows[i][j] = dt.Rows[i][j].ToString().Trim();
                                                             break;
@@ -3674,8 +3675,15 @@ namespace HGICtrlGeneral.HGIErp_Funciones
                                                         case "String":
                                                         case "DateTime":
                                                             {
-                                                                if (fi == "StrNombre")
-                                                                    CamposUpd += "'" + (dt.Rows[i]["Str Apellido1"].ToString().Trim() + " " + dt.Rows[i]["Str Apellido2"].ToString().Trim() + " " + dt.Rows[j]["Str Nombre1"].ToString().Trim() + " " + dt.Rows[i]["Str Nombre2"].ToString().Trim()) + "'," + Environment.NewLine;
+                                                                if (fi == "Str Nombre" || fi == "StrNombre")
+                                                                    try
+                                                                    {
+                                                                        CamposUpd += "'" + (dt.Rows[i]["StrApellido1"].ToString().Trim() + " " + dt.Rows[i]["StrApellido2"].ToString().Trim() + " " + dt.Rows[j]["StrNombre1"].ToString().Trim() + " " + dt.Rows[i]["StrNombre2"].ToString().Trim()) + "'," + Environment.NewLine;
+                                                                    }
+                                                                    catch (Exception)
+                                                                    {
+                                                                        CamposUpd += "'" + (dt.Rows[i]["Str Apellido1"].ToString().Trim() + " " + dt.Rows[i]["Str Apellido2"].ToString().Trim() + " " + dt.Rows[j]["Str Nombre1"].ToString().Trim() + " " + dt.Rows[i]["Str Nombre2"].ToString().Trim()) + "'," + Environment.NewLine;
+                                                                    }
                                                                 else if (DBNull.Value.Equals(dt.Rows[i][j]))
                                                                     CamposUpd += "'" + dt.Rows[i][j].ToString() + "'," + Environment.NewLine;
                                                                 else
@@ -3707,9 +3715,16 @@ namespace HGICtrlGeneral.HGIErp_Funciones
                                                                 {
                                                                     dt.Rows[i][j] = Cl_FuncionesTexto.QuitarSaltosLinea((dt.Rows[i][j]).ToString(), "");
 
-                                                                    if (fi == "StrNombre")
+                                                                    if (fi == "Str Nombre" || fi == "StrNombre")
                                                                     {
-                                                                        valores += "'" + dt.Rows[i]["Str Apellido1"].ToString() + " " + dt.Rows[i]["Str Apellido2"].ToString() + " " + dt.Rows[i]["Str Nombre1"].ToString() + " " + dt.Rows[i]["Str Nombre2"].ToString() + "'," + Environment.NewLine;
+                                                                        try
+                                                                        {
+                                                                            valores += "'" + dt.Rows[i]["StrApellido1"].ToString() + " " + dt.Rows[i]["StrApellido2"].ToString() + " " + dt.Rows[i]["StrNombre1"].ToString() + " " + dt.Rows[i]["StrNombre2"].ToString() + "'," + Environment.NewLine;
+                                                                        }
+                                                                        catch (Exception)
+                                                                        {
+                                                                            valores += "'" + dt.Rows[i]["Str Apellido1"].ToString() + " " + dt.Rows[i]["Str Apellido2"].ToString() + " " + dt.Rows[i]["Str Nombre1"].ToString() + " " + dt.Rows[i]["Str Nombre2"].ToString() + "'," + Environment.NewLine;
+                                                                        }
                                                                     }
                                                                     else if (dt.Rows[i][j] == DBNull.Value)
                                                                     {
@@ -3720,7 +3735,7 @@ namespace HGICtrlGeneral.HGIErp_Funciones
                                                                         valores += "'" + dt.Rows[i][j].ToString().Trim() + "'," + Environment.NewLine;
                                                                     }
                                                                 }
-                                                                catch (Exception ex)
+                                                                catch (Exception)
                                                                 {
                                                                     valores += "'" + dt.Rows[i][j] + "'," + Environment.NewLine;
                                                                 }
@@ -3749,7 +3764,7 @@ namespace HGICtrlGeneral.HGIErp_Funciones
                                                 }
 
                                             }
-                                            catch (Exception ex)
+                                            catch (Exception)
                                             {
                                                 break;
                                             }
@@ -3769,12 +3784,14 @@ namespace HGICtrlGeneral.HGIErp_Funciones
                                     sql2 += "Update " + tabla_afectar + " set" + Environment.NewLine;
                                     sql2 += CamposUpd.Substring(0, CamposUpd.Length - 3) + Environment.NewLine;
                                     sql2 += "Where " + NCampoClave[0] + "='" + Campoclave[0] + "'" + Environment.NewLine;
-                                    sql2 += "ALTER TABLE " + tabla_afectar + " ENABLE TRIGGER ALL; ";
 
                                     for (j = 1; j < NCampoClave.Length; j++)
                                     {
                                         sql2 += "And " + NCampoClave[j] + "='" + Campoclave[j] + "'" + Environment.NewLine;
                                     }
+
+                                    sql2 += "ALTER TABLE " + tabla_afectar + " ENABLE TRIGGER ALL; ";
+
                                 }
                                 catch (Exception ex)
                                 {
@@ -3795,7 +3812,7 @@ namespace HGICtrlGeneral.HGIErp_Funciones
                                             {
                                                 Producto = dt.Rows[i]["StrIdProducto"].ToString();
                                             }
-                                            catch (Exception ex)
+                                            catch (Exception)
                                             {
                                                 Producto = dt.Rows[i]["Str Id Producto"].ToString();
                                             }
@@ -3804,7 +3821,7 @@ namespace HGICtrlGeneral.HGIErp_Funciones
                                             {
                                                 Unidad = dt.Rows[i]["StrUnidad"].ToString();
                                             }
-                                            catch (Exception ex)
+                                            catch (Exception)
                                             {
                                                 Unidad = dt.Rows[i]["Str Unidad"].ToString();
                                             }
@@ -3815,7 +3832,7 @@ namespace HGICtrlGeneral.HGIErp_Funciones
                                             CreaCategorias(Producto);
                                             CreaImagenProducto(Producto);
                                         }
-                                        catch (Exception ex)
+                                        catch (Exception)
                                         {
                                         }
                                     }

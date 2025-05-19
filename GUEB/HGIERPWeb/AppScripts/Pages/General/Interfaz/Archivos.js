@@ -13,6 +13,18 @@ app.controller('ArchivosController', function ArchivosController($scope, $rootSc
 
     var datos_usuario = JSON.parse(sessionStorage.getItem("DatosUsuario"));
 
+    var lista_modulos = JSON.parse(sessionStorage.getItem("ListadoModulos"));
+    if (lista_modulos != undefined || lista_modulos != null) {
+
+        for (var i = 0; i < lista_modulos.length; i++) {
+            if (lista_modulos[i].AplicacionCodigo == sessionStorage.getItem("AplicacionCodigo")) {
+                $rootScope.Edicion = lista_modulos[i].EdicionAplicativo;
+                break;
+            }
+        }
+
+    }
+
     var ValidarGestionArchivos = "ValidarGestionArchivos";
     $("#summary_Archivos").dxValidationSummary({
         validationGroup: ValidarGestionArchivos
@@ -72,8 +84,47 @@ app.controller('ArchivosController', function ArchivosController($scope, $rootSc
         }
     });
 
-    // Archivo
+    // Archivo happgi
     $('#BtnRuta1').dxFileUploader({
+        multiple: false,
+        allowedFileExtensions: [".xls"],
+        uploadMode: "form",
+        readyToUploadMessage: "Listo para subir",
+        selectButtonText: "Elija archivo excel",
+        uploadAbortedMessage: "Carga cancelada",
+        uploadButtonText: "Subir",
+        uploadedMessage: "Subido",
+        uploadFailedMessage: "Subida fallida",
+        labelText: "",
+        invalidFileExtensionMessage: "El tipo de archivo no es permitido",
+        onValueChanged: function (e) {
+            var files = e.value;
+            if (files.length > 0) {
+                var reader = new FileReader();
+                reader.onloadend = function () {
+                    Datos_Archivos_Ruta = reader.result;
+                }
+
+                if (files) {
+                    reader.readAsDataURL(files[0]);
+                }
+            }
+        },
+        onUploaded: function (e) {
+            Datos_Archivos_Ruta = e.request.response;
+        },
+
+
+        onFocusOut: function (data) {
+            $("#txtRuta").dxTextBox({
+                value: Datos_Archivos_Ruta,
+            });
+
+        },
+    });
+
+    // Archivo erp web
+    $('#BtnRuta2').dxFileUploader({
         multiple: false,
         allowedFileExtensions: [".xls", ".xlsx"],
         uploadMode: "form",
@@ -125,7 +176,6 @@ app.controller('ArchivosController', function ArchivosController($scope, $rootSc
         icon: "arrowdown",
         validationGroup: ValidarGestionArchivos,
         onClick: function (e) {
-
             // Tabla
             $("#txtTabla").dxSelectBox({}).dxValidator({
                 validationGroup: ValidarGestionArchivos,
@@ -138,34 +188,71 @@ app.controller('ArchivosController', function ArchivosController($scope, $rootSc
             var result = e.validationGroup.validate();
 
             if (result.isValid) {
+                if ($rootScope.Edicion > 1) {
+                    SrvArchivos.Exportar(Datos_Archivos_tabla_afectar).then(function (resp) {
+                        const columns = Object.keys(resp[0]).map(key => ({
+                            dataField: key,
+                            caption: key
+                        }));
 
-                SrvArchivos.Exportar(Datos_Archivos_tabla_afectar).then(function (resp) {
-                    const columns = Object.keys(resp[0]).map(key => ({
-                        dataField: key,
-                        caption: key
-                    }));
+                        const grid = $("#invisibleGrid").dxDataGrid({
+                            dataSource: resp,
+                            columns: columns,
+                            "export": {
+                                enabled: true,
+                                fileName: Datos_Archivos_tabla_afectar + "_ArchivoInterfaz",
+                                id: "BtnExportar",
+                                allowExportSelectedData: false,
+                                texts: { exportAll: "Exportar a Excel" }
+                            },
+                            showBorders: true,
+                            onToolbarPreparing: function (e) {
+                                setTimeout(function () {
+                                    const exportButton = e.toolbarOptions.items.find(item => item.name === "exportButton");
+                                    if (exportButton.options.onClick) {
+                                        exportButton.options.onClick();
+                                    }
+                                }, 500);
+                            }
+                        }).dxDataGrid("instance");
+                    });
+                } else {
+                    var link_manual = document.getElementById("BtnDescargar_Estructura");
 
-                    const grid = $("#invisibleGrid").dxDataGrid({
-                        dataSource: resp,
-                        columns: columns,
-                        "export": {
-                            enabled: true,
-                            fileName: Datos_Archivos_tabla_afectar + "_ArchivoInterfaz",
-                            id: "BtnExportar",
-                            allowExportSelectedData: false,
-                            texts: { exportAll: "Exportar a Excel" }
-                        },
-                        showBorders: true,
-                        onToolbarPreparing: function (e) {
-                            setTimeout(function () {
-                                const exportButton = e.toolbarOptions.items.find(item => item.name === "exportButton");
-                                if (exportButton.options.onClick) {
-                                    exportButton.options.onClick();
-                                }
-                            }, 500);
-                        }
-                    }).dxDataGrid("instance");
-                });
+                    console.log(Datos_Archivos_tabla_afectar)
+
+
+                    if (Datos_Archivos_tabla_afectar == "TblTerceros") {
+                        link_manual.href = "../../EstructuraArchivos/EstructuraTerceros.xls";
+                    } else if (Datos_Archivos_tabla_afectar == "TblProductos") {
+                        link_manual.href = "../../EstructuraArchivos/EstructuraArchivoPlanoProductos.xls";
+                    }
+                    else if (Datos_Archivos_tabla_afectar == "TblComprobantes") {
+                        link_manual.href = "../../EstructuraArchivos/Comprobantes.xls";
+                    }
+                    else if (Datos_Archivos_tabla_afectar == "TblPlanContablePCGA") {
+                        link_manual.href = "../../EstructuraArchivos/EstructuraPlandeCuentasPCGA.xls";
+                    }
+                    else if (Datos_Archivos_tabla_afectar == "TblPlanContableNIIF") {
+                        link_manual.href = "../../EstructuraArchivos/EstructuraPlandeCuentasNIIF.xls";
+                    }
+                    else if (Datos_Archivos_tabla_afectar == "TblEmpleados") {
+                        link_manual.href = "../../EstructuraArchivos/EstructuraEmpleados.xls";
+                    }
+                    else if (Datos_Archivos_tabla_afectar == "TblConceptosNom") {
+                        link_manual.href = "../../EstructuraArchivos/ConceptosNom.xls";
+                    }
+
+                    const ruta = link_manual.href;
+
+                    const linkTemp = document.createElement("a");
+                    linkTemp.href = ruta;
+                    linkTemp.download = "";
+                    linkTemp.target = "_blank";
+                    document.body.appendChild(linkTemp);
+                    linkTemp.click();
+                    document.body.removeChild(linkTemp);
+                }
             }
         }
     });
@@ -211,6 +298,8 @@ app.controller('ArchivosController', function ArchivosController($scope, $rootSc
             var blob = new Blob([data]); var link = document.createElement('a'); link.href = window.URL.createObjectURL(blob); link.download = ArchivoDescargado + "Log.txt"; link.click();
 
             $('#BtnRuta1').dxFileUploader({ value: [] });
+            $('#BtnRuta2').dxFileUploader({ value: [] });
+
         });
     }
 

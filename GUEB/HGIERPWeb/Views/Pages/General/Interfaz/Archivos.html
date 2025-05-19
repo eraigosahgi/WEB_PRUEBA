@@ -30,7 +30,9 @@
 
                         <div class="col-md-3" style="margin-top: 25px;">
                             <input id="InputImportarRuta" type="file" accept="text/xls" name="InputImportarRuta" style="display: none;" />
-                            <div id="BtnRuta1"></div>
+                            <div id="BtnRuta1" ng-show="Edicion<=1"></div>
+                            <div id="BtnRuta2" ng-show="Edicion>1"></div>
+
                         </div>
 
                         <div class="col-md-3 text-right" style="z-index: 9;margin-top: 31px;">
