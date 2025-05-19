@@ -286,7 +286,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
             if (result.Datos.IntTipoFiltro == 1) {
                 $("#" + reporteKey + "_columnaMedio").css("display", "block");
                 $.ajax({
-                    url: sessionStorage.getItem("RutaServicios") + 'api/CalendarioAdmin/ConsultarAnyo?valida_permiso=false', type: 'GET',
+                    url: (JSON.parse(sessionStorage.getItem("AplicacionCodigo")) == 25) ? sessionStorage.getItem("RutaServicios") + 'api/CalendarioNom/ConsultarAnyo?valida_permiso=false' : sessionStorage.getItem("RutaServicios") + 'api/CalendarioAdmin/ConsultarAnyo?valida_permiso=false', type: 'GET',
                     headers:
                     {
                         'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
