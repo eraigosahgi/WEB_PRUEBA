@@ -3675,16 +3675,7 @@ namespace HGICtrlGeneral.HGIErp_Funciones
                                                         case "String":
                                                         case "DateTime":
                                                             {
-                                                                if (fi == "Str Nombre" || fi == "StrNombre")
-                                                                    try
-                                                                    {
-                                                                        CamposUpd += "'" + (dt.Rows[i]["StrApellido1"].ToString().Trim() + " " + dt.Rows[i]["StrApellido2"].ToString().Trim() + " " + dt.Rows[j]["StrNombre1"].ToString().Trim() + " " + dt.Rows[i]["StrNombre2"].ToString().Trim()) + "'," + Environment.NewLine;
-                                                                    }
-                                                                    catch (Exception)
-                                                                    {
-                                                                        CamposUpd += "'" + (dt.Rows[i]["Str Apellido1"].ToString().Trim() + " " + dt.Rows[i]["Str Apellido2"].ToString().Trim() + " " + dt.Rows[j]["Str Nombre1"].ToString().Trim() + " " + dt.Rows[i]["Str Nombre2"].ToString().Trim()) + "'," + Environment.NewLine;
-                                                                    }
-                                                                else if (DBNull.Value.Equals(dt.Rows[i][j]))
+                                                                if (DBNull.Value.Equals(dt.Rows[i][j]))
                                                                     CamposUpd += "'" + dt.Rows[i][j].ToString() + "'," + Environment.NewLine;
                                                                 else
                                                                     CamposUpd += "'" + dt.Rows[i][j].ToString().Trim() + "'," + Environment.NewLine;
@@ -3714,19 +3705,7 @@ namespace HGICtrlGeneral.HGIErp_Funciones
                                                                 try
                                                                 {
                                                                     dt.Rows[i][j] = Cl_FuncionesTexto.QuitarSaltosLinea((dt.Rows[i][j]).ToString(), "");
-
-                                                                    if (fi == "Str Nombre" || fi == "StrNombre")
-                                                                    {
-                                                                        try
-                                                                        {
-                                                                            valores += "'" + dt.Rows[i]["StrApellido1"].ToString() + " " + dt.Rows[i]["StrApellido2"].ToString() + " " + dt.Rows[i]["StrNombre1"].ToString() + " " + dt.Rows[i]["StrNombre2"].ToString() + "'," + Environment.NewLine;
-                                                                        }
-                                                                        catch (Exception)
-                                                                        {
-                                                                            valores += "'" + dt.Rows[i]["Str Apellido1"].ToString() + " " + dt.Rows[i]["Str Apellido2"].ToString() + " " + dt.Rows[i]["Str Nombre1"].ToString() + " " + dt.Rows[i]["Str Nombre2"].ToString() + "'," + Environment.NewLine;
-                                                                        }
-                                                                    }
-                                                                    else if (dt.Rows[i][j] == DBNull.Value)
+                                                                    if (dt.Rows[i][j] == DBNull.Value)
                                                                     {
                                                                         valores += "'" + dt.Rows[i][j] + "'," + Environment.NewLine;
                                                                     }
@@ -3748,7 +3727,7 @@ namespace HGICtrlGeneral.HGIErp_Funciones
                                                                 {
                                                                     valores += dt.Rows[i][j] + "," + Environment.NewLine;
                                                                 }
-                                                                catch (Exception ex)
+                                                                catch (Exception)
                                                                 {
                                                                     valores += "0" + "," + Environment.NewLine;
                                                                 }
@@ -4112,7 +4091,7 @@ namespace HGICtrlGeneral.HGIErp_Funciones
         {
             string sql = string.Empty;
             sql += "SELECT StrProducto, IntBodega, IntMaximo, IntMinimo" + Environment.NewLine;
-            if (autenticacion.App_Edicion_Codigo == 3) 
+            if (autenticacion.App_Edicion_Codigo == 3)
             {
                 sql += ", StrUbicacion" + Environment.NewLine;
             }
