@@ -16,6 +16,7 @@ using HGInetControladores;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -264,7 +265,7 @@ namespace HGICtrlAdministrativo.Movimientos
                 }
 
                 StrSql = "UPDATE TblDocumentos " + Environment.NewLine;
-                StrSql += "SET IntPuntos = " + acumuladoPuntos + Environment.NewLine;
+                StrSql += "SET IntPuntos = " + acumuladoPuntos.ToString(CultureInfo.InvariantCulture) + Environment.NewLine;
                 StrSql += "WHERE IntTransaccion = '" + Transaccion.IntIdTransaccion + "' " + Environment.NewLine;
                 StrSql += "And Intempresa = " + autenticacion.App_Parametros.UsuarioCodigoEmpresa + " " + Environment.NewLine;
                 StrSql += "And IntDocumento = " + documento.IntDocumento;
