@@ -4267,187 +4267,194 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                 })
             });
 
-            SrvDocumentos.ObtenerPuntosAcum(parametro_filtro, false).then(function (response) {
-                //Grid vinculados
-                $("#gridTercerosPuntosAcumulados").dxDataGrid({
-                    dataSource: response.Datos,
-                    sorting: {
-                        mode: 'multiple',
-                    },
-                    scrolling: {
-                        mode: 'Standard',
-                        showScrollbar: 'onHover'
-                    },
-                    paging: {
-                        pageSize: 5
-                    },
-                    pager: {
-                        showInfo: true
-                    },
-                    remoteOperations: true,
-                    allowColumnResizing: true,
-                    rowAlternationEnabled: true,
-                    showRowLines: true,
-                    showColumnLines: true,
-                    showBorders: true,
-                    focusedRowEnabled: true,
-                    keyExpr: ["IdSeguridad"],
-                    filterRow: {
-                        visible: true,
-                    },
-                    headerFilter: {
-                        visible: true
-                    },
-                    onToolbarPreparing: function (e) {
-                        var dataGrid = e.component;
+            Cargar_PuntosAcum();
+            Cargar_PuntosRedim();
 
-                        e.toolbarOptions.items.unshift({
-                            location: "after",
-                            widget: "dxButton",
-                            options: {
-                                icon: "refresh", elementAttr: { title: "Actualizar" },
-                                onClick: function () {
-                                    SrvDocumentos.ObtenerPuntosAcum(parametro_filtro, false)
+            function Cargar_PuntosAcum() {
+                SrvDocumentos.ObtenerPuntosAcum(parametro_filtro, false).then(function (response) {
+                    //Grid vinculados
+                    $("#gridTercerosPuntosAcumulados").dxDataGrid({
+                        dataSource: response.Datos,
+                        sorting: {
+                            mode: 'multiple',
+                        },
+                        scrolling: {
+                            mode: 'Standard',
+                            showScrollbar: 'onHover'
+                        },
+                        paging: {
+                            pageSize: 5
+                        },
+                        pager: {
+                            showInfo: true
+                        },
+                        remoteOperations: true,
+                        allowColumnResizing: true,
+                        rowAlternationEnabled: true,
+                        showRowLines: true,
+                        showColumnLines: true,
+                        showBorders: true,
+                        focusedRowEnabled: true,
+                        keyExpr: ["IdSeguridad"],
+                        filterRow: {
+                            visible: true,
+                        },
+                        headerFilter: {
+                            visible: true
+                        },
+                        onToolbarPreparing: function (e) {
+                            var dataGrid = e.component;
+
+                            e.toolbarOptions.items.unshift({
+                                location: "after",
+                                widget: "dxButton",
+                                options: {
+                                    icon: "refresh", elementAttr: { title: "Actualizar" },
+                                    onClick: function () {
+                                        Cargar_PuntosAcum();
+                                    }
                                 }
-                            }
-                        })
-                    },
-                    columns: [
-                        {
-                            caption: 'Transacción',
-                            dataField: 'IntTransaccion',
-                            lookup: {
-                                dataSource: DevExpress.data.AspNet.createStore({
-                                    key: 'IntIdTransaccion',
-                                    loadUrl: sessionStorage.getItem("RutaServicios") + 'api/Transacciones/ObtenerLista',
-                                    loadParams: { select: "[ 'IntIdTransaccion','StrDescripcion']" },
-                                    onBeforeSend(method, ajaxOptions) {
+                            })
+                        },
+                        columns: [
+                            {
+                                caption: 'Transacción',
+                                dataField: 'IntTransaccion',
+                                lookup: {
+                                    dataSource: DevExpress.data.AspNet.createStore({
+                                        key: 'IntIdTransaccion',
+                                        loadUrl: sessionStorage.getItem("RutaServicios") + 'api/Transacciones/ObtenerLista',
+                                        loadParams: { select: "[ 'IntIdTransaccion','StrDescripcion']" },
+                                        onBeforeSend(method, ajaxOptions) {
 
-                                        ajaxOptions.headers = {
-                                            'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-                                        };
+                                            ajaxOptions.headers = {
+                                                'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                            };
+                                        },
+                                    }),
+                                    valueExpr: 'IntIdTransaccion',
+                                    displayExpr: function (item) {
+                                        return item.IntIdTransaccion + ' - ' + item.StrDescripcion;
                                     },
-                                }),
-                                valueExpr: 'IntIdTransaccion',
-                                displayExpr: function (item) {
-                                    return item.IntIdTransaccion + ' - ' + item.StrDescripcion;
+                                    searchExpr: ['IntIdTransaccion', 'StrDescripcion']
                                 },
-                                searchExpr: ['IntIdTransaccion', 'StrDescripcion']
                             },
-                        },
-                        {
-                            caption: 'Documento',
-                            dataField: 'IntDocumento',
-                        },
-                        {
-                            caption: 'Fecha',
-                            dataField: 'DatFecha',
-                            dataType: "date",
-                            format: "yyyy-MM-dd",
-                        },
-                        {
-                            caption: 'Puntos',
-                            dataField: 'IntPuntos',
-                            dataType: "number",
-                            format: {
-                                type: "fixedPoint",
-                                precision: ptro_gen_cantidad_decimales
+                            {
+                                caption: 'Documento',
+                                dataField: 'IntDocumento',
                             },
-                        },
-                    ]
+                            {
+                                caption: 'Fecha',
+                                dataField: 'DatFecha',
+                                dataType: "date",
+                                format: "yyyy-MM-dd",
+                            },
+                            {
+                                caption: 'Puntos',
+                                dataField: 'IntPuntos',
+                                dataType: "number",
+                                format: {
+                                    type: "fixedPoint",
+                                    precision: ptro_gen_cantidad_decimales
+                                },
+                            },
+                        ]
+                    });
                 });
-            });
+            }
 
-            SrvDocumentos.ObtenerPuntosRedim(parametro_filtro, false).then(function (response) {
-                //Grid vinculados
-                $("#gridTercerosPuntosRedimidos").dxDataGrid({
-                    dataSource: response,
-                    sorting: {
-                        mode: 'multiple',
-                    },
-                    scrolling: {
-                        mode: 'Standard',
-                        showScrollbar: 'onHover'
-                    },
-                    remoteOperations: true,
-                    allowColumnResizing: true,
-                    rowAlternationEnabled: true,
-                    showRowLines: true,
-                    showColumnLines: true,
-                    showBorders: true,
-                    focusedRowEnabled: true,
-                    paging: {
-                        pageSize: 5
-                    },
-                    pager: {
-                        showInfo: true
-                    },
-                    keyExpr: ["IdSeguridad"],
-                    filterRow: {
-                        visible: true,
-                    },
-                    headerFilter: {
-                        visible: true
-                    },
-                    onToolbarPreparing: function (e) {
-                        var dataGrid = e.component;
+            function Cargar_PuntosRedim() {
+                SrvDocumentos.ObtenerPuntosRedim(parametro_filtro, false).then(function (response) {
+                    //Grid vinculados
+                    $("#gridTercerosPuntosRedimidos").dxDataGrid({
+                        dataSource: response,
+                        sorting: {
+                            mode: 'multiple',
+                        },
+                        scrolling: {
+                            mode: 'Standard',
+                            showScrollbar: 'onHover'
+                        },
+                        remoteOperations: true,
+                        allowColumnResizing: true,
+                        rowAlternationEnabled: true,
+                        showRowLines: true,
+                        showColumnLines: true,
+                        showBorders: true,
+                        focusedRowEnabled: true,
+                        paging: {
+                            pageSize: 5
+                        },
+                        pager: {
+                            showInfo: true
+                        },
+                        keyExpr: ["IdSeguridad"],
+                        filterRow: {
+                            visible: true,
+                        },
+                        headerFilter: {
+                            visible: true
+                        },
+                        onToolbarPreparing: function (e) {
+                            var dataGrid = e.component;
 
-                        e.toolbarOptions.items.unshift({
-                            location: "after",
-                            widget: "dxButton",
-                            options: {
-                                icon: "refresh", elementAttr: { title: "Actualizar" },
-                                onClick: function () {
-                                    SrvDocumentos.ObtenerPuntosRedim(parametro_filtro, false)
+                            e.toolbarOptions.items.unshift({
+                                location: "after",
+                                widget: "dxButton",
+                                options: {
+                                    icon: "refresh", elementAttr: { title: "Actualizar" },
+                                    onClick: function () {
+                                        Cargar_PuntosRedim();
+                                    }
                                 }
-                            }
-                        })
-                    },
-                    columns: [
-                        {
-                            caption: 'Transacción',
-                            dataField: 'Transaccion',
-                            lookup: {
-                                dataSource: DevExpress.data.AspNet.createStore({
-                                    key: 'IntIdTransaccion',
-                                    loadUrl: sessionStorage.getItem("RutaServicios") + 'api/Transacciones/ObtenerLista',
-                                    loadParams: { select: "[ 'IntIdTransaccion','StrDescripcion']" },
-                                    onBeforeSend(method, ajaxOptions) {
+                            })
+                        },
+                        columns: [
+                            {
+                                caption: 'Transacción',
+                                dataField: 'Transaccion',
+                                lookup: {
+                                    dataSource: DevExpress.data.AspNet.createStore({
+                                        key: 'IntIdTransaccion',
+                                        loadUrl: sessionStorage.getItem("RutaServicios") + 'api/Transacciones/ObtenerLista',
+                                        loadParams: { select: "[ 'IntIdTransaccion','StrDescripcion']" },
+                                        onBeforeSend(method, ajaxOptions) {
 
-                                        ajaxOptions.headers = {
-                                            'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-                                        };
+                                            ajaxOptions.headers = {
+                                                'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                            };
+                                        },
+                                    }),
+                                    valueExpr: 'IntIdTransaccion',
+                                    displayExpr: function (item) {
+                                        return item.IntIdTransaccion + ' - ' + item.StrDescripcion;
                                     },
-                                }),
-                                valueExpr: 'IntIdTransaccion',
-                                displayExpr: function (item) {
-                                    return item.IntIdTransaccion + ' - ' + item.StrDescripcion;
+                                    searchExpr: ['IntIdTransaccion', 'StrDescripcion']
                                 },
-                                searchExpr: ['IntIdTransaccion', 'StrDescripcion']
                             },
-                        },
-                        {
-                            caption: 'Documento',
-                            dataField: 'Documento',
-                        },
-                        {
-                            caption: 'Fecha',
-                            dataField: 'Fecha',
-                            dataType: "date",
-                            format: "yyyy-MM-dd",
-                        },
-                        {
-                            caption: 'Puntos',
-                            dataField: 'Puntos',
-                            dataType: "number",
-                            format: {
-                                type: "fixedPoint",
-                                precision: ptro_gen_cantidad_decimales
+                            {
+                                caption: 'Documento',
+                                dataField: 'Documento',
                             },
-                        },
-                    ]
+                            {
+                                caption: 'Fecha',
+                                dataField: 'Fecha',
+                                dataType: "date",
+                                format: "yyyy-MM-dd",
+                            },
+                            {
+                                caption: 'Puntos',
+                                dataField: 'Puntos',
+                                dataType: "number",
+                                format: {
+                                    type: "fixedPoint",
+                                    precision: ptro_gen_cantidad_decimales
+                                },
+                            },
+                        ]
+                    });
                 });
-            });
+            }
         }
 
         CodigoTerceroGlobal = data.IdSeguridad;
