@@ -938,13 +938,13 @@ namespace HGIWebApi.ApiControllers.Configuracion
         [JwtAuthentication]
         [HttpGet]
         [Route("api/Empresas/ConsultarPorCodigo")]
-        public HttpResponseMessage ConsultarPorCodigo(int codigo_empresa)
+        public HttpResponseMessage ConsultarPorCodigo(int codigo_empresa, bool valida_permiso = true)
         {
             try
             {
                 ActualizarPermisoAplicacion();
 
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
                 HGICtrlGeneral.Ctrl_Empresas _empresa = new HGICtrlGeneral.Ctrl_Empresas(auth);
 

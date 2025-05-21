@@ -233,7 +233,8 @@ namespace HGICtrlAdministrativo.Productos
                              IdSeguridad = item.IdSeguridad,
                              EAN = item.Strauxiliar,
                              Precio = item.IntPrecio1,
-                             ManejaLote = item.IntManLote
+                             ManejaLote = item.IntManLote,
+                             CapturaCantidad = item.IntCapturaCantidad
                          });
             }
             else
@@ -265,7 +266,8 @@ namespace HGICtrlAdministrativo.Productos
                                      IdSeguridad = item.IdSeguridad,
                                      EAN = item.Strauxiliar,
                                      Precio = 0,
-                                     ManejaLote = item.IntManLote
+                                     ManejaLote = item.IntManLote,
+                                     CapturaCantidad = item.IntCapturaCantidad
                                  });
 
                         break;
@@ -280,7 +282,8 @@ namespace HGICtrlAdministrativo.Productos
                                      IdSeguridad = item.IdSeguridad,
                                      EAN = item.Strauxiliar,
                                      Precio = item.IntPrecio1,
-                                     ManejaLote = item.IntManLote
+                                     ManejaLote = item.IntManLote,
+                                     CapturaCantidad = item.IntCapturaCantidad
                                  });
 
                         break;
@@ -295,7 +298,8 @@ namespace HGICtrlAdministrativo.Productos
                                      IdSeguridad = item.IdSeguridad,
                                      EAN = item.Strauxiliar,
                                      Precio = item.IntPrecio2,
-                                     ManejaLote = item.IntManLote
+                                     ManejaLote = item.IntManLote,
+                                     CapturaCantidad = item.IntCapturaCantidad
                                  });
 
                         break;
@@ -310,7 +314,8 @@ namespace HGICtrlAdministrativo.Productos
                                      IdSeguridad = item.IdSeguridad,
                                      EAN = item.Strauxiliar,
                                      Precio = item.IntPrecio3,
-                                     ManejaLote = item.IntManLote
+                                     ManejaLote = item.IntManLote,
+                                     CapturaCantidad = item.IntCapturaCantidad
                                  });
 
                         break;
@@ -325,7 +330,8 @@ namespace HGICtrlAdministrativo.Productos
                                      IdSeguridad = item.IdSeguridad,
                                      EAN = item.Strauxiliar,
                                      Precio = item.IntPrecio4,
-                                     ManejaLote = item.IntManLote
+                                     ManejaLote = item.IntManLote,
+                                     CapturaCantidad = item.IntCapturaCantidad
                                  });
 
                         break;
@@ -340,7 +346,8 @@ namespace HGICtrlAdministrativo.Productos
                                      IdSeguridad = item.IdSeguridad,
                                      EAN = item.Strauxiliar,
                                      Precio = item.IntPrecio5,
-                                     ManejaLote = item.IntManLote
+                                     ManejaLote = item.IntManLote,
+                                     CapturaCantidad = item.IntCapturaCantidad
                                  });
 
                         break;
@@ -355,7 +362,8 @@ namespace HGICtrlAdministrativo.Productos
                                      IdSeguridad = item.IdSeguridad,
                                      EAN = item.Strauxiliar,
                                      Precio = item.IntPrecio6,
-                                     ManejaLote = item.IntManLote
+                                     ManejaLote = item.IntManLote,
+                                     CapturaCantidad = item.IntCapturaCantidad
                                  });
 
                         break;
@@ -370,7 +378,8 @@ namespace HGICtrlAdministrativo.Productos
                                      IdSeguridad = item.IdSeguridad,
                                      EAN = item.Strauxiliar,
                                      Precio = item.IntPrecio7,
-                                     ManejaLote = item.IntManLote
+                                     ManejaLote = item.IntManLote,
+                                     CapturaCantidad = item.IntCapturaCantidad
                                  });
 
                         break;
@@ -385,7 +394,8 @@ namespace HGICtrlAdministrativo.Productos
                                      IdSeguridad = item.IdSeguridad,
                                      EAN = item.Strauxiliar,
                                      Precio = item.IntPrecio8,
-                                     ManejaLote = item.IntManLote
+                                     ManejaLote = item.IntManLote,
+                                     CapturaCantidad = item.IntCapturaCantidad
                                  });
 
                         break;
@@ -400,7 +410,8 @@ namespace HGICtrlAdministrativo.Productos
                                      IdSeguridad = item.IdSeguridad,
                                      EAN = item.Strauxiliar,
                                      Precio = item.IntPrecio1,
-                                     ManejaLote = item.IntManLote
+                                     ManejaLote = item.IntManLote,
+                                     CapturaCantidad = item.IntCapturaCantidad
                                  });
                         break;
                 }

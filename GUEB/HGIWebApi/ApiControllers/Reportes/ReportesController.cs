@@ -3034,9 +3034,17 @@ namespace HGIWebApi.ApiControllers.Reportes
 
 				string reporte_url = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_url");
 
-				Columnas campos = null;
+                HGICtrlGeneral.Ctrl_Empresas _empresa = new HGICtrlGeneral.Ctrl_Empresas(auth);
 
-				Cl_ClienteRest<Columnas> cliente_rest = new Cl_ClienteRest<Columnas>(string.Format("{0}/api/srvReportesCampos/srvObtenerCamposDelReporte?reporte={1}&muestra_campos={2}", reporte_url, reporte, muestra_campos), 1, "");
+                TblEmpresas empresa = _empresa.Consultar(auth.App_Parametros.UsuarioCodigoEmpresa);
+
+                int decimales_valor = Convert.ToInt32(empresa.StrFormatoIValor.Substring(1, 1));
+                int decimales_cantidad = Convert.ToInt32(empresa.StrFormatoICantidad.Substring(1, 1));
+                int decimales_precio = Convert.ToInt32(empresa.StrFormatoIPrecio.Substring(1, 1));
+
+                Columnas campos = null;
+
+				Cl_ClienteRest<Columnas> cliente_rest = new Cl_ClienteRest<Columnas>(string.Format("{0}/api/srvReportesCampos/srvObtenerCamposDelReporte?reporte={1}&muestra_campos={2}&decimales_valor={3}&decimales_cantidad={4}&decimales_precio={5}", reporte_url, reporte, muestra_campos, decimales_valor, decimales_cantidad, decimales_precio), 1, "");
 				try
 				{
 					campos = cliente_rest.GET();
@@ -3062,7 +3070,7 @@ namespace HGIWebApi.ApiControllers.Reportes
         /// </summary> 
         /// <param name="tipo"></param>
         /// <returns></returns>
-        public dynamic ObtenerFormatoSegunTipo(string tipo)
+        public dynamic ObtenerFormatoSegunTipo(string tipo , int decimales_valor, int decimales_cantidad, int decimales_precio)
 		{
 			formato f = new formato();
 			switch (tipo)
@@ -3075,17 +3083,17 @@ namespace HGIWebApi.ApiControllers.Reportes
 				case "number":
 					f = new formato();
 					f.type = "fixedPoint";
-					f.precision = 0;
+					f.precision = decimales_cantidad;
 					return f;
 				case "price":
 					f = new formato();
 					f.type = "fixedPoint";
-					f.precision = 0;
+					f.precision = decimales_precio;
 					return f;
 				case "currency":
 					f = new formato();
 					f.type = "fixedPoint";
-					f.precision = 0;
+					f.precision = decimales_valor;
 					return f;
                 case "personalizado":
                     f = new formato();
@@ -3419,7 +3427,7 @@ namespace HGIWebApi.ApiControllers.Reportes
 		[AllowAnonymous]
 		[HttpGet]
 		[Route("api/srvReportesCampos/srvObtenerCamposDelReporte")]
-		public HttpResponseMessage srvObtenerCamposDelReporte(string reporte, bool muestra_campos)
+		public HttpResponseMessage srvObtenerCamposDelReporte(string reporte, bool muestra_campos, int decimales_valor, int decimales_cantidad, int decimales_precio)
 		{
 			try
 			{
@@ -3474,13 +3482,13 @@ namespace HGIWebApi.ApiControllers.Reportes
 
 					if (item.StrTipo == "price" || item.StrTipo == "currency" || item.StrTipo == "number" || item.StrTipo == "percent")
 					{
-						campo.format = ObtenerFormatoSegunTipo(item.StrTipo);
+						campo.format = ObtenerFormatoSegunTipo(item.StrTipo, decimales_valor, decimales_cantidad, decimales_precio);
 					}
 					else
 					{
 						if (item.StrTipo == "date" || item.StrTipo == "datetime")
 						{
-							var d = ObtenerFormatoSegunTipo(item.StrTipo);
+							var d = ObtenerFormatoSegunTipo(item.StrTipo, decimales_valor, decimales_cantidad, decimales_precio);
 							campo.format = d.format;
 							//campo.groupName = campo.dataField;
 							//campo.groupInterval = "day";
@@ -3506,7 +3514,7 @@ namespace HGIWebApi.ApiControllers.Reportes
 						groupItems.summaryType = ObtenerTipoOperacion(item.IntTipoCalculo);
 						if (item.StrTipo == "price" || item.StrTipo == "currency" || item.StrTipo == "number" || item.StrTipo == "percent")
 						{
-							groupItems.valueFormat = ObtenerFormatoSegunTipo(item.StrTipo);
+							groupItems.valueFormat = ObtenerFormatoSegunTipo(item.StrTipo, decimales_valor, decimales_cantidad, decimales_precio);
 						}
 
 						groupItems.showInGroupFooter = false;
@@ -3519,7 +3527,7 @@ namespace HGIWebApi.ApiControllers.Reportes
 						totalItems.summaryType = ObtenerTipoOperacion(item.IntTipoCalculo);
 						if (item.StrTipo == "price" || item.StrTipo == "currency" || item.StrTipo == "number" || item.StrTipo == "percent")
 						{
-							totalItems.valueFormat = ObtenerFormatoSegunTipo(item.StrTipo);
+							totalItems.valueFormat = ObtenerFormatoSegunTipo(item.StrTipo, decimales_valor, decimales_cantidad, decimales_precio);
 						}
 						totalItems.showInGroupFooter = false;
 						totalItems.alignByColumn = true;
