@@ -3431,7 +3431,7 @@ namespace HGIWebApi.ApiControllers.Reportes
 		[AllowAnonymous]
 		[HttpGet]
 		[Route("api/srvReportesCampos/srvObtenerCamposDelReporte")]
-		public HttpResponseMessage srvObtenerCamposDelReporte(string reporte, bool muestra_campos, int decimales_valor, int decimales_cantidad, int decimales_precio)
+		public HttpResponseMessage srvObtenerCamposDelReporte(string reporte, bool muestra_campos, int decimales_valor = 0, int decimales_cantidad = 0, int decimales_precio = 0)
 		{
 			try
 			{
