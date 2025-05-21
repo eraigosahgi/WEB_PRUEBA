@@ -3057,12 +3057,12 @@ namespace HGIWebApi.ApiControllers.Reportes
 			}
 		}
 
-		/// <summary>
-		/// Retorna el tipo de dato segun el formato
-		/// </summary>
-		/// <param name="tipo"></param>
-		/// <returns></returns>
-		public dynamic ObtenerFormatoSegunTipo(string tipo)
+        /// <summary>
+        /// Retorna el tipo de dato segun el formato
+        /// </summary> 
+        /// <param name="tipo"></param>
+        /// <returns></returns>
+        public dynamic ObtenerFormatoSegunTipo(string tipo)
 		{
 			formato f = new formato();
 			switch (tipo)
@@ -3087,7 +3087,12 @@ namespace HGIWebApi.ApiControllers.Reportes
 					f.type = "fixedPoint";
 					f.precision = 0;
 					return f;
-				case "percent":
+                case "personalizado":
+                    f = new formato();
+                    f.type = "fixedPoint";
+                    f.precision = 2;
+                    return f;
+                case "percent":
 					f = new formato();
 					f.type = "percent";
 					f.precision = 2;
