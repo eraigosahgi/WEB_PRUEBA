@@ -1373,6 +1373,10 @@ app.controller('GestionReportesController', function GestionReportesController($
         {
             ID: "boolean",
             Name: 'Boolean',
+        },
+        {
+            ID: "personalizado",
+            Name: 'Personalizado',
         }
     ];
 
