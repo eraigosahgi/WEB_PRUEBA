@@ -3469,35 +3469,22 @@ namespace HGICtrlGeneral.HGIErp_Funciones
                     }
                     else if (extension == ".xlsx")
                     {
-                        var workbook = new XLWorkbook(ruta_archivo);
 
-                        {
-                            var worksheet = workbook.Worksheets.First(); // o usa el nombre si lo necesitas
-                            bool firstRow = true;
-                            foreach (var row in worksheet.RowsUsed())
-                            {
-                                if (firstRow)
-                                {
-                                    foreach (var cell in row.CellsUsed())
-                                    {
-                                        string columnName = cell.GetValue<string>();
-                                        if (string.IsNullOrWhiteSpace(columnName)) columnName = $"Column{dt.Columns.Count + 1}";
-                                        dt.Columns.Add(columnName);
-                                    }
-                                    firstRow = false;
-                                }
-                                else
-                                {
-                                    var newRow = dt.NewRow();
-                                    var cells = row.Cells(1, dt.Columns.Count); // Garantiza que se lean todas las columnas definidas
-                                    for (int i = 0; i < dt.Columns.Count; i++)
-                                    {
-                                        newRow[i] = cells.ElementAtOrDefault(i)?.GetValue<string>() ?? string.Empty;
-                                    }
-                                    dt.Rows.Add(newRow);
-                                }
-                            }
-                        }
+                        System.Data.OleDb.OleDbConnection MyConnection;
+                        System.Data.OleDb.OleDbDataAdapter MyCommand;
+                        System.Data.DataSet DtSet;
+
+                        MyConnection = new System.Data.OleDb.OleDbConnection
+                        ("provider=Microsoft.ACE.OLEDB.12.0" + ";Data Source='" + ruta_archivo + "'" + ";Extended Properties='Excel 12.0 Xml" + ";HDR=yes" + ";IMEX=1'");
+                        MyCommand = new System.Data.OleDb.OleDbDataAdapter
+                            ("select * from [" + tabla_afectar + "$]", MyConnection);
+                        MyCommand.TableMappings.Add("Table", "TestTable");
+
+                        DtSet = new System.Data.DataSet();
+                        MyCommand.Fill(DtSet);
+                        MyConnection.Close();
+                        dt = DtSet.Tables[0];
+
                     }
                     else
                     {

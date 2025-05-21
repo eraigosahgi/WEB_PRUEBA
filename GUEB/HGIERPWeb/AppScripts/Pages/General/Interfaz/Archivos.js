@@ -22,7 +22,6 @@ app.controller('ArchivosController', function ArchivosController($scope, $rootSc
                 break;
             }
         }
-
     }
 
     var ValidarGestionArchivos = "ValidarGestionArchivos";
@@ -200,10 +199,31 @@ app.controller('ArchivosController', function ArchivosController($scope, $rootSc
                             columns: columns,
                             "export": {
                                 enabled: true,
-                                fileName: Datos_Archivos_tabla_afectar + "_ArchivoInterfaz",
-                                id: "BtnExportar",
                                 allowExportSelectedData: false,
-                                texts: { exportAll: "Exportar a Excel" }
+                            },
+                            onExporting: function (e) {
+                                const workbook = new ExcelJS.Workbook();
+                                const worksheet = workbook.addWorksheet(Datos_Archivos_tabla_afectar);
+
+                                DevExpress.excelExporter.exportDataGrid({
+                                    component: e.component,
+                                    worksheet: worksheet,
+                                    autoFilterEnabled: false
+                                }).then(() => {
+
+                                    worksheet.columns.forEach(column => {
+                                        column.width = 20;
+                                    });
+
+                                    workbook.xlsx.writeBuffer().then(function (buffer) {
+                                        saveAs(
+                                            new Blob([buffer], { type: "application/octet-stream" }),
+                                            Datos_Archivos_tabla_afectar + "_ArchivoInterfaz.xlsx"
+                                        );
+                                    });
+                                });
+
+                                e.cancel = true;
                             },
                             showBorders: true,
                             onToolbarPreparing: function (e) {
