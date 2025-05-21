@@ -3038,9 +3038,13 @@ namespace HGIWebApi.ApiControllers.Reportes
 
                 TblEmpresas empresa = _empresa.Consultar(auth.App_Parametros.UsuarioCodigoEmpresa);
 
-                int decimales_valor = Convert.ToInt32(empresa.StrFormatoIValor.Substring(1, 1));
-                int decimales_cantidad = Convert.ToInt32(empresa.StrFormatoICantidad.Substring(1, 1));
-                int decimales_precio = Convert.ToInt32(empresa.StrFormatoIPrecio.Substring(1, 1));
+                int decimales_valor;
+                int decimales_cantidad;
+                int decimales_precio;
+
+                try { decimales_valor = Convert.ToInt32(empresa.StrFormatoIValor.Substring(1, 1)); } catch (Exception) { decimales_valor = 0; }
+                try { decimales_cantidad = Convert.ToInt32(empresa.StrFormatoICantidad.Substring(1, 1)); } catch (Exception) { decimales_cantidad = 0; }
+                try { decimales_precio = Convert.ToInt32(empresa.StrFormatoIPrecio.Substring(1, 1)); } catch (Exception) { decimales_precio = 0; }
 
                 Columnas campos = null;
 
