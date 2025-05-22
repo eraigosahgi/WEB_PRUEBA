@@ -3156,7 +3156,8 @@ namespace HGIWebApi.ApiControllers.Reportes
 		{
 			switch (tipo)
 			{
-				case "currency":
+                case "personalizado":
+                case "currency":
 				case "percent":
 				case "number":
 				case "price":
@@ -3182,7 +3183,8 @@ namespace HGIWebApi.ApiControllers.Reportes
 				case "price":
 				case "number":
 				case "currency":
-				case "percent":
+                case "personalizado":
+                case "percent":
 					return "right";
 				case "date":
 				case "string":
@@ -3484,7 +3486,7 @@ namespace HGIWebApi.ApiControllers.Reportes
 					campo.visible = (muestra_campos) ? true : false;
 
 
-					if (item.StrTipo == "price" || item.StrTipo == "currency" || item.StrTipo == "number" || item.StrTipo == "percent")
+					if (item.StrTipo == "personalizado" || item.StrTipo == "price" || item.StrTipo == "currency" || item.StrTipo == "number" || item.StrTipo == "percent")
 					{
 						campo.format = ObtenerFormatoSegunTipo(item.StrTipo, decimales_valor, decimales_cantidad, decimales_precio);
 					}
@@ -3516,7 +3518,7 @@ namespace HGIWebApi.ApiControllers.Reportes
 						groupItems = new groupItems();
 						groupItems.column = StrColumna;
 						groupItems.summaryType = ObtenerTipoOperacion(item.IntTipoCalculo);
-						if (item.StrTipo == "price" || item.StrTipo == "currency" || item.StrTipo == "number" || item.StrTipo == "percent")
+						if (item.StrTipo == "personalizado" ||  item.StrTipo == "price" || item.StrTipo == "currency" || item.StrTipo == "number" || item.StrTipo == "percent")
 						{
 							groupItems.valueFormat = ObtenerFormatoSegunTipo(item.StrTipo, decimales_valor, decimales_cantidad, decimales_precio);
 						}
@@ -3529,7 +3531,7 @@ namespace HGIWebApi.ApiControllers.Reportes
 						totalItems = new totalItems();
 						totalItems.column = StrColumna;
 						totalItems.summaryType = ObtenerTipoOperacion(item.IntTipoCalculo);
-						if (item.StrTipo == "price" || item.StrTipo == "currency" || item.StrTipo == "number" || item.StrTipo == "percent")
+						if (item.StrTipo == "personalizado" || item.StrTipo == "price" || item.StrTipo == "currency" || item.StrTipo == "number" || item.StrTipo == "percent")
 						{
 							totalItems.valueFormat = ObtenerFormatoSegunTipo(item.StrTipo, decimales_valor, decimales_cantidad, decimales_precio);
 						}
