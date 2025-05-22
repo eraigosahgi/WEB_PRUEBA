@@ -15,9 +15,9 @@
 		user-select: text !important;
 	}
 
-    .combo_personalizado.dx-editor-outlined.dx-state-disabled {
-        border-style: dashed !important;
-    }
+	.combo_personalizado.dx-editor-outlined.dx-state-disabled {
+		border-style: dashed !important;
+	}
 
 	.dx-lookup-empty .dx-lookup-field {
 		color: black !important;
@@ -42,11 +42,11 @@
 		opacity: unset !important;
 	}
 
-    .dx-radiogroup.dx-state-disabled,
-    .dx-radiogroup.dx-state-disabled .dx-item,
-    .dx-radiogroup.dx-state-disabled .dx-item-content {
-        opacity: unset !important;
-    }
+	.dx-radiogroup.dx-state-disabled,
+	.dx-radiogroup.dx-state-disabled .dx-item,
+	.dx-radiogroup.dx-state-disabled .dx-item-content {
+		opacity: unset !important;
+	}
 
 	.dx-editor-outlined.dx-texteditor-with-label.dx-invalid .dx-texteditor-label .dx-label span::after,
 	.dx-editor-outlined.dx-texteditor-with-label .dx-texteditor-label .dx-label span,
@@ -81,9 +81,15 @@
 <head>
 	<title></title>
 
-    <meta property="og:image" content="https://erp.hgi.com.co/assets/img/preview.png" />
-    <meta property="og:url" content="https://erp.hgi.com.co/Views/Masters/Master.html" />
-    <meta property="og:type" content="website" />
+	<meta property="og:image" content="https://erp.hgi.com.co/assets/img/preview.png" />
+	<meta property="og:url" content="https://erp.hgi.com.co/Views/Masters/Master.html" />
+	<meta property="og:type" content="website" />
+
+	<!-- ExcelJS -->
+	<script src="https://cdn.jsdelivr.net/npm/exceljs/dist/exceljs.min.js"></script>
+
+	<!-- FileSaver.js -->
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
 
 	<!--Plantilla-->
 	<meta charset="utf-8">
@@ -100,9 +106,9 @@
 	<link href="../../../../global_assets/css/icons/fontawesome/styles.min.css" rel="stylesheet" type="text/css">
 	<link href="../../../../global_assets/css/icons/material/styles.min.css" rel="stylesheet" type="text/css">
 	<!--// Fuente -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script src="https://canvasjs.com/assets/script/canvasjs.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+	<script src="https://canvasjs.com/assets/script/canvasjs.min.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 	<!-- Estilos CSS -->
 	<link href="../../assets/css/bootstrap_limitless.min.css" rel="stylesheet" type="text/css">
 	<link href="../../assets/css/layout.min.css" rel="stylesheet" type="text/css">
@@ -119,12 +125,6 @@
 	<!-- Estilos CSS generales -->
 	<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css">
 	<!-- Scripts -->
-
-    <!-- ExcelJS -->
-    <script src="https://cdn.jsdelivr.net/npm/exceljs/dist/exceljs.min.js"></script>
-
-    <!-- FileSaver.js -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
 
 	<script src="../../../../global_assets/js/main/jquery.min.js"></script>
 	<script src="../../../../global_assets/js/main/bootstrap.bundle.min.js"></script>
@@ -243,8 +243,8 @@
 	<script src="../../AppScripts/Services/General/Terceros/SrvTerParametro4.js?vjs202505151"></script>
 	<script src="../../AppScripts/Pages/General/Terceros/TerParametro5.js?vjs202505151"></script>
 	<script src="../../AppScripts/Services/General/Terceros/SrvTerParametro5.js?vjs202505151"></script>
-    <script src="../../AppScripts/Pages/General/Terceros/CategoriaPuntos.js?vjs202505151"></script>
-    <script src="../../AppScripts/Services/General/Terceros/SrvCategoriaPuntos.js?vjs202505151"></script>
+	<script src="../../AppScripts/Pages/General/Terceros/CategoriaPuntos.js?vjs202505151"></script>
+	<script src="../../AppScripts/Services/General/Terceros/SrvCategoriaPuntos.js?vjs202505151"></script>
 	<script src="../../AppScripts/Services/General/Terceros/SrvProfesiones.js?vjs202505151"></script>
 	<script src="../../AppScripts/Pages/General/Terceros/Parentesco.js?vjs202505151"></script>
 	<script src="../../AppScripts/Services/General/Terceros/SrvParentesco.js?vjs202505151"></script>
@@ -889,10 +889,10 @@
 				</li>
 
 				<li ng-class="(Edicion>1) ? 'nav-item dropdown' : 'nav-item'">
-                    <a ng-class="(Edicion>1) ? 'navbar-nav-link dropdown-toggle' : 'navbar-nav-link'" data-toggle="dropdown">
-                        <span class="icon-office"></span>
-                        <span id="LblEmpresaAutenticada"></span>
-                    </a>
+					<a ng-class="(Edicion>1) ? 'navbar-nav-link dropdown-toggle' : 'navbar-nav-link'" data-toggle="dropdown">
+						<span class="icon-office"></span>
+						<span id="LblEmpresaAutenticada"></span>
+					</a>
 					<div class="dropdown-menu dropdown-menu-right" ng-show="Edicion>1">
 						<a class="dropdown-item" data-ng-repeat="item in ListadoEmpresas" data-ng-click="CambiarEmpresa(item)">
 							<span>
