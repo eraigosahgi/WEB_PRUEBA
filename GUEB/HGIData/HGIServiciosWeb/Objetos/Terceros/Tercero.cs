@@ -14,6 +14,7 @@ namespace HGIData.HGIServiciosWeb
 {
     public class Tercero
     {
+        public List<TerceroProducto> ProductosPrecios { get; set; }
         public string NumeroIdentificacion { get; set; }
         public string CodigoAuxiliar { get; set; }
         public string Nombre { get; set; }
@@ -86,7 +87,7 @@ namespace HGIData.HGIServiciosWeb
         public string CodigoCausaRetiro { get; set; }
         public DateTime? FechaActualizacion { get; set; }
         public List<TerceroVinculado> Vinculados { get; set; }
-        public List<TerceroProducto> ProductosPrecios { get; set; }
+        public Error Error { get; set; }
         public string Observaciones { get; set; }
         public string CategoriaPuntos { get; set; }
         public string ProveedorTecnologico { get; set; }
@@ -337,12 +338,6 @@ namespace HGIData.HGIServiciosWeb
             }
         }
 
-
-
-
-
-
-
         /// <summary>
         /// Convierte un objeto de base de datos a objeto de servicios
         /// </summary>
@@ -469,7 +464,5 @@ namespace HGIData.HGIServiciosWeb
 
 
         //}
-
-       
     }
 }

@@ -1,6 +1,7 @@
 ﻿using DevExtreme.AspNet.Mvc;
 using HGICtrlGeneral.Localizacion;
 using HGICtrlUtilidades;
+using HGIData.HGIServiciosWeb;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
 using HGIWebApi.Properties;
@@ -698,7 +699,8 @@ namespace HGIWebApi.ApiControllers
                 Ctrl_Ciudades ctrl_Ciudades = new Ctrl_Ciudades(auth);
                 List<TblCiudades> datos = ctrl_Ciudades.ConsultarCodigo(codigo);
 
-                List<HGIData.HGIServiciosWeb.Ciudad> resultado = (from item in datos select HGIData.HGIServiciosWeb.Ciudad.Convertir(item)).ToList();
+                Ciudad new_ciudad = new Ciudad();
+                List<HGIData.HGIServiciosWeb.Ciudad> resultado = (from item in datos select new_ciudad.Convertir(item)).ToList();
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }

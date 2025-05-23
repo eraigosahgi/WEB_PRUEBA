@@ -1199,7 +1199,6 @@ namespace HGIWebApi.ApiControllers.Configuracion
         #endregion
 
         #region Servicios 
-
         [JwtAuthentication]
         [HttpGet]
         [Route("Api/Empresas/Obtener")]
@@ -1213,12 +1212,9 @@ namespace HGIWebApi.ApiControllers.Configuracion
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
 
                 Ctrl_Empresas ctrl_Empresas = new Ctrl_Empresas(auth);
-                List<TblEmpresas> datos = ctrl_Empresas.ConsultarLista(codigo_empresa);
+                List<Empresa> datos = ctrl_Empresas.ConsultarLista(codigo_empresa);
 
-                Empresa enterprise = new Empresa();
-                List<HGIData.HGIServiciosWeb.Empresa> resultado = (from item in datos select enterprise.Convertir(item)).ToList();
-
-                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+                return Request.CreateResponse(HttpStatusCode.OK, datos);
             }
             catch (Exception excepcion)
             {
@@ -1226,7 +1222,6 @@ namespace HGIWebApi.ApiControllers.Configuracion
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
             }
         }
-
         #endregion
     }
 }

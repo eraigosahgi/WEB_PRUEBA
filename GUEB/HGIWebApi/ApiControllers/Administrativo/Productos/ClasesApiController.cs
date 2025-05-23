@@ -436,17 +436,17 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
         [JwtAuthentication]
         [HttpGet]
         [Route("Api/Clases/Obtener")]
-        public HttpResponseMessage Obtener(string codigo)
+        public HttpResponseMessage Obtener(string codigo_clase)
         {
             try
             {
-                if (string.IsNullOrWhiteSpace(codigo))
+                if (string.IsNullOrWhiteSpace(codigo_clase))
                     throw new Exception("El Código de la Clase es obligatorio.");
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
 
                 Ctrl_ProductosClase ctrl_ProductosClase = new Ctrl_ProductosClase(auth);
-                List<TblClases> datos = ctrl_ProductosClase.ConsultarCodigo(codigo);
+                List<TblClases> datos = ctrl_ProductosClase.ConsultarCodigo(codigo_clase);
 
                 List<HGIData.HGIServiciosWeb.Clase> resultado = (from item in datos select HGIData.HGIServiciosWeb.Clase.Convertir(item)).ToList();
 

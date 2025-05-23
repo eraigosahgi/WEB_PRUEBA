@@ -10,6 +10,7 @@ using HGICtrlGeneral.Localizacion;
 using HGICtrlGeneral.Usuarios;
 using HGICtrlUtilidades;
 using HGICtrlUtilidades.Recursos;
+using HGIData.HGIServiciosWeb;
 using HGIData.Modelo;
 using HGIFe;
 using HGInetFeAPI.ServicioResolucion;
@@ -2798,7 +2799,8 @@ namespace HGIWebApi.ApiControllers
 				Ctrl_Transacciones _transaccion = new Ctrl_Transacciones(auth);
 				List<TblTransacciones> datos = _transaccion.Consultar(codigo_empresa, codigo_transaccion);
 
-				List<HGIData.HGIServiciosWeb.Transaccion> resultado = (from item in datos select HGIData.HGIServiciosWeb.Transaccion.Convertir(item)).ToList();
+                Transaccion transaccion_new = new Transaccion();
+                List<HGIData.HGIServiciosWeb.Transaccion> resultado = (from item in datos select transaccion_new.Convertir(item)).ToList();
 
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
 			}

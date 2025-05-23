@@ -28,17 +28,18 @@ namespace HGIData.HGIServiciosWeb
 		/// </summary>
 		/// <param name="_objeto" type="TblConDocumentos">objeto de base de datos</param>
 		/// <returns type="Comprobante">objeto de servicios</returns>
-		public static DocumentoContable Convertir(TblConDocumentos objeto_bd)
+		public DocumentoContable Convertir(TblConDocumentos objeto_bd)
         {
             try
             {
                 DocumentoContable retorno = new DocumentoContable();
+                DocumentoContableDetalle doc_contable_detalle = new DocumentoContableDetalle();
                 if (objeto_bd == null)
                     throw new ArgumentException(string.Format(RecursoMensajes.ArgumentNullError, "Comprobante", "TblConDocumentos"));
 
                 retorno.Empresa = objeto_bd.IntEmpresa;
                 retorno.IdComprobante = objeto_bd.StrComprobante;
-                //retorno.Documento = objeto_bd.IntDocumento;
+                retorno.Documento = objeto_bd.IntDocumento;
                 retorno.Ano = objeto_bd.IntAno;
                 retorno.Periodo = objeto_bd.IntPeriodo;
                 retorno.Fecha = objeto_bd.DatFecha;
@@ -47,8 +48,8 @@ namespace HGIData.HGIServiciosWeb
                 retorno.Estado = objeto_bd.IntEstado;
                 retorno.IdSeguridad = (objeto_bd.IdSeguridad != null) ? objeto_bd.IdSeguridad : Guid.Empty;
 
-                //if (objeto_bd.TblConDetalleDocumentos != null && objeto_bd.TblConDetalleDocumentos.Any())
-                //    retorno.ComprobanteDetalle = (from comprobante_detalle in objeto_bd.TblConDetalleDocumentos select DocumentoContableDetalleBD.Convertir(comprobante_detalle)).ToList();
+                if (objeto_bd.TblConDetalleDocumentos != null && objeto_bd.TblConDetalleDocumentos.Any())
+                    retorno.ComprobanteDetalle = (from comprobante_detalle in objeto_bd.TblConDetalleDocumentos select doc_contable_detalle.Convertir(comprobante_detalle)).ToList();
 
                 return retorno;
             }

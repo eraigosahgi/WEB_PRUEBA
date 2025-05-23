@@ -20,7 +20,6 @@ namespace HGIWebApi.ApiControllers.Utilidades
         private List<string> CodigoOpcionWS = new List<string>() { CodigosPermisosWS.ServicioAplicaciones };
 
         #region Servicios web 
-
         [JwtAuthentication]
         [HttpGet]
         [Route("Api/Aplicativos/Obtener")]
@@ -36,12 +35,9 @@ namespace HGIWebApi.ApiControllers.Utilidades
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
 
                 Ctrl_Aplicativos ctrl_Aplicativos = new Ctrl_Aplicativos(auth);
-                List<TblAplicativos> datos = ctrl_Aplicativos.ConsultarLista(codigo_tercero, aplicativo);
-
-                Aplicativos app = new Aplicativos();
-                List<HGIData.HGIServiciosWeb.Objetos.Utilitarios.Aplicativos> resultado = (from item in datos select app.Convertir(item)).ToList();
-
-                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+                List<AplicacionesDetallada> datos = ctrl_Aplicativos.ConsultarLista(codigo_tercero, aplicativo);
+                
+                return Request.CreateResponse(HttpStatusCode.OK, datos);
             }
 
             catch (Exception excepcion)
@@ -66,12 +62,9 @@ namespace HGIWebApi.ApiControllers.Utilidades
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
 
                 Ctrl_Aplicativos ctrl_Aplicativos = new Ctrl_Aplicativos(auth);
-                List<TblAplicativos> datos = ctrl_Aplicativos.ObtenerAplicativosVigentes(codigo_tercero, aplicativo);
+                List<AplicacionesDetallada> datos = ctrl_Aplicativos.ObtenerAplicativosVigentes(codigo_tercero, aplicativo);
 
-                Aplicativos app = new Aplicativos();
-                List<HGIData.HGIServiciosWeb.Objetos.Utilitarios.Aplicativos> resultado = (from item in datos select app.Convertir(item)).ToList();
-
-                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+                return Request.CreateResponse(HttpStatusCode.OK, datos);
             }
             catch (Exception excepcion)
             {
@@ -125,8 +118,8 @@ namespace HGIWebApi.ApiControllers.Utilidades
                 Ctrl_Aplicativos ctrl_Aplicativos = new Ctrl_Aplicativos(auth);
                 List<TblAplicativos> datos = ctrl_Aplicativos.ObtenerVigentesPorEstacion(codigo_tercero, aplicativo, pin_estacion);
 
-                Aplicativos app = new Aplicativos();
-                List<HGIData.HGIServiciosWeb.Objetos.Utilitarios.Aplicativos> resultado = (from item in datos select app.Convertir(item)).ToList();
+                AplicacionesDetallada app = new AplicacionesDetallada();
+                List<HGIData.HGIServiciosWeb.AplicacionesDetallada> resultado = (from item in datos select app.Convertir(item)).ToList();
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }
@@ -156,9 +149,8 @@ namespace HGIWebApi.ApiControllers.Utilidades
                 Ctrl_Aplicativos ctrl_Aplicativos = new Ctrl_Aplicativos(auth);
                 List<TblAplicativos> datos = ctrl_Aplicativos.ObtenerPorEstacion(codigo_tercero, aplicativo, pin_estacion);
 
-                Aplicativos app = new Aplicativos();
-                List<HGIData.HGIServiciosWeb.Objetos.Utilitarios.Aplicativos> resultado = (from item in datos select app.Convertir(item)).ToList();
-
+                AplicacionesDetallada app = new AplicacionesDetallada();
+                List<HGIData.HGIServiciosWeb.AplicacionesDetallada> resultado = (from item in datos select app.Convertir(item)).ToList();
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }

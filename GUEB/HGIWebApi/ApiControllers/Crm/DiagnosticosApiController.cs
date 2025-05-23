@@ -274,7 +274,7 @@ namespace HGIWebApi.ApiControllers
                 Diagnostico dxg = new Diagnostico();
                 List<HGIData.HGIServiciosWeb.Diagnostico> resultado = (from item in datos select dxg.Convertir(item)).ToList();
 
-                return Request.CreateResponse(HttpStatusCode.OK, datos);
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }
             catch (Exception excepcion)
             {

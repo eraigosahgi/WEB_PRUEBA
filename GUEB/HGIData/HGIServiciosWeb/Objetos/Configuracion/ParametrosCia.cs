@@ -31,8 +31,7 @@ namespace HGIData.HGIServiciosWeb
         {
             try
             {
-                //TransaccionBD _transaccion = new TransaccionBD();
-                //_transaccion.Model_db = this.Model_db;
+                Transaccion _transaccion = new Transaccion();
 
                 if (objeto_bd == null)
                     throw new ArgumentException(string.Format(RecursoMensajes.ArgumentNullError, "TblParametrosCia", "ParametrosCia"));
@@ -49,7 +48,7 @@ namespace HGIData.HGIServiciosWeb
                 retorno.ListaPreciosDefecto = objeto_bd.IntListaPreciosDef;
                 retorno.UsuarioHgi = objeto_bd.StrUsuarioHgi;
 
-                //if (_objeto_completo)
+                //if (objeto_bd)
                 //    retorno.Transaccion = _transaccion.Convertir(_transaccion.Obtener(retorno.Compania, retorno.TransaccionDocumento));
 
                 return retorno;

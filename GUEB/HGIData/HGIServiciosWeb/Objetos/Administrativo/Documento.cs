@@ -136,8 +136,11 @@ namespace HGIData.HGIServiciosWeb
 			try
 			{
 				Documento retorno = new Documento();
+                Tercero tercero = new Tercero();
+                Oportunidades oportunidades = new Oportunidades();
+                DocumentoDetallePago documentoDetallePago = new DocumentoDetallePago();
+                DocumentoDetalle documentoDetalle = new DocumentoDetalle();
 
-               
                 if ( objeto_bd == null)
                     throw new ArgumentException(string.Format(RecursoMensajes.ArgumentNullError, " objeto_bd", "TblDocumentos"));               
 
@@ -226,7 +229,7 @@ namespace HGIData.HGIServiciosWeb
                 retorno.PorIntereses =  objeto_bd.intPorIntereses;
                 retorno.NombreVendedor = ( objeto_bd.TblVendedores != null) ?  objeto_bd.TblVendedores.StrNombre : "";
                 retorno.NombreTercero = ( objeto_bd.TblTerceros != null) ?  objeto_bd.TblTerceros.StrNombre : "";
-                //retorno.DatosTercero = ( objeto_bd.TblTerceros != null) ? TerceroBD.Convertir( objeto_bd.TblTerceros) : null;
+                retorno.DatosTercero = ( objeto_bd.TblTerceros != null) ? tercero.Convertir( objeto_bd.TblTerceros) : null;
                 retorno.ParametroDocumento =  objeto_bd.StrParametroDoc;
                 //retorno.MontoEscrito = Numero.EnLetras((double)retorno.Neto, "PESOS");
                 retorno.PeriodoCartera =  objeto_bd.IntPeriodoCartera;
@@ -236,7 +239,7 @@ namespace HGIData.HGIServiciosWeb
                 retorno.FormaPagoDIAN = (!string.IsNullOrWhiteSpace( objeto_bd.StrFormaDePagoDian)) ?  objeto_bd.StrFormaDePagoDian : "1";
                 retorno.TipoCartera =  objeto_bd.StrFormaDePagoDian;
                 retorno.CodigoOportunidad = ( objeto_bd.StrOportunidad != null) ?  objeto_bd.StrOportunidad : "0";
-                //retorno.DatosOportunidad = ( objeto_bd.TblOportunidades != null) ? OportunidadesBD.Convertir( objeto_bd.TblOportunidades) : null;
+                retorno.DatosOportunidad = ( objeto_bd.TblOportunidades != null) ? oportunidades.Convertir( objeto_bd.TblOportunidades) : null;
                 retorno.DependenciaAuxiliar = (!string.IsNullOrWhiteSpace( objeto_bd.IntDependenciaAux)) ?  objeto_bd.IntDependenciaAux : "0";
                 retorno.TransaccionCostos = (!string.IsNullOrWhiteSpace( objeto_bd.StrTranCostos)) ?  objeto_bd.StrTranCostos : "0";
                 retorno.DocumentoCostos = (!string.IsNullOrWhiteSpace( objeto_bd.StrDocCostos)) ?  objeto_bd.StrDocCostos : "0";
@@ -246,11 +249,11 @@ namespace HGIData.HGIServiciosWeb
                 else
                     retorno.LoteP =  objeto_bd.StrLoteP;
 
-                //if ( objeto_bd.TblDetalleDocumentos.Any())
-                //    retorno.DocumentoDetalle = (from documento_detalle in  objeto_bd.TblDetalleDocumentos select DocumentoDetalleBD.Convertir(documento_detalle)).ToList();
+                if (objeto_bd.TblDetalleDocumentos.Any())
+                    retorno.DocumentoDetalle = (from documento_detalle in objeto_bd.TblDetalleDocumentos select documentoDetalle.Convertir(documento_detalle)).ToList();
 
-                //if ( objeto_bd.TblDocumentosPago.Any())
-                //    retorno.FormaPago = (from forma_pago in  objeto_bd.TblDocumentosPago select DocumentoDetallePagoBD.Convertir(forma_pago)).ToList();
+                if (objeto_bd.TblDocumentosPago.Any())
+                    retorno.FormaPago = (from forma_pago in objeto_bd.TblDocumentosPago select documentoDetallePago.Convertir(forma_pago)).ToList();
 
                 return retorno;
 			}

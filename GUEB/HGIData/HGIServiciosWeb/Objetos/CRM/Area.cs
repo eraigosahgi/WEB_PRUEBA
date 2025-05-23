@@ -19,7 +19,8 @@ namespace HGIData.HGIServiciosWeb
         public int RecordarCitaAntes { get; set; }
         public bool MostrarFotosAgenda { get; set; }
         public bool CargarFestivos { get; set; }
-        //public System.Data.Linq.Binary FotoArea { get; set; }
+        public byte[] FotoArea { get; set; }
+
 
         /// <summary>
 		/// convierte un objeto de base de datos a un objeto de servicios.
@@ -44,8 +45,8 @@ namespace HGIData.HGIServiciosWeb
                 retorno.RecordarCita = (objeto_bd.BitRecordarCitas.HasValue) ? objeto_bd.BitRecordarCitas.Value : false;
                 retorno.MostrarFotosAgenda = (objeto_bd.BitMostrarFotosAgenda.HasValue) ? objeto_bd.BitMostrarFotosAgenda.Value : false;
                 retorno.RecordarCitaAntes = (objeto_bd.IntRecordarCitasAntes.HasValue) ? objeto_bd.IntRecordarCitasAntes.Value : 0;
-                //if (incluir_foto && retorno.FotoArea != null)
-                //    retorno.FotoArea = objeto_bd.FotoArea;
+                if (incluir_foto && retorno.FotoArea != null)
+                    retorno.FotoArea = objeto_bd.FotoArea;
 
                 return retorno;
             }
@@ -77,8 +78,8 @@ namespace HGIData.HGIServiciosWeb
                 retorno.BitMostrarFotosAgenda = objeto_ws.MostrarFotosAgenda;
                 retorno.BitRecordarCitas = objeto_ws.RecordarCita;
                 retorno.IntRecordarCitasAntes = objeto_ws.RecordarCitaAntes;
-                //if (incluir_foto && objeto_ws.FotoArea != null)
-                //    retorno.FotoArea = objeto_ws.FotoArea;
+                if (incluir_foto && objeto_ws.FotoArea != null)
+                    retorno.FotoArea = objeto_ws.FotoArea;
 
                 return retorno;
             }

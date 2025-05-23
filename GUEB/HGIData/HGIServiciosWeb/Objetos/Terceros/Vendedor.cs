@@ -21,9 +21,28 @@ namespace HGIData.HGIServiciosWeb
         public string Clave { get; set; }
         public System.Nullable<short> Estado { get; set; }
         public string Dato1 { get; set; }
-        public Error Error { get; set; }
         public string CodigoSucursal { get; set; }
+        public Error Error { get; set; }
 
+        #region Constructores 
+
+        /// <summary>
+        /// Constructor del objeto
+        /// </summary>
+        public Vendedor()
+        {
+            this.Codigo = "0";
+            this.Nombre = "";
+            this.CodigoCargo = "0";
+            this.Cedula = "";
+            this.CodigoSupervisor = "0";
+            this.ListaPrecio = 0;
+            this.CodigoReferencia = "0";
+            this.Clave = "";
+            this.Estado = 1;
+            this.Dato1 = "";
+        }
+        #endregion
 
         /// <summary>
         /// Convierte un objeto de base de datos a objeto de servicios

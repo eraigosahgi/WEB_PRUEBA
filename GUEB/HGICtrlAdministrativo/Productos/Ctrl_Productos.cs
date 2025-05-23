@@ -9,7 +9,6 @@ using HGICtrlUtilidades;
 using HGICtrlGeneral.Configuracion;
 using HGICtrlGeneral;
 using HGICtrlAdministrativo.Movimientos;
-using HGICtrlUtilidades.Funciones;
 using System.ComponentModel;
 using HGICtrlAdministrativo.Ecommerce;
 using HGICtrlGeneral.Terceros;
@@ -28,6 +27,10 @@ using HGICtrlGeneral.Localizacion;
 using HGIData.HGIServiciosWeb.Objetos.Productos;
 using HGIData.HGIServiciosWeb;
 using HGIFe;
+using HGInetControladores;
+using HGICtrlGeneral.HGIErp_Funciones;
+using FworkHgi;
+using System.Data;
 
 namespace HGICtrlAdministrativo.Productos
 {
@@ -2842,248 +2845,280 @@ namespace HGICtrlAdministrativo.Productos
             }
         }
 
-        //[DataObjectMethod(DataObjectMethodType.Insert)]
-        //public ValoresProducto ProcesoPrecioVenta(TblProductos producto, string codigo_tercero, string codigo_bodega, string lote_producto, string talla_producto, string color_producto, string unidad_medida, TblTransacciones tran_doc = null, string codigo_transaccion = "", double porcentaje_encabezado = 0, double porcentaje_detalle = 0, string codigo_vinvulado = "0", double valor_unitario = 0, int cantidad = 1, bool producto_gratis = false, decimal factor = 0)
-        //{
-        //    try
-        //    {
-        //        ValoresProducto valores_producto = new ValoresProducto();
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Calcula el precio de venta del producto, aplicando los descuentos según la parametrización en el ERP.
+        /// </summary>
+        /// <param name="producto">producto</param>
+        /// <param name="codigo_tercero">codigo_tercero</param>
+        /// <param name="codigo_bodega">codigo_bodega</param>
+        /// <param name="lote_producto">lote_producto</param>
+        /// <param name="talla_producto">talla_producto</param>
+        /// <param name="color_producto">color_producto</param>
+        /// <param name="unidad_medida">unidad_medida</param>
+        /// <param name="tran_doc">tran_doc</param>
+        /// <param name="codigo_transaccion">codigo_transaccion</param>
+        /// <param name="porcentaje_encabezado">porcentaje_encabezado</param>
+        /// <param name="porcentaje_detalle">porcentaje_detalle</param>
+        /// <param name="codigo_vinvulado">codigo_vinvulado</param>
+        /// <param name="valor_unitario">valor_unitario</param>
+        /// <param name="cantidad">cantidad</param>
+        /// <param name="producto_gratis">producto_gratis</param>
+        /// <param name="factor">factor</param>
+        /// <returns>Calculo del precio de venta del producto</returns>
+        [DataObjectMethod(DataObjectMethodType.Insert)]
+        public ValoresProducto ProcesoPrecioVenta(TblProductos producto, string codigo_tercero, string codigo_bodega, string lote_producto, string talla_producto, string color_producto, string unidad_medida, TblTransacciones tran_doc = null, string codigo_transaccion = "", double porcentaje_encabezado = 0, double porcentaje_detalle = 0, string codigo_vinvulado = "0", double valor_unitario = 0, int cantidad = 1, bool producto_gratis = false, decimal factor = 0)
+        {
+            try
+            {
+                ObjVariablesGlobales obj_var_globales = new ObjVariablesGlobales();
+                obj_var_globales.EmpresaActual = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
+                obj_var_globales.IdAplicativo = autenticacion.App_Codigo;
+                obj_var_globales.IdEdicion = autenticacion.App_Edicion_Codigo;
+                obj_var_globales.AgnoActual = autenticacion.App_Parametros.UsuarioAnyo;
+                obj_var_globales.PeriodoActual = autenticacion.App_Parametros.UsuarioPeriodo;
+                obj_var_globales.MesActual = autenticacion.App_Parametros.UsuarioPeriodo;
+                obj_var_globales.NombreAplicacion = Cl_Version.ObtenerNombreAplicacion(Convert.ToInt32(autenticacion.App_Codigo));
+                obj_var_globales.BaseDatosSql = autenticacion.BD_Nombre;
+                obj_var_globales.servidor_sql = autenticacion.BD_Servidor;
+                obj_var_globales.base_datos = autenticacion.BD_Nombre;
+                obj_var_globales.usuario_bd = autenticacion.BD_Usuario;
+                obj_var_globales.clave_bd = autenticacion.BD_Clave;
 
-        //        decimal valor_iva = 0;
-        //        decimal porcentaje_iva = 0;
-        //        double valor_descuento = 0;
+                ValoresProducto valores_producto = new ValoresProducto();
 
-        //        LibreriaGlobalHGInet.Formato.ConfiguracionRegional.Predeterminar();
+                decimal valor_iva = 0;
+                decimal porcentaje_iva = 0;
+                double valor_descuento = 0;
 
-        //        //// establecer conexión
-        //        //Cl_Conexion.Establecer(this.IdAplicativo, this.Conexion.EmpresaNit, this.CodigoEmpresa, Fecha.GetFecha().Year, Fecha.GetFecha().Month, this.Usuario, this.Conexion.EmpresaServidor, this.Conexion.EmpresaBaseDatos, this.Conexion.UsuarioBaseDatos, this.Conexion.ClaveBaseDatos, this.Conexion.ModoAutenticacion.ToString());
+                //LibreriaGlobalHGInet.Formato.ConfiguracionRegional.Predeterminar();
 
-        //        if (tran_doc == null)
-        //        {
+                // establecer conexión
+                //Cl_Conexion.Establecer(this.IdAplicativo, this.Conexion.EmpresaNit, this.CodigoEmpresa, Fecha.GetFecha().Year, Fecha.GetFecha().Month, this.Usuario, this.Conexion.EmpresaServidor, this.Conexion.EmpresaBaseDatos, this.Conexion.UsuarioBaseDatos, this.Conexion.ClaveBaseDatos, this.Conexion.ModoAutenticacion.ToString());
 
-        //            Ctrl_Transacciones ctrl_Transacciones = new Ctrl_Transacciones(autenticacion);
-        //            int empresaIdentificacionInt;
-        //            int.TryParse(autenticacion.Codigo_Cia, out empresaIdentificacionInt);
-        //            TblTransacciones transa = ctrl_Transacciones.ConsultarTransaccion(empresaIdentificacionInt, codigo_transaccion);
-        //            Transaccion datos = Transaccion.Convertir(transa);
-
-        //            //// obtiene la información de la transacción
-        //            //ObjVariablesGlobales obj_var_globales = null;
-        //            //DataTable Transacciones = Cl_FuncionesBD.GetTabla("TblTransacciones", codigo_transaccion, 0, ref obj_var_globales);
-
-        //            // convierte el DataTable al objeto
-        //            //tran_doc = ConexionDatosHGInet.Convertir.DataTableToList2<TblTransacciones>(Transacciones).FirstOrDefault();
-        //        }
-
-        //        if (tran_doc.IntGratis == 1 && producto_gratis)
-        //            producto_gratis = true;
-        //        else
-        //            producto_gratis = false;
-
-
-        //        double precio_unitario = 0;
-        //        //Si llega diferente de 0 el valor_unitario es por que la transaccion permite cambiarlo y con ese se debe calcular los demas valores
-        //        if (valor_unitario == 0)
-        //        {
-        //            if (string.IsNullOrEmpty(unidad_medida))
-        //                unidad_medida = producto.StrUnidad;
-
-        //            //Obtiene el precio unitario base del producto segun parametrizacion del producto, tercero y transaccion.
-        //            ObjVariablesGlobales obj_var_globales = null;
-        //            precio_unitario = Cl_FuncionesDoc.ProductoVrUnitario(codigo_bodega, codigo_tercero, codigo_vinvulado, producto.StrIdProducto, unidad_medida, lote_producto, "", "", cantidad, Fecha.GetFecha(), Convert.ToByte(tran_doc.IntCapturaTotal), Convert.ToByte(tran_doc.IntPrecioUnitario), Convert.ToBoolean(tran_doc.IntIvaIncluido), tran_doc.IntIdTransaccion, ref obj_var_globales);
-        //        }
-        //        else
-        //        {
-        //            precio_unitario = valor_unitario;
-        //        }
-        //        double porcentaje_descuento = 0;
-
-        //        if (!producto_gratis)
-        //        {
-        //            //Obtiene el porcentaje de descuento del producto según la parametrización
-        //            porcentaje_descuento = Cl_FuncionesBD.GetPorcentajeDescuentoAplicar(codigo_tercero, codigo_vinvulado, producto.StrIdProducto, tran_doc.IntIdTransaccion, porcentaje_encabezado, porcentaje_detalle);
-
-        //            if (porcentaje_descuento == 0)
-        //            {
-        //                porcentaje_descuento = porcentaje_detalle;
-        //                valor_descuento = Cl_FuncionesDoc.GetVrDescuento(precio_unitario, cantidad, codigo_tercero, codigo_vinvulado, producto.StrIdProducto, tran_doc.IntIdTransaccion, porcentaje_encabezado, porcentaje_detalle);
-        //            }
-        //        }
-
-        //        Ctrl_TarifasImpto1 tarifa_imp_bd = new Ctrl_TarifasImpto1(autenticacion);
-
-        //        //Valida si hay que calcular IVA al documento
-        //        ObjVariablesGlobales obj_variables_globales = null;
-        //        bool calcula_Iva = Cl_FuncionesBD.GetTerceroIva(codigo_tercero, tran_doc.IntIdTransaccion, ref obj_variables_globales);
-
-        //        if (calcula_Iva)
-        //        {
-        //            if (tran_doc.IntIvaIncluido == 1)
-        //            {
-        //                valores_producto.PrecioFinal = precio_unitario;
-
-        //                //porcentaje iva 
-        //                porcentaje_iva = producto.TblIvas.intValor.Value;
-
-        //                decimal porcentaje_imp1 = 0, porcentaje_imp2 = 0;
-
-        //                if (producto.IntAIU == 5)
-        //                {
-        //                    if (tran_doc.IntManImpuesto2 == 1)
-        //                    {
-        //                        valores_producto.ValorImpuesto2 = cantidad * producto.IntImpConsumo;
-        //                        precio_unitario = precio_unitario - Convert.ToDouble(valores_producto.ValorImpuesto2);
-        //                    }
-        //                }
-        //                else
-        //                {
-        //                    //Aplica los valores de impuesto 1 y 2sobre el precio unitario base, según transacción e item de documento.
-        //                    if (tran_doc.IntManImpuesto1 == 1)
-        //                    {
-        //                        if (producto.IntImpConsumo > 0)
-        //                        {
-        //                            valores_producto.ValorImpuesto1 = cantidad * producto.IntImpConsumo;
-        //                            precio_unitario = precio_unitario - Convert.ToDouble(valores_producto.ValorImpuesto1);
-        //                        }
-        //                        else
-        //                        {
-        //                            TblImpuesto1 tarifaImpuesto1 = tarifa_imp_bd.ConsultarCodigo(producto.IntImpuesto1).FirstOrDefault();
-        //                            porcentaje_imp1 = tarifaImpuesto1.intValor;
-        //                        }
-        //                    }
-
-        //                    if (tran_doc.IntManImpuesto2 == 1)
-        //                    {
-        //                        TblImpuesto1 tarifaImpuesto2 = tarifa_imp_bd.ConsultarCodigo(producto.IntImpuesto2).FirstOrDefault();
-        //                        porcentaje_imp2 = tarifaImpuesto2.intValor;
-        //                    }
-        //                }
-
-        //                double base_impuesto = 0;
-
-        //                if (valores_producto.ValorImpuesto1 > 0)
-        //                    base_impuesto = (cantidad * precio_unitario * Convert.ToDouble(factor)) / (1 + (Convert.ToDouble(porcentaje_imp1) + Convert.ToDouble(porcentaje_imp2)));
-        //                else
-        //                    base_impuesto = (cantidad * precio_unitario * Convert.ToDouble(factor)) / (1 + (Convert.ToDouble(porcentaje_imp1) + Convert.ToDouble(porcentaje_imp2) + Convert.ToDouble(porcentaje_iva)));
+                if (tran_doc == null)
+                {
+                    // obtiene la información de la transacción
 
 
-        //                //Calcula el valor del descuento
-        //                if (porcentaje_descuento > 0)
-        //                {
-        //                    valor_descuento = base_impuesto * porcentaje_descuento;
-        //                }
-        //                else
-        //                {
-        //                    porcentaje_descuento = porcentaje_detalle;
-        //                }
+                    DataTable Transacciones = Cl_FuncionesBD.GetTabla("TblTransacciones", codigo_transaccion, 0, ref obj_var_globales);
 
-        //                //halla el valor del iva
-        //                valor_iva = Convert.ToDecimal(base_impuesto - valor_descuento) * porcentaje_iva;
-        //                precio_unitario = precio_unitario - Convert.ToDouble(valor_iva);
+                    // convierte el DataTable al objeto
+                    tran_doc = ConexionDatosHGInet.Convertir.DataTableToList2<TblTransacciones>(Transacciones).FirstOrDefault();
+                }
 
-        //                if (tran_doc.IntManImpuesto1 == 1 && porcentaje_imp1 > 0)
-        //                {
-        //                    valores_producto.ValorImpuesto1 = Convert.ToDecimal(base_impuesto - valor_descuento) * porcentaje_imp1;
-        //                    precio_unitario = precio_unitario - Convert.ToDouble(valores_producto.ValorImpuesto1);
-        //                }
-
-        //                if (tran_doc.IntManImpuesto2 == 1 && porcentaje_imp2 > 0)
-        //                {
-        //                    valores_producto.ValorImpuesto2 = Convert.ToDecimal(base_impuesto - valor_descuento) * porcentaje_imp2;
-        //                    precio_unitario = precio_unitario - Convert.ToDouble(valores_producto.ValorImpuesto2);
-        //                }
-
-        //                valores_producto.PrecioBase = base_impuesto;
-        //            }
-        //            else
-        //            {
-        //                //Calcula el valor del descuento
-        //                if (porcentaje_descuento > 0)
-        //                {
-        //                    valor_descuento = precio_unitario * porcentaje_descuento;
-        //                }
-        //                else
-        //                {
-        //                    porcentaje_descuento = porcentaje_detalle;
-        //                }
-
-        //                if (producto.IntAIU == 5)
-        //                {
-        //                    valores_producto.ValorImpuesto2 = cantidad * producto.IntImpConsumo;
-        //                }
-        //                else
-        //                {
-        //                    //Aplica los valores de impuesto 1 y 2sobre el precio unitario base, según transacción e item de documento.
-        //                    if (tran_doc.IntManImpuesto1 == 1)
-        //                    {
-        //                        TblImpuesto1 tarifaImpuesto1 = tarifa_imp_bd.ConsultarCodigo(producto.IntImpuesto1).FirstOrDefault();
-
-        //                        if (producto.IntImpConsumo > 0)
-        //                            valores_producto.ValorImpuesto1 = cantidad * producto.IntImpConsumo;
-        //                        else
-        //                            valores_producto.ValorImpuesto1 = Convert.ToDecimal(precio_unitario - valor_descuento) * tarifaImpuesto1.intValor;
-        //                    }
-
-        //                    if (tran_doc.IntManImpuesto2 == 1)
-        //                    {
-        //                        TblImpuesto1 tarifaImpuesto2 = tarifa_imp_bd.ConsultarCodigo(producto.IntImpuesto2).FirstOrDefault();
-        //                        valores_producto.ValorImpuesto2 = Convert.ToDecimal(precio_unitario - valor_descuento) * tarifaImpuesto2.intValor;
-        //                    }
-        //                }
-
-        //                valores_producto.PrecioBase = precio_unitario;
-
-        //                //porcentaje iva
-        //                porcentaje_iva = producto.TblIvas.intValor.Value;
+                if (tran_doc.IntGratis == 1 && producto_gratis)
+                    producto_gratis = true;
+                else
+                    producto_gratis = false;
 
 
-        //                //Calcula el valor del iva
-        //                valor_iva = Convert.ToDecimal((precio_unitario - valor_descuento) * Convert.ToDouble(porcentaje_iva));
+                decimal precio_unitario = 0;
+                //Si llega diferente de 0 el valor_unitario es por que la transaccion permite cambiarlo y con ese se debe calcular los demas valores
+                if (valor_unitario == 0)
+                {
+                    if (string.IsNullOrEmpty(unidad_medida))
+                        unidad_medida = producto.StrUnidad;
+                    Cl_FuncionesDocErp cl_FuncionesDocErp = new Cl_FuncionesDocErp(autenticacion);
+                    //Obtiene el precio unitario base del producto segun parametrizacion del producto, tercero y transaccion.
+                    precio_unitario = cl_FuncionesDocErp.ProductoVrUnitario(codigo_bodega, codigo_tercero, codigo_vinvulado, producto.StrIdProducto, lote_producto, "", "", cantidad, Cl_Fecha.GetFecha(), tran_doc.IntIdTransaccion);
+                }
+                else
+                {
 
-        //                //calcula el precio de venta del producto
-        //                precio_unitario = precio_unitario - valor_descuento;
-        //                //multiplica el iva al valor unitario
-        //                precio_unitario = precio_unitario + (precio_unitario * Convert.ToDouble(porcentaje_iva));
+                    precio_unitario = (decimal)valor_unitario;
+                }
+                double porcentaje_descuento = 0;
 
-        //                valores_producto.PrecioFinal = precio_unitario;
-        //            }
-        //        }
-        //        else
-        //        {
-        //            valores_producto.PrecioBase = precio_unitario;
+                if (!producto_gratis)
+                {
+                    //Obtiene el porcentaje de descuento del producto según la parametrización
+                    porcentaje_descuento = Cl_FuncionesBD.GetPorcentajeDescuentoAplicar(codigo_tercero, codigo_vinvulado, producto.StrIdProducto, tran_doc.IntIdTransaccion, porcentaje_encabezado, porcentaje_detalle);
 
-        //            //Calcula el valor del descuento
-        //            if (porcentaje_descuento > 0)
-        //            {
-        //                valor_descuento = precio_unitario * porcentaje_descuento;
-        //            }
-        //            else
-        //            {
-        //                porcentaje_descuento = porcentaje_detalle;
-        //            }
-        //            //calcula el precio de venta del producto
-        //            precio_unitario = precio_unitario - valor_descuento;
+                    if (porcentaje_descuento == 0)
+                    {
+                        porcentaje_descuento = porcentaje_detalle;
 
-        //            valores_producto.PrecioFinal = precio_unitario;
-        //        }
+                        valor_descuento = Cl_FuncionesDoc.GetVrDescuento((double)precio_unitario, cantidad, codigo_tercero, codigo_vinvulado, producto.StrIdProducto, tran_doc.IntIdTransaccion, porcentaje_encabezado, porcentaje_detalle, ref obj_var_globales);
+                    }
+                }
 
-        //        if (producto_gratis)
-        //        {
-        //            valor_descuento = 0;
-        //            porcentaje_descuento = 0;
-        //        }
+                Ctrl_TarifasImpto1 tarifa_imp_bd = new Ctrl_TarifasImpto1(autenticacion);
+                
 
-        //        valores_producto.PorcentajeDescuento = porcentaje_descuento;
-        //        valores_producto.ValorDescuento = valor_descuento;
-        //        valores_producto.ValorIva = valor_iva;
+                //Valida si hay que calcular IVA al documento
+                ObjVariablesGlobales obj_variables_globales = null;
+                bool calcula_Iva = Cl_FuncionesBD.GetTerceroIva(codigo_tercero, tran_doc.IntIdTransaccion, ref obj_variables_globales);
 
-        //        return valores_producto;
-        //    }
-        //    catch (Exception excepcion)
-        //    {
-        //        throw new ApplicationException(excepcion.Message, excepcion.InnerException);
-        //    }
-        //}
+                if (calcula_Iva)
+                {
+                    if (tran_doc.IntIvaIncluido == 1)
+                    {
+                        valores_producto.PrecioFinal = (double)precio_unitario;
+
+                        //porcentaje iva 
+                        porcentaje_iva = producto.TblIvas.intValor.Value;
+
+                        decimal porcentaje_imp1 = 0, porcentaje_imp2 = 0;
+
+                        if (producto.IntAIU == 5)
+                        {
+                            if (tran_doc.IntManImpuesto2 == 1)
+                            {
+                                valores_producto.ValorImpuesto2 = cantidad * producto.IntImpConsumo;
+                                precio_unitario = precio_unitario - (decimal)Convert.ToDouble(valores_producto.ValorImpuesto2);
+                            }
+                        }
+                        else
+                        {
+                            //Aplica los valores de impuesto 1 y 2sobre el precio unitario base, según transacción e item de documento.
+                            if (tran_doc.IntManImpuesto1 == 1)
+                            {
+                                if (producto.IntImpConsumo > 0)
+                                {
+                                    valores_producto.ValorImpuesto1 = cantidad * producto.IntImpConsumo;
+                                    precio_unitario = precio_unitario - (decimal)Convert.ToDouble(valores_producto.ValorImpuesto1);
+                                }
+                                else
+                                {
+                                    TblImpuesto1 tarifaImpuesto1 = tarifa_imp_bd.ConsultarCodigo(producto.IntImpuesto1).FirstOrDefault();
+                                    porcentaje_imp1 = tarifaImpuesto1.intValor;
+                                }
+                            }
+
+                            if (tran_doc.IntManImpuesto2 == 1)
+                            {
+                                TblImpuesto1 tarifaImpuesto2 = tarifa_imp_bd.ConsultarCodigo(producto.IntImpuesto2).FirstOrDefault();
+                                porcentaje_imp2 = tarifaImpuesto2.intValor;
+                            }
+                        }
+
+                        double base_impuesto = 0;
+
+                        if (valores_producto.ValorImpuesto1 > 0)
+                            base_impuesto = ((double)cantidad * (double)precio_unitario * Convert.ToDouble(factor)) / (1 + (Convert.ToDouble(porcentaje_imp1) + Convert.ToDouble(porcentaje_imp2)));
+                        else
+                            base_impuesto = ((double)cantidad * (double)precio_unitario * Convert.ToDouble(factor)) / (1 + (Convert.ToDouble(porcentaje_imp1) + Convert.ToDouble(porcentaje_imp2) + Convert.ToDouble(porcentaje_iva)));
+
+
+                        //Calcula el valor del descuento
+                        if (porcentaje_descuento > 0)
+                        {
+                            valor_descuento = base_impuesto * porcentaje_descuento;
+                        }
+                        else
+                        {
+                            porcentaje_descuento = porcentaje_detalle;
+                        }
+
+                        //halla el valor del iva
+                        valor_iva = Convert.ToDecimal(base_impuesto - valor_descuento) * porcentaje_iva;
+                        precio_unitario = precio_unitario - (decimal)Convert.ToDouble(valor_iva);
+
+                        if (tran_doc.IntManImpuesto1 == 1 && porcentaje_imp1 > 0)
+                        {
+                            valores_producto.ValorImpuesto1 = Convert.ToDecimal(base_impuesto - valor_descuento) * porcentaje_imp1;
+                            precio_unitario = precio_unitario - (decimal)Convert.ToDouble(valores_producto.ValorImpuesto1);
+                        }
+
+                        if (tran_doc.IntManImpuesto2 == 1 && porcentaje_imp2 > 0)
+                        {
+                            valores_producto.ValorImpuesto2 = Convert.ToDecimal(base_impuesto - valor_descuento) * porcentaje_imp2;
+                            precio_unitario = precio_unitario - (decimal)Convert.ToDouble(valores_producto.ValorImpuesto2);
+                        }
+
+                        valores_producto.PrecioBase = base_impuesto;
+                    }
+                    else
+                    {
+                        //Calcula el valor del descuento
+                        if (porcentaje_descuento > 0)
+                        {
+                            valor_descuento = (double)precio_unitario * porcentaje_descuento;
+                        }
+                        else
+                        {
+                            porcentaje_descuento = porcentaje_detalle;
+                        }
+
+                        if (producto.IntAIU == 5)
+                        {
+                            valores_producto.ValorImpuesto2 = cantidad * producto.IntImpConsumo;
+                        }
+                        else
+                        {
+                            //Aplica los valores de impuesto 1 y 2sobre el precio unitario base, según transacción e item de documento.
+                            if (tran_doc.IntManImpuesto1 == 1)
+                            {
+                                TblImpuesto1 tarifaImpuesto1 = tarifa_imp_bd.ConsultarCodigo(producto.IntImpuesto1).FirstOrDefault();
+
+                                if (producto.IntImpConsumo > 0)
+                                    valores_producto.ValorImpuesto1 = cantidad * producto.IntImpConsumo;
+                                else
+                                    valores_producto.ValorImpuesto1 = Convert.ToDecimal((double)precio_unitario - valor_descuento) * tarifaImpuesto1.intValor;
+                            }
+
+                            if (tran_doc.IntManImpuesto2 == 1)
+                            {
+                                TblImpuesto1 tarifaImpuesto2 = tarifa_imp_bd.ConsultarCodigo(producto.IntImpuesto2).FirstOrDefault();
+                                valores_producto.ValorImpuesto2 = Convert.ToDecimal((double)precio_unitario - valor_descuento) * tarifaImpuesto2.intValor;
+                            }
+                        }
+
+                        valores_producto.PrecioBase = (double)precio_unitario;
+
+                        //porcentaje iva
+                        porcentaje_iva = producto.TblIvas.intValor.Value;
+
+
+                        //Calcula el valor del iva
+                        valor_iva = Convert.ToDecimal(((double)precio_unitario - valor_descuento) * Convert.ToDouble(porcentaje_iva));
+
+                        //calcula el precio de venta del producto
+                        precio_unitario = precio_unitario - (decimal)valor_descuento;
+                        //multiplica el iva al valor unitario
+                        precio_unitario = precio_unitario + (precio_unitario * (decimal)Convert.ToDouble(porcentaje_iva));
+
+                        valores_producto.PrecioFinal = (double)precio_unitario;
+                    }
+                }
+                else
+                {
+                    valores_producto.PrecioBase = (double)precio_unitario;
+
+                    //Calcula el valor del descuento
+                    if (porcentaje_descuento > 0)
+                    {
+                        valor_descuento = (double)precio_unitario * porcentaje_descuento;
+                    }
+                    else
+                    {
+                        porcentaje_descuento = porcentaje_detalle;
+                    }
+                    //calcula el precio de venta del producto
+                    precio_unitario = precio_unitario - (decimal)valor_descuento;
+
+                    valores_producto.PrecioFinal = (double)precio_unitario;
+                }
+
+                if (producto_gratis)
+                {
+                    valor_descuento = 0;
+                    porcentaje_descuento = 0;
+                }
+
+                valores_producto.PorcentajeDescuento = porcentaje_descuento;
+                valores_producto.ValorDescuento = valor_descuento;
+                valores_producto.ValorIva = valor_iva;
+
+                return valores_producto;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
 
         #endregion
 

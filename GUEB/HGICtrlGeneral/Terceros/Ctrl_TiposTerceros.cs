@@ -223,7 +223,7 @@ namespace HGICtrlGeneral.Terceros
                 tipoterceros.Add(tercero_tipo.Convertir(tipoterceros_db.Where(_tipotercero => _tipotercero.IntIdTipoTercero.Equals(item.StrValor)).FirstOrDefault()));
             }
 
-            return tipoterceros.GroupBy(_x => _x.Codigo).Select(g => g.First()).ToList(); /// Revisar CUIDADO LE MODIFIQUE 
+            return tipoterceros.GroupBy(_x => _x.Codigo).Select(g => g.First()).ToList();
         }
 
         public List<TblTiposTercero> ConsultarTipo(string codigo_tipo)

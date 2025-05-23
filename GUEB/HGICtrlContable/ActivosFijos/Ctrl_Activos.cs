@@ -200,18 +200,28 @@ namespace HGICtrlContable.ActivosFijos
         /// </summary>
         /// <param name="codigo">codigo</param>
         /// <returns>Lista de TblCategoriasProd</returns>
-        public List<TblConActivos> ConsultarCodigo(string codigo)
+        public List<TblConActivos> ConsultarCodigo(string empresa, string codigo_activo, string serie_activo, string sucursal)
         {
-            if (string.IsNullOrEmpty(codigo))
-                throw new ApplicationException("No se encontró el código.");
+            try
+            {
+                short empresa_query = 0;
+                short.TryParse(empresa, out empresa_query);
 
-            var datos = (from item in context.TblConActivos
-                         where (item.StrIdActivo.Equals(codigo) || codigo.Equals("*"))
-                         select item).ToList();
+                var _informe = (from activo in context.TblConActivos
+                               where (activo.IntEmpresa == empresa_query || empresa.Equals("*"))
+                               && (activo.StrIdActivo.Equals(codigo_activo) || codigo_activo.Equals("*"))
+                               && (activo.StrSerie.Equals(serie_activo) || serie_activo.Equals("*"))
+                               && (activo.StrSucursal.Equals(sucursal) || sucursal.Equals("*"))
+                               orderby activo.StrIdActivo
+                               select activo).ToList();
 
-            return datos;
+                return _informe;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
         }
-
         #endregion
 
 

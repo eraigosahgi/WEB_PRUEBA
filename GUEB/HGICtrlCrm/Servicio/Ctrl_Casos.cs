@@ -714,7 +714,7 @@ namespace HGICtrlCrm.Servicio
 
                 List<ActividadCasosDatallada> datos = (from item in context.TblDetalleEventos
                                                        where (item.IntEvento == codigo_caso || numero_caso.Equals("*"))
-                                                       && (item.IntNivel == codigo_nivel)
+                                                       && (item.IntNivel == codigo_nivel || nivel.Equals("*"))
                                                        && (item.StrTipoEvento.Equals(tipo) || tipo.Equals("*"))
                                                        && (actividad.Equals("*") || item.IntId == codigo_actividad)
                                                        select item).AsEnumerable().Select(item => new ActividadCasosDatallada
@@ -812,7 +812,7 @@ namespace HGICtrlCrm.Servicio
                         caso.ListaCasosDetalla = new List<ActividadCasosDatallada>();
                     }
 
-                    caso.ListaCasosDetalla.AddRange(ctrl_Casos.ObtenerDetalla(caso.Codigo.ToString(), caso.CodigoNivel.CodigoNivel.ToString(), "*", "*"));
+                    caso.ListaCasosDetalla.AddRange(ctrl_Casos.ObtenerDetalla(caso.Codigo.ToString(),"*", "*", "*"));
 
                 return caso;
             }

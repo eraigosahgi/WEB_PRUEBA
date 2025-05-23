@@ -179,6 +179,7 @@
     <Compile Include="Formato\Cl_Texto.cs" />
     <Compile Include="Funciones\Arbol.cs" />
     <Compile Include="Funciones\Cl_Archivos.cs" />
+    <Compile Include="Funciones\Cl_Colores.cs" />
     <Compile Include="Funciones\Cl_Funciones.cs" />
     <Compile Include="Funciones\Cl_FuncionesTexto.cs" />
     <Compile Include="Funciones\Cl_Generales.cs" />

@@ -372,7 +372,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos.Generales
 
         [JwtAuthentication]
         [HttpGet]
-        [Route("Api/CategoriasProd/Obtener")]
+        [Route("Api/Categorias/Obtener")]
         public HttpResponseMessage Obtener(string codigo)
         {
             try

@@ -498,17 +498,17 @@ namespace HGIWebApi.ApiControllers
         [JwtAuthentication]
         [HttpGet]
         [Route("Api/Vendedores/Obtener")]
-        public HttpResponseMessage Obtener(string codigo)
+        public HttpResponseMessage Obtener(string codigo_vendedor)
         {
             try
             {
-                if (string.IsNullOrWhiteSpace(codigo))
+                if (string.IsNullOrWhiteSpace(codigo_vendedor))
                     throw new Exception("El Código del Vendedor es obligatorio.");
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
 
                 Ctrl_Vendedores ctrl_Vendedores = new Ctrl_Vendedores(auth);
-                List<TblVendedores> datos = ctrl_Vendedores.ConsultarCodigo(codigo);
+                List<TblVendedores> datos = ctrl_Vendedores.ConsultarCodigo(codigo_vendedor);
 
                 Vendedor _vendedor = new Vendedor();
                 List<HGIData.HGIServiciosWeb.Vendedor> resultado = (from item in datos select _vendedor.Convertir(item)).ToList();

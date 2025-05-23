@@ -63,12 +63,12 @@ namespace HGIData.HGIServiciosWeb
                     throw new ArgumentException(string.Format(RecursoMensajes.ArgumentNullError, "TblConActivos", "GrupoActivo"));
 
                 retorno.Empresa = objeto_bd.IntEmpresa;
-                //retorno.Idretorno = objeto_bd.StrIdretorno;
+                retorno.IdActivo = objeto_bd.StrIdActivo;
                 retorno.Descripcion = objeto_bd.StrDescripcion;
                 retorno.Tercero = objeto_bd.StrTercero;
                 retorno.Fecha = objeto_bd.DatFecha;
                 retorno.ValorAdquisicion = objeto_bd.IntVrAdquisicion;
-                //retorno.retornoPrincipal = objeto_bd.StrretornoPpal;
+                retorno.ActivoPrincipal = objeto_bd.StrActivoPpal;
                 retorno.Grupo = objeto_bd.StrGrupo;
                 retorno.Sucursal = objeto_bd.StrSucursal;
                 retorno.SubcentroCosto = objeto_bd.StrSubCCosto;
@@ -78,7 +78,7 @@ namespace HGIData.HGIServiciosWeb
                 retorno.Garantia = objeto_bd.StrGarantia;
                 retorno.Pignoracion = objeto_bd.StrPignoracion;
                 retorno.Observaciones = objeto_bd.StrObservaciones;
-                //retorno.Cuentaretorno = objeto_bd.StrCuentaretorno;
+                retorno.CuentaActivo = objeto_bd.StrCuentaActivo;
                 retorno.CuentaDepreciacion = objeto_bd.StrCuentaDep;
                 retorno.CuentaGasto = objeto_bd.StrCuentaGasto;
                 retorno.Tiempo = objeto_bd.IntTiempo;
@@ -86,7 +86,7 @@ namespace HGIData.HGIServiciosWeb
                 retorno.ValorDepreciacion = objeto_bd.IntVrDepreciacion;
                 retorno.ValorDepreciacionPeriodo = objeto_bd.IntVrDepPeriodo;
                 retorno.ValorPorDepreciar = objeto_bd.IntVrPorDepreciar;
-                //retorno.CuentaretornoNIIF = objeto_bd.StrCuentaretornoNiif;
+                retorno.CuentaActivoNIIF = objeto_bd.StrCuentaActivoNiif;
                 retorno.CuentaDepreciacionNIIF = objeto_bd.StrCuentaDepNiif;
                 retorno.CuentaGastoNIIF = objeto_bd.StrCuentaGastoNiif;
                 retorno.CuentaDesmantelamientoNIIF = objeto_bd.StrCuentaDesmantelamientoNiif;

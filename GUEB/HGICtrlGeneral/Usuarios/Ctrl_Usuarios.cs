@@ -143,81 +143,6 @@ namespace HGICtrlGeneral.Usuarios
 			}
 		}
 
-
-		#region Servicios web
-		/// <summary>
-		///  ******* MÉTODO SERVICIOS WEB *******
-		/// Obtiene Usuario Por Código
-		/// </summary>
-		/// <param name="nombre_usuario">nombre_usuario</param>
-		/// <returns>Usuario Por Codigo</returns>
-		public Usuario ObtenerUsuarioPorCodigo(string nombre_usuario)
-		{
-			try
-			{
-				Usuario _usuario = new Usuario();
-
-				if (!string.IsNullOrWhiteSpace(nombre_usuario))
-				{
-					_usuario = (from usuario in context.TblUsuarios
-									//left join
-								join usu_perfil in context.TblUsuariosXPerfil on usuario.StrIdUsuario equals usu_perfil.Usuario into usu
-								from usuario_perfil in usu.DefaultIfEmpty()
-									//left join
-								join per in context.TblPerfiles on usuario_perfil.Perfil equals per.IdPerfil into perfi
-								from perfil in perfi.DefaultIfEmpty()
-								where (usuario.StrIdUsuario.Equals(nombre_usuario) || usuario.StrIdUsuario.Equals("*"))
-								select new Usuario
-								{
-									UsuarioNombre = usuario.StrIdUsuario,
-									Nombre = usuario.StrNombre,
-									CodigoArea = usuario.StrArea,
-									CodigoVendedor = usuario.StrVendedor,
-									Correo = usuario.StrMail,
-									Clave = usuario.StrClave,
-									Estado = usuario.IntEstadoUsuario,
-									CodigoPerfil = perfil.IdPerfil,
-									TiempoSeguimientoGps = usuario.IntTiempo,
-									UsuarioExterno = usuario.IntUsuarioExterno,
-									MuestraUsuarios = usuario.OtrosUsuarios,
-									TerceroSmart = usuario.StrTerceroSmart,
-									IdToken = (usuario.IdToken.HasValue) ? usuario.IdToken.Value : Guid.Empty,
-									FechaToken = (usuario.DatFechaToken.HasValue) ? usuario.DatFechaToken.Value : new DateTime(1900, 1, 1),
-									ClicsConsulta = usuario.IntClick
-								}).FirstOrDefault();
-				}
-
-				return _usuario;
-
-			}
-			catch (Exception excepcion)
-			{
-				throw new ApplicationException(excepcion.Message, excepcion.InnerException);
-			}
-		}
-
-		/// <summary>
-		/// ******* MÉTODO SERVICIOS WEB *******
-		/// Obtiene Usuario por el codigo del Vendedor
-		/// </summary>
-		/// <param name="codigo_vendedor">codigo_vendedor</param>
-		/// <returns>Usuario</returns>
-		public TblUsuarios ObtenerUsuarioPorVendedor(string codigo_vendedor)
-		{
-			try
-			{
-				var _usuario = from usuario in context.TblUsuarios
-							   where usuario.StrVendedor.Equals(codigo_vendedor)
-							   select usuario;
-				return _usuario.FirstOrDefault();
-			}
-			catch (Exception excepcion)
-			{
-				throw new ApplicationException(excepcion.Message, excepcion.InnerException);
-			}
-		}
-		#endregion
-
 		/// <summary>
 		/// Obtiene la información del usuario por código
 		/// </summary>
@@ -1208,7 +1133,6 @@ namespace HGICtrlGeneral.Usuarios
 		}
 		#endregion
 
-
 		#region Completar
 
 		private TblUsuarios Completar(TblUsuarios objeto)
@@ -1255,7 +1179,81 @@ namespace HGICtrlGeneral.Usuarios
 			}
 		}
 
-		#endregion
+        #endregion
 
-	}
+        #region Servicios web
+        /// <summary>
+        ///  ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene Usuario Por Código
+        /// </summary>
+        /// <param name="nombre_usuario">nombre_usuario</param>
+        /// <returns>Usuario Por Codigo</returns>
+        public Usuario ObtenerUsuarioPorCodigo(string nombre_usuario)
+        {
+            try
+            {
+                Usuario _usuario = new Usuario();
+
+                if (!string.IsNullOrWhiteSpace(nombre_usuario))
+                {
+                    _usuario = (from usuario in context.TblUsuarios
+                                    //left join
+                                join usu_perfil in context.TblUsuariosXPerfil on usuario.StrIdUsuario equals usu_perfil.Usuario into usu
+                                from usuario_perfil in usu.DefaultIfEmpty()
+                                    //left join
+                                join per in context.TblPerfiles on usuario_perfil.Perfil equals per.IdPerfil into perfi
+                                from perfil in perfi.DefaultIfEmpty()
+                                where (usuario.StrIdUsuario.Equals(nombre_usuario) || usuario.StrIdUsuario.Equals("*"))
+                                select new Usuario
+                                {
+                                    UsuarioNombre = usuario.StrIdUsuario,
+                                    Nombre = usuario.StrNombre,
+                                    CodigoArea = usuario.StrArea,
+                                    CodigoVendedor = usuario.StrVendedor,
+                                    Correo = usuario.StrMail,
+                                    Clave = usuario.StrClave,
+                                    Estado = usuario.IntEstadoUsuario,
+                                    CodigoPerfil = perfil.IdPerfil,
+                                    TiempoSeguimientoGps = usuario.IntTiempo,
+                                    UsuarioExterno = usuario.IntUsuarioExterno,
+                                    MuestraUsuarios = usuario.OtrosUsuarios,
+                                    TerceroSmart = usuario.StrTerceroSmart,
+                                    IdToken = (usuario.IdToken.HasValue) ? usuario.IdToken.Value : Guid.Empty,
+                                    FechaToken = (usuario.DatFechaToken.HasValue) ? usuario.DatFechaToken.Value : new DateTime(1900, 1, 1),
+                                    ClicsConsulta = usuario.IntClick
+                                }).FirstOrDefault();
+                }
+
+                return _usuario;
+
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene Usuario por el codigo del Vendedor
+        /// </summary>
+        /// <param name="codigo_vendedor">codigo_vendedor</param>
+        /// <returns>Usuario</returns>
+        public TblUsuarios ObtenerUsuarioPorVendedor(string codigo_vendedor)
+        {
+            try
+            {
+                var _usuario = from usuario in context.TblUsuarios
+                               where usuario.StrVendedor.Equals(codigo_vendedor)
+                               select usuario;
+                return _usuario.FirstOrDefault();
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+        #endregion
+
+    }
 }

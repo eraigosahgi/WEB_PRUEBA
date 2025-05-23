@@ -19,6 +19,7 @@ using HGICtrlAdministrativo;
 using HGICtrlUtilidades.Funciones;
 using HGICtrlGeneral.HGIErp_Funciones;
 using HGIDataMigraciones;
+using HGIData.HGIServiciosWeb.Objetos.Terceros;
 
 namespace HGICtrlGeneral.Terceros
 {
@@ -704,22 +705,21 @@ namespace HGICtrlGeneral.Terceros
             }
         }
 
-
         /// <summary>
         /// ******* MÉTODO SERVICIOS WEB *******
         /// Obtiene el Tercero por código
         /// </summary>
         /// <param name="codigo_tercero">codigo_tercero</param>
         /// <returns>Lista Tercero por código</returns>
-        public List<TblTerceros> ConsultarPorCodigo(string codigo_tercero)
+        public TblTerceros ConsultarPorCodigo(string codigo_tercero)
         {
             try
             {
-                var resultado = (from item in context.TblTerceros
-                                 where (item.StrIdTercero.Equals(codigo_tercero) || codigo_tercero.Equals("*"))
-                                 select item);
+                var datos = (from item in context.TblTerceros
+                             where (item.StrIdTercero.Equals(codigo_tercero) || codigo_tercero.Equals("*"))
+                             select item).FirstOrDefault();
 
-                return resultado.ToList();
+                return datos;
             }
             catch (Exception exception)
             {
@@ -964,8 +964,6 @@ namespace HGICtrlGeneral.Terceros
                 throw new ApplicationException(excepcion.Message, excepcion);
             }
         }
-
-
 
         //******* MÉTODO SERVICIOS WEB*******
         // Estos metodos son usados por ObtenerResumen
@@ -1476,7 +1474,7 @@ namespace HGICtrlGeneral.Terceros
                                                     where
                                                     ((terceros.Contains(tercero.StrIdTercero) || numero_identificacion.Equals("*"))
                                                     && (tercero.IntIdentificacion.Equals(codigo_auxiliar) || codigo_auxiliar.Equals("*"))
-                                                    && (tercero.IntTEstado == id_estado)
+                                                            && (tercero.IntTEstado == id_estado || codigo_estado.Equals("*"))
                                                     && (tipos_tercero.Contains(tercero.IntTipoTercero) || tipo_tercero.Equals("*"))
                                                     && (tercero.StrCiudad.Equals(codigo_ciudad) || codigo_ciudad.Equals("*"))
                                                     && (tercero.DatFechaAct >= fecha_actualizacion.Date || !tercero.DatFechaAct.HasValue)
@@ -1556,7 +1554,7 @@ namespace HGICtrlGeneral.Terceros
                 List<TblTerceros> lista_terceros = (from tercero in context.TblTerceros
                                                     where (tercero.DatFechaActEstado >= fecha_actualizacion.Date)
                                                     || (tercero.DatFechaAct >= fecha_actualizacion.Date)
-                                                    select tercero).OrderBy(t => t.DatFechaAct).Skip(cantidad_omitidos).Take(numero_registros).ToList();
+                                                    select tercero).OrderBy(t => t.StrIdTercero).Skip(cantidad_omitidos).Take(numero_registros).ToList();
 
                 Ctrl_Vendedores ctrl_Vendedores = new Ctrl_Vendedores(autenticacion);
                 List<Tercero> terceros_retorno = new List<Tercero>();
@@ -1595,6 +1593,75 @@ namespace HGICtrlGeneral.Terceros
                 return true;
             else
                 throw new ApplicationException("El tercero no existe o no está activo.");
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Busqueda completa del tercero
+        /// </summary>
+        /// <param name="filtro_busqueda">filtro_busqueda</param>
+        /// <returns>El tercero completo</returns>
+        public TerceroCompleto ConvertirFiltroCompleto(string filtro_busqueda)
+        {
+            try
+            {
+                Ctrl_Vinculados ctrl_Vinculados = new Ctrl_Vinculados(autenticacion);
+
+                var datos = (from item in context.TblTerceros
+                             where (item.StrIdTercero.Equals(filtro_busqueda) || filtro_busqueda.Equals("*"))
+                             select item)
+                            .AsEnumerable()
+                            .Select(item =>
+                            {
+                                TerceroCompleto objeto_servicios = new TerceroCompleto().ConvertirCompleto(item, true);
+
+                                /*Se instancia la tabla TblVinculados para obtener las propiedades de vinculado para la consulta la consulta de los controladores en 
+                                CompletarDatosObjetoTerceroVinculado donde se completan las propiedades faltantes de TerceroCompleto en objeto_servicios*/
+
+                                TblVinculados consulta_tbl_objeto_vinculado = item.TblVinculados.FirstOrDefault();
+                                TerceroVinculado property_aggregator = new TerceroVinculado().Convertir(consulta_tbl_objeto_vinculado);
+
+                                List<TerceroVinculado> datos_faltantes_objeto_servicios = ctrl_Vinculados.CompletarDatosObjetoTerceroVinculado(property_aggregator);
+                                objeto_servicios.Vinculados = datos_faltantes_objeto_servicios;
+
+                                return objeto_servicios;
+
+                            }).FirstOrDefault();
+
+                return datos;
+
+            }
+            catch (Exception exception)
+            {
+                throw new ApplicationException(exception.Message, exception.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene los datos del tercero por transaccion y documento
+        /// </summary>
+        /// <param name="codigo_empresa">codigo_empresa</param>
+        /// <param name="transaccion">transaccion</param>
+        /// <param name="numero_documento">numero_documento</param>
+        /// <returns>Datos del tercero por transaccion y documento</returns>
+        public TblTerceros ConsultarPorDocumento(int codigo_empresa, string transaccion, int numero_documento)
+        {
+            try
+            {
+                var _tercero = (from tercero in context.TblTerceros
+                                join documento in context.TblDocumentos on tercero.StrIdTercero equals documento.StrTercero
+                                where documento.IntTransaccion.Equals(transaccion)
+                                      && documento.IntDocumento == numero_documento
+                                      && documento.IntEmpresa == codigo_empresa
+                                select tercero).FirstOrDefault();
+
+                return _tercero;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
         }
 
         #endregion

@@ -1,12 +1,14 @@
 using DevExtreme.AspNet.Data;
 using DevExtreme.AspNet.Data.ResponseModel;
 using DevExtreme.AspNet.Mvc;
+using HGICtrlGeneral.Localizacion;
 using HGICtrlGeneral.Terceros;
 using HGICtrlUtilidades;
 using HGICtrlUtilidades.Funciones;
 using HGICtrlUtilidades.Recursos;
 using HGIData.ControllerSql;
 using HGIData.HGIServiciosWeb;
+using HGIData.HGIServiciosWeb.Objetos.Terceros;
 using HGIData.Modelo;
 using System;
 using System.Collections.Generic;
@@ -357,6 +359,38 @@ namespace HGICtrlAdministrativo
                 throw new ApplicationException(excepcion.Message, excepcion.InnerException);
             }
         }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Consulta controladores zona, sectores, barrios y completa las propiedades del objeto TerceroVinculado que deben
+        /// aparecer en TercerosCompleto y que no aparecen porqué no se pueden instanciar controladores adentro de TerceroVinculado,
+        /// por lo tanto no puede llenarse estos datos y no se pueden retornar en TercerosCompleto.
+        /// </summary>
+        /// <param name="vinculado">vinculado</param>
+        /// <returns>Propiedades de vinculado fantantes que se agregaran en TercerosCompleto</returns>
+        public List<TerceroVinculado> CompletarDatosObjetoTerceroVinculado(TerceroVinculado vinculado)
+        {
+            // Datos de la zona
+            Ctrl_Ciudades ctrl_ciudad = new Ctrl_Ciudades(autenticacion);
+            TblCiudades datos_ciudad = ctrl_ciudad.ConsultarCodigo(vinculado.CodigoZona).FirstOrDefault();
+            if (datos_ciudad != null)
+                vinculado.DescripcionZona = datos_ciudad.StrDescripcion;
+
+            // Datos del sector
+            Ctrl_Sectores ctrl_sector = new Ctrl_Sectores(autenticacion);
+            TblSectores datos_sector = ctrl_sector.Consultar(vinculado.CodigoSector);
+            if (datos_sector != null)
+                vinculado.DescripcionSector = datos_sector.StrDescripcion;
+
+            // Datos del barrio
+            Ctrl_Barrios ctrl_barrio = new Ctrl_Barrios(autenticacion);
+            TblBarrios datos_barrio = ctrl_barrio.Consultar(vinculado.CodigoBarrio);
+            if (datos_barrio != null)
+                vinculado.DescripcionBarrio = datos_barrio.StrDescripcion;
+
+            return new List<TerceroVinculado> { vinculado };
+        }
+
 
         /// <summary>
         ///  Validar la existencia del Vinculado

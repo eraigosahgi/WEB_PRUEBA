@@ -116,6 +116,8 @@ namespace HGIData.HGIServiciosWeb
                     throw new ArgumentException(string.Format(RecursoMensajes.ArgumentNullError, "DocumentoPagos", "DocumentoPagos"));
 
                 //objeto_ws.Validar();
+                PagoDetalle pagoDetalle = new PagoDetalle();
+                PagoForma pagoForma = new PagoForma();
 
                 retorno.IntEmpresa = objeto_ws.Empresa;
                 retorno.IntTipoRecibo = objeto_ws.Transaccion;
@@ -143,10 +145,21 @@ namespace HGIData.HGIServiciosWeb
                 retorno.StrParametroDoc = (!string.IsNullOrEmpty(objeto_ws.ParametroDoc)) ? objeto_ws.ParametroDoc : "0";
                 retorno.IntPosFechado = 0;
 
-                //if (_objeto_completo && objeto_ws.PagoDetalle.Any())
-                //    retorno.TblDetallePagos.AddRange(from detalle_pago in objeto_ws.PagoDetalle select PagoDetalleBD.Convertir(detalle_pago));
-                //if (_objeto_completo && objeto_ws.PagoForma.Any())
-                //    retorno.TblForPagos.AddRange(from forma_pago in objeto_ws.PagoForma select PagoFormaBD.Convertir(forma_pago));
+                if (objeto_ws.PagoDetalle.Any())
+                {
+                    foreach (var detalle_pago in objeto_ws.PagoDetalle)
+                    {
+                        retorno.TblDetallePagos.Add(pagoDetalle.Convertir(detalle_pago));
+                    }
+                }
+
+                if (objeto_ws.PagoForma.Any())
+                {
+                    foreach (var forma_pago in objeto_ws.PagoForma)
+                    {
+                        retorno.TblForPagos.Add(pagoForma.Convertir(forma_pago));
+                    }
+                }
 
                 return retorno;
             }

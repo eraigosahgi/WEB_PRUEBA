@@ -62,6 +62,7 @@ namespace HGIData.HGIServiciosWeb
         public string FotoEcommerce { get; set; }
         public decimal ValorIva { get; set; }
         public List<MaximoMinimo> MaximoMinimo { get; set; }
+        public List<ProductoCategoria> ProductoCategoria { get; set; }
         public short Ecommerce { get; set; }
         public short Movil { get; set; }
         public DateTime FechaActualizacion { get; set; }
@@ -83,9 +84,63 @@ namespace HGIData.HGIServiciosWeb
         public Error Error { get; set; }
         public string CodigoProveedor { get; set; }
         public decimal PorcentajeDescuento1 { get; set; }
+        public decimal PorcentajeDescuento2 { get; set; }
+        public decimal PorcentajeDescuento3 { get; set; }
+        public decimal PorcentajeDescuento4 { get; set; }
+        public decimal PorcentajeDescuento5 { get; set; }
+        public decimal PorcentajeDescuento6 { get; set; }
+        public decimal PorcentajeDescuento7 { get; set; }
+        public decimal PorcentajeDescuento8 { get; set; }
+        public decimal PrecioCompra { get; set; }
+        public short CapturaCantidad { get; set; }
+        public short Incentivo { get; set; }
+        public short IvaMonofasico { get; set; }
+        public short ListaChequeo { get; set; }
+        public short ActualizaDescripcion { get; set; }
+        public decimal DescuentoMaximo { get; set; }
+        public short ImpuestoPlastico { get; set; }
+        public short ProductoExcluido { get; set; }
+        public decimal Control { get; set; }
+        public decimal Peso { get; set; }
+        public int Ancho { get; set; }
+        public int Alto { get; set; }
+        public int Largo { get; set; }
+        public short EmbalajeIndividual { get; set; }
+        public string ParametroTexto4 { get; set; }
+        public string ParametroTexto5 { get; set; }
+        public string ParametroTexto6 { get; set; }
+        public string ParametroTexto7 { get; set; }
+        public string ParametroTexto8 { get; set; }
+        public string ParametroTexto9 { get; set; }
+        public string CodigoProductoPrincipal { get; set; }
+        public string CodigoConceptoPago { get; set; }
+        public List<string> ProductosEquivalentes { get; set; }
+        public short Visibilidad { get; set; }
+        public short Maximos { get; set; }
+        public short Minimos { get; set; }
+        public string DescripcionUrlEcommerce { get; set; }
+        public DateTime FechaProductoNuevoInicio { get; set; }
+        public DateTime FechaProductoNuevoFin { get; set; }
+        public short HabilitaMensaje { get; set; }
+        public short BajoPedido { get; set; }
+        public short MostrarProducto { get; set; }
 
-     
-   
+        public Producto()
+        {
+            this.CodigoGrupo = "01";
+            this.CodigoClase = "0";
+            this.CodigoTipo = "01";
+            this.CodigoUnidad = "Und";
+            this.CodigoUnidadCompra = "Und";
+            this.ValidarKardex = 1;
+            this.CodigoTarifaRteFte = "1";
+            this.CodigoTarifaImpuesto1 = "0";
+            this.CodigoTarifaImpuesto2 = "0";
+            this.Vigente = 1;
+            this.CodigoMoneda = "01";
+            this.CodigoParametro1 = "01";
+        }
+
 
         /// <summary>
         /// Convierte los datos de producto a producto ecommerce
@@ -132,7 +187,7 @@ namespace HGIData.HGIServiciosWeb
                 retorno.Precio6 = objeto_bd.IntPrecio6;
                 retorno.Precio7 = objeto_bd.IntPrecio7;
                 retorno.Precio8 = objeto_bd.IntPrecio8;
-                //retorno.PrecioCompra = objeto_bd.IntPrecioCompra;
+                retorno.PrecioCompra = objeto_bd.IntPrecioCompra;
                 retorno.ImpuestoConsumo = objeto_bd.IntImpConsumo;
                 retorno.ValidarKardex = objeto_bd.IntKardex;
                 retorno.ManejaLote = objeto_bd.IntManLote;
@@ -163,7 +218,7 @@ namespace HGIData.HGIServiciosWeb
                 retorno.DescuentoPromocion = objeto_bd.IntDescPromocion;
                 retorno.Ecommerce = objeto_bd.IntHabilitarProd;
                 retorno.Movil = objeto_bd.IntMovil;
-                //retorno.Incentivo = objeto_bd.IntIncentivo;
+                retorno.Incentivo = objeto_bd.IntIncentivo;
                 retorno.FechaActualizacion = (objeto_bd.DatFechaAct.HasValue) ? objeto_bd.DatFechaAct.Value : new DateTime(1990, 1, 1);
                 retorno.FechaConsulta = (objeto_bd.DatFechaSmart.HasValue) ? objeto_bd.DatFechaSmart.Value : new DateTime(1990, 1, 1);
                 retorno.PorcentajeProduccion = objeto_bd.IntPorcentajeProduccion;
@@ -182,8 +237,7 @@ namespace HGIData.HGIServiciosWeb
 
                     if (!string.IsNullOrWhiteSpace(ruta_WS))
                     {
-                        //ProductoImagenBD clase_imagenes = new ProductoImagenBD();
-                        //clase_imagenes.Model_db = this.Model_db;
+                        //ProductoImagen clase_imagenes = new ProductoImagen();
 
                         //retorno.ProductosImagenUrl = clase_imagenes.GestionImagenes(imagenes, objeto_bd.StrIdProducto, ruta_WS, nit, actualizar);
                         retorno.FotosUrl = retorno.ProductosImagenUrl.Select(x => x.Url).ToList();
@@ -204,46 +258,49 @@ namespace HGIData.HGIServiciosWeb
 
                 retorno.ValorIva = Convert.ToDecimal(objeto_bd.TblIvas.intValor);
 
-                //if (objeto_bd.TblMaximoMinimo.Any())
-                //    retorno.MaximoMinimo = (from maximo_minimo in objeto_bd.TblMaximoMinimo select MaximoMinimoBD.Convertir(maximo_minimo)).ToList();
+                MaximoMinimo maximo_Minimo = new MaximoMinimo();
+                ProductoCategoria producto_Categoria = new ProductoCategoria();
 
-                //if (objeto_bd.TblProductosXCategoria.Any())
-                //    retorno.ProductoCategoria = (from categoria in objeto_bd.TblProductosXCategoria select ProductoCategoriaBD.Convertir(categoria)).ToList();
+                if (objeto_bd.TblMaximoMinimo.Any())
+                    retorno.MaximoMinimo = (from maximo_minimo in objeto_bd.TblMaximoMinimo select maximo_Minimo.Convertir(maximo_minimo)).ToList();
+
+                if (objeto_bd.TblProductosXCategoria.Any())
+                    retorno.ProductoCategoria = (from categoria in objeto_bd.TblProductosXCategoria select producto_Categoria.Convertir(categoria)).ToList();
 
                 retorno.DescripcionCortaEcommerce = objeto_bd.StrDescripcionCorta;
                 retorno.FechaHabilitadoInicio = (objeto_bd.DatFechaIProdHab.HasValue) ? objeto_bd.DatFechaIProdHab.Value : new DateTime(1990, 1, 1);
                 retorno.FechaHabilitadoFin = (objeto_bd.DatFechaFProdHab.HasValue) ? objeto_bd.DatFechaFProdHab.Value : new DateTime(1990, 1, 1);
-                //retorno.ProductosEquivalentes = tbl_equivalentes.Where(s => s.IntProceso == 0).Select(a => a.StrEquivalente).ToList();
+                retorno.ProductosEquivalentes = tbl_equivalentes.Where(s => s.IntProceso == 0).Select(a => a.StrEquivalente).ToList();
                 retorno.ProductosRelacionados = tbl_equivalentes.Where(s => s.IntProceso == 1).Select(a => a.StrEquivalente).ToList();
                 retorno.ProductosRentables = tbl_equivalentes.Where(s => s.IntProceso == 2).Select(a => a.StrEquivalente).ToList();
                 retorno.ProductosCruzados = tbl_equivalentes.Where(s => s.IntProceso == 3).Select(a => a.StrEquivalente).ToList();
                 retorno.IdSeguridad = retorno.IdSeguridad;
-                //retorno.IvaMonofasico = objeto_bd.IntIvaMonofasico;
-                //retorno.ListaChequeo = objeto_bd.IntListaChequeo;
-                //retorno.ActualizaDescripcion = objeto_bd.IntActualizaDescripcion;
-                //retorno.DescuentoMaximo = objeto_bd.IntDescuentoMax;
-                //retorno.ImpuestoPlastico = objeto_bd.IntImpPlastico;
-                //retorno.ProductoExcluido = objeto_bd.IntProductoExcluido;
-                //retorno.Control = objeto_bd.IntControl;
-                //retorno.Peso = objeto_bd.IntPeso;
-                //retorno.Ancho = objeto_bd.IntAncho;
-                //retorno.Alto = objeto_bd.IntAlto;
-                //retorno.Largo = objeto_bd.IntLargo;
-                //retorno.ParametroTexto4 = objeto_bd.StrParam1;
-                //retorno.ParametroTexto5 = objeto_bd.StrParam1;
-                //retorno.ParametroTexto6 = objeto_bd.StrParam1;
-                //retorno.ParametroTexto7 = objeto_bd.StrParam1;
-                //retorno.ParametroTexto8 = objeto_bd.StrParam1;
-                //retorno.ParametroTexto9 = objeto_bd.StrParam1;
-                //retorno.CodigoProductoPrincipal = objeto_bd.StrProductoPpal;
-                //retorno.CodigoConceptoPago = objeto_bd.StrConceptoPago;
-                //retorno.Visibilidad = objeto_bd.IntVisibilidad;
-                //retorno.Maximos = objeto_bd.IntMaximos;
-                //retorno.Minimos = objeto_bd.IntMinimos;
-                //retorno.DescripcionUrlEcommerce = objeto_bd.StrDescripcionUrlEcomerce;
-                //retorno.HabilitaMensaje = objeto_bd.IntHabilitar;
-                //retorno.BajoPedido = objeto_bd.IntBajoPedido;
-                //retorno.MostrarProducto = objeto_bd.IntMostrarPedido;
+                retorno.IvaMonofasico = objeto_bd.IntIvaMonofasico;
+                retorno.ListaChequeo = objeto_bd.IntListaChequeo;
+                retorno.ActualizaDescripcion = objeto_bd.IntActualizaDescripcion;
+                retorno.DescuentoMaximo = objeto_bd.IntDescuentoMax;
+                retorno.ImpuestoPlastico = objeto_bd.IntImpPlastico;
+                retorno.ProductoExcluido = objeto_bd.IntProductoExcluido;
+                retorno.Control = objeto_bd.IntControl;
+                retorno.Peso = objeto_bd.IntPeso;
+                retorno.Ancho = objeto_bd.IntAncho;
+                retorno.Alto = objeto_bd.IntAlto;
+                retorno.Largo = objeto_bd.IntLargo;
+                retorno.ParametroTexto4 = objeto_bd.StrParam1;
+                retorno.ParametroTexto5 = objeto_bd.StrParam1;
+                retorno.ParametroTexto6 = objeto_bd.StrParam1;
+                retorno.ParametroTexto7 = objeto_bd.StrParam1;
+                retorno.ParametroTexto8 = objeto_bd.StrParam1;
+                retorno.ParametroTexto9 = objeto_bd.StrParam1;
+                retorno.CodigoProductoPrincipal = objeto_bd.StrProductoPpal;
+                retorno.CodigoConceptoPago = objeto_bd.StrConceptoPago;
+                retorno.Visibilidad = objeto_bd.IntVisibilidad;
+                retorno.Maximos = objeto_bd.IntMaximos;
+                retorno.Minimos = objeto_bd.IntMinimos;
+                retorno.DescripcionUrlEcommerce = objeto_bd.StrDescripcionUrlEcomerce;
+                retorno.HabilitaMensaje = objeto_bd.IntHabilitar;
+                retorno.BajoPedido = objeto_bd.IntBajoPedido;
+                retorno.MostrarProducto = objeto_bd.IntMostrarPedido;
 
                 return retorno;
             }
@@ -287,14 +344,14 @@ namespace HGIData.HGIServiciosWeb
                 retorno.Precio7 = objeto_bd.IntPrecio7;
                 retorno.Precio8 = objeto_bd.IntPrecio8;
                 retorno.PorcentajeDescuento1 = objeto_bd.IntPorDesc1;
-                //retorno.PorcentajeDescuento2 = objeto_bd.IntPorDesc2;
-                //retorno.PorcentajeDescuento3 = objeto_bd.IntPorDesc3;
-                //retorno.PorcentajeDescuento4 = objeto_bd.IntPorDesc4;
-                //retorno.PorcentajeDescuento5 = objeto_bd.IntPorDesc5;
-                //retorno.PorcentajeDescuento6 = objeto_bd.IntPorDesc6;
-                //retorno.PorcentajeDescuento7 = objeto_bd.IntPorDesc7;
-                //retorno.PorcentajeDescuento8 = objeto_bd.IntPorDesc8;
-                //retorno.PrecioCompra = objeto_bd.IntPrecioCompra;
+                retorno.PorcentajeDescuento2 = objeto_bd.IntPorDesc2;
+                retorno.PorcentajeDescuento3 = objeto_bd.IntPorDesc3;
+                retorno.PorcentajeDescuento4 = objeto_bd.IntPorDesc4;
+                retorno.PorcentajeDescuento5 = objeto_bd.IntPorDesc5;
+                retorno.PorcentajeDescuento6 = objeto_bd.IntPorDesc6;
+                retorno.PorcentajeDescuento7 = objeto_bd.IntPorDesc7;
+                retorno.PorcentajeDescuento8 = objeto_bd.IntPorDesc8;
+                retorno.PrecioCompra = objeto_bd.IntPrecioCompra;
                 retorno.ImpuestoConsumo = objeto_bd.IntImpConsumo;
                 retorno.ValidarKardex = objeto_bd.IntKardex;
                 retorno.ManejaLote = objeto_bd.IntManLote;
@@ -325,41 +382,41 @@ namespace HGIData.HGIServiciosWeb
                 retorno.DescuentoPromocion = objeto_bd.IntDescPromocion;
                 retorno.Ecommerce = objeto_bd.IntHabilitarProd;
                 retorno.Movil = objeto_bd.IntMovil;
-                //retorno.Incentivo = objeto_bd.IntIncentivo;
+                retorno.Incentivo = objeto_bd.IntIncentivo;
                 retorno.FechaActualizacion = (objeto_bd.DatFechaAct.HasValue) ? objeto_bd.DatFechaAct.Value : new DateTime(1990, 1, 1);
                 retorno.FechaConsulta = (objeto_bd.DatFechaSmart.HasValue) ? objeto_bd.DatFechaSmart.Value : new DateTime(1990, 1, 1);
                 retorno.IdSeguridad = (objeto_bd.IdSeguridad != null) ? objeto_bd.IdSeguridad : Guid.Empty;
                 retorno.PorcentajeProduccion = objeto_bd.IntPorcentajeProduccion;
-                //retorno.IvaMonofasico = objeto_bd.IntIvaMonofasico;
-                //retorno.ListaChequeo = objeto_bd.IntListaChequeo;
-                //retorno.ActualizaDescripcion = objeto_bd.IntActualizaDescripcion;
-                //retorno.DescuentoMaximo = objeto_bd.IntDescuentoMax;
-                //retorno.ImpuestoPlastico = objeto_bd.IntImpPlastico;
-                //retorno.ProductoExcluido = objeto_bd.IntProductoExcluido;
-                //retorno.Control = objeto_bd.IntControl;
-                //retorno.Peso = objeto_bd.IntPeso;
-                //retorno.Ancho = objeto_bd.IntAncho;
-                //retorno.Alto = objeto_bd.IntAlto;
-                //retorno.Largo = objeto_bd.IntLargo;
-                //retorno.ParametroTexto4 = objeto_bd.StrParam1;
-                //retorno.ParametroTexto5 = objeto_bd.StrParam1;
-                //retorno.ParametroTexto6 = objeto_bd.StrParam1;
-                //retorno.ParametroTexto7 = objeto_bd.StrParam1;
-                //retorno.ParametroTexto8 = objeto_bd.StrParam1;
-                //retorno.ParametroTexto9 = objeto_bd.StrParam1;
-                //retorno.CodigoProductoPrincipal = objeto_bd.StrProductoPpal;
-                //retorno.CodigoConceptoPago = objeto_bd.StrConceptoPago;
-                //retorno.Visibilidad = objeto_bd.IntVisibilidad;
-                //retorno.Maximos = objeto_bd.IntMaximos;
-                //retorno.Minimos = objeto_bd.IntMinimos;
-                //retorno.DescripcionUrlEcommerce = objeto_bd.StrDescripcionUrlEcomerce;
+                retorno.IvaMonofasico = objeto_bd.IntIvaMonofasico;
+                retorno.ListaChequeo = objeto_bd.IntListaChequeo;
+                retorno.ActualizaDescripcion = objeto_bd.IntActualizaDescripcion;
+                retorno.DescuentoMaximo = objeto_bd.IntDescuentoMax;
+                retorno.ImpuestoPlastico = objeto_bd.IntImpPlastico;
+                retorno.ProductoExcluido = objeto_bd.IntProductoExcluido;
+                retorno.Control = objeto_bd.IntControl;
+                retorno.Peso = objeto_bd.IntPeso;
+                retorno.Ancho = objeto_bd.IntAncho;
+                retorno.Alto = objeto_bd.IntAlto;
+                retorno.Largo = objeto_bd.IntLargo;
+                retorno.ParametroTexto4 = objeto_bd.StrParam1;
+                retorno.ParametroTexto5 = objeto_bd.StrParam1;
+                retorno.ParametroTexto6 = objeto_bd.StrParam1;
+                retorno.ParametroTexto7 = objeto_bd.StrParam1;
+                retorno.ParametroTexto8 = objeto_bd.StrParam1;
+                retorno.ParametroTexto9 = objeto_bd.StrParam1;
+                retorno.CodigoProductoPrincipal = objeto_bd.StrProductoPpal;
+                retorno.CodigoConceptoPago = objeto_bd.StrConceptoPago;
+                retorno.Visibilidad = objeto_bd.IntVisibilidad;
+                retorno.Maximos = objeto_bd.IntMaximos;
+                retorno.Minimos = objeto_bd.IntMinimos;
+                retorno.DescripcionUrlEcommerce = objeto_bd.StrDescripcionUrlEcomerce;
                 retorno.FechaHabilitadoInicio = (objeto_bd.DatFechaIProdHab.HasValue) ? objeto_bd.DatFechaIProdHab.Value : new DateTime(1990, 1, 1);
                 retorno.FechaHabilitadoFin = (objeto_bd.DatFechaFProdHab.HasValue) ? objeto_bd.DatFechaFProdHab.Value : new DateTime(1990, 1, 1);
-                //retorno.FechaProductoNuevoInicio = (objeto_bd.DatFechaIProdNuevo.HasValue) ? objeto_bd.DatFechaIProdNuevo.Value : new DateTime(1990, 1, 1);
-                //retorno.FechaProductoNuevoFin = (objeto_bd.DatFechaFProdNuevo.HasValue) ? objeto_bd.DatFechaFProdNuevo.Value : new DateTime(1990, 1, 1);
-                //retorno.HabilitaMensaje = objeto_bd.IntHabilitar;
-                //retorno.BajoPedido = objeto_bd.IntBajoPedido;
-                //retorno.MostrarProducto = objeto_bd.IntMostrarPedido;
+                retorno.FechaProductoNuevoInicio = (objeto_bd.DatFechaIProdNuevo.HasValue) ? objeto_bd.DatFechaIProdNuevo.Value : new DateTime(1990, 1, 1);
+                retorno.FechaProductoNuevoFin = (objeto_bd.DatFechaFProdNuevo.HasValue) ? objeto_bd.DatFechaFProdNuevo.Value : new DateTime(1990, 1, 1);
+                retorno.HabilitaMensaje = objeto_bd.IntHabilitar;
+                retorno.BajoPedido = objeto_bd.IntBajoPedido;
+                retorno.MostrarProducto = objeto_bd.IntMostrarPedido;
 
                 if (objeto_bd.DatFechaIPromocion.HasValue)
                     retorno.FechaInicioPromocion = objeto_bd.DatFechaIPromocion.Value;
@@ -367,11 +424,13 @@ namespace HGIData.HGIServiciosWeb
                 if (objeto_bd.DatFechaFPromocion.HasValue)
                     retorno.FechaFinPromocion = objeto_bd.DatFechaFPromocion.Value;
 
-                //if (objeto_bd.TblMaximoMinimo.Any())
-                //    retorno.MaximoMinimo = (from maximo_minimo in objeto_bd.TblMaximoMinimo select MaximoMinimoBD.Convertir(maximo_minimo)).ToList();
+                MaximoMinimo maximo_Minimo = new MaximoMinimo();
+                if (objeto_bd.TblMaximoMinimo.Any())
+                    retorno.MaximoMinimo = (from maximo_minimo in objeto_bd.TblMaximoMinimo select maximo_Minimo.Convertir(maximo_minimo)).ToList();
 
-                //if (objeto_bd.TblPresentacion.Any())
-                //    retorno.Presentacion = (from presentacion in objeto_bd.TblPresentacion select PresentacionDB.Convertir(presentacion)).ToList();
+                Presentacion presentacion = new Presentacion();
+                if (objeto_bd.TblPresentacion.Any())
+                    retorno.Presentacion = (from item in objeto_bd.TblPresentacion select presentacion.Convertir(item)).ToList();
 
                 return retorno;
             }
@@ -415,14 +474,14 @@ namespace HGIData.HGIServiciosWeb
                 retorno.IntPrecio7 = objeto_ws.Precio7;
                 retorno.IntPrecio8 = objeto_ws.Precio8;
                 retorno.IntPorDesc1 = objeto_ws.PorcentajeDescuento1;
-                //retorno.IntPorDesc2 = objeto_ws.PorcentajeDescuento2;
-                //retorno.IntPorDesc3 = objeto_ws.PorcentajeDescuento3;
-                //retorno.IntPorDesc4 = objeto_ws.PorcentajeDescuento4;
-                //retorno.IntPorDesc5 = objeto_ws.PorcentajeDescuento5;
-                //retorno.IntPorDesc6 = objeto_ws.PorcentajeDescuento6;
-                //retorno.IntPorDesc7 = objeto_ws.PorcentajeDescuento7;
-                //retorno.IntPorDesc8 = objeto_ws.PorcentajeDescuento8;
-                //retorno.IntPrecioCompra = objeto_ws.PrecioCompra;
+                retorno.IntPorDesc2 = objeto_ws.PorcentajeDescuento2;
+                retorno.IntPorDesc3 = objeto_ws.PorcentajeDescuento3;
+                retorno.IntPorDesc4 = objeto_ws.PorcentajeDescuento4;
+                retorno.IntPorDesc5 = objeto_ws.PorcentajeDescuento5;
+                retorno.IntPorDesc6 = objeto_ws.PorcentajeDescuento6;
+                retorno.IntPorDesc7 = objeto_ws.PorcentajeDescuento7;
+                retorno.IntPorDesc8 = objeto_ws.PorcentajeDescuento8;
+                retorno.IntPrecioCompra = objeto_ws.PrecioCompra;
                 retorno.IntImpConsumo = objeto_ws.ImpuestoConsumo;
                 retorno.IntKardex = objeto_ws.ValidarKardex;
                 retorno.IntManLote = objeto_ws.ManejaLote;
@@ -448,41 +507,41 @@ namespace HGIData.HGIServiciosWeb
                 retorno.IntDescPromocion = objeto_ws.DescuentoPromocion;
                 retorno.IntMovil = objeto_ws.Movil;
                 retorno.IntHabilitarProd = objeto_ws.Ecommerce;
-                //retorno.IntIncentivo = objeto_ws.Incentivo;
+                retorno.IntIncentivo = objeto_ws.Incentivo;
                 retorno.DatFechaAct = objeto_ws.FechaActualizacion;
                 retorno.DatFechaSmart = objeto_ws.FechaConsulta;
                 retorno.IdSeguridad = objeto_ws.IdSeguridad;
                 retorno.IntPorcentajeProduccion = objeto_ws.PorcentajeProduccion;
-                //retorno.IntIvaMonofasico = objeto_ws.IvaMonofasico;
-                //retorno.IntListaChequeo = objeto_ws.ListaChequeo;
-                //retorno.IntActualizaDescripcion = objeto_ws.ActualizaDescripcion;
-                //retorno.IntDescuentoMax = objeto_ws.DescuentoMaximo;
-                //retorno.IntImpPlastico = objeto_ws.ImpuestoPlastico;
-                //retorno.IntProductoExcluido = objeto_ws.ProductoExcluido;
-                //retorno.IntControl = objeto_ws.Control;
-                //retorno.IntPeso = objeto_ws.Peso;
-                //retorno.IntAncho = objeto_ws.Ancho;
-                //retorno.IntAlto = objeto_ws.Alto;
-                //retorno.IntLargo = objeto_ws.Largo;
-                //retorno.StrParam4 = objeto_ws.ParametroTexto4;
-                //retorno.StrParam5 = objeto_ws.ParametroTexto5;
-                //retorno.StrParam6 = objeto_ws.ParametroTexto6;
-                //retorno.StrParam7 = objeto_ws.ParametroTexto7;
-                //retorno.StrParam8 = objeto_ws.ParametroTexto8;
-                //retorno.StrParam9 = objeto_ws.ParametroTexto9;
-                //retorno.StrProductoPpal = objeto_ws.CodigoProductoPrincipal;
-                //retorno.StrConceptoPago = objeto_ws.CodigoConceptoPago;
-                //retorno.IntVisibilidad = objeto_ws.Visibilidad;
-                //retorno.IntMaximos = objeto_ws.Maximos;
-                //retorno.IntMinimos = objeto_ws.Minimos;
-                //retorno.StrDescripcionUrlEcomerce = objeto_ws.DescripcionUrlEcommerce;
+                retorno.IntIvaMonofasico = objeto_ws.IvaMonofasico;
+                retorno.IntListaChequeo = objeto_ws.ListaChequeo;
+                retorno.IntActualizaDescripcion = objeto_ws.ActualizaDescripcion;
+                retorno.IntDescuentoMax = objeto_ws.DescuentoMaximo;
+                retorno.IntImpPlastico = objeto_ws.ImpuestoPlastico;
+                retorno.IntProductoExcluido = objeto_ws.ProductoExcluido;
+                retorno.IntControl = objeto_ws.Control;
+                retorno.IntPeso = objeto_ws.Peso;
+                retorno.IntAncho = objeto_ws.Ancho;
+                retorno.IntAlto = objeto_ws.Alto;
+                retorno.IntLargo = objeto_ws.Largo;
+                retorno.StrParam4 = objeto_ws.ParametroTexto4;
+                retorno.StrParam5 = objeto_ws.ParametroTexto5;
+                retorno.StrParam6 = objeto_ws.ParametroTexto6;
+                retorno.StrParam7 = objeto_ws.ParametroTexto7;
+                retorno.StrParam8 = objeto_ws.ParametroTexto8;
+                retorno.StrParam9 = objeto_ws.ParametroTexto9;
+                retorno.StrProductoPpal = objeto_ws.CodigoProductoPrincipal;
+                retorno.StrConceptoPago = objeto_ws.CodigoConceptoPago;
+                retorno.IntVisibilidad = objeto_ws.Visibilidad;
+                retorno.IntMaximos = objeto_ws.Maximos;
+                retorno.IntMinimos = objeto_ws.Minimos;
+                retorno.StrDescripcionUrlEcomerce = objeto_ws.DescripcionUrlEcommerce;
                 retorno.DatFechaIProdHab = objeto_ws.FechaHabilitadoInicio;
                 retorno.DatFechaFProdHab = objeto_ws.FechaHabilitadoFin;
-                //retorno.DatFechaIProdNuevo = (objeto_ws.FechaProductoNuevoInicio == DateTime.MinValue) ? new DateTime(1990, 1, 1) : objeto_ws.FechaProductoNuevoInicio;
-                //retorno.DatFechaFProdNuevo = (objeto_ws.FechaProductoNuevoFin == DateTime.MinValue) ? new DateTime(1990, 1, 1) : objeto_ws.FechaProductoNuevoFin;
-                //retorno.IntHabilitar = objeto_ws.HabilitaMensaje;
-                //retorno.IntBajoPedido = objeto_ws.BajoPedido;
-                //retorno.IntMostrarPedido = objeto_ws.MostrarProducto;
+                retorno.DatFechaIProdNuevo = (objeto_ws.FechaProductoNuevoInicio == DateTime.MinValue) ? new DateTime(1990, 1, 1) : objeto_ws.FechaProductoNuevoInicio;
+                retorno.DatFechaFProdNuevo = (objeto_ws.FechaProductoNuevoFin == DateTime.MinValue) ? new DateTime(1990, 1, 1) : objeto_ws.FechaProductoNuevoFin;
+                retorno.IntHabilitar = objeto_ws.HabilitaMensaje;
+                retorno.IntBajoPedido = objeto_ws.BajoPedido;
+                retorno.IntMostrarPedido = objeto_ws.MostrarProducto;
 
                 if (objeto_ws.FechaInicioPromocion != null)
                     retorno.DatFechaIPromocion = objeto_ws.FechaInicioPromocion;
@@ -490,8 +549,11 @@ namespace HGIData.HGIServiciosWeb
                 if (objeto_ws.FechaFinPromocion != null)
                     retorno.DatFechaFPromocion = objeto_ws.FechaFinPromocion;
 
-                //if (objeto_ws.MaximoMinimo != null && objeto_ws.MaximoMinimo.Count > 0)
-                //    retorno.TblMaximoMinimo.AddRange(from maximo_minimo in objeto_ws.MaximoMinimo select MaximoMinimoBD.Convertir(maximo_minimo));
+                MaximoMinimo maximo_Minimo = new MaximoMinimo();
+                if (objeto_ws.MaximoMinimo != null && objeto_ws.MaximoMinimo.Count > 0)
+                    (
+                        (List<TblMaximoMinimo>)retorno.TblMaximoMinimo).AddRange(from item in objeto_ws.MaximoMinimo select maximo_Minimo.Convertir(item)
+                    );
 
                 return retorno;
             }

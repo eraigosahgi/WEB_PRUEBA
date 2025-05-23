@@ -12,6 +12,30 @@ namespace HGIData.HGIServiciosWeb
     {
         public short IdEmpresa { get; set; }
         public string Nombre { get; set; }
+        private string _tipo_id;
+        public string TipoId
+        {
+            get { return _tipo_id; }
+            set
+            {
+                _tipo_id = value;
+
+                switch (value)
+                {
+                    case "NI": TipoIdTexto = "Número de Identificación Tributaria"; break;
+                    case "CC": TipoIdTexto = "Cédula de Ciudadanía"; break;
+                    case "CE": TipoIdTexto = "Cédula de Extranjería"; break;
+                    case "TI": TipoIdTexto = "Tarjeta de Identidad"; break;
+                    case "TE": TipoIdTexto = "Tarjeta de Extranjería"; break;
+                    case "RC": TipoIdTexto = "Registro Civil"; break;
+                    case "PA": TipoIdTexto = "Pasaporte"; break;
+                    case "CD": TipoIdTexto = "Carné Diplomático"; break;
+                    case "DE": TipoIdTexto = "Tipo de Documento Extranjero"; break;
+                    case "DI": TipoIdTexto = "Uso definido por la DIAN"; break;
+                    default: TipoIdTexto = ""; break;
+                }
+            }
+        }
         public string Nit { get; set; }
         public System.Nullable<short> Dv { get; set; }
         public string NombreComercial { get; set; }
@@ -21,9 +45,59 @@ namespace HGIData.HGIServiciosWeb
         public string Mail { get; set; }
         public string Web { get; set; }
         public string Ean { get; set; }
-        public string TipoIdTexto { get; set; }
-        public string RegimenTexto { get; set; }
-        public string TipoPersonaTexto { get; set; }
+        private short _regimen;
+        public short Regimen
+        {
+            get { return _regimen; }
+            set
+            {
+                _regimen = value;
+
+                switch (value)
+                {
+                    case 1: RegimenTexto = "12 - Ventas Régimen Simplificado"; break;
+                    case 2: RegimenTexto = "11 - Ventas Régimen Común"; break;
+                    case 3: RegimenTexto = "00 - Régimen Especial"; break;
+                    case 4: RegimenTexto = "16 - Obligación a facturar por ingresos, bienes y/o servicios excluidos"; break;
+                    case 0: RegimenTexto = "00 - Ninguno"; break;
+                    default: RegimenTexto = ""; break;
+                }
+            }
+        }
+        private short _tipo_persona;
+        public short TipoPersona
+        {
+            get { return _tipo_persona; }
+            set
+            {
+                _tipo_persona = value;
+
+                switch (value)
+                {
+                    case 1: TipoPersonaTexto = "Natural"; break;
+                    case 2: TipoPersonaTexto = "Jurídica"; break;
+                    default: TipoPersonaTexto = ""; break;
+                }
+            }
+        }
+        private string _tipo_id_texto;
+        public string TipoIdTexto
+        {
+            get { return _tipo_id_texto; }
+            set { _tipo_id_texto = value; }
+        }
+        private string _regimen_texto;
+        public string RegimenTexto
+        {
+            get { return _regimen_texto; }
+            set { _regimen_texto = value; }
+        }
+        private string _tipo_persona_texto;
+        public string TipoPersonaTexto
+        {
+            get { return _tipo_persona_texto; }
+            set { _tipo_persona_texto = value; }
+        }
         public Ciudad Ciudad { get; set; }
         public ActividadEconomica ActividadEconomica { get; set; }
         public string ActividadCaso { get; set; }
@@ -54,9 +128,6 @@ namespace HGIData.HGIServiciosWeb
         public bool NotificaVendedorEcommerce { get; set; }
         public bool ResumenCompraEcommerce { get; set; }
 
-
-
-
         /// <summary>
         /// Convierte un objeto de base de datos a objeto de servicios
         /// </summary>
@@ -72,7 +143,7 @@ namespace HGIData.HGIServiciosWeb
 
                 retorno.IdEmpresa = objeto_bd.IntIdEmpresa;
                 retorno.Nombre = objeto_bd.StrEmpresa;
-                //retorno.TipoId = objeto_bd.StrTipoId;
+                retorno.TipoId = objeto_bd.StrTipoId;
                 retorno.Nit = objeto_bd.StrNit;
                 retorno.Dv = objeto_bd.StrDV;
                 retorno.NombreComercial = objeto_bd.StrNombreComercial;
@@ -82,9 +153,9 @@ namespace HGIData.HGIServiciosWeb
                 retorno.Mail = objeto_bd.StrMail;
                 retorno.Web = objeto_bd.StrWeb;
                 retorno.Ean = objeto_bd.StrEan;
-                //retorno.Regimen = objeto_bd.IntRegimen;
-                //retorno.TipoPersona = objeto_bd.IntTipoPersona;
-                //retorno.ActividadCaso = objeto_bd.TblActividadDef;
+                retorno.Regimen = objeto_bd.IntRegimen;
+                retorno.TipoPersona = objeto_bd.IntTipoPersona;
+                retorno.ActividadCaso = objeto_bd.TblActividadDef;
                 retorno.Sucursal = objeto_bd.TblSucursalesDef;
                 retorno.CentroCosto = objeto_bd.TblCCostoDef;
                 retorno.SubCentroCosto = objeto_bd.TblSubCCostoDef;
@@ -115,8 +186,12 @@ namespace HGIData.HGIServiciosWeb
                 }
                 retorno.Logo = imgBase64;
 
+                /*EJEMPLOS DE SOLUCIÓN PARA RELLENAR ESTOS DATOS
+                Api/Empresas/Obtener
+                */
+
                 // valida la existencia de la ciudad
-                if (!string.IsNullOrWhiteSpace(objeto_bd.StrCiudad))
+                //if (!string.IsNullOrWhiteSpace(objeto_bd.StrCiudad))
                 {
                     //CiudadBD _ciudad = new CiudadBD();
                     //_ciudad.Model_db = this.Model_db;
@@ -130,7 +205,7 @@ namespace HGIData.HGIServiciosWeb
                 }
 
                 // valida la existencia de la actividad económica
-                if (string.IsNullOrWhiteSpace(objeto_bd.StrActividad))
+                //  if (string.IsNullOrWhiteSpace(objeto_bd.StrActividad))
                 {
                     //ActividadEconomicaBD act_econ = new ActividadEconomicaBD();
                     //act_econ.Model_db = this.Model_db;

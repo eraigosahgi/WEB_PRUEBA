@@ -47,9 +47,7 @@ namespace HGIWebApi.ApiControllers.Contable.Movimientos.Utilidades
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
 
                 Ctrl_ConCertificados ctrl_ConCertificados = new Ctrl_ConCertificados(auth);
-                List<DetalleCertificadoRetencion> datos = ctrl_ConCertificados.ObtenerDocumentos(fecha_inicio, fecha_final, cuenta_inicial, cuenta_final, codigo_tercero, modo_contable);
-
-                //List<HGIData.HGIServiciosWeb.CertificadoRetencion> resultado = (from item in datos select HGIData.HGIServiciosWeb.CertificadoRetencion.Convertir(item)).ToList();
+                List<CertificadoRetencion> datos = ctrl_ConCertificados.ObtenerDocumentos(fecha_inicio, fecha_final, cuenta_inicial, cuenta_final, codigo_tercero, modo_contable);
 
                 return Request.CreateResponse(HttpStatusCode.OK, datos);
             }

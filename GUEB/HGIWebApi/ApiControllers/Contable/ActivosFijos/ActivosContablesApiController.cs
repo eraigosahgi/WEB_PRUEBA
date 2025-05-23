@@ -515,17 +515,23 @@ namespace HGIWebApi.ApiControllers.Contable.ActivosFijos
         [JwtAuthentication]
         [HttpGet]
         [Route("Api/Activos/Obtener")]
-        public HttpResponseMessage Obtener(string codigo)
-        {
+        public HttpResponseMessage Obtener(string empresa, string codigo_activo, string serie_activo, string sucursal)
+        {        
             try
             {
-                if (string.IsNullOrWhiteSpace(codigo))
-                    throw new Exception("El Código de Activo es obligatorio.");
+                if (string.IsNullOrWhiteSpace(empresa))
+                    throw new Exception("La empresa es obligatoria.");
+                if (string.IsNullOrWhiteSpace(codigo_activo))
+                    throw new Exception("El código de activo es obligatorio.");
+                if (string.IsNullOrWhiteSpace(serie_activo))
+                    throw new Exception("La serie del activo es obligatoria.");
+                if (string.IsNullOrWhiteSpace(sucursal))
+                    throw new Exception("La sucursal es obligatoria.");
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
 
                 Ctrl_Activos ctrl_Activos = new Ctrl_Activos(auth);
-                List<TblConActivos> datos = ctrl_Activos.ConsultarCodigo(codigo);
+                List<TblConActivos> datos = ctrl_Activos.ConsultarCodigo(empresa, codigo_activo, serie_activo, sucursal);
 
                 List<HGIData.HGIServiciosWeb.ActivoFijo> resultado = (from item in datos select HGIData.HGIServiciosWeb.ActivoFijo.Convertir(item)).ToList();
 

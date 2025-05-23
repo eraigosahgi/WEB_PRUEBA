@@ -144,23 +144,34 @@ namespace HGICtrlContable.Movimientos
         /// <returns>Lista de tipo tabla TblConDocumentos</returns>
         public List<TblConDocumentos> ConsultarDocumentoContable(string empresa, string comprobante, string documento, DateTime fecha_inicial, DateTime fecha_final)
         {
-            short _empresa = 0;
-            short.TryParse(empresa, out _empresa);
+            try
+            {
+                short _empresa = 0;
+                short.TryParse(empresa, out _empresa);
 
-            int _documento = 0;
-            int.TryParse(documento, out _documento);
+                int _documento = 0;
+                int.TryParse(documento, out _documento);
+
+                DateTime fecha_final_inclusive = fecha_final.Date.AddDays(1);
 
 
-            var datos = (from item in context.TblConDocumentos
-                         where (item.IntEmpresa == _empresa || empresa.Equals("*")) 
-                         && (item.StrComprobante.Equals(comprobante) || comprobante.Equals("*"))
-                         && (item.IntDocumento == _documento || documento.Equals("*"))
-                         && (item.DatFecha <= fecha_final.Date && item.DatFecha >= fecha_inicial.Date)
-                         select item).ToList();
+                var _informe = (from doc_comprobante in context.TblConDocumentos
+                                join detalle in context.TblConDetalleDocumentos on doc_comprobante.StrComprobante equals detalle.StrComprobante
+                                where (doc_comprobante.IntEmpresa == _empresa || empresa.Equals("*"))
+                                && (doc_comprobante.StrComprobante.Equals(comprobante) || comprobante.Equals("*"))
+                                && (doc_comprobante.IntDocumento == _documento || documento.Equals("*"))
+                                && doc_comprobante.DatFecha >= fecha_inicial.Date 
+                                && doc_comprobante.DatFecha < fecha_final_inclusive
+                                orderby doc_comprobante.StrComprobante
+                                select doc_comprobante).Distinct().ToList();
 
-            return datos;
+                return _informe;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
         }
-      
         /// <summary>
         /// Crear
         /// </summary>

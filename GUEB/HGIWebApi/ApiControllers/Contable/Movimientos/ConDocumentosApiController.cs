@@ -1,5 +1,6 @@
 ﻿using HGICtrlContable.Movimientos;
 using HGICtrlUtilidades;
+using HGIData.HGIServiciosWeb;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
 using HGIWebApi.Properties;
@@ -507,7 +508,9 @@ namespace HGIWebApi.ApiControllers.Contable.Movimientos
                 Ctrl_ConDocumentos ctrl_ConDocumentos = new Ctrl_ConDocumentos(auth);
                 List<TblConDocumentos> datos = ctrl_ConDocumentos.ConsultarDocumentoContable(empresa, comprobante, documento, fecha_inicial, fecha_final);
 
-                List<HGIData.HGIServiciosWeb.DocumentoContable> resultado = (from item in datos select HGIData.HGIServiciosWeb.DocumentoContable.Convertir(item)).ToList();
+
+                DocumentoContable doc_contable = new DocumentoContable();
+                List<HGIData.HGIServiciosWeb.DocumentoContable> resultado = (from item in datos select doc_contable.Convertir(item)).ToList();
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }

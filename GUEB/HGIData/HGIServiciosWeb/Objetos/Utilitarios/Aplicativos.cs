@@ -25,10 +25,12 @@ namespace HGIData.HGIServiciosWeb.Objetos.Utilitarios
         {
             try
             {
+                Aplicativos retorno = new Aplicativos();
+                AplicacionesDetallada objeto = new AplicacionesDetallada();
+
                 if (objeto_bd == null)
                     throw new ArgumentException(string.Format(RecursoMensajes.ArgumentNullError, "objeto_bd", "TblAplicativos"));
-
-                Aplicativos retorno = new Aplicativos();
+                  
 
                 retorno.Aplicativo = objeto_bd.IntAplicativo;
                 retorno.Codigo = objeto_bd.StrCod;
@@ -49,7 +51,8 @@ namespace HGIData.HGIServiciosWeb.Objetos.Utilitarios
                 //retorno.NombreEdicion = ConexionDatosHGInet.HGInet.Version.ObtenerNombreEdicion(objeto_bd.IntEdicion);
                 //retorno.NombreAplicativo = ConexionDatosHGInet.HGInet.Version.ObtenerNombreAplicacion(Convert.ToInt32(objeto_bd.IntAplicativo));
 
-                //Tercero tercero = new Tercero();
+                Tercero tercero = new Tercero();
+
                 //objeto.Tercero = tercero.ObtenerTercero(objeto_bd.StrTercero);
 
                 //objeto.TipoIdentificacion = objeto.Tercero.TipoIdentificacion;
@@ -57,12 +60,15 @@ namespace HGIData.HGIServiciosWeb.Objetos.Utilitarios
                 //objeto.Dv = objeto.Tercero.DigitoVerificacion;
                 //objeto.NitTercero = objeto.Tercero.NumeroIdentificacion;
 
-                //if (objeto_bd.TblEstacionesLic.Any())
-                //{
-                //    objeto.Estaciones = (from estacion in objeto_bd.TblEstacionesLic
-                //                         where estacion.StrPIN.Equals(pin_estacion) || pin_estacion.Equals("*")
-                //                         select EstacionesBD.Convertir(estacion)).ToList();
-                //}
+                string pin_estacion = "*";
+                Estaciones estaciones = new Estaciones();
+
+                if (objeto_bd.TblEstacionesLic.Any())
+                {
+                    objeto.Estaciones = (from estacion in objeto_bd.TblEstacionesLic
+                                         where estacion.StrPIN.Equals(pin_estacion) || pin_estacion.Equals("*")
+                                         select estaciones.Convertir(estacion)).ToList();
+                }
 
                 return retorno;
             }
@@ -104,9 +110,14 @@ namespace HGIData.HGIServiciosWeb.Objetos.Utilitarios
                 retorno.StrTercero = objeto_bd.Tercero;
                 retorno.IntTipo = objeto_bd.Tipo;
 
-                //if (objeto_bd.Estaciones.Any())
-                //    aplicaciones.TblEstacionesLic.AddRange(from estacion in objeto_bd.Estaciones select EstacionesBD.Convertir(estacion));
-
+                Estaciones estaciones = new Estaciones();
+                if (objeto_bd.Estaciones.Any())
+                {
+                    foreach (var estacion in objeto_bd.Estaciones)
+                    {
+                        retorno.TblEstacionesLic.Add(estaciones.Convertir(estacion));
+                    }
+                }
                 return retorno;
             }
             catch (Exception excepcion)

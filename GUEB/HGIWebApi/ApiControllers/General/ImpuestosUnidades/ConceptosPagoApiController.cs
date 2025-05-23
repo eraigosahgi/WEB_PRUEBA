@@ -349,7 +349,7 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
         #region Servicios web
         [JwtAuthentication]
         [HttpGet]
-        [Route("Api/ConceptosPago/Obtener")]
+        [Route("Api/ConceptoPago/Obtener")]
         public HttpResponseMessage Obtener(string codigo)
         {
             try

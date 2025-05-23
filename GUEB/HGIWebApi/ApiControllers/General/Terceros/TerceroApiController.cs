@@ -1701,9 +1701,8 @@ namespace HGIWebApi.ApiControllers
                 List<TblTerceros> datos = ctrl_Terceros.Busqueda(filtro_busqueda);
 
                 TerceroCompleto terceros = new TerceroCompleto();
-                Ctrl_Vendedores ctrl_Vendedores = new Ctrl_Vendedores(auth);
 
-                List<HGIData.HGIServiciosWeb.Objetos.Terceros.TerceroCompleto> resultado = (from tercero in datos select terceros.ConvertirCompleto(tercero, true)).ToList();
+                List<HGIData.HGIServiciosWeb.Objetos.Terceros.TerceroCompleto> resultado = (from tercero in datos select terceros.ConvertirCompleto(tercero)).ToList();
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }
@@ -1727,16 +1726,8 @@ namespace HGIWebApi.ApiControllers
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
 
                 Ctrl_Terceros ctrl_Terceros = new Ctrl_Terceros(auth);
-                List<TblTerceros> datos = ctrl_Terceros.ConsultarPorCodigo(filtro_busqueda);
+                TerceroCompleto resultado = ctrl_Terceros.ConvertirFiltroCompleto(filtro_busqueda);
 
-                TerceroCompleto terceros = new TerceroCompleto();
-
-                List<TerceroCompleto> resultado = null;
-
-                if (datos != null)
-                {
-                    resultado = (from tercero in datos select terceros.ConvertirCompleto(tercero, true)).ToList();
-                }
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }
             catch (Exception excepcion)

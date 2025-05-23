@@ -542,6 +542,7 @@
     <Compile Include="ApiControllers\Reportes\ReportesController.cs" />
     <Compile Include="ApiControllers\Reportes\ReportesFiltrosController.cs" />
     <Compile Include="ApiControllers\Reportes\ReportesFiltrosListaController.cs" />
+    <Compile Include="ApiControllers\SeguimientoGps\SeguimientoGpsApiController.cs" />
     <Compile Include="ApiControllers\Utilidades\AplicativosApiController.cs" />
     <Compile Include="Properties\CodigosPermisosWS.Designer.cs">
       <AutoGen>True</AutoGen>
@@ -805,7 +806,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54065</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:55558/</IISUrl>
+          <IISUrl>http://localhost:61078/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

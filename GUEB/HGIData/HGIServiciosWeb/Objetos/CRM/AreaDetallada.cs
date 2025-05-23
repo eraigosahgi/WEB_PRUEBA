@@ -8,7 +8,6 @@ namespace HGIData.HGIServiciosWeb
 {
     public class AreaDetallada : Area
     {
-        public Area Area { get; set;}
         public List<AreaEstados> AreaEstados { get; set; }
         public List<AreaClasificacion> AreaClasificacion { get; set; }
 
@@ -18,7 +17,7 @@ namespace HGIData.HGIServiciosWeb
             this.CodigoArea = areas.CodigoArea;
             this.Descripcion = areas.Descripcion;
             this.DiasLaborales = areas.DiasLaborales;
-            //this.fotoarea = areas.fotoarea;
+            this.FotoArea = areas.FotoArea;
             this.HoraFinal = areas.HoraFinal;
             this.HoraInicio = areas.HoraInicio;
             this.MostrarFotosAgenda = areas.MostrarFotosAgenda;

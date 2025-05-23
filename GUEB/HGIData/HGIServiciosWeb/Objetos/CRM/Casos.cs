@@ -39,49 +39,52 @@ namespace HGIData.HGIServiciosWeb
         {
             try
             {
+                ActividadCasos actividades_casos = new ActividadCasos();
                 Casos retorno = new Casos();
+
                 if (objeto_bd == null)
                     throw new ArgumentException(string.Format(RecursoMensajes.ArgumentNullError, "casos", "TblEventos"));
 
-                //retorno.Codigo = objeto_bd.IntIdEvento;
-                //retorno.Accion = (objeto_bd.IntAccion.HasValue) ? objeto_bd.IntAccion.Value : (short)0;
-                //retorno.Actualizado = objeto_bd.IntActualizado;
+                retorno.Codigo = objeto_bd.IntIdEvento;
+                retorno.Accion = (objeto_bd.IntAccion.HasValue) ? objeto_bd.IntAccion.Value : (short)0;
+                retorno.Actualizado = objeto_bd.IntActualizado;
                 retorno.CodigoArea = objeto_bd.StrArea;
                 retorno.UsuarioAtendio = objeto_bd.StrAtendio;
                 retorno.CodigoCausa = objeto_bd.StrCausa;
-                //retorno.Descripcion = objeto_bd.StrDescripcion;
+                retorno.Descripcion = objeto_bd.StrDescripcion;
                 retorno.CodigoDiagnostico = objeto_bd.StrDiagnostico;
-                //retorno.Empresa = (Convert.ToBoolean(objeto_bd.IntEmpresa)) ? objeto_bd.IntEmpresa : (short)0;
+                retorno.Empresa = (Convert.ToBoolean(objeto_bd.IntEmpresa)) ? objeto_bd.IntEmpresa : (short)0;
                 retorno.CodigoEstado = (!string.IsNullOrWhiteSpace(objeto_bd.IntEstado)) ? objeto_bd.IntEstado : string.Empty;
-                //retorno.Fecha = objeto_bd.DatFecha.Value;
-                //retorno.FechaProyectada2 = objeto_bd.DatFecha2;
-                //retorno.FechaCerro = objeto_bd.DatFechaCerro;
-                //retorno.FechaDiagnostico = objeto_bd.DatFechaDiagnostico;
-                //retorno.FechaProyectada = objeto_bd.DatFechaProy;
-                //retorno.FechaSolucion = objeto_bd.DatFechaSol;
-                //retorno.FechaUltimaActividad = objeto_bd.DatFechaUltAct;
+                retorno.Fecha = objeto_bd.DatFecha.Value;
+                retorno.FechaProyectada2 = objeto_bd.DatFecha2;
+                retorno.FechaCerro = objeto_bd.DatFechaCerro;
+                retorno.FechaDiagnostico = objeto_bd.DatFechaDiagnostico;
+                retorno.FechaProyectada = objeto_bd.DatFechaProy;
+                retorno.FechaSolucion = objeto_bd.DatFechaSol;
+                retorno.FechaUltimaActividad = objeto_bd.DatFechaUltAct;
                 retorno.CodigoNivel = (objeto_bd.IntNivel.HasValue) ? objeto_bd.IntNivel.Value : (short)0;
-                //retorno.Prioridad = (objeto_bd.IntPrioridad.HasValue) ? objeto_bd.IntPrioridad.Value : (short)0;
+                retorno.Prioridad = (objeto_bd.IntPrioridad.HasValue) ? objeto_bd.IntPrioridad.Value : (short)0;
                 retorno.UsuarioRecibio = objeto_bd.StrRecibio;
                 retorno.CodigoReferencia = objeto_bd.StrReferencia;
-                //retorno.RequiereAccion = (objeto_bd.IntReqAccion.HasValue) ? objeto_bd.IntReqAccion.Value : (short)0;
-                //retorno.Satisfaccion = (objeto_bd.IntSatisfaccion.HasValue) ? objeto_bd.IntSatisfaccion.Value : (short)0;
-                //retorno.Solicito = objeto_bd.StrSolicito;
-                //retorno.Solucion = objeto_bd.StrSolucion;
+                retorno.RequiereAccion = (objeto_bd.IntReqAccion.HasValue) ? objeto_bd.IntReqAccion.Value : (short)0;
+                retorno.Satisfaccion = (objeto_bd.IntSatisfaccion.HasValue) ? objeto_bd.IntSatisfaccion.Value : (short)0;
+                retorno.Solicito = objeto_bd.StrSolicito;
+                retorno.Solucion = objeto_bd.StrSolucion;
                 retorno.CodigoTercero = objeto_bd.StrTercero;
-                //retorno.Tiempo = objeto_bd.StrTiempo;
+                retorno.Tiempo = objeto_bd.StrTiempo;
                 retorno.TipoEvento = objeto_bd.StrTipoEvento;
                 retorno.TipoEventoInicial = objeto_bd.StrTipoEventoI;
                 retorno.UsuarioCerro = objeto_bd.StrUsuarioCerro;
-                //retorno.Valor = objeto_bd.IntValor;
+                retorno.Valor = objeto_bd.IntValor;
                 retorno.CodigoVersion = objeto_bd.StrVersion;
                 retorno.Oportunidad = objeto_bd.Oportunidad;
                 retorno.Documento = objeto_bd.IntDocumento;
                 retorno.Transaccion = objeto_bd.IntTransaccion;
-                //retorno.IdSeguridad = (objeto_bd.IdSeguridad != null) ? objeto_bd.IdSeguridad : Guid.Empty;
+                retorno.IdSeguridad = (objeto_bd.IdSeguridad != null) ? objeto_bd.IdSeguridad : Guid.Empty;
 
-                //if (objeto_bd.TblDetalleEventos.Any())
-                //    retorno.DetalleCaso = (from caso_detalle in objeto_bd.TblDetalleEventos select ActividadCasosBD.Convertir(caso_detalle)).ToList();
+                if (objeto_bd.TblDetalleEventos.Any())
+                    
+                    retorno.DetalleCaso = (from caso_detalle in objeto_bd.TblDetalleEventos select actividades_casos.Convertir(caso_detalle)).ToList();
 
                 return retorno;
             }

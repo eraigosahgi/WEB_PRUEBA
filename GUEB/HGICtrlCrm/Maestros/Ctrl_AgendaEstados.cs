@@ -9,6 +9,8 @@ using System.Data.SqlClient;
 using System.Linq;
 using System.Drawing;
 using HGIData.HGIServiciosWeb;
+using HGICtrlGeneral.Utilitarios;
+using HGICtrlUtilidades.Funciones;
 
 
 
@@ -307,6 +309,8 @@ namespace HGICtrlCrm
         {
             try
             {
+                Cl_Colores cl_Colores = new Cl_Colores();
+
                 short codigoarea_new = 0;
                 short.TryParse(codigo, out codigoarea_new);
 
@@ -314,16 +318,18 @@ namespace HGICtrlCrm
                                            where (_estado.IntCodigo == codigoarea_new || codigo.Equals("*"))
                                            && (_estado.IntTipo == 2)
                                            && (_estado.StrIdArea.Equals(codigo_area) || codigo_area.Equals("*"))
+                                           select _estado)
+                                            .AsEnumerable()
+                                            .Select(_estado => new AreaEstados
+                                            {
+                                                Codigo = _estado.IntCodigo,
+                                                CodigoArea = _estado.StrIdArea,
+                                                Tipo = _estado.IntTipo,
+                                                Nombre = _estado.StrNombre,
+                                                Color = _estado.StrValor,
+                                                ColorRgba = cl_Colores.ConvertirColor(_estado.StrValor)
+                                            }).FirstOrDefault();
 
-                                           select new AreaEstados
-                                           {
-                                               Codigo = _estado.IntCodigo,
-                                               CodigoArea = _estado.StrIdArea,
-                                               Tipo = _estado.IntTipo,
-                                               Nombre = _estado.StrNombre,
-                                               Color = _estado.StrValor,
-                                               //ColorRgba = Colores.ConvertirColor(_estado.StrValor)
-                                           }).FirstOrDefault();
                 return area_estado;
             }
             catch (Exception excepcion)
@@ -343,6 +349,8 @@ namespace HGICtrlCrm
         {
             try
             {
+                Cl_Colores cl_Colores = new Cl_Colores();
+
                 short codigoclacificacion_new = 0;
 
                 short.TryParse(codigo, out codigoclacificacion_new);
@@ -351,15 +359,18 @@ namespace HGICtrlCrm
                                                         where (_clasificacion.IntCodigo == codigoclacificacion_new || codigo.Equals("*"))
                                                         && (_clasificacion.IntTipo == 1)
                                                         && (_clasificacion.StrIdArea.Equals(codigo_area) || codigo_area.Equals("*"))
-                                                        select new AreaClasificacion
-                                                        {
-                                                            Codigo = _clasificacion.IntCodigo,
-                                                            CodigoArea = _clasificacion.StrIdArea,
-                                                            Tipo = _clasificacion.IntTipo,
-                                                            Nombre = _clasificacion.StrNombre,
-                                                            Color = _clasificacion.StrValor,
-                                                            //ColorRgba = LibreriaGlobalHGInet.Formato.Colores.ConvertirColor(_clasificacion.StrValor)
-                                                        }).FirstOrDefault();
+                                                        select _clasificacion)
+                                                       .AsEnumerable()
+                                                       .Select(_clasificacion => new AreaClasificacion
+                                                       {
+                                                           Codigo = _clasificacion.IntCodigo,
+                                                           CodigoArea = _clasificacion.StrIdArea,
+                                                           Tipo = _clasificacion.IntTipo,
+                                                           Nombre = _clasificacion.StrNombre,
+                                                           Color = _clasificacion.StrValor,
+                                                           ColorRgba = cl_Colores.ConvertirColor(_clasificacion.StrValor)
+                                                       }).FirstOrDefault();
+
                 return area_clasificacion;
             }
             catch (Exception excepcion)

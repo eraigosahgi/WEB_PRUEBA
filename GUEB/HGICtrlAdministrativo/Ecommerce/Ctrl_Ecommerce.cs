@@ -89,7 +89,7 @@ namespace HGICtrlAdministrativo.Ecommerce
                 Ctrl_ProductoImagen _imagen = new Ctrl_ProductoImagen(autenticacion);
                 ProductoEcommerce prod_ecommerce = new ProductoEcommerce();
 
-                foreach (TblProductos item in _productos)
+               foreach (TblProductos item in _productos)
                 {
                     //Obtiene las imagenes del producto.
                     List<TblImagenes> imagenes = _imagen.ObtenerProductoImagen(item.StrIdProducto).ToList();
@@ -299,11 +299,12 @@ namespace HGICtrlAdministrativo.Ecommerce
                 List<DetallesResumenEcommerce> datos_retorno = new List<DetallesResumenEcommerce>();
 
                 Ctrl_Empresas ctrl_empresas = new Ctrl_Empresas(autenticacion);
-                Ctrl_Transacciones ctrl_transaccion = new Ctrl_Transacciones(autenticacion);
 
+                Ctrl_Transacciones ctrl_transaccion = new Ctrl_Transacciones(autenticacion);
                 TblEmpresas datos_empresa = ctrl_empresas.Consultar(autenticacion.App_Parametros.UsuarioCodigoEmpresa);
 
                 TblTransacciones tran_doc = new TblTransacciones();
+
                 //Obtiene la transacción configurada en los parametros cia para ecommerce, para obtener el valor del producto aplicando descuentos.
                 if (calcula_precio)
                 {
@@ -464,9 +465,11 @@ namespace HGICtrlAdministrativo.Ecommerce
 
                     if (calcula_precio)
                     {
-                        Cl_FuncionesBDErp function_price = new Cl_FuncionesBDErp(autenticacion);
-                        //ValoresProducto
-                        decimal valores = function_price.GetProductoPrecio(datos_empresa.StrBodegaDocEcommerce, codigo_tercero, item.StrIdProducto, 0, DateTime.Now, "0");
+                        ValoresProducto valores = (clase_producto.ProcesoPrecioVenta(item, codigo_tercero, "0", "", "", "", "", tran_doc));
+                        datos_producto.PrecioBase = Convert.ToDecimal(valores.PrecioBase);
+                        datos_producto.PrecioProducto = Convert.ToDecimal(valores.PrecioFinal);
+                        datos_producto.ValorIva = valores.ValorIva;
+                        datos_producto.ValorDescuento = valores.ValorDescuento;
                     }
                     else
                         datos_producto.PrecioProducto = clase_producto.ConsultarPrecioProducto(item, tipo_tercero);
@@ -486,40 +489,42 @@ namespace HGICtrlAdministrativo.Ecommerce
                 throw new ApplicationException(excepcion.Message, excepcion.InnerException);
             }
         }
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene el saldo de la lista de productos seleccionados en ecommerce.
+        /// </summary>
+        /// <param name="detalles">detalles</param>
+        /// <returns>Retorna CantidadExistencia</returns>
+        public List<DetallesResumenEcommerce> ValidarInventario(List<DetallesResumenEcommerce> detalles)
+        {
+            try
+            {
+                List<DetallesResumenEcommerce> respuesta = new List<DetallesResumenEcommerce>();
 
+                Ctrl_Saldo saldo_bd = new Ctrl_Saldo(autenticacion);
 
-        //VALIDAR
-        //public List<DetallesResumenEcommerce> ValidarInventario(List<DetallesResumenEcommerce> detalles)
-        //{
-        //    try
-        //    {
-        //        List<DetallesResumenEcommerce> respuesta = new List<DetallesResumenEcommerce>();
+                foreach (DetallesResumenEcommerce item in detalles)
+                {
+                    DetallesResumenEcommerce nuevo_item = new DetallesResumenEcommerce();
+                    nuevo_item = item;
 
-        //        SaldoBD saldo_bd = new SaldoBD();
-        //        saldo_bd.Model_db = this.Model_db;
+                    Saldo saldo_producto = saldo_bd.ValidarSaldoEcommerce(item.CodigoProducto, "*", "*", "*").FirstOrDefault();
 
-        //        foreach (DetallesResumenEcommerce item in detalles)
-        //        {
-        //            DetallesResumenEcommerce nuevo_item = new DetallesResumenEcommerce();
-        //            nuevo_item = item;
+                    if (saldo_producto != null)
+                        nuevo_item.CantidadExistencia = saldo_producto.Cantidad;
+                    else
+                        nuevo_item.CantidadExistencia = 0;
 
-        //            Saldo saldo_producto = saldo_bd.ValidarSaldoEcommerce(item.CodigoProducto, "*", "*", "*").FirstOrDefault();
+                    respuesta.Add(nuevo_item);
+                }
 
-        //            if (saldo_producto != null)
-        //                nuevo_item.CantidadExistencia = saldo_producto.Cantidad;
-        //            else
-        //                nuevo_item.CantidadExistencia = 0;
-
-        //            respuesta.Add(nuevo_item);
-        //        }
-
-        //        return respuesta;
-        //    }
-        //    catch (Exception exception)
-        //    {
-        //        throw new ApplicationException(exception.Message, exception.InnerException);
-        //    }
-        //}
+                return respuesta;
+            }
+            catch (Exception exception)
+            {
+                throw new ApplicationException(exception.Message, exception.InnerException);
+            }
+        }
 
 
         /// <summary>

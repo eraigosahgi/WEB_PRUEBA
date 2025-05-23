@@ -24,10 +24,10 @@ namespace HGIData.HGIServiciosWeb
         public string CodigoVendedor { get; set; }
         public string NombreVendedor { get; set; }
         public string CodigoEan { get; set; }
-        public Error Error { get; set; }
         public string Contacto { get; set; }
         public string CodigoBodega { get; set; }
         public string CodigoTipoTercero { get; set; }
+        public Error Error { get; set; }
 
         public TerceroVinculado()
         {
@@ -66,6 +66,38 @@ namespace HGIData.HGIServiciosWeb
                 vinculado.Contacto = objeto_bd.StrContacto;
                 vinculado.NombreVendedor = objeto_bd.TblVendedores.StrNombre;
 
+                /*EJEMPLOS DE SOLUCIÓN PARA RELLENAR ESTOS DATOS
+                Api/Terceros/BusquedaCompleto
+                Api/Aplicativos/ObtenerVigentes
+                Api/Empresas/Obtener
+                Api/Aplicativos/Obtener
+                */
+
+                //Datos de la zona
+                //Ctrl_Ciudad ctrl_ciudad = new Ctrl_CiudadBD(autenticacion);
+                //TblCiudades datos_ciudad = ctrl_ciudad.Obtener(objeto_bd.StrZona);
+
+
+                //if (datos_ciudad != null)
+                //	vinculado.DescripcionZona = datos_ciudad.StrDescripcion;
+
+                ////Datos del sector
+                //SectorBD ctrl_sector = new SectorBD();
+                //ctrl_sector.Model_db = this.Model_db;
+                //TblSectores datos_sector = ctrl_sector.Obtener<TblSectores>("StrIdSector", _vinculado.StrSector);
+
+                //if (datos_sector != null)
+                //	vinculado.DescripcionSector = datos_sector.StrDescripcion;
+
+
+                ////Datos del barrio
+                //BarrioBD ctrl_barrio = new BarrioBD();
+                //ctrl_barrio.Model_db = this.Model_db;
+                //TblBarrios datos_barrio = ctrl_barrio.Obtener<TblBarrios>("StrIdBarrio", _vinculado.StrBarrio);
+
+                //if (datos_barrio != null)
+                //	vinculado.DescripcionBarrio = datos_barrio.StrDescripcion;
+
                 return vinculado;
             }
             catch (Exception excepcion)
@@ -73,10 +105,6 @@ namespace HGIData.HGIServiciosWeb
                 throw new ApplicationException(excepcion.Message, excepcion.InnerException);
             }
         }
-
-
-
-
 
     }
 }

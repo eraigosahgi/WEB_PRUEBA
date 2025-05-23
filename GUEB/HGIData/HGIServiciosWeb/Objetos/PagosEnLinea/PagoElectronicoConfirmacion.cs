@@ -26,8 +26,43 @@ namespace HGIData.HGIServiciosWeb
         public DateTime Fecha { get; set; }
         public Nullable<DateTime> FechaVerificacion { get; set; }
         public int NumeroPago { get; set; }
-        public string FranquiciaDescripcion { get; set; }
-        public string CodigoFranquicia { get; set; }
+        private string _codigoFranquicia;
+        private string _franquiciaDescripcion;
+        public string FranquiciaDescripcion
+        {
+            get { return _franquiciaDescripcion; }
+            set { _franquiciaDescripcion = value; }
+        }
+        public string CodigoFranquicia
+        {
+            get { return _codigoFranquicia; }
+            set
+            {
+                _codigoFranquicia = value;
+
+                switch (value)
+                {
+                    case "CR_CR":
+                        FranquiciaDescripcion = "Credencial";
+                        break;
+                    case "CR_DN":
+                        FranquiciaDescripcion = "Diners";
+                        break;
+                    case "CR_AM":
+                        FranquiciaDescripcion = "American Express";
+                        break;
+                    case "CR_VS":
+                        FranquiciaDescripcion = "Visa";
+                        break;
+                    case "RM_MC":
+                        FranquiciaDescripcion = "Master Card";
+                        break;
+                    default:
+                        FranquiciaDescripcion = "No definida.";
+                        break;
+                }
+            }
+        }
         public string CodigoBancoPago { get; set; }
         public string NombreBanco { get; set; }
         public string Cliente { get; set; }
@@ -35,8 +70,32 @@ namespace HGIData.HGIServiciosWeb
         public string TicketID { get; set; }
         public Nullable<decimal> ValorPago { get; set; }
         public short Empresa { get; set; }
-        public string FormaPagoDescripcion { get; set; }
-        public Nullable<int> FormaPago { get; set; }
+        private Nullable<int> forma_pago;
+        private string forma_pago_descripcion;
+        public string FormaPagoDescripcion
+        {
+            get { return forma_pago_descripcion; }
+            set { forma_pago_descripcion = value; }
+        }
+        public Nullable<int> FormaPago
+        {
+            get { return forma_pago; }
+            set
+            {
+                forma_pago = value;
+
+                switch (value)
+                {
+                    case 29: FormaPagoDescripcion = "Pago PSE, débito desde su cuenta corriente o de ahorro."; break;
+
+                    case 31: FormaPagoDescripcion = "Pago realizado por tarjeta de crédito en línea."; break;
+
+                    case 32: FormaPagoDescripcion = "Pago realizado por tarjeta de crédito en línea."; break;
+
+                    default: FormaPagoDescripcion = "No definida."; break;
+                }
+            }
+        }
         public string Mensaje { get; set; }
         public string TransaccionPago { get; set; }
         public Error Error { get; set; }

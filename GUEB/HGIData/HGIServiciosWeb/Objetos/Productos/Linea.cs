@@ -29,8 +29,8 @@ namespace HGIData.HGIServiciosWeb
                     throw new ArgumentException(string.Format(RecursoMensajes.ArgumentNullError, "TblLineas", "Línea"));
 
                 Linea retorno = new Linea();
-                objeto_bd.StrIdLinea.FormatString();
-                objeto_bd.StrDescripcion.FormatString();
+                retorno.Codigo = objeto_bd.StrIdLinea.FormatString();
+                retorno.Descripcion = objeto_bd.StrDescripcion.FormatString();
 
                 retorno.Porcentaje = objeto_bd.IntPorcentaje;
                 retorno.VendedorDetalle = (objeto_bd.IntVendedorDetalle.HasValue) ? (objeto_bd.IntVendedorDetalle.Value) : (short)0;

@@ -133,7 +133,7 @@ namespace HGIWebApi.ApiControllers.Ecommerce
         [HttpGet]
         [Route("Api/Ecommerce/ObtenerResumen")]
         public HttpResponseMessage ObtenerResumen(string codigo_producto, string codigo_categoria, string codigo_parametro1, string ruta_ws, string codigo_tercero, string tipo_tercero, bool calcula_precio, int cantidad_registros, int
-    cantidad_omision, bool filtra_precios, decimal menor_precio, decimal mayor_precio, bool cargar_todo, int tipo_filtro, string texto_filtro, int orden_datos = 0, string codigo_transaccion = "")
+        cantidad_omision, bool filtra_precios, decimal menor_precio, decimal mayor_precio, bool cargar_todo, int tipo_filtro, string texto_filtro, int orden_datos = 0, string codigo_transaccion = "")
         {
             try
             {
@@ -168,26 +168,26 @@ namespace HGIWebApi.ApiControllers.Ecommerce
             }
         }
 
-        //[JwtAuthentication]
-        //[HttpPut]
-        //[Route("Api/Ecommerce/ValidarInventario")]
-        //public HttpResponseMessage ValidarInventario(List<DetallesResumenEcommerce> detalles)
-        //{
-        //    try
-        //    {
-        //        ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/Ecommerce/ValidarInventario")]
+        public HttpResponseMessage ValidarInventario(List<DetallesResumenEcommerce> detalles)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
 
-        //        Ctrl_Ecommerce ctrl_Ecommerce = new Ctrl_Ecommerce(auth);
-        //        List<DetallesResumenEcommerce> datos = ctrl_Ecommerce.ValidarInventario(detalles);
+                Ctrl_Ecommerce ctrl_Ecommerce = new Ctrl_Ecommerce(auth);
+                List<DetallesResumenEcommerce> datos = ctrl_Ecommerce.ValidarInventario(detalles);
 
-        //        return Request.CreateResponse(HttpStatusCode.OK, datos);
-        //    }
-        //    catch (Exception excepcion)
-        //    {
-        //        Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
-        //        return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
-        //    }
-        //}
+                return Request.CreateResponse(HttpStatusCode.OK, datos);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
 
 
         [JwtAuthentication]

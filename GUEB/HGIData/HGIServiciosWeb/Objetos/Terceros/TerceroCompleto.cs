@@ -104,29 +104,28 @@ namespace HGIData.HGIServiciosWeb.Objetos.Terceros
                 retorno.EmailFacturaElectronica = (_objeto.StrMailFE != null) ? _objeto.StrMailFE : string.Empty;
                 retorno.ContratoEstabilidad = (_objeto.IntContratoEstabilidad.HasValue) ? _objeto.IntContratoEstabilidad.Value : (short)0;
 
-                //if (_objeto.TblVinculados.Any() && objeto_completo == true)
-                //{
+                if (_objeto.TblVinculados.Any() && objeto_completo == true)
+                {
+                    TerceroVinculado vinculados = new TerceroVinculado();                    
 
-                //    Ctrl_Vinculados ctrl_vinculado = new Ctrl_Vinculados();
-                //    ctrl_vinculado.Model_db = this.Model_db;
+                    // filtro para los vinculados del tercero
+                    if (!codigo_vinculado.Equals("*") || !codigo_ciudad_vinculado.Equals("*") || !codigo_vendedor_vinculado.Equals("*"))
+                    {
+                        List<TblVinculados> vinculados_filtro = _objeto.TblVinculados.Where(_filtro => (_filtro.IntIdVinculado.Equals(codigo_vinculado) || codigo_vinculado.Equals("*") || codigo_vinculado.Equals("0")) && (_filtro.StrVendedor.Equals(codigo_vendedor_vinculado) || codigo_vendedor_vinculado.Equals("*") || codigo_vendedor_vinculado.Equals("0")) && (_filtro.StrZona.Equals(codigo_ciudad_vinculado) || codigo_ciudad_vinculado.Equals("*") || codigo_ciudad_vinculado.Equals("0"))).ToList();
 
-                //    // filtro para los vinculados del tercero
-                //    if (!codigo_vinculado.Equals("*") || !codigo_ciudad_vinculado.Equals("*") || !codigo_vendedor_vinculado.Equals("*"))
-                //    {
-                //        List<TblVinculados> vinculados_filtro = _objeto.TblVinculados.Where(_filtro => (_filtro.IntIdVinculado.Equals(codigo_vinculado) || codigo_vinculado.Equals("*") || codigo_vinculado.Equals("0")) && (_filtro.StrVendedor.Equals(codigo_vendedor_vinculado) || codigo_vendedor_vinculado.Equals("*") || codigo_vendedor_vinculado.Equals("0")) && (_filtro.StrZona.Equals(codigo_ciudad_vinculado) || codigo_ciudad_vinculado.Equals("*") || codigo_ciudad_vinculado.Equals("0"))).ToList();
+                        retorno.Vinculados = (from vinculado in vinculados_filtro select vinculados.Convertir(vinculado)).ToList();
+                    }
+                    else
+                        // carga todos los vinculados del tercero sin filtro
+                        retorno.Vinculados = (from vinculado in _objeto.TblVinculados select vinculados.Convertir(vinculado)).ToList();
+                }
 
-                //        retorno.Vinculados = (from vinculado in vinculados_filtro select ctrl_vinculado.ConvertirCompleto(vinculado)).ToList();
-                //    }
-                //    else
-                //        // carga todos los vinculados del tercero sin filtro
-                //        retorno.Vinculados = (from vinculado in _objeto.TblVinculados select ctrl_vinculado.ConvertirCompleto(vinculado)).ToList();
-                //}
-
-                //if (_objeto.TblContactos.Any() && objeto_completo == true)
-                //{
-                //    // carga todos los vinculados del tercero sin filtro
-                //    retorno.Contactos = (from contacto in _objeto.TblContactos select ContactoBD.Convertir(contacto)).ToList();
-                //}
+                if (_objeto.TblContactos.Any() && objeto_completo == true)
+                {
+                    // carga todos los vinculados del tercero sin filtro 
+                    TerceroContacto contact = new TerceroContacto();
+                    retorno.Contactos = (from contacto in _objeto.TblContactos select contact.Convertir(contacto)).ToList();
+                }
 
                 return retorno;
             }

@@ -2,6 +2,7 @@
 using HGIData.Modelo;
 using System;
 using System.Collections.Generic;
+using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -39,7 +40,7 @@ namespace HGIData.HGIServiciosWeb
                 {
                     retorno.ColorHexadecimal = "#" + hex.Substring(0, 6);
                     //conversion del valor del color tipo string a RGBA
-                  //  retorno.ColorRgba = string.Format("{0};{1};{2};{3}", ColorTranslator.FromHtml(objeto.ColorHexadecimal).R, ColorTranslator.FromHtml(objeto.ColorHexadecimal).G, ColorTranslator.FromHtml(objeto.ColorHexadecimal).B, ColorTranslator.FromHtml(objeto.ColorHexadecimal).A);
+                retorno.ColorRgba = string.Format("{0};{1};{2};{3}", ColorTranslator.FromHtml(retorno.ColorHexadecimal).R, ColorTranslator.FromHtml(retorno.ColorHexadecimal).G, ColorTranslator.FromHtml(retorno.ColorHexadecimal).B, ColorTranslator.FromHtml(retorno.ColorHexadecimal).A);
                 }
                 retorno.Codigo = objeto_bd.IntCodigo;
                 retorno.CodigoArea = objeto_bd.StrIdArea;

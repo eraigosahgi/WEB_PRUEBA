@@ -387,7 +387,7 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
 
         [JwtAuthentication]
         [HttpGet]
-        [Route("Api/CentrosCostos/Obtener")]
+        [Route("Api/CentrosCosto/Obtener")]
         public HttpResponseMessage Obtener(string codigo)
         {
             try

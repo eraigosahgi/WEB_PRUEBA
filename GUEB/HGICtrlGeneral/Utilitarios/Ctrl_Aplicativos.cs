@@ -23,38 +23,83 @@ namespace HGICtrlGeneral.Utilitarios
 
         /// <summary>
         /// ******* MÉTODO SERVICIOS WEB *******
-        /// Obtiene todas las Licencias de los Aplicativos.
+        /// Obtiene todas las Licencias de los Aplicativo con el objeto de base de datos convertido a objeto de servicios y se le agrega 
+        /// los controladores que el objeto no puede tener
         /// </summary>
-        /// <param name="tercero"></param>
-        /// <param name="aplicativo"></param>
-        /// <returns>Licencias de los Aplicativos</returns>
-        public List<TblAplicativos> ConsultarLista(string tercero, string aplicativo)
+        /// <param name="tercero">tercero</param>
+        /// <param name="aplicativo">aplicativo</param>
+        /// <returns>Objeto completo de AplicacionesDetallada y las Licencias de los Aplicativos.</returns>
+        public List<AplicacionesDetallada> ConsultarLista(string tercero, string aplicativo)
         {
-            var aplicaciones = (from aplicacion in context.TblAplicativos
-                                where (aplicacion.IntAplicativo.Equals(aplicativo) || aplicativo.Equals("*"))
-                                   && (aplicacion.StrTercero.Equals(tercero) || tercero.Equals("*"))
-                                select aplicacion).ToList();
+            List<AplicacionesDetallada> aplicaciones = (from aplicacion in context.TblAplicativos
+                                                        where (aplicacion.IntAplicativo.Equals(aplicativo) || aplicativo.Equals("*"))
+                                                           && (aplicacion.StrTercero.Equals(tercero) || tercero.Equals("*"))
+                                                        select aplicacion)
+                                                       .AsEnumerable()
+                                                       .Select(aplicacion =>
+                                                       {
+                                                           AplicacionesDetallada aplicaciones_detallada = new AplicacionesDetallada().Convertir(aplicacion);
+                                                           return CompletarDatosObjeto(aplicaciones_detallada, aplicacion.StrTercero);
+                                                       }).ToList();
 
             return aplicaciones;
         }
 
         /// <summary>
         /// ******* MÉTODO SERVICIOS WEB *******
-        /// Obtiene todos las Licencias que se encuentran Vigentes.
+        /// Obtiene el objeto de terceros convertido para agregar las propiedades
+        /// que se necesitan de este en AplicacionesDetallada y no puede ser agregadas en el objeto
+        /// debido a que en ellos no se pueden agregar métodos de controlador.
         /// </summary>
-        /// <param name="tercero">tercero</param>
-        /// <param name="aplicativo">aplicativo</param>
-        /// <returns>Licencias Vigentes</returns>
-        public List<TblAplicativos> ObtenerAplicativosVigentes(string tercero, string aplicativo)
+        /// <param name="aplicacionDetallada">aplicacionDetallada</param>
+        /// <param name="strTercero">strTercero</param>
+        /// <returns>Propiedades de terceros para el objeto AplicacionesDetallada</returns>
+        private AplicacionesDetallada CompletarDatosObjeto(AplicacionesDetallada aplicacionDetallada, string strTercero)
+        {
+            if (!string.IsNullOrWhiteSpace(strTercero))
+            {
+                Ctrl_Terceros ctrl_Terceros = new Ctrl_Terceros(autenticacion);
+
+                Tercero tercero = ctrl_Terceros.ObtenerTercero(string.IsNullOrEmpty(strTercero) ? "0" : strTercero);
+                if (tercero != null)
+                {
+                    aplicacionDetallada.Tercero = tercero;
+                    aplicacionDetallada.TipoIdentificacion = tercero.TipoIdentificacion;
+                    aplicacionDetallada.RazonSocial = tercero.NombreComercial;
+                    aplicacionDetallada.Dv = tercero.DigitoVerificacion;
+                    aplicacionDetallada.NitTercero = tercero.NumeroIdentificacion;
+                }
+            }
+
+            return aplicacionDetallada;
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene todos las Licencias que se encuentran Vigentes con el objeto convertido para agregar las propiedades
+        /// que se necesitan de en AplicacionesDetallada y no puede ser agregadas en el objeto
+        /// debido a que en ellos no se pueden agregar métodos de controlador.
+        /// </summary>
+        /// <param name="aplicacionDetallada">aplicacionDetallada</param>
+        /// <param name="strTercero">strTercero</param>
+        /// <returns>>Objeto completo de AplicacionesDetallada y tidas las Licencias de los Aplicativos vigentes</returns>
+        public List<AplicacionesDetallada> ObtenerAplicativosVigentes(string tercero, string aplicativo)
         {
             DateTime fechaActual = Cl_Fecha.GetFecha().Date;
 
-            var aplicaciones = (from aplicacion in context.TblAplicativos
-                                join contrato in context.TblReferenciasTercero on aplicacion.IntAplicativo.ToString() equals contrato.StrReferencia
-                                where (aplicacion.IntAplicativo.Equals(aplicativo) || aplicativo.Equals("*"))
-                                && (aplicacion.StrTercero.Equals(tercero) || tercero.Equals("*"))
-                                && (contrato.DatFechaF <= fechaActual)
-                                select aplicacion).ToList();
+            List<AplicacionesDetallada> aplicaciones = (from aplicacion in context.TblAplicativos
+                                                        join contrato in context.TblReferenciasTercero on aplicacion.IntAplicativo.ToString() equals contrato.StrReferencia
+                                                        where (aplicacion.IntAplicativo.Equals(aplicativo) || aplicativo.Equals("*"))
+                                                        && (aplicacion.StrTercero.Equals(tercero) || tercero.Equals("*"))
+                                                        && (contrato.DatFechaF <= fechaActual)
+                                                        select aplicacion)
+                                                       .AsEnumerable()
+                                                       .Select(aplicacion =>
+                                                       {
+                                                           AplicacionesDetallada aplicaciones_detallada = new AplicacionesDetallada().Convertir(aplicacion);
+                                                           return CompletarDatosObjeto(aplicaciones_detallada, aplicacion.StrTercero);
+
+                                                       }).ToList();
 
             return aplicaciones;
         }
@@ -208,22 +253,22 @@ namespace HGICtrlGeneral.Utilitarios
             {
                 DateTime hoy = Cl_Fecha.GetFecha().Date;
 
-                int id_aplicativo = 0;
+                int id_aplicativo = -1;
                 int.TryParse(aplicativo, out id_aplicativo);
 
-                var aplicaciones = (from aplicacion in context.TblAplicativos
-                                    join estaciones in context.TblEstacionesLic on aplicacion.IntIdAplicativo equals estaciones.IntIdAplicativo
-                                    join contrato in context.TblReferenciasTercero on aplicacion.StrTercero equals contrato.StrTercero
+                var aplicaciones = from aplicacion in context.TblAplicativos
+                                   join estaciones in context.TblEstacionesLic on aplicacion.IntIdAplicativo equals estaciones.IntIdAplicativo
+                                   join contrato in context.TblReferenciasTercero on aplicacion.StrTercero equals contrato.StrTercero
 
-                                    where (aplicacion.IntIdAplicativo.Equals(id_aplicativo) || aplicativo.Equals("*"))
-                                       && (aplicacion.StrTercero.Equals(tercero) || tercero.Equals("*"))
-                                       && (estaciones.StrPIN.Equals(pin_estacion) || pin_estacion.Equals("*"))
-                                       && (hoy >= contrato.DatFechaI && hoy <= contrato.DatFechaF)
-                                       && (contrato.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa)
-                                       && (contrato.StrReferencia.Equals(aplicativo) || aplicativo.Equals("*"))
-                                    select aplicacion).ToList();
+                                   where (aplicacion.IntIdAplicativo.Equals(id_aplicativo) || aplicativo.Equals("*"))
+                                      && (aplicacion.StrTercero.Equals(tercero) || tercero.Equals("*"))
+                                      && (estaciones.StrPIN.Equals(pin_estacion) || pin_estacion.Equals("*"))
+                                      && (hoy >= contrato.DatFechaI && hoy <= contrato.DatFechaF)
+                                      && (contrato.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa)
+                                      && (contrato.StrReferencia.Equals(aplicativo) || aplicativo.Equals("*"))
+                                   select aplicacion;
 
-                return aplicaciones;
+                return aplicaciones.Distinct().ToList();
             }
             catch (Exception excepcion)
             {
@@ -248,12 +293,12 @@ namespace HGICtrlGeneral.Utilitarios
                 int.TryParse(aplicativo, out id_aplicativo);
 
                 var aplicaciones = (from aplicacion in context.TblAplicativos
-                                   join estaciones in context.TblEstacionesLic on aplicacion.IntIdAplicativo equals estaciones.IntIdAplicativo
-                                   where (aplicacion.IntIdAplicativo.Equals(id_aplicativo) || aplicativo.Equals("*"))
+                                    join estaciones in context.TblEstacionesLic on aplicacion.IntIdAplicativo equals estaciones.IntIdAplicativo
+                                    where (aplicacion.IntIdAplicativo.Equals(id_aplicativo) || aplicativo.Equals("*"))
 
-                                      && (aplicacion.StrTercero.Equals(tercero) || tercero.Equals("*"))
-                                      && (estaciones.StrPIN.Equals(pin_estacion) || pin_estacion.Equals("*"))
-                                   select aplicacion).ToList();
+                                       && (aplicacion.StrTercero.Equals(tercero) || tercero.Equals("*"))
+                                       && (estaciones.StrPIN.Equals(pin_estacion) || pin_estacion.Equals("*"))
+                                    select aplicacion).Distinct().ToList();
 
                 return aplicaciones;
             }

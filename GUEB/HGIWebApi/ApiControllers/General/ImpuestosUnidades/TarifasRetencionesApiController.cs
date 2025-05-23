@@ -406,7 +406,7 @@ namespace HGIWebApi.ApiControllers
         #region Servicios web
         [JwtAuthentication]
         [HttpGet]
-        [Route("Api/TarifasRetencion/Obtener")]
+        [Route("Api/ReteFuente/Obtener")]
         public HttpResponseMessage Obtener(string codigo)
         {
             try

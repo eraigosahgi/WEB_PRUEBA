@@ -6,6 +6,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using HGIData.HGIServiciosWeb;
+using HGICtrlGeneral.Terceros;
 
 namespace HGICtrlContable.Movimientos
 {
@@ -27,8 +28,49 @@ namespace HGICtrlContable.Movimientos
         /// <param name="cuenta_final">cuenta_final</param>
         /// <param name="codigo_tercero">codigo_tercero</param>
         /// <param name="modo_contable">modo_contable</param>
-        /// <returns>Lista de tipo DetalleCertificadoRetencion</returns>
-        public List<DetalleCertificadoRetencion> ObtenerDocumentos(DateTime fecha_inicio, DateTime fecha_final, string cuenta_inicial, string cuenta_final, string codigo_tercero, string modo_contable)
+        /// <returns>Lista de tipo DetalleCertificadoRetencion</returns>.
+
+        public List<CertificadoRetencion> ObtenerDocumentos(DateTime fecha_inicio, DateTime fecha_final, string cuenta_inicial, string cuenta_final, string codigo_tercero, string modo_contable)
+        {
+            try
+            {
+                List<DetalleCertificadoRetencion> _reporte = ObtenerReporte(fecha_inicio, fecha_final, cuenta_inicial, cuenta_final, codigo_tercero, modo_contable);
+
+                List<CertificadoRetencion> lista_cert_ret = new List<CertificadoRetencion>();
+
+                Ctrl_Terceros ctrl_Terceros = new Ctrl_Terceros(autenticacion);
+
+                IEnumerable<string> terceros = _reporte.Select(_y => _y.Tercero).Distinct();
+
+                foreach (var itemTer in terceros)
+                {
+                    List<DetalleCertificadoRetencion> lista_det_cert_ret = new List<DetalleCertificadoRetencion>();
+                    CertificadoRetencion cert_ret = new CertificadoRetencion();
+
+                    lista_det_cert_ret.AddRange(_reporte.Where(_x => _x.Tercero.Equals(itemTer)));
+
+                    // Obtiene todos los datos del tercero que está en el itemTer.
+
+                    TblTerceros tercero = ctrl_Terceros.ConsultarPorCodigo(itemTer);
+
+                    // Adiciona a CertificadoRetencion el tercero, pero antes lo convierte a objeto.
+                    Tercero tercero_convertir = new Tercero();
+                    cert_ret.Tercero = tercero_convertir.Convertir(tercero);
+
+                    cert_ret.DetalleCertificado = lista_det_cert_ret;
+                    lista_cert_ret.Add(cert_ret);
+                }
+
+                return lista_cert_ret;
+
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        public List<DetalleCertificadoRetencion> ObtenerReporte(DateTime fecha_inicio, DateTime fecha_final, string cuenta_inicial, string cuenta_final, string codigo_tercero, string modo_contable)
         {
             try
             {
@@ -80,8 +122,8 @@ namespace HGICtrlContable.Movimientos
                                  && documento.IntPeriodo < periodo_cierre
                                  && (!item.StrTercero.Equals(nit_dian) && item.StrTercero.Equals(codigo_tercero) || codigo_tercero.Equals("*"))
 
-                                 && string.Compare(item.StrCuentaPCGA.Substring(0, cuenta_inicial.Length), cuenta_inicial) >= 0
-                                 && string.Compare(item.StrCuentaPCGA.Substring(0, cuenta_final.Length), cuenta_final) <= 0
+                                 && string.Compare(item.StrCuentaNIIF.Substring(0, cuenta_inicial.Length), cuenta_inicial) >= 0
+                                 && string.Compare(item.StrCuentaNIIF.Substring(0, cuenta_final.Length), cuenta_final) <= 0
 
                                  && (item.DatFecha >= fecha_inicio && item.DatFecha <= fecha_final)
                                  group item by new { item.IntEmpresa, item.StrTercero, item.StrCuentaNIIF, niif.StrDescripcion } into result
@@ -110,26 +152,6 @@ namespace HGICtrlContable.Movimientos
             }
             #endregion
 
-            #region NO ESTA EN USO
-            //// Convertir los parámetros de cuenta a short
-            //short cuenta_inicial_new = 0;
-            //short.TryParse(cuenta_inicial, out cuenta_inicial_new);
-
-            //short cuenta_final_new = 0;
-            //short.TryParse(cuenta_final, out cuenta_final_new);
-
-            //// Realizar la consulta utilizando las variables convertidas
-            //var datos = (from item in context.TblConDocumentos
-            //             where (item.DatFecha <= fecha_final.Date && item.DatFecha >= fecha_inicio.Date)
-            //             && (item.IntEstado <= cuenta_final_new && item.IntEstado >= cuenta_inicial_new)
-            //             && (item.StrComprobante.Equals(modo_contable) || modo_contable.Equals("*"))
-            //             select item).ToList();
-
-            //return datos;
-            #endregion
-
         }
-
-
     }
 }
