@@ -854,16 +854,16 @@ Public Class Cl_FuncionesDoc
 						Case 3
 							Return Cl_FuncionesBD.GetProductoPrecioXLote(PstrProducto, PstrLote, PstrTalla, PstrColor, obj_variables_globales)
 					End Select
-					'If Cl_FuncionesBD.GetTransaccionCampoByte(PTransaccion, "IntManMenudeo") = False Then
-					'        Return Cl_FuncionesBD.GetProductoPrecio(PstrBodega, PstrTercero, PstrProducto, 0, PdatFecha, PVinculado)
-					'    Else
-					'        Return Cl_FuncionesDoc.GetProductoPrecioMenudeo(PstrBodega, PstrTercero, PVinculado, PstrProducto, PdatFecha, PstrUnidad)
-					'    End If
+                    If Cl_FuncionesBD.GetTransaccionCampoByte(PTransaccion, "IntManMenudeo") = False Then
+                        Return Cl_FuncionesBD.GetProductoPrecio(PstrBodega, PstrTercero, PstrProducto, 0, PdatFecha, PVinculado)
+                    Else
+                        Return Cl_FuncionesDoc.GetProductoPrecioMenudeo(PstrBodega, PstrTercero, PVinculado, PstrProducto, PdatFecha, PstrUnidad)
+                    End If
 
 
 
-				Case 2, 4
-					Return Cl_FuncionesBD.GetInventarioCosto(PstrProducto, PstrLote, PstrBodega, PTransaccion, False, obj_variables_globales)
+                Case 2, 4
+                    Return Cl_FuncionesBD.GetInventarioCosto(PstrProducto, PstrLote, PstrBodega, PTransaccion, False, obj_variables_globales)
 				Case 5
 					Return PrecioPorcentaje(PstrTercero, PVinculado, PstrProducto, PstrLote, PdatFecha, PstrBodega, GBolIvaIncluido, PTransaccion, obj_variables_globales)
 			End Select
