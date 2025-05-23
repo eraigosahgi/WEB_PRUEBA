@@ -2675,10 +2675,14 @@ Public Class FrmDocumentos
 
 				StrSql += "From QrySaldoPedidos As TblSaldoPedidos" & vbCrLf
 				StrSql += "Left Join TblDetalleDocumentos On TblSaldoPedidos.IntEmpresa = TblDetalleDocumentos.IntEmpresa And TblSaldoPedidos.IntTransaccion = TblDetalleDocumentos.IntTransaccion And TblSaldoPedidos.IntDocumento = TblDetalleDocumentos.IntDocumento And TblSaldoPedidos.StrProducto = TblDetalleDocumentos.StrProducto" & vbCrLf
-				If PedidoXSerie = True Then
-					StrSql += "And TblSaldoPedidos.StrSerie = TblDetalleDocumentos.StrSerie" & vbCrLf
-				End If
-				If PedidoXLote = True Then
+
+                '[812484] Se agrega al Join para que consulte correctamente la información cuando no se maneja pedido por Serie, Lote u otra opcion
+                StrSql += "And TblSaldoPedidos.intid = TblDetalleDocumentos.IntId" & vbCrLf
+
+                If PedidoXSerie = True Then
+                    StrSql += "And TblSaldoPedidos.StrSerie = TblDetalleDocumentos.StrSerie" & vbCrLf
+                End If
+                If PedidoXLote = True Then
 					StrSql += "And TblSaldoPedidos.Strlote = TblDetalleDocumentos.StrLote" & vbCrLf
 				End If
 				If PedidoXColor = True Then
