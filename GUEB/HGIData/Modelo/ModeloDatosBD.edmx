@@ -8596,7 +8596,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
             <PropertyRef Name="IntIdVariable" />
           </Key>
           <Property Name="IntIdVariable" Type="varchar" MaxLength="50" Nullable="false" />
-          <Property Name="StrDescripcion" Type="varchar" MaxLength="50" />
+          <Property Name="StrDescripcion" Type="varchar" MaxLength="200" />
           <Property Name="IntValor" Type="smallint" />
           <Property Name="StrDetalle" Type="varchar" MaxLength="200" />
           <Property Name="StrArea" Type="varchar" MaxLength="50" />
@@ -25748,7 +25748,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosPuntos' no tiene definid
             <PropertyRef Name="IntIdVariable" />
           </Key>
           <Property Name="IntIdVariable" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrDescripcion" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrDescripcion" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
           <Property Name="IntValor" Type="Int16" />
           <Property Name="StrDetalle" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
           <Property Name="StrArea" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />

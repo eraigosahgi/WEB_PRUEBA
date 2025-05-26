@@ -282,5 +282,46 @@ namespace HGIDataMigraciones
 			return sql;
 		}
 
+
+		/// <summary>
+		/// Script versión 2025.2 Rev2
+		/// Código Versión: 20252102
+		/// </summary>
+		/// <returns></returns>
+		public static string GetScript_20252102(ObjAutenticacion auth)
+		{
+			string sql = @"
+				/**************************************** VERSIÓN 2025.2 Rev2 ****************************************/
+
+				/********** CASO 806485 - Actualización Datos **********/
+				/*Se Inahiblitan todos los trigger de la tabla*/
+				ALTER TABLE TblMMConceptos DISABLE TRIGGER ALL;	
+				
+				UPDATE TblMMConceptos
+				SET StrDescripcion = '5015 - El valor de los impuestos solicitados como deducción'
+				WHERE StrIdConcepto = '5015'
+
+				/*Se Deshabilitan todos los trigger de la tabla*/
+				ALTER TABLE TblMMConceptos ENABLE TRIGGER ALL;
+
+
+				/********** CASO 812922 - Actualización Campo TblVariables/StrDescripcion **********/
+				IF EXISTS 
+				(SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'StrDescripcion' AND TABLE_NAME = 'TblVariables' AND TABLE_SCHEMA = 'dbo')
+				BEGIN
+					IF EXISTS (SELECT 1 FROM sys.stats 
+					WHERE name = 'StrDescripcion' AND object_id = OBJECT_ID('dbo.TblVariables'))
+					BEGIN
+						DROP STATISTICS dbo.TblVariables.StrDescripcion;
+					END;
+
+					ALTER TABLE dbo.TblVariables
+					ALTER COLUMN StrDescripcion VARCHAR(200);
+				END;";
+
+			return sql;
+		}
+
 	}
 }

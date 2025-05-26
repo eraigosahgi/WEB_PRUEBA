@@ -796,6 +796,13 @@ namespace HGIDataMigraciones
 				}
 			}
 
+			//Version 2025.2 Rev2(20252102)
+			if (Version < 20252102)
+			{
+				string sql = Version20252100.GetScript_20252102(auth);
+				EjcutarMigracion(empresa_identificacion, sql, "20252102", conexion_sql, Version);
+			}
+
 
 
 		}
@@ -833,7 +840,7 @@ namespace HGIDataMigraciones
 					ALTER TABLE TblRegistro ENABLE TRIGGER ALL";
 
 				sql = sql + update_version;
-				Cl_Funciones.EjecutaInstruccion(sql, 1, conexion_sql);			
+				Cl_Funciones.EjecutaInstruccion(sql, 1, conexion_sql);
 
 				//Script para sacar a los usuarios del sistema luego de una actualización.
 				if (Version >= 20251105 && resetea_accesos)
