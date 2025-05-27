@@ -4224,51 +4224,65 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                 }
             });
 
-            SrvTerceros.ObtenerDatosPuntos(parametro_filtro, false, false).then(function (response) {
-
-                $("#txtTercero_TotalPuntos").dxNumberBox({
-                    label: "Total Puntos",
-                    value: response.PuntosTotales,
-                    readOnly: true,
-                    format: {
-                        type: "fixedPoint",
-                        precision: ptro_gen_cantidad_decimales,
-                    },
-                })
-
-                $("#txtTercero_TotalPuntosRedi").dxNumberBox({
-                    label: "Total Puntos Redimidos",
-                    value: response.PuntosRedimidos,
-                    readOnly: true,
-                    format: {
-                        type: "fixedPoint",
-                        precision: ptro_gen_cantidad_decimales,
-                    },
-                })
-
-                $("#txtTercero_PuntosDisponibles").dxNumberBox({
-                    label: "Puntos Disponibles",
-                    value: response.puntosDisponibles,
-                    readOnly: true,
-                    format: {
-                        type: "fixedPoint",
-                        precision: ptro_gen_cantidad_decimales,
-                    },
-                })
-
-                $("#txtTercero_PuntosVencidos").dxNumberBox({
-                    label: "Puntos Vencidos",
-                    value: response.PuntosVencidos,
-                    readOnly: true,
-                    format: {
-                        type: "fixedPoint",
-                        precision: ptro_gen_cantidad_decimales,
-                    },
-                })
+            $("#BtnTercero_ActualizarPuntos").dxButton({
+                tabIndex: -1,
+                icon: 'refresh',
+                text: "Actualizar",
+                onClick: function (e) {
+                    Cargar_DatosPuntos();
+                    Cargar_PuntosAcum();
+                    Cargar_PuntosRedim();
+                }
             });
 
+            Cargar_DatosPuntos();
             Cargar_PuntosAcum();
             Cargar_PuntosRedim();
+
+            function Cargar_DatosPuntos() {
+                SrvTerceros.ObtenerDatosPuntos(parametro_filtro, false, false).then(function (response) {
+
+                    $("#txtTercero_TotalPuntos").dxNumberBox({
+                        label: "Total Puntos",
+                        value: response.PuntosTotales,
+                        readOnly: true,
+                        format: {
+                            type: "fixedPoint",
+                            precision: ptro_gen_cantidad_decimales,
+                        },
+                    })
+
+                    $("#txtTercero_TotalPuntosRedi").dxNumberBox({
+                        label: "Total Puntos Redimidos",
+                        value: response.PuntosRedimidos,
+                        readOnly: true,
+                        format: {
+                            type: "fixedPoint",
+                            precision: ptro_gen_cantidad_decimales,
+                        },
+                    })
+
+                    $("#txtTercero_PuntosDisponibles").dxNumberBox({
+                        label: "Puntos Disponibles",
+                        value: response.puntosDisponibles,
+                        readOnly: true,
+                        format: {
+                            type: "fixedPoint",
+                            precision: ptro_gen_cantidad_decimales,
+                        },
+                    })
+
+                    $("#txtTercero_PuntosVencidos").dxNumberBox({
+                        label: "Puntos Vencidos",
+                        value: response.PuntosVencidos,
+                        readOnly: true,
+                        format: {
+                            type: "fixedPoint",
+                            precision: ptro_gen_cantidad_decimales,
+                        },
+                    })
+                });
+            }
 
             function Cargar_PuntosAcum() {
                 SrvDocumentos.ObtenerPuntosAcum(parametro_filtro, false).then(function (response) {
@@ -4302,20 +4316,20 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                         headerFilter: {
                             visible: true
                         },
-                        onToolbarPreparing: function (e) {
-                            var dataGrid = e.component;
+                        //onToolbarPreparing: function (e) {
+                        //    var dataGrid = e.component;
 
-                            e.toolbarOptions.items.unshift({
-                                location: "after",
-                                widget: "dxButton",
-                                options: {
-                                    icon: "refresh", elementAttr: { title: "Actualizar" },
-                                    onClick: function () {
-                                        Cargar_PuntosAcum();
-                                    }
-                                }
-                            })
-                        },
+                        //    e.toolbarOptions.items.unshift({
+                        //        location: "after",
+                        //        widget: "dxButton",
+                        //        options: {
+                        //            icon: "refresh", elementAttr: { title: "Actualizar" },
+                        //            onClick: function () {
+                        //                Cargar_PuntosAcum();
+                        //            }
+                        //        }
+                        //    })
+                        //},
                         columns: [
                             {
                                 caption: 'Transacción',
@@ -4395,20 +4409,20 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                         headerFilter: {
                             visible: true
                         },
-                        onToolbarPreparing: function (e) {
-                            var dataGrid = e.component;
+                        //onToolbarPreparing: function (e) {
+                        //    var dataGrid = e.component;
 
-                            e.toolbarOptions.items.unshift({
-                                location: "after",
-                                widget: "dxButton",
-                                options: {
-                                    icon: "refresh", elementAttr: { title: "Actualizar" },
-                                    onClick: function () {
-                                        Cargar_PuntosRedim();
-                                    }
-                                }
-                            })
-                        },
+                        //    e.toolbarOptions.items.unshift({
+                        //        location: "after",
+                        //        widget: "dxButton",
+                        //        options: {
+                        //            icon: "refresh", elementAttr: { title: "Actualizar" },
+                        //            onClick: function () {
+                        //                Cargar_PuntosRedim();
+                        //            }
+                        //        }
+                        //    })
+                        //},
                         columns: [
                             {
                                 caption: 'Transacción',
