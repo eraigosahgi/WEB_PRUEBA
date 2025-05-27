@@ -470,6 +470,38 @@ function envia_foco_al_siguiente_campo(index) {
 
 }
 
+function envia_foco_al_siguiente_campo_new(index) {
+
+    try {
+        index = index + 1;
+        var next = $('input[tabindex=' + index + ']');
+
+        try {
+            setTimeout(function () {
+                try {
+                    next[0].focus();
+                } catch (e) {
+                    try {
+                        var next = $('[tabindex=' + index + ']');
+                        next[0].focus();
+
+                    } catch (e) {
+
+                    }
+                }
+            }, 10);
+        } catch (e) {
+
+        }
+
+
+
+    } catch (e) {
+
+    }
+
+}
+
 //***********************************************
 
 function Set_hgi_datos_Lista(Valor, Datos_hgi, txt_hgi, nombre_hgi, txt_IdSeguridad, tecla_enter_hgi, datos, nombre_funcion) {
