@@ -1,12 +1,13 @@
 ﻿
 
 
-app.controller('ReportesController', function ReportesController($scope, $routeParams, $rootScope, $location, SrvComboTabla, SrvReportes, SrvPlantillasReportes) {
+app.controller('ReportesController', function ReportesController($scope, $routeParams, $rootScope, $location,SrvEmpresas, SrvComboTabla, SrvReportes, SrvPlantillasReportes) {
     const DevExpress = window.DevExpress;
     var reporteKey = $routeParams.reporte;
     var variablesDinamicas = {};
 
     // Instanciar variables globales
+    variablesDinamicas['txt_hgi_' + reporteKey + '_ImprimioTitulo'] = false;
     variablesDinamicas['txt_hgi_' + reporteKey + '_paginacionReporte'] = true;
     variablesDinamicas['txt_hgi_' + reporteKey + '_Usuario'];
     variablesDinamicas['txt_hgi_' + reporteKey + '_Tipo_Reporte']; //99 Sistema, 1 Compartido, 0 Propios
@@ -590,24 +591,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                              return $container;
                          }
                      },
-                {
-                    location: "after",
-                    widget: "dxButton",
-                    options: {
-                        icon: 'exportpdf',
-                        //text: 'Exportar a PDF',
-                        visible: false,
-                        onClick() {
-                            const doc = new jsPDF();
-                            DevExpress.pdfExporter.exportDataGrid({
-                                jsPDFDocument: doc,
-                                component: gridDatos,
-                            }).then(() => {
-                                doc.save('Customers.pdf');
-                            });
-                        },
-                    }
-                },
+                
                 {
                     location: "after",
                     locateInMenu: "auto",
@@ -1532,24 +1516,7 @@ variablesDinamicas[reporteKey + '_ActivarAutoguardado'] = function () {
                                  return $container;
                              }
                          },
-                    {
-                        location: "after",
-                        widget: "dxButton",
-                        options: {
-                            icon: 'exportpdf',
-                            //text: 'Exportar a PDF',
-                            visible: false,
-                            onClick() {
-                                const doc = new jsPDF();
-                                DevExpress.pdfExporter.exportDataGrid({
-                                    jsPDFDocument: doc,
-                                    component: gridDatos,
-                                }).then(() => {
-                                    doc.save('Customers.pdf');
-                                });
-                            },
-                        }
-                    },
+                    
                     {
                         location: "after",
                         locateInMenu: "auto",
@@ -1898,8 +1865,7 @@ function cargarDocumentos(data) {
     }
 }
 
-variablesDinamicas[reporteKey + '_ConsultaDatos'] = function (datos, filtros_columnas) {
-
+variablesDinamicas[reporteKey + '_ConsultaDatos'] = function (datos, filtros_columnas) {  
 
     variablesDinamicas['expandedRowKeys_' + reporteKey] = [];
 
@@ -1912,7 +1878,9 @@ variablesDinamicas[reporteKey + '_ConsultaDatos'] = function (datos, filtros_col
     }
 
     gridDatos = $("#" + reporteKey + "_GridReportes").dxDataGrid({
-
+        onExporting(e) {
+            console.log('EXPORT PDF');
+        },
         calculateSortValue: function (row) {
             
             return row.HeadingSortValue;
@@ -2187,24 +2155,76 @@ variablesDinamicas[reporteKey + '_ConsultaDatos'] = function (datos, filtros_col
                         return $container;
                     }
                 },
-            {
-                location: "after",
-                widget: "dxButton",
-                options: {
-                    icon: 'exportpdf',
-                    text: 'Exportar a PDF',
-                    visible: false,
-                    onClick() {
-                        const doc = new jsPDF();
-                        DevExpress.pdfExporter.exportDataGrid({
-                            jsPDFDocument: doc,
-                            component: gridDatos,
-                        }).then(() => {
-                            doc.save('Customers.pdf');
+                {
+                    location: "after",
+                    widget: "dxButton",
+                    options: {
+                        icon: 'exportpdf',
+                        text: 'Exportar a PDF',
+                        visible: true,
+                        onClick() {
+                            variablesDinamicas['txt_hgi_' + reporteKey + '_ImprimioTitulo']=false;
+                            const doc = new jsPDF();
+                            const lastPoint = { x: 0, y: 0 };
+                            var logoBase64 = "";
+                            SrvEmpresas.ConsultarImagen(1).then(function (data) {
+                                // Logo base64 generado a partir de tu archivo
+                                logoBase64 = "data:image/png;base64,"+ data.Logo;
+                          
+                                DevExpress.pdfExporter.exportDataGrid({
+                                    jsPDFDocument: doc,
+                                    component: e.component,
+                                    topLeft: { x: 1, y: 20 }, // se deja espacio para imagen + encabezado
+                                    //columnWidths: [25, 30, 22, 40, 22, 22],
+                                    customDrawCell({ rect }) {
+                                        if(!variablesDinamicas['txt_hgi_' + reporteKey + '_ImprimioTitulo']){
+
+                                       
+                                      
+                                       
+                                            variablesDinamicas['txt_hgi_' + reporteKey + '_ImprimioTitulo']=true;
+                                       
+                                            if (lastPoint.x < rect.x + rect.w) lastPoint.x = rect.x + rect.w;
+                                            if (lastPoint.y < rect.y + rect.h) lastPoint.y = rect.y + rect.h;
+                                            const pageWidth = doc.internal.pageSize.getWidth();
+
+                                            try {
+                                                // Agregar logo
+                                                doc.addImage(logoBase64, 'PNG', 10, 10, 30, 15); // x, y, width, height
+                                            } catch (e) {
+    
+                                            }
+
+                                            // Título centrado
+                                            var header = '';
+                                            try {
+                                                header = $("#" + reporteKey + "_Lista_Plantillas").dxLookup('instance').option('value');//'REPORTE DE DOCUMENTOS';
+                                            } catch (e) {
+    
+                                            }
+                                            const headerWidth = doc.getTextDimensions(header).w;
+                                            doc.setFontSize(15);
+                                            doc.setTextColor(0);
+                                            doc.text(header, (pageWidth - headerWidth) / 2, 25);
+                                        
+                                        }
+                                  
+                                    }
+                            }).then(() => {                                     
+                                //// Pie de página
+                                //const footer = 'www.hgi.com.co';
+                                //const footerWidth = doc.getTextDimensions(footer).w;
+                                //doc.setFontSize(9);
+                                //doc.setTextColor('#cccccc');
+                                //doc.text(footer, (lastPoint.x - footerWidth), lastPoint.y + 5);
+                                doc.save('Documentos.pdf');
+                            });
                         });
-                    },
-                }
-            },
+        }
+
+    }
+    },
+        
             {
                 location: "after",
                 locateInMenu: "auto",
@@ -2260,29 +2280,32 @@ variablesDinamicas[reporteKey + '_ConsultaDatos'] = function (datos, filtros_col
                 }
             }
             )
-        },
-        customizeColumns: function (columns) {
-            columns.forEach(function (column) {
-                //if (column.dataField == "Tercero" || column.dataField == "StrTercero") {
-                //    column.width = 350
-                //} else {
-                //    if (column.dataType == "datetime") {
-                //        column.width = 150
-                //    } else {
-                //        column.width = 120
-                //    }
-                //}
-                if (variablesDinamicas['txt_hgi_' + reporteKey + '_paginacionReporte'] == false) {
-                    column.groupCellTemplate = groupCellTemplate;
+},
+customizeColumns: function (columns) {
+    columns.forEach(function (column) {
+        //if (column.dataField == "Tercero" || column.dataField == "StrTercero") {
+        //    column.width = 350
+        //} else {
+        //    if (column.dataType == "datetime") {
+        //        column.width = 150
+        //    } else {
+        //        column.width = 120
+        //    }
+        //}
+        if (variablesDinamicas['txt_hgi_' + reporteKey + '_paginacionReporte'] == false) {
+            column.groupCellTemplate = groupCellTemplate;
 
-                } else {
-                    column.groupCellTemplate = groupCellTemplatePaginado;
-                }
-            });
+        } else {
+            column.groupCellTemplate = groupCellTemplatePaginado;
         }
-        //columns: cargar_columnas
-        //*************************************
-    }).dxDataGrid('instance');
+    });
+}
+//columns: cargar_columnas
+//*************************************
+
+}).dxDataGrid('instance');
+
+
 
 
 }
