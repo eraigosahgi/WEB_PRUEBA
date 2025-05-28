@@ -13883,7 +13883,10 @@ app.controller('F5SaldosLotesController', function F5SaldosLotesController($scop
 
 $(window).focus(function (e) {
     try {
-        if (Documento_impreso) {
+
+        var selectedTab = $('#TabsMenu').dxTabPanel('instance').option('selectedItem').Permiso;
+
+        if (Documento_impreso && (selectedTab == "2310211" || selectedTab == "2640211")) {
             $("#wait2").show();
             setTimeout(function () {
                 angular.element('#DocumentosGestionController').scope().ConsultarDocumentoCtrl();
@@ -13893,7 +13896,7 @@ $(window).focus(function (e) {
 
         }
     } catch (e) {
-
+        $("#wait2").hide();
     }
 });
 

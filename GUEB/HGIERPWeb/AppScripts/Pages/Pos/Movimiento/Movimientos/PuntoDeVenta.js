@@ -4019,7 +4019,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         text: "Imprimir",
         visible: false,
         onClick: function (e) {
-            Documento_impreso = true;
+            Documento_impreso_pv = true;
             //Actualizar Documento antes de enviar a la DIAN
             try {
                 SrvDocumentos.RecalcularValores(txt_hgi_PuntodeVenta_idSeguridad).then(function (data) {
@@ -4093,7 +4093,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
     //    text: "Abrir cajón",
     //    visible: true,
     //    onClick: function (e) {
-    //        //Documento_impreso = true;
+    //        //Documento_impreso_pv = true;
     //        //Actualizar Documento antes de enviar a la DIAN
     //        //try {
     //        //    SrvDocumentos.RecalcularValores(txt_hgi_PuntodeVenta_idSeguridad).then(function (data) {
@@ -4868,7 +4868,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
     }
 
     //
-    $scope.ConsultarDocumentoCtrl = function () {
+    $scope.ConsultarDocumentoPVCtrl = function () {
         PuntoDeVenta_ConsultarDocumento(txt_hgi_PuntoDeVenta_Documento);
     }
 
@@ -7085,7 +7085,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             SrvTransacciones.ConsultarPorCodigo(txt_hgi_PuntoDeVenta_Transaccion).then(function (datoss) {
 
                 if (datoss.Datos.IntVendedorUsuario == "1") {
-                    SrvUsuarios.ObtenerPorCodigo(datos_usuario[0].StrIdUsuario).then(function (datos) {
+                    SrvUsuarios.ObtenerPorCodigoPermiso(datos_usuario[0].StrIdUsuario, false).then(function (datos) {
                         txt_hgi_PuntoDeVenta_Vendedor = datos.Datos.StrVendedor;
                         Set_PuntoDeVenta_Vendedor(datos.Datos.StrVendedor);
                         Bloquear_PuntoDeVenta_Vendedor();
@@ -12181,12 +12181,19 @@ app.controller('F5SaldosLotesPuntoDeVentaController', function F5SaldosLotesPunt
 
 $(window).focus(function (e) {
     try {
-        if (Documento_impreso) {
-            angular.element('#PuntoDeVentaController').scope().ConsultarDocumentoCtrl();
-            Documento_impreso = false;
+        var selectedTab = $('#TabsMenu').dxTabPanel('instance').option('selectedItem').Permiso;
+
+        if (Documento_impreso_pv && selectedTab == "2640213") {
+            $("#wait2").show();
+            setTimeout(function () {
+                angular.element('#PuntoDeVentaController').scope().ConsultarDocumentoPVCtrl();
+                Documento_impreso_pv = false;
+                $("#wait2").hide();
+            }, 4000);
+
         }
     } catch (e) {
-
+        $("#wait2").hide();
     }
 });
 
