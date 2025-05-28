@@ -10620,7 +10620,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
             SrvTransacciones.ConsultarPorCodigo(txt_hgi_Documento_Transaccion).then(function (datoss) {
 
                 if (datoss.Datos.IntVendedorUsuario == "1") {
-                    SrvUsuarios.ObtenerPorCodigo(datos_usuario[0].StrIdUsuario).then(function (datos) {
+                    SrvUsuarios.ObtenerPorCodigoPermiso(datos_usuario[0].StrIdUsuario, false).then(function (datos) {
                         txt_hgi_Documento_Vendedor = datos.Datos.StrVendedor;
                         Set_Documento_Vendedor(datos.Datos.StrVendedor);
                         Bloquear_Documento_Vendedor();
