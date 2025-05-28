@@ -2177,13 +2177,9 @@ variablesDinamicas[reporteKey + '_ConsultaDatos'] = function (datos, filtros_col
                                     topLeft: { x: 1, y: 20 }, // se deja espacio para imagen + encabezado
                                     //columnWidths: [25, 30, 22, 40, 22, 22],
                                     customDrawCell({ rect }) {
-                                        if(!variablesDinamicas['txt_hgi_' + reporteKey + '_ImprimioTitulo']){
-
-                                       
-                                      
-                                       
-                                            variablesDinamicas['txt_hgi_' + reporteKey + '_ImprimioTitulo']=true;
-                                       
+                                        if(!variablesDinamicas['txt_hgi_' + reporteKey + '_ImprimioTitulo']){    
+                                            
+                                            variablesDinamicas['txt_hgi_' + reporteKey + '_ImprimioTitulo']=true;                                       
                                             if (lastPoint.x < rect.x + rect.w) lastPoint.x = rect.x + rect.w;
                                             if (lastPoint.y < rect.y + rect.h) lastPoint.y = rect.y + rect.h;
                                             const pageWidth = doc.internal.pageSize.getWidth();
@@ -2203,21 +2199,25 @@ variablesDinamicas[reporteKey + '_ConsultaDatos'] = function (datos, filtros_col
     
                                             }
                                             const headerWidth = doc.getTextDimensions(header).w;
-                                            doc.setFontSize(15);
+                                            doc.setFontSize(20);
                                             doc.setTextColor(0);
-                                            doc.text(header, (pageWidth - headerWidth) / 2, 25);
-                                        
+                                            doc.text(header, (pageWidth - headerWidth) / 2, 20);                                        
                                         }
                                   
+                                    },
+                                    customizeCell({ pdfCell, gridCell }) {
+                                    pdfCell.font = {
+                                        size: 8  // Cambia el número según el tamaño que necesites
                                     }
-                            }).then(() => {                                     
-                                //// Pie de página
-                                //const footer = 'www.hgi.com.co';
-                                //const footerWidth = doc.getTextDimensions(footer).w;
-                                //doc.setFontSize(9);
-                                //doc.setTextColor('#cccccc');
-                                //doc.text(footer, (lastPoint.x - footerWidth), lastPoint.y + 5);
-                                doc.save('Documentos.pdf');
+                                    }
+                            }).then(() => {                                                                     
+                                var nombre_archivo = 'Documentos';
+                                try {
+                                    nombre_archivo = $("#" + reporteKey + "_Lista_Plantillas").dxLookup('instance').option('value');//'REPORTE DE DOCUMENTOS';
+                                } catch (e) {
+    
+                                }
+                                doc.save(nombre_archivo+ '.pdf');
                             });
                         });
         }
