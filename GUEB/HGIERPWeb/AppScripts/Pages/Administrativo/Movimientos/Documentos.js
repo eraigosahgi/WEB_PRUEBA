@@ -5897,7 +5897,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
         fila.StrDescripcion = "";
         fila.IntGratis = 0;
         fila.IntBienCubierto = 0;
-        fila.IntCantidad = configuracion_transaccion_documento.det_cantidad_minima;
+        fila.IntCantidad = 0;
         fila.IntValorUnitario = 0;
         fila.IntValorUnitarioSin = 0;
         fila.IntValorTotal = 0;
