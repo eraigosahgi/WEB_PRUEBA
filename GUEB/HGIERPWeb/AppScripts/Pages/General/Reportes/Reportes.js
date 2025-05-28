@@ -1877,10 +1877,7 @@ variablesDinamicas[reporteKey + '_ConsultaDatos'] = function (datos, filtros_col
         $("#" + reporteKey + "_GridReportes").removeClass("GridReportes");
     }
 
-    gridDatos = $("#" + reporteKey + "_GridReportes").dxDataGrid({
-        onExporting(e) {
-            console.log('EXPORT PDF');
-        },
+    gridDatos = $("#" + reporteKey + "_GridReportes").dxDataGrid({       
         calculateSortValue: function (row) {
             
             return row.HeadingSortValue;
@@ -2163,6 +2160,16 @@ variablesDinamicas[reporteKey + '_ConsultaDatos'] = function (datos, filtros_col
                         text: 'Exportar a PDF',
                         visible: true,
                         onClick() {
+
+                            const grid = e.component;
+                            
+                            
+                            const visibleDataRows = grid.getVisibleRows();//.filter(r => r.rowType === 'data');
+                            const rowIndexesToExport = visibleDataRows.map((r, i) => i);
+
+                            grid.selectRowsByIndexes(rowIndexesToExport, true); // <-- no necesita clave
+
+
                             variablesDinamicas['txt_hgi_' + reporteKey + '_ImprimioTitulo']=false;
                             const doc = new jsPDF();
                             const lastPoint = { x: 0, y: 0 };
@@ -2174,42 +2181,79 @@ variablesDinamicas[reporteKey + '_ConsultaDatos'] = function (datos, filtros_col
                                 DevExpress.pdfExporter.exportDataGrid({
                                     jsPDFDocument: doc,
                                     component: e.component,
+                                    //selectedRowsOnly: true,
                                     topLeft: { x: 1, y: 20 }, // se deja espacio para imagen + encabezado
-                                    //columnWidths: [25, 30, 22, 40, 22, 22],
-                                    customDrawCell({ rect }) {
-                                        if(!variablesDinamicas['txt_hgi_' + reporteKey + '_ImprimioTitulo']){    
-                                            
-                                            variablesDinamicas['txt_hgi_' + reporteKey + '_ImprimioTitulo']=true;                                       
-                                            if (lastPoint.x < rect.x + rect.w) lastPoint.x = rect.x + rect.w;
-                                            if (lastPoint.y < rect.y + rect.h) lastPoint.y = rect.y + rect.h;
-                                            const pageWidth = doc.internal.pageSize.getWidth();
-
-                                            try {
-                                                // Agregar logo
-                                                doc.addImage(logoBase64, 'PNG', 10, 10, 30, 15); // x, y, width, height
-                                            } catch (e) {
-    
-                                            }
-
-                                            // Título centrado
-                                            var header = '';
-                                            try {
-                                                header = $("#" + reporteKey + "_Lista_Plantillas").dxLookup('instance').option('value');//'REPORTE DE DOCUMENTOS';
-                                            } catch (e) {
-    
-                                            }
-                                            const headerWidth = doc.getTextDimensions(header).w;
-                                            doc.setFontSize(20);
-                                            doc.setTextColor(0);
-                                            doc.text(header, (pageWidth - headerWidth) / 2, 20);                                        
-                                        }
-                                  
-                                    },
+                                    //columnWidths: [25, 30, 22, 40, 22, 22],                                                                      
                                     customizeCell({ pdfCell, gridCell }) {
-                                    pdfCell.font = {
-                                        size: 8  // Cambia el número según el tamaño que necesites
-                                    }
-                                    }
+                                     
+                                        pdfCell.font = {
+                                            size: 8  // Cambia el número según el tamaño que necesites
+                                        }
+                                       
+                                        if (gridCell.rowType === 'data') {
+                                            pdfCell.text = pdfCell.text.replace(/(\d{3})(\d{3})(\d{4})/, '($1) $2-$3');
+                                            pdfCell.font = {
+                                                size: 8  // Cambia el número según el tamaño que necesites
+                                            }
+                                        } else if (gridCell.rowType === 'group') {
+                                            pdfCell.backgroundColor = '#BEDFE6';
+                                            pdfCell.font = {
+                                                size: 8,  // Cambia el número según el tamaño que necesites
+                                                style: 'bold'  // <-- esta línea aplica negrita
+                                            }
+                                        } else if (gridCell.rowType === 'totalFooter') {
+                                            pdfCell.font.style = 'italic';
+                                            pdfCell.font = {
+                                                size: 8,  // Cambia el número según el tamaño que necesites
+                                                style: 'bold'  // <-- esta línea aplica negrita     
+                                            }
+                                           
+                                        }
+
+                                        if(gridCell.rowType ==='header'){
+                                            pdfCell.backgroundColor = '#f0f0f0';
+                                            pdfCell.textColor = '#000';                                            
+                                            pdfCell.font .style= 'bold';
+                                        }else{
+                                            
+                                        }
+
+                                        pdfCell.borderColor = '#fafafa';
+
+
+                                        
+                                    },
+                                     customDrawCell({ rect }) {
+                                        
+
+                                         if(!variablesDinamicas['txt_hgi_' + reporteKey + '_ImprimioTitulo']){    
+                                            
+                                             variablesDinamicas['txt_hgi_' + reporteKey + '_ImprimioTitulo']=true;                                       
+                                             if (lastPoint.x < rect.x + rect.w) lastPoint.x = rect.x + rect.w;
+                                             if (lastPoint.y < rect.y + rect.h) lastPoint.y = rect.y + rect.h;
+                                             const pageWidth = doc.internal.pageSize.getWidth();
+
+                                             try {
+                                                 // Agregar logo
+                                                 doc.addImage(logoBase64, 'PNG', 15, 10, 30, 15); // x, y, width, height
+                                             } catch (e) {
+    
+                                             }
+
+                                             // Título centrado
+                                             var header = '';
+                                             try {
+                                                 header = $("#" + reporteKey + "_Lista_Plantillas").dxLookup('instance').option('value');//'REPORTE DE DOCUMENTOS';
+                                             } catch (e) {
+    
+                                             }
+                                             const headerWidth = doc.getTextDimensions(header).w;
+                                             doc.setFontSize(20);
+                                             doc.setTextColor(0);
+                                             doc.text(header, (pageWidth - headerWidth) / 2, 20);                                        
+                                         }
+                                  
+                                     }
                             }).then(() => {                                                                     
                                 var nombre_archivo = 'Documentos';
                                 try {
