@@ -2161,6 +2161,35 @@ variablesDinamicas[reporteKey + '_ConsultaDatos'] = function (datos, filtros_col
                         visible: true,
                         onClick() {
 
+
+                            
+                            var lista_empresas = JSON.parse(sessionStorage.getItem("ListadoEmpresas"));
+                            var datos_usuario = JSON.parse(sessionStorage.getItem("DatosUsuario"));                            
+                            var empresa = "";
+                            var usuario = "";
+                            var IntPeriodoAd = "";
+                            var IntAnoAd = "";
+                            var StrNit = "";
+                            var StrTipoId="";
+                            if (lista_empresas != undefined || lista_empresas != null) {
+
+                                if (datos_usuario != undefined || datos_usuario != null) {
+                                    IntPeriodoAd = datos_usuario[0].IntPeriodoAd;
+                                    usuario = datos_usuario[0].StrIdUsuario;
+                                    IntAnoAd = datos_usuario[0].IntAnoAd;
+
+                                    for (var i = 0; i < lista_empresas.length; i++) {
+                                        if (datos_usuario[0].IntEmpresaAd == lista_empresas[i].IntIdEmpresa) {
+                                            empresa = lista_empresas[i].StrEmpresa;
+                                            StrNit = lista_empresas[i].StrNit;
+                                            StrTipoId= lista_empresas[i].StrTipoId;
+                                        }
+                                    }
+                                }
+                            }
+
+
+
                             const grid = e.component;
                             
                             
@@ -2196,11 +2225,27 @@ variablesDinamicas[reporteKey + '_ConsultaDatos'] = function (datos, filtros_col
                                                 size: 8  // Cambia el número según el tamaño que necesites
                                             }
                                         } else if (gridCell.rowType === 'group') {
+
+                                            
+
                                             pdfCell.backgroundColor = '#BEDFE6';
                                             pdfCell.font = {
                                                 size: 8,  // Cambia el número según el tamaño que necesites
                                                 style: 'bold'  // <-- esta línea aplica negrita
                                             }
+
+                                            try {
+                                                if(gridCell.value!=undefined){
+                                                    const groupText = gridCell.value instanceof Date
+                                                        ? formatDate(gridCell.value)
+                                                        : String(gridCell.value);
+
+                                                    pdfCell.text =groupText;
+                                                }
+                                            } catch (e) {
+                                                console.error('Error imprimiendo grupo:', e);
+                                            }
+
                                         } else if (gridCell.rowType === 'totalFooter') {
                                             pdfCell.font.style = 'italic';
                                             pdfCell.font = {
@@ -2213,7 +2258,11 @@ variablesDinamicas[reporteKey + '_ConsultaDatos'] = function (datos, filtros_col
                                         if(gridCell.rowType ==='header'){
                                             pdfCell.backgroundColor = '#f0f0f0';
                                             pdfCell.textColor = '#000';                                            
-                                            pdfCell.font .style= 'bold';
+                                            pdfCell.font = {
+                                                size: 8,  // Cambia el número según el tamaño que necesites
+                                                style: 'bold'  // <-- esta línea aplica negrita     
+                                            }
+                                            pdfCell.text = pdfCell.text.toUpperCase(); // 🔠 transforma el texto
                                         }else{
                                             
                                         }
@@ -2248,9 +2297,55 @@ variablesDinamicas[reporteKey + '_ConsultaDatos'] = function (datos, filtros_col
     
                                              }
                                              const headerWidth = doc.getTextDimensions(header).w;
-                                             doc.setFontSize(20);
+
+                                             console.log(headerWidth);
+                                             //Nombre Empresa
+                                             doc.setFontSize(9);
                                              doc.setTextColor(0);
-                                             doc.text(header, (pageWidth - headerWidth) / 2, 20);                                        
+                                             doc.text(empresa,50,10);
+
+                                             //id_empresa
+                                             doc.setFontSize(9);
+                                             doc.setTextColor(0);
+                                             doc.text(StrTipoId +': '+ StrNit,50,15);
+
+                                             //Titulo
+                                             doc.setFontSize(9);
+                                             doc.setTextColor(0);
+                                             doc.text(header, 50, 20);   
+
+                                             doc.setFontSize(9);
+                                             doc.setTextColor(0);
+                                             doc.text('PERIODO '+ IntPeriodoAd + ' DE ' +IntAnoAd, 50, 25);  
+                                             
+                                            
+                                             const now = new Date();
+
+                                             const formattedDate = now.toISOString().split('T')[0]; // YYYY-MM-DD
+                                             const hours = now.getHours();
+                                             const minutes = String(now.getMinutes()).padStart(2, '0');
+                                             const ampm = hours >= 12 ? 'Pm' : 'Am';
+                                             const hour12 = hours % 12 === 0 ? 12 : hours % 12;
+                                             const formattedTime = `${hour12}:${minutes} ${ampm}`;
+
+                                             const fechaHora = `${formattedDate}\n${formattedTime}`;
+
+                                             // 🔹 Imprimir en la parte superior derecha
+                                             doc.setFontSize(9);
+                                             doc.setTextColor(50);
+                                             doc.text(fechaHora, pageWidth - 10, 15, {
+                                                 align: 'right'
+                                             });
+
+                                             //// (Opcional) Número de página abajo derecha
+                                             //doc.text(
+                                             //    `Página ${pageNumber} de ${totalPages}`,
+                                             //    pageWidth - 10,
+                                             //    doc.internal.pageSize.getHeight() - 10,
+                                             //    { align: 'right' }
+                                             //);
+
+                                             
                                          }
                                   
                                      }
@@ -2353,6 +2448,14 @@ customizeColumns: function (columns) {
 
 
 }
+
+const formatDate = (date) => {
+    const d = new Date(date);
+    const year = d.getFullYear();
+    const month = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+};
 
 variablesDinamicas[reporteKey + '_SendStorageRequest'] = function (IdSeguridad, plantilla_usuario, tipo, dataType, method, data) {
     var deferred = new $.Deferred;
