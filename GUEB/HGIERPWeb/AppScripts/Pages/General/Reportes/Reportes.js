@@ -266,10 +266,11 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
             titulo_Reporte_defecto = result.Datos.StrDescripcion;
             //$("#" + reporteKey + '_Lista_Plantillas').dxLookup({ value: '' });
 
+            $("#" + reporteKey + "_columnaMedio2").css("display", "block");
             //Filtros por Fecha
             if (result.Datos.IntTipoFiltro == 0) {
                 $("#" + reporteKey + "_columnaMedio").css("display", "block");
-                $("#" + reporteKey + "_columnaMedio2").css("display", "block");
+               
                 var data_fechas = ["Periodo", "Rango", "Fecha"];
                 $("#" + reporteKey + "_RBFechas").dxRadioGroup({
                     items: data_fechas,
@@ -294,11 +295,11 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                     }
                 });
             }
-
+            $("#" + reporteKey + "_columnaMedio2").css("display", "block");
             //Filtros por Periodos
             if (result.Datos.IntTipoFiltro == 1) {
                 $("#" + reporteKey + "_columnaMedio").css("display", "block");
-                $("#" + reporteKey + "_columnaMedio2").css("display", "block");
+               
                 $.ajax({
                     url: (JSON.parse(sessionStorage.getItem("AplicacionCodigo")) == 25) ? sessionStorage.getItem("RutaServicios") + 'api/CalendarioNom/ConsultarAnyo?valida_permiso=false' : sessionStorage.getItem("RutaServicios") + 'api/CalendarioAdmin/ConsultarAnyo?valida_permiso=false', type: 'GET',
                     headers:
@@ -393,7 +394,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
             //Sin filtro
             if (result.Datos.IntTipoFiltro == 2) {
                 $("#" + reporteKey + "_columnaMedio").css("display", "none");
-                $("#" + reporteKey + "_columnaMedio2").css("display", "none");
+                
             }
             //*******************
 
@@ -432,7 +433,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
 
     $('.plantilla_existe').hide();
     $("#" + reporteKey + "_columnaMedio").css("display", "none");
-    $("#" + reporteKey + "_columnaMedio2").css("display", "none");
+   
     $("#" + reporteKey + "_rowAccordion").css("display", "none");
 
     var lista_modulos = JSON.parse(sessionStorage.getItem("ListadoModulos"));
@@ -493,6 +494,11 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
         }
 
         gridDatos = $('#' + reporteKey + '_GridReportes').dxDataGrid({
+            onExporting(e) {
+                //const workbook = new ExcelJS.Workbook();
+                //const worksheet = workbook.addWorksheet('CountriesPopulation');
+               
+            },
             columnChooser: {
                 enabled: true,
                 allowSearch: true,
@@ -569,7 +575,10 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
                 enabled: true,
                 fileName: "Reporte",
                 id: reporteKey + "_BtnExportar",
-                allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel" }
+                allowExportSelectedData: false, 
+                texts: { 
+                    exportAll: "Exportar a Excel" 
+                }
             },
             //searchPanel: {
             //    visible: true,
@@ -2244,7 +2253,7 @@ variablesDinamicas[reporteKey + '_ConsultaDatos'] = function (datos, filtros_col
                                                 size: $("#" + reporteKey + "_Tamanio").dxTextBox('instance').option('value'),  // Cambia el número según el tamaño que necesites
                                                 name:   $("#" + reporteKey + "_Fuente").dxSelectBox('instance').option('value'),
                                             }
-                                            pdfCell.text = pdfCell.text.replace(/(\d{3})(\d{3})(\d{4})/, '($1) $2-$3');
+                                            pdfCell.text = pdfCell.text;// .replace(/(\d{3})(\d{3})(\d{4})/, '($1) $2-$3');
                                             
                                         } else if (gridCell.rowType === 'group') {
 
