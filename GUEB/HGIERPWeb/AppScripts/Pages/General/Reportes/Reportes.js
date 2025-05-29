@@ -8,6 +8,8 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
 
     // Instanciar variables globales
     variablesDinamicas['txt_hgi_' + reporteKey + '_ImprimioTitulo'] = false;
+    variablesDinamicas['txt_hgi_' + reporteKey + '_Pagina_Actual'] =1;
+
     variablesDinamicas['txt_hgi_' + reporteKey + '_paginacionReporte'] = true;
     variablesDinamicas['txt_hgi_' + reporteKey + '_Usuario'];
     variablesDinamicas['txt_hgi_' + reporteKey + '_Tipo_Reporte']; //99 Sistema, 1 Compartido, 0 Propios
@@ -26,6 +28,14 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
         //key: "StrIdSeguridad",
         data: variablesDinamicas['txt_hgi_' + reporteKey + '_Documentos']
     });
+
+
+   
+
+
+
+
+
 
     var Ingresar, Editar, Eliminar, titulo_Reporte_defecto;
 
@@ -185,6 +195,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
             // if (result.Datos.length > 0) {
 
             $("#" + reporteKey + "_columnaMedio").css("display", "block");
+            $("#" + reporteKey + "_columnaMedio2").css("display", "block");
             $("#" + reporteKey + "_rowAccordion").css("display", "block");
 
             //$('#' + reporteKey + '_Lista_Plantillas').dxLookup({
@@ -258,6 +269,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
             //Filtros por Fecha
             if (result.Datos.IntTipoFiltro == 0) {
                 $("#" + reporteKey + "_columnaMedio").css("display", "block");
+                $("#" + reporteKey + "_columnaMedio2").css("display", "block");
                 var data_fechas = ["Periodo", "Rango", "Fecha"];
                 $("#" + reporteKey + "_RBFechas").dxRadioGroup({
                     items: data_fechas,
@@ -286,6 +298,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
             //Filtros por Periodos
             if (result.Datos.IntTipoFiltro == 1) {
                 $("#" + reporteKey + "_columnaMedio").css("display", "block");
+                $("#" + reporteKey + "_columnaMedio2").css("display", "block");
                 $.ajax({
                     url: (JSON.parse(sessionStorage.getItem("AplicacionCodigo")) == 25) ? sessionStorage.getItem("RutaServicios") + 'api/CalendarioNom/ConsultarAnyo?valida_permiso=false' : sessionStorage.getItem("RutaServicios") + 'api/CalendarioAdmin/ConsultarAnyo?valida_permiso=false', type: 'GET',
                     headers:
@@ -380,6 +393,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
             //Sin filtro
             if (result.Datos.IntTipoFiltro == 2) {
                 $("#" + reporteKey + "_columnaMedio").css("display", "none");
+                $("#" + reporteKey + "_columnaMedio2").css("display", "none");
             }
             //*******************
 
@@ -418,6 +432,7 @@ app.controller('ReportesController', function ReportesController($scope, $routeP
 
     $('.plantilla_existe').hide();
     $("#" + reporteKey + "_columnaMedio").css("display", "none");
+    $("#" + reporteKey + "_columnaMedio2").css("display", "none");
     $("#" + reporteKey + "_rowAccordion").css("display", "none");
 
     var lista_modulos = JSON.parse(sessionStorage.getItem("ListadoModulos"));
@@ -2198,9 +2213,10 @@ variablesDinamicas[reporteKey + '_ConsultaDatos'] = function (datos, filtros_col
 
                             grid.selectRowsByIndexes(rowIndexesToExport, true); // <-- no necesita clave
 
+                            var orientacion = ($("#" + reporteKey + "_Orientacion").dxCheckBox('instance').option('value'))?'landscape':"portrait";
 
                             variablesDinamicas['txt_hgi_' + reporteKey + '_ImprimioTitulo']=false;
-                            const doc = new jsPDF();
+                            const doc = new jsPDF({ orientation: orientacion, unit: 'mm', format: 'a4' });
                             const lastPoint = { x: 0, y: 0 };
                             var logoBase64 = "";
                             SrvEmpresas.ConsultarImagen(1).then(function (data) {
@@ -2211,27 +2227,34 @@ variablesDinamicas[reporteKey + '_ConsultaDatos'] = function (datos, filtros_col
                                     jsPDFDocument: doc,
                                     component: e.component,
                                     //selectedRowsOnly: true,
-                                    topLeft: { x: 1, y: 20 }, // se deja espacio para imagen + encabezado
-                                    //columnWidths: [25, 30, 22, 40, 22, 22],                                                                      
+                                    topLeft: { x: (-15) +$("#" + reporteKey + "_MargenIzquierdo").dxNumberBox('instance').option('value') , y: 20 }, // se deja espacio para imagen + encabezado
+                                    //columnWidths:'100%',// [25, 30, 22, 40, 22, 22],                                     
                                     customizeCell({ pdfCell, gridCell }) {
-                                     
+                                       
+                                       
+                                        
+
                                         pdfCell.font = {
-                                            size: 8  // Cambia el número según el tamaño que necesites
+                                            size: $("#" + reporteKey + "_Tamanio").dxTextBox('instance').option('value')  // Cambia el número según el tamaño que necesites
                                         }
                                        
                                         if (gridCell.rowType === 'data') {
-                                            pdfCell.text = pdfCell.text.replace(/(\d{3})(\d{3})(\d{4})/, '($1) $2-$3');
+
                                             pdfCell.font = {
-                                                size: 8  // Cambia el número según el tamaño que necesites
+                                                size: $("#" + reporteKey + "_Tamanio").dxTextBox('instance').option('value'),  // Cambia el número según el tamaño que necesites
+                                                name:   $("#" + reporteKey + "_Fuente").dxSelectBox('instance').option('value'),
                                             }
+                                            pdfCell.text = pdfCell.text.replace(/(\d{3})(\d{3})(\d{4})/, '($1) $2-$3');
+                                            
                                         } else if (gridCell.rowType === 'group') {
 
                                             
 
                                             pdfCell.backgroundColor = '#BEDFE6';
                                             pdfCell.font = {
-                                                size: 8,  // Cambia el número según el tamaño que necesites
-                                                style: 'bold'  // <-- esta línea aplica negrita
+                                                size: $("#" + reporteKey + "_Tamanio").dxTextBox('instance').option('value'),  // Cambia el número según el tamaño que necesites
+                                                style: 'bold',
+                                                name:   $("#" + reporteKey + "_Fuente").dxSelectBox('instance').option('value'),
                                             }
 
                                             try {
@@ -2246,11 +2269,11 @@ variablesDinamicas[reporteKey + '_ConsultaDatos'] = function (datos, filtros_col
                                                 console.error('Error imprimiendo grupo:', e);
                                             }
 
-                                        } else if (gridCell.rowType === 'totalFooter') {
-                                            pdfCell.font.style = 'italic';
+                                        } else if (gridCell.rowType === 'totalFooter') {                                           
                                             pdfCell.font = {
-                                                size: 8,  // Cambia el número según el tamaño que necesites
-                                                style: 'bold'  // <-- esta línea aplica negrita     
+                                                size: $("#" + reporteKey + "_Tamanio").dxTextBox('instance').option('value'),  // Cambia el número según el tamaño que necesites
+                                                style: 'bold',
+                                                name:   $("#" + reporteKey + "_Fuente").dxSelectBox('instance').option('value'),
                                             }
                                            
                                         }
@@ -2259,8 +2282,9 @@ variablesDinamicas[reporteKey + '_ConsultaDatos'] = function (datos, filtros_col
                                             pdfCell.backgroundColor = '#f0f0f0';
                                             pdfCell.textColor = '#000';                                            
                                             pdfCell.font = {
-                                                size: 8,  // Cambia el número según el tamaño que necesites
-                                                style: 'bold'  // <-- esta línea aplica negrita     
+                                                size: $("#" + reporteKey + "_Tamanio").dxTextBox('instance').option('value'),  // Cambia el número según el tamaño que necesites
+                                                style: 'bold',
+                                                name:   $("#" + reporteKey + "_Fuente").dxSelectBox('instance').option('value'),
                                             }
                                             pdfCell.text = pdfCell.text.toUpperCase(); // 🔠 transforma el texto
                                         }else{
@@ -2268,23 +2292,38 @@ variablesDinamicas[reporteKey + '_ConsultaDatos'] = function (datos, filtros_col
                                         }
 
                                         pdfCell.borderColor = '#fafafa';
-
-
-                                        
+                                                                               
                                     },
                                      customDrawCell({ rect }) {
                                         
+                                        
+                                         console.log(doc.internal.getCurrentPageInfo().pageNumber);
 
-                                         if(!variablesDinamicas['txt_hgi_' + reporteKey + '_ImprimioTitulo']){    
+
+                                         if(!variablesDinamicas['txt_hgi_' + reporteKey + '_ImprimioTitulo'] ||  variablesDinamicas['txt_hgi_' + reporteKey + '_Pagina_Actual']!= doc.internal.getCurrentPageInfo().pageNumber ){    
                                             
+                                             doc.internal.pageSize.width = doc.internal.pageSize.getWidth() -(15)+ $("#" + reporteKey + "_MargenDerecho").dxNumberBox('instance').option('value');
+
+                                             variablesDinamicas['txt_hgi_' + reporteKey + '_Pagina_Actual']= doc.internal.getCurrentPageInfo().pageNumber
+                                         }
+
+
+                                         if(!variablesDinamicas['txt_hgi_' + reporteKey + '_ImprimioTitulo'] ){    
+                                            
+                                            
+
+                                             variablesDinamicas['txt_hgi_' + reporteKey + '_Pagina_Actual']= doc.internal.getCurrentPageInfo().pageNumber
+                                             
                                              variablesDinamicas['txt_hgi_' + reporteKey + '_ImprimioTitulo']=true;                                       
                                              if (lastPoint.x < rect.x + rect.w) lastPoint.x = rect.x + rect.w;
                                              if (lastPoint.y < rect.y + rect.h) lastPoint.y = rect.y + rect.h;
                                              const pageWidth = doc.internal.pageSize.getWidth();
 
+                                             console.log(lastPoint);
+
                                              try {
                                                  // Agregar logo
-                                                 doc.addImage(logoBase64, 'PNG', 15, 10, 30, 15); // x, y, width, height
+                                                 doc.addImage(logoBase64, 'PNG', $("#" + reporteKey + "_MargenIzquierdo").dxNumberBox('instance').option('value'), 10, 30, 15); // x, y, width, height
                                              } catch (e) {
     
                                              }
@@ -2297,25 +2336,28 @@ variablesDinamicas[reporteKey + '_ConsultaDatos'] = function (datos, filtros_col
     
                                              }
                                              const headerWidth = doc.getTextDimensions(header).w;
-
-                                             console.log(headerWidth);
+                                             
                                              //Nombre Empresa
-                                             doc.setFontSize(9);
+                                             doc.setFontSize($("#" + reporteKey + "_Tamanio").dxTextBox('instance').option('value'));
                                              doc.setTextColor(0);
+                                             doc.setFont($("#" + reporteKey + "_Fuente").dxSelectBox('instance').option('value'), 'normal');
                                              doc.text(empresa,50,10);
 
                                              //id_empresa
-                                             doc.setFontSize(9);
+                                             doc.setFontSize($("#" + reporteKey + "_Tamanio").dxTextBox('instance').option('value'));
                                              doc.setTextColor(0);
+                                             doc.setFont($("#" + reporteKey + "_Fuente").dxSelectBox('instance').option('value'), 'normal');
                                              doc.text(StrTipoId +': '+ StrNit,50,15);
 
                                              //Titulo
-                                             doc.setFontSize(9);
+                                             doc.setFontSize($("#" + reporteKey + "_Tamanio").dxTextBox('instance').option('value'));
                                              doc.setTextColor(0);
+                                             doc.setFont($("#" + reporteKey + "_Fuente").dxSelectBox('instance').option('value'), 'normal');
                                              doc.text(header, 50, 20);   
 
-                                             doc.setFontSize(9);
+                                             doc.setFontSize($("#" + reporteKey + "_Tamanio").dxTextBox('instance').option('value'));
                                              doc.setTextColor(0);
+                                             doc.setFont($("#" + reporteKey + "_Fuente").dxSelectBox('instance').option('value'), 'normal');
                                              doc.text('PERIODO '+ IntPeriodoAd + ' DE ' +IntAnoAd, 50, 25);  
                                              
                                             
@@ -2331,9 +2373,10 @@ variablesDinamicas[reporteKey + '_ConsultaDatos'] = function (datos, filtros_col
                                              const fechaHora = `${formattedDate}\n${formattedTime}`;
 
                                              // 🔹 Imprimir en la parte superior derecha
-                                             doc.setFontSize(9);
+                                             doc.setFontSize($("#" + reporteKey + "_Tamanio").dxTextBox('instance').option('value'));
                                              doc.setTextColor(50);
-                                             doc.text(fechaHora, pageWidth - 10, 15, {
+                                             doc.setFont($("#" + reporteKey + "_Fuente").dxSelectBox('instance').option('value'), 'normal');
+                                             doc.text(fechaHora, pageWidth - $("#" + reporteKey + "_MargenDerecho").dxNumberBox('instance').option('value'), 15, {
                                                  align: 'right'
                                              });
 
@@ -2347,6 +2390,8 @@ variablesDinamicas[reporteKey + '_ConsultaDatos'] = function (datos, filtros_col
 
                                              
                                          }
+                                         
+                                         doc.setFont($("#" + reporteKey + "_Fuente").dxSelectBox('instance').option('value'), 'normal');
                                   
                                      }
                             }).then(() => {                                                                     
@@ -2356,6 +2401,7 @@ variablesDinamicas[reporteKey + '_ConsultaDatos'] = function (datos, filtros_col
                                 } catch (e) {
     
                                 }
+                               
                                 doc.save(nombre_archivo+ '.pdf');
                             });
                         });
@@ -2526,6 +2572,45 @@ variablesDinamicas[reporteKey + '_ActualizarCamposPlantilla'] = function (report
     $.ajax(storageRequestSettings);
     return deferred.promise();
 }
+
+const fuentesExtendidas = [
+         { name: 'Arial', value: 'arial' },
+         { name: 'Helvetica', value: 'helvetica' },
+         { name: 'Times', value: 'times' },
+         { name: 'Courier', value: 'courier' }
+];
+
+
+$("#" + reporteKey + "_Fuente").dxSelectBox({
+    dataSource: fuentesExtendidas,
+    displayExpr: 'name',
+    valueExpr: 'value',
+    placeholder: 'Selecciona una fuente',
+    value: 'arial',
+    label: "Fuente",
+});
+
+$("#" + reporteKey + "_Tamanio").dxTextBox({   
+    label: "Tamaño",
+    value:8
+});
+
+$("#" + reporteKey + "_Orientacion").dxCheckBox({
+    value: false,    
+    text: 'Generar PDF en Horizontal',   
+});
+
+$("#" + reporteKey + "_MargenIzquierdo").dxNumberBox({   
+    label: "Margen Izquierdo",
+    value:10
+});
+
+$("#" + reporteKey + "_MargenDerecho").dxNumberBox({   
+    label: "Margen Derecho",
+    value:10
+});
+
+
 
 });
 
