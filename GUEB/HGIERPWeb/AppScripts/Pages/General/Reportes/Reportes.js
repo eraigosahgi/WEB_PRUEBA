@@ -1796,8 +1796,7 @@ variablesDinamicas[reporteKey + '_GenerarReportePag'] = function (sql, ordenJson
 
     // Construir la URL con los parámetros
     var urlApi = sessionStorage.getItem("RutaServicios") + '/api/Reportes/ConsultarSoloPag';
-
-    console.log("Segunda vez: ", ordenJson);
+  
     var requestData = {
         sql: sql,
         orden: ordenJson,
@@ -2186,6 +2185,8 @@ variablesDinamicas[reporteKey + '_ConsultaDatos'] = function (datos, filtros_col
                         onClick() {
 
 
+                            let paginaActual = 0;
+                            let primeraFilaPorPagina = {};
                             
                             var lista_empresas = JSON.parse(sessionStorage.getItem("ListadoEmpresas"));
                             var datos_usuario = JSON.parse(sessionStorage.getItem("DatosUsuario"));                            
@@ -2215,7 +2216,7 @@ variablesDinamicas[reporteKey + '_ConsultaDatos'] = function (datos, filtros_col
 
 
                             const grid = e.component;
-                            
+                            let paginaPorFila = {};
                             
                             const visibleDataRows = grid.getVisibleRows();//.filter(r => r.rowType === 'data');
                             const rowIndexesToExport = visibleDataRows.map((r, i) => i);
@@ -2240,8 +2241,15 @@ variablesDinamicas[reporteKey + '_ConsultaDatos'] = function (datos, filtros_col
                                     //columnWidths:'100%',// [25, 30, 22, 40, 22, 22],                                     
                                     customizeCell({ pdfCell, gridCell }) {
                                        
-                                       
-                                        
+                                        const fila = gridCell.rowIndex;
+
+                                        // Busca si esta fila es la primera de su página
+                                        for (const pagina in primeraFilaPorPagina) {
+                                            if (primeraFilaPorPagina[pagina] === fila) {
+                                                pdfCell.paddingTop = 100; // 🟢 empuja hacia abajo solo esta fila
+                                                break;
+                                            }
+                                        }
 
                                         pdfCell.font = {
                                             size: $("#" + reporteKey + "_Tamanio").dxTextBox('instance').option('value')  // Cambia el número según el tamaño que necesites
@@ -2303,104 +2311,152 @@ variablesDinamicas[reporteKey + '_ConsultaDatos'] = function (datos, filtros_col
                                         pdfCell.borderColor = '#fafafa';
                                                                                
                                     },
-                                     customDrawCell({ rect }) {
+                                     customDrawCell({ rect ,rowIndex }) {
+                                                                                
                                         
-                                        
-                                         console.log(doc.internal.getCurrentPageInfo().pageNumber);
 
+                                         try {
 
-                                         if(!variablesDinamicas['txt_hgi_' + reporteKey + '_ImprimioTitulo'] ||  variablesDinamicas['txt_hgi_' + reporteKey + '_Pagina_Actual']!= doc.internal.getCurrentPageInfo().pageNumber ){    
+                                             if(!variablesDinamicas['txt_hgi_' + reporteKey + '_ImprimioTitulo'] ||  variablesDinamicas['txt_hgi_' + reporteKey + '_Pagina_Actual']!= doc.internal.getCurrentPageInfo().pageNumber ){    
                                             
-                                             doc.internal.pageSize.width = doc.internal.pageSize.getWidth() -(15)+ $("#" + reporteKey + "_MargenDerecho").dxNumberBox('instance').option('value');
+                                                
 
-                                             variablesDinamicas['txt_hgi_' + reporteKey + '_Pagina_Actual']= doc.internal.getCurrentPageInfo().pageNumber
-                                         }
+                                                 doc.internal.pageSize.width = doc.internal.pageSize.getWidth() -(15)+ $("#" + reporteKey + "_MargenDerecho").dxNumberBox('instance').option('value');
 
+                                                 variablesDinamicas['txt_hgi_' + reporteKey + '_Pagina_Actual']= doc.internal.getCurrentPageInfo().pageNumber
+                                             }                                    
 
-                                         if(!variablesDinamicas['txt_hgi_' + reporteKey + '_ImprimioTitulo'] ){    
+                                             if(!variablesDinamicas['txt_hgi_' + reporteKey + '_ImprimioTitulo'] ){    
                                             
-                                            
+                                                
 
-                                             variablesDinamicas['txt_hgi_' + reporteKey + '_Pagina_Actual']= doc.internal.getCurrentPageInfo().pageNumber
+                                                
+
+                                                 variablesDinamicas['txt_hgi_' + reporteKey + '_Pagina_Actual']= doc.internal.getCurrentPageInfo().pageNumber
                                              
-                                             variablesDinamicas['txt_hgi_' + reporteKey + '_ImprimioTitulo']=true;                                       
-                                             if (lastPoint.x < rect.x + rect.w) lastPoint.x = rect.x + rect.w;
-                                             if (lastPoint.y < rect.y + rect.h) lastPoint.y = rect.y + rect.h;
-                                             const pageWidth = doc.internal.pageSize.getWidth();
+                                                 variablesDinamicas['txt_hgi_' + reporteKey + '_ImprimioTitulo']=true;                                       
+                                                 if (lastPoint.x < rect.x + rect.w) lastPoint.x = rect.x + rect.w;
+                                                 if (lastPoint.y < rect.y + rect.h) lastPoint.y = rect.y + rect.h;
+                                                 const pageWidth = doc.internal.pageSize.getWidth();                                            
 
-                                             console.log(lastPoint);
-
-                                             try {
-                                                 // Agregar logo
-                                                 doc.addImage(logoBase64, 'PNG', $("#" + reporteKey + "_MargenIzquierdo").dxNumberBox('instance').option('value'), 10, 30, 15); // x, y, width, height
-                                             } catch (e) {
+                                                 try {
+                                                     // Agregar logo
+                                                     doc.addImage(logoBase64, 'PNG', $("#" + reporteKey + "_MargenIzquierdo").dxNumberBox('instance').option('value'), 10, 30, 15); // x, y, width, height
+                                                 } catch (e) {
     
+                                                 }
+
+                                                 // Título centrado
+                                                 var header = '';
+                                                 try {
+                                                     header = $("#" + reporteKey + "_Lista_Plantillas").dxLookup('instance').option('value');//'REPORTE DE DOCUMENTOS';
+                                                 } catch (e) {
+    
+                                                 }
+                                                 const headerWidth = doc.getTextDimensions(header).w;
+                                             
+                                                 var margen_t = ($("#" + reporteKey + "_MargenIzquierdo").dxNumberBox('instance').option('value'));
+                                                 var margen_titulos= 35+ margen_t;
+                                                 //Nombre Empresa
+                                                 doc.setFontSize($("#" + reporteKey + "_Tamanio").dxTextBox('instance').option('value'));
+                                                 doc.setTextColor(0);
+                                                 doc.setFont($("#" + reporteKey + "_Fuente").dxSelectBox('instance').option('value'), 'normal');
+                                                 doc.text(empresa,margen_titulos,10);
+
+                                                 //id_empresa
+                                                 doc.setFontSize($("#" + reporteKey + "_Tamanio").dxTextBox('instance').option('value'));
+                                                 doc.setTextColor(0);
+                                                 doc.setFont($("#" + reporteKey + "_Fuente").dxSelectBox('instance').option('value'), 'normal');
+                                                 doc.text(StrTipoId +': '+ StrNit,margen_titulos,15);
+
+                                                 //Titulo
+                                                 doc.setFontSize($("#" + reporteKey + "_Tamanio").dxTextBox('instance').option('value'));
+                                                 doc.setTextColor(0);
+                                                 doc.setFont($("#" + reporteKey + "_Fuente").dxSelectBox('instance').option('value'), 'normal');
+                                                 doc.text(header, margen_titulos, 20);   
+
+                                                 doc.setFontSize($("#" + reporteKey + "_Tamanio").dxTextBox('instance').option('value'));
+                                                 doc.setTextColor(0);
+                                                 doc.setFont($("#" + reporteKey + "_Fuente").dxSelectBox('instance').option('value'), 'normal');
+
+                                             
+
+                                                   
+                                                 try {
+      
+                                                     const fecha = new Date($("#2350011_FechaDesde").dxDateBox("instance").option("value"));
+                                                     const yyyy = fecha.getFullYear();
+                                                     const mm = String(fecha.getMonth() + 1).padStart(2, '0');
+                                                     const dd = String(fecha.getDate()).padStart(2, '0');
+
+                                                     const fecha_desde = `${yyyy}-${mm}-${dd}`;    
+
+                                                     const fecha2 = new Date($("#2350011_FechaDesde").dxDateBox("instance").option("value"));
+                                                     const yyyy2 = fecha2.getFullYear();
+                                                     const mm2 = String(fecha2.getMonth() + 1).padStart(2, '0');
+                                                     const dd2 = String(fecha2.getDate()).padStart(2, '0');
+
+                                                     const fecha_hasta = `${yyyy2}-${mm2}-${dd2}`;    
+
+                                                     switch ($("#" + reporteKey + "_RBFechas").dxRadioGroup("instance").option().value) {
+                                                         case "Periodo":
+                                                             doc.text('PERIODO '+ IntPeriodoAd + ' DE ' +IntAnoAd, margen_titulos, 25);
+                                                             break;
+                                                         case "Rango":
+                                                     
+
+                                                                                                     
+                                                             doc.text('ENTRE '+ fecha_desde + ' Y ' +fecha_hasta, 50, 25);
+                                                             break;
+                                                         case "Fecha":
+                                                                                                              
+                                                             doc.text('FECHA '+ fecha_desde, margen_titulos, 25);
+                                                             break;                                                 
+                                                         default:
+                                                             doc.text('PERIODO '+ IntPeriodoAd + ' DE ' +IntAnoAd, margen_titulos, 25);
+                                                             break;
+                                                     }
+
+                                                 } catch (e) {
+                                                     console.error("Error en el proceso de titulos de fecha", e);
+                                                 }
+
+
+                                                 const now = new Date();
+
+                                                 const formattedDate = now.toISOString().split('T')[0]; // YYYY-MM-DD
+                                                 const hours = now.getHours();
+                                                 const minutes = String(now.getMinutes()).padStart(2, '0');
+                                                 const ampm = hours >= 12 ? 'Pm' : 'Am';
+                                                 const hour12 = hours % 12 === 0 ? 12 : hours % 12;
+                                                 const formattedTime = `${hour12}:${minutes} ${ampm}`;
+
+                                                 const fechaHora = `${formattedDate}\n${formattedTime}`;
+
+                                                 // 🔹 Imprimir en la parte superior derecha
+                                                 doc.setFontSize($("#" + reporteKey + "_Tamanio").dxTextBox('instance').option('value'));
+                                                 doc.setTextColor(50);
+                                                 doc.setFont($("#" + reporteKey + "_Fuente").dxSelectBox('instance').option('value'), 'normal');
+                                                 doc.text(fechaHora, pageWidth - $("#" + reporteKey + "_MargenDerecho").dxNumberBox('instance').option('value'), 15, {
+                                                     align: 'right'
+                                                 });
+
+                                                 //// (Opcional) Número de página abajo derecha
+                                                 //doc.text(
+                                                 //    `Página ${pageNumber} de ${totalPages}`,
+                                                 //    pageWidth - 10,
+                                                 //    doc.internal.pageSize.getHeight() - 10,
+                                                 //    { align: 'right' }
+                                                 //);
+
+                                                
                                              }
 
-                                             // Título centrado
-                                             var header = '';
-                                             try {
-                                                 header = $("#" + reporteKey + "_Lista_Plantillas").dxLookup('instance').option('value');//'REPORTE DE DOCUMENTOS';
-                                             } catch (e) {
-    
-                                             }
-                                             const headerWidth = doc.getTextDimensions(header).w;
-                                             
-                                             //Nombre Empresa
-                                             doc.setFontSize($("#" + reporteKey + "_Tamanio").dxTextBox('instance').option('value'));
-                                             doc.setTextColor(0);
-                                             doc.setFont($("#" + reporteKey + "_Fuente").dxSelectBox('instance').option('value'), 'normal');
-                                             doc.text(empresa,50,10);
-
-                                             //id_empresa
-                                             doc.setFontSize($("#" + reporteKey + "_Tamanio").dxTextBox('instance').option('value'));
-                                             doc.setTextColor(0);
-                                             doc.setFont($("#" + reporteKey + "_Fuente").dxSelectBox('instance').option('value'), 'normal');
-                                             doc.text(StrTipoId +': '+ StrNit,50,15);
-
-                                             //Titulo
-                                             doc.setFontSize($("#" + reporteKey + "_Tamanio").dxTextBox('instance').option('value'));
-                                             doc.setTextColor(0);
-                                             doc.setFont($("#" + reporteKey + "_Fuente").dxSelectBox('instance').option('value'), 'normal');
-                                             doc.text(header, 50, 20);   
-
-                                             doc.setFontSize($("#" + reporteKey + "_Tamanio").dxTextBox('instance').option('value'));
-                                             doc.setTextColor(0);
-                                             doc.setFont($("#" + reporteKey + "_Fuente").dxSelectBox('instance').option('value'), 'normal');
-                                             doc.text('PERIODO '+ IntPeriodoAd + ' DE ' +IntAnoAd, 50, 25);  
-                                             
                                             
-                                             const now = new Date();
-
-                                             const formattedDate = now.toISOString().split('T')[0]; // YYYY-MM-DD
-                                             const hours = now.getHours();
-                                             const minutes = String(now.getMinutes()).padStart(2, '0');
-                                             const ampm = hours >= 12 ? 'Pm' : 'Am';
-                                             const hour12 = hours % 12 === 0 ? 12 : hours % 12;
-                                             const formattedTime = `${hour12}:${minutes} ${ampm}`;
-
-                                             const fechaHora = `${formattedDate}\n${formattedTime}`;
-
-                                             // 🔹 Imprimir en la parte superior derecha
-                                             doc.setFontSize($("#" + reporteKey + "_Tamanio").dxTextBox('instance').option('value'));
-                                             doc.setTextColor(50);
                                              doc.setFont($("#" + reporteKey + "_Fuente").dxSelectBox('instance').option('value'), 'normal');
-                                             doc.text(fechaHora, pageWidth - $("#" + reporteKey + "_MargenDerecho").dxNumberBox('instance').option('value'), 15, {
-                                                 align: 'right'
-                                             });
-
-                                             //// (Opcional) Número de página abajo derecha
-                                             //doc.text(
-                                             //    `Página ${pageNumber} de ${totalPages}`,
-                                             //    pageWidth - 10,
-                                             //    doc.internal.pageSize.getHeight() - 10,
-                                             //    { align: 'right' }
-                                             //);
-
-                                             
+                                         } catch (e) {
+                                             console.error("Error en el titulo",e);
                                          }
-                                         
-                                         doc.setFont($("#" + reporteKey + "_Fuente").dxSelectBox('instance').option('value'), 'normal');
                                   
                                      }
                             }).then(() => {                                                                     
