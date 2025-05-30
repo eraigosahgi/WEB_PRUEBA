@@ -1,5 +1,6 @@
 ﻿using HGICtrlGeneral;
 using HGICtrlUtilidades;
+using HGICtrlUtilidades.Recursos;
 using HGIData.ControllerSql;
 using HGIData.HGIServiciosWeb;
 using HGIData.Modelo;
@@ -83,6 +84,95 @@ namespace HGICtrlAdministrativo.Productos
                 throw new ApplicationException(excepcion.Message, excepcion.InnerException);
             }
         }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene los saldos de inventario
+        /// </summary>
+        /// <param name="codigo_producto">codigo_producto</param>
+        /// <param name="codigo_bodega">codigo_bodega</param>
+        /// <param name="codigo_lote">codigo_lote</param>
+        /// <param name="codigo_empresa">codigo_empresa</param>
+        /// <returns>Saldos de inventario</returns>
+        public List<Saldo> Obtener(string codigo_producto, string codigo_bodega, string codigo_lote, string codigo_empresa)
+        {
+            try
+            {
+                List<Saldo> saldos_producto = new List<Saldo>();
+
+                if (string.IsNullOrWhiteSpace(codigo_producto))
+                    throw new ArgumentException(string.Format(RecursoMensajes.ArgumentNullError, "string", "codigo_producto"));
+
+                if (string.IsNullOrWhiteSpace(codigo_bodega))
+                    throw new ArgumentException(string.Format(RecursoMensajes.ArgumentNullError, "string", "codigo_bodega"));
+
+                if (string.IsNullOrWhiteSpace(codigo_lote))
+                    throw new ArgumentException(string.Format(RecursoMensajes.ArgumentNullError, "string", "codigo_lote"));
+
+                if (string.IsNullOrWhiteSpace(codigo_empresa))
+                    throw new ArgumentException(string.Format(RecursoMensajes.ArgumentNullError, "string", "codigo_empresa"));
+
+
+                int mes = Cl_Fecha.GetFecha().Month;
+                int anyo = Cl_Fecha.GetFecha().Year;
+
+                var saldos = (from saldo in context.Sp_Inventario(codigo_empresa, anyo, mes, codigo_producto, codigo_bodega, codigo_lote, null, null, null, null)
+                              select saldo).ToList();
+
+                if (saldos.Any())
+                {
+                    // obtener el maestro de colores
+                    Ctrl_Colores _color = new Ctrl_Colores(autenticacion);
+                   
+                    List<Color> colores = _color.ConsultarColor("*");
+
+                    // obtener el maestro de tallas
+                    Ctrl_Tallas _talla = new Ctrl_Tallas(autenticacion);
+
+                    List<Talla> tallas = _talla.ConsultarTallas("*");
+
+                    foreach (var item in saldos)
+                    {
+                        string talla_descripcion = "";
+                        string color_descripcion = "";
+
+                        try
+                        {
+                            talla_descripcion = tallas.Where(_t => _t.Codigo.Equals(item.StrTalla)).FirstOrDefault().Descripcion;
+                            color_descripcion = colores.Where(_c => _c.Codigo.Equals(item.StrColor)).FirstOrDefault().Descripcion;
+                        }
+                        catch
+                        {
+                        }
+
+                        saldos_producto.Add(new Saldo(
+                            item.IntEmpresa.Value,
+                            item.StrIdProducto,
+                            item.IntBodega,
+                            (!string.IsNullOrEmpty(item.StrLote)) ? (item.StrLote) : "0",
+                            item.IntAno.Value,
+                            item.IntPeriodo.Value,
+                            (!string.IsNullOrEmpty(item.StrTalla)) ? (item.StrTalla) : "0",
+                            (!string.IsNullOrEmpty(item.StrColor)) ? (item.StrColor) : "0",
+                            (item.IntCantidadFinal.HasValue) ? item.IntCantidadFinal.Value : 0,
+                            (item.IntValorFinal.HasValue) ? item.IntValorFinal.Value : 0,
+                            (!string.IsNullOrEmpty(item.StrSKU)) ? (item.StrSKU) : "",
+                            (!string.IsNullOrEmpty(item.StrEAN)) ? (item.StrEAN) : "",
+                            (!string.IsNullOrEmpty(talla_descripcion)) ? (talla_descripcion) : "",
+                            (!string.IsNullOrEmpty(color_descripcion)) ? (color_descripcion) : "",
+                            item.VencimientoLote.Value
+                            ));
+                    }
+                }
+
+                return saldos_producto;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
 
         #endregion
     }

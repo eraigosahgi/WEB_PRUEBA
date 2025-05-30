@@ -1253,6 +1253,30 @@ namespace HGICtrlGeneral.Usuarios
                 throw new ApplicationException(excepcion.Message, excepcion.InnerException);
             }
         }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene Usuarios por nombre de usuario
+        /// </summary>
+        /// <param name="nombre_usuario">nombre_usuario</param>
+        /// <returns>Usuarios por nombre de usuario</returns>
+        public List<TblUsuarios> CosultarListaUsuarios(string nombre_usuario)
+        {
+            try
+            {
+                var usuarios = (from usuario in context.TblUsuarios
+                               where (usuario.StrIdUsuario.Equals(nombre_usuario) || nombre_usuario.Equals("*"))
+                               && usuario.IntEstadoUsuario == 1
+                               select usuario).ToList();
+
+                return usuarios;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
         #endregion
 
     }

@@ -18,7 +18,7 @@ using System.Net.Http;
 using System.Web;
 using System.Web.Http;
 using WebApi.Jwt.Filters;
-
+using HGIData.HGIServiciosWeb;
 
 namespace HGIWebApi.ApiControllers
 {
@@ -304,7 +304,8 @@ namespace HGIWebApi.ApiControllers
                 Ctrl_Tallas ctrl_Tallas = new Ctrl_Tallas(auth);
                 List<TblTallas> datos = ctrl_Tallas.ConsultarCodigo(codigo);
 
-                List<HGIData.HGIServiciosWeb.Talla> resultado = (from item in datos select HGIData.HGIServiciosWeb.Talla.Convertir(item)).ToList();
+                Talla convertir_talla = new Talla();
+                List<HGIData.HGIServiciosWeb.Talla> resultado = (from item in datos select convertir_talla.Convertir(item)).ToList();
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }

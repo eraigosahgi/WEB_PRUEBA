@@ -4459,6 +4459,70 @@ namespace HGICtrlAdministrativo.Movimientos
             }
         }
 
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene la cantidad de compras por rango de fechas.
+        /// </summary>
+        /// <param name="codigo_tercero">codigo_tercero</param>
+        /// <param name="codigo_producto">codigo_producto</param>
+        /// <param name="fecha_inicio">fecha_inicio</param>
+        /// <param name="fecha_fin">fecha_fin</param>
+        /// <returns>Cantidad de compras tipo integer</returns>
+        public decimal CantidadCompras(string codigo_tercero, string codigo_producto, DateTime fecha_inicio, DateTime fecha_fin)
+        {
+            try
+            {
+                decimal numero_compras = 0;
+                numero_compras = (from detalle in context.TblDetalleDocumentos
+                                  join documento in context.TblDocumentos on new { detalle.IntEmpresa, detalle.IntDocumento, detalle.IntTransaccion } equals new { documento.IntEmpresa, documento.IntDocumento, documento.IntTransaccion }
+                                  join transaccion in context.TblTransacciones on documento.IntTransaccion equals transaccion.IntIdTransaccion
+                                  where (documento.StrTercero.Equals(codigo_tercero) || codigo_tercero.Equals("*"))
+                                  && (detalle.StrProducto.Equals(codigo_producto) || codigo_producto.Equals("*"))
+                                  && (documento.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa)
+                                  && (transaccion.IntTipoTransaccion == 1 || transaccion.IntCxP == 1)
+                                  && (documento.DatFechaGra >= fecha_inicio && documento.DatFechaGra <= fecha_fin)
+                                  select detalle).ToList().Distinct().Sum(x => x.IntCantidad);
+
+                return numero_compras;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene la cantidad de ventas por rango de fechas.
+        /// </summary>
+        /// <param name="codigo_tercero">codigo_tercero</param>
+        /// <param name="codigo_producto">codigo_producto</param>
+        /// <param name="fecha_inicio">fecha_inicio</param>
+        /// <param name="fecha_fin">fecha_fin</param>
+        /// <returns>Cantidad de ventas tipo integer</returns>
+        public decimal CantidadVentas(string codigo_tercero, string codigo_producto, DateTime fecha_inicio, DateTime fecha_fin)
+        {
+            try
+            {
+                decimal numero_venta = 0;
+                numero_venta = (from detalle in context.TblDetalleDocumentos
+                                join documento in context.TblDocumentos on new { detalle.IntTransaccion, detalle.IntDocumento, detalle.IntEmpresa } equals new { documento.IntTransaccion, documento.IntDocumento, documento.IntEmpresa }
+                                join transaccion in context.TblTransacciones on documento.IntTransaccion equals transaccion.IntIdTransaccion
+                                where (documento.StrTercero.Equals(codigo_tercero) || codigo_tercero.Equals("*"))
+                                && (detalle.StrProducto.Equals(codigo_producto) || codigo_producto.Equals("*"))
+                                && (documento.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa)
+                                && (transaccion.IntFactura == 1)
+                                && (documento.DatFechaGra >= fecha_inicio && documento.DatFechaGra <= fecha_fin)
+                                select detalle).ToList().Distinct().Sum(x => x.IntCantidad);
+
+                return numero_venta;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message);
+            }
+        }
+
         #endregion
 
     }

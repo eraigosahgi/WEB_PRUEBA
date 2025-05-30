@@ -4,6 +4,7 @@ using HGICtrlGeneral.Configuracion;
 using HGICtrlGeneral.Terceros;
 using HGICtrlGeneral.Usuarios;
 using HGICtrlUtilidades;
+using HGICtrlUtilidades.Recursos;
 using HGIData.ControllerSql;
 using HGIData.HGIServiciosWeb;
 using HGIData.Modelo;
@@ -15,11 +16,149 @@ using System.Threading.Tasks;
 
 namespace HGICtrlAdministrativo.SeguimientoGPS
 {
-    public class Ctrl_SeguimientoGps : BaseObject<TblProductos>
+    public class Ctrl_SeguimientoGps : BaseObject<TblSeguimientoGps>
     {
         #region Constructores 
 
         public Ctrl_SeguimientoGps(ModeloAutenticacion autenticacion) : base(autenticacion) { }
+
+        #endregion
+
+        #region Convertir 
+        /// <summary>
+        /// Convierte un objeto de base de datos a objeto de servicios
+        /// </summary>
+        /// <param name="objeto_bd" type="TblSeguimientoGps">objeto de base de datos</param>
+        /// <returns type="SeguimientoGps">objeto de servicios</returns>
+        public SeguimientoGpsConsulta Convertir(TblSeguimientoGps objeto_bd)
+        {
+            try
+            {
+                if (objeto_bd == null)
+                    throw new ArgumentException(string.Format(RecursoMensajes.ArgumentNullError, "tbl_seguimiento_gps", "TblSeguimientoGps"));
+
+                SeguimientoGpsConsulta retorno = new SeguimientoGpsConsulta();
+                retorno.Identificador = objeto_bd.IntIdentificador;
+                retorno.Id = objeto_bd.IntIdMovil;
+                retorno.Fecha = objeto_bd.DatFechaHora;
+                retorno.Accion = objeto_bd.IntAccion;
+                retorno.Usuario = objeto_bd.StrUsuario;
+                retorno.Transaccion = objeto_bd.IntTransaccion;
+                retorno.Documento = objeto_bd.IntDocumento;
+                retorno.Latitud = objeto_bd.StrLatitud;
+                retorno.Longitud = objeto_bd.StrLongitud;
+                retorno.Precision = objeto_bd.StrPrecision;
+                retorno.Altura = objeto_bd.StrAltura;
+                retorno.Velocidad = objeto_bd.StrVelocidad;
+                retorno.Curso = objeto_bd.StrCurso;
+                retorno.NitTercero = string.Empty;
+                retorno.RazonSocial = string.Empty;
+                retorno.Email = string.Empty;
+                retorno.Direccion = string.Empty;
+                retorno.Telefono = string.Empty;
+                retorno.Observaciones = objeto_bd.StrObservaciones;
+                retorno.DeviceId = objeto_bd.StrDeviceId;
+                retorno.Imei = objeto_bd.StrImei;
+
+                if (!string.IsNullOrWhiteSpace(objeto_bd.IntTransaccion) && !objeto_bd.IntTransaccion.Equals("0"))
+                {
+                    if (objeto_bd.IntDocumento.HasValue && objeto_bd.IntDocumento.Value > 0)
+                    {
+                        Ctrl_Terceros ctrl_Tercero = new Ctrl_Terceros(autenticacion);
+                        Tercero _tercero = new Tercero();
+
+                        TblTerceros _tercero_documento = ctrl_Tercero.ConsultarPorDocumento(autenticacion.App_Parametros.UsuarioCodigoEmpresa, objeto_bd.IntTransaccion, Convert.ToInt32(objeto_bd.IntDocumento.Value));
+
+                        if (_tercero_documento != null)
+                        {
+                            Tercero TerceroDatos = _tercero.Convertir(_tercero_documento);
+                            retorno.NitTercero = TerceroDatos.NumeroIdentificacion;
+                            retorno.RazonSocial = TerceroDatos.Nombre;
+                            retorno.Email = TerceroDatos.Email;
+                            retorno.Direccion = TerceroDatos.Direccion;
+                            retorno.Telefono = TerceroDatos.Telefono;
+                        }
+                    }
+                }
+
+                return retorno;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// Convierte un objeto de base de datos a objeto de servicios
+        /// </summary>
+        /// <param name="tbl_seguimiento_gps" type="TblSeguimientoGps">objeto de base de datos</param>
+        /// <returns type="SeguimientoGps">objeto de servicios</returns>
+        public SeguimientoGpsDetallado Convertir(TblSeguimientoGps tbl_seguimiento_gps, bool obj_completo = false)
+        {
+            try
+            {
+                if (tbl_seguimiento_gps == null)
+                    throw new ArgumentException(string.Format(RecursoMensajes.ArgumentNullError, "tbl_seguimiento_gps", "TblSeguimientoGps"));
+
+                Ctrl_Usuarios _usuario = new Ctrl_Usuarios(autenticacion);
+
+                SeguimientoGpsDetallado objeto = new SeguimientoGpsDetallado();
+                objeto.Identificador = tbl_seguimiento_gps.IntIdentificador;
+                objeto.Fecha = tbl_seguimiento_gps.DatFechaHora;
+                objeto.Accion = tbl_seguimiento_gps.IntAccion;
+                objeto.Usuario = tbl_seguimiento_gps.StrUsuario;
+                objeto.Transaccion = tbl_seguimiento_gps.IntTransaccion;
+                objeto.Documento = tbl_seguimiento_gps.IntDocumento;
+                objeto.Latitud = tbl_seguimiento_gps.StrLatitud;
+                objeto.Longitud = tbl_seguimiento_gps.StrLongitud;
+                objeto.Precision = tbl_seguimiento_gps.StrPrecision;
+                objeto.Altura = tbl_seguimiento_gps.StrAltura;
+                objeto.Velocidad = tbl_seguimiento_gps.StrVelocidad;
+                objeto.Curso = tbl_seguimiento_gps.StrCurso;
+                objeto.UsuarioDatos = _usuario.ObtenerUsuarioPorCodigo(tbl_seguimiento_gps.StrUsuario);
+                objeto.Observaciones = tbl_seguimiento_gps.StrObservaciones;
+                objeto.DeviceId = tbl_seguimiento_gps.StrDeviceId;
+                objeto.Imei = tbl_seguimiento_gps.StrImei;
+
+                if (obj_completo)
+                {
+                    if (!string.IsNullOrWhiteSpace(tbl_seguimiento_gps.IntTransaccion) && !tbl_seguimiento_gps.IntTransaccion.Equals("0"))
+                    {
+                        Ctrl_Transacciones ctrl_Transaccion = new Ctrl_Transacciones(autenticacion);
+                        Transaccion _transaccion = new Transaccion();
+
+                        objeto.TransaccionDatos = _transaccion.Convertir(ctrl_Transaccion.ConsultarTransaccion(autenticacion.App_Parametros.UsuarioCodigoEmpresa, tbl_seguimiento_gps.IntTransaccion));
+
+                        if (tbl_seguimiento_gps.IntDocumento.HasValue && tbl_seguimiento_gps.IntDocumento.Value > 0)
+                        {
+                            Ctrl_Documentos ctrl_Documento = new Ctrl_Documentos(autenticacion);
+                            Documento _documento = new Documento();
+
+                            objeto.DocumentoDatos = _documento.Convertir(ctrl_Documento.ObtenerDocumento(autenticacion.App_Parametros.UsuarioCodigoEmpresa, tbl_seguimiento_gps.IntTransaccion, Convert.ToInt32(tbl_seguimiento_gps.IntDocumento)));
+
+                            Ctrl_Terceros ctrl_Tercero = new Ctrl_Terceros(autenticacion);
+                            Tercero _tercero = new Tercero();
+
+                            if (string.IsNullOrWhiteSpace(objeto.DocumentoDatos.Vinculado) || objeto.DocumentoDatos.Vinculado.Equals("0"))
+                            {
+                                objeto.TerceroDatos = _tercero.Convertir(ctrl_Tercero.ConsultarPorDocumento(autenticacion.App_Parametros.UsuarioCodigoEmpresa, tbl_seguimiento_gps.IntTransaccion, Convert.ToInt32(tbl_seguimiento_gps.IntDocumento)), true, objeto.DocumentoDatos.Vinculado);
+                            }
+                            else
+                            {
+                                objeto.TerceroDatos = _tercero.Convertir(ctrl_Tercero.ConsultarPorDocumento(autenticacion.App_Parametros.UsuarioCodigoEmpresa, tbl_seguimiento_gps.IntTransaccion, Convert.ToInt32(tbl_seguimiento_gps.IntDocumento)), false);
+                            }
+                        }
+                    }
+                }
+
+                return objeto;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
 
         #endregion
 
@@ -73,119 +212,6 @@ namespace HGICtrlAdministrativo.SeguimientoGPS
             {
                 throw new ApplicationException(exec.Message);
             }
-        }
-
-        /// <summary>
-        ///  ******* MÉTODO SERVICIOS WEB *******
-        /// Construye y completa el objeto de servicios de SeguimientoGpsConsulta debido a que
-        /// en el objeto SeguimientoGpsConsulta en el proyecto de serviciosweb
-        /// habían Ctrl y no se puede ahora instanciar Ctrls en los objetos, por lo tanto
-        /// hay que hacer construir y convertir esto en los Crl.
-        /// </summary>
-        /// <param name="objeto_bd">objeto_bd</param>
-        /// <returns>El objeto de servicios construido y completo de SeguimientoGpsConsulta</returns>
-        public List<SeguimientoGpsConsulta> ConvertirListaGps(List<TblSeguimientoGps> objeto_bd)
-        {
-            List<SeguimientoGpsConsulta> retorno = new List<SeguimientoGpsConsulta>();
-
-            Ctrl_Terceros ctrl_Terceros = new Ctrl_Terceros(autenticacion);
-
-            foreach (TblSeguimientoGps resultado in objeto_bd)
-            {
-                if (resultado == null)
-                    continue;
-
-                SeguimientoGpsConsulta seguimiento_gps_consulta = new SeguimientoGpsConsulta();
-                //Convierte el objeto db a objeto de servicios
-                SeguimientoGpsConsulta objeto_convertido = seguimiento_gps_consulta.Convertir(resultado);
-
-                // Llena los datos faltantes en el objeto SeguimientoGpsConsulta
-                if (!string.IsNullOrWhiteSpace(resultado.IntTransaccion) && !resultado.IntTransaccion.Equals("0"))
-                {
-                    if (resultado.IntDocumento.HasValue && resultado.IntDocumento.Value > 0)
-                    {
-                        TblTerceros _tercero_documento = ctrl_Terceros.ConsultarPorDocumento(autenticacion.App_Parametros.UsuarioCodigoEmpresa,
-                            resultado.IntTransaccion, Convert.ToInt32(resultado.IntDocumento.Value));
-
-                        if (_tercero_documento != null)
-                        {
-                            Tercero tercero = new Tercero();
-                            Tercero TerceroDatos = tercero.Convertir(_tercero_documento);
-
-                            objeto_convertido.NitTercero = TerceroDatos.NumeroIdentificacion;
-                            objeto_convertido.RazonSocial = TerceroDatos.Nombre;
-                            objeto_convertido.Email = TerceroDatos.Email;
-                            objeto_convertido.Direccion = TerceroDatos.Direccion;
-                            objeto_convertido.Telefono = TerceroDatos.Telefono;
-                        }
-                    }
-                }
-
-                retorno.Add(objeto_convertido);
-            }
-
-            return retorno;
-        }
-
-        public List<SeguimientoGpsDetallado> ConvertirListaGpsDetallada(List<TblSeguimientoGps> objeto_bd)
-        {
-            List<SeguimientoGpsDetallado> retorno = new List<SeguimientoGpsDetallado>();
-
-            Tercero tercero_new = new Tercero();
-            Ctrl_Terceros ctrl_Terceros = new Ctrl_Terceros(autenticacion);
-
-            Documento documento_new = new Documento();
-            Ctrl_Documentos ctrl_Documentos = new Ctrl_Documentos(autenticacion);
-
-            Transaccion trans_new = new Transaccion();
-            Ctrl_Transacciones ctrl_Transacciones = new Ctrl_Transacciones(autenticacion);
-
-            Ctrl_Usuarios ctrl_Usuarios = new Ctrl_Usuarios(autenticacion);
-
-            Ctrl_FuncionesBD ctrl_FuncionesBD = new Ctrl_FuncionesBD(autenticacion);
-
-            foreach (TblSeguimientoGps resultado in objeto_bd)
-            {
-                if (resultado == null)
-                    continue;
-
-                SeguimientoGpsDetallado seguimiento_gps_consulta = new SeguimientoGpsDetallado();
-                //Convierte el objeto db a objeto de servicios
-                SeguimientoGpsDetallado objeto_convertido = seguimiento_gps_consulta.Convertir(resultado);
-
-                objeto_convertido.UsuarioDatos = ctrl_Usuarios.ObtenerUsuarioPorCodigo(resultado.StrUsuario);
-
-                // Llena los datos faltantes en el objeto SeguimientoGpsConsulta
-                if (!string.IsNullOrWhiteSpace(resultado.IntTransaccion) && !resultado.IntTransaccion.Equals("0"))
-                {
-                    objeto_convertido.TransaccionDatos = trans_new.Convertir(ctrl_Transacciones.ConsultarTransaccion(Convert.ToInt32(autenticacion.App_Parametros.UsuarioCodigoEmpresa), resultado.IntTransaccion));
-
-                    if (resultado.IntDocumento.HasValue && resultado.IntDocumento.Value > 0)
-                    {
-                        
-
-                        TblDocumentos objeto_incompleto = ctrl_Documentos.ObtenerDocumento(Convert.ToInt32(autenticacion.App_Parametros.UsuarioCodigoEmpresa), resultado.IntTransaccion, Convert.ToInt32(resultado.IntDocumento));
-                        //objeto_convertido.MontoEscrito = ctrl_FuncionesBD.MontoEscrito((double)retorno.Neto, "PESOS");
-                        objeto_convertido.DocumentoDatos = documento_new.Convertir(objeto_incompleto);
-
-                        if (string.IsNullOrWhiteSpace(objeto_convertido.DocumentoDatos.Vinculado) || objeto_convertido.DocumentoDatos.Vinculado.Equals("0"))
-                        {
-                            TblTerceros _tercero_documento = ctrl_Terceros.ConsultarPorDocumento(autenticacion.App_Parametros.UsuarioCodigoEmpresa,
-                            resultado.IntTransaccion, Convert.ToInt32(resultado.IntDocumento.Value));
-
-                            objeto_convertido.TerceroDatos = tercero_new.Convertir(ctrl_Terceros.ConsultarPorDocumento(Convert.ToInt32(autenticacion.App_Parametros.UsuarioCodigoEmpresa), resultado.IntTransaccion, Convert.ToInt32(resultado.IntDocumento)), true, objeto_convertido.DocumentoDatos.Vinculado);
-                        }
-                        else
-                        {
-                            objeto_convertido.TerceroDatos = tercero_new.Convertir(ctrl_Terceros.ConsultarPorDocumento(Convert.ToInt32(autenticacion.App_Parametros.UsuarioCodigoEmpresa), resultado.IntTransaccion, Convert.ToInt32(resultado.IntDocumento)), false);
-                        }
-                    }
-                }
-
-                retorno.Add(objeto_convertido);
-            }
-
-            return retorno;
         }
 
         #endregion

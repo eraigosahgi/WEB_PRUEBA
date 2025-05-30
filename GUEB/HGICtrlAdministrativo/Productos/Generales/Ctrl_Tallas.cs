@@ -208,11 +208,12 @@ namespace HGICtrlAdministrativo
         {
             try
             {
+                Talla convertir_tallas = new Talla();
                 var lista = from talla in context.TblTallas
                             where (talla.StrIdTalla.Equals(codigo) || codigo.Equals("*"))
                             select talla;
 
-                var tallas = lista.ToList().Select(sizes => Talla.Convertir(sizes)).ToList();
+                var tallas = lista.ToList().Select(sizes => convertir_tallas.Convertir(sizes)).ToList();
 
                 return tallas;
             }
