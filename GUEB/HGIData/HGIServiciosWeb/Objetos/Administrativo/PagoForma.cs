@@ -84,7 +84,7 @@ namespace HGIData.HGIServiciosWeb
                 retorno.IntValor = objeto_ws.Valor;
                 retorno.IntNaturaleza = objeto_ws.Naturaleza;
                 retorno.IdSeguridad = objeto_ws.IdSeguridad;
-                //retorno.StrCaja = objeto_ws.Caja;
+                retorno.StrCaja = objeto_ws.Caja;
 
                 return retorno;
             }

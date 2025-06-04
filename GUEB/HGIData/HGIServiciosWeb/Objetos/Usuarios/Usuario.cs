@@ -41,37 +41,38 @@ namespace HGIData.HGIServiciosWeb
 		/// </summary>
 		/// <param name="objeto_bd" type="TblUsuarios">objeto de base de datos</param>
 		/// <returns type="UsuarioValidacion">objeto de servicios</returns>
-		//public Usuario Convertir(TblUsuarios objeto_bd)
-  //      {
-  //          try
-  //          {
-  //              if (objeto_bd == null)
-  //                  throw new ArgumentException(string.Format(RecursoMensajes.ArgumentNullError, "objeto_bd", "TblUsuarios"));
+		public Usuario Convertir(TblUsuarios objeto_bd)
+        {
+            try
+            {
+                if (objeto_bd == null)
+                    throw new ArgumentException(string.Format(RecursoMensajes.ArgumentNullError, "objeto_bd", "TblUsuarios"));
 
-  //              Usuario retorno = new Usuario(objeto_bd.StrIdUsuario.FormatString(), objeto_bd.StrNombre.FormatString(), objeto_bd.StrClave.FormatString());
-  //              retorno.UsuarioNombre = objeto_bd.StrIdUsuario;
-  //              retorno.Nombre = objeto_bd.StrNombre;
-  //              retorno.Clave = objeto_bd.StrClave;
-  //              retorno.Estado = objeto_bd.IntEstadoUsuario;
-  //              retorno.CodigoArea = objeto_bd.StrArea;
-  //              retorno.TiempoSeguimientoGps = objeto_bd.IntTiempo;
-  //              retorno.UsuarioExterno = objeto_bd.IntUsuarioExterno;
-  //              retorno.IdSeguridad = (objeto_bd.IdSeguridad != null) ? objeto_bd.IdSeguridad : Guid.Empty;
-  //              retorno.FechaSeguridad = (objeto_bd.DatFechaSeguridad.HasValue) ? objeto_bd.DatFechaSeguridad.Value : new DateTime(1900, 1, 1);
-  //              retorno.Correo = objeto_bd.StrMail;
-  //              retorno.MuestraUsuarios = objeto_bd.OtrosUsuarios;
-  //              retorno.TerceroSmart = objeto_bd.StrTerceroSmart;
-  //              retorno.IdToken = (objeto_bd.IdToken.HasValue) ? objeto_bd.IdToken.Value : Guid.Empty;
-  //              retorno.FechaToken = (objeto_bd.DatFechaToken.HasValue) ? objeto_bd.DatFechaToken.Value : new DateTime(1900, 1, 1);
-  //              retorno.ClicsConsulta = objeto_bd.IntClick;
+                Usuario retorno = new Usuario();
+                    //(objeto_bd.StrIdUsuario.FormatString(), objeto_bd.StrNombre.FormatString(), objeto_bd.StrClave.FormatString());
+                retorno.UsuarioNombre = objeto_bd.StrIdUsuario;
+                retorno.Nombre = objeto_bd.StrNombre;
+                retorno.Clave = objeto_bd.StrClave;
+                retorno.Estado = objeto_bd.IntEstadoUsuario;
+                retorno.CodigoArea = objeto_bd.StrArea;
+                retorno.TiempoSeguimientoGps = objeto_bd.IntTiempo;
+                retorno.UsuarioExterno = objeto_bd.IntUsuarioExterno;
+                retorno.IdSeguridad = (objeto_bd.IdSeguridad != null) ? objeto_bd.IdSeguridad : Guid.Empty;
+                retorno.FechaSeguridad = (objeto_bd.DatFechaSeguridad.HasValue) ? objeto_bd.DatFechaSeguridad.Value : new DateTime(1900, 1, 1);
+                retorno.Correo = objeto_bd.StrMail;
+                retorno.MuestraUsuarios = objeto_bd.OtrosUsuarios;
+                retorno.TerceroSmart = objeto_bd.StrTerceroSmart;
+                retorno.IdToken = (objeto_bd.IdToken.HasValue) ? objeto_bd.IdToken.Value : Guid.Empty;
+                retorno.FechaToken = (objeto_bd.DatFechaToken.HasValue) ? objeto_bd.DatFechaToken.Value : new DateTime(1900, 1, 1);
+                retorno.ClicsConsulta = objeto_bd.IntClick;
 
-  //              return retorno;
-  //          }
-  //          catch (Exception excepcion)
-  //          {
-  //              throw new ApplicationException(excepcion.Message, excepcion.InnerException);
-  //          }
-  //      }
+                return retorno;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
 
         /// <summary>
         /// Convierte un objeto de servicios a objeto de base de datos

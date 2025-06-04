@@ -1671,10 +1671,9 @@ namespace HGIWebApi.ApiControllers
                 Ctrl_Terceros ctrl_Terceros = new Ctrl_Terceros(auth);
                 List<TblTerceros> datos = ctrl_Terceros.ObtenerCodigoTercero(numero_identificacion, codigo_auxiliar, codigo_estado, tipo_tercero, codigo_ciudad, codigo_vendedor);
 
-                Tercero terceros = new Tercero();
                 Ctrl_Vendedores ctrl_Vendedores = new Ctrl_Vendedores(auth);
 
-                List<HGIData.HGIServiciosWeb.Tercero> resultado = (from item in datos select terceros.Convertir(item, true, "*", codigo_vendedor, "*", ctrl_Vendedores.ObtenerVendedor(codigo_vendedor))).ToList();
+                List<HGIData.HGIServiciosWeb.Tercero> resultado = (from item in datos select ctrl_Terceros.ConvertirWS(item, true, "*", codigo_vendedor, "*", ctrl_Vendedores.ObtenerVendedor(codigo_vendedor))).ToList();
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }
@@ -1700,9 +1699,7 @@ namespace HGIWebApi.ApiControllers
                 Ctrl_Terceros ctrl_Terceros = new Ctrl_Terceros(auth);
                 List<TblTerceros> datos = ctrl_Terceros.Busqueda(filtro_busqueda);
 
-                TerceroCompleto terceros = new TerceroCompleto();
-
-                List<HGIData.HGIServiciosWeb.Objetos.Terceros.TerceroCompleto> resultado = (from tercero in datos select terceros.ConvertirCompleto(tercero)).ToList();
+                List<HGIData.HGIServiciosWeb.Objetos.Terceros.TerceroCompleto> resultado = (from tercero in datos select ctrl_Terceros.ConvertirCompleto(tercero, true)).ToList();
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }
@@ -1726,9 +1723,14 @@ namespace HGIWebApi.ApiControllers
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
 
                 Ctrl_Terceros ctrl_Terceros = new Ctrl_Terceros(auth);
-                TerceroCompleto resultado = ctrl_Terceros.ConvertirFiltroCompleto(filtro_busqueda);
+                TblTerceros datos = ctrl_Terceros.ConsultarPorCodigo(filtro_busqueda);
 
-                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+                TerceroCompleto completo = null;
+
+                if (datos != null)
+                    completo = ctrl_Terceros.ConvertirCompleto(datos, true);
+
+                return Request.CreateResponse(HttpStatusCode.OK, completo);
             }
             catch (Exception excepcion)
             {
@@ -1776,10 +1778,9 @@ namespace HGIWebApi.ApiControllers
                 Ctrl_Terceros ctrl_Terceros = new Ctrl_Terceros(auth);
                 List<TblTerceros> datos = ctrl_Terceros.ObtenerCodigoTercero(numero_identificacion, codigo_auxiliar, codigo_estado, tipo_tercero, codigo_ciudad, codigo_vendedor);
 
-                Tercero tercero = new Tercero();
                 Ctrl_Vendedores ctrl_Vendedores = new Ctrl_Vendedores(auth);
 
-                List<HGIData.HGIServiciosWeb.Tercero> resultado = (from item in datos select tercero.Convertir(item, true, codigo_vinculado, codigo_vendedor_vinculado, codigo_ciudad_vinculado, ctrl_Vendedores.ObtenerVendedor(codigo_vendedor_vinculado))).ToList();
+                List<HGIData.HGIServiciosWeb.Tercero> resultado = (from item in datos select ctrl_Terceros.ConvertirWS(item, true, codigo_vinculado, codigo_vendedor_vinculado, codigo_ciudad_vinculado, ctrl_Vendedores.ObtenerVendedor(codigo_vendedor_vinculado))).ToList();
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }
@@ -1830,9 +1831,7 @@ namespace HGIWebApi.ApiControllers
                 Ctrl_Vinculados ctrl_Vinculados = new Ctrl_Vinculados(auth);
                 List<TblVinculados> datos = ctrl_Vinculados.ObtenerVinculado(numero_identificacion, codigo_auxiliar, codigo_estado, tipo_tercero, codigo_ciudad, codigo_vendedor, codigo_vinculado, codigo_ciudad_vinculado, codigo_vendedor_vinculado);
 
-                TerceroVinculado tercero_vinculado = new TerceroVinculado();
-
-                List<HGIData.HGIServiciosWeb.TerceroVinculado> resultado = (from item in datos select tercero_vinculado.Convertir(item)).ToList();
+                List<HGIData.HGIServiciosWeb.TerceroVinculado> resultado = (from item in datos select ctrl_Vinculados.Convertir(item)).ToList();
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }

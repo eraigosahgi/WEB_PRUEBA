@@ -31,6 +31,7 @@ using HGInetControladores;
 using HGICtrlGeneral.HGIErp_Funciones;
 using FworkHgi;
 using System.Data;
+using HGICtrlUtilidades.Recursos;
 
 namespace HGICtrlAdministrativo.Productos
 {
@@ -2891,16 +2892,9 @@ namespace HGICtrlAdministrativo.Productos
                 decimal porcentaje_iva = 0;
                 double valor_descuento = 0;
 
-                //LibreriaGlobalHGInet.Formato.ConfiguracionRegional.Predeterminar();
-
-                // establecer conexión
-                //Cl_Conexion.Establecer(this.IdAplicativo, this.Conexion.EmpresaNit, this.CodigoEmpresa, Fecha.GetFecha().Year, Fecha.GetFecha().Month, this.Usuario, this.Conexion.EmpresaServidor, this.Conexion.EmpresaBaseDatos, this.Conexion.UsuarioBaseDatos, this.Conexion.ClaveBaseDatos, this.Conexion.ModoAutenticacion.ToString());
-
                 if (tran_doc == null)
                 {
-                    // obtiene la información de la transacción
-
-
+                    // obtiene la información de la transacción                    
                     DataTable Transacciones = Cl_FuncionesBD.GetTabla("TblTransacciones", codigo_transaccion, 0, ref obj_var_globales);
 
                     // convierte el DataTable al objeto
@@ -3119,8 +3113,919 @@ namespace HGICtrlAdministrativo.Productos
             }
         }
 
+        #endregion
+
+        #region Convertir HGI Servicios web 
+        /// <summary>
+        /// Convierte los datos de producto a producto ecommerce
+        /// </summary>
+        /// <param name="producto">datos del producto</param>
+        /// <param name="categorias">categorías del producto</param>
+        /// <param name="equivalentes">productos equivalentes del producto</param>
+        /// <param name="imagenes">imágenes del producto</param>
+        /// <returns>producto ecommerce</returns>
+        public Producto Convertir(TblProductos objeto_bd, List<TblImagenes> imagenes, bool incluir_foto = false, string ruta_WS = "", string nit = "")
+        {
+            try
+            {
+                if (objeto_bd == null)
+                    throw new ArgumentException(string.Format(RecursoMensajes.ArgumentNullError, "TblProductos", "Línea"));
+
+                Producto retorno = new Producto();
+
+                List<TblProductosEquivalentes> tbl_equivalentes = objeto_bd.TblProductosEquivalentes.ToList();
+
+                retorno.Codigo = objeto_bd.StrIdProducto;
+                retorno.Descripcion = objeto_bd.StrDescripcion;
+                retorno.CodigoEAN = objeto_bd.Strauxiliar;
+                retorno.CodigoAlterno = objeto_bd.StrCodAlterno;
+                retorno.CodigoLinea = objeto_bd.StrLinea;
+                retorno.CodigoGrupo = objeto_bd.StrGrupo;
+                retorno.CodigoClase = objeto_bd.StrClase;
+                retorno.CodigoTipo = objeto_bd.StrTipo;
+                retorno.CodigoUnidad = objeto_bd.StrUnidad;
+                retorno.CodigoUnidadCompra = objeto_bd.StrUndCompra;
+                retorno.Precio1 = objeto_bd.IntPrecio1;
+                retorno.Precio2 = objeto_bd.IntPrecio2;
+                retorno.Precio3 = objeto_bd.IntPrecio3;
+                retorno.Precio4 = objeto_bd.IntPrecio4;
+                retorno.Precio5 = objeto_bd.IntPrecio5;
+                retorno.Precio6 = objeto_bd.IntPrecio6;
+                retorno.Precio7 = objeto_bd.IntPrecio7;
+                retorno.Precio8 = objeto_bd.IntPrecio8;
+                retorno.Precio1 = objeto_bd.IntPrecio1;
+                retorno.Precio2 = objeto_bd.IntPrecio2;
+                retorno.Precio3 = objeto_bd.IntPrecio3;
+                retorno.Precio4 = objeto_bd.IntPrecio4;
+                retorno.Precio5 = objeto_bd.IntPrecio5;
+                retorno.Precio6 = objeto_bd.IntPrecio6;
+                retorno.Precio7 = objeto_bd.IntPrecio7;
+                retorno.Precio8 = objeto_bd.IntPrecio8;
+                retorno.PrecioCompra = objeto_bd.IntPrecioCompra;
+                retorno.ImpuestoConsumo = objeto_bd.IntImpConsumo;
+                retorno.ValidarKardex = objeto_bd.IntKardex;
+                retorno.ManejaLote = objeto_bd.IntManLote;
+                retorno.CodigoTarifaIVA = objeto_bd.IntIva;
+                retorno.CodigoTarifaRteFte = objeto_bd.IntRetencion;
+                retorno.CodigoTarifaImpuesto1 = objeto_bd.IntImpuesto1;
+                retorno.CodigoTarifaImpuesto2 = objeto_bd.IntImpuesto2;
+                retorno.AplicaICA = objeto_bd.IntIca;
+                retorno.Vigente = objeto_bd.IntVigente;
+                retorno.Marcado = objeto_bd.IntMarcado;
+                retorno.AIU = objeto_bd.IntAIU;
+                retorno.CodigoMoneda = objeto_bd.StrMoneda;
+                retorno.CodigoProveedor = objeto_bd.StrProveedor;
+                retorno.Porcentaje = objeto_bd.IntPorcentaje;
+                retorno.ActualizaPrecio = objeto_bd.IntActualizaPrecio;
+                retorno.Orden = objeto_bd.StrOrden;
+                retorno.ParametroTexto1 = objeto_bd.StrParam1;
+                retorno.ParametroTexto2 = objeto_bd.StrParam2;
+                retorno.ParametroTexto3 = objeto_bd.StrParam3;
+                retorno.CodigoParametro1 = objeto_bd.StrPParametro1;
+                retorno.CodigoParametro2 = objeto_bd.StrPParametro2;
+                retorno.CodigoParametro3 = objeto_bd.StrPParametro3;
+                retorno.CodigoParametro4 = objeto_bd.StrPParametro4;
+                retorno.CodigoParametro5 = objeto_bd.StrPParametro5;
+                retorno.CodigoParametro6 = objeto_bd.StrPParametro6;
+                retorno.Puntos = (objeto_bd.IntPuntos.HasValue) ? (objeto_bd.IntPuntos.Value) : (short)0;
+                retorno.Descuento = objeto_bd.IntDescuento;
+                retorno.DescuentoPromocion = objeto_bd.IntDescPromocion;
+                retorno.Ecommerce = objeto_bd.IntHabilitarProd;
+                retorno.Movil = objeto_bd.IntMovil;
+                retorno.Incentivo = objeto_bd.IntIncentivo;
+                retorno.FechaActualizacion = (objeto_bd.DatFechaAct.HasValue) ? objeto_bd.DatFechaAct.Value : new DateTime(1990, 1, 1);
+                retorno.FechaConsulta = (objeto_bd.DatFechaSmart.HasValue) ? objeto_bd.DatFechaSmart.Value : new DateTime(1990, 1, 1);
+                retorno.PorcentajeProduccion = objeto_bd.IntPorcentajeProduccion;
+
+                if (objeto_bd.DatFechaIPromocion.HasValue)
+                    retorno.FechaInicioPromocion = objeto_bd.DatFechaIPromocion.Value;
+
+                if (objeto_bd.DatFechaFPromocion.HasValue)
+                    retorno.FechaFinPromocion = objeto_bd.DatFechaFPromocion.Value;
+
+                if (incluir_foto && imagenes.Count > 0)
+                {
+                    //valida si se deben actualizar los archivos.
+                    bool actualizar = validarActualizacion(objeto_bd);
+                    retorno.Actualiza = actualizar;
+
+                    if (!string.IsNullOrWhiteSpace(ruta_WS))
+                    {
+                        Ctrl_ProductoImagen ctrl_ProductoImagen = new Ctrl_ProductoImagen(autenticacion);
+
+                        retorno.ProductosImagenUrl = ctrl_ProductoImagen.GestionImagenes(imagenes, objeto_bd.StrIdProducto, ruta_WS, nit, actualizar);
+                        retorno.FotosUrl = retorno.ProductosImagenUrl.Select(x => x.Url).ToList();
+                        retorno.FotoEcommerce = retorno.FotosUrl.FirstOrDefault();
+                    }
+
+                    string imgBase64 = Convert.ToBase64String(imagenes.First().Imagen.ToArray());
+                    TblImagenes imagen_b64 = imagenes.Where(x => x.IntOrden == 1 && x.Imagen != null).FirstOrDefault();
+
+                    if (imagen_b64 != null)
+                    {
+                        imgBase64 = Convert.ToBase64String(imagen_b64.Imagen.ToArray());
+                        retorno.FotoEcommerceB64 = imgBase64;
+                    }
+                    else
+                        retorno.FotoEcommerceB64 = string.Empty;
+                }
+
+                retorno.ValorIva = Convert.ToDecimal(objeto_bd.TblIvas.intValor);
+
+                MaximoMinimo maximo_Minimo = new MaximoMinimo();
+                ProductoCategoria producto_Categoria = new ProductoCategoria();
+
+                if (objeto_bd.TblMaximoMinimo.Any())
+                    retorno.MaximoMinimo = (from maximo_minimo in objeto_bd.TblMaximoMinimo select maximo_Minimo.Convertir(maximo_minimo)).ToList();
+
+                if (objeto_bd.TblProductosXCategoria.Any())
+                    retorno.ProductoCategoria = (from categoria in objeto_bd.TblProductosXCategoria select producto_Categoria.Convertir(categoria)).ToList();
+
+                retorno.DescripcionCortaEcommerce = objeto_bd.StrDescripcionCorta;
+                retorno.FechaHabilitadoInicio = (objeto_bd.DatFechaIProdHab.HasValue) ? objeto_bd.DatFechaIProdHab.Value : new DateTime(1990, 1, 1);
+                retorno.FechaHabilitadoFin = (objeto_bd.DatFechaFProdHab.HasValue) ? objeto_bd.DatFechaFProdHab.Value : new DateTime(1990, 1, 1);
+                retorno.ProductosEquivalentes = tbl_equivalentes.Where(s => s.IntProceso == 0).Select(a => a.StrEquivalente).ToList();
+                retorno.ProductosRelacionados = tbl_equivalentes.Where(s => s.IntProceso == 1).Select(a => a.StrEquivalente).ToList();
+                retorno.ProductosRentables = tbl_equivalentes.Where(s => s.IntProceso == 2).Select(a => a.StrEquivalente).ToList();
+                retorno.ProductosCruzados = tbl_equivalentes.Where(s => s.IntProceso == 3).Select(a => a.StrEquivalente).ToList();
+                retorno.IdSeguridad = retorno.IdSeguridad;
+                retorno.IvaMonofasico = objeto_bd.IntIvaMonofasico;
+                retorno.ListaChequeo = objeto_bd.IntListaChequeo;
+                retorno.ActualizaDescripcion = objeto_bd.IntActualizaDescripcion;
+                retorno.DescuentoMaximo = objeto_bd.IntDescuentoMax;
+                retorno.ImpuestoPlastico = objeto_bd.IntImpPlastico;
+                retorno.ProductoExcluido = objeto_bd.IntProductoExcluido;
+                retorno.Control = objeto_bd.IntControl;
+                retorno.Peso = objeto_bd.IntPeso;
+                retorno.Ancho = objeto_bd.IntAncho;
+                retorno.Alto = objeto_bd.IntAlto;
+                retorno.Largo = objeto_bd.IntLargo;
+                retorno.ParametroTexto4 = objeto_bd.StrParam1;
+                retorno.ParametroTexto5 = objeto_bd.StrParam1;
+                retorno.ParametroTexto6 = objeto_bd.StrParam1;
+                retorno.ParametroTexto7 = objeto_bd.StrParam1;
+                retorno.ParametroTexto8 = objeto_bd.StrParam1;
+                retorno.ParametroTexto9 = objeto_bd.StrParam1;
+                retorno.CodigoProductoPrincipal = objeto_bd.StrProductoPpal;
+                retorno.CodigoConceptoPago = objeto_bd.StrConceptoPago;
+                retorno.Visibilidad = objeto_bd.IntVisibilidad;
+                retorno.Maximos = objeto_bd.IntMaximos;
+                retorno.Minimos = objeto_bd.IntMinimos;
+                retorno.DescripcionUrlEcommerce = objeto_bd.StrDescripcionUrlEcomerce;
+                retorno.HabilitaMensaje = objeto_bd.IntHabilitar;
+                retorno.BajoPedido = objeto_bd.IntBajoPedido;
+                retorno.MostrarProducto = objeto_bd.IntMostrarPedido;
+
+                return retorno;
+            }
+            catch (Exception excepcion)
+            {
+                string cod = objeto_bd.StrIdProducto;
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// Convierte un objeto de base de datos a objeto de servicios
+        /// </summary>
+        /// <param name="objeto_bd" type="TblProductos">objeto de base de datos</param>
+        /// <returns type="Producto">objeto de servicios</returns>
+        public Producto Convertir(TblProductos objeto_bd, bool incluir_foto = false)
+        {
+            try
+            {
+                if (objeto_bd == null)
+                    throw new ArgumentException(string.Format(RecursoMensajes.ArgumentNullError, "TblProductos", "Producto"));
+
+                Producto retorno = new Producto();
+
+                retorno.Codigo = objeto_bd.StrIdProducto;
+                retorno.Descripcion = objeto_bd.StrDescripcion;
+                retorno.CodigoEAN = objeto_bd.Strauxiliar;
+                retorno.CodigoAlterno = objeto_bd.StrCodAlterno;
+                retorno.CodigoLinea = objeto_bd.StrLinea;
+                retorno.CodigoGrupo = objeto_bd.StrGrupo;
+                retorno.CodigoClase = objeto_bd.StrClase;
+                retorno.CodigoTipo = objeto_bd.StrTipo;
+                retorno.CodigoUnidad = objeto_bd.StrUnidad;
+                retorno.CodigoUnidadCompra = objeto_bd.StrUndCompra;
+                retorno.Precio1 = objeto_bd.IntPrecio1;
+                retorno.Precio2 = objeto_bd.IntPrecio2;
+                retorno.Precio3 = objeto_bd.IntPrecio3;
+                retorno.Precio4 = objeto_bd.IntPrecio4;
+                retorno.Precio5 = objeto_bd.IntPrecio5;
+                retorno.Precio6 = objeto_bd.IntPrecio6;
+                retorno.Precio7 = objeto_bd.IntPrecio7;
+                retorno.Precio8 = objeto_bd.IntPrecio8;
+                retorno.PorcentajeDescuento1 = objeto_bd.IntPorDesc1;
+                retorno.PorcentajeDescuento2 = objeto_bd.IntPorDesc2;
+                retorno.PorcentajeDescuento3 = objeto_bd.IntPorDesc3;
+                retorno.PorcentajeDescuento4 = objeto_bd.IntPorDesc4;
+                retorno.PorcentajeDescuento5 = objeto_bd.IntPorDesc5;
+                retorno.PorcentajeDescuento6 = objeto_bd.IntPorDesc6;
+                retorno.PorcentajeDescuento7 = objeto_bd.IntPorDesc7;
+                retorno.PorcentajeDescuento8 = objeto_bd.IntPorDesc8;
+                retorno.PrecioCompra = objeto_bd.IntPrecioCompra;
+                retorno.ImpuestoConsumo = objeto_bd.IntImpConsumo;
+                retorno.ValidarKardex = objeto_bd.IntKardex;
+                retorno.ManejaLote = objeto_bd.IntManLote;
+                retorno.CodigoTarifaIVA = objeto_bd.IntIva;
+                retorno.CodigoTarifaRteFte = objeto_bd.IntRetencion;
+                retorno.CodigoTarifaImpuesto1 = objeto_bd.IntImpuesto1;
+                retorno.CodigoTarifaImpuesto2 = objeto_bd.IntImpuesto2;
+                retorno.AplicaICA = objeto_bd.IntIca;
+                retorno.Vigente = objeto_bd.IntVigente;
+                retorno.Marcado = objeto_bd.IntMarcado;
+                retorno.AIU = objeto_bd.IntAIU;
+                retorno.CodigoMoneda = objeto_bd.StrMoneda;
+                retorno.CodigoProveedor = objeto_bd.StrProveedor;
+                retorno.Porcentaje = objeto_bd.IntPorcentaje;
+                retorno.ActualizaPrecio = objeto_bd.IntActualizaPrecio;
+                retorno.Orden = objeto_bd.StrOrden;
+                retorno.ParametroTexto1 = objeto_bd.StrParam1;
+                retorno.ParametroTexto2 = objeto_bd.StrParam2;
+                retorno.ParametroTexto3 = objeto_bd.StrParam3;
+                retorno.CodigoParametro1 = objeto_bd.StrPParametro1;
+                retorno.CodigoParametro2 = objeto_bd.StrPParametro2;
+                retorno.CodigoParametro3 = objeto_bd.StrPParametro3;
+                retorno.CodigoParametro4 = objeto_bd.StrPParametro4;
+                retorno.CodigoParametro5 = objeto_bd.StrPParametro5;
+                retorno.CodigoParametro6 = objeto_bd.StrPParametro6;
+                retorno.Puntos = (objeto_bd.IntPuntos.HasValue) ? (objeto_bd.IntPuntos.Value) : (short)0;
+                retorno.Descuento = objeto_bd.IntDescuento;
+                retorno.DescuentoPromocion = objeto_bd.IntDescPromocion;
+                retorno.Ecommerce = objeto_bd.IntHabilitarProd;
+                retorno.Movil = objeto_bd.IntMovil;
+                retorno.Incentivo = objeto_bd.IntIncentivo;
+                retorno.FechaActualizacion = (objeto_bd.DatFechaAct.HasValue) ? objeto_bd.DatFechaAct.Value : new DateTime(1990, 1, 1);
+                retorno.FechaConsulta = (objeto_bd.DatFechaSmart.HasValue) ? objeto_bd.DatFechaSmart.Value : new DateTime(1990, 1, 1);
+                retorno.IdSeguridad = (objeto_bd.IdSeguridad != null) ? objeto_bd.IdSeguridad : Guid.Empty;
+                retorno.PorcentajeProduccion = objeto_bd.IntPorcentajeProduccion;
+                retorno.IvaMonofasico = objeto_bd.IntIvaMonofasico;
+                retorno.ListaChequeo = objeto_bd.IntListaChequeo;
+                retorno.ActualizaDescripcion = objeto_bd.IntActualizaDescripcion;
+                retorno.DescuentoMaximo = objeto_bd.IntDescuentoMax;
+                retorno.ImpuestoPlastico = objeto_bd.IntImpPlastico;
+                retorno.ProductoExcluido = objeto_bd.IntProductoExcluido;
+                retorno.Control = objeto_bd.IntControl;
+                retorno.Peso = objeto_bd.IntPeso;
+                retorno.Ancho = objeto_bd.IntAncho;
+                retorno.Alto = objeto_bd.IntAlto;
+                retorno.Largo = objeto_bd.IntLargo;
+                retorno.ParametroTexto4 = objeto_bd.StrParam1;
+                retorno.ParametroTexto5 = objeto_bd.StrParam1;
+                retorno.ParametroTexto6 = objeto_bd.StrParam1;
+                retorno.ParametroTexto7 = objeto_bd.StrParam1;
+                retorno.ParametroTexto8 = objeto_bd.StrParam1;
+                retorno.ParametroTexto9 = objeto_bd.StrParam1;
+                retorno.CodigoProductoPrincipal = objeto_bd.StrProductoPpal;
+                retorno.CodigoConceptoPago = objeto_bd.StrConceptoPago;
+                retorno.Visibilidad = objeto_bd.IntVisibilidad;
+                retorno.Maximos = objeto_bd.IntMaximos;
+                retorno.Minimos = objeto_bd.IntMinimos;
+                retorno.DescripcionUrlEcommerce = objeto_bd.StrDescripcionUrlEcomerce;
+                retorno.FechaHabilitadoInicio = (objeto_bd.DatFechaIProdHab.HasValue) ? objeto_bd.DatFechaIProdHab.Value : new DateTime(1990, 1, 1);
+                retorno.FechaHabilitadoFin = (objeto_bd.DatFechaFProdHab.HasValue) ? objeto_bd.DatFechaFProdHab.Value : new DateTime(1990, 1, 1);
+                retorno.FechaProductoNuevoInicio = (objeto_bd.DatFechaIProdNuevo.HasValue) ? objeto_bd.DatFechaIProdNuevo.Value : new DateTime(1990, 1, 1);
+                retorno.FechaProductoNuevoFin = (objeto_bd.DatFechaFProdNuevo.HasValue) ? objeto_bd.DatFechaFProdNuevo.Value : new DateTime(1990, 1, 1);
+                retorno.HabilitaMensaje = objeto_bd.IntHabilitar;
+                retorno.BajoPedido = objeto_bd.IntBajoPedido;
+                retorno.MostrarProducto = objeto_bd.IntMostrarPedido;
+
+                if (objeto_bd.DatFechaIPromocion.HasValue)
+                    retorno.FechaInicioPromocion = objeto_bd.DatFechaIPromocion.Value;
+
+                if (objeto_bd.DatFechaFPromocion.HasValue)
+                    retorno.FechaFinPromocion = objeto_bd.DatFechaFPromocion.Value;
+
+                MaximoMinimo maximo_Minimo = new MaximoMinimo();
+                if (objeto_bd.TblMaximoMinimo.Any())
+                    retorno.MaximoMinimo = (from maximo_minimo in objeto_bd.TblMaximoMinimo select maximo_Minimo.Convertir(maximo_minimo)).ToList();
+
+                Presentacion presentacion = new Presentacion();
+                if (objeto_bd.TblPresentacion.Any())
+                    retorno.Presentacion = (from item in objeto_bd.TblPresentacion select presentacion.Convertir(item)).ToList();
+
+                return retorno;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// Convierte un objeto de servicios a objeto de base de datos
+        /// </summary>
+        /// <param name="objeto_bd_serv" type="Producto">objeto de servicios</param>
+        /// <returns type="TblProductos">objeto de base de datos</returns>
+        public TblProductos Convertir(Producto objeto_ws)
+        {
+            try
+            {
+                if (objeto_ws == null)
+                    throw new ArgumentException(string.Format(RecursoMensajes.ArgumentNullError, "Producto", "Línea"));
+
+                //objeto_ws.Validar();
+
+                TblProductos retorno = new TblProductos();
+                retorno.StrIdProducto = objeto_ws.Codigo;
+                retorno.StrDescripcion = objeto_ws.Descripcion;
+                retorno.Strauxiliar = objeto_ws.CodigoEAN;
+                retorno.StrCodAlterno = objeto_ws.CodigoAlterno;
+                retorno.StrLinea = objeto_ws.CodigoLinea;
+                retorno.StrGrupo = objeto_ws.CodigoGrupo;
+                retorno.StrClase = objeto_ws.CodigoClase;
+                retorno.StrTipo = objeto_ws.CodigoTipo;
+                retorno.StrUnidad = objeto_ws.CodigoUnidad;
+                retorno.StrUndCompra = objeto_ws.CodigoUnidadCompra;
+                retorno.IntPrecio1 = objeto_ws.Precio1;
+                retorno.IntPrecio2 = objeto_ws.Precio2;
+                retorno.IntPrecio3 = objeto_ws.Precio3;
+                retorno.IntPrecio4 = objeto_ws.Precio4;
+                retorno.IntPrecio5 = objeto_ws.Precio5;
+                retorno.IntPrecio6 = objeto_ws.Precio6;
+                retorno.IntPrecio7 = objeto_ws.Precio7;
+                retorno.IntPrecio8 = objeto_ws.Precio8;
+                retorno.IntPorDesc1 = objeto_ws.PorcentajeDescuento1;
+                retorno.IntPorDesc2 = objeto_ws.PorcentajeDescuento2;
+                retorno.IntPorDesc3 = objeto_ws.PorcentajeDescuento3;
+                retorno.IntPorDesc4 = objeto_ws.PorcentajeDescuento4;
+                retorno.IntPorDesc5 = objeto_ws.PorcentajeDescuento5;
+                retorno.IntPorDesc6 = objeto_ws.PorcentajeDescuento6;
+                retorno.IntPorDesc7 = objeto_ws.PorcentajeDescuento7;
+                retorno.IntPorDesc8 = objeto_ws.PorcentajeDescuento8;
+                retorno.IntPrecioCompra = objeto_ws.PrecioCompra;
+                retorno.IntImpConsumo = objeto_ws.ImpuestoConsumo;
+                retorno.IntKardex = objeto_ws.ValidarKardex;
+                retorno.IntManLote = objeto_ws.ManejaLote;
+                retorno.IntIva = objeto_ws.CodigoTarifaIVA;
+                retorno.IntRetencion = objeto_ws.CodigoTarifaRteFte;
+                retorno.IntImpuesto1 = objeto_ws.CodigoTarifaImpuesto1;
+                retorno.IntImpuesto2 = objeto_ws.CodigoTarifaImpuesto2;
+                retorno.IntIca = objeto_ws.AplicaICA;
+                retorno.IntVigente = objeto_ws.Vigente;
+                retorno.IntMarcado = objeto_ws.Marcado;
+                retorno.IntAIU = objeto_ws.AIU.Value;
+                retorno.StrMoneda = objeto_ws.CodigoMoneda;
+                retorno.StrProveedor = objeto_ws.CodigoProveedor;
+                retorno.IntPorcentaje = objeto_ws.Porcentaje.Value;
+                retorno.IntActualizaPrecio = objeto_ws.ActualizaPrecio.Value;
+                retorno.StrOrden = objeto_ws.Orden;
+                retorno.StrParam1 = objeto_ws.ParametroTexto1;
+                retorno.StrParam2 = objeto_ws.ParametroTexto2;
+                retorno.StrParam3 = objeto_ws.ParametroTexto3;
+                retorno.StrPParametro1 = objeto_ws.CodigoParametro1;
+                retorno.IntPuntos = objeto_ws.Puntos;
+                retorno.IntDescuento = objeto_ws.Descuento;
+                retorno.IntDescPromocion = objeto_ws.DescuentoPromocion;
+                retorno.IntMovil = objeto_ws.Movil;
+                retorno.IntHabilitarProd = objeto_ws.Ecommerce;
+                retorno.IntIncentivo = objeto_ws.Incentivo;
+                retorno.DatFechaAct = objeto_ws.FechaActualizacion;
+                retorno.DatFechaSmart = objeto_ws.FechaConsulta;
+                retorno.IdSeguridad = objeto_ws.IdSeguridad;
+                retorno.IntPorcentajeProduccion = objeto_ws.PorcentajeProduccion;
+                retorno.IntIvaMonofasico = objeto_ws.IvaMonofasico;
+                retorno.IntListaChequeo = objeto_ws.ListaChequeo;
+                retorno.IntActualizaDescripcion = objeto_ws.ActualizaDescripcion;
+                retorno.IntDescuentoMax = objeto_ws.DescuentoMaximo;
+                retorno.IntImpPlastico = objeto_ws.ImpuestoPlastico;
+                retorno.IntProductoExcluido = objeto_ws.ProductoExcluido;
+                retorno.IntControl = objeto_ws.Control;
+                retorno.IntPeso = objeto_ws.Peso;
+                retorno.IntAncho = objeto_ws.Ancho;
+                retorno.IntAlto = objeto_ws.Alto;
+                retorno.IntLargo = objeto_ws.Largo;
+                retorno.StrParam4 = objeto_ws.ParametroTexto4;
+                retorno.StrParam5 = objeto_ws.ParametroTexto5;
+                retorno.StrParam6 = objeto_ws.ParametroTexto6;
+                retorno.StrParam7 = objeto_ws.ParametroTexto7;
+                retorno.StrParam8 = objeto_ws.ParametroTexto8;
+                retorno.StrParam9 = objeto_ws.ParametroTexto9;
+                retorno.StrProductoPpal = objeto_ws.CodigoProductoPrincipal;
+                retorno.StrConceptoPago = objeto_ws.CodigoConceptoPago;
+                retorno.IntVisibilidad = objeto_ws.Visibilidad;
+                retorno.IntMaximos = objeto_ws.Maximos;
+                retorno.IntMinimos = objeto_ws.Minimos;
+                retorno.StrDescripcionUrlEcomerce = objeto_ws.DescripcionUrlEcommerce;
+                retorno.DatFechaIProdHab = objeto_ws.FechaHabilitadoInicio;
+                retorno.DatFechaFProdHab = objeto_ws.FechaHabilitadoFin;
+                retorno.DatFechaIProdNuevo = (objeto_ws.FechaProductoNuevoInicio == DateTime.MinValue) ? new DateTime(1990, 1, 1) : objeto_ws.FechaProductoNuevoInicio;
+                retorno.DatFechaFProdNuevo = (objeto_ws.FechaProductoNuevoFin == DateTime.MinValue) ? new DateTime(1990, 1, 1) : objeto_ws.FechaProductoNuevoFin;
+                retorno.IntHabilitar = objeto_ws.HabilitaMensaje;
+                retorno.IntBajoPedido = objeto_ws.BajoPedido;
+                retorno.IntMostrarPedido = objeto_ws.MostrarProducto;
+
+                if (objeto_ws.FechaInicioPromocion != null)
+                    retorno.DatFechaIPromocion = objeto_ws.FechaInicioPromocion;
+
+                if (objeto_ws.FechaFinPromocion != null)
+                    retorno.DatFechaFPromocion = objeto_ws.FechaFinPromocion;
+
+                MaximoMinimo maximo_Minimo = new MaximoMinimo();
+                if (objeto_ws.MaximoMinimo != null && objeto_ws.MaximoMinimo.Count > 0)
+                    (
+                        (List<TblMaximoMinimo>)retorno.TblMaximoMinimo).AddRange(from item in objeto_ws.MaximoMinimo select maximo_Minimo.Convertir(item)
+                    );
+
+                return retorno;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+
+        /// <summary>
+        /// Actualiza la fecha de consulta(DatFechaSmart)
+        /// </summary>
+        /// <returns></returns>
+        public bool ActualizarFechas(TblProductos producto)
+        {
+            try
+            {
+                if (producto.DatFechaAct == null)
+                    producto.DatFechaAct = Cl_Fecha.GetFecha();
+                    producto.DatFechaSmart = Cl_Fecha.GetFecha();
+
+                // actualiza el caso en la base de datos
+                this.Edit(producto);
+
+                return true;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// Valida la actualización de los archivos
+        /// </summary>
+        /// <param name="_objeto">_objeto TblProductos</param>
+        /// <returns></returns>
+        public bool validarActualizacion(TblProductos _objeto)
+        {
+            try
+            {
+                bool respuesta = false;
+
+                if (_objeto.DatFechaSmart != null && _objeto.DatFechaAct != null)
+                {
+                    if (_objeto.DatFechaSmart > _objeto.DatFechaAct)
+                        respuesta = false;
+                    else respuesta = true;
+                }
+
+                if (respuesta)
+                    ActualizarFechas(_objeto);
+
+                return respuesta;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
 
         #endregion
 
+        #region Convertir
+        /*
+         Al añadir o eliminar propiedades de los metodos convertir, se debe replicar  el cambio en el metodo convertir de la clase ProductosEcommerceBD.
+         */
+
+        /// <summary>
+        /// Convierte los datos de producto a producto ecommerce
+        /// </summary>
+        /// <param name="producto">datos del producto</param>
+        /// <param name="categorias">categorías del producto</param>
+        /// <param name="equivalentes">productos equivalentes del producto</param>
+        /// <param name="imagenes">imágenes del producto</param>
+        /// <returns>producto ecommerce</returns>
+        public Producto ConvertirWS(TblProductos _objeto, List<TblImagenes> imagenes, bool incluir_foto = false, string ruta_WS = "", string nit = "")
+        {
+            try
+            {
+                if (_objeto == null)
+                    throw new ArgumentException(string.Format(RecursoMensajes.ArgumentNullError, "TblProductos", "Línea"));
+
+                Producto objeto_serv = new Producto();
+
+                List<TblProductosEquivalentes> tbl_equivalentes = _objeto.TblProductosEquivalentes.ToList();
+
+                objeto_serv.Codigo = _objeto.StrIdProducto;
+                objeto_serv.Descripcion = _objeto.StrDescripcion;
+                objeto_serv.CodigoEAN = _objeto.Strauxiliar;
+                objeto_serv.CodigoAlterno = _objeto.StrCodAlterno;
+                objeto_serv.CodigoLinea = _objeto.StrLinea;
+                objeto_serv.CodigoGrupo = _objeto.StrGrupo;
+                objeto_serv.CodigoClase = _objeto.StrClase;
+                objeto_serv.CodigoTipo = _objeto.StrTipo;
+                objeto_serv.CodigoUnidad = _objeto.StrUnidad;
+                objeto_serv.CodigoUnidadCompra = _objeto.StrUndCompra;
+                objeto_serv.Precio1 = _objeto.IntPrecio1;
+                objeto_serv.Precio2 = _objeto.IntPrecio2;
+                objeto_serv.Precio3 = _objeto.IntPrecio3;
+                objeto_serv.Precio4 = _objeto.IntPrecio4;
+                objeto_serv.Precio5 = _objeto.IntPrecio5;
+                objeto_serv.Precio6 = _objeto.IntPrecio6;
+                objeto_serv.Precio7 = _objeto.IntPrecio7;
+                objeto_serv.Precio8 = _objeto.IntPrecio8;
+                objeto_serv.Precio1 = _objeto.IntPrecio1;
+                objeto_serv.Precio2 = _objeto.IntPrecio2;
+                objeto_serv.Precio3 = _objeto.IntPrecio3;
+                objeto_serv.Precio4 = _objeto.IntPrecio4;
+                objeto_serv.Precio5 = _objeto.IntPrecio5;
+                objeto_serv.Precio6 = _objeto.IntPrecio6;
+                objeto_serv.Precio7 = _objeto.IntPrecio7;
+                objeto_serv.Precio8 = _objeto.IntPrecio8;
+                objeto_serv.PrecioCompra = _objeto.IntPrecioCompra;
+                objeto_serv.ImpuestoConsumo = _objeto.IntImpConsumo;
+                objeto_serv.ValidarKardex = _objeto.IntKardex;
+                objeto_serv.ManejaLote = _objeto.IntManLote;
+                objeto_serv.CodigoTarifaIVA = _objeto.IntIva;
+                objeto_serv.CodigoTarifaRteFte = _objeto.IntRetencion;
+                objeto_serv.CodigoTarifaImpuesto1 = _objeto.IntImpuesto1;
+                objeto_serv.CodigoTarifaImpuesto2 = _objeto.IntImpuesto2;
+                objeto_serv.AplicaICA = _objeto.IntIca;
+                objeto_serv.Vigente = _objeto.IntVigente;
+                objeto_serv.Marcado = _objeto.IntMarcado;
+                objeto_serv.AIU = _objeto.IntAIU;
+                objeto_serv.CodigoMoneda = _objeto.StrMoneda;
+                objeto_serv.CodigoProveedor = _objeto.StrProveedor;
+                objeto_serv.Porcentaje = _objeto.IntPorcentaje;
+                objeto_serv.ActualizaPrecio = _objeto.IntActualizaPrecio;
+                objeto_serv.Orden = _objeto.StrOrden;
+                objeto_serv.ParametroTexto1 = _objeto.StrParam1;
+                objeto_serv.ParametroTexto2 = _objeto.StrParam2;
+                objeto_serv.ParametroTexto3 = _objeto.StrParam3;
+                objeto_serv.CodigoParametro1 = _objeto.StrPParametro1;
+                objeto_serv.CodigoParametro2 = _objeto.StrPParametro2;
+                objeto_serv.CodigoParametro3 = _objeto.StrPParametro3;
+                objeto_serv.CodigoParametro4 = _objeto.StrPParametro4;
+                objeto_serv.CodigoParametro5 = _objeto.StrPParametro5;
+                objeto_serv.CodigoParametro6 = _objeto.StrPParametro6;
+                objeto_serv.Puntos = (_objeto.IntPuntos.HasValue) ? (_objeto.IntPuntos.Value) : (short)0;
+                objeto_serv.Descuento = _objeto.IntDescuento;
+                objeto_serv.DescuentoPromocion = _objeto.IntDescPromocion;
+                objeto_serv.Ecommerce = _objeto.IntHabilitarProd;
+                objeto_serv.Movil = _objeto.IntMovil;
+                objeto_serv.Incentivo = _objeto.IntIncentivo;
+                objeto_serv.FechaActualizacion = (_objeto.DatFechaAct.HasValue) ? _objeto.DatFechaAct.Value : new DateTime(1990, 1, 1);
+                objeto_serv.FechaConsulta = (_objeto.DatFechaSmart.HasValue) ? _objeto.DatFechaSmart.Value : new DateTime(1990, 1, 1);
+                objeto_serv.PorcentajeProduccion = _objeto.IntPorcentajeProduccion;
+
+                if (_objeto.DatFechaIPromocion.HasValue)
+                    objeto_serv.FechaInicioPromocion = _objeto.DatFechaIPromocion.Value;
+
+                if (_objeto.DatFechaFPromocion.HasValue)
+                    objeto_serv.FechaFinPromocion = _objeto.DatFechaFPromocion.Value;
+
+                if (incluir_foto && imagenes.Count > 0)
+                {
+                    //valida si se deben actualizar los archivos.
+                    bool actualizar = validarActualizacion(_objeto);
+                    objeto_serv.Actualiza = actualizar;
+
+                    if (!string.IsNullOrWhiteSpace(ruta_WS))
+                    {
+                        Ctrl_ProductoImagen clase_imagenes = new Ctrl_ProductoImagen(autenticacion);
+
+                        objeto_serv.ProductosImagenUrl = clase_imagenes.GestionImagenes(imagenes, _objeto.StrIdProducto, ruta_WS, nit);
+                        objeto_serv.FotosUrl = objeto_serv.ProductosImagenUrl.Select(x => x.Url).ToList();
+                        objeto_serv.FotoEcommerce = objeto_serv.FotosUrl.FirstOrDefault();
+                    }
+
+                    string imgBase64 = Convert.ToBase64String(imagenes.First().Imagen.ToArray());
+                    TblImagenes imagen_b64 = imagenes.Where(x => x.IntOrden == 1 && x.Imagen != null).FirstOrDefault();
+
+                    if (imagen_b64 != null)
+                    {
+                        imgBase64 = Convert.ToBase64String(imagen_b64.Imagen.ToArray());
+                        objeto_serv.FotoEcommerceB64 = imgBase64;
+                    }
+                    else
+                        objeto_serv.FotoEcommerceB64 = string.Empty;
+                }
+
+                objeto_serv.ValorIva = Convert.ToDecimal(_objeto.TblIvas.intValor);
+
+                MaximoMinimo maximo_min = new MaximoMinimo();
+
+                if (_objeto.TblMaximoMinimo.Any())
+                    objeto_serv.MaximoMinimo = (from maximo_minimo in _objeto.TblMaximoMinimo select maximo_min.Convertir(maximo_minimo)).ToList();
+
+                ProductoCategoria produc_category = new ProductoCategoria();
+                if (_objeto.TblProductosXCategoria.Any())
+                    objeto_serv.ProductoCategoria = (from categoria in _objeto.TblProductosXCategoria select produc_category.Convertir(categoria)).ToList();
+
+                objeto_serv.DescripcionCortaEcommerce = _objeto.StrDescripcionCorta;
+                objeto_serv.FechaHabilitadoInicio = (_objeto.DatFechaIProdHab.HasValue) ? _objeto.DatFechaIProdHab.Value : new DateTime(1990, 1, 1);
+                objeto_serv.FechaHabilitadoFin = (_objeto.DatFechaFProdHab.HasValue) ? _objeto.DatFechaFProdHab.Value : new DateTime(1990, 1, 1);
+                objeto_serv.ProductosEquivalentes = tbl_equivalentes.Where(s => s.IntProceso == 0).Select(a => a.StrEquivalente).ToList();
+                objeto_serv.ProductosRelacionados = tbl_equivalentes.Where(s => s.IntProceso == 1).Select(a => a.StrEquivalente).ToList();
+                objeto_serv.ProductosRentables = tbl_equivalentes.Where(s => s.IntProceso == 2).Select(a => a.StrEquivalente).ToList();
+                objeto_serv.ProductosCruzados = tbl_equivalentes.Where(s => s.IntProceso == 3).Select(a => a.StrEquivalente).ToList();
+                objeto_serv.IdSeguridad = objeto_serv.IdSeguridad;
+                objeto_serv.IvaMonofasico = _objeto.IntIvaMonofasico;
+                objeto_serv.ListaChequeo = _objeto.IntListaChequeo;
+                objeto_serv.ActualizaDescripcion = _objeto.IntActualizaDescripcion;
+                objeto_serv.DescuentoMaximo = _objeto.IntDescuentoMax;
+                objeto_serv.ImpuestoPlastico = _objeto.IntImpPlastico;
+                objeto_serv.ProductoExcluido = _objeto.IntProductoExcluido;
+                objeto_serv.Control = _objeto.IntControl;
+                objeto_serv.Peso = _objeto.IntPeso;
+                objeto_serv.Ancho = _objeto.IntAncho;
+                objeto_serv.Alto = _objeto.IntAlto;
+                objeto_serv.Largo = _objeto.IntLargo;
+                objeto_serv.ParametroTexto4 = _objeto.StrParam1;
+                objeto_serv.ParametroTexto5 = _objeto.StrParam1;
+                objeto_serv.ParametroTexto6 = _objeto.StrParam1;
+                objeto_serv.ParametroTexto7 = _objeto.StrParam1;
+                objeto_serv.ParametroTexto8 = _objeto.StrParam1;
+                objeto_serv.ParametroTexto9 = _objeto.StrParam1;
+                objeto_serv.CodigoProductoPrincipal = _objeto.StrProductoPpal;
+                objeto_serv.CodigoConceptoPago = _objeto.StrConceptoPago;
+                objeto_serv.Visibilidad = _objeto.IntVisibilidad;
+                objeto_serv.Maximos = _objeto.IntMaximos;
+                objeto_serv.Minimos = _objeto.IntMinimos;
+                objeto_serv.DescripcionUrlEcommerce = _objeto.StrDescripcionUrlEcomerce;
+                objeto_serv.HabilitaMensaje = _objeto.IntHabilitar;
+                objeto_serv.BajoPedido = _objeto.IntBajoPedido;
+                objeto_serv.MostrarProducto = _objeto.IntMostrarPedido;
+
+                return objeto_serv;
+            }
+            catch (Exception excepcion)
+            {
+                string cod = _objeto.StrIdProducto;
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// Convierte un objeto de base de datos a objeto de servicios
+        /// </summary>
+        /// <param name="_objeto" type="TblProductos">objeto de base de datos</param>
+        /// <returns type="Producto">objeto de servicios</returns>
+        public static Producto ConvertirWS(TblProductos _objeto, bool incluir_foto = false)
+        {
+            try
+            {
+                if (_objeto == null)
+                    throw new ArgumentException(string.Format(RecursoMensajes.ArgumentNullError, "TblProductos", "Producto"));
+
+                Producto objeto_serv = new Producto();
+                TblProductos objeto_servTbl = new TblProductos();
+
+                objeto_serv.Codigo = _objeto.StrIdProducto;
+                objeto_serv.Descripcion = _objeto.StrDescripcion;
+                objeto_serv.CodigoEAN = _objeto.Strauxiliar;
+                objeto_serv.CodigoAlterno = _objeto.StrCodAlterno;
+                objeto_serv.CodigoLinea = _objeto.StrLinea;
+                objeto_serv.CodigoGrupo = _objeto.StrGrupo;
+                objeto_serv.CodigoClase = _objeto.StrClase;
+                objeto_serv.CodigoTipo = _objeto.StrTipo;
+                objeto_serv.CodigoUnidad = _objeto.StrUnidad;
+                objeto_serv.CodigoUnidadCompra = _objeto.StrUndCompra;
+                objeto_serv.Precio1 = _objeto.IntPrecio1;
+                objeto_serv.Precio2 = _objeto.IntPrecio2;
+                objeto_serv.Precio3 = _objeto.IntPrecio3;
+                objeto_serv.Precio4 = _objeto.IntPrecio4;
+                objeto_serv.Precio5 = _objeto.IntPrecio5;
+                objeto_serv.Precio6 = _objeto.IntPrecio6;
+                objeto_serv.Precio7 = _objeto.IntPrecio7;
+                objeto_serv.Precio8 = _objeto.IntPrecio8;
+                objeto_serv.PorcentajeDescuento1 = _objeto.IntPorDesc1;
+                objeto_serv.PorcentajeDescuento2 = _objeto.IntPorDesc2;
+                objeto_serv.PorcentajeDescuento3 = _objeto.IntPorDesc3;
+                objeto_serv.PorcentajeDescuento4 = _objeto.IntPorDesc4;
+                objeto_serv.PorcentajeDescuento5 = _objeto.IntPorDesc5;
+                objeto_serv.PorcentajeDescuento6 = _objeto.IntPorDesc6;
+                objeto_serv.PorcentajeDescuento7 = _objeto.IntPorDesc7;
+                objeto_serv.PorcentajeDescuento8 = _objeto.IntPorDesc8;
+                objeto_serv.PrecioCompra = _objeto.IntPrecioCompra;
+                objeto_serv.ImpuestoConsumo = _objeto.IntImpConsumo;
+                objeto_serv.ValidarKardex = _objeto.IntKardex;
+                objeto_serv.ManejaLote = _objeto.IntManLote;
+                objeto_serv.CodigoTarifaIVA = _objeto.IntIva;
+                objeto_serv.CodigoTarifaRteFte = _objeto.IntRetencion;
+                objeto_serv.CodigoTarifaImpuesto1 = _objeto.IntImpuesto1;
+                objeto_serv.CodigoTarifaImpuesto2 = _objeto.IntImpuesto2;
+                objeto_serv.AplicaICA = _objeto.IntIca;
+                objeto_serv.Vigente = _objeto.IntVigente;
+                objeto_serv.Marcado = _objeto.IntMarcado;
+                objeto_serv.AIU = _objeto.IntAIU;
+                objeto_serv.CodigoMoneda = _objeto.StrMoneda;
+                objeto_serv.CodigoProveedor = _objeto.StrProveedor;
+                objeto_serv.Porcentaje = _objeto.IntPorcentaje;
+                objeto_serv.ActualizaPrecio = _objeto.IntActualizaPrecio;
+                objeto_serv.Orden = _objeto.StrOrden;
+                objeto_serv.ParametroTexto1 = _objeto.StrParam1;
+                objeto_serv.ParametroTexto2 = _objeto.StrParam2;
+                objeto_serv.ParametroTexto3 = _objeto.StrParam3;
+                objeto_serv.CodigoParametro1 = _objeto.StrPParametro1;
+                objeto_serv.CodigoParametro2 = _objeto.StrPParametro2;
+                objeto_serv.CodigoParametro3 = _objeto.StrPParametro3;
+                objeto_serv.CodigoParametro4 = _objeto.StrPParametro4;
+                objeto_serv.CodigoParametro5 = _objeto.StrPParametro5;
+                objeto_serv.CodigoParametro6 = _objeto.StrPParametro6;
+                objeto_serv.Puntos = (_objeto.IntPuntos.HasValue) ? (_objeto.IntPuntos.Value) : (short)0;
+                objeto_serv.Descuento = _objeto.IntDescuento;
+                objeto_serv.DescuentoPromocion = _objeto.IntDescPromocion;
+                objeto_serv.Ecommerce = _objeto.IntHabilitarProd;
+                objeto_serv.Movil = _objeto.IntMovil;
+                objeto_serv.Incentivo = _objeto.IntIncentivo;
+                objeto_serv.FechaActualizacion = (_objeto.DatFechaAct.HasValue) ? _objeto.DatFechaAct.Value : new DateTime(1990, 1, 1);
+                objeto_serv.FechaConsulta = (_objeto.DatFechaSmart.HasValue) ? _objeto.DatFechaSmart.Value : new DateTime(1990, 1, 1);
+                objeto_serv.IdSeguridad = (_objeto.IdSeguridad != null) ? _objeto.IdSeguridad : Guid.Empty;
+                objeto_serv.PorcentajeProduccion = _objeto.IntPorcentajeProduccion;
+                objeto_serv.IvaMonofasico = _objeto.IntIvaMonofasico;
+                objeto_serv.ListaChequeo = _objeto.IntListaChequeo;
+                objeto_serv.ActualizaDescripcion = _objeto.IntActualizaDescripcion;
+                objeto_serv.DescuentoMaximo = _objeto.IntDescuentoMax;
+                objeto_serv.ImpuestoPlastico = _objeto.IntImpPlastico;
+                objeto_serv.ProductoExcluido = _objeto.IntProductoExcluido;
+                objeto_serv.Control = _objeto.IntControl;
+                objeto_serv.Peso = _objeto.IntPeso;
+                objeto_serv.Ancho = _objeto.IntAncho;
+                objeto_serv.Alto = _objeto.IntAlto;
+                objeto_serv.Largo = _objeto.IntLargo;
+                objeto_serv.ParametroTexto4 = _objeto.StrParam1;
+                objeto_serv.ParametroTexto5 = _objeto.StrParam1;
+                objeto_serv.ParametroTexto6 = _objeto.StrParam1;
+                objeto_serv.ParametroTexto7 = _objeto.StrParam1;
+                objeto_serv.ParametroTexto8 = _objeto.StrParam1;
+                objeto_serv.ParametroTexto9 = _objeto.StrParam1;
+                objeto_serv.CodigoProductoPrincipal = _objeto.StrProductoPpal;
+                objeto_serv.CodigoConceptoPago = _objeto.StrConceptoPago;
+                objeto_serv.Visibilidad = _objeto.IntVisibilidad;
+                objeto_serv.Maximos = _objeto.IntMaximos;
+                objeto_serv.Minimos = _objeto.IntMinimos;
+                objeto_serv.DescripcionUrlEcommerce = _objeto.StrDescripcionUrlEcomerce;
+                objeto_serv.FechaHabilitadoInicio = (_objeto.DatFechaIProdHab.HasValue) ? _objeto.DatFechaIProdHab.Value : new DateTime(1990, 1, 1);
+                objeto_serv.FechaHabilitadoFin = (_objeto.DatFechaFProdHab.HasValue) ? _objeto.DatFechaFProdHab.Value : new DateTime(1990, 1, 1);
+                objeto_serv.FechaProductoNuevoInicio = (_objeto.DatFechaIProdNuevo.HasValue) ? _objeto.DatFechaIProdNuevo.Value : new DateTime(1990, 1, 1);
+                objeto_serv.FechaProductoNuevoFin = (_objeto.DatFechaFProdNuevo.HasValue) ? _objeto.DatFechaFProdNuevo.Value : new DateTime(1990, 1, 1);
+                objeto_serv.HabilitaMensaje = _objeto.IntHabilitar;
+                objeto_serv.BajoPedido = _objeto.IntBajoPedido;
+                objeto_serv.MostrarProducto = _objeto.IntMostrarPedido;
+
+                if (_objeto.DatFechaIPromocion.HasValue)
+                    objeto_serv.FechaInicioPromocion = _objeto.DatFechaIPromocion.Value;
+
+                if (_objeto.DatFechaFPromocion.HasValue)
+                    objeto_serv.FechaFinPromocion = _objeto.DatFechaFPromocion.Value;
+
+                MaximoMinimo max_min = new MaximoMinimo();
+
+                if (_objeto.TblMaximoMinimo.Any())
+                    objeto_serv.MaximoMinimo = (from maximo_minimo in _objeto.TblMaximoMinimo select max_min.Convertir(maximo_minimo)).ToList();
+
+                Presentacion presentation = new Presentacion();
+                if (_objeto.TblPresentacion.Any())
+                    objeto_serv.Presentacion = (from presentacion in _objeto.TblPresentacion select presentation.Convertir(presentacion)).ToList();
+
+                return objeto_serv;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// Convierte un objeto de servicios a objeto de base de datos
+        /// </summary>
+        /// <param name="_objeto_serv" type="Producto">objeto de servicios</param>
+        /// <returns type="TblProductos">objeto de base de datos</returns>
+        public static TblProductos ConvertirWS(Producto _objeto_serv)
+        {
+            try
+            {
+                if (_objeto_serv == null)
+                    throw new ArgumentException(string.Format(RecursoMensajes.ArgumentNullError, "Producto", "TblProductos"));
+
+                //_objeto_serv.Validar();
+
+                TblProductos _objeto = new TblProductos();
+                _objeto.StrIdProducto = _objeto_serv.Codigo;
+                _objeto.StrDescripcion = _objeto_serv.Descripcion;
+                _objeto.Strauxiliar = _objeto_serv.CodigoEAN;
+                _objeto.StrCodAlterno = _objeto_serv.CodigoAlterno;
+                _objeto.StrLinea = _objeto_serv.CodigoLinea;
+                _objeto.StrGrupo = _objeto_serv.CodigoGrupo;
+                _objeto.StrClase = _objeto_serv.CodigoClase;
+                _objeto.StrTipo = _objeto_serv.CodigoTipo;
+                _objeto.StrUnidad = _objeto_serv.CodigoUnidad;
+                _objeto.StrUndCompra = _objeto_serv.CodigoUnidadCompra;
+                _objeto.IntPrecio1 = _objeto_serv.Precio1;
+                _objeto.IntPrecio2 = _objeto_serv.Precio2;
+                _objeto.IntPrecio3 = _objeto_serv.Precio3;
+                _objeto.IntPrecio4 = _objeto_serv.Precio4;
+                _objeto.IntPrecio5 = _objeto_serv.Precio5;
+                _objeto.IntPrecio6 = _objeto_serv.Precio6;
+                _objeto.IntPrecio7 = _objeto_serv.Precio7;
+                _objeto.IntPrecio8 = _objeto_serv.Precio8;
+                _objeto.IntPorDesc1 = _objeto_serv.PorcentajeDescuento1;
+                _objeto.IntPorDesc2 = _objeto_serv.PorcentajeDescuento2;
+                _objeto.IntPorDesc3 = _objeto_serv.PorcentajeDescuento3;
+                _objeto.IntPorDesc4 = _objeto_serv.PorcentajeDescuento4;
+                _objeto.IntPorDesc5 = _objeto_serv.PorcentajeDescuento5;
+                _objeto.IntPorDesc6 = _objeto_serv.PorcentajeDescuento6;
+                _objeto.IntPorDesc7 = _objeto_serv.PorcentajeDescuento7;
+                _objeto.IntPorDesc8 = _objeto_serv.PorcentajeDescuento8;
+                _objeto.IntPrecioCompra = _objeto_serv.PrecioCompra;
+                _objeto.IntImpConsumo = _objeto_serv.ImpuestoConsumo;
+                _objeto.IntKardex = _objeto_serv.ValidarKardex;
+                _objeto.IntManLote = _objeto_serv.ManejaLote;
+                _objeto.IntIva = _objeto_serv.CodigoTarifaIVA;
+                _objeto.IntRetencion = _objeto_serv.CodigoTarifaRteFte;
+                _objeto.IntImpuesto1 = _objeto_serv.CodigoTarifaImpuesto1;
+                _objeto.IntImpuesto2 = _objeto_serv.CodigoTarifaImpuesto2;
+                _objeto.IntIca = _objeto_serv.AplicaICA;
+                _objeto.IntVigente = _objeto_serv.Vigente;
+                _objeto.IntMarcado = _objeto_serv.Marcado;
+                _objeto.IntAIU = _objeto_serv.AIU.Value;
+                _objeto.StrMoneda = _objeto_serv.CodigoMoneda;
+                _objeto.StrProveedor = _objeto_serv.CodigoProveedor;
+                _objeto.IntPorcentaje = _objeto_serv.Porcentaje.Value;
+                _objeto.IntActualizaPrecio = _objeto_serv.ActualizaPrecio.Value;
+                _objeto.StrOrden = _objeto_serv.Orden;
+                _objeto.StrParam1 = _objeto_serv.ParametroTexto1;
+                _objeto.StrParam2 = _objeto_serv.ParametroTexto2;
+                _objeto.StrParam3 = _objeto_serv.ParametroTexto3;
+                _objeto.StrPParametro1 = _objeto_serv.CodigoParametro1;
+                _objeto.IntPuntos = _objeto_serv.Puntos;
+                _objeto.IntDescuento = _objeto_serv.Descuento;
+                _objeto.IntDescPromocion = _objeto_serv.DescuentoPromocion;
+                _objeto.IntMovil = _objeto_serv.Movil;
+                _objeto.IntHabilitarProd = _objeto_serv.Ecommerce;
+                _objeto.IntIncentivo = _objeto_serv.Incentivo;
+                _objeto.DatFechaAct = _objeto_serv.FechaActualizacion;
+                _objeto.DatFechaSmart = _objeto_serv.FechaConsulta;
+                _objeto.IdSeguridad = _objeto_serv.IdSeguridad;
+                _objeto.IntPorcentajeProduccion = _objeto_serv.PorcentajeProduccion;
+                _objeto.IntIvaMonofasico = _objeto_serv.IvaMonofasico;
+                _objeto.IntListaChequeo = _objeto_serv.ListaChequeo;
+                _objeto.IntActualizaDescripcion = _objeto_serv.ActualizaDescripcion;
+                _objeto.IntDescuentoMax = _objeto_serv.DescuentoMaximo;
+                _objeto.IntImpPlastico = _objeto_serv.ImpuestoPlastico;
+                _objeto.IntProductoExcluido = _objeto_serv.ProductoExcluido;
+                _objeto.IntControl = _objeto_serv.Control;
+                _objeto.IntPeso = _objeto_serv.Peso;
+                _objeto.IntAncho = _objeto_serv.Ancho;
+                _objeto.IntAlto = _objeto_serv.Alto;
+                _objeto.IntLargo = _objeto_serv.Largo;
+                _objeto.StrParam4 = _objeto_serv.ParametroTexto4;
+                _objeto.StrParam5 = _objeto_serv.ParametroTexto5;
+                _objeto.StrParam6 = _objeto_serv.ParametroTexto6;
+                _objeto.StrParam7 = _objeto_serv.ParametroTexto7;
+                _objeto.StrParam8 = _objeto_serv.ParametroTexto8;
+                _objeto.StrParam9 = _objeto_serv.ParametroTexto9;
+                _objeto.StrProductoPpal = _objeto_serv.CodigoProductoPrincipal;
+                _objeto.StrConceptoPago = _objeto_serv.CodigoConceptoPago;
+                _objeto.IntVisibilidad = _objeto_serv.Visibilidad;
+                _objeto.IntMaximos = _objeto_serv.Maximos;
+                _objeto.IntMinimos = _objeto_serv.Minimos;
+                _objeto.StrDescripcionUrlEcomerce = _objeto_serv.DescripcionUrlEcommerce;
+                _objeto.DatFechaIProdHab = _objeto_serv.FechaHabilitadoInicio;
+                _objeto.DatFechaFProdHab = _objeto_serv.FechaHabilitadoFin;
+                _objeto.DatFechaIProdNuevo = (_objeto_serv.FechaProductoNuevoInicio == DateTime.MinValue) ? new DateTime(1990, 1, 1) : _objeto_serv.FechaProductoNuevoInicio;
+                _objeto.DatFechaFProdNuevo = (_objeto_serv.FechaProductoNuevoFin == DateTime.MinValue) ? new DateTime(1990, 1, 1) : _objeto_serv.FechaProductoNuevoFin;
+                _objeto.IntHabilitar = _objeto_serv.HabilitaMensaje;
+                _objeto.IntBajoPedido = _objeto_serv.BajoPedido;
+                _objeto.IntMostrarPedido = _objeto_serv.MostrarProducto;
+
+                if (_objeto_serv.FechaInicioPromocion != null)
+                    _objeto.DatFechaIPromocion = _objeto_serv.FechaInicioPromocion;
+
+                if (_objeto_serv.FechaFinPromocion != null)
+                    _objeto.DatFechaFPromocion = _objeto_serv.FechaFinPromocion;
+
+                MaximoMinimo max_min = new MaximoMinimo();
+
+                if (_objeto_serv.MaximoMinimo != null && _objeto_serv.MaximoMinimo.Count > 0)
+                {
+                    foreach (var maximo_minimo in _objeto_serv.MaximoMinimo)
+                    {
+                        var convertido = max_min.Convertir(maximo_minimo);
+                        _objeto.TblMaximoMinimo.Add(convertido);
+                    }
+                }
+
+                return _objeto;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        #endregion
+        
     }
 }

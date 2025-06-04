@@ -70,13 +70,15 @@ namespace HGIData.HGIServiciosWeb
             try
             {
                 TblConDocumentos retorno = new TblConDocumentos();
+                DocumentoContableDetalle documento_contable_detalle = new DocumentoContableDetalle();
+
                 if (objeto_ws == null)
                     throw new ArgumentException(string.Format(RecursoMensajes.ArgumentNullError, "Comprobante", "TblConDocumentos"));
 
                 //objeto_ws.Validar();
                 retorno.IntEmpresa = objeto_ws.Empresa;
                 retorno.StrComprobante = objeto_ws.IdComprobante;
-                //retorno.IntDocumento = objeto_ws.Documento;
+                retorno.IntDocumento = objeto_ws.Documento;
                 retorno.IntAno = objeto_ws.Ano;
                 retorno.IntPeriodo = objeto_ws.Periodo;
                 retorno.DatFecha = objeto_ws.Fecha;
@@ -84,8 +86,14 @@ namespace HGIData.HGIServiciosWeb
                 retorno.IntValor = objeto_ws.Valor;
                 retorno.IntEstado = objeto_ws.Estado;
                 retorno.IdSeguridad = objeto_ws.IdSeguridad;
-                //if (_objeto_completo && objeto_ws.ComprobanteDetalle != null && objeto_ws.ComprobanteDetalle.Any())
-                //    retorno.TblConDetalleDocumentos.AddRange(from comprobante_detalle in objeto_ws.ComprobanteDetalle select DocumentoContableDetalleBD.Convertir(comprobante_detalle));
+
+                if (objeto_ws.ComprobanteDetalle != null && objeto_ws.ComprobanteDetalle.Any())
+                {
+                    foreach (var comprobante_detalle in objeto_ws.ComprobanteDetalle)
+                    {
+                        retorno.TblConDetalleDocumentos.Add(documento_contable_detalle.Convertir(comprobante_detalle));
+                    }
+                }
 
                 return retorno;
             }
@@ -110,7 +118,7 @@ namespace HGIData.HGIServiciosWeb
 
                 retorno.Empresa = (short)objeto_bd.IntEmpresa.Value;
                 retorno.IdComprobante = objeto_bd.StrComprobante;
-                //retorno.Documento = objeto_bd.IntDocumento.Value;
+                retorno.Documento = objeto_bd.IntDocumento.Value;
                 retorno.Ano = (short)objeto_bd.IntAno.Value;
                 retorno.Periodo = (short)objeto_bd.IntPeriodo.Value;
                 retorno.Fecha = objeto_bd.DatFecha.Value;

@@ -43,11 +43,6 @@ namespace HGICtrlGeneral.ImpuestosUnidades
         /// <returns>objeto</returns>
         public TblTarifasCree Consultar(int codigo)
         {
-            
-                
-
-
-
             var datos = (from item in context.TblTarifasCree
                          where item.IntIdTarifaCree == codigo
                          select item).FirstOrDefault();

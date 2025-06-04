@@ -1,4 +1,5 @@
-﻿using HGICtrlUtilidades.Recursos;
+﻿using HGICtrlUtilidades;
+using HGICtrlUtilidades.Recursos;
 using HGIData.Modelo;
 using System;
 using System.Collections.Generic;
@@ -49,8 +50,8 @@ namespace HGIData.HGIServiciosWeb
                 retorno.TallaCodigo = objeto_bd.StrTalla;
                 retorno.Descripcion = objeto_bd.StrDescripcion;
                 retorno.Factor = objeto_bd.IntFactor;
-                //retorno.FechaProducccion = (objeto_bd.DatProduccion.HasValue) ? objeto_bd.DatProduccion.Value : Fecha.GetFecha();
-                //retorno.FechaVencimiento = (objeto_bd.DatVencimiento.HasValue) ? objeto_bd.DatVencimiento.Value : Fecha.GetFecha();
+                retorno.FechaProducccion = (objeto_bd.DatProduccion.HasValue) ? objeto_bd.DatProduccion.Value : Cl_Fecha.GetFecha();
+                retorno.FechaVencimiento = (objeto_bd.DatVencimiento.HasValue) ? objeto_bd.DatVencimiento.Value : Cl_Fecha.GetFecha();
                 retorno.NumeroLote = objeto_bd.StrLote;
                 retorno.Precio = objeto_bd.IntPrecio;
                 retorno.Ubicacion = objeto_bd.StrUbicacion;

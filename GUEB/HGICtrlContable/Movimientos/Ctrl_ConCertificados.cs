@@ -54,8 +54,8 @@ namespace HGICtrlContable.Movimientos
                     TblTerceros tercero = ctrl_Terceros.ConsultarPorCodigo(itemTer);
 
                     // Adiciona a CertificadoRetencion el tercero, pero antes lo convierte a objeto.
-                    Tercero tercero_convertir = new Tercero();
-                    cert_ret.Tercero = tercero_convertir.Convertir(tercero);
+                    Ctrl_Terceros tercero_convertir = new Ctrl_Terceros(autenticacion);
+                    cert_ret.Tercero = tercero_convertir.ConvertirWS(tercero, true);
 
                     cert_ret.DetalleCertificado = lista_det_cert_ret;
                     lista_cert_ret.Add(cert_ret);

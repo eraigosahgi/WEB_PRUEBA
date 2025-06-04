@@ -643,7 +643,7 @@ namespace HGICtrlAdministrativo.Movimientos
         {
             try
             {
-                DocumentoPagos doc_pagos = new DocumentoPagos();
+                Ctrl_DocPagos doc_pagos = new Ctrl_DocPagos(autenticacion);
                 Ctrl_DocumentoDetallePago doc_detalle_pago = new Ctrl_DocumentoDetallePago(autenticacion);
 
                 // valida que el objeto no contenga error
@@ -840,8 +840,8 @@ namespace HGICtrlAdministrativo.Movimientos
                 Validaciones(documento);
 
                 // agrega el encabezado del documento de pago
-                DocumentoPagos documento_pagos = new DocumentoPagos();
-                TblDocPagos pago = documento_pagos.Convertir(documento);
+                Ctrl_DocPagos ctrl_DocPagos = new Ctrl_DocPagos(autenticacion);
+                TblDocPagos pago = ctrl_DocPagos.Convertir(documento);
 
                 if (string.IsNullOrWhiteSpace(pago.StrVendedor))
                 {
@@ -1038,8 +1038,8 @@ namespace HGICtrlAdministrativo.Movimientos
                         doc_procesado = ProcesarPago(tmp_pago, transaccion);
 
                         //Añade el documento procesado a la lista de retorno
-
-                        DocumentoPagos doc_retorno = _pago.Convertir(doc_procesado);
+                        Ctrl_DocPagos ctrl_DocPagos = new Ctrl_DocPagos(autenticacion);
+                        DocumentoPagos doc_retorno = ctrl_DocPagos.ConvertirWS(doc_procesado);
 
                         doc_retorno.PagoDetalle = item.PagoDetalle;
                         doc_retorno.PagoForma = item.PagoForma;

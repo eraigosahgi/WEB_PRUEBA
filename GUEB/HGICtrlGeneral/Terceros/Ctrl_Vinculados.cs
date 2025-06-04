@@ -272,42 +272,6 @@ namespace HGICtrlAdministrativo
         #region Servicios web
         /// <summary>
         /// ******* MÉTODO SERVICIOS WEB *******
-        /// Convierte un objeto de base de datos a objeto de servicios
-        /// </summary>
-        /// <param name="_vinculado">_vinculado</param>
-        /// <returns>Objeto de servicios</returns>
-        public static TerceroVinculado Convertir(TblVinculados _vinculado)
-        {
-            try
-            {
-                if (_vinculado == null)
-                    throw new ArgumentException(string.Format(RecursoMensajes.ArgumentNullError, "_vinculado", "TblVinculados"));
-
-                TerceroVinculado vinculado = new TerceroVinculado();
-
-                vinculado.CodigoTercero = _vinculado.StrTercero;
-                vinculado.Codigo = _vinculado.IntIdVinculado;
-                vinculado.Nombre = _vinculado.StrNombre;
-                vinculado.Direccion = _vinculado.StrDireccion;
-                vinculado.CodigoZona = _vinculado.StrZona;
-                vinculado.CodigoSector = _vinculado.StrSector;
-                vinculado.CodigoBarrio = _vinculado.StrBarrio;
-                vinculado.Telefono = _vinculado.StrTelefono;
-                vinculado.CodigoVendedor = _vinculado.StrVendedor;
-                vinculado.CodigoEan = _vinculado.StrEan;
-                vinculado.Contacto = _vinculado.StrContacto;
-                vinculado.NombreVendedor = _vinculado.TblVendedores.StrNombre;
-
-                return vinculado;
-            }
-            catch (Exception excepcion)
-            {
-                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
-            }
-        }
-
-        /// <summary>
-        /// ******* MÉTODO SERVICIOS WEB *******
         /// Obtiene los Vinculados del Tercero.
         /// </summary>
         /// <param name="numero_identificacion">numero_identificacion</param>
@@ -362,37 +326,6 @@ namespace HGICtrlAdministrativo
 
         /// <summary>
         /// ******* MÉTODO SERVICIOS WEB *******
-        /// Consulta controladores zona, sectores, barrios y completa las propiedades del objeto TerceroVinculado que deben
-        /// aparecer en TercerosCompleto y que no aparecen porqué no se pueden instanciar controladores adentro de TerceroVinculado,
-        /// por lo tanto no puede llenarse estos datos y no se pueden retornar en TercerosCompleto.
-        /// </summary>
-        /// <param name="vinculado">vinculado</param>
-        /// <returns>Propiedades de vinculado fantantes que se agregaran en TercerosCompleto</returns>
-        public List<TerceroVinculado> CompletarDatosObjetoTerceroVinculado(TerceroVinculado vinculado)
-        {
-            // Datos de la zona
-            Ctrl_Ciudades ctrl_ciudad = new Ctrl_Ciudades(autenticacion);
-            TblCiudades datos_ciudad = ctrl_ciudad.ConsultarCodigo(vinculado.CodigoZona).FirstOrDefault();
-            if (datos_ciudad != null)
-                vinculado.DescripcionZona = datos_ciudad.StrDescripcion;
-
-            // Datos del sector
-            Ctrl_Sectores ctrl_sector = new Ctrl_Sectores(autenticacion);
-            TblSectores datos_sector = ctrl_sector.Consultar(vinculado.CodigoSector);
-            if (datos_sector != null)
-                vinculado.DescripcionSector = datos_sector.StrDescripcion;
-
-            // Datos del barrio
-            Ctrl_Barrios ctrl_barrio = new Ctrl_Barrios(autenticacion);
-            TblBarrios datos_barrio = ctrl_barrio.Consultar(vinculado.CodigoBarrio);
-            if (datos_barrio != null)
-                vinculado.DescripcionBarrio = datos_barrio.StrDescripcion;
-
-            return new List<TerceroVinculado> { vinculado };
-        }
-
-
-        /// <summary>
         ///  Validar la existencia del Vinculado
         /// </summary>
         /// <param name="codigo">codigo</param>
@@ -411,6 +344,141 @@ namespace HGICtrlAdministrativo
         }
 
         #endregion
+
+        #region Convertir HGI Servicios web 
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Convierte un objeto de base de datos a objeto de servicios
+        /// </summary>
+        /// <param name="_vinculado">_vinculado</param>
+        /// <returns>Objeto de servicios</returns>
+        public TerceroVinculado Convertir(TblVinculados _vinculado)
+        {
+            try
+            {
+                if (_vinculado == null)
+                    throw new ArgumentException(string.Format(RecursoMensajes.ArgumentNullError, "_vinculado", "TblVinculados"));
+
+                TerceroVinculado vinculado = new TerceroVinculado();
+
+                vinculado.CodigoTercero = _vinculado.StrTercero;
+                vinculado.Codigo = _vinculado.IntIdVinculado;
+                vinculado.Nombre = _vinculado.StrNombre;
+                vinculado.Direccion = _vinculado.StrDireccion;
+                vinculado.CodigoZona = _vinculado.StrZona;
+                vinculado.CodigoSector = _vinculado.StrSector;
+                vinculado.CodigoBarrio = _vinculado.StrBarrio;
+                vinculado.Telefono = _vinculado.StrTelefono;
+                vinculado.CodigoVendedor = _vinculado.StrVendedor;
+                vinculado.CodigoEan = _vinculado.StrEan;
+                vinculado.Contacto = _vinculado.StrContacto;
+                vinculado.NombreVendedor = _vinculado.TblVendedores.StrNombre;
+
+                return vinculado;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// Convierte un objeto de servicios a objeto de base de datos
+        /// </summary>
+        /// <param name="vinculado" type="TerceroVinculado">objeto de servicios</param>
+        /// <returns type="TblVinculados">objeto de base de datos</returns>
+        public TblVinculados Convertir(TerceroVinculado vinculado)
+        {
+            try
+            {
+                if (vinculado == null)
+                    throw new ArgumentException(string.Format(RecursoMensajes.ArgumentNullError, "vinculado", "TerceroVinculado"));
+
+                //vinculado.Validar();
+
+                TblVinculados tercero_vinculado = new TblVinculados();
+
+                tercero_vinculado.StrTercero = vinculado.CodigoTercero;
+                tercero_vinculado.IntIdVinculado = vinculado.Codigo;
+                tercero_vinculado.StrNombre = vinculado.Nombre;
+                tercero_vinculado.StrDireccion = vinculado.Direccion;
+                tercero_vinculado.StrZona = vinculado.CodigoZona;
+                tercero_vinculado.StrSector = vinculado.CodigoSector;
+                tercero_vinculado.StrBarrio = vinculado.CodigoBarrio;
+                tercero_vinculado.StrTelefono = vinculado.Telefono;
+                tercero_vinculado.StrVendedor = vinculado.CodigoVendedor;
+                tercero_vinculado.StrEan = vinculado.CodigoEan;
+                tercero_vinculado.StrContacto = vinculado.Contacto;
+                tercero_vinculado.StrBodega = !string.IsNullOrWhiteSpace(vinculado.CodigoBodega) ? vinculado.CodigoBodega : "0";
+                tercero_vinculado.IntTipoTercero = !string.IsNullOrWhiteSpace(vinculado.CodigoTipoTercero) ? vinculado.CodigoTipoTercero : "0";
+
+                return tercero_vinculado;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Convierte un objeto de base de datos a objeto de servicios
+        /// </summary>
+        /// <param name="objeto_bd">objeto_bd</param>
+        /// <returns>Objeto de servicios</returns>
+        public TerceroVinculado ConvertirWS(TblVinculados objeto_bd)
+        {
+            try
+            {
+                if (objeto_bd == null)
+                    throw new ArgumentException(string.Format(RecursoMensajes.ArgumentNullError, "objeto_bd", "TblVinculados"));
+
+                TerceroVinculado vinculado = new TerceroVinculado();
+
+                vinculado.CodigoTercero = objeto_bd.StrTercero;
+                vinculado.Codigo = objeto_bd.IntIdVinculado;
+                vinculado.Nombre = objeto_bd.StrNombre;
+                vinculado.Direccion = objeto_bd.StrDireccion;
+                vinculado.CodigoZona = objeto_bd.StrZona;
+                vinculado.CodigoSector = objeto_bd.StrSector;
+                vinculado.CodigoBarrio = objeto_bd.StrBarrio;
+                vinculado.Telefono = objeto_bd.StrTelefono;
+                vinculado.CodigoVendedor = objeto_bd.StrVendedor;
+                vinculado.CodigoEan = objeto_bd.StrEan;
+                vinculado.Contacto = objeto_bd.StrContacto;
+                vinculado.NombreVendedor = objeto_bd.TblVendedores.StrNombre;
+
+                // Datos de la zona
+                Ctrl_Ciudades ctrl_ciudad = new Ctrl_Ciudades(autenticacion);
+                TblCiudades datos_ciudad = ctrl_ciudad.ConsultarCodigo(vinculado.CodigoZona).FirstOrDefault();
+
+                if (datos_ciudad != null)
+                    vinculado.DescripcionZona = datos_ciudad.StrDescripcion;
+
+                // Datos del sector
+                Ctrl_Sectores ctrl_sector = new Ctrl_Sectores(autenticacion);
+                TblSectores datos_sector = ctrl_sector.Consultar(vinculado.CodigoSector);
+
+                if (datos_sector != null)
+                    vinculado.DescripcionSector = datos_sector.StrDescripcion;
+
+                // Datos del barrio
+                Ctrl_Barrios ctrl_barrio = new Ctrl_Barrios(autenticacion);
+                TblBarrios datos_barrio = ctrl_barrio.Consultar(vinculado.CodigoBarrio);
+
+                if (datos_barrio != null)
+                    vinculado.DescripcionBarrio = datos_barrio.StrDescripcion;
+
+                return vinculado;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        #endregion
+
     }
 }
 

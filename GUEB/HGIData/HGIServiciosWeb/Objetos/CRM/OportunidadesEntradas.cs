@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace HGIData.HGIServiciosWeb
 {
-    public class OportunidadesEntradas
+    public class OportunidadesEntradas : OportunidadesEntradasBase
     {
         public string Marca { get; set; }
         public string Presupuesto { get; set; }
@@ -49,10 +49,10 @@ namespace HGIData.HGIServiciosWeb
                 retorno.Fuentes = objeto_bd.StrFuente;
                 retorno.Oportunidad = objeto_bd.StrOportunidad;
                 retorno.Tercero = objeto_bd.StrTercero;
-                //retorno.Codigo = objeto_bd.IdEntrada;
-                //retorno.Sexo = objeto_bd.BolSexo;
-                //retorno.ArticuloPara = objeto_bd.IntArticuloPara;
-                //retorno.Fecha = (objeto_bd.DatFecha.HasValue) ? objeto_bd.DatFecha.Value : new DateTime(1900, 1, 1);
+                retorno.Codigo = objeto_bd.IdEntrada;
+                retorno.Sexo = objeto_bd.BolSexo;
+                retorno.ArticuloPara = objeto_bd.IntArticuloPara;
+                retorno.Fecha = (objeto_bd.DatFecha.HasValue) ? objeto_bd.DatFecha.Value : new DateTime(1900, 1, 1);
 
 
                 return retorno;
@@ -85,10 +85,10 @@ namespace HGIData.HGIServiciosWeb
                 retorno.StrFuente = objeto_ws.Fuentes;
                 retorno.StrOportunidad = objeto_ws.Oportunidad;
                 retorno.StrTercero = objeto_ws.Tercero;
-                //retorno.IdEntrada = objeto_ws.Codigo;
-                //retorno.BolSexo = objeto_ws.Sexo;
-                //retorno.IntArticuloPara = objeto_ws.ArticuloPara;
-                //retorno.DatFecha = objeto_ws.Fecha;
+                retorno.IdEntrada = objeto_ws.Codigo;
+                retorno.BolSexo = objeto_ws.Sexo;
+                retorno.IntArticuloPara = objeto_ws.ArticuloPara;
+                retorno.DatFecha = objeto_ws.Fecha;
 
                 return retorno;
             }

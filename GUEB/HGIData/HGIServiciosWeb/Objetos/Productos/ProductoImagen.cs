@@ -15,7 +15,8 @@ namespace HGIData.HGIServiciosWeb
         public string CodigoProducto { get; set; }
         public string Descripcion { get; set; }
         public int Orden { get; set; }
-        //public System.Data.Linq.Binary Imagen { get; set; }
+        //public System.Data.Linq.Binary Imagen { get; set; } 
+        // Posible solución public byte[] Imagen { get; set; }
         public string Archivo { get; set; }
         public string NombreArchivo { get; set; }
         public short CodigoEmpresa { get; set; }

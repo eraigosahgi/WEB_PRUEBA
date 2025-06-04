@@ -20,26 +20,26 @@ namespace HGIData.HGIServiciosWeb
 		/// </summary>
 		/// <param name="objeto_bd" type="TblTipos">objeto de base de datos</param>
 		/// <returns type="Tipo">objeto de servicios</returns>
-		//public Tipo Convertir(TblTipos objeto_bd)
-  //      {
-  //          try
-  //          {
-  //              if (objeto_bd == null)
-  //                  throw new ArgumentException(string.Format(RecursoMensajes.ArgumentNullError, "TblTipos", "Tipo"));
+		public Tipo Convertir(TblTipos objeto_bd)
+        {
+            try
+            {
+                if (objeto_bd == null)
+                    throw new ArgumentException(string.Format(RecursoMensajes.ArgumentNullError, "TblTipos", "Tipo"));
 
-  //              Tipo retorno = new Tipo(
-  //                  objeto_bd.StrIdTipo,
-  //                  objeto_bd.StrDescripcion,
-  //                  objeto_bd.StrConcepto,
-  //                  objeto_bd.StrConceptoAux);
+                Tipo retorno = new Tipo();
+                retorno.Codigo = objeto_bd.StrIdTipo;
+                retorno.Descripcion = objeto_bd.StrDescripcion;
+                retorno.CodigoConcepto = objeto_bd.StrConcepto;
+                retorno.CodigoConceptoAuxiliar = objeto_bd.StrConceptoAux;
 
-  //              return retorno;
-  //          }
-  //          catch (Exception excepcion)
-  //          {
-  //              throw new ApplicationException(excepcion.Message, excepcion.InnerException);
-  //          }
-  //      }
+                return retorno;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
 
         /// <summary>
         /// Convierte un objeto de servicios a objeto de base de datos

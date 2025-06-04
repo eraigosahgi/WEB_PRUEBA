@@ -24,7 +24,61 @@ namespace HGICtrlAdministrativo.SeguimientoGPS
 
         #endregion
 
-        #region Convertir 
+        #region Servicios web
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene la lista de tablas TblSeguimientoGps con los datos
+        /// para ConsultarListaGps y poder hacer las consultas y validación de los controladores 
+        /// que no se pueden hacer en los objetos de SeguimientoGpsConsulta
+        /// </summary>
+        /// <param name="usuario">usuario</param>
+        /// <param name="transaccion">transaccion</param>
+        /// <param name="numero_documento">numero_documento</param>
+        /// <param name="nit_tercero">nit_tercero</param>
+        /// <param name="fecha_inicio">fecha_inicio</param>
+        /// <param name="fecha_fin">fecha_fin</param>
+        /// <param name="accion">accion</param>
+        /// <returns>Lista de tipo TblSeguimientoGps</returns>
+        public List<TblSeguimientoGps> ConsultarLista(string usuario, string transaccion, string numero_documento, string nit_tercero, DateTime fecha_inicio, DateTime fecha_fin, string accion)
+        {
+            try
+            {
+                char separador = ',';
+                List<string> usuarios = Cl_Coleccion.ConvertirLista(usuario, separador);
+
+                short accion_gps = -1;
+                short.TryParse(accion, out accion_gps);
+
+                int new_documento = -1;
+                int.TryParse(numero_documento, out new_documento);
+
+                List<TblSeguimientoGps> datos = (from item in context.TblSeguimientoGps
+                                                 join documento in context.TblDocumentos
+                                                     on item.IntDocumento equals documento.IntDocumento
+
+                                                 where (usuarios.Contains(item.StrUsuario) || usuario.Equals("*"))
+                                                    && (item.IntTransaccion.Equals(transaccion) || transaccion.Equals("*"))
+                                                    && (item.IntDocumento == new_documento || numero_documento.Equals("*"))
+                                                    && (documento.StrTercero.Equals(nit_tercero) || nit_tercero.Equals("*"))
+                                                    && (item.IntAccion == accion_gps || accion.Equals("*"))
+                                                    && (item.DatFechaHora >= fecha_inicio && item.DatFechaHora <= fecha_fin)
+                                                 select item)
+                                                .GroupBy(x => x.IntIdentificador)
+                                                .Select(g => g.FirstOrDefault())
+                                                .OrderBy(x => x.DatFechaHora)
+                                                .ToList();
+
+                return datos;
+            }
+            catch (Exception exec)
+            {
+                throw new ApplicationException(exec.Message);
+            }
+        }
+
+        #endregion
+
+        #region Convertir HGI Servicios web 
         /// <summary>
         /// Convierte un objeto de base de datos a objeto de servicios
         /// </summary>
@@ -35,7 +89,7 @@ namespace HGICtrlAdministrativo.SeguimientoGPS
             try
             {
                 if (objeto_bd == null)
-                    throw new ArgumentException(string.Format(RecursoMensajes.ArgumentNullError, "tbl_seguimiento_gps", "TblSeguimientoGps"));
+                    throw new ArgumentException(string.Format(RecursoMensajes.ArgumentNullError, "objeto_bd", "TblSeguimientoGps"));
 
                 SeguimientoGpsConsulta retorno = new SeguimientoGpsConsulta();
                 retorno.Identificador = objeto_bd.IntIdentificador;
@@ -71,7 +125,7 @@ namespace HGICtrlAdministrativo.SeguimientoGPS
 
                         if (_tercero_documento != null)
                         {
-                            Tercero TerceroDatos = _tercero.Convertir(_tercero_documento);
+                            Tercero TerceroDatos = ctrl_Tercero.ConvertirWS(_tercero_documento);
                             retorno.NitTercero = TerceroDatos.NumeroIdentificacion;
                             retorno.RazonSocial = TerceroDatos.Nombre;
                             retorno.Email = TerceroDatos.Email;
@@ -133,20 +187,19 @@ namespace HGICtrlAdministrativo.SeguimientoGPS
                         if (tbl_seguimiento_gps.IntDocumento.HasValue && tbl_seguimiento_gps.IntDocumento.Value > 0)
                         {
                             Ctrl_Documentos ctrl_Documento = new Ctrl_Documentos(autenticacion);
-                            Documento _documento = new Documento();
 
-                            objeto.DocumentoDatos = _documento.Convertir(ctrl_Documento.ObtenerDocumento(autenticacion.App_Parametros.UsuarioCodigoEmpresa, tbl_seguimiento_gps.IntTransaccion, Convert.ToInt32(tbl_seguimiento_gps.IntDocumento)));
+                            objeto.DocumentoDatos = ctrl_Documento.ConvertirWS(ctrl_Documento.ObtenerDocumento(autenticacion.App_Parametros.UsuarioCodigoEmpresa, tbl_seguimiento_gps.IntTransaccion, Convert.ToInt32(tbl_seguimiento_gps.IntDocumento)));
 
                             Ctrl_Terceros ctrl_Tercero = new Ctrl_Terceros(autenticacion);
                             Tercero _tercero = new Tercero();
 
                             if (string.IsNullOrWhiteSpace(objeto.DocumentoDatos.Vinculado) || objeto.DocumentoDatos.Vinculado.Equals("0"))
                             {
-                                objeto.TerceroDatos = _tercero.Convertir(ctrl_Tercero.ConsultarPorDocumento(autenticacion.App_Parametros.UsuarioCodigoEmpresa, tbl_seguimiento_gps.IntTransaccion, Convert.ToInt32(tbl_seguimiento_gps.IntDocumento)), true, objeto.DocumentoDatos.Vinculado);
+                                objeto.TerceroDatos = ctrl_Tercero.ConvertirWS(ctrl_Tercero.ConsultarPorDocumento(autenticacion.App_Parametros.UsuarioCodigoEmpresa, tbl_seguimiento_gps.IntTransaccion, Convert.ToInt32(tbl_seguimiento_gps.IntDocumento)), true, objeto.DocumentoDatos.Vinculado);
                             }
                             else
                             {
-                                objeto.TerceroDatos = _tercero.Convertir(ctrl_Tercero.ConsultarPorDocumento(autenticacion.App_Parametros.UsuarioCodigoEmpresa, tbl_seguimiento_gps.IntTransaccion, Convert.ToInt32(tbl_seguimiento_gps.IntDocumento)), false);
+                                objeto.TerceroDatos = ctrl_Tercero.ConvertirWS(ctrl_Tercero.ConsultarPorDocumento(autenticacion.App_Parametros.UsuarioCodigoEmpresa, tbl_seguimiento_gps.IntTransaccion, Convert.ToInt32(tbl_seguimiento_gps.IntDocumento)), false);
                             }
                         }
                     }
@@ -160,61 +213,47 @@ namespace HGICtrlAdministrativo.SeguimientoGPS
             }
         }
 
-        #endregion
-
-        #region Servicios web
         /// <summary>
-        /// ******* MÉTODO SERVICIOS WEB *******
-        /// Obtiene la lista de tablas TblSeguimientoGps con los datos
-        /// para ConsultarListaGps y poder hacer las consultas y validación de los controladores 
-        /// que no se pueden hacer en los objetos de SeguimientoGpsConsulta
+        /// Convierte un objeto de servicios a objeto de base de datos
         /// </summary>
-        /// <param name="usuario">usuario</param>
-        /// <param name="transaccion">transaccion</param>
-        /// <param name="numero_documento">numero_documento</param>
-        /// <param name="nit_tercero">nit_tercero</param>
-        /// <param name="fecha_inicio">fecha_inicio</param>
-        /// <param name="fecha_fin">fecha_fin</param>
-        /// <param name="accion">accion</param>
-        /// <returns>Lista de tipo TblSeguimientoGps</returns>
-        public List<TblSeguimientoGps> ConsultarLista(string usuario, string transaccion, string numero_documento, string nit_tercero, DateTime fecha_inicio, DateTime fecha_fin, string accion)
+        /// <param name="objeto_ws" type="SeguimientoGps">objeto de servicios</param>
+        /// <returns type="TblSeguimientoGps">objeto de base de datos</returns>
+        public TblSeguimientoGps Convertir(SeguimientoGps objeto_ws)
         {
             try
             {
-                char separador = ',';
-                List<string> usuarios = Cl_Coleccion.ConvertirLista(usuario, separador);
+                if (objeto_ws == null)
+                    throw new ArgumentException(string.Format(RecursoMensajes.ArgumentNullError, "objeto_ws", "SeguimientoGps"));
 
-                short accion_gps = -1;
-                short.TryParse(accion, out accion_gps);
+                TblSeguimientoGps retorno = new TblSeguimientoGps();
+                retorno.IntIdentificador = objeto_ws.Identificador;
+                retorno.IntIdMovil = objeto_ws.Id;
+                retorno.DatFechaHora = objeto_ws.Fecha;
+                retorno.IntAccion = objeto_ws.Accion;
+                retorno.StrUsuario = objeto_ws.Usuario;
+                retorno.IntTransaccion = objeto_ws.Transaccion;
+                retorno.IntDocumento = objeto_ws.Documento;
+                retorno.StrLatitud = objeto_ws.Latitud;
+                retorno.StrLongitud = objeto_ws.Longitud;
+                retorno.StrPrecision = objeto_ws.Precision;
+                retorno.StrAltura = objeto_ws.Altura;
+                retorno.StrVelocidad = objeto_ws.Velocidad;
+                retorno.StrCurso = objeto_ws.Curso;
+                retorno.StrObservaciones = objeto_ws.Observaciones;
+                retorno.StrDeviceId = objeto_ws.DeviceId;
+                retorno.StrImei = objeto_ws.Imei;
 
-                int new_documento = -1;
-                int.TryParse(numero_documento, out new_documento);
-
-                List<TblSeguimientoGps> datos = (from item in context.TblSeguimientoGps
-                                                 join documento in context.TblDocumentos
-                                                     on item.IntDocumento equals documento.IntDocumento
-
-                                                 where (usuarios.Contains(item.StrUsuario) || usuario.Equals("*"))
-                                                    && (item.IntTransaccion.Equals(transaccion) || transaccion.Equals("*"))
-                                                    && (item.IntDocumento == new_documento || numero_documento.Equals("*"))
-                                                    && (documento.StrTercero.Equals(nit_tercero) || nit_tercero.Equals("*"))
-                                                    && (item.IntAccion == accion_gps || accion.Equals("*"))
-                                                    && (item.DatFechaHora >= fecha_inicio && item.DatFechaHora <= fecha_fin)
-                                                 select item)
-                                                .GroupBy(x => x.IntIdentificador)
-                                                .Select(g => g.FirstOrDefault())
-                                                .OrderBy(x => x.DatFechaHora)
-                                                .ToList();
-
-                return datos;
+                return retorno;
             }
-            catch (Exception exec)
+            catch (Exception excepcion)
             {
-                throw new ApplicationException(exec.Message);
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
             }
         }
 
+
         #endregion
+
 
     }
 }

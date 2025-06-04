@@ -235,32 +235,5 @@ namespace HGICtrlGeneral.Localizacion
 
         #endregion
 
-
-        #region Servicios web
-
-        /// <summary>
-        /// ******* MÉTODO SERVICIOS WEB *******
-        /// Obtiene el objeto de base de datos convertido a objeto de servicios de ciudades
-        /// </summary>
-        /// <param name="codigo"></param>
-        /// <returns>Objeto de base de datos convertido a objeto de servicios de ciudades</returns>
-        public Ciudad ConsultarObjeto(string codigo)
-        {
-            try
-            {
-                Ciudad ciudad = new Ciudad();
-
-                if (!string.IsNullOrWhiteSpace(codigo))
-                    ciudad = ciudad.Convertir(Consultar(codigo));
-
-                return ciudad;
-            }
-            catch (Exception excepcion)
-            {
-                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
-            }
-        }
-
-        #endregion
     }
 }

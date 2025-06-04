@@ -153,11 +153,11 @@ namespace HGICtrlAdministrativo.Ecommerce
                         //Valida el tipo de documento generado y obtiene la información.
                         if (item.TipoPago == TipoPagoRecibo.ReciboCaja.GetHashCode())
                         {
-                            DocumentoPagos documento = new DocumentoPagos();
+                            Ctrl_DocPagos ctrl_DocPagos = new Ctrl_DocPagos(autenticacion);
                             TblDocPagos doc_pago = clase_doc_pago.Obtener(autenticacion.App_Parametros.UsuarioCodigoEmpresa, item.TransaccionPago, item.NumeroPago);
 
                             if (doc_pago != null)
-                                item_retorno.ReciboCaja = documento.Convertir(doc_pago);
+                                item_retorno.ReciboCaja = ctrl_DocPagos.ConvertirWS(doc_pago);
                         }
                         else
                         {

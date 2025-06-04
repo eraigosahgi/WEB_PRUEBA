@@ -10,6 +10,8 @@ using DevExtreme.AspNet.Mvc;
 using DevExtreme.AspNet.Data.ResponseModel;
 using DevExtreme.AspNet.Data;
 using HGIData.HGIServiciosWeb;
+using HGICtrlUtilidades.Recursos;
+using HGICtrlGeneral.ImpuestosUnidades;
 
 namespace HGICtrlGeneral.Terceros
 {
@@ -181,23 +183,92 @@ namespace HGICtrlGeneral.Terceros
         }
         #endregion
 
-        #region Servicios web
+        #region Convertir HGI Servicios web 
         /// <summary>
-        /// ******* MÉTODO SERVICIOS WEB *******
-        /// Obtiene el objeto de base de datos convertido a objeto de servicios de ciudades de ActividadEconomica
+        /// Convierte un objeto de base de datos a objeto de servicios
         /// </summary>
-        /// <param name="codigo"></param>
-        /// <returns>Objeto de base de datos convertido a objeto de servicios de ActividadEconomica</returns>
-        public ActividadEconomica ConsultarObjeto(string codigo)
+        /// <param name="_objeto" type="TblActividadEco">objeto de base de datos</param>
+        /// <returns type="ActividadEconomica">objeto de servicios</returns>
+        public ActividadEconomica Convertir(TblActividadEco objeto_bd)
         {
             try
             {
-                ActividadEconomica actividad_economica = new ActividadEconomica();
+                if (objeto_bd == null)
+                    throw new ArgumentException(string.Format(RecursoMensajes.ArgumentNullError, "TblActividadEco", "ActividadEconomica"));
 
-                if (!string.IsNullOrWhiteSpace(codigo))
-                    actividad_economica = actividad_economica.Convertir(Consultar(codigo));
+                ActividadEconomica retorno = new ActividadEconomica();
+                TarifaCREE tarifaCREEBD = new TarifaCREE();
 
-                return actividad_economica;
+                retorno.IdActividadEconomica = objeto_bd.StrIdActividadEco;
+                retorno.Descripcion = objeto_bd.StrDescripcion;
+
+                if (objeto_bd.IntTarifaCree.HasValue)
+                {
+                    if (objeto_bd.IntTarifaCree >= 0)
+                    {
+                        // valida la existencia de la tarifa CREE
+                        Ctrl_TarifasCree _tarifa = new Ctrl_TarifasCree(autenticacion);
+                        TblTarifasCree tarifa_cree = _tarifa.Consultar(objeto_bd.IntTarifaCree.Value);
+
+                        if (tarifa_cree == null)
+                            throw new ApplicationException(string.Format(RecursoMensajes.ObjectNotExistError, "el código de la tarifa CREE", objeto_bd.IntTarifaCree));
+
+                        retorno.TarifaCREE = tarifaCREEBD.Convertir(tarifa_cree);
+                    }
+                    else
+                        throw new ApplicationException(string.Format(RecursoMensajes.ObjectNotExistError, "el código de la tarifa CREE", objeto_bd.IntTarifaCree));
+                }
+                else
+                    throw new ApplicationException(string.Format(RecursoMensajes.ArgumentNullError, "TarifaCREE", "TarifaCREE"));
+
+                return retorno;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// Convierte un objeto de servicios a objeto de base de datos
+        /// </summary>
+        /// <param name="_objeto_serv" type="ActividadEconomica">objeto de servicios</param>
+        /// <returns type="TblActividadEco">objeto de base de datos</returns>
+        public TblActividadEco Convertir(ActividadEconomica objeto_ws)
+        {
+            try
+            {
+                TblActividadEco retorno = new TblActividadEco();
+                if (objeto_ws == null)
+                    throw new ArgumentException(string.Format(RecursoMensajes.ArgumentNullError, "ActividadEconomica", "TblActividadEco"));
+
+                //objeto_ws.Validar();              
+                retorno.StrIdActividadEco = objeto_ws.IdActividadEconomica;
+                retorno.StrDescripcion = objeto_ws.Descripcion;
+                retorno.IntTarifaCree = objeto_ws.TarifaCREE.IdTarifaCREE;
+
+                // valida la existencia de la tarifa CREE
+                if (objeto_ws.TarifaCREE != null)
+                {
+                    if (objeto_ws.TarifaCREE.IdTarifaCREE >= 0)
+                    {
+                        // valida la existencia de la tarifa CREE
+                        Ctrl_TarifasCree _tarifa = new Ctrl_TarifasCree(autenticacion);
+                        TblTarifasCree tarifa_cree = _tarifa.Consultar(objeto_ws.TarifaCREE.IdTarifaCREE);
+
+                        if (tarifa_cree == null)
+                            throw new ApplicationException(string.Format(RecursoMensajes.ObjectNotExistError, "el código de la tarifa CREE", objeto_ws.TarifaCREE.IdTarifaCREE));
+
+                        retorno.IntTarifaCree = objeto_ws.TarifaCREE.IdTarifaCREE;
+                    }
+                    else
+                        throw new ApplicationException(string.Format(RecursoMensajes.ObjectNotExistError, "el código de la tarifa CREE", objeto_ws.TarifaCREE.IdTarifaCREE));
+                }
+                else
+                    throw new ApplicationException(string.Format(RecursoMensajes.ArgumentNullError, "TarifaCREE", "TarifaCREE"));
+
+
+                return retorno;
             }
             catch (Exception excepcion)
             {

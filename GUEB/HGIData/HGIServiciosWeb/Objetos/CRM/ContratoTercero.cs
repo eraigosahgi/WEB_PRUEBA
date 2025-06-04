@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace HGIData.HGIServiciosWeb
 {
-   public class ContratoTercero
+   public class ContratoTercero : ContratoTerceroBase
     {
         public string ReferenciaTercero { get; set; }
         public string Codigo { get; set; }
@@ -28,16 +28,15 @@ namespace HGIData.HGIServiciosWeb
                     throw new ArgumentException(string.Format(RecursoMensajes.ArgumentNullError, "Contrato", "TblReferenciasTercero"));
 
                 retorno.Codigo = objeto_bd.StrTercero;
-                //retorno.Empresa = objeto_bd.IntEmpresa;
-                //retorno.Cantidad = objeto_bd.IntCantidad;
-                //retorno.Comentario = objeto_bd.StrComentario;
-                //retorno.Documento = (objeto_bd.IntDocumento != null) ? objeto_bd.IntDocumento : 0;
-                //retorno.FechaFinal = objeto_bd.DatFechaF.Value;
-                //retorno.FechaInicial = objeto_bd.DatFechaI;
-                //retorno.Porcentaje = objeto_bd.IntPorcentaje;
+                retorno.Empresa = objeto_bd.IntEmpresa;
+                retorno.Cantidad = objeto_bd.IntCantidad;
+                retorno.Comentario = objeto_bd.StrComentario;
+                retorno.Documento = (objeto_bd.IntDocumento != null) ? objeto_bd.IntDocumento : 0;
+                retorno.FechaFinal = objeto_bd.DatFechaF.Value;
+                retorno.FechaInicial = objeto_bd.DatFechaI;
+                retorno.Porcentaje = objeto_bd.IntPorcentaje;
                 retorno.ReferenciaTercero = objeto_bd.StrReferencia;
-                //retorno.Renovacion = (objeto_bd.IntRenovacion.HasValue) ? objeto_bd.IntRenovacion.Value : false;
-
+                retorno.Renovacion = (objeto_bd.IntRenovacion.HasValue) ? objeto_bd.IntRenovacion.Value : false;
 
                 return retorno;
             }
@@ -60,18 +59,16 @@ namespace HGIData.HGIServiciosWeb
                 if (objeto_ws == null)
                     throw new ArgumentException(string.Format(RecursoMensajes.ArgumentNullError, "objeto_ws", "Contrato"));
 
-
                 retorno.StrTercero = objeto_ws.Codigo;
-                //retorno.IntEmpresa = objeto_ws.Empresa;
-                //retorno.IntCantidad = objeto_ws.Cantidad;
-                //retorno.StrComentario = objeto_ws.Comentario;
-                //retorno.IntDocumento = objeto_ws.Documento;
-                //retorno.DatFechaF = objeto_ws.FechaFinal;
-                //retorno.DatFechaI = objeto_ws.FechaInicial;
-                //retorno.IntPorcentaje = objeto_ws.Porcentaje;
+                retorno.IntEmpresa = objeto_ws.Empresa;
+                retorno.IntCantidad = objeto_ws.Cantidad;
+                retorno.StrComentario = objeto_ws.Comentario;
+                retorno.IntDocumento = objeto_ws.Documento;
+                retorno.DatFechaF = objeto_ws.FechaFinal;
+                retorno.DatFechaI = objeto_ws.FechaInicial;
+                retorno.IntPorcentaje = objeto_ws.Porcentaje;
                 retorno.StrReferencia = objeto_ws.ReferenciaTercero;
-                //retorno.IntRenovacion = objeto_ws.Renovacion;
-
+                retorno.IntRenovacion = objeto_ws.Renovacion;
 
                 return retorno;
             }

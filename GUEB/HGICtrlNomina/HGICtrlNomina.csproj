@@ -103,6 +103,7 @@
     <Compile Include="Configuracion\Ctrl_ConceptosNomDIAN.cs" />
     <Compile Include="Movimientos\Ctrl_Consignacion.cs" />
     <Compile Include="Movimientos\Ctrl_LiquidacionNom.cs" />
+    <Compile Include="Movimientos\Ctrl_TiempoLaborado.cs" />
     <Compile Include="Novedades\Ctrl_NovedadesG.cs" />
     <Compile Include="Novedades\Ctrl_NovedadesP.cs" />
     <Compile Include="Procesos\Ctrl_LiquidarPeriodo.cs" />

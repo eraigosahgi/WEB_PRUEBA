@@ -1,4 +1,5 @@
-﻿using HGICtrlUtilidades.Recursos;
+﻿using HGICtrlUtilidades.Funciones;
+using HGICtrlUtilidades.Recursos;
 using HGIData.Modelo;
 using System;
 using System.Collections.Generic;
@@ -19,6 +20,7 @@ namespace HGIData.HGIServiciosWeb
         public string Color { get; set; }
         public int VisibilidadImagenes { get; set; }
         // public System.Data.Linq.Binary Logo { get; set; }
+        // public byte[] LogoSmart { get; set; } posible solución
         public string Plantilla { get; set; }
         public List<string> Imagenes { get; set; }
         public int TiempoDesplazamiento { get; set; }
@@ -32,17 +34,23 @@ namespace HGIData.HGIServiciosWeb
         public string RutaManual { get; set; }
         public short PlantillaEcommerce { get; set; }
 
-        /// <returns></returns>
+
+        /// <summary>
+        /// Convierte un objeto de base de datos a objeto de servicios
+        /// </summary>
+        /// <param name="objeto_bd" >objeto de base de datos</param>
+        /// <returns type="TblEmpresas">objeto de servicios</returns>
         public ParametrosSmart Convertir(TblEmpresas objeto_bd)
         {
             try
             {
                 ParametrosSmart retorno = new ParametrosSmart();
+                Cl_Colores cl_Colores = new Cl_Colores();
                 if (objeto_bd == null)
                     throw new ArgumentException(string.Format(RecursoMensajes.ArgumentNullError, "objeto_bd)", "TblEmpresas"));
 
                 retorno.CodigoEmpresa = objeto_bd.IntIdEmpresa;
-                //retorno.Color = Colores.ConvertirColor(objeto_bd.IntColorSmart);
+                retorno.Color = cl_Colores.ConvertirColor(objeto_bd.IntColorSmart);
                 //retorno.Logo = objeto_bd.LogoSmart;
                 retorno.Plantilla = objeto_bd.StrPlantilla;
                 retorno.TextoBoton = objeto_bd.StrBoton;

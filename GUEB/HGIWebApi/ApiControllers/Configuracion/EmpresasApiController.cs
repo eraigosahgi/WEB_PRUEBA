@@ -1212,7 +1212,9 @@ namespace HGIWebApi.ApiControllers.Configuracion
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
 
                 Ctrl_Empresas ctrl_Empresas = new Ctrl_Empresas(auth);
-                List<Empresa> datos = ctrl_Empresas.ConsultarLista(codigo_empresa);
+                List<TblEmpresas> empresas = ctrl_Empresas.ConsultarLista(codigo_empresa);
+
+                List<Empresa> datos = (from empresa in empresas select ctrl_Empresas.Convertir(empresa)).ToList();
 
                 return Request.CreateResponse(HttpStatusCode.OK, datos);
             }

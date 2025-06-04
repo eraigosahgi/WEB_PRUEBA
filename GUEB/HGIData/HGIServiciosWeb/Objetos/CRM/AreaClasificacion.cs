@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace HGIData.HGIServiciosWeb
 {
-   public class AreaClasificacion
+    public class AreaClasificacion
     {
         public string CodigoArea { get; set; }
         public short Tipo { get; set; }
@@ -40,7 +40,7 @@ namespace HGIData.HGIServiciosWeb
                 {
                     retorno.ColorHexadecimal = "#" + hex.Substring(0, 6);
                     //conversion del valor del color tipo string a RGBA
-                retorno.ColorRgba = string.Format("{0};{1};{2};{3}", ColorTranslator.FromHtml(retorno.ColorHexadecimal).R, ColorTranslator.FromHtml(retorno.ColorHexadecimal).G, ColorTranslator.FromHtml(retorno.ColorHexadecimal).B, ColorTranslator.FromHtml(retorno.ColorHexadecimal).A);
+                    retorno.ColorRgba = string.Format("{0};{1};{2};{3}", ColorTranslator.FromHtml(retorno.ColorHexadecimal).R, ColorTranslator.FromHtml(retorno.ColorHexadecimal).G, ColorTranslator.FromHtml(retorno.ColorHexadecimal).B, ColorTranslator.FromHtml(retorno.ColorHexadecimal).A);
                 }
                 retorno.Codigo = objeto_bd.IntCodigo;
                 retorno.CodigoArea = objeto_bd.StrIdArea;
