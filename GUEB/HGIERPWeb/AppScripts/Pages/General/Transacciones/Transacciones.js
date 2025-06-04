@@ -617,37 +617,40 @@ app.controller('TransaccionesConsultaController', function TransaccionesConsulta
 
         var ObjTransacciones = ({
             //General
-
             IntEmpresa: datos.IntEmpresa,
             IntIdTransaccion: codigo_destino,
             StrDescripcion: datos.StrDescripcion,
-
-            //Happgi plus
             IntCausacion: datos.IntCausacion,
             IntPuntoVenta: datos.IntPuntoVenta,
             IntPagoF3: datos.IntPagoF3,
-
-            //
+            IntOrigenPrecioUnitario: datos.IntOrigenPrecioUnitario,
+            IntPrecioUnitario: datos.IntPrecioUnitario,
             IntCuadre: datos.IntCuadre,
             IntFormatoFactura: datos.IntFormatoFactura,
             IntFormatoPlataformaFE: datos.IntFormatoPlataformaFE,
             IntOperacionDoc: datos.IntOperacionDoc,
             IntTipoDocumentoElectronico: datos.IntTipoDocumentoElectronico,
-            IntManConsecutivo: (datos.IntManConsecutivo == true) ? 1 : 0,
             IntEstado: datos.IntEstado,
-            IntPrecioUnitario: datos.IntPrecioUnitario,
-            IntImprimeCant0: datos.IntImprimeCant0,
+            IntManConsecutivo: (datos.IntManConsecutivo == true) ? 1 : 0,
             IntContFecha: datos.IntContFecha,
             IntBloqueoFecha: datos.IntBloqueoFecha,
             IntControlPeriodo: datos.IntControlPeriodo,
             IntValidaDocRef: datos.IntValidaDocRef,
-            IntControlCambios: datos.IntControlCambios,
+            IntOpcionImpresion: datos.IntOpcionImpresion,
             IntVisible: datos.IntVisible,
+            IntControlUVT: datos.IntControlUVT,
+            IntControlFechaLote: datos.IntControlFechaLote,
+            IntCreaEncabezadoDoc: datos.IntCreaEncabezadoDoc,
+            IntControlCambios: datos.IntControlCambios,
+            IntImprimeCant0: datos.IntImprimeCant0,
             IntEmailAuto: datos.IntEmailAuto,
             IntImpresionLote: datos.IntImpresionLote,
+            IntResumen: datos.IntResumen,
             IntValidaEstado: datos.IntValidaEstado,
+            IntPermitePedidoCero: datos.IntPermitePedidoCero,
+            IntNoPermite0: datos.IntNoPermite0,
 
-            //Documentos
+            //Documentos - Encabezado
             IntManSucursal: datos.IntManSucursal,
             IntManCCosto: datos.IntManCCosto,
             IntManSubCCosto: datos.IntManSubCCosto,
@@ -657,15 +660,19 @@ app.controller('TransaccionesConsultaController', function TransaccionesConsulta
             IntVinculado: datos.IntVinculado,
             IntImagenes: datos.IntImagenes,
             IntCasos: datos.IntCasos,
+            IntEditAlertaCasos: datos.IntEditAlertaCasos,
             IntDctoRef: datos.IntDctoRef,
             IntManMoneda: datos.IntManMoneda,
             IntParametro1: datos.IntParametro1,
             IntPagos: datos.IntPagos,
-            IntConceptoDocAdicional: datos.IntConceptoDocAdicional,
             IntForPagoDIAN: datos.IntForPagoDIAN,
+            IntConceptoDocAdicional: datos.IntConceptoDocAdicional,
             IntBodega: datos.IntBodega,
             IntBodegaDestino: datos.IntBodegaDestino,
             IntTipoEvento: datos.IntTipoEvento,
+            IntManReferencia: datos.IntManReferencia,
+
+            //Documentos - Detalle
             IntSucursalDet: datos.IntSucursalDet,
             IntCCostoDet: datos.IntCCostoDet,
             IntSubCCostoDet: datos.IntSubCCostoDet,
@@ -673,100 +680,113 @@ app.controller('TransaccionesConsultaController', function TransaccionesConsulta
             IntTerceroDet: datos.IntTerceroDet,
             IntVinculadoDet: datos.IntVinculadoDet,
             IntMuestraExistencias: datos.IntMuestraExistencias,
+            IntCargaDescripcion1: datos.IntCargaDescripcion1,
+            IntTalla: datos.IntTalla,
+            IntLote: datos.IntLote,
+            IntLotexVencimiento: datos.IntLotexVencimiento,
+            IntBaseImptoDet: datos.IntBaseImptoDet,
+            IntManUbicacion: datos.IntManUbicacion,
+            IntPeso: datos.IntPeso,
+            IntFecha1: datos.IntFecha1,
+            IntFecha2: datos.IntFecha2,
             IntBodegaDet: datos.IntBodegaDet,
+            IntManSerie: datos.IntManSerie,
             IntIncrementaSerie: datos.IntIncrementaSerie,
             IntManDocRefD: datos.IntManDocRefD,
+            IntManSerie1: datos.IntManSerie1,
+            IntManSerie2: datos.IntManSerie2,
+            IntManSerie3: datos.IntManSerie3,
+            IntColor: datos.IntColor,
             IntGratis: datos.IntGratis,
+            IntActivoFijo: datos.IntActivoFijo,
+            IntImpPlastico: datos.IntImpPlastico,
+            IntCampoProdDet: datos.IntCampoProdDet,
+
+            //Documentos - Tributarios
             IntIva: datos.IntIva,
             IntFactura: datos.IntFactura,
             IntIvaIncluido: datos.IntIvaIncluido,
             IntManImpuesto1: datos.IntManImpuesto1,
+            IntManImpuesto2: datos.IntManImpuesto2,
             IntActualizaIvaIncluido: datos.IntActualizaIvaIncluido,
             IntBasesTerceroReferencia: datos.IntBasesTerceroReferencia,
             IntIvaMonofasico: datos.IntIvaMonofasico,
+
+            //Documentos - Otros (Sueltos)
             IntFormatoFecha: datos.IntFormatoFecha,
-            IntPlazoDoc: datos.IntPlazoDoc,
-            IntUtilidad: datos.IntUtilidad,
-            IntFactura: datos.IntFactura,
-            IntActualizaConsecutivo: datos.IntActualizaConsecutivo,
+            IntIngresoTicket: datos.IntIngresoTicket,
+            IntBusquedaPosTactil: datos.IntBusquedaPosTactil,
             IntDecimalesDet: datos.IntDecimalesDet,
             IntDecimalesCartera: datos.IntDecimalesCartera,
             IntDecimalesTotales: datos.IntDecimalesTotales,
-            StrObservaciones: datos.StrObservaciones,
+            IntPlazoDoc: datos.IntPlazoDoc,
+            IntUtilidad: datos.IntUtilidad,
             IntObservacionTercero: datos.IntObservacionTercero,
+            StrObservaciones: datos.StrObservaciones,
+            IntActPosVenta: datos.IntActPosVenta,
+            IntManPresupuesto: datos.IntManPresupuesto,
+            IntVendedorPorCaja: datos.IntVendedorPorCaja,
 
-            //Cartera
+
+            //Cartera - Cartera
             IntCxC: datos.IntCxC,
             IntCxP: datos.IntCxP,
             IntCapCartera: datos.IntCapCartera,
             IntCarteraOtroPeriodo: datos.IntCarteraOtroPeriodo,
             IntDefaultCartera: datos.IntDefaultCartera,
+            IntManCuotas: datos.IntManCuotas,
+            IntIntervaloCuotas: datos.IntIntervaloCuotas,
             IntSoloNeto: datos.IntSoloNeto,
-            IntPermitePago: datos.IntPermitePago,
-            IntTipoReciboPago: datos.IntTipoReciboPago,
+
+            //Cartera - Reglas
             IntCapturaTotal: datos.IntCapturaTotal,
             IntTotalesManual: datos.IntTotalesManual,
             IntMuestraCantidad: datos.IntMuestraCantidad,
-            IntCantidadUno: datos.IntCantidadUno,
-            IntCantidadMinima: datos.IntCantidadMinima,
             IntFletes: datos.IntFletes,
             IntFleteNoBases: datos.IntFleteNoBases,
             IntFleteXCiudad: datos.IntFleteXCiudad,
+            IntCantidadUno: datos.IntCantidadUno,
+            IntCantidadMinima: datos.IntCantidadMinima,
+            IntValidaPrecio1: datos.IntValidaPrecio1,
             IntListaPreciosMinimo: datos.IntListaPreciosMinimo,
+            IntValidacionPrMin: datos.IntValidacionPrMin,
+            IntValidaPrecioMaximo: datos.IntValidaPrecioMaximo,
+            IntListaPreciosMaximo: datos.IntListaPreciosMaximo,
+            IntImportar: datos.IntImportar,
+            IntCostoAlImportar: datos.IntCostoAlImportar,
             IntMoneda: datos.IntMoneda,
             IntCargarF8: datos.IntCargarF8,
             IntAjuste: datos.IntAjuste,
+            IntAjusteValor: datos.IntAjusteValor,
+
+            //Cartera - Descuentos
+            IntDescuento: datos.IntDescuento,
+            IntCapPorDescuento: datos.IntCapPorDescuento,
+            IntCapPorIntereses: datos.IntCapPorIntereses,
+            IntCapturaDescuento: datos.IntCapturaDescuento,
             IntDescuentoAplicacion: datos.IntDescuentoAplicacion,
             IntDescuentoPrioridad1: datos.IntDescuentoPrioridad1,
             IntDescuentoPrioridad2: datos.IntDescuentoPrioridad2,
             IntDescuentoPrioridad3: datos.IntDescuentoPrioridad3,
-            IntDescuento: datos.IntDescuento,
-            IntCapPorDescuento: datos.IntCapPorDescuento,
-            IntCapturaDescuento: datos.IntCapturaDescuento,
             IntDescuentoFin: datos.IntDescuentoFin,
             IntDescuentoFinProd: datos.IntDescuentoFinProd,
-            IntDescuento: datos.IntDescuento,
-            IntCapturaTotal: datos.IntCapturaTotal,
-            IntTotalesManual: datos.IntTotalesManual,
-            IntMuestraCantidad: datos.IntMuestraCantidad,
-            IntCantidadUno: datos.IntCantidadUno,
-            IntCasos: datos.IntCasos,
-            IntOpControlReferencia: datos.IntOpControlReferencia,
-            IntPagos: datos.IntPagos,
-            IntForPagoDIAN: datos.IntForPagoDIAN,
-            IntVlrBaseImpto: datos.IntVlrBaseImpto,
-            IntTalla: datos.IntTalla,
-            IntColor: datos.IntColor,
-            IntLote: datos.IntLote,
-            StrTerceroDef: datos.StrTerceroDef,
-            StrTerceroAuxDef: datos.StrTerceroAuxDef,
-            StrClaseDef: datos.StrClaseDef,
-            StrFPAnticiposDef: datos.StrFPAnticiposDef,
-            StrValParametro1: datos.StrValParametro1,
-            StrValParametro2: datos.StrValParametro2,
-            StrValParametro3: datos.StrValParametro3,
-            StrValParametro4: datos.StrValParametro4,
-            IntEditableValor1: datos.IntEditableValor1,
-            IntEditableValor2: datos.IntEditableValor2,
-            IntEditableValor3: datos.IntEditableValor3,
-            IntEditableValor4: datos.IntEditableValor4,
-            IntManPresupuesto: datos.IntManPresupuesto,
+            IntPlazoDesFinanciero: datos.IntPlazoDesFinanciero,
+            IntValidaPorDescuento: datos.IntValidaPorDescuento,
+            IntDescMaxPrioridad1: datos.IntDescMaxPrioridad1,
+            IntDescMaxPrioridad2: datos.IntDescMaxPrioridad2,
+            IntDescMaxPrioridad3: datos.IntDescMaxPrioridad3,
+            IntDescMaxPrioridad4: datos.IntDescMaxPrioridad4,
+
+            //Cartera - Control Dias
+            IntControlDiasCartera: datos.IntControlDiasCartera,
+            IntDiasBloqueoCartera: datos.IntDiasBloqueoCartera,
+            IntDiasXDependencia: datos.IntDiasXDependencia,
+
+            //Cartera - Otros(Sueltos)
+            IntPermitePago: datos.IntPermitePago,
+            IntTipoReciboPago: datos.IntTipoReciboPago,
 
             //Inventarios
-            StrFactorTexto: datos.StrFactorTexto,
-            IntTipoTransaccion: datos.IntTipoTransaccion,
-            IntTipoCosteo: datos.IntTipoCosteo,
-            IntIncrementaSerie: datos.IntIncrementaSerie,
-            IntTrEnsamble: datos.IntTrEnsamble,
-            StrBodegaDef: datos.StrBodegaDef,
-            StrBodegaDDef: datos.StrBodegaDDef,
-            StrCCostoDef: datos.StrCCostoDef,
-            StrSubCCostoDef: datos.StrSubCCostoDef,
-            StrSucursalesDef: datos.StrSucursalesDef,
-            IntCambiaVrUnitario: datos.IntCambiaVrUnitario,
-            IntRegrabaDoc: datos.IntRegrabaDoc,
-
-            //Pedidos
             IntTipoTransaccion: datos.IntTipoTransaccion,
             IntTipoCosteo: datos.IntTipoCosteo,
             IntControlExistencias: datos.IntControlExistencias,
@@ -778,9 +798,27 @@ app.controller('TransaccionesConsultaController', function TransaccionesConsulta
             IntMuestraCosto: datos.IntMuestraCosto,
             IntCapturaCosto: datos.IntCapturaCosto,
             IntIvaenCosto: datos.IntIvaenCosto,
+            IntValidaCosto: datos.IntValidaCosto,
+            IntManFactor: datos.IntManFactor,
+            IntCalculoFactor: datos.IntCalculoFactor,
+            StrFactorTexto: datos.StrFactorTexto,
+            IntNoCantidadFactor: datos.IntNoCantidadFactor,
+            IntAsignaFactor: datos.IntAsignaFactor,
+            IntCantidadxFactor: datos.IntCantidadxFactor,
+
+            //Pedidos
+            IntPedido: datos.IntPedido,
             IntTransaccionPedido: datos.IntTransaccionPedido,
-            IntTipoComprobante: datos.IntTipoComprobante,
+            IntTipoPedido: datos.IntTipoPedido,
+            IntGestionPedidos: datos.IntGestionPedidos,
+            IntGenDocumento: datos.IntGenDocumento,
+            IntBodegaAux: datos.IntBodegaAux,
+            IntDocumentoAuxTerceroAux: datos.IntDocumentoAuxTerceroAux,
+            IntGenDocumentoCar: datos.IntGenDocumentoCar,
             IntTransaccionGenDocumento: datos.IntTransaccionGenDocumento,
+            IntPorcentajeGen: datos.IntPorcentajeGen,
+            IntManejaPuntos: datos.IntManejaPuntos,
+            DatVencePuntos: datos.DatVencePuntos,
 
             //Dian
             StrNumResolucion: datos.StrNumResolucion,
@@ -794,19 +832,19 @@ app.controller('TransaccionesConsultaController', function TransaccionesConsulta
             IntAvisoRango: datos.IntAvisoRango,
             IntAvisoRangoDias: datos.IntAvisoRangoDias,
             IntEstadoFacturaE: datos.IntEstadoFacturaE,
+            StrIdSetDian: datos.StrIdSetDian,
+            StrResolucion: datos.StrResolucion,
             IntControlRangos: datos.IntControlRangos,
             IntManejaAnexos: datos.IntManejaAnexos,
             IntEmailDependencia: datos.IntEmailDependencia,
             IntMandatario: datos.IntMandatario,
             IntAgrupaDetalle: datos.IntAgrupaDetalle,
             IntDocRefDian: datos.IntDocRefDian,
-            StrIdSetDian: datos.StrIdSetDian,
-            StrResolucion: datos.StrResolucion,
-            IntVersionFe: datos.IntVersionFe,
             InDespatchReference: datos.InDespatchReference,
+            IntReceiptDocument: datos.IntReceiptDocument,
             IntAdditionalReference: datos.IntAdditionalReference,
             IntFechaAdditionalReference: datos.IntFechaAdditionalReference,
-            IntReceiptDocument: datos.IntReceiptDocument,
+            IntOpcionEnvioDianPos: datos.IntOpcionEnvioDianPos,
 
             //Parametros
             IntManReferencia1: datos.IntManReferencia1,
@@ -820,19 +858,15 @@ app.controller('TransaccionesConsultaController', function TransaccionesConsulta
             IntAlfaRef3: datos.IntAlfaRef3,
             IntReferenciaDatosLote: datos.IntReferenciaDatosLote,
             IntFechas: datos.IntFechas,
-            IntFecha1: datos.IntFecha1,
-            IntFecha2: datos.IntFecha2,
-            IntFecha3: datos.IntFecha3,
+            StrFecha1: datos.StrFecha1,
+            StrFecha2: datos.StrFecha2,
+            StrFecha3: datos.StrFecha3,
+            StrFecha4: datos.StrFecha4,
             IntMuestraTexto1: datos.IntMuestraTexto1,
             IntTerceroRfcia: datos.IntTerceroRfcia,
             StrNombreTerceroRef: datos.StrNombreTerceroRef,
-            IntSmartPdfAdjunto: datos.IntSmartPdfAdjunto,
             StrTipoTerceroRef: datos.StrTipoTerceroRef,
-            StrMonedaDocAux: datos.StrMonedaDocAux,
-            IntAplicaValParametrodatos: datos.IntAplicaValParametrodatos,
-            IntAplicaValParametro2: datos.IntAplicaValParametro2,
-            IntAplicaValParametro3: datos.IntAplicaValParametro3,
-            IntAplicaValParametro4: datos.IntAplicaValParametro4,
+            IntSmartPdfAdjunto: datos.IntSmartPdfAdjunto,
 
             //Pagos
             IntTipoPago: datos.IntTipoPago,
@@ -849,13 +883,12 @@ app.controller('TransaccionesConsultaController', function TransaccionesConsulta
             IntManCartera: datos.IntManCartera,
             IntAccion: datos.IntAccion,
             IntRevCartera: datos.IntRevCartera,
+            StrConceptoPago: datos.StrConceptoPago,
+            StrTipoCarteraDiferencia: datos.StrTipoCarteraDiferencia,
             IntOrigenConceptoPago: datos.IntOrigenConceptoPago,
             IntDocRefF9: datos.IntDocRefF9,
             StrPagoAbr: datos.StrPagoAbr,
             IntFormaPagoCap: datos.IntFormaPagoCap,
-            IntTipoReciboAux: datos.IntTipoReciboAux,
-            StrConceptoPago: datos.StrConceptoPago,
-            StrTipoCarteraDiferencia: datos.StrTipoCarteraDiferencia,
 
             //Impuestos
             IntBaseReteFteXTercero: datos.IntBaseReteFteXTercero,
@@ -875,7 +908,36 @@ app.controller('TransaccionesConsultaController', function TransaccionesConsulta
             StrTransaccionDef: datos.StrTransaccionDef,
             StrFormaDePagoDef: datos.StrFormaDePagoDef,
             StrConceptoDocAdicionalDef: datos.StrConceptoDocAdicionalDef,
-            IntOpcionEnvioDianPos: datos.IntOpcionEnvioDianPos
+
+            //Campos Formatos
+            StrNombreComercialAdd: datos.StrNombreComercialAdd,
+            StrDireccionAdd: datos.StrDireccionAdd,
+            StrTelefonoAdd: datos.StrTelefonoAdd,
+            StrCorreoAdd: datos.StrCorreoAdd,
+            StrCiudadAdd: datos.StrCiudadAdd,
+
+            //???
+            IntActualizaConsecutivo: datos.IntActualizaConsecutivo,
+            IntOpControlReferencia: datos.IntOpControlReferencia,
+            IntVlrBaseImpto: datos.IntVlrBaseImpto,
+            StrValParametro1: datos.StrValParametro1,
+            StrValParametro2: datos.StrValParametro2,
+            StrValParametro3: datos.StrValParametro3,
+            StrValParametro4: datos.StrValParametro4,
+            IntEditableValor1: datos.IntEditableValor1,
+            IntEditableValor2: datos.IntEditableValor2,
+            IntEditableValor3: datos.IntEditableValor3,
+            IntEditableValor4: datos.IntEditableValor4,
+            IntTrEnsamble: datos.IntTrEnsamble,
+            IntCambiaVrUnitario: datos.IntCambiaVrUnitario,
+            IntTipoComprobante: datos.IntTipoComprobante,
+            IntVersionFe: datos.IntVersionFe,
+            StrMonedaDocAux: datos.StrMonedaDocAux,
+            IntAplicaValParametrodatos: datos.IntAplicaValParametrodatos,
+            IntAplicaValParametro2: datos.IntAplicaValParametro2,
+            IntAplicaValParametro3: datos.IntAplicaValParametro3,
+            IntAplicaValParametro4: datos.IntAplicaValParametro4,
+            IntTipoReciboAux: datos.IntTipoReciboAux,
         });
 
         SrvTransacciones.Guardar(ObjTransacciones).then(function (data) {
@@ -3867,7 +3929,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             var index = $("#TxtTransaccion_Cartera_ValidacionPrMin").dxLookup("instance").option().tabIndex;
             envia_foco_al_siguiente_campo(index);
         },
-    }); 
+    });
 
     $("#TxtTransaccion_Cartera_ValidaPrecioMaximo").dxCheckBox({
         text: '**Valida precio máximo**',
@@ -6083,7 +6145,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                 IntControlDiasCartera: Datos_Cartera_ControlDias,
                 IntDiasBloqueoCartera: Datos_Cartera_Dias,
                 IntDiasXDependencia: Datos_Cartera_PorDependencia,
-                
+
                 //Cartera - Otros (Sueltos)
                 IntPermitePago: Datos_Cartera_PermitePago,
                 IntTipoReciboPago: Datos_Cartera_Transaccion,
@@ -6226,13 +6288,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 
             if (!existe_trx) {
                 SrvTransacciones.Guardar(ObjTransacciones).then(function (data) {
-                    //var NuevaTransaccion = [];
-
-                    //NuevaTransaccion.push(ContruirObjeto(data));
-
-                    //CodigoTransaccionGlobal = data.IntIdTransaccion;
-                    //$rootScope.cargarTransacciones(NuevaTransaccion);
-
                     $rootScope.obtenerTransacciones();
                     FocoRegistro(data.IntIdTransaccion);
 
@@ -6558,18 +6613,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             });
 
             SrvTransacciones.Editar(ObjTransacciones).then(function (data) {
-
-                //var TransaccionActualizada = ContruirObjeto(data);
-
-                //Si solo cambio datos de la transacción, entonces solo hacemos update
-                //AlmacenTransacciones.push([{
-                //	type: "update",
-                //	key: data.IntIdTransaccion,
-                //	data: TransaccionActualizada
-                //}]);
-
-                //CodigoTransaccionGlobal = data.IntIdTransaccion;
-                //limpiarTransaccion();
                 $rootScope.obtenerTransacciones();
                 FocoRegistro(data.IntIdTransaccion);
 
@@ -7351,7 +7394,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         $("#TxtTransaccion_TerceroAuxDef").dxLookup({ value: "0", disabled: false });
         $("#TxtTransaccion_FP_Anticipos").dxLookup({ value: 0, disabled: false });
         $("#TxtTransaccion_BodegaDef").dxLookup({ value: "0", disabled: false });
-        $("#TxtTransaccion_ClaseDef").dxLookup({ value: "0", disabled: false }); 
+        $("#TxtTransaccion_ClaseDef").dxLookup({ value: "0", disabled: false });
         $("#TxtTransaccion_BodegaAuxDef").dxLookup({ value: "0", disabled: false });
         $("#TxtTransaccion_SucursalDef").dxLookup({ value: "0", disabled: false });
         $("#TxtTransaccion_CCostoDef").dxLookup({ value: "0", disabled: false });
@@ -8015,159 +8058,6 @@ function TeclaEnterTransacciones_TipoDocElectronico() {
 function TeclaEnterTransaccionDocAdicional() {
     //console.log("Prueba Tecla Enter Documento Adicional");
     angular.element('#TransaccionesGestionController').scope().TeclaEnterTransaccionDocAdicionalCtrl();
-}
-
-function ContruirObjeto(data) {
-
-    var TransaccionActualizada = {
-
-        //General
-        IntEmpresa: data.IntEmpresa,
-        IntIdTransaccion: data.IntIdTransaccion,
-        StrDescripcion: data.StrDescripcion,
-        IntCausacion: data.IntCausacion,
-        IntPuntoVenta: data.IntPuntoVenta,
-        IntPagoF3: data.IntPagoF3,
-        IntCuadre: data.IntCuadre,
-        IntFormatoFactura: data.IntFormatoFactura,
-        IntOperacionDoc: data.IntOperacionDoc,
-        IntTipoDocumentoElectronico: data.IntTipoDocumentoElectronico,
-        IntEstado: data.IntEstado,
-        IntManConsecutivo: data.IntManConsecutivo,
-        IntVisible: data.IntVisible,
-        IntPrecioUnitario: data.IntPrecioUnitario,
-        IntImprimeCant0: 1,
-
-        //Documentos
-        IntDctoRef: data.IntDctoRef,
-        IntManMoneda: data.IntManMoneda,
-        IntParametro1: data.IntParametro1,
-        IntConceptoDocAdicional: data.IntConceptoDocAdicional,
-        IntForPagoDIAN: data.IntForPagoDIAN,
-        IntGratis: data.IntGratis,
-        IntIvaIncluido: data.IntIvaIncluido,
-        IntManImpuesto1: data.IntManImpuesto1,
-        IntIva: data.IntIva,
-        IntFactura: data.IntFactura,
-        IntDecimalesDet: data.IntDecimalesDet,
-        IntDecimalesCartera: data.IntDecimalesCartera,
-        IntDecimalesTotales: data.IntDecimalesTotales,
-        IntPlazoDoc: data.IntPlazoDoc,
-        IntUtilidad: data.IntUtilidad,
-        IntActualizaConsecutivo: data.IntActualizaConsecutivo,
-        StrObservaciones: data.StrObservaciones,
-        IntImpPlastico: data.IntImpPlastico,
-        IntFecha1: data.IntFecha1,
-        IntFecha2: data.IntFecha2,
-        IntManDocRefD: data.IntManDocRefD,
-        IntTalla: data.IntTalla,
-        IntColor: data.IntColor,
-        IntLote: data.IntLote,
-        IntLotexVencimiento: data.IntLotexVencimiento,
-
-        //Cartera
-        IntDescuento: 0,
-        IntCapPorDescuento: 0,
-        IntCapturaDescuento: 0,
-
-        IntCasos: 0,
-        IntOpControlReferencia: 0,
-        IntPagos: 0,
-        IntForPagoDIAN: 0,
-        IntVlrBaseImpto: 0,
-
-        StrTerceroDef: 0,
-        StrTerceroAuxDef: 0,
-        //StrClaseDef: 0,
-        StrFPAnticiposDef: 0,
-        StrValParametro1: "Valor 1",
-        StrValParametro2: "Valor 2",
-        StrValParametro3: "Valor 3",
-        StrValParametro4: "Valor 4",
-        IntEditableValor1: 0,
-        IntEditableValor2: 0,
-        IntEditableValor3: 0,
-        IntEditableValor4: 0,
-        IntManPresupuesto: 0,
-
-        //Cartera
-        IntDefaultCartera: 1,
-        IntDescuentoFinProd: 0,
-        IntTipoReciboPago: 0,
-        IntDescuentoAplicacion: 0,
-        IntDescuentoPrioridad1: 0,
-        IntDescuentoPrioridad2: 0,
-        IntDescuentoPrioridad3: 0,
-
-        //Inventarios
-        StrFactorTexto: "Factor",
-        IntTipoTransaccion: 3,
-        IntTipoCosteo: 1,
-        //IntIncrementaSerie: 1,
-        IntTrEnsamble: 0,
-        StrBodegaDef: 0,
-        StrBodegaDDef: 0,
-        StrCCostoDef: 0,
-        StrSubCCostoDef: 0,
-        StrSucursalesDef: 0,
-        IntCambiaVrUnitario: 0,
-        IntRegrabaDoc: 0,
-
-        //Pedidos
-        IntTransaccionPedido: 0,
-        IntTipoComprobante: 0,
-        IntTransaccionGenDocumento: 0,
-
-        //Dian
-        StrNumResolucion: data.StrNumResolucion,
-        StrPrefijo: data.StrPrefijo,
-        DatFechaIniResol: data.DatFechaIniResol,
-        DatFechaResol: data.DatFechaResol,
-        DatFechaAprob: data.DatFechaAprob,
-        IntDocI: data.IntDocI,
-        IntDocF: data.IntDocF,
-        StrClaveTecnicaDIAN: data.StrClaveTecnicaDIAN,
-        IntAvisoRango: data.IntAvisoRango,
-        IntAvisoRangoDias: data.IntAvisoRangoDias,
-        IntEstadoFacturaE: data.IntEstadoFacturaE,
-        StrIdSetDian: data.StrIdSetDian,
-        StrResolucion: data.StrResolucion,
-        IntVersionFe: 1,
-        IntDocRefDian: 0,
-        InDespatchReference: 0,
-        IntAdditionalReference: 0,
-        IntFechaAdditionalReference: 0,
-        IntReceiptDocument: 0,
-
-        //Parametros
-        //StrTipoTerceroRef: "*",
-        StrMonedaDocAux: 0,
-        IntAplicaValParametro1: 0,
-        IntAplicaValParametro2: 0,
-        IntAplicaValParametro3: 0,
-        IntAplicaValParametro4: 0,
-
-        //Pagos
-        //StrConceptoPago: 0,
-        StrTipoCarteraDiferencia: 0,
-        IntTipoReciboAux: 0,
-
-        //Impuestos
-        IntBaseReteFteXTercero: data.IntBaseReteFteXTercero,
-        IntBaseReteIvaXTercero: data.IntBaseReteIvaXTercero,
-        IntBaseReteCreeAIU: data.IntBaseReteCreeAIU,
-        //Defecto
-        StrConceptoDocAdicionalDef: data.StrConceptoDocAdicionalDef,
-
-        IntOpcionEnvioDianPos: data.IntOpcionEnvioDianPos,
-        Permiso: {
-            Agregar: Agregar,
-            Editar: Editar,
-            Eliminar: Eliminar
-        }
-    }
-
-    return TransaccionActualizada;
 }
 
 var datos_operaciones = [
