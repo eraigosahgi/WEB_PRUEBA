@@ -534,6 +534,15 @@ namespace HGICtrlGeneral.Configuracion
                     //General
                     objeto_retorno.IntControlFechaLote = objeto.IntControlFechaLote;
                     objeto_retorno.IntOrigenPrecioUnitario = objeto.IntOrigenPrecioUnitario;
+                    objeto_retorno.IntControlCambios = objeto.IntControlCambios;
+                    objeto_retorno.IntImprimeCant0 = objeto.IntImprimeCant0;
+                    objeto_retorno.IntEmailAuto = objeto.IntEmailAuto;
+                    objeto_retorno.IntImpresionLote = objeto.IntImpresionLote;
+                    objeto_retorno.IntResumen = objeto.IntResumen;
+                    objeto_retorno.IntValidaEstado = objeto.IntValidaEstado;
+                    objeto_retorno.IntPermitePedidoCero = objeto.IntPermitePedidoCero;
+                    objeto_retorno.IntNoPermite0 = objeto.IntNoPermite0;
+
 
                     //Documentos
                     objeto_retorno.IntCampoProdDet = objeto.IntCampoProdDet;
@@ -549,6 +558,30 @@ namespace HGICtrlGeneral.Configuracion
                     objeto_retorno.IntFecha2 = objeto.IntFecha2;
                     objeto_retorno.IntManDocRefD = objeto.IntManDocRefD;
                     objeto_retorno.IntVinculado = objeto.IntVinculado;
+                    objeto_retorno.IntImagenes = objeto.IntImagenes;
+                    objeto_retorno.IntCasos = objeto.IntCasos;
+                    objeto_retorno.IntEditAlertaCasos = objeto.IntEditAlertaCasos;
+                    objeto_retorno.IntPagos = objeto.IntPagos;
+                    objeto_retorno.IntForPagoDIAN = objeto.IntForPagoDIAN;
+                    objeto_retorno.IntLocalEnc = objeto.IntLocalEnc;
+                    objeto_retorno.IntTipoEvento = objeto.IntTipoEvento;
+                    objeto_retorno.IntManReferencia = objeto.IntManReferencia;
+                    objeto_retorno.IntActPosVenta = objeto.IntActPosVenta;
+                    objeto_retorno.IntManPresupuesto = objeto.IntManPresupuesto;
+                    objeto_retorno.IntVendedorPorCaja = objeto.IntVendedorPorCaja;
+                    objeto_retorno.IntIngresoTicket = objeto.IntIngresoTicket;
+                    objeto_retorno.IntBusquedaPosTactil = objeto.IntBusquedaPosTactil;
+                    objeto_retorno.IntVendedorDet = objeto.IntVendedorDet;
+                    objeto_retorno.IntTerceroDet = objeto.IntTerceroDet;
+                    objeto_retorno.IntVinculadoDet = objeto.IntVinculadoDet;
+                    objeto_retorno.IntCargaDescripcion1 = objeto.IntCargaDescripcion1;
+                    objeto_retorno.IntBaseImptoDet = objeto.IntBaseImptoDet;
+                    objeto_retorno.IntManUbicacion = objeto.IntManUbicacion;
+                    objeto_retorno.IntPeso = objeto.IntPeso;
+                    objeto_retorno.IntActivoFijo = objeto.IntActivoFijo;
+                    objeto_retorno.IntBodegaDet = objeto.IntBodegaDet;
+                    objeto_retorno.IntBasesTerceroReferencia = objeto.IntBasesTerceroReferencia;
+                    objeto_retorno.IntIvaMonofasico = objeto.IntIvaMonofasico;
 
                     //Cartera
                     objeto_retorno.IntDescuentoAplicacion = objeto.IntDescuentoAplicacion;
@@ -559,7 +592,35 @@ namespace HGICtrlGeneral.Configuracion
                     objeto_retorno.IntIntervaloCuotas = objeto.IntIntervaloCuotas;
                     objeto_retorno.IntCapPorIntereses = objeto.IntCapPorIntereses;
                     objeto_retorno.IntManInteres = objeto.IntManInteres;
-
+                    objeto_retorno.IntCarteraOtroPeriodo = objeto.IntCarteraOtroPeriodo;
+                    objeto_retorno.IntPermitePago = objeto.IntPermitePago;
+                    objeto_retorno.IntTipoReciboPago = objeto.IntTipoReciboPago;
+                    objeto_retorno.IntCapturaTotal = objeto.IntCapturaTotal;
+                    objeto_retorno.IntMuestraCantidad = objeto.IntMuestraCantidad;
+                    objeto_retorno.IntValidaPrecio1 = objeto.IntValidaPrecio1;
+                    objeto_retorno.IntListaPreciosMinimo = objeto.IntListaPreciosMinimo;
+                    objeto_retorno.IntValidacionPrMin = objeto.IntValidacionPrMin;
+                    objeto_retorno.IntValidaPrecioMaximo = objeto.IntValidaPrecioMaximo;
+                    objeto_retorno.IntListaPreciosMaximo = objeto.IntListaPreciosMaximo;
+                    objeto_retorno.IntImportar = objeto.IntImportar;
+                    objeto_retorno.IntCostoAlImportar = objeto.IntCostoAlImportar;
+                    objeto_retorno.IntMoneda = objeto.IntMoneda;
+                    objeto_retorno.IntAjuste = objeto.IntAjuste;
+                    objeto_retorno.IntAjusteValor = objeto.IntAjusteValor;
+                    objeto_retorno.IntFletes = objeto.IntFletes;
+                    objeto_retorno.IntFleteNoBases = objeto.IntFleteNoBases;
+                    objeto_retorno.IntFleteXCiudad = objeto.IntFleteXCiudad;
+                    objeto_retorno.IntDescuentoFin = objeto.IntDescuentoFin;
+                    objeto_retorno.IntDescuentoFinProd = objeto.IntDescuentoFinProd;
+                    objeto_retorno.IntPlazoDesFinanciero = objeto.IntPlazoDesFinanciero;
+                    objeto_retorno.IntValidaPorDescuento = objeto.IntValidaPorDescuento;
+                    objeto_retorno.IntDescMaxPrioridad1 = objeto.IntDescMaxPrioridad1;
+                    objeto_retorno.IntDescMaxPrioridad2 = objeto.IntDescMaxPrioridad2;
+                    objeto_retorno.IntDescMaxPrioridad3 = objeto.IntDescMaxPrioridad3;
+                    objeto_retorno.IntDescMaxPrioridad4 = objeto.IntDescMaxPrioridad4;
+                    objeto_retorno.IntControlDiasCartera = objeto.IntControlDiasCartera;
+                    objeto_retorno.IntDiasBloqueoCartera = objeto.IntDiasBloqueoCartera;
+                    objeto_retorno.IntDiasXDependencia = objeto.IntDiasXDependencia;
 
                     //Inventarios
                     objeto_retorno.IntManFactor = objeto.IntManFactor;
@@ -579,6 +640,7 @@ namespace HGICtrlGeneral.Configuracion
 
                     //Defecto
                     objeto_retorno.StrTerceroAuxDef = objeto.StrTerceroAuxDef;
+                    objeto_retorno.StrClaseDef = objeto.StrClaseDef;
 
                     //pagos
                     objeto_retorno.IntBloqueaPagoNoTercero = objeto.IntBloqueaPagoNoTercero;
@@ -720,80 +782,14 @@ namespace HGICtrlGeneral.Configuracion
                 if (autenticacion.App_Edicion_Codigo > 1)
                 {
                     //General
-                    //objeto.IntPuntoVenta = 0;
                     objeto.IntPagoF3 = 0;
                     objeto.IntControlPeriodo = 0;
-                    //objeto.IntValidaDocRef = 0;
-                    objeto.IntControlCambios = 0;
-                    objeto.IntImprimeCant0 = 0;
-                    objeto.IntEmailAuto = 0;
-                    //objeto.IntImpresionLote = 0;
-                    objeto.IntValidaEstado = 0;
-
-                    //Documentos
-                    //-- Campos Encabezado
-                    //objeto.IntManSucursal = 0;
-                    //objeto.IntManCCosto = 0;
-                    //objeto.IntManSubCCosto = 0;
-                    //objeto.IntManClase = 0;
-                    //objeto.IntVendedor = 0;
-                    //objeto.IntVendedorUsuario = 0;
-                    //objeto.IntVinculado = 0;
-                    objeto.IntImagenes = 0;
-                    objeto.IntCasos = 0;
-                    objeto.IntPagos = 0;
-                    //objeto.IntBodegaDestino = 0;
-                    objeto.IntTipoEvento = 0;
-                    //objeto.IntActualizaConsecutivo = 0;
-
-                    //--Campos Detalle
-                    //objeto.IntSucursalDet = 0;
-                    //objeto.IntCCostoDet = 0;
-                    //objeto.IntSubCCostoDet = 0;
-                    objeto.IntVendedorDet = 0;
-                    objeto.IntTerceroDet = 0;
-                    objeto.IntVinculadoDet = 0;
-                    objeto.IntBodegaDet = 0;
-                    //objeto.IntManDocRefD = 0;
-
-                    //-- Tributarios
-                    objeto.IntBasesTerceroReferencia = 0;
-                    objeto.IntIvaMonofasico = 0;
-
-                    //Cartera
-                    objeto.IntCarteraOtroPeriodo = 0;
-                    objeto.IntPermitePago = 0;
-                    //objeto.IntDescuentoAplicacion = 0;
-                    //objeto.IntDescuentoPrioridad1 = 0;
-                    //objeto.IntDescuentoPrioridad2 = 0;
-                    //objeto.IntDescuentoPrioridad3 = 0;
-
-                    //-- reglas
-                    objeto.IntCapturaTotal = 0;
-                    objeto.IntMuestraCantidad = 0;
-                    objeto.IntFletes = 0;
-                    objeto.IntFleteNoBases = 0;
-                    objeto.IntFleteXCiudad = 0;
-                    objeto.IntListaPreciosMinimo = 0;
-                    objeto.IntMoneda = 0;
-                    //objeto.IntCargarF8 = 0;
-                    objeto.IntAjuste = 0;
 
                     //Inventarios
-                    //objeto.IntPermiteAjuste = 0;
                     objeto.IntUndMedida = 0;
 
                     //-- costo
                     objeto.IntIvaenCosto = 0;
-
-                    // Pedidos
-                    //-- documento auxiliar
-                    //objeto.IntGenDocumento = 0;
-                    //objeto.IntBodegaAux = 0;
-                    //objeto.IntDocumentoAuxTerceroAux = 0;
-                    //objeto.IntGenDocumentoCar = 0;
-                    //objeto.IntPorcentajeGen = 0;
-                    //objeto.IntTransaccionGenDocumento = 0;
 
                     // Parámetros
                     objeto.IntManReferencia2 = 0;
@@ -804,12 +800,9 @@ namespace HGICtrlGeneral.Configuracion
                     objeto.IntAlfaRef2 = 0;
                     objeto.IntAlfaRef3 = 0;
                     objeto.IntMuestraTexto1 = 0;
-                    //objeto.IntTerceroRfcia = 0;
-                    //objeto.StrNombreTerceroRef = "0";
                     objeto.IntSmartPdfAdjunto = 0;
 
                     //pagos
-                    //objeto.IntBloqueaPagoNoTercero = 0;
                     objeto.IntMonedaPago = 0;
                     objeto.IntManCartera = 0;
                     objeto.StrPagoAbr = "0";
@@ -822,33 +815,22 @@ namespace HGICtrlGeneral.Configuracion
                 if (autenticacion.App_Edicion_Codigo == 1)
                 {
                     //General
-                    //objeto.IntPuntoVenta = 0;
                     objeto.IntPagoF3 = 0;
                     objeto.IntControlPeriodo = 0;
-                    //objeto.IntValidaDocRef = 0;
                     objeto.IntControlCambios = 0;
-                    //objeto.IntCreaEncabezadoDoc = 0;
                     objeto.IntImprimeCant0 = 0;
                     objeto.IntEmailAuto = 0;
-                    //objeto.IntImpresionLote = 0;
                     objeto.IntValidaEstado = 0;
                     objeto.IntOrigenPrecioUnitario = 0;
+                    objeto.IntManPresupuesto = 0;
 
                     //Documentos
                     //-- Campos Encabezado
-                    //objeto.IntManSucursal = 0;
-                    //objeto.IntManCCosto = 0;
-                    //objeto.IntManSubCCosto = 0;
-                    //objeto.IntManClase = 0;
-                    //objeto.IntVendedor = 0;
-                    //objeto.IntVendedorUsuario = 0;
                     objeto.IntVinculado = 0;
                     objeto.IntImagenes = 0;
                     objeto.IntCasos = 0;
                     objeto.IntPagos = 0;
-                    //objeto.IntBodegaDestino = 0;
                     objeto.IntTipoEvento = 0;
-                    //objeto.IntActualizaConsecutivo = 0;
                     objeto.IntLote = 0;
                     objeto.IntTalla = 0;
                     objeto.IntColor = 0;
@@ -859,9 +841,6 @@ namespace HGICtrlGeneral.Configuracion
                     objeto.IntManSerie3 = 0;
 
                     //--Campos Detalle
-                    //objeto.IntSucursalDet = 0;
-                    //objeto.IntCCostoDet = 0;
-                    //objeto.IntSubCCostoDet = 0;
                     objeto.IntVendedorDet = 0;
                     objeto.IntTerceroDet = 0;
                     objeto.IntVinculadoDet = 0;
@@ -875,6 +854,8 @@ namespace HGICtrlGeneral.Configuracion
                     //Cartera
                     objeto.IntCarteraOtroPeriodo = 0;
                     objeto.IntPermitePago = 0;
+                    objeto.IntDescuentoFinProd = 0;
+                    objeto.IntTipoReciboPago = "0";
                     objeto.IntDescuentoAplicacion = 0;
                     objeto.IntDescuentoPrioridad1 = 0;
                     objeto.IntDescuentoPrioridad2 = 0;
@@ -888,26 +869,15 @@ namespace HGICtrlGeneral.Configuracion
                     objeto.IntFleteXCiudad = 0;
                     objeto.IntListaPreciosMinimo = 0;
                     objeto.IntMoneda = 0;
-                    //objeto.IntCargarF8 = 0;
                     objeto.IntAjuste = 0;
 
                     //Inventarios
-                    //objeto.IntPermiteAjuste = 0;
                     objeto.IntUndMedida = 0;
                     objeto.StrFactorTexto = "Factor";
 
 
                     //-- costo
                     objeto.IntIvaenCosto = 0;
-
-                    // Pedidos
-                    //-- documento auxiliar
-                    //objeto.IntGenDocumento = 0;
-                    //objeto.IntBodegaAux = 0;
-                    //objeto.IntDocumentoAuxTerceroAux = 0;
-                    //objeto.IntGenDocumentoCar = 0;
-                    //objeto.IntPorcentajeGen = 0;
-                    //objeto.IntTransaccionGenDocumento = 0;
 
                     // Parámetros
                     objeto.IntManReferencia2 = 0;
@@ -931,6 +901,7 @@ namespace HGICtrlGeneral.Configuracion
 
                     //Defecto
                     objeto.StrTerceroAuxDef = "0";
+                    objeto.StrClaseDef = "0";
 
                 };
 
@@ -945,13 +916,23 @@ namespace HGICtrlGeneral.Configuracion
                     objeto.IntManSerie1 = 0;
                     objeto.IntManSerie2 = 0;
                     objeto.IntManSerie3 = 0;
+                    objeto.IntManPresupuesto = 0;
+
+                    //Cartera
+                    objeto.IntCarteraOtroPeriodo = 0;
+                    objeto.IntPermitePago = 0;
+                    objeto.IntDescuentoFinProd = 0;
+                    objeto.IntTipoReciboPago = "0";
+                    objeto.IntDescuentoAplicacion = 0;
+                    objeto.IntDescuentoPrioridad1 = 0;
+                    objeto.IntDescuentoPrioridad2 = 0;
+                    objeto.IntDescuentoPrioridad3 = 0;
 
                     //Defecto
                     objeto.StrTerceroDef = "0";
                     objeto.StrFPAnticiposDef = "0";
                     objeto.StrBodegaDef = "0";
                     objeto.IntCreaEncabezadoDoc = 0;
-                    //objeto.IntParametro1 = 0;
                     objeto.StrBodegaDDef = "0";
                     objeto.StrSucursalesDef = "0";
                     objeto.StrCCostoDef = "0";
@@ -976,6 +957,7 @@ namespace HGICtrlGeneral.Configuracion
 
                     //Defecto
                     objeto.StrTerceroAuxDef = "0";
+                    objeto.StrClaseDef = "0";
 
                     //pagos
                     objeto.IntBloqueaPagoNoTercero = 0;
@@ -984,10 +966,7 @@ namespace HGICtrlGeneral.Configuracion
 
                 //Documentos
                 objeto.IntOpControlReferencia = 0;
-                //objeto.IntGratis = 0;
                 objeto.IntVlrBaseImpto = 0;
-                //objeto.IntLote = 0;
-                objeto.StrClaseDef = "0";
                 objeto.StrValParametro1 = "Valor 1";
                 objeto.StrValParametro2 = "Valor 2";
                 objeto.StrValParametro3 = "Valor 3";
@@ -996,35 +975,16 @@ namespace HGICtrlGeneral.Configuracion
                 objeto.IntEditableValor2 = 0;
                 objeto.IntEditableValor3 = 0;
                 objeto.IntEditableValor4 = 0;
-                objeto.IntManPresupuesto = 0;
-                //objeto.IntImpPlastico = 0;
-                //objeto.StrTerceroAuxDef = "0";
-
-                //Cartera
-                //objeto.IntDefaultCartera = 1;
-                objeto.IntDescuentoFinProd = 0;
-                objeto.IntTipoReciboPago = "0";
-
 
                 //Inventarios
-                //objeto.IntTipoTransaccion = 3;
-                //objeto.IntTipoCosteo = 1;
-                //objeto.IntIncrementaSerie = 1;
                 objeto.IntTrEnsamble = "0";
                 objeto.IntCambiaVrUnitario = 0;
-                //objeto.IntRegrabaDoc = 0;
 
                 //Pedidos
-                //objeto.IntTransaccionPedido = "0";
                 objeto.IntTipoComprobante = "0";
 
                 //Dian
                 objeto.IntVersionFe = 1;
-                //objeto.IntDocRefDian = 0;
-                //objeto.InDespatchReference = 0;
-                //objeto.IntAdditionalReference = 0;
-                //objeto.IntFechaAdditionalReference = 0;
-                //objeto.IntReceiptDocument = 0;
 
                 //Parametros
                 objeto.StrTipoTerceroRef = "*";
