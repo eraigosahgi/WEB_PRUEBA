@@ -323,5 +323,59 @@ namespace HGIDataMigraciones
 			return sql;
 		}
 
+		/// <summary>
+		/// Script versión 2025.2 Rev3
+		/// Código Versión: 20252103
+		/// </summary>
+		/// <returns></returns>
+		public static string GetScript_20252103(ObjAutenticacion auth)
+		{
+			string sql = @"
+				/**************************************** VERSIÓN 2025.2 Rev3 ****************************************/
+				/********** Nuevos Campos TblTransacciones **********/
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'StrDetalleAddFE1' AND TABLE_NAME = 'TblTransacciones')
+				BEGIN
+					ALTER TABLE TblTransacciones
+					ADD StrDetalleAddFE1 varchar(500) NULL;
+				END
+
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'StrDetalleAddFE2' AND TABLE_NAME = 'TblTransacciones')
+				BEGIN
+					ALTER TABLE TblTransacciones
+					ADD StrDetalleAddFE2 varchar(500) NULL;
+				END
+
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'StrDetalleAddFE3' AND TABLE_NAME = 'TblTransacciones')
+				BEGIN
+					ALTER TABLE TblTransacciones
+					ADD StrDetalleAddFE3 varchar(500) NULL;
+				END
+
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'StrDetalleAddFE4' AND TABLE_NAME = 'TblTransacciones')
+				BEGIN
+					ALTER TABLE TblTransacciones
+					ADD StrDetalleAddFE4 varchar(500) NULL;
+				END
+
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'StrDetalleAddFE5' AND TABLE_NAME = 'TblTransacciones')
+				BEGIN
+					ALTER TABLE TblTransacciones
+					ADD StrDetalleAddFE5 varchar(500) NULL;
+				END";
+
+			return sql;
+		}
+
+
 	}
 }

@@ -395,6 +395,11 @@ namespace HGIData.Modelo
         public string StrCorreoAdd { get; set; }
         public string StrCiudadAdd { get; set; }
         public int IntFormatoPlataformaFE { get; set; }
+        public string StrDetalleAddFE1 { get; set; }
+        public string StrDetalleAddFE2 { get; set; }
+        public string StrDetalleAddFE3 { get; set; }
+        public string StrDetalleAddFE4 { get; set; }
+        public string StrDetalleAddFE5 { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblDocPagos> TblDocPagos { get; set; }

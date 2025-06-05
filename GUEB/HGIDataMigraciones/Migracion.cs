@@ -803,7 +803,12 @@ namespace HGIDataMigraciones
 				EjcutarMigracion(empresa_identificacion, sql, "20252102", conexion_sql, Version);
 			}
 
-
+			//Version 2025.2 Rev3(20252103)
+			if (Version < 20252103)
+			{
+				string sql = Version20252100.GetScript_20252103(auth);
+				EjcutarMigracion(empresa_identificacion, sql, "20252103", conexion_sql, Version);
+			}
 
 		}
 

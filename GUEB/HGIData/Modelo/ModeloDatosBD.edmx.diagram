@@ -4,7 +4,7 @@
   <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <Diagram DiagramId="2b9fecbe232a4bac947e18a4477b9a8c" Name="Diagram1" ZoomLevel="10">
+      <Diagram DiagramId="2b9fecbe232a4bac947e18a4477b9a8c" Name="Diagram1" ZoomLevel="94">
         <EntityTypeShape EntityType="ModelBD.C__MigrationHistory" Width="1.5" PointX="5.75" PointY="36.125" />
         <EntityTypeShape EntityType="ModelBD.DblParametrosContabilidad" Width="1.5" PointX="14.75" PointY="44.125" />
         <EntityTypeShape EntityType="ModelBD.DblTiposLiquidacionNom" Width="1.5" PointX="0.75" PointY="42.125" />
@@ -772,6 +772,7 @@
         <AssociationConnector Association="ModelBD.FK_TblReportesFiltrosLista_TblReportesFiltros" />
         <EntityTypeShape EntityType="ModelBD.QrySaldosPuntos" Width="1.5" PointX="7.375" PointY="6.75" />
         <EntityTypeShape EntityType="ModelBD.TblPromocion" Width="1.5" PointX="57.25" PointY="33.75" />
+        <EntityTypeShape EntityType="ModelBD.QrySaldosInv" Width="1.5" PointX="9.375" PointY="0.75" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

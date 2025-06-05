@@ -8097,6 +8097,11 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
           <Property Name="StrCorreoAdd" Type="varchar" MaxLength="200" />
           <Property Name="StrCiudadAdd" Type="varchar" MaxLength="200" />
           <Property Name="IntFormatoPlataformaFE" Type="int" Nullable="false" />
+          <Property Name="StrDetalleAddFE1" Type="varchar" MaxLength="500" />
+          <Property Name="StrDetalleAddFE2" Type="varchar" MaxLength="500" />
+          <Property Name="StrDetalleAddFE3" Type="varchar" MaxLength="500" />
+          <Property Name="StrDetalleAddFE4" Type="varchar" MaxLength="500" />
+          <Property Name="StrDetalleAddFE5" Type="varchar" MaxLength="500" />
         </EntityType>
         <EntityType Name="TblTransaccionesCaja">
           <Key>
@@ -9276,6 +9281,36 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <Property Name="IntDespachado" Type="numeric" Precision="38" Scale="8" />
           <Property Name="IntCancelado" Type="numeric" Precision="38" Scale="8" />
           <Property Name="IntSaldoFinal" Type="numeric" Precision="38" Scale="5" />
+        </EntityType>
+        <!--Errores durante la generación:
+advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosInv' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
+        <EntityType Name="QrySaldosInv">
+          <Key>
+            <PropertyRef Name="IntEmpresa" />
+            <PropertyRef Name="IntAno" />
+            <PropertyRef Name="IntPeriodo" />
+            <PropertyRef Name="StrProducto" />
+            <PropertyRef Name="IntBodega" />
+            <PropertyRef Name="StrLote" />
+            <PropertyRef Name="StrTalla" />
+            <PropertyRef Name="StrColor" />
+            <PropertyRef Name="StrUbicacion" />
+          </Key>
+          <Property Name="IntEmpresa" Type="smallint" Nullable="false" />
+          <Property Name="IntAno" Type="smallint" Nullable="false" />
+          <Property Name="IntPeriodo" Type="smallint" Nullable="false" />
+          <Property Name="StrProducto" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="IntBodega" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="StrLote" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="StrTalla" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="StrColor" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="StrUbicacion" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="IntSaldoI" Type="numeric" Precision="38" Scale="8" />
+          <Property Name="IntEntradas" Type="numeric" Precision="38" Scale="8" />
+          <Property Name="IntSalidas" Type="numeric" Precision="38" Scale="8" />
+          <Property Name="IntCantidadFinal" Type="numeric" Precision="38" Scale="8" />
+          <Property Name="IntValorFinal" Type="numeric" Precision="38" Scale="5" />
+          <Property Name="IntValorTotalFinal" Type="numeric" Precision="38" Scale="6" />
         </EntityType>
         <!--Errores durante la generación:
 advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosInvCant' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
@@ -14166,6 +14201,25 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosPuntos' no tiene definid
     [QrySaldoPedidos].[IntSaldoFinal] AS [IntSaldoFinal]
     FROM [dbo].[QrySaldoPedidos] AS [QrySaldoPedidos]</DefiningQuery>
           </EntitySet>
+          <EntitySet Name="QrySaldosInv" EntityType="Self.QrySaldosInv" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [QrySaldosInv].[IntEmpresa] AS [IntEmpresa], 
+    [QrySaldosInv].[IntAno] AS [IntAno], 
+    [QrySaldosInv].[IntPeriodo] AS [IntPeriodo], 
+    [QrySaldosInv].[StrProducto] AS [StrProducto], 
+    [QrySaldosInv].[IntBodega] AS [IntBodega], 
+    [QrySaldosInv].[StrLote] AS [StrLote], 
+    [QrySaldosInv].[StrTalla] AS [StrTalla], 
+    [QrySaldosInv].[StrColor] AS [StrColor], 
+    [QrySaldosInv].[StrUbicacion] AS [StrUbicacion], 
+    [QrySaldosInv].[IntSaldoI] AS [IntSaldoI], 
+    [QrySaldosInv].[IntEntradas] AS [IntEntradas], 
+    [QrySaldosInv].[IntSalidas] AS [IntSalidas], 
+    [QrySaldosInv].[IntCantidadFinal] AS [IntCantidadFinal], 
+    [QrySaldosInv].[IntValorFinal] AS [IntValorFinal], 
+    [QrySaldosInv].[IntValorTotalFinal] AS [IntValorTotalFinal]
+    FROM [dbo].[QrySaldosInv] AS [QrySaldosInv]</DefiningQuery>
+          </EntitySet>
           <EntitySet Name="QrySaldosInvCant" EntityType="Self.QrySaldosInvCant" store:Type="Views" store:Schema="dbo">
             <DefiningQuery>SELECT 
     [QrySaldosInvCant].[IntEmpresa] AS [IntEmpresa], 
@@ -17226,6 +17280,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosPuntos' no tiene definid
           </AssociationSet>
           <EntitySet Name="QrySaldosPuntos" EntityType="ModelBD.QrySaldosPuntos" />
           <EntitySet Name="TblPromocion" EntityType="ModelBD.TblPromocion" />
+          <EntitySet Name="QrySaldosInv" EntityType="ModelBD.QrySaldosInv" />
         </EntityContainer>
         <ComplexType Name="Sp_EntradasProductos_Result">
           <Property Type="String" Name="Tr" Nullable="false" MaxLength="50" />
@@ -25220,6 +25275,11 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosPuntos' no tiene definid
           <Property Name="StrCorreoAdd" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
           <Property Name="StrCiudadAdd" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
           <Property Name="IntFormatoPlataformaFE" Type="Int32" Nullable="false" />
+          <Property Name="StrDetalleAddFE1" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="StrDetalleAddFE2" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="StrDetalleAddFE3" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="StrDetalleAddFE4" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="StrDetalleAddFE5" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
         </EntityType>
         <EntityType Name="TblTransaccionesCaja">
           <Key>
@@ -31435,6 +31495,34 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosPuntos' no tiene definid
           <Property Name="StrBodega" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="IntCantidad" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
           <Property Name="IntValor" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
+        </EntityType>
+        <EntityType Name="QrySaldosInv">
+          <Key>
+            <PropertyRef Name="IntEmpresa" />
+            <PropertyRef Name="IntAno" />
+            <PropertyRef Name="IntPeriodo" />
+            <PropertyRef Name="StrProducto" />
+            <PropertyRef Name="IntBodega" />
+            <PropertyRef Name="StrLote" />
+            <PropertyRef Name="StrTalla" />
+            <PropertyRef Name="StrColor" />
+            <PropertyRef Name="StrUbicacion" />
+          </Key>
+          <Property Name="IntEmpresa" Type="Int16" Nullable="false" />
+          <Property Name="IntAno" Type="Int16" Nullable="false" />
+          <Property Name="IntPeriodo" Type="Int16" Nullable="false" />
+          <Property Name="StrProducto" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntBodega" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrLote" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrTalla" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrColor" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrUbicacion" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntSaldoI" Type="Decimal" Precision="38" Scale="8" />
+          <Property Name="IntEntradas" Type="Decimal" Precision="38" Scale="8" />
+          <Property Name="IntSalidas" Type="Decimal" Precision="38" Scale="8" />
+          <Property Name="IntCantidadFinal" Type="Decimal" Precision="38" Scale="8" />
+          <Property Name="IntValorFinal" Type="Decimal" Precision="38" Scale="5" />
+          <Property Name="IntValorTotalFinal" Type="Decimal" Precision="38" Scale="6" />
         </EntityType>
       </Schema>
     </edmx:ConceptualModels>
@@ -38381,6 +38469,11 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosPuntos' no tiene definid
           <EntitySetMapping Name="TblTransacciones">
             <EntityTypeMapping TypeName="ModelBD.TblTransacciones">
               <MappingFragment StoreEntitySet="TblTransacciones">
+                <ScalarProperty Name="StrDetalleAddFE5" ColumnName="StrDetalleAddFE5" />
+                <ScalarProperty Name="StrDetalleAddFE4" ColumnName="StrDetalleAddFE4" />
+                <ScalarProperty Name="StrDetalleAddFE3" ColumnName="StrDetalleAddFE3" />
+                <ScalarProperty Name="StrDetalleAddFE2" ColumnName="StrDetalleAddFE2" />
+                <ScalarProperty Name="StrDetalleAddFE1" ColumnName="StrDetalleAddFE1" />
                 <ScalarProperty Name="IntFormatoPlataformaFE" ColumnName="IntFormatoPlataformaFE" />
                 <ScalarProperty Name="StrCiudadAdd" ColumnName="StrCiudadAdd" />
                 <ScalarProperty Name="StrCorreoAdd" ColumnName="StrCorreoAdd" />
@@ -40627,6 +40720,27 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldosPuntos' no tiene definid
                 <ScalarProperty Name="StrLinea" ColumnName="StrLinea" />
                 <ScalarProperty Name="DatFechaF" ColumnName="DatFechaF" />
                 <ScalarProperty Name="DatFechaI" ColumnName="DatFechaI" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="QrySaldosInv">
+            <EntityTypeMapping TypeName="ModelBD.QrySaldosInv">
+              <MappingFragment StoreEntitySet="QrySaldosInv">
+                <ScalarProperty Name="IntValorTotalFinal" ColumnName="IntValorTotalFinal" />
+                <ScalarProperty Name="IntValorFinal" ColumnName="IntValorFinal" />
+                <ScalarProperty Name="IntCantidadFinal" ColumnName="IntCantidadFinal" />
+                <ScalarProperty Name="IntSalidas" ColumnName="IntSalidas" />
+                <ScalarProperty Name="IntEntradas" ColumnName="IntEntradas" />
+                <ScalarProperty Name="IntSaldoI" ColumnName="IntSaldoI" />
+                <ScalarProperty Name="StrUbicacion" ColumnName="StrUbicacion" />
+                <ScalarProperty Name="StrColor" ColumnName="StrColor" />
+                <ScalarProperty Name="StrTalla" ColumnName="StrTalla" />
+                <ScalarProperty Name="StrLote" ColumnName="StrLote" />
+                <ScalarProperty Name="IntBodega" ColumnName="IntBodega" />
+                <ScalarProperty Name="StrProducto" ColumnName="StrProducto" />
+                <ScalarProperty Name="IntPeriodo" ColumnName="IntPeriodo" />
+                <ScalarProperty Name="IntAno" ColumnName="IntAno" />
+                <ScalarProperty Name="IntEmpresa" ColumnName="IntEmpresa" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

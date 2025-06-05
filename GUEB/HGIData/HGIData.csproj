@@ -349,6 +349,9 @@
     <Compile Include="Modelo\QrySaldoPedidos.cs">
       <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
+    <Compile Include="Modelo\QrySaldosInv.cs">
+      <DependentUpon>ModeloDatosBD.tt</DependentUpon>
+    </Compile>
     <Compile Include="Modelo\QrySaldosInvCant.cs">
       <DependentUpon>ModeloDatosBD.tt</DependentUpon>
     </Compile>
@@ -1700,6 +1703,7 @@
     <Compile Include="Objetos\Administrativo\Movimientos\Documento.cs" />
     <Compile Include="Objetos\Administrativo\Movimientos\DocumentoDetalle.cs" />
     <Compile Include="Objetos\Administrativo\Movimientos\DocumentoDetalleGastos.cs" />
+    <Compile Include="Objetos\Administrativo\Productos\Producto.cs" />
     <Compile Include="Objetos\Contable\ActivoContable.cs" />
     <Compile Include="Objetos\Contable\ComprobanteDoc.cs" />
     <Compile Include="Objetos\Contable\ConDetalleDocumento.cs" />
