@@ -174,7 +174,9 @@
     this.GuardarDetalle = function (datos) {
         return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/DocumentosDetalle/Insertar/', data: datos, method: 'Post' }).then(function (response) {
             return response.data;
+            imagen_de_carga = true;
         }, function (response) {
+            imagen_de_carga = true;
             ErrorGeneral(response.data);
             return $q.reject(response.data);
         });
@@ -184,7 +186,9 @@
     this.EditarDetalle = function (datos) {
         return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/DocumentosDetalle/Actualizar/', data: datos, method: 'Put' }).then(function (response) {
             return response.data;
+            imagen_de_carga = true;
         }, function (response) {
+            imagen_de_carga = true;
             ErrorGeneral(response.data);
             return $q.reject(response.data);
         });

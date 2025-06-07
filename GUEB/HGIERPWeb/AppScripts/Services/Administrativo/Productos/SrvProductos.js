@@ -37,7 +37,7 @@
         });
     }
 
-    this.ConsultarExistenciaxlotes = function (codigo_producto, transaccion,  bodega, lote, talla, color) {
+    this.ConsultarExistenciaxlotes = function (codigo_producto, transaccion, bodega, lote, talla, color) {
         return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Productos/ConsultarExistenciaAdmin?codigo_producto=' + codigo_producto + '&transaccion=' + transaccion + '&bodega=' + bodega + '&lote=' + lote + '&talla=' + talla + '&color=' + color + '&Pxlotes=1').then(function (response) {
             return response.data;
             imagen_de_carga = true;
@@ -232,7 +232,9 @@
     this.ObtenerValorUnitario = function (bodega, tercero, vinculado, producto, lote, talla, color, cantidad, fecha, transaccion) {
         return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Productos/ConsultarValorUnitario?bodega=' + bodega + '&tercero=' + tercero + '&vinculado=' + vinculado + '&producto=' + producto + '&lote=' + lote + '&talla=' + talla + '&color=' + color + '&cantidad=' + cantidad + '&fecha=' + fecha + '&transaccion=' + transaccion).then(function (response) {
             return response.data;
+            imagen_de_carga = true;
         }, function (response) {
+            imagen_de_carga = true;
             ErrorGeneral(response.data);
             return $q.reject(response.data);
         });

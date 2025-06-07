@@ -4920,14 +4920,14 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			                    precision: ptro_gen_valor_decimales_d
 			                },
 			                onValueChanged: function (data) {
-			                    //if (options.value != data.component._parsedValue) {
-			                    //	detalle = options.data;
-			                    //	detalle.IntValorUnitario = data.component._parsedValue;
-			                    //	options.value = data.component._parsedValue;
-			                    //	Detalle_Pendiente_Por_Actualizar(options.row.rowIndex + 1);
-			                    //	$rootScope.validaCosto(detalle.StrProducto, detalle.IntValorUnitario, options.row.rowIndex + 1);
-			                    //}							
-			                    sendRequest(options, data);
+			                    if (options.value != data.component._parsedValue) {
+			                    	detalle = options.data;
+			                    	detalle.IntValorUnitario = data.component._parsedValue;
+			                    	options.value = data.component._parsedValue;
+			                    	Detalle_Pendiente_Por_Actualizar(options.row.rowIndex + 1);
+			                    	//$rootScope.validaCosto(detalle.StrProducto, detalle.IntValorUnitario, options.row.rowIndex + 1);
+			                    }							
+			                    //sendRequest(options, data);
 			                },
 			                onFocusOut: function (data) {
 			                    if (options.value != data.component._parsedValue) {
@@ -6230,7 +6230,6 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
     }
 
     function GuardaOActualiza(options) {
-        detalle.IntValorUnitario = $('#txtDocumento_Detalle_ValorUnitario_' + (options.row.rowIndex + 1)).dxNumberBox("instance").option().value;
         if (options.data.IdSeguridad == "" || options.data.IdSeguridad == undefined) {
             //Crear Nuevo Detalle
             detalle = {
@@ -12365,6 +12364,7 @@ app.controller('F4ProductosController', function F4ProductosController($scope, $
                         detalle.IntPorDescuento = txt_hgi_Documento_Descuento;
                     }
                 } else {
+                    imagen_de_carga = false;
                     SrvProductos.ObtenerValorUnitario(txt_hgi_Documento_Bodega, txt_hgi_Documento_Tercero, txt_hgi_Documento_Dependencia, Codigo.codigo_producto, "0", "0", "0", configuracion_transaccion_documento.det_cantidad_minima, txt_hgi_Documento_fecha, txt_hgi_Documento_Transaccion).then(function (resp) {
                         $("#txtDocumento_Detalle_ValorUnitario_" + documento_idControlProducto).dxNumberBox({ value: resp });
                         documento_detalle_activo.StrProducto = Codigo.codigo_producto;
@@ -12401,10 +12401,10 @@ app.controller('F4ProductosController', function F4ProductosController($scope, $
                 detalle.StrSubCCosto = txt_hgi_Documento_SubCcosto;
 
 
-                if (configuracion_transaccion_documento.maneja_lote_vencimiento && configuracion_transaccion_documento.det_mostrar_lote && Valores_Defecto.IntInventarioLote) {
+                if (configuracion_transaccion_documento.maneja_lote_vencimiento && configuracion_transaccion_documento.det_mostrar_lote && Valores_Defecto.IntInventarioLote && Valores_Defecto.IntFechaLote) {
                     SrvLotes.ObtenerLoteVencimiento(Codigo.codigo_producto, txt_hgi_Documento_Bodega, 0).then(function (item) {
                         if (item) {
-                            $("#txtDocumento_Detalle_Lote_" + documento_idControlProducto).dxTextBox({ value: item });
+                            $("#txtDocumento_Detalle_Lote_" + documento_idControlProducto).dxTextBox("instance").option("value", item);
                         } else {
 
                             if (configuracion_transaccion_documento.control_existencias > 0 && configuracion_transaccion_documento.det_valida_cantidad) {
@@ -12413,7 +12413,7 @@ app.controller('F4ProductosController', function F4ProductosController($scope, $
                                 }, 3000);
                             } else {
                                 //DevExpress.ui.notify("El lote próximo a vencer no tiene existencias", 'warning', 3000);
-                                $("#txtDocumento_Detalle_Lote_" + documento_idControlProducto).dxTextBox({ value: "0" });
+                                $("#txtDocumento_Detalle_Lote_" + documento_idControlProducto).dxTextBox("instance").option("value", "0");
                             }
                         }
 
@@ -12697,13 +12697,24 @@ app.controller('F4LotesController', function F4LotesController($scope, $rootScop
                     $rootScope.ConsultarColores(codigo_producto, codigo_lote, "*");
                 }
 
+                imagen_de_carga = false;
+                SrvProductos.ObtenerValorUnitario(txt_hgi_Documento_Bodega, txt_hgi_Documento_Tercero, txt_hgi_Documento_Dependencia, codigo_producto, codigo_lote, "0", "0", configuracion_transaccion_documento.det_cantidad_minima, txt_hgi_Documento_fecha, txt_hgi_Documento_Transaccion).then(function (resp) {
+                    $("#txtDocumento_Detalle_ValorUnitario_" + documento_idControlProducto).dxNumberBox({ value: resp });
+                    documento_detalle_activo.StrProducto = Codigo.codigo_producto;
+
+                    if (txt_hgi_Documento_Descuento > 0) {
+                        $("#txtDocumento_Detalle_Porcentaje_Des_" + documento_idControlProducto).dxNumberBox({ value: txt_hgi_Documento_Descuento });
+                        detalle.IntPorDescuento = txt_hgi_Documento_Descuento;
+                    }
+                    imagen_de_carga = true;
+                    bandera_vr_unitario = true;
+                });
 
                 break;
             }
         }
 
         if (LoteExiste == false) {
-
             var codigo_producto = $('#txtDocumento_Detalle_Producto_cursor_' + documento_idControlProducto).val()
             var codigo_talla = "0";
             var codigo_color = "0";
@@ -12727,7 +12738,8 @@ app.controller('F4LotesController', function F4LotesController($scope, $rootScop
                     }
 
 
-                    $('#txtDocumento_Detalle_Lote_cursor_' + documento_idControlProducto).val("")
+                    $('#txtDocumento_Detalle_Lote_cursor_' + documento_idControlProducto).val("");
+                    $('#txtDocumento_Detalle_Lote_cursor_' + documento_idControlProducto).focus();
                     imagen_de_carga = true;
                     return false;
                 }
@@ -12740,12 +12752,27 @@ app.controller('F4LotesController', function F4LotesController($scope, $rootScop
                 //    return false;
                 //}
 
-                if (resp == "asociado" && (configuracion_transaccion_documento.det_origen_valor_unitario == 3)) {
+                //if (resp == "asociado" && (configuracion_transaccion_documento.det_origen_valor_unitario == 3)) {
+                //    imagen_de_carga = false;
+                //    SrvLotes.PrecioLoteProducto(codigo_producto, Codigo, codigo_talla, codigo_color).then(function (resp) {
+                //        $("#txtDocumento_Detalle_ValorUnitario_" + documento_idControlProducto).dxNumberBox({ value: resp });
+                //        imagen_de_carga = true;
+                //    })
+                //}
+
+                if (resp == "asociado") {
                     imagen_de_carga = false;
-                    SrvLotes.PrecioLoteProducto(codigo_producto, Codigo, codigo_talla, codigo_color).then(function (resp) {
+                    SrvProductos.ObtenerValorUnitario(txt_hgi_Documento_Bodega, txt_hgi_Documento_Tercero, txt_hgi_Documento_Dependencia, codigo_producto, Codigo, "0", "0", configuracion_transaccion_documento.det_cantidad_minima, txt_hgi_Documento_fecha, txt_hgi_Documento_Transaccion).then(function (resp) {
                         $("#txtDocumento_Detalle_ValorUnitario_" + documento_idControlProducto).dxNumberBox({ value: resp });
+                        documento_detalle_activo.StrProducto = Codigo.codigo_producto;
+
+                        if (txt_hgi_Documento_Descuento > 0) {
+                            $("#txtDocumento_Detalle_Porcentaje_Des_" + documento_idControlProducto).dxNumberBox({ value: txt_hgi_Documento_Descuento });
+                            detalle.IntPorDescuento = txt_hgi_Documento_Descuento;
+                        }
                         imagen_de_carga = true;
-                    })
+                        bandera_vr_unitario = true;
+                    });
                 }
             });
         }
