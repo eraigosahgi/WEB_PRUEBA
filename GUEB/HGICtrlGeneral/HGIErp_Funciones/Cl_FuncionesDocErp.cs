@@ -290,9 +290,9 @@ namespace HGICtrlGeneral.HGIErp_Funciones
 										}
 									case 3:
 										{
-											TblLotes Lote = context.TblLotes.Where(t => t.StrProducto.Equals(PstrProducto) && t.StrLote.Equals(PstrLote) && t.StrTalla.Equals(PstrTalla) && t.StrColor.Equals(PstrColor)).FirstOrDefault();
-											return Lote.IntPrecio;
-										}
+                                            return ctrl_erp.GetProductoPrecioXLote(PstrProducto, PstrLote, PstrTalla, PstrColor);
+
+                                        }
 								}
 
 								break;

@@ -697,8 +697,15 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 
                 var values_object = JsonConvert.DeserializeObject<JObject>(values);
 
-                bool estado = values_object["IntEstado"].ToObject<bool>();
-                values_object["IntEstado"] = (estado) ? (short)1 : (short)0;
+                try
+                {
+                    bool estado = values_object["IntEstado"].ToObject<bool>();
+                    values_object["IntEstado"] = (estado) ? (short)1 : (short)0;
+                }
+                catch (Exception)
+                {
+
+                }
 
                 var final_values = JsonConvert.SerializeObject(values_object);
 

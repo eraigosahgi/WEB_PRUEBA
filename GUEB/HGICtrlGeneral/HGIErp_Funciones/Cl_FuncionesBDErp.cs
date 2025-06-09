@@ -1148,31 +1148,62 @@ namespace HGICtrlGeneral.HGIErp_Funciones
             }
             catch (Exception ex)
             {
-                throw ex;
+                throw new ApplicationException(ex.Message, ex.InnerException);
             }
         }
 
-        public decimal GetProductoPrecioProducto(string PstrProducto, int PbytLista)
+        public decimal GetProductoPrecioXLote(string PProducto, string PstrLote, string PstrTalla, string PstrColor)
         {
+            decimal Precio;
+            string Strsql;
+            string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
+
             try
             {
-                if (PbytLista == 0)
-                    PbytLista = 1;
+                Strsql = "Select IntPrecio" + Environment.NewLine;
+                Strsql += "FROM TblLotes" + Environment.NewLine;
+                Strsql += "Where StrProducto = '" + PProducto + "'" + Environment.NewLine;
+                Strsql += "And StrLote = '" + PstrLote + "'" + Environment.NewLine;
+                Strsql += "And StrTalla = '" + PstrTalla + "'" + Environment.NewLine;
+                Strsql += "And StrColor = '" + PstrColor + "'" + Environment.NewLine;
 
-                var propiedad = typeof(TblProductos).GetProperty($"IntPrecio{PbytLista}");
+                Precio = Convert.ToDecimal(Cl_FuncionesBD.RetornaSql(Strsql, conexion_sql, true));
 
-                var resultado = (from item in context.TblProductos
-                                 where item.StrIdProducto.Equals(PstrProducto)
-                                 select new { Precio = (decimal)propiedad.GetValue(item) }).FirstOrDefault();
+                if (Precio == 0)
+                {
+                    Precio = GetProductoPrecioProducto(PProducto, 1);
+                }
 
-
-                return resultado.Precio;
+                return Precio;
             }
-            catch (Exception exception)
+            catch (Exception ex)
             {
-                throw new ApplicationException(exception.Message, exception.InnerException);
+                throw new ApplicationException(ex.Message, ex.InnerException);
+            }           
+        }
+
+        public decimal GetProductoPrecioProducto(string productoId, short listaPrecio)
+        {
+            decimal Precio;
+            string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
+
+            try
+            {
+                if (listaPrecio == 0)
+                    listaPrecio = 1;
+
+                string Strsql = $"SELECT intprecio{listaPrecio} FROM tblProductos WHERE StrIdProducto = '{productoId}'";
+
+                Precio = Convert.ToDecimal(Cl_FuncionesBD.RetornaSql(Strsql, conexion_sql, true));
+
+                return Precio;
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException(ex.Message, ex.InnerException);
             }
         }
+
 
         public decimal GetProductoCostoDocumento(string PTransaccion, long PDocumento, string PProducto)
         {
