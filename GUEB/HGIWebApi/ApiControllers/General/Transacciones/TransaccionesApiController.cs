@@ -447,6 +447,11 @@ namespace HGIWebApi.ApiControllers
                             transaccion.StrTelefonoAdd,
                             transaccion.StrCorreoAdd,
                             transaccion.StrCiudadAdd,
+                            transaccion.StrDetalleAddFE1,
+                            transaccion.StrDetalleAddFE2,
+                            transaccion.StrDetalleAddFE3,
+                            transaccion.StrDetalleAddFE4,
+                            transaccion.StrDetalleAddFE5,
                         })
 					};
 				}
@@ -1392,6 +1397,11 @@ namespace HGIWebApi.ApiControllers
                         transaccion.StrTelefonoAdd,
                         transaccion.StrCorreoAdd,
                         transaccion.StrCiudadAdd,
+                        transaccion.StrDetalleAddFE1,
+                        transaccion.StrDetalleAddFE2,
+                        transaccion.StrDetalleAddFE3,
+                        transaccion.StrDetalleAddFE4,
+                        transaccion.StrDetalleAddFE5,
 
                     }
 				};
@@ -2164,6 +2174,11 @@ namespace HGIWebApi.ApiControllers
                             transaccion.StrTelefonoAdd,
                             transaccion.StrCorreoAdd,
                             transaccion.StrCiudadAdd,
+                            transaccion.StrDetalleAddFE1,
+                            transaccion.StrDetalleAddFE2,
+                            transaccion.StrDetalleAddFE3,
+                            transaccion.StrDetalleAddFE4,
+                            transaccion.StrDetalleAddFE5,
 
                         }
 					};
@@ -2544,6 +2559,11 @@ namespace HGIWebApi.ApiControllers
                             transaccion.StrTelefonoAdd,
                             transaccion.StrCorreoAdd,
                             transaccion.StrCiudadAdd,
+                            transaccion.StrDetalleAddFE1,
+                            transaccion.StrDetalleAddFE2,
+                            transaccion.StrDetalleAddFE3,
+                            transaccion.StrDetalleAddFE4,
+                            transaccion.StrDetalleAddFE5,
 
                         }
 					};
@@ -2923,6 +2943,11 @@ namespace HGIWebApi.ApiControllers
                             transaccion.StrTelefonoAdd,
                             transaccion.StrCorreoAdd,
                             transaccion.StrCiudadAdd,
+                            transaccion.StrDetalleAddFE1,
+                            transaccion.StrDetalleAddFE2,
+                            transaccion.StrDetalleAddFE3,
+                            transaccion.StrDetalleAddFE4,
+                            transaccion.StrDetalleAddFE5,
                         }
 					};
 				}

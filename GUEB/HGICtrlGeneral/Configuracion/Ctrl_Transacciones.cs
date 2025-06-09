@@ -651,6 +651,11 @@ namespace HGICtrlGeneral.Configuracion
                     objeto_retorno.StrTelefonoAdd = objeto.StrTelefonoAdd;
                     objeto_retorno.StrCorreoAdd = objeto.StrCorreoAdd;
                     objeto_retorno.StrCiudadAdd = objeto.StrCiudadAdd;
+                    objeto_retorno.StrDetalleAddFE1 = objeto.StrDetalleAddFE1;
+                    objeto_retorno.StrDetalleAddFE2 = objeto.StrDetalleAddFE2;
+                    objeto_retorno.StrDetalleAddFE3 = objeto.StrDetalleAddFE3;
+                    objeto_retorno.StrDetalleAddFE4 = objeto.StrDetalleAddFE4;
+                    objeto_retorno.StrDetalleAddFE5 = objeto.StrDetalleAddFE5;
 
                 }
 

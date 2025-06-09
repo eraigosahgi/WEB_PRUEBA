@@ -319,7 +319,12 @@ Datos_Tercero_StrNombreComercialAdd = "",
 Datos_Tercero_StrDireccionAdd = "",
 Datos_Tercero_StrTelefonoAdd = "",
 Datos_Transaccion_StrCorreoAdd = "",
-Datos_Tercero_StrCiudadAdd = "";
+Datos_Tercero_StrCiudadAdd = "",
+Datos_Transaccion_StrDetalleAddFE1 = "",
+Datos_Transaccion_StrDetalleAddFE2 = "",
+Datos_Transaccion_StrDetalleAddFE3 = "",
+Datos_Transaccion_StrDetalleAddFE4 = "",
+Datos_Transaccion_StrDetalleAddFE5 = "";
 
 var tzoffset = (new Date()).getTimezoneOffset() * 60000;
 var fecha_actual = (new Date(Date.now() - tzoffset)).toISOString().slice(0, -1);
@@ -1998,9 +2003,14 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                     $("#TxtTransaccion_CamposFormatos_StrTelefonoAdd").dxTextBox({ tabIndex: 1015476 });
                     $("#TxtTransaccion_CamposFormatos_StrCorreoAdd").dxTextBox({ tabIndex: 1015477 });
                     $("#TxtTransaccion_CamposFormatos_StrCiudadAdd").dxTextBox({ tabIndex: 1015478 });
+                    $("#TxtTransaccion_CamposFormatos_StrDetalleAddFE1").dxTextArea({ tabIndex: 1015479 });
+                    $("#TxtTransaccion_CamposFormatos_StrDetalleAddFE2").dxTextArea({ tabIndex: 1015480 });
+                    $("#TxtTransaccion_CamposFormatos_StrDetalleAddFE3").dxTextArea({ tabIndex: 1015481 });
+                    $("#TxtTransaccion_CamposFormatos_StrDetalleAddFE4").dxTextArea({ tabIndex: 1015482 });
+                    $("#TxtTransaccion_CamposFormatos_StrDetalleAddFE5").dxTextArea({ tabIndex: 1015483 });
 
                     //Botón de guardar registro
-                    $("#BtnGuardarTransaccion").dxButton({ tabIndex: 1015479 });
+                    $("#BtnGuardarTransaccion").dxButton({ tabIndex: 1015484 });
 
                 }, 1000);
                 break;
@@ -5879,6 +5889,46 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         }
     });
 
+    $("#TxtTransaccion_CamposFormatos_StrDetalleAddFE1").dxTextArea({
+        placeholder: "Detalle Adicional 1",
+        min: 0,
+        onValueChanged: function (data) {
+            Datos_Transaccion_StrDetalleAddFE1 = data.value;
+        }
+    });
+
+    $("#TxtTransaccion_CamposFormatos_StrDetalleAddFE2").dxTextArea({
+        placeholder: "Detalle Adicional 2",
+        min: 0,
+        onValueChanged: function (data) {
+            Datos_Transaccion_StrDetalleAddFE2 = data.value;
+        }
+    });
+
+    $("#TxtTransaccion_CamposFormatos_StrDetalleAddFE3").dxTextArea({
+        placeholder: "Detalle Adicional 3",
+        min: 0,
+        onValueChanged: function (data) {
+            Datos_Transaccion_StrDetalleAddFE3 = data.value;
+        }
+    });
+
+    $("#TxtTransaccion_CamposFormatos_StrDetalleAddFE4").dxTextArea({
+        placeholder: "Detalle Adicional 4",
+        min: 0,
+        onValueChanged: function (data) {
+            Datos_Transaccion_StrDetalleAddFE4 = data.value;
+        }
+    });
+
+    $("#TxtTransaccion_CamposFormatos_StrDetalleAddFE5").dxTextArea({
+        placeholder: "Detalle Adicional 5",
+        min: 0,
+        onValueChanged: function (data) {
+            Datos_Transaccion_StrDetalleAddFE5 = data.value;
+        }
+    });
+
 
     //Tecla Enter Transacciones
     $scope.TeclaEnterTransaccionDocAdicionalCtrl = function () {
@@ -6281,6 +6331,11 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                 StrTelefonoAdd: Datos_Tercero_StrTelefonoAdd,
                 StrCorreoAdd: Datos_Transaccion_StrCorreoAdd,
                 StrCiudadAdd: Datos_Tercero_StrCiudadAdd,
+                StrDetalleAddFE1: Datos_Transaccion_StrDetalleAddFE1,
+                StrDetalleAddFE2: Datos_Transaccion_StrDetalleAddFE2,
+                StrDetalleAddFE3: Datos_Transaccion_StrDetalleAddFE3,
+                StrDetalleAddFE4: Datos_Transaccion_StrDetalleAddFE4,
+                StrDetalleAddFE5: Datos_Transaccion_StrDetalleAddFE5,
 
             });
 
@@ -6610,6 +6665,11 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                 StrTelefonoAdd: Datos_Tercero_StrTelefonoAdd,
                 StrCorreoAdd: Datos_Transaccion_StrCorreoAdd,
                 StrCiudadAdd: Datos_Tercero_StrCiudadAdd,
+                StrDetalleAddFE1: Datos_Transaccion_StrDetalleAddFE1,
+                StrDetalleAddFE2: Datos_Transaccion_StrDetalleAddFE2,
+                StrDetalleAddFE3: Datos_Transaccion_StrDetalleAddFE3,
+                StrDetalleAddFE4: Datos_Transaccion_StrDetalleAddFE4,
+                StrDetalleAddFE5: Datos_Transaccion_StrDetalleAddFE5,
             });
 
             SrvTransacciones.Editar(ObjTransacciones).then(function (data) {
@@ -7024,6 +7084,11 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         $("#TxtTransaccion_CamposFormatos_StrTelefonoAdd").dxTextBox({ value: data.StrTelefonoAdd, disabled: solo_ver });
         $("#TxtTransaccion_CamposFormatos_StrCorreoAdd").dxTextBox({ value: data.StrCorreoAdd, disabled: solo_ver });
         $("#TxtTransaccion_CamposFormatos_StrCiudadAdd").dxTextBox({ value: data.StrCiudadAdd, disabled: solo_ver });
+        $("#TxtTransaccion_CamposFormatos_StrDetalleAddFE1").dxTextArea({ value: data.StrDetalleAddFE1, disabled: solo_ver });
+        $("#TxtTransaccion_CamposFormatos_StrDetalleAddFE2").dxTextArea({ value: data.StrDetalleAddFE2, disabled: solo_ver });
+        $("#TxtTransaccion_CamposFormatos_StrDetalleAddFE3").dxTextArea({ value: data.StrDetalleAddFE3, disabled: solo_ver });
+        $("#TxtTransaccion_CamposFormatos_StrDetalleAddFE4").dxTextArea({ value: data.StrDetalleAddFE4, disabled: solo_ver });
+        $("#TxtTransaccion_CamposFormatos_StrDetalleAddFE5").dxTextArea({ value: data.StrDetalleAddFE5, disabled: solo_ver });
 
 
         $("#TxtTransaccion_Doc_Formato_Factura").dxNumberBox({ value: data.IntFormatoFactura, disabled: solo_ver });
@@ -7409,6 +7474,11 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         $("#TxtTransaccion_CamposFormatos_StrTelefonoAdd").dxTextBox({ value: "", disabled: false });
         $("#TxtTransaccion_CamposFormatos_StrCorreoAdd").dxTextBox({ value: "", disabled: false });
         $("#TxtTransaccion_CamposFormatos_StrCiudadAdd").dxTextBox({ value: "", disabled: false });
+        $("#TxtTransaccion_CamposFormatos_StrDetalleAddFE1").dxTextArea({ value: "", disabled: false });
+        $("#TxtTransaccion_CamposFormatos_StrDetalleAddFE2").dxTextArea({ value: "", disabled: false });
+        $("#TxtTransaccion_CamposFormatos_StrDetalleAddFE3").dxTextArea({ value: "", disabled: false });
+        $("#TxtTransaccion_CamposFormatos_StrDetalleAddFE4").dxTextArea({ value: "", disabled: false });
+        $("#TxtTransaccion_CamposFormatos_StrDetalleAddFE5").dxTextArea({ value: "", disabled: false });
 
         CargarGridImpuestos("", false);
 
