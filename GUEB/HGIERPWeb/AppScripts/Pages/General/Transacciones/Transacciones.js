@@ -5890,7 +5890,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     });
 
     $("#TxtTransaccion_CamposFormatos_StrDetalleAddFE1").dxTextArea({
-        placeholder: "Detalle Adicional 1",
+        label: "Detalle Adicional 1",
         min: 0,
         onValueChanged: function (data) {
             Datos_Transaccion_StrDetalleAddFE1 = data.value;
@@ -5898,7 +5898,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     });
 
     $("#TxtTransaccion_CamposFormatos_StrDetalleAddFE2").dxTextArea({
-        placeholder: "Detalle Adicional 2",
+        label: "Detalle Adicional 2",
         min: 0,
         onValueChanged: function (data) {
             Datos_Transaccion_StrDetalleAddFE2 = data.value;
@@ -5906,7 +5906,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     });
 
     $("#TxtTransaccion_CamposFormatos_StrDetalleAddFE3").dxTextArea({
-        placeholder: "Detalle Adicional 3",
+        label: "Detalle Adicional 3",
         min: 0,
         onValueChanged: function (data) {
             Datos_Transaccion_StrDetalleAddFE3 = data.value;
@@ -5914,7 +5914,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     });
 
     $("#TxtTransaccion_CamposFormatos_StrDetalleAddFE4").dxTextArea({
-        placeholder: "Detalle Adicional 4",
+        label: "Detalle Adicional 4",
         min: 0,
         onValueChanged: function (data) {
             Datos_Transaccion_StrDetalleAddFE4 = data.value;
@@ -5922,7 +5922,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     });
 
     $("#TxtTransaccion_CamposFormatos_StrDetalleAddFE5").dxTextArea({
-        placeholder: "Detalle Adicional 5",
+        label: "Detalle Adicional 5",
         min: 0,
         onValueChanged: function (data) {
             Datos_Transaccion_StrDetalleAddFE5 = data.value;
