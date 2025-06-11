@@ -227,7 +227,11 @@ namespace HGICtrlGeneral.Usuarios
 													where (this.autenticacion.App_Codigo == 23) ? item.IntAnoAd == anyo && item.IntPeriodoAd == periodo
 													: (this.autenticacion.App_Codigo == 24) ? item.IntAnoCo == anyo && item.IntPeriodoCo == periodo
 													: (this.autenticacion.App_Codigo == 25) ? item.IntAnoNo == anyo && item.IntPeriodoNo == periodo
-													: item.StrIdUsuario != null
+                                                    : (this.autenticacion.App_Codigo == 26) ? item.IntAnoAd == anyo && item.IntPeriodoAd == periodo
+                                                    : (this.autenticacion.App_Codigo == 27) ? item.IntAnoAd == anyo && item.IntPeriodoAd == periodo
+                                                    : (this.autenticacion.App_Codigo == 28) ? item.IntAnoAd == anyo && item.IntPeriodoAd == periodo
+
+                                                    : item.StrIdUsuario != null
 													select item).ToList();
 				return lista_usuarios;
 			}
