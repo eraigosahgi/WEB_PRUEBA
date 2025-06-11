@@ -51,6 +51,8 @@ namespace HGIWebApi.ApiControllers
 
             try
             {
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
                 Ctrl_CategoriaPuntos _ctrl = new Ctrl_CategoriaPuntos(auth);
@@ -86,6 +88,7 @@ namespace HGIWebApi.ApiControllers
         {
             try
             {
+                ActualizarPermisoAplicacion();
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
 
@@ -120,6 +123,7 @@ namespace HGIWebApi.ApiControllers
         {
             try
             {
+                ActualizarPermisoAplicacion();
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
 
@@ -155,6 +159,8 @@ namespace HGIWebApi.ApiControllers
         {
             try
             {
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
                 Ctrl_CategoriaPuntos _ctrl = new Ctrl_CategoriaPuntos(auth);
@@ -190,6 +196,8 @@ namespace HGIWebApi.ApiControllers
         {
             try
             {
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
                 Ctrl_CategoriaPuntos _objeto = new Ctrl_CategoriaPuntos(auth);
                 var resultado = _objeto.Obtener(loadOptions);
@@ -208,6 +216,8 @@ namespace HGIWebApi.ApiControllers
         {
             try
             {
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
                 Ctrl_CategoriaPuntos _objeto = new Ctrl_CategoriaPuntos(auth);
                 var resultado = _objeto.Obtener(loadOptions);

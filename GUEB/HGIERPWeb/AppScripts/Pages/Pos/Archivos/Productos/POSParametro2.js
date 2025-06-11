@@ -121,26 +121,35 @@ app.controller('ConsultaPOSParametro2Controller', function ConsultaPOSParametro2
             columns: [
 			    {
 			        caption: "Gestión",
-			        width: "auto",
+			        width: 100,
 			        showInColumnChooser: false,
 			        allowExporting: false,
 			        cellTemplate: function (container, options) {
 
-			            Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
-			            Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
+                        Editar = (Editar == true || Editar == "inline-block") ? "inline-block" : "none";
+                        Eliminar = (Eliminar == true || Eliminar == "inline-block") ? "inline-block" : "none";
 
-			            $("<div>")
-						    .append(
-							    $("<a style='display: inline-block; text-decoration: none;  margin-right:10px; text-decoration: none; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
-							        elementAttr: { title: "Editar" },
-							        onClick: function () {
-							            POSParametro2IrAGestion();
-							            $rootScope.editarPOSParametro2(options.data);
-							        }
-							    }).removeClass("dx-button dx-button-normal dx-widget")
+						$("<div style='display: flex; justify-content: space-around; flex-wrap: nowrap;'>")
+                        .append(
+                            $("<a style='scale: 1.2; text-decoration: none; margin-right:10px; display:inline-block' title='Ver' class='dx-link dx-link-edit dx-icon-info dx-ver-gestion'></a>&nbsp;&nbsp; ").dxButton({
+                                    elementAttr: { title: "Ver" },
+                                    onClick: function () {
+							        POSParametro2IrAGestion();
+							        $rootScope.editarPOSParametro2(options.data, true);
+                                    }
+                                }).removeClass("dx-button dx-button-normal dx-widget")
+                        )
+						.append(
+                                $("<a style='scale: 1.2; text-decoration: none;  margin-right:10px; display:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+							    elementAttr: { title: "Editar" },
+							    onClick: function () {
+							        POSParametro2IrAGestion();
+							        $rootScope.editarPOSParametro2(options.data);
+							    }
+							}).removeClass("dx-button dx-button-normal dx-widget")
 					    )
 					    .append(
-							    $("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
+                                $("<a style='scale: 1.2; text-decoration: none; display:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash dx-eliminar-gestion'></a>&nbsp;&nbsp;").dxButton({
 							        elementAttr: { title: "Eliminar" },
 							        elementAttr: { title: "Eliminar" },
 							        onClick: function () {
@@ -215,6 +224,7 @@ Datos_POSParametro2_StrDescripcion,
 
     // Código
     $('#txtPOSParametro2_StrIdParametro').dxTextBox({
+        label: "Código",
         tabIndex: codpermiso_POSParametro2 + '0',
         accessKey: 'POSParametro2_StrIdParametro',
         onValueChanged: function (data) {
@@ -240,11 +250,11 @@ Datos_POSParametro2_StrDescripcion,
                 });
             }
         },
-        onFocusOut: function (data) {
-            if (Proceso == 'Nuevo') {
-                MaestroExiste_v2(AlmacenPOSParametro2, 'StrIdParametro', data.component._changedValue, 'POSParametro2');
-            }
-        }
+        //onFocusOut: function (data) {
+        //    if (Proceso == 'Nuevo') {
+        //        MaestroExiste_v2(AlmacenPOSParametro2, 'StrIdParametro', data.component._changedValue, 'POSParametro2');
+        //    }
+        //}
     }).dxValidator({
         validationGroup: ValidarGestionPOSParametro2,
         validationRules: [
@@ -262,6 +272,7 @@ Datos_POSParametro2_StrDescripcion,
     });
 
     $('#txtPOSParametro2_StrDescripcion').dxTextBox({
+        label: "Descripción",
         tabIndex: codpermiso_POSParametro2 + '1',
         accessKey: 'POSParametro2_StrDescripcion',
         onValueChanged: function (data) {
@@ -359,25 +370,29 @@ Datos_POSParametro2_StrDescripcion,
 
             });
 
-            SrvPOSParametro2.Guardar(ObjPOSParametro2).then(function (data) {
-                data = data.Datos;
-                var NuevaPOSParametro2 = [{
-                    StrIdParametro: data.StrIdParametro,
-                    StrDescripcion: data.StrDescripcion,
+            var existe_param2pos = MaestroExiste_v2(AlmacenPOSParametro2, 'StrIdParametro', Datos_POSParametro2_StrIdParametro, 'POSParametro2');
 
-                }];
+            if (!existe_param2pos) {
+                SrvPOSParametro2.Guardar(ObjPOSParametro2).then(function (data) {
+                    data = data.Datos;
+                    var NuevaPOSParametro2 = [{
+                        StrIdParametro: data.StrIdParametro,
+                        StrDescripcion: data.StrDescripcion,
 
-                CodigoPOSParametro2Global = data.StrIdParametro;
-                $rootScope.cargarPOSParametro2(NuevaPOSParametro2);
-                FocoRegistro(data.StrIdParametro);
+                    }];
 
-                POSParametro2IrAConsulta();
-                LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+                    CodigoPOSParametro2Global = data.StrIdParametro;
+                    $rootScope.cargarPOSParametro2(NuevaPOSParametro2);
+                    FocoRegistro(data.StrIdParametro);
+                    POSParametro2IrAConsulta();
+
+                    //LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+                    DevExpress.ui.notify("Registro almacenado con éxito", 'success', 3000);
+
+                }, function (response) {
+                    $('#POSParametro2_StrIdParametro').focus();
+                });
             }
-			, function (response) {
-			    $('#POSParametro2_StrIdParametro').focus();
-			}
-			);
         }
 
         //Editar
@@ -407,9 +422,11 @@ Datos_POSParametro2_StrDescripcion,
                 CodigoPOSParametro2Global = data.StrIdParametro;
                 limpiarPOSParametro2();
                 FocoRegistro(data.StrIdParametro);
-                LoadSwalBasic('success', 'Notificación', 'Registro actualizado correctamente.', 'btn btn-success', 'Aceptar');
-
                 POSParametro2IrAConsulta();
+
+                //LoadSwalBasic('success', 'Notificación', 'Registro actualizado correctamente.', 'btn btn-success', 'Aceptar');
+                DevExpress.ui.notify("Registro actualizado con éxito", 'success', 3000);
+
             }, function (response) {
                 $('#POSParametro2_StrIdParametro').focus();
             });
@@ -436,16 +453,24 @@ Datos_POSParametro2_StrDescripcion,
     }
 
     //Editar
-    $rootScope.editarPOSParametro2 = function (data) {
+    $rootScope.editarPOSParametro2 = function (data, solo_ver) {
+        //Se agrega este proceso para validar si el usuario le dio ver o editar
+        if (solo_ver == undefined) {
+            solo_ver = false;
+        }
+
         CodigoPOSParametro2Global = data.StrIdParametro;
         Set_POSParametro2_StrIdParametro(data.StrIdParametro, true);
-        Set_POSParametro2_StrDescripcion(data.StrDescripcion, false);
+        Set_POSParametro2_StrDescripcion(data.StrDescripcion, solo_ver);
 
         Proceso = "Editar";
 
         $('input[accesskey="POSParametro2_StrDescripcion"]').attr('id', 'POSParametro2_StrDescripcion');
         $('#POSParametro2_StrDescripcion').focus();
 
+        $("#BtnGuardarPOSParametro2").dxButton({
+            visible: !solo_ver//Se agrega este proceso para validar si el usuario le dio ver o editar
+        });
     }
 
     // Función para limpiar el formulario de POSParametro2
@@ -453,9 +478,12 @@ Datos_POSParametro2_StrDescripcion,
         Set_POSParametro2_StrIdParametro('', false);
         Set_POSParametro2_StrDescripcion('', false);
 
-
         Proceso = "Nuevo";
         $('.validation-summary-errors').remove();
+
+        $("#BtnGuardarPOSParametro2").dxButton({
+            visible: true//Se agrega este proceso para validar si el usuario le dio ver o editar
+        });
     }
 
     $("#BtnCancelarPOSParametro2").dxButton({
@@ -492,8 +520,6 @@ function Set_POSParametro2_StrIdParametro(StrIdParametro_POSParametro2, deshabil
 function Set_POSParametro2_StrDescripcion(StrDescripcion_POSParametro2, deshabilitado) {
     $('#txtPOSParametro2_StrDescripcion').dxTextBox({ value: StrDescripcion_POSParametro2, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
-
-
 
 // Mostrar lista de POSParametro2
 function POSParametro2IrAConsulta() {

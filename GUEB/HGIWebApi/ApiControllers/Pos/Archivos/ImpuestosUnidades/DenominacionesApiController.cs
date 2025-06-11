@@ -41,6 +41,7 @@ namespace HGIWebApi.ApiControllers
 
                 Ctrl_Denominaciones _ctrl = new Ctrl_Denominaciones(auth);
 
+                Objeto.StrIdDenominacion = Objeto.StrIdDenominacion.Trim();
 
                 //Guardamos registro
                 TblDenominaciones tabla = _ctrl.Insertar(Objeto);

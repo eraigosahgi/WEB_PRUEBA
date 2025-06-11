@@ -32,7 +32,9 @@ namespace HGIWebApi.ApiControllers
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
                 Ctrl_DocParametro1 _ctrl = new Ctrl_DocParametro1(auth);
-                
+
+                Objeto.StrIdCodigo = Objeto.StrIdCodigo.Trim();
+
                 //Guardamos registro
                 TblDocParametro1 tabla = _ctrl.Insertar(Objeto);
                

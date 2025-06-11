@@ -121,24 +121,34 @@ app.controller('ConsultaDocParametro1Controller', function ConsultaDocParametro1
             columns: [
 			    {
 			        caption: "Gestión",
-			        width: 51,
+			        width: 100,
 			        showInColumnChooser: false,
 			        allowExporting: false,
 			        cellTemplate: function (container, options) {
 
-			            Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
-			            Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
+                        Editar = (Editar == true || Editar == "inline-block") ? "inline-block" : "none";
+                        Eliminar = (Eliminar == true || Eliminar == "inline-block") ? "inline-block" : "none";
 
-			            $("<div>").append(
-							$("<a style='display: inline-block; text-decoration: none; margin-right: 10px; text-decoration: none; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
-							    hint: "Editar",
-							    onClick: function () {
-							        DocParametro1IrAGestion();
-							        $rootScope.editarDocParametro1(options.data);
-							    }
-							}).removeClass("dx-button dx-button-normal dx-widget")
+			            $("<div style='display: flex; justify-content: space-around; flex-wrap: nowrap;'>")
+                            .append(
+                            $("<a style='scale: 1.2; text-decoration: none; margin-right:10px; display:inline-block' title='Ver' class='dx-link dx-link-edit dx-icon-info dx-ver-gestion'></a>&nbsp;&nbsp; ").dxButton({
+                                    elementAttr: { title: "Ver" },
+                                    onClick: function () {
+      							        DocParametro1IrAGestion();
+							            $rootScope.editarDocParametro1(options.data, true);
+                                    }
+                                }).removeClass("dx-button dx-button-normal dx-widget")
+                            )
+                        .append(
+                            $("<a style='scale: 1.2; text-decoration: none;  margin-right:10px; display:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+							hint: "Editar",
+							onClick: function () {
+							    DocParametro1IrAGestion();
+							    $rootScope.editarDocParametro1(options.data);
+							}
+						}).removeClass("dx-button dx-button-normal dx-widget")
 					    ).append(
-							$("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
+                                $("<a style='scale: 1.2; text-decoration: none; display:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash dx-eliminar-gestion'></a>&nbsp;&nbsp;").dxButton({
 							    hint: "Eliminar",
 							    onClick: function () {
 							        //Eliminar
@@ -240,6 +250,7 @@ app.controller('GestionDocParametro1Controller', function GestionDocParametro1Co
 
     // Código
     $('#txtDocParametro1_StrIdCodigo').dxTextBox({
+        label: "Código",
         tabIndex: codpermiso_DocParametro1 + '0',
         accessKey: 'DocParametro1_StrIdCodigo',
         onValueChanged: function (data) {
@@ -265,11 +276,11 @@ app.controller('GestionDocParametro1Controller', function GestionDocParametro1Co
                 });
             }
         },
-        onFocusOut: function (data) {
-            if (Proceso == 'Nuevo') {
-                MaestroExiste_v2(AlmacenDocParametro1, 'StrIdCodigo', data.component._changedValue, 'DocParametro1');
-            }
-        }
+        //onFocusOut: function (data) {
+        //    if (Proceso == 'Nuevo') {
+        //        MaestroExiste_v2(AlmacenDocParametro1, 'StrIdCodigo', data.component._changedValue, 'DocParametro1');
+        //    }
+        //}
     }).dxValidator({
         validationGroup: ValidarGestionDocParametro1,
         validationRules: [
@@ -288,6 +299,7 @@ app.controller('GestionDocParametro1Controller', function GestionDocParametro1Co
 
     // Descripción
     $('#txtDocParametro1_StrDescripcion').dxTextBox({
+        label: "Descripción",
         tabIndex: codpermiso_DocParametro1 + '1',
         accessKey: 'DocParametro1_StrDescripcion',
         onValueChanged: function (data) {
@@ -451,26 +463,30 @@ app.controller('GestionDocParametro1Controller', function GestionDocParametro1Co
                 StrTercero: Datos_DocParametro1_StrTercero,
             });
 
-            SrvDocParametro1.Guardar(ObjDocParametro1).then(function (data) {
-                data = data.Datos;
-                var NuevaDocParametro1 = [{
-                    StrIdCodigo: data.StrIdCodigo,
-                    StrDescripcion: data.StrDescripcion,
-                    StrTercero: data.StrTercero,
-                }];
+            var existe_docparam1 = MaestroExiste_v2(AlmacenDocParametro1, 'StrIdCodigo', Datos_DocParametro1_StrIdCodigo, 'DocParametro1');
 
-                CodigoDocParametro1Global = data.StrIdCodigo;
-                $rootScope.cargarDocParametro1(NuevaDocParametro1);
-                FocoRegistro(data.StrIdCodigo);
-                //$("#gridDocParametro1").dxDataGrid("instance").refresh();
-                //$("#gridDocParametro1").dxDataGrid("instance").focus();
+            if (!existe_docparam1) {
+                SrvDocParametro1.Guardar(ObjDocParametro1).then(function (data) {
+                    data = data.Datos;
+                    var NuevaDocParametro1 = [{
+                        StrIdCodigo: data.StrIdCodigo,
+                        StrDescripcion: data.StrDescripcion,
+                        StrTercero: data.StrTercero,
+                    }];
 
-                DocParametro1IrAConsulta();
-                LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
-            },
+                    CodigoDocParametro1Global = data.StrIdCodigo;
+                    $rootScope.cargarDocParametro1(NuevaDocParametro1);
+                    FocoRegistro(data.StrIdCodigo);
+                    DocParametro1IrAConsulta();
+
+                    //LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+                    DevExpress.ui.notify("Registro almacenado con éxito", 'success', 3000);
+
+                },
             function (response) {
                 $('#DocParametro1_StrIdCodigo').focus();
             });
+            }
         }
 
         //Editar
@@ -499,11 +515,10 @@ app.controller('GestionDocParametro1Controller', function GestionDocParametro1Co
                 CodigoDocParametro1Global = data.StrIdCodigo;
                 limpiarDocParametro1();
                 FocoRegistro(data.StrIdCodigo);
-                //$("#gridDocParametro1").dxDataGrid("instance").refresh();
-                //$("#gridDocParametro1").dxDataGrid("instance").focus();
-                LoadSwalBasic('success', 'Notificación', 'Registro actualizado correctamente.', 'btn btn-success', 'Aceptar');
-
                 DocParametro1IrAConsulta();
+
+                //LoadSwalBasic('success', 'Notificación', 'Registro actualizado correctamente.', 'btn btn-success', 'Aceptar');
+                DevExpress.ui.notify("Registro actualizado con éxito", 'success', 3000);
             }, function (response) {
                 $('#DocParametro1_StrIdCodigo').focus();
             });
@@ -528,20 +543,24 @@ app.controller('GestionDocParametro1Controller', function GestionDocParametro1Co
     }
 
     //Editar
-    $rootScope.editarDocParametro1 = function (data) {
+    $rootScope.editarDocParametro1 = function (data, solo_ver) {
+        //Se agrega este proceso para validar si el usuario le dio ver o editar
+        if (solo_ver == undefined) {
+            solo_ver = false;
+        }
         CodigoDocParametro1Global = data.StrIdCodigo;
 
-        // Bloquear campos
         Set_DocParametro1_StrIdCodigo(data.StrIdCodigo, true);
-        // Desbloquear campos
-        Set_DocParametro1_StrDescripcion(data.StrDescripcion, false);
-        Set_DocParametro1_StrTercero(data.StrTercero, false);
+        Set_DocParametro1_StrDescripcion(data.StrDescripcion, solo_ver);
+        Set_DocParametro1_StrTercero(data.StrTercero, solo_ver);
 
         Proceso = "Editar";
-
-        //MODIFICAR "CONTROLADOR_CAMPO" por el campo siguiente que debe tener el focus al editar
         $('input[accesskey="DocParametro1_StrDescripcion"]').attr('id', 'DocParametro1_StrDescripcion');
         $('#DocParametro1_StrDescripcion').focus();
+
+        $("#BtnGuardarDocParametro1").dxButton({
+            visible: !solo_ver//Se agrega este proceso para validar si el usuario le dio ver o editar
+        });
     }
 
     // Función para limpiar el formulario de DocParametro1
@@ -553,6 +572,10 @@ app.controller('GestionDocParametro1Controller', function GestionDocParametro1Co
 
         Proceso = "Nuevo";
         $('.validation-summary-errors').remove();
+
+        $("#BtnGuardarDocParametro1").dxButton({
+            visible: true//Se agrega este proceso para validar si el usuario le dio ver o editar
+        });
     }
 
     $("#BtnCancelarDocParametro1").dxButton({

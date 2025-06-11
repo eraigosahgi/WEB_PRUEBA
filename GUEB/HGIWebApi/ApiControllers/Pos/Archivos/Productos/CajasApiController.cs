@@ -43,6 +43,7 @@ namespace HGIWebApi.ApiControllers
 
                 Ctrl_Cajas _ctrl = new Ctrl_Cajas(auth);
 
+                Objeto.StrIdCaja = Objeto.StrIdCaja.Trim();
 
                 //Guardamos registro
                 TblCajas tabla = _ctrl.Insertar(Objeto);

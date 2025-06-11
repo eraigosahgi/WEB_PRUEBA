@@ -42,7 +42,8 @@ namespace HGIWebApi.ApiControllers
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
                 Ctrl_POSParametro1 _ctrl = new Ctrl_POSParametro1(auth);
-                
+
+                Objeto.StrIdParametro = Objeto.StrIdParametro.Trim();
 
                 //Guardamos registro
                 TblPOSParametro1 tabla = _ctrl.Insertar(Objeto);

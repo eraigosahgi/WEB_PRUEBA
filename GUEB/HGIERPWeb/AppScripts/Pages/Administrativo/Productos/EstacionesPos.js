@@ -121,18 +121,26 @@ app.controller('ConsultaEstacionesPosController', function ConsultaEstacionesPos
             columns: [
 			    {
 			        caption: "Gestión",
-			        width: "auto",
+			        width: 100,
 			        showInColumnChooser: false,
 			        allowExporting: false,
 			        cellTemplate: function (container, options) {
 
-			            Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
-			            Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
+			            Editar = (Editar == true || Editar == "inline-block") ? "inline-block" : "none";
+			            Eliminar = (Eliminar == true || Eliminar == "inline-block") ? "inline-block" : "none";
 
-			            $("<div>")
-						    .append(
-							    $("<a style='display: inline-block; text-decoration: none;  margin-right:10px; text-decoration: none; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
-							        elementAttr: { title: "Editar" },
+			            $("<div style='display: flex; justify-content: space-around; flex-wrap: nowrap;'>")
+                        .append(
+                        $("<a style='scale: 1.2; text-decoration: none; margin-right:10px; display:inline-block' title='Ver' class='dx-link dx-link-edit dx-icon-info dx-ver-gestion'></a>&nbsp;&nbsp; ").dxButton({
+                            elementAttr: { title: "Ver" },
+                            onClick: function () {
+                                EstacionesPosIrAGestion();
+                                $rootScope.editarEstacionesPos(options.data, true);
+                            }
+                        }).removeClass("dx-button dx-button-normal dx-widget")
+                        ).append(
+                                $("<a style='scale: 1.2; text-decoration: none; margin-right:10px; display:" + Editar + " ' title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+                                    elementAttr: { title: "Editar" },
 							        onClick: function () {
 							            EstacionesPosIrAGestion();
 							            $rootScope.editarEstacionesPos(options.data);
@@ -140,8 +148,8 @@ app.controller('ConsultaEstacionesPosController', function ConsultaEstacionesPos
 							    }).removeClass("dx-button dx-button-normal dx-widget")
 					    )
 					    .append(
-							    $("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
-							        elementAttr: { title: "Eliminar" },
+                                $("<a style='scale: 1.2; text-decoration: none; display:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash dx-eliminar-gestion'></a>&nbsp;&nbsp;").dxButton({
+                                    elementAttr: { title: "Eliminar" },
 							        elementAttr: { title: "Eliminar" },
 							        onClick: function () {
 							            //Eliminar
@@ -245,6 +253,7 @@ app.controller('GestionEstacionesPosController', function GestionEstacionesPosCo
 
     // Código
     $('#txtEstacionesPos_StrIdEstacion').dxTextBox({
+        label: "Código",
         tabIndex: codpermiso_EstacionesPos + '0',
         accessKey: 'EstacionesPos_StrIdEstacion',
         onValueChanged: function (data) {
@@ -269,11 +278,11 @@ app.controller('GestionEstacionesPosController', function GestionEstacionesPosCo
                 });
             }
         },
-        onFocusOut: function (data) {
-            if (Proceso == 'Nuevo') {
-                MaestroExiste_v2(AlmacenEstacionesPos, 'StrIdEstacion', data.component._changedValue, 'EstacionesPos');
-            }
-        }
+        //onFocusOut: function (data) {
+        //    if (Proceso == 'Nuevo') {
+        //        MaestroExiste_v2(AlmacenEstacionesPos, 'StrIdEstacion', data.component._changedValue, 'EstacionesPos');
+        //    }
+        //}
     }).dxValidator({
         validationGroup: ValidarGestionEstacionesPos,
         validationRules: [
@@ -291,6 +300,7 @@ app.controller('GestionEstacionesPosController', function GestionEstacionesPosCo
     });
 
     $('#txtEstacionesPos_StrDescripcion').dxTextBox({
+        label: "Descripción",
         tabIndex: codpermiso_EstacionesPos + '1',
         accessKey: 'EstacionesPos_StrDescripcion',
         onValueChanged: function (data) {
@@ -333,6 +343,7 @@ app.controller('GestionEstacionesPosController', function GestionEstacionesPosCo
     });
 
     $('#txtEstacionesPos_StrSerial').dxTextBox({
+        label: "Serial",
         tabIndex: codpermiso_EstacionesPos + '2',
         accessKey: 'EstacionesPos_StrSerial',
         onValueChanged: function (data) {
@@ -364,6 +375,7 @@ app.controller('GestionEstacionesPosController', function GestionEstacionesPosCo
     });
 
     $('#txtEstacionesPos_StrUbicacion').dxTextBox({
+        label: "Ubicación",
         tabIndex: codpermiso_EstacionesPos + '3',
         accessKey: 'EstacionesPos_StrUbicacion',
         onValueChanged: function (data) {
@@ -396,6 +408,7 @@ app.controller('GestionEstacionesPosController', function GestionEstacionesPosCo
     // Cargar lista establecimientos
     var listaLookupEstablecimientos = CargarListaLookup("/api/Establecimientos/ConsultarNew?valida_permiso=false", "txtEstacionesPos_StrEstablecimiento", "Establecimientos", "StrIdEstablecimiento", "StrDescripcion", 1);
     $('#txtEstacionesPos_StrEstablecimiento').dxLookup({
+        label: "Establecimiento",
         tabIndex: codpermiso_EstacionesPos + '4',
         dropDownOptions: {
             hideOnOutsideClick: true,
@@ -418,10 +431,12 @@ app.controller('GestionEstacionesPosController', function GestionEstacionesPosCo
                 });
             }
 
+        },
+        onClosed: function (data) {
             //Se obtiene el index actual
             var index = $("#txtEstacionesPos_StrEstablecimiento").dxLookup("instance").option().tabIndex;
             envia_foco_al_siguiente_campo(Number(index));
-        },
+        }
     }).dxValidator({
         validationGroup: ValidarGestionEstacionesPos,
         validationRules: [
@@ -500,28 +515,32 @@ app.controller('GestionEstacionesPosController', function GestionEstacionesPosCo
 
             });
 
-            SrvEstacionesPos.Guardar(ObjEstacionesPos).then(function (data) {
-                data = data.Datos;
-                var NuevaEstacionesPos = [{
-                    StrIdEstacion: data.StrIdEstacion,
-                    StrDescripcion: data.StrDescripcion,
-                    StrSerial: data.StrSerial,
-                    StrUbicacion: data.StrUbicacion,
-                    StrEstablecimiento: data.StrEstablecimiento,
+            var existe_estacion = MaestroExiste_v2(AlmacenEstacionesPos, 'StrIdEstacion', Datos_EstacionesPos_StrIdEstacion, 'EstacionesPos');
 
-                }];
+            if (!existe_estacion) {
+                SrvEstacionesPos.Guardar(ObjEstacionesPos).then(function (data) {
+                    data = data.Datos;
+                    var NuevaEstacionesPos = [{
+                        StrIdEstacion: data.StrIdEstacion,
+                        StrDescripcion: data.StrDescripcion,
+                        StrSerial: data.StrSerial,
+                        StrUbicacion: data.StrUbicacion,
+                        StrEstablecimiento: data.StrEstablecimiento,
 
-                CodigoEstacionesPosGlobal = data.StrIdEstacion;
-                $rootScope.cargarEstacionesPos(NuevaEstacionesPos);
-                FocoRegistro(data.StrIdEstacion);
+                    }];
 
-                EstacionesPosIrAConsulta();
-                LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+                    CodigoEstacionesPosGlobal = data.StrIdEstacion;
+                    $rootScope.cargarEstacionesPos(NuevaEstacionesPos);
+                    FocoRegistro(data.StrIdEstacion);
+
+                    EstacionesPosIrAConsulta();
+                    //LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+                    DevExpress.ui.notify("Registro almacenado con éxito", 'success', 3000);
+
+                }, function (response) {
+                    $('#EstacionesPos_StrIdEstacion').focus();
+                });
             }
-			, function (response) {
-			    $('#EstacionesPos_StrIdEstacion').focus();
-			}
-			);
         }
 
         //Editar
@@ -557,7 +576,8 @@ app.controller('GestionEstacionesPosController', function GestionEstacionesPosCo
                 CodigoEstacionesPosGlobal = data.StrIdEstacion;
                 limpiarEstacionesPos();
                 FocoRegistro(data.StrIdEstacion);
-                LoadSwalBasic('success', 'Notificación', 'Registro actualizado correctamente.', 'btn btn-success', 'Aceptar');
+                //LoadSwalBasic('success', 'Notificación', 'Registro actualizado correctamente.', 'btn btn-success', 'Aceptar');
+                DevExpress.ui.notify("Registro actualizado con éxito", 'success', 3000);
 
                 EstacionesPosIrAConsulta();
             }, function (response) {
@@ -589,13 +609,18 @@ app.controller('GestionEstacionesPosController', function GestionEstacionesPosCo
     }
 
     //Editar
-    $rootScope.editarEstacionesPos = function (data) {
+    $rootScope.editarEstacionesPos = function (data, solo_ver) {
+        //Se agrega este proceso para validar si el usuario le dio ver o editar
+        if (solo_ver == undefined) {
+            solo_ver = false;
+        }
+
         CodigoEstacionesPosGlobal = data.StrIdEstacion;
         Set_EstacionesPos_StrIdEstacion(data.StrIdEstacion, true);
-        Set_EstacionesPos_StrDescripcion(data.StrDescripcion, false);
-        Set_EstacionesPos_StrSerial(data.StrSerial, false);
-        Set_EstacionesPos_StrUbicacion(data.StrUbicacion, false);
-        Set_EstacionesPos_StrEstablecimiento(data.StrEstablecimiento, false);
+        Set_EstacionesPos_StrDescripcion(data.StrDescripcion, solo_ver);
+        Set_EstacionesPos_StrSerial(data.StrSerial, solo_ver);
+        Set_EstacionesPos_StrUbicacion(data.StrUbicacion, solo_ver);
+        Set_EstacionesPos_StrEstablecimiento(data.StrEstablecimiento, solo_ver);
 
         Proceso = "Editar";
 
@@ -604,7 +629,9 @@ app.controller('GestionEstacionesPosController', function GestionEstacionesPosCo
             $('#EstacionesPos_StrDescripcion').focus();
         }, 300);
         
-
+        $("#BtnGuardarEstacionesPos").dxButton({
+            visible: !solo_ver//Se agrega este proceso para validar si el usuario le dio ver o editar
+        });
     }
 
     // Función para limpiar el formulario de EstacionesPos
@@ -618,6 +645,10 @@ app.controller('GestionEstacionesPosController', function GestionEstacionesPosCo
 
         Proceso = "Nuevo";
         $('.validation-summary-errors').remove();
+
+        $("#BtnGuardarEstacionesPos").dxButton({
+            visible: true//Se agrega este proceso para validar si el usuario le dio ver o editar
+        });
     }
 
     $("#BtnCancelarEstacionesPos").dxButton({

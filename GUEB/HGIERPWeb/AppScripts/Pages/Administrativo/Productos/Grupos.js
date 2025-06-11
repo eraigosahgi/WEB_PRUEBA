@@ -565,11 +565,7 @@ app.controller('GestionGruposController', function GestionGruposController($scop
 					});
             }
         }
-
     });
-
-
-
 });
 
 // Funciones para asignar valores a los campos

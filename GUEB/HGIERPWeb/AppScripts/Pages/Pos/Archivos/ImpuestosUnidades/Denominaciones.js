@@ -121,33 +121,42 @@ app.controller('ConsultaDenominacionesController', function ConsultaDenominacion
             columns: [
 			    {
 			        caption: "Gestión",
-			        width: 51,
+			        width: 100,
 			        showInColumnChooser: false,
 			        allowExporting: false,
 			        cellTemplate: function (container, options) {
 
-			            Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
-			            Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
+                        Editar = (Editar == true || Editar == "inline-block") ? "inline-block" : "none";
+                        Eliminar = (Eliminar == true || Eliminar == "inline-block") ? "inline-block" : "none";
 
-			            $("<div>")
-						    .append(
-							    $("<a style='display: inline-block; text-decoration: none;  margin-right:10px; text-decoration: none; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
-							        elementAttr: { title: "Editar" },
-							        onClick: function () {
-							            DenominacionesIrAGestion();
-							            $rootScope.editarDenominaciones(options.data);
-							        }
-							    }).removeClass("dx-button dx-button-normal dx-widget")
+			            $("<div style='display: flex; justify-content: space-around; flex-wrap: nowrap;'>")
+                        .append(
+                            $("<a style='scale: 1.2; text-decoration: none; margin-right:10px; display:inline-block' title='Ver' class='dx-link dx-link-edit dx-icon-info dx-ver-gestion'></a>&nbsp;&nbsp; ").dxButton({
+                                elementAttr: { title: "Ver" },
+                                onClick: function () {
+							        DenominacionesIrAGestion();
+							        $rootScope.editarDenominaciones(options.data, true);
+                                }
+                            }).removeClass("dx-button dx-button-normal dx-widget")
+                        )
+						.append(
+                            $("<a style='scale: 1.2; text-decoration: none;  margin-right:10px; display:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+							elementAttr: { title: "Editar" },
+							onClick: function () {
+							    DenominacionesIrAGestion();
+							    $rootScope.editarDenominaciones(options.data);
+							}
+						}).removeClass("dx-button dx-button-normal dx-widget")
 					    )
 					    .append(
-							    $("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
-							        elementAttr: { title: "Eliminar" },
-							        elementAttr: { title: "Eliminar" },
-							        onClick: function () {
-							            //Eliminar
-							            LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ' + options.data.StrIdDenominacion + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarDenominaciones, options.data.StrIdDenominacion);
-							        }
-							    }).removeClass("dx-button dx-button-normal dx-widget")
+                            $("<a style='scale: 1.2; text-decoration: none; display:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash dx-eliminar-gestion'></a>&nbsp;&nbsp;").dxButton({
+							    elementAttr: { title: "Eliminar" },
+							    elementAttr: { title: "Eliminar" },
+							    onClick: function () {
+							        //Eliminar
+							        LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ' + options.data.StrIdDenominacion + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarDenominaciones, options.data.StrIdDenominacion);
+							    }
+							}).removeClass("dx-button dx-button-normal dx-widget")
 					    )
 						    .append($(""))
 						    .appendTo(container);
@@ -232,6 +241,7 @@ app.controller('GestionDenominacionesController', function GestionDenominaciones
 
     // Código
     $('#txtDenominaciones_StrIdDenominacion').dxTextBox({
+        label: "Código",
         tabIndex: codpermiso_Denominaciones + '0',
         accessKey: 'Denominaciones_StrIdDenominacion',
         onValueChanged: function (data) {
@@ -258,12 +268,11 @@ app.controller('GestionDenominacionesController', function GestionDenominaciones
                 });
             }
         },
-        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-        onFocusOut: function (data) {
-            if (Proceso == 'Nuevo') {
-                MaestroExiste_v2(AlmacenDenominaciones, 'StrIdDenominacion', data.component._changedValue, 'Denominaciones');
-            }
-        }
+        //onFocusOut: function (data) {
+        //    if (Proceso == 'Nuevo') {
+        //        MaestroExiste_v2(AlmacenDenominaciones, 'StrIdDenominacion', data.component._changedValue, 'Denominaciones');
+        //    }
+        //}
     }).dxValidator({
         validationGroup: ValidarGestionDenominaciones,
         validationRules: [
@@ -281,6 +290,7 @@ app.controller('GestionDenominacionesController', function GestionDenominaciones
     });
 
     $('#txtDenominaciones_StrDescripcion').dxTextBox({
+        label: "Descripción",
         tabIndex: codpermiso_Denominaciones + '1',
         accessKey: 'Denominaciones_StrDescripcion',
         onValueChanged: function (data) {
@@ -324,6 +334,7 @@ app.controller('GestionDenominacionesController', function GestionDenominaciones
     });
 
     $('#txtDenominaciones_IntValor').dxNumberBox({
+        label: "Valor",
         tabIndex: codpermiso_Denominaciones + '2',
         accessKey: 'Denominaciones_IntValor',
         format: {
@@ -421,8 +432,6 @@ app.controller('GestionDenominacionesController', function GestionDenominaciones
                 });
             }
 
-
-
             var result = e.validationGroup.validate();
             if (result.isValid) {
                 GuardarDenominaciones();
@@ -442,28 +451,29 @@ app.controller('GestionDenominacionesController', function GestionDenominaciones
 
             });
 
-            SrvDenominaciones.Guardar(ObjDenominaciones).then(function (data) {
-                data = data.Datos;
-                var NuevaDenominaciones = [{
-                    StrIdDenominacion: data.StrIdDenominacion,
-                    StrDescripcion: data.StrDescripcion,
-                    IntValor: data.IntValor,
+            var existe_denominacion = MaestroExiste_v2(AlmacenDenominaciones, 'StrIdDenominacion', Datos_Denominaciones_StrIdDenominacion, 'Denominaciones');
 
-                }];
+            if (!existe_denominacion) {
+                SrvDenominaciones.Guardar(ObjDenominaciones).then(function (data) {
+                    data = data.Datos;
+                    var NuevaDenominaciones = [{
+                        StrIdDenominacion: data.StrIdDenominacion,
+                        StrDescripcion: data.StrDescripcion,
+                        IntValor: data.IntValor,
 
-                CodigoDenominacionesGlobal = data.StrIdDenominacion;
-                $rootScope.cargarDenominaciones(NuevaDenominaciones);
-                FocoRegistro(data.StrIdDenominacion);
-                //$("#gridDenominaciones").dxDataGrid("instance").refresh();
-                //$("#gridDenominaciones").dxDataGrid("instance").focus();
+                    }];
 
-                DenominacionesIrAConsulta();
-                DevExpress.ui.notify("Registro almacenado con éxito.", 'success', 3000);
+                    CodigoDenominacionesGlobal = data.StrIdDenominacion;
+                    $rootScope.cargarDenominaciones(NuevaDenominaciones);
+                    FocoRegistro(data.StrIdDenominacion);
+                    DenominacionesIrAConsulta();
+
+                    DevExpress.ui.notify("Registro almacenado con éxito.", 'success', 3000);
+
+                }, function (response) {
+                    $('#Denominaciones_StrIdDenominacion').focus();
+                });
             }
-			, function (response) {
-			    $('#Denominaciones_StrIdDenominacion').focus();
-			}
-			);
         }
 
         //Editar
@@ -495,11 +505,10 @@ app.controller('GestionDenominacionesController', function GestionDenominaciones
                 CodigoDenominacionesGlobal = data.StrIdDenominacion;
                 limpiarDenominaciones();
                 FocoRegistro(data.StrIdDenominacion);
-                //$("#gridDenominaciones").dxDataGrid("instance").refresh();
-                //$("#gridDenominaciones").dxDataGrid("instance").focus();
+                DenominacionesIrAConsulta();
+
                 DevExpress.ui.notify("Registro actualizado con éxito.", 'success', 3000);
 
-                DenominacionesIrAConsulta();
             }, function (response) {
                 $('#Denominaciones_StrIdDenominacion').focus();
             });
@@ -528,34 +537,40 @@ app.controller('GestionDenominacionesController', function GestionDenominaciones
     }
 
     //Editar
-    $rootScope.editarDenominaciones = function (data) {
-        CodigoDenominacionesGlobal = data.StrIdDenominacion;
-        //MODIFICAR EL SEGUNDO PARAMETRO SEGUN SEA EL CASO (BLOQUEO)
-        Set_Denominaciones_StrIdDenominacion(data.StrIdDenominacion, true);
-        Set_Denominaciones_StrDescripcion(data.StrDescripcion, false);
-        Set_Denominaciones_IntValor(data.IntValor, false);
+    $rootScope.editarDenominaciones = function (data, solo_ver) {
+        //Se agrega este proceso para validar si el usuario le dio ver o editar
+        if (solo_ver == undefined) {
+            solo_ver = false;
+        }
 
+        CodigoDenominacionesGlobal = data.StrIdDenominacion;
+        Set_Denominaciones_StrIdDenominacion(data.StrIdDenominacion, true);
+        Set_Denominaciones_StrDescripcion(data.StrDescripcion, solo_ver);
+        Set_Denominaciones_IntValor(data.IntValor, solo_ver);
 
         Proceso = "Editar";
 
-        //MODIFICAR "CONTROLADOR_CAMPO" por el campo siguiente que debe tener el focus al editar
         setTimeout(function () {
-            //Enviamos el foco a la descripción del registro
             $('input[accessKey="Denominaciones_StrDescripcion"]').focus();
         }, 500);
 
+        $("#BtnGuardarDenominaciones").dxButton({
+            visible: !solo_ver//Se agrega este proceso para validar si el usuario le dio ver o editar
+        });
+
     }
 
-    // Función para limpiar el formulario de Denominaciones
     limpiarDenominaciones = function () {
-        //AGREGAR EL PARAMETRO FALSE SI SE DESEA DESBLOQUEAR
         Set_Denominaciones_StrIdDenominacion('', false);
         Set_Denominaciones_StrDescripcion('', false);
         Set_Denominaciones_IntValor('', false);
 
-
         Proceso = "Nuevo";
         $('.validation-summary-errors').remove();
+
+        $("#BtnGuardarDenominaciones").dxButton({
+            visible: true//Se agrega este proceso para validar si el usuario le dio ver o editar
+        });
     }
 
     $("#BtnCancelarDenominaciones").dxButton({

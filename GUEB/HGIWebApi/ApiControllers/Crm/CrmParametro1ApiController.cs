@@ -35,6 +35,7 @@ namespace HGIWebApi.ApiControllers
 
                 Ctrl_CrmParametro1 _ctrl = new Ctrl_CrmParametro1(auth);
 
+                Objeto.StrIdParametro = Objeto.StrIdParametro.Trim();
 
                 //Guardamos registro
                 TblCrmParametro1 tabla = _ctrl.Insertar(Objeto);

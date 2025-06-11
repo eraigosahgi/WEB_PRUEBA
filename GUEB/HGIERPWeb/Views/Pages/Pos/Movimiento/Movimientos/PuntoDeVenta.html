@@ -129,17 +129,11 @@
     }
 
     /* Grid productos */
-    /*#gridProductosContainer {
-        min-height: 130px;
-        max-height: 300px;
-    }*/
     #PuntoDeVenta_GridProductos {
-        /*max-height: calc(42vh - 50px);*/
         max-height: calc(80vh - 400px);
+        min-height: 152px !important;
     }
-    /*#PuntoDeVenta_GridProductos .dx-scrollable-container {
-        max-height: 250px;
-    }*/
+
     td.centrarTextoVerticalmente {
         vertical-align: middle !important;
     }
@@ -148,14 +142,18 @@
         padding: 0;
     }
 
-        #PuntoDeVenta_GridProductos .dx-datagrid-rowsview table tr td.remover_padding div.dx-texteditor,
-        #PuntoDeVenta_GridProductos .dx-datagrid-rowsview table tr td.remover_padding div.dx-texteditor-container input {
-            border: none;
-            border-radius: 0;
-            background-color: transparent;
-            border-style: none !important;
-            text-align: right !important;
-        }
+    #PuntoDeVenta_GridProductos > div > div.dx-datagrid-rowsview.dx-datagrid-nowrap.dx-scrollable.dx-visibility-change-handler.dx-scrollable-both.dx-scrollable-simulated.dx-last-row-border > div > div > div.dx-scrollable-content > div > table > tbody > tr.dx-row.dx-data-row.dx-row-lines.dx-column-lines {
+        border-bottom: 1px #dadada solid !important;
+    }
+
+    #PuntoDeVenta_GridProductos .dx-datagrid-rowsview table tr td.remover_padding div.dx-texteditor,
+    #PuntoDeVenta_GridProductos .dx-datagrid-rowsview table tr td.remover_padding div.dx-texteditor-container input {
+        border: none;
+        border-radius: 0;
+        background-color: transparent;
+        border-style: none !important;
+        text-align: right !important;
+    }
 
     #PuntoDeVenta_GridProductos .dx-datagrid-rowsview .dx-row-focused.dx-data-row > td:not(.dx-focused),
     #PuntoDeVenta_GridProductos .dx-datagrid-rowsview .dx-row-focused.dx-data-row > td:not(.dx-focused) .dx-texteditor-input {

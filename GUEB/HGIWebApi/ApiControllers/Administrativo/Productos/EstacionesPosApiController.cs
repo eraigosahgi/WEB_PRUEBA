@@ -63,6 +63,7 @@ namespace HGIWebApi.ApiControllers
 
                 Ctrl_EstacionesPos _ctrl = new Ctrl_EstacionesPos(auth);
 
+                Objeto.StrIdEstacion = Objeto.StrIdEstacion.Trim();
 
                 //Guardamos registro
                 TblEstacionesPos tabla = _ctrl.Insertar(Objeto);
