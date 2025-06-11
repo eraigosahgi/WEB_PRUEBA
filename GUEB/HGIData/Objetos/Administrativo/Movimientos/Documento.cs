@@ -235,8 +235,11 @@ namespace HGIData.Objetos
 		public string TelefonoAdicional { get; set; }
 		public string CorreoAdicional { get; set; }
 		public string CiudadAdicional { get; set; }
-
-
+		public string DetalleAdicional1 { get; set; }
+		public string DetalleAdicional2 { get; set; }
+		public string DetalleAdicional3 { get; set; }
+		public string DetalleAdicional4 { get; set; }
+		public string DetalleAdicional5 { get; set; }
 
 		public List<DocumentoDetalle> Detalles { get; set; }
 	}

@@ -2103,7 +2103,13 @@ namespace HGICtrlGeneral.HGIErp_Funciones
             Strsql += ",TblTransacciones.StrCorreoAdd as CorreoAdicional" + Environment.NewLine;
             Strsql += ",TblTransacciones.StrCiudadAdd as CiudadAdicional" + Environment.NewLine;
 
-            Strsql += ",TblTerceros.StrNombre as TerceroNombre" + Environment.NewLine;
+			Strsql += ",TblTransacciones.StrDetalleAddFE1 as DetalleAdicional1" + Environment.NewLine;
+			Strsql += ",TblTransacciones.StrDetalleAddFE2 as DetalleAdicional2" + Environment.NewLine;
+			Strsql += ",TblTransacciones.StrDetalleAddFE3 as DetalleAdicional3" + Environment.NewLine;
+			Strsql += ",TblTransacciones.StrDetalleAddFE4 as DetalleAdicional4" + Environment.NewLine;
+			Strsql += ",TblTransacciones.StrDetalleAddFE5 as DetalleAdicional5" + Environment.NewLine;
+
+			Strsql += ",TblTerceros.StrNombre as TerceroNombre" + Environment.NewLine;
             Strsql += ",TblTerceros.StrNombreComercial as TerceroNombreComercial" + Environment.NewLine;
             Strsql += ",TblTerceros.StrDireccion as TerceroDireccion" + Environment.NewLine;
             Strsql += ",TblTerceros.StrDireccion2 as TerceroDireccionAlterna" + Environment.NewLine;
