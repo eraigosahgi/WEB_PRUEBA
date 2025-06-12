@@ -1,5 +1,6 @@
 ﻿using HGICtrlUtilidades;
 using HGICtrlUtilidades.Funciones;
+using HGICtrlUtilidades.Recursos;
 using HGIData.ControllerSql;
 using HGIData.Modelo;
 using System;
@@ -179,6 +180,43 @@ namespace HGICtrlNomina.Maestros
 			}
 
             return objeto_retorno;
+        }
+
+        #endregion
+
+        #region Servicios Web
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene los contratos de empleados
+        /// </summary>
+        /// <param name="codigo_empleado"></param>
+        /// <param name="estado"></param>
+        /// <returns></returns>
+        public List<TblEmpleadosContratos> ConsultarLista(string codigo_empleado, string estado)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(codigo_empleado))
+                    throw new ArgumentException(string.Format(RecursoMensajes.ArgumentNullError, "string", "codigo_empleado"));
+
+                if (string.IsNullOrWhiteSpace(estado))
+                    throw new ArgumentException(string.Format(RecursoMensajes.ArgumentNullError, "string", "estado"));
+
+                short id_estado = -1;
+                short.TryParse(estado, out id_estado);
+
+                var contratos = (from contrato in context.TblEmpleadosContratos
+                                where (contrato.StrEmpleado.Equals(codigo_empleado) || codigo_empleado.Equals("*"))
+                                && (contrato.IntEstado == id_estado || estado.Equals("*"))
+                                orderby contrato.StrEmpleado
+                                select contrato).ToList();
+
+                return contratos;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
         }
 
         #endregion 

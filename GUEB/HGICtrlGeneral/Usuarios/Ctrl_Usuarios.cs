@@ -231,7 +231,7 @@ namespace HGICtrlGeneral.Usuarios
                                                     : (this.autenticacion.App_Codigo == 27) ? item.IntAnoAd == anyo && item.IntPeriodoAd == periodo
                                                     : (this.autenticacion.App_Codigo == 28) ? item.IntAnoAd == anyo && item.IntPeriodoAd == periodo
 
-                                                    : item.StrIdUsuario != null
+													: item.StrIdUsuario != null
 													select item).ToList();
 				return lista_usuarios;
 			}
@@ -1274,6 +1274,275 @@ namespace HGICtrlGeneral.Usuarios
                                select usuario).ToList();
 
                 return usuarios;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene el usuario por usuario y clave
+        /// </summary>
+        /// <param name="nombre_usuario">nombre_usuario</param>
+        /// <param name="clave">clave</param>
+        /// <returns>Usuario por Usuario y Clave</returns>
+        public Usuario ObtenerUsuario(string nombre_usuario, string clave)
+        {
+            try
+            {
+                clave = Cl_Seguridad.Encripta(clave);
+
+                List<Usuario> _usuario = (from usuario in context.TblUsuarios
+                                              //left join
+                                          join usu_perfil in context.TblUsuariosXPerfil on usuario.StrIdUsuario equals usu_perfil.Usuario into usu
+                                          from usuario_perfil in usu.DefaultIfEmpty()
+                                              //left join
+                                          join per in context.TblPerfiles on usuario_perfil.Perfil equals per.IdPerfil into perfi
+                                          from perfil in perfi.DefaultIfEmpty()
+                                              //inner join
+                                          join vendedor in context.TblVendedores on usuario.StrVendedor equals vendedor.StrIdVendedor
+                                          join area in context.TblAreas on usuario.StrArea equals area.StrIdArea
+                                          where usuario.StrIdUsuario.Equals(nombre_usuario)
+                                          && usuario.StrClave.Equals(clave)
+                                          select new Usuario
+                                          {
+                                              UsuarioNombre = usuario.StrIdUsuario,
+                                              Nombre = usuario.StrNombre,
+                                              Estado = usuario.IntEstadoUsuario,
+                                              Clave = usuario.StrClave,
+                                              CodigoArea = usuario.StrArea,
+                                              NombreArea = area.StrDescripcion,
+                                              CodigoVendedor = vendedor.StrIdVendedor,
+                                              NombreVendedor = vendedor.StrNombre,
+                                              Correo = usuario.StrMail,
+                                              CodigoPerfil = perfil.IdPerfil,
+                                              NombrePerfil = perfil.Descripcion,
+                                              TiempoSeguimientoGps = usuario.IntTiempo,
+                                              UsuarioExterno = usuario.IntUsuarioExterno,
+                                              MuestraUsuarios = usuario.OtrosUsuarios,
+                                              TerceroSmart = usuario.StrTerceroSmart,
+                                              IdToken = (usuario.IdToken.HasValue) ? usuario.IdToken.Value : Guid.Empty,
+                                              FechaToken = (usuario.DatFechaToken.HasValue) ? usuario.DatFechaToken.Value : new DateTime(1900, 1, 1),
+                                              ClicsConsulta = usuario.IntClick,
+                                              Dato1 = (vendedor.StrVendDato1 == null) ? "0" : vendedor.StrVendDato1,
+                                              ListaPrecio = (vendedor.IntListaPrecios.HasValue) ? vendedor.IntListaPrecios.Value : 0
+                                          }).ToList();
+
+                return _usuario.FirstOrDefault();
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene la lista de usuarios.
+        /// </summary>
+        /// <param name="codigo_usuario">codigo_usuario</param>
+        /// <param name="codigo_estado">codigo_estado</param>
+        /// <returns>Lista de usuarios</returns>
+        public List<UsuarioLista> ObtenerLista(string codigo_usuario, string codigo_estado)
+        {
+            try
+            {
+                short id_estado = -1;
+                short.TryParse(codigo_estado, out id_estado);
+
+                char separador = ',';
+                List<string> terceros = Cl_Coleccion.ConvertirLista(codigo_usuario, separador);
+
+                List<UsuarioLista> lista_usuarios = (from usuario in context.TblUsuarios
+                                                     where (terceros.Contains(usuario.StrIdUsuario) || codigo_usuario.Equals("*"))
+                                                     && (usuario.IntEstadoUsuario == id_estado || codigo_estado.Equals("*"))
+                                                     select new UsuarioLista
+                                                     {
+                                                         CodigoUsuario = usuario.StrIdUsuario,
+                                                         NombreUsuario = usuario.StrNombre,
+                                                         CodigoArea = usuario.StrArea
+                                                     }).ToList();
+
+                return lista_usuarios;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene la lista de Usuarios por nombre de usuario
+        /// </summary>
+        /// <param name="nombre_usuario">nombre_usuario</param>
+        /// <returns>Lista de Usuarios por nombre de usuario</returns>
+        public List<TblUsuarios> ObtenerUsuarios(string nombre_usuario)
+        {
+            try
+            {
+                List<TblUsuarios> usuarios = (from usuario in context.TblUsuarios
+                                              where (usuario.StrIdUsuario.Equals(nombre_usuario) || nombre_usuario.Equals("*"))
+                                              && usuario.IntEstadoUsuario == 1
+                                              select usuario).ToList();
+
+                return usuarios;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Actualiza el Campo StrTerceroSmart
+        /// </summary>
+        /// <param name="usuario">usuario</param>
+        /// <param name="tercero">tercero</param>
+        /// <returns>El Campo StrTerceroSmart</returns>
+        public Usuario ActualizarTerceroSmart(string usuario, string tercero)
+        {
+            try
+            {
+                TblUsuarios _usuario = new TblUsuarios();
+                Usuario new_usuario = new Usuario();
+
+                _usuario = ObtenerUsuarios(usuario).FirstOrDefault();
+                _usuario.StrTerceroSmart = tercero;
+
+                // actualiza el caso en la base de datos
+                this.Edit(_usuario);
+
+                return new_usuario.Convertir(_usuario);
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// valida la existencia del usuario y el email ingresado
+        /// </summary>
+        /// <param name="usuario">usuario</param>
+        /// <param name="email">email</param>
+        /// <returns>Existencia del usuario y el email ingresado</returns>
+        public bool ValidarUsuario(string usuario, string email)
+        {
+            try
+            {
+                // obtiene el usuario
+                List<TblUsuarios> usuario_bd = ObtenerUsuarios(usuario).ToList();
+
+                // valida existencia
+                if (!usuario_bd.Any())
+                    throw new ApplicationException("El usuario ingresado no es válido.");
+
+                // valida email del usuario
+                if (!usuario_bd.FirstOrDefault().StrMail.Equals(email))
+                    throw new ApplicationException("El e-mail ingresado no pertenece al usuario.");
+
+                return true;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Actualiza los campos IdSeguridad y FechaSeguridad
+        /// </summary>
+        /// <param name="usuario">usuario</param>
+        /// <returns>Campos IdSeguridad y FechaSeguridad</returns>
+        public Usuario ActualizarIdSeguridad(string usuario)
+        {
+            try
+            {
+                System.Guid id_seguridad = System.Guid.NewGuid();
+
+                TblUsuarios _usuario = new TblUsuarios();
+                Usuario new_usuario = new Usuario();
+
+                _usuario = ObtenerUsuarios(usuario).FirstOrDefault();
+                _usuario.IdSeguridad = id_seguridad;
+                _usuario.DatFechaSeguridad = Cl_Fecha.GetFecha();             
+
+                // actualiza el caso en la base de datos
+                this.Edit(_usuario);
+
+                return new_usuario.Convertir(_usuario);
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Envia Email con el ID se Seguridad
+        /// </summary>
+        /// <param name="usuario">usuario</param>
+        /// <param name="url_redireccion">url_redireccion</param>
+        /// <param name="codigo_app">codigo_app</param>
+        /// <returns>Respuesta en Booleano</returns>
+        public bool EmailRecuperacionClave(Usuario usuario, string url_redireccion, string codigo_app)
+        {
+            try
+            {
+                if (!url_redireccion.Contains("&compania="))
+                    url_redireccion = string.Format("{0}&compania={1}", url_redireccion, autenticacion.App_Parametros.UsuarioCodigoEmpresa);
+                if (!url_redireccion.Contains("&empresa="))
+                    url_redireccion = string.Format("{0}&empresa={1}", url_redireccion, autenticacion.App_Parametros.UsuarioCodigoEmpresa);
+
+                Ctrl_Empresas _empresa = new Ctrl_Empresas(autenticacion);              
+
+                TblEmpresas parametros = _empresa.Consultar(autenticacion.App_Parametros.UsuarioCodigoEmpresa);
+
+                string ruta_plantilla_html = string.Format("{0}{1}", Cl_Directorio.ObtenerDirectorioRaiz(), "AppEmails\\plantilla_restablecer_clave.html");
+
+                if (!string.IsNullOrWhiteSpace(ruta_plantilla_html))
+                {
+                    FileInfo file = new FileInfo(ruta_plantilla_html);
+
+                    string mensaje = file.OpenText().ReadToEnd();
+
+                    if (file != null)
+                    {
+                        mensaje = mensaje.Replace("{CodigoUsuario}", usuario.UsuarioNombre);
+                        mensaje = mensaje.Replace("{NombreUsuario}", usuario.Nombre);
+                        mensaje = mensaje.Replace("{RutaUrl}", string.Format("{0}&ID={1}", url_redireccion, usuario.IdSeguridad));
+
+                        if (parametros.Logo != null)
+                        {
+                            byte[] logo_array = (byte[])(parametros.LogoSmart).ToArray();
+                            string b64_logo = Convert.ToBase64String(logo_array);
+
+                            mensaje = mensaje.Replace("{ImagenLogo}", "<img id='ImgLogo' src='data:image/png;base64," + b64_logo + "' style='border: none; border-radius: 0px; display: block; outline: none; text-decoration: none; width: 100%; height: auto;' width='233' />");
+                        }
+
+                        mensaje = mensaje.Replace("{EmailEmpresa}", parametros.StrMail);
+                        string asunto = "Restablecimiento de Contraseña";
+
+                        HGICtrlUtilidades.DestinatarioEmail destinatario = new HGICtrlUtilidades.DestinatarioEmail();
+                        destinatario.Email = usuario.Correo;
+                        destinatario.Nombre = usuario.Nombre;
+                        destinatario.Tipo = TipoDestinatario.Para;
+                        List<HGICtrlUtilidades.DestinatarioEmail> _lista_destinatario = new List<HGICtrlUtilidades.DestinatarioEmail>();
+                        _lista_destinatario.Add(destinatario);
+
+                        Ctrl_Mail _mail = new Ctrl_Mail(autenticacion);
+                        _mail.Enviar(parametros.IntIdEmpresa, parametros.StrNit, asunto, mensaje, string.Empty, _lista_destinatario, null, true, "notificaciones@hgi.com.co", Cl_Enumeracion.GetEnumObjectByValue<CodigosAplicativo>(Convert.ToInt32(codigo_app)));
+
+                    }
+                }
+                return true;
             }
             catch (Exception excepcion)
             {

@@ -69,7 +69,18 @@ namespace HGIData.HGIServiciosWeb
         public short AuditaRF { get; set; }
         public short DeclaraRenta { get; set; }
         public string Anotaciones { get; set; }
-        public string TipoSalarioTexto { get; set; }
+        public string TipoSalarioTexto
+        {
+            get
+            {
+                switch (TipoSalario)
+                {
+                    case "F": return "Salario Fijo";
+                    case "V": return "Salario Variable";
+                    default: return "";
+                }
+            }
+        }
         public Guid IdSeguridad { get; set; }
         public Error Error { get; set; }
 

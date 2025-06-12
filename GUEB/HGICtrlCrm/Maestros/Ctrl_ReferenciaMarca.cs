@@ -2,6 +2,7 @@ using DevExtreme.AspNet.Data;
 using DevExtreme.AspNet.Data.ResponseModel;
 using DevExtreme.AspNet.Mvc;
 using HGIData.ControllerSql;
+using HGIData.HGIServiciosWeb;
 using HGIData.Modelo;
 using System;
 using System.Collections.Generic;
@@ -184,6 +185,32 @@ namespace HGICtrlCrm
                          && (item.StrDescripcion.Equals(codigo_marca_referencia) || codigo_marca_referencia.Equals("*"))
                          select item).ToList();
             return datos;
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene la marca referencia por codigo
+        /// </summary>
+        /// <param name="codigo_marca">codigo_marca</param>
+        /// <returns>Marca referencia por codigo</returns>
+        public MarcaReferencia Obtener(string codigo_marca)
+        {
+            try
+            {
+                MarcaReferencia marcas = (from marca in context.TblReferenciaMarca
+                                          where (marca.StrIdReferenciaMarca.Equals(codigo_marca) || codigo_marca.Equals("*"))
+                                          select new MarcaReferencia
+                                          {
+                                              CodigoMarcaReferencia = marca.StrIdReferenciaMarca,
+                                              Descripcion = marca.StrDescripcion
+                                          }).FirstOrDefault();
+
+                return marcas;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
         }
 
         #endregion

@@ -173,6 +173,23 @@ namespace HGICtrlAdministrativo.Productos
 
             return datos;
         }
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene la lista datos por código
+        /// </summary>
+        /// <param name="codigo">codigo</param>
+        /// <returns></returns>
+        public List<TblTipos> ConsultarLista(string codigo)
+        {
+            if (string.IsNullOrEmpty(codigo))
+                throw new ApplicationException("No se encontró el código.");
+
+            var datos = (from item in context.TblTipos
+                         where item.StrIdTipo.Equals(codigo)
+                         select item).ToList();
+
+            return datos;
+        }
 
         #endregion Consular
 

@@ -2,6 +2,7 @@
 using HGICtrlGeneral.Administrativo;
 using HGICtrlGeneral.Usuarios;
 using HGICtrlUtilidades;
+using HGIData.HGIServiciosWeb;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
 using HGIWebApi.Objects;
@@ -23,11 +24,12 @@ namespace HGIWebApi.ApiControllers
 	{
 
 		private string CodigoOpcion = CodigosPermisos.Usuarios1;
+        private List<string> CodigoOpcionWS = new List<string>() { CodigosPermisosWS.Administrativo_Usuarios };
 
-		/// <summary>
-		/// actualiza el permiso según la aplicación actual del Token
-		/// </summary>
-		private void ActualizarPermisoAplicacion()
+        /// <summary>
+        /// actualiza el permiso según la aplicación actual del Token
+        /// </summary>
+        private void ActualizarPermisoAplicacion()
 		{
 			int aplicacion = ValidacionesToken.ObtenerAplicacion(User);
 
@@ -532,7 +534,7 @@ namespace HGIWebApi.ApiControllers
 				tabla_real.OtrosUsuarios = (short)TblUsuarios.OtrosUsuarios;
 
 				var color = validarColor(TblUsuarios.Color);
-				var rr = Color.FromArgb(color.R, color.G, color.B);
+				var rr = System.Drawing.Color.FromArgb(color.R, color.G, color.B);
 				var d = rr.ToArgb();
 
 				tabla_real.ColorUsuario = d;
@@ -604,7 +606,7 @@ namespace HGIWebApi.ApiControllers
 				tabla_real.OtrosUsuarios = (short)TblUsuarios.OtrosUsuarios;
 
 				var color = validarColor(TblUsuarios.Color);
-				var rr = Color.FromArgb(color.R, color.G, color.B);
+				var rr = System.Drawing.Color.FromArgb(color.R, color.G, color.B);
 				var d = rr.ToArgb();
 
 				tabla_real.ColorUsuario = d;
@@ -951,7 +953,179 @@ namespace HGIWebApi.ApiControllers
 			public int B { get; set; }
 		}
 
-		#endregion
+        #endregion
 
-	}
+        #region Servicios Web
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/Usuarios/Obtener")]
+        public HttpResponseMessage Obtener(string usuario, string clave, string codigo_compania)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_Usuarios ctrl_Usuarios = new Ctrl_Usuarios(auth);
+                Usuario info_usuario_detallado = ctrl_Usuarios.ObtenerUsuario(usuario, clave);
+
+                if (info_usuario_detallado == null)
+                    throw new ArgumentException(string.Format("No se encontró el Usuario, verifique el nombre de Usuario y Clave."));
+
+                if (info_usuario_detallado.Estado == 0)
+                    throw new ArgumentException(string.Format("El Usuario se encuentra en estado inactivo."));
+
+                return Request.CreateResponse(HttpStatusCode.OK, info_usuario_detallado);
+            }
+
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+        //[JwtAuthentication]
+        //[HttpGet]
+        //[Route("Api/Usuarios/ObtenerDetallado")]
+        //public HttpResponseMessage ObtenerDetallado()
+        //{
+        //    try
+        //    {
+        //        ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+        //        Ctrl_Usuarios ctrl_Usuarios = new Ctrl_Usuarios(auth);
+        //        UsuarioDetallado info_usuario_detallado = ctrl_Usuarios.ObtenerUsuariosDetallado(auth.App_Usuario, auth.BD_Clave, auth.App_Parametros.UsuarioCodigoEmpresa.ToString());
+
+        //        if (info_usuario_detallado == null)
+        //            throw new ArgumentException(string.Format("No se encontró el usuario, verifique el nombre de usuario y clave."));
+
+        //        if (info_usuario_detallado.Estado == 0)
+        //            throw new ArgumentException(string.Format("El usuario se encuentra en estado inactivo."));
+
+        //        return Request.CreateResponse(HttpStatusCode.OK, info_usuario_detallado);
+
+        //    }
+
+        //    catch (Exception excepcion)
+        //    {
+        //        Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+        //        return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+        //    }
+        //}
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/Usuarios/ObtenerLista")]
+        public HttpResponseMessage ObtenerLista(string codigo_usuario, string codigo_estado)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(codigo_usuario))
+                    throw new Exception("El Código del usuario es obligatorio.");
+                if (string.IsNullOrWhiteSpace(codigo_estado))
+                    throw new Exception("El Código del estado es obligatorio.");
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_Usuarios ctrl_Usuarios = new Ctrl_Usuarios(auth);
+                List<UsuarioLista> lista_usuarios = ctrl_Usuarios.ObtenerLista(codigo_usuario, codigo_estado);
+
+                return Request.CreateResponse(HttpStatusCode.OK, lista_usuarios);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/Usuarios/ObtenerUsuarios")]
+        public HttpResponseMessage ObtenerUsuarios(string nombre_usuario)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(nombre_usuario))
+                    throw new Exception("El Código del Usuario es obligatorio.");
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_Usuarios ctrl_Usuarios = new Ctrl_Usuarios(auth);
+                List<TblUsuarios> usuario = ctrl_Usuarios.ObtenerUsuarios(nombre_usuario);
+
+                Usuario new_usuario = new Usuario();
+                List<Usuario> lista_usuarios = (from usuarios in usuario select new_usuario.Convertir(usuarios)).ToList();
+
+                return Request.CreateResponse(HttpStatusCode.OK, lista_usuarios);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/Usuarios/ActualizarTerceroSmart")]
+        public HttpResponseMessage ActualizarTerceroSmart(string tercero)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(tercero))
+                    throw new ArgumentException(string.Format("El Tercero es obligatorio."));
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+                
+                Ctrl_Usuarios ctrl_Usuarios = new Ctrl_Usuarios(auth);
+                Usuario datos_usuario = ctrl_Usuarios.ActualizarTerceroSmart(auth.App_Usuario, tercero);
+
+                return Request.CreateResponse(HttpStatusCode.OK, datos_usuario);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/Usuarios/SolicitarCambioClave")]
+        public HttpResponseMessage SolicitarCambioClave(string usuario, string email, string compania, short empresa, string url_redireccion, string url_logo)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Usuario usuario_actualizado = new Usuario();
+                Ctrl_Usuarios ctrl_Usuarios = new Ctrl_Usuarios(auth);
+
+                bool respuesta_solicitud = false;
+
+                if (ctrl_Usuarios.ValidarUsuario(usuario, email))
+                {
+                    usuario_actualizado = ctrl_Usuarios.ActualizarIdSeguridad(usuario);
+
+                    if (usuario_actualizado != null)
+                    {
+                        respuesta_solicitud = ctrl_Usuarios.EmailRecuperacionClave(usuario_actualizado, url_redireccion, url_logo);
+                    }
+                }
+                else
+                    throw new ArgumentException(string.Format("No se encontraron los datos del usuario."));
+
+                return Request.CreateResponse(HttpStatusCode.OK, respuesta_solicitud);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+        #endregion
+
+    }
 }

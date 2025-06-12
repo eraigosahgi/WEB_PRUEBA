@@ -483,27 +483,16 @@ namespace HGICtrlCrm
 
                 #region Controladores
                 Ctrl_Citas _agenda = new Ctrl_Citas(autenticacion);
-
                 Ctrl_Competidores _competidor = new Ctrl_Competidores(autenticacion);
-
                 Ctrl_Usuarios _usuario_oportunidad = new Ctrl_Usuarios(autenticacion);
-
                 Ctrl_Estados _estado = new Ctrl_Estados(autenticacion);
-
                 Ctrl_Cargos _cargo_tercero = new Ctrl_Cargos(autenticacion);
-
                 Ctrl_Vendedores _vendedor = new Ctrl_Vendedores(autenticacion);
-
                 Ctrl_Fuentes _fuente = new Ctrl_Fuentes(autenticacion);
-
                 Ctrl_Resultados _resultado = new Ctrl_Resultados(autenticacion);
-
                 Ctrl_Causas _causa = new Ctrl_Causas(autenticacion);
-
                 Ctrl_Parametro1Terceros _parametro1 = new Ctrl_Parametro1Terceros(autenticacion);
-
                 Ctrl_Parametro2Terceros _parametro2 = new Ctrl_Parametro2Terceros(autenticacion);
-
                 Ctrl_Terceros _tercero = new Ctrl_Terceros(autenticacion);
 
                 #endregion
@@ -822,6 +811,199 @@ namespace HGICtrlCrm
                 throw new ApplicationException(excepcion.Message, excepcion.InnerException);
             }
         }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene la oportunidad detallada por código
+        /// </summary>
+        /// <param name="codigo_oportunidad">codigo_oportunidad</param>
+        /// <param name="cargar_agenda">cargar_agenda</param>
+        /// <returns>Oportunidad detallada por código</returns>
+        public OportunidadesDetallada ObtenerDetalladaPorCodigo(string codigo_oportunidad, bool cargar_agenda)
+        {
+            try
+            {
+                OportunidadesDetallada oportunidad = new OportunidadesDetallada();
+
+                if (!string.IsNullOrWhiteSpace(codigo_oportunidad))
+                    oportunidad = ConsultaDetallada(codigo_oportunidad, "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", cargar_agenda).FirstOrDefault();
+                //Valida si la consulta recupero información de la consulta.                
+
+                return oportunidad;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+
+        #region Indicadores
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene los indicadores de las oportunidades
+        /// </summary>
+        /// <param name="fecha_inicial">fecha_inicial</param>
+        /// <param name="fecha_final">fecha_final</param>
+        /// <param name="usuario">usuario</param>
+        /// <param name="tercero">tercero</param>
+        /// <param name="oportunidad">oportunidad</param>
+        /// <returns>Indicadores de las oportunidades</returns>
+        public Crecimiento Indicadores(DateTime fecha_inicial, DateTime fecha_final, string usuario, string tercero, string oportunidad)
+        {
+            try
+            {
+                Crecimiento indicador = new Crecimiento();
+                indicador.Nombre = "Oportunidades";
+
+                List<CrecimientoValores> oportunidades = (from _oportunidad in context.TblOportunidades
+                                                          where (_oportunidad.Fecha >= fecha_inicial && _oportunidad.Fecha <= fecha_final)
+                                                     && (_oportunidad.Usuario.Equals(usuario) || usuario.Equals("*"))
+                                                     && (_oportunidad.StrTercero.Equals(tercero) || tercero.Equals("*"))
+                                                     && (_oportunidad.IdOportunidad.Equals(oportunidad) || oportunidad.Equals("*"))
+                                                          orderby _oportunidad.Fecha.Value ascending
+                                                          group _oportunidad by new { _oportunidad.Fecha.Value.Month, _oportunidad.Fecha.Value.Year } into fecha
+                                                          select fecha).AsEnumerable().Select(recaudo => new CrecimientoValores
+                                                          {
+                                                              Anyo = recaudo.FirstOrDefault().Fecha.Value.Year,
+                                                              Mes = recaudo.FirstOrDefault().Fecha.Value.Month,
+                                                              NombreMes = Cl_Fecha.MesLetras(recaudo.FirstOrDefault().Fecha.Value.Month),
+                                                              Valor = recaudo.Count(),
+                                                              CrecimientoIndicador = 0,
+                                                              CrecimientoPorcentual = 0,
+                                                              NombreCrecimiento = "Igual"
+                                                          }).ToList();
+
+                oportunidades = oportunidades.OrderBy(a => a.Anyo).ThenBy(m => m.Mes).ToList();
+
+                indicador.Valores = new List<CrecimientoValores>();
+
+                long diferencia_mes = Cl_Fecha.Diferencia(fecha_inicial, fecha_final, Cl_Fecha.DateInterval.Month) + 1;
+
+                DateTime fecha_temp = fecha_inicial;
+
+                for (int i = 0; i < diferencia_mes; i++)
+                {
+                    if (i >= 1)
+                    {
+                        fecha_temp = fecha_temp.AddMonths(1);
+                    }
+
+                    indicador.Valores.Add(new CrecimientoValores() { NombreCrecimiento = "Igual", CrecimientoIndicador = 0, CrecimientoPorcentual = 0, Valor = 0, Anyo = fecha_temp.Year, Mes = fecha_temp.Month, NombreMes = Cl_Fecha.MesLetras(fecha_temp.Month) });
+                }
+
+                CrecimientoValores indicador_anterior = null;
+
+                if (oportunidades.Count() > 0)
+                {
+                    foreach (var item in indicador.Valores)
+                    {
+                        CrecimientoValores indicador_qry = oportunidades.Where(ind => ind.Anyo == item.Anyo && ind.Mes == item.Mes).FirstOrDefault();
+
+                        //El indicador no es el primer item y el valor existe en el qry
+                        if (indicador_anterior != null && indicador_qry != null)
+                        {
+                            item.CrecimientoIndicador = (indicador_anterior.Valor > 0) ? ((indicador_qry.Valor - indicador_anterior.Valor) / indicador_anterior.Valor) : 0;
+                            item.Valor = indicador_qry.Valor;
+                        }
+                        else if (indicador_anterior != null && indicador_qry == null)
+                        {
+                            item.CrecimientoIndicador = (indicador_anterior.Valor > 0) ? ((item.Valor - indicador_anterior.Valor) / indicador_anterior.Valor) : 0;
+                        }
+                        else if (indicador_anterior == null && indicador_qry == null)
+                        {
+                            item.CrecimientoIndicador = 0;
+                        }
+                        else
+                        {
+                            if (indicador_qry.Valor == 0)
+                                item.CrecimientoIndicador = 0;
+                            else
+                                item.CrecimientoIndicador = 1;
+
+                            item.Valor = indicador_qry.Valor;
+                        }
+
+                        //Calcula el porcentaje de crecimiento
+                        item.CrecimientoPorcentual = item.CrecimientoIndicador * 100;
+
+                        if (item.CrecimientoIndicador < 0)
+                            item.NombreCrecimiento = "Decrecimiento";
+                        else if (item.CrecimientoIndicador > 0)
+                            item.NombreCrecimiento = "Crecimiento";
+
+                        indicador_anterior = indicador_qry;
+                    }
+                }
+
+                indicador.Valores = indicador.Valores.OrderByDescending(a => a.Anyo).ThenByDescending(m => m.Mes).ToList();
+
+                return indicador;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene los indicadores de oportunidad según el nivel de satisfacción
+        /// </summary>
+        /// <param name="fecha_inicial">fecha_inicial</param>
+        /// <param name="fecha_final">fecha_final</param>
+        /// <param name="usuario">usuario</param>
+        /// <param name="tercero">tercero</param>
+        /// <param name="oportunidad">oportunidad</param>
+        /// <returns>Indicadores de oportunidad según el nivel de satisfacción</returns>
+        public Porcentual IndicadoresSatisafaccion(DateTime fecha_inicial, DateTime fecha_final, string usuario, string tercero, string oportunidad)
+        {
+            try
+            {
+                Porcentual indicador = new Porcentual();
+                indicador.Nombre = "Satisfacción de Oportunidades";
+
+                var oportunidadesx = (from _oportunidad in context.TblOportunidades
+                                      where (_oportunidad.Fecha >= fecha_inicial && _oportunidad.Fecha <= fecha_final)
+                                 && (_oportunidad.Usuario.Equals(usuario) || usuario.Equals("*"))
+                                 && (_oportunidad.StrTercero.Equals(tercero) || tercero.Equals("*"))
+                                 && (_oportunidad.IdOportunidad.Equals(oportunidad) || oportunidad.Equals("*"))
+                                      orderby _oportunidad.Satisfaccion ascending
+                                      select new
+                                      {
+                                          Valor = _oportunidad.Satisfaccion,
+                                          Nombre = (_oportunidad.Satisfaccion >= 100) ? ("Exitosa") : (_oportunidad.Satisfaccion >= 0 && _oportunidad.Satisfaccion <= 40) ? ("Frío") : ((_oportunidad.Satisfaccion > 40 && _oportunidad.Satisfaccion <= 75) ? ("Tibio") : "Caliente"),
+                                      }).ToList();
+
+                int registros = oportunidadesx.Count;
+
+                indicador.Valores = oportunidadesx.GroupBy(p => p.Nombre).Select(group => new PorcentualValores { Codigo = group.Key, Nombre = group.Key, Valor = group.Count(), Porcentaje = 0 }).ToList();
+
+                foreach (PorcentualValores item in indicador.Valores)
+                {
+                    item.Porcentaje = ((item.Valor / registros) * 100);
+                }
+
+                // valida si existen o no valores para cada rango de satisfacción
+                // Frío, Tibio, Caliente, Exitosa
+                if (indicador.Valores.Where(_x => _x.Nombre.Equals("Frío")).Count() == 0)
+                    indicador.Valores.Add(new PorcentualValores() { Codigo = "Frío", Nombre = "Frío", Porcentaje = 0, Valor = 0 });
+                if (indicador.Valores.Where(_x => _x.Nombre.Equals("Tibio")).Count() == 0)
+                    indicador.Valores.Add(new PorcentualValores() { Codigo = "Tibio", Nombre = "Tibio", Porcentaje = 0, Valor = 0 });
+                if (indicador.Valores.Where(_x => _x.Nombre.Equals("Caliente")).Count() == 0)
+                    indicador.Valores.Add(new PorcentualValores() { Codigo = "Caliente", Nombre = "Caliente", Porcentaje = 0, Valor = 0 });
+                if (indicador.Valores.Where(_x => _x.Nombre.Equals("Exitosa")).Count() == 0)
+                    indicador.Valores.Add(new PorcentualValores() { Codigo = "Exitosa", Nombre = "Exitosa", Porcentaje = 0, Valor = 0 });
+
+                return indicador;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        #endregion
 
         #endregion
     }

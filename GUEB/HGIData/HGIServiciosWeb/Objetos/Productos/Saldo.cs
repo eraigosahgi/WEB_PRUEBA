@@ -25,6 +25,7 @@ namespace HGIData.HGIServiciosWeb
         public string ColorDescripcion { get; set; }
         public DateTime VencimientoLote { get; set; }
 
+        public Saldo() { }
 
         /// <summary>
         /// ******* MÉTODO SERVICIOS WEB *******

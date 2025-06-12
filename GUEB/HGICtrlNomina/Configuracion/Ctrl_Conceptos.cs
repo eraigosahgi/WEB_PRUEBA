@@ -488,5 +488,41 @@ namespace HGICtrlNomina.Configuracion
 
 		}
 
-	}
+
+        #region Servicios Web
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene los conceptos de nónima según filtros
+        /// </summary>
+        /// <param name="codigo_concepto">codigo_concepto</param>
+        /// <param name="codigo_grupo">codigo_grupo</param>
+        /// <param name="tipo">tipo</param>
+        /// <returns>Los conceptos de nónima según filtros</returns>
+        public List<TblConceptosNom> ObtenerConceptos(string codigo_concepto, string codigo_grupo, string tipo)
+        {
+            try
+            {
+                short new_codigo_grupo = 0;
+                short new_tipo= 0;
+
+                short.TryParse(codigo_grupo, out new_codigo_grupo);
+                short.TryParse(tipo, out new_tipo);
+
+                var _conceptos = (from concepto in context.TblConceptosNom
+                                 where (concepto.StrIdConcepto.Equals(codigo_concepto) || codigo_concepto.Equals("*"))
+                                    && (concepto.IntGrupo == new_codigo_grupo || codigo_grupo.Equals("*"))
+                                    && (concepto.IntTipoConcepto == new_tipo || tipo.Equals("*"))
+                                 select concepto).ToList();
+
+                return _conceptos;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        #endregion 
+
+    }
 }

@@ -169,5 +169,31 @@ namespace HGICtrlCrm.Gestion_Documental
         }
 
         #endregion
+
+        #region Servicios Web
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene las clases de documento 
+        /// </summary>
+        /// <param name="codigo">codigo</param>
+        /// <returns>Clases de documento</returns>
+        public List<TblClasesDoc> Obtener(string codigo)
+        {
+            try
+            {
+                var clases_doc = (from clases in context.TblClasesDoc
+                                 where (clases.StrIdClaseDoc.Equals(codigo) || codigo.Equals("*"))
+                                 select clases).ToList();
+
+                return clases_doc;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        #endregion 
+
     }
 }

@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace HGIData.HGIServiciosWeb
 {
-    public class SaldoDetallado
+    public class SaldoDetallado : Saldo
     {
         public string NombreProducto { get; set; }
         public string NombreBodega { get; set; }

@@ -18,7 +18,7 @@ using System.Net.Http;
 using System.Web;
 using System.Web.Http;
 using WebApi.Jwt.Filters;
-
+using HGIData.HGIServiciosWeb;
 
 namespace HGIWebApi.ApiControllers
 {
@@ -27,6 +27,8 @@ namespace HGIWebApi.ApiControllers
     {
 
         private string CodigoOpcion = CodigosPermisos.Cargos;
+        private List<string> CodigoOpcionWS = new List<string>() { CodigosPermisosWS.Nomina_Cargos };
+
 
         /// <summary>
         /// actualiza el permiso según la aplicación actual del Token
@@ -282,6 +284,46 @@ namespace HGIWebApi.ApiControllers
             };
 
             return resultado;
+        }
+
+        #endregion
+
+        #region Servicios Web
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/Cargos/Obtener")]
+        public HttpResponseMessage Obtener(string codigo_cargo)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(codigo_cargo))
+                    throw new Exception("El Código del Cargo es obligatorio.");
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Cargo new_cargo = new Cargo();
+                Ctrl_Cargos ctrl_Cargos = new Ctrl_Cargos(auth);
+
+                List<TblCargos> cargos;
+
+                if (codigo_cargo.Equals("*"))
+                {
+                    cargos = ctrl_Cargos.Consultar();
+                }
+                else
+                {
+                    cargos = ctrl_Cargos.Obtener(codigo_cargo);
+                }
+
+                List<Cargo> lista_cargos = (from item in cargos select new_cargo.Convertir(item)).ToList();
+
+                return Request.CreateResponse(HttpStatusCode.OK, lista_cargos);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
         }
 
         #endregion

@@ -6,6 +6,7 @@ using HGICtrlGeneral;
 using HGICtrlUtilidades;
 using HGICtrlUtilidades.Funciones;
 using HGIData.ControllerSql;
+using HGIData.HGIServiciosWeb;
 using HGIData.Modelo;
 using System;
 using System.Collections.Generic;
@@ -331,6 +332,61 @@ namespace HGICtrlCrm
                 throw new ApplicationException(excepcion.Message, excepcion.InnerException);
             }
         }
+
+        #region Indicadores
+        /// <summary>
+        /// Obtiene los indicadores de actividades
+        /// </summary>
+        /// <param name="fecha_inicial">fecha_inicial</param>
+        /// <param name="fecha_final">fecha_final</param>
+        /// <param name="usuario">usuario</param>
+        /// <param name="tercero">tercero</param>
+        /// <returns>Indicadores de actividades</returns>
+        public Porcentual Indicadores(DateTime fecha_inicial, DateTime fecha_final, string usuario, string tercero)
+        {
+            try
+            {
+                Porcentual indicador = new Porcentual();
+                indicador.Nombre = "Actividades";
+
+                List<PorcentualValores> actividades = (from _actividad in context.TblDetalleEventos
+                                                       join caso in context.TblEventos on _actividad.IntEvento equals caso.IntIdEvento
+                                                       where (_actividad.DatFecha >= fecha_inicial && _actividad.DatFecha <= fecha_final)
+                                                       && (caso.StrTercero.Equals(tercero) || tercero.Equals("*"))
+                                                        && (_actividad.StrAtendio.Equals(usuario) || usuario.Equals("*"))
+                                                       orderby _actividad.StrActividad ascending
+                                                       group _actividad by new { _actividad.StrActividad } into actividad
+                                                       select new PorcentualValores
+                                                       {
+                                                           Codigo = actividad.FirstOrDefault().StrActividad,
+                                                           Nombre = "",
+                                                           Valor = actividad.Count(),
+                                                           Porcentaje = 0
+                                                       }).ToList();
+
+                Ctrl_Actividades act = new Ctrl_Actividades(autenticacion);
+
+                //sumatoria de todos los valores retornados de la consulta
+                decimal total = actividades.Sum(x => Convert.ToInt32(x.Valor));
+
+                foreach (var item in actividades)
+                {
+                    Actividad NombreActividad = act.ObtenerPorCodigo(item.Codigo);
+                    item.Nombre = NombreActividad.Descripcion;
+                    item.Porcentaje = (item.Valor / total) * 100;
+                }
+
+                indicador.Valores = actividades.ToList();
+
+                return indicador;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        #endregion
 
         #endregion
 

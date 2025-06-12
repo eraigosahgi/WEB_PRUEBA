@@ -19,7 +19,7 @@ using System.Web;
 using System.Web.Http;
 using WebApi.Jwt.Filters;
 using HGICtrlCrm;
-
+using HGIData.HGIServiciosWeb;
 
 namespace HGIWebApi.ApiControllers.Crm
 {
@@ -30,7 +30,7 @@ namespace HGIWebApi.ApiControllers.Crm
         //VERIFICAR QUE EXISTA EL CODIGO DE PERMISO
         //En caso de no existir crearlo con el nombre del controlador
         private string CodigoOpcion = CodigosPermisos.CrmActividades;
-
+        private List<string> CodigoOpcionWS = new List<string>() { CodigosPermisosWS.Administrativo_Oportunidades };
 
         #region Insertar
         [JwtAuthentication]
@@ -311,7 +311,62 @@ namespace HGIWebApi.ApiControllers.Crm
 
         #endregion
 
+        #region Servicios Web
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/ActividadesCrm/Obtener")]
+        public HttpResponseMessage Obtener(string codigo_actividad, string tipo_actividad)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(codigo_actividad))
+                    throw new Exception("El Código de la Actividad es obligatorio.");
+                if (string.IsNullOrWhiteSpace(tipo_actividad))
+                    throw new Exception("El Tipo de Actividad es obligatorio.");
 
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_Actividades ctrl_Actividades = new Ctrl_Actividades(auth);
+                List<TblActividades> actividades = ctrl_Actividades.ObtenerCodigo(codigo_actividad, tipo_actividad);
+
+                Actividad actividad = new Actividad();
+                List<Actividad> lista_actividades = (from item in actividades select actividad.Convertir(item)).ToList();
+
+                return Request.CreateResponse(HttpStatusCode.OK, lista_actividades);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/ActividadesCrm/ObtenerPorTipo")]
+        public HttpResponseMessage ObtenerPorTipo(string codigo_actividad, string tipo_actividad, string codigo_tipo)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(codigo_actividad))
+                    throw new Exception("El Código de la Actividad es obligatorio.");
+                if (string.IsNullOrWhiteSpace(tipo_actividad))
+                    throw new Exception("El Tipo de Actividad es obligatorio.");
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_Actividades ctrl_Actividades = new Ctrl_Actividades(auth);
+                List<Actividad> lista_actividades = ctrl_Actividades.ObtenerPorTipo(codigo_actividad, tipo_actividad, codigo_tipo);
+
+                return Request.CreateResponse(HttpStatusCode.OK, lista_actividades);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+        #endregion
 
     }
 

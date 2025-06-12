@@ -16,7 +16,10 @@ namespace HGICtrlUtilidades
 		{
 			List<string> array = new List<string>();
 
-			lista = lista.Trim(' ');
+            if (lista == "*")
+                return array;
+
+            lista = lista.Trim(' ');
 
 			char[] stringSeparators = new char[] { separador };
 

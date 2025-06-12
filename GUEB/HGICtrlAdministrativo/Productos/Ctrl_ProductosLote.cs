@@ -12,6 +12,7 @@ using DevExtreme.AspNet.Data;
 using System.Data.SqlClient;
 using HGICtrlUtilidades.ManejoDatos;
 using HGICtrlUtilidades.Funciones;
+using HGIData.HGIServiciosWeb;
 
 namespace HGICtrlAdministrativo.Productos
 {
@@ -535,5 +536,53 @@ namespace HGICtrlAdministrativo.Productos
         }
         #endregion
 
+
+        #region Servicios Web
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// obtiene la lista de los lotes por producto.
+        /// </summary>
+        /// <param name="codigo_producto">"codigo_producto</param>
+        /// <param name="ean">ean</param>
+        /// <param name="sku">sku</param>
+        /// <returns>Lista de los lotes por producto.</returns>
+        public List<Lote> ObtenerPorProducto(string codigo_producto, string ean, string sku)
+        {
+            try
+            {
+                DateTime fechaActual = Cl_Fecha.GetFecha();
+
+                List<Lote> _lotes = (from _lote in context.TblLotes
+                                     join colores in context.TblColores on _lote.StrColor equals colores.StrIdColor
+                                     join tallas in context.TblTallas on _lote.StrTalla equals tallas.StrIdTalla
+                                     where (_lote.StrProducto.Equals(codigo_producto) || codigo_producto.Equals("*"))
+                                     && (_lote.StrEAN.Equals(ean) || ean.Equals("*"))
+                                     && (_lote.StrSKU.Equals(sku) || sku.Equals("*"))
+                                     select new Lote
+                                     {
+                                         CodigoProducto = _lote.StrProducto,
+                                         ColorCodigo = _lote.StrColor,
+                                         ColorDescripcion = colores.StrDescripcion,
+                                         EAN = _lote.StrEAN,
+                                         SKU = _lote.StrSKU,
+                                         TallaCodigo = _lote.StrTalla,
+                                         TallaDescripcion = tallas.StrDescripcion,
+                                         Descripcion = _lote.StrDescripcion,
+                                         Factor = _lote.IntFactor,
+                                         FechaProducccion = _lote.DatProduccion ?? fechaActual,
+                                         FechaVencimiento = _lote.DatVencimiento ?? fechaActual,
+                                         NumeroLote = _lote.StrLote,
+                                         Ubicacion = _lote.StrUbicacion
+                                     }).ToList();
+
+                return _lotes;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        #endregion
     }
 }

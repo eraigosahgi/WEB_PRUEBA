@@ -20,7 +20,20 @@ namespace HGIData.HGIServiciosWeb
         public System.Nullable<System.DateTime> FechaRetiro { get; set; }
         public string MotivoRetiro { get; set; }
         public short Estado { get; set; }
-        public string TipoContratoTexto { get; set; }
+        public string TipoContratoTexto
+        {
+            get
+            {
+                switch (TipoContrato)
+                {
+                    case 1: return "Indefinido";
+                    case 2: return "Fijo";
+                    case 3: return "Terminación/Obra";
+                    default: return "";
+                }
+            }
+        }
+
 
         /// <summary>
 		/// Convierte un objeto de base de datos a objeto de servicios

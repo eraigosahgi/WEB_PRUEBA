@@ -2,6 +2,7 @@ using DevExtreme.AspNet.Data;
 using DevExtreme.AspNet.Data.ResponseModel;
 using DevExtreme.AspNet.Mvc;
 using HGIData.ControllerSql;
+using HGIData.HGIServiciosWeb.Objetos.CRM;
 using HGIData.Modelo;
 using System;
 using System.Collections.Generic;
@@ -169,6 +170,9 @@ namespace HGICtrlCrm
             return datos;
         }
 
+        #endregion
+
+        #region Servicios Web
         /// <summary>
         /// ******* MÉTODO SERVICIOS WEB *******
         /// Obtiene todos los datos de Linea de Referencia
@@ -182,6 +186,31 @@ namespace HGICtrlCrm
                          && (item.StrIdReferenciaLinea.Equals(codigo_linea_referencia) || codigo_linea_referencia.Equals("*"))
                          select item).ToList();
             return datos;
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene el codigo linea referencia por codigo
+        /// </summary>
+        /// <param name="codigo_linea">codigo_linea</param>
+        /// <returns>Codigo linea referencia por codigo</returns>
+        public LineasReferencia Obtener(string codigo_linea)
+        {
+            try
+            {
+                LineasReferencia lineas = (from linea in context.TblReferenciaLinea
+                                           where (linea.StrIdReferenciaLinea.Equals(codigo_linea) || codigo_linea.Equals("*"))
+                                           select new LineasReferencia
+                                           {
+                                               CodigoLineaReferencia = linea.StrIdReferenciaLinea,
+                                               Descripcion = linea.StrDescripcion
+                                           }).FirstOrDefault();
+                return lineas;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
         }
 
         #endregion

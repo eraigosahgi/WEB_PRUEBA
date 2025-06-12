@@ -179,6 +179,9 @@ namespace HGICtrlGeneral.Localizacion
             }
         }
 
+        #endregion
+
+        #region Servicios Web
         /// <summary>
         /// ******* MÉTODO SERVICIOS WEB *******
         /// Obtiene la lista de zonas o una especifico por código
@@ -197,6 +200,31 @@ namespace HGICtrlGeneral.Localizacion
             return datos;
         }
 
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        ///  Obtiene la zona de una ciudad
+        /// </summary>
+        /// <param name="codigo_ciudad">codigo_ciudad</param>
+        /// <returns>Zona de una ciudad</returns>
+        public TblZonas ConsultarPorCiudad(string codigo_ciudad)
+        {
+            try
+            {
+                var _zona = (from ciudad in context.TblCiudades
+                             where ciudad.StrIdCiudad.Equals(codigo_ciudad)
+                             select ciudad.TblZonas).FirstOrDefault();
+
+                if (_zona == null)
+                    _zona = new TblZonas { StrIdZona = "", StrDescripcion = "" };
+
+                return _zona;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+                
         #endregion
     }
 }

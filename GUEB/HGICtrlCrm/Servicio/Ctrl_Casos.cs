@@ -808,11 +808,11 @@ namespace HGICtrlCrm.Servicio
                                        }).FirstOrDefault();
 
                 if (caso.ListaCasosDetalla == null)
-                    {
-                        caso.ListaCasosDetalla = new List<ActividadCasosDatallada>();
-                    }
+                {
+                    caso.ListaCasosDetalla = new List<ActividadCasosDatallada>();
+                }
 
-                    caso.ListaCasosDetalla.AddRange(ctrl_Casos.ObtenerDetalla(caso.Codigo.ToString(),"*", "*", "*"));
+                caso.ListaCasosDetalla.AddRange(ctrl_Casos.ObtenerDetalla(caso.Codigo.ToString(), "*", "*", "*"));
 
                 return caso;
             }
@@ -821,6 +821,120 @@ namespace HGICtrlCrm.Servicio
                 throw new ApplicationException(excepcion.Message, excepcion.InnerException);
             }
         }
+
+        #region Indicadores  
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene los indicadores de los casos por tipo
+        /// </summary>
+        /// <param name="fecha_inicial">fecha_inicial</param>
+        /// <param name="fecha_final">fecha_final</param>
+        /// <param name="usuario">usuario</param>
+        /// <param name="tercero">tercero</param>
+        /// <param name="oportunidad">oportunidad</param>
+        /// <returns>Indicadores de los casos por tipo</returns>           
+        public Porcentual IndicadoresPorTipo(DateTime fecha_inicial, DateTime fecha_final, string usuario, string tercero, string oportunidad)
+        {
+            try
+            {
+                Porcentual indicador = new Porcentual();
+                indicador.Nombre = "Casos por Tipo";
+
+                List<PorcentualValores> casos = (from _caso in context.TblEventos
+                                                 join _tipo in context.TblTiposEvento on _caso.StrTipoEvento equals _tipo.StrIdTipo
+                                                 where (_caso.DatFecha >= fecha_inicial && _caso.DatFecha <= fecha_final)
+                                                    && (_caso.StrRecibio.Equals(usuario) || usuario.Equals("*"))
+                                                    && (_caso.StrTercero.Equals(tercero) || tercero.Equals("*"))
+                                                    && (_caso.Oportunidad.Equals(oportunidad) || oportunidad.Equals("*"))
+                                                 orderby _caso.StrTipoEvento ascending
+                                                 group _caso by new { _caso.StrTipoEvento } into tipo_evento
+                                                 select new PorcentualValores
+                                                 {
+                                                     Codigo = tipo_evento.FirstOrDefault().StrTipoEvento,
+                                                     Nombre = "",
+                                                     Valor = tipo_evento.Count(),
+                                                     Porcentaje = 0
+                                                 }).ToList();
+
+                Ctrl_TiposEvento evento = new Ctrl_TiposEvento(autenticacion);
+
+                //sumatoria de todos los valores retornados de la consulta
+                decimal total = casos.Sum(x => Convert.ToInt32(x.Valor));
+
+                foreach (var item in casos)
+                {
+                    TipoEvento NombreEvento = evento.Obtener(item.Codigo);
+                    item.Nombre = NombreEvento.Descripcion;
+                    item.Porcentaje = (item.Valor / total) * 100;
+                }
+
+                indicador.Valores = casos.ToList();
+
+                return indicador;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene los indicadores de casos por estado
+        /// </summary>
+        /// <param name="fecha_inicial">fecha_inicial</param>
+        /// <param name="fecha_final">fecha_final</param>
+        /// <param name="usuario">usuario</param>
+        /// <param name="tercero">tercero</param>
+        /// <param name="oportunidad">oportunidad</param>
+        /// <returns>Indicadores de casos por estado</returns>
+        public Porcentual IndicadoresPorEstado(DateTime fecha_inicial, DateTime fecha_final, string usuario, string tercero, string oportunidad)
+        {
+            try
+            {
+                Porcentual indicador = new Porcentual();
+                indicador.Nombre = "Casos por estado";
+
+                List<PorcentualValores> casos = (from _caso in context.TblEventos
+                                                 join _tipo in context.TblTiposEvento on _caso.StrTipoEvento equals _tipo.StrIdTipo
+                                                 where (_caso.DatFecha >= fecha_inicial && _caso.DatFecha <= fecha_final)
+                                                    && (_caso.StrRecibio.Equals(usuario) || usuario.Equals("*"))
+                                                    && (_caso.StrTercero.Equals(tercero) || tercero.Equals("*"))
+                                                    && (_caso.Oportunidad.Equals(oportunidad) || oportunidad.Equals("*"))
+                                                 orderby _caso.StrTipoEvento ascending
+                                                 group _caso by new { _caso.IntEstado } into estado
+                                                 select new PorcentualValores
+                                                 {
+                                                     Codigo = estado.FirstOrDefault().IntEstado.ToString(),
+                                                     Nombre = "",
+                                                     Valor = estado.Count(),
+                                                     Porcentaje = 0
+                                                 }).ToList();
+
+                Ctrl_Estados estados = new Ctrl_Estados(autenticacion);
+
+                //sumatoria de todos los valores retornados de la consulta
+                decimal total = casos.Sum(x => Convert.ToInt32(x.Valor));
+
+
+                foreach (var item in casos)
+                {
+                    Estado NombreEstado = estados.ObtenerEstado(item.Codigo);
+                    item.Nombre = NombreEstado.Descripcion;
+                    item.Porcentaje = (item.Valor / total) * 100;
+                }
+
+                indicador.Valores = casos.ToList();
+
+                return indicador;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        #endregion
 
         #endregion
     }

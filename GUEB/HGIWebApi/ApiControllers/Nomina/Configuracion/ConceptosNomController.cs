@@ -1,6 +1,7 @@
 ﻿using DevExtreme.AspNet.Mvc;
 using HGICtrlNomina.Configuracion;
 using HGICtrlUtilidades;
+using HGIData.HGIServiciosWeb;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
 using HGIWebApi.Properties;
@@ -18,10 +19,11 @@ namespace HGIWebApi.ApiControllers.Nomina.Configuracion
 	public class ConceptosNomController : ApiController
 	{
 		private string CodigoOpcion = CodigosPermisos.ConceptosNomina;
+        private List<string> CodigoOpcionWS = new List<string>() { CodigosPermisosWS.Nomina_Conceptos };
 
-		#region Consultar
+        #region Consultar
 
-		[JwtAuthentication]
+        [JwtAuthentication]
 		[HttpGet]
 		[Route("api/ConceptosNom/Consultar")]
 		public HttpResponseMessage Consultar(bool valida_permiso = true)
@@ -417,5 +419,39 @@ namespace HGIWebApi.ApiControllers.Nomina.Configuracion
 			return resultado;
 		}
 
-	}
+        #region Servicios Web
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/ConceptosNomina/Obtener")]
+        public HttpResponseMessage Obtener(string codigo_concepto, string codigo_grupo, string tipo)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(codigo_concepto))
+                    throw new Exception("El Código del Concepto es obligatorio.");
+                if (string.IsNullOrWhiteSpace(codigo_grupo))
+                    throw new Exception("El Código del Grupo es obligatorio.");
+                if (string.IsNullOrWhiteSpace(tipo))
+                    throw new Exception("El Tipo es obligatorio.");
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_Conceptos ctrl_Conceptos = new Ctrl_Conceptos(auth);
+                List<TblConceptosNom> conceptos = ctrl_Conceptos.ObtenerConceptos(codigo_concepto, codigo_grupo, tipo);
+
+                Concepto new_concepto = new Concepto();
+                List<Concepto> lista_tipos = (from concepto in conceptos select new_concepto.Convertir(concepto)).ToList();
+
+                return Request.CreateResponse(HttpStatusCode.OK, lista_tipos);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+        #endregion
+
+    }
 }

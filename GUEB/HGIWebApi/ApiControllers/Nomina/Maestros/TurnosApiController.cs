@@ -1,6 +1,7 @@
 ﻿using DevExtreme.AspNet.Mvc;
 using HGICtrlNomina.Maestros;
 using HGICtrlUtilidades;
+using HGIData.HGIServiciosWeb;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
 using HGIWebApi.Properties;
@@ -17,6 +18,8 @@ namespace HGIWebApi.ApiControllers.Nomina.Maestros
     public class TurnosApiController : ApiController
     {
         private string CodigoOpcion = CodigosPermisos.Turnos;
+        private List<string> CodigoOpcionWS = new List<string>() { CodigosPermisosWS.Nomina_Turnos };
+
 
         #region Consultar
         // GET: api/Turnos
@@ -327,6 +330,48 @@ namespace HGIWebApi.ApiControllers.Nomina.Maestros
             }
 
         }
+        #endregion
+
+        #region Servicios Web
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/Turnos/Obtener")]
+        public HttpResponseMessage Obtener(string codigo)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(codigo))
+                    throw new Exception("El Código es obligatorio.");
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_Turnos ctrl_Turnos = new Ctrl_Turnos(auth);
+                List<TblTurnos> turnos = null;
+
+                if (codigo.Equals("*"))
+                {
+                    turnos = ctrl_Turnos.Consultar();
+                }
+                else
+                {
+                    int _codigo = -1;
+
+                    if (int.TryParse(codigo, out _codigo))
+                        turnos = ctrl_Turnos.ConsultarLista(_codigo);
+                }
+
+                Turno new_turno = new Turno();
+                List<Turno> lista_turnos = (from turno in turnos select new_turno.Convertir(turno)).ToList();
+
+                return Request.CreateResponse(HttpStatusCode.OK, lista_turnos);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
         #endregion
 
     }

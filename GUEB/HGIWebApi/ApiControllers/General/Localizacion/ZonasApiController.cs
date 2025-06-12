@@ -1,6 +1,7 @@
 ﻿using DevExtreme.AspNet.Mvc;
 using HGICtrlGeneral.Localizacion;
 using HGICtrlUtilidades;
+using HGIData.HGIServiciosWeb;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
 using HGIWebApi.Properties;
@@ -343,7 +344,8 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
                 Ctrl_Zonas ctrl_Zonas = new Ctrl_Zonas(auth);
                 List<TblZonas> datos = ctrl_Zonas.ConsultarCodigo(codigo);
 
-                List<HGIData.HGIServiciosWeb.Zona> resultado = (from item in datos select HGIData.HGIServiciosWeb.Zona.Convertir(item)).ToList();
+                Zona new_zona = new Zona();
+                List<HGIData.HGIServiciosWeb.Zona> resultado = (from item in datos select new_zona.Convertir(item)).ToList();
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }

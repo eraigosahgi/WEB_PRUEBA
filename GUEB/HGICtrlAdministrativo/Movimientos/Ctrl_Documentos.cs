@@ -4525,6 +4525,114 @@ namespace HGICtrlAdministrativo.Movimientos
             }
         }
 
+        #region Indicadores
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene los indicadores de los clientes por mes
+        /// </summary>
+        /// <param name="fecha_inicial">fecha_inicial</param>
+        /// <param name="fecha_final">fecha_final</param>
+        /// <param name="usuario">usuario</param>
+        /// <returns>Indicadores de los clientes por mes</returns>
+        public Crecimiento Indicadores(DateTime fecha_inicial, DateTime fecha_final, string usuario)
+        {
+            try
+            {
+                Crecimiento indicador = new Crecimiento();
+                indicador.Nombre = "Clientes con Ventas";
+
+                List<CrecimientoValores> clientes = (from _documento in context.TblDocumentos
+                                                     join transaccion in context.TblTransacciones on _documento.IntTransaccion equals transaccion.IntIdTransaccion
+                                                     where (_documento.DatFecha >= fecha_inicial && _documento.DatFecha <= fecha_final)
+                                                     && (_documento.StrUsuarioGra.Equals(usuario) || usuario.Equals("*"))
+                                                     && (transaccion.IntFactura == 1)
+                                                     orderby _documento.DatFecha ascending
+                                                     group _documento by new { _documento.DatFecha.Month, _documento.DatFecha.Year } into reporte
+                                                     select reporte).AsEnumerable().Select(indi => new CrecimientoValores
+                                                     {
+                                                         Anyo = indi.FirstOrDefault().DatFecha.Year,
+                                                         Mes = indi.FirstOrDefault().DatFecha.Month,
+                                                         NombreMes = Cl_Fecha.MesLetras(indi.FirstOrDefault().DatFecha.Month),
+                                                         Valor = indi.Select(x => x.StrTercero).Distinct().Count(),
+                                                         CrecimientoIndicador = 0,
+                                                         CrecimientoPorcentual = 0,
+                                                         NombreCrecimiento = "Igual"
+                                                     }).ToList();
+
+                clientes = clientes.OrderBy(a => a.Anyo).ThenBy(m => m.Mes).ToList();
+
+                indicador.Valores = new List<CrecimientoValores>();
+
+                long diferencia_mes = Cl_Fecha.Diferencia(fecha_inicial, fecha_final, Cl_Fecha.DateInterval.Month) + 1;
+
+                DateTime fecha_temp = fecha_inicial;
+
+                for (int i = 0; i < diferencia_mes; i++)
+                {
+                    if (i >= 1)
+                    {
+                        fecha_temp = fecha_temp.AddMonths(1);
+                    }
+
+                    indicador.Valores.Add(new CrecimientoValores() { NombreCrecimiento = "Igual", CrecimientoIndicador = 0, CrecimientoPorcentual = 0, Valor = 0, Anyo = fecha_temp.Year, Mes = fecha_temp.Month, NombreMes = Cl_Fecha.MesLetras(fecha_temp.Month) });
+                }
+
+                CrecimientoValores indicador_anterior = null;
+
+                if (clientes.Count() > 0)
+                {
+                    foreach (var item in indicador.Valores)
+                    {
+                        CrecimientoValores indicador_qry = clientes.Where(ind => ind.Anyo == item.Anyo && ind.Mes == item.Mes).FirstOrDefault();
+
+                        //El indicador no es el primer item y el valor existe en el qry
+                        if (indicador_anterior != null && indicador_qry != null)
+                        {
+                            item.CrecimientoIndicador = (indicador_anterior.Valor > 0) ? ((indicador_qry.Valor - indicador_anterior.Valor) / indicador_anterior.Valor) : 0;
+                            item.Valor = indicador_qry.Valor;
+                        }
+                        else if (indicador_anterior != null && indicador_qry == null)
+                        {
+                            item.CrecimientoIndicador = (indicador_anterior.Valor > 0) ? ((item.Valor - indicador_anterior.Valor) / indicador_anterior.Valor) : 0;
+                        }
+                        else if (indicador_anterior == null && indicador_qry == null)
+                        {
+                            item.CrecimientoIndicador = 0;
+                        }
+                        else
+                        {
+                            if (indicador_qry.Valor == 0)
+                                item.CrecimientoIndicador = 0;
+                            else
+                                item.CrecimientoIndicador = 1;
+
+                            item.Valor = indicador_qry.Valor;
+                        }
+
+                        //Calcula el porcentaje de crecimiento
+                        item.CrecimientoPorcentual = item.CrecimientoIndicador * 100;
+
+                        if (item.CrecimientoIndicador < 0)
+                            item.NombreCrecimiento = "Decrecimiento";
+                        else if (item.CrecimientoIndicador > 0)
+                            item.NombreCrecimiento = "Crecimiento";
+
+                        indicador_anterior = indicador_qry;
+                    }
+                }
+
+                indicador.Valores = indicador.Valores.OrderByDescending(a => a.Anyo).ThenByDescending(m => m.Mes).ToList();
+
+                return indicador;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        #endregion
+
         #endregion
 
         #region Convertir HGI Servicios web 

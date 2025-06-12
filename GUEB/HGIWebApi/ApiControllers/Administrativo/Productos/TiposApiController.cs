@@ -1,6 +1,7 @@
 ﻿using DevExtreme.AspNet.Mvc;
 using HGICtrlAdministrativo.Productos;
 using HGICtrlUtilidades;
+using HGIData.HGIServiciosWeb;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
 using HGIWebApi.Properties;
@@ -19,6 +20,8 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
     {
         //Se debe ubicar el permiso real
         private string CodigoOpcion = CodigosPermisos.Tipos;
+        private List<string> CodigoOpcionWS = new List<string>() { CodigosPermisosWS.Administrativo_Tipos };
+
 
         /// <summary>
         /// actualiza el permiso según la aplicación actual del Token
@@ -385,6 +388,46 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
             }
         }
+        #endregion
+
+        #region Servicios Web
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/TiposProductos/Obtener")]
+        public HttpResponseMessage Obtener(string codigo)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(codigo))
+                    throw new Exception("El Código es obligatorio.");
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_ProductosTipos ctrl_ProductosTipos = new Ctrl_ProductosTipos(auth);
+
+                List<TblTipos> tipos = null;
+
+                if (codigo.Equals("*"))
+                {
+                    tipos = ctrl_ProductosTipos.Consultar();
+                }
+                else
+                {
+                    tipos = ctrl_ProductosTipos.ConsultarLista(codigo);
+                }
+
+                Tipo new_tipo = new Tipo();
+                List<Tipo> lista_clases = (from tipo in tipos select new_tipo.Convertir(tipo)).ToList();
+
+                return Request.CreateResponse(HttpStatusCode.OK, lista_clases);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
         #endregion
 
     }

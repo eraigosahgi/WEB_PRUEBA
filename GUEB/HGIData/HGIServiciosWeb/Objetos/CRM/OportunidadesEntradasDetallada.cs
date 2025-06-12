@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace HGIData.HGIServiciosWeb
 {
-    public class OportunidadesEntradasDetallada
+    public class OportunidadesEntradasDetallada : OportunidadesEntradasBase
     {
         public OportunidadesEdades Edad { get; set; }
         public LineasReferencia ReferenciaLinea { get; set; }

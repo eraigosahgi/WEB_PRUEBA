@@ -417,5 +417,63 @@ namespace HGICtrlNomina.Maestros
 
         }
         #endregion
+
+        #region Servicios Web
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene empleados
+        /// </summary>
+        /// <param name="codigo_empleado">codigo_empleado</param>
+        /// <param name="sucursal">sucursal</param>
+        /// <param name="centro_costo">centro_costo</param>
+        /// <param name="solo_activos">solo_activos</param>
+        /// <returns>Empleados</returns>
+        public List<TblEmpleados> ObtenerEmpleados(string codigo_empleado, string sucursal, string centro_costo, string solo_activos = "*")
+        {
+            try
+            {
+                if (solo_activos == "0")
+                {
+                    var _empleados = (from empleado in context.TblEmpleados
+                                     where (empleado.StrIdEmpleado.Equals(codigo_empleado) || codigo_empleado.Equals("*"))
+                                     && (empleado.StrSucursal.Equals(sucursal) || sucursal.Equals("*"))
+                                     && (empleado.StrCCosto.Equals(centro_costo) || centro_costo.Equals("*"))
+                                     && (empleado.IntEstado == 0)
+                                     select empleado).ToList();
+
+                    return _empleados;
+                }
+                else if (solo_activos == "1")
+                {
+                    var _empleados = (from empleado in context.TblEmpleados
+                                     where (empleado.StrIdEmpleado.Equals(codigo_empleado) || codigo_empleado.Equals("*"))
+                                     && (empleado.StrSucursal.Equals(sucursal) || sucursal.Equals("*"))
+                                     && (empleado.StrCCosto.Equals(centro_costo) || centro_costo.Equals("*"))
+                                     && (empleado.IntEstado == 1)
+                                     select empleado).ToList();
+
+                    return _empleados;
+
+                }
+                else if (solo_activos == "*")
+                {
+                    var _empleados = (from empleado in context.TblEmpleados
+                                     where (empleado.StrIdEmpleado.Equals(codigo_empleado) || codigo_empleado.Equals("*"))
+                                     && (empleado.StrSucursal.Equals(sucursal) || sucursal.Equals("*"))
+                                     && (empleado.StrCCosto.Equals(centro_costo) || centro_costo.Equals("*"))
+                                     select empleado).ToList();
+
+                    return _empleados;
+                }
+
+                return null;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        #endregion
     }
 }

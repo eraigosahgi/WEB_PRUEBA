@@ -17,8 +17,47 @@ namespace HGIData.HGIServiciosWeb
         public short FormaLiquida { get; set; }
         public int ValorBase { get; set; }
         public decimal Valor { get; set; }
-        public string TipoConceptoTexto { get; set; }
-        public string FormaLiquidaTexto { get; set; }
+        public string TipoConceptoTexto
+        {
+            get
+            {
+                switch (TipoConcepto)
+                {
+                    case 1: return "Pago";
+                    case 2: return "Deducción";
+                    default: return "";
+                }
+            }
+        }
+        public string FormaLiquidaTexto
+        {
+            get
+            {
+                switch (FormaLiquida)
+                {
+                    case 1: return "Salario Básico";
+                    case 2: return "Valor Fijo para Salario Mensual Inferior a Base";
+                    case 3: return "Porcentaje a los Conceptos Matriculados";
+                    case 4: return "Suma Porcentaje a las Horas de Novedad";
+                    case 5: return "Novedades Fijas por Empleado";
+                    case 6: return "Porcentajes a los Conceptos Matriculados > Base";
+                    case 7: return "Porcentaje a las Horas de Novedad";
+                    case 8: return "Genera Valor por Unidad";
+                    case 9: return "Reajusta Salario al Básico";
+                    case 10: return "Valor para Salario Mensual Inferior a Base x Hora";
+                    case 11: return "Retención en la Fuente Pr 1";
+                    case 12: return "Porcentaje al Acumulado Mensual";
+                    case 13: return "Porcentaje al Acumulado Mensual > Base";
+                    case 14: return "Valor al Acumulado Mensual Inferior a Base";
+                    case 15: return "Fondo de Solidaridad Pensional";
+                    case 16: return "Porcentaje a las Horas de Novedad >= Mínimo";
+                    case 17: return "Valor para Salario Inferior a Base x Hora";
+                    case 18: return "Retención en la Fuente Pr 2";
+                    case 19: return "Promedio Dominical";
+                    default: return "";
+                }
+            }
+        }
         public Error Error { get; set; }
 
         /// <summary>

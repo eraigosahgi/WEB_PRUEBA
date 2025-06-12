@@ -20,6 +20,7 @@ using System.Web.Http;
 using WebApi.Jwt.Filters;
 using HGICtrlCrm;
 using HGICtrlCrm.Gestion_Documental;
+using HGIData.HGIServiciosWeb;
 
 namespace HGIWebApi.ApiControllers.Crm.Gestion_Documental
 {
@@ -27,6 +28,7 @@ namespace HGIWebApi.ApiControllers.Crm.Gestion_Documental
     public class ClasesDocApiController: ApiController
     {
         private string CodigoOpcion = CodigosPermisos.CrmClasesDocumentos;
+        private List<string> CodigoOpcionWS = new List<string>() { CodigosPermisosWS.Administrativo_ClasesGestionDocumental, CodigosPermisosWS.Nomina_ClasesGestionDocumental};
 
         #region Insertar
         [JwtAuthentication]
@@ -244,5 +246,29 @@ namespace HGIWebApi.ApiControllers.Crm.Gestion_Documental
         }
 
         #endregion
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/ClaseDocumentos/Obtener")]
+        public HttpResponseMessage Obtener(string codigo)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+                
+                Ctrl_ClasesDoc ctrl_ClasesDoc = new Ctrl_ClasesDoc(auth);
+                List<TblClasesDoc> _clase = ctrl_ClasesDoc.Obtener(codigo);
+
+                ClasesDocumento clases_documento = new ClasesDocumento();
+                List<ClasesDocumento> lista_clases = (from clase in _clase select clases_documento.Convertir(clase)).ToList();
+
+                return Request.CreateResponse(HttpStatusCode.OK, lista_clases);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
     }
 }

@@ -21,7 +21,55 @@ namespace HGICtrlAdministrativo.Productos
 
         #endregion
 
-        #region Servicios web
+        #region Servicios Web
+
+        #region Agregar 
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Agrega las consultas de productos.
+        /// </summary>
+        /// <param name="codigo_tercero">codigo_tercero</param>
+        /// <param name="codigo_producto">codigo_producto"</param>
+        /// <param name="codigo_usuario">codigo_usuario</param>
+        /// <param name="identificador_clic">identificador_clic</param>
+        /// <returns>Las consultas de productos</returns>
+        public TblHistoricoClics AgregarReporteProductos(string codigo_tercero, string codigo_producto, string codigo_usuario, string identificador_clic)
+        {
+            try
+            {
+                Ctrl_Usuarios clase_usuario = new Ctrl_Usuarios(autenticacion);
+
+                HistoricoClics registro = new HistoricoClics();
+                registro.CodigoEmpresa = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
+                registro.CodigoUsuario = codigo_usuario;
+                registro.FechaConsulta = Cl_Fecha.GetFecha();
+                registro.FiltroBusqueda = codigo_producto;
+                registro.TipoUsuario = clase_usuario.CosultarListaUsuarios(codigo_usuario).FirstOrDefault().IntUsuarioExterno;
+                registro.IdentificadorClic = identificador_clic;
+
+                if (!string.IsNullOrWhiteSpace(codigo_tercero))
+                    registro.CodigoTercero = codigo_tercero;
+                else
+                    registro.CodigoTercero = "*";
+
+                // valida los datos de la consulta.
+                registro = Validar(registro, Crud.Insertar);
+
+                // convertir el objeto a base de datos
+                TblHistoricoClics datos_registro = Convertir(registro);
+
+                // inserta el pago en la base de datos
+                this.Add(datos_registro);
+
+                return datos_registro;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        #endregion 
 
         #region Actualizar
         /// <summary>
@@ -428,6 +476,7 @@ namespace HGICtrlAdministrativo.Productos
         }
 
         /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
         /// Obtiene el informe de demanda de productos
         /// apartir de la última fecha de generación del informe hasta la fecha actual.
         /// </summary>
@@ -583,6 +632,12 @@ namespace HGICtrlAdministrativo.Productos
             }
         }
 
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene la lista del filtro de busqueda
+        /// </summary>
+        /// <param name="filtro">filtro</param>
+        /// <returns>Lista del filtro de busqueda</returns>
         public List<TblHistoricoClics> ConsultarTodo(string filtro)
         {
             try
@@ -599,7 +654,6 @@ namespace HGICtrlAdministrativo.Productos
                 throw new ApplicationException(exception.Message, exception.InnerException);
             }
         }
-
 
         #endregion
 

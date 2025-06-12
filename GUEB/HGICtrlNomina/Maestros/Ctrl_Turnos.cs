@@ -196,9 +196,24 @@ namespace HGICtrlNomina.Maestros
             return objeto_retorno;
         }
 
+        #endregion
+
+        #region Servicios Web 
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene la lista de turnos por código 
+        /// </summary>
+        /// <param name="codigo">codigo</param>
+        /// <returns>Lista de turnos por código</returns>
+        public List<TblTurnos> ConsultarLista(int codigo)
+        {
+
+            var datos = (from item in context.TblTurnos
+                         where item.IntIdTurno == codigo
+                         select item).ToList();
+
+            return datos;
+        }
         #endregion 
-
-
     }
-
 }

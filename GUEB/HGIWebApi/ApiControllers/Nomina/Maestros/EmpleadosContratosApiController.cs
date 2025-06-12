@@ -1,5 +1,6 @@
 ﻿using HGICtrlNomina.Maestros;
 using HGICtrlUtilidades;
+using HGIData.HGIServiciosWeb;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
 using HGIWebApi.Properties;
@@ -17,6 +18,7 @@ namespace HGIWebApi.ApiControllers.Nomina.Maestros
     {
 
         private string CodigoOpcion = CodigosPermisos.Empleados;
+        private List<string> CodigoOpcionWS = new List<string>() { CodigosPermisosWS.Nomina_Empleados };
 
         #region Consultar
         // GET: api/Contrato
@@ -331,6 +333,37 @@ namespace HGIWebApi.ApiControllers.Nomina.Maestros
         }
         #endregion
 
+        #region Servicios Web
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/ContratosEmpleados/Obtener")]
+        public HttpResponseMessage Obtener(string codigo_empleado, string estado)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(codigo_empleado))
+                    throw new Exception("El Código del Empleado es obligatorio.");
+                if (string.IsNullOrWhiteSpace(estado))
+                    throw new Exception("El Estado es obligatorio.");
 
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_EmpleadosContratos ctrl_EmpleadosContratos = new Ctrl_EmpleadosContratos(auth);
+                List<TblEmpleadosContratos> lista_contratos = ctrl_EmpleadosContratos.ConsultarLista(codigo_empleado, estado);
+
+                Contrato new_contrato = new Contrato();
+                List<Contrato> lista_tipos = (from contrato in lista_contratos select new_contrato.Convertir(contrato)).ToList();
+
+                return Request.CreateResponse(HttpStatusCode.OK, lista_tipos);
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+        #endregion
+        
     }
 }

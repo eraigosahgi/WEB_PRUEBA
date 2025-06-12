@@ -2938,7 +2938,7 @@ namespace HGICtrlAdministrativo.Productos
                 }
 
                 Ctrl_TarifasImpto1 tarifa_imp_bd = new Ctrl_TarifasImpto1(autenticacion);
-                
+
 
                 //Valida si hay que calcular IVA al documento
                 ObjVariablesGlobales obj_variables_globales = null;
@@ -3113,6 +3113,521 @@ namespace HGICtrlAdministrativo.Productos
             }
         }
 
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Actualiza la fecha de consulta(DatFechaSmart)
+        /// </summary>
+        /// <returns></returns>
+        public bool ActualizarFechas(TblProductos producto)
+        {
+            try
+            {
+                if (producto.DatFechaAct == null)
+                    producto.DatFechaAct = Cl_Fecha.GetFecha();
+                    producto.DatFechaSmart = Cl_Fecha.GetFecha();
+
+                // actualiza el caso en la base de datos
+                this.Edit(producto);
+
+                return true;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Valida la actualización de los archivos
+        /// </summary>
+        /// <param name="_objeto">_objeto TblProductos</param>
+        /// <returns></returns>
+        public bool validarActualizacion(TblProductos _objeto)
+        {
+            try
+            {
+                bool respuesta = false;
+
+                if (_objeto.DatFechaSmart != null && _objeto.DatFechaAct != null)
+                {
+                    if (_objeto.DatFechaSmart > _objeto.DatFechaAct)
+                        respuesta = false;
+                    else respuesta = true;
+                }
+
+                if (respuesta)
+                    ActualizarFechas(_objeto);
+
+                return respuesta;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene la lista de los Productos con o sin foto
+        /// </summary>
+        /// <param name="codigo_producto">codigo_producto</param>
+        /// <param name="incluir_foto">incluir_foto</param>
+        /// <param name="ruta_ws">"ruta_ws</param>
+        /// <param name="nit">nit</param>
+        /// <returns>Lista de Productos</returns>
+        public List<Producto> ConsultarLista(string codigo_producto, bool incluir_foto, string ruta_ws, string nit)
+        {
+            try
+            {
+                var _productos = from producto in context.TblProductos
+                                 where (producto.StrIdProducto.Equals(codigo_producto) || codigo_producto.Equals("*"))
+                                 select producto;
+
+                List<Producto> lista_retorno = new List<Producto>();
+                Ctrl_ProductoImagen ctrl_ProductoImagen = new Ctrl_ProductoImagen(autenticacion);
+
+                foreach (TblProductos item in _productos)
+                {
+                    List<TblImagenes> imagenes_productos = new List<TblImagenes>();
+
+                    if (incluir_foto)
+                        imagenes_productos = ctrl_ProductoImagen.ObtenerProductoImagen(item.StrIdProducto).ToList();
+
+                    lista_retorno.Add(Convertir(item, imagenes_productos, incluir_foto, ruta_ws, nit));
+                }
+
+                return lista_retorno;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene la lista de los Productos Ecommerce
+        /// </summary>
+        /// <param name="codigo_producto">codigo_producto</param>
+        /// <param name="incluir_foto">incluir_foto</param>
+        /// <param name="ruta_ws">"ruta_ws</param>
+        /// <param name="nit">nit</param>
+        /// <returns>Lista de Productos Ecommerce</returns>
+        public List<Producto> ConsultarProductoEcommerce(string codigo_producto, string ruta_WS = "", string nit = "")
+        {
+            try
+            {
+                List<Producto> productosEcommerce = new List<Producto>();
+
+                List<TblProductos> _productos = (from producto in context.TblProductos
+                                                 join iva in context.TblIvas on producto.IntIva equals iva.IntIdIva
+                                                 where producto.IntHabilitarProd == 1 && producto.IntVigente == 1
+                                                 && (producto.StrIdProducto.Equals(codigo_producto) || codigo_producto.Equals("*"))
+                                                 select producto).ToList();
+
+                // obtener las imágenes de los productos por código
+                Ctrl_ProductoImagen ctrl_ProductoImagen = new Ctrl_ProductoImagen(autenticacion);
+                List<TblImagenes> imagenes = ctrl_ProductoImagen.ObtenerProductoImagen(codigo_producto);
+
+                foreach (TblProductos item in _productos)
+                {
+                    List<TblImagenes> imagenes_productos = ctrl_ProductoImagen.ObtenerProductoImagen(item.StrIdProducto).ToList();
+                    productosEcommerce.Add(Convertir(item, imagenes_productos, true, ruta_WS, nit));
+                }
+
+                return productosEcommerce;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene la lista de maestro de Productos por código
+        /// </summary>
+        /// <param name="codigo_producto">codigo_producto</param>
+        /// <param name="producto_ecommerce">producto_ecommerce</param>
+        /// <param name="estado">estado</param>
+        /// <param name="kardex">kardex</param>
+        /// <param name="producto_movil">producto_movil</param>
+        /// <param name="incluir_foto">incluir_foto</param>
+        /// <param name="ruta_ws">ruta_ws</param>
+        /// <param name="nit">nit</param>
+        /// <returns>Lista de maestro de Productos</returns>
+        public List<Producto> ConsultarListaProductos(string codigo_producto, string producto_ecommerce, string estado, string kardex, string producto_movil, bool incluir_foto, string ruta_ws, string nit)
+        {
+            try
+            {
+                // Estado = IntVigente (0:inactivo - 1:activo)
+                short id_estado = -1;
+                short.TryParse(estado, out id_estado);
+
+                // Ecommerce = IntHabilitarProd (0:inactivo - 1:activo)
+                short ecommerce = -1;
+                short.TryParse(producto_ecommerce, out ecommerce);
+
+                // movil = IntMovil (0:inactivo - 1:activo)
+                short movil = -1;
+                short.TryParse(producto_movil, out movil);
+
+                // Kardex = IntKardex (0:inactivo - 1:activo)
+                short id_kardex = -1;
+                short.TryParse(kardex, out id_kardex);
+
+                var _productos = from producto in context.TblProductos
+                                 where (producto.StrIdProducto.Equals(codigo_producto) || codigo_producto.Equals("*"))
+                                 && (producto.IntVigente == id_estado || estado.Equals("*"))
+                                 && (producto.IntHabilitarProd == ecommerce || producto_ecommerce.Equals("*"))
+                                 && (producto.IntMovil == movil || producto_movil.Equals("*"))
+                                 && (producto.IntKardex == id_kardex || kardex.Equals("*"))
+                                 select producto;
+
+
+                List<Producto> lista_retorno = new List<Producto>();
+                Ctrl_ProductoImagen ctrl_ProductoImagen = new Ctrl_ProductoImagen(autenticacion);
+
+                foreach (TblProductos item in _productos)
+                {
+                    List<TblImagenes> imagenes_productos = new List<TblImagenes>();
+                    if (incluir_foto)
+                        imagenes_productos = ctrl_ProductoImagen.ObtenerProductoImagen(item.StrIdProducto).ToList();
+
+                    lista_retorno.Add(Convertir(item, imagenes_productos, incluir_foto, ruta_ws, nit));
+                }
+
+                return lista_retorno;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene la lista de Productos por codigo de la Categoria
+        /// </summary>
+        /// <param name="codigo_categoria">codigo_categoria</param>
+        /// <param name="incluir_foto">incluir_foto</param>
+        /// <param name="ruta_WS">ruta_WS</param>
+        /// <param name="nit">nit</param>
+        /// <returns>Lista de Productos por codigo de la Categoria</returns>
+        public List<Producto> ConsultarListaPorCategoria(string codigo_categoria, bool incluir_foto, string ruta_WS = "", string nit = "")
+        {
+            try
+            {
+                char separador = ',';
+
+                List<Producto> productosEcommerce = new List<Producto>();
+                List<string> categorias = Cl_Coleccion.ConvertirLista(codigo_categoria, separador);
+
+                List<TblProductos> _productos = (from producto in context.TblProductos
+                                                 join iva in context.TblIvas on producto.IntIva equals iva.IntIdIva
+                                                 join ProductosXCategoria in context.TblProductosXCategoria on producto.StrIdProducto equals ProductosXCategoria.StrProducto
+                                                 where (producto.IntHabilitarProd == 1 && producto.IntVigente == 1 &&
+                                                 categorias.Contains(ProductosXCategoria.StrCategoria) || codigo_categoria.Equals("*"))
+                                                        && ProductosXCategoria.IntValor == true
+                                                 select producto).ToList();
+
+                // obtener las imágenes de los productos por código o convensión de caracteres (*)
+                Ctrl_ProductoImagen ctrl_ProductoImagen = new Ctrl_ProductoImagen(autenticacion);
+
+                List<TblImagenes> imagenes = ctrl_ProductoImagen.ObtenerProductoImagen("*");
+
+                foreach (TblProductos item in _productos)
+                {
+                    List<TblImagenes> imagenes_productos = new List<TblImagenes>();
+                    if (incluir_foto)
+                        imagenes_productos = ctrl_ProductoImagen.ObtenerProductoImagen(item.StrIdProducto).ToList();
+
+                    productosEcommerce.Add(Convertir(item, imagenes_productos, incluir_foto, ruta_WS, nit));
+                }
+
+                return productosEcommerce;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene la lista de los productos adquiridos por tercero
+        /// </summary>
+        /// <param name="numero_identificacion">numero_identificacion</param>
+        /// <returns>lista de los productos adquiridos por tercero</returns>
+        public List<TblProductos> ConsultarListaPorTercero(string numero_identificacion)
+        {
+            List<TblProductos> listaProductos = (from producto in context.TblProductos
+                                                 join detalledoc in context.TblDetalleDocumentos on producto.StrIdProducto equals detalledoc.StrProducto
+                                                 join documento in context.TblDocumentos on new { detalledoc.IntEmpresa, detalledoc.IntDocumento, detalledoc.IntTransaccion } equals new { documento.IntEmpresa, documento.IntDocumento, documento.IntTransaccion }
+                                                 join transaccion in context.TblTransacciones on documento.IntTransaccion equals transaccion.IntIdTransaccion
+                                                 where documento.StrTercero.Equals(numero_identificacion) && transaccion.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                                                 && transaccion.IntFactura == 1
+                                                 select producto).AsEnumerable().GroupBy(x => x.StrIdProducto).Select(g => g.FirstOrDefault()).ToList();
+
+            return listaProductos;
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene la lista de productos por código del parametro
+        /// </summary>
+        /// <param name="codigo_parametro">codigo_parametro</param>
+        /// <param name="incluir_foto">incluir_foto</param>
+        /// <param name="ruta_WS">ruta_WS</param>
+        /// <param name="nit">nit</param>
+        /// <returns>Lista de productos por código del parametro</returns>
+        public List<Producto> ConsultarListaPorParametro1(string codigo_parametro, bool incluir_foto, string ruta_WS = "", string nit = "")
+        {
+            try
+            {
+                List<Producto> productosEcommerce = new List<Producto>();
+
+                char separador = ',';
+                List<string> parametros = Cl_Coleccion.ConvertirLista(codigo_parametro, separador);
+
+                List<TblProductos> _productos = (from producto in context.TblProductos
+                                                 join prodparametro1 in context.TblProdParametro1 on producto.StrPParametro1 equals prodparametro1.StrIdPParametro1
+                                                 join iva in context.TblIvas on producto.IntIva equals iva.IntIdIva
+                                                 where (producto.IntHabilitarProd == 1 && producto.IntVigente == 1 &&
+                                                 parametros.Contains(prodparametro1.StrIdPParametro1) || codigo_parametro.Equals("*"))
+                                                 select producto).ToList();
+
+                // obtener las imágenes de los productos por código o convensión de caracteres (*)
+                Ctrl_ProductoImagen ctrl_ProductoImagen = new Ctrl_ProductoImagen(autenticacion);
+
+                List<TblImagenes> imagenes = ctrl_ProductoImagen.ObtenerProductoImagen("*");
+
+                foreach (TblProductos item in _productos)
+                {
+                    List<TblImagenes> imagenes_productos = new List<TblImagenes>();
+                    if (incluir_foto)
+                        imagenes_productos = ctrl_ProductoImagen.ObtenerProductoImagen(item.StrIdProducto).ToList();
+
+                    productosEcommerce.Add(Convertir(item, imagenes_productos, incluir_foto, ruta_WS, nit));
+                }
+
+                return productosEcommerce;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene la lista de productos por rango de precios
+        /// </summary>
+        /// <param name="precio_minimo">precio_minimo</param>
+        /// <param name="precio_maximo">precio_maximo</param>
+        /// <param name="lista_precio">lista_precio</param>
+        /// <param name="incluir_foto">incluir_foto</param>
+        /// <param name="ruta_WS">ruta_WS</param>
+        /// <param name="nit">nit</param>
+        /// <returns>Lista de productos por rango de precios</returns>
+        public List<Producto> ConsultarListaPorPrecio(decimal precio_minimo, decimal precio_maximo, int lista_precio, bool incluir_foto, string ruta_WS = "", string nit = "")
+        {
+            try
+            {
+                List<Producto> productosEcommerce = new List<Producto>();
+
+                List<TblProductos> _productos = (from producto in context.TblProductos
+                                                 join iva in context.TblIvas on producto.IntIva equals iva.IntIdIva
+                                                 where producto.IntHabilitarProd == 1 && producto.IntVigente == 1 &&
+                                                  (producto.IntPrecio1 >= precio_minimo && producto.IntPrecio1 <= precio_maximo && lista_precio == 1)
+                                               || (producto.IntPrecio2 >= precio_minimo && producto.IntPrecio2 <= precio_maximo && lista_precio == 2)
+                                               || (producto.IntPrecio3 >= precio_minimo && producto.IntPrecio3 <= precio_maximo && lista_precio == 3)
+                                               || (producto.IntPrecio4 >= precio_minimo && producto.IntPrecio4 <= precio_maximo && lista_precio == 4)
+                                               || (producto.IntPrecio5 >= precio_minimo && producto.IntPrecio5 <= precio_maximo && lista_precio == 5)
+                                               || (producto.IntPrecio6 >= precio_minimo && producto.IntPrecio6 <= precio_maximo && lista_precio == 6)
+                                               || (producto.IntPrecio7 >= precio_minimo && producto.IntPrecio7 <= precio_maximo && lista_precio == 7)
+                                               || (producto.IntPrecio8 >= precio_minimo && producto.IntPrecio8 <= precio_maximo && lista_precio == 8)
+                                                 select producto).ToList();
+
+                // obtener las imágenes de los productos por código o convensión de caracteres (*)
+                Ctrl_ProductoImagen ctrl_ProductoImagen = new Ctrl_ProductoImagen(autenticacion);
+
+                List<TblImagenes> imagenes = ctrl_ProductoImagen.ObtenerProductoImagen("*");
+
+                foreach (TblProductos item in _productos)
+                {
+                    List<TblImagenes> imagenes_productos = new List<TblImagenes>();
+                    if (incluir_foto)
+                        imagenes_productos = ctrl_ProductoImagen.ObtenerProductoImagen(item.StrIdProducto).ToList();
+
+                    productosEcommerce.Add(Convertir(item, imagenes_productos, incluir_foto, ruta_WS, nit));
+                }
+
+                return productosEcommerce;
+
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene la lista de los productos con información de lote
+        /// </summary>
+        /// <param name="codigo_producto">codigo_producto</param>
+        /// <param name="lote">lote</param>
+        /// <param name="codigo_color">codigo_color</param>
+        /// <param name="codigo_talla">codigo_talla</param>
+        /// <param name="ean">ean</param>
+        /// <param name="sku">sku</param>
+        /// <returns>Lista de los productos con información de lote</returns>
+        public List<Producto> ConsultarListaProductosLote(string codigo_producto, string lote, string codigo_color, string codigo_talla, string ean, string sku)
+        {
+            try
+            {
+                List<Producto> productos_lote = new List<Producto>();
+
+                List<TblProductos> _productos = (from producto in context.TblProductos
+                                                 join lotes_producto in context.TblLotes on producto.StrIdProducto equals lotes_producto.StrProducto
+                                                 where (producto.StrIdProducto.Equals(codigo_producto) || codigo_producto.Equals("*"))
+                                                  && (lotes_producto.StrLote.Equals(lote) || lote.Equals("*"))
+                                                  && (lotes_producto.StrColor.Equals(codigo_color) || codigo_color.Equals("*"))
+                                                  && (lotes_producto.StrTalla.Equals(codigo_talla) || codigo_talla.Equals("*"))
+                                                  && (lotes_producto.StrEAN.Equals(ean) || ean.Equals("*"))
+                                                  && (lotes_producto.StrSKU.Equals(sku) || sku.Equals("*"))
+                                                 select producto).ToList();
+
+                Producto producto_retorno = new Producto();
+                Ctrl_ProductosLote lote_producto = new Ctrl_ProductosLote(autenticacion);
+
+                foreach (TblProductos item in _productos)
+                {
+                    //obtiene la información de los lotes del producto
+                    List<Lote> lotes = lote_producto.ObtenerPorProducto(item.StrIdProducto, ean, sku);
+
+                    producto_retorno = Convertir(item);
+
+                    if (lotes.Count > 0)
+                        producto_retorno.Lotes = lotes;
+
+                    productos_lote.Add(producto_retorno);
+                }
+
+                return productos_lote;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene la lista de los pructos por fechas de actualización,
+		/// si DatFechaAct es null, el registro de incluye en el retorno.
+        /// </summary>
+        /// <param name="codigo_producto">codigo_producto"</param>
+        /// <param name="movil">movil</param>
+        /// <param name="ecommerce">ecommerce</param>
+        /// <param name="estado">estado</param>
+        /// <param name="kardex">kardex</param>
+        /// <param name="incluir_foto">incluir_foto</param>
+        /// <param name="fecha_inicial">fecha_inicial</param>
+        /// <param name="fecha_final">fecha_final</param>
+        /// <param name="ruta_WS">ruta_WS</param>
+        /// <param name="nit">nit</param>
+        /// <returns>Lista de los pructos por fechas de actualización</returns>
+        public List<Producto> ConsultarListaProductoPorFecha(string codigo_producto, string movil, string ecommerce, string estado, string kardex, bool incluir_foto, DateTime fecha_inicial, DateTime fecha_final, string ruta_WS = "", string nit = "")
+        {
+            try
+            {
+                List<Producto> lista_retorno = new List<Producto>();
+
+                short movil_producto = -1;
+                short.TryParse(movil, out movil_producto);
+
+                short ecommerce_producto = -1;
+                short.TryParse(ecommerce, out ecommerce_producto);
+
+                short estado_producto = -1;
+                short.TryParse(estado, out estado_producto);
+
+                short kardex_producto = -1;
+                short.TryParse(kardex, out kardex_producto);
+
+                var _producto = from producto in context.TblProductos
+                                where (producto.StrIdProducto.Equals(codigo_producto) || codigo_producto.Equals("*"))
+                                          && (producto.IntMovil == movil_producto || movil.Equals("*"))
+                                          && (producto.IntHabilitarProd == ecommerce_producto || ecommerce.Equals("*"))
+                                          && (producto.IntVigente == estado_producto || estado.Equals("*"))
+                                          && (producto.IntKardex == kardex_producto || kardex.Equals("*"))
+                                          && (producto.DatFechaAct >= fecha_inicial && producto.DatFechaAct <= fecha_final || producto.DatFechaAct == null)
+                                select producto;
+
+                // obtener las imágenes de los productos por código
+                Ctrl_ProductoImagen ctrl_ProductoImagen = new Ctrl_ProductoImagen(autenticacion);
+                List<TblImagenes> imagenes = ctrl_ProductoImagen.ObtenerProductoImagen(codigo_producto);
+
+                foreach (TblProductos item in _producto)
+                {
+                    List<TblImagenes> imagenes_productos = ctrl_ProductoImagen.ObtenerProductoImagen(item.StrIdProducto).ToList();
+                    lista_retorno.Add(Convertir(item, imagenes_productos, incluir_foto, ruta_WS, nit));
+                }
+
+                return lista_retorno;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene los productos para listas desplegables por filtros.
+        /// </summary>
+        /// <param name="codigo_producto">codigo_producto</param>
+        /// <param name="movil">movil</param>
+        /// <param name="ecommerce">ecommerce</param>
+        /// <param name="estado">estado</param>
+        /// <param name="kardex">kardex</param>
+        /// <returns>Productos para listas desplegables por filtros</returns>
+        public List<ProductoLista> ObtenerLista(string codigo_producto, string movil, string ecommerce, string estado, string kardex)
+        {
+            short movil_producto = -1;
+            short.TryParse(movil, out movil_producto);
+
+            short ecommerce_producto = -1;
+            short.TryParse(ecommerce, out ecommerce_producto);
+
+            short estado_producto = -1;
+            short.TryParse(estado, out estado_producto);
+
+            short kardex_producto = -1;
+            short.TryParse(kardex, out kardex_producto);
+
+            char separador = ',';
+
+            List<string> lista_productos = Cl_Coleccion.ConvertirLista(codigo_producto, separador);
+
+            List<ProductoLista> productos = (from producto in context.TblProductos
+                                             where (lista_productos.Contains(producto.StrIdProducto) || codigo_producto.Equals("*"))
+                                              && (producto.IntMovil == movil_producto || movil.Equals("*"))
+                                               && (producto.IntHabilitarProd == ecommerce_producto || ecommerce.Equals("*"))
+                                               && (producto.IntVigente == estado_producto || estado.Equals("*"))
+                                               && (producto.IntKardex == kardex_producto || kardex.Equals("*"))
+                                             select new ProductoLista
+                                             {
+                                                 Codigo = producto.StrIdProducto,
+                                                 Descripcion = producto.StrDescripcion
+                                             }).ToList();
+
+            return productos;
+        }
+
         #endregion
 
         #region Convertir HGI Servicios web 
@@ -3218,7 +3733,9 @@ namespace HGICtrlAdministrativo.Productos
                         retorno.FotoEcommerce = retorno.FotosUrl.FirstOrDefault();
                     }
 
-                    string imgBase64 = Convert.ToBase64String(imagenes.First().Imagen.ToArray());
+                    var primera_imagen = imagenes.FirstOrDefault();
+                    string imgBase64 = (primera_imagen?.Imagen != null) ? Convert.ToBase64String(primera_imagen.Imagen.ToArray()) : null;
+
                     TblImagenes imagen_b64 = imagenes.Where(x => x.IntOrden == 1 && x.Imagen != null).FirstOrDefault();
 
                     if (imagen_b64 != null)
@@ -3537,62 +4054,6 @@ namespace HGICtrlAdministrativo.Productos
             }
         }
 
-
-        /// <summary>
-        /// Actualiza la fecha de consulta(DatFechaSmart)
-        /// </summary>
-        /// <returns></returns>
-        public bool ActualizarFechas(TblProductos producto)
-        {
-            try
-            {
-                if (producto.DatFechaAct == null)
-                    producto.DatFechaAct = Cl_Fecha.GetFecha();
-                    producto.DatFechaSmart = Cl_Fecha.GetFecha();
-
-                // actualiza el caso en la base de datos
-                this.Edit(producto);
-
-                return true;
-            }
-            catch (Exception excepcion)
-            {
-                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
-            }
-        }
-
-        /// <summary>
-        /// Valida la actualización de los archivos
-        /// </summary>
-        /// <param name="_objeto">_objeto TblProductos</param>
-        /// <returns></returns>
-        public bool validarActualizacion(TblProductos _objeto)
-        {
-            try
-            {
-                bool respuesta = false;
-
-                if (_objeto.DatFechaSmart != null && _objeto.DatFechaAct != null)
-                {
-                    if (_objeto.DatFechaSmart > _objeto.DatFechaAct)
-                        respuesta = false;
-                    else respuesta = true;
-                }
-
-                if (respuesta)
-                    ActualizarFechas(_objeto);
-
-                return respuesta;
-            }
-            catch (Exception excepcion)
-            {
-                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
-            }
-        }
-
-        #endregion
-
-        #region Convertir
         /*
          Al añadir o eliminar propiedades de los metodos convertir, se debe replicar  el cambio en el metodo convertir de la clase ProductosEcommerceBD.
          */
@@ -4026,6 +4487,6 @@ namespace HGICtrlAdministrativo.Productos
         }
 
         #endregion
-        
+
     }
 }

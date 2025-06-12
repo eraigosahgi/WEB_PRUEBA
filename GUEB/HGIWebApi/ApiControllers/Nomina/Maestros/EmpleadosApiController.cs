@@ -1,6 +1,7 @@
 ﻿using DevExtreme.AspNet.Mvc;
 using HGICtrlNomina.Maestros;
 using HGICtrlUtilidades;
+using HGIData.HGIServiciosWeb;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
 using HGIWebApi.Properties;
@@ -19,10 +20,12 @@ namespace HGIWebApi.ApiControllers.Nomina.Maestros
 	{
 		//Se debe ubicar el permiso real
 		private string CodigoOpcion = CodigosPermisos.Empleados;
+        private List<string> CodigoOpcionWS = new List<string>() { CodigosPermisosWS.Nomina_Empleados};
 
-		#region Consultar
-		// GET: api/Empleados
-		[JwtAuthentication]
+
+        #region Consultar   
+        // GET: api/Empleados
+        [JwtAuthentication]
 		[HttpGet]
 		[Route("api/Empleados/Consultar")]
 		public HttpResponseMessage Consultar(bool valida_permiso = true)
@@ -517,6 +520,45 @@ namespace HGIWebApi.ApiControllers.Nomina.Maestros
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
 		}
-		#endregion
-	}
+        #endregion
+
+        #region Servicios Web
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("Api/Empleados/Obtener")]
+        public HttpResponseMessage Obtener(string codigo, string sucursal, string centro_costo, bool incluir_foto, string solo_activos)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(codigo))
+                    throw new Exception("El Código es obligatorio.");
+                if (string.IsNullOrWhiteSpace(sucursal))
+                    throw new Exception("La Sucursal es obligatoria.");
+                if (string.IsNullOrWhiteSpace(centro_costo))
+                    throw new Exception("El Centro de Costo es obligatorio.");
+                if (incluir_foto == null)
+                    throw new Exception("El valor de 'Incluir Foto' es obligatorio.");
+                if (string.IsNullOrWhiteSpace(solo_activos))
+                    throw new Exception("El valor de 'Solo Activos' es obligatorio.");
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisosWS(CodigoOpcionWS, true, Crud.Consultar, User);
+
+                Ctrl_Empleados ctrl_Empleados = new Ctrl_Empleados(auth);
+                List<TblEmpleados> empleados = ctrl_Empleados.ObtenerEmpleados(codigo, sucursal, centro_costo, solo_activos);
+
+                Empleado new_empleado = new Empleado();
+                List<Empleado> lista_empleados = (from empleado in empleados select new_empleado.Convertir(empleado, incluir_foto)).ToList();
+
+                return Request.CreateResponse(HttpStatusCode.OK, lista_empleados);
+
+            }
+            catch (Exception excepcion)
+            {
+                Cl_RegistroLog.EscribirLog(excepcion, MensajeCategoria.HGIServiciosWeb, MensajeTipo.Error, MensajeAccion.consulta);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
+            }
+        }
+
+        #endregion
+    }
 }

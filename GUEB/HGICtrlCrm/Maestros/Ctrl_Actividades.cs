@@ -1,6 +1,7 @@
 using DevExtreme.AspNet.Data;
 using DevExtreme.AspNet.Data.ResponseModel;
 using DevExtreme.AspNet.Mvc;
+using HGICtrlUtilidades;
 using HGIData.ControllerSql;
 using HGIData.HGIServiciosWeb;
 using HGIData.Modelo;
@@ -299,6 +300,64 @@ namespace HGICtrlCrm
                 throw new ApplicationException(excepcion.Message, excepcion.InnerException);
             }
         }
+
+        /// <summary>
+        /// ******* MÉTODO SERVICIOS WEB *******
+        /// Obtiene la lista de actividades, teniendo en cuenta el tipo y el evento
+        /// </summary>
+        /// <param name="codigo_actividad">codigo_actividad</param>
+        /// <param name="tipo_actividad">tipo_actividad</param>
+        /// <param name="codigo_tipo">codigo_tipo</param>
+        /// <returns>Lista de actividades por tipo y evento</returns>
+        public List<Actividad> ObtenerPorTipo(string codigo_actividad, string tipo_actividad, string codigo_tipo)
+        {
+            try
+            {
+                char separador = ',';
+                List<string> lista_tipos = Cl_Coleccion.ConvertirLista(tipo_actividad, separador);
+
+                //Obtiene la lista de actividades por tipo
+                List<Actividad> lista_actividades = (from item in context.TblActividades
+                                                     where (item.StrIdActividad.Equals(codigo_actividad) || codigo_actividad.Equals("*"))
+                                                     && (lista_tipos.Contains(item.IntTipo.ToString()) || tipo_actividad.Equals("*"))
+                                                     select new Actividad
+                                                     {
+                                                         CodigoActividad = item.StrIdActividad,
+                                                         Descripcion = item.StrDescripcion,
+                                                         Estado = item.IntEstado,
+                                                         Tipo = (item.IntTipo.HasValue) ? item.IntTipo.Value : 0,
+                                                         Visibilidad = item.IntVisibilidad
+                                                     }).ToList();
+
+                //Obtiene la lista de actividades del tipo de evento
+                List<Actividad> flujo_tipo = (from item in context.TblActividadTipoEvento
+                                              join actividad in context.TblActividades on item.StrActividad equals actividad.StrIdActividad
+                                              where (item.StrTipoEvento.Equals(codigo_tipo) || codigo_tipo.Equals("*"))
+                                              select new Actividad
+                                              {
+                                                  CodigoActividad = item.StrActividad,
+                                                  Descripcion = actividad.StrDescripcion,
+                                                  Estado = actividad.IntEstado,
+                                                  Tipo = (actividad.IntTipo.HasValue) ? actividad.IntTipo.Value : 0,
+                                                  Visibilidad = actividad.IntVisibilidad
+                                              }).ToList();
+
+
+                if (flujo_tipo.Count == 0)
+                    return lista_actividades;
+
+                var ids = lista_actividades.Select(x => x.CodigoActividad).Intersect(flujo_tipo.Select(x => x.CodigoActividad));
+                List<Actividad> lista_integrada = lista_actividades.Where(x => ids.Contains(x.CodigoActividad)).ToList();
+
+
+                return lista_integrada;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
 
         #endregion
 
