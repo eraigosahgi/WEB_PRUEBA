@@ -12,8 +12,20 @@ namespace HGIWebApi.Views
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-            // Cantidad de días de publicados/actualizados los enlaces de ayuda
-            string StrDiasCaducadosEnlaces = Cl_InfoConfiguracionServer.ObtenerAppSettings("enlaces_ayuda_dias_caducados");
+			string titulo_pagina = "Sonda";
+			try
+			{
+				string url_origen = Request.UrlReferrer?.ToString() ?? string.Empty;
+				titulo_pagina = (url_origen.Contains("happgi")) ? "Happgi" : "HGI ERP";
+			}
+			catch (Exception)
+			{
+			}
+
+			Page.Title = titulo_pagina;
+
+			// Cantidad de días de publicados/actualizados los enlaces de ayuda
+			string StrDiasCaducadosEnlaces = Cl_InfoConfiguracionServer.ObtenerAppSettings("enlaces_ayuda_dias_caducados");
 
             // Convertir días caducados a entero
             int diasCaducadosEnlaces = Int32.Parse(StrDiasCaducadosEnlaces);

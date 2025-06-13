@@ -20,6 +20,18 @@ namespace HGIWebApi.Views
 		{
 			try
 			{
+				string titulo_pagina = "Reporte";
+				try
+				{
+					string url_origen = Request.UrlReferrer?.ToString() ?? string.Empty;
+					titulo_pagina = (url_origen.Contains("happgi")) ? "Happgi" : "HGI ERP";
+				}
+				catch (Exception)
+				{
+				}
+
+				Page.Title = titulo_pagina;
+
 				if (!string.IsNullOrWhiteSpace(Request.Form["auth"]))
 				{
 					SerializeReport clase_serialize = new SerializeReport();
